@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section
 
@@ -114,7 +115,7 @@ theorem collar_conorm
       obtain ⟨W, hW, -, h9⟩ := h x hxx ξ hξ
       exact ⟨W, hW, h9⟩
   refine ⟨?_, hco⟩
-  refine surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3))
+  refine DifferentialGeometry.Analysis.surjective_of_conorm_pos (mvfderiv (I := 𝓘(ℝ, E3))
     (Comparison.Toponogov.edgeReferenceCoordinates ![c.coord, fun z => Fs z / ρ j / (ρ z / ρ j)]) x).toLinearMap
     (fun ξ hξ => ?_)
   obtain ⟨W, -, h9⟩ := hco ξ hξ

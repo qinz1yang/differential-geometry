@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 
 @[expose] public section
 
@@ -33,40 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem surjective_mfderiv_of_mvfderiv_ne_zero {f : M → ℝ} {x : M}
-    (w : TangentSpace I x) (hw : mvfderiv (I := I) f x w ≠ 0) :
-    Surjective (mfderiv I 𝓘(ℝ, ℝ) f x) := by
-  intro y'
-  let y : ℝ := y'
-  refine ⟨(y / mvfderiv (I := I) f x w) • w, ?_⟩
-  change mvfderiv (I := I) f x ((y / mvfderiv (I := I) f x w) • w) = y
-  rw [map_smul, smul_eq_mul]
-  exact div_mul_cancel₀ y hw
-
-theorem mvfderiv_pair_apply {f h : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
-    (W : TangentSpace I x) :
-    mvfderiv (I := I) (fun z => (f z, h z)) x W =
-      (mvfderiv (I := I) f x W, mvfderiv (I := I) h x W) := by
-  let ℓ : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ :=
-    (EuclideanSpace.proj (0 : Fin 2)).prod (EuclideanSpace.proj (1 : Fin 2))
-  have hGc : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![f, h] k) x := fun k => by
-    fin_cases k
-    · exact hf
-    · exact hh
-  have hχ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
-      (Comparison.Toponogov.edgeReferenceCoordinates ![f, h]) x :=
-    ((PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 2 => ℝ)).symm.differentiableAt.mdifferentiableAt
-      |>.comp x (((contMDiffAt_pi_space).2 hGc).mdifferentiableAt (by simp)))
-  have hfun : (fun z => (f z, h z)) = fun z => ℓ (Comparison.Toponogov.edgeReferenceCoordinates ![f, h] z) := by
-    funext z
-    rfl
-  rw [hfun, mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hχ W]
-  have h0 := Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 0
-  have h1 := Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 1
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
-  exact Prod.ext h0 h1
-
 theorem surjective_mfderiv_pair {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
     (hs : ∀ y : ℝ × ℝ, ∃ W : TangentSpace I x,
@@ -77,7 +44,7 @@ theorem surjective_mfderiv_pair {f h : M → ℝ} {x : M}
   obtain ⟨W, hW1, hW2⟩ := hs y
   refine ⟨W, ?_⟩
   change mvfderiv (I := I) (fun z => (f z, h z)) x W = y
-  rw [mvfderiv_pair_apply hf hh W, hW1, hW2]
+  rw [DifferentialGeometry.Topology.Manifold.MFDeriv.mvfderiv_prodMk_apply hf hh W, hW1, hW2]
   rfl
 
 theorem pair_form_of_surjective_edgeReference {f h : M → ℝ} {x : M}
@@ -107,21 +74,6 @@ theorem mvfderiv_sub_const {f : M → ℝ} {x : M} (hf : MDifferentiableAt I �
   change mvfderiv (I := I) ((fun u : ℝ => u - c) ∘ f) x w = _
   rw [h]
   simp
-
-theorem mvfderiv_homotopy_scalar {f h : M → ℝ} {x : M} (τ : ℝ)
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
-    (W : TangentSpace I x) :
-    mvfderiv (I := I) (fun z => (1 - τ) * f z + τ * h z) x W =
-      (1 - τ) * mvfderiv (I := I) f x W + τ * mvfderiv (I := I) h x W := by
-  have hf' := hf.mdifferentiableAt (by simp)
-  have hh' := hh.mdifferentiableAt (by simp)
-  have hf'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => (1 - τ) * f z) x :=
-    (contMDiffAt_const.mul hf).mdifferentiableAt (by simp)
-  have hh'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => τ * h z) x :=
-    (contMDiffAt_const.mul hh).mdifferentiableAt (by simp)
-  rw [mvfderiv_fun_add hf'' hh'', add_apply, DifferentialGeometry.mvfderiv_const_mul _ _ hf',
-    DifferentialGeometry.mvfderiv_const_mul _ _ hh']
-  rfl
 
 end Calculus
 
@@ -244,7 +196,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.edge_levelDisk
     intro τ hτ y hy _ _
     obtain ⟨w, -, hw⟩ := hdη y hy
     have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y := (hηY y hy).mdifferentiableAt (by simp)
-    refine surjective_mfderiv_of_mvfderiv_ne_zero (I := 𝓘(ℝ, E3))
+    refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_of_mvfderiv_ne_zero (I := 𝓘(ℝ, E3))
       (f := fun z => η z - τ * a) (x := y) w ?_
     rw [mvfderiv_sub_const hηd]
     exact (lt_trans (by norm_num) hw).ne'

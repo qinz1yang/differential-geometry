@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCon
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTrace
 public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 
 @[expose] public section
 
@@ -147,8 +149,8 @@ theorem homotopy_reg (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc :
   have hRR : (S.rho j.1)⁻¹ * (Hd * S.rho j.1) = Hd := by field_simp
   rw [hRR] at hcl
   have hHd0 : 0 ≤ Hd := (abs_nonneg _).trans hcl
-  refine surjective_mfderiv_of_mvfderiv_ne_zero w ?_
-  have e1 := mvfderiv_homotopy_scalar θ hηc hgc w
+  refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_of_mvfderiv_ne_zero w ?_
+  have e1 := DifferentialGeometry.Manifold.mvfderiv_convex_comb θ hηc hgc w
   beta_reduce at e1
   have e2 := mvfderiv_sub_const (I := 𝓡 3)
     (f := fun z : W.pieceInterior ⊤ => S.edgeRatio j (C.toChain.E z.val))
@@ -362,14 +364,14 @@ theorem homotopy_face (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc 
   obtain ⟨v, hv1, hv2⟩ := C.homotopy_face_pair hc hC hε0 hε hγc hγc1 hβc1 j hθ hq.1 hη41 h39
     h41 y
   refine ⟨v, ?_, ?_⟩
-  · have e1 := mvfderiv_homotopy_scalar θ hηc hgc v
+  · have e1 := DifferentialGeometry.Manifold.mvfderiv_convex_comb θ hηc hgc v
     beta_reduce at e1
     have e2 := mvfderiv_sub_const (I := 𝓡 3)
       (f := fun z : W.pieceInterior ⊤ => S.edgeRatio j (C.toChain.E z.val))
       (hg0.mdifferentiableAt (by simp)) a v
     rw [e1, e2]
     exact hv1
-  · have e1 := mvfderiv_homotopy_scalar θ hHc hTc v
+  · have e1 := DifferentialGeometry.Manifold.mvfderiv_convex_comb θ hHc hTc v
     beta_reduce at e1
     have e2 := mvfderiv_sub_const (I := 𝓡 3)
       (f := fun z : W.pieceInterior ⊤ => C.toChain.heightRatio z.val)

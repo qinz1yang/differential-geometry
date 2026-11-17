@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ theorem efree
     obtain ⟨hev, hD, -, -⟩ := L.edge.collar_height_conorm hγc hγc1 hβc1 hΔ0 hj hp.1 hp.2.1 ht1
       ht2
     refine ⟨hratio, hev, hD, ?_, hco⟩
-    refine surjective_of_conorm_pos
+    refine DifferentialGeometry.Analysis.surjective_of_conorm_pos
       (mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p).toLinearMap (fun ξ hξ => ?_)
     obtain ⟨W, -, -, h9⟩ := hco ξ hξ
     exact ⟨W, by

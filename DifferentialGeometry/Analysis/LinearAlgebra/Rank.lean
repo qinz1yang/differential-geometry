@@ -98,4 +98,8 @@ theorem finrank_range_prod_eq_two_of_surjective_comp
     omega
   omega
 
+theorem surjective_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (A : V →ₗ[ℝ] ℝ) {v : V} (hv : A v ≠ 0) : Function.Surjective A := fun y =>
+  ⟨(y / A v) • v, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]⟩
+
 end DifferentialGeometry.Analysis

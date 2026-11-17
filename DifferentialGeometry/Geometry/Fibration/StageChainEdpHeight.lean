@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Analysis.Normed.Euclidean
+public import DifferentialGeometry.Analysis.InnerProductSpace.PlanarFrame
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section
 
@@ -204,10 +206,6 @@ theorem StageChain.edge_height
       exact lt_of_le_of_lt b3 (mul_lt_mul_of_pos_right hHd hrj)
     · rw [Real.norm_eq_abs, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
       exact lt_of_le_of_lt b4 (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj)
-
-theorem norm_le_abs_add_abs (v : EuclideanSpace ℝ (Fin 2)) : ‖v‖ ≤ |v 0| + |v 1| := by
-  simpa only [Fin.sum_univ_two] using
-    DifferentialGeometry.Analysis.EuclideanSpace.norm_le_sum_abs (n := 2) v
 
 section Pair
 

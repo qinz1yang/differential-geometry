@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -21,22 +22,6 @@ open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 universe u
-
-theorem mfderiv_sum_smul {X N : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] (f : X → N) (x : X) {ι : Type*}
-    (t : Finset ι) (a : ι → ℝ) (v : ι → ThreeSpace) :
-    (mfderiv ThreeModel ThreeModel f x (∑ i ∈ t, a i • v i) : ThreeSpace) =
-      ∑ i ∈ t, a i • (mfderiv ThreeModel ThreeModel f x (v i) : ThreeSpace) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => exact (mfderiv ThreeModel ThreeModel f x).map_zero
-  | insert i t hi ih =>
-    have hs : (∑ j ∈ insert i t, a j • v j : ThreeSpace) = a i • v i + ∑ j ∈ t, a j • v j :=
-      Finset.sum_insert hi
-    rw [Finset.sum_insert hi, ← ih]
-    exact (congrArg (fun y : ThreeSpace => (mfderiv ThreeModel ThreeModel f x y : ThreeSpace))
-      hs).trans (((mfderiv ThreeModel ThreeModel f x).map_add _ _).trans
-      (congrArg (· + _) ((mfderiv ThreeModel ThreeModel f x).map_smul _ _)))
 
 variable {H : ObservedHistory.{u}} {first last fst : Fin (H.eventCount + 1)} {hle : first ≤ last}
   {hfst : first ≤ fst} {T w v : ℝ} {p : (H.stage last).Carrier}
@@ -220,7 +205,7 @@ theorem linearIndependent_historyLJacobiField {B₀ : ℝ}
     have h1 := ch.jacobiFieldOf_apply_sum a k₀ (ch.c (k₀ + 1))
     refine (congrArg (fun y : ThreeSpace => (mfderiv ThreeModel ThreeModel
       ((ch.W k₀).f (ch.bottom hk')) (ch.γ k₀ (ch.c (k₀ + 1))) y : ThreeSpace)) h1).trans ?_
-    refine (mfderiv_sum_smul _ _ Finset.univ a _).trans ?_
+    refine (DifferentialGeometry.Manifold.mfderiv_sum_smul _ _ Finset.univ a _).trans ?_
     refine (Finset.sum_congr rfl fun i _ => congrArg (a i • ·) (ch.mfderiv_jacobiField_eq
       (ch.bottom hk') i hK h0 (ch.node k₀ hk₀).1 hone.self_of_nhds)).trans ?_
     exact ha
@@ -250,10 +235,10 @@ theorem linearIndependent_historyLJacobiField {B₀ : ℝ}
     refine (congrArg (fun y : ThreeSpace => (mfderiv ThreeModel ThreeModel
       ((ch.W k).f (ch.bottom hk1)) (ch.γ k (ch.c (k + 1))) y : ThreeSpace))
       (ch.covDerivField_jacobiFieldOf_sum a hk1 _)).trans ?_
-    refine (mfderiv_sum_smul _ _ Finset.univ a _).trans ?_
+    refine (DifferentialGeometry.Manifold.mfderiv_sum_smul _ _ Finset.univ a _).trans ?_
     refine (Finset.sum_congr rfl fun i _ =>
       congrArg (a i • ·) (ch.isGlued_covDerivField_jacobiField i k hk)).trans ?_
-    refine (mfderiv_sum_smul _ _ Finset.univ a _).symm.trans ?_
+    refine (DifferentialGeometry.Manifold.mfderiv_sum_smul _ _ Finset.univ a _).symm.trans ?_
     exact (congrArg (fun y : ThreeSpace => (mfderiv ThreeModel ThreeModel
       ((ch.W (k + 1)).f (ch.top hk)) (ch.γ (k + 1) (ch.c (k + 1))) y : ThreeSpace))
       (ch.covDerivField_jacobiFieldOf_sum a hk _)).symm

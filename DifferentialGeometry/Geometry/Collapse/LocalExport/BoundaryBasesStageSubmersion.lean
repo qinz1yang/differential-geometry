@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section
@@ -106,30 +107,6 @@ theorem SlimCentreOn.enclosure {β₁ : ℝ} {j : X} (c : SlimCentreOn X g hmetr
   linarith
 
 end GramBBP
-
-theorem surjective_of_unit_approx {V F : Type*} [AddCommGroup V] [Module ℝ V]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (A : V →ₗ[ℝ] F)
-    (h : ∀ ξ : F, ‖ξ‖ = 1 → ∃ v, ‖A v - ξ‖ < 1) : Surjective A := by
-  by_contra hns
-  have hne : LinearMap.range A ≠ ⊤ := fun h' => hns (LinearMap.range_eq_top.mp h')
-  have hperp : (LinearMap.range A)ᗮ ≠ ⊥ := by
-    intro hbot
-    exact hne (Submodule.orthogonal_eq_bot_iff.mp hbot)
-  obtain ⟨ξ₀, hξ₀K, hξ₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hperp
-  have hn0 : ‖ξ₀‖ ≠ 0 := norm_ne_zero_iff.mpr hξ₀
-  set ξ : F := ‖ξ₀‖⁻¹ • ξ₀ with hξdef
-  have hξ : ‖ξ‖ = 1 := by
-    rw [hξdef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn0]
-  have hξK : ξ ∈ (LinearMap.range A)ᗮ := Submodule.smul_mem _ _ hξ₀K
-  obtain ⟨v, hv⟩ := h ξ hξ
-  have horth : inner ℝ (A v) ξ = 0 := by
-    rw [real_inner_comm]
-    exact (Submodule.mem_orthogonal' _ _).mp hξK (A v) (LinearMap.mem_range_self A v)
-  have hsq : ‖A v - ξ‖ * ‖A v - ξ‖ = ‖A v‖ * ‖A v‖ + ‖ξ‖ * ‖ξ‖ :=
-    norm_sub_sq_eq_norm_sq_add_norm_sq_real horth
-  rw [hξ] at hsq
-  have h0 : 0 ≤ ‖A v - ξ‖ := norm_nonneg _
-  nlinarith [mul_self_nonneg ‖A v‖]
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -397,71 +374,6 @@ theorem slim_derivative_lower (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   exact hu2
 
 end BoundarySupplyCore
-
-theorem kappa_error {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (κ : H →L[ℝ] F) (L : Submodule ℝ H)
-    [L.HasOrthogonalProjection] (Da : H →L[ℝ] H) {Ξ k : ℝ} (hk : ‖κ‖ ≤ k)
-    (hD : ‖Da - L.starProjection‖ ≤ Ξ) (w : H) :
-    ‖κ (Da w) - κ w‖ ≤ k * (Ξ * ‖w‖ + ‖Lᗮ.starProjection w‖) := by
-  have hw : L.starProjection w + Lᗮ.starProjection w = w := by
-    have h := congrArg (fun T : H →L[ℝ] H => T w)
-      L.id_eq_sum_starProjection_self_orthogonalComplement
-    simp only [ContinuousLinearMap.id_apply, add_apply] at h
-    exact h.symm
-  have hsplit : Da w - w = (Da - L.starProjection) w - Lᗮ.starProjection w := by
-    calc Da w - w = Da w - (L.starProjection w + Lᗮ.starProjection w) := by rw [hw]
-      _ = (Da - L.starProjection) w - Lᗮ.starProjection w := by
-        rw [sub_apply]
-        abel
-  have hk0 : 0 ≤ k := (norm_nonneg _).trans hk
-  rw [← map_sub, hsplit]
-  calc ‖κ ((Da - L.starProjection) w - Lᗮ.starProjection w)‖
-      ≤ ‖κ‖ * ‖(Da - L.starProjection) w - Lᗮ.starProjection w‖ := κ.le_opNorm _
-    _ ≤ k * (Ξ * ‖w‖ + ‖Lᗮ.starProjection w‖) := by
-      refine mul_le_mul hk ?_ (norm_nonneg _) hk0
-      refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
-      exact ((Da - L.starProjection).le_opNorm w).trans
-        (mul_le_mul_of_nonneg_right hD (norm_nonneg w))
-
-theorem kappa_error_gen {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (κ : H →L[ℝ] F) (L : Submodule ℝ H)
-    [L.HasOrthogonalProjection] (P : H →L[ℝ] H) (hP : ∀ u, ‖P u‖ ≤ ‖u‖) (Da : H →L[ℝ] H)
-    {Ξ k : ℝ} (hk : ‖κ‖ ≤ k) (hD : ‖Da - L.starProjection‖ ≤ Ξ) (a b : H) :
-    ‖κ (Da (P a)) - κ (P b)‖ ≤ k * (Ξ * ‖a‖ + ‖a - b‖ + ‖Lᗮ.starProjection (P b)‖) := by
-  have hw : L.starProjection (P b) + Lᗮ.starProjection (P b) = P b := by
-    have h := congrArg (fun T : H →L[ℝ] H => T (P b))
-      L.id_eq_sum_starProjection_self_orthogonalComplement
-    simp only [ContinuousLinearMap.id_apply, add_apply] at h
-    exact h.symm
-  have hsplit : Da (P a) - P b = ((Da - L.starProjection) (P a) +
-      L.starProjection (P a - P b)) - Lᗮ.starProjection (P b) := by
-    calc Da (P a) - P b = Da (P a) - (L.starProjection (P b) + Lᗮ.starProjection (P b)) := by
-          rw [hw]
-      _ = ((Da - L.starProjection) (P a) + L.starProjection (P a - P b)) -
-          Lᗮ.starProjection (P b) := by
-        rw [sub_apply, map_sub]
-        abel
-  have hk0 : 0 ≤ k := (norm_nonneg _).trans hk
-  have h1 : ‖(Da - L.starProjection) (P a)‖ ≤ Ξ * ‖a‖ :=
-    ((Da - L.starProjection).le_opNorm _).trans (mul_le_mul hD (hP a) (norm_nonneg _)
-      ((norm_nonneg _).trans hD))
-  have h2 : ‖L.starProjection (P a - P b)‖ ≤ ‖a - b‖ := by
-    refine (Submodule.norm_starProjection_apply_le _ _).trans ?_
-    rw [← map_sub]
-    exact hP _
-  rw [← map_sub, hsplit]
-  calc ‖κ (((Da - L.starProjection) (P a) + L.starProjection (P a - P b)) -
-        Lᗮ.starProjection (P b))‖
-      ≤ ‖κ‖ * ‖((Da - L.starProjection) (P a) + L.starProjection (P a - P b)) -
-          Lᗮ.starProjection (P b)‖ := κ.le_opNorm _
-    _ ≤ k * (Ξ * ‖a‖ + ‖a - b‖ + ‖Lᗮ.starProjection (P b)‖) := by
-      refine mul_le_mul hk ?_ (norm_nonneg _) hk0
-      refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
-      exact (norm_add_le _ _).trans (add_le_add h1 h2)
-
-theorem surjective_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (A : V →ₗ[ℝ] ℝ) {v : V} (hv : A v ≠ 0) : Surjective A := fun y =>
-  ⟨(y / A v) • v, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hv]⟩
 
 theorem stageProj_zero (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs ζ Λz θ W g δn n B oM)

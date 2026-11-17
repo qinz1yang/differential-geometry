@@ -2008,6 +2008,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonC
 public import DifferentialGeometry.Analysis.InnerProductSpace.PairedNormBound
 public import DifferentialGeometry.Analysis.InnerProductSpace.Parseval
 public import DifferentialGeometry.Analysis.InnerProductSpace.Perturbation
+public import DifferentialGeometry.Analysis.InnerProductSpace.PlanarFrame
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveForm
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveInverseBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefinite

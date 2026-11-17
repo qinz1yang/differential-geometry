@@ -19,6 +19,67 @@ theorem starProjection_adjustmentMap_of_apply_eq_one {H : Type*} [NormedAddCommG
     Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem Q _)]
   abel
 
+theorem kappa_error {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (κ : H →L[ℝ] F) (L : Submodule ℝ H)
+    [L.HasOrthogonalProjection] (Da : H →L[ℝ] H) {Ξ k : ℝ} (hk : ‖κ‖ ≤ k)
+    (hD : ‖Da - L.starProjection‖ ≤ Ξ) (w : H) :
+    ‖κ (Da w) - κ w‖ ≤ k * (Ξ * ‖w‖ + ‖Lᗮ.starProjection w‖) := by
+  have hw : L.starProjection w + Lᗮ.starProjection w = w := by
+    have h := congrArg (fun T : H →L[ℝ] H => T w)
+      L.id_eq_sum_starProjection_self_orthogonalComplement
+    simp only [ContinuousLinearMap.id_apply, add_apply] at h
+    exact h.symm
+  have hsplit : Da w - w = (Da - L.starProjection) w - Lᗮ.starProjection w := by
+    calc Da w - w = Da w - (L.starProjection w + Lᗮ.starProjection w) := by rw [hw]
+      _ = (Da - L.starProjection) w - Lᗮ.starProjection w := by
+        rw [sub_apply]
+        abel
+  have hk0 : 0 ≤ k := (norm_nonneg _).trans hk
+  rw [← map_sub, hsplit]
+  calc ‖κ ((Da - L.starProjection) w - Lᗮ.starProjection w)‖
+      ≤ ‖κ‖ * ‖(Da - L.starProjection) w - Lᗮ.starProjection w‖ := κ.le_opNorm _
+    _ ≤ k * (Ξ * ‖w‖ + ‖Lᗮ.starProjection w‖) := by
+      refine mul_le_mul hk ?_ (norm_nonneg _) hk0
+      refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
+      exact ((Da - L.starProjection).le_opNorm w).trans
+        (mul_le_mul_of_nonneg_right hD (norm_nonneg w))
+
+theorem kappa_error_gen {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (κ : H →L[ℝ] F) (L : Submodule ℝ H)
+    [L.HasOrthogonalProjection] (P : H →L[ℝ] H) (hP : ∀ u, ‖P u‖ ≤ ‖u‖) (Da : H →L[ℝ] H)
+    {Ξ k : ℝ} (hk : ‖κ‖ ≤ k) (hD : ‖Da - L.starProjection‖ ≤ Ξ) (a b : H) :
+    ‖κ (Da (P a)) - κ (P b)‖ ≤ k * (Ξ * ‖a‖ + ‖a - b‖ + ‖Lᗮ.starProjection (P b)‖) := by
+  have hw : L.starProjection (P b) + Lᗮ.starProjection (P b) = P b := by
+    have h := congrArg (fun T : H →L[ℝ] H => T (P b))
+      L.id_eq_sum_starProjection_self_orthogonalComplement
+    simp only [ContinuousLinearMap.id_apply, add_apply] at h
+    exact h.symm
+  have hsplit : Da (P a) - P b = ((Da - L.starProjection) (P a) +
+      L.starProjection (P a - P b)) - Lᗮ.starProjection (P b) := by
+    calc Da (P a) - P b = Da (P a) - (L.starProjection (P b) + Lᗮ.starProjection (P b)) := by
+          rw [hw]
+      _ = ((Da - L.starProjection) (P a) + L.starProjection (P a - P b)) -
+          Lᗮ.starProjection (P b) := by
+        rw [sub_apply, map_sub]
+        abel
+  have hk0 : 0 ≤ k := (norm_nonneg _).trans hk
+  have h1 : ‖(Da - L.starProjection) (P a)‖ ≤ Ξ * ‖a‖ :=
+    ((Da - L.starProjection).le_opNorm _).trans (mul_le_mul hD (hP a) (norm_nonneg _)
+      ((norm_nonneg _).trans hD))
+  have h2 : ‖L.starProjection (P a - P b)‖ ≤ ‖a - b‖ := by
+    refine (Submodule.norm_starProjection_apply_le _ _).trans ?_
+    rw [← map_sub]
+    exact hP _
+  rw [← map_sub, hsplit]
+  calc ‖κ (((Da - L.starProjection) (P a) + L.starProjection (P a - P b)) -
+        Lᗮ.starProjection (P b))‖
+      ≤ ‖κ‖ * ‖((Da - L.starProjection) (P a) + L.starProjection (P a - P b)) -
+          Lᗮ.starProjection (P b)‖ := κ.le_opNorm _
+    _ ≤ k * (Ξ * ‖a‖ + ‖a - b‖ + ‖Lᗮ.starProjection (P b)‖) := by
+      refine mul_le_mul hk ?_ (norm_nonneg _) hk0
+      refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
+      exact (norm_add_le _ _).trans (add_le_add h1 h2)
+
 section FiniteDimensional
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]

@@ -1,12 +1,13 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open scoped Manifold
+open scoped Manifold ContDiff
 namespace DifferentialGeometry.Manifold
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -19,5 +20,49 @@ theorem mfderiv_const_sub_real {f : M → ℝ} {x : M}
   change (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) ((fun _ : M => b) - f) x) = _
   erw [mfderiv_sub mdifferentiableAt_const hf,mfderiv_const,zero_sub]
   rfl
+
+theorem mvfderiv_convex_comb {f h : M → ℝ} {x : M} (τ : ℝ)
+    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
+    (W : TangentSpace I x) :
+    mvfderiv (I := I) (fun z => (1 - τ) * f z + τ * h z) x W =
+      (1 - τ) * mvfderiv (I := I) f x W + τ * mvfderiv (I := I) h x W := by
+  have hf0 : MDifferentiableAt I 𝓘(ℝ, ℝ) f x := hf.mdifferentiableAt (by simp)
+  have hh0 : MDifferentiableAt I 𝓘(ℝ, ℝ) h x := hh.mdifferentiableAt (by simp)
+  have hf1 : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => (1 - τ) • f z) x :=
+    hf0.const_smul (1 - τ)
+  have hh1 : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => τ • h z) x :=
+    hh0.const_smul τ
+  have hc : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun _ : M => (1 - τ)) x :=
+    mdifferentiableAt_const
+  have hd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun _ : M => τ) x :=
+    mdifferentiableAt_const
+  have hsm1 : mvfderiv (I := I) ((fun _ : M => (1 - τ)) • f) x =
+      (1 - τ) • mvfderiv (I := I) f x := by
+    rw [mvfderiv_smul hc hf0, mvfderiv_const]
+    simp
+  have hsm2 : mvfderiv (I := I) ((fun _ : M => τ) • h) x =
+      τ • mvfderiv (I := I) h x := by
+    rw [mvfderiv_smul hd hh0, mvfderiv_const]
+    simp
+  change mvfderiv I ((fun z => (1 - τ) • f z) + fun z => τ • h z) x W =
+    (1 - τ) * mvfderiv I f x W + τ * mvfderiv I h x W
+  rw [mvfderiv_add hf1 hh1,
+    show mvfderiv I (fun z => (1 - τ) • f z) x = (1 - τ) • mvfderiv I f x from hsm1,
+    show mvfderiv I (fun z => τ • h z) x = τ • mvfderiv I h x from hsm2,
+    add_apply, smul_apply, smul_apply]
+  rfl
+
+theorem mfderiv_sum_smul {E H E' H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+    {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
+    (f : M → N) (x : M) {ι : Type*} (t : Finset ι) (a : ι → ℝ) (v : ι → TangentSpace I x) :
+    (mfderiv I I' f x (∑ i ∈ t, a i • v i) : E') =
+      ∑ i ∈ t, a i • (mfderiv I I' f x (v i) : E') := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => exact (mfderiv I I' f x).map_zero
+  | insert i t hi ih =>
+    rw [Finset.sum_insert hi, Finset.sum_insert hi, map_add, map_smul, ih]
 
 end DifferentialGeometry.Manifold

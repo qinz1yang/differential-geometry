@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -91,6 +92,35 @@ theorem surjective_mfderiv_pair {q : M → B} {T r : M → ℝ} {b : B → ℝ} 
   refine ⟨v, Prod.ext ?_ ?_⟩
   · exact (congrArg (fun L => L v) h1').symm.trans hv2
   · exact (congrArg (fun L => L v) h2').symm.trans h2v
+
+theorem mvfderiv_prodMk_apply {f h : M → ℝ} {x : M}
+    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
+    (W : TangentSpace I x) :
+    mvfderiv (I := I) (fun z => (f z, h z)) x W =
+      (mvfderiv (I := I) f x W, mvfderiv (I := I) h x W) := by
+  have hf0 : MDifferentiableAt I 𝓘(ℝ, ℝ) f x := hf.mdifferentiableAt (by simp)
+  have hh0 : MDifferentiableAt I 𝓘(ℝ, ℝ) h x := hh.mdifferentiableAt (by simp)
+  have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (fun z => (f z, h z)) x :=
+    hf0.prodMk_space hh0
+  have hfst := DifferentialGeometry.Analysis.mvfderiv_clm_comp (Iint := I)
+    (L := ContinuousLinearMap.fst ℝ ℝ ℝ) (f := fun z => (f z, h z)) (x := x) hpair W
+  have hsnd := DifferentialGeometry.Analysis.mvfderiv_clm_comp (Iint := I)
+    (L := ContinuousLinearMap.snd ℝ ℝ ℝ) (f := fun z => (f z, h z)) (x := x) hpair W
+  change mvfderiv I f x W = ContinuousLinearMap.fst ℝ ℝ ℝ
+    (mvfderiv I (fun z => (f z, h z)) x W) at hfst
+  change mvfderiv I h x W = ContinuousLinearMap.snd ℝ ℝ ℝ
+    (mvfderiv I (fun z => (f z, h z)) x W) at hsnd
+  exact Prod.ext hfst.symm hsnd.symm
+
+theorem surjective_mfderiv_of_mvfderiv_ne_zero {f : M → ℝ} {x : M}
+    (w : TangentSpace I x) (hw : mvfderiv (I := I) f x w ≠ 0) :
+    Surjective (mfderiv I 𝓘(ℝ, ℝ) f x) := by
+  intro y'
+  let y : ℝ := y'
+  refine ⟨(y / mvfderiv (I := I) f x w) • w, ?_⟩
+  change mvfderiv (I := I) f x ((y / mvfderiv (I := I) f x w) • w) = y
+  rw [map_smul, smul_eq_mul]
+  exact div_mul_cancel₀ y hw
 
 end Kernel
 

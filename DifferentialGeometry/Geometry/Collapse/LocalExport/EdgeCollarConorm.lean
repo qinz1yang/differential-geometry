@@ -18,37 +18,6 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem conorm_perturb {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
-    {c ε : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
-    (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
-    ∃ W ∈ S, c - ε < inner ℝ (b W) ξ := by
-  obtain ⟨W, hW, h⟩ := ha ξ hξ
-  refine ⟨W, hW, ?_⟩
-  have h1 : inner ℝ (b W) ξ = inner ℝ (b W - a W) ξ + inner ℝ (a W) ξ := by
-    rw [inner_sub_left]
-    ring
-  have h2 : |inner ℝ (b W - a W) ξ| ≤ ‖b W - a W‖ := by
-    have h3 := abs_real_inner_le_norm (b W - a W) ξ
-    rwa [hξ, mul_one] at h3
-  have h4 := (abs_le.mp h2).1
-  linarith [hab W hW]
-
-theorem surjective_of_conorm_pos {V : Type*} [AddCommGroup V] [Module ℝ V]
-    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
-    (h : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W, 0 < inner ℝ (A W) ξ) :
-    Function.Surjective A := by
-  rw [← LinearMap.range_eq_top]
-  by_contra hne
-  have hK : (LinearMap.range A)ᗮ ≠ ⊥ := by
-    rwa [Ne, Submodule.orthogonal_eq_bot_iff]
-  obtain ⟨ξ, hξK, hξ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
-  have hζ : ‖‖ξ‖⁻¹ • ξ‖ = 1 := norm_smul_inv_norm hξ0
-  obtain ⟨W, hW⟩ := h (‖ξ‖⁻¹ • ξ) hζ
-  have hζK : ‖ξ‖⁻¹ • ξ ∈ (LinearMap.range A)ᗮ := Submodule.smul_mem _ _ hξK
-  have h0 : inner ℝ (A W) (‖ξ‖⁻¹ • ξ) = 0 :=
-    Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self A W) hζK
-  linarith
-
 theorem collar_mem_band {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 5 * Δ)
     (ht1 : 39 / 10 * Δ < t) (ht2 : t < 41 / 10 * Δ) :
     |η| ≤ 10 * Δ ∧ Δ / 10 ≤ t ∧ t ≤ 10 * Δ :=

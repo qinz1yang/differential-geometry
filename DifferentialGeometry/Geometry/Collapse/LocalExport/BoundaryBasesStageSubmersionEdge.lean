@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeUnitLower
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupply
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 

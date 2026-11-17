@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 
 @[expose] public section
 
@@ -20,6 +19,61 @@ theorem inner_toLp_two (x y : ℝ) (ξ : EuclideanSpace ℝ (Fin 2)) :
     RCLike.inner_apply, conj_trivial]
   ring
 
+theorem surjective_of_unit_approx {V F : Type*} [AddCommGroup V] [Module ℝ V]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (A : V →ₗ[ℝ] F)
+    (h : ∀ ξ : F, ‖ξ‖ = 1 → ∃ v, ‖A v - ξ‖ < 1) : Function.Surjective A := by
+  by_contra hns
+  have hne : LinearMap.range A ≠ ⊤ := fun h' => hns (LinearMap.range_eq_top.mp h')
+  have hperp : (LinearMap.range A)ᗮ ≠ ⊥ := by
+    intro hbot
+    exact hne (Submodule.orthogonal_eq_bot_iff.mp hbot)
+  obtain ⟨ξ₀, hξ₀K, hξ₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hperp
+  have hn0 : ‖ξ₀‖ ≠ 0 := norm_ne_zero_iff.mpr hξ₀
+  set ξ : F := ‖ξ₀‖⁻¹ • ξ₀ with hξdef
+  have hξ : ‖ξ‖ = 1 := by
+    rw [hξdef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn0]
+  have hξK : ξ ∈ (LinearMap.range A)ᗮ := Submodule.smul_mem _ _ hξ₀K
+  obtain ⟨v, hv⟩ := h ξ hξ
+  have horth : inner ℝ (A v) ξ = 0 := by
+    rw [real_inner_comm]
+    exact (Submodule.mem_orthogonal' _ _).mp hξK (A v) (LinearMap.mem_range_self A v)
+  have hsq : ‖A v - ξ‖ * ‖A v - ξ‖ = ‖A v‖ * ‖A v‖ + ‖ξ‖ * ‖ξ‖ :=
+    norm_sub_sq_eq_norm_sq_add_norm_sq_real horth
+  rw [hξ] at hsq
+  have h0 : 0 ≤ ‖A v - ξ‖ := norm_nonneg _
+  nlinarith [mul_self_nonneg ‖A v‖]
+
+theorem conorm_perturb {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
+    {c ε : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
+    (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
+    ∃ W ∈ S, c - ε < inner ℝ (b W) ξ := by
+  obtain ⟨W, hW, h⟩ := ha ξ hξ
+  refine ⟨W, hW, ?_⟩
+  have h1 : inner ℝ (b W) ξ = inner ℝ (b W - a W) ξ + inner ℝ (a W) ξ := by
+    rw [inner_sub_left]
+    ring
+  have h2 : |inner ℝ (b W - a W) ξ| ≤ ‖b W - a W‖ := by
+    have h3 := abs_real_inner_le_norm (b W - a W) ξ
+    rwa [hξ, mul_one] at h3
+  have h4 := (abs_le.mp h2).1
+  linarith [hab W hW]
+
+theorem surjective_of_conorm_pos {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin 2))
+    (h : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W, 0 < inner ℝ (A W) ξ) :
+    Function.Surjective A := by
+  rw [← LinearMap.range_eq_top]
+  by_contra hne
+  have hK : (LinearMap.range A)ᗮ ≠ ⊥ := by
+    rwa [Ne, Submodule.orthogonal_eq_bot_iff]
+  obtain ⟨ξ, hξK, hξ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
+  have hζ : ‖‖ξ‖⁻¹ • ξ‖ = 1 := norm_smul_inv_norm hξ0
+  obtain ⟨W, hW⟩ := h (‖ξ‖⁻¹ • ξ) hζ
+  have hζK : ‖ξ‖⁻¹ • ξ ∈ (LinearMap.range A)ᗮ := Submodule.smul_mem _ _ hξK
+  have h0 : inner ℝ (A W) (‖ξ‖⁻¹ • ξ) = 0 :=
+    Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self A W) hζK
+  linarith
+
 theorem surjective_prod_of_conorm_perturbation
     {V : Type*} [AddCommGroup V] [Module ℝ V] (Sp : Set V)
     (dη dt dgq dT : V →ₗ[ℝ] ℝ)
@@ -36,7 +90,7 @@ theorem surjective_prod_of_conorm_perturbation
         ext i
         fin_cases i <;> simp }
   have hA : Function.Surjective A := by
-    refine Geometry.Collapse.surjective_of_conorm_pos A fun ξ hξ => ?_
+    refine surjective_of_conorm_pos A fun ξ hξ => ?_
     obtain ⟨W, hW, h9⟩ := hco ξ hξ
     refine ⟨W, ?_⟩
     change 0 < inner ℝ (WithLp.toLp 2 ![dgq W, dT W] : EuclideanSpace ℝ (Fin 2)) ξ

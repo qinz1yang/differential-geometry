@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.GramComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LinearIndependence
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
@@ -208,7 +209,7 @@ theorem exists_family_chain_linearIndependent {B₀ : ℝ}
   intro g hg
   have h0 : ∑ i, g i • (mfderiv ThreeModel ThreeModel ((ch.W (ch.n - 1)).f (ch.bottom hk))
       (ch.γ (ch.n - 1) v) (ch.jacobiField i (ch.n - 1) v) : ThreeSpace) = 0 := by
-    refine (mfderiv_sum_smul ((ch.W (ch.n - 1)).f (ch.bottom hk)) (ch.γ (ch.n - 1) v)
+    refine (DifferentialGeometry.Manifold.mfderiv_sum_smul ((ch.W (ch.n - 1)).f (ch.bottom hk)) (ch.γ (ch.n - 1) v)
       Finset.univ g (fun i => (ch.jacobiField i (ch.n - 1) v : ThreeSpace))).symm.trans ?_
     exact (congrArg (fun y : ThreeSpace => (mfderiv ThreeModel ThreeModel
       ((ch.W (ch.n - 1)).f (ch.bottom hk)) (ch.γ (ch.n - 1) v) y : ThreeSpace)) hg).trans

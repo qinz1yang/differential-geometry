@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section
 
@@ -74,13 +75,6 @@ theorem mvfderiv_edgeReferenceCoordinates_congr {f h h' : M → ℝ} {x : M}
   rfl
 
 end Pairs
-
-theorem conorm_homotopy {T : Type*} (S : Set T) (a b : T → EuclideanSpace ℝ (Fin 2))
-    {c ε τ : ℝ} (ha : ∀ ξ : EuclideanSpace ℝ (Fin 2), ‖ξ‖ = 1 → ∃ W ∈ S, c < inner ℝ (a W) ξ)
-    (hab : ∀ W ∈ S, ‖b W - a W‖ ≤ ε) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1)
-    (ξ : EuclideanSpace ℝ (Fin 2)) (hξ : ‖ξ‖ = 1) :
-    ∃ W ∈ S, c - ε < inner ℝ ((1 - τ) • a W + τ • b W) ξ :=
-  DifferentialGeometry.Analysis.conorm_homotopy S a b ha hab hτ0 hτ1 ξ hξ
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section
 
@@ -97,9 +100,9 @@ theorem StageChain.whole_disk
     have h0 := hedge jF y hy.1 (lt_trans hy.2.1 (by linarith only [hΔ0]))
       (lt_trans hy.2.2 (by linarith only [hΔ0])) w
     rw [hwg, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hrj), one_pow, Real.sqrt_one, mul_one] at h0
-    refine surjective_mfderiv_of_mvfderiv_ne_zero (I := 𝓘(ℝ, E3))
+    refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_of_mvfderiv_ne_zero (I := 𝓘(ℝ, E3))
       (f := fun z => (1 - θ) * L.edge.coord j z + θ * gq z) (x := y) w ?_
-    rw [mvfderiv_homotopy_scalar θ (hηY y hy) hgq.contMDiffAt w]
+    rw [DifferentialGeometry.Manifold.mvfderiv_convex_comb θ (hηY y hy) hgq.contMDiffAt w]
     change |mvfderiv 𝓘(ℝ, E3) gq y w - mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w| ≤ Hd at h0
     have h1 := abs_le.mp h0
     have hηpos : 0 < mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w :=
