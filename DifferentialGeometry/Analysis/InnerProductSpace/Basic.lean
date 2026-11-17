@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
@@ -21,5 +22,13 @@ theorem inner_le_norm_sub_smul_of_inner_eq_zero_and_norm_eq_one
     ⟪W, ν⟫_ℝ = ⟪W - a • T, ν⟫_ℝ := hsub.symm
     _ ≤ ‖W - a • T‖ * ‖ν‖ := real_inner_le_norm _ _
     _ = ‖W - a • T‖ := by rw [hν, mul_one]
+
+theorem single_sub_smul (t u v ℓ : ℝ) :
+    EuclideanSpace.single (0 : Fin 1) t -
+        ℓ⁻¹ • (EuclideanSpace.single (0 : Fin 1) u - EuclideanSpace.single (0 : Fin 1) v) =
+      EuclideanSpace.single (0 : Fin 1) (t - (u - v) / ℓ) := by
+  ext i
+  fin_cases i
+  simp [div_eq_inv_mul]
 
 end DifferentialGeometry.Analysis

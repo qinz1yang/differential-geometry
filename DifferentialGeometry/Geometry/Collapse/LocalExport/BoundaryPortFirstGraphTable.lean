@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraph
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
@@ -243,13 +244,13 @@ theorem exists_blockModelGraph_approximation_at_centre
         (hcirc j.1 hj hm).1⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨norm_proj_comp_le (Asf j.1)
+      exact ⟨EuclideanSpace.norm_proj_zero_comp_le (Asf j.1)
         (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Asf j.1)
           (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
-      exact norm_proj_comp_le (Azf k.1)
+      exact EuclideanSpace.norm_proj_zero_comp_le (Azf k.1)
         (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Azf k.1)
           (hAzf k.1 hk hm).1)
     · have hm := (mem_listedEdgeTags (i := i)).mp hj
@@ -305,9 +306,11 @@ theorem exists_blockModelGraph_approximation_at_centre
       have hsm := hsmall.2
       exact ⟨hsub' (hsub hx), hratio'.1.le,
         (hsm.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp),
-        norm_proj_comp_le (Asf j.1)
+        EuclideanSpace.norm_proj_zero_comp_le (Asf j.1)
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Asf j.1) hco),
-        slim_conv _ _ (hTC x hx).1, fun w => deriv_conv _ _ ((hTC x hx).2 w)⟩
+        EuclideanSpace.abs_mul_sub_proj_zero_sub_mul_le_of_norm_le _ _ (hTC x hx).1,
+        fun w => EuclideanSpace.abs_mul_sub_proj_zero_le_of_norm_smul_single_le _ _
+          ((hTC x hx).2 w)⟩
     · have hm := (mem_listedBlockTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       have hrow := hAzf k.1 hk hm
@@ -315,11 +318,12 @@ theorem exists_blockModelGraph_approximation_at_centre
       have hTC := hrow.2
       obtain ⟨-, O, hO, hDO, hsmO⟩ := hzero k.1 hk hm
       refine ⟨hzs k hkS, (hsmO.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp),
-        norm_proj_comp_le (Azf k.1)
+        EuclideanSpace.norm_proj_zero_comp_le (Azf k.1)
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint (Azf k.1) hco),
-        zero_conv _ _ (hTC x hx).1, fun w => ?_⟩
+        EuclideanSpace.abs_mul_sub_proj_zero_sub_mul_le_of_norm_single_le _ _ (hTC x hx).1,
+        fun w => ?_⟩
       have h := (hTC x hx).2 w
-      rw [norm_single_sub] at h
+      rw [DifferentialGeometry.Analysis.norm_single_sub] at h
       exact h
     · have hm := (mem_listedEdgeTags (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2

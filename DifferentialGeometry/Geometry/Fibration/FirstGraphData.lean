@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
@@ -252,33 +254,6 @@ def tcpC1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial i
   | .inr (.inr (.inr (.inr _))) => 0
 
-theorem norm_smul_single_sub (s a r : ℝ) (v : ℝ¹) :
-    ‖s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r‖ =
-      |s * a - v 0 - s * r| := by
-  have h : s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r =
-      EuclideanSpace.single (0 : Fin 1) (s * a - s * r) - v := by
-    ext m
-    fin_cases m
-    simp
-    ring
-  rw [h, DifferentialGeometry.Geometry.Collapse.norm_single_sub]
-  congr 1
-  ring
-
-theorem norm_smul_single_sub' (s d : ℝ) (v : ℝ¹) :
-    ‖s • EuclideanSpace.single (0 : Fin 1) d - v‖ = |s * d - v 0| := by
-  have h : s • EuclideanSpace.single (0 : Fin 1) d = EuclideanSpace.single (0 : Fin 1) (s * d) := by
-    ext m
-    fin_cases m
-    simp
-  rw [h, DifferentialGeometry.Geometry.Collapse.norm_single_sub]
-
-theorem norm_proj_comp_le (A : ℝ² →L[ℝ] ℝ¹) (hA : ‖A‖ ≤ 1) :
-    ‖(EuclideanSpace.proj (0 : Fin 1)).comp A‖ ≤ 1 := by
-  refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
-  have h := norm_euclideanProj_le (0 : Fin 1)
-  nlinarith [norm_nonneg A, norm_nonneg (EuclideanSpace.proj (0 : Fin 1) : ℝ¹ →L[ℝ] ℝ)]
-
 end Rows
 
 section Height
@@ -357,7 +332,7 @@ theorem height_data
     · refine ⟨fun y => P.edge.smoothing y / ρ y, (EuclideanSpace.proj (0 : Fin 1)).comp B,
         P.edge.smoothing i / ρ i -
           (EuclideanSpace.proj (0 : Fin 1)).comp B (cgpCircleCoord P.toLocalChartFamily i hi i),
-        norm_proj_comp_le B
+        EuclideanSpace.norm_proj_zero_comp_le B
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
@@ -367,7 +342,7 @@ theorem height_data
       · obtain ⟨-, -, hsm, hval, hder⟩ := hhigh x hx
         refine ⟨hsm, ?_, fun w => ?_⟩
         · have h := hval
-          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub] at h
+          rw [DifferentialGeometry.Analysis.norm_single_sub, map_sub] at h
           have he : P.edge.smoothing x / ρ x -
               ((EuclideanSpace.proj (0 : Fin 1)).comp B
                   (cgpCircleCoord P.toLocalChartFamily i hi x) +
@@ -383,7 +358,7 @@ theorem height_data
           rw [he]
           exact h
         · have h := (hder w).1
-          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
+          rw [DifferentialGeometry.Analysis.norm_single_sub] at h
           exact h
   · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
     · intro y _ k hk

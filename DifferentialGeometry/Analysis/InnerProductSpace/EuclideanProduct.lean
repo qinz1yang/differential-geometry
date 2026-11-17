@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
@@ -15,6 +16,65 @@ noncomputable def finSuccProdIsometry (k : ℕ) :
     (PiLp.sumPiLpEquivProdLpPiLp 2 (fun _ : Fin k ⊕ Fin 1 => ℝ))).trans
       (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.refl ℝ _)
         (OrthonormalBasis.singleton (Fin 1) ℝ).repr.symm)
+
+theorem norm_smul_single_zero_sub_sub_smul_single_zero (s a r : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
+    ‖s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r‖ =
+      |s * a - v 0 - s * r| := by
+  have h : s • EuclideanSpace.single (0 : Fin 1) a - v - s • EuclideanSpace.single (0 : Fin 1) r =
+      EuclideanSpace.single (0 : Fin 1) (s * a - s * r) - v := by
+    ext m
+    fin_cases m
+    simp
+    ring
+  rw [h, DifferentialGeometry.Analysis.norm_single_sub]
+  congr 1
+  ring
+
+theorem norm_smul_single_zero_sub (s d : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
+    ‖s • EuclideanSpace.single (0 : Fin 1) d - v‖ = |s * d - v 0| := by
+  have h : s • EuclideanSpace.single (0 : Fin 1) d = EuclideanSpace.single (0 : Fin 1) (s * d) := by
+    ext m
+    fin_cases m
+    simp
+  rw [h, DifferentialGeometry.Analysis.norm_single_sub]
+
+theorem norm_proj_zero_comp_le (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1))
+    (hA : ‖A‖ ≤ 1) :
+    ‖(EuclideanSpace.proj (0 : Fin 1)).comp A‖ ≤ 1 := by
+  refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
+  have h : ‖(EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)‖ ≤ 1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+      rw [one_mul]
+      exact PiLp.norm_apply_le x 0
+  nlinarith [norm_nonneg A, norm_nonneg (EuclideanSpace.proj (0 : Fin 1) :
+    EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)]
+
+theorem abs_mul_sub_proj_zero_sub_mul_le_of_norm_le {s c r ε : ℝ}
+    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1)) (v : EuclideanSpace ℝ (Fin 2))
+    (h : ‖s • EuclideanSpace.single (0 : Fin 1) c - A v -
+      s • EuclideanSpace.single (0 : Fin 1) r‖ ≤ ε) :
+    |s * c - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * r| ≤ ε := by
+  rw [norm_smul_single_zero_sub_sub_smul_single_zero] at h
+  exact h
+
+theorem abs_mul_sub_proj_zero_le_of_norm_smul_single_le {s d ε : ℝ}
+    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1)) (u : EuclideanSpace ℝ (Fin 2))
+    (h : ‖s • EuclideanSpace.single (0 : Fin 1) d - A u‖ ≤ ε) :
+    |s * d - (EuclideanSpace.proj (0 : Fin 1)).comp A u| ≤ ε := by
+  rw [norm_smul_single_zero_sub] at h
+  exact h
+
+theorem abs_mul_sub_proj_zero_sub_mul_le_of_norm_single_le {s r ri ε : ℝ}
+    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1)) (v : EuclideanSpace ℝ (Fin 2))
+    (h : ‖EuclideanSpace.single (0 : Fin 1) (s * (r - ri)) - A v‖ ≤ ε) :
+    |s * r - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * ri| ≤ ε := by
+  rw [DifferentialGeometry.Analysis.norm_single_sub] at h
+  have he : s * r - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * ri =
+      s * (r - ri) - A v 0 := by
+    change s * r - A v 0 - s * ri = _
+    ring
+  rw [he]
+  exact h
 
 end EuclideanSpace
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
@@ -29,34 +30,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 section Conversions
 
-theorem slim_conv {s c r ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
-    (h : ‖s • EuclideanSpace.single (0 : Fin 1) c - A v -
-      s • EuclideanSpace.single (0 : Fin 1) r‖ ≤ ε) :
-    |s * c - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * r| ≤ ε := by
-  rw [norm_smul_single_sub] at h
-  exact h
-
-theorem deriv_conv {s d ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (u : ℝ²)
-    (h : ‖s • EuclideanSpace.single (0 : Fin 1) d - A u‖ ≤ ε) :
-    |s * d - (EuclideanSpace.proj (0 : Fin 1)).comp A u| ≤ ε := by
-  rw [norm_smul_single_sub'] at h
-  exact h
-
-theorem zero_conv {s r ri ε : ℝ} (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
-    (h : ‖EuclideanSpace.single (0 : Fin 1) (s * (r - ri)) - A v‖ ≤ ε) :
-    |s * r - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * ri| ≤ ε := by
-  rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
-  have he : s * r - (EuclideanSpace.proj (0 : Fin 1)).comp A v - s * ri = s * (r - ri) - A v 0 := by
-    change s * r - A v 0 - s * ri = _
-    ring
-  rw [he]
-  exact h
-
 theorem edge_conv {s c r ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹) (v : ℝ²)
     (h : ‖s • EuclideanSpace.single (0 : Fin 1) c - A v -
       s • EuclideanSpace.single (0 : Fin 1) r‖ ≤ ε) :
     |c - ((s⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp A) v + r)| ≤ 2 * ε := by
-  rw [norm_smul_single_sub] at h
+  rw [EuclideanSpace.norm_smul_single_zero_sub_sub_smul_single_zero] at h
   have hs0 : 0 < s := by linarith
   have he : c - ((s⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp A) v + r) =
       s⁻¹ * (s * c - A v 0 - s * r) := by
@@ -74,7 +52,7 @@ theorem edge_conv {s c r ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹
 theorem edge_deriv_conv {s d ε : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹) (u : ℝ²)
     (h : ‖s • EuclideanSpace.single (0 : Fin 1) d - A u‖ ≤ ε) :
     |d - (s⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp A) u| ≤ 2 * ε := by
-  rw [norm_smul_single_sub'] at h
+  rw [EuclideanSpace.norm_smul_single_zero_sub] at h
   have hs0 : 0 < s := by linarith
   have he : d - (s⁻¹ • (EuclideanSpace.proj (0 : Fin 1)).comp A) u = s⁻¹ * (s * d - A u 0) := by
     change d - s⁻¹ * A u 0 = _
@@ -93,7 +71,7 @@ theorem norm_edge_row_le {s : ℝ} (hs : 1 / 2 ≤ s) (A : ℝ² →L[ℝ] ℝ¹
   have h2 : s⁻¹ ≤ 2 := by
     rw [inv_le_comm₀ hs0 (by norm_num)]
     linarith
-  have h1 := norm_proj_comp_le A hA
+  have h1 := EuclideanSpace.norm_proj_zero_comp_le A hA
   nlinarith [norm_nonneg ((EuclideanSpace.proj (0 : Fin 1)).comp A), inv_pos.mpr hs0]
 
 end Conversions
@@ -361,12 +339,12 @@ theorem firstGraph_centre
         (hcirc j.1 hj hm).1⟩
     · have hm := (mem_tcpListedTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨norm_proj_comp_le _
+      exact ⟨EuclideanSpace.norm_proj_zero_comp_le _
         (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
     · have hm := (mem_tcpListedTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
-      exact norm_proj_comp_le _
+      exact EuclideanSpace.norm_proj_zero_comp_le _
         (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ (hAzf k.1 hk hm).1)
     · have hm := (mem_tcpListedEdges (i := i)).mp hj
       have hjc := (Set.Finite.mem_toFinset _).mp j.2
@@ -408,19 +386,22 @@ theorem firstGraph_centre
       obtain ⟨hratio', hsm⟩ := hS1 j.1 hj hm
       exact ⟨hsub' (hsub hx), hratio'.1.le,
         (hsm.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp),
-        norm_proj_comp_le _
+        EuclideanSpace.norm_proj_zero_comp_le _
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ hco),
-        slim_conv _ _ (hTC x hx).1, fun w => deriv_conv _ _ ((hTC x hx).2 w)⟩
+        EuclideanSpace.abs_mul_sub_proj_zero_sub_mul_le_of_norm_le _ _ (hTC x hx).1,
+        fun w => EuclideanSpace.abs_mul_sub_proj_zero_le_of_norm_smul_single_le _ _
+          ((hTC x hx).2 w)⟩
     · have hm := (mem_tcpListedTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       obtain ⟨hco, hTC⟩ := hAzf k.1 hk hm
       obtain ⟨-, O, hO, hDO, hsmO⟩ := hzero k.1 hk hm
       refine ⟨hzs k hkS, (hsmO.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp),
-        norm_proj_comp_le _
+        EuclideanSpace.norm_proj_zero_comp_le _
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ hco),
-        zero_conv _ _ (hTC x hx).1, fun w => ?_⟩
+        EuclideanSpace.abs_mul_sub_proj_zero_sub_mul_le_of_norm_single_le _ _ (hTC x hx).1,
+        fun w => ?_⟩
       have h := (hTC x hx).2 w
-      rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
+      rw [DifferentialGeometry.Analysis.norm_single_sub] at h
       exact h
     · have hm := (mem_tcpListedEdges (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2

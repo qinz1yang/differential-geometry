@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
 
 @[expose] public section
 
@@ -27,26 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem exists_unit_geodesic_eq (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
-    (x z : M) (hxz : x ≠ z) :
-    ∃ w : TangentSpace I x, g.inner x w w = 1 ∧ intrinsicGeodesic g hEnorm x w (dist x z) = z := by
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x z (by
-    rw [← IsRiemannianManifold.out (I := I)]
-    exact edist_ne_top x z)
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg] at hlen
-  have hdpos : 0 < dist x z := dist_pos.mpr hxz
-  have hvv : g.inner x v v = dist x z ^ 2 := by
-    rw [← hlen, Real.sq_sqrt (metric_inner_self_nonneg g x v)]
-  refine ⟨(dist x z)⁻¹ • v, ?_, ?_⟩
-  · have h1 : g.inner x ((dist x z)⁻¹ • v) ((dist x z)⁻¹ • v) =
-        (dist x z)⁻¹ * ((dist x z)⁻¹ * g.inner x v v) := by
-      simp only [map_smul, smul_apply, smul_eq_mul]
-    rw [h1, hvv]
-    field_simp
-  · rw [← intrinsicGeodesic_smul g hEnorm x ((dist x z)⁻¹ • v) (dist x z), smul_smul,
-      mul_inv_cancel₀ hdpos.ne', one_smul]
-    exact hv
 
 theorem differential_normalized (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {m : ℕ} {Y : Type*} [MetricSpace Y] {p : M} {a : Y} {β : ℝ}
@@ -81,12 +63,13 @@ theorem differential_normalized (g : SmoothRiemannianMetric I M)
   have hℓ1 : 1 ≤ dist x y := by linarith only [hℓ.1, hL, hβ]
   have hℓpos : 0 < dist x y := lt_of_lt_of_le zero_lt_one hℓ1
   have hxy' : x ≠ y := fun h => by rw [h, dist_self] at hℓpos; exact lt_irrefl 0 hℓpos
-  obtain ⟨w, hw, hgeo⟩ := exists_unit_geodesic_eq g hEnorm x y hxy'
+  obtain ⟨w, hw, hgeo⟩ :=
+    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_unit_geodesic_eq g hEnorm x y hxy'
   have hrxx : x ∈ ball p rx := mem_ball.mpr (lt_of_lt_of_le (mem_ball.mp hx) hrx)
   have hyfar : y ∈ ball p rfar := mem_ball.mpr (by linarith only [hy, hfar, hβ])
   have hsepxy : sep < dist x y := by linarith only [hsep, hℓ.1, hβ]
   have ht := htest x hrxx y hyfar hsepxy w hw hgeo
-  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hrow := abs_row_sub_div_le A hAn (mvfderiv I φc x w) (ψ.toFun x).fst (ψ.toFun y).fst
     (dist x y)
   have htay' := htay x hx w hw (dist x y) hℓpos (by linarith only [hℓ.2, hβ])

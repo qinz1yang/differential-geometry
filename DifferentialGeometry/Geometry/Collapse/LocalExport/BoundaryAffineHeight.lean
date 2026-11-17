@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
@@ -21,15 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem ContinuousLinearMap.norm_le_one_of_comp_adjoint {m k : ℕ}
-    (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))
-    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) : ‖A‖ ≤ 1 := by
-  have h := ContinuousLinearMap.norm_adjoint_comp_self (ContinuousLinearMap.adjoint A)
-  rw [ContinuousLinearMap.adjoint_adjoint, hA, LinearIsometryEquiv.norm_map] at h
-  have h1 : ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin k))‖ ≤ 1 :=
-    ContinuousLinearMap.norm_id_le
-  nlinarith [norm_nonneg A]
 
 theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
@@ -219,7 +211,7 @@ theorem circle_value_of_split {θ ν : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 
     (by rw [hr1]; norm_num) (by rw [dist_self, zero_mul]) hsec hno Tm Ad.Y t₀ Ad.a hε₁ hβ2 φ'
     Ad.split
   refine ⟨A, hA, fun y hy => ?_⟩
-  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hmain := hal y (by linarith)
   rw [hr1, one_smul, one_smul, hφ' y, hφ' j] at hmain
   have hφj : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _

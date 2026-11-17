@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
@@ -329,7 +331,7 @@ theorem exists_edgeHeight_approximation
     · refine ⟨fun y => P.edgeB.smoothing y / ρ y, (EuclideanSpace.proj (0 : Fin 1)).comp B,
         P.edgeB.smoothing i / ρ i -
           (EuclideanSpace.proj (0 : Fin 1)).comp B (circleCoord P i hi i),
-        norm_proj_comp_le B
+        EuclideanSpace.norm_proj_zero_comp_le B
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
@@ -339,7 +341,7 @@ theorem exists_edgeHeight_approximation
       · obtain ⟨-, -, hsm, hval, hder⟩ := hhigh x hx
         refine ⟨hsm, ?_, fun w => ?_⟩
         · have h := hval
-          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub] at h
+          rw [DifferentialGeometry.Analysis.norm_single_sub, map_sub] at h
           have he : P.edgeB.smoothing x / ρ x -
               ((EuclideanSpace.proj (0 : Fin 1)).comp B
                   (circleCoord P i hi x) +
@@ -355,7 +357,7 @@ theorem exists_edgeHeight_approximation
           rw [he]
           exact h
         · have h := (hder w).1
-          rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
+          rw [DifferentialGeometry.Analysis.norm_single_sub] at h
           exact h
   · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
     · intro y _ k hk

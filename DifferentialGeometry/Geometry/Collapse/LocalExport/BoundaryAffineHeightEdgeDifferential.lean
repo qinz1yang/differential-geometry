@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
@@ -21,25 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem sign_row_comp_adjoint {a : ℝ} (ha : a = 1 ∨ a = -1) :
-    (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).comp
-        (ContinuousLinearMap.adjoint (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)))) =
-      ContinuousLinearMap.id ℝ _ := by
-  rw [map_smul, ContinuousLinearMap.adjoint_id]
-  ext v i
-  rcases ha with rfl | rfl <;> simp
-
-theorem norm_single (c : ℝ) : ‖EuclideanSpace.single (0 : Fin 1) c‖ = |c| := by
-  simp
-
-theorem single_sub_smul (t u v ℓ : ℝ) :
-    EuclideanSpace.single (0 : Fin 1) t -
-        ℓ⁻¹ • (EuclideanSpace.single (0 : Fin 1) u - EuclideanSpace.single (0 : Fin 1) v) =
-      EuclideanSpace.single (0 : Fin 1) (t - (u - v) / ℓ) := by
-  ext i
-  fin_cases i
-  simp [div_eq_inv_mul]
 
 section Normalized
 
@@ -78,7 +61,7 @@ theorem differential_normalized_sign (g : SmoothRiemannianMetric I M)
   obtain ⟨ψ', hψ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split ψ
   set A : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) with hAdef
-  have hA := sign_row_comp_adjoint ha
+  have hA := DifferentialGeometry.Analysis.sign_row_comp_adjoint ha
   let S : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
     ContinuousLinearMap.toSpanSingleton ℝ (EuclideanSpace.single 0 1)
   have hS : ∀ t : ℝ, S t = EuclideanSpace.single 0 t := fun t => by
@@ -95,10 +78,11 @@ theorem differential_normalized_sign (g : SmoothRiemannianMetric I M)
     (fun z => S (φc z)) U hθ hθ1 hβ hL hLr hrx hfar hsep hγ hE hδN hR hbud
     (fun y hy => by rw [hψ' y, hAS]; exact hraw y hy)
     (fun x' hx' z hz hsep' w hw hgeo => by
-      rw [hDφ x' hx' w, hS, hψ' z, hψ' x', single_sub_smul, norm_single]
+      rw [hDφ x' hx' w, hS, hψ' z, hψ' x', DifferentialGeometry.Analysis.single_sub_smul,
+        PiLp.norm_single, Real.norm_eq_abs]
       exact htest x' hx' z hz hsep' w hw hgeo)
     (fun y hy u => by
-      rw [hDφ y (hrr y hy) u, hS, norm_single]
+      rw [hDφ y (hrr y hy) u, hS, PiLp.norm_single, Real.norm_eq_abs]
       exact hnc y hy u)
     hnU htay x hx
   refine ⟨θ', hθ', fun u => ?_⟩

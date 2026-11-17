@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
 
@@ -90,7 +92,7 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
   obtain ⟨A, hA, hal⟩ := hpair X g hmetric j j (ρ j) (ρ j) hρj hρj (by rw [hr1]; norm_num)
     (by rw [hr1]; norm_num) (by rw [dist_self, zero_mul]) hsec hno Tm Ad.Y t₀ Ad.a hε₁ hβ2 φ'
     Ad.split
-  have hAn := ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hφj : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
       φ j).fst = 0 := by
     rw [@KleinerLottApprox.basepoint X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ]
@@ -104,7 +106,7 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
     intro y hy
     have hmain := hal y hy
     rw [hr1, one_smul, one_smul, hφ' y, hφ' j, hφj, hs0, sub_zero, hU y,
-      norm_single_sub] at hmain
+      DifferentialGeometry.Analysis.norm_single_sub] at hmain
     exact hmain
   have hcj : (let c := F.circle.chart j hj;
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj); c.coord j) = 0 := by
@@ -136,7 +138,7 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
     set cy := (let c := F.circle.chart j hj;
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj); c.coord y)
     have h1 : ‖EuclideanSpace.single 0 (U y) - A ψy‖ < θ ^ 2 / 10000000 := by
-      rw [norm_single_sub]
+      rw [DifferentialGeometry.Analysis.norm_single_sub]
       exact hraw y (by linarith only [hy, hρj])
     have h2 : ‖A (ψy - cy)‖ ≤ ‖ψy - cy‖ := by
       calc ‖A (ψy - cy)‖ ≤ ‖A‖ * ‖ψy - cy‖ := A.le_opNorm _
@@ -229,9 +231,5 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
       gR hnR Ad.Y Ad.instY j Ad.a (β 2) Ad.split A hA cc U θ γ (θ ^ 2 / 10000000) δN (ρ j) hθ hθ1
       hγpos.le (by positivity) hδN0 hρj.le hγθ le_rfl hβθ hδN hρθ hraw' htest hnc' hnU'
       (fun y hy w hw ℓ hℓ hℓ' => htay y hy w hw ℓ hℓ (by linarith only [hℓ'])) x hxR
-
-theorem circle_value_real {θ : ℝ} (A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1)) (u : ℝ)
-    (d : ℝ²) (h : ‖EuclideanSpace.single 0 u - A d‖ < θ) : |u - A d 0| < θ := by
-  rwa [norm_single_sub] at h
 
 end DifferentialGeometry.Geometry.Collapse

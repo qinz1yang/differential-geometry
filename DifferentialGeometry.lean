@@ -1936,6 +1936,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DualNormComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.EigenvectorAxisEstimate
 public import DifferentialGeometry.Analysis.InnerProductSpace.Elementary
 public import DifferentialGeometry.Analysis.InnerProductSpace.EllipsoidNeighborhood
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProductCoordinates
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
@@ -2618,6 +2619,7 @@ public import DifferentialGeometry.Analysis.Integration.WeightedL2
 public import DifferentialGeometry.Analysis.Integration.WeightedLaplacian
 public import DifferentialGeometry.Analysis.Integration.WithTopLevels
 public import DifferentialGeometry.Analysis.Laplacian.Poincare
+public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.Basis
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.PositiveSemidefinite

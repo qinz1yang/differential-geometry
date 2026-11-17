@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Fibration.FirstGraph
 public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
@@ -211,12 +212,12 @@ theorem centre_scale
         (hcirc j.1 hj hm).1⟩
     · have hm := (mem_tcpListedTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨norm_proj_comp_le _
+      exact ⟨EuclideanSpace.norm_proj_zero_comp_le _
         (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
     · have hm := (mem_tcpListedTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
-      exact norm_proj_comp_le _
+      exact EuclideanSpace.norm_proj_zero_comp_le _
         (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ (hAzf k.1 hk hm).1)
     · have hm := (mem_tcpListedEdges (i := i)).mp hj
       have hjc := (Set.Finite.mem_toFinset _).mp j.2
@@ -258,19 +259,22 @@ theorem centre_scale
       obtain ⟨hratio', hsm⟩ := hS1 j.1 hj hm
       exact ⟨hsub' (hsub hx), hratio'.1.le,
         (hsm.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp),
-        norm_proj_comp_le _
+        EuclideanSpace.norm_proj_zero_comp_le _
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ hco),
-        slim_conv _ _ (hTC x hx).1, fun w => deriv_conv _ _ ((hTC x hx).2 w)⟩
+        EuclideanSpace.abs_mul_sub_proj_zero_sub_mul_le_of_norm_le _ _ (hTC x hx).1,
+        fun w => EuclideanSpace.abs_mul_sub_proj_zero_le_of_norm_smul_single_le _ _
+          ((hTC x hx).2 w)⟩
     · have hm := (mem_tcpListedTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       obtain ⟨hco, hTC⟩ := hAzf k.1 hk hm
       obtain ⟨-, O, hO, hDO, hsmO⟩ := hzero k.1 hk hm
       refine ⟨hzs k hkS, (hsmO.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp),
-        norm_proj_comp_le _
+        EuclideanSpace.norm_proj_zero_comp_le _
           (_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint _ hco),
-        zero_conv _ _ (hTC x hx).1, fun w => ?_⟩
+        EuclideanSpace.abs_mul_sub_proj_zero_sub_mul_le_of_norm_single_le _ _ (hTC x hx).1,
+        fun w => ?_⟩
       have h := (hTC x hx).2 w
-      rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
+      rw [DifferentialGeometry.Analysis.norm_single_sub] at h
       exact h
     · have hm := (mem_tcpListedEdges (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2

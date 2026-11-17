@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
@@ -408,7 +409,7 @@ theorem circle_chart_height_value_comparison
       rw [hfdef, mvfderiv_fun_sub (hdiff z hz) (hLd z hz), sub_apply, hLder z hz w]
     rw [hsub]
     have h := hder z hz w
-    rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub] at h
+    rw [DifferentialGeometry.Analysis.norm_single_sub] at h
     have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner z w w) = (ρ i)⁻¹ * Real.sqrt (g.inner z w w) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
     rw [hsq] at h
@@ -417,7 +418,7 @@ theorem circle_chart_height_value_comparison
       _ = θ / 20 * (ρ i)⁻¹ * Real.sqrt (g.inner z w w) := by ring
   have hmv := DifferentialGeometry.Geometry.Comparison.abs_sub_le_of_mvfderiv_le_ball
     (I := 𝓘(ℝ, E3)) g hmetric (by positivity) hfd hfb hx
-  rw [DifferentialGeometry.Geometry.Collapse.norm_single_sub, map_sub, PiLp.sub_apply]
+  rw [DifferentialGeometry.Analysis.norm_single_sub, map_sub, PiLp.sub_apply]
   have hxi : dist i x < 10 * ρ i := by rw [dist_comm]; exact mem_ball.mp hx
   have hL : ∀ v, L v = (A v) 0 := fun v => rfl
   have he : t x - t i - ((A (η x)) 0 - (A (η i)) 0) = f x - f i := by

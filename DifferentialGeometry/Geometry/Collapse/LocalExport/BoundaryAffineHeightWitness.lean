@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
@@ -25,35 +27,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem dist_toLp_of_snd_eq {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-    (a b : WithLp 2 (α × β)) (h : a.snd = b.snd) : dist a b = dist a.fst b.fst := by
-  rw [WithLp.prod_dist_eq_add (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal), h, dist_self]
-  have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
-  rw [h2, Real.zero_rpow (by norm_num), add_zero, Real.rpow_two, ← Real.sqrt_eq_rpow,
-    Real.sqrt_sq dist_nonneg]
-
-theorem norm_single_sub (a : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
-    ‖EuclideanSpace.single 0 a - v‖ = |a - v 0| := by
-  rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
-  simp
-
-theorem adjoint_single {m : ℕ}
-    (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin 1))
-    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) :
-    A (ContinuousLinearMap.adjoint A (EuclideanSpace.single 0 1)) = EuclideanSpace.single 0 1 ∧
-      ‖ContinuousLinearMap.adjoint A (EuclideanSpace.single 0 1)‖ = 1 := by
-  set e : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1 with he
-  have h1 : A (ContinuousLinearMap.adjoint A e) = e := by
-    have := congrArg (fun B : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) => B e) hA
-    simpa using this
-  refine ⟨h1, ?_⟩
-  have hn : ‖ContinuousLinearMap.adjoint A e‖ ^ 2 = 1 := by
-    have he1 : ‖e‖ = 1 := by simp [he]
-    rw [← real_inner_self_eq_norm_sq, ContinuousLinearMap.adjoint_inner_left, h1,
-      real_inner_self_eq_norm_sq, he1, one_pow]
-  have h0 := norm_nonneg (ContinuousLinearMap.adjoint A e)
-  nlinarith
-
 theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : ℕ} {p : X}
     {a : Y} {ε : ℝ}
     (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin m)), a)) ε)
@@ -63,7 +36,7 @@ theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : �
     ∃ y : X, dist y p < L + r + 3 * ε ∧ |dist x y - L| ≤ 3 * ε ∧
       |A ((ψ.toFun y).fst - (ψ.toFun x).fst) 0 - L| < 2 * ε := by
   have hεpos := ψ.error_pos
-  obtain ⟨hAv, hv1⟩ := adjoint_single A hA
+  obtain ⟨hAv, hv1⟩ := DifferentialGeometry.Analysis.adjoint_single A hA
   set v₀ := ContinuousLinearMap.adjoint A (EuclideanSpace.single 0 1) with hv₀
   set T : WithLp 2 (EuclideanSpace ℝ (Fin m) × Y) :=
     WithLp.toLp 2 ((ψ.toFun x).fst + L • v₀, (ψ.toFun x).snd) with hT
@@ -72,7 +45,11 @@ theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : �
     linarith only [hε]
   have hxb : x ∈ ball p ε⁻¹ := mem_ball.mpr (by linarith only [hx, hLr, hL, hεi])
   have hTx : dist T (ψ.toFun x) = L := by
-    rw [dist_toLp_of_snd_eq T (ψ.toFun x) rfl]
+    have hsnd : T.snd = (ψ.toFun x).snd := rfl
+    have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+    rw [WithLp.prod_dist_eq_add (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal), hsnd, dist_self, h2,
+      Real.zero_rpow (by norm_num), add_zero, Real.rpow_two, ← Real.sqrt_eq_rpow,
+      Real.sqrt_sq dist_nonneg]
     change dist ((ψ.toFun x).fst + L • v₀) (ψ.toFun x).fst = L
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hv1, mul_one, Real.norm_eq_abs,
       abs_of_pos hL]
@@ -103,7 +80,7 @@ theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : �
       simp
     have herr : |A ((ψ.toFun y).fst - T.fst) 0| < 2 * ε := by
       have h1 : |A ((ψ.toFun y).fst - T.fst) 0| ≤ ‖(ψ.toFun y).fst - T.fst‖ :=
-        abs_row_apply_le A ((ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA)) _
+        abs_row_apply_le A ((_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA)) _
       have h2 : ‖(ψ.toFun y).fst - T.fst‖ ≤ dist (ψ.toFun y) T := by
         rw [← dist_eq_norm]
         exact WithLp.dist_fst_le _ _

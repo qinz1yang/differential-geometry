@@ -41,41 +41,6 @@ universe u v
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Edge
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem minimizing_directions_close (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
-    (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
-    (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
-      |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
-    (hheight : ∀ x ∈ ball p (200 * Δ), 0 ≤ (Q x).snd)
-    (hcover : ∀ z : WithLp 2 (ℝ × ℝ), |z.fst| ≤ 100 * Δ → z.snd ∈ Icc 0 (100 * Δ) →
-      ∃ x ∈ ball p (200 * Δ), dist (Q x) z ≤ τ * Δ)
-    (hpA : p ∈ A)
-    (hborder : ∀ a ∈ A ∩ ball p (190 * Δ), (Q a).snd ≤ τ * Δ)
-    (hbordercover : ∀ t : ℝ, |t| ≤ 100 * Δ →
-      ∃ a ∈ A ∩ ball p (190 * Δ), dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
-    (hκ : 0 ≤ κ) (hκΔ : κ * Δ ≤ 1 / 100)
-    (hsec : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2))
-    {x : M} (hx : x ∈ ball p (30 * Δ)) (hlo : Δ / 2 ≤ infDist x A)
-    (hhi : infDist x A ≤ 12 * Δ) {v v' : TangentSpace I x}
-    (hv : v ∈ minimizingDirectionsTo g hEnorm A x) (hv' : v' ∈ minimizingDirectionsTo g hEnorm A x) :
-    Real.sqrt (g.inner x (v - v') (v - v')) < 30 * Real.sqrt τ := by
-  obtain ⟨-, h⟩ := edge_nearest_directions g hEnorm hΔ hτ hτsmall hQp hdist hheight hcover
-    hpA hborder hbordercover hκ hκΔ hsec
-  obtain ⟨-, hdiam, hlt⟩ := h x hx hlo hhi
-  exact (hdiam v hv v' hv').trans_lt hlt
-
-end Edge
-
 section Radial
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -6,18 +6,86 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderNearestDirections
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold Set
+open Bundle Manifold Set Metric
 open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+section General
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_unit_geodesic_eq
+    [RiemannianBundle (fun x : M => TangentSpace I x)]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+    (x z : M) (hxz : x ≠ z) :
+    ∃ w : TangentSpace I x, g.inner x w w = 1 ∧ intrinsicGeodesic g hEnorm x w (dist x z) = z := by
+  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x z (by
+    rw [← IsRiemannianManifold.out (I := I)]
+    exact edist_ne_top x z)
+  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg] at hlen
+  have hdpos : 0 < dist x z := dist_pos.mpr hxz
+  have hvv : g.inner x v v = dist x z ^ 2 := by
+    rw [← hlen, Real.sq_sqrt (metric_inner_self_nonneg g x v)]
+  refine ⟨(dist x z)⁻¹ • v, ?_, ?_⟩
+  · have h1 : g.inner x ((dist x z)⁻¹ • v) ((dist x z)⁻¹ • v) =
+        (dist x z)⁻¹ * ((dist x z)⁻¹ * g.inner x v v) := by
+      simp only [map_smul, smul_apply, smul_eq_mul]
+    rw [h1, hvv]
+    field_simp
+  · rw [← intrinsicGeodesic_smul g hEnorm x ((dist x z)⁻¹ • v) (dist x z), smul_smul,
+      mul_inv_cancel₀ hdpos.ne', one_smul]
+    exact hv
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem minimizing_directions_close
+    [RiemannianBundle (fun x : M => TangentSpace I x)]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
+    (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
+    (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
+      |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
+    (hheight : ∀ x ∈ ball p (200 * Δ), 0 ≤ (Q x).snd)
+    (hcover : ∀ z : WithLp 2 (ℝ × ℝ), |z.fst| ≤ 100 * Δ → z.snd ∈ Icc 0 (100 * Δ) →
+      ∃ x ∈ ball p (200 * Δ), dist (Q x) z ≤ τ * Δ)
+    (hpA : p ∈ A)
+    (hborder : ∀ a ∈ A ∩ ball p (190 * Δ), (Q a).snd ≤ τ * Δ)
+    (hbordercover : ∀ t : ℝ, |t| ≤ 100 * Δ →
+      ∃ a ∈ A ∩ ball p (190 * Δ), dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
+    (hκ : 0 ≤ κ) (hκΔ : κ * Δ ≤ 1 / 100)
+    (hsec : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2))
+    {x : M} (hx : x ∈ ball p (30 * Δ)) (hlo : Δ / 2 ≤ infDist x A)
+    (hhi : infDist x A ≤ 12 * Δ) {v v' : TangentSpace I x}
+    (hv : v ∈ minimizingDirectionsTo g hEnorm A x) (hv' : v' ∈ minimizingDirectionsTo g hEnorm A x) :
+    Real.sqrt (g.inner x (v - v') (v - v')) < 30 * Real.sqrt τ := by
+  obtain ⟨-, hdiam, hlt⟩ :=
+    DifferentialGeometry.Geometry.Collapse.coarseBorder_nearest_directions g hEnorm hΔ hτ hτsmall
+      hQp hdist hheight hcover hpA hborder hbordercover hκ hκΔ hsec hx hlo hhi
+  exact (hdiam v hv v' hv').trans_lt hlt
+
+end General
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
