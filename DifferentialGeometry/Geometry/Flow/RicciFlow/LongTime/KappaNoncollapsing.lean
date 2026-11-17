@@ -24,7 +24,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_volume_lower_bound_on_slabs_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hfresh : ∀ A : ℝ, 0 < A → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ, ∀ n,

@@ -65,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem metric_time_lipschitz_of_local_bounds
+theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_time_lipschitz_of_local_bounds
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hreg : Set.Ico a b ⊆ D.regular)
     {U K : Set M} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)

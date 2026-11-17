@@ -53,7 +53,7 @@ theorem setVolume_le_exp_of_ricci_lower [SigmaCompactSpace M]
       ENNReal.ofReal (Real.exp (3 * k * (b - a))) *
         riemannianVolumeMeasure ThreeModel M (S.base.metric a) A := by
   have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  convert DifferentialGeometry.PDE.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
+  convert DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
     (I := ThreeModel) (M := M) S hS hab hcar hreg hA hRic using 2
   norm_num [hfin]
 

@@ -24,7 +24,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem exists_subsequence_depthExtendable_of_local_trace_bound {Cg : ℝ} {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound {Cg : ℝ} {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {ε' C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {a₀ : ℝ} {T₀ Qt : ℕ → ℝ}

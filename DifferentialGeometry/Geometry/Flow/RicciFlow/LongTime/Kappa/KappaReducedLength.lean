@@ -76,7 +76,7 @@ theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
     ENNReal.ofReal (κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))) =
         densityLower * ENNReal.ofReal (κ₀ * w ^ 3) := by
       rw [hdensityLower, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-        PDE.RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq hw]
+        RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq hw]
     _ ≤ densityLower * riemannianVolumeMeasure ThreeModel
         (R.stage (R.toHistory.activeStage (clockSlice R t w))).Carrier
         (R.toHistory.stageMetric (R.toHistory.activeStage (clockSlice R t w))

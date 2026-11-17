@@ -92,7 +92,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
     fun t ht => hslab ⟨had.le.trans (hdc.le.trans ht.1), ht.2⟩
   have hcbreg : Set.Ico c b ⊆ D.regular :=
     fun t ht => hreg ⟨had.trans (hdc.trans_le ht.1), ht.2⟩
-  have hbound := _root_.DifferentialGeometry.PDE.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds S hS hcbslab hcbreg
+  have hbound := _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds S hS hcbslab hcbreg
     hV hVc (S.base.metric c) C₀
     (fun m t ht x hx => hcurv m t ⟨hdc.trans_le ht.1, ht.2⟩ x hx) hK₁ hK₁V
   choose C _hC0 hC using hbound
@@ -128,7 +128,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
       ∀ x ∈ K₂, metricDerivNorm (I := I) q (S.base.metric s) (S.base.metric t)
         (S.base.metric c) x ≤ L * |s - t| := by
     let KShi := ∑ r ∈ Finset.range (q + 1), A r
-    apply DifferentialGeometry.PDE.RicciFlow.Estimates.metric_time_lipschitz_of_local_bounds S hS hcbreg isOpen_interior hK₂ hK₂₁
+    apply DifferentialGeometry.RicciFlow.Estimates.metric_time_lipschitz_of_local_bounds S hS hcbreg isOpen_interior hK₂ hK₂₁
       (S.base.metric c) hB2 heq q C
       (fun r _ t ht x hx => hC r t ht x (interior_subset hx))
       (KShi := KShi) (Finset.sum_nonneg fun r _ => hA0 r) ?_ q le_rfl

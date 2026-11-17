@@ -27,10 +27,10 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-local instance instMeasurableSpaceVolumeComparison : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.RicciFlow.instMeasurableSpaceVolumeComparison : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem volumeMeasure_le_exp_of_ricci_lower
+theorem _root_.DifferentialGeometry.RicciFlow.volumeMeasure_le_exp_of_ricci_lower
     {D : RealTimeInterval}
     (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
     (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b k : ℝ} (hab : a ≤ b)

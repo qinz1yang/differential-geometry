@@ -117,7 +117,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
   let c := (d + b) / 2
   have hdc : d < c := by dsimp [c]; linarith
   have hcb : c < b := by dsimp [c]; linarith
-  have hbounds := _root_.DifferentialGeometry.PDE.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds
+  have hbounds := _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds
     S hS (a := c) (b := b)
     (fun t ht => hslab ⟨had.le.trans (hdc.le.trans ht.1), ht.2⟩)
     (fun t ht => hregular ⟨had.trans (hdc.trans_le ht.1), ht.2⟩)

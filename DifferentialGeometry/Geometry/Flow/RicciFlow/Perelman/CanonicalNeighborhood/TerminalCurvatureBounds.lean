@@ -285,7 +285,7 @@ theorem exists_eventually_curvature_jets_on_closed_ball_of_terminal_metric_conve
     exact (rmNormSq_eq_curvDerivNormSq X (P.subseq i) t
       (P.maps.partialDiffeomorph i x)).le.trans (hi.2.2.2 t ht x hx)
   obtain ⟨C, hC, hjets⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Estimates.source_curvature_jets_uniform_on_closed_ball
+    DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_uniform_on_closed_ball
       P hcanonical (width := depthBound / 2) (half_pos hdepth) (half_lt_self hdepth)
       p hradius hslab
   refine ⟨depthBound / 2, half_pos hdepth, C, hC, ?_⟩

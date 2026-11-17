@@ -500,12 +500,12 @@ private theorem pointed_metric_upper_of_canonical_convergence_O23
   intro z hz v
   simpa only [add_sub_cancel] using (hi.2 z hz v).2
 
-local instance manifoldTwo_of_infty_O23 {X : Type*} [TopologicalSpace X]
+local instance isManifoldTwoOfIsManifoldInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
     IsManifold ThreeModel 2 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-local instance manifoldThree_of_infty_O23 {X : Type*} [TopologicalSpace X]
+local instance isManifoldThreeOfIsManifoldInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
     IsManifold ThreeModel 3 X :=
   IsManifold.of_le (n := ∞) (by decide)

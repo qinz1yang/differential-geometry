@@ -22,7 +22,7 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
 
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-theorem exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
     Real.exp (-C - (3 / 2 : ℝ) * Real.log (v ^ 2) -
         (3 / 2 : ℝ) * Real.log (4 * Real.pi)) * (κ₀ * v ^ 3) =
       κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ)) := by
@@ -45,7 +45,7 @@ theorem exp_density_mul_clock_volume_eq {v C κ₀ : ℝ} (hv : 0 < v) :
   have he2 := (Real.exp_pos ((3 / 2 : ℝ) * Real.log (4 * Real.pi))).ne'
   field_simp
 
-theorem exists_ball_volume_lower_of_regular_endpoint_block
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exists_ball_volume_lower_of_regular_endpoint_block
     (κ₀ C : ℝ) (hκ₀ : 0 < κ₀) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (H : RetainedCoreHistory.{u}) (Bf : ℝ),
@@ -111,7 +111,7 @@ theorem exists_ball_volume_lower_of_regular_endpoint_block
     calc
       ENNReal.ofReal c = densityLower * ENNReal.ofReal (κ₀ * v ^ 3) := by
         rw [hdensityLower, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-          exp_density_mul_clock_volume_eq hv]
+          DifferentialGeometry.RicciFlow.Perelman.ReducedVolume.exp_density_mul_clock_volume_eq hv]
       _ ≤ densityLower * μ U := mul_le_mul' le_rfl hvol
       _ = ∫⁻ _ in U, densityLower ∂μ := (setLIntegral_const U densityLower).symm
       _ ≤ ∫⁻ q in U, H.toHistory.regularizedDensity first last hle t Bf v x q ∂μ :=

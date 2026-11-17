@@ -189,7 +189,7 @@ theorem kappa_noncollapsing_at_four_radius_of_depth_extension {P : OrientedThree
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)) := by
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound
     (Cg := 4) (ε' := ε) (C1' := C1) (C2' := C2) (Ctime' := Ctime)
     hanti hfresh hC2 records hDextJF
 
@@ -361,7 +361,7 @@ theorem kappa_noncollapsing_at_eight_radius_of_depth_extension {P : OrientedThre
               ((Ho n).toHistory.stageMetric ((Ho n).toHistory.activeStage v) v))
               (tr.point ((Ho n).toHistory.activeStage v) le_rfl
                 ((Ho n).toHistory.activeStage_mono hvt)) ϱ)) := by
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_subsequence_depthExtendable_of_local_trace_bound
     (Cg := 8) (ε' := LongTime.p6FineEta ε)
     (C1' := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
     (C2' := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
@@ -499,7 +499,7 @@ theorem kappa_noncollapsing_at_horizon_of_fresh_kappa_seed {P : OrientedThreeSta
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
     hanti hfresh A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm seedTrace R hRr hRρ
 
 theorem kappa_noncollapsing_at_eight_radius_at_horizon_of_fresh_kappa_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -636,7 +636,7 @@ theorem kappa_noncollapsing_at_eight_radius_at_horizon_of_fresh_kappa_seed {P : 
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_volume_lower_bound_on_slabs_of_fresh
     hanti hfresh A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm seedTrace R hRr hRρ
 
 end ObservedHistory

@@ -62,7 +62,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem metric_covariant_bounds_of_local_curvature_bounds
+theorem _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ico a b ⊆ D.regular)

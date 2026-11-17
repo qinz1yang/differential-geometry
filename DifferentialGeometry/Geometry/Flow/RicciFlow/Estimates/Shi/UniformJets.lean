@@ -51,7 +51,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_bound
+theorem _root_.DifferentialGeometry.RicciFlow.Estimates.eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_bound
     {X : FlowSequence.{u}} {L : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) L f)
     (C : MetricConvergenceData F)
@@ -133,7 +133,7 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
         mul_le_mul_of_nonneg_left (by linarith only [hstart.2]) hBt0
       _ ≤ _ := by nlinarith only [mul_nonneg hBt0 hnn]
 
-theorem source_curvature_jets_uniform_on_closed_ball
+theorem _root_.DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_uniform_on_closed_ball
     {X : FlowSequence.{u}} (P : MetricCompactLimit (X.atTime 0))
     (hcanonical : ∀ i, P.convergence.metrics.domain i =
       CanonicalMetricCompactness.canonicalSourceData P.maps i)
@@ -175,7 +175,7 @@ theorem source_curvature_jets_uniform_on_closed_ball
         (Ioo_subset_Ioo (by linarith only [hw'd]) le_rfl).trans hi.2.1,
         fun t ht x hx => hi.2.2 t ⟨by linarith only [hw'd, ht.1], ht.2⟩ x hx⟩
   obtain ⟨B, hB, heq⟩ :=
-    eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_bound
+    DifferentialGeometry.RicciFlow.Estimates.eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_bound
       P.maps P.convergence.metrics href hK hw' hwindow
   have hBp : 0 < B := zero_lt_one.trans_le hB
   let Kc := Real.sqrt (max C₀ 0) + 1

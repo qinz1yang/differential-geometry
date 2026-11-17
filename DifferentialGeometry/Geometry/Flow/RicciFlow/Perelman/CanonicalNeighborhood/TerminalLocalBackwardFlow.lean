@@ -59,7 +59,7 @@ theorem exists_local_pullback_solutions_of_slab_curvature_bound
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel U.isOpen)
   obtain ⟨C, hC, hjets⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Estimates.source_curvature_jets_uniform_on_closed_ball
+    DifferentialGeometry.RicciFlow.Estimates.source_curvature_jets_uniform_on_closed_ball
       P hcanonical hw hwd p hradius hslab
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) P.limit.metric :=
     ⟨MetricComplete.complete P.limit P.limit_complete⟩

@@ -80,7 +80,7 @@ theorem exists_local_metric_covariant_bounds_before_terminal
   let c := (d + b) / 2
   have hdc : d < c := by dsimp [c]; linarith
   have hcb : c < b := by dsimp [c]; linarith
-  have hbound := _root_.DifferentialGeometry.PDE.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds S hS
+  have hbound := _root_.DifferentialGeometry.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds S hS
     (a := c) (b := b) (fun t ht => hslab ⟨had.le.trans (hdc.le.trans ht.1), ht.2⟩)
     (fun t ht => hreg ⟨had.trans (hdc.trans_le ht.1), ht.2⟩)
     hV hVc (S.base.metric c) C₀

@@ -67,7 +67,7 @@ theorem canonicalCutoffEightfoldGapConditionWithSpatialCeilings_of_eightfoldGapW
     hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hnotK, hvol, hpin, hdC, hdW, hκ,
     hclosG, hclosGF⟩
 
-theorem hgapJF_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffFourfoldGapCondition_of_preparedSpatialChain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -486,7 +486,7 @@ theorem hgapJF_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metri
     (canonical_cutoff_fourfold_gap_of_prepared_spatial_chain hanti hδq records hP5L S εcut
       Dcut mcut W hshift hoffset hTower ha₀ hHI hT₀ hJ11F hJ15F hOpenFJ)
 
-theorem hgapJF8_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffEightfoldGapConditionWithSpatialCeilings_of_preparedSpatialChain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
