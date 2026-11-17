@@ -329,8 +329,8 @@ theorem exists_canonicalCenterFamily_of_not_tracedRegion :
       exact h1.trans (by norm_num))
     (fun m wp hwp b => by
       refine scalar_lt_half_scale_of_sep ((hκ m).2.2.1.2.2.2.1 b) ?_
-      have h := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
-        (σ m (κ m)) (hi m (κ m)) (y m (κ m)) wp hwp
+      have h := ObservedHistory.scalar_eq_of_heq (K m).toHistory (i m (κ m))
+        (hi m (κ m)) hwp
       rw [← hRdef m (κ m)] at h
       rw [← h]
       linarith)
@@ -356,8 +356,8 @@ theorem exists_canonicalCenterFamily_of_not_tracedRegion :
       refine ⟨p', q, hq, hcr, ?_⟩
       have hR2 : metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q <
           2 * R m (κ m) := by
-        have h := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
-          (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
+        have h := ObservedHistory.scalar_eq_of_heq (K m).toHistory (i m (κ m))
+          (hi m (κ m)) hq
         rw [← hRdef m (κ m)] at h
         rw [← h]
         linarith [hRpos m (κ m)]
@@ -365,8 +365,8 @@ theorem exists_canonicalCenterFamily_of_not_tracedRegion :
         (K m).toHistory (i m (κ m)) hcr hR2
       have hR3 : R m (κ m) / 2 <
           metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q := by
-        have h := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
-          (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
+        have h := ObservedHistory.scalar_eq_of_heq (K m).toHistory (i m (κ m))
+          (hi m (κ m)) hq
         rw [← hRdef m (κ m)] at h
         rw [← h]
         linarith [hRpos m (κ m)]

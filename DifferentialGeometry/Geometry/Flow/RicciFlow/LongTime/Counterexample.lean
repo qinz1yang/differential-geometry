@@ -317,8 +317,8 @@ theorem false_of_forall_not_isTracedRegion :
       exact h1.trans (by norm_num))
     (fun m wp hwp b => by
       refine scalar_lt_half_scale_of_sep ((hκ m).2.2.1.2.2.2 b) ?_
-      have h := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
-        (σ m (κ m)) (hi m (κ m)) (y m (κ m)) wp hwp
+      have h := ObservedHistory.scalar_eq_of_heq (K m).toHistory (i m (κ m))
+        (hi m (κ m)) hwp
       rw [← hRdef m (κ m)] at h
       exact h.symm.le.trans_eq (one_mul _).symm)
     (fun m => hgood m (κ m))
@@ -341,8 +341,8 @@ theorem false_of_forall_not_isTracedRegion :
     (fun m => by
       obtain ⟨p', q, hq, hcr, hfr⟩ := (hκ m).1
       refine ⟨p', q, hq, hcr, ?_⟩
-      have hRoutput := ObservedHistory.towerScale_eq_output (K m).toHistory (i m (κ m))
-        (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
+      have hRoutput := ObservedHistory.scalar_eq_of_heq (K m).toHistory (i m (κ m))
+        (hi m (κ m)) hq
       rw [← hRdef m (κ m)] at hRoutput
       have hR2 : metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q <
           2 * R m (κ m) := by

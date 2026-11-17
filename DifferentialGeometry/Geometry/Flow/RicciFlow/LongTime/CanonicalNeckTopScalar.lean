@@ -54,7 +54,7 @@ theorem slice_canonical_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurg
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (stageMetric_heq_of_index_eq _ hlast.symm (v : ℝ)).trans ?_
+    refine (ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →

@@ -80,6 +80,20 @@ theorem stageMetric_heq_of_idx (H : ObservedHistory.{u}) {i i' : Fin (H.eventCou
   subst h
   rfl
 
+theorem scalar_eq_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    {σ : Icc (0 : ℝ) H.horizon} (hσ : (σ : ℝ) = H.time i.succ) {y : (H.stageAt σ).Carrier}
+    {q : (H.stage i.succ).Carrier} (hq : HEq y q) :
+    metricScalarAt (H.stageMetric (H.activeStage σ) σ) y =
+      metricScalarAt (H.event i).outputMetric q := by
+  obtain rfl : σ = H.stageTime i.succ := Subtype.ext hσ
+  have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
+    congrArg H.stage (H.activeStage_stageTime i.succ)
+  have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
+      (H.event i).outputMetric :=
+    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
+      (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
+  exact ObservedHistory.scalar_congr_heq hP hg hq
+
 theorem ext_activeStage_val (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :
     (K'.activeStage v').val = (K.activeStage v).val := by

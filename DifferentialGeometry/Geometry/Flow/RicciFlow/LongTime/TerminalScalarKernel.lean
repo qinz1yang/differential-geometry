@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLateCg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
 
 @[expose] public section
@@ -32,24 +33,6 @@ theorem witness_heq {A B : OrientedThreeStage.{u}} (hAB : A = B) {gA : A.Metric}
   cases eq_of_heq hg
   cases eq_of_heq hab
   exact h
-
-namespace ObservedHistory
-
-theorem scalar_eq_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {σ : Icc (0 : ℝ) H.horizon} (hσ : (σ : ℝ) = H.time i.succ) {y : (H.stageAt σ).Carrier}
-    {q : (H.stage i.succ).Carrier} (hq : HEq y q) :
-    metricScalarAt (H.stageMetric (H.activeStage σ) σ) y =
-      metricScalarAt (H.event i).outputMetric q := by
-  obtain rfl : σ = H.stageTime i.succ := Subtype.ext hσ
-  have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
-    congrArg H.stage (H.activeStage_stageTime i.succ)
-  have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
-      (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
-      (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
-
-end ObservedHistory
 
 namespace RetainedCoreHistory
 

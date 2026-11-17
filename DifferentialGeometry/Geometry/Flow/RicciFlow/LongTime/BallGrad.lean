@@ -44,7 +44,7 @@ theorem slice_post_bridge (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (stageMetric_heq_of_index_eq _ hlast.symm (v : ℝ)).trans ?_
+    refine (ObservedHistory.stageMetric_heq_of_idx _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   subst hj
   exact ⟨hst', hm'⟩

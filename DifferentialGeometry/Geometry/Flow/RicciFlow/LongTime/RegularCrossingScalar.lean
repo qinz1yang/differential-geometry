@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 
 @[expose] public section
 
@@ -55,20 +56,6 @@ theorem eventually_centerScalar_lt_of_regularCrossing (H : ObservedHistory.{u})
   rw [H.scalar_stage_castSucc_of_heq i hact.symm tt p' y' hy', htt]
   exact ht
 
-theorem towerScale_eq_output (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    (σ : Icc (0 : ℝ) H.horizon) (hσ : (σ : ℝ) = H.time i.succ) (y : (H.stageAt σ).Carrier)
-    (q : (H.stage i.succ).Carrier) (hyq : HEq y q) :
-    metricScalarAt (H.stageMetric (H.activeStage σ) σ) y =
-      metricScalarAt (H.event i).outputMetric q := by
-  have hact : H.activeStage σ = i.succ := by
-    have h := H.activeStage_at_time i.succ
-    have he : σ = ⟨H.time i.succ, H.time_nonneg i.succ, H.time_le_horizon_at i.succ⟩ :=
-      Subtype.ext hσ
-    rw [he]
-    exact h
-  rw [hσ]
-  exact scalar_output_of_stage H i hact y q hyq
-
 theorem hanchor0_driver_of_kernel_comparable (Hs : ℕ → ObservedHistory.{u})
     {K : ℕ → RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
     (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
@@ -110,7 +97,7 @@ theorem exists_badTime_comparable (H : ObservedHistory.{u}) (i : Fin H.eventCoun
       ∀ y' : (H.stageAt tt).Carrier, HEq y' p' →
         metricScalarAt (H.stageMetric (H.activeStage tt) tt) y' <
           2 * metricScalarAt (H.stageMetric (H.activeStage σ) σ) y := by
-  have hR := H.towerScale_eq_output i σ hσ y q hyq
+  have hR := H.scalar_eq_of_heq i hσ hyq
   rw [hR] at hRpos ⊢
   have hlt : metricScalarAt (H.event i).outputMetric q <
       2 * metricScalarAt (H.event i).outputMetric q := by linarith

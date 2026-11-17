@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PostCover
 public import DifferentialGeometry.Analysis.Order.Intervals
 import all Mathlib.Algebra.CharZero.Defs
@@ -65,36 +66,6 @@ universe u
 
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
-namespace MetricCutCapEvent
-
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
-
-theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : Topology.Manifold.ThreeBall}
-    {q : Q.Carrier}
-    (h : E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) :
-    E.RetainedBoundary b := by
-  intro y
-  let T := E.transition.trace
-  have hpc : PreconnectedSpace Topology.Manifold.ThreeBall :=
-    Subtype.preconnectedSpace (convex_closedBall (0 : ThreeSpace) 1).isPreconnected
-  have hconn : IsPreconnected (range fun z : Topology.Manifold.ThreeBall =>
-      T.presentation (T.capping.cap b z)) :=
-    isPreconnected_range (T.presentation.continuous.comp (T.capping.cap b).continuous)
-  have hbd := T.capping.boundary_eq b ((T.capping.attaching b).symm y)
-  rw [Homeomorph.apply_symm_apply] at hbd
-  have hmem : T.presentation (T.capping.coreInclusion (T.tubes.coreBoundarySphere b y)) ∈
-      connectedComponent (Sum.inl q : Q.Carrier ⊕ E.discarded.Carrier) := by
-    have h1 : (Sum.inl q : Q.Carrier ⊕ E.discarded.Carrier) ∈
-        range fun z : Topology.Manifold.ThreeBall => T.presentation (T.capping.cap b z) := ⟨x, h⟩
-    have h2 : T.presentation (T.capping.coreInclusion (T.tubes.coreBoundarySphere b y)) ∈
-        range fun z : Topology.Manifold.ThreeBall => T.presentation (T.capping.cap b z) :=
-      ⟨Topology.Manifold.sphereToThreeBall ((T.capping.attaching b).symm y), congrArg T.presentation hbd⟩
-    exact hconn.subset_connectedComponent h1 h2
-  obtain ⟨q', hq'⟩ := isClopen_range_inl.connectedComponent_subset (mem_range_self q) hmem
-  exact ⟨q', hq'.symm⟩
-
-end MetricCutCapEvent
-
 namespace GeometricCutoffRecord
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
@@ -105,7 +76,7 @@ theorem postCover (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrie
       ∃ p' : (H.stage i.castSucc).Carrier, (H.event i).RegularCrossing p' q := by
   rcases (H.event i).cap_image_or_regularCrossing R.old_eq_retained q with ⟨b, x, h⟩ | h
   · left
-    have hb := (H.event i).retainedBoundary_of_cap h
+    have hb := (H.event i).retainedBoundary_of_presentation_cap_eq_inl h
     refine ⟨⟨b, hb⟩, x, ?_⟩
     exact Sum.inl_injective (h.symm.trans ((R.static ⟨b, hb⟩).cap_eq x))
   · exact Or.inr h

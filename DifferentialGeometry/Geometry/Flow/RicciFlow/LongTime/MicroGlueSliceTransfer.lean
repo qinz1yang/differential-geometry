@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
@@ -27,11 +28,6 @@ theorem stageMetric_transport {A B : OrientedThreeStage.{u}} (h : A = B) {mA : A
   subst h
   cases eq_of_heq hm
   exact hA
-
-theorem stageMetric_heq_of_index_eq (K : ObservedHistory.{u}) {i j : Fin (K.eventCount + 1)}
-    (h : i = j) (τ : ℝ) : HEq (K.stageMetric i τ) (K.stageMetric j τ) := by
-  subst h
-  rfl
 
 section Key
 
@@ -62,11 +58,11 @@ theorem postData_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ
     rw [(O.observe τ hτ).activeStage_at_horizon] at h
     exact h
   have hmet := R.metric_heq (Fin.last (O.observe τ hτ).eventCount) τ hmemK
-  have hmet2 := (hmet.trans (stageMetric_heq_of_index_eq _ hL τ)).trans
+  have hmet2 := (hmet.trans (ObservedHistory.stageMetric_heq_of_idx _ hL τ)).trans
     ((O.history n).restrict_sliceMetric a ta)
   refine ⟨?_, ?_⟩
   · exact hs0.trans (hst.trans (hst2.trans (congrArg (O.history n).stage hact)))
-  · exact hm0.trans (hmet2.trans (stageMetric_heq_of_index_eq _ hact τ))
+  · exact hm0.trans (hmet2.trans (ObservedHistory.stageMetric_heq_of_idx _ hact τ))
 
 theorem postStage_metric_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) :
