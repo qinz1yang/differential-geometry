@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
 
 @[expose] public section
@@ -130,7 +130,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
   obtain ⟨C63, hC63, h63⟩ :=
     fiber_lp_three_le_uniform_constant_mul_lp_six (I := I) (M := M) gBase Λ
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C2 : ℝ := h2CovsumC Kcurv.rankTwo
@@ -493,7 +493,7 @@ theorem top_order_path_pairing_diagonal_h4_uniform_bound
   obtain ⟨Kedge, hKedge, hedge⟩ :=
     ricciDeTurckTopOrderPathIntegral_zero_uniform_bound (I := I) (M := M)
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C2 : ℝ := h2CovsumC Kcurv.rankTwo

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.MorreySecondDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
 public import DifferentialGeometry.Geometry.Metric.Volume.Comparison
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -287,7 +287,7 @@ noncomputable def rankTwoGridC
       ((Finset.Nat.antidiagonalTuple n k).card : ℝ)) *
     ((k : ℝ) *
       (max
-        (morreyTwoC (I := I) (M := M) gBase Λ * R)
+        (DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ * R)
         (max (gnClassC (E := E) (I := I) (M := M) gBase Λ k) 1)) ^
           (7 * k))
 
@@ -336,9 +336,9 @@ theorem rank_two_grid_uniform
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   have hdim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
-  obtain ⟨hCpt, hpt⟩ := morreyTwoC_spec (I := I) (M := M) gBase hΛ hdim
+  obtain ⟨hCpt, hpt⟩ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase hΛ hdim
   have hCgn := gnClassC_nonneg (E := E) (I := I) (M := M) gBase Λ k
-  let Lam : ℝ := morreyTwoC (I := I) (M := M) gBase Λ * R
+  let Lam : ℝ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ * R
   have hLam : 0 ≤ Lam := mul_nonneg hCpt hR
   have hrange : Finset.range (Module.finrank ℝ E / 2 + 2) = Finset.range 3 := by
     rw [hDim]
@@ -349,10 +349,10 @@ theorem rank_two_grid_uniform
     have hx := hpt g hEq hjet1 hjet2 P x
     rw [hrange] at hx
     calc
-      _ ≤ morreyTwoC (I := I) (M := M) gBase Λ ^ 2 *
+      _ ≤ DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ ^ 2 *
           (∑ j ∈ Finset.range 3,
             ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := hx
-      _ ≤ morreyTwoC (I := I) (M := M) gBase Λ ^ 2 * R ^ 2 :=
+      _ ≤ DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ ^ 2 * R ^ 2 :=
         mul_le_mul_of_nonneg_left hP2 (sq_nonneg _)
       _ = Lam ^ 2 := by
         exact (mul_pow _ _ 2).symm

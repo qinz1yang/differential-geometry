@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
+public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 
 @[expose] public section
 
@@ -59,7 +59,7 @@ include hT2 hCompact hConnected hBoundary
 private theorem classWidth_le_affine_familyMaximum_add
     (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3)
-    (ξ : FreeContractibleSphereClass Q) (hessential : IsEssentialFamilyClass ξ)
+    (ξ : FreeContractibleSphereClass Q) (hessential : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass ξ)
     (Γ : Width.RegularRepresentative (I := I) ξ)
     {epsilon : ℝ} (hepsilon : 0 < epsilon) :
     Width.classWidth (B.family.metric b) ξ ≤
@@ -67,7 +67,7 @@ private theorem classWidth_le_affine_familyMaximum_add
         2 * epsilon := by
   classical
   obtain ⟨sigma, K, hsigma, hK, hlong, hshort⟩ :=
-    rfs_essential_short_family (B.family.metric b)
+    DifferentialGeometry.Geometry.Measure.Area.rfs_essential_short_family (B.family.metric b)
   let ell := min sigma (min 1 (epsilon / (K + 1)))
   have hell : 0 < ell := lt_min hsigma (lt_min (by norm_num) (div_pos hepsilon (by positivity)))
   have hellsigma : ell ≤ sigma := min_le_left _ _
@@ -115,7 +115,7 @@ private theorem classWidth_le_affine_familyMaximum_add
 private theorem integrated_class_width_endpoints
     (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3)
-    (ξ : FreeContractibleSphereClass Q) (hessential : IsEssentialFamilyClass ξ) :
+    (ξ : FreeContractibleSphereClass Q) (hessential : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass ξ) :
     0 ≤ Width.classWidth (B.family.metric b) ξ ∧
       Width.classWidth (B.family.metric b) ξ ≤
         affineComparison B.family a b (Width.classWidth (B.family.metric a) ξ) ∧
@@ -145,7 +145,7 @@ private theorem integrated_class_width_endpoints
 
 theorem rfs_integrated_class_width (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3)
-    (ξ : FreeContractibleSphereClass Q) (hessential : IsEssentialFamilyClass ξ) :
+    (ξ : FreeContractibleSphereClass Q) (hessential : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass ξ) :
     ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
       0 ≤ Width.classWidth (B.family.metric t) ξ ∧
       Width.classWidth (B.family.metric t) ξ ≤
@@ -171,7 +171,7 @@ theorem rfs_integrated_class_width (B : RicciBackground (I := I) (M := Q) D a b)
 
 theorem rfs_smooth_class_width (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3)
-    (ξ : FreeContractibleSphereClass Q) (hessential : IsEssentialFamilyClass ξ) :
+    (ξ : FreeContractibleSphereClass Q) (hessential : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass ξ) :
     ContinuousOn (fun t => Width.classWidth (B.family.metric t) ξ) (Icc a b) ∧
       (∀ t ∈ Ico a b, ∀ epsilon > 0, ∃ delta > 0,
         ∀ h ∈ Ioo (0 : ℝ) delta, t + h ≤ b →

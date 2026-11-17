@@ -3139,6 +3139,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.FirstOrder
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.SelfCoupled
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TimeTruncation
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
@@ -4162,10 +4163,12 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousR
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Pointwise
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SmoothCompleteness
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 public import DifferentialGeometry.Analysis.Sobolev.Energy
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.ChainRuleHigherK
@@ -11413,8 +11416,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Un
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.MorreySecondDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.CanonicalCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalDerivativeBounds
@@ -11794,7 +11795,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Section
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SlidingRegularWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.DerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.TimeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TerminalLocalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeIntegrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.TimeWeighted
@@ -12190,7 +12190,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidthDeformationFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.DeformationReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FamilyDeformationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonArea
@@ -13594,7 +13593,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftOldT
@@ -15353,7 +15351,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonCurvatureBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonParabolicScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonSectionalCurvature
@@ -19175,6 +19172,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionGeodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorEstimate
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
 public import DifferentialGeometry.Geometry.Hyperbolic.QuantitativeRigidity
 public import DifferentialGeometry.Geometry.Hyperbolic.Quotient
@@ -19294,6 +19292,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.Decomposition
 public import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
 public import DifferentialGeometry.Geometry.Measure.Area.DiskExtensionSupport
 public import DifferentialGeometry.Geometry.Measure.Area.DiskPatchFirstVariation
+public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 public import DifferentialGeometry.Geometry.Measure.Area.Euclidean
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
@@ -19984,6 +19983,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Diago
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Sequential
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonDistanceConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonGluing
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonReflexive
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction

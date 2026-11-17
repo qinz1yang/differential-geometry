@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
 public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
+public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 
 @[expose] public section
 
@@ -26,8 +27,8 @@ variable {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     {D : RealTimeInterval} {a b : ℝ}
 
 theorem positiveFreeContractibleClass_isEssential (o : TangentOrientationSection M) :
-    IsEssentialFamilyClass (Topology.positiveFreeContractibleClass o) := by
-  exact isEssentialFamilyClass_of_pi2_zero
+    DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass (Topology.positiveFreeContractibleClass o) := by
+  exact DifferentialGeometry.Geometry.Measure.Area.isEssentialFamilyClass_of_pi2_zero
     (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1) (Topology.positiveFreeContractibleClass o)
     (fun q => Topology.positiveFreeContractibleClass_nontrivial o q)
 
@@ -189,8 +190,8 @@ theorem incoming_component_integrated_width (G : P.IncomingSlab a b)
         Width.componentWidth P (G.flow.base.metric s) c hSC -
           2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
     obtain ⟨B, hB⟩ := hbackground s hs t ht
-    have hess : IsEssentialFamilyClass (Topology.positiveFreeContractibleClass (P.component c).orientation) :=
-      isEssentialFamilyClass_of_pi2_zero
+    have hess : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass (Topology.positiveFreeContractibleClass (P.component c).orientation) :=
+      DifferentialGeometry.Geometry.Measure.Area.isEssentialFamilyClass_of_pi2_zero
         (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1)
         (Topology.positiveFreeContractibleClass (P.component c).orientation)
         (fun q => Topology.positiveFreeContractibleClass_nontrivial (P.component c).orientation q)

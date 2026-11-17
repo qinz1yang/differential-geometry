@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open Bundle Set
 open scoped _root_.Manifold ContDiff BigOperators
@@ -254,4 +254,4 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
 
 end BernsteinTower
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

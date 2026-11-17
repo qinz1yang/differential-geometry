@@ -30,7 +30,7 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
-namespace RicciFlow
+namespace Analysis.Sobolev.Tensor
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.CheegerGromovCompactness
@@ -129,7 +129,7 @@ theorem morreyRS_uniform
         omega
       rw [lowerCc_jet_norm (I := I) (M := M) g r s j S hj2]
 
-end RicciFlow
+end Analysis.Sobolev.Tensor
 end DifferentialGeometry
 
 end

@@ -26,7 +26,7 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry
-namespace RicciFlow
+namespace Analysis.Sobolev.Tensor
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.CheegerGromovCompactness
@@ -91,5 +91,5 @@ theorem morreyTwoC_spec
     hfwd1 hrev1 hrev2 hL₁ hL₂ hdim 2 T x
   simpa only [morreyTwoC] using hmorrey
 
-end RicciFlow
+end Analysis.Sobolev.Tensor
 end DifferentialGeometry

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonDistanceConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonDistanceConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedArmCapture
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic

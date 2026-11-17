@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
 
 @[expose] public section
@@ -55,7 +55,7 @@ theorem operatorFieldComposition_h1_uniform_bound
               SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    DifferentialGeometry.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ p r
   obtain ⟨CΦ, hCΦ, hΦ6⟩ :=
     DifferentialGeometry.RicciFlow.h1Lp6RS_uniform
@@ -127,7 +127,7 @@ theorem operatorFieldComposition_h2_uniform_bound
               SmoothCcTensorH1 g p c)‖ ≤ C * A * B := by
   classical
   obtain ⟨Cpt, hCpt, hpt⟩ :=
-    DifferentialGeometry.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ r c
   obtain ⟨CG, hCG, hG6⟩ :=
     DifferentialGeometry.RicciFlow.h1Lp6RS_uniform

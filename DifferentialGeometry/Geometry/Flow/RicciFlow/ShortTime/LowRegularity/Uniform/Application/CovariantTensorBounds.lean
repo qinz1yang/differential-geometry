@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Ord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -125,7 +126,7 @@ theorem operatorFieldApplication_h2cov_uniform
   classical
   obtain ⟨K, hK⟩ := exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   obtain ⟨Cm, hCm, hmor⟩ :=
-    DifferentialGeometry.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ 3 2
   obtain ⟨Cg, hCg, hgrad⟩ :=
     operatorFieldApplication_grad_uniform (I := I) (M := M) hDim gBase hΛ 1 2
@@ -312,7 +313,7 @@ theorem operatorFieldApplication_h23_uniform
   classical
   obtain ⟨K, hK⟩ := exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   obtain ⟨Cm, hCm, hmor⟩ :=
-    DifferentialGeometry.RicciFlow.morreyRS_uniform
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
       (I := I) (M := M) hDim gBase hΛ 4 2
   obtain ⟨Cg, hCg, hgrad⟩ :=
     operatorFieldApplication_grad_uniform (I := I) (M := M) hDim gBase hΛ 2 2

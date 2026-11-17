@@ -67,7 +67,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -230,4 +230,4 @@ theorem hmodel (H : FiniteVolumeHyperbolicModel.{u}) :
         mul_le_mul_of_nonneg_right hCle (by positivity)
     _ = 2 * (∑ l' ∈ Finset.range (k + 1), Cl l') * A := by ring
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

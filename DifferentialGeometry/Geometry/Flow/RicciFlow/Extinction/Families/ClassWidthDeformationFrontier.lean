@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
+public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 
 @[expose] public section
 
@@ -40,7 +40,7 @@ def ClassWidthDeformationFrontier (B : RicciBackground (I := I) (M := Q) D a b)
 omit [SigmaCompactSpace Q] in
 theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (ξ : FreeContractibleSphereClass Q) (hessential : IsEssentialFamilyClass ξ)
+    (ξ : FreeContractibleSphereClass Q) (hessential : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass ξ)
     (Γ : Width.RegularRepresentative (I := I) ξ)
     {epsilon : ℝ} (hepsilon : 0 < epsilon)
     (hfrontier : ClassWidthDeformationFrontier (I := I) (Q := Q) (D := D) (a := a) (b := b)
@@ -51,7 +51,7 @@ theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
   classical
   obtain ⟨_d, _e, hdata⟩ := hfrontier
   obtain ⟨sigma, K, hsigma, hK, hlong, hshort⟩ :=
-    rfs_essential_short_family (B.family.metric b)
+    DifferentialGeometry.Geometry.Measure.Area.rfs_essential_short_family (B.family.metric b)
   let ell := min sigma (min 1 (epsilon / (K + 1)))
   have hell : 0 < ell := lt_min hsigma (lt_min (by norm_num) (div_pos hepsilon (by positivity)))
   have hellsigma : ell ≤ sigma := min_le_left _ _

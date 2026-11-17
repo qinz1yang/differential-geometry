@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HModel
+public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces

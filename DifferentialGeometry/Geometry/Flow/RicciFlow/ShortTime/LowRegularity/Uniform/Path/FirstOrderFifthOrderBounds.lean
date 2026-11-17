@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
 public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -127,9 +128,9 @@ theorem low1_path_h3
   obtain ⟨Ca, hCa, happ⟩ :=
     operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Lambda 0 3 2
   obtain ⟨Cm0, hCm0, hmor0⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 3
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 3
   obtain ⟨Cm3, hCm3, hmor3⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 3 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 3 2
   obtain ⟨B0, B1, hB0, hB1, hcoeff⟩ :=
     ricciDeTurckRemainderFirstOrderPathIntegral_h2_uniform_bound (I := I) (M := M) hDim gBase hLambda
       hdelta0 (lt_of_le_of_lt hdelta_le (by norm_num))

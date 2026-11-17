@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
 
 @[expose] public section
 
@@ -74,12 +75,12 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
   have hdim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
   obtain ⟨hCpt, hmorrey⟩ :=
-    morreyTwoC_spec (I := I) (M := M) gBase
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase
       (le_trans zero_le_one hΛ) hdim
   obtain ⟨Cinv, hCinv, hinv⟩ :=
     invDiff_grid_uniform (I := I) (M := M)
       (show (1 / 2 : ℝ) < 1 by norm_num)
-  let Cpt : ℝ := morreyTwoC (I := I) (M := M) gBase Λ
+  let Cpt : ℝ := DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ
   let Cop : ℝ := hs2OpActionC Cpt Kcurv.rankTwo
   let Ch : ℝ := h2CovsumC Kcurv.rankTwo
   let ρ : ℝ := min 1 (4 * Cop)⁻¹

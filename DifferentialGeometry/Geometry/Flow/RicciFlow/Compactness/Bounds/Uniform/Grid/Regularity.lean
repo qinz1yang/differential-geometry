@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -139,9 +139,9 @@ theorem grid_rs_uniform
                 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
               C * A ^ 2 * B ^ 2 := by
   obtain ⟨CS, hCS, hMorS⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ r₁ s₁
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ r₁ s₁
   obtain ⟨CT, hCT, hMorT⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ r₂ s₂
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ r₂ s₂
   refine ⟨gridRSClassC (E := E) (I := I) (M := M) gBase Λ 2 *
       (CT ^ 2 + CS ^ 2),
     mul_nonneg (gridRSClassC_nonneg (E := E) (I := I) (M := M) gBase Λ 2)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.WidthDeformation
+public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
 
 @[expose] public section
 
@@ -69,9 +70,9 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
         Width.componentWidth P (G.flow.base.metric s) c hSC -
           2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
     obtain ⟨B, hB⟩ := hbackground s hs t ht
-    have hess : IsEssentialFamilyClass
+    have hess : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass
         (Topology.positiveFreeContractibleClass (P.component c).orientation) :=
-      isEssentialFamilyClass_of_pi2_zero
+      DifferentialGeometry.Geometry.Measure.Area.isEssentialFamilyClass_of_pi2_zero
         (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1)
         (Topology.positiveFreeContractibleClass (P.component c).orientation)
         (fun q => Topology.positiveFreeContractibleClass_nontrivial (P.component c).orientation q)

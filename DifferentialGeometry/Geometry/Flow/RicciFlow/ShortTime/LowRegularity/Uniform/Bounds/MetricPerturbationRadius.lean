@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
 
 @[expose] public section
 
@@ -58,7 +59,7 @@ structure HasUniformMetricPerturbationRealization
 noncomputable def metricPerturbationRealizationParameters
     (gBase : SmoothRiemannianMetric I M) (Λ Kb₀ Kb₁ : ℝ) : MetricPerturbationRealizationParameters where
   threshold := deTurckRemainderContractionThreshold (Module.finrank ℝ E)
-  radius := actionRealizationRadius (morreyTwoC (I := I) (M := M) gBase Λ)
+  radius := actionRealizationRadius (DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ)
     (uniformPtCurvZeroC (Module.finrank ℝ E) Λ Kb₀ Kb₁)
     (Module.finrank ℝ E)
 
@@ -81,7 +82,7 @@ theorem has_uniform_metric_perturbation_realization
   have hMorreyDim : Module.finrank ℝ E / 2 + 2 = 3 := by
     rw [hDim]
   obtain ⟨hCpt, hmorrey⟩ :=
-    morreyTwoC_spec (I := I) (M := M) gBase (le_trans zero_le_one hΛ) hMorreyDim
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC_spec (I := I) (M := M) gBase (le_trans zero_le_one hΛ) hMorreyDim
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · exact (de_turck_remainder_contraction_threshold_pos (Module.finrank ℝ E)).le
   · exact de_turck_remainder_contraction_threshold_le_third_of_ne_zero (Module.finrank ℝ E)

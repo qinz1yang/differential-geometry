@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.AlgebraicThirdOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -234,7 +235,7 @@ theorem invCoeff_h2_lip_uniform
   obtain ⟨Cmul, hCmul, hmul⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 2 2
   obtain ⟨Cpt, hCpt, hpoint⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 2 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 2 2
   let Ch : ℝ := h2CovsumC Kcurv.rankTwo
   let vol : ℝ := volCompareC (E := E) Λ *
     ((riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ).toReal

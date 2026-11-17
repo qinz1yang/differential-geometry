@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.FirstOrderCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.ZeroOrderCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH4Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -252,7 +253,7 @@ theorem top_ker_grad_h3_uniform
   obtain ⟨ρP, CP, hρP, hCP, hphi⟩ :=
     phi_dev_h3_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
   let Cjet : ℝ := Real.sqrt (2 * (CB ^ 2 + CP ^ 2))
   let Cgrad : ℝ := Cmor * Cjet
   have hCjet : 0 ≤ Cjet := Real.sqrt_nonneg _

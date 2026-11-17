@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -249,7 +250,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   obtain ⟨C63, hC63, h63⟩ :=
     fiber_lp_three_le_uniform_constant_mul_lp_six (I := I) (M := M) gBase Λ
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C3 : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree

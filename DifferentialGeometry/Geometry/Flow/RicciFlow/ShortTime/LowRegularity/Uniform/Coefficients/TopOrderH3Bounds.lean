@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorThirdOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.AlgebraicThirdOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.DeviationThirdOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -1262,7 +1263,7 @@ theorem lie_second_order_expansion_h3_uniform
   obtain ⟨Ca, hCa, happ⟩ :=
     operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Λ 4 6 2
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C2 : ℝ := hs2FibreActionC Cmor Kcurv.rankTwo
@@ -1969,7 +1970,7 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_uniform
   obtain ⟨Cr, hCr, happR⟩ :=
     operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Λ 4 4 2
   obtain ⟨Cmor, hCmor, hmor⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 0 2
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C2 : ℝ := hs2FibreActionC Cmor Kcurv.rankTwo

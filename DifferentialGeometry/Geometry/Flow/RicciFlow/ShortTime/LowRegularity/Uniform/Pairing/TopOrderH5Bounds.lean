@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CenteredTopOrderH5Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
 
@@ -228,9 +229,9 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   obtain ⟨Ca, hCa, happ⟩ :=
     operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Lambda 0 2 2
   obtain ⟨Cm0, hCm0, hmor0⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 2
   obtain ⟨Cm2, hCm2, hmor2⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 2 2
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 2 2
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
   let Ct : ℝ := hs2FibreActionC Cm0 Kcurv.rankTwo

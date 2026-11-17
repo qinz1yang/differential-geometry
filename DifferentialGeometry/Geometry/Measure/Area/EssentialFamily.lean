@@ -12,21 +12,17 @@ open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Geometry.Measure.Area
 
-open Surgery.Topology Width
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Extinction.Width
 
 variable {Q : Type*} [TopologicalSpace Q]
 
-def constantContractibleLoops : C(Q, ContractibleContinuousLoop Q) :=
-  ⟨fun q => ⟨constantLoops q, isContractibleLoop_constant q⟩,
-    constantLoops.continuous.subtype_mk _⟩
-
 def IsEssentialFamilyClass (ξ : FreeContractibleSphereClass Q) : Prop :=
-  ∀ f : C(Sphere 2, Q), FreeHomotopyClass.mk (constantContractibleLoops.comp f) ≠ ξ
+  ∀ f : C(Sphere 2, Q), FreeHomotopyClass.mk ((DifferentialGeometry.Geometry.constantContractibleLoops Q).comp f) ≠ ξ
 
 theorem not_isEssentialFamilyClass_constant (f : C(Sphere 2, Q)) :
-    ¬ IsEssentialFamilyClass (FreeHomotopyClass.mk (constantContractibleLoops.comp f)) := by
+    ¬ IsEssentialFamilyClass (FreeHomotopyClass.mk ((DifferentialGeometry.Geometry.constantContractibleLoops Q).comp f)) := by
   intro h
   exact h f rfl
 
@@ -39,10 +35,10 @@ theorem isEssentialFamilyClass_of_pi2_zero
     IsEssentialFamilyClass ξ := by
   intro f hf
   obtain ⟨q, hq⟩ := Topology.sphereFamily_homotopic_const_of_pi2_subsingleton hpi2 f
-  have hconst : ContinuousMap.Homotopic (constantContractibleLoops.comp f)
+  have hconst : ContinuousMap.Homotopic ((DifferentialGeometry.Geometry.constantContractibleLoops Q).comp f)
       (ContinuousMap.const (Sphere 2)
         (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop Q)) := by
-    exact (ContinuousMap.Homotopic.refl constantContractibleLoops).comp hq
+    exact (ContinuousMap.Homotopic.refl (DifferentialGeometry.Geometry.constantContractibleLoops Q)).comp hq
   exact hnonnull q (hf.symm.trans ((FreeHomotopyClass.mk_eq_mk_iff _ _).mpr hconst))
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -79,4 +75,4 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
       (γ.1.isLipschitz g) u).trans
       (hu.trans (mul_le_mul_of_nonneg_left hsq hK))
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Geometry.Measure.Area
