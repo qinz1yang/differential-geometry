@@ -26,25 +26,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Projected
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-
-theorem norm_starProjection_comp_sub_affine_le (Q W : Submodule ℝ H) (a : H → H)
-    {x z : H} (hx : x ∈ Q) (hW : W ≤ Q) {B : ℝ}
-    (h : ‖a z - (x + W.starProjection (z - x))‖ ≤ B) :
-    ‖Q.starProjection (a z) - (x + W.starProjection (z - x))‖ ≤ B :=
-  Submodule.norm_starProjection_comp_sub_le Q W a hx hW h
-
-theorem norm_fderiv_starProjection_comp_sub_le (Q W : Submodule ℝ H) {a : H → H} {z : H}
-    (ha : DifferentiableAt ℝ a z) (hW : W ≤ Q) {B : ℝ}
-    (h : ‖fderiv ℝ a z - W.starProjection‖ ≤ B) :
-    DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
-      ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - W.starProjection‖ ≤ B :=
-  Submodule.norm_fderiv_starProjection_comp_sub_le Q W ha hW h
-
-end Projected
-
 local instance instMetricNC14_GAF3n {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

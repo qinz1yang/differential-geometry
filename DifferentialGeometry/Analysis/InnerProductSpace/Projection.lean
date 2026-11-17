@@ -27,6 +27,11 @@ theorem norm_starProjection_comp_sub_le (Q W : Submodule ℝ H) [Q.HasOrthogonal
   rw [← hfix, ← map_sub]
   exact (Q.norm_starProjection_apply_le _).trans h
 
+theorem norm_id_sub_starProjection_le (W : Submodule ℝ H) [W.HasOrthogonalProjection] :
+    ‖ContinuousLinearMap.id ℝ H - W.starProjection‖ ≤ 1 := by
+  rw [← Submodule.starProjection_orthogonal]
+  exact Wᗮ.starProjection_norm_le
+
 theorem norm_fderiv_starProjection_comp_sub_le (Q W : Submodule ℝ H) [Q.HasOrthogonalProjection]
     [W.HasOrthogonalProjection] {a : H → H} {z : H} (ha : DifferentiableAt ℝ a z)
     (hW : W ≤ Q) {B : ℝ} (h : ‖fderiv ℝ a z - W.starProjection‖ ≤ B) :

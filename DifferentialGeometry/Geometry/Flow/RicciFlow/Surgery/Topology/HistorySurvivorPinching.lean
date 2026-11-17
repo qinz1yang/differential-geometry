@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 import all Mathlib.Algebra.Module.Pi
@@ -45,9 +46,9 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorFootprint
         (Phi (metricScalarAt (G t) x)) := by
   by_cases hlasttime : H.time i.castSucc ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    apply pinching_restrictOpen
+    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
     unfold backwardSurvivorTerminalFaceMetric
-    apply pinching_localPullMetric
+    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric
     exact (H.event i).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
       hPhi (hpinch i hle le_rfl) ⟨hlasttime, ht.2⟩
   · have hti : t < H.time i.castSucc := lt_of_not_ge hlasttime
@@ -71,10 +72,10 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorFootprint
       refine ⟨H.activeStage_time_le tH, ?_⟩
       exact (H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le
     rw [hslabs j hf hl t htj]
-    apply pinching_restrictOpen
-    apply pinching_restrictOpen
+    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
+    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
     unfold backwardSurvivorSlabMetric
-    apply pinching_localPullMetric
+    apply DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric
     exact (H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
       hPhi (hpinch j hf hk.le) htj
 

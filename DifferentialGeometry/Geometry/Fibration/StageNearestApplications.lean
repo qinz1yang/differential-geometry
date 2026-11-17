@@ -50,17 +50,6 @@ local instance instMetricCC14_GAF3m {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-section Generic
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-
-theorem norm_id_sub_starProjection_le_of_finiteDimensional (W : Submodule ℝ H) :
-    ‖ContinuousLinearMap.id ℝ H - W.starProjection‖ ≤ 1 := by
-  rw [← Submodule.starProjection_orthogonal]
-  exact Wᗮ.starProjection_norm_le
-
-end Generic
-
 private theorem le_one_eighth_of_lt_one_fortieth_GAF3 {e : ℝ} (he : e < 1 / 40) :
     e ≤ 1 / 8 :=
   he.le.trans (by norm_num)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
 public import DifferentialGeometry.Geometry.Fibration.StageSmooth
 
@@ -100,7 +101,7 @@ theorem gafStage_package
           blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
             ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (pn z)) = 0 := by
   obtain ⟨hmem, hsmooth, hbounds⟩ :=
-    projected_stage_map (gafStageQ P.toLocalChartFamily P.zero st)
+    starProjection_comp_c1_bounds (gafStageQ P.toLocalChartFamily P.zero st)
     (gafCloud P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)) plane hplaneQ
     (gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero st) pn
     (fun x hx z hz => by

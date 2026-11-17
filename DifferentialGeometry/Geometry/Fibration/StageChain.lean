@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Fibration.StageCoreExports
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 

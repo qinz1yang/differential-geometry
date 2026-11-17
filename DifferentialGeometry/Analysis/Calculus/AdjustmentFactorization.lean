@@ -72,4 +72,25 @@ theorem contDiffAt_adjustmentMap_of_tube (Q : Submodule ℝ H) [Q.HasOrthogonalP
     filter_upwards [hmem] with w hw
     exact adjustmentMap_eq_of_notMem_tsupport Q a ψ hw
 
+theorem adjustmentMap_eventuallyEq_id (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+    (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
+    adjustmentMap Q P ψ =ᶠ[𝓝 y] id := by
+  have h0 : ψ =ᶠ[𝓝 y] 0 := notMem_tsupport_iff_eventuallyEq.mp hy
+  refine h0.mono fun z hz => ?_
+  rw [adjustmentMap_apply, hz]
+  simp
+
+theorem adjustmentMap_contDiffAt_of_contDiffAt_projection (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+    {P : H → H} {ψ : H → ℝ} {y : H} (hP : ContDiffAt ℝ ∞ P (Q.starProjection y))
+    (hψ : ContDiffAt ℝ ∞ ψ y) : ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y := by
+  have hQ : ContDiffAt ℝ ∞ (fun x => Q.starProjection x) y :=
+    Q.starProjection.contDiff.contDiffAt
+  have hPQ : ContDiffAt ℝ ∞ (fun x => P (Q.starProjection x)) y := hP.comp y hQ
+  exact contDiffAt_id.add (hψ.smul (hPQ.sub hQ))
+
+theorem adjustmentMap_contDiffAt_of_notMem (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+    (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
+    ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y :=
+  contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id Q P hy)
+
 end DifferentialGeometry.Analysis

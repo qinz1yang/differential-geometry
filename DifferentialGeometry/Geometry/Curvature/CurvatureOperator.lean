@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Curvature
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
 
 @[expose] public section
 
@@ -40,6 +41,35 @@ theorem metric_curvatureOperator_nonnegative (x : DifferentialGeometry.Geometry.
       (metric_eventually_radial hx) contDiff_warpingFunction hx
       (warpingFunction_pos (norm_pos_iff.mpr hx))
       (deriv_deriv_warpingFunction_nonpos (norm_nonneg x)) hslope
+
+theorem curvatureOperatorLowerBound_localPullMetric
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M]
+    [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+    [IsManifold ThreeModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric ThreeModel N) (f : M → N)
+    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (Phi : ℝ → ℝ)
+    (hpinch : ∀ x : N, curvatureOperatorLowerBoundAt g x
+      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
+    ∀ x : M, curvatureOperatorLowerBoundAt (localPullMetric g f hf) x
+      (metricAlgebraicCurvatureTensorAt (localPullMetric g f hf) x)
+      (Phi (metricScalarAt (localPullMetric g f hf) x)) := by
+  intro x
+  rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
+  exact hpinch (f x)
+
+theorem curvatureOperatorLowerBound_restrictOpen
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M)
+    (Phi : ℝ → ℝ)
+    (hpinch : ∀ x : M, curvatureOperatorLowerBoundAt g x
+      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
+    ∀ x : U, curvatureOperatorLowerBoundAt (g.restrictOpen U) x
+      (metricAlgebraicCurvatureTensorAt (g.restrictOpen U) x)
+      (Phi (metricScalarAt (g.restrictOpen U) x)) := by
+  rw [← DifferentialGeometry.localPullMetric_subtype_val]
+  exact curvatureOperatorLowerBound_localPullMetric g Subtype.val _ Phi hpinch
 
 end DifferentialGeometry.Geometry.Neck
 

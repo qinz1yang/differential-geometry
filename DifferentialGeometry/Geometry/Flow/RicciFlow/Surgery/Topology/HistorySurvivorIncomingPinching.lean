@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
@@ -23,35 +24,6 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
-
-theorem pinching_localPullMetric
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N) (f : M → N)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (Phi : ℝ → ℝ)
-    (hpinch : ∀ x : N, curvatureOperatorLowerBoundAt g x
-      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
-    ∀ x : M, curvatureOperatorLowerBoundAt (localPullMetric g f hf) x
-      (metricAlgebraicCurvatureTensorAt (localPullMetric g f hf) x)
-      (Phi (metricScalarAt (localPullMetric g f hf) x)) := by
-  intro x
-  rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
-  exact hpinch (f x)
-
-theorem pinching_restrictOpen
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M)
-    (Phi : ℝ → ℝ)
-    (hpinch : ∀ x : M, curvatureOperatorLowerBoundAt g x
-      (metricAlgebraicCurvatureTensorAt g x) (Phi (metricScalarAt g x))) :
-    ∀ x : U, curvatureOperatorLowerBoundAt (g.restrictOpen U) x
-      (metricAlgebraicCurvatureTensorAt (g.restrictOpen U) x)
-      (Phi (metricScalarAt (g.restrictOpen U) x)) := by
-  rw [← DifferentialGeometry.localPullMetric_subtype_val]
-  exact pinching_localPullMetric g Subtype.val _ Phi hpinch
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -81,9 +53,9 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
         (Phi (metricScalarAt (gflow t) x)) := by
   by_cases hlasttime : H.time last ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    exact pinching_restrictOpen (H.backwardSurvivorIncomingMetric first last hle G L t)
+    exact DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen (H.backwardSurvivorIncomingMetric first last hle G L t)
       (H.backwardSurvivorIncomingFootprint first last hle G K) Phi
-      (pinching_localPullMetric (L.extendedMetric t)
+      (DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric (L.extendedMetric t)
         (H.backwardSurvivorIncomingMap first last hle G)
         (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) Phi
         (L.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
@@ -103,13 +75,13 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorIncomingFootprint
       refine ⟨H.activeStage_time_le tH, ?_⟩
       exact (H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le
     rw [hslabs j hf hl t htj]
-    exact pinching_restrictOpen
+    exact DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen
       ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
         (H.backwardSurvivorIncomingDomain first last hle G))
       (H.backwardSurvivorIncomingFootprint first last hle G K) Phi
-      (pinching_restrictOpen (H.backwardSurvivorSlabMetric first last hle j hf hl t)
+      (DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_restrictOpen (H.backwardSurvivorSlabMetric first last hle j hf hl t)
         (H.backwardSurvivorIncomingDomain first last hle G) Phi
-        (pinching_localPullMetric ((H.event j).terminal.extendedMetric t)
+        (DifferentialGeometry.Geometry.Neck.curvatureOperatorLowerBound_localPullMetric ((H.event j).terminal.extendedMetric t)
           (H.backwardSurvivorTerminalMap first last hle j hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl) Phi
           ((H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative

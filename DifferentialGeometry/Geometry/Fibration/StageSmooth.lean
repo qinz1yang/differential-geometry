@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
 
 @[expose] public section
@@ -14,19 +16,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-
-theorem adjustmentMap_contDiffAt_of_contDiffAt_projection (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
-    {P : H → H} {ψ : H → ℝ} {y : H} (hP : ContDiffAt ℝ ∞ P (Q.starProjection y))
-    (hψ : ContDiffAt ℝ ∞ ψ y) : ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y := by
-  have hQ : ContDiffAt ℝ ∞ (fun x => Q.starProjection x) y :=
-    Q.starProjection.contDiff.contDiffAt
-  have hPQ : ContDiffAt ℝ ∞ (fun x => P (Q.starProjection x)) y := hP.comp y hQ
-  exact contDiffAt_id.add (hψ.smul (hPQ.sub hQ))
-
-theorem adjustmentMap_contDiffAt_of_notMem (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
-    (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
-    ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y :=
-  contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id Q P hy)
 
 variable {X : Type*}
 
@@ -74,44 +63,5 @@ theorem contMDiff_comp_of_contDiffAt {f : M → H} {Ψ : H → H}
     (hf : ContMDiff I 𝓘(ℝ, H) ∞ f) (hΨ : ∀ p, ContDiffAt ℝ ∞ Ψ (f p)) :
     ContMDiff I 𝓘(ℝ, H) ∞ (Ψ ∘ f) :=
   fun p => (hΨ p).contMDiffAt.comp p (hf p)
-
-theorem projected_stage_map (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
-    (r : H → ℝ) (plane : H → Submodule ℝ H) [∀ x, (plane x).HasOrthogonalProjection]
-    (hplane : ∀ x ∈ S, plane x ≤ Q) (hSQ : S ⊆ Q) (a : H → H) {Ξ : ℝ}
-    (ha : ∀ x ∈ S, ∀ z ∈ ball x (r x),
-      ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧ DifferentiableAt ℝ a z ∧
-        ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ) :
-    (∀ z, Q.starProjection (a z) ∈ Q) ∧
-      (∀ z, ContDiffAt ℝ ∞ a z → ContDiffAt ℝ ∞ (fun y => Q.starProjection (a y)) z) ∧
-      ∀ x ∈ S, ∀ z ∈ ball x (r x),
-        ‖Q.starProjection (a z) - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧
-        DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
-        ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - (plane x).starProjection‖ ≤ Ξ := by
-  refine ⟨fun z => Q.starProjection_apply_mem _, fun z hz =>
-    Q.starProjection.contDiff.contDiffAt.comp z hz, fun x hx z hz => ?_⟩
-  obtain ⟨hv, hd, hD⟩ := ha x hx z hz
-  have hfix : ∀ w ∈ Q, Q.starProjection w = w := fun w hw =>
-    Q.starProjection_eq_self_iff.mpr hw
-  have hmem : x + (plane x).starProjection (z - x) ∈ Q :=
-    Q.add_mem (hSQ hx) (hplane x hx ((plane x).starProjection_apply_mem _))
-  have hDcomp : fderiv ℝ (fun y => Q.starProjection (a y)) z =
-      Q.starProjection.comp (fderiv ℝ a z) :=
-    (Q.starProjection.hasFDerivAt.comp z hd.hasFDerivAt).fderiv
-  refine ⟨?_, (Q.starProjection.differentiableAt).comp z hd, ?_⟩
-  · rw [← hfix _ hmem, ← map_sub]
-    exact (Q.norm_starProjection_apply_le _).trans hv
-  · rw [hDcomp]
-    refine ContinuousLinearMap.opNorm_le_bound _ ((norm_nonneg _).trans hD) fun v => ?_
-    have hPi : Q.starProjection ((plane x).starProjection v) = (plane x).starProjection v :=
-      hfix _ (hplane x hx ((plane x).starProjection_apply_mem _))
-    have heq : (Q.starProjection.comp (fderiv ℝ a z) - (plane x).starProjection) v =
-        Q.starProjection ((fderiv ℝ a z - (plane x).starProjection) v) := by
-      simp only [sub_apply, ContinuousLinearMap.comp_apply, map_sub, hPi]
-    rw [heq]
-    calc ‖Q.starProjection ((fderiv ℝ a z - (plane x).starProjection) v)‖ ≤
-        ‖(fderiv ℝ a z - (plane x).starProjection) v‖ := Q.norm_starProjection_apply_le _
-      _ ≤ ‖fderiv ℝ a z - (plane x).starProjection‖ * ‖v‖ :=
-        ContinuousLinearMap.le_opNorm _ _
-      _ ≤ Ξ * ‖v‖ := mul_le_mul_of_nonneg_right hD (norm_nonneg v)
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection

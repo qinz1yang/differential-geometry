@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
 
 @[expose] public section
@@ -14,15 +16,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-
-omit [FiniteDimensional ℝ H] in
-theorem adjustmentMap_eventuallyEq_id (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
-    (P : H → H) {ψ : H → ℝ} {y : H} (hy : y ∉ tsupport ψ) :
-    adjustmentMap Q P ψ =ᶠ[𝓝 y] id := by
-  have h0 : ψ =ᶠ[𝓝 y] 0 := notMem_tsupport_iff_eventuallyEq.mp hy
-  refine h0.mono fun z hz => ?_
-  rw [adjustmentMap_apply, hz]
-  simp
 
 variable {X : Type*}
 
@@ -127,7 +120,7 @@ theorem stage_step_deriv_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     rw [mvfderiv_comp_apply_of_differentiableAt hf hΨ w]
     exact adjustmentMap_step_deriv Q (T := E') hPdz.1 hψdd.1
       (plane (Q.starProjection (F p))).starProjection (mvfderiv I f p) (mvfderiv I F p) w hb hΞ
-      hL hH₀ hρp (hN w) (hψI _) (norm_id_sub_starProjection_le_of_finiteDimensional _) hst.2.2 hψdd.2 hPdz.2
+      hL hH₀ hρp (hN w) (hψI _) (Submodule.norm_id_sub_starProjection_le _) hst.2.2 hψdd.2 hPdz.2
       (hfirst w) (hnormal hst.1 w) (hpriorD w)
   · have hev := adjustmentMap_eventuallyEq_id Q Pst hp
     have hΨ : DifferentiableAt ℝ (adjustmentMap Q Pst ψ) (f p) :=

@@ -172,4 +172,43 @@ theorem mvfderiv_comp_apply_of_differentiableAt {f : M → H} {Ψ : H → H'} {q
   rw [mvfderiv_comp_apply q hΨ.mdifferentiableAt hf w, mvfderiv_eq_fderiv]
   rfl
 
+theorem starProjection_comp_c1_bounds (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (S : Set H)
+    (r : H → ℝ) (plane : H → Submodule ℝ H) [∀ x, (plane x).HasOrthogonalProjection]
+    (hplane : ∀ x ∈ S, plane x ≤ Q) (hSQ : S ⊆ Q) (a : H → H) {Ξ : ℝ}
+    (ha : ∀ x ∈ S, ∀ z ∈ ball x (r x),
+      ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧ DifferentiableAt ℝ a z ∧
+        ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ) :
+    (∀ z, Q.starProjection (a z) ∈ Q) ∧
+      (∀ z, ContDiffAt ℝ ∞ a z → ContDiffAt ℝ ∞ (fun y => Q.starProjection (a y)) z) ∧
+      ∀ x ∈ S, ∀ z ∈ ball x (r x),
+        ‖Q.starProjection (a z) - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧
+        DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
+        ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - (plane x).starProjection‖ ≤ Ξ := by
+  refine ⟨fun z => Q.starProjection_apply_mem _, fun z hz =>
+    Q.starProjection.contDiff.contDiffAt.comp z hz, fun x hx z hz => ?_⟩
+  obtain ⟨hv, hd, hD⟩ := ha x hx z hz
+  have hfix : ∀ w ∈ Q, Q.starProjection w = w := fun w hw =>
+    Q.starProjection_eq_self_iff.mpr hw
+  have hmem : x + (plane x).starProjection (z - x) ∈ Q :=
+    Q.add_mem (hSQ hx) (hplane x hx ((plane x).starProjection_apply_mem _))
+  have hDcomp : fderiv ℝ (fun y => Q.starProjection (a y)) z =
+      Q.starProjection.comp (fderiv ℝ a z) :=
+    (Q.starProjection.hasFDerivAt.comp z hd.hasFDerivAt).fderiv
+  refine ⟨?_, (Q.starProjection.differentiableAt).comp z hd, ?_⟩
+  · rw [← hfix _ hmem, ← map_sub]
+    exact (Q.norm_starProjection_apply_le _).trans hv
+  · rw [hDcomp]
+    refine ContinuousLinearMap.opNorm_le_bound _ ((norm_nonneg _).trans hD) fun v => ?_
+    have hPi : Q.starProjection ((plane x).starProjection v) = (plane x).starProjection v :=
+      hfix _ (hplane x hx ((plane x).starProjection_apply_mem _))
+    have heq : (Q.starProjection.comp (fderiv ℝ a z) - (plane x).starProjection) v =
+        Q.starProjection ((fderiv ℝ a z - (plane x).starProjection) v) := by
+      simp only [sub_apply, ContinuousLinearMap.comp_apply, map_sub, hPi]
+    rw [heq]
+    calc ‖Q.starProjection ((fderiv ℝ a z - (plane x).starProjection) v)‖ ≤
+        ‖(fderiv ℝ a z - (plane x).starProjection) v‖ := Q.norm_starProjection_apply_le _
+      _ ≤ ‖fderiv ℝ a z - (plane x).starProjection‖ * ‖v‖ :=
+        ContinuousLinearMap.le_opNorm _ _
+      _ ≤ Ξ * ‖v‖ := mul_le_mul_of_nonneg_right hD (norm_nonneg v)
+
 end DifferentialGeometry.Analysis

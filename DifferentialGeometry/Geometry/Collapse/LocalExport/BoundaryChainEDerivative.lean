@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
@@ -91,7 +92,7 @@ theorem adjust_step_deriv_abstract {H : Type*} [NormedAddCommGroup H]
     DifferentiableAt ℝ (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ) y ∧
       ‖fderiv ℝ (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ) y u - u₀‖ ≤
         (a' * b * (Lc + H₀) + Ξ * (Lc + H₀) + ν + 2 * H₀) * N := by
-  obtain ⟨hPd, hcomp⟩ := norm_fderiv_starProjection_comp_sub_le Q L hda hLQ hder
+  obtain ⟨hPd, hcomp⟩ := Submodule.norm_fderiv_starProjection_comp_sub_le Q L hda hLQ hder
   have hId : ContinuousLinearMap.id ℝ H - L.starProjection = Lᗮ.starProjection := by
     rw [L.id_eq_sum_starProjection_self_orthogonalComplement, add_sub_cancel_left]
   have hmem : Q.starProjection y ∈ Q := Submodule.starProjection_apply_mem _ _
