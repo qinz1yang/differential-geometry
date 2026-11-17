@@ -17,8 +17,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsRCBA : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 

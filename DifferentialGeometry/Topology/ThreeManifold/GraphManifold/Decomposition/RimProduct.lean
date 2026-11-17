@@ -18,8 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1bR : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
 
 def RimProductAt {W : CompactCarrier.{u}}
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)

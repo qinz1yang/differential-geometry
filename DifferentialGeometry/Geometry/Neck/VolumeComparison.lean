@@ -18,17 +18,16 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Neck
 
 abbrev VolumeComparison.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev VolumeComparison.IC := (𝓡 2).prod 𝓘(ℝ)
 instance instMeasurableSpaceVolumeComparison {B : ℝ} : MeasurableSpace (openCylinder B) := borel (openCylinder B)
 private instance {B : ℝ} : BorelSpace (openCylinder B) := ⟨rfl⟩
 instance instMeasurableSpaceVolumeComparison2 {δ : ℝ} : MeasurableSpace (bufferedCylinder δ) := borel (bufferedCylinder δ)
 private instance {δ : ℝ} : BorelSpace (bufferedCylinder δ) := ⟨rfl⟩
 instance instSigmaCompactSpaceVolumeComparison {δ : ℝ} : SigmaCompactSpace (bufferedCylinder δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen VolumeComparison.IC (bufferedCylinder δ).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ).isOpen)
 instance instSigmaCompactSpaceVolumeComparison2 {B : ℝ} : SigmaCompactSpace (openCylinder B) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen VolumeComparison.IC (openCylinder B).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder B).isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -49,11 +48,11 @@ theorem volume_controlled_image_eq (d : normalizedDatum g x₀ δ k)
     {S : Set (openCylinder δ⁻¹)} (hS : MeasurableSet S) :
     riemannianVolumeMeasure I M g (d.controlledMap '' S) =
       ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)⁻¹) ^ 3 *
-        riemannianVolumeMeasure VolumeComparison.IC (openCylinder δ⁻¹) d.controlledMetric S := by
+        riemannianVolumeMeasure DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder δ⁻¹) d.controlledMetric S := by
   let h := scaleMetric (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos) d.controlledMetric
-  have hm (q : openCylinder δ⁻¹) (v w : TangentSpace VolumeComparison.IC q) :
+  have hm (q : openCylinder δ⁻¹) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
       h.inner q v w = g.inner (d.controlledMap q)
-        (mfderiv VolumeComparison.IC I d.controlledMap q v) (mfderiv VolumeComparison.IC I d.controlledMap q w) := by
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledMap q v) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledMap q w) := by
     change (metricScalarAt g x₀)⁻¹ * d.controlledMetric.inner q v w = _
     rw [d.controlledMetric_inner, ← mul_assoc, inv_mul_cancel₀ (ne_of_gt d.scalar_pos), one_mul]
   have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
@@ -66,14 +65,14 @@ theorem volume_image_eq (d : normalizedDatum g x₀ δ k)
     {S : Set (bufferedCylinder δ)} (hS : MeasurableSet S) :
     riemannianVolumeMeasure I M g (d.map '' S) =
       ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)⁻¹) ^ 3 *
-        riemannianVolumeMeasure VolumeComparison.IC (bufferedCylinder δ) d.normalizedMetric S := by
+        riemannianVolumeMeasure DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ) d.normalizedMetric S := by
   let h := scaleMetric (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos) d.normalizedMetric
-  have hm (q : bufferedCylinder δ) (v w : TangentSpace VolumeComparison.IC q) :
+  have hm (q : bufferedCylinder δ) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
       h.inner q v w = g.inner (d.map q)
-        (mfderiv VolumeComparison.IC I d.map q v) (mfderiv VolumeComparison.IC I d.map q w) := by
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map q v) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map q w) := by
     change (metricScalarAt g x₀)⁻¹ * d.normalizedMetric.inner q v w = _
     rw [d.normalizedMetric_inner, ← mul_assoc, inv_mul_cancel₀ (ne_of_gt d.scalar_pos), one_mul]
-  have hlocal : IsLocalDiffeomorph VolumeComparison.IC I ∞ d.map :=
+  have hlocal : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ d.map :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion
       (by rw [show Module.finrank ℝ E = 3 from Fact.out]; simp)
   have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
@@ -94,12 +93,12 @@ theorem volume_controlled_image_ge (d : normalizedDatum g x₀ δ k)
     {S : Set (openCylinder δ⁻¹)} (hS : MeasurableSet S) :
     ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
       ENNReal.ofReal ((1 - δ) ^ (3 / 2 : ℝ)) *
-        riemannianVolumeMeasure VolumeComparison.IC (openCylinder δ⁻¹)
+        riemannianVolumeMeasure DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder δ⁻¹)
           ((roundCylinderMetric (E := VolumeComparison.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)) S ≤
       riemannianVolumeMeasure I M g (d.controlledMap '' S) := by
   let g₀ := (roundCylinderMetric (E := VolumeComparison.E3) (n := 2)).restrictOpen (openCylinder δ⁻¹)
   have hpos : 0 < 1 - δ := sub_pos.mpr d.precision_lt_one
-  have hinner (q : openCylinder δ⁻¹) (_ : q ∈ S) (v : TangentSpace VolumeComparison.IC q) :
+  have hinner (q : openCylinder δ⁻¹) (_ : q ∈ S) (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
       (scaleMetric (1 - δ) hpos g₀).inner q v v ≤ 1 * d.controlledMetric.inner q v v := by
     rw [scaleMetric_inner, one_mul]
     exact (inner_bounds_of_metricDerivENormSupOn_lt g₀ d.controlledMetric
@@ -123,15 +122,15 @@ theorem volume_image_ge (d : normalizedDatum g x₀ δ k)
     {S : Set (bufferedCylinder δ)} (hS : MeasurableSet S) (hcontrol : S ⊆ controlledCylinder δ) :
     ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
       ENNReal.ofReal ((1 - δ) ^ (3 / 2 : ℝ)) *
-        riemannianVolumeMeasure VolumeComparison.IC (bufferedCylinder δ)
+        riemannianVolumeMeasure DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ)
           ((roundCylinderMetric (E := VolumeComparison.E3) (n := 2)).restrictOpen (bufferedCylinder δ)) S ≤
       riemannianVolumeMeasure I M g (d.map '' S) := by
-  let : IsManifold VolumeComparison.IC ∞ (bufferedCylinder δ) := inferInstance
+  let : IsManifold DifferentialGeometry.Geometry.Neck.CylinderModel ∞ (bufferedCylinder δ) := inferInstance
   let : T2Space (bufferedCylinder δ) := inferInstance
   let : IsManifold I 1 M := inferInstance
   let g₀ := (roundCylinderMetric (E := VolumeComparison.E3) (n := 2)).restrictOpen (bufferedCylinder δ)
   have hpos : 0 < 1 - δ := sub_pos.mpr d.precision_lt_one
-  have hinner (q : bufferedCylinder δ) (hq : q ∈ S) (v : TangentSpace VolumeComparison.IC q) :
+  have hinner (q : bufferedCylinder δ) (hq : q ∈ S) (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
       (scaleMetric (1 - δ) hpos g₀).inner q v v ≤ 1 * d.normalizedMetric.inner q v v := by
     rw [scaleMetric_inner, one_mul]
     exact (inner_bounds_of_metricDerivENormSupOn_lt g₀ d.normalizedMetric

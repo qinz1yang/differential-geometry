@@ -36,6 +36,7 @@ import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Group.Defs
 import all Mathlib.Topology.Algebra.UniformMulAction
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section
 
@@ -50,7 +51,6 @@ abbrev ClosedBallBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ClosedBallBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev ClosedBallBoundaryOrientation.S2 := Metric.sphere (0 : ClosedBallBoundaryOrientation.E3) 1
 abbrev ClosedBallBoundaryOrientation.Ball (L : ℝ) := {x : ClosedBallBoundaryOrientation.E3 // ‖x‖ ≤ L}
-abbrev ClosedBallBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 local instance ClosedBallBoundaryOrientation.instChartedSpaceE2BoundaryManifoldEuclideanSpaceRealFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceOfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace ClosedBallBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
@@ -62,7 +62,7 @@ def ClosedBallBoundaryOrientation.i2 : Fin 2 ≃ Fin (Module.finrank ℝ ClosedB
 
 def radialSphereNormalFrame {L : ℝ} (hL : 0 < L) (y : ClosedBallBoundaryOrientation.S2) : (ℝ × ClosedBallBoundaryOrientation.E2) ≃L[ℝ] ClosedBallBoundaryOrientation.E3 :=
   (ContinuousLinearEquiv.prodComm ℝ ℝ ClosedBallBoundaryOrientation.E2).trans
-    ((PartialDiffeomorph.isLocalDiffeomorphAt ClosedBallBoundaryOrientation.IC (𝓡 3) ∞
+    ((PartialDiffeomorph.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
       (euclideanPolarDiffeomorph (E := ClosedBallBoundaryOrientation.E3) (n := 2)) (x := (y, L)) hL).mfderivToContinuousLinearEquiv (by simp))
 
 theorem radialSphereNormalFrame_apply {L : ℝ} (hL : 0 < L) (y : ClosedBallBoundaryOrientation.S2) (t : ℝ) (v : ClosedBallBoundaryOrientation.E2) :

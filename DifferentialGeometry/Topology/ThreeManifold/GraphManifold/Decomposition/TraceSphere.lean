@@ -39,8 +39,6 @@ theorem sphere_corner_labels (e : (sphereRowsW sphereJunctions).edge.EdgeEnd) :
         (sphereRowsW sphereJunctions).baseTrace f}.ncard = 2 :=
   Rows.ncard_labels_rimBase _ e
 
-theorem sphere_edgeEnd_card_GTR : Nat.card (sphereRowsW sphereJunctions).edge.EdgeEnd = 4 :=
-  sphere_edgeEnd_card
 
 theorem sphere_ncard_labels_le_two (c : (sphereRowsW sphereJunctions).circle.Base) :
     {f : (sphereRowsW sphereJunctions).CircleFace |

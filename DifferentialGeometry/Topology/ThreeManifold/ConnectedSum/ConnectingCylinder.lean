@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 abbrev ConnectingCylinder.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ConnectingCylinder.S2 := Metric.sphere (0 : ConnectingCylinder.E3) 1
-abbrev ConnectingCylinder.CI := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 universe u v
 
@@ -94,9 +94,9 @@ def connectingCylinderOpen (q : connectingCylinderDomain) :
       constructor <;> linarith [q.property.2.1, q.property.2.2]⟩)
 
 theorem isLocalDiffeomorph_connectingCylinderOpen :
-    IsLocalDiffeomorph ConnectingCylinder.CI (𝓡 3) ∞ (connectingCylinderOpen c d a) := by
+    IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (connectingCylinderOpen c d a) := by
   let Q := (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold
-  let F : (ConnectingCylinder.S2 × ℝ) ≃ₘ⟮ConnectingCylinder.CI, ConnectingCylinder.CI⟯ (ConnectingCylinder.S2 × ℝ) :=
+  let F : (ConnectingCylinder.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinder.S2 × ℝ) :=
     Diffeomorph.fiberwiseAffine (fun _ => (1 / 4 : ℝ)) (fun _ => (-(1 / 2) : ℝ))
       contMDiff_const contMDiff_const (by intro; norm_num)
   have hF (q : ConnectingCylinder.S2 × ℝ) : F q = (q.1, (1 - 2 * q.2) / 4) := by
@@ -108,17 +108,17 @@ theorem isLocalDiffeomorph_connectingCylinderOpen :
       constructor <;> linarith [q.property.2.1, q.property.2.2]⟩)
   let U : TopologicalSpace.Opens (ConnectingCylinder.S2 × ℝ) :=
     ⟨univ ×ˢ (collarInterval : Set ℝ), isOpen_univ.prod collarInterval.isOpen⟩
-  have hloc : IsLocalDiffeomorph ConnectingCylinder.CI ConnectingCylinder.CI ∞ (fun q : connectingCylinderDomain => F q.val) := by
+  have hloc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ (fun q : connectingCylinderDomain => F q.val) := by
     intro q
     exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val connectingCylinderDomain q).comp
-      ConnectingCylinder.CI (ConnectingCylinder.S2 × ℝ) (F.isLocalDiffeomorph q.val)
+      DifferentialGeometry.Topology.Manifold.SphereCylinderModel (ConnectingCylinder.S2 × ℝ) (F.isLocalDiffeomorph q.val)
   have hmem : ∀ q : connectingCylinderDomain, F q.val ∈ U := by
     intro q
     rw [hF]
     exact ⟨mem_univ _, (phi q).2.property⟩
   have hlocU := fun q : connectingCylinderDomain =>
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem (hloc q)
-  let e : U ≃ₘ⟮ConnectingCylinder.CI, ConnectingCylinder.CI⟯ CollarDomain :=
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ CollarDomain :=
     { toFun q := (q.val.1, ⟨q.val.2, q.property.2⟩)
       invFun q := ⟨(q.1, q.2.val), mem_univ _, q.2.property⟩
       left_inv _ := rfl
@@ -127,14 +127,14 @@ theorem isLocalDiffeomorph_connectingCylinderOpen :
         apply ContMDiff.prodMk
         · exact contMDiff_fst.comp contMDiff_subtype_val
         · apply (ContMDiff.subtypeVal_comp_iff collarInterval _).mp
-          change ContMDiff ConnectingCylinder.CI 𝓘(ℝ) ∞ (fun q : U => q.val.2)
+          change ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel 𝓘(ℝ) ∞ (fun q : U => q.val.2)
           exact contMDiff_snd.comp contMDiff_subtype_val
       contMDiff_invFun := by
         apply (ContMDiff.subtypeVal_comp_iff U _).mp
         exact contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd) }
-  have hphi : IsLocalDiffeomorph ConnectingCylinder.CI ConnectingCylinder.CI ∞ phi := by
+  have hphi : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ phi := by
     intro q
-    have h := (hlocU q).comp ConnectingCylinder.CI CollarDomain (e.isLocalDiffeomorph _)
+    have h := (hlocU q).comp DifferentialGeometry.Topology.Manifold.SphereCylinderModel CollarDomain (e.isLocalDiffeomorph _)
     have heq : (fun q : connectingCylinderDomain => e ⟨F q.val, hmem q⟩) = phi := by
       funext q
       apply Prod.ext

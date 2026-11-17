@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Radi
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ abbrev CuttingAnnulusOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev CuttingAnnulusOrientation.S2 := Metric.sphere (0 : CuttingAnnulusOrientation.E3) 1
 abbrev CuttingAnnulusOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev CuttingAnnulusOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -28,7 +28,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CuttingAnnulusOrientation.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 
 include hdim hs in
 theorem cuttingCollarAmbient_mfderiv_bijective (b : ι × Bool)

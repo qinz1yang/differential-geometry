@@ -79,8 +79,7 @@ abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev SphereCylinderReturnDegree.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := E2 × ℝ
 abbrev SphereCylinderReturnDegree.S2 := Metric.sphere (0 : SphereCylinderReturnDegree.E3) 1
-abbrev SphereCylinderReturnDegree.IC := (𝓡 2).prod 𝓘(ℝ)
-private def referenceCylinderOrientation : SmoothOrientation SphereCylinderReturnDegree.IC (SphereCylinderReturnDegree.S2 × ℝ) :=
+private def referenceCylinderOrientation : SmoothOrientation DifferentialGeometry.Topology.Manifold.SphereCylinderModel (SphereCylinderReturnDegree.S2 × ℝ) :=
   roundCylinderSmoothOrientation
     (Orientation.reindex ℝ SphereCylinderReturnDegree.E3 (finCongr (by simp : 3 = Module.finrank ℝ SphereCylinderReturnDegree.E3))
       (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation)
@@ -89,19 +88,19 @@ def basis2 : Basis (Fin 2) ℝ E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBas
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace SphereCylinderReturnDegree.E3 M] [IsManifold (𝓡 3) ∞ M]
 
 def ambientNormalOrientation
-    (c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M) (p : SphereCylinderReturnDegree.S2 × ℝ) (hp : p ∈ c.source) :
     Orientation ℝ E2 (Fin 2) :=
   normalFirstOrientation ((LinearEquiv.prodComm ℝ ℝ E2).trans
-    ((c.isLocalDiffeomorphAt SphereCylinderReturnDegree.IC (𝓡 3) ∞ hp).mfderivToContinuousLinearEquiv
+    ((c.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ hp).mfderivToContinuousLinearEquiv
       (by simp)).toLinearEquiv) basis2
     (Orientation.reindex ℝ SphereCylinderReturnDegree.E3 (finCongr (by simp : Module.finrank ℝ SphereCylinderReturnDegree.E3 = 3)) (o.val (c p)))
 
 private theorem ambientNormalOrientation_eq_of_preserves
-    (c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M) (p : SphereCylinderReturnDegree.S2 × ℝ) (hp : p ∈ c.source)
     (h : tangentOrientationEquiv
-      ((c.isLocalDiffeomorphAt SphereCylinderReturnDegree.IC (𝓡 3) ∞ hp).mfderivToContinuousLinearEquiv
+      ((c.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ hp).mfderivToContinuousLinearEquiv
         (by simp)).toLinearEquiv (referenceCylinderOrientation.val p) = o.val (c p)) :
     ambientNormalOrientation c o p hp =
       (DifferentialGeometry.sphereOrientation 2 (by decide)).orientation p.1 := by
@@ -112,10 +111,10 @@ private theorem ambientNormalOrientation_eq_of_preserves
     (normalFirstOrientation_roundCylinderSmoothOrientation p.1 p.2 basis2)
 
 private theorem ambientNormalOrientation_eq_neg_of_reverses
-    (c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M) (p : SphereCylinderReturnDegree.S2 × ℝ) (hp : p ∈ c.source)
     (h : tangentOrientationEquiv
-      ((c.isLocalDiffeomorphAt SphereCylinderReturnDegree.IC (𝓡 3) ∞ hp).mfderivToContinuousLinearEquiv
+      ((c.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ hp).mfderivToContinuousLinearEquiv
         (by simp)).toLinearEquiv (referenceCylinderOrientation.val p) = -o.val (c p)) :
     ambientNormalOrientation c o p hp =
       -(DifferentialGeometry.sphereOrientation 2 (by decide)).orientation p.1 := by
@@ -127,7 +126,7 @@ private theorem ambientNormalOrientation_eq_neg_of_reverses
     (congrArg Neg.neg (normalFirstOrientation_roundCylinderSmoothOrientation p.1 p.2 basis2))
 
 theorem ambientNormalOrientation_map_of_negative_transition
-    (a c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (a c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M) (f : SphereCylinderReturnDegree.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereCylinderReturnDegree.S2)
     (r : ℝ) (ha : ∀ z, (z, r) ∈ a.source) (hc : ∀ z, (z, r) ∈ c.source)
     (hseam : ∀ z, a (z, r) = c (f z, r))
@@ -146,23 +145,23 @@ theorem ambientNormalOrientation_map_of_negative_transition
     rw [hseam]
     exact c.left_inv' (hc (f w))
   have hT := T.mdifferentiableAt (by simp) (hsource z)
-  let DA : EC ≃ₗ[ℝ] SphereCylinderReturnDegree.E3 := ((a.isLocalDiffeomorphAt SphereCylinderReturnDegree.IC (𝓡 3) ∞ (ha z)).mfderivToContinuousLinearEquiv
+  let DA : EC ≃ₗ[ℝ] SphereCylinderReturnDegree.E3 := ((a.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (ha z)).mfderivToContinuousLinearEquiv
     (by simp)).toLinearEquiv
   let DC : EC ≃ₗ[ℝ] SphereCylinderReturnDegree.E3 :=
-    ((c.isLocalDiffeomorphAt SphereCylinderReturnDegree.IC (𝓡 3) ∞ (hc (f z))).mfderivToContinuousLinearEquiv
+    ((c.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (hc (f z))).mfderivToContinuousLinearEquiv
     (by simp)).toLinearEquiv
-  let DT : EC →L[ℝ] EC := mfderiv SphereCylinderReturnDegree.IC SphereCylinderReturnDegree.IC T (z, r)
+  let DT : EC →L[ℝ] EC := mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel T (z, r)
   let F : E2 ≃ₗ[ℝ] E2 :=
     (f.mfderivToContinuousLinearEquiv (by simp) z).toLinearEquiv
   have hcomp (v : EC) : DC (DT v) = DA v := by
-    have hcT : MDifferentiableAt SphereCylinderReturnDegree.IC (𝓡 3) c (T (z, r)) := by
+    have hcT : MDifferentiableAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) c (T (z, r)) := by
       rw [hsection]
       exact c.mdifferentiableAt (by simp) (hc (f z))
     have hder := mfderiv_comp_apply (z, r) hcT hT v
     have hevent : (c ∘ T) =ᶠ[nhds (z, r)] a := by
       filter_upwards [T.open_source.mem_nhds (hsource z)] with y hy
       exact c.right_inv' hy.2
-    have heq := hevent.mfderiv_eq (I := SphereCylinderReturnDegree.IC) (I' := 𝓡 3)
+    have heq := hevent.mfderiv_eq (I := DifferentialGeometry.Topology.Manifold.SphereCylinderModel) (I' := 𝓡 3)
     rw [heq, hsection] at hder
     exact hder.symm
   have ht (v : E2) : DA (v, 0) = DC (F v, 0) := by
@@ -192,7 +191,7 @@ theorem ambientNormalOrientation_map_of_negative_transition
   exact h
 
 theorem ambientNormalOrientation_eq_or_eq_neg_on_unit
-    (c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M) (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source) :
     (∀ z t (ht : t ∈ Icc (0 : ℝ) 1),
       ambientNormalOrientation c o (z, t) (hc ⟨mem_univ _, ht⟩) =
@@ -247,7 +246,7 @@ private theorem preservesOrientation_of_normal_orientations
     exact (Module.Ray.ne_neg_self _ he.symm).elim
 
 private theorem ambientNormalOrientation_lower
-    (a c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (a c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M)
     (ha : ∀ z, (z, (0 : ℝ)) ∈ a.source) (hc : ∀ z, (z, (0 : ℝ)) ∈ c.source)
     (hzero : ∀ z, a (z, 0) = c (z, 0))
@@ -271,7 +270,7 @@ private theorem ambientNormalOrientation_lower
   exact h
 
 private theorem preservesOrientation_of_boundary_normal_relations
-    (a c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (a c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M)
     (ha : univ ×ˢ Icc (0 : ℝ) 1 ⊆ a.source)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source)
@@ -299,7 +298,7 @@ private theorem preservesOrientation_of_boundary_normal_relations
   exact preservesOrientation_of_normal_orientations f.symm A C haN' hcN' hlow hupp
 
 private theorem preservesOrientation_symm_of_closed_cylinder_return
-    (a c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (a c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M)
     (ha : univ ×ˢ Icc (0 : ℝ) 1 ⊆ a.source)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source)
@@ -329,7 +328,7 @@ private theorem preservesOrientation_symm_of_closed_cylinder_return
   exact preservesOrientation_of_boundary_normal_relations a c o ha hc f hlow hupp
 
 theorem sphereDiffeomorphDegree_eq_one_of_closed_cylinder_return
-    (a c : PartialDiffeomorph SphereCylinderReturnDegree.IC (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
+    (a c : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (SphereCylinderReturnDegree.S2 × ℝ) M ∞)
     (o : SmoothOrientation (𝓡 3) M)
     (ha : univ ×ˢ Icc (0 : ℝ) 1 ⊆ a.source)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source)

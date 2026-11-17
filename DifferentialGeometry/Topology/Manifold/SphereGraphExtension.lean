@@ -49,6 +49,7 @@ import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section
 
@@ -63,14 +64,13 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev SphereGraphExtension.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SphereGraphExtension.S2 := Metric.sphere (0 : SphereGraphExtension.E3) 1
 abbrev SphereGraphExtension.Cylinder := SphereGraphExtension.S2 × ℝ
-abbrev SphereGraphExtension.IC := (𝓡 2).prod 𝓘(ℝ)
 
-def verticalGraphField (h : SphereGraphExtension.S2 → ℝ) (χ : ℝ → ℝ) (p : SphereGraphExtension.Cylinder) : TangentSpace SphereGraphExtension.IC p :=
+def verticalGraphField (h : SphereGraphExtension.S2 → ℝ) (χ : ℝ → ℝ) (p : SphereGraphExtension.Cylinder) : TangentSpace DifferentialGeometry.Topology.Manifold.SphereCylinderModel p :=
   (χ p.2 * h p.1) • DifferentialGeometry.Geometry.Metric.cylinderAxis p
 
 private theorem verticalGraphField_smooth (h : SphereGraphExtension.S2 → ℝ) (hh : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ h)
     (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) :
-    ContMDiff SphereGraphExtension.IC SphereGraphExtension.IC.tangent ∞ (fun p => (⟨p, verticalGraphField h χ p⟩ : TangentBundle SphereGraphExtension.IC SphereGraphExtension.Cylinder)) :=
+    ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel.tangent ∞ (fun p => (⟨p, verticalGraphField h χ p⟩ : TangentBundle DifferentialGeometry.Topology.Manifold.SphereCylinderModel SphereGraphExtension.Cylinder)) :=
   ((hχ.contMDiff.comp contMDiff_snd).mul (hh.comp contMDiff_fst)).smul_section
     DifferentialGeometry.Geometry.Metric.contMDiff_cylinderAxis
 
@@ -102,7 +102,7 @@ theorem exists_supported_diffeomorph_eq_graph_shear
     (h : SphereGraphExtension.S2 → ℝ) (hh : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ h)
     (K : Set SphereGraphExtension.Cylinder) (hK : IsCompact K) (l u : ℝ)
     (htrack : ∀ p ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, l < p.2 + t * h p.1 ∧ p.2 + t * h p.1 < u) :
-    ∃ F : SphereGraphExtension.Cylinder ≃ₘ⟮SphereGraphExtension.IC, SphereGraphExtension.IC⟯ SphereGraphExtension.Cylinder,
+    ∃ F : SphereGraphExtension.Cylinder ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ SphereGraphExtension.Cylinder,
       (∀ p ∈ K, F p = (p.1, p.2 + h p.1)) ∧
       ∃ S : Set SphereGraphExtension.Cylinder, IsCompact S ∧ S ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Sᶜ ∧ EqOn F.symm id Sᶜ := by
@@ -144,7 +144,7 @@ theorem exists_supported_diffeomorph_eq_graph_collar
     (a r l u : ℝ)
     (ha : l < a - r ∧ a + r < u)
     (hhull : ∀ p : SphereGraphExtension.S2, l < a - r + h p ∧ a + r + h p < u) :
-    ∃ F : SphereGraphExtension.Cylinder ≃ₘ⟮SphereGraphExtension.IC, SphereGraphExtension.IC⟯ SphereGraphExtension.Cylinder,
+    ∃ F : SphereGraphExtension.Cylinder ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ SphereGraphExtension.Cylinder,
       (∀ (p : SphereGraphExtension.S2) (s : ℝ), |s| ≤ r → F (p, a + s) = (p, a + s + h p)) ∧
       ∃ S : Set SphereGraphExtension.Cylinder, IsCompact S ∧ S ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Sᶜ ∧ EqOn F.symm id Sᶜ := by

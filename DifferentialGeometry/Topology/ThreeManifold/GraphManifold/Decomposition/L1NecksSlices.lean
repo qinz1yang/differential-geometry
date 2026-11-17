@@ -18,8 +18,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1e : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
 
 def BallHandleCycle.rimSlice {W : CompactCarrier.{u}} (C : BallHandleCycle W) (k : Fin C.len)
     (b : Bool) : Set W.Carrier :=

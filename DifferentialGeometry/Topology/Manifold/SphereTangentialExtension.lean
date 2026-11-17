@@ -22,6 +22,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section
 
@@ -36,13 +37,12 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev SphereTangentialExtension.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev SphereTangentialExtension.S2 := Metric.sphere (0 : SphereTangentialExtension.E3) 1
 abbrev SphereTangentialExtension.Cylinder := SphereTangentialExtension.S2 × ℝ
-abbrev SphereTangentialExtension.IC := (𝓡 2).prod 𝓘(ℝ)
 
 def sphereAxialSuspension
     (J : ℝ → SphereTangentialExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTangentialExtension.S2)
     (hJ : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓡 2) ∞ (fun q : ℝ × SphereTangentialExtension.S2 => J q.1 q.2))
     (hJi : ContMDiff (𝓘(ℝ).prod (𝓡 2)) (𝓡 2) ∞ (fun q : ℝ × SphereTangentialExtension.S2 => (J q.1).symm q.2))
-    (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) : SphereTangentialExtension.Cylinder ≃ₘ⟮SphereTangentialExtension.IC, SphereTangentialExtension.IC⟯ SphereTangentialExtension.Cylinder where
+    (χ : ℝ → ℝ) (hχ : ContDiff ℝ ∞ χ) : SphereTangentialExtension.Cylinder ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ SphereTangentialExtension.Cylinder where
   toFun p := (J (χ p.2) p.1, p.2)
   invFun p := ((J (χ p.2)).symm p.1, p.2)
   left_inv p := Prod.ext ((J (χ p.2)).symm_apply_apply p.1) rfl
@@ -55,7 +55,7 @@ def sphereAxialSuspension
 theorem exists_supported_diffeomorph_eq_sphere_map_on_strip
     (η : SphereTangentialExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTangentialExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
     (a b l u : ℝ) (hla : l < a) (hbu : b < u) :
-    ∃ F : SphereTangentialExtension.Cylinder ≃ₘ⟮SphereTangentialExtension.IC, SphereTangentialExtension.IC⟯ SphereTangentialExtension.Cylinder,
+    ∃ F : SphereTangentialExtension.Cylinder ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ SphereTangentialExtension.Cylinder,
       (∀ (p : SphereTangentialExtension.S2) (s : ℝ), s ∈ Icc a b → F (p, s) = (η p, s)) ∧
       (∀ p : SphereTangentialExtension.Cylinder, (F p).2 = p.2) ∧
       ∃ S : Set SphereTangentialExtension.Cylinder, IsCompact S ∧ S ⊆ univ ×ˢ Ioo l u ∧

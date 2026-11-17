@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interio
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section
 
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.Topology.SphericalCutCapTransition
 
 universe u
 abbrev CapComponentDiffeomorph.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 abbrev N := E.capped.component
 abbrev ep := E.cutCapVertex
@@ -24,7 +24,7 @@ abbrev Raw := Quot (fun x y => ∃ a,
   PairedBallGluing.seamRel (N E) (ep E) (ch E) (CapComponentQuotient.hd E) a boundaryAttachment x y)
 
 private def uncappingSeamCoordinates :
-    Diffeomorph IC IC SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
+    Diffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
   toFun p := (p.val.1, ⟨p.val.2, p.property.2⟩)
   invFun p := ⟨(p.1,p.2.val),mem_univ _,p.2.property⟩
   left_inv _ := rfl
@@ -37,7 +37,7 @@ private def uncappingSeamCoordinates :
       ((contMDiff_snd.comp contMDiff_subtype_val).contMDiffAt)
   contMDiff_invFun := by
     intro p
-    change ContMDiffAt IC IC ∞
+    change ContMDiffAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞
       (fun p : ConnectedSumQuotient.CollarDomain =>
         (⟨(p.1,p.2.val),mem_univ _,p.2.property⟩ : SelfAttachment.directSeamDomain)) p
     exact DifferentialGeometry.codRestr_contMDiffAt
@@ -216,7 +216,7 @@ private theorem capRaw_homeomorph_local
           (fun _ => boundaryAttachment)))
     (hseam :
       let _ := charts
-      ∀ a z, IsLocalDiffeomorphAt IC (𝓡 3) ∞
+      ∀ a z, IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
         (PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment) a)
         ⟨(z,0),mem_univ _,by norm_num [SelfAttachment.directSeamDomain]⟩) :
@@ -252,7 +252,7 @@ private theorem capRaw_homeomorph_local
       funext x
       exact congrArg U (E.pairedBallUncappingHomeomorph_allSeam a x)
     have hg := (uncappingSeamCoordinates.isLocalDiffeomorph p).comp (𝓡 3) M.Carrier (hUs a z)
-    have hh : IsLocalDiffeomorphAt IC (𝓡 3) ∞
+    have hh : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
         (H ∘ PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment) a) p := heq.symm ▸ hg
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hh (hseam a z)
@@ -268,7 +268,7 @@ theorem exists_pairedBallQuotient_diffeomorph
           (fun _ => boundaryAttachment)))
     (hseam :
       let _ := charts
-      ∀ a z, IsLocalDiffeomorphAt IC (𝓡 3) ∞
+      ∀ a z, IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
         (PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment) a)
         ⟨(z,0),mem_univ _,by norm_num [SelfAttachment.directSeamDomain]⟩) :

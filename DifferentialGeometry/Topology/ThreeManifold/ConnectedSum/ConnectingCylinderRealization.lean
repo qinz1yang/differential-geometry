@@ -15,7 +15,6 @@ namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 abbrev ConnectingCylinderRealization.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ConnectingCylinderRealization.S2 := Metric.sphere (0 : ConnectingCylinderRealization.E3) 1
-abbrev ConnectingCylinderRealization.CI := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 universe u v w
 
@@ -254,7 +253,7 @@ private theorem connectingCylinderOpen_local_equation
 private theorem isLocalDiffeomorphAt_cylinder_of_germs
     (H : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier → P)
     (f₀ : M.Carrier → P) (f₁ : N.Carrier → P)
-    (T : PartialDiffeomorph ConnectingCylinderRealization.CI I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hT : ∀ q : ConnectingCylinderRealization.S2 × unitInterval, H (connectingCylinder c d a q) = T (q.1,q.2.val))
     (hL : ∀ x, H (outerLeft c d a x) = f₀ x.val.val)
@@ -267,10 +266,10 @@ private theorem isLocalDiffeomorphAt_cylinder_of_germs
     IsLocalDiffeomorphAt (𝓡 3) I ∞ H (connectingCylinder c d a q) := by
   let p : connectingCylinderDomain := ⟨(q.1,q.2.val), mem_univ _, by
       constructor <;> linarith [q.2.property.1,q.2.property.2]⟩
-  have hloc : IsLocalDiffeomorphAt ConnectingCylinderRealization.CI I ∞ (fun r : connectingCylinderDomain => T r.val) p :=
+  have hloc : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (fun r : connectingCylinderDomain => T r.val) p :=
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val connectingCylinderDomain p).comp I P
       (T.isLocalDiffeomorphAt _ _ ∞ (hTs ⟨mem_univ _,q.2.property⟩))
-  have hcomp : IsLocalDiffeomorphAt ConnectingCylinderRealization.CI I ∞ (H ∘ connectingCylinderOpen c d a) p :=
+  have hcomp : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (H ∘ connectingCylinderOpen c d a) p :=
     DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
       (connectingCylinderOpen_local_equation c d a H f₀ f₁ T hT hL hR hzero hone q) hloc
   have hh := DifferentialGeometry.isLocalDiffeomorphAt_of_comp hcomp
@@ -281,7 +280,7 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_collar_equations
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph ConnectingCylinderRealization.CI I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
@@ -380,7 +379,7 @@ private theorem exists_outerPunctured_of_not_mem_ball_image (x : M.Carrier)
 private theorem exists_outer_caps_cylinder_germ_matching
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph ConnectingCylinderRealization.CI I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
@@ -390,7 +389,7 @@ private theorem exists_outer_caps_cylinder_germ_matching
       T (q.1,q.2.val) = F₀ x.val.val → q.2 = 0 ∧ outerLeftBoundary c q.1 = x)
     (hcross₁ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
       T (q.1,q.2.val) = F₁ x.val.val → q.2 = 1 ∧ outerRightBoundary d a q.1 = x) :
-    ∃ G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮ConnectingCylinderRealization.CI, ConnectingCylinderRealization.CI⟯ (ConnectingCylinderRealization.S2 × ℝ),
+    ∃ G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ),
       G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 ∧
       (∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0)) ∧ (∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1)) ∧
       (∀ z : ConnectingCylinderRealization.S2, (fun q => T (G q)) =ᶠ[𝓝 (z,0)]
@@ -476,7 +475,7 @@ private theorem exists_outer_caps_cylinder_germ_matching
 
 omit [TopologicalSpace P] in
 private theorem cylinder_cross_reparametrization
-    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮ConnectingCylinderRealization.CI, ConnectingCylinderRealization.CI⟯ (ConnectingCylinderRealization.S2 × ℝ))
+    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ))
     (hGb : G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1)
     (hG0 : ∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0))
     (hG1 : ∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1))
@@ -515,7 +514,7 @@ private theorem cylinder_cross_reparametrization
 
 omit [TopologicalSpace P] in
 private theorem range_cylinder_reparametrization
-    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮ConnectingCylinderRealization.CI, ConnectingCylinderRealization.CI⟯ (ConnectingCylinderRealization.S2 × ℝ))
+    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ))
     (hGb : G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1)
     (T : ConnectingCylinderRealization.S2 × ℝ → P) :
     range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (G (q.1,q.2.val))) =
@@ -538,7 +537,7 @@ private theorem exists_diffeomorph_of_reparametrized_cylinder
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph ConnectingCylinderRealization.CI I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
@@ -551,7 +550,7 @@ private theorem exists_diffeomorph_of_reparametrized_cylinder
     (hcover : range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (q.1,q.2.val)) ∪
       (range (fun x : outerPunctured c => F₀ x.val.val) ∪
         range (fun x : outerPunctured d => F₁ x.val.val)) = univ)
-    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮ConnectingCylinderRealization.CI, ConnectingCylinderRealization.CI⟯ (ConnectingCylinderRealization.S2 × ℝ))
+    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ))
     (hGb : G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1)
     (hG0 : ∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0))
     (hG1 : ∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1))
@@ -588,7 +587,7 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_cover
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph ConnectingCylinderRealization.CI I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
@@ -603,7 +602,7 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_cover
         range (fun x : outerPunctured d => F₁ x.val.val)) = univ)
     (hzero : ∀ z : ConnectingCylinderRealization.S2, T (z,0) = F₀ (outerLeftBoundary c z).val.val)
     (hone : ∀ z : ConnectingCylinderRealization.S2, T (z,1) = F₁ (outerRightBoundary d a z).val.val) :
-    ∃ G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮ConnectingCylinderRealization.CI, ConnectingCylinderRealization.CI⟯ (ConnectingCylinderRealization.S2 × ℝ),
+    ∃ G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ),
       G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 ∧
       (∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0)) ∧ (∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1)) ∧
     ∃ D : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier ≃ₘ⟮𝓡 3, I⟯ P,

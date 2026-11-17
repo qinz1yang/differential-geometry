@@ -32,7 +32,7 @@ namespace DifferentialGeometry.Topology.SphericalCutCapTransition
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private def seamCoordinates :
-    Diffeomorph IC IC SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
+    Diffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
   toFun p := (p.val.1, ⟨p.val.2, p.property.2⟩)
   invFun p := ⟨(p.1, p.2.val), mem_univ _, p.2.property⟩
   left_inv _ := rfl
@@ -45,7 +45,7 @@ private def seamCoordinates :
       ((contMDiff_snd.comp contMDiff_subtype_val).contMDiffAt)
   contMDiff_invFun := by
     intro p
-    change ContMDiffAt IC IC ∞
+    change ContMDiffAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞
       (fun p : ConnectedSumQuotient.CollarDomain =>
         (⟨(p.1, p.2.val), mem_univ _, p.2.property⟩ : SelfAttachment.directSeamDomain)) p
     exact DifferentialGeometry.codRestr_contMDiffAt
@@ -74,7 +74,7 @@ theorem exists_pairedBallQuotient_diffeomorph_core
           E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment)))
     (hseam :
       let _ := charts
-      ∀ a z, IsLocalDiffeomorphAt IC (𝓡 3) ∞
+      ∀ a z, IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
         (PairedBallGluing.allSeamChart E.capped.component E.cutCapVertex
           (fun a t => E.capComponentBallChart (a, t))
           E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) a)
@@ -129,7 +129,7 @@ theorem exists_pairedBallQuotient_diffeomorph_core
         funext x
         exact congrArg U (E.pairedBallUncappingHomeomorph_allSeam a x)
       have hg := (seamCoordinates.isLocalDiffeomorph p).comp (𝓡 3) M.Carrier (hUs a z)
-      have hh : IsLocalDiffeomorphAt IC (𝓡 3) ∞
+      have hh : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
           (H ∘ PairedBallGluing.allSeamChart E.capped.component E.cutCapVertex
             (fun a t => E.capComponentBallChart (a, t))
             E.pairwise_disjoint_capComponentBallChart_image (fun _ => boundaryAttachment) a) p :=

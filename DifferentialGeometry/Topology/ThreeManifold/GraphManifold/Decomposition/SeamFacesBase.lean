@@ -188,8 +188,7 @@ abbrev SphereShared : Type := {σ : Rw.SharedFace // Rw.sharedShape σ = .sphere
 
 abbrev TorusShared : Type := {σ : Rw.SharedFace // Rw.sharedShape σ = .torus}
 
-instance finite_sharedFace_GSF : Finite Rw.SharedFace :=
-  Rw.finite_sharedFace
+attribute [local instance] Rows.finite_sharedFace
 
 def sphereCount : ℕ := Nat.card Rw.SphereShared
 

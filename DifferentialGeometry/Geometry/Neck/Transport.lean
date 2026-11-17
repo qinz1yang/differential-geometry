@@ -36,7 +36,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
-abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)]
@@ -60,10 +59,10 @@ theorem transported_scalar (D : M ≃ₘ⟮I, J⟯ N) (x : M) :
 
 omit [Fact (Module.finrank ℝ F = 3)] [J.Boundaryless] in
 theorem transported_tensor (d : normalizedDatum g x₀ δ k)
-    (D : M ≃ₘ⟮I, J⟯ N) (q : bufferedCylinder δ) (v w : TangentSpace IC q) :
+    (D : M ≃ₘ⟮I, J⟯ N) (q : bufferedCylinder δ) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
     (Diffeomorph.pullbackMetricCross g D.symm).inner ((D ∘ d.map) q)
-      (mfderiv IC J (D ∘ d.map) q v) (mfderiv IC J (D ∘ d.map) q w) =
-      g.inner (d.map q) (mfderiv IC I d.map q v) (mfderiv IC I d.map q w) := by
+      (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel J (D ∘ d.map) q v) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel J (D ∘ d.map) q w) =
+      g.inner (d.map q) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map q v) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map q w) := by
   have hcomp : (D.symm ∘ (D ∘ d.map) : bufferedCylinder δ → M) = d.map := by
     funext p; exact D.symm_apply_apply (d.map p)
   have hd := mfderiv_comp q
@@ -72,7 +71,7 @@ theorem transported_tensor (d : normalizedDatum g x₀ δ k)
   rw [hcomp] at hd
   rw [Diffeomorph.pullbackMetricCross_inner (E := F) (F := E) (H := H') (G := H)
       (M := N) (N := M) (I := J) (J := I) g D.symm ((D ∘ d.map) q)
-      (mfderiv IC J (D ∘ d.map) q v) (mfderiv IC J (D ∘ d.map) q w)]
+      (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel J (D ∘ d.map) q v) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel J (D ∘ d.map) q w)]
   have hv := congrArg (fun A => A v) hd
   have hw := congrArg (fun A => A w) hd
   exact (congrArg₂ (fun a b => g.inner (D.symm (D (d.map q))) a b) hv.symm hw.symm).trans
@@ -81,9 +80,9 @@ theorem transported_tensor (d : normalizedDatum g x₀ δ k)
 def transported (d : normalizedDatum g x₀ δ k) (D : M ≃ₘ⟮I, J⟯ N) :
     normalizedDatum (Diffeomorph.pullbackMetricCross g D.symm) (D x₀) δ k := by
   let φ : bufferedCylinder δ → N := D ∘ d.map
-  have hs : ContMDiff IC J ∞ φ := D.contMDiff.comp d.smooth
+  have hs : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel J ∞ φ := D.contMDiff.comp d.smooth
   have hi : Injective φ := D.injective.comp d.injective
-  have hm : ∀ q, Injective (mfderiv IC J φ q) := by
+  have hm : ∀ q, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel J φ q) := by
     intro q
     rw [show φ = D ∘ d.map from rfl,
       mfderiv_comp q (D.contMDiff.mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) (d.map q))
