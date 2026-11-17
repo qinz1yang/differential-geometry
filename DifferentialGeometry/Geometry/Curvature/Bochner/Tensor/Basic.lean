@@ -5,6 +5,10 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
 
 @[expose] public section
 
@@ -1711,6 +1715,104 @@ theorem ricci_norm_heat_eq_of_bochner_components
   ring
 
 end RicciNorm
+
+theorem two_mul_inner_nabla_product_eq_inner_grad_tensorNormSqAt
+    [FiniteDimensional Real E]
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    [T2Space M]
+    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (scalar : Real -> M -> Real)
+    (RicSec :
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) 2)
+    (nablaRicSec :
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) 3)
+    (duRicNorm :
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) 1)
+    (t : Real) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (hinv : MetricInverseInBasis (I := I) (G.metric t) x basis gInv)
+    (hmc : IsMetricCompatible (I := I) (G.connection t) (G.metric t))
+    (hRicNabla :
+      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
+        (M := M) 2 (G.connection t) RicSec nablaRicSec)
+    (hdu :
+      DuFieldRealizes (I := I)
+        (fun y : M => tensorNormSqAt (I := I) (G.metric t) y (RicSec y))
+        duRicNorm) :
+    2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
+          (Tensor0SSpace.product
+            (differential1FormFun (I := I) (scalar t) x)
+            (RicSec x)) =
+      (G.metric t).inner x
+        (gradientAt (I := I) G t
+          (fun y : M =>
+            tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
+        (gradientAt (I := I) G t (scalar t) x) := by
+  let W : TangentSpace I x := gradientAt (I := I) G t (scalar t) x
+  let normFun : M -> Real :=
+    fun y : M => tensorNormSqAt (I := I) (G.metric t) y (RicSec y)
+  have hcontract :
+      inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
+          (Tensor0SSpace.product
+            (differential1FormFun (I := I) (scalar t) x)
+            (RicSec x)) =
+        inner0S (I := I) (G.metric t) x 2
+          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+              (nablaRicSec x))
+            (cotangentSharp (I := I) (G.metric t) x
+              (differential1FormFun (I := I) (scalar t) x)))
+          (RicSec x) := by
+    exact inner0S_three_product_right (I := I) (G.metric t) x
+      basis gInv hinv (nablaRicSec x)
+      (differential1FormFun (I := I) (scalar t) x)
+      (RicSec x)
+  have hsharp :
+      cotangentSharp (I := I) (G.metric t) x
+          (differential1FormFun (I := I) (scalar t) x) = W := by
+    simpa [W, gradientAt] using
+      cotangentSharp_differential1FormFun_eq_gradientFun
+        (I := I) (G.metric t) (scalar t) x
+  have hduNorm :=
+    du_tensorNormSqAt (I := I) (G.connection t) (G.metric t) hmc
+      RicSec nablaRicSec hRicNabla duRicNorm hdu (x := x) W
+  have hinner_du :
+      2 * inner0S (I := I) (G.metric t) x 2
+          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+              (nablaRicSec x)) W)
+          (RicSec x) =
+        duRicNorm x (fun _ : Fin 1 => W) := by
+    rw [hduNorm]
+    simp [inner02, tensor02FreezeNabla_eq_curry]
+  have hdu_grad :
+      duRicNorm x (fun _ : Fin 1 => W) =
+        (G.metric t).inner x (gradientAt (I := I) G t normFun x) W := by
+    rw [hdu x]
+    change
+      differential1FormFun (I := I) normFun x (fun _ : Fin 1 => W) =
+        (G.metric t).inner x (gradientAt (I := I) G t normFun x) W
+    simpa [gradientAt] using
+      differential1FormFun_apply_eq_inner_gradientFun
+        (I := I) (G.metric t) normFun x W
+  calc
+    2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
+          (Tensor0SSpace.product
+            (differential1FormFun (I := I) (scalar t) x)
+            (RicSec x))
+        = 2 * inner0S (I := I) (G.metric t) x 2
+            ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
+                (nablaRicSec x)) W)
+            (RicSec x) := by
+              rw [hcontract, hsharp]
+    _ = duRicNorm x (fun _ : Fin 1 => W) := hinner_du
+    _ = (G.metric t).inner x (gradientAt (I := I) G t normFun x) W := hdu_grad
+    _ = (G.metric t).inner x
+        (gradientAt (I := I) G t
+          (fun y : M => tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
+        (gradientAt (I := I) G t (scalar t) x) := rfl
 
 end
 

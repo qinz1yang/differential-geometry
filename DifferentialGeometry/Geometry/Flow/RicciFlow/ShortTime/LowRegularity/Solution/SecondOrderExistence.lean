@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.MetricSmallness
+public import DifferentialGeometry.Analysis.Integration.Lp.Isometry
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.Actions
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
@@ -604,8 +605,9 @@ theorem exists_compatible_second_order_solution_with_contraction
     rfl
   have hfnorm : ‖f‖ = ‖gforce‖ := by
     rw [hfdef]
-    exact norm_congrLp (I := I) (M := M) g
-      (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) gforce
+    exact ContinuousLinearMap.norm_compLpL_of_norm_map
+      (tensorHsCongrL (I := I) (M := M) g 0 2 (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num))
+      (fun x => by rw [tensorHsCongrL_apply, norm_tensorHsCongr]) gforce
   have hfP : ‖f‖ ≤ P / 4 := by
     rw [hfnorm]
     refine hgf.trans ?_

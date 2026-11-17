@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Loca
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
 @[expose] public section
 
 set_option autoImplicit false
@@ -150,7 +151,7 @@ theorem exists_metricNoncollapsed_of_parabolic_of_curvatureOperator_nonnegative
       have hv' : v ∈ Ioo (-T) 0 := ⟨by linarith only [hr'T, hv.1], hv.2⟩
       have h := hG.scalarTime (K := Ioo (-T) 0) (t := v) hv' (fun w hw => ⟨hw.1, hw.2.le⟩) y
       exact h.differentiableAt (Ioo_mem_nhds hv'.1 hv'.2)
-    refine le_two_mul_of_abs_deriv_le_mul_sq_of_continuousOn_of_right_le hB0 hK hcont hdiffAt
+    refine DifferentialGeometry.Analysis.le_two_mul_of_abs_deriv_le_mul_sq hB0 hK hcont hdiffAt
       ?_ ((hR0 y (hball' hy)).trans (by linarith only [hBdef, le_max_right q 0])) hlen
     intro v hv hBv
     have hv' : v ∈ Ioo (-T) 0 := ⟨by linarith only [hr'T, hv.1], hv.2⟩

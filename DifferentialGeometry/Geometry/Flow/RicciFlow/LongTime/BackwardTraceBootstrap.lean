@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 
 @[expose] public section
 
@@ -159,8 +160,16 @@ theorem boot (H : ObservedHistory.{u}) {a' ae t a : Icc (0 : ℝ) H.horizon}
         C / ((w : ℝ) - ae) * (H.stageMetric (H.activeStage w) w).inner z x x := by
     intro w haw hwt hlt z hz x
     have hb := hRm w (ha'e.trans haw) (hwt.trans hta) z hz
-    obtain ⟨hB0, hB2⟩ := Real.sqrt_le_iff.mp hb
-    have hR := ricci_le_of_rm (H.stageMetric (H.activeStage w) w) z hB0 hB2 x
+    have hB0 : 0 ≤ B / r ^ 2 := (Real.sqrt_nonneg _).trans hb
+    have hR : ricciTensor (H.stageMetric (H.activeStage w) w) z x x ≤
+        3 * (B / r ^ 2) * (H.stageMetric (H.activeStage w) w).inner z x x := by
+      have h1 := abs_ricciTensor_apply_le_finrank_mul_norm (I := ThreeModel)
+        (H.stageMetric (H.activeStage w) w) z x
+      have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+      rw [hfin] at h1
+      exact (le_abs_self _).trans (h1.trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hb (by norm_num))
+        (metric_inner_self_nonneg (H.stageMetric (H.activeStage w) w) z x)))
     have hg := metric_inner_self_nonneg (H.stageMetric (H.activeStage w) w) z x
     have hsub : 0 < (w : ℝ) - ae := sub_pos.mpr hlt
     have hcoef : 3 * (B / r ^ 2) ≤ C / ((w : ℝ) - ae) := by

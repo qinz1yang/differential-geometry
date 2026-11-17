@@ -18,34 +18,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_stable_level (Q : ℝ → ℕ → Prop) (hmono : ∀ a b n, b ≤ a → Q a n → Q b n)
-    (Kth w : ℝ) (hKth : 1 ≤ Kth) (hw : 0 < w) (hne : ∃ n, Q w n) :
-    ∃ wstar : ℝ, 0 < wstar ∧ Kth * wstar ≤ w ∧ ∀ n, Q wstar n → ∃ m ≤ n, Q (Kth * wstar) m := by
-  classical
-  have hK0 : 0 < Kth := lt_of_lt_of_le one_pos hKth
-  have hlev : ∀ j : ℕ, w / Kth ^ j ≤ w := fun j => div_le_self hw.le (one_le_pow₀ hKth)
-  have hex : ∀ j : ℕ, ∃ n, Q (w / Kth ^ j) n := fun j => by
-    obtain ⟨n, hn⟩ := hne
-    exact ⟨n, hmono _ _ _ (hlev j) hn⟩
-  have hKK : ∀ j : ℕ, Kth * (w / Kth ^ (j + 1)) = w / Kth ^ j := by
-    intro j
-    rw [pow_succ]
-    field_simp
-  obtain ⟨j, hj⟩ : ∃ j, Nat.find (hex j) ≤ Nat.find (hex (j + 1)) := by
-    by_contra h
-    simp only [not_exists, not_le] at h
-    have hd : ∀ j, Nat.find (hex j) + j ≤ Nat.find (hex 0) := by
-      intro j
-      induction j with
-      | zero => simp
-      | succ j ih => have := h j; omega
-    have := hd (Nat.find (hex 0) + 1)
-    omega
-  refine ⟨w / Kth ^ (j + 1), div_pos hw (pow_pos hK0 _), (hKK j).le.trans (hlev j), fun n hn => ?_⟩
-  refine ⟨Nat.find (hex j), hj.trans (Nat.find_min' (hex (j + 1)) hn), ?_⟩
-  rw [hKK j]
-  exact Nat.find_spec (hex j)
-
 theorem exists_new_model_at_level {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)

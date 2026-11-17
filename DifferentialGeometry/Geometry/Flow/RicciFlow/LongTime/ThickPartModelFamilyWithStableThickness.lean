@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSlack
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -493,7 +494,8 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
             ((fam i).2.2.2.2 _ hj '' riemannianBallOf (fam i).1.metric (fam i).1.basepoint R) := by
       by_contra hc
       exact hD fun w hw S hS he => hc ⟨w, hw, S, hS, he⟩
-    obtain ⟨wstar, hwstar, hKw, hstab⟩ := exists_stable_level
+    obtain ⟨wstar, hwstar, hKw, hstab⟩ :=
+      DifferentialGeometry.Analysis.exists_stable_level_of_anti_mono
       (fun ℓ m => ∃ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
         IsWThickSequence S' ℓ ∧ PointedSmoothConverges S' H' ∧
         (∀ (i : Fin n) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : (fam i).2.1 ≤ (S'.slices j).time,

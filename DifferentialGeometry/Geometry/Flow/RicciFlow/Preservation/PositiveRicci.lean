@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
@@ -1913,22 +1914,15 @@ theorem pinchRough_hessMetric
   rw [metricTensorField_apply]
   simp
 
-theorem scalarSmoothSec
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun x : M => S.scalar t x) := by
-  simpa [SolutionOn.scalar, SolutionFamily.scalar] using
-    metricScalar_smooth (I := I) (M := M) (S.base.metric t)
-
 noncomputable def scalarDuSec
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     OneFormSection (I := I) (M := M) :=
   duSec (I := I) (fun x : M => S.scalar t x)
-    (scalarSmoothSec (I := I) S t)
+    (by
+      simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+        metricScalar_smooth (I := I) (M := M) (S.base.metric t))
 
 noncomputable def scalarHessSec
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -1936,7 +1930,10 @@ noncomputable def scalarHessSec
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     TwoTensorSection (I := I) (M := M) :=
   hessianSec (I := I) (S.base.connection t) (ricciCovInf (I := I) S t)
-    (fun x : M => S.scalar t x) (scalarSmoothSec (I := I) S t)
+    (fun x : M => S.scalar t x)
+    (by
+      simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+        metricScalar_smooth (I := I) (M := M) (S.base.metric t))
 
 noncomputable def scalarMetric1Sec
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -2011,7 +2008,10 @@ theorem scalarHessTrace_eq_lap
       (scalarLap_smooth (I := I) (M := M)
         (cov := S.base.connection t) (ricciCovInf (I := I) S t)
         (g := S.base.metric t) (ricciMetricComp (I := I) S t)
-        (f := fun y : M => S.scalar t y) (scalarSmoothSec (I := I) S t)
+        (f := fun y : M => S.scalar t y)
+        (by
+          simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+            metricScalar_smooth (I := I) (M := M) (S.base.metric t))
         (x := x))
   have htrace :=
     ScalarLaplacianRealizesTraceAt.eq_trace (I := I)
@@ -2275,7 +2275,10 @@ theorem scalarMetric1Sec_realizes
       2 (S.base.connection t)
       (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
-        (fun x : M => S.scalar t x) (scalarSmoothSec (I := I) S t)
+        (fun x : M => S.scalar t x)
+        (by
+          simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+            metricScalar_smooth (I := I) (M := M) (S.base.metric t))
         (metricTensorField (I := I) (S.base.metric t)))
       (scalarMetric1Sec (I := I) S t) := by
   intro X x slots
@@ -2298,7 +2301,7 @@ theorem scalarMetric1Sec_realizes
   let f : M -> Real := fun y : M => S.scalar t y
   let mfun : M -> Real := fun y : M => metricSec y (fun a : Fin 2 => V a y)
   have hf : MDifferentiableAt I 𝓘(Real, Real) f x :=
-    (scalarSmoothSec (I := I) S t).contMDiffAt.mdifferentiableAt (by simp)
+    (metricScalar_smooth (I := I) (M := M) (S.base.metric t)).contMDiffAt.mdifferentiableAt (by simp)
   have hm : MDifferentiableAt I 𝓘(Real, Real) mfun x := by
     exact (tensor0SField_eval_smooth_slots_contMDiffAt
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -2323,7 +2326,11 @@ theorem scalarMetric1Sec_realizes
       (I := I) (M := M) (S.base.connection t) X V
       (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
-        f (scalarSmoothSec (I := I) S t) metricSec) x
+        f
+        (by
+          simpa [f, SolutionOn.scalar, SolutionFamily.scalar] using
+            metricScalar_smooth (I := I) (M := M) (S.base.metric t))
+        metricSec) x
   have hdu :
       scalarDuSec (I := I) S t x (fun _ : Fin 1 => X x) =
         mvfderiv (I := I) f x (X x) := by
@@ -2361,7 +2368,11 @@ theorem scalarMetric1Sec_realizes
             2 (S.base.connection t) X
             (tensor0SFieldSmulByFun (𝕜 := Real) (E := E) (H := H)
               (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (s := 2)
-              f (scalarSmoothSec (I := I) S t) metricSec) x slots := by
+              f
+              (by
+                simpa [f, SolutionOn.scalar, SolutionFamily.scalar] using
+                  metricScalar_smooth (I := I) (M := M) (S.base.metric t))
+              metricSec) x slots := by
           rw [← hslots]
           rw [hnabla]
           simp only [tensor0SField_smulByFun_apply,

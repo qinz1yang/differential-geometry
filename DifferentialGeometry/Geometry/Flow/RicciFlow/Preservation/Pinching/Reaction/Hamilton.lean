@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 @[expose] public section
 
@@ -198,117 +199,6 @@ theorem ricciGradCoupleSq_exp_inner
   rw [← hnabla, ← hric, hgradOne]
 
 omit [Module.Finite ℝ E] in
-theorem ricciMixed_eq_gradNorm
-    [FiniteDimensional Real E]
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    [T2Space M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (scalar : Real -> M -> Real)
-    (RicSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (n := (∞ : WithTop ℕ∞)) 2)
-    (nablaRicSec :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (n := (∞ : WithTop ℕ∞)) 3)
-    (duRicNorm :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (n := (∞ : WithTop ℕ∞)) 1)
-    (t : Real) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) (G.metric t) x basis gInv)
-    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-      (I := I) (G.connection t) (G.metric t))
-    (hRicNabla :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
-        (M := M) 2 (G.connection t) RicSec nablaRicSec)
-    (hdu :
-      DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I)
-        (fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
-          (RicSec y))
-        duRicNorm) :
-    2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
-          (Tensor0SSpace.product
-            (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) (scalar t) x)
-            (RicSec x)) =
-      (G.metric t).inner x
-        (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t
-          (fun y : M =>
-            DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
-        (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x) := by
-  let W : TangentSpace I x :=
-    DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x
-  let normFun : M -> Real :=
-    fun y : M => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y
-                   (RicSec y)
-  have hcontract :
-      inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
-          (Tensor0SSpace.product
-            (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) (scalar t) x)
-            (RicSec x)) =
-        inner0S (I := I) (G.metric t) x 2
-          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
-              (nablaRicSec x))
-            (cotangentSharp (I := I) (G.metric t) x
-              (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) (scalar t)
-                x)))
-          (RicSec x) := by
-    exact inner0S_three_product_right (I := I) (G.metric t) x
-      basis gInv hinv (nablaRicSec x)
-      (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) (scalar t) x)
-        (RicSec x)
-  have hsharp :
-      cotangentSharp (I := I) (G.metric t) x
-          (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) (scalar t) x) =
-            W := by
-    simpa [W, DifferentialGeometry.Geometry.Curvature.gradientAt] using
-      DifferentialGeometry.Geometry.Curvature.cotangentSharp_differential1FormFun_eq_gradientFun
-        (I := I) (G.metric t) (scalar t) x
-  have hduNorm :=
-    DifferentialGeometry.Geometry.Curvature.du_tensorNormSqAt (I := I) (G.connection t) (G.metric t) hmc
-      RicSec nablaRicSec hRicNabla duRicNorm hdu (x := x) W
-  have hinner_du :
-      2 * inner0S (I := I) (G.metric t) x 2
-          ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
-              (nablaRicSec x)) W)
-          (RicSec x) =
-        duRicNorm x (fun _ : Fin 1 => W) := by
-    rw [hduNorm]
-    simp [DifferentialGeometry.Geometry.Curvature.inner02,
-      DifferentialGeometry.Geometry.Curvature.tensor02FreezeNabla_eq_curry]
-  have hdu_grad :
-      duRicNorm x (fun _ : Fin 1 => W) =
-        (G.metric t).inner x
-          (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t normFun x) W := by
-    rw [hdu x]
-    change
-      DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) normFun x
-          (fun _ : Fin 1 => W) =
-        (G.metric t).inner x
-          (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t normFun x) W
-    simpa [DifferentialGeometry.Geometry.Curvature.gradientAt] using
-      DifferentialGeometry.Geometry.Operator.differential1FormFun_apply_eq_inner_gradientFun
-        (I := I) (G.metric t) normFun x W
-  calc
-    2 * inner0S (I := I) (G.metric t) x 3 (nablaRicSec x)
-          (Tensor0SSpace.product
-            (DifferentialGeometry.Geometry.Operator.differential1FormFun (I := I) (scalar t) x)
-            (RicSec x))
-        = 2 * inner0S (I := I) (G.metric t) x 2
-            ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
-                (nablaRicSec x)) W)
-            (RicSec x) := by
-              rw [hcontract, hsharp]
-    _ = duRicNorm x (fun _ : Fin 1 => W) := hinner_du
-    _ = (G.metric t).inner x
-          (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t normFun x) W := hdu_grad
-    _ = (G.metric t).inner x
-        (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t
-          (fun y : M =>
-            DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (G.metric t) y (RicSec y)) x)
-        (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t (scalar t) x) := rfl
-
-omit [Module.Finite ℝ E] in
 theorem ricciMixed_eq_tfGrad
     [FiniteDimensional Real E]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -367,7 +257,8 @@ theorem ricciMixed_eq_tfGrad
                    (RicSec y)
   let sqFun : M -> Real := fun y : M => R y * R y
   have hraw :=
-    ricciMixed_eq_gradNorm (I := I) G scalar RicSec nablaRicSec duRicNorm
+    DifferentialGeometry.Geometry.Curvature.two_mul_inner_nabla_product_eq_inner_grad_tensorNormSqAt
+      (I := I) G scalar RicSec nablaRicSec duRicNorm
       t x basis gInv hinv hmc hRicNabla hdu
   have htfFun :
       traceFreeRicciNormSq scalar ricciNormSq t =

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 
 @[expose] public section
 
@@ -27,32 +28,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem ricci_le_of_rm {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (z : M) {K : ℝ} (hK : 0 ≤ K)
-    (hrm : normSq0S g z 4 (metricRm04At g z) ≤ K ^ 2) (w : TangentSpace ThreeModel z) :
-    ricciTensor g z w w ≤ 3 * K * g.inner z w w := by
-  have hKr (a b c : TangentSpace ThreeModel z) :
-      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) z a b c)
-        (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) z a b c)) ≤
-        K * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) * Real.sqrt (g.inner z c c) := by
-    apply (Real.sqrt_le_iff).mpr
-    refine ⟨by positivity, ?_⟩
-    calc
-      _ ≤ K ^ 2 * g.inner z a a * g.inner z b b * g.inner z c c :=
-        riemannOp_normSq_le_of_rmNormSq_le g z hrm a b c
-      _ = _ := by
-        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (metric_inner_self_nonneg g z a),
-          Real.sq_sqrt (metric_inner_self_nonneg g z b),
-          Real.sq_sqrt (metric_inner_self_nonneg g z c)]
-  have hh := abs_ricciTensor_le_of_riemannOp_le g hKr w w
-  simp only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace], Nat.cast_ofNat]
-    at hh
-  calc ricciTensor g z w w ≤ |ricciTensor g z w w| := le_abs_self _
-    _ ≤ 3 * K * Real.sqrt (g.inner z w w) * Real.sqrt (g.inner z w w) := hh
-    _ = 3 * K * g.inner z w w := by
-      rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg g z w)]
 
 theorem margins {r0 B δ C : ℝ} (hr0 : 0 < r0) (hB : 0 < B) (hδ : 0 < δ)
     (hδs : δ ≤ r0 ^ 2 / (64 * (B + 16))) (hC : C = (3 * B + 48) * δ / r0 ^ 2) :
@@ -152,8 +127,15 @@ theorem traced_region (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon
           (H.activeStage_mono (hvw.trans hwt))) (20 * (1 * r0)) :=
       lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal (by linarith))
     have hb := hrm v (haa.trans hav) (hvw.trans hwt) hv_ge z hz20
-    obtain ⟨hB0, hB2⟩ := Real.sqrt_le_iff.mp hb
-    have hR := ricci_le_of_rm (H.stageMetric (H.activeStage v) v) z hB0 hB2 w'
+    have hR : ricciTensor (H.stageMetric (H.activeStage v) v) z w' w' ≤
+        3 * (B / r0 ^ 2) * (H.stageMetric (H.activeStage v) v).inner z w' w' := by
+      have h1 := abs_ricciTensor_apply_le_finrank_mul_norm (I := ThreeModel)
+        (H.stageMetric (H.activeStage v) v) z w'
+      have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
+      rw [hfin] at h1
+      exact (le_abs_self _).trans (h1.trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hb (by norm_num))
+        (metric_inner_self_nonneg (H.stageMetric (H.activeStage v) v) z w')))
     have hg := metric_inner_self_nonneg (H.stageMetric (H.activeStage v) v) z w'
     have hsub : 0 < (v : ℝ) - a'' := by linarith
     have hvw' : (v : ℝ) ≤ w := hvw

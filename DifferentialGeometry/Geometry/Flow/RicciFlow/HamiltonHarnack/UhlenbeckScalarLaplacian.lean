@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.M
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTrace
 public import DifferentialGeometry.Geometry.Operator.HessianPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
@@ -36,7 +37,10 @@ theorem scalarHessSec_metricTrace_tensor0SPullbackCLE_eq_laplacianAt
       laplacianAt (flowG (I := I) S) t (S.scalar t) y := by
   exact metricTracePair0SAt_tensor0SPullbackCLE_hessianSec
     (S.base.connection t) (ricciCovInf S t) gSource (S.family.metric t)
-    (ricciMetricComp S t) (fun z => S.scalar t z) (scalarSmoothSec S t) e hiso
+    (ricciMetricComp S t) (fun z => S.scalar t z)
+    (by
+      simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+        DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.base.metric t)) e hiso
 
 theorem hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
     [I.Boundaryless]
@@ -134,13 +138,19 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
   intro clock ht
   refine ⟨?_, ?_, ?_⟩
   · intro x X
-    exact tensor0SPullbackCLE_duSec_apply _ (scalarSmoothSec S clock.time)
+    exact tensor0SPullbackCLE_duSec_apply _
+      (by
+        simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+          DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.base.metric clock.time))
       (ι clock.time x).toLinearEquiv X
   · intro x X tail
     exact multilinear_pullback_eq_hessianSec (ι clock.time)
       ((hι clock.time ht).of_le (by norm_num))
       (S.base.connection clock.time) (ricciCovInf S clock.time)
-      (fun z => S.scalar clock.time z) (scalarSmoothSec S clock.time) x X tail
+      (fun z => S.scalar clock.time z)
+      (by
+        simpa [SolutionOn.scalar, SolutionFamily.scalar] using
+          DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.base.metric clock.time)) x X tail
   · intro x
     exact ⟨hamiltonMAt_metricTrace_tensor0SPullbackCLE_eq_scalarHessian_trace
         S hS clock (hJD ht) (S.family.metric s) (ι clock.time x).toLinearEquiv

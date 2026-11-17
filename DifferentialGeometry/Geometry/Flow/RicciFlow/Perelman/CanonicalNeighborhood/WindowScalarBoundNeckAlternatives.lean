@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
 @[expose] public section
 
 set_option autoImplicit false
@@ -401,7 +402,7 @@ theorem exists_uniform_scalar_bound_on_openClosed_window_of_neck_alternatives :
       have hwin : ∀ τ ∈ Icc a' 0, ∀ x : P.M, metricScalarAt (G τ) x ≤ 2 * B := by
         intro τ hτ x
         rcases le_total τ a with hτa | hτa
-        · refine le_two_mul_of_abs_deriv_le_mul_sq_of_continuousOn_of_right_le
+        · refine DifferentialGeometry.Analysis.le_two_mul_of_abs_deriv_le_mul_sq
             (u := fun w => metricScalarAt (G w) x) hB (NNReal.coe_nonneg Ctime)
             ((hcontx x).mono fun w hw => ⟨ha'mem.trans_le hw.1, hw.2.trans ha0⟩)
             (fun v hv => hdiffAt v ⟨ha'mem.trans hv.1, hv.2.trans_le ha0⟩ x) ?_

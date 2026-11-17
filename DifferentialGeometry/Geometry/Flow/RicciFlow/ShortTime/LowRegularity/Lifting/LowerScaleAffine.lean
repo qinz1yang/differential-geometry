@@ -110,23 +110,15 @@ private theorem duhamelH3_ae
         (0 : TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2)) f)
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_congrLp (g : SmoothRiemannianMetric I M) {a b T : ℝ} (h : a = b)
-    (u : timeL2 (TensorHs (I := I) (M := M) g 0 2 a) T) :
-    ‖(tensorHsCongrL (I := I) (M := M) g 0 2 h).compLpL 2 (timeMeasure T) u‖ =
-      ‖u‖ := by
-  exact ContinuousLinearMap.norm_compLpL_of_norm_map
-    (tensorHsCongrL (I := I) (M := M) g 0 2 h)
-    (fun x => by rw [tensorHsCongrL_apply, norm_tensorHsCongr]) u
-
-omit [BoundarylessManifold I M] in
 theorem norm_duhamelH3_le
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ‖duhamelH3 (I := I) (M := M) g hT f‖ ≤ (1 + T) * ‖f‖ :=
   le_trans
-    (le_of_eq (norm_congrLp (I := I) (M := M) g _ _))
+    (le_of_eq (ContinuousLinearMap.norm_compLpL_of_norm_map
+      (tensorHsCongrL (I := I) (M := M) g 0 2 _)
+      (fun x => by rw [tensorHsCongrL_apply, norm_tensorHsCongr]) _))
     (norm_maximalRegularityDuhamelSolutionField_zero_le (I := I) (M := M) (g₀ := g) hT f)
 
 omit [BoundarylessManifold I M] in

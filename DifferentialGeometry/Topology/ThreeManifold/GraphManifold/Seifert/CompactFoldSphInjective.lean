@@ -179,12 +179,6 @@ theorem sin_nonneg_sphInj {θ φ : ℝ} (h0 : 0 ≤ φ) (h1 : φ ≤ θ) (hθ : 
   exact ⟨Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith),
     Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)⟩
 
-theorem nonneg_of_mul_pos_right_sphInj {W P Q : ℝ} (hP : 0 < P) (hQ : 0 ≤ Q) (h : W * P = Q) :
-    0 ≤ W := by
-  by_contra hW
-  have := mul_neg_of_neg_of_pos (not_le.1 hW) hP
-  linarith
-
 namespace CompactShape
 
 variable {σ : CompactShape}
@@ -396,8 +390,8 @@ theorem sphInjArcOne_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
   constructor
   · have e := wallSide_one_eq_rotOne_sph hs (σ.sphInjArcOne ρ φ)
     rw [hr, HypFold.hyp_im_polar] at e
-    exact nonneg_of_mul_pos_right_sphInj (by positivity)
-      (mul_nonneg (mul_nonneg hρ0 s1) (Complex.normSq_nonneg _)) e
+    exact nonneg_of_mul_nonneg_left
+      (e.symm ▸ mul_nonneg (mul_nonneg hρ0 s1) (Complex.normSq_nonneg _)) (by positivity)
   · by_cases h2 : 1 + σ.vertexTwo * σ.sphInjArcOne ρ φ = 0
     · rw [wallSide_two_eq_sph hs, h2, Complex.normSq_zero, mul_zero]
     · have h2' : 1 + conj σ.vertexTwo * σ.sphInjArcOne ρ φ ≠ 0 := by rwa [conj_vertexTwo_sph]
@@ -420,8 +414,8 @@ theorem sphInjArcTwo_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
   constructor
   · have e := wallSide_zero_eq_rotTwo_sph hs (σ.sphInjArcTwo ρ φ)
     rw [hr, im_exp_conj_ofReal_mul_exp_sphInj] at e
-    exact nonneg_of_mul_pos_right_sphInj (by positivity)
-      (mul_nonneg (mul_nonneg hρ0 s2) (Complex.normSq_nonneg _)) e
+    exact nonneg_of_mul_nonneg_left
+      (e.symm ▸ mul_nonneg (mul_nonneg hρ0 s2) (Complex.normSq_nonneg _)) (by positivity)
   · rw [wallSide_two_eq_sph hs, hr, HypFold.hyp_im_polar]
     exact mul_nonneg (mul_nonneg hρ0 s1) (Complex.normSq_nonneg _)
 

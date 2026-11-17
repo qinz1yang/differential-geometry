@@ -5,6 +5,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.SpecificLimits.Basic
+import all Mathlib.Data.Nat.Find
 
 @[expose] public section
 
@@ -47,5 +48,34 @@ theorem eventually_threshold_le {T₁ B : ℝ} (hT₁ : T₁ < 1)
     tendsto_atTop_mono hR (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   exact eventually_max_le_sub_div_of_tendsto_atTop
     (a := 1) hT₁ (Filter.Eventually.of_forall hσ) hRtop (Filter.Eventually.of_forall hT₀)
+
+theorem exists_stable_level_of_anti_mono (Q : ℝ → ℕ → Prop)
+    (hmono : ∀ a b n, b ≤ a → Q a n → Q b n)
+    (Kth w : ℝ) (hKth : 1 ≤ Kth) (hw : 0 < w) (hne : ∃ n, Q w n) :
+    ∃ wstar : ℝ, 0 < wstar ∧ Kth * wstar ≤ w ∧ ∀ n, Q wstar n → ∃ m ≤ n, Q (Kth * wstar) m := by
+  classical
+  have hK0 : 0 < Kth := lt_of_lt_of_le one_pos hKth
+  have hlev : ∀ j : ℕ, w / Kth ^ j ≤ w := fun j => div_le_self hw.le (one_le_pow₀ hKth)
+  have hex : ∀ j : ℕ, ∃ n, Q (w / Kth ^ j) n := fun j => by
+    obtain ⟨n, hn⟩ := hne
+    exact ⟨n, hmono _ _ _ (hlev j) hn⟩
+  have hKK : ∀ j : ℕ, Kth * (w / Kth ^ (j + 1)) = w / Kth ^ j := by
+    intro j
+    rw [pow_succ]
+    field_simp
+  obtain ⟨j, hj⟩ : ∃ j, Nat.find (hex j) ≤ Nat.find (hex (j + 1)) := by
+    by_contra h
+    simp only [not_exists, not_le] at h
+    have hd : ∀ j, Nat.find (hex j) + j ≤ Nat.find (hex 0) := by
+      intro j
+      induction j with
+      | zero => simp
+      | succ j ih => have := h j; omega
+    have := hd (Nat.find (hex 0) + 1)
+    omega
+  refine ⟨w / Kth ^ (j + 1), div_pos hw (pow_pos hK0 _), (hKK j).le.trans (hlev j), fun n hn => ?_⟩
+  refine ⟨Nat.find (hex j), hj.trans (Nat.find_min' (hex (j + 1)) hn), ?_⟩
+  rw [hKK j]
+  exact Nat.find_spec (hex j)
 
 end DifferentialGeometry.Analysis
