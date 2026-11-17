@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

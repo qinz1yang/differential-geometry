@@ -46,7 +46,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open Bundle _root_.Manifold Set
+open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
