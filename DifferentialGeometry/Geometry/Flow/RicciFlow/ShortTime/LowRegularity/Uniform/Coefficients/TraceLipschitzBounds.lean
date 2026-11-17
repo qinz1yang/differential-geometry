@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseLipschitzBounds
 
 @[expose] public section
@@ -24,7 +25,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Elliptic
   (integrable_riemannianFiberNormSq_toSection)
 open DifferentialGeometry.Analysis.Sobolev
-  (metricComparisonDifferenceEndomorphismField inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc iteratedCovGrad
+  (endoSlotZeroCcTensor_sub metricComparisonDifferenceEndomorphismField inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc iteratedCovGrad
    iteratedCovGrad_zero
    normSq_le_integral_of_pointwise_fiberNormSq_le_rs
    norm_le_of_pointwise_fiberNormSq_bound_rs riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq

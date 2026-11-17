@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 
@@ -15,6 +16,8 @@ set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 namespace DifferentialGeometry
+
+open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
 namespace RicciFlow
 namespace IntrinsicSpectral
 open DifferentialGeometry.Analysis.Elliptic

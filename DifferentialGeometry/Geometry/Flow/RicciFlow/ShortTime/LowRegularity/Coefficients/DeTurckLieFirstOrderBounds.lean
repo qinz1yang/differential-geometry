@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.LowOrderKappaBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
@@ -26,6 +28,8 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -652,60 +656,6 @@ private theorem sharp_eq_insert
     (inverseMetricSharpFib (I := I) g₁ x om)]
   rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
   rw [g₀.symm x w (inverseMetricSharpFib (I := I) g₁ x om)]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem metricComparisonEndomorphismField_diff_split
-    (g₀ g₁ : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
-      metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ x from by
-          rw [ContMDiffSection.coe_add]
-          rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x =
-      metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x from rfl]
-  rw [metricComparisonEndomorphismField_apply,
-    metricComparisonEndomorphism_eq_diff_add_id (I := I) g₀ g₁ x v]
-  rw [show metricComparisonEndomorphism (I := I) g₀ g₀ x v = v from by
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-theorem endoSlotZeroCcTensor_add
-    (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ s (A + B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s A).toSection x +
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x from by
-          rw [SmoothCcTensor.toSection_add]
-          rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by
-    rw [ContMDiffSection.coe_add]
-    rfl]
-  rw [slotInsertEndoFib_add_left, add_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

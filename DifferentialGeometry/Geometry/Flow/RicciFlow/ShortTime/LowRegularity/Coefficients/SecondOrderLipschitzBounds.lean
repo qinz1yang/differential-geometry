@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
@@ -24,6 +27,8 @@ open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundl
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+
+open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
@@ -496,21 +501,6 @@ private theorem monoExt_jet_c2
   rw [monoExtC2, rsperm_jet_c2]
   exact slot4_jet_c2 (I := I) (M := M) g S
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem metricComparisonEndomorphism_comp_eq_id
-    (a b : SmoothRiemannianMetric I M) (x : M) :
-    (metricComparisonEndomorphism (I := I) a b x).comp
-        (metricComparisonEndomorphism (I := I) b a x) =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    metricComparisonEndomorphism_apply, metricComparisonEndomorphism_apply]
-  rw [g0FlatCLM_inverseMetricSharpFib (I := I) a x
-    (g0FlatCLM (I := I) b x v)]
-  rw [inverseMetricSharpFib_g0FlatCLM (I := I) b x v]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem metricComparisonEndomorphism_sub_eq_neg_comp_symmRaiseEndo
@@ -577,11 +567,15 @@ theorem metricComparisonEndomorphism_sub_eq_neg_comp_symmRaiseEndo
                       (symmRaiseEndo (I := I) (M := M) g U))
     exact congrArg (fun F => F x) hs
   have hFTC : FT * RT = 1 := by
-    simpa only [FT, RT, ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def] using
-      metricComparisonEndomorphism_comp_eq_id (I := I) (M := M) g gT x
+    simpa only [FT, RT, ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def,
+      metricComparisonEndomorphism] using
+      DifferentialGeometry.Geometry.Metric.metricComparisonEndomorphism_comp_eq_id
+        (I := I) (M := M) gT g x
   have hUCF : RU * FU = 1 := by
-    simpa only [RU, FU, ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def] using
-      metricComparisonEndomorphism_comp_eq_id (I := I) (M := M) gU g x
+    simpa only [RU, FU, ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def,
+      metricComparisonEndomorphism] using
+      DifferentialGeometry.Geometry.Metric.metricComparisonEndomorphism_comp_eq_id
+        (I := I) (M := M) g gU x
   change FT - FU = -(FT.comp (P.comp FU))
   rw [show FT.comp (P.comp FU) = FT * P * FU by
     simp only [ContinuousLinearMap.mul_def, ContinuousLinearMap.comp_assoc]]
@@ -3392,120 +3386,6 @@ private theorem ricciRad_pair
       _ ≤ (2 * (K₁ + K₂) * N) ^ 2 := by
         exact two_mul_mul_sq_add_mul_sq_le hK₁ hK₂ hN
   exact ricciRad_scaled_sq_bound hsum
-
-theorem invGeomOp_lip
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ (T U : SmoothCcTensor g 0 2)
-        (gT gU : SmoothRiemannianMetric I M),
-        (∀ (y : M) (v w : TangentSpace I y),
-          gT.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g T y v w) →
-        (∀ (y : M) (v w : TangentSpace I y),
-          gU.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ‖appHs (I := I) (M := M) g 4 4 2
-              (endoSlotZeroCcTensor (I := I) (M := M) g 3
-                (metricComparisonDifferenceEndomorphismField (I := I) g gT)) -
-            appHs (I := I) (M := M) g 4 4 2
-              (endoSlotZeroCcTensor (I := I) (M := M) g 3
-                (metricComparisonDifferenceEndomorphismField (I := I) g gU))‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
-  obtain ⟨ρLip, C, hρLip, hC, hLip⟩ :=
-    exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound (I := I) (M := M) hDim g
-  obtain ⟨ρCore, _, hρCore, _, hCore⟩ :=
-    exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
-  let ρ : ℝ := min ρLip ρCore
-  have hρ : 0 < ρ := lt_min hρLip hρCore
-  refine ⟨ρ, C, hρ, hC, ?_⟩
-  intro T U gT gU hTtie hUtie hT hU
-  let TH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T
-  let UH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U
-  have hTLip : ‖TH2‖ ≤ ρLip :=
-    hT.trans (min_le_left ρLip ρCore)
-  have hULip : ‖UH2‖ ≤ ρLip :=
-    hU.trans (min_le_left ρLip ρCore)
-  have hTCore : ‖TH2‖ ≤ ρCore :=
-    hT.trans (min_le_right ρLip ρCore)
-  have hUCore : ‖UH2‖ ≤ ρCore :=
-    hU.trans (min_le_right ρLip ρCore)
-  have hTsmall :
-      ‖metricPerturbationOperatorH2 (I := I) (M := M) g TH2‖ < 1 :=
-    (hCore TH2 hTCore).1.trans_lt (by norm_num)
-  have hUsmall :
-      ‖metricPerturbationOperatorH2 (I := I) (M := M) g UH2‖ < 1 :=
-    (hCore UH2 hUCore).1.trans_lt (by norm_num)
-  have hTcore :=
-    inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
-      hDim g gT T hTtie hTsmall
-  have hUcore :=
-    inverseMetricPerturbationCorrectionH2_apply_smoothCore (I := I) (M := M)
-      hDim g gU U hUtie hUsmall
-  rw [← hTcore, ← hUcore]
-  exact hLip TH2 UH2 hTLip hULip
-
-theorem principalGeom_lip
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ (T U : SmoothCcTensor g 0 2)
-        (gT gU : SmoothRiemannianMetric I M),
-        (∀ (y : M) (v w : TangentSpace I y),
-          gT.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g T y v w) →
-        (∀ (y : M) (v w : TangentSpace I y),
-          gU.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ‖principalCometricOperatorH2 (I := I) (M := M) g gT -
-            principalCometricOperatorH2 (I := I) (M := M) g gU‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
-  obtain ⟨ρLip, C, hρLip, hC, hLip⟩ :=
-    lowRegularityPrincipalOperatorH2_lipschitz_bound (I := I) (M := M) hDim g
-  obtain ⟨ρCore, _, hρCore, _, hCore⟩ :=
-    exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
-  let ρ : ℝ := min ρLip ρCore
-  have hρ : 0 < ρ := lt_min hρLip hρCore
-  refine ⟨ρ, C, hρ, hC, ?_⟩
-  intro T U gT gU hTtie hUtie hT hU
-  let TH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T
-  let UH2 :=
-    ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U
-  have hTLip : ‖TH2‖ ≤ ρLip :=
-    hT.trans (min_le_left ρLip ρCore)
-  have hULip : ‖UH2‖ ≤ ρLip :=
-    hU.trans (min_le_left ρLip ρCore)
-  have hTCore : ‖TH2‖ ≤ ρCore :=
-    hT.trans (min_le_right ρLip ρCore)
-  have hUCore : ‖UH2‖ ≤ ρCore :=
-    hU.trans (min_le_right ρLip ρCore)
-  have hTsmall :
-      ‖metricPerturbationOperatorH2 (I := I) (M := M) g TH2‖ < 1 :=
-    (hCore TH2 hTCore).1.trans_lt (by norm_num)
-  have hUsmall :
-      ‖metricPerturbationOperatorH2 (I := I) (M := M) g UH2‖ < 1 :=
-    (hCore UH2 hUCore).1.trans_lt (by norm_num)
-  have hTcore :=
-    lowRegularityPrincipalOperatorH2_apply_smoothCore (I := I) (M := M)
-      hDim g gT T hTtie hTsmall
-  have hUcore :=
-    lowRegularityPrincipalOperatorH2_apply_smoothCore (I := I) (M := M)
-      hDim g gU U hUtie hUsmall
-  rw [← hTcore, ← hUcore]
-  exact hLip TH2 UH2 hTLip hULip
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindex_jet_c2

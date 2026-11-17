@@ -43,27 +43,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem endoSlotZeroCcTensor_sub
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g s (A - B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g s A -
-        endoSlotZeroCcTensor (I := I) (M := M) g s B := by
-  change slotInsertEndoCc (I := I) (M := M) g s (A - B) =
-    slotInsertEndoCc (I := I) (M := M) g s A -
-      slotInsertEndoCc (I := I) (M := M) g s B
-  exact slotInsertEndoCc_sub (I := I) (M := M) g s A B
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [SigmaCompactSpace M] in
-theorem lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient
-    (g₀ g₁ gB : SmoothRiemannianMetric I M) :
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB =
-      metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB := by
-  rfl
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2Jet_smul

@@ -4929,6 +4929,14 @@ theorem sum_iteratedCovGrad_normSq_add_le
       ring
     _ ≤ 2 * (A ^ 2 + B ^ 2) := by gcongr
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+    [SigmaCompactSpace M] in
+theorem lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient
+    (g₀ g₁ gB : SmoothRiemannianMetric I M) :
+    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB =
+      metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB := by
+  rfl
+
 end DifferentialGeometry.Analysis.Spectral
 
 end
