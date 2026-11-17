@@ -10,9 +10,7 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-namespace TwistedCover
+namespace DifferentialGeometry.Topology.ThreeManifold.TwistedCover
 
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] [IsManifold (𝓡 3) ∞ W] (T : TwistedCover p e W)
@@ -40,7 +38,9 @@ theorem contMDiffAt_pieceOf {w : W} (hw : T.height w < 0) :
   exact contMDiffWithinAt_univ.mp ((T.pieceAtlas.contMDiffWithinAt_iff_subtype_val T.pieceOf
     univ w).mpr h.contMDiffWithinAt)
 
-end TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.TwistedCover
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Lens
 

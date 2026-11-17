@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import DifferentialGeometry.Analysis.Complex.Circle
@@ -142,7 +142,11 @@ theorem contMDiff_sectionPoint (e : ℤ) :
     ((contMDiff_discRotate.comp (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd).prodMk
       contMDiff_fst)).prodMk contMDiff_snd))
 
-namespace TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TwistedCover
+
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] (T : TwistedCover p e W)
@@ -325,6 +329,4 @@ theorem pieceDiffeo_apply (w : T.pieceSet) : T.pieceDiffeo w = T.toDiscCircle w 
 theorem pieceDiffeo_symm_apply_val (q : UnitDisc.{0} × Circle) :
     (T.pieceDiffeo.symm q).val = T.cover (sectionPoint e q.1 (Circle.circleRootOf p q.2)) := rfl
 
-end TwistedCover
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.TwistedCover

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration

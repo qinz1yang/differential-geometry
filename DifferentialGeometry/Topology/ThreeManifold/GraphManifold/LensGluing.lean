@@ -190,7 +190,9 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
       (D (r' q0)).symm R.symm o)))
 
-namespace TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TwistedCover
 
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] (T : TwistedCover p e W)
@@ -198,7 +200,9 @@ variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
 instance instCompactSpacePiece [CompactSpace W] : CompactSpace T.pieceSet :=
   isCompact_iff_compactSpace.mp T.isClosed_pieceSet.isCompact
 
-end TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.TwistedCover
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem lensMatching_pow_alg (p : ℕ) (x v : Circle) (b : ℤ) :
     (x * v ^ b) ^ p = x ^ (p : ℤ) * (v ^ p) ^ b := by

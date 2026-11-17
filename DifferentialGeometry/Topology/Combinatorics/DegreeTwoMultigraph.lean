@@ -42,12 +42,12 @@ def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
 theorem dartFlip_dartFlip (d : Ed × Bool) : dartFlip (dartFlip d) = d := by
   simp [dartFlip]
 
-private theorem dartFlip_ne (d : Ed × Bool) : dartFlip d ≠ d := by
+theorem dartFlip_ne (d : Ed × Bool) : dartFlip d ≠ d := by
   intro h
   have h2 := congrArg Prod.snd h
   simp [dartFlip] at h2
 
-private theorem card_dartHead_eq [Fintype Ed] [DecidableEq V] (src tgt : Ed → V) (w : V) :
+theorem card_dartHead_eq [Fintype Ed] [DecidableEq V] (src tgt : Ed → V) (w : V) :
     (univ.filter (fun d : Ed × Bool => dartHead src tgt d = w)).card =
       (univ.filter (fun e => src e = w)).card + (univ.filter (fun e => tgt e = w)).card := by
   simp only [Finset.card_filter]
@@ -77,7 +77,7 @@ theorem exists_dartOther (d : Ed × Bool) :
     exact ⟨x, hxy, (hmem x).mp (by simp)⟩
 
 include hdeg in
-private theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ d)
+theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb : b ≠ d)
     (ha' : dartHead src tgt a = dartHead src tgt d) (hb' : dartHead src tgt b = dartHead src tgt d) :
     a = b := by
   classical
@@ -97,10 +97,10 @@ private theorem eq_of_ne_of_dartHead_eq {d a b : Ed × Bool} (ha : a ≠ d) (hb 
 
 def dartOther (d : Ed × Bool) : Ed × Bool := Classical.choose (exists_dartOther src tgt hdeg d)
 
-private theorem dartOther_ne (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
+theorem dartOther_ne (d : Ed × Bool) : dartOther src tgt hdeg d ≠ d :=
   (Classical.choose_spec (exists_dartOther src tgt hdeg d)).1
 
-private theorem dartHead_dartOther (d : Ed × Bool) :
+theorem dartHead_dartOther (d : Ed × Bool) :
     dartHead src tgt (dartOther src tgt hdeg d) = dartHead src tgt d :=
   (Classical.choose_spec (exists_dartOther src tgt hdeg d)).2
 
@@ -121,23 +121,23 @@ theorem dartStep_dartFlip (z : Ed × Bool) :
     dartStep src tgt hdeg (dartFlip z) = dartOther src tgt hdeg z := by
   rw [dartStep_apply, dartFlip_dartFlip]
 
-private theorem dartStep_dartFlip_dartStep (z : Ed × Bool) :
+theorem dartStep_dartFlip_dartStep (z : Ed × Bool) :
     dartStep src tgt hdeg (dartFlip (dartStep src tgt hdeg z)) = dartFlip z := by
   rw [dartStep_dartFlip, dartStep_apply, dartOther_dartOther]
 
-private theorem dartHead_dartFlip_iterate (x : Ed × Bool) (k : ℕ) :
+theorem dartHead_dartFlip_iterate (x : Ed × Bool) (k : ℕ) :
     dartHead src tgt (dartFlip ((dartStep src tgt hdeg)^[k] x)) =
       dartHead src tgt ((dartStep src tgt hdeg)^[k + 1] x) := by
   rw [iterate_succ_apply', dartStep_apply, dartHead_dartOther]
 
-private theorem iterate_dartFlip_iterate (i : ℕ) (z : Ed × Bool) :
+theorem iterate_dartFlip_iterate (i : ℕ) (z : Ed × Bool) :
     (dartStep src tgt hdeg)^[i] (dartFlip ((dartStep src tgt hdeg)^[i] z)) = dartFlip z := by
   induction i with
   | zero => rfl
   | succ i ih =>
     rw [iterate_succ_apply, iterate_succ_apply', dartStep_dartFlip_dartStep, ih]
 
-private theorem dartFlip_iterate_eq (y : Ed × Bool) (m : ℕ)
+theorem dartFlip_iterate_eq (y : Ed × Bool) (m : ℕ)
     (h : dartFlip y = (dartStep src tgt hdeg)^[m] y) :
     ∀ k ≤ m, dartFlip ((dartStep src tgt hdeg)^[k] y) = (dartStep src tgt hdeg)^[m - k] y := by
   intro k
@@ -151,7 +151,7 @@ private theorem dartFlip_iterate_eq (y : Ed × Bool) (m : ℕ)
     have hm : m - k = (m - (k + 1)) + 1 := by omega
     rw [hm, iterate_succ_apply']
 
-private theorem dartFlip_ne_iterate (y : Ed × Bool) (m : ℕ) :
+theorem dartFlip_ne_iterate (y : Ed × Bool) (m : ℕ) :
     dartFlip y ≠ (dartStep src tgt hdeg)^[m] y := by
   intro h
   obtain ⟨j, hj | hj⟩ := Nat.even_or_odd' m
@@ -166,17 +166,17 @@ private theorem dartFlip_ne_iterate (y : Ed × Bool) (m : ℕ) :
     rw [← dartStep_dartFlip, h2]
     exact (iterate_succ_apply' _ _ _).symm
 
-private theorem mem_periodicPts_dartStep (x : Ed × Bool) : x ∈ periodicPts (dartStep src tgt hdeg) := by
+theorem mem_periodicPts_dartStep (x : Ed × Bool) : x ∈ periodicPts (dartStep src tgt hdeg) := by
   refine mem_periodicPts.mpr ⟨orderOf (dartStep src tgt hdeg), orderOf_pos _, ?_⟩
   change (dartStep src tgt hdeg)^[orderOf (dartStep src tgt hdeg)] x = x
   rw [← Equiv.Perm.coe_pow, pow_orderOf_eq_one]
   rfl
 
-private theorem sameCycle_iterate (x : Ed × Bool) (k : ℕ) :
+theorem sameCycle_iterate (x : Ed × Bool) (k : ℕ) :
     (dartStep src tgt hdeg).SameCycle x ((dartStep src tgt hdeg)^[k] x) :=
   ⟨(k : ℤ), by rw [zpow_natCast, Equiv.Perm.coe_pow]⟩
 
-private theorem sameCycle_dartFlip {x y : Ed × Bool} (h : (dartStep src tgt hdeg).SameCycle x y) :
+theorem sameCycle_dartFlip {x y : Ed × Bool} (h : (dartStep src tgt hdeg).SameCycle x y) :
     (dartStep src tgt hdeg).SameCycle (dartFlip x) (dartFlip y) := by
   obtain ⟨i, hi⟩ := h.exists_nat_pow_eq
   rw [Equiv.Perm.coe_pow] at hi

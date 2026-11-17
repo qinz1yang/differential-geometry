@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.HomologyFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
 
@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.SingularPair
 
 universe u

@@ -89,6 +89,23 @@ theorem halfPoint_congr {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a = b) :
 
 namespace TwistedCover
 
+theorem neg_halfCoord_mem {y : Torus × EuclideanHalfSpace 1} (hy : y ∈ halfCollarSource) :
+    (y.1, -y.2.val 0) ∈ signedCollarSource := by
+  have h1 : y.2.val 0 < 1 := hy
+  have h0 : 0 ≤ y.2.val 0 := y.2.2
+  exact ⟨by linarith, by linarith⟩
+
+theorem zero_mem_signedCollarSource (t : Torus) : ((t, 0) : Torus × ℝ) ∈ signedCollarSource :=
+  ⟨by norm_num, by norm_num⟩
+
+end TwistedCover
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TwistedCover
+
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] (T : TwistedCover p e W)
 
@@ -196,12 +213,6 @@ def collarMap (y : Torus × EuclideanHalfSpace 1) : T.pieceSet :=
 def collarInv (w : T.pieceSet) : Torus × EuclideanHalfSpace 1 :=
   ((T.seamInv w.val).1, halfSpacePoint (-T.height w.val) (neg_nonneg.mpr w.2))
 
-theorem neg_halfCoord_mem {y : Torus × EuclideanHalfSpace 1} (hy : y ∈ halfCollarSource) :
-    (y.1, -y.2.val 0) ∈ signedCollarSource := by
-  have h1 : y.2.val 0 < 1 := hy
-  have h0 : 0 ≤ y.2.val 0 := y.2.2
-  exact ⟨by linarith, by linarith⟩
-
 def collar :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) T.pieceSet ∞ where
   toFun := T.collarMap
@@ -210,14 +221,14 @@ def collar :
   target := {w | -1 < T.height w.val}
   map_source' y hy := by
     change -1 < T.height (T.seamMap (y.1, -y.2.val 0))
-    rw [T.height_seamMap_of_mem (neg_halfCoord_mem hy)]
-    exact (neg_halfCoord_mem hy).1
+    rw [T.height_seamMap_of_mem (GraphManifold.TwistedCover.neg_halfCoord_mem hy)]
+    exact (GraphManifold.TwistedCover.neg_halfCoord_mem hy).1
   map_target' w hw := by
     change -T.height w.val < 1
     have hw' : -1 < T.height w.val := hw
     linarith
   left_inv' y hy := by
-    have hs := neg_halfCoord_mem hy
+    have hs := GraphManifold.TwistedCover.neg_halfCoord_mem hy
     have hl := T.seamInv_seamMap hs
     have h1 := congrArg Prod.fst hl
     refine Prod.ext h1 ?_
@@ -240,7 +251,7 @@ def collar :
     have hmap : ContMDiff halfCollarModel signedCollarModel ∞
         (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
       contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
-    exact T.seam.contMDiffOn.comp hmap.contMDiffOn (fun q hq => neg_halfCoord_mem hq)
+    exact T.seam.contMDiffOn.comp hmap.contMDiffOn (fun q hq => GraphManifold.TwistedCover.neg_halfCoord_mem hq)
   contMDiffOn_invFun := by
     have hval := T.contMDiff_piece_val
     have htorus : ContMDiffOn (𝓡∂ 3) torusModel ∞ (fun w : T.pieceSet => (T.seamInv w.val).1)
@@ -272,12 +283,9 @@ theorem torusPoint_val (t : Torus) : (T.torusPoint t).val = T.seam (t, 0) := by
   change T.seamMap (t, -halfZero.val 0) = T.seamMap (t, 0)
   rw [show halfZero.val 0 = 0 from rfl, neg_zero]
 
-theorem zero_mem_signedCollarSource (t : Torus) : ((t, 0) : Torus × ℝ) ∈ signedCollarSource :=
-  ⟨by norm_num, by norm_num⟩
-
 theorem height_torusPoint (t : Torus) : T.height (T.torusPoint t).val = 0 := by
   rw [torusPoint_val]
-  exact T.height_seamMap_of_mem (zero_mem_signedCollarSource t)
+  exact T.height_seamMap_of_mem (GraphManifold.TwistedCover.zero_mem_signedCollarSource t)
 
 theorem continuous_torusPoint : Continuous T.torusPoint := by
   have hs : ContMDiff torusModel (𝓡∂ 3) ∞ (fun t : Torus => T.collar (t, halfZero)) :=
@@ -311,7 +319,7 @@ theorem pieceDiffeo_torusPoint (t : Torus) :
       T.cover (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0)) :=
     T.torusPoint_val t
   have hmem : ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), (0 : ℝ)) ∈
-      cliffordSeam.{0}.source := zero_mem_signedCollarSource _
+      cliffordSeam.{0}.source := GraphManifold.TwistedCover.zero_mem_signedCollarSource _
   have hl : cliffordSeamInv (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ e,
       Circle.circleRootOf p t.2), 0)) = ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0) :=
     cliffordSeam.{0}.left_inv hmem
@@ -356,6 +364,4 @@ instance instConnectedSpacePiece : ConnectedSpace T.pieceSet :=
 
 instance instNonemptyPiece : Nonempty T.pieceSet := ⟨T.torusPoint 1⟩
 
-end TwistedCover
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.TwistedCover

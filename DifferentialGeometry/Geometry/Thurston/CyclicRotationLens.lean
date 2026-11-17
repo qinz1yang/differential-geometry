@@ -2,7 +2,7 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.OrthogonalCyclicPlane
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
+public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped InnerProductSpace
 open scoped EuclideanSpace
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionBallFace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.DegreeTwoMultigraph
+public import DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
@@ -19,7 +19,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Combinatorics DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u

@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Analysis.Calculus.AffineTimeReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckTimeWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
+public import DifferentialGeometry.Geometry.Neck.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Parameter
 import all Mathlib.Algebra.Group.Basic

@@ -18295,7 +18295,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Neck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRebaseStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeIndexBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
@@ -18509,7 +18508,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolumeGrowth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TimedEventTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
@@ -21759,6 +21757,7 @@ public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.NeckRecenter
 public import DifferentialGeometry.Geometry.Neck.NeckRecenteringFields
+public import DifferentialGeometry.Geometry.Neck.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Neck.NormalizedConvergence
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
@@ -30407,13 +30406,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.WholeProductApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.DegreeTwoMultigraph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.EdgeCircleSolidTorusApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.L1CycleNeckDataApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
@@ -30989,9 +30986,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSu
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
+public import DifferentialGeometry.Topology.ThreeManifold.HomologyFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.HomologyLocalization
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksCollarApplications
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
+public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 public import DifferentialGeometry.Topology.ThreeManifold.LinearOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality

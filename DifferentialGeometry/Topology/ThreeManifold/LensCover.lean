@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 open DifferentialGeometry.Circle (circleRootOf)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
@@ -275,4 +275,4 @@ theorem lensRightCover_cover (x : LensSphere) :
 
 end Lens
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

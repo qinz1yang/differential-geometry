@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
 public import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.HomologyFrontier
 public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
 
 @[expose] public section
@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
