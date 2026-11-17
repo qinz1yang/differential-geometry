@@ -5,6 +5,8 @@ public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciDiag
+public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
@@ -15,6 +17,7 @@ open scoped InnerProductSpace Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -60,63 +63,6 @@ theorem normSq_ricci_eq_scalar_sq_div_three_of_einstein {V : Type*}
   rw [LinearMap.map_smul, LinearMap.trace_id, hdim]
   ring
 
-omit [T2Space M] in
-private theorem ricciEnd_diagVec_fin3 {x : M}
-    (g : SmoothRiemannianMetric I M)
-    {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
-    {scalar l1 l2 l3 : Real}
-    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
-    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis)
-    (hdiag : DifferentialGeometry.Geometry.Curvature.RicciDiagAt
-      (I := I) Ric scalar l1 l2 l3 basis) :
-    DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis 0) = l1 • basis 0 /\
-      DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis 1) = l2 • basis 1 /\
-      DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis 2) = l3 • basis
-        2 := by
-  classical
-  let T := DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric
-  have hdiagComp := hdiag.2
-  have h0 : T (basis 0) = l1 • basis 0 := by
-    apply eq_of_inner_basis_eq (I := I) g x basis
-    intro j
-    calc
-      g.inner x (T (basis 0)) (basis j) =
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis 0) (basis j)) := by
-            exact DifferentialGeometry.Geometry.Curvature.ricciEnd_inner (I := I) g Ric (basis 0)
-              (basis j)
-      _ = DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3 0 j := by
-            simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply] using hdiagComp 0 j
-      _ = g.inner x (l1 • basis 0) (basis j) := by
-            fin_cases j <;> simp [DifferentialGeometry.Geometry.Curvature.ricciDiag3,
-              DifferentialGeometry.Geometry.Curvature.delta3, horth 0 0, horth 0 1, horth 0 2]
-  have h1 : T (basis 1) = l2 • basis 1 := by
-    apply eq_of_inner_basis_eq (I := I) g x basis
-    intro j
-    calc
-      g.inner x (T (basis 1)) (basis j) =
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis 1) (basis j)) := by
-            exact DifferentialGeometry.Geometry.Curvature.ricciEnd_inner (I := I) g Ric (basis 1)
-              (basis j)
-      _ = DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3 1 j := by
-            simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply] using hdiagComp 1 j
-      _ = g.inner x (l2 • basis 1) (basis j) := by
-            fin_cases j <;> simp [DifferentialGeometry.Geometry.Curvature.ricciDiag3,
-              DifferentialGeometry.Geometry.Curvature.delta3, horth 1 0, horth 1 1, horth 1 2]
-  have h2 : T (basis 2) = l3 • basis 2 := by
-    apply eq_of_inner_basis_eq (I := I) g x basis
-    intro j
-    calc
-      g.inner x (T (basis 2)) (basis j) =
-          Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis 2) (basis j)) := by
-            exact DifferentialGeometry.Geometry.Curvature.ricciEnd_inner (I := I) g Ric (basis 2)
-              (basis j)
-      _ = DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3 2 j := by
-            simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply] using hdiagComp 2 j
-      _ = g.inner x (l3 • basis 2) (basis j) := by
-            fin_cases j <;> simp [DifferentialGeometry.Geometry.Curvature.ricciDiag3,
-              DifferentialGeometry.Geometry.Curvature.delta3, horth 2 0, horth 2 1, horth 2 2]
-  exact ⟨h0, h1, h2⟩
-
 theorem ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -138,7 +84,7 @@ theorem ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
     unfold ricciEigenScalar3
     ring
   let T := ricciEndAt (I := I) g Ric
-  rcases ricciEnd_diagVec_fin3 (I := I) g horth hdiag with ⟨hT0, hT1, hT2⟩
+  rcases ricciEndAt_orthonormal_of_ricciDiagAt (I := I) g horth hdiag with ⟨hT0, hT1, hT2⟩
   have hT_basis : forall i : Fin 3, T (basis i) = l1 • basis i := by
     intro i
     fin_cases i
@@ -174,6 +120,73 @@ theorem ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
     _ = g.inner x (l1 • v) w := by rw [hT_all]
     _ = l1 * g.inner x v w := by simp
     _ = (ricciEigenScalar3 l1 l2 l3 / 3) * g.inner x v w := by rw [hscalar_l1]
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology in
+theorem ricci_eq_of_normSq_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeModel M) (x : M)
+    (h : normSq0S g x 2 (metricRicciAt g x) ≤ (metricScalarAt g x) ^ 2 / 3) :
+    ∀ v w : TangentSpace ThreeModel x,
+      ricciTensor g x v w = metricScalarAt g x / 3 * g.inner x v w := by
+  classical
+  intro v w
+  let Ric := metricRicciAt g x
+  have hdimT : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
+    change Module.finrank ℝ ThreeSpace = 3
+    simp
+  have hsym : RicciSymAt (I := ThreeModel) Ric := fun X Y => metricRicciAt_symm g x X Y
+  obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ := ricciEigen3 (I := ThreeModel) g Ric hdimT hsym
+  have hinv : MetricInverseInBasis (I := ThreeModel) g x basis delta3 :=
+    orthonormal_invBasis3 (I := ThreeModel) g basis horth
+  have hdiagComp := hdiag.2
+  simp only [ricciCompAt_apply] at hdiagComp
+  have hscalar : metricScalarAt (I := ThreeModel) g x = ricciEigenScalar3 l1 l2 l3 := by
+    rw [metricScalarAt_def,
+      metricTracePair0SAt_eq_sum_basis (I := ThreeModel) g basis delta3 hinv Ric]
+    simp only [hdiagComp]
+    simp [delta3, ricciDiag3, ricciEigenScalar3, Fin.sum_univ_three]
+  have hdiagFun : ∀ i j : Fin 3,
+      Ric (fun a : Fin 2 => if a = 0 then basis i else basis j) = ricciDiag3 l1 l2 l3 i j := by
+    intro i j
+    have h := hdiagComp i j
+    change Ric (fun a : Fin 2 => if a = 0 then basis i else basis j) =
+      ricciDiag3 l1 l2 l3 i j at h
+    exact h
+  have hdiagDiag : ∀ i : Fin 3, Ric (fun _ : Fin 2 => basis i) =
+      (if i = 0 then l1 else if i = 1 then l2 else l3) := by
+    intro i
+    have h := hdiagFun i i
+    have h' : (fun a : Fin 2 => if a = 0 then basis i else basis i) = (fun _ => basis i) := by
+      funext a
+      by_cases ha : a = 0 <;> simp [ha]
+    rw [h'] at h
+    simpa [ricciDiag3] using h
+  have hnorm : normSq0S (I := ThreeModel) g x 2 Ric = ricciEigenNormSq3 l1 l2 l3 := by
+    rw [normSq0S_two_eq_coord (I := ThreeModel) g x basis delta3 hinv Ric]
+    simp only [Fin.sum_univ_three]
+    simp only [Fin.isValue, ite_self, delta3]
+    rw [hdiagDiag 0, hdiagDiag 1, hdiagDiag 2,
+      hdiagFun 0 1, hdiagFun 0 2, hdiagFun 1 0, hdiagFun 1 2,
+      hdiagFun 2 0, hdiagFun 2 1]
+    simp [ricciDiag3, ricciEigenNormSq3]
+    ring
+  have hle : l1 ^ 2 + l2 ^ 2 + l3 ^ 2 ≤ (l1 + l2 + l3) ^ 2 / 3 := by
+    have h' := h
+    rw [hnorm, hscalar] at h'
+    simpa [ricciEigenNormSq3, ricciEigenScalar3] using h'
+  have h12 : l1 = l2 := by
+    nlinarith [sq_nonneg (l1 - l2), sq_nonneg (l1 - l3), sq_nonneg (l2 - l3)]
+  have h23 : l2 = l3 := by
+    nlinarith [sq_nonneg (l1 - l2), sq_nonneg (l1 - l3), sq_nonneg (l2 - l3)]
+  have hzero : tracefreeRicciEigenNormSq3 l1 l2 l3 = 0 := by
+    subst l2
+    subst l3
+    simp [tracefreeRicciEigenNormSq3, ricciEigenPairwiseGapSq3]
+  have hmain := ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero (I := ThreeModel)
+    Ric l1 l2 l3 horth hdiag hzero v w
+  rw [metricRicciAt_apply_eq_ricciTensor] at hmain
+  rw [hscalar]
+  exact hmain
 
 private theorem metricRm04LowersRm13At_leviCivita
     (g : SmoothRiemannianMetric I M) (x : M) :

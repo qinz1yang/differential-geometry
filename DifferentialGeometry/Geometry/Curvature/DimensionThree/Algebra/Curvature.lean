@@ -17,6 +17,15 @@ open scoped BigOperators InnerProductSpace
 def delta3 (i j : Fin 3) : Real :=
   if i = j then 1 else 0
 
+theorem delta3_symm (i j : Fin 3) :
+    delta3 i j = delta3 j i := by
+  unfold delta3
+  by_cases hij : i = j
+  · subst j
+    simp
+  · have hji : j ≠ i := fun h => hij h.symm
+    simp [hij, hji]
+
 def standardRicci3 (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
     (i j : Fin 3) : Real :=
   R 0 i 0 j + R 1 i 1 j + R 2 i 2 j

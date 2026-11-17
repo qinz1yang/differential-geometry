@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Analysis.Calculus.Real.SumSquares
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Einstein
 
 @[expose] public section
 
@@ -20,69 +21,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.PDE.RicciFlow
 
 universe u
-
-theorem ricci_eq_of_normSq_le {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M)
-    (h : normSq0S g x 2 (metricRicciAt g x) ≤ (metricScalarAt g x) ^ 2 / 3) :
-    ∀ v w : TangentSpace ThreeModel x,
-      ricciTensor g x v w = metricScalarAt g x / 3 * g.inner x v w := by
-  classical
-  intro v w
-  let Ric := metricRicciAt g x
-  have hdimT : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp
-  have hsym : RicciSymAt (I := ThreeModel) Ric := fun X Y => metricRicciAt_symm g x X Y
-  obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ := ricciEigen3 (I := ThreeModel) g Ric hdimT hsym
-  have hscalarTrace := DifferentialGeometry.RicciFlow.scalarTrace_delta (I := ThreeModel) g Ric horth
-  have hscalar : metricScalarAt g x = ricciEigenScalar3 l1 l2 l3 :=
-    DifferentialGeometry.RicciFlow.scalar_eq_diag (I := ThreeModel) hscalarTrace hdiag
-  have hinv : MetricInverseInBasis (I := ThreeModel) g x basis delta3 :=
-    orthonormal_invBasis3 (I := ThreeModel) g basis horth
-  have hnorm : normSq0S g x 2 Ric = ricciEigenNormSq3 l1 l2 l3 := by
-    rw [← DifferentialGeometry.RicciFlow.ricciNorm_inner (I := ThreeModel) g Ric basis hinv]
-    exact DifferentialGeometry.RicciFlow.ricciNormAt_diag (I := ThreeModel) hdiag
-  have hle : l1 ^ 2 + l2 ^ 2 + l3 ^ 2 ≤ (l1 + l2 + l3) ^ 2 / 3 := by
-    have h' : ricciEigenNormSq3 l1 l2 l3 ≤ (ricciEigenScalar3 l1 l2 l3) ^ 2 / 3 := by
-      rw [← hnorm, ← hscalar]
-      exact h
-    simpa only [ricciEigenNormSq3, ricciEigenScalar3] using h'
-  obtain ⟨h12, h23⟩ := DifferentialGeometry.eq_of_sum_sq_le_sum_sq_div_three hle
-  have hscalar_l1 : metricScalarAt g x / 3 = l1 := by
-    rw [hscalar, h12, h23]
-    unfold ricciEigenScalar3
-    ring
-  let T := ricciEndAt (I := ThreeModel) g Ric
-  obtain ⟨hT0, hT1, hT2⟩ := DifferentialGeometry.RicciFlow.ricciEnd_diagVec (I := ThreeModel) g horth hdiag
-  have hT_basis : ∀ i : Fin 3, T (basis i) = l1 • basis i := by
-    intro i
-    fin_cases i
-    · simpa [T] using hT0
-    · simpa [T, h12] using hT1
-    · simpa [T, h12, h23] using hT2
-  have hT_all : T v = l1 • v := by
-    calc T v = T (∑ i : Fin 3, basis.repr v i • basis i) := by rw [basis.sum_repr]
-      _ = ∑ i : Fin 3, basis.repr v i • T (basis i) := by
-        rw [map_sum]
-        apply Finset.sum_congr rfl
-        intro i _
-        simp
-      _ = ∑ i : Fin 3, basis.repr v i • (l1 • basis i) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [hT_basis i]
-      _ = l1 • (∑ i : Fin 3, basis.repr v i • basis i) := by
-        rw [Finset.smul_sum]
-        apply Finset.sum_congr rfl
-        intro i _
-        simp [smul_smul, mul_comm]
-      _ = l1 • v := by rw [basis.sum_repr]
-  rw [← metricRicciAt_apply_eq_ricciTensor]
-  calc metricRicciAt g x (vec2 v w) = g.inner x (T v) w := (ricciEnd_inner (I := ThreeModel) g Ric v w).symm
-    _ = g.inner x (l1 • v) w := by rw [hT_all]
-    _ = l1 * g.inner x v w := by simp
-    _ = metricScalarAt g x / 3 * g.inner x v w := by rw [hscalar_l1]
 
 private theorem continuousOn_ricci_add_metric {V : Type u} [TopologicalSpace V]
     [ChartedSpace ThreeSpace V] [IsManifold ThreeModel ∞ V] [T2Space V]

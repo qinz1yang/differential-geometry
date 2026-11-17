@@ -285,4 +285,62 @@ theorem curvatureRicciContractionAt_nonneg_of_sectionalNonnegative
   rw [hsmul]
   exact mul_nonneg (hrho i) hcurv
 
+theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx]
+    [DecidableEq Idx] (mu : Idx → ℝ) (i : Idx) (f : Idx → ℝ) :
+    (∑ j, diagonalInvMetric mu i j * f j) = mu i * f i := by
+  simp [diagonalInvMetric]
+
+section Trace
+
+variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
+variable [T2Space M'] [BoundarylessManifold I M']
+
+omit [I.Boundaryless] in
+theorem metricScalarAt_eq_sum_ricciTensor
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M') {z : M'}
+    (basis : Module.Basis Idx ℝ (TangentSpace I z))
+    (gInv : Idx → Idx → ℝ)
+    (hinv : MetricInverseInBasis (I := I) g z basis gInv) :
+    metricScalarAt (I := I) g z =
+      ∑ i : Idx, ∑ j : Idx,
+        gInv i j * ricciTensor (I := I) g z (basis i) (basis j) := by
+  rw [metricScalarAt_def,
+    metricTracePair0SAt_eq_sum_basis (I := I) g basis gInv hinv
+      (metricRicciAt (I := I) g z)]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [metricRicciAt_apply_eq_ricciTensor (I := I) g z (basis i) (basis j)]
+
+omit [I.Boundaryless] in
+theorem metricScalarAt_eq_sum_ricciTensor_diagonal
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M') {z : M'}
+    (basis : Module.Basis Idx ℝ (TangentSpace I z)) (μ : Idx → ℝ)
+    (hinv : MetricInverseInBasis (I := I) g z basis (diagonalInvMetric μ)) :
+    metricScalarAt (I := I) g z =
+      ∑ i : Idx, μ i * ricciTensor (I := I) g z (basis i) (basis i) := by
+  classical
+  rw [metricScalarAt_eq_sum_ricciTensor (I := I) g basis (diagonalInvMetric μ) hinv]
+  exact Finset.sum_congr rfl fun i _ =>
+    sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
+
+omit [I.Boundaryless] in
+theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M') {z : M'}
+    (basis : Module.Basis Idx ℝ (TangentSpace I z))
+    (hON : ∀ i j : Idx, g.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0) :
+    metricScalarAt (I := I) g z =
+      ∑ i : Idx, ricciTensor (I := I) g z (basis i) (basis i) := by
+  classical
+  have hinv : MetricInverseInBasis (I := I) g z basis
+      (diagonalInvMetric (fun _ : Idx => (1 : ℝ))) :=
+    metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  rw [metricScalarAt_eq_sum_ricciTensor_diagonal (I := I) g basis
+    (fun _ : Idx => (1 : ℝ)) hinv]
+  exact Finset.sum_congr rfl fun i _ => one_mul _
+
+end Trace
+
+
 end DifferentialGeometry.Geometry.Curvature

@@ -108,10 +108,6 @@ section SumApply
 
 variable {ι κ : Type*} {α : Type*}
 
-theorem blockSpace_sum_apply (s : Finset α) (f : α → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
-    (t : ι ⊕ κ) : (∑ a ∈ s, f a) t = ∑ a ∈ s, f a t :=
-  map_sum (PiLp.proj (𝕜 := ℝ) 2 (fun _ : ι ⊕ κ => WithLp 2 (ℝ² × ℝ)) t) f s
-
 end SumApply
 
 section Norms
@@ -133,19 +129,19 @@ theorem norm_planeBlockEmbed_le (B : ℝ × ℝ) : ‖planeBlockEmbed B‖ ≤ 2
     nlinarith [abs_nonneg B.1, abs_nonneg B.2, norm_nonneg B]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).mp h4
 
-omit [DecidableEq κ] in
-theorem norm_eq_of_single_slot (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t₀ : ι ⊕ κ)
-    (h : ∀ t, t ≠ t₀ → x t = 0) : ‖x‖ = ‖x t₀‖ := by
-  rw [PiLp.norm_eq_of_L2, Finset.sum_eq_single t₀ (fun t _ ht => by rw [h t ht, norm_zero]; ring)
-    (fun h0 => absurd (Finset.mem_univ t₀) h0), Real.sqrt_sq (norm_nonneg _)]
-
 theorem norm_augSlotCLM_apply_le (b : κ) (B : ℝ × ℝ) :
     ‖augSlotCLM (ι := ι) b B‖ ≤ 2 * ‖B‖ := by
-  rw [norm_eq_of_single_slot _ (Sum.inr b) fun t ht => ?_, augSlotCLM_apply_self]
-  · exact norm_planeBlockEmbed_le B
-  · rcases t with i | b'
+  have hsingle : ∀ t, t ≠ Sum.inr b → augSlotCLM (ι := ι) b B t = 0 := by
+    intro t ht
+    rcases t with i | b'
     · rfl
     · exact augSlotCLM_apply_ne (fun hb => ht (by rw [hb])) B
+  rw [PiLp.norm_eq_of_L2,
+    Finset.sum_eq_single (Sum.inr b)
+      (fun t _ ht => by rw [hsingle t ht, norm_zero]; ring)
+      (fun h0 => absurd (Finset.mem_univ _) h0),
+    augSlotCLM_apply_self, Real.sqrt_sq (norm_nonneg _)]
+  exact norm_planeBlockEmbed_le B
 
 omit [DecidableEq κ] in
 theorem norm_sq_eq_proj_add_slots (x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
@@ -307,10 +303,10 @@ theorem augmentedModel_eq_sum (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (
       ∑ b, augSlotCLM b (augmentedBlocks J Φb b z) := by
   let f : κ → BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
     fun b => augSlotCLM b (augmentedBlocks J Φb b z)
-  have hsum_inl (i : ι) : (∑ b, f b) (Sum.inl i) = 0 :=
-    (blockSpace_sum_apply Finset.univ f (Sum.inl i)).trans
-      (Finset.sum_eq_zero fun b _ =>
-        augSlotCLM_apply_inl b (augmentedBlocks J Φb b z) i)
+  have hsum_inl (i : ι) : (∑ b, f b) (Sum.inl i) = 0 := by
+    rw [show (∑ b, f b) (Sum.inl i) = ∑ b, f b (Sum.inl i) by simp [BlockSpace]]
+    exact Finset.sum_eq_zero fun b _ =>
+      augSlotCLM_apply_inl b (augmentedBlocks J Φb b z) i
   have hsum_inr (b : κ) : (∑ b', f b') (Sum.inr b) =
       planeBlockEmbed (augmentedBlocks J Φb b z) := by
     have hs : (∑ b', f b' (Sum.inr b)) = f b (Sum.inr b) :=
@@ -319,8 +315,9 @@ theorem augmentedModel_eq_sum (Φint : E → BlockSpace (fun _ : ι => ℝ²)) (
           augSlotCLM_apply_ne (ι := ι) (Ne.symm hb')
             (augmentedBlocks J Φb b' z))
         (fun h0 => absurd (Finset.mem_univ b) h0)
-    exact (blockSpace_sum_apply Finset.univ f (Sum.inr b)).trans
-      (hs.trans (augSlotCLM_apply_self b (augmentedBlocks J Φb b z)))
+    have hcoord : (∑ b', f b') (Sum.inr b) = ∑ b', f b' (Sum.inr b) := by
+      simp [BlockSpace]
+    exact hcoord.trans (hs.trans (augSlotCLM_apply_self b (augmentedBlocks J Φb b z)))
   refine PiLp.ext fun t => ?_
   rcases t with i | b
   · change Φint z i = Φint z i + (∑ b, f b) (Sum.inl i)
@@ -345,8 +342,10 @@ def augDeriv (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²)) (Tb : κ → 
 theorem augDeriv_apply_inl (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (w : E) (i : ι) :
     augDeriv Tint Tb w (Sum.inl i) = Tint w i := by
-  rw [augDeriv, add_apply, PiLp.add_apply,
-    sum_apply, blockSpace_sum_apply]
+  rw [augDeriv, add_apply, PiLp.add_apply, sum_apply]
+  rw [show (∑ b, ((augSlotCLM (ι := ι) b).comp (Tb b)) w) (Sum.inl i) =
+      ∑ b, (((augSlotCLM (ι := ι) b).comp (Tb b)) w) (Sum.inl i) from by
+    simp [BlockSpace]]
   rw [Finset.sum_eq_zero fun b _ => by
     rw [ContinuousLinearMap.comp_apply]; exact augSlotCLM_apply_inl b _ i, add_zero]
   rfl
@@ -354,9 +353,11 @@ theorem augDeriv_apply_inl (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
 theorem augDeriv_apply_inr (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Tb : κ → E →L[ℝ] ℝ × ℝ) (w : E) (b : κ) :
     augDeriv Tint Tb w (Sum.inr b) = planeBlockEmbed (Tb b w) := by
-  rw [augDeriv, add_apply, PiLp.add_apply,
-    sum_apply, blockSpace_sum_apply,
-    Finset.sum_eq_single b (fun b' _ hb' => by
+  rw [augDeriv, add_apply, PiLp.add_apply, sum_apply]
+  rw [show (∑ b', ((augSlotCLM (ι := ι) b').comp (Tb b')) w) (Sum.inr b) =
+      ∑ b', (((augSlotCLM (ι := ι) b').comp (Tb b')) w) (Sum.inr b) from by
+    simp [BlockSpace]]
+  rw [Finset.sum_eq_single b (fun b' _ hb' => by
       rw [ContinuousLinearMap.comp_apply]; exact augSlotCLM_apply_ne (Ne.symm hb') _)
       (fun h0 => absurd (Finset.mem_univ b) h0)]
   simp only [ContinuousLinearMap.comp_apply]

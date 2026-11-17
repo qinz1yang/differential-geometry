@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
+public import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
 
 @[expose] public section
 
@@ -28,26 +29,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-omit [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] in
-theorem ricciTensor_eq_zero_of_tendsto_ricciTensor
-    {hSeq : Nat -> SmoothRiemannianMetric I M} {hInf : SmoothRiemannianMetric I M}
-    (hric : forall (k : Nat) (x : M) (v w : TangentSpace I x),
-      ricciTensor (I := I) (hSeq k) x v w = 0)
-    (hconv : forall (x : M) (v w : TangentSpace I x),
-      Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) atTop
-        (nhds (ricciTensor (I := I) hInf x v w))) :
-    forall (x : M) (v w : TangentSpace I x), ricciTensor (I := I) hInf x v w = 0 := by
-  intro x v w
-  have hzero : Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) atTop
-      (nhds (0 : Real)) := by
-    have hconst : (fun k : Nat => ricciTensor (I := I) (hSeq k) x v w) =
-        fun _ : Nat => (0 : Real) := by
-      funext k
-      exact hric k x v w
-    rw [hconst]
-    exact tendsto_const_nhds
-  exact tendsto_nhds_unique (hconv x v w) hzero
-
 omit [SigmaCompactSpace M] in
 theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
     {hSeq : Nat -> SmoothRiemannianMetric I M} {hInf : SmoothRiemannianMetric I M}
@@ -61,43 +42,7 @@ theorem nonempty_sameManifoldLimitEquationData_of_tendsto_ricciTensor
   ⟨SameManifoldLimitEquationData.ofSolution (I := I) D
     (DifferentialGeometry.RicciFlow.SolutionOn.const hInf D)
     (DifferentialGeometry.RicciFlow.isSolutionOn_const_of_ricciTensor_eq_zero hInf
-      (ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
-
-omit [IsManifold I 1 M] [CompleteSpace E] [SigmaCompactSpace M] in
-theorem hasDerivWithinAt_ricciTensor_limit_of_locally_uniform_deriv
-    (D : RealTimeInterval)
-    (g : Nat -> Real -> SmoothRiemannianMetric I M) (gInf : Real -> SmoothRiemannianMetric I M)
-    {x : M} (X Y : TangentSpace I x) {t0 : Real} (ht0 : t0 ∈ D.regular)
-    {dInf : Real}
-    (hfun : forall s : Real, s ∈ D.regular -> Tendsto (fun k : Nat => (g k s).inner x X Y)
-      atTop (nhds ((gInf s).inner x X Y)))
-    (hdiff : forall k : Nat, DifferentiableOn Real
-      (fun s : Real => (g k s).inner x X Y) D.regular)
-    (hderiv : TendstoLocallyUniformlyOn
-      (fun k : Nat => deriv (fun s : Real => (g k s).inner x X Y)) (fun _ : Real => dInf)
-      atTop D.regular)
-    (hric : Tendsto (fun k : Nat => ricciTensor (I := I) (g k t0) x X Y) atTop
-      (nhds (ricciTensor (I := I) (gInf t0) x X Y)))
-    (heq : forall k : Nat, HasDerivWithinAt (fun s : Real => (g k s).inner x X Y)
-      ((-2 : Real) * ricciTensor (I := I) (g k t0) x X Y) D.carrier t0) :
-    HasDerivWithinAt (fun s : Real => (gInf s).inner x X Y)
-      ((-2 : Real) * ricciTensor (I := I) (gInf t0) x X Y) D.carrier t0 := by
-  have hlim : HasDerivAt (fun s : Real => (gInf s).inner x X Y) dInf t0 :=
-    hasDerivAt_of_tendsto_locally_uniformly_on' D.regular_isOpen hderiv
-      (Eventually.of_forall hdiff) hfun ht0
-  have hpt : Tendsto (fun k : Nat => deriv (fun s : Real => (g k s).inner x X Y) t0) atTop
-      (nhds dInf) := hderiv.tendsto_at ht0
-  have hpt' : Tendsto (fun k : Nat => (-2 : Real) * ricciTensor (I := I) (g k t0) x X Y)
-      atTop (nhds ((-2 : Real) * ricciTensor (I := I) (gInf t0) x X Y)) :=
-    hric.const_mul (-2)
-  have hderiv_eq : (fun k : Nat => deriv (fun s : Real => (g k s).inner x X Y) t0) =
-      fun k : Nat => (-2 : Real) * ricciTensor (I := I) (g k t0) x X Y := by
-    funext k
-    exact ((heq k).hasDerivAt (D.regular_mem_nhds ht0)).deriv
-  have hdInf : dInf = (-2 : Real) * ricciTensor (I := I) (gInf t0) x X Y :=
-    tendsto_nhds_unique (hderiv_eq ▸ hpt) hpt'
-  rw [hdInf] at hlim
-  exact hlim.hasDerivWithinAt
+      (DifferentialGeometry.Geometry.Metric.ricciTensor_eq_zero_of_tendsto_ricciTensor hric hconv) D)⟩
 
 theorem nonempty_sameManifoldLimitEquationData_of_stationary_jet_convergence
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
@@ -123,36 +68,6 @@ theorem nonempty_sameManifoldLimitEquationData_of_stationary_jet_convergence
     (fun x v w => tendsto_ricciTensor_of_jetConvergence (I := I) gRef x hSeq hInf lam B
       hlam hB (fun k => hlowSeq k x) (hlowInf x) (fun k a ha => hbddSeq k x a ha)
       (hbddInf x) (hconv x) v w) D
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [IsManifold I 1 M] in
-theorem hasDerivWithinAt_ricciTensor_limit_of_stationary_sequence
-    (D : RealTimeInterval) {t0 : Real} (ht0 : t0 ∈ D.regular)
-    (hSeq : Nat -> SmoothRiemannianMetric I M) (hInf : SmoothRiemannianMetric I M)
-    {x : M} (X Y : TangentSpace I x)
-    (hfun : Tendsto (fun k : Nat => (hSeq k).inner x X Y) atTop (nhds (hInf.inner x X Y)))
-    (hricFlat : forall (k : Nat) (x : M) (v w : TangentSpace I x),
-      ricciTensor (I := I) (hSeq k) x v w = 0)
-    (hric : Tendsto (fun k : Nat => ricciTensor (I := I) (hSeq k) x X Y) atTop
-      (nhds (ricciTensor (I := I) hInf x X Y))) :
-    HasDerivWithinAt (fun _ : Real => hInf.inner x X Y)
-      ((-2 : Real) * ricciTensor (I := I) hInf x X Y) D.carrier t0 := by
-  have hderiv : TendstoLocallyUniformlyOn (fun (_ : Nat) (_ : Real) => (0 : Real))
-      (fun (_ : Real) => (0 : Real)) atTop D.regular :=
-    have hconst : Tendsto (fun _ : Nat => (0 : Real)) atTop (nhds (0 : Real)) :=
-      tendsto_const_nhds
-    (hconst.tendstoUniformlyOn_const D.regular).tendstoLocallyUniformlyOn
-  refine hasDerivWithinAt_ricciTensor_limit_of_locally_uniform_deriv (I := I) D
-    (fun (_ : Nat) (_ : Real) => hSeq _) (fun (_ : Real) => hInf) X Y ht0 (dInf := 0)
-    (fun _ _ => hfun) (fun k => differentiableOn_const _) ?_ hric ?_
-  · have hzero : (fun k : Nat => deriv (fun _ : Real => (hSeq k).inner x X Y)) =
-        fun (_ : Nat) (_ : Real) => (0 : Real) := by
-      funext k s
-      exact (hasDerivAt_const s ((hSeq k).inner x X Y)).deriv
-    rw [hzero]
-    exact hderiv
-  · intro k
-    rw [hricFlat k x X Y, mul_zero]
-    exact (hasDerivAt_const t0 ((hSeq k).inner x X Y)).hasDerivWithinAt
 
 end General
 

@@ -568,6 +568,7 @@ public import DifferentialGeometry.Analysis.Calculus.LeftAccumulation
 public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 public import DifferentialGeometry.Analysis.Calculus.LimitInequalities
+public import DifferentialGeometry.Analysis.Calculus.Limits.Basic
 public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
 public import DifferentialGeometry.Analysis.Calculus.LineDeriv
 public import DifferentialGeometry.Analysis.Calculus.LinearBlend
@@ -1919,6 +1920,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteParseval
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteRankProjection
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Analysis.InnerProductSpace.GlideLattice
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramAdjoint
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramDensity
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramDoubleTrace
@@ -10234,12 +10236,14 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingRea
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciDiag
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciPinching
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicciNorm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RoundSphereRmNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarNonnegativeOfRicciNonnegative
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
@@ -23007,6 +23011,7 @@ public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrismTransp
 public import DifferentialGeometry.Topology.Engulfing.Stretch
 public import DifferentialGeometry.Topology.Equicontinuity
 public import DifferentialGeometry.Topology.Exhaustion
+public import DifferentialGeometry.Topology.Exhaustion.Basic
 public import DifferentialGeometry.Topology.Exhaustion.Constant
 public import DifferentialGeometry.Topology.Exhaustion.HomeomorphLimit
 public import DifferentialGeometry.Topology.Fiber.Preimage

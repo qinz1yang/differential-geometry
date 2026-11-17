@@ -3,6 +3,8 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
+public import DifferentialGeometry.Topology.Exhaustion.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -20,22 +22,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-
-theorem ExhaustsByOpen.iUnion_eq_univ {M : Type u} [TopologicalSpace M]
-    {U : Nat -> Set M} (hU : ExhaustsByOpen U) :
-    (⋃ k : Nat, U k) = Set.univ := by
-  refine Set.eq_univ_of_forall fun x => ?_
-  obtain ⟨k, hk⟩ := hU.subset {x} isCompact_singleton
-  exact Set.mem_iUnion.mpr ⟨k, hk k le_rfl (Set.mem_singleton x)⟩
-
-theorem ExhaustsByOpen.exists_not_subset {M : Type u} [TopologicalSpace M]
-    {U : Nat -> Set M} (hU : ExhaustsByOpen U)
-    {S : Set M} (hS : S ≠ Set.univ) : exists k : Nat, ¬ U k ⊆ S := by
-  by_contra hcon
-  have hsub : Set.univ ⊆ S := by
-    rw [← hU.iUnion_eq_univ]
-    exact Set.iUnion_subset fun k => not_not.mp (not_exists.mp hcon k)
-  exact hS (Set.eq_univ_of_univ_subset hsub)
 
 noncomputable def PointedCGHMaps.ofDiffeomorphFamily
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -248,42 +234,6 @@ theorem tendsto_metricScalarAt_of_jetConvergence [I.Boundaryless]
       (fun k _ _ => hlowSeq k) (fun _ _ => hlowInf)
       (fun k _ _ => hbddSeq k) (fun _ _ => hbddInf)
       hconv' ε hε
-  refine ⟨k0, fun k hk => ?_⟩
-  simpa [Real.dist_eq] using hk0 k hk (0 : Real) ⟨le_rfl, le_rfl⟩
-
-theorem tendsto_ricciTensor_of_jetConvergence [I.Boundaryless]
-    [NeZero (Module.finrank Real E)]
-    (gRef : SmoothRiemannianMetric I M) (x : M)
-    (gSeq : Nat -> SmoothRiemannianMetric I M) (gInf : SmoothRiemannianMetric I M)
-    (lam B : Real) (hlam : 0 < lam) (hB : 0 <= B)
-    (hlowSeq : forall k : Nat, forall ξ : TangentSpace I x,
-      lam * gRef.inner x ξ ξ <= (gSeq k).inner x ξ ξ)
-    (hlowInf : forall ξ : TangentSpace I x,
-      lam * gRef.inner x ξ ξ <= gInf.inner x ξ ξ)
-    (hbddSeq : forall k : Nat, forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a (gSeq k) gRef x <= B)
-    (hbddInf : forall a : Nat, a <= 2 ->
-      metricCovDerivNorm (I := I) a gInf gRef x <= B)
-    (hconv : forall ε : Real, 0 < ε -> exists k0 : Nat, forall k : Nat, k0 <= k ->
-      forall a : Nat, a <= 2 -> metricDerivNorm (I := I) a (gSeq k) gInf gRef x < ε)
-    (v w : TangentSpace I x) :
-    Tendsto (fun k : Nat => ricciTensor (I := I) (gSeq k) x v w) atTop
-      (nhds (ricciTensor (I := I) gInf x v w)) := by
-  rw [Metric.tendsto_atTop]
-  intro ε hε
-  have hconv' : forall δ : Real, 0 < δ -> exists k0 : Nat,
-      forall k : Nat, k0 <= k -> forall s : Real, s ∈ Set.Icc (0 : Real) 0 ->
-        forall a : Nat, a <= 2 ->
-          metricDerivNorm (I := I) a ((fun k _ => gSeq k) k s) ((fun _ => gInf) s) gRef x < δ := by
-    intro δ hδ
-    obtain ⟨k0, hk0⟩ := hconv δ hδ
-    exact ⟨k0, fun k hk s _ a ha => hk0 k hk a ha⟩
-  obtain ⟨k0, hk0⟩ :=
-    ricciConvergence_of_dnConvergence (I := I) gRef x (fun k _ => gSeq k) (fun _ => gInf)
-      (0 : Real) (0 : Real) lam B hlam hB
-      (fun k _ _ => hlowSeq k) (fun _ _ => hlowInf)
-      (fun k _ _ => hbddSeq k) (fun _ _ => hbddInf)
-      hconv' v w ε hε
   refine ⟨k0, fun k hk => ?_⟩
   simpa [Real.dist_eq] using hk0 k hk (0 : Real) ⟨le_rfl, le_rfl⟩
 
