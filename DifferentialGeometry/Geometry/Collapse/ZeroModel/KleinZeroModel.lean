@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,7 +40,7 @@ theorem kleinLensMap_kleinTheta (ν : T2 → TotalSpace F V)
   dsimp only
   have hρ : 0 < √(kleinRho (AddCircle.toCircle q.1.2 : ℂ) q.2) :=
     Real.sqrt_pos.mpr (kleinRho_pos _ _)
-  rw [circleArg_toCircle, kleinU, circleArg_ofReal_mul hρ, circleArg_toCircle, ← kleinU,
+  rw [Complex.circleArg_toCircle, kleinU, Complex.circleArg_ofReal_mul hρ, Complex.circleArg_toCircle, ← kleinU,
     kleinT_kleinU (Circle.norm_coe _)]
 
 theorem exists_sphere_rep_lensUp (y : mobiusBundleSet.{u}) :
@@ -64,7 +65,7 @@ theorem kleinTheta_coords_eq {x : S3}
       kleinU (AddCircle.toCircle (Complex.circleArg (modelAnnulusPoint (lensPair x))))
         (kleinT (modelAnnulusPoint (lensPair x)))) =
     (modelFibrePoint (lensPair x), modelAnnulusPoint (lensPair x))
-  rw [coe_toCircle_circleArg hz, coe_toCircle_circleArg hu, kleinU_kleinT hu,
+  rw [Complex.coe_toCircle_circleArg hz, Complex.coe_toCircle_circleArg hu, kleinU_kleinT hu,
     DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein.norm_modelFibrePoint hx, Complex.ofReal_one, div_one]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]
@@ -106,11 +107,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V (𝓡 2)]
   [IsContMDiffRiemannianBundle (𝓡 2) ∞ F V]
 
-theorem finrank_eq_one_of_finrank_surface_prod (hd : Module.finrank ℝ (E2 × F) = 2 + 1) :
-    Module.finrank ℝ F = 1 := by
-  rw [Module.finrank_prod, finrank_euclideanSpace_fin] at hd
-  omega
-
 theorem nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map
     (hd : Module.finrank ℝ (E2 × F) = 2 + 1)
     (ν : T2 → TotalSpace F V) (hν : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, F)) ∞ ν)
@@ -123,7 +119,7 @@ theorem nonempty_mobiusBundleCarrier_diffeomorph_of_klein_unit_map
     Nonempty (Diffeomorph DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.model (morseModelWithCornersHalfSpace 2)
       DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleCarrier.{u}.Carrier {z : TotalSpace F V // ‖z.2‖ ≤ 1} ∞) := by
   let := normClosedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos
-  have hF := finrank_eq_one_of_finrank_surface_prod hd
+  have hF := Module.finrank_eq_one_of_finrank_prod_eq_three hd
   have hneg : ∀ p, ν (kleinDeck p) = ⟨(ν p).proj, -(ν p).2⟩ := fun p => hνneg p.1 p.2
   obtain ⟨φ, hφ, hφs⟩ := exists_contMDiff_rankOneDescend hF ν hν hνS hνinj hνsurj kleinDeck hneg
     hνloc kleinTheta.{u} contMDiff_kleinTheta (fun p t => kleinTheta_deck p t)

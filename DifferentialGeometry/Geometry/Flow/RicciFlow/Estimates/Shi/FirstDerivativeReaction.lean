@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
+public import DifferentialGeometry.Analysis.Parabolic.Operator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TowerHeatBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
@@ -148,88 +149,6 @@ variable [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
-
-section ParabolicAlgebra
-
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
-  [IsManifold I 1 M] [IsManifold I 2 M] [T2Space M] [BoundarylessManifold I M] in
-theorem parabolicOperatorWithDrift_const_add_mul
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
-    (u v : Real -> M -> Real) (a t : Real) (x : M)
-    (hu_time : DifferentiableWithinAt Real (fun s : Real => u s x) (Set.Icc 0 T) t)
-    (hv_time : DifferentiableWithinAt Real (fun s : Real => v s x) (Set.Icc 0 T) t)
-    (hu_smooth : ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hv_smooth : ContMDiff I 𝓘(Real, Real) ∞ (v t)) :
-    parabolicOperatorWithDrift (I := I) G T X
-        (fun s y => (a + u s y) * v s y) t x =
-      (a + u t x) * parabolicOperatorWithDrift (I := I) G T X v t x +
-        v t x * parabolicOperatorWithDrift (I := I) G T X u t x -
-          2 * (G.metric t).inner x
-            (gradientAt (I := I) G t (u t) x)
-            (gradientAt (I := I) G t (v t) x) := by
-  have hu_space : forall y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y :=
-    fun y => hu_smooth.contMDiffAt.mdifferentiableAt (by simp)
-  have hv_space : forall y : M, MDifferentiableAt I 𝓘(Real, Real) (v t) y :=
-    fun y => hv_smooth.contMDiffAt.mdifferentiableAt (by simp)
-  have hav_smooth : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => a * v t y) :=
-    contMDiff_const.mul hv_smooth
-  have huv_smooth : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => u t y * v t y) :=
-    hu_smooth.mul hv_smooth
-  have hsplit : (fun s y => (a + u s y) * v s y) =
-      (fun s (y : M) => a * v s y + u s y * v s y) := by
-    funext s y
-    ring
-  rw [hsplit]
-  rw [parabolic_add (I := I) G T X (fun s (y : M) => a * v s y)
-    (fun s (y : M) => u s y * v s y) t x (hv_time.const_mul a)
-    (hu_time.mul hv_time)
-    (fun y => (hav_smooth.contMDiffAt.mdifferentiableAt (by simp)))
-    (fun y => (huv_smooth.contMDiffAt.mdifferentiableAt (by simp)))
-    (gradientFun_mdiffAt (I := I) (G.metric t) hav_smooth x)
-    (gradientFun_mdiffAt (I := I) (G.metric t) huv_smooth x)]
-  rw [parabolic_smul (I := I) G T X a v t x hv_time hv_space
-    (gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth x)]
-  rw [parabolic_mul_nhds (I := I) (G := G) T X u v t x hu_time hv_time
-    (Filter.Eventually.of_forall hu_space)
-    (Filter.Eventually.of_forall hv_space)
-    (gradientFun_mdiffAt (I := I) (G.metric t) hu_smooth x)
-    (gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth x)]
-  ring
-
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
-  [IsManifold I 2 M] [T2Space M] [BoundarylessManifold I M] in
-theorem parabolicOperatorWithDrift_time_mul
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
-    (F : Real -> M -> Real) (t : Real) (x : M)
-    (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
-    (hF_time : DifferentiableWithinAt Real (fun s : Real => F s x) (Set.Icc 0 T) t)
-    (hF_space : forall y : M, MDifferentiableAt I 𝓘(Real, Real) (F t) y)
-    (hF_grad : MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
-      gradientFun (I := I) (G.metric t) (F t) y) x) :
-    parabolicOperatorWithDrift (I := I) G T X (fun s y => s * F s y) t x =
-      F t x + t * parabolicOperatorWithDrift (I := I) G T X F t x := by
-  have hid : DifferentiableWithinAt Real (fun s : Real => s) (Set.Icc 0 T) t :=
-    differentiableWithinAt_id
-  have hone : derivWithin (fun s : Real => s) (Set.Icc 0 T) t = 1 :=
-    (hasDerivWithinAt_id t (Set.Icc 0 T)).derivWithin huniq
-  have hderiv : derivWithin (fun s : Real => s * F s x) (Set.Icc 0 T) t =
-      1 * F t x + t * derivWithin (fun s : Real => F s x) (Set.Icc 0 T) t := by
-    rw [derivWithin_fun_mul hid hF_time, hone]
-  have hsmul : (fun y : M => t * F t y) = t • F t := by
-    funext y
-    simp [smul_eq_mul]
-  have hheat : heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t * F t y) x =
-      t * heatOperatorWithDrift (I := I) G t (X t) (F t) x := by
-    rw [hsmul]
-    exact heatOperatorWithDrift_const_smul (I := I) G t (X t) t hF_space hF_grad
-  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq, hderiv]
-  change _ - heatOperatorWithDrift (I := I) G t (X t) (fun y : M => t * F t y) x = _
-  rw [hheat]
-  ring
-
-end ParabolicAlgebra
 
 section TowerBounds
 
@@ -692,9 +611,9 @@ theorem parabolicOperatorWithDrift_shiFirstBernsteinTimeQuantity_le_of_mem_regul
   have hFsmooth := contMDiff_shiFirstBernsteinQuantity (I := I) S a t
   have hsplit : shiFirstBernsteinTimeQuantity (I := I) S a =
       fun s (y : M) => s * shiFirstBernsteinQuantity (I := I) S a s y := rfl
-  have hLG := parabolicOperatorWithDrift_time_mul (I := I)
+  have hLG := parabolicOperatorWithDrift_pow_mul (I := I)
     (G := flowG (I := I) S) T (fun _ y => (0 : TangentSpace I y))
-    (shiFirstBernsteinQuantity (I := I) S a) t x huniq
+    (shiFirstBernsteinQuantity (I := I) S a) 1 t x huniq
     ((differentiableAt_shiFirstBernsteinQuantity (I := I) S hS a htreg x)
       |>.differentiableWithinAt)
     (fun y => hFsmooth.contMDiffAt.mdifferentiableAt (by simp))
@@ -710,6 +629,7 @@ theorem parabolicOperatorWithDrift_shiFirstBernsteinTimeQuantity_le_of_mem_regul
         t * (-shiFirstBernsteinCoeff a *
             shiFirstBernsteinQuantity (I := I) S a t x ^ 2 +
           shiFirstBernsteinConst (Module.finrank Real E) a) := by
+    simp only [Nat.cast_one, Nat.sub_self, pow_zero, pow_one, one_mul] at hLG
     rw [hsplit, hLG]
     have := mul_le_mul_of_nonneg_left hLF htpos.le
     linarith

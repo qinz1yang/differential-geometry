@@ -130,7 +130,7 @@ theorem modelPoint_kleinSphere (q : (ℝ × ℝ) × ℝ) :
     modelPoint (lensPair (kleinSphere q)) =
       ((AddCircle.toCircle (q.1.1 : AddCircle (1 : ℝ)) : ℂ),
         kleinU (AddCircle.toCircle (q.1.2 : AddCircle (1 : ℝ))) q.2) := by
-  rw [lensPair_kleinSphere, modelPoint_kleinW, coe_toCircle_coe, coe_toCircle_coe]
+  rw [lensPair_kleinSphere, modelPoint_kleinW, AddCircle.coe_toCircle_coe, AddCircle.coe_toCircle_coe]
 
 theorem contMDiff_kleinSphere :
     ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ kleinSphere := by
@@ -196,7 +196,7 @@ theorem contMDiff_kleinTheta :
 theorem toCircle_half :
     AddCircle.toCircle ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) = -1 := by
   apply Circle.ext
-  rw [coe_toCircle_coe, Circle.coe_exp, Circle.coe_neg, Circle.coe_one]
+  rw [AddCircle.coe_toCircle_coe, Circle.coe_exp, Circle.coe_neg, Circle.coe_one]
   rw [show (2 * π * (1 / 2 : ℝ) : ℝ) = π by ring]
   exact Complex.exp_pi_mul_I
 
@@ -247,7 +247,7 @@ theorem kleinCoordMap_deck (ν : T2 → TotalSpace F V)
     (h2 : m.2 ≠ 0) : kleinCoordMap ν (modelDeck m) = kleinCoordMap ν m := by
   rw [kleinCoordMap, kleinCoordMap, modelDeck]
   dsimp only
-  rw [circleArg_neg h1, circleArg_inv h2, kleinT_inv]
+  rw [Complex.circleArg_neg h1, Complex.circleArg_inv h2, kleinT_inv]
   exact rankOneParam_deck ν kleinDeck hνneg (Complex.circleArg m.1, Complex.circleArg m.2) (kleinT m.2)
 
 def kleinSphereMap (ν : T2 → TotalSpace F V) (x : S3) : TotalSpace F V :=
@@ -314,9 +314,9 @@ theorem contMDiffAt_kleinCoordMap (ν : T2 → TotalSpace F V)
     (h1 : m.1 ≠ 0) (h2 : m.2 ≠ 0) :
     ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (IB.prod 𝓘(ℝ, F)) ∞ (kleinCoordMap ν) m := by
   have ha1 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => Complex.circleArg m.1) m :=
-    (contMDiffAt_circleArg h1).comp m contDiffAt_fst.contMDiffAt
+    (Complex.contMDiffAt_circleArg h1).comp m contDiffAt_fst.contMDiffAt
   have ha2 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => Complex.circleArg m.2) m :=
-    (contMDiffAt_circleArg h2).comp m contDiffAt_snd.contMDiffAt
+    (Complex.contMDiffAt_circleArg h2).comp m contDiffAt_snd.contMDiffAt
   have hT : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ (fun m : ℂ × ℂ => kleinT m.2) m :=
     ((contMDiffAt_kleinT h2).comp m contDiffAt_snd).contMDiffAt
   have hνm : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (IB.prod 𝓘(ℝ, F)) ∞

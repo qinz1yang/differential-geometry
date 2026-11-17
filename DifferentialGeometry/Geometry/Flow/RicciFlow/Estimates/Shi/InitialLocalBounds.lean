@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
+public import DifferentialGeometry.Analysis.Parabolic.Operator
 public import DifferentialGeometry.Geometry.Curvature.Components.RiemannComponentRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 
@@ -27,29 +28,6 @@ theorem nablaKRm04NormSqIntrinsic_timeShift {D : RealTimeInterval}
   unfold nablaKRm04NormSqIntrinsic
   rw [nablaKRm_eq_iterCov, nablaKRm_eq_iterCov]
   rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompleteSpace E] in
-theorem parabolicOperatorWithDrift_timeShift {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (F : ℝ → M → ℝ)
-    {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
-    (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
-    parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0)
-        (fun s y => F (s + η) y) t x =
-      parabolicOperatorWithDrift (flowG (S.timeShift (-η))) (T + η)
-        (fun _ _ => 0) F (t + η) x := by
-  have hTf : 0 < T + η := add_pos_of_pos_of_nonneg hT hη
-  have htc : t ∈ Icc 0 T := ⟨ht.1.le, ht.2⟩
-  have htη : t + η ∈ Icc 0 (T + η) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have hd := (hF x).hasDerivAt.comp t ((hasDerivAt_id t).add_const η)
-  have hd' : HasDerivAt (fun s => F (s + η) x) (deriv (fun s => F s x) (t + η)) t := by
-    simpa only [mul_one, id_eq, Function.comp_def] using hd
-  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
-    hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc),
-    (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)]
-  congr 1
-  simp only [heatOperatorWithDrift, laplacianAt, driftTerm, flowG,
-    SolutionOn.timeShift, SolutionFamily.timeShift, SolutionFamily.connection,
-    add_neg_cancel_right, map_zero, zero_apply, add_zero]
 
 theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_timeShift_le
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

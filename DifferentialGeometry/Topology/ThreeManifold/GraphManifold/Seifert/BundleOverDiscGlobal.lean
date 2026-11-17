@@ -5,6 +5,9 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Topology.Covering.CircleLift
+public import DifferentialGeometry.Topology.Uniform.LebesgueNumber
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -327,101 +330,6 @@ theorem CircleCocycleTrivialOn.union (hcov : ∀ y, ∃ i, y ∈ V i) {S T : Set
 
 end Cocycle
 
-section Lift
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-
-attribute [local instance] finrank_real_complex_fact'
-
-theorem contMDiffAt_arg_mul_inv (w : Circle) :
-    ContMDiffAt (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun z : Circle => Complex.arg ((z * w⁻¹ : Circle) : ℂ)) w := by
-  have hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => (z : ℂ)) := contMDiff_coe_sphere
-  have h1 : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => ((z * w⁻¹ : Circle) : ℂ)) w :=
-    (hc.comp (contMDiff_mul_right (a := w⁻¹))).contMDiffAt
-  have h2 : ContDiffAt ℝ ∞ (fun z : ℂ => Complex.arg z) ((w * w⁻¹ : Circle) : ℂ) := by
-    rw [mul_inv_cancel, Circle.coe_one]
-    have h3 : (fun z : ℂ => Complex.arg z) = fun z => (Complex.log z).im :=
-      funext fun z => (Complex.log_im z).symm
-    rw [h3]
-    exact Complex.imCLM.contDiff.contDiffAt.comp _
-      ((Complex.contDiffAt_log (by simp)).restrict_scalars ℝ)
-  exact ContDiffAt.comp_contMDiffAt (x := w) (f := fun z : Circle => ((z * w⁻¹ : Circle) : ℂ))
-    h2 h1
-
-theorem contMDiffOn_of_circleExp_eq {O : Set M} (hO : IsOpen O) {φ : M → Circle}
-    (hφ : ContMDiffOn I (𝓡 1) ∞ φ O) {F : M → ℝ} (hF : ContinuousOn F O)
-    (hFφ : ∀ y ∈ O, Circle.exp (F y) = φ y) : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O := by
-  intro y hy
-  have hφy : ContMDiffAt I (𝓡 1) ∞ φ y := (hφ y hy).contMDiffAt (hO.mem_nhds hy)
-  let G : M → ℝ := fun y' => F y + Complex.arg ((φ y' * (φ y)⁻¹ : Circle) : ℂ)
-  have hG : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ G y :=
-    contMDiffAt_const.add ((contMDiffAt_arg_mul_inv (φ y)).comp y hφy)
-  have hGy : G y = F y := by
-    change F y + Complex.arg ((φ y * (φ y)⁻¹ : Circle) : ℂ) = F y
-    rw [mul_inv_cancel, Circle.coe_one, Complex.arg_one, add_zero]
-  have hcont : ContinuousAt (fun y' => F y' - G y') y :=
-    ((hF y hy).continuousAt (hO.mem_nhds hy)).sub hG.continuousAt
-  have hsmall : ∀ᶠ y' in 𝓝 y, F y' - G y' ∈ Metric.ball (0 : ℝ) (2 * Real.pi) := by
-    have h0 : F y - G y = 0 := by rw [hGy, sub_self]
-    refine hcont.preimage_mem_nhds ?_
-    rw [h0]
-    exact Metric.ball_mem_nhds 0 Real.two_pi_pos
-  refine (hG.congr_of_eventuallyEq ?_).contMDiffWithinAt
-  filter_upwards [hsmall, hO.mem_nhds hy] with y' hy' hy'O
-  have hexp : Circle.exp (F y') = Circle.exp (G y') := by
-    change Circle.exp (F y') = Circle.exp (F y + Complex.arg ((φ y' * (φ y)⁻¹ : Circle) : ℂ))
-    rw [Circle.exp_add, Circle.exp_arg, hFφ y' hy'O, hFφ y hy, mul_comm, inv_mul_cancel_right]
-  obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp hexp
-  rw [Metric.mem_ball, Real.dist_eq, sub_zero, hm, add_sub_cancel_left, abs_mul,
-    abs_of_pos Real.two_pi_pos] at hy'
-  have hm1 : |(m : ℝ)| < 1 := by
-    have h := Real.two_pi_pos
-    nlinarith
-  have hm0 : m = 0 := Int.abs_lt_one_iff.mp (by exact_mod_cast hm1)
-  rw [hm, hm0, Int.cast_zero, zero_mul, add_zero]
-
-theorem exists_continuousOn_circleExp_lift [LocallyPathConnectedSpace M] {O : Set M}
-    (hO : IsOpen O) (hsc : IsSimplyConnected O) {φ : M → Circle} (hφ : ContinuousOn φ O) :
-    ∃ F : M → ℝ, ContinuousOn F O ∧ ∀ y ∈ O, Circle.exp (F y) = φ y := by
-  obtain ⟨f, hfc, hf⟩ := Complex.exists_continuousOn_eqOn_exp_comp hsc hO
-    (g := fun y => (φ y : ℂ)) (continuous_subtype_val.comp_continuousOn hφ)
-    (by
-      rintro ⟨y, -, hy⟩
-      exact Circle.coe_ne_zero _ hy)
-  refine ⟨fun y => (f y).im, Complex.continuous_im.comp_continuousOn hfc, fun y hy => ?_⟩
-  have h1 : Complex.exp (f y) = φ y := hf hy
-  have h2 : (f y).re = 0 := by
-    have h3 := congrArg (fun z : ℂ => ‖z‖) h1
-    simp only [Complex.norm_exp, Circle.norm_coe] at h3
-    exact Real.exp_eq_one_iff _ |>.mp h3
-  apply Subtype.ext
-  change Complex.exp (((f y).im : ℂ) * Complex.I) = φ y
-  rw [← h1]
-  congr 1
-  apply Complex.ext <;> simp [h2]
-
-theorem exists_contMDiffOn_circleExp_lift_of_convex [LocallyPathConnectedSpace M] {ε : M → ℂ}
-    (hε : _root_.Topology.IsEmbedding ε) (hD : Convex ℝ (range ε)) {O : Set ℂ} (hO : IsOpen O)
-    (hOc : Convex ℝ O) {φ : M → Circle} (hφ : ContMDiffOn I (𝓡 1) ∞ φ (ε ⁻¹' O)) :
-    ∃ F : M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F (ε ⁻¹' O) ∧
-      ∀ y ∈ ε ⁻¹' O, Circle.exp (F y) = φ y := by
-  have hKo : IsOpen (ε ⁻¹' O) := hO.preimage hε.continuous
-  rcases (ε ⁻¹' O).eq_empty_or_nonempty with hK | hK
-  · refine ⟨fun _ => 0, contMDiffOn_const, fun y hy => ?_⟩
-    rw [hK] at hy
-    exact absurd hy (notMem_empty y)
-  have hconv : Convex ℝ (ε '' (ε ⁻¹' O)) := by
-    rw [image_preimage_eq_inter_range]
-    exact hOc.inter hD
-  have : ContractibleSpace (ε '' (ε ⁻¹' O)) := hconv.contractibleSpace (hK.image ε)
-  have : ContractibleSpace (ε ⁻¹' O) := (hε.homeomorphImage (ε ⁻¹' O)).contractibleSpace
-  have hsc : IsSimplyConnected (ε ⁻¹' O) := inferInstanceAs (SimplyConnectedSpace (ε ⁻¹' O))
-  obtain ⟨F, hFc, hF⟩ := exists_continuousOn_circleExp_lift hKo hsc hφ.continuousOn
-  exact ⟨F, contMDiffOn_of_circleExp_eq hKo hφ hFc hF, hF⟩
-
-end Lift
-
 section Sweep
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -538,25 +446,6 @@ section Disc
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ} {V : Fin n → TopologicalSpace.Opens M} {g : Fin n → Fin n → M → Circle}
-
-theorem exists_lebesgue_number_preimage_ball [CompactSpace M] {ε : M → ℂ}
-    (hε : _root_.Topology.IsEmbedding ε) (hcov : ∀ y, ∃ i, y ∈ V i) :
-    ∃ δ > 0, ∀ y, ∃ i, ε ⁻¹' Metric.ball (ε y) δ ⊆ V i := by
-  have hc : ∀ i, ∃ t : Set ℂ, IsOpen t ∧ ε ⁻¹' t = V i := fun i =>
-    hε.isInducing.isOpen_iff.mp (V i).isOpen
-  choose c hco hcV using hc
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_range hε.continuous) hco
-    (by
-      rintro _ ⟨y, rfl⟩
-      obtain ⟨i, hi⟩ := hcov y
-      have hi' : y ∈ (V i : Set M) := hi
-      rw [← hcV i] at hi'
-      exact mem_iUnion.mpr ⟨i, hi'⟩)
-  refine ⟨δ, hδ, fun y => ?_⟩
-  obtain ⟨i, hi⟩ := hball (ε y) (mem_range_self y)
-  refine ⟨i, fun y' hy' => ?_⟩
-  rw [← hcV i]
-  exact hi hy'
 
 theorem circleCocycleTrivialOn_of_diam_lt
     (hcoc : ∀ i j k y, y ∈ V i → y ∈ V j → y ∈ V k → g i j y * g j k y = g i k y)

@@ -29,4 +29,8 @@ noncomputable def diffeomorphCircle :
       (I := 𝓡 1) (J := 𝓘(ℝ, ℝ)) euclideanSpaceFinOneHomeomorphReal
       euclideanSpaceFinOneContinuousLinearEquivReal (fun _ => rfl) (I₀ := 𝓡 1)).mpr hf
 
+theorem coe_toCircle_coe (x : ℝ) :
+    (AddCircle.toCircle (x : AddCircle (1 : ℝ)) : ℂ) = Circle.exp (2 * Real.pi * x) := by
+  rw [AddCircle.toCircle_apply_mk, div_one]
+
 end AddCircle

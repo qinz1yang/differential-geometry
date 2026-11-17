@@ -49,3 +49,36 @@ instance fact_finrank_real_complex : Fact (Module.finrank ℝ ℂ = 1 + 1) :=
   ⟨by simp [Complex.finrank_real_complex]⟩
 
 end Complex
+
+namespace Module
+
+theorem finrank_eq_one_of_finrank_prod_eq_three
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × F) = 2 + 1) :
+    Module.finrank ℝ F = 1 := by
+  rw [Module.finrank_prod, finrank_euclideanSpace_fin] at hd
+  omega
+
+end Module
+
+namespace DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+
+theorem not_forall_finrank_eq_of_finrank_ne_two :
+    ¬ (∀ V W : Submodule ℝ (Fin 3 → ℝ),
+      Module.finrank ℝ V ≠ 2 → Module.finrank ℝ W ≠ 2 →
+        Module.finrank ℝ V = Module.finrank ℝ W) := by
+  intro h
+  have h0 : Module.finrank ℝ (⊥ : Submodule ℝ (Fin 3 → ℝ)) = 0 := by simp
+  have h3 : Module.finrank ℝ (⊤ : Submodule ℝ (Fin 3 → ℝ)) = 3 := by
+    simp [Module.finrank_fintype_fun_eq_card]
+  have hne0 : Module.finrank ℝ (⊥ : Submodule ℝ (Fin 3 → ℝ)) ≠ 2 := by
+    rw [h0]
+    norm_num
+  have hne3 : Module.finrank ℝ (⊤ : Submodule ℝ (Fin 3 → ℝ)) ≠ 2 := by
+    rw [h3]
+    norm_num
+  have hres := h _ _ hne0 hne3
+  rw [h0, h3] at hres
+  norm_num at hres
+
+end DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

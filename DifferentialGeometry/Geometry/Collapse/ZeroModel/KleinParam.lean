@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Analysis.Complex.LocalPower
 public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Calculus.SqrtInequalities
 
 @[expose] public section
 
@@ -17,98 +19,6 @@ namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
 attribute [local instance] finrank_real_complex_fact'
 
-theorem coe_unitCircleOf {z : ℂ} (hz : z ≠ 0) : (unitCircleOf z : ℂ) = z / (‖z‖ : ℂ) := by
-  simp only [unitCircleOf, hz, ↓reduceDIte]
-
-theorem diffeomorphCircle_apply (a : AddCircle (1 : ℝ)) :
-    AddCircle.diffeomorphCircle a = AddCircle.toCircle a :=
-  AddCircle.homeomorphCircle_apply one_ne_zero a
-
-theorem toCircle_circleArg (z : ℂ) : AddCircle.toCircle (circleArg z) = unitCircleOf z := by
-  rw [← diffeomorphCircle_apply, circleArg, Diffeomorph.apply_symm_apply]
-
-theorem coe_toCircle_circleArg {z : ℂ} (hz : z ≠ 0) :
-    (AddCircle.toCircle (circleArg z) : ℂ) = z / (‖z‖ : ℂ) := by
-  rw [toCircle_circleArg, coe_unitCircleOf hz]
-
-theorem circleArg_eq_iff {z : ℂ} (hz : z ≠ 0) {a : AddCircle (1 : ℝ)} :
-    circleArg z = a ↔ (AddCircle.toCircle a : ℂ) = z / (‖z‖ : ℂ) := by
-  constructor
-  · rintro rfl
-    exact coe_toCircle_circleArg hz
-  · intro h
-    apply AddCircle.injective_toCircle one_ne_zero
-    apply Circle.ext
-    rw [coe_toCircle_circleArg hz, h]
-
-theorem coe_toCircle_coe (x : ℝ) :
-    (AddCircle.toCircle (x : AddCircle (1 : ℝ)) : ℂ) = Circle.exp (2 * π * x) := by
-  rw [AddCircle.toCircle_apply_mk, div_one]
-
-theorem circleArg_toCircle (a : AddCircle (1 : ℝ)) :
-    circleArg (AddCircle.toCircle a : ℂ) = a := by
-  have hz : (AddCircle.toCircle a : ℂ) ≠ 0 := Circle.coe_ne_zero _
-  rw [circleArg_eq_iff hz, Circle.norm_coe, Complex.ofReal_one, div_one]
-
-theorem circleArg_ofReal_mul {r : ℝ} (hr : 0 < r) (z : ℂ) :
-    circleArg ((r : ℂ) * z) = circleArg z := by
-  rcases eq_or_ne z 0 with rfl | hz
-  · rw [mul_zero]
-  have hrz : (r : ℂ) * z ≠ 0 := mul_ne_zero (Complex.ofReal_ne_zero.mpr hr.ne') hz
-  rw [circleArg_eq_iff hrz, coe_toCircle_circleArg hz, norm_mul, Complex.norm_real,
-    Real.norm_of_nonneg hr.le, Complex.ofReal_mul]
-  have hr' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
-  rw [mul_div_mul_left _ _ hr']
-
-theorem circleArg_neg {z : ℂ} (hz : z ≠ 0) :
-    circleArg (-z) = circleArg z + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) := by
-  rw [circleArg_eq_iff (neg_ne_zero.mpr hz), AddCircle.toCircle_add, Circle.coe_mul,
-    coe_toCircle_circleArg hz, coe_toCircle_coe, Circle.coe_exp, norm_neg]
-  have h : Complex.exp (↑(2 * π * (1 / 2 : ℝ)) * I) = -1 := by
-    rw [show (2 * π * (1 / 2 : ℝ) : ℝ) = π by ring]
-    exact Complex.exp_pi_mul_I
-  rw [h, mul_neg_one, neg_div]
-
-theorem circleArg_inv {u : ℂ} (hu : u ≠ 0) : circleArg u⁻¹ = -circleArg u := by
-  rw [circleArg_eq_iff (inv_ne_zero hu), AddCircle.toCircle_neg, Circle.coe_inv,
-    coe_toCircle_circleArg hu, norm_inv, Complex.ofReal_inv, inv_div, div_inv_eq_mul]
-  have hn : (‖u‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hu)
-  field_simp
-
-theorem contMDiffAt_circleArg {z : ℂ} (hz : z ≠ 0) :
-    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ circleArg z := by
-  let U : TopologicalSpace.Opens ℂ := ⟨{w | w ≠ 0}, isOpen_ne⟩
-  have hdiv : ∀ w : ℂ, w ≠ 0 →
-      ContDiffAt ℝ ∞ (fun v : ℂ => v / ((‖v‖ : ℝ) : ℂ)) w := by
-    intro w hw
-    have hn : ContDiffAt ℝ ∞ (fun v : ℂ => ((‖v‖ : ℝ) : ℂ)) w :=
-      Complex.ofRealCLM.contDiff.contDiffAt.comp w (contDiffAt_norm ℝ hw)
-    have he : (fun v : ℂ => v / ((‖v‖ : ℝ) : ℂ)) =
-        fun v : ℂ => v * (((‖v‖ : ℝ) : ℂ))⁻¹ := funext fun v => div_eq_mul_inv _ _
-    rw [he]
-    exact contDiffAt_id.mul (hn.inv (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hw)))
-  have hmem : ∀ w : U, (w : ℂ) / ((‖(w : ℂ)‖ : ℝ) : ℂ) ∈ Metric.sphere (0 : ℂ) 1 := by
-    intro w
-    have hw : (w : ℂ) ≠ 0 := w.2
-    rw [mem_sphere_zero_iff_norm, norm_div, Complex.norm_real,
-      Real.norm_of_nonneg (norm_nonneg _), div_self (norm_ne_zero_iff.mpr hw)]
-  have hval : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
-      (fun w : U => (w : ℂ) / ((‖(w : ℂ)‖ : ℝ) : ℂ)) := fun w =>
-    contMDiffAt_subtype_iff.mpr (hdiv w w.2).contMDiffAt
-  have hg : ContMDiff 𝓘(ℝ, ℂ) (𝓡 1) ∞
-      (Set.codRestrict (fun w : U => (w : ℂ) / ((‖(w : ℂ)‖ : ℝ) : ℂ)) _ hmem :
-        U → Metric.sphere (0 : ℂ) 1) :=
-    hval.codRestrict_sphere hmem
-  have hc : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun w : U => circleArg w) := by
-    have h2 := AddCircle.diffeomorphCircle.symm.contMDiff.comp hg
-    refine h2.congr fun w => ?_
-    change AddCircle.diffeomorphCircle.symm (unitCircleOf w) = _
-    congr 1
-    apply Circle.ext
-    rw [coe_unitCircleOf w.2]
-    rfl
-  exact contMDiffAt_subtype_iff.mp (hc ⟨z, hz⟩)
-
 def kleinC (u : ℂ) : ℝ := 8 - (u ^ 2).re / normSq u
 
 def kleinQ (η : ℂ) (t : ℝ) : ℝ := t * √(kleinC η ^ 2 - 1)
@@ -119,18 +29,8 @@ def kleinU (η : ℂ) (t : ℝ) : ℂ := ((√(kleinRho η t) : ℝ) : ℂ) * η
 
 def kleinT (u : ℂ) : ℝ := (normSq u - (normSq u)⁻¹) / (2 * √(kleinC u ^ 2 - 1))
 
-theorem re_sq_eq (u : ℂ) : (u ^ 2).re = u.re ^ 2 - u.im ^ 2 := by
-  simp only [sq, Complex.mul_re]
-
-theorem abs_re_sq_div_normSq_le (u : ℂ) : |(u ^ 2).re / normSq u| ≤ 1 := by
-  rcases eq_or_ne u 0 with rfl | hu
-  · simp
-  have hs : 0 < normSq u := normSq_pos.mpr hu
-  rw [abs_div, abs_of_pos hs, div_le_one hs, re_sq_eq, normSq_apply, abs_le]
-  constructor <;> nlinarith [sq_nonneg u.re, sq_nonneg u.im]
-
 theorem seven_le_kleinC (u : ℂ) : 7 ≤ kleinC u := by
-  have h := abs_le.mp (abs_re_sq_div_normSq_le u)
+  have h := abs_le.mp (Complex.abs_re_sq_div_normSq_le u)
   rw [kleinC]
   linarith [h.2]
 
@@ -162,21 +62,12 @@ theorem kleinC_inv (u : ℂ) : kleinC u⁻¹ = kleinC u := by
   congr 1
   field_simp
 
-theorem one_add_sq_eq_of_rho (q : ℝ) : (q + √(1 + q ^ 2)) * (√(1 + q ^ 2) - q) = 1 := by
-  have h := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + q ^ 2 by positivity)
-  nlinarith [h]
-
-theorem rho_pos (q : ℝ) : 0 < q + √(1 + q ^ 2) := by
-  have h1 : |q| < √(1 + q ^ 2) := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_lt_sqrt (sq_nonneg q) (by linarith)
-  linarith [neg_abs_le q]
-
-theorem kleinRho_pos (η : ℂ) (t : ℝ) : 0 < kleinRho η t := rho_pos _
+theorem kleinRho_pos (η : ℂ) (t : ℝ) : 0 < kleinRho η t :=
+  DifferentialGeometry.Analysis.sqrt_one_add_sq_add_pos _
 
 theorem kleinRho_inv (η : ℂ) (t : ℝ) :
     (kleinRho η t)⁻¹ = √(1 + kleinQ η t ^ 2) - kleinQ η t := by
-  exact inv_eq_of_mul_eq_one_right (one_add_sq_eq_of_rho _)
+  exact inv_eq_of_mul_eq_one_right (DifferentialGeometry.Analysis.mul_sqrt_one_add_sq_sub_sqrt_one_add_sq _)
 
 theorem kleinRho_sub_inv (η : ℂ) (t : ℝ) :
     kleinRho η t - (kleinRho η t)⁻¹ = 2 * kleinQ η t := by
@@ -235,7 +126,7 @@ theorem norm_joukowski_le_three_iff {u : ℂ} (hu : u ≠ 0) :
   have hk2 : √(c ^ 2 - 1) ^ 2 = c ^ 2 - 1 := Real.sq_sqrt (kleinC_sq_sub_one_pos u).le
   have hnorm : normSq (u + u⁻¹) = s + s⁻¹ + 2 * (8 - c) := by
     rw [hcdef, kleinC, normSq_apply, Complex.add_re, Complex.add_im, Complex.inv_re,
-      Complex.inv_im, re_sq_eq, ← hsdef]
+      Complex.inv_im, Complex.re_sq_eq, ← hsdef]
     have hs' : s = u.re * u.re + u.im * u.im := by rw [hsdef, normSq_apply]
     field_simp
     rw [hs']

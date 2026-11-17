@@ -31,4 +31,18 @@ theorem HasDerivAt.normSq {γ : ℝ → ℂ} {V : ℂ} {t : ℝ} (hγ : HasDeriv
   simp
   ring
 
+namespace Complex
+
+theorem re_sq_eq (u : ℂ) : (u ^ 2).re = u.re ^ 2 - u.im ^ 2 := by
+  simp only [sq, Complex.mul_re]
+
+theorem abs_re_sq_div_normSq_le (u : ℂ) : |(u ^ 2).re / normSq u| ≤ 1 := by
+  rcases eq_or_ne u 0 with rfl | hu
+  · simp
+  have hs : 0 < normSq u := normSq_pos.mpr hu
+  rw [abs_div, abs_of_pos hs, div_le_one hs, re_sq_eq, normSq_apply, abs_le]
+  constructor <;> nlinarith [sq_nonneg u.re, sq_nonneg u.im]
+
+end Complex
+
 end

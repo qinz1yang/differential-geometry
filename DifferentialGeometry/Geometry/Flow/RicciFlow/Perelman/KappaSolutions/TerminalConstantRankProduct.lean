@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureRank
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
@@ -57,7 +58,7 @@ private theorem terminalTangentFinrank_aux (x : F.M) :
     Module.finrank ℝ (TangentSpace I x) = 3 :=
   (show Module.finrank ℝ (TangentSpace I x) =
     Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) from rfl).trans
-    finrank_morseModel_three
+    DifferentialGeometry.Topology.Morse.finrank_morseModel_three
 
 theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     [ConnectedSpace F.M] {kappa : ℝ}

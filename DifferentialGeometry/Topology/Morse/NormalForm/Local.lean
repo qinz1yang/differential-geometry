@@ -1730,4 +1730,8 @@ theorem morseTaylorBilin_symm (g : E → ℝ) (hg : ContDiff ℝ 2 g) (x u v : E
       rw [← ContinuousLinearMap.intervalIntegral_apply hBint v]
       rfl
 
+theorem finrank_morseModel_three :
+    Module.finrank ℝ (MorseModel 3) = 3 := by
+  simp [MorseModel]
+
 end DifferentialGeometry.Topology.Morse

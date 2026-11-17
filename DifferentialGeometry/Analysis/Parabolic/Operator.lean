@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff BigOperators Bundle Topology
+open scoped Manifold ContDiff BigOperators Bundle _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -468,6 +469,79 @@ theorem parabolicOperatorWithDrift_pow_mul
   rw [hheat]
   ring
 
+omit [VectorBundle Real E (TangentSpace I : M -> Type _)] in
+theorem parabolicOperatorWithDrift_const_add_mul
+    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
+    (u v : Real -> M -> Real) (a t : Real) (x : M)
+    (hu_time : DifferentiableWithinAt Real (fun s : Real => u s x) (Set.Icc 0 T) t)
+    (hv_time : DifferentiableWithinAt Real (fun s : Real => v s x) (Set.Icc 0 T) t)
+    (hu_smooth : ContMDiff I 𝓘(Real, Real) ∞ (u t))
+    (hv_smooth : ContMDiff I 𝓘(Real, Real) ∞ (v t)) :
+    parabolicOperatorWithDrift (I := I) G T X
+        (fun s y => (a + u s y) * v s y) t x =
+      (a + u t x) * parabolicOperatorWithDrift (I := I) G T X v t x +
+        v t x * parabolicOperatorWithDrift (I := I) G T X u t x -
+          2 * (G.metric t).inner x
+            (gradientAt (I := I) G t (u t) x)
+            (gradientAt (I := I) G t (v t) x) := by
+  have hu_space : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y :=
+    fun y => hu_smooth.contMDiffAt.mdifferentiableAt (by simp)
+  have hv_space : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (v t) y :=
+    fun y => hv_smooth.contMDiffAt.mdifferentiableAt (by simp)
+  have hav_smooth : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => a * v t y) :=
+    contMDiff_const.mul hv_smooth
+  have huv_smooth : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => u t y * v t y) :=
+    hu_smooth.mul hv_smooth
+  have hsplit : (fun s y => (a + u s y) * v s y) =
+      (fun s (y : M) => a * v s y + u s y * v s y) := by
+    funext s y
+    ring
+  rw [hsplit]
+  rw [parabolic_add_nhds (I := I) T X (fun s (y : M) => a * v s y)
+    (fun s (y : M) => u s y * v s y) t x (hv_time.const_mul a)
+    (hu_time.mul hv_time)
+    (Filter.Eventually.of_forall fun y => (hav_smooth.contMDiffAt.mdifferentiableAt (by simp)))
+    (Filter.Eventually.of_forall fun y => (huv_smooth.contMDiffAt.mdifferentiableAt (by simp)))
+    (gradientFun_mdiffAt (I := I) (G.metric t) hav_smooth x)
+    (gradientFun_mdiffAt (I := I) (G.metric t) huv_smooth x)]
+  rw [parabolic_smul_nhds (I := I) T X a v t x
+    (Filter.Eventually.of_forall hv_space)
+    (gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth x)]
+  rw [parabolic_mul_nhds (I := I) (G := G) T X u v t x hu_time hv_time
+    (Filter.Eventually.of_forall hu_space)
+    (Filter.Eventually.of_forall hv_space)
+    (gradientFun_mdiffAt (I := I) (G.metric t) hu_smooth x)
+    (gradientFun_mdiffAt (I := I) (G.metric t) hv_smooth x)]
+  ring
+
 end
+
+theorem parabolicOperatorWithDrift_timeShift
+    {D : RealTimeInterval}
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    (F : ℝ → M → ℝ)
+    {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
+    (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
+    parabolicOperatorWithDrift (DifferentialGeometry.RicciFlow.flowG S) T (fun _ _ => 0)
+        (fun s y => F (s + η) y) t x =
+      parabolicOperatorWithDrift (DifferentialGeometry.RicciFlow.flowG (S.timeShift (-η))) (T + η)
+        (fun _ _ => 0) F (t + η) x := by
+  have hTf : 0 < T + η := add_pos_of_pos_of_nonneg hT hη
+  have htc : t ∈ Icc 0 T := ⟨ht.1.le, ht.2⟩
+  have htη : t + η ∈ Icc 0 (T + η) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hd := (hF x).hasDerivAt.comp t ((hasDerivAt_id t).add_const η)
+  have hd' : HasDerivAt (fun s => F (s + η) x) (deriv (fun s => F s x) (t + η)) t := by
+    simpa only [mul_one, id_eq, Function.comp_def] using hd
+  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
+    hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc),
+    (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)]
+  congr 1
+  simp only [heatOperatorWithDrift, laplacianAt, driftTerm,
+    DifferentialGeometry.RicciFlow.flowG,
+    DifferentialGeometry.RicciFlow.SolutionOn.timeShift,
+    DifferentialGeometry.RicciFlow.SolutionFamily.timeShift,
+    DifferentialGeometry.RicciFlow.SolutionFamily.connection,
+    add_neg_cancel_right, map_zero, zero_apply, add_zero]
 
 end DifferentialGeometry.Analysis.Parabolic

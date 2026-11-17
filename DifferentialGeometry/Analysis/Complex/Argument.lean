@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 noncomputable section
 
 open Set
+open scoped Manifold ContDiff Topology Real
 
 theorem HasDerivAt.arg_of_mem_slitPlane {f : ℝ → ℂ} {f' : ℂ} {x : ℝ}
     (hf : HasDerivAt f f' x) (hx : f x ∈ Complex.slitPlane) :
@@ -210,6 +211,120 @@ theorem hasDerivAt_arg_outer_circle {ρ θ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 
     rw [div_mul_eq_mul_div]
     apply (le_div_iff₀ hρ).mpr
     nlinarith
+
+section CircleArg
+
+attribute [local instance] finrank_real_complex_fact'
+
+theorem coe_unitCircleOf {z : ℂ} (hz : z ≠ 0) : (unitCircleOf z : ℂ) = z / (‖z‖ : ℂ) := by
+  simp only [unitCircleOf, hz, ↓reduceDIte]
+
+theorem toCircle_circleArg (z : ℂ) : AddCircle.toCircle (circleArg z) = unitCircleOf z := by
+  rw [← AddCircle.homeomorphCircle_apply one_ne_zero]
+  exact AddCircle.diffeomorphCircle.apply_symm_apply (unitCircleOf z)
+
+theorem coe_toCircle_circleArg {z : ℂ} (hz : z ≠ 0) :
+    (AddCircle.toCircle (circleArg z) : ℂ) = z / (‖z‖ : ℂ) := by
+  rw [toCircle_circleArg, coe_unitCircleOf hz]
+
+theorem circleArg_eq_iff {z : ℂ} (hz : z ≠ 0) {a : AddCircle (1 : ℝ)} :
+    circleArg z = a ↔ (AddCircle.toCircle a : ℂ) = z / (‖z‖ : ℂ) := by
+  constructor
+  · rintro rfl
+    exact coe_toCircle_circleArg hz
+  · intro h
+    apply AddCircle.injective_toCircle one_ne_zero
+    apply Circle.ext
+    rw [coe_toCircle_circleArg hz, h]
+
+theorem circleArg_toCircle (a : AddCircle (1 : ℝ)) :
+    circleArg (AddCircle.toCircle a : ℂ) = a := by
+  have hz : (AddCircle.toCircle a : ℂ) ≠ 0 := Circle.coe_ne_zero _
+  rw [circleArg_eq_iff hz, Circle.norm_coe, Complex.ofReal_one, div_one]
+
+theorem circleArg_ofReal_mul {r : ℝ} (hr : 0 < r) (z : ℂ) :
+    circleArg ((r : ℂ) * z) = circleArg z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · rw [mul_zero]
+  have hrz : (r : ℂ) * z ≠ 0 := mul_ne_zero (Complex.ofReal_ne_zero.mpr hr.ne') hz
+  rw [circleArg_eq_iff hrz, coe_toCircle_circleArg hz, norm_mul, Complex.norm_real,
+    Real.norm_of_nonneg hr.le, Complex.ofReal_mul]
+  have hr' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
+  rw [mul_div_mul_left _ _ hr']
+
+theorem circleArg_neg {z : ℂ} (hz : z ≠ 0) :
+    circleArg (-z) = circleArg z + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) := by
+  rw [circleArg_eq_iff (neg_ne_zero.mpr hz), AddCircle.toCircle_add, Circle.coe_mul,
+    coe_toCircle_circleArg hz, AddCircle.coe_toCircle_coe, Circle.coe_exp, norm_neg]
+  have h : Complex.exp (↑(2 * π * (1 / 2 : ℝ)) * I) = -1 := by
+    rw [show (2 * π * (1 / 2 : ℝ) : ℝ) = π by ring]
+    exact Complex.exp_pi_mul_I
+  rw [h, mul_neg_one, neg_div]
+
+theorem circleArg_inv {u : ℂ} (hu : u ≠ 0) : circleArg u⁻¹ = -circleArg u := by
+  rw [circleArg_eq_iff (inv_ne_zero hu), AddCircle.toCircle_neg, Circle.coe_inv,
+    coe_toCircle_circleArg hu, norm_inv, Complex.ofReal_inv, inv_div, div_inv_eq_mul]
+  have hn : (‖u‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hu)
+  field_simp
+
+theorem contMDiffAt_circleArg {z : ℂ} (hz : z ≠ 0) :
+    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ circleArg z := by
+  let U : TopologicalSpace.Opens ℂ := ⟨{w | w ≠ 0}, isOpen_ne⟩
+  have hdiv : ∀ w : ℂ, w ≠ 0 →
+      ContDiffAt ℝ ∞ (fun v : ℂ => v / ((‖v‖ : ℝ) : ℂ)) w := by
+    intro w hw
+    have hn : ContDiffAt ℝ ∞ (fun v : ℂ => ((‖v‖ : ℝ) : ℂ)) w :=
+      Complex.ofRealCLM.contDiff.contDiffAt.comp w (contDiffAt_norm ℝ hw)
+    have he : (fun v : ℂ => v / ((‖v‖ : ℝ) : ℂ)) =
+        fun v : ℂ => v * (((‖v‖ : ℝ) : ℂ))⁻¹ := funext fun v => div_eq_mul_inv _ _
+    rw [he]
+    exact contDiffAt_id.mul (hn.inv (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hw)))
+  have hmem : ∀ w : U, (w : ℂ) / ((‖(w : ℂ)‖ : ℝ) : ℂ) ∈ Metric.sphere (0 : ℂ) 1 := by
+    intro w
+    have hw : (w : ℂ) ≠ 0 := w.2
+    rw [mem_sphere_zero_iff_norm, norm_div, Complex.norm_real,
+      Real.norm_of_nonneg (norm_nonneg _), div_self (norm_ne_zero_iff.mpr hw)]
+  have hval : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
+      (fun w : U => (w : ℂ) / ((‖(w : ℂ)‖ : ℝ) : ℂ)) := fun w =>
+    contMDiffAt_subtype_iff.mpr (hdiv w w.2).contMDiffAt
+  have hg : ContMDiff 𝓘(ℝ, ℂ) (𝓡 1) ∞
+      (Set.codRestrict (fun w : U => (w : ℂ) / ((‖(w : ℂ)‖ : ℝ) : ℂ)) _ hmem :
+        U → Metric.sphere (0 : ℂ) 1) :=
+    hval.codRestrict_sphere hmem
+  have hc : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun w : U => circleArg w) := by
+    have h2 := AddCircle.diffeomorphCircle.symm.contMDiff.comp hg
+    refine h2.congr fun w => ?_
+    change AddCircle.diffeomorphCircle.symm (unitCircleOf w) = _
+    congr 1
+    apply Circle.ext
+    rw [coe_unitCircleOf w.2]
+    rfl
+  exact contMDiffAt_subtype_iff.mp (hc ⟨z, hz⟩)
+
+theorem contMDiffAt_circle_arg_mul_inv (w : Circle) :
+    ContMDiffAt (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun z : Circle => Complex.arg ((z * w⁻¹ : Circle) : ℂ)) w := by
+  have hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => (z : ℂ)) := contMDiff_coe_sphere
+  have h1 : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => ((z * w⁻¹ : Circle) : ℂ)) w :=
+    (hc.comp (contMDiff_mul_right (a := w⁻¹))).contMDiffAt
+  have h2 : ContDiffAt ℝ ∞ (fun z : ℂ => Complex.arg z) ((w * w⁻¹ : Circle) : ℂ) := by
+    rw [mul_inv_cancel, Circle.coe_one]
+    have h3 : (fun z : ℂ => Complex.arg z) = fun z => (Complex.log z).im :=
+      funext fun z => (Complex.log_im z).symm
+    rw [h3]
+    exact Complex.imCLM.contDiff.contDiffAt.comp _
+      ((Complex.contDiffAt_log (by simp)).restrict_scalars ℝ)
+  exact ContDiffAt.comp_contMDiffAt (x := w) (f := fun z : Circle => ((z * w⁻¹ : Circle) : ℂ))
+    h2 h1
+
+end CircleArg
+
+theorem arg_window_of_sector {w : ℂ} {θ : ℝ} (hθ : 0 < θ) (h : 0 ≤ arg w ∧ arg w ≤ θ) :
+    -(θ / 2) < arg w ∧ arg w < 3 * θ / 2 := by
+  have hθ2 : (0 : ℝ) < θ / 2 := half_pos hθ
+  have hθ3 : θ < 3 * θ / 2 := by
+    rw [show 3 * θ / 2 = θ + θ / 2 by ring]
+    exact lt_add_of_pos_right θ hθ2
+  exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr hθ2) h.1, lt_of_le_of_lt h.2 hθ3⟩
 
 end Complex
 

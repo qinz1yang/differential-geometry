@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelPersistence
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
@@ -25,28 +27,6 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
-
-theorem not_forall_finrank_eq_of_finrank_ne_two :
-    ¬ (∀ V W : Submodule ℝ (Fin 3 → ℝ),
-      Module.finrank ℝ V ≠ 2 → Module.finrank ℝ W ≠ 2 →
-        Module.finrank ℝ V = Module.finrank ℝ W) := by
-  intro h
-  have h0 : Module.finrank ℝ (⊥ : Submodule ℝ (Fin 3 → ℝ)) = 0 := by simp
-  have h3 : Module.finrank ℝ (⊤ : Submodule ℝ (Fin 3 → ℝ)) = 3 := by
-    simp [Module.finrank_fintype_fun_eq_card]
-  have hne0 : Module.finrank ℝ (⊥ : Submodule ℝ (Fin 3 → ℝ)) ≠ 2 := by
-    rw [h0]
-    norm_num
-  have hne3 : Module.finrank ℝ (⊤ : Submodule ℝ (Fin 3 → ℝ)) ≠ 2 := by
-    rw [h3]
-    norm_num
-  have hres := h _ _ hne0 hne3
-  rw [h0, h3] at hres
-  norm_num at hres
-
-end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -74,10 +54,6 @@ abbrev terminalRmSub (x : F.M) :
   ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
     metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
 
-theorem finrank_morseModel_three :
-    Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
-  simp [DifferentialGeometry.Topology.Morse.MorseModel]
-
 omit [I.Boundaryless] in
 theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_kLim {kappa : ℝ}
     (hK : KLim (I := I) kappa F) :
@@ -87,7 +63,7 @@ theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_kLim {kappa : ℝ}
           (terminalRmSub F x) a) a := by
   intro x a
   exact curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
-    (I := I) (M := F.M) finrank_morseModel_three (F.S.base.metric 0) x
+    (I := I) (M := F.M) DifferentialGeometry.Topology.Morse.finrank_morseModel_three (F.S.base.metric 0) x
     (terminalRmSub F x) (terminal_mem_nonnegativeCone F hK x) a
 
 theorem curvatureOperatorImageAt_finrank_ne_two_of_constantRankParallelKernel
@@ -121,7 +97,7 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_ima
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
     (show Module.finrank ℝ (TangentSpace I x) =
       Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) from rfl).trans
-      finrank_morseModel_three
+      DifferentialGeometry.Topology.Morse.finrank_morseModel_three
   have htwo : Module.finrank ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) = 3 := by
     rw [ContinuousAlternatingMap.finrank_continuousAlternatingMap, hdimx]
     norm_num

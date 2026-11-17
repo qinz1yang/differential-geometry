@@ -31134,6 +31134,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructu
 public import DifferentialGeometry.Topology.ThreeManifold.schoenflies
 public import DifferentialGeometry.Topology.Torus.LinearAutomorphism
 public import DifferentialGeometry.Topology.Uniform.Evaluation
+public import DifferentialGeometry.Topology.Uniform.LebesgueNumber
 public import DifferentialGeometry.Topology.Uniform.Periodic
 public import DifferentialGeometry.Topology.Uniform.Tube
 public import DifferentialGeometry.Topology.UniformConvergence

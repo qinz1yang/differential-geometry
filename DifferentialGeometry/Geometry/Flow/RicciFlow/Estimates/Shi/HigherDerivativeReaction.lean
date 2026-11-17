@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeReaction
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Absorption
+public import DifferentialGeometry.Analysis.Calculus.SqrtInequalities
+public import DifferentialGeometry.Analysis.Parabolic.Operator
 
 @[expose] public section
 
@@ -24,18 +26,6 @@ section ScalarAbsorption
 theorem shi_higher_quadratic_absorption (P Q : Real) :
     -10 * P ^ 2 + 8 * P * Q - 2 * Q ^ 2 ≤ -(2 / 5) * Q ^ 2 := by
   nlinarith [sq_nonneg (5 * P - 2 * Q)]
-
-theorem sqrt_le_half_div_add {Y t : Real} (hY : 0 ≤ Y) (ht : 0 < t) :
-    Real.sqrt Y ≤ (Y / t + t) / 2 := by
-  have hne : t ≠ 0 := ne_of_gt ht
-  obtain ⟨s, hs0, rfl⟩ : ∃ s : Real, 0 ≤ s ∧ Y = s ^ 2 :=
-    ⟨Real.sqrt Y, Real.sqrt_nonneg Y, (Real.sq_sqrt hY).symm⟩
-  rw [Real.sqrt_sq hs0, le_div_iff₀ (by norm_num : (0 : Real) < 2), ← sub_nonneg]
-  have hexp : s ^ 2 / t + t - s * 2 = (s - t) ^ 2 / t := by
-    field_simp
-    ring
-  rw [hexp]
-  positivity
 
 theorem shi_higher_product_le
     {a b Xm X Y Zt sig P um1 p q t T CY CX LY LX cr LF mm : Real}
@@ -185,27 +175,6 @@ variable [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [T2Space M] [BoundarylessManifold I M]
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
-
-section ParabolicAlgebra
-
-omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
-  [IsManifold I 2 M] [T2Space M] [BoundarylessManifold I M] in
-theorem parabolicOperatorWithDrift_pow_mul
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (T : Real) (X : Real -> (x : M) -> TangentSpace I x)
-    (F : Real -> M -> Real) (j : Nat) (t : Real) (x : M)
-    (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
-    (hF_time : DifferentiableWithinAt Real (fun s : Real => F s x) (Set.Icc 0 T) t)
-    (hF_space : forall y : M, MDifferentiableAt I 𝓘(Real, Real) (F t) y)
-    (hF_grad : MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
-      gradientFun (I := I) (G.metric t) (F t) y) x) :
-    parabolicOperatorWithDrift (I := I) G T X (fun s y => s ^ j * F s y) t x =
-      (j : Real) * t ^ (j - 1) * F t x +
-        t ^ j * parabolicOperatorWithDrift (I := I) G T X F t x := by
-  exact _root_.DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift_pow_mul
-    (I := I) (M := M) G T X F j t x huniq hF_time hF_space hF_grad
-
-end ParabolicAlgebra
 
 section WeightedQuantities
 
@@ -465,7 +434,7 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_succ_le
   have hYq : shiWeightedNormSq (I := I) S (m + 1) t x =
       t * (shiWeightedNormSq (I := I) S (m + 1) t x / t) := by
     field_simp
-  have hyoung := sqrt_le_half_div_add hY0 htpos
+  have hyoung := DifferentialGeometry.Analysis.sqrt_le_half_div_add hY0 htpos
   have hwt : ((m + 1 : Nat) : Real) * t ^ (m + 1 - 1) *
       nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x =
       ((m : Real) + 1) * (shiWeightedNormSq (I := I) S (m + 1) t x / t) := by

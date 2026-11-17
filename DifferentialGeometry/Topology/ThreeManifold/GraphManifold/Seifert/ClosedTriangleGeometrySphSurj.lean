@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFold
+public import DifferentialGeometry.Analysis.Complex.Argument
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
@@ -59,14 +60,6 @@ variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
 set_option hygiene false in
 local notation "𝒦" => sphDatum C hc h3 hχ D
 
-theorem window_of_sector {w : ℂ} {θ : ℝ} (hθ : 0 < θ) (h : 0 ≤ arg w ∧ arg w ≤ θ) :
-    -(θ / 2) < arg w ∧ arg w < 3 * θ / 2 := by
-  have hθ2 : (0 : ℝ) < θ / 2 := half_pos hθ
-  have hθ3 : θ < 3 * θ / 2 := by
-    rw [show 3 * θ / 2 = θ + θ / 2 by ring]
-    exact lt_add_of_pos_right θ hθ2
-  exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr hθ2) h.1, lt_of_le_of_lt h.2 hθ3⟩
-
 theorem sphFoldMap_of_triangle {x : ModelCoordinates} (hz : planeOf x ∈ (𝒦).σ.triangle)
     (hz0 : planeOf x ≠ 0) (hz1 : planeOf x ≠ (𝒦).σ.vertexOne)
     (hz2 : planeOf x ≠ (𝒦).σ.vertexTwo) :
@@ -87,15 +80,15 @@ theorem sphFoldMap_of_triangle {x : ModelCoordinates} (hz : planeOf x ∈ (𝒦)
   · refine ⟨?_, hdom (Or.inr (Or.inl hd))⟩
     rw [sphFoldMap_of_discOne L C hc h3 hd]
     exact tubeOne_eq_liftP C hc h3 hχ D L hd ⟨rotOne_ne_zero L hd hz1,
-      window_of_sector (𝒦).σ.θ₁_pos (L.triangle_sector_one _ hz hd hz1)⟩
+      arg_window_of_sector (𝒦).σ.θ₁_pos (L.triangle_sector_one _ hz hd hz1)⟩
   · refine ⟨?_, hdom (Or.inr (Or.inr (Or.inl hd)))⟩
     rw [sphFoldMap_of_discTwo L C hc h3 hd]
     exact tubeTwo_eq_liftP C hc h3 hχ D L hd ⟨rotTwo_ne_zero L hd hz2,
-      window_of_sector (𝒦).σ.θ₂_pos (L.triangle_sector_two _ hz hd hz2)⟩
+      arg_window_of_sector (𝒦).σ.θ₂_pos (L.triangle_sector_two _ hz hd hz2)⟩
   · refine ⟨?_, hdom (Or.inr (Or.inr (Or.inr hd)))⟩
     rw [sphFoldMap_of_discThree L C hc h3 hd]
     exact tubeThree_eq_liftP C hc h3 hχ D L hd ⟨hz0,
-      window_of_sector (𝒦).σ.θ₃_pos (L.triangle_sector_three _ hz hd hz0)⟩
+      arg_window_of_sector (𝒦).σ.θ₃_pos (L.triangle_sector_three _ hz hd hz0)⟩
 
 theorem sphFoldMap_of_conjTriangle {x : ModelCoordinates}
     (hz : conj (planeOf x) ∈ (𝒦).σ.triangle) (hz0 : conj (planeOf x) ≠ 0)
@@ -118,21 +111,21 @@ theorem sphFoldMap_of_conjTriangle {x : ModelCoordinates}
     refine ⟨?_, hdom (Or.inr (Or.inl hd'))⟩
     rw [sphFoldMap_of_discOneMirror L C hc h3 hd']
     exact tubeOne_eq_liftM C hc h3 hχ D L hd ⟨rotOne_ne_zero L hd hz1,
-      window_of_sector (𝒦).σ.θ₁_pos (L.triangle_sector_one _ hz hd hz1)⟩
+      arg_window_of_sector (𝒦).σ.θ₁_pos (L.triangle_sector_one _ hz hd hz1)⟩
   · have hd' : planeOf x ∈ L.discTwo := by
       have := L.conj_mem_discTwo hd
       rwa [conj_conj] at this
     refine ⟨?_, hdom (Or.inr (Or.inr (Or.inl hd')))⟩
     rw [sphFoldMap_of_discTwo L C hc h3 hd']
     exact tubeTwo_eq_liftM C hc h3 hχ D L hd' ⟨rotTwo_ne_zero L hd hz2,
-      window_of_sector (𝒦).σ.θ₂_pos (L.triangle_sector_two _ hz hd hz2)⟩
+      arg_window_of_sector (𝒦).σ.θ₂_pos (L.triangle_sector_two _ hz hd hz2)⟩
   · have hd' : planeOf x ∈ L.discThree := by
       have := L.conj_mem_discThree hd
       rwa [conj_conj] at this
     refine ⟨?_, hdom (Or.inr (Or.inr (Or.inr hd')))⟩
     rw [sphFoldMap_of_discThree L C hc h3 hd']
     exact tubeThree_eq_liftM C hc h3 hχ D L hd' ⟨hz0,
-      window_of_sector (𝒦).σ.θ₃_pos (L.triangle_sector_three _ hz hd hz0)⟩
+      arg_window_of_sector (𝒦).σ.θ₃_pos (L.triangle_sector_three _ hz hd hz0)⟩
 
 theorem vertexOne_mem_discOne : (𝒦).σ.vertexOne ∈ L.discOne := by
   refine ⟨?_, ?_⟩

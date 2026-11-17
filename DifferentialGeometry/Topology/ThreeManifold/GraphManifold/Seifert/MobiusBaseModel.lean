@@ -12,6 +12,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Complex.Argument
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -224,7 +225,7 @@ theorem contMDiff_mobiusCover :
       (fun q : Circle × ℝ =>
         (Complex.arg (p.1 : ℂ) + Complex.arg ((q.1 * p.1⁻¹ : Circle) : ℂ), q.2)) p := by
     refine ContMDiffAt.prodMk_space ?_ contMDiffAt_snd
-    exact contMDiffAt_const.add ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiffAt_arg_mul_inv p.1).comp p contMDiffAt_fst)
+    exact contMDiffAt_const.add ((Complex.contMDiffAt_circle_arg_mul_inv p.1).comp p contMDiffAt_fst)
   have h := hproj.contMDiffAt.comp p hin
   refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun q => ?_)
   exact mobiusBandCover_eq_local p.1 q.1 q.2
