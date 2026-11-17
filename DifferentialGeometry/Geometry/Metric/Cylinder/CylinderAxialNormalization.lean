@@ -3,6 +3,9 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.MetricScalar
 
 @[expose] public section
 
@@ -10,14 +13,16 @@ set_option autoImplicit false
 
 noncomputable section
 
-open scoped EuclideanSpace
+open scoped EuclideanSpace Manifold Topology
+
+local notation "sphereMetric" => DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
-open Bundle Manifold
+open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Geometry
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 def cylinderAxialScale (c : ℝ) (hc : c ≠ 0) :
     SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
@@ -87,7 +92,7 @@ end DifferentialGeometry.Geometry.Metric.Cylinder
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 theorem doubleSphereCylinderMetric_inner (y : SpatialNeckSphere) (s : ℝ)
     (v w : TangentSpace (𝓡 2) y) (a b : ℝ) :
@@ -147,6 +152,41 @@ theorem cylinderAxialScale_normalized_doubleSphereCylinderMetric :
   intro x v w
   simp only [scaleMetric_inner]
   norm_num
+
+end DifferentialGeometry.Geometry.Metric.Cylinder
+
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
+
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open scoped _root_.Manifold ContDiff
+
+theorem metricScalarAt_roundCylinder_of_inner_eq
+    (gP : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder) (c : ℝ) (hc : 0 < c)
+    (hproduct : ∀ (x : SpatialNeckSphere) (s : ℝ)
+      (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
+      gP.inner (x, s) (v, a) (w, b) = c * (sphereMetric).inner x v w + a * b)
+    (p : SpatialNeckCylinder) : metricScalarAt (I := SpatialNeckCylinderModel) gP p = 2 / c := by
+  have hscaled : ∀ (x : SpatialNeckSphere) (s : ℝ)
+      (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
+      gP.inner (x, s) (v, a) (w, b) =
+        (scaleMetric c hc sphereMetric).inner x v w + a * b := by
+    intro x s v w a b
+    rw [scaleMetric_inner]
+    exact hproduct x s v w a b
+  rw [DifferentialGeometry.Geometry.Metric.metricScalarAt_product_real_of_inner_eq
+    (scaleMetric c hc sphereMetric) gP hscaled p.1 p.2,
+    DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric,
+    DifferentialGeometry.Geometry.roundSphereTwo_metricScalarAt]
+  ring
+
+theorem doubleSphereCylinderMetric_scalar (p : SpatialNeckCylinder) :
+    metricScalarAt (I := SpatialNeckCylinderModel) Metric.Cylinder.doubleSphereCylinderMetric p = 1 := by
+  have h := metricScalarAt_roundCylinder_of_inner_eq Metric.Cylinder.doubleSphereCylinderMetric 2
+    (by norm_num) DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner p
+  norm_num at h ⊢
+  exact h
 
 end DifferentialGeometry.Geometry.Metric.Cylinder
 

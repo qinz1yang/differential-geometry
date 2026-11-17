@@ -19,6 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Cylinder
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -27,46 +28,6 @@ local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
 local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
-
-theorem roundSphereTwo_metricScalarAt (x : SphereTwo) :
-    metricScalarAt (I := 𝓡 2) sphereMetric x = 2 := by
-  classical
-  have hdim : Module.finrank ℝ (TangentSpace (𝓡 2) x) = 2 := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2
-    simp
-  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-    (I := 𝓡 2) sphereMetric x
-  rw [hdim] at hb
-  obtain ⟨b, hb⟩ := hb
-  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal sphereMetric b hb]
-  change (∑ i : Fin 2, ∑ j : Fin 2,
-    metricRm04StandardAt (I := 𝓡 2) sphereMetric x (b j) (b i) (b i) (b j)) = 2
-  simp_rw [roundMetric_sec_value, hb]
-  norm_num [Fin.sum_univ_two]
-
-theorem metricScalarAt_roundCylinder_of_inner_eq
-    (gP : SmoothRiemannianMetric CylinderI Cylinder) (c : ℝ) (hc : 0 < c)
-    (hproduct : ∀ (x : SphereTwo) (s : ℝ)
-      (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      gP.inner (x, s) (v, a) (w, b) = c * (sphereMetric).inner x v w + a * b)
-    (p : Cylinder) : metricScalarAt (I := CylinderI) gP p = 2 / c := by
-  have hscaled : ∀ (x : SphereTwo) (s : ℝ)
-      (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      gP.inner (x, s) (v, a) (w, b) =
-        (scaleMetric c hc sphereMetric).inner x v w + a * b := by
-    intro x s v w a b
-    rw [scaleMetric_inner]
-    exact hproduct x s v w a b
-  rw [Metric.metricScalarAt_product_real_of_inner_eq (scaleMetric c hc sphereMetric)
-    gP hscaled p.1 p.2, metricScalarAt_scaleMetric, roundSphereTwo_metricScalarAt]
-  ring
-
-theorem doubleSphereCylinderMetric_scalar (p : SpatialNeckCylinder) :
-    metricScalarAt (I := SpatialNeckCylinderModel) Metric.Cylinder.doubleSphereCylinderMetric p = 1 := by
-  have h := metricScalarAt_roundCylinder_of_inner_eq Metric.Cylinder.doubleSphereCylinderMetric 2
-    (by norm_num) DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner p
-  norm_num at h ⊢
-  exact h
 
 section Marking
 

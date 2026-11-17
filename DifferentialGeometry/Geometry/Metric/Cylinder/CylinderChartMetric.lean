@@ -15,7 +15,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
-open Bundle Manifold Set Filter
+open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -27,7 +27,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CylinderChartMetric.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderChartMetric.CylinderModel := CylinderChartMetric.SphereModel × ℝ

@@ -14,12 +14,12 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
-open Bundle Manifold Set Filter
+open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CylinderCurvature.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderCurvature.CylinderModel := CylinderCurvature.SphereModel × ℝ

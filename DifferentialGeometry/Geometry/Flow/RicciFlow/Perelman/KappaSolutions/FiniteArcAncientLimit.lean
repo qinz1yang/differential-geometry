@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
+public import Mathlib.Order.WellFounded
 
 @[expose] public section
 
@@ -32,14 +33,6 @@ theorem exists_lt_apply_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (m :
     omega
   omega
 
-theorem le_apply_self_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (n : ℕ) :
-    n ≤ f n := by
-  induction n with
-  | zero => exact Nat.zero_le _
-  | succ n ih =>
-    have hlt : f n < f (n + 1) := hf (Nat.lt_succ_self n)
-    omega
-
 theorem exists_strictMono_forall_shift_ne :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by
   refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall_shift
@@ -50,7 +43,7 @@ theorem exists_strictMono_forall_shift_ne :
     refine ⟨fun k => n + 1 + k, strictMono_nat_of_lt_succ fun k => by omega, ?_⟩
     intro k
     change φ (n + 1 + k) ≠ n
-    have h := le_apply_self_of_strictMono hφ (n + 1 + k)
+    have h : n + 1 + k ≤ φ (n + 1 + k) := hφ.id_le (n + 1 + k)
     omega
 
 def windowInterval (n : ℕ) : RealTimeInterval :=

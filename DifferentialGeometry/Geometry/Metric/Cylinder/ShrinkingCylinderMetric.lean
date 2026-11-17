@@ -12,9 +12,9 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
-open Bundle Manifold Set
+open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 def scalarOneShrinkingCylinderMetric (s : ℝ) (hs : s < 1) :
     SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=

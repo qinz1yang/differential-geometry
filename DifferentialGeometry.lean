@@ -8827,6 +8827,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemanni
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalRadialProduct
@@ -10189,6 +10190,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePl
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.UniformDerivativeBound
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
@@ -20974,6 +20976,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GraphParametriza
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.MetricScalar
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
@@ -31507,3 +31510,12 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid

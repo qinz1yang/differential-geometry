@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
@@ -70,5 +71,24 @@ theorem surjective_mfderiv_fst_sub_snd_of_apply {v : M → ℝ × ℝ} {x : M} {
   · change -((w.1 * a22 + a12 * w.2) / D * a21 + (-(a11 * w.2) - a21 * w.1) / D * a22) = w.2
     field_simp
     ring
+
+theorem pair_realized_of_comp {E₁ H₁ E₂ H₂ : Type*} [NormedAddCommGroup E₁]
+    [NormedSpace ℝ E₁] [TopologicalSpace H₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [TopologicalSpace H₂] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
+    {N₁ N₂ : Type*} [TopologicalSpace N₁] [ChartedSpace H₁ N₁] [TopologicalSpace N₂]
+    [ChartedSpace H₂ N₂] {φ : N₁ → N₂} {p : N₁} {q : N₂} (hq : φ p = q)
+    (hφ : MDifferentiableAt I₁ I₂ φ p) {G₁ G₂ : N₂ → ℝ} {f₁ f₂ : N₁ → ℝ}
+    (hG₁ : MDifferentiableAt I₂ 𝓘(ℝ, ℝ) G₁ q) (hG₂ : MDifferentiableAt I₂ 𝓘(ℝ, ℝ) G₂ q)
+    (hf₁ : G₁ ∘ φ = f₁) (hf₂ : G₂ ∘ φ = f₂)
+    (h : ∀ r s : ℝ, ∃ v : TangentSpace I₁ p, mvfderiv I₁ f₁ p v = r ∧ mvfderiv I₁ f₂ p v = s) :
+    ∀ r s : ℝ, ∃ w : TangentSpace I₂ q, mvfderiv I₂ G₁ q w = r ∧ mvfderiv I₂ G₂ q w = s := by
+  subst hq hf₁ hf₂
+  intro r s
+  obtain ⟨v, h1, h2⟩ := h r s
+  refine ⟨mfderiv I₁ I₂ φ p v, ?_, ?_⟩
+  · rw [← _root_.mvfderiv_comp_apply p hG₁ hφ]
+    exact h1
+  · rw [← _root_.mvfderiv_comp_apply p hG₂ hφ]
+    exact h2
 
 end DifferentialGeometry.Geometry.Manifold

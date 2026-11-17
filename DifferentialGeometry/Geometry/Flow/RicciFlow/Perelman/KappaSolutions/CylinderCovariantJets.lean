@@ -11,10 +11,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Manifold
+open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 theorem shrinkingCylinder_metricCovDerivStep_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (a : ℕ)

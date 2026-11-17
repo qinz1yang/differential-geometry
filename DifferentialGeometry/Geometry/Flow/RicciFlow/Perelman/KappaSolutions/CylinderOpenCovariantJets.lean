@@ -13,12 +13,12 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Manifold
+open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 abbrev CylinderOpenCovariantJets.CylinderModel := EuclideanSpace ℝ (Fin 2) × ℝ
 

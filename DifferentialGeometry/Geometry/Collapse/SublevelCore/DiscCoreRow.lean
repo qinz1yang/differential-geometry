@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 
 @[expose] public section
 
@@ -11,6 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Topology
 open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.VectorBundle
+open DifferentialGeometry.Geometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 

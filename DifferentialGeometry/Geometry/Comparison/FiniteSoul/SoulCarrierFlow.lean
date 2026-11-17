@@ -8,7 +8,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
@@ -231,7 +231,7 @@ theorem exists_smooth_carrierFlow {r : ℕ∞}
       intro x
       have h := hgen 0 x
       rwa [Flow.map_zero_apply] at h
-    exact DifferentialGeometry.Geometry.Collapse.mvfderiv_discCoreRadius_eq_one_of_ray D hℓ hrayD
+    exact DifferentialGeometry.Geometry.Topology.mvfderiv_discCoreRadius_eq_one_of_ray D hℓ hrayD
       W hW0 hy
 
 end Carrier

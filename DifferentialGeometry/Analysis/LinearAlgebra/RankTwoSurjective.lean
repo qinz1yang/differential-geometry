@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 
 @[expose] public section
 
@@ -63,5 +64,51 @@ theorem corner_base_pair_bijective [FiniteDimensional ℝ W] (hW : Module.finran
   have hfun : (fun w => (c * (L w).1, (L w).2)) = ⇑M := funext fun w => (hM w).symm
   rw [hfun]
   exact hbij
+
+theorem surjective_pair_of_comp {V B : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup B]
+    [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
+    (u : B →ₗ[ℝ] ℝ) (h : ∀ r s : ℝ, ∃ v, u (L₁ v) = r ∧ L₂ v = s) :
+    Function.Surjective (fun v => (L₁ v, L₂ v)) := by
+  have hu : u ≠ 0 := by
+    obtain ⟨v, hv, -⟩ := h 1 0
+    intro h0
+    rw [h0] at hv
+    simp only [LinearMap.zero_apply] at hv
+    exact zero_ne_one hv
+  have hu_inj : Function.Injective u := by
+    obtain ⟨b₀, hb₀⟩ : ∃ b, u b ≠ 0 := by
+      by_contra hcon
+      push Not at hcon
+      exact hu (LinearMap.ext hcon)
+    have hb₀' : b₀ ≠ 0 := fun h0 => hb₀ (by rw [h0, map_zero])
+    intro x y hxy
+    obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' b₀ hb₀').mp hB x
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' b₀ hb₀').mp hB y
+    have hx : u x = a * u b₀ := by rw [← ha, map_smul, smul_eq_mul]
+    have hy : u y = c * u b₀ := by rw [← hc, map_smul, smul_eq_mul]
+    have hac : a = c := by
+      have hmul : u b₀ * a = u b₀ * c := by
+        rw [mul_comm (u b₀) a, mul_comm (u b₀) c]
+        rw [← hx, ← hy, hxy]
+      exact (mul_right_inj' hb₀).mp hmul
+    rw [← ha, ← hc, hac]
+  have hsurj : Function.Surjective fun v => (u (L₁ v), L₂ v) := by
+    rintro ⟨r, s⟩
+    obtain ⟨v, hv1, hv2⟩ := h r s
+    exact ⟨v, Prod.ext hv1 hv2⟩
+  exact DifferentialGeometry.Analysis.surjective_prod_of_injective_comp_prod L₁ L₂ u hu_inj hsurj
+
+theorem surjective_of_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup B] [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L : V →ₗ[ℝ] B)
+    (u : B →ₗ[ℝ] ℝ) (h : ∀ r : ℝ, ∃ v, u (L v) = r) : Function.Surjective L := by
+  obtain ⟨v₀, hv₀⟩ := h 1
+  have hb₀ : L v₀ ≠ 0 := fun h0 => by
+    rw [h0, map_zero] at hv₀
+    exact zero_ne_one hv₀
+  intro b
+  obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' (L v₀) hb₀).mp hB b
+  refine ⟨a • v₀, ?_⟩
+  rw [map_smul]
+  exact ha
 
 end DifferentialGeometry.Analysis.LinearAlgebra

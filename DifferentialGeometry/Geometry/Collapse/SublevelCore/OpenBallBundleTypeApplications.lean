@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleType
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 
 @[expose] public section
 

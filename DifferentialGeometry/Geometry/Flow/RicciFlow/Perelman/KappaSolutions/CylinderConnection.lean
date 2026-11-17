@@ -17,13 +17,13 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open Bundle Manifold Set
+open _root_.Bundle _root_.Manifold Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CylinderConnection.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderConnection.CylinderModel := CylinderConnection.SphereModel × ℝ

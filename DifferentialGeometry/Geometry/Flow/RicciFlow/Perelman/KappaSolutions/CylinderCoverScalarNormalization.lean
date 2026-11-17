@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 
 @[expose] public section
 
@@ -12,6 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.Cylinder
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff

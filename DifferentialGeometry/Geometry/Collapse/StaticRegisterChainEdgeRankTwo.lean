@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwoKernels
+public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
+public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 
 @[expose] public section
 
@@ -52,7 +54,7 @@ theorem edge_cut_facts_rank_two (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
   have hG₂ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
       (S.chain.toStageChainWithPlanes.edgeHeightGlobal ∘ M.ψ.symm) :=
     S.chain.toStageChainWithPlanes.contMDiff_edgeHeightGlobal.comp M.ψ.symm.contMDiff
-  have hW := pair_realized_of_comp (I₂ := W.model)
+  have hW := DifferentialGeometry.Geometry.Manifold.pair_realized_of_comp (I₂ := W.model)
     (φ := M.ψ) (p := M.ψ.symm (x : W.Carrier)) (q := (x : W.Carrier))
     (G₁ := S.chain.toStageChainWithPlanes.edgeCoordG k ∘ M.ψ.symm)
     (G₂ := S.chain.toStageChainWithPlanes.edgeHeightGlobal ∘ M.ψ.symm)
@@ -70,7 +72,7 @@ theorem edge_cut_facts_rank_two (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
         (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen x)) = 1 := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) = 1
     simp
-  refine surjective_pair_of_comp hB
+  refine DifferentialGeometry.Analysis.LinearAlgebra.surjective_pair_of_comp hB
     (mfderiv W.model (𝓡 1) ((S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
       (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) x).toLinearMap
     (mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x).toLinearMap
