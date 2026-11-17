@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Basic.Real.Pointwise
+public import DifferentialGeometry.Analysis.Order.SSup
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricScaling
+public import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
@@ -31,65 +34,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional Real E] in
-private theorem metric_inner_smul_self
-    (g : SmoothRiemannianMetric I M) (c : Real) {x : M} (v : TangentSpace I x) :
-    g.inner x (c • v) (c • v) = c ^ 2 * g.inner x v v := by
-  have h1 : ∀ w : TangentSpace I x, g.inner x (c • v) w = c * g.inner x v w := by
-    intro w
-    rw [(g.inner x).map_smul c v, smul_apply, smul_eq_mul]
-  rw [h1 (c • v), g.symm x v (c • v), h1 v]
-  ring
-
-theorem inner_gradientFun_self_scaleMetric_const_smul
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (a : Real)
-    {f : M → Real} {x : M}
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x) :
-    (scaleMetric (I := I) c hc g).inner x
-        (gradientFun (I := I) (scaleMetric (I := I) c hc g) (a • f) x)
-        (gradientFun (I := I) (scaleMetric (I := I) c hc g) (a • f) x) =
-      a ^ 2 / c *
-        g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g f x) := by
-  have hcne : c ≠ 0 := ne_of_gt hc
-  rw [gradientFun_scale (I := I) c hc g (a • f) x,
-    gradientFun_const_smul (I := I) g a hf, smul_smul, scaleMetric_inner,
-    metric_inner_smul_self (I := I) g (c⁻¹ * a) _]
-  field_simp
-
 variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
-
-theorem laplacian_const_smul_of_contMDiffOn
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M) (a : Real)
-    {f : M → Real} {U : Set M} {x : M}
-    (hU : IsOpen U) (hx : x ∈ U) (hf : ContMDiffOn I 𝓘(Real, Real) ∞ f U) :
-    laplacian (I := I) cov g (a • f) x = a * laplacian (I := I) cov g f x := by
-  refine laplacian_smul_at (I := I) cov g a ?_ (gradientFun_mdiffOn (I := I) g hU hf hx)
-  filter_upwards [hU.mem_nhds hx] with y hy
-  exact ((hf y hy).contMDiffAt (hU.mem_nhds hy)).mdifferentiableAt (by simp)
-
-theorem laplacian_scaleMetric_of_contMDiffOn
-    (c : Real) (hc : 0 < c)
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M)
-    {f : M → Real} {U : Set M} {x : M}
-    (hU : IsOpen U) (hx : x ∈ U) (hf : ContMDiffOn I 𝓘(Real, Real) ∞ f U) :
-    laplacian (I := I) cov (scaleMetric (I := I) c hc g) f x =
-      c⁻¹ * laplacian (I := I) cov g f x :=
-  laplacian_scaleMetric (I := I) c hc cov g (gradientFun_mdiffOn (I := I) g hU hf hx)
-
-theorem laplacian_scaleMetric_const_smul_of_contMDiffOn
-    (c : Real) (hc : 0 < c)
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M) (a : Real)
-    {f : M → Real} {U : Set M} {x : M}
-    (hU : IsOpen U) (hx : x ∈ U) (hf : ContMDiffOn I 𝓘(Real, Real) ∞ f U) :
-    laplacian (I := I) cov (scaleMetric (I := I) c hc g) (a • f) x =
-      a / c * laplacian (I := I) cov g f x := by
-  rw [laplacian_const_smul_of_contMDiffOn (I := I) cov
-      (scaleMetric (I := I) c hc g) a hU hx hf,
-    laplacian_scaleMetric_of_contMDiffOn (I := I) c hc cov g hU hx hf]
-  ring
 
 end DifferentialGeometry.Geometry.Operator
 
@@ -97,12 +42,6 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology Pointwise
-
-theorem sSup_image_const_mul {c : Real} (hc : 0 ≤ c) (A : Set Real) :
-    sSup ((fun a : Real => c * a) '' A) = c * sSup A := by
-  have himg : (fun a : Real => c * a) '' A = c • A := by
-    simp only [← Set.image_smul, smul_eq_mul]
-  rw [himg, Real.sSup_smul_of_nonneg hc A, smul_eq_mul]
 
 section SupWeight
 
@@ -191,7 +130,8 @@ theorem nablaRmSupWeight_curvatureScaleSolution
   have hinv : K⁻¹ = (Real.sqrt K)⁻¹ * (Real.sqrt K)⁻¹ := by
     rw [← mul_inv, hskmul]
   rw [hdefL, hdefR, hset,
-    sSup_image_const_mul (le_of_lt (inv_pos.mpr hK)), Real.sqrt_mul hK.le t, hinv]
+    DifferentialGeometry.Analysis.sSup_image_const_mul (le_of_lt (inv_pos.mpr hK)),
+    Real.sqrt_mul hK.le t, hinv]
   field_simp
 
 end SupWeight
@@ -206,11 +146,11 @@ variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSp
 variable [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
 theorem initialDistanceFlowLaplacianBound_curvatureScaleSolution
+    [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {alpha omega : Real} {halphaomega : alpha < omega}
     (S : SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega

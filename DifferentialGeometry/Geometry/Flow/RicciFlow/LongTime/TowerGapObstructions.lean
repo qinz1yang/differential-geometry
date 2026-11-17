@@ -128,29 +128,6 @@ theorem scale_ratio {δ ρe ρT r R : ℝ} (hδ : 0 < δ) (hρe : 0 < ρe) (hr :
     mul_lt_mul_of_pos_left h2 (pow_pos hδ 2)
   linarith
 
-theorem hsepX_of_ratio (R scale δ : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hδ : Tendsto δ atTop (𝓝 0)) (hrat : ∀ n, R n < δ n ^ 2 * scale n) :
-    ∀ M : ℝ, ∀ᶠ n in atTop, M * R n < scale n := by
-  intro M
-  have hM : 0 < max M 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  have hδ2 : Tendsto (fun n => δ n ^ 2) atTop (𝓝 0) := by
-    simpa using hδ.pow 2
-  filter_upwards [hδ2.eventually (gt_mem_nhds (one_div_pos.mpr hM))] with n hn
-  have hRn := hR n
-  have hrn := hrat n
-  have hs : 0 < scale n := by
-    by_contra hc
-    replace hc := not_lt.mp hc
-    nlinarith [sq_nonneg (δ n)]
-  have hk : max M 1 * δ n ^ 2 < 1 := by
-    rw [lt_div_iff₀ hM] at hn
-    linarith
-  calc M * R n ≤ max M 1 * R n := mul_le_mul_of_nonneg_right (le_max_left _ _) hRn.le
-    _ < max M 1 * (δ n ^ 2 * scale n) := mul_lt_mul_of_pos_left hrn hM
-    _ = (max M 1 * δ n ^ 2) * scale n := by ring
-    _ < 1 * scale n := mul_lt_mul_of_pos_right hk hs
-    _ = scale n := one_mul _
-
 theorem window_half {c Tn σ e r : ℝ} (hc : 0 < c) (h2 : 2 * c < c * Tn)
     (hσ : Tn - 1 / 2 ≤ σ) (he : c * (σ - r ^ 2) ≤ e) (hr : r ^ 2 ≤ 1 / 2) :
     c * Tn ≤ 2 * e := by
@@ -160,13 +137,6 @@ theorem compat_window (q : CutoffParameters) (hpc : SurgeryParamCompat q 2)
     {e Tno : ℝ} (he0 : 0 ≤ e) (heT : e ≤ Tno) (hT2 : Tno ≤ 2 * e) :
     q.delta e * q.neckRadius e ≤ q.neckRadius Tno :=
   hpc.2 e Tno he0 heT hT2
-
-theorem gate_mono {ι : Type*} (τ : ι → ℝ) (P : ι → Prop) {a b : ℝ} (hab : a ≤ b)
-    (h : ∀ i, a ≤ τ i → P i) : ∀ i, b ≤ τ i → P i :=
-  fun i hi => h i (hab.trans hi)
-
-theorem slabSet_mono {x y a b : ℝ} (hab : a ≤ b) : Ico x y ∩ Ici b ⊆ Ico x y ∩ Ici a :=
-  fun _ ht => ⟨ht.1, le_trans hab ht.2⟩
 
 theorem phiAlmost_mono {K : RetainedCoreHistory.{u}} (j : Fin K.eventCount) {Phi : ℝ → ℝ}
     {W W' : Set ℝ}

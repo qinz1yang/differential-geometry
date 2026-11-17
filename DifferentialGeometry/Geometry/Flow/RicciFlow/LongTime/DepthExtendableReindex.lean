@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Order.Field.Basic
+public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverGuarded
 
 @[expose] public section
@@ -21,16 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace ObservedHistory
-
-theorem one_div_succ_anti {n m : ℕ} (h : n ≤ m) :
-    1 / ((m : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
-  one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right h 1)
-
-theorem succ_mul_max_mono {n m : ℕ} (h : n ≤ m) (Q : ℝ) :
-    ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ ((m : ℝ) + 1) * max ((m : ℝ) + 1) Q := by
-  have h1 : (n : ℝ) + 1 ≤ (m : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right h 1
-  have h0 : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity
-  exact mul_le_mul h1 (max_le_max h1 le_rfl) (h0.trans (le_max_left _ _)) (h0.trans h1)
 
 theorem forall_subseq_depthExtendable_of_guarded2
     {P : OrientedThreeStage.{u}}
@@ -290,11 +282,11 @@ theorem forall_subseq_depthExtendable_of_guarded2
     (fun n => recordsK (φ n)) (fun T hT C hC => hφt.eventually (hsep T hT C hC))
     (fun T hT => hφt.eventually (hT₀ T hT)) hεle hκU hphi (fun n => hfin (φ n))
     (fun n => hG (φ n)) (fun n => hHI (φ n)) (fun n => hcanK (φ n))
-    (fun n i hi => (hδF (φ n) i hi).trans (one_div_succ_anti (hφn n)))
-    (fun n => (hacc (φ n)).trans (one_div_succ_anti (hφn n)))
+    (fun n i hi => (hδF (φ n) i hi).trans (one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right (hφn n) 1)))
+    (fun n => (hacc (φ n)).trans (one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right (hφn n) 1)))
     (fun n => le_trans (by exact_mod_cast Nat.add_le_add_right (hφn n) 1) (hrad (φ n)))
     (fun n => le_trans (Nat.add_le_add_right (hφn n) 2) (hord (φ n)))
-    (fun n i hi b => (succ_mul_max_mono (hφn n) _).trans (hscaleK (φ n) i hi b))
+    (fun n i hi b => (DifferentialGeometry.Analysis.Order.succ_mul_max_mono (hφn n) _).trans (hscaleK (φ n) i hi b))
     (hφt.eventually hbirthA) (fun n => hpinchK0 (φ n)) (fun n => hslabK (φ n))
     (fun n => hpinchF (φ n)) (fun n => hderF (φ n)) (fun n => ρV (φ n)) (hρV.comp hφt) hC2
     (fun n => hroom (φ n)) (hφt.eventually hdistσ) (hφt.eventually hκR)

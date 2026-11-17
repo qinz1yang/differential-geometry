@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.AntitoneLimit
+public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBandBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdNodes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinSelect
@@ -23,35 +25,6 @@ open scoped Manifold ContDiff ENNReal NNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem antitoneOn_dilate {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) :
-    AntitoneOn (fun w => nr (4 * w / 3)) (Ici 0) := by
-  intro a ha b hb hab
-  have ha0 : (0 : ℝ) ≤ a := ha
-  have hb0 : (0 : ℝ) ≤ b := hb
-  exact hanti (show 4 * a / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * a / 3; linarith)
-    (show 4 * b / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * b / 3; linarith) (by linarith)
-
-theorem seedWin_dilate_of_ratio {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0))
-    {t r : ℕ → ℝ} (htime : ∀ n, 2 * r n ^ 2 < t n) (hratio : ∀ᶠ n in atTop, nr (t n) ≤ r n) :
-    ∀ᶠ n in atTop, (fun w => nr (4 * w / 3)) (t n - r n ^ 2 / 2) ≤ r n := by
-  filter_upwards [hratio] with n hn
-  have ht := htime n
-  have hr2 := sq_nonneg (r n)
-  change nr (4 * (t n - r n ^ 2 / 2) / 3) ≤ r n
-  exact (hanti (show t n ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ t n; linarith)
-    (show 4 * (t n - r n ^ 2 / 2) / 3 ∈ Ici (0 : ℝ) from by
-      change (0 : ℝ) ≤ 4 * (t n - r n ^ 2 / 2) / 3; linarith) (by linarith)).trans hn
-
-theorem ratio_of_seedWin {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {t r : ℕ → ℝ}
-    (htime : ∀ n, 2 * r n ^ 2 < t n) (hseed : ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n) :
-    ∀ᶠ n in atTop, nr (t n) ≤ r n := by
-  filter_upwards [hseed] with n hn
-  have ht := htime n
-  have hr2 := sq_nonneg (r n)
-  exact (hanti (show t n - r n ^ 2 / 2 ∈ Ici (0 : ℝ) from by
-      change (0 : ℝ) ≤ t n - r n ^ 2 / 2; linarith)
-    (show t n ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ t n; linarith) (by linarith)).trans hn
 
 theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
@@ -159,8 +132,8 @@ theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : OrientedThreeStage.{u}
   exact ⟨kappaNoncollapsing_of_window_seedWindow (nr := fun w => N.params.neckRadius (4 * w / 3))
     (lt_min hκ₁ hκ') (localKappaWindow_zero_of_window_and_smallFwd hW₁ hsmallSeed) ind
     (N.comp ind) t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin
-    hdist (antitoneOn_dilate N.radius_antitone)
-    (seedWin_dilate_of_ratio N.radius_antitone htime hratio)⟩
+    hdist (DifferentialGeometry.Analysis.Order.antitoneOn_dilate N.radius_antitone)
+    (DifferentialGeometry.Analysis.Order.seedWin_dilate_of_ratio N.radius_antitone htime hratio)⟩
 
 theorem exists_kappaNoncollapsing_of_retention_fwd (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)

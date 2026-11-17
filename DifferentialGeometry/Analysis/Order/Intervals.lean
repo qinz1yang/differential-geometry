@@ -45,4 +45,8 @@ theorem left_dichotomy (B : ℝ → Prop) (σ : ℝ) :
     obtain ⟨δ, hδ, h⟩ := h
     exact ⟨δ, hδ, h⟩
 
+theorem inter_Ici_subset_inter_Ici {x y a b : ℝ} (hab : a ≤ b) :
+    Ico x y ∩ Ici b ⊆ Ico x y ∩ Ici a :=
+  fun _ ht => ⟨ht.1, le_trans hab ht.2⟩
+
 end DifferentialGeometry.Analysis.Order

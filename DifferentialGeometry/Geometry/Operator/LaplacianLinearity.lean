@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
@@ -55,5 +56,17 @@ theorem laplacian_finset_sum_at {ι : Type*}
       apply congrArg (fun v => (⟨y, v⟩ : TotalSpace E (TangentSpace I)))
       exact gradientFun_add g hfy hsy
     · rw [laplacian_add_at cov g hfa hfsum hga hgs, hls]
+
+variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
+
+theorem laplacian_const_smul_of_contMDiffOn
+    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
+    (g : SmoothRiemannianMetric I M) (a : Real)
+    {f : M → Real} {U : Set M} {x : M}
+    (hU : IsOpen U) (hx : x ∈ U) (hf : ContMDiffOn I 𝓘(Real, Real) ∞ f U) :
+    laplacian (I := I) cov g (a • f) x = a * laplacian (I := I) cov g f x := by
+  refine laplacian_smul_at (I := I) cov g a ?_ (gradientFun_mdiffOn (I := I) g hU hf hx)
+  filter_upwards [hU.mem_nhds hx] with y hy
+  exact ((hf y hy).contMDiffAt (hU.mem_nhds hy)).mdifferentiableAt (by simp)
 
 end DifferentialGeometry.Geometry.Operator

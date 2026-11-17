@@ -3132,6 +3132,7 @@ public import DifferentialGeometry.Analysis.Order.MinimalBad
 public import DifferentialGeometry.Analysis.Order.MinimalBadSelection
 public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
+public import DifferentialGeometry.Analysis.Order.SSup
 public import DifferentialGeometry.Analysis.Order.SmallConstants
 public import DifferentialGeometry.Analysis.Order.StableLevel
 public import DifferentialGeometry.Analysis.Order.WithTopENat
@@ -22005,6 +22006,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalRestriction
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalTrace
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalVossWeyl
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricScaling
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricTraceComparison
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricTraceInput
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum

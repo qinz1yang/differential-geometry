@@ -157,4 +157,47 @@ theorem tendsto_neg_mul_atBot_of_theta
   filter_upwards [hQ.eventually_ge_atTop 0] with i hi
   exact mul_le_mul_of_nonneg_left (ht i) hi
 
+theorem tendsto_time_mul_scale {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
+    (hr : ∀ n, 0 < r n) (ht : ∀ n, 0 < t n) (hq : ∀ n, 1 ≤ q n)
+    (hratio : Tendsto (fun n => r n / Real.sqrt (t n)) atTop (𝓝 0)) :
+    Tendsto (fun n => t n * (H0 * (r n ^ 2)⁻¹ * q n)) atTop atTop := by
+  have hu0 : Tendsto (fun n => (r n / Real.sqrt (t n)) ^ 2) atTop (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall fun n => ?_⟩
+    · simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] using hratio.pow 2
+    · exact pow_pos (div_pos (hr n) (Real.sqrt_pos.mpr (ht n))) 2
+  have hinv := (tendsto_inv_nhdsGT_zero.comp hu0).const_mul_atTop hH0
+  refine tendsto_atTop_mono (fun n => ?_) hinv
+  have hsq : Real.sqrt (t n) ^ 2 = t n := Real.sq_sqrt (ht n).le
+  have hr2 : 0 < r n ^ 2 := pow_pos (hr n) 2
+  have heq : ((r n / Real.sqrt (t n)) ^ 2)⁻¹ = t n * (r n ^ 2)⁻¹ := by
+    rw [div_pow, hsq, inv_div, div_eq_mul_inv]
+  change H0 * ((r n / Real.sqrt (t n)) ^ 2)⁻¹ ≤ t n * (H0 * (r n ^ 2)⁻¹ * q n)
+  rw [heq]
+  have hpos : 0 ≤ t n * (H0 * (r n ^ 2)⁻¹) :=
+    mul_nonneg (ht n).le (mul_nonneg hH0.le (inv_nonneg.mpr hr2.le))
+  nlinarith [hq n]
+
+theorem hsepX_of_ratio (R scale δ : ℕ → ℝ) (hR : ∀ n, 0 < R n)
+    (hδ : Tendsto δ atTop (𝓝 0)) (hrat : ∀ n, R n < δ n ^ 2 * scale n) :
+    ∀ M : ℝ, ∀ᶠ n in atTop, M * R n < scale n := by
+  intro M
+  have hM : 0 < max M 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
+  have hδ2 : Tendsto (fun n => δ n ^ 2) atTop (𝓝 0) := by
+    simpa using hδ.pow 2
+  filter_upwards [hδ2.eventually (gt_mem_nhds (one_div_pos.mpr hM))] with n hn
+  have hRn := hR n
+  have hrn := hrat n
+  have hs : 0 < scale n := by
+    by_contra hc
+    replace hc := not_lt.mp hc
+    nlinarith [sq_nonneg (δ n)]
+  have hk : max M 1 * δ n ^ 2 < 1 := by
+    rw [lt_div_iff₀ hM] at hn
+    linarith
+  calc M * R n ≤ max M 1 * R n := mul_le_mul_of_nonneg_right (le_max_left _ _) hRn.le
+    _ < max M 1 * (δ n ^ 2 * scale n) := mul_lt_mul_of_pos_left hrn hM
+    _ = (max M 1 * δ n ^ 2) * scale n := by ring
+    _ < 1 * scale n := mul_lt_mul_of_pos_right hk hs
+    _ = scale n := one_mul _
+
 end DifferentialGeometry.Analysis.Asymptotics

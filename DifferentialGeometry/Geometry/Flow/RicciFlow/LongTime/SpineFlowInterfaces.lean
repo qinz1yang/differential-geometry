@@ -78,26 +78,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem tendsto_time_mul_scale {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
-    (hr : ∀ n, 0 < r n) (ht : ∀ n, 0 < t n) (hq : ∀ n, 1 ≤ q n)
-    (hratio : Tendsto (fun n => r n / Real.sqrt (t n)) atTop (𝓝 0)) :
-    Tendsto (fun n => t n * (H0 * (r n ^ 2)⁻¹ * q n)) atTop atTop := by
-  have hu0 : Tendsto (fun n => (r n / Real.sqrt (t n)) ^ 2) atTop (𝓝[>] 0) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall fun n => ?_⟩
-    · simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] using hratio.pow 2
-    · exact pow_pos (div_pos (hr n) (Real.sqrt_pos.mpr (ht n))) 2
-  have hinv := (tendsto_inv_nhdsGT_zero.comp hu0).const_mul_atTop hH0
-  refine tendsto_atTop_mono (fun n => ?_) hinv
-  have hsq : Real.sqrt (t n) ^ 2 = t n := Real.sq_sqrt (ht n).le
-  have hr2 : 0 < r n ^ 2 := pow_pos (hr n) 2
-  have heq : ((r n / Real.sqrt (t n)) ^ 2)⁻¹ = t n * (r n ^ 2)⁻¹ := by
-    rw [div_pow, hsq, inv_div, div_eq_mul_inv]
-  change H0 * ((r n / Real.sqrt (t n)) ^ 2)⁻¹ ≤ t n * (H0 * (r n ^ 2)⁻¹ * q n)
-  rw [heq]
-  have hpos : 0 ≤ t n * (H0 * (r n ^ 2)⁻¹) :=
-    mul_nonneg (ht n).le (mul_nonneg hH0.le (inv_nonneg.mpr hr2.le))
-  nlinarith [hq n]
-
 theorem exists_local_flow_at_cone_points
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
