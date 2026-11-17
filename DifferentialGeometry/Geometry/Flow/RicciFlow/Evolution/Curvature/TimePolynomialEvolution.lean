@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.CurvatureTimePolynomialEvolution
 
 @[expose] public section

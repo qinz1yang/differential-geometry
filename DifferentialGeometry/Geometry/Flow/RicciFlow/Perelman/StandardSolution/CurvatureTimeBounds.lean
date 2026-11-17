@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SolutionResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TowerEquation
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
@@ -168,7 +169,7 @@ theorem curvature_time_derivative_bound {D : RealTimeInterval}
       component0S basis (ricciTimeCorrection g (T (t : ℝ))) m| ≤ B
     exact (abs_add_le _ _).trans (add_le_add ((abs_add_le _ _).trans
       (add_le_add (hLap m) (hR m))) (hCorrection m))
-  have hb := normSq0S_le_card g basis horth U B hUb
+  have hb := normSq0S_le_card_of_orthonormal_component_bound g basis horth U B hUb
   have hc : (Fintype.card (Fin (4 + k) → Idx) : ℝ) = (d : ℝ) ^ (4 + k) := by simp [Idx]
   rw [hc] at hb
   have hs := Real.sqrt_le_sqrt hb

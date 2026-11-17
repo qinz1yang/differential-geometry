@@ -17,6 +17,12 @@ def polynomialCoefficientBound {σ : Type*} [Fintype σ]
     (P : MvPolynomial σ ℝ) (C : σ → ℝ) : ℝ :=
   ∑ d ∈ P.support, |P.coeff d| * ∏ i : σ, C i ^ d i
 
+theorem polynomialCoefficientBound_nonneg {σ : Type*} [Fintype σ]
+    (P : MvPolynomial σ ℝ) {C : σ → ℝ} (hC : ∀ i, 0 ≤ C i) :
+    0 ≤ polynomialCoefficientBound P C := by
+  exact Finset.sum_nonneg fun d _ => mul_nonneg (abs_nonneg _)
+    (Finset.prod_nonneg fun i _ => pow_nonneg (hC i) _)
+
 end DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis

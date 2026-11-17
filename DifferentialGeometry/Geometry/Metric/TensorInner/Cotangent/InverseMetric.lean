@@ -1,6 +1,11 @@
 module
 
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import DifferentialGeometry.Geometry.Metric.Duality
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
@@ -74,6 +79,89 @@ theorem basisInvMetric_isInverse {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
       tangentFlatEquiv_apply] using
       DifferentialGeometry.Analysis.InnerProductSpace.sum_apply_mul_basisInvCoefficient
         (tangentFlatEquiv (I := I) g x) (fun v w => g.symm x v w) basis i j
+theorem basisInvMetric_eq_matrix_inv {n : ℕ} {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
+    basisInvMetric (I := I) g x basis =
+      (Matrix.of (fun i j => g.inner x (basis i) (basis j)))⁻¹ := by
+  symm
+  apply Matrix.inv_eq_left_inv
+  ext i j
+  exact (basisInvMetric_isInverse (I := I) g x basis i j).1
+
+theorem basisInvMetric_continuousWithinAt {n : ℕ} {x : M}
+    (g : Real → SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    {J : Set Real} {t : Real}
+    (hg : ∀ i j, ContinuousWithinAt (fun s => (g s).inner x (basis i) (basis j)) J t)
+    (i j : Fin n) :
+    ContinuousWithinAt (fun s => basisInvMetric (I := I) (g s) x basis i j) J t := by
+  let G : Real → Matrix (Fin n) (Fin n) Real :=
+    fun s => Matrix.of (fun i j => (g s).inner x (basis i) (basis j))
+  have hG : ContinuousWithinAt G J t :=
+    continuousWithinAt_pi.mpr fun i => continuousWithinAt_pi.mpr (hg i)
+  have hprod : Matrix.of (basisInvMetric (I := I) (g t) x basis) * G t = 1 := by
+    ext i j
+    exact (basisInvMetric_isInverse (I := I) (g t) x basis i j).1
+  have hdet : (G t).det ≠ 0 := Matrix.det_ne_zero_of_left_inverse hprod
+  have hinverse : ContinuousAt Ring.inverse (G t).det := by
+    simpa only [Ring.inverse_eq_inv'] using (continuousAt_inv₀ hdet)
+  have hInv := (continuousAt_matrix_inv (G t) hinverse).comp_continuousWithinAt hG
+  change ContinuousWithinAt (fun s => (G s)⁻¹) J t at hInv
+  have hentry := continuousWithinAt_pi.mp (continuousWithinAt_pi.mp hInv i) j
+  simpa only [basisInvMetric_eq_matrix_inv, G] using hentry
+
+theorem basisInvMetric_hasDerivWithinAt_of_pairings
+    {n : ℕ} {x : M} (g : Real → SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    (R : Fin n → Fin n → Real) {J : Set Real} {t : Real}
+    (hmetric : ∀ i j, HasDerivWithinAt
+      (fun s => (g s).inner x (basis i) (basis j)) (-2 * R i j) J t)
+    (i j : Fin n) :
+    HasDerivWithinAt (fun s => basisInvMetric (I := I) (g s) x basis i j)
+      (2 * ∑ a : Fin n, ∑ c : Fin n,
+        basisInvMetric (I := I) (g t) x basis i a *
+          basisInvMetric (I := I) (g t) x basis j c * R a c) J t := by
+  classical
+  let A : Real → Matrix (Fin n) (Fin n) Real := fun s =>
+    Matrix.of fun a c => (g s).inner x (basis a) (basis c)
+  let B : Real → Matrix (Fin n) (Fin n) Real := fun s =>
+    Matrix.of fun a c => basisInvMetric (I := I) (g s) x basis a c
+  let A' : Matrix (Fin n) (Fin n) Real := Matrix.of fun a c => -2 * R a c
+  have hA : HasDerivWithinAt A A' J t := by
+    change HasDerivWithinAt (fun s a c => (g s).inner x (basis a) (basis c))
+      (fun a c => -2 * R a c) J t
+    exact hasDerivWithinAt_pi.mpr fun a =>
+      hasDerivWithinAt_pi.mpr fun c => hmetric a c
+  have hAB : ∀ s, A s * B s = 1 := by
+    intro s
+    ext a c
+    simpa [A, B, Matrix.mul_apply, Matrix.one_apply] using
+      (basisInvMetric_isInverse (I := I) (g s) x basis a c).2
+  have hBA : ∀ s, B s * A s = 1 := by
+    intro s
+    ext a c
+    simpa [A, B, Matrix.mul_apply, Matrix.one_apply] using
+      (basisInvMetric_isInverse (I := I) (g s) x basis a c).1
+  have hderiv := DifferentialGeometry.Analysis.hasDerivWithinAt_matrix_inv hA (hAB t) (hBA t)
+  have hBinv (s : Real) : (A s)⁻¹ = B s := Matrix.inv_eq_left_inv (hBA s)
+  rw [show (fun s => (A s)⁻¹) = B from funext hBinv] at hderiv
+  rw [hBinv t] at hderiv
+  have hderiv' : HasDerivWithinAt B (-(B t * A' * B t)) J t := by
+    convert hderiv using 1
+    simp [neg_mul, Matrix.mul_assoc]
+  have hAsymm : Matrix.transpose (A t) = A t := by
+    ext a c
+    exact (g t).symm x (basis c) (basis a)
+  have hcoord := hasDerivWithinAt_pi.mp (hasDerivWithinAt_pi.mp hderiv' i) j
+  change HasDerivWithinAt (fun s => B s i j) ((-(B t * A' * B t)) i j) J t at hcoord
+  rw [show (-(B t * A' * B t)) i j =
+      2 * ∑ a : Fin n, ∑ c : Fin n, B t i a * B t j c * R a c by
+    simpa [A'] using
+      DifferentialGeometry.Analysis.Matrix.neg_mul_neg_two_mul_apply_eq_sum
+        (hBA t) hAsymm R i j] at hcoord
+  exact hcoord
+
 omit [FiniteDimensional ℝ E] in
 theorem MetricInverseInBasis.unique {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)

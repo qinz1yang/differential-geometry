@@ -23,7 +23,7 @@ def polynomialArrayBound {ι σ : Type*} [Fintype ι] [Fintype σ]
 theorem polynomialArrayBound_nonneg {ι σ : Type*} [Fintype ι] [Fintype σ]
     (P : ι → MvPolynomial σ ℝ) {C : σ → ℝ} (hC : ∀ i, 0 ≤ C i) :
     0 ≤ polynomialArrayBound P C :=
-  Finset.sum_nonneg fun i _ => polynomialCoefficientBound_nonneg (P i) hC
+  Finset.sum_nonneg fun i _ => DifferentialGeometry.Analysis.Calculus.polynomialCoefficientBound_nonneg (P i) hC
 
 theorem abs_polynomial_eval_le_arrayBound {ι σ : Type*} [Fintype ι] [Fintype σ]
     (P : ι → MvPolynomial σ ℝ) {v C : σ → ℝ}
@@ -34,7 +34,7 @@ theorem abs_polynomial_eval_le_arrayBound {ι σ : Type*} [Fintype ι] [Fintype 
     simpa only [Analysis.Calculus.polynomialCoefficientBound] using
       DifferentialGeometry.Analysis.abs_mvPolynomial_eval_le_coefficientBound (P j) hv
   exact hmain.trans
-    (Finset.single_le_sum (fun i _ => polynomialCoefficientBound_nonneg (P i) hC)
+    (Finset.single_le_sum (fun i _ => DifferentialGeometry.Analysis.Calculus.polynomialCoefficientBound_nonneg (P i) hC)
       (Finset.mem_univ j))
 
 def curvatureJetVariableBound (n N : ℕ) (C : ℕ → ℝ) :
@@ -114,7 +114,7 @@ theorem norm_le_curvatureJetPolynomialNormBound
           (P slots) hv
     exact hmain.trans
       (Finset.single_le_sum
-        (fun i _ => polynomialCoefficientBound_nonneg (P i)
+        (fun i _ => DifferentialGeometry.Analysis.Calculus.polynomialCoefficientBound_nonneg (P i)
           (curvatureJetVariableBound_nonneg n N C))
         (Finset.mem_univ slots))
   have hnorm := Real.sqrt_le_sqrt

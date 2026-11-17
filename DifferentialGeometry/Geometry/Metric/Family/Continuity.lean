@@ -3,6 +3,12 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.MetricForm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluation
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
@@ -694,5 +700,66 @@ theorem continuousOn_min_riemannianEDist_of_uniform_equiv
     exact hlow z.1 q.1 hz.1 hq.1 z.2
   · filter_upwards [self_mem_nhdsWithin] with z hz
     exact hhigh z.1 q.1 hz.1 hq.1 z.2
+
+namespace Geometry.Curvature
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection
+
+section Ricci
+
+variable [BoundarylessManifold I M]
+
+theorem ricciSharp_basis_continuousWithinAt {n : ℕ} {x : M}
+    (g : Real → SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    {J : Set Real} {t : Real}
+    (hg : ∀ i j, ContinuousWithinAt (fun s => (g s).inner x (basis i) (basis j)) J t)
+    (hRic : ∀ i j, ContinuousWithinAt
+      (fun s => ricciTensor (I := I) (g s) x (basis i) (basis j)) J t)
+    (i j : Fin n) :
+    ContinuousWithinAt (fun s => basis.repr (ricciSharp (g s) x (basis i)) j) J t := by
+  have heq : (fun s => basis.repr (ricciSharp (g s) x (basis i)) j) =
+      (fun s => ∑ k : Fin n, basisInvMetric (I := I) (g s) x basis j k *
+        ricciTensor (I := I) (g s) x (basis i) (basis k)) := by
+    funext s
+    simpa only [inner_ricciSharp] using
+      (DifferentialGeometry.Geometry.Metric.basis_repr_eq_sum_inverse_inner
+        (g s) basis (ricciSharp (g s) x (basis i)) j)
+  rw [heq]
+  exact tendsto_finsetSum Finset.univ fun k _ =>
+    (basisInvMetric_continuousWithinAt g basis hg j k).mul (hRic i k)
+
+theorem covariantEndomorphismAction0S_ricciSharp_continuousWithinAt {n r : ℕ} {x : M}
+    (g : Real → SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    {A : Real → Tensor0SSpace r I x} {J : Set Real} {t : Real}
+    (hA : ContinuousWithinAt A J t)
+    (hg : ∀ i j, ContinuousWithinAt (fun s => (g s).inner x (basis i) (basis j)) J t)
+    (hRic : ∀ i j, ContinuousWithinAt
+      (fun s => ricciTensor (I := I) (g s) x (basis i) (basis j)) J t) :
+    ContinuousWithinAt
+      (fun s => covariantEndomorphismAction0S (A s) (ricciSharp (g s) x)) J t := by
+  apply tensor0S_continuousWithinAt_of_components basis
+  intro slots
+  have hc (slots' : Fin r → Fin n) :
+      ContinuousWithinAt (fun s => component0S (I := I) basis (A s) slots') J t :=
+    (tensor0SEvalCLM (I := I) (fun k => basis (slots' k))).continuous.continuousAt.comp_continuousWithinAt hA
+  have heq : (fun s => component0S (I := I) basis
+        (covariantEndomorphismAction0S (A s) (ricciSharp (g s) x)) slots) =
+      (fun s => ∑ k : Fin r, ∑ e : Fin n,
+        basis.repr (ricciSharp (g s) x (basis (slots k))) e *
+          component0S (I := I) basis (A s) (Function.update slots k e)) := by
+    funext s
+    exact tensor0SComponent_covariantEndomorphismAction0S basis (A s) (ricciSharp (g s) x) slots
+  rw [heq]
+  exact tendsto_finsetSum Finset.univ fun k _ => tendsto_finsetSum Finset.univ fun e _ =>
+    (ricciSharp_basis_continuousWithinAt g basis hg hRic (slots k) e).mul
+      (hc (Function.update slots k e))
+
+end Ricci
+
+end Geometry.Curvature
 
 end DifferentialGeometry

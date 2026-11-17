@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TerminalRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Algebra.Module.Defs
@@ -114,7 +116,7 @@ omit [SigmaCompactSpace M] in theorem solution_metricTimeCorrection_continuousWi
     ContinuousWithinAt
       (fun t => covariantEndomorphismAction0S (A t) (ricciSharp (S.base.metric t) x))
       (Set.Iio b) b :=
-  metricTimeCorrection_continuousWithinAt S.base.metric basis hA
+  covariantEndomorphismAction0S_ricciSharp_continuousWithinAt S.base.metric basis hA
     (fun i j => solution_metricPair_continuousWithinAt_terminal S hS hab hslab x (basis i) (basis j))
     (fun i j => solution_ricciTensorPair_continuousWithinAt_terminal S hS hab hslab x (basis i) (basis j))
 

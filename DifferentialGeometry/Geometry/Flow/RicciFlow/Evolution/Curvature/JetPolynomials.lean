@@ -19,12 +19,6 @@ open scoped Manifold ContDiff _root_.Topology BigOperators
 abbrev CurvatureJetPolynomialVariable (n N : ℕ) :=
   (Fin n × Fin n) ⊕ (Σ j : Fin (N + 1), Fin (4 + j.val) → Fin n)
 
-theorem polynomialCoefficientBound_nonneg {σ : Type*} [Fintype σ]
-    (P : MvPolynomial σ ℝ) {C : σ → ℝ} (hC : ∀ i, 0 ≤ C i) :
-    0 ≤ Analysis.Calculus.polynomialCoefficientBound P C := by
-  exact Finset.sum_nonneg fun d _ => mul_nonneg (abs_nonneg _)
-    (Finset.prod_nonneg fun i _ => pow_nonneg (hC i) _)
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -57,18 +51,6 @@ theorem tensorOfPolynomialComponents_eq_of_components
   apply ext0S_basis basis
   intro slots
   rw [component0S_tensorOfPolynomialComponents, hA slots]
-
-theorem tensor0S_continuousWithinAt_of_components
-    {n r : ℕ} {x : M}
-    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    {A : ℝ → Tensor0SSpace r I x} {J : Set ℝ} {t : ℝ}
-    (hA : ∀ slots, ContinuousWithinAt (fun s => component0S (I := I) basis (A s) slots) J t) :
-    ContinuousWithinAt A J t := by
-  have hsum : ContinuousWithinAt
-      (fun s => ∑ slots, component0S (I := I) basis (A s) slots •
-        tensor0SBasis (I := I) basis r slots) J t :=
-    tendsto_finsetSum Finset.univ fun slots _ => (hA slots).smul tendsto_const_nhds
-  simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 theorem tensorOfPolynomialComponents_continuousWithinAt
     {n r : ℕ} {σ : Type*} {x : M}

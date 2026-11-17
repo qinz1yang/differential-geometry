@@ -3825,6 +3825,7 @@ public import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
 public import DifferentialGeometry.Analysis.Parabolic.SelfAdjointEvolution
 public import DifferentialGeometry.Analysis.Parabolic.Semigroup.Transport
 public import DifferentialGeometry.Analysis.Parabolic.Semilinear
+public import DifferentialGeometry.Analysis.Parabolic.SlotContraction
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.ConstantSource
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.HolderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
@@ -9940,6 +9941,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPlane
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPositivity
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SlotContraction
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SplitPlane
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
@@ -20506,6 +20508,7 @@ public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.CrossProduct
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.MetricForm
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.NormalFixedVector
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
 public import DifferentialGeometry.Geometry.Metric.Lipschitz
@@ -21906,6 +21909,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalTrace
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalVossWeyl
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricTraceComparison
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricTraceInput
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 public import DifferentialGeometry.Geometry.Operator.Laplacian.OneDimensional
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback

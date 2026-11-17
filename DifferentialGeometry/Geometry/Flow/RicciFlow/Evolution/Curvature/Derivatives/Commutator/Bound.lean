@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MetricTraceInput
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SlotContraction
 
 @[expose] public section
 
@@ -194,39 +196,6 @@ theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
     nabla3SlotFields_eq_metricTraceInput (I := I) frame p c b m]
   exact hR
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem fin6_eq_metricTraceInput {x : M} (W : Fin 6 → TangentSpace I x) :
-    W =
-      metricTraceInput (I := I) (W 0) (W 1)
-        (fun q : Fin 4 => W (Fin.succ (Fin.succ q))) := by
-  funext j
-  refine Fin.cases ?_ (fun j => ?_) j
-  · rfl
-  · refine Fin.cases ?_ (fun j => ?_) j
-    · rfl
-    · rfl
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem fin6_comp_swap_eq_metricTraceInput {x : M} (W : Fin 6 → TangentSpace I x) :
-    W ∘ Equiv.swap (0 : Fin 6) 1 =
-      metricTraceInput (I := I) (W 1) (W 0)
-        (fun q : Fin 4 => W (Fin.succ (Fin.succ q))) := by
-  funext j
-  refine Fin.cases ?_ (fun j => ?_) j
-  · change W (Equiv.swap (0 : Fin 6) 1 0) = _
-    rw [Equiv.swap_apply_left]; rfl
-  · refine Fin.cases ?_ (fun j => ?_) j
-    · change W (Equiv.swap (0 : Fin 6) 1 1) = _
-      rw [Equiv.swap_apply_right]; rfl
-    · have hne0 : Fin.succ (Fin.succ j) ≠ (0 : Fin 6) := Fin.succ_ne_zero _
-      have hne1 : Fin.succ (Fin.succ j) ≠ (1 : Fin 6) := by
-        rw [show (1 : Fin 6) = Fin.succ 0 from rfl]
-        exact fun h => Fin.succ_ne_zero _ (Fin.succ_injective _ h)
-      change W (Equiv.swap (0 : Fin 6) 1 (Fin.succ (Fin.succ j))) = _
-      rw [Equiv.swap_apply_of_ne_of_ne hne0 hne1]; rfl
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nabla2Rm04Field_slot01_antisym
@@ -240,8 +209,8 @@ theorem nabla2Rm04Field_slot01_antisym
         (W 0) (W 1) (fun q : Fin 4 => W (Fin.succ (Fin.succ q))) := by
   have hR := ricciIdentityAt (I := I) S t x₀
     (W 0) (W 1) (fun q : Fin 4 => W (Fin.succ (Fin.succ q)))
-  rw [← fin6_eq_metricTraceInput (I := I) W,
-    ← fin6_comp_swap_eq_metricTraceInput (I := I) W] at hR
+  rw [← DifferentialGeometry.Geometry.Operator.fin6_eq_metricTraceInput (I := I) W,
+    ← DifferentialGeometry.Geometry.Operator.fin6_comp_swap_eq_metricTraceInput (I := I) W] at hR
   exact hR
 
 omit [I.Boundaryless] in
@@ -279,33 +248,6 @@ theorem nabla2Rm04Field_slotFields_mdifferentiableAt
   exact tensor0SField_eval_C1_slots_mdiffAt
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (nabla2Rm04Field (I := I) S t) V x₀ hV_at
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 2 M]
-    [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem correction_sum_swap_reindex {x₀ : M}
-    (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x₀)
-    (S : Fin 6 → TangentSpace I x₀) (D : Fin 6 → TangentSpace I x₀) :
-    (∑ q : Fin 6,
-        α (Function.update (fun r : Fin 6 => S (Equiv.swap (0 : Fin 6) 1 r)) q
-          (D (Equiv.swap (0 : Fin 6) 1 q)))) =
-      ∑ q : Fin 6,
-        α (Function.update S q (D q) ∘ Equiv.swap (0 : Fin 6) 1) := by
-  classical
-  set σ : Equiv.Perm (Fin 6) := Equiv.swap (0 : Fin 6) 1 with hσ
-  rw [← Equiv.sum_comp σ
-        (fun q : Fin 6 =>
-          α (Function.update (fun r : Fin 6 => S (σ r)) q (D (σ q))))]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  have hσσ : σ (σ q) = q := by rw [hσ]; exact Equiv.swap_apply_self _ _ q
-  rw [hσσ]
-  congr 1
-  have hinj : Function.Injective σ := σ.injective
-  have hupd :
-      Function.update S (σ (σ q)) (D q) ∘ σ =
-        Function.update (S ∘ σ) (σ q) (D q) :=
-    Function.update_comp_eq_of_injective S hinj (σ q) (D q)
-  rw [hσσ] at hupd
-  exact hupd.symm
 
 def nabla3CorrectedSlots
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

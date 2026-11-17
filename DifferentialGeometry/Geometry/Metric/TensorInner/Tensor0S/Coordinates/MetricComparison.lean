@@ -298,6 +298,45 @@ theorem normSq0S_le_card_of_component_bound
     _ = (Fintype.card (Fin s -> Idx) : Real) * B ^ 2 := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
+omit [FiniteDimensional Real E] in
+theorem normSq0S_le_card_of_orthonormal_component_bound
+    [IsManifold I 1 M]
+    [Module.Finite Real E]
+    (g : SmoothRiemannianMetric I M) {x : M} {s : ℕ}
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (horth : ∀ i j : Idx, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+    (B : Real) (hB : ∀ m : Fin s → Idx, |A (fun p => basis (m p))| ≤ B) :
+    normSq0S (I := I) g x s A ≤ (Fintype.card (Fin s → Idx) : Real) * B ^ 2 := by
+  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis
+    (metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth) A]
+  have hsq : ∀ m : Fin s → Idx,
+      (A (fun p => basis (m p))) ^ 2 ≤ B ^ 2 := by
+    intro m
+    obtain ⟨hl, hr⟩ := abs_le.mp (hB m)
+    exact sq_le_sq' hl hr
+  calc
+    (∑ slots : Fin s → Idx,
+        (component0S (I := I) basis A slots) ^ 2)
+        = ∑ m : Fin s → Idx, (A (fun p => basis (m p))) ^ 2 := by
+          simp only [component0S_apply]
+    _ ≤ ∑ _m : Fin s → Idx, B ^ 2 := Finset.sum_le_sum fun m _ => hsq m
+    _ = (Fintype.card (Fin s → Idx) : Real) * B ^ 2 := by
+          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+
+omit [Fintype Idx] [DecidableEq Idx] in
+theorem tensor0S_continuousWithinAt_of_components
+    {n r : ℕ} {x : M}
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    {A : Real → Tensor0SSpace r I x} {J : Set Real} {t : Real}
+    (hA : ∀ slots, ContinuousWithinAt (fun s => component0S (I := I) basis (A s) slots) J t) :
+    ContinuousWithinAt A J t := by
+  have hsum : ContinuousWithinAt
+      (fun s => ∑ slots, component0S (I := I) basis (A s) slots •
+        tensor0SBasis (I := I) basis r slots) J t :=
+    tendsto_finsetSum Finset.univ fun slots _ => (hA slots).smul tendsto_const_nhds
+  simpa only [← tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+
 theorem sqrt_normSq0S_le_card_of_component_bound
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (basis : Module.Basis Idx Real (TangentSpace I x))

@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Coef
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
+public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
@@ -222,7 +225,7 @@ theorem mixedJetPolynomial_hasDerivWithinAt (n p : ℕ) (S : SolutionOn (I := I)
             (mixedJetPolynomial n p (q + 1) slots))
           (MvPolynomial.eval (curvatureJetPolynomialValues S (p + 2 * (q + 1) + 2) t basis)
             (mixedJetDerivativePolynomial n p (q + 1) slots)) D.carrier t := by
-        have hd := hasDerivWithinAt_eval_rename_pderiv
+        have hd := DifferentialGeometry.Analysis.hasDerivWithinAt_eval_rename_pderiv
           (curvatureJetVariableCastLe (p + 2 * (q + 1)) (p + 2 * (q + 1) + 2) (by omega))
           (curvatureJetVariableDerivative n (p + 2 * (q + 1)) (p + 2 * (q + 1) + 2) (by omega))
           (mixedJetPolynomial n p (q + 1) slots)

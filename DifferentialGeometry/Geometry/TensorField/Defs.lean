@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 
@@ -967,5 +968,24 @@ protected theorem TensorRSSpace.zero_apply (r s : ℕ) (x : M)
     (0 : TensorRSSpace r s I x) A = 0 := rfl
 
 end
+end Tensor0SBundle
+end DifferentialGeometry
+
+namespace DifferentialGeometry
+namespace Tensor0SBundle
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+
+theorem tensor0SSpace_eq_zero_of_finrank_zero {s : ℕ} {x : M} (hs : 0 < s)
+    (h0 : Module.finrank Real E = 0) (T : Tensor0SSpace s I x) : T = 0 := by
+  let : Subsingleton E := (Module.finrank_zero_iff (R := Real) (M := E)).mp h0
+  apply Tensor0SSpace.toModel_injective
+  change Tensor0SSpace.toModel T = Tensor0SSpace.toModel (0 : Tensor0SSpace s I x)
+  rw [Tensor0SSpace.toModel_zero]
+  ext v
+  exact (Tensor0SSpace.toModel T).map_coord_zero (⟨0, hs⟩ : Fin s) (Subsingleton.elim _ _)
+
 end Tensor0SBundle
 end DifferentialGeometry
