@@ -2100,7 +2100,7 @@ noncomputable def lRegularizedJacobiForce
   metricSharp (I := I) (S.base.metric (T - s ^ 2)) x
     (lRegularizedJacobiCov S T s x Y A P)
 
-noncomputable def lFix2LM
+noncomputable def lCovLast2LinearMap
     {x : M} (X : TangentSpace I x) :
     Tensor0SSpace 2 I x →ₗ[Real] Module.Dual Real (TangentSpace I x) :=
   { toFun := fun B ↦ lCovLast2 (I := I) B X
@@ -2115,7 +2115,7 @@ noncomputable def lFix2LM
         LinearMap.smul_apply, smul_eq_mul]
       simp }
 
-noncomputable def lFix3LM
+noncomputable def lCovLast3LinearMap
     {x : M} (X Y : TangentSpace I x) :
     Tensor0SSpace 3 I x →ₗ[Real] Module.Dual Real (TangentSpace I x) :=
   { toFun := fun C ↦ lCovLast3 (I := I) C X Y
@@ -2130,7 +2130,7 @@ noncomputable def lFix3LM
         LinearMap.smul_apply, smul_eq_mul]
       simp }
 
-noncomputable def lRegularizedJacobiCovLM
+noncomputable def lRegularizedJacobiCovLinearMap
     (S : SolutionOn (I := I) (M := M) D) (T s : Real) (x : M)
     (A : TangentSpace I x) :
     (TangentSpace I x × TangentSpace I x) →ₗ[Real]
@@ -2142,7 +2142,7 @@ noncomputable def lRegularizedJacobiCovLM
   let N := totalNabla0SFun (𝕜 := Real) (I := I) 2
     (S.base.connection t) (S.ricci t) x
   let toDual := cotangentToDualLinear (I := I) (x := x)
-  let curvY := (lFix3LM (I := I) A A).comp
+  let curvY := (lCovLast3LinearMap (I := I) A A).comp
     ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 3 x
       (S.base.rm04 t x)).toLinearMap)
   let hessY := toDual.comp
@@ -2153,9 +2153,9 @@ noncomputable def lRegularizedJacobiCovLM
   let nabAY := toDual.comp
     ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
       ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x N) A)).toLinearMap)
-  let nabYA := (lFix2LM (I := I) A).comp
+  let nabYA := (lCovLast2LinearMap (I := I) A).comp
     ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x N).toLinearMap)
-  let nabWA := (lFix2LM (I := I) A).comp
+  let nabWA := (lCovLast2LinearMap (I := I) A).comp
     ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x
       (Tensor0SSpace.domDomCongr N
         (Equiv.swap (0 : Fin 3) (2 : Fin 3)))).toLinearMap)
@@ -2167,13 +2167,13 @@ noncomputable def lRegularizedJacobiCovLM
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lRegularizedJacobiCovLM_apply
+private theorem lRegularizedJacobiCovLinearMap_apply
     (S : SolutionOn (I := I) (M := M) D) (T s : Real) (x : M)
     (A Y P : TangentSpace I x) :
-    lRegularizedJacobiCovLM (I := I) S T s x A (Y, P) =
+    lRegularizedJacobiCovLinearMap (I := I) S T s x A (Y, P) =
       lRegularizedJacobiCov S T s x Y A P := by
   ext W
-  simp [lRegularizedJacobiCovLM, lRegularizedJacobiCov, lFix2LM, lFix3LM,
+  simp [lRegularizedJacobiCovLinearMap, lRegularizedJacobiCov, lCovLast2LinearMap, lCovLast3LinearMap,
     lCovLast2, lCovLast3, lCovLast4, lCovFirst3,
     LinearMap.add_apply, LinearMap.sub_apply, LinearMap.neg_apply,
     LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.fst_apply,
@@ -2186,7 +2186,7 @@ noncomputable def lRegularizedForceTan
     (TangentSpace I x × TangentSpace I x) →L[Real] TangentSpace I x :=
   LinearMap.toContinuousLinearMap
     ((metricFlatMap (I := I) (S.base.metric (T - s ^ 2)) x).symm.toLinearMap.comp
-      (lRegularizedJacobiCovLM (I := I) S T s x A))
+      (lRegularizedJacobiCovLinearMap (I := I) S T s x A))
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
@@ -2195,8 +2195,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
     (A Y P : TangentSpace I x) :
     lRegularizedForceTan S T s x A (Y, P) = lRegularizedJacobiForce S T s x Y A P := by
   change metricSharp (I := I) (S.base.metric (T - s ^ 2)) x
-      (lRegularizedJacobiCovLM (I := I) S T s x A (Y, P)) = _
-  rw [lRegularizedJacobiCovLM_apply]
+      (lRegularizedJacobiCovLinearMap (I := I) S T s x A (Y, P)) = _
+  rw [lRegularizedJacobiCovLinearMap_apply]
   rfl
 
 noncomputable def lRegularizedForceChart

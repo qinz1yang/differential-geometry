@@ -232,7 +232,7 @@ theorem sphere_interior_zero :
   rw [← hleft, ← hright]
   exact h
 
-theorem sphere_regionM1 :
+theorem sphere_zeroCuspComplement_eq_height_band :
     zeroCuspComplement sphereZeroDomains sphereCuspCores =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
   rw [zeroCuspComplement, sphere_zero_union, sphere_interior_zero]
@@ -254,7 +254,7 @@ theorem sphere_relInt_slim :
     Topology.relInterior (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x < -3 / 5} := by
   have hc := contMDiff_sphereHeight.continuous
-  rw [sphere_regionM1, sphereSlimPieces_union]
+  rw [sphere_zeroCuspComplement_eq_height_band, sphereSlimPieces_union]
   ext x
   constructor
   · rintro ⟨p, hp, rfl⟩
@@ -282,9 +282,9 @@ theorem sphere_relInt_slim :
     rintro ⟨z, hz⟩ (hz' : sphereHeight z < -3 / 5)
     exact ⟨hz.1, hz'.le⟩
 
-theorem sphere_regionM2 :
+theorem sphere_slimExcisedRegion_eq_height_band :
     slimExcisedRegion sphereSlimPieces = {x | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
-  rw [slimExcisedRegion, sphere_relInt_slim, sphere_regionM1]
+  rw [slimExcisedRegion, sphere_relInt_slim, sphere_zeroCuspComplement_eq_height_band]
   ext x
   simp only [Set.mem_sdiff, mem_ofPred_eq, not_and, not_lt]
   constructor
@@ -296,7 +296,7 @@ theorem sphere_regionM2 :
 theorem sphere_slim :
     sphereSlimPieces.union ∩ slimExcisedRegion sphereSlimPieces =
       ⋃ e : sphereSlimPieces.NewEnd, sphereSlimPieces.endSet e.1 := by
-  rw [sphereSlimPieces_union, sphere_regionM2]
+  rw [sphereSlimPieces_union, sphere_slimExcisedRegion_eq_height_band]
   ext x
   simp only [mem_inter_iff, mem_ofPred_eq, mem_iUnion]
   constructor
@@ -386,7 +386,7 @@ theorem sphere_frontier :
   have hc := contMDiff_sphereHeight.continuous
   have hcl : IsClosed {x : sphereW.Carrier | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} :=
     (isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const)
-  rw [sphere_regionM2, sphere_boundaryM2, frontier, sphere_interior, hcl.closure_eq]
+  rw [sphere_slimExcisedRegion_eq_height_band, sphere_residualBoundary_eq_height_levels, frontier, sphere_interior, hcl.closure_eq]
   ext x
   simp only [Set.mem_sdiff, mem_ofPred_eq, mem_union, not_and, not_lt]
   constructor
@@ -413,7 +413,7 @@ theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs 
 
 theorem sphereSharedSeam_target_disjoint :
     Disjoint sphereSharedSeam.collar.target (slimExcisedRegion sphereSlimPieces) := by
-  rw [sphere_regionM2, Set.disjoint_left]
+  rw [sphere_slimExcisedRegion_eq_height_band, Set.disjoint_left]
   rintro x hx ⟨h1, -⟩
   have := sphereHeight_le_of_mem_sharedSeam hx
   linarith

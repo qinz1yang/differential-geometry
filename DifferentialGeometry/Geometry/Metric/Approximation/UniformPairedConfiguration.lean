@@ -19,7 +19,7 @@ universe u v
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, CompleteSpace (X i)]
   {Y : Type v} [MetricSpace Y] {ι : Type*} [Finite ι]
 
-theorem PointedGHConverges.exists_uniform_lifted_packet
+theorem PointedGHConverges.exists_uniform_lifted_configuration
     {p : ∀ i, X i} {x : Y} (hconv : PointedGHConverges p x)
     (hcompare : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, fourPointComparison 1 (ball (p i) R))
     (c : Option (ι × Bool) → Y) (hc : Function.Injective c)

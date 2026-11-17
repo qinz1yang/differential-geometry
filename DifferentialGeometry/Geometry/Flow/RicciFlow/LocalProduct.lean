@@ -39,7 +39,7 @@ theorem metric_hasDerivAt_fst_of_local_product
     (x : N) (y : P) (u v : TangentSpace J x) :
     HasDerivAt (fun s => (g s).inner x u v)
       (-2 * ricciTensor (g t) x u v) t :=
-  (PDE.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS Phi hPhi g h
+  (DifferentialGeometry.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS Phi hPhi g h
     (mem_of_mem_nhds hA) htD hprod x y u v).hasDerivAt hA
 
 omit [SigmaCompactSpace N] [SigmaCompactSpace P] in
@@ -53,7 +53,7 @@ theorem metric_hasDerivAt_snd_of_local_product
     (x : N) (y : P) (u v : TangentSpace K y) :
     HasDerivAt (fun s => (h s).inner y u v)
       (-2 * ricciTensor (h t) y u v) t :=
-  (PDE.RicciFlow.metric_hasDerivWithinAt_snd_of_prod S hS Phi hPhi g h
+  (DifferentialGeometry.RicciFlow.metric_hasDerivWithinAt_snd_of_prod S hS Phi hPhi g h
     (mem_of_mem_nhds hA) htD hprod x y u v).hasDerivAt hA
 
 end DifferentialGeometry.RicciFlow
@@ -85,7 +85,7 @@ theorem isSolutionOn_fst_of_local_product
     (hprod : ∀ t ∈ Ioo α β, localPullMetric (S.family.metric t) Phi hPhi = (g t).prod (h t)) :
     IsSolutionOn ({ base := { metric := g } } :
       SolutionOn (I := J) (M := N) (RealTimeInterval.openInterval α β a ha)) :=
-  DifferentialGeometry.PDE.RicciFlow.isSolutionOn_fst_of_prod
+  DifferentialGeometry.RicciFlow.isSolutionOn_fst_of_prod
     S hS g h Phi hPhi y₀ ha hreg hprod
 
 end DifferentialGeometry.RicciFlow

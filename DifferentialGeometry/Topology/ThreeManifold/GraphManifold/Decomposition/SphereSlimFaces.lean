@@ -260,7 +260,7 @@ theorem residualOwner_sphereResidual_true :
     sphereSlimPieces.residualOwner (sphereResidual true) = .inl (1 : Fin 2) :=
   rfl
 
-theorem sphere_boundaryM2 :
+theorem sphere_residualBoundary_eq_height_levels :
     sphereSlimPieces.residualBoundary = {x | sphereHeight x = -3 / 5} ∪ {x | sphereHeight x = 3 / 5} := by
   ext x
   simp only [SlimPieces.residualBoundary, mem_iUnion, mem_union]

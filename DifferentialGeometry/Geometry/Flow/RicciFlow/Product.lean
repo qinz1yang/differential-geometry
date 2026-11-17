@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -167,4 +167,4 @@ theorem isSolutionOn_fst_of_prod
   exact metric_hasDerivWithinAt_fst_of_prod S hS Phi hPhi g h
     ht (hreg ht) hprod x y₀ u v
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

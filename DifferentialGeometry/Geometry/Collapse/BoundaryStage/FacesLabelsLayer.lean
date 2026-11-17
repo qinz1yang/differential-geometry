@@ -93,13 +93,13 @@ theorem contMDiff_stage (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder
   have hF : ContMDiff W.model 𝓘(ℝ, BA) ∞ (boundaryOriginalMap P M Bscale F) :=
     BoundarySupplyCore.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he htr hztm
   have h1 : ContMDiff W.model 𝓘(ℝ, BA) ∞ C.g₁ := fun p =>
-    (BoundaryStageChain.stage_adjust_0_contDiffAt_V2_BAUGD C hmap hcore p).contMDiffAt.comp p
+    (BoundaryStageChain.contDiffAt_adjust_zero C hmap hcore p).contMDiffAt.comp p
       (hF p)
   have h2 : ContMDiff W.model 𝓘(ℝ, BA) ∞ C.g₂ := fun p =>
-    (BoundaryStageChain.stage_adjust_1_contDiffAt_V2_BAUGD C hmap hcore p).contMDiffAt.comp p
+    (BoundaryStageChain.contDiffAt_adjust_one C hmap hcore p).contMDiffAt.comp p
       (h1 p)
   have h3 : ContMDiff W.model 𝓘(ℝ, BA) ∞ C.E := fun p =>
-    (BoundaryStageChain.stage_adjust_2_contDiffAt_V2_BAUGD C hmap hcore p).contMDiffAt.comp p
+    (BoundaryStageChain.contDiffAt_adjust_two C hmap hcore p).contMDiffAt.comp p
       (h2 p)
   exact Fin.cases hF (Fin.cases h1 (Fin.cases h2 (Fin.cases h3 (fun i => Fin.elim0 i))))
 

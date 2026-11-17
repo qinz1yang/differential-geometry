@@ -46,7 +46,7 @@ theorem band_diff_region_subset_edge {x : sphereW.Carrier}
 theorem sphere_relInt_edge :
     Topology.relInterior (slimExcisedRegion sphereSlimPieces) sphereEdgeBundle.edgePiece =
       sphereEdgeBundle.edgePiece \ sphereCircleBundle.region := by
-  rw [sphere_regionM2]
+  rw [sphere_slimExcisedRegion_eq_height_band]
   refine relInt_eq_diff_region (fun x hx => sphereHeight_edgePiece hx)
     (fun x hx => band_diff_region_subset_edge hx.1 hx.2) ?_
   rintro p ⟨hpE, hpR⟩
@@ -66,9 +66,9 @@ theorem sphere_region_eq :
     edgeExcisedRegion sphereSlimPieces sphereEdgeBundle = sphereCircleBundle.region := by
   have hcov : slimExcisedRegion sphereSlimPieces \ sphereCircleBundle.region ⊆
       sphereEdgeBundle.edgePiece := by
-    rw [sphere_regionM2]
+    rw [sphere_slimExcisedRegion_eq_height_band]
     exact fun x hx => band_diff_region_subset_edge hx.1 hx.2
-  rw [edgeExcisedRegion, diff_relInt_eq hcov sphere_relInt_edge, inter_eq_left, sphere_regionM2]
+  rw [edgeExcisedRegion, diff_relInt_eq hcov sphere_relInt_edge, inter_eq_left, sphere_slimExcisedRegion_eq_height_band]
   exact sphereCircleRegion_subset_band
 
 theorem sphere_horizontalDisks_eq :
@@ -89,10 +89,10 @@ theorem sphere_horizontalDisks_eq :
     obtain ⟨e, -, he⟩ := mem_iUnion₂.1 h
     exact ⟨e, he⟩
 
-theorem sphere_boundaryM2_subset_band {x : sphereW.Carrier}
+theorem sphere_residualBoundary_height_bounds {x : sphereW.Carrier}
     (hx : x ∈ sphereSlimPieces.residualBoundary) :
     -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5 := by
-  rw [sphere_boundaryM2] at hx
+  rw [sphere_residualBoundary_eq_height_levels] at hx
   rcases hx with h | h
   · change sphereHeight x = -3 / 5 at h
     rw [h]
@@ -107,7 +107,7 @@ theorem sphere_relInt_horizontal :
   rw [sphere_horizontalDisks_eq]
   refine relInt_eq_diff_region inter_subset_right ?_ ?_
   · rintro x ⟨hxB, hxR⟩
-    exact ⟨band_diff_region_subset_edge (sphere_boundaryM2_subset_band hxB) hxR, hxB⟩
+    exact ⟨band_diff_region_subset_edge (sphere_residualBoundary_height_bounds hxB) hxR, hxB⟩
   · rintro p ⟨⟨hpE, hpBd⟩, hpR⟩
     have hpV : p ∈ sphereEdgeBundle.vertical := by
       rw [← sphere_edge_region]
@@ -115,7 +115,7 @@ theorem sphere_relInt_horizontal :
     refine closure_mono ?_ (vertical_mem_closure hpV)
     rintro z ⟨hz, hzE⟩
     refine ⟨?_, fun h => hzE h.1⟩
-    rw [sphere_boundaryM2] at hpBd ⊢
+    rw [sphere_residualBoundary_eq_height_levels] at hpBd ⊢
     rcases hpBd with h | h
     · left
       change sphereHeight z = -3 / 5
@@ -134,7 +134,7 @@ theorem sphere_region_boundary :
       sphereEdgeBundle.horizontalDisks := by
     rw [sphere_horizontalDisks_eq]
     rintro x ⟨hxB, hxR⟩
-    exact ⟨band_diff_region_subset_edge (sphere_boundaryM2_subset_band hxB) hxR, hxB⟩
+    exact ⟨band_diff_region_subset_edge (sphere_residualBoundary_height_bounds hxB) hxR, hxB⟩
   rw [diff_relInt_eq hcov sphere_relInt_horizontal]
 
 theorem mem_sphereZminus_iff {x : sphereW.Carrier} :

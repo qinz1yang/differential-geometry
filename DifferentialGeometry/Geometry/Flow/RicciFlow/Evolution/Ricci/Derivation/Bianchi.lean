@@ -377,7 +377,7 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
   have hscalar_mdiff :
       MDifferentiableAt I 𝓘(Real, Real) scalarTrace x := by
     dsimp [scalarTrace]
-    exact contractedTrace23_mdiffAt
+    exact contractedTraceSecondThird_mdiffAt
       (I := I) gInv nablaRic (t : Real) (x := x) j hginv_mdiff hN_mdiff
   have hhalf_deriv :
       mvfderiv (I := I) (fun y : M => (1 / 2 : Real) * scalarTrace y)
@@ -390,11 +390,11 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
       hscalar_mdiff]
     rw [_root_.mvfderiv_const, zero_apply, zero_mul, add_zero]
   have hscalar_cov :=
-    contractedTrace23CovDeriv_eq_nabla2RicTrace
+    contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
       (I := I) S gInv frame hframe nablaRic (t : Real) x i j
       hginv_mdiff hN_mdiff hginv_zero
   have htraceA_cov :=
-    contractedTrace13CovDeriv_eq_nabla2RicTrace
+    contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
       (I := I) S gInv frame hframe nablaRic (t : Real) x i j
       hginv_mdiff hN_mdiff hginv_zero
   have htraceB_cov :=

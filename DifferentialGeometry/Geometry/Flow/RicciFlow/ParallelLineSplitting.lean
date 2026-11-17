@@ -82,7 +82,7 @@ theorem exists_local_product_from_common_parallel_unit_section
   · intro a ha k u v
     simpa only [H, dite_eq_left ha] using hinner ⟨a, ha⟩ k u v
   · intro a ha k u v
-    apply PDE.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS
+    apply DifferentialGeometry.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi H
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O) ha (hT ha) ?_ k ⟨0, hO₀⟩ u v
     intro b hb

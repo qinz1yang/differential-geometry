@@ -95,7 +95,7 @@ theorem fineCapRealization_of_retention {pBase : CutoffParameters}
       L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b)
   have hc2 := translate_presented_static_cap_capPoint (R.native.coreEvent i) R.shift
     ((W.fineRecords i).static b)
-  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+  exact DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
     (translate_presented_static_cap (R.native.coreEvent i) R.shift
       (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
         L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b))
@@ -115,8 +115,8 @@ theorem fineCapRealization_of_raw {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundary
     (hcap : ∀ z, raw.inclusion (raw.witness.cap z) = S.inclusion (S.witness.cap z))
     {R₀ ε₀ : ℝ} {m₀ : ℕ} (hR₀ : StandardCap.transitionEnd < R₀) (hD : R₀ ≤ Df)
     (hm : m₀ ≤ mf) (hε : εf ≤ ε₀) : FineCapRealization S R₀ m₀ ε₀ :=
-  DifferentialGeometry.PDE.RicciFlow.StandardCap.FineCapRealization.mono
-    (DifferentialGeometry.PDE.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+  DifferentialGeometry.RicciFlow.StandardCap.FineCapRealization.mono
+    (DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
       S raw hcan hscale hcap)
     (StandardCap.transitionEnd_pos.trans hR₀) hD (by linarith) hm hε
 

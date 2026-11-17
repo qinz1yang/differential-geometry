@@ -342,7 +342,7 @@ theorem E_error_lt (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
         (mul_nonneg (add_nonneg zero_le_one hΞ2.le) hc1.le))).trans hv2.le
     exact he2.trans_le (mul_le_mul_of_nonneg_right hle hρ.le)
 
-theorem stage_adjust_0_contDiffAt_V2_BAUGD
+theorem contDiffAt_adjust_zero
     (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
@@ -362,7 +362,7 @@ theorem stage_adjust_0_contDiffAt_V2_BAUGD
       hB.1.1.contDiffAt
   · exact adjust_contDiffAt_of_notMem 0 _ hz
 
-theorem stage_adjust_1_contDiffAt_V2_BAUGD
+theorem contDiffAt_adjust_one
     (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
@@ -397,7 +397,7 @@ theorem stage_adjust_1_contDiffAt_V2_BAUGD
       (((hopen.contDiffOn_iff).mp (C.cutoff_bindings.2.1.1)) hscale)
   · exact adjust_contDiffAt_of_notMem 1 _ hz
 
-theorem stage_adjust_2_contDiffAt_V2_BAUGD
+theorem contDiffAt_adjust_two
     (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
     (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |

@@ -156,7 +156,7 @@ theorem exists_positive_surface_local_product_on_ordConnected
       (u v : TangentSpace IP k) :
       HasDerivWithinAt (fun b => (H b).inner k u v)
         (-2 * ricciTensor (H a) k u v) (interior J) a :=
-    PDE.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS
+    DifferentialGeometry.RicciFlow.metric_hasDerivWithinAt_fst_of_prod S hS
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi H
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O) ha (hreg (interior_subset ha))
       (fun q hq => hHprod q (interior_subset hq)) k ⟨0, hO₀⟩ u v

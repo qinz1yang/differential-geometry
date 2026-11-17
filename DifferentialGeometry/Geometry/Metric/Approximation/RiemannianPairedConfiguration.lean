@@ -28,7 +28,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, CompleteSpace (X i)] {Y : Type v} [MetricSpace Y]
   {ι : Type*} [Finite ι]
 
-theorem exists_uniform_lifted_packet_of_growing_sectional_lower_bound
+theorem exists_uniform_lifted_configuration_of_growing_sectional_lower_bound
     (g : ∀ i, SmoothRiemannianMetric I (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
     {p : ∀ i, X i} {x : Y} (hconv : PointedGHConverges p x)
@@ -68,7 +68,7 @@ theorem exists_uniform_lifted_packet_of_growing_sectional_lower_bound
     have hpow : (ρ i)⁻¹ ^ 2 ≤ 1 := pow_le_one₀ (inv_nonneg.mpr (by linarith)) hinv
     linarith
   obtain ⟨a, A, r, R, ha, haA, hr, hrquarter, hR, hpacket'⟩ :=
-    hconv.exists_uniform_lifted_packet hcompare c hc hq hδ hpacket
+    hconv.exists_uniform_lifted_configuration hcompare c hc hq hδ hpacket
   refine ⟨a, A, r, R, ha, haA, hr, hrquarter, hR, ?_⟩
   intro η hη
   exact (hρ.eventually (eventually_gt_atTop (256 * R))).and (hpacket' η hη)
@@ -93,7 +93,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem PointedRiemannianSeq.exists_uniform_lifted_packet_of_sectional_lower_bound
+theorem PointedRiemannianSeq.exists_uniform_lifted_configuration_of_sectional_lower_bound
     (X : PointedRiemannianSeq.{u, uE, uH} I)
     (hcomplete : ∀ i, MetricComplete (X.obj i))
     (hconn : ∀ i, ConnectedSpace (X.obj i).M)
@@ -138,7 +138,7 @@ theorem PointedRiemannianSeq.exists_uniform_lifted_packet_of_sectional_lower_bou
     change riemannianEDistOf (X.obj i).metric (X.obj i).basepoint y < ENNReal.ofReal (ρ i)
     rw [hmetric, dist_comm]
     exact (ENNReal.ofReal_lt_ofReal_iff (dist_nonneg.trans_lt hy)).mpr hy
-  exact exists_uniform_lifted_packet_of_growing_sectional_lower_bound
+  exact exists_uniform_lifted_configuration_of_growing_sectional_lower_bound
     (fun i => (X.obj i).metric) hmetric hconv hρ hsec' c hc hq hδ hpacket
 
 end DifferentialGeometry.CheegerGromovCompactness

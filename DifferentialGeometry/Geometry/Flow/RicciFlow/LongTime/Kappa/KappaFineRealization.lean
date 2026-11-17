@@ -27,7 +27,7 @@ theorem FineCapRealization.mono {S : E.PresentedStaticCap fixed D m ε b}
     {D' D'' ε' ε'' : ℝ} {m' m'' : ℕ} (h : FineCapRealization S D' m' ε')
     (hD'' : 0 < D'') (hDD : D'' ≤ D') (hcap : StandardCap.transitionEnd < D'' + 1)
     (hm : m'' ≤ m') (hε : ε' ≤ ε'') : FineCapRealization S D'' m'' ε'' := by
-  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.FineCapRealization.mono
+  exact DifferentialGeometry.RicciFlow.StandardCap.FineCapRealization.mono
     h hD'' hDD hcap hm hε
 
 theorem fineCapRealization_of_sameCap (S : E.PresentedStaticCap fixed D m ε b)
@@ -35,7 +35,7 @@ theorem fineCapRealization_of_sameCap (S : E.PresentedStaticCap fixed D m ε b)
     (hS' : S'.hasCanonicalWindow) (hscale : S'.neck.scale = S.neck.scale)
     (hcap : ∀ z, S'.inclusion (S'.witness.cap z) = S.inclusion (S.witness.cap z)) :
     FineCapRealization S D' m' ε' := by
-  exact DifferentialGeometry.PDE.RicciFlow.StandardCap.fineCapRealization_of_sameCap
+  exact DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
     S S' hS' hscale hcap
 
 end Mono
@@ -112,7 +112,7 @@ theorem surgeryActionBarrier_of_fineReal {P : OrientedThreeStage.{u}} {g : P.Met
     rw [hE2] at hi1
     obtain ⟨D', ε', m', hD', hm', hε', hfine⟩ := hreal A hA n t ht0 i b hi1 hi2
     have hR := hspec.2.2.1
-    exact DifferentialGeometry.PDE.RicciFlow.StandardCap.FineCapRealization.mono hfine
+    exact DifferentialGeometry.RicciFlow.StandardCap.FineCapRealization.mono hfine
       (StandardCap.transitionEnd_pos.trans hR) hD' (by linarith) hm' hε'
   · rw [hsq]
     exact hvE

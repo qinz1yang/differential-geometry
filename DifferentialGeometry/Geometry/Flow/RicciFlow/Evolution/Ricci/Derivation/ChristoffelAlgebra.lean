@@ -524,7 +524,7 @@ private theorem metricTrace_deriv_eq_sum
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
+theorem contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -585,7 +585,7 @@ theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
+theorem contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -719,7 +719,7 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
 omit [DecidableEq Idx] in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-theorem contractedTrace23_mdiffAt
+theorem contractedTraceSecondThird_mdiffAt
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
     (t : Real) {x : M} (j : Idx)

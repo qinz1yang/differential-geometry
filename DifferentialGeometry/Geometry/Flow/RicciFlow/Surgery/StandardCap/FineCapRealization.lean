@@ -14,7 +14,7 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topol
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
+namespace DifferentialGeometry.RicciFlow.StandardCap
 
 universe u
 
@@ -90,4 +90,4 @@ theorem fineCapRealization_of_sameCap {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     obtain ⟨x, hx, hpoint⟩ := hcover z
     exact ⟨x, hx, hpoint.trans (hcap z)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.StandardCap
+end DifferentialGeometry.RicciFlow.StandardCap

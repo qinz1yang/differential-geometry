@@ -16,9 +16,9 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
 abbrev MetricCutCapEvent.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
-abbrev MetricCutCapEvent.IC := (𝓡 2).prod 𝓘(ℝ)
-abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
+abbrev MetricCutCapEvent.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+abbrev HalfSpaceModel := (𝓡 2).prod (𝓡∂ 1)
+abbrev HalfSpaceProductModel := ModelProd E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
@@ -30,7 +30,7 @@ variable (gTerminal : SmoothRiemannianMetric I (terminalRegularRegion incoming.b
   (f : ∀ i : ι, bufferedCylinder (precision i) → M)
   (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
   (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-  (hs : ∀ i, IsLocalDiffeomorph MetricCutCapEvent.IC I ∞ (f i))
+  (hs : ∀ i, IsLocalDiffeomorph MetricCutCapEvent.CylinderModel I ∞ (f i))
   (hδ1 : ∀ i, precision i < 1) (R : Set (ConnectedComponents (cutCore f)))
   (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) (terminalRegularRegion incoming.base.metric a s))
   (o : SmoothOrientation I M)
@@ -39,12 +39,12 @@ local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 
 def MetricCutCapEventOn :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     SmoothRiemannianMetric (𝓡 3) Ret → Prop :=
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     fun gRet =>
@@ -53,9 +53,9 @@ def MetricCutCapEventOn :
       FullRetainedUnchangedLocusGeometry I hdim hL hδ f hf hdisj hs hδ1 R (terminalRegularRegion incoming.base.metric a s) hRet ∧
       (let Φ := finiteRetainedCoreInclusion hL hδ f hf hdisj R
        let Ψ := retainedCoreDomainMap f R (terminalRegularRegion incoming.base.metric a s) hRet
-       ∀ (p : retainedCore f R) (v w : TangentSpace IR p),
-         gTerminal.inner (Ψ p) (mfderiv IR I Ψ p v) (mfderiv IR I Ψ p w) =
-           gRet.inner (Φ p) (mfderiv IR (𝓡 3) Φ p v) (mfderiv IR (𝓡 3) Φ p w)) ∧
+       ∀ (p : retainedCore f R) (v w : TangentSpace HalfSpaceModel p),
+         gTerminal.inner (Ψ p) (mfderiv HalfSpaceModel I Ψ p v) (mfderiv HalfSpaceModel I Ψ p w) =
+           gRet.inner (Φ p) (mfderiv HalfSpaceModel (𝓡 3) Φ p v) (mfderiv HalfSpaceModel (𝓡 3) Φ p w)) ∧
       (IsEmpty Ret → ∀ gOther : SmoothRiemannianMetric (𝓡 3) Ret, gOther = gRet)
 
 theorem metricCutCapEventOn_of_retained_identity
@@ -63,18 +63,18 @@ theorem metricCutCapEventOn_of_retained_identity
     (hTerminal : IsTerminalLimitMetric incoming.base.metric a s gTerminal)
     (hGeometry : OrientedFiniteCutCapGeometry I hdim hL hδ f hf hdisj hs hδ1 R o) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     ∀ gRet : SmoothRiemannianMetric (𝓡 3) Ret,
       (let Φ := finiteRetainedCoreInclusion hL hδ f hf hdisj R
        let Ψ := retainedCoreDomainMap f R (terminalRegularRegion incoming.base.metric a s) hRet
-       ∀ (p : retainedCore f R) (v w : TangentSpace IR p),
-         gTerminal.inner (Ψ p) (mfderiv IR I Ψ p v) (mfderiv IR I Ψ p w) =
-           gRet.inner (Φ p) (mfderiv IR (𝓡 3) Φ p v) (mfderiv IR (𝓡 3) Φ p w)) →
+       ∀ (p : retainedCore f R) (v w : TangentSpace HalfSpaceModel p),
+         gTerminal.inner (Ψ p) (mfderiv HalfSpaceModel I Ψ p v) (mfderiv HalfSpaceModel I Ψ p w) =
+           gRet.inner (Φ p) (mfderiv HalfSpaceModel (𝓡 3) Φ p v) (mfderiv HalfSpaceModel (𝓡 3) Φ p w)) →
       MetricCutCapEventOn I a s has incoming gTerminal hdim hL hδ f hf hdisj hs hδ1 R hRet o gRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   dsimp only
