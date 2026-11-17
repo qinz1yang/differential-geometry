@@ -899,7 +899,7 @@ private theorem arg_exp_mul_of_mem {θ : ℝ} {w : ℂ} (hw : w ≠ 0) (h1 : -Re
   rw [e, Complex.arg_real_mul _ (norm_pos_iff.mpr hw), Complex.exp_mul_I,
     Complex.arg_cos_add_sin_mul_I ⟨h1, h2⟩]
 
-private theorem arg_mem_Icc_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
+theorem arg_mem_Icc_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
     (hw : w ≠ 0) (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
     0 ≤ arg w ∧ arg w ≤ θ := by
   refine ⟨arg_nonneg_iff.mpr h1, ?_⟩

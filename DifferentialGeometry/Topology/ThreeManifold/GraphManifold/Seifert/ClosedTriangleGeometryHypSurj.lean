@@ -61,7 +61,7 @@ theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.ve
     σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by
   have hne := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero hσ (HypFold.norm_lt_one_of_mem hσ hz) h1
   obtain ⟨a, b⟩ := HypFold.sector_one hσ hz
-  obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₁_pos σ.θ₁_le hne a b
+  obtain ⟨c1, c2⟩ := DifferentialGeometry.Geometry.Euclidean.EuclidShape.arg_mem_Icc_of_sides σ.θ₁_pos σ.θ₁_le hne a b
   have hθ := σ.θ₁_pos
   exact ⟨hne, by linarith only [hθ, c1], by linarith only [hθ, c2]⟩
 
@@ -69,7 +69,7 @@ theorem triangle_sector_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.ve
     σ.rotTwo z ≠ 0 ∧ -(σ.θ₂ / 2) < arg (σ.rotTwo z) ∧ arg (σ.rotTwo z) < 3 * σ.θ₂ / 2 := by
   have hne := HypFold.rotTwo_ne_zero_of_ne hσ (HypFold.norm_lt_one_of_mem hσ hz) h2
   obtain ⟨a, b⟩ := HypFold.sector_two hσ hz
-  obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₂_pos σ.θ₂_le hne a b
+  obtain ⟨c1, c2⟩ := DifferentialGeometry.Geometry.Euclidean.EuclidShape.arg_mem_Icc_of_sides σ.θ₂_pos σ.θ₂_le hne a b
   have hθ := σ.θ₂_pos
   exact ⟨hne, by linarith only [hθ, c1], by linarith only [hθ, c2]⟩
 
@@ -81,7 +81,7 @@ theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) 
   have hb : (exp (-((σ.θ₃ : ℂ) * I)) * z).im ≤ 0 := by
     have hw := HypFold.wallSide_one_eq_neg_im (σ := σ) z
     linarith only [hw, b]
-  obtain ⟨c1, c2⟩ := arg_mem_Icc_of_sides σ.θ₃_pos σ.θ₃_le h0 a hb
+  obtain ⟨c1, c2⟩ := DifferentialGeometry.Geometry.Euclidean.EuclidShape.arg_mem_Icc_of_sides σ.θ₃_pos σ.θ₃_le h0 a hb
   have hθ := σ.θ₃_pos
   exact ⟨h0, by linarith only [hθ, c1], by linarith only [hθ, c2]⟩
 

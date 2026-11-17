@@ -42,7 +42,7 @@ private theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRie
     MinimalSurface.not_mem_middle_sphere_of_stability_bound g' hv (hN b) (hZ b) (hcl b) (hdz b) (hR b)
       (DifferentialGeometry.RicciFlow.LongTime.diskTrace_not_mem_of_weakTrace htr (hγband b)) hIMS05
 
-private theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (c : ℝ) (hc : 0 < c)
+theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (c : ℝ) (hc : 0 < c)
     {v : C(closedDisk, X)} (hv : DiskSmoothInterior (E := E) v)
     (hg : ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
