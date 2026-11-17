@@ -74,6 +74,7 @@ theorem curvatureJetPolynomialValues_eq_chart {D : RealTimeInterval}
 
 variable [CompleteSpace E] [I.Boundaryless] [BoundarylessManifold I M]
 
+omit [BoundarylessManifold I M] in
 theorem curvature_jet_polynomial_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (S₀ : SolutionOn (I := I) (M := M) D₀)
     (τ : ℕ → ℝ) (t₀ : ℝ) (p : M)

@@ -139,6 +139,7 @@ lemma background_coefficient_le_deTurckTermFibreConst_polynomial (n : ℕ) (hn :
       sq_nonneg (f - 2 * Real.sqrt 2)]
   nlinarith only [hcore, hf0, mul_nonneg hc0 hf0, hfge, hs2lb, hs2]
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField_boundedFactorGridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) :

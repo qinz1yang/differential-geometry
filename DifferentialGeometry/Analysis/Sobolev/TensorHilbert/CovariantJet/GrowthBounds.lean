@@ -34,6 +34,7 @@ def HasCovariantJetGrowthBound (g : SmoothRiemannianMetric I M)
         ((iteratedCovGrad (I := I) g r c i X).toSection x) ≤
       K i * Combinatorics.markGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g P x) u i
 
+omit [BoundarylessManifold I M] in
 theorem iteratedCovGrad_norm_sq_le_of_jetGrowthBound (g : SmoothRiemannianMetric I M) :
     ∃ K0 : ℕ → ℝ, (∀ n, 0 ≤ K0 n) ∧
       ∀ (P : SmoothCcTensor g 0 2) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →

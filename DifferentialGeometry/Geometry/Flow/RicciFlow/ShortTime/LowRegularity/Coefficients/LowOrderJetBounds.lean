@@ -256,6 +256,7 @@ theorem selfLow_split
   simp only [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm, h']
   abel
 
+omit [I.Boundaryless] in
 private theorem ricciGoodCap (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧

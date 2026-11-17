@@ -315,6 +315,7 @@ theorem capIter (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2
       ring_nf
       exact le_of_eq rfl
 
+omit [BoundarylessManifold I M] in
 theorem capJet (g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ0 : 0 ≤ Λ) :
     ∃ Kint : ℕ → ℝ, (∀ k, 0 ≤ Kint k) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2),

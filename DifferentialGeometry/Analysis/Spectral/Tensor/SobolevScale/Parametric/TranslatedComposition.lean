@@ -18,6 +18,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
   [BoundarylessManifold 𝓘(ℝ, ℝ) M]
 
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBall
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
@@ -199,6 +200,7 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBa
             scalarH1ToContinuous g (J f i + v.val i) x
           rw [hpoint]
 
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 theorem exists_scalar_vectorH1_time_composition_on_translated_closedBall
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)

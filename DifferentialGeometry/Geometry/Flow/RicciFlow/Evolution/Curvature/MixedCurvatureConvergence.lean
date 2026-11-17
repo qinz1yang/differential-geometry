@@ -83,6 +83,7 @@ theorem mixed_curvature_components_contDiffOn {D : RealTimeInterval}
   intro y _hy
   rw [(hA q t ht ((extChartAt I x₀).symm y)).1]
 
+omit [BoundarylessManifold I M] in
 theorem mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
@@ -163,6 +164,7 @@ theorem closedWindow_mixed_curvature_components_contDiffOn {D : RealTimeInterval
   intro y _hy
   rw [(hA q t ht ((extChartAt I x₀).symm y)).1]
 
+omit [BoundarylessManifold I M] in
 theorem closedWindow_mixed_curvature_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
