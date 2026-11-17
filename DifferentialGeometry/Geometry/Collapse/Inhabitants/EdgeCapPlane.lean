@@ -54,12 +54,6 @@ theorem physicalPlane_physical (a : ℝ × E2) :
     physicalPlane (capProductCoordinates a) = WithLp.toLp 2 (a.1, physicalRadius a.2) := by
   simp only [physicalPlane, capThreeCoord, Diffeomorph.symm_apply_apply]
 
-theorem realPlane_distance (a b : ℝ × ℝ) :
-    dist (WithLp.toLp 2 a) (WithLp.toLp 2 b) =
-      Real.sqrt ((a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2) := by
-  rw [WithLp.prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
-  norm_num [Real.sqrt_eq_rpow, Real.rpow_two, Real.dist_eq, sq_abs]
-
 theorem physical_distance_formula (a b : ℝ × E2) :
     dist (capProductCoordinates a) (capProductCoordinates b) =
       Real.sqrt ((a.1 - b.1) ^ 2 + dist a.2 b.2 ^ 2) := by
@@ -74,7 +68,10 @@ theorem physicalPlane_nonexpanding (x y : E3) :
   change dist (physicalPlane (capProductCoordinates a))
     (physicalPlane (capProductCoordinates b)) ≤
       dist (capProductCoordinates a) (capProductCoordinates b)
-  rw [physicalPlane_physical, physicalPlane_physical, realPlane_distance, physical_distance_formula]
+  rw [physicalPlane_physical, physicalPlane_physical, physical_distance_formula]
+  rw [WithLp.prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
+  norm_num [Real.sqrt_eq_rpow, Real.rpow_two, Real.dist_eq, sq_abs]
+  rw [← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow]
   apply Real.sqrt_le_sqrt
   have h := physicalRadius_lipschitz a.2 b.2
   have hs : (physicalRadius a.2 - physicalRadius b.2) ^ 2 ≤ dist a.2 b.2 ^ 2 := by
@@ -99,7 +96,9 @@ theorem planeRay_distance (θ : AddCircle (1 : ℝ)) (a b : ℝ × ℝ)
     (ha : 0 ≤ a.2) (hb : 0 ≤ b.2) :
     dist (planeRay θ a) (planeRay θ b) = dist (WithLp.toLp 2 a) (WithLp.toLp 2 b) := by
   rw [planeRay, planeRay, physical_distance_formula,
-    capRayPoint_distance θ a.2 b.2 ha hb, realPlane_distance, sq_abs]
+    capRayPoint_distance θ a.2 b.2 ha hb,
+    WithLp.prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
+  norm_num [Real.sqrt_eq_rpow, Real.rpow_two, Real.dist_eq, sq_abs]
 
 theorem planeRay_fibre_distance (θ η : AddCircle (1 : ℝ)) (a : ℝ × ℝ)
     (hend : transitionEnd ≤ capExampleEpsilon⁻¹ * a.2) :

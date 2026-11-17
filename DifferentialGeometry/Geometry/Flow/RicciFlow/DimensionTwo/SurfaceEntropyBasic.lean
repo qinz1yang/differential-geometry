@@ -44,40 +44,6 @@ theorem metricScalarAt_scaleMetric
     c⁻¹ * metricScalarAt (I := I) g x at h
   exact h
 
-theorem totalScalarCurvature_scaleMetric
-    (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
-    (c : ℝ) (hc : 0 < c) :
-    totalScalarCurvature (scaleMetric c hc g) = totalScalarCurvature g := by
-  unfold totalScalarCurvature
-  simp_rw [metricScalarAt_scaleMetric]
-  rw [surfaceVolume_scaleMetric g hdim c hc, integral_smul_measure,
-    ENNReal.toReal_ofReal hc.le, smul_eq_mul, integral_const_mul,
-    ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
-
-theorem surfaceEntropy_scaleMetric
-    (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
-    (c : ℝ) (hc : 0 < c) :
-    surfaceEntropy (scaleMetric c hc g) = surfaceEntropy g := by
-  have hproduct (x : M) :
-      metricScalarAt (I := I) (scaleMetric c hc g) x * surfaceArea (scaleMetric c hc g) =
-        metricScalarAt (I := I) g x * surfaceArea g := by
-    rw [metricScalarAt_scaleMetric, surfaceArea_scaleMetric g hdim c hc]
-    field_simp [hc.ne']
-  unfold surfaceEntropy
-  simp_rw [hproduct, metricScalarAt_scaleMetric]
-  rw [surfaceVolume_scaleMetric g hdim c hc, integral_smul_measure,
-    ENNReal.toReal_ofReal hc.le, smul_eq_mul]
-  simp_rw [mul_assoc]
-  rw [integral_const_mul, ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
-
-theorem surfaceEntropy_lower_and_eq_iff_constant [Nonempty M]
-    (g : SmoothRiemannianMetric I M)
-    (hpositive : ∀ x : M, 0 < metricScalarAt (I := I) g x) :
-    totalScalarCurvature g * Real.log (totalScalarCurvature g) ≤ surfaceEntropy g ∧
-      (surfaceEntropy g = totalScalarCurvature g * Real.log (totalScalarCurvature g) ↔
-        ∃ c : ℝ, ∀ x : M, metricScalarAt (I := I) g x = c) :=
-  surfaceEntropy_minimum g hpositive
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

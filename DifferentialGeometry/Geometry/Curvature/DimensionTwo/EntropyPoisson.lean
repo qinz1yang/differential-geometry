@@ -2,6 +2,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
@@ -13,6 +16,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 noncomputable section
 
 open Bundle Filter MeasureTheory
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
@@ -128,6 +132,53 @@ theorem surfaceEntropy_poisson_gradient_pairing [I.Boundaryless]
       exact Eventually.of_forall (fun x => congrArg (fun z => R x * z) (hpoisson x))
     _ = ∫ x, (R x - r) ^ 2 ∂μ :=
       (mean_variance_pairing μ (metricScalar_smooth g).continuous).2
+
+
+omit [CompactSpace M] [Nonempty M] in
+theorem contMDiff_log_metricScalarAt
+    (g : SmoothRiemannianMetric I M)
+    (hpositive : ∀ x : M, 0 < metricScalarAt (I := I) g x) :
+    ContMDiff I 𝓘(Real, Real) ∞ (fun x : M => Real.log (metricScalarAt (I := I) g x)) := by
+  intro x
+  exact (Real.contDiffAt_log.2 (hpositive x).ne').comp_contMDiffAt
+    (x := x) ((metricScalar_smooth g) x)
+
+omit [Nonempty M] in
+theorem integral_log_metricScalarAt_mul_laplacian [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M)
+    (hpositive : ∀ x : M, 0 < metricScalarAt (I := I) g x) :
+    let μ := riemannianVolumeMeasure (I := I) (M := M) g
+    let R := fun x : M => metricScalarAt (I := I) g x
+    (∫ x, Real.log (R x) * ΔG (I := I) g ⟨R, metricScalar_smooth g⟩ x ∂μ) =
+      -(∫ x, normGradSqFun (I := I) g R x / R x ∂μ) := by
+  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let R := fun x : M => metricScalarAt (I := I) g x
+  have hlog := contMDiff_log_metricScalarAt g hpositive
+  have hg := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
+    (I := I) g hlog (metricScalar_smooth g) (HasCompactSupport.of_compactSpace _)
+  have hpair :
+      (∫ x, g.inner x (gradFun (I := I) g (fun y => Real.log (R y)) x)
+        (gradFun (I := I) g R x) ∂μ) =
+      ∫ x, normGradSqFun (I := I) g R x / R x ∂μ := by
+    apply integral_congr_ae
+    refine Eventually.of_forall (fun x => ?_)
+    have hgrad : gradFun (I := I) g (fun y => Real.log (R y)) x =
+        (R x)⁻¹ • gradFun (I := I) g R x := by
+      simpa only [gradient_eq_gradFun] using gradientFun_log (I := I) g
+        ((metricScalar_smooth g).mdifferentiableAt (by decide)) (hpositive x)
+    change g.inner x (gradFun (I := I) g (fun y => Real.log (R y)) x)
+        (gradFun (I := I) g R x) = normGradSqFun (I := I) g R x / R x
+    rw [hgrad]
+    simp only [map_smul, smul_apply, smul_eq_mul,
+      normGradSqFun_def, div_eq_mul_inv]
+    ring
+  change (∫ x, g.inner x (gradFun (I := I) g (fun y => Real.log (R y)) x)
+      (gradFun (I := I) g R x) ∂μ) =
+    -(∫ x, Real.log (R x) * ΔG (I := I) g ⟨R, metricScalar_smooth g⟩ x ∂μ) at hg
+  rw [hpair] at hg
+  change (∫ x, Real.log (R x) * ΔG (I := I) g ⟨R, metricScalar_smooth g⟩ x ∂μ) =
+    -(∫ x, normGradSqFun (I := I) g R x / R x ∂μ)
+  linarith
 
 end MetricScalar
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.Ends.EventuallyEqual
 public import DifferentialGeometry.Geometry.Comparison.RayAngle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
 
@@ -32,26 +33,6 @@ theorem _root_.DifferentialGeometry.Geometry.EndRay.restrict_eventuallyEqual {E 
     (d : ℝ) (hd : 0 < d) (hda : d ≤ a.length) :
     (a.restrict d hd hda).EventuallyEqual a :=
   ⟨d, hd, le_min le_rfl hda, fun _ _ => rfl⟩
-
-theorem _root_.DifferentialGeometry.Geometry.EndRay.eventuallyEqual_refl {E : UniformSpace.Completion W} (a : EndRay E) :
-    a.EventuallyEqual a :=
-  ⟨a.length, a.length_pos, le_min le_rfl le_rfl, fun _ _ => rfl⟩
-
-protected theorem _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual.symm {E : UniformSpace.Completion W} {a b : EndRay E}
-    (h : a.EventuallyEqual b) : b.EventuallyEqual a := by
-  obtain ⟨d, hd, hlen, heq⟩ := h
-  exact ⟨d, hd, by simpa [min_comm] using hlen, fun s hs => (heq s hs).symm⟩
-
-protected theorem _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual.trans {E : UniformSpace.Completion W} {a b c : EndRay E}
-    (hab : a.EventuallyEqual b) (hbc : b.EventuallyEqual c) : a.EventuallyEqual c := by
-  obtain ⟨d, hd, hlen, heq⟩ := hab
-  obtain ⟨e, he, helen, heeq⟩ := hbc
-  refine ⟨min d e, lt_min hd he,
-    le_min ((min_le_left _ _).trans (hlen.trans (min_le_left _ _)))
-      ((min_le_right _ _).trans (helen.trans (min_le_right _ _))), ?_⟩
-  intro s hs
-  exact (heq s ⟨hs.1, hs.2.trans (min_le_left _ _)⟩).trans
-    (heeq s ⟨hs.1, hs.2.trans (min_le_right _ _)⟩)
 
 end EndRay
 

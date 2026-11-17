@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornApproximatePair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RayClampedParameter
+public import DifferentialGeometry.Geometry.Geodesic.Completion
 
 @[expose] public section
 
@@ -78,7 +79,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
       hepsT.add ((tendsto_const_nhds (x := R k)).sub (hrhoT k))
   have hparameterError (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc (lo k) (hi k)) :
       |parameter k n s - s| < error k n :=
-    (Geometry.Neck.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
+    (Geometry.EndRay.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
       ⟨((hlo k).trans_le hs.1).le, hs.2.trans (hiR k)⟩).trans_lt
         (by
           simpa only [error, add_comm] using
@@ -106,8 +107,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approxim
     parameter_mono := fun k n => by
       change MonotoneOn
         (fun s : ℝ => length n k * (min s (rho k n) / rho k n)) (Icc (lo k) (hi k))
-      exact (Geometry.Neck.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
-    parameter_mem := fun k n s hs => Geometry.Neck.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
+      exact (Geometry.EndRay.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
+    parameter_mem := fun k n s hs => Geometry.EndRay.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
       ((hlo k).trans_le hs.1).le
     connectors := fun n s hs t ht => by
       obtain ⟨c, hc0, hc1, hcSmooth, hcMem, hcDist⟩ := hconnect n s hs t ht
@@ -218,7 +219,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_appr
       hepsT.add ((tendsto_const_nhds (x := R k)).sub (hrhoT k))
   have hparameterError (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc (lo k) (hi k)) :
       |parameter k n s - s| < error k n :=
-    (Geometry.Neck.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
+    (Geometry.EndRay.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
       ⟨((hlo k).trans_le hs.1).le, hs.2.trans (hiR k)⟩).trans_lt
         (by
           simpa only [error, add_comm] using
@@ -246,8 +247,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_appr
     parameter_mono := fun k n => by
       change MonotoneOn
         (fun s : ℝ => length n k * (min s (rho k n) / rho k n)) (Icc (lo k) (hi k))
-      exact (Geometry.Neck.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
-    parameter_mem := fun k n s hs => Geometry.Neck.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
+      exact (Geometry.EndRay.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
+    parameter_mem := fun k n s hs => Geometry.EndRay.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
       ((hlo k).trans_le hs.1).le
     connectors := fun n s hs t ht => by
       obtain ⟨c, hc0, hc1, hcSmooth, hcMem, hcDist⟩ := hconnect n s hs t ht

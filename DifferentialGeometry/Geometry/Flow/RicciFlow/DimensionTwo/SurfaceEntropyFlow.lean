@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Analysis.Elliptic.CompactPoisson
+public import DifferentialGeometry.Analysis.Elliptic.SurfaceEntropyPoisson
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyDerivative
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
@@ -183,20 +184,6 @@ variable [I.Boundaryless] [ConnectedSpace M]
 
 variable [NeZero (Module.finrank ℝ E)]
 
-theorem surfaceEntropy_exists_meanZero_poisson
-    (g : SmoothRiemannianMetric I M) :
-    ∃ f : C^∞⟮I, M; Real⟯,
-      (∫ x, f x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 ∧
-        ∀ x : M, ΔG (I := I) g f x =
-          meanScalarCurvature g - metricScalarAt (I := I) g x := by
-  let q := fun x : M => meanScalarCurvature g - metricScalarAt (I := I) g x
-  have hqSmooth : ContMDiff I 𝓘(Real, Real) ∞ q :=
-    contMDiff_const.sub (metricScalar_smooth g)
-  have hqMean : (∫ x, q x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 :=
-    surfaceEntropy_poisson_rhs_integral_zero g
-  obtain ⟨f, hf, _⟩ := existsUnique_meanZero_smooth_poisson g ⟨q, hqSmooth⟩ hqMean
-  exact ⟨f, hf.1, hf.2⟩
-
 theorem surfaceEntropy_hasDerivAt_two_squares
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hdim : Module.finrank Real E = 2)
@@ -216,7 +203,7 @@ theorem surfaceEntropy_hasDerivAt_two_squares
             (hessTensorAt (I := I) g f x -
               (ΔG (I := I) g f x / 2) • metricTensor0S (I := I) g x) ∂μ) t := by
   let g := S.family.metric t
-  obtain ⟨f, hfMean, hfEquation⟩ := surfaceEntropy_exists_meanZero_poisson g
+  obtain ⟨f, hfMean, hfEquation⟩ := exists_mean_zero_smooth_poisson_scalar_sub_mean g
   refine ⟨f, hfMean, hfEquation, ?_⟩
   have hd := surfaceEntropy_hasDerivAt_first S hS hdim hpositive ht
   exact hd.congr_deriv
@@ -228,7 +215,7 @@ theorem surfaceEntropy_deriv_nonpos
     (hpositive : ∀ s ∈ D.regular, ∀ x : M, 0 < S.scalar s x)
     {t : Real} (ht : t ∈ D.regular) :
     deriv (fun s => surfaceEntropy (S.family.metric s)) t ≤ 0 := by
-  obtain ⟨f, _, hfEquation⟩ := surfaceEntropy_exists_meanZero_poisson (S.family.metric t)
+  obtain ⟨f, _, hfEquation⟩ := exists_mean_zero_smooth_poisson_scalar_sub_mean (S.family.metric t)
   rw [(surfaceEntropy_hasDerivAt_first S hS hdim hpositive ht).deriv]
   exact surfaceEntropy_static_first_variation_nonpos (S.family.metric t)
     hdim (hpositive t ht) f hfEquation

@@ -154,6 +154,7 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.QuadraticJetZeroExtension
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJets
+public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Sandwich
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
@@ -1618,6 +1619,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.Pre
 public import DifferentialGeometry.Analysis.Elliptic.ScalarHessGraph
 public import DifferentialGeometry.Analysis.Elliptic.Scaling
 public import DifferentialGeometry.Analysis.Elliptic.StrongMaximumPrinciple
+public import DifferentialGeometry.Analysis.Elliptic.SurfaceEntropyPoisson
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapIterate
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapMixed
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
@@ -8349,6 +8351,7 @@ public import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
+public import DifferentialGeometry.Geometry.Comparison.Ends.EventuallyEqual
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar
@@ -10319,6 +10322,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBallBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropySoliton
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary

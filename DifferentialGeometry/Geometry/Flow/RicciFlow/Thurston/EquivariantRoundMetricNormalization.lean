@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 import all Mathlib.Algebra.CharZero.Defs
@@ -63,16 +65,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance normalizationMeasurable : MeasurableSpace M := borel M
 private local instance normalizationBorel : BorelSpace M := ⟨rfl⟩
 
-theorem eq_of_continuousOn_of_eqOn_Ioc {f : ℝ → ℝ} {t c : ℝ} (ht : 0 < t)
-    (hcont : ContinuousOn f (Icc 0 t)) (hconst : ∀ s ∈ Ioc 0 t, f s = c) : f 0 = c := by
-  have hlim : Tendsto f (𝓝[>] 0) (𝓝 (f 0)) :=
-    ((hcont 0 ⟨le_rfl, ht.le⟩).mono_of_mem_nhdsWithin
-      (mem_of_superset (Ioc_mem_nhdsGT ht) Ioc_subset_Icc_self)).tendsto
-  have heq : f =ᶠ[𝓝[>] 0] fun _ => c := by
-    filter_upwards [Ioc_mem_nhdsGT ht] with s hs
-    exact hconst s hs
-  exact tendsto_nhds_unique (hlim.congr' heq) tendsto_const_nhds
-
 theorem totalScalarCurvature_pos [Nonempty M] (g : SmoothRiemannianMetric I M)
     (hscal : ∀ x, 0 < metricScalarAt g x) : 0 < totalScalarCurvature g := by
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
@@ -117,7 +109,7 @@ theorem surfaceFlow_totalScalarCurvature_eq_initial
       (fun r hr => (totalScalarCurvature_hasDerivAt_zero S hS hdim
         (regular_of_mem hT hs.1 hr ht.2)).hasDerivWithinAt)
     exact (h t ⟨hs.2, le_rfl⟩).symm
-  exact (eq_of_continuousOn_of_eqOn_Ioc hpos hcont hconst).symm
+  exact (DifferentialGeometry.Analysis.eq_of_continuousOn_of_eqOn_Ioc hpos hcont hconst).symm
 
 include hT in
 theorem surfaceFlow_area_eq_initial_sub
@@ -146,7 +138,7 @@ theorem surfaceFlow_area_eq_initial_sub
         exact ((hA.add (hasDerivAt_const_mul (x := r) C)).congr_deriv
           (by rw [hC]; ring)).hasDerivWithinAt)
     exact (h t ⟨hs.2, le_rfl⟩).symm
-  have h0 := eq_of_continuousOn_of_eqOn_Ioc hpos hcont hconst
+  have h0 := DifferentialGeometry.Analysis.eq_of_continuousOn_of_eqOn_Ioc hpos hcont hconst
   change surfaceArea (S.family.metric 0) + C * 0 = surfaceArea (S.family.metric t) + C * t at h0
   linarith
 

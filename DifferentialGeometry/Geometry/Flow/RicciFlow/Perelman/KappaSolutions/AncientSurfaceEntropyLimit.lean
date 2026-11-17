@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceCompactness
 public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import Mathlib.Topology.UniformSpace.Uniformizable
@@ -112,8 +114,10 @@ theorem ancientKappaSurface_exists_backward_entropy_minimum
     rw [hscalar x]
     norm_num
   have hNlimit : surfaceEntropy L.metric = C0 * Real.log C0 := by
-    have heq := (surfaceEntropy_lower_and_eq_iff_constant L.metric hlimitPositive).2.mpr
-      ⟨1, hscalar⟩
+    have heq : surfaceEntropy L.metric =
+        totalScalarCurvature L.metric * Real.log (totalScalarCurvature L.metric) :=
+      (DifferentialGeometry.Analysis.Integration.surfaceEntropy_minimum
+        L.metric hlimitPositive).2.mpr ⟨1, hscalar⟩
     rw [hClimit] at heq
     exact heq
   have hNseq (k : ℕ) : surfaceEntropy (G k) =
