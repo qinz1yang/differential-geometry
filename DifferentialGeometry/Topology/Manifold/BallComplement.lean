@@ -131,6 +131,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 public import Mathlib.Geometry.Manifold.ChartedSpace
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundaryImage
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Units
 import all Mathlib.Algebra.Group.Basic
@@ -857,6 +858,278 @@ theorem false_of_entering_entering_frequently {y₀ : F} {SA SB SC : Set F}
     exact Set.disjoint_left.mp hBC (hyB this) hyC2
 
 end HalfSpaceEntering
+
+
+section ManifoldChart
+
+universe u
+
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}} {F : M → W.Carrier}
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem exists_isOpen_chart_nhds (hF : Continuous F) (q : M) :
+    ∃ V : Set E, IsOpen V ∧ extChartAt I q q ∈ V ∧ ∀ x ∈ V ∩ range I,
+      x ∈ (extChartAt I q).target ∧
+        F ((extChartAt I q).symm x) ∈ (extChartAt W.model (F q)).source := by
+  have h1 : (extChartAt I q).target ∈ 𝓝[range I] (extChartAt I q q) :=
+    extChartAt_target_mem_nhdsWithin q
+  have h2 : (extChartAt I q).symm ⁻¹' (F ⁻¹' (extChartAt W.model (F q)).source) ∈
+      𝓝 (extChartAt I q q) :=
+    extChartAt_preimage_mem_nhds (((isOpen_extChartAt_source (F q)).preimage hF).mem_nhds
+      (mem_extChartAt_source (F q)))
+  obtain ⟨V, hV, hqV, hVsub⟩ := mem_nhdsWithin.mp (inter_mem h1 (mem_nhdsWithin_of_mem_nhds h2))
+  exact ⟨V, hV, hqV, fun x hx => hVsub hx⟩
+
+private theorem symm_writtenInExtChartAt_mem_interior_range (_hdim : Module.finrank ℝ E = 3)
+    (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
+    {x : E} (hxT : x ∈ (extChartAt I q).target)
+    (hxS : F ((extChartAt I q).symm x) ∈ (extChartAt W.model (F q)).source)
+    (hxI : x ∈ interior (range I)) :
+    (extChartAt W.model (F q)).symm (writtenInExtChartAt I W.model q F x) ∈
+      interior (range F) := by
+  have hm : (extChartAt I q).symm x ∈ (chartAt H q).source := by
+    rw [← extChartAt_source I]
+    exact (extChartAt I q).map_target hxT
+  have heq : (extChartAt W.model (F q)).symm (writtenInExtChartAt I W.model q F x) =
+      F ((extChartAt I q).symm x) := by
+    simp only [writtenInExtChartAt, Function.comp_apply]
+    exact (extChartAt W.model (F q)).left_inv hxS
+  rw [heq]
+  apply DifferentialGeometry.Topology.Manifold.isInteriorPoint_image_of_isInteriorPoint hF hbij
+  rw [I.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) (chart_mem_atlas H q) hm]
+  change extChartAt I q ((extChartAt I q).symm x) ∈ interior (extChartAt I q).target
+  rw [(extChartAt I q).right_inv hxT, extChartAt_target, interior_inter]
+  refine ⟨?_, ?_⟩
+  · have hopen : IsOpen (I.symm ⁻¹' (chartAt H q).target) :=
+      (chartAt H q).open_target.preimage I.continuous_symm
+    rw [hopen.interior_eq]
+    rw [extChartAt_target] at hxT
+    exact hxT.1
+  · exact hxI
+
+theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
+    (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
+    {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) {O : Set E} (hO : IsOpen O) (hqO : extChartAt I q q ∈ O)
+    (hℓq : ℓ (extChartAt I q q) = 0) (hrange : range I ∩ O = {x | 0 ≤ ℓ x} ∩ O) :
+    ∃ κ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, κ ≠ 0 ∧ ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ y in 𝓝 (extChartAt W.model (F q) (F q)),
+        ε * ‖y - extChartAt W.model (F q) (F q)‖ < κ (y - extChartAt W.model (F q) (F q)) →
+          (extChartAt W.model (F q)).symm y ∈ interior (range F) := by
+  set φ := extChartAt I q with hφ
+  set ψ := extChartAt W.model (F q) with hψ
+  set g := writtenInExtChartAt I W.model q F with hg
+  set x₀ := φ q with hx₀
+  obtain ⟨A, hA⟩ := DifferentialGeometry.Topology.Manifold.exists_continuousLinearEquiv_mfderiv hbij q
+  have hx₀I : x₀ ∈ range I := extChartAt_target_subset_range q (mem_extChartAt_target q)
+  have hcd : ContDiffWithinAt ℝ ∞ g (range I) x₀ := (contMDiffAt_iff.mp (hF q)).2
+  obtain ⟨u, hu, hx₀u, hgu⟩ := hcd.contDiffOn' (m := 1) (by exact_mod_cast le_top) (by simp)
+  rw [insert_eq_of_mem hx₀I] at hgu
+  have hT : UniqueDiffOn ℝ (range I ∩ u) := I.uniqueDiffOn.inter hu
+  obtain ⟨V, hVo, hx₀V, hVsub⟩ := exists_isOpen_chart_nhds (I := I) hF.continuous q
+  set O' := u ∩ O ∩ V with hO'
+  have hO'o : IsOpen O' := (hu.inter hO).inter hVo
+  have hx₀O' : x₀ ∈ O' := ⟨⟨hx₀u, hqO⟩, hx₀V⟩
+  have hmemI : ∀ x ∈ O', (x ∈ range I ↔ 0 ≤ ℓ x) := by
+    intro x hx
+    have h := Set.ext_iff.mp hrange x
+    simp only [mem_inter_iff, mem_ofPred_eq] at h
+    constructor
+    · intro hxI
+      exact (h.mp ⟨hxI, hx.1.2⟩).1
+    · intro hℓx
+      exact (h.mpr ⟨hℓx, hx.1.2⟩).1
+  have hSO' : {x | 0 ≤ ℓ x} ∩ O' ⊆ range I ∩ u := fun x hx =>
+    ⟨(hmemI x hx.2).mpr hx.1, hx.2.1.1⟩
+  have hf : ∀ x ∈ O', 0 ≤ ℓ x →
+      HasFDerivWithinAt g (fderivWithin ℝ g (range I ∩ u) x) ({x | 0 ≤ ℓ x} ∩ O') x := by
+    intro x hx hℓx
+    exact ((hgu.differentiableOn one_ne_zero x (hSO' ⟨hℓx, hx⟩)).hasFDerivWithinAt).mono hSO'
+  have hf' : ContinuousWithinAt (fderivWithin ℝ g (range I ∩ u)) ({x | 0 ≤ ℓ x} ∩ O') x₀ :=
+    (hgu.continuousOn_fderivWithin hT le_rfl x₀ ⟨hx₀I, hx₀u⟩).mono hSO'
+  have hA' : fderivWithin ℝ g (range I ∩ u) x₀ = A := by
+    rw [fderivWithin_inter (hu.mem_nhds hx₀u), hA]
+    exact ((hF.mdifferentiableAt (x := q) (by simp)).mfderiv_abuse).symm
+  obtain ⟨v, hv⟩ : ∃ v, ℓ v ≠ 0 := by
+    by_contra h
+    apply hℓ
+    ext v
+    by_contra hv
+    exact h ⟨v, by simpa using hv⟩
+  set nn : E := (ℓ v)⁻¹ • v with hnn_def
+  have hnn : ℓ nn = 1 := by simp [nn, hv]
+  refine ⟨ℓ.comp (A.symm : EuclideanSpace ℝ (Fin 3) →L[ℝ] E), fun h => ?_, fun ε hε => ?_⟩
+  · have := congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ => L (A nn)) h
+    simp [hnn] at this
+  · have hent := DifferentialGeometry.Topology.Manifold.halfSpace_entering hnn hO'o hx₀O' hℓq hf hf' hA' hε
+    rw [show g x₀ = ψ (F q) from
+      DifferentialGeometry.Topology.Manifold.writtenInExtChartAt_self q] at hent
+    filter_upwards [hent] with y hy hcone
+    obtain ⟨x, hxO', hℓx, hgx⟩ := hy (by simpa using hcone)
+    have hxI : x ∈ range I := (hmemI x hxO').mpr hℓx.le
+    obtain ⟨hxT, hxS⟩ := hVsub x ⟨hxO'.2, hxI⟩
+    have hxint : x ∈ interior (range I) := by
+      refine interior_maximal (t := {x | 0 < ℓ x} ∩ O') (fun z hz => ?_)
+        ((isOpen_lt continuous_const ℓ.continuous).inter hO'o) ⟨hℓx, hxO'⟩
+      exact (hmemI z hz.2).mpr hz.1.le
+    rw [← hgx]
+    exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS hxint
+
+private theorem corner_germ_cone_estimate {G : Type*} [NormedAddCommGroup G]
+    [NormedSpace ℝ G] (μ : G →L[ℝ] ℝ) (u w r : G) {s : ℝ}
+    (hs : 0 < s) (hu : μ u ≠ 0) (hw : w = s • u + r)
+    (hr : ‖r‖ ≤ s * (|μ u| / (4 * (‖μ‖ + 1)))) :
+    (|μ u| / (2 * (‖u‖ + |μ u| + 1))) * ‖w‖ < |μ w| := by
+  set a : ℝ := |μ u| with ha
+  set b : ℝ := ‖u‖ with hb
+  set δ : ℝ := a / (4 * (‖μ‖ + 1)) with hδ
+  set ε : ℝ := a / (2 * (b + a + 1)) with hε
+  have hapos : 0 < a := abs_pos.mpr hu
+  have hεpos : 0 < ε := by positivity
+  have hμδ : ‖μ‖ * δ ≤ a / 4 := by
+    rw [hδ, mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [hapos]
+  have hδa : δ ≤ a / 4 := by
+    rw [hδ, div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [hapos, norm_nonneg μ]
+  have hμr : |μ r| ≤ ‖μ‖ * ‖r‖ := by
+    rw [← Real.norm_eq_abs]
+    exact μ.le_opNorm r
+  have hμlow : 3 / 4 * (s * a) ≤ |μ w| := by
+    rw [hw, map_add, map_smul, smul_eq_mul]
+    have h1 : |s * μ u| = s * a := by rw [abs_mul, abs_of_pos hs]
+    have h2 : |s * μ u| - |μ r| ≤ |s * μ u + μ r| := by
+      have := abs_sub_abs_le_abs_sub (s * μ u) (-(μ r))
+      simpa [sub_neg_eq_add] using this
+    have h3 : ‖μ‖ * ‖r‖ ≤ s * (a / 4) := by
+      calc ‖μ‖ * ‖r‖ ≤ ‖μ‖ * (s * δ) :=
+          mul_le_mul_of_nonneg_left hr (norm_nonneg μ)
+        _ = s * (‖μ‖ * δ) := by ring
+        _ ≤ s * (a / 4) := mul_le_mul_of_nonneg_left hμδ hs.le
+    linarith only [h1, h2, hμr, h3]
+  have hnorm : ‖w‖ ≤ s * (b + a / 4) := by
+    rw [hw]
+    calc ‖s • u + r‖ ≤ ‖s • u‖ + ‖r‖ := norm_add_le _ _
+      _ ≤ s * b + s * δ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs]
+        exact add_le_add le_rfl hr
+      _ ≤ s * (b + a / 4) := by
+        rw [mul_add]
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hδa hs.le)
+  have hεb : ε * (b + a / 4) ≤ a / 2 := by
+    rw [hε, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [sq_nonneg a, hapos]
+  change ε * ‖w‖ < |μ w|
+  calc ε * ‖w‖ ≤ ε * (s * (b + a / 4)) :=
+      mul_le_mul_of_nonneg_left hnorm hεpos.le
+    _ = s * (ε * (b + a / 4)) := by ring
+    _ ≤ s * (a / 2) := mul_le_mul_of_nonneg_left hεb hs.le
+    _ < 3 / 4 * (s * a) := by linarith only [mul_pos hs hapos]
+    _ ≤ |μ w| := hμlow
+
+theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
+    (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) (q : M)
+    {μ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ} (hμ : μ ≠ 0) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ y in 𝓝 (extChartAt W.model (F q) (F q)),
+      ε * ‖y - extChartAt W.model (F q) (F q)‖ < |μ (y - extChartAt W.model (F q) (F q))| ∧
+        (extChartAt W.model (F q)).symm y ∈ interior (range F) := by
+  set φ := extChartAt I q with hφ
+  set ψ := extChartAt W.model (F q) with hψ
+  set g := writtenInExtChartAt I W.model q F with hg
+  set x₀ := φ q with hx₀
+  set y₀ := ψ (F q) with hy₀
+  obtain ⟨A, hA⟩ := DifferentialGeometry.Topology.Manifold.exists_continuousLinearEquiv_mfderiv hbij q
+  have hd : HasFDerivWithinAt g (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) (range I) x₀ := by
+    rw [hA]
+    exact DifferentialGeometry.Topology.Manifold.hasFDerivWithinAt_writtenInExtChartAt hF q
+  have hgx₀ : g x₀ = y₀ := DifferentialGeometry.Topology.Manifold.writtenInExtChartAt_self q
+  have hx₀I : x₀ ∈ range I := extChartAt_target_subset_range q (mem_extChartAt_target q)
+  obtain ⟨v₀, hv₀⟩ : ∃ v₀, μ (A v₀) ≠ 0 := by
+    obtain ⟨w, hw⟩ : ∃ w, μ w ≠ 0 := by
+      by_contra hc
+      apply hμ
+      ext w
+      by_contra hw
+      exact hc ⟨w, by simpa using hw⟩
+    exact ⟨A.symm w, by simpa using hw⟩
+  obtain ⟨z₀, hz₀⟩ := I.nonempty_interior
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp isOpen_interior z₀ hz₀
+  obtain ⟨z, hz, hzμ⟩ : ∃ z ∈ interior (range I), μ (A (z - x₀)) ≠ 0 := by
+    by_cases h0 : μ (A (z₀ - x₀)) = 0
+    · set δ : ℝ := r / (2 * (‖v₀‖ + 1)) with hδ
+      have hδpos : 0 < δ := by positivity
+      refine ⟨z₀ + δ • v₀, hball ?_, ?_⟩
+      · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+          abs_of_pos hδpos, hδ]
+        rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
+        nlinarith only [hr, norm_nonneg v₀]
+      · have : z₀ + δ • v₀ - x₀ = (z₀ - x₀) + δ • v₀ := by abel
+        rw [this, map_add, map_add, h0, map_smul, map_smul, smul_eq_mul, zero_add]
+        exact mul_ne_zero hδpos.ne' hv₀
+    · exact ⟨z₀, hz₀, h0⟩
+  set v : E := z - x₀ with hv
+  set a : ℝ := |μ (A v)| with ha
+  have hapos : 0 < a := abs_pos.mpr hzμ
+  set b : ℝ := ‖A v‖ with hb
+  set δ : ℝ := a / (4 * (‖μ‖ + 1)) with hδ
+  have hδpos : 0 < δ := by positivity
+  set η : ℝ := δ / (‖v‖ + 1) with hη
+  have hηpos : 0 < η := by positivity
+  have hηv : η * ‖v‖ ≤ δ := by
+    rw [hη, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    nlinarith only [hδpos]
+  set ε : ℝ := a / (2 * (b + a + 1)) with hε
+  have hεpos : 0 < ε := by positivity
+  set p : ℝ → E := fun s => x₀ + s • v with hp
+  have hpc : Continuous p := by fun_prop
+  have hp0 : p 0 = x₀ := by simp [p]
+  have hpint : ∀ s ∈ Ioo (0 : ℝ) 1, p s ∈ interior (range I) := fun s hs =>
+    I.convex_range.add_smul_sub_mem_interior' (subset_closure hx₀I) hz ⟨hs.1, hs.2.le⟩
+  have hev01 : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsGT one_pos
+  have hpT : Tendsto p (𝓝[>] 0) (𝓝[range I] x₀) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · have h0 := hpc.tendsto 0
+      rw [hp0] at h0
+      exact h0.mono_left nhdsWithin_le_nhds
+    · filter_upwards [hev01] with s hs
+      exact interior_subset (hpint s hs)
+  obtain ⟨V, hVo, hx₀V, hVsub⟩ := exists_isOpen_chart_nhds (I := I) hF.continuous q
+  have hpV : ∀ᶠ s in 𝓝[>] (0 : ℝ), p s ∈ V := by
+    have h0 := hpc.tendsto 0
+    rw [hp0] at h0
+    exact (h0.mono_left nhdsWithin_le_nhds).eventually (hVo.mem_nhds hx₀V)
+  have hlo := hpT.eventually (hd.isLittleO.def hηpos)
+  have hyT : Tendsto (fun s => g (p s)) (𝓝[>] 0) (𝓝 y₀) := by
+    rw [← hgx₀]
+    exact hd.continuousWithinAt.tendsto.comp hpT
+  refine ⟨ε, hεpos, hyT.frequently ?_⟩
+  refine Eventually.frequently ?_
+  filter_upwards [hev01, hpV, hlo] with s hs hsV hsl
+  have hs0 : 0 < s := hs.1
+  refine ⟨?_, ?_⟩
+  · have hpx : p s - x₀ = s • v := by simp [p]
+    rw [hpx, hgx₀] at hsl
+    set r' := g (p s) - y₀ - (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) (s • v) with hr'
+    have hr'n : ‖r'‖ ≤ η * (s * ‖v‖) := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0] at hsl
+      exact hsl
+    have hr'δ : ‖r'‖ ≤ s * δ := by
+      calc ‖r'‖ ≤ η * (s * ‖v‖) := hr'n
+        _ = s * (η * ‖v‖) := by ring
+        _ ≤ s * δ := mul_le_mul_of_nonneg_left hηv hs0.le
+    have hsplit : g (p s) - y₀ = s • A v + r' := by
+      rw [hr']
+      simp only [ContinuousLinearEquiv.coe_coe, map_smul]
+      abel
+    exact corner_germ_cone_estimate μ (A v) (g (p s) - y₀) r' hs0 hzμ hsplit hr'δ
+  · obtain ⟨hxT, hxS⟩ := hVsub (p s) ⟨hsV, interior_subset (hpint s hs)⟩
+    exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS (hpint s hs)
+
+end ManifoldChart
 
 
 section BallComplementBoundary

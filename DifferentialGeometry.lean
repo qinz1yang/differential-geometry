@@ -21874,6 +21874,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialSourceBounds
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
+public import DifferentialGeometry.Geometry.Neck.SphericalRegionFilling
 public import DifferentialGeometry.Geometry.Neck.Stability
 public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow

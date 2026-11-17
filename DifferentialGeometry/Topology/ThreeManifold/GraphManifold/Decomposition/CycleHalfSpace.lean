@@ -32,20 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {W : CompactCarrier.{u}} {F : M → W.Carrier}
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem exists_isOpen_chart_nhds (hF : Continuous F) (q : M) :
-    ∃ V : Set E, IsOpen V ∧ extChartAt I q q ∈ V ∧ ∀ x ∈ V ∩ range I,
-      x ∈ (extChartAt I q).target ∧
-        F ((extChartAt I q).symm x) ∈ (extChartAt W.model (F q)).source := by
-  have h1 : (extChartAt I q).target ∈ 𝓝[range I] (extChartAt I q q) :=
-    extChartAt_target_mem_nhdsWithin q
-  have h2 : (extChartAt I q).symm ⁻¹' (F ⁻¹' (extChartAt W.model (F q)).source) ∈
-      𝓝 (extChartAt I q q) :=
-    extChartAt_preimage_mem_nhds (((isOpen_extChartAt_source (F q)).preimage hF).mem_nhds
-      (mem_extChartAt_source (F q)))
-  obtain ⟨V, hV, hqV, hVsub⟩ := mem_nhdsWithin.mp (inter_mem h1 (mem_nhdsWithin_of_mem_nhds h2))
-  exact ⟨V, hV, hqV, fun x hx => hVsub hx⟩
-
 theorem symm_writtenInExtChartAt_mem_interior_range (_hdim : Module.finrank ℝ E = 3)
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     {x : E} (hxT : x ∈ (extChartAt I q).target)
@@ -154,73 +140,6 @@ theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
       _ = s := by ring
   exact absurd hsle (not_le.mpr hslt)
 
-theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
-    (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
-    {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) {O : Set E} (hO : IsOpen O) (hqO : extChartAt I q q ∈ O)
-    (hℓq : ℓ (extChartAt I q q) = 0) (hrange : range I ∩ O = {x | 0 ≤ ℓ x} ∩ O) :
-    ∃ κ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, κ ≠ 0 ∧ ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ y in 𝓝 (extChartAt W.model (F q) (F q)),
-        ε * ‖y - extChartAt W.model (F q) (F q)‖ < κ (y - extChartAt W.model (F q) (F q)) →
-          (extChartAt W.model (F q)).symm y ∈ interior (range F) := by
-  set φ := extChartAt I q with hφ
-  set ψ := extChartAt W.model (F q) with hψ
-  set g := writtenInExtChartAt I W.model q F with hg
-  set x₀ := φ q with hx₀
-  obtain ⟨A, hA⟩ := DifferentialGeometry.Topology.Manifold.exists_continuousLinearEquiv_mfderiv hbij q
-  have hx₀I : x₀ ∈ range I := extChartAt_target_subset_range q (mem_extChartAt_target q)
-  have hcd : ContDiffWithinAt ℝ ∞ g (range I) x₀ := (contMDiffAt_iff.mp (hF q)).2
-  obtain ⟨u, hu, hx₀u, hgu⟩ := hcd.contDiffOn' (m := 1) (by exact_mod_cast le_top) (by simp)
-  rw [insert_eq_of_mem hx₀I] at hgu
-  have hT : UniqueDiffOn ℝ (range I ∩ u) := I.uniqueDiffOn.inter hu
-  obtain ⟨V, hVo, hx₀V, hVsub⟩ := exists_isOpen_chart_nhds (I := I) hF.continuous q
-  set O' := u ∩ O ∩ V with hO'
-  have hO'o : IsOpen O' := (hu.inter hO).inter hVo
-  have hx₀O' : x₀ ∈ O' := ⟨⟨hx₀u, hqO⟩, hx₀V⟩
-  have hmemI : ∀ x ∈ O', (x ∈ range I ↔ 0 ≤ ℓ x) := by
-    intro x hx
-    have h := Set.ext_iff.mp hrange x
-    simp only [mem_inter_iff, mem_ofPred_eq] at h
-    constructor
-    · intro hxI
-      exact (h.mp ⟨hxI, hx.1.2⟩).1
-    · intro hℓx
-      exact (h.mpr ⟨hℓx, hx.1.2⟩).1
-  have hSO' : {x | 0 ≤ ℓ x} ∩ O' ⊆ range I ∩ u := fun x hx =>
-    ⟨(hmemI x hx.2).mpr hx.1, hx.2.1.1⟩
-  have hf : ∀ x ∈ O', 0 ≤ ℓ x →
-      HasFDerivWithinAt g (fderivWithin ℝ g (range I ∩ u) x) ({x | 0 ≤ ℓ x} ∩ O') x := by
-    intro x hx hℓx
-    exact ((hgu.differentiableOn one_ne_zero x (hSO' ⟨hℓx, hx⟩)).hasFDerivWithinAt).mono hSO'
-  have hf' : ContinuousWithinAt (fderivWithin ℝ g (range I ∩ u)) ({x | 0 ≤ ℓ x} ∩ O') x₀ :=
-    (hgu.continuousOn_fderivWithin hT le_rfl x₀ ⟨hx₀I, hx₀u⟩).mono hSO'
-  have hA' : fderivWithin ℝ g (range I ∩ u) x₀ = A := by
-    rw [fderivWithin_inter (hu.mem_nhds hx₀u), hA]
-    exact ((hF.mdifferentiableAt (x := q) (by simp)).mfderiv_abuse).symm
-  obtain ⟨v, hv⟩ : ∃ v, ℓ v ≠ 0 := by
-    by_contra h
-    apply hℓ
-    ext v
-    by_contra hv
-    exact h ⟨v, by simpa using hv⟩
-  set nn : E := (ℓ v)⁻¹ • v with hnn_def
-  have hnn : ℓ nn = 1 := by simp [nn, hv]
-  refine ⟨ℓ.comp (A.symm : EuclideanSpace ℝ (Fin 3) →L[ℝ] E), fun h => ?_, fun ε hε => ?_⟩
-  · have := congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ => L (A nn)) h
-    simp [hnn] at this
-  · have hent := DifferentialGeometry.Topology.Manifold.halfSpace_entering hnn hO'o hx₀O' hℓq hf hf' hA' hε
-    rw [show g x₀ = ψ (F q) from
-      DifferentialGeometry.Topology.Manifold.writtenInExtChartAt_self q] at hent
-    filter_upwards [hent] with y hy hcone
-    obtain ⟨x, hxO', hℓx, hgx⟩ := hy (by simpa using hcone)
-    have hxI : x ∈ range I := (hmemI x hxO').mpr hℓx.le
-    obtain ⟨hxT, hxS⟩ := hVsub x ⟨hxO'.2, hxI⟩
-    have hxint : x ∈ interior (range I) := by
-      refine interior_maximal (t := {x | 0 < ℓ x} ∩ O') (fun z hz => ?_)
-        ((isOpen_lt continuous_const ℓ.continuous).inter hO'o) ⟨hℓx, hxO'⟩
-      exact (hmemI z hz.2).mpr hz.1.le
-    rw [← hgx]
-    exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS hxint
-
 end Manifold
 
 section Pieces
@@ -257,7 +176,7 @@ theorem PieceFold.exists_entering (P : PieceFold W) {q : P.Piece}
         ε * ‖y - extChartAt W.model (P.map q) (P.map q)‖ <
             κ (y - extChartAt W.model (P.map q) (P.map q)) →
           (extChartAt W.model (P.map q)).symm y ∈ interior (range P.map) := by
-  refine exists_entering_of_halfSpace finrank_euclideanSpace_fin P.smooth P.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace finrank_euclideanSpace_fin P.smooth P.mfderiv_bijective
     (ℓ := EuclideanSpace.proj (0 : Fin 3))
     (DifferentialGeometry.Analysis.EuclideanSpace.proj_ne_zero 0) isOpen_univ
     (mem_univ _) (DifferentialGeometry.Topology.Manifold.extChartAt_coord_eq_zero_of_isBoundaryPoint hq) ?_
@@ -318,7 +237,7 @@ theorem EdgeHandle.exists_entering_vertical (H : EdgeHandle W) {x : ClosedCell 2
       L (EuclideanSpace.single 0 1, 0)) h
     simp [ℓ₁] at this
   have htint : (𝓡∂ 1).IsInteriorPoint t := Icc_isInteriorPoint_interior ⟨ht0, ht1⟩
-  refine exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
     (ℓ := ℓ₁) hℓ₁0 (O := ℓ₂ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₂.continuous) ?_ ?_ ?_
   · rw [mem_preimage, extChartAt_prod]
     exact DifferentialGeometry.Topology.Manifold.extChartAt_coord_pos_of_isInteriorPoint htint
@@ -352,7 +271,7 @@ theorem EdgeHandle.exists_entering_endDisk (H : EdgeHandle W) {x : ClosedCell 2}
     simp [ℓ₂] at this
   have hxint : (𝓡∂ 2).IsInteriorPoint x :=
     ((𝓡∂ 2).isInteriorPoint_iff_not_isBoundaryPoint x).mpr hx
-  refine exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
     (ℓ := ℓ₂) hℓ₂0 (O := ℓ₁ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₁.continuous) ?_ ?_ ?_
   · rw [mem_preimage, extChartAt_prod]
     exact DifferentialGeometry.Topology.Manifold.extChartAt_coord_pos_of_isInteriorPoint hxint

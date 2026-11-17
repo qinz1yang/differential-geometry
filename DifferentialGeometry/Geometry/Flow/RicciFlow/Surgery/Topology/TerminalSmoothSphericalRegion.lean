@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 
 @[expose] public section
 
@@ -15,23 +16,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-
-theorem exists_smoothSphericalRegion_of_boundary_spheres {P : OrientedThreeStage.{u}}
-    (U : TopologicalSpace.Opens P.Carrier) (C : Set U)
-    [ChartedSpace (EuclideanHalfSpace 3) C] [IsManifold (𝓡∂ 3) ∞ C]
-    (hcompact : IsCompact C) (hconnected : IsConnected C)
-    (hinduced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : C → U))
-    (hinterior : IsConnected ((Subtype.val : C → U) '' (𝓡∂ 3).interior C))
-    {ι : Type u} [Finite ι] (sphere : ι → C(Sphere 2, C))
-    (hsmooth : ∀ i, IsSmoothEmbedding (𝓡 2) ThreeModel ∞
-      (fun y : Sphere 2 => (sphere i y).val))
-    (hdisjoint : Pairwise fun i j => Disjoint (range (sphere i)) (range (sphere j)))
-    (hboundary : (𝓡∂ 3).boundary C = ⋃ i, range (sphere i)) :
-    ∃ (S : SmoothSphericalRegion P) (label : ι ≃ S.Boundary),
-      S.region = Subtype.val '' C ∧
-      ∀ i y, (S.sphere (label i) y).val = (sphere i y).val.val := by
-  exact DifferentialGeometry.Topology.ThreeManifold.exists_smoothSphericalRegion_of_manifoldWithBoundary
-    U C hcompact hconnected hinduced hinterior sphere hsmooth hdisjoint hboundary
 
 namespace OrientedThreeStage.IncomingSlab
 
@@ -108,7 +92,7 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component
       rw [← hboundary] at hzfront
       obtain ⟨w, hw, hwz⟩ := hzfront
       exact Subtype.ext hwz ▸ hw
-  obtain ⟨S, label, hSregion, hSsphere⟩ := exists_smoothSphericalRegion_of_boundary_spheres
+  obtain ⟨S, label, hSregion, hSsphere⟩ := DifferentialGeometry.Topology.ThreeManifold.exists_smoothSphericalRegion_of_manifoldWithBoundary
     G.terminalRegularOpen C hcompact hconnected hinduced
       (by rw [hinterior]; exact hinteriorconnected) sphere hsphere hspheredisjoint hsphereboundary
   have hyambient : y.val ∈ interior S.region := by

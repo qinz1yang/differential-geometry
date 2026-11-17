@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegionConnectedSigned
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 
 @[expose] public section
 
@@ -105,7 +106,7 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component_with
       rw [← hboundary] at hzfront
       obtain ⟨w, hw, hwz⟩ := hzfront
       exact Subtype.ext hwz ▸ hw
-  obtain ⟨S, label, hSregion, hSsphere⟩ := exists_smoothSphericalRegion_of_boundary_spheres
+  obtain ⟨S, label, hSregion, hSsphere⟩ := DifferentialGeometry.Topology.ThreeManifold.exists_smoothSphericalRegion_of_manifoldWithBoundary
     G.terminalRegularOpen C hcompact hconnected hinduced
       (by rw [hinterior]; exact hinteriorconnected) sphere hsphere hspheredisjoint hsphereboundary
   have hyambient : y.val ∈ interior S.region := by
