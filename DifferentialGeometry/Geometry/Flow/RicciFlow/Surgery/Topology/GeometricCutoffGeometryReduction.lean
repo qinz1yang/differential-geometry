@@ -97,7 +97,7 @@ theorem canonicalNominalRadius_sq {ι : Type*} {s : ι → ℝ} (hpos : ∀ a, 0
       Real.sq_sqrt (le_of_lt (inv_pos.2 (hpos a)))]
   rw [hsq, inv_inv]
 
-private theorem scale_const_of_scale_eq_shape {ι : Type*} {s : ι → ℝ} {r : Nonempty ι → ℝ}
+theorem scale_const_of_scale_eq_shape {ι : Type*} {s : ι → ℝ} {r : Nonempty ι → ℝ}
     (h : ∀ α, s α = ((r ⟨α⟩) ^ 2)⁻¹) : ∀ α β, s α = s β := by
   intro α β
   have hp : (⟨α⟩ : Nonempty ι) = ⟨β⟩ := Subsingleton.elim _ _

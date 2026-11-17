@@ -100,12 +100,12 @@ theorem sphere_boundaryKernel_rows :
   obtain ⟨Rw, ⟨σ, hσ⟩, -, -, -, -, h1, -, h3⟩ := sphereBoundaryKernel.rows_link
   exact ⟨Rw, Fin.equiv_iff_eq.1 ⟨σ⟩, fun k => (hσ k).1, h1, h3⟩
 
-private theorem empty_inter_inter {α : Type*} (s t : Set α) : (∅ : Set α) = ∅ ∩ s ∩ t := by simp
+theorem empty_inter_inter {α : Type*} (s t : Set α) : (∅ : Set α) = ∅ ∩ s ∩ t := by simp
 
-private theorem univ_eq_inter_preimage {α β : Type*} (f : α → β) :
+theorem univ_eq_inter_preimage {α β : Type*} (f : α → β) :
     (univ : Set α) = univ ∩ f ⁻¹' univ := by simp
 
-private theorem univ_eq_compl_interior_fin0 {α : Type*} [TopologicalSpace α] (f g : Fin 0 → Set α) :
+theorem univ_eq_compl_interior_fin0 {α : Type*} [TopologicalSpace α] (f g : Fin 0 → Set α) :
     (univ : Set α) = (interior ((⋃ k, f k) ∪ ⋃ i, g i))ᶜ := by simp
 
 def slimLoopBoundaryData : BoundaryExitsData slimWc Circle 0 (Fin 0) where
