@@ -4,6 +4,9 @@ public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
 public import DifferentialGeometry.Topology.Connected.OpenMap
+public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -25,39 +28,6 @@ section Connected
 
 variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
 
-omit [IsManifold I3 ∞ X] in
-theorem isPreconnected_of_circleSubmersion {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
-    {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
-    (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x))
-    (hF : IsPreconnected {x | x ∈ O ∧ p x = 1}) : IsPreconnected O := by
-  by_cases hOempty : O = ∅
-  · rw [hOempty]
-    exact isPreconnected_empty
-  have hopenSub := (isOpenMap_of_mfderiv_surjective (hp.of_le (by norm_num)) hO hsub).1
-  have hopen : ∀ U, IsOpen U → U ⊆ O → IsOpen (p '' U) := by
-    intro U hU hUO
-    have hpre : IsOpen ((Subtype.val : O → X) ⁻¹' U) := hU.preimage continuous_subtype_val
-    have h := hopenSub _ hpre
-    have hEq : (O.domRestrict p) '' ((Subtype.val : O → X) ⁻¹' U) = p '' U := by
-      ext y
-      constructor
-      · rintro ⟨⟨x, hxO⟩, hx, rfl⟩
-        exact ⟨x, hx, rfl⟩
-      · rintro ⟨x, hxU, rfl⟩
-        exact ⟨⟨x, hUO hxU⟩, hxU, rfl⟩
-    rwa [hEq] at h
-  have hcont : ContinuousOn p O := hp.continuousOn
-  have hnonempty : (p '' O).Nonempty := by
-    obtain ⟨x, hx⟩ : O.Nonempty := Set.nonempty_iff_ne_empty.mpr hOempty
-    exact ⟨p x, x, hx, rfl⟩
-  have hopenO : IsOpen (p '' O) := hopen O hO subset_rfl
-  have hclosedO : IsClosed (p '' O) := (hc.image_of_continuousOn hcont).isClosed
-  have huniv : p '' O = univ := IsClopen.eq_univ ⟨hclosedO, hopenO⟩ hnonempty
-  have hy : ∃ x ∈ O, p x = 1 := by
-    have h1 : (1 : Circle) ∈ p '' O := by rw [huniv]; exact mem_univ 1
-    exact h1
-  exact isPreconnected_of_isOpenMap_of_preconnected_fiber hO hc hcont hopen hy hF
-
 end Connected
 
 section Transport
@@ -66,41 +36,15 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ 
   {W : CompactCarrier.{0}}
 
 omit [IsManifold I3 ∞ X] in
-theorem isSmoothEmbedding_comp_carrier_shift74 {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] (s₀ : E)
-    (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
-    (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier) {φ : M → X} (hφ : IsSmoothEmbedding I I3 ∞ φ) :
-    IsSmoothEmbedding I W.model ∞ (ψ ∘ φ) := by
-  cases W with
-  | mk k C o =>
-    cases k
-    · exact hφ.diffeomorph_comp ψ
-    · exact hφ.diffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I ψ
-
-omit [IsManifold I3 ∞ X] in
 theorem isSmoothEmbedding_sphere_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     {φ : ClosureSphere.{0} → X} (hφ : IsSmoothEmbedding (𝓡 2) I3 ∞ φ) :
     IsSmoothEmbedding (𝓡 2) W.model ∞ (ψ ∘ φ) :=
-  isSmoothEmbedding_comp_carrier_shift74 (EuclideanSpace.single 0 1)
+  DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_comp_diffeomorph_of_closed (EuclideanSpace.single 0 1)
     (by
       intro h
       have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h
       simp at h1)
     (fun v => modelWithCornersSelf_shift_range _) ψ hφ
-
-omit [IsManifold I3 ∞ X] in
-theorem isSmoothEmbedding_torus_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
-    {φ : Torus → X} (hφ : IsSmoothEmbedding torusModel I3 ∞ φ) :
-    IsSmoothEmbedding torusModel W.model ∞ (ψ ∘ φ) :=
-  isSmoothEmbedding_comp_carrier_shift74
-    ((EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 1)), 0)
-    (by
-      intro h
-      have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1) =>
-        v.1 0) h
-      simp at h1)
-    (fun v => prod_shift_range (fun w => modelWithCornersSelf_shift_range _)) ψ hφ
 
 variable (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier) (hW : W.model.boundary W.Carrier = ∅)
 
@@ -122,20 +66,6 @@ theorem loopProjOfDiffeo_smooth {O : Set X} {p : X → Circle}
     obtain ⟨x, hx, rfl⟩ := hy
     simpa using hx)
 
-omit [IsManifold I3 ∞ X] in
-theorem loopProjOfDiffeo_sub {O : Set X} (hO : IsOpen O) {p : X → Circle}
-    (hp : ContMDiffOn I3 (𝓡 1) ∞ p O) (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x))
-    (y : W.Carrier) (hy : y ∈ ψ '' O) :
-    Surjective (mfderiv W.model (𝓡 1) (p ∘ ψ.symm) y) := by
-  have hyO : ψ.symm y ∈ O := by
-    obtain ⟨x, hx, rfl⟩ := hy
-    simpa using hx
-  have h1 : MDifferentiableAt I3 (𝓡 1) p (ψ.symm y) :=
-    (hp.contMDiffAt (hO.mem_nhds hyO)).mdifferentiableAt (by simp)
-  have h2 : MDifferentiableAt W.model I3 ψ.symm y := ψ.symm.mdifferentiable (by simp) _
-  rw [mfderiv_comp y h1 h2, ContinuousLinearMap.coe_comp]
-  exact Surjective.comp (hsub _ hyO) (Decomposition.mfderiv_diffeo_bijective ψ.symm y).2
-
 def SphereLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x)) {emb : ClosureSphere.{0} → X}
@@ -145,7 +75,7 @@ def SphereLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
   p := p ∘ ψ.symm
   fibre := ψ ∘ emb
   p_smooth := loopProjOfDiffeo_smooth ψ hp
-  p_sub := loopProjOfDiffeo_sub ψ hO hp hsub
+  p_sub := DifferentialGeometry.Analysis.surjective_mfderiv_comp_diffeomorph_symm ψ hO hp hsub
   fibre_embedding := isSmoothEmbedding_sphere_comp_carrier74 ψ hemb
   fibre_range := by
     ext y
@@ -169,8 +99,8 @@ def TorusLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
   p := p ∘ ψ.symm
   fibre := ψ ∘ emb
   p_smooth := loopProjOfDiffeo_smooth ψ hp
-  p_sub := loopProjOfDiffeo_sub ψ hO hp hsub
-  fibre_embedding := isSmoothEmbedding_torus_comp_carrier74 ψ hemb
+  p_sub := DifferentialGeometry.Analysis.surjective_mfderiv_comp_diffeomorph_symm ψ hO hp hsub
+  fibre_embedding := DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_torus_comp_diffeomorph ψ hemb
   fibre_range := by
     ext y
     constructor

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimLabels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductModel
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -198,7 +199,7 @@ theorem sphereHeight_edgePiece {x : sphereW.Carrier} (hx : x ∈ sphereEdgeBundl
   rw [e0] at hlo
   rw [e1] at hhi
   constructor
-  · rw [le_stereoHeight_iff (sq_nonneg _) (by norm_num),
+  · rw [DifferentialGeometry.Analysis.Real.le_stereoHeight_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num),
       show (4 * (1 + -3 / 5) / (1 - -3 / 5) : ℝ) = 1 by norm_num]
     nlinarith
   · rw [stereoHeight_le_iff (sq_nonneg _) (by norm_num),

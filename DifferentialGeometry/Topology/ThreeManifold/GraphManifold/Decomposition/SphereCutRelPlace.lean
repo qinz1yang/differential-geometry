@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallRelocation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceBox
 public import DifferentialGeometry.Topology.MetricSpace.CompactBall
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -72,45 +73,19 @@ theorem scaleTwoChart_image (c : PartialDiffeomorph 𝓘(ℝ, E3) I E3 M ∞) :
 
 end Scale
 
-theorem differentiableAt_of_mem_source_pd
-    (p : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞) {x : E3} (hx : x ∈ p.source) :
-    DifferentiableAt ℝ p x :=
-  ((contMDiffOn_iff_contDiffOn.mp p.contMDiffOn_toFun).contDiffAt
-    (p.open_source.mem_nhds hx)).differentiableAt (by simp)
-
-theorem det_fderiv_ne_zero_of_mem_source
-    (p : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞) {x : E3} (hx : x ∈ p.source) :
-    (fderiv ℝ p x).det ≠ 0 := by
-  have hd := differentiableAt_of_mem_source_pd p hx
-  have hdi : DifferentiableAt ℝ p.symm (p x) :=
-    differentiableAt_of_mem_source_pd p.symm (p.map_source hx)
-  have heq : (p.symm ∘ p) =ᶠ[𝓝 x] id := by
-    filter_upwards [p.open_source.mem_nhds hx] with y hy
-    exact p.left_inv hy
-  have hcomp : (fderiv ℝ p.symm (p x)).comp (fderiv ℝ p x) = ContinuousLinearMap.id ℝ E3 := by
-    rw [← fderiv_comp x hdi hd, heq.fderiv_eq, fderiv_id]
-  intro h0
-  have hdet := congrArg (fun L : E3 →L[ℝ] E3 => LinearMap.det (L : E3 →ₗ[ℝ] E3)) hcomp
-  change LinearMap.det (((fderiv ℝ p.symm (p x)) : E3 →ₗ[ℝ] E3).comp
-    ((fderiv ℝ p x) : E3 →ₗ[ℝ] E3)) = LinearMap.det (LinearMap.id : E3 →ₗ[ℝ] E3) at hdet
-  rw [LinearMap.det_comp, LinearMap.det_id] at hdet
-  change _ * (fderiv ℝ p x).det = 1 at hdet
-  rw [h0, mul_zero] at hdet
-  exact zero_ne_one hdet
-
 theorem exists_boxSign (p₀ p₁ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞)
     (h₀ : (0 : E3) ∈ p₀.source) (h₁ : (0 : E3) ∈ p₁.source) :
     ∃ ε : Bool, 0 < (fderiv ℝ (fun x => if ε then boxReflection (p₀ x) else p₀ x) 0).det *
       (fderiv ℝ p₁ 0).det := by
-  have hd₀ := det_fderiv_ne_zero_of_mem_source p₀ h₀
-  have hd₁ := det_fderiv_ne_zero_of_mem_source p₁ h₁
+  have hd₀ := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_mem_source p₀ h₀
+  have hd₁ := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_mem_source p₁ h₁
   by_cases hpos : 0 < (fderiv ℝ p₀ 0).det * (fderiv ℝ p₁ 0).det
   · exact ⟨false, by simpa using hpos⟩
   · refine ⟨true, ?_⟩
     have hR : fderiv ℝ (fun x => boxReflection (p₀ x)) 0 =
         (boxReflection : E3 →L[ℝ] E3).comp (fderiv ℝ p₀ 0) :=
       ((boxReflection : E3 →L[ℝ] E3).hasFDerivAt.comp 0
-        (differentiableAt_of_mem_source_pd p₀ h₀).hasFDerivAt).fderiv
+        (DifferentialGeometry.Analysis.differentiableAt_of_mem_source p₀ h₀).hasFDerivAt).fderiv
     have hdet : ((boxReflection : E3 →L[ℝ] E3).comp (fderiv ℝ p₀ 0)).det =
         -(fderiv ℝ p₀ 0).det := by
       change LinearMap.det (((boxReflection : E3 →L[ℝ] E3) : E3 →ₗ[ℝ] E3).comp

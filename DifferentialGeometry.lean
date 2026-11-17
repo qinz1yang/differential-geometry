@@ -586,6 +586,7 @@ public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
 public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 public import DifferentialGeometry.Analysis.Calculus.LocalCurve
+public import DifferentialGeometry.Analysis.Calculus.LocalDiffeomorphReal
 public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
 public import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
@@ -606,6 +607,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.Absolut
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.FirstDerivativeUniform
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.UniformFamily
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ExponentialFactor
 public import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
@@ -2735,6 +2737,7 @@ public import DifferentialGeometry.Analysis.Normed.Operator.HomogeneousBounds
 public import DifferentialGeometry.Analysis.Normed.Operator.Surjective
 public import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
 public import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
+public import DifferentialGeometry.Analysis.Normed.Smul
 public import DifferentialGeometry.Analysis.Normed.SquaredTriangle
 public import DifferentialGeometry.Analysis.Normed.Tensor.Comparison
 public import DifferentialGeometry.Analysis.Normed.Tensor.HilbertSchmidt
@@ -19256,6 +19259,7 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
+public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Manifold.Sublevel
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 public import DifferentialGeometry.Geometry.Manifold.SubmersionOfCharts
@@ -25017,6 +25021,7 @@ public import DifferentialGeometry.Topology.Manifold.StripExtension
 public import DifferentialGeometry.Topology.Manifold.StripHeightCoordinates
 public import DifferentialGeometry.Topology.Manifold.SublevelCutoff
 public import DifferentialGeometry.Topology.Manifold.Submersion
+public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Topology.Manifold.Submersion.Descent
 public import DifferentialGeometry.Topology.Manifold.SubmersionCompactRestriction
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber

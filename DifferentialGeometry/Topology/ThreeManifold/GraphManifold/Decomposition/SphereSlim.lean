@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
 public import DifferentialGeometry.Topology.Connected.Products
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
 import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -129,10 +130,6 @@ theorem sphereHeight_slimMap (p : ClosureSphere.{0} × Icc (0 : ℝ) 1) :
     sphereHeight (slimMap p) = (‖slimRadial p‖ ^ 2 - 4) / (‖slimRadial p‖ ^ 2 + 4) :=
   sphereHeight_ambient_false _
 
-theorem le_stereoHeight_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
-    c ≤ (t - 4) / (t + 4) ↔ 4 * (1 + c) / (1 - c) ≤ t :=
-  DifferentialGeometry.Analysis.Real.le_stereoHeight_iff (a := 4) (by norm_num) ht hc
-
 theorem exists_ambient_of_height_lt {x : sphereW.Carrier} (hx : sphereHeight x < 1) :
     ∃ y, cycleBallAmbient false y = x ∧ sphereHeight x = (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
   have hne : spherePoint x ≠ cycleBallPole := by
@@ -154,7 +151,7 @@ theorem norm_le_one_iff_height {y : E3} :
 
 theorem half_le_norm_iff_height {y : E3} :
     -15 / 17 ≤ (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) ↔ 1 / 2 ≤ ‖y‖ := by
-  rw [le_stereoHeight_iff (sq_nonneg _) (by norm_num)]
+  rw [DifferentialGeometry.Analysis.Real.le_stereoHeight_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num)]
   constructor
   · intro h
     norm_num at h

@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersFn
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimLabels
+public import DifferentialGeometry.Analysis.Normed.Smul
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
 
 @[expose] public section
 
@@ -59,22 +61,6 @@ theorem stereo_symm_zero :
   have h0 := (pow_eq_zero_iff two_ne_zero).1 h
   rw [norm_eq_zero] at h0
   exact eq_neg_of_add_eq_zero_left h0
-
-theorem norm_antipodeW {w : E2} (hw : w ≠ 0) : ‖-(4 / ‖w‖ ^ 2) • w‖ = 4 / ‖w‖ := by
-  have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
-  rw [norm_smul, norm_neg, Real.norm_of_nonneg (by positivity)]
-  field_simp
-
-theorem antipodeW_ne_zero {w : E2} (hw : w ≠ 0) : -(4 / ‖w‖ ^ 2) • w ≠ 0 := by
-  have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
-  refine smul_ne_zero (neg_ne_zero.2 (by positivity)) hw
-
-theorem antipodeW_antipodeW {w : E2} (hw : w ≠ 0) :
-    -(4 / ‖-(4 / ‖w‖ ^ 2) • w‖ ^ 2) • (-(4 / ‖w‖ ^ 2) • w) = w := by
-  rw [norm_antipodeW hw, smul_smul]
-  have hn : ‖w‖ ≠ 0 := norm_ne_zero_iff.2 hw
-  convert one_smul ℝ w using 2
-  field_simp
 
 theorem cycleHandleChart_false_shell (w : E2) (t : ℝ) :
     cycleHandleChart false (w, t) =
@@ -153,19 +139,12 @@ theorem isCompact_sphereCircleRegion : IsCompact sphereCircleBundle.region := by
 theorem isClosed_sphereCircleRegion : IsClosed sphereCircleBundle.region :=
   isCompact_sphereCircleRegion.isClosed
 
-theorem norm_mem_Icc_of_band {y : E3} (h1 : -3 / 5 ≤ (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4))
-    (h2 : (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) ≤ 3 / 5) : ‖y‖ ∈ Icc (1 : ℝ) 4 := by
-  rw [le_stereoHeight_iff (sq_nonneg _) (by norm_num)] at h1
-  rw [stereoHeight_le_iff (sq_nonneg _) (by norm_num)] at h2
-  norm_num at h1 h2
-  constructor <;> nlinarith [norm_nonneg y]
-
 theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sphereHeight x)
     (h2 : sphereHeight x ≤ 3 / 5) :
     x ∈ sphereEdgeBundle.edgePiece ∪ sphereCircleBundle.region := by
   obtain ⟨y, rfl, hy⟩ := exists_ambient_of_height_lt (by linarith : sphereHeight x < 1)
   rw [hy] at h1 h2
-  have hr := norm_mem_Icc_of_band h1 h2
+  have hr := DifferentialGeometry.Analysis.Real.stereoHeight_mem_Icc h1 h2
   have hy0 : y ≠ 0 := by
     intro h
     rw [h, norm_zero] at hr
@@ -199,13 +178,13 @@ theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sph
         rw [h, norm_zero] at hw4
         norm_num at hw4
       have hn' : ‖-(4 / ‖w‖ ^ 2) • w‖ ≤ 1 := by
-        rw [norm_antipodeW hw0, div_le_one (by positivity)]
+        rw [DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hw0, div_le_one (by positivity)]
         exact hw4
       refine mem_iUnion.2 ⟨true, ⟨(⟨_, hn'⟩, ⟨1 - t, ht1⟩), ?_⟩⟩
       rw [cycleS3Handle_map]
       dsimp only
       rw [cycleHandleChart_true_shell, stereoChart_symm_neg northPole
-        (antipodeW_ne_zero hw0), antipodeW_antipodeW hw0, hθw, sub_sub_cancel]
+        (DifferentialGeometry.Analysis.neg_div_norm_sq_smul_ne_zero hw0), DifferentialGeometry.Analysis.neg_div_norm_sq_smul_involutive hw0, hθw, sub_sub_cancel]
     · right
       rw [sphereCircleBundle_region]
       refine ⟨(sphereCircleEquiv.symm (‖w‖, cycleHandleRadius t),
@@ -250,7 +229,7 @@ theorem edge_mem_domain_psi {x : sphereCircleDomain} (hx : x.val ∈ sphereEdgeB
         (θ := (Handle.stereoChart northPole).symm (-(4 / ‖w.val‖ ^ 2) • w.val))
         (by rw [← hwt, cycleS3Handle_map, cycleHandleChart_true_shell,
           stereoChart_symm_neg northPole hw])
-      rw [h, stereo_stereo_symm, norm_antipodeW hw]
+      rw [h, stereo_stereo_symm, DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hw]
       exact ⟨hwt.symm, hw, rfl⟩
 
 theorem edge_mem_domain_psi_le {x : sphereCircleDomain}

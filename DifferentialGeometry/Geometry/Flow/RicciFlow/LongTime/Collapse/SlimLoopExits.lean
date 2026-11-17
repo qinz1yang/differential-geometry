@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.StageChainSlimLoopCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 
 @[expose] public section
 
@@ -53,7 +54,7 @@ theorem exists_slimLoopExit
   obtain ⟨hOo, hOc, p, hp, hsub, -, hF⟩ := C.slim_loop_circle hK D j
   rcases hF with ⟨F₀, hr⟩ | ⟨F₀, hr⟩
   · have hconn : IsPreconnected (C.slimMap ⁻¹' range (D.loop j)) :=
-      isPreconnected_of_circleSubmersion hOo hOc hp hsub (by
+      DifferentialGeometry.Topology.Manifold.isPreconnected_of_circle_submersion hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
     let F := SphereLoopExit.ofDiffeo φ hW hOo hOc hconn hp hsub
@@ -61,7 +62,7 @@ theorem exists_slimLoopExit
     refine ⟨.sphereLoop F, ?_⟩
     exact range_sphereLoopPiece F
   · have hconn : IsPreconnected (C.slimMap ⁻¹' range (D.loop j)) :=
-      isPreconnected_of_circleSubmersion hOo hOc hp hsub (by
+      DifferentialGeometry.Topology.Manifold.isPreconnected_of_circle_submersion hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
     let F := TorusLoopExit.ofDiffeo φ hW hOo hOc hconn hp hsub

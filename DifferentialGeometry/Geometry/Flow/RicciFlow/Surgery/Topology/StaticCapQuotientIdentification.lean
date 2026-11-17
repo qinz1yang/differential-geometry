@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalRetainedMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Analysis.Normed.Smul
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -249,23 +250,11 @@ theorem staticCapQuotient_secondCountableTopology (δ : ℝ) (hδ : 0 < δ) :
       (inv_pos.mpr hδ)
   exact (staticCapQuotientHomeomorphAdjunction δ hδ).secondCountableTopology
 
-theorem norm_smul_transitionEnd_le {x : ThreeSpace} (hx : ‖x‖ ≤ 1) :
-    ‖StandardCap.transitionEnd • x‖ ≤ StandardCap.transitionEnd := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos StandardCap.transitionEnd_pos]
-  nlinarith [hx, StandardCap.transitionEnd_pos]
-
-theorem norm_smul_transitionEndInv_le {y : ThreeSpace}
-    (hy : ‖y‖ ≤ StandardCap.transitionEnd) :
-    ‖StandardCap.transitionEnd⁻¹ • y‖ ≤ 1 := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr StandardCap.transitionEnd_pos)]
-  have h := mul_le_mul_of_nonneg_left hy (le_of_lt (inv_pos.mpr StandardCap.transitionEnd_pos))
-  rwa [inv_mul_cancel₀ (ne_of_gt StandardCap.transitionEnd_pos)] at h
-
 def capOneHomeomorphCapTransitionEnd :
     {x : ThreeSpace // ‖x‖ ≤ 1} ≃ₜ
       {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} where
-  toFun := fun x => ⟨StandardCap.transitionEnd • x.1, norm_smul_transitionEnd_le x.2⟩
-  invFun := fun y => ⟨StandardCap.transitionEnd⁻¹ • y.1, norm_smul_transitionEndInv_le y.2⟩
+  toFun := fun x => ⟨StandardCap.transitionEnd • x.1, DifferentialGeometry.Analysis.norm_smul_le_of_norm_le_one StandardCap.transitionEnd_pos.le x.2⟩
+  invFun := fun y => ⟨StandardCap.transitionEnd⁻¹ • y.1, DifferentialGeometry.Analysis.norm_smul_inv_le_one_of_norm_le StandardCap.transitionEnd_pos y.2⟩
   left_inv := fun x => Subtype.ext (by
     change StandardCap.transitionEnd⁻¹ • (StandardCap.transitionEnd • (x.1 : ThreeSpace))
       = x.1
@@ -279,13 +268,13 @@ def capOneHomeomorphCapTransitionEnd :
       continuous_const
     have hcont : Continuous (fun x : {x : ThreeSpace // ‖x‖ ≤ 1} =>
         StandardCap.transitionEnd • (x.1 : ThreeSpace)) := hc.smul continuous_subtype_val
-    exact Continuous.subtype_mk hcont (fun x => norm_smul_transitionEnd_le x.2)
+    exact Continuous.subtype_mk hcont (fun x => DifferentialGeometry.Analysis.norm_smul_le_of_norm_le_one StandardCap.transitionEnd_pos.le x.2)
   continuous_invFun := by
     have hc : Continuous (fun _ : {y : ThreeSpace // ‖y‖ ≤ StandardCap.transitionEnd} =>
         StandardCap.transitionEnd⁻¹) := continuous_const
     have hcont : Continuous (fun y : {y : ThreeSpace // ‖y‖ ≤ StandardCap.transitionEnd} =>
         StandardCap.transitionEnd⁻¹ • (y.1 : ThreeSpace)) := hc.smul continuous_subtype_val
-    exact Continuous.subtype_mk hcont (fun y => norm_smul_transitionEndInv_le y.2)
+    exact Continuous.subtype_mk hcont (fun y => DifferentialGeometry.Analysis.norm_smul_inv_le_one_of_norm_le StandardCap.transitionEnd_pos y.2)
 
 @[simp] private theorem sumHomeomorphCongr_inl {X X' Y Y' : Type*}
     [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']

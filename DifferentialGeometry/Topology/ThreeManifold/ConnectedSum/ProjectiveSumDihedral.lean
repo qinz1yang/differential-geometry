@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinder
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Calculus.LocalDiffeomorphReal
 
 @[expose] public section
 
@@ -74,7 +75,7 @@ theorem isLocalDiffeomorphAt_prodMap_id {g : ℝ → ℝ} {y : S2} {s : ℝ}
 
 theorem isLocalDiffeomorphAt_affine_line (a b : ℝ) (ha : a ≠ 0) (s : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => a * t + b) s := by
-  refine isLocalDiffeomorphAt_real isOpen_univ
+  refine DifferentialGeometry.Analysis.isLocalDiffeomorphAt_real isOpen_univ
     ((contDiff_const.mul contDiff_id).add contDiff_const).contDiffOn (mem_univ s) ha ?_
   simpa using ((hasDerivAt_id s).const_mul a).add_const b
 
@@ -424,7 +425,7 @@ theorem isLocalDiffeomorphAt_seamParam :
   have hq : (1 / 4 : ℝ) ∈ dihedralDomain := Icc_subset_dihedralDomain ⟨by norm_num, le_rfl⟩
   obtain ⟨d, hd, hD⟩ := exists_hasDerivAt_dihedralProfile hq
   have hk := dihedralNeck_pos
-  refine isLocalDiffeomorphAt_real isOpen_dihedralDomain ?_ hq
+  refine DifferentialGeometry.Analysis.isLocalDiffeomorphAt_real isOpen_dihedralDomain ?_ hq
     (neg_ne_zero.mpr (div_ne_zero (mul_ne_zero two_ne_zero hd.ne) hk.ne'))
     (((hD.const_mul 2).div_const dihedralNeck).const_sub (5 / 2))
   exact contDiffOn_const.sub ((contDiffOn_const.mul contDiffOn_dihedralProfile).div_const _)

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+public import DifferentialGeometry.Analysis.Normed.Smul
+public import DifferentialGeometry.Analysis.Calculus.LocalDiffeomorphReal
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -109,13 +111,6 @@ theorem dihedralStereoInv_antipodal (w : E3) (hw : w ≠ 0) :
     dihedralStereoInv ((-4 / ‖w‖ ^ 2) • w) = -dihedralStereoInv w :=
   DifferentialGeometry.Topology.Manifold.stereographicInverse_antipodal dihedralPole w hw
 
-theorem norm_antipodal_smul (b : E3) (hb : b ≠ 0) :
-    ‖(-4 / ‖b‖ ^ 2) • b‖ = 4 / ‖b‖ := by
-  have hb' : 0 < ‖b‖ := norm_pos_iff.mpr hb
-  rw [norm_smul, Real.norm_eq_abs, abs_div, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 4),
-    abs_of_pos (pow_pos hb' 2)]
-  field_simp
-
 theorem exists_dihedralStereoInv (y : S3) :
     ∃ w, dihedralStereoInv w = y ∨ dihedralStereoInv w = -y := by
   by_cases hy : y = dihedralPole
@@ -145,24 +140,10 @@ theorem isLocalDiffeomorph_dihedralStereoInv :
     simpa only [he] using h
   exact h'
 
-theorem isLocalDiffeomorphAt_real {f : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
-    (hf : ContDiffOn ℝ ∞ f U) {x d : ℝ} (hx : x ∈ U) (hd : d ≠ 0) (hD : HasDerivAt f d x) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f x := by
-  let L : ℝ ≃L[ℝ] ℝ := (LinearEquiv.smulOfNeZero ℝ ℝ d hd).toContinuousLinearEquiv
-  have hL : (L : ℝ →L[ℝ] ℝ) = ContinuousLinearMap.toSpanSingleton ℝ d := by
-    apply ContinuousLinearMap.ext
-    intro v
-    change d * v = v * d
-    ring
-  apply Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
-    f hf.contMDiffOn hU x hx L
-  rw [hL]
-  exact hD.hasFDerivAt.hasMFDerivAt
-
 theorem isLocalDiffeomorphAt_dihedralProfile {t : ℝ} (ht : t ∈ dihedralDomain) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ dihedralProfile t := by
   obtain ⟨d, hd, hD⟩ := exists_hasDerivAt_dihedralProfile ht
-  exact isLocalDiffeomorphAt_real isOpen_dihedralDomain contDiffOn_dihedralProfile ht hd.ne hD
+  exact DifferentialGeometry.Analysis.isLocalDiffeomorphAt_real isOpen_dihedralDomain contDiffOn_dihedralProfile ht hd.ne hD
 
 structure AntipodalSpherePresentation (Z : Type*) [TopologicalSpace Z] [ChartedSpace E3 Z] where
   proj : S3 → Z
@@ -200,7 +181,8 @@ theorem norm_eq_of_proj_stereo_eq {a b : E3}
   · exact Or.inl rfl
   · right
     have hb' : 0 < ‖b‖ := norm_pos_iff.mpr hb
-    rw [norm_antipodal_smul b hb]
+    rw [show (-4 / ‖b‖ ^ 2) = -(4 / ‖b‖ ^ 2) by rw [neg_div],
+      DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hb]
     field_simp
 
 theorem proj_stereo_antipodal (w : E3) (hw : w ≠ 0) :
@@ -231,7 +213,8 @@ theorem injOn_ballMap : InjOn P.ballMap (Metric.ball 0 (2 / dihedralNeck)) := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hk]
     have e2 : ‖dihedralNeck • w'‖ = dihedralNeck * ‖w'‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hk]
-    rw [norm_antipodal_smul _ hb, e1, e2] at hn
+    rw [show (-4 / ‖dihedralNeck • w'‖ ^ 2) = -(4 / ‖dihedralNeck • w'‖ ^ 2) by rw [neg_div],
+      DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hb, e1, e2] at hn
     rw [e2] at hb'
     have h1 : dihedralNeck * ‖w‖ < 2 := by
       rw [lt_div_iff₀ hk] at hw

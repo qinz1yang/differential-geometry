@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportCircle
+public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -41,18 +42,6 @@ theorem _root_.Diffeomorph.image_restrictOpens (Φ : N ≃ₘ⟮I, I'⟯ N') (U 
 end Generic
 
 variable {W₀ W₁ : CompactCarrier.{u}}
-
-theorem isSmoothEmbedding_comp_carrier {EQ HQ : Type*} [NormedAddCommGroup EQ]
-    [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*}
-    [TopologicalSpace Q] [ChartedSpace HQ Q]
-    (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier) (hk : W₀.kind = W₁.kind)
-    {φ : Q → W₀.Carrier} (hφ : IsSmoothEmbedding IQ W₀.model ∞ φ) :
-    IsSmoothEmbedding IQ W₁.model ∞ (e ∘ φ) := by
-  cases W₀
-  cases W₁
-  dsimp only at hk
-  subst hk
-  exact hφ.diffeomorph_comp e
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -108,7 +97,7 @@ def EdgeBundle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
     exact (P.proper K hK).image e.continuous
   fibre_disk c := by
     obtain ⟨φ, hφ, hr⟩ := P.fibre_disk c
-    refine ⟨e ∘ φ, isSmoothEmbedding_comp_carrier e hk hφ, ?_⟩
+    refine ⟨e ∘ φ, DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_comp_diffeomorph_of_kind e hk hφ, ?_⟩
     have h := e.image_restrictOpens P.source (fun y => P.proj y = c ∧ P.height y ≤ P.level)
     change range (e ∘ φ) = Subtype.val '' {x : e.imageOpens P.source |
       P.proj (e.restrictOpens P.source x) = c ∧

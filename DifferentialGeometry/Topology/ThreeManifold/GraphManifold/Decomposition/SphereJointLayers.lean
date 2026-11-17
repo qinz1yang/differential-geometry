@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.GraphManifoldLayers
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
 
 @[expose] public section
 
@@ -167,20 +168,6 @@ theorem injective_sphereLevelMapJ {R : ℝ} (hR : 0 < R) : Injective (sphereLeve
   intro θ θ' h
   exact Subtype.ext (smul_right_injective E3 hR.ne' (ambient_injective h))
 
-theorem stereoHeight_injective {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : (a - 4) / (a + 4) = (b - 4) / (b + 4)) : a = b := by
-  by_cases ha0 : a = 0
-  · subst a
-    have hb0 : b = 0 := by
-      have h' := (DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff
-        (a := 4) (t := b) (c := -1) (by norm_num) hb (by norm_num)).1 (by simpa using h.symm)
-      norm_num at h'
-      exact h'
-    subst b
-    rfl
-  · exact DifferentialGeometry.Analysis.Real.stereoHeight_injective (a := 4)
-      (by norm_num) ha hb h
-
 theorem range_sphereLevelMapJ {R : ℝ} (hR : 0 < R) :
     range (sphereLevelMapJ R) = {x | sphereHeight x = circHeight R} := by
   ext x
@@ -198,7 +185,7 @@ theorem range_sphereLevelMapJ {R : ℝ} (hR : 0 < R) :
     obtain ⟨y, rfl, hy⟩ := exists_ambient_of_height_lt hlt
     rw [hx] at hy
     have h2 : ‖y‖ ^ 2 = R ^ 2 :=
-      (stereoHeight_injective (sq_nonneg _) (sq_nonneg _) hy).symm
+      (DifferentialGeometry.Analysis.Real.stereoHeight_injective (a := 4) (by norm_num) (sq_nonneg _) (sq_nonneg _) hy).symm
     have hn : ‖y‖ = R := (pow_left_inj₀ (norm_nonneg y) hR.le two_ne_zero).1 h2
     have hy0 : y ≠ 0 := by
       intro h0

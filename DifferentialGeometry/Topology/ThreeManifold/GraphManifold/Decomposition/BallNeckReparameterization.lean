@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CapChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialCompression
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 
 @[expose] public section
 
@@ -43,19 +45,6 @@ theorem inner_stereoSouth_symm_south (x : EuclideanSpace ℝ (Fin 2)) :
       (‖x‖ ^ 2 - 4) / (‖x‖ ^ 2 + 4) :=
   DifferentialGeometry.Topology.Handle.inner_stereoChart_symm southPole x
 
-theorem stereoHeight_lt_iff {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
-    (4 - t ^ 2) / (t ^ 2 + 4) < (4 - s ^ 2) / (s ^ 2 + 4) ↔ s < t := by
-  have h1 : (0 : ℝ) < t ^ 2 + 4 := by positivity
-  have h2 : (0 : ℝ) < s ^ 2 + 4 := by positivity
-  rw [div_lt_div_iff₀ h1 h2]
-  constructor
-  · intro h
-    by_contra hst
-    have hst' : t ≤ s := not_lt.mp hst
-    nlinarith [mul_le_mul hst' hst' ht hs]
-  · intro h
-    nlinarith [mul_lt_mul'' h h hs hs]
-
 theorem capMap_false_stereoNorth_symm (x : EuclideanSpace ℝ (Fin 2)) :
     capMap false ((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x :
       EuclideanSpace ℝ (Fin 3)) = (x, 0) := by
@@ -82,14 +71,6 @@ theorem mem_capSource_false_stereoNorth_symm {x : EuclideanSpace ℝ (Fin 2)} (h
   have h1 : (0 : ℝ) < ‖x‖ ^ 2 + 4 := by positivity
   have h2 : ‖x‖ ^ 2 < 4 := by nlinarith [norm_nonneg x]
   exact div_pos (by linarith) h1
-
-theorem stereoHeight_injective {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
-    (h : (s ^ 2 - 4) / (s ^ 2 + 4) = (t ^ 2 - 4) / (t ^ 2 + 4)) : s = t := by
-  have h1 : (0 : ℝ) < t ^ 2 + 4 := by positivity
-  have h2 : (0 : ℝ) < s ^ 2 + 4 := by positivity
-  rw [div_eq_div_iff h2.ne' h1.ne'] at h
-  have hsq : s ^ 2 = t ^ 2 := by nlinarith
-  nlinarith [sq_nonneg (s - t), sq_nonneg (s + t)]
 
 theorem stereoSouth_symm_zero :
     (DifferentialGeometry.Topology.Handle.stereoChart southPole).symm 0 = northPole := by
@@ -171,7 +152,7 @@ theorem capMap_true_stereoSouth_symm (x : EuclideanSpace ℝ (Fin 2)) :
       change ⟪reflectThree (θ : EuclideanSpace ℝ (Fin 3)), _⟫_ℝ = _
       rw [inner_reflectThree, reflectThree_north]
     rw [h3, h2] at h1
-    exact stereoHeight_injective (norm_nonneg _) (norm_nonneg _) h1.symm
+    exact DifferentialGeometry.Analysis.Real.stereoHeight_sq_injective (norm_nonneg _) (norm_nonneg _) h1.symm
 
 theorem det_reflectThree :
     LinearMap.det (reflectThree.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ]
@@ -252,18 +233,6 @@ theorem mfderiv_symm_comp_mfderiv_e (p : B.Piece) (w : TangentSpace (𝓡∂ 3) 
   rw [h, mfderiv_id] at hc
   exact (congrArg (fun L => L w) hc).symm
 
-theorem mfderiv_neckSymm_comp {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hq : q ∈ N.source)
-    (v : EuclideanSpace ℝ (Fin 2) × ℝ) :
-    mfderiv W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) N.symm (N q)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model N q v) = v := by
-  have hc := mfderiv_comp q (N.symm.mdifferentiableAt (by simp) (N.map_source hq))
-    (N.mdifferentiableAt (by simp) hq)
-  have hev : (N.symm ∘ N) =ᶠ[𝓝 q] id := by
-    filter_upwards [N.open_source.mem_nhds hq] with x hx
-    exact N.left_inv hx
-  rw [hev.mfderiv_eq, mfderiv_id] at hc
-  exact (congrArg (fun L => L v) hc).symm
-
 theorem det_fderiv_germSymm_comp
     (φ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ)
       (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 2) × ℝ) ∞)
@@ -327,7 +296,7 @@ theorem det_fderiv_germSymm_comp
     change A ((mfderiv (𝓡∂ 3) (𝓡 3)
         (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) y) u) = v
     rw [h1, h4, h2, h3]
-    exact mfderiv_neckSymm_comp N hqN v
+    exact DifferentialGeometry.Analysis.PartialDiffeomorph.mfderiv_apply_mfderiv_symm_apply N hqN v
   have hAsurj : Surjective A := fun v => ⟨M v, by
     simpa using congrArg (fun L => L v) hAM⟩
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
@@ -423,19 +392,6 @@ theorem capMap_snd (b : Bool) (x : EuclideanSpace ℝ (Fin 3)) : (capMap b x).2 
   · rfl
   · change ‖reflectThree x‖ - 1 = ‖x‖ - 1
     rw [norm_reflectThree]
-
-theorem stereoHeight_gt_neg_one (r : ℝ) : -1 < (4 - r ^ 2) / (r ^ 2 + 4) := by
-  have h : (0 : ℝ) < r ^ 2 + 4 := by positivity
-  rw [lt_div_iff₀ h]
-  linarith
-
-theorem stereoHeight_lt_one {r : ℝ} (hr : 0 < r) : (4 - r ^ 2) / (r ^ 2 + 4) < 1 := by
-  have h : (0 : ℝ) < r ^ 2 + 4 := by positivity
-  rw [div_lt_iff₀ h]
-  nlinarith
-
-theorem stereoHeight_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 2) : 0 < (4 - r ^ 2) / (r ^ 2 + 4) :=
-  div_pos (by nlinarith) (by positivity)
 
 private theorem exists_stereoChart_symm_of_inner_le {r : ℝ} (hr : 0 ≤ r)
     (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1}
@@ -536,7 +492,7 @@ theorem radialCompress_mem_thickening_cap {ε l a r δ : ℝ} (hε' : ε ≤ 1 /
   have hθa : (4 - r ^ 2) / (r ^ 2 + 4) ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
       ((capPole b : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ := by
     rw [hθin]
-    exact ((stereoHeight_lt_iff (norm_nonneg _) (by linarith)).mpr (by linarith)).le
+    exact ((DifferentialGeometry.Analysis.Real.stereoHeight_sq_lt_iff (norm_nonneg _) (by linarith)).mpr (by linarith)).le
   set ρ := radialCompress l ha ‖(x : EuclideanSpace ℝ (Fin 3))‖
   have hρ : ρ = 1 + compress l ha (‖(x : EuclideanSpace ℝ (Fin 3))‖ - 1) :=
     radialCompress_of_quarter_le ha (by linarith)
@@ -659,9 +615,9 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     · rintro ⟨hp, hq⟩
       exact ⟨hp, hΩt b hq, hq⟩
   set a := (4 - r₀ ^ 2) / (r₀ ^ 2 + 4) with hadef
-  have ha1 : -1 < a := stereoHeight_gt_neg_one r₀
-  have ha2 : a < 1 := stereoHeight_lt_one hr₀pos
-  have ha0 : 0 < a := stereoHeight_pos hr₀pos.le (by linarith only [hr₀R, hR2])
+  have ha1 : -1 < a := DifferentialGeometry.Analysis.Real.stereoHeight_gt_neg_one r₀
+  have ha2 : a < 1 := DifferentialGeometry.Analysis.Real.stereoHeight_lt_one hr₀pos
+  have ha0 : 0 < a := DifferentialGeometry.Analysis.Real.stereoHeight_pos hr₀pos.le (by linarith only [hr₀R, hR2])
   let φ₀ := (DifferentialGeometry.Topology.Handle.stereoChart northPole).symm
   let φ₁ := (DifferentialGeometry.Topology.Handle.stereoChart southPole).symm
   have hφ₀src : closedBall (0 : EuclideanSpace ℝ (Fin 2)) R ⊆ φ₀.source := by

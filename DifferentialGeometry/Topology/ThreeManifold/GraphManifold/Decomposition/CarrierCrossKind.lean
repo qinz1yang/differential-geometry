@@ -13,6 +13,7 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -30,23 +31,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W₀ W₁ : CompactCarrier.{u}}
-
-theorem isSmoothEmbedding_comp_carrier_cross {EQ HQ : Type*} [NormedAddCommGroup EQ]
-    [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*}
-    [TopologicalSpace Q] [ChartedSpace HQ Q] [IsManifold IQ ∞ Q] (s₀ : EQ) (hs₀ : s₀ ≠ 0)
-    (hs₀I : ∀ v, v + s₀ ∈ range IQ ↔ v ∈ range IQ)
-    (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {φ : Q → W₀.Carrier} (hφ : IsSmoothEmbedding IQ W₀.model ∞ φ) :
-    IsSmoothEmbedding IQ W₁.model ∞ (e ∘ φ) := by
-  cases W₀ with
-  | mk k₀ M₀ o₀ =>
-    cases W₁ with
-    | mk k₁ M₁ o₁ =>
-      cases k₀ <;> cases k₁
-      · exact hφ.diffeomorph_comp e
-      · exact hφ.diffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I e
-      · exact hφ.diffeomorph_comp_fromHalfSpace e
-      · exact hφ.diffeomorph_comp e
 
 local instance diskCharts_OCX : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
@@ -67,6 +51,6 @@ theorem isSmoothEmbedding_comp_carrier_cross_disk
     intro v
     rw [range_modelWithCornersEuclideanHalfSpace]
     simp
-  exact isSmoothEmbedding_comp_carrier_cross (IQ := 𝓡∂ 2) _ hs₀ hs₀I e hφ
+  exact DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_comp_diffeomorph (IQ := 𝓡∂ 2) _ hs₀ hs₀I e hφ
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
