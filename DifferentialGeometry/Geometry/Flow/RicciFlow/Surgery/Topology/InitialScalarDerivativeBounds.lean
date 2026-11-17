@@ -40,7 +40,7 @@ theorem exists_uniform_initial_scalar_derivative_bounds_of_isometry
             C ^ 2 * (max q (G.flow.scalar t x)) ^ 3 ∧
         |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| <
           C * (max q (G.flow.scalar t x)) ^ 2 := by
-  obtain ⟨τ, hτ, hbound⟩ := DifferentialGeometry.PDE.RicciFlow.exists_uniform_initial_scalar_derivative_bounds P g
+  obtain ⟨τ, hτ, hbound⟩ := DifferentialGeometry.RicciFlow.exists_uniform_initial_scalar_derivative_bounds P g
   refine ⟨τ, hτ, ?_⟩
   intro C hC
   obtain ⟨q, hq, hqbound⟩ := hbound C hC

@@ -1091,7 +1091,7 @@ instance IndexEstimate.actualPieceT2 (k) : T2Space (PieceCarrier H first last j 
 
 end Carrier
 
-theorem interleaved_actual_flow_variations
+theorem interleaved_flow_variations
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
     (j : Fin (N + 1) ≃ H.StageInterval first last)
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
@@ -1710,7 +1710,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
   let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
     fun i => S0 (q.symm i)
   let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i)
-  have hcarrier := H.interleaved_actual_flow_variations first last j e (fun k => W (e k))
+  have hcarrier := H.interleaved_flow_variations first last j e (fun k => W (e k))
     (fun k => DO (j k)) (fun k => DS (e k)) DT
     (fun k => SO (j k)) (fun k => SS (e k)) ST
     (fun k => hSO (j k)) (fun k => hSS (e k)) hST

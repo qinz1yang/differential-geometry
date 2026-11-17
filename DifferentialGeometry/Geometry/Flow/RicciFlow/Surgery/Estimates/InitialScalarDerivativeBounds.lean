@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 
@@ -132,4 +132,4 @@ theorem exists_uniform_initial_scalar_derivative_bounds
   · rw [hderiv]
     exact htime.trans_lt (hTq.trans_le (mul_le_mul_of_nonneg_left hp2 hC.le))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -58,7 +58,7 @@ theorem exists_quotientProduct_ricciBackground_on_regular [I.Boundaryless]
   intro lambda hlambda
   let _ := A.charts
   let _ := A.smoothManifold
-  have hd := DifferentialGeometry.PDE.RicciFlow.isSolutionOn_quotientProduct
+  have hd := DifferentialGeometry.RicciFlow.isSolutionOn_quotientProduct
     (I := I) (M := M) (N := M × Surgery.Topology.Circle) S hS
     (productCoverProjection (M := M)) (isLocalDiffeomorph_productCoverProjection A)
     (surjective_productCoverProjection (M := M)) lambda hlambda hD (fun _ h => h)

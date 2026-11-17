@@ -18,23 +18,23 @@ namespace DifferentialGeometry.RicciFlow
 
 abbrev StandardLifetimeBounds.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Cylinder := Metric.sphere (0 : StandardLifetimeBounds.E3) 1 × ℝ
-abbrev StandardLifetimeBounds.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev StandardLifetimeBounds.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 theorem not_exists_continuous_metric_extension_shrinkingCylinder :
-    ¬ ∃ g : ℝ → SmoothRiemannianMetric StandardLifetimeBounds.IC Cylinder,
-      (∀ (x : Cylinder) (v w : TangentSpace StandardLifetimeBounds.IC x),
+    ¬ ∃ g : ℝ → SmoothRiemannianMetric StandardLifetimeBounds.CylinderModel Cylinder,
+      (∀ (x : Cylinder) (v w : TangentSpace StandardLifetimeBounds.CylinderModel x),
         ContinuousOn (fun t => (g t).inner x v w) (Icc 0 1)) ∧
       ∀ t ∈ Ico (0 : ℝ) 1, g t = shrinkingCylinderMetric (E := StandardLifetimeBounds.E3) t := by
   rintro ⟨g, hcont, heq⟩
   let x : Cylinder := (DifferentialGeometry.Geometry.Neck.spherePoint, 0)
-  let v : TangentSpace StandardLifetimeBounds.IC x := (EuclideanSpace.single 0 1, 0)
+  let v : TangentSpace StandardLifetimeBounds.CylinderModel x := (EuclideanSpace.single 0 1, 0)
   have hv : v ≠ 0 := by
     intro h
-    have h' := congrArg (fun w : TangentSpace StandardLifetimeBounds.IC x => w.1 0) h
+    have h' := congrArg (fun w : TangentSpace StandardLifetimeBounds.CylinderModel x => w.1 0) h
     change (1 : ℝ) = 0 at h'
     exact one_ne_zero h'
   let A := (roundMetric (E := StandardLifetimeBounds.E3) (n := 2)).inner x.1 v.1 v.1
-  let g' : ℝ → TangentSpace StandardLifetimeBounds.IC x →L[ℝ] TangentSpace StandardLifetimeBounds.IC x →L[ℝ] ℝ :=
+  let g' : ℝ → TangentSpace StandardLifetimeBounds.CylinderModel x →L[ℝ] TangentSpace StandardLifetimeBounds.CylinderModel x →L[ℝ] ℝ :=
     fun t => (g t).inner x
   apply DifferentialGeometry.Geometry.Metric.not_exists_continuous_posDef_extension_of_tendsto_zero
     g' hv
@@ -91,8 +91,8 @@ private theorem cylinderCopy_extension_impossible
   refine ⟨fun t => Diffeomorph.pullbackMetricCross (g t) cylinderReferenceCopy.equiv, ?_, heq⟩
   intro x v w
   simpa only [Diffeomorph.pullbackMetricCross_inner] using hcont (cylinderReferenceCopy.equiv x)
-    (mfderiv StandardLifetimeBounds.IC (𝓡 3) cylinderReferenceCopy.equiv x v)
-    (mfderiv StandardLifetimeBounds.IC (𝓡 3) cylinderReferenceCopy.equiv x w)
+    (mfderiv StandardLifetimeBounds.CylinderModel (𝓡 3) cylinderReferenceCopy.equiv x v)
+    (mfderiv StandardLifetimeBounds.CylinderModel (𝓡 3) cylinderReferenceCopy.equiv x w)
 
 theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
   by_contra hnot

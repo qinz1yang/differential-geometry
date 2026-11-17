@@ -57,7 +57,7 @@ theorem redLen_ramp_bound
                     (b - c)) + Cs * (b - c)) /
               (2 * b) := by
   obtain ⟨Cg, Cs, hCg, hCs, hramp⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.lRampAction_uniform_bound_on_compact
+    DifferentialGeometry.RicciFlow.Perelman.lRampAction_uniform_bound_on_compact
       (I := I) S hS ht₀omega hregFwd p hKc hKchart
   refine ⟨Cg, Cs, hCg, hCs, ?_⟩
   intro T b c l₀ x W hT hc hcb hslab hforward hbdom hmin hrayc hyK hred z hzK

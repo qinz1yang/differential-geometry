@@ -139,7 +139,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
     { base.metric := fun v => scaleMetric Q hQ (gflow (s + v / Q)) }
   have hU : Perelman.PhiAlmostNonnegative U (Icc (-θ) 0)
       (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U0) (S' := U) hQ hU0 hstart
+    DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U0) (S' := U) hQ hU0 hstart
       (fun _ _ => rfl)
   have hp := hU.localPullback f hf
   intro v hv x

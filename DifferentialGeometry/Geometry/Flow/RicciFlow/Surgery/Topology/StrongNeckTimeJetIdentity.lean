@@ -200,7 +200,7 @@ theorem historical_neck_error_decomposition_bound
         tensor02CovDerivNormWith r (T - A)
           (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) x +
       (|Q / q - 1| + 2 * |u - v|) * (3 * Real.sqrt 3) := by
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.tensor02CovDerivNormWith_rescaled_timeJet_error_le
+  exact DifferentialGeometry.RicciFlow.Perelman.tensor02CovDerivNormWith_rescaled_timeJet_error_le
     A T hq hQ hu hv b r x
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -424,7 +424,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
           tensor02CovDerivNormWith r (T - A)
             (strongNeckBackgroundMetric δ 0) (strongNeckBackgroundMetric δ 0) z +
         (|Q / qn n - 1| + 2 * |u - v|) * (3 * Real.sqrt 3) := by
-      exact DifferentialGeometry.PDE.RicciFlow.Perelman.tensor02CovDerivNormWith_rescaled_timeJet_error_le
+      exact DifferentialGeometry.RicciFlow.Perelman.tensor02CovDerivNormWith_rescaled_timeJet_error_le
         A T (hqn n) hx hu hv (q : ℕ) r z
     have hs : |Q / qn n * (Q / qn n)⁻¹ ^ (q : ℕ)| *
         Real.sqrt ((3 : ℝ) ^ (r + 2)) *

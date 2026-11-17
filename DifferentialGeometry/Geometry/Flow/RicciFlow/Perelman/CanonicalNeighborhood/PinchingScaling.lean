@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative
+namespace DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -57,4 +57,4 @@ theorem parabolicRescale {S S' : SolutionOn (I := I) (M := M) D} {Phi : ℝ → 
       convert hp using 2
       rw [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul])
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative
+end DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative

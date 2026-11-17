@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped Manifold ContDiff
@@ -87,4 +87,4 @@ theorem curveEnergy_le_two_mul_lRegularizedAction
     exact hlag r ⟨hr.1.le, hr.2⟩
   exact hint.trans (mul_le_mul_of_nonneg_left haction (by norm_num))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -70,7 +70,7 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorFootprint
     intro t ht x
     exact H.curvatureOperatorLowerBoundAt_backwardSurvivorFootprint first i hle K G
       hslabs hlast hPhi hpinch ht x
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U) (S' := S) hQ hU hstart hmetric
+  exact DifferentialGeometry.RicciFlow.Perelman.PhiAlmostNonnegative.parabolicRescale (S := U) (S' := S) hQ hU hstart hmetric
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

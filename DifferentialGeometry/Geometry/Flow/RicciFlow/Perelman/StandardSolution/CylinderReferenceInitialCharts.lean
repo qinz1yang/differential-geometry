@@ -47,7 +47,7 @@ namespace DifferentialGeometry.RicciFlow
 
 abbrev CylinderReferenceInitialCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderReferenceInitialCharts.C := Metric.sphere (0 : CylinderReferenceInitialCharts.E3) 1 × ℝ
-abbrev CylinderReferenceInitialCharts.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CylinderReferenceInitialCharts.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev CylinderReferenceInitialCharts.Q := cylinderReferenceCopy.Q
 
 def cylinderReferenceOpenCylinder (L : ℝ) : Opens CylinderReferenceInitialCharts.Q :=
@@ -110,7 +110,7 @@ theorem finiteCylinder_subset_polar_source (O : CylinderReferenceInitialCharts.E
   linarith [hp.1, transitionEnd_pos]
 
 def finiteInitialPolar (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
-    (hfit : transitionEnd + L ≤ a) : PartialDiffeomorph CylinderReferenceInitialCharts.IC (𝓡 3) CylinderReferenceInitialCharts.C CylinderReferenceInitialCharts.E3 ∞ :=
+    (hfit : transitionEnd + L ≤ a) : PartialDiffeomorph CylinderReferenceInitialCharts.CylinderModel (𝓡 3) CylinderReferenceInitialCharts.C CylinderReferenceInitialCharts.E3 ∞ :=
   PartialDiffeomorph.ofOpenPartialHomeomorphRestr
     (StandardCap.initialPolarDiffeomorph O a).toOpenPartialHomeomorph
     (openCylinder L : Set CylinderReferenceInitialCharts.C) (openCylinder L).isOpen
@@ -176,8 +176,8 @@ private theorem cylinderReferenceInitialMap_mfderiv (O : CylinderReferenceInitia
     (hfit : transitionEnd + L ≤ a) (q : CylinderReferenceInitialCharts.Q)
     (hq : q ∈ cylinderReferenceOpenCylinder L) (v : TangentSpace (𝓡 3) q) :
     mfderiv (𝓡 3) (𝓡 3) (cylinderReferenceInitialMap O a L hfit) q v =
-      mfderiv CylinderReferenceInitialCharts.IC (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) (cylinderReferenceCopy.equiv.symm q)
-        (mfderiv (𝓡 3) CylinderReferenceInitialCharts.IC cylinderReferenceCopy.equiv.symm q v) := by
+      mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) (cylinderReferenceCopy.equiv.symm q)
+        (mfderiv (𝓡 3) CylinderReferenceInitialCharts.CylinderModel cylinderReferenceCopy.equiv.symm q v) := by
   change mfderiv (𝓡 3) (𝓡 3)
     (StandardCap.initialPolarDiffeomorph O a ∘ cylinderReferenceCopy.equiv.symm) q v = _
   rw [mfderiv_comp q
@@ -195,16 +195,16 @@ theorem cylinderReferenceInitialMap_metric_inner (O : CylinderReferenceInitialCh
         cylinderReferenceMetric.inner q v w := by
   let Ψ := cylinderReferenceInitialMap O a L hfit
   let p := cylinderReferenceCopy.equiv.symm q
-  let dv := mfderiv (𝓡 3) CylinderReferenceInitialCharts.IC cylinderReferenceCopy.equiv.symm q v
-  let dw := mfderiv (𝓡 3) CylinderReferenceInitialCharts.IC cylinderReferenceCopy.equiv.symm q w
+  let dv := mfderiv (𝓡 3) CylinderReferenceInitialCharts.CylinderModel cylinderReferenceCopy.equiv.symm q v
+  let dw := mfderiv (𝓡 3) CylinderReferenceInitialCharts.CylinderModel cylinderReferenceCopy.equiv.symm q w
   have hv := cylinderReferenceInitialMap_mfderiv O a L hfit q hq v
   have hw := cylinderReferenceInitialMap_mfderiv O a L hfit q hq w
   have htup :
       ((Ψ q : CylinderReferenceInitialCharts.E3), (mfderiv (𝓡 3) (𝓡 3) Ψ q v : CylinderReferenceInitialCharts.E3),
         (mfderiv (𝓡 3) (𝓡 3) Ψ q w : CylinderReferenceInitialCharts.E3)) =
       ((StandardCap.initialPolarDiffeomorph O a p : CylinderReferenceInitialCharts.E3),
-        (mfderiv CylinderReferenceInitialCharts.IC (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dv : CylinderReferenceInitialCharts.E3),
-        (mfderiv CylinderReferenceInitialCharts.IC (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dw : CylinderReferenceInitialCharts.E3)) :=
+        (mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dv : CylinderReferenceInitialCharts.E3),
+        (mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dw : CylinderReferenceInitialCharts.E3)) :=
     Prod.ext (cylinderReferenceInitialMap_apply O a L hfit q) (Prod.ext hv hw)
   have hs := congrArg (fun z : CylinderReferenceInitialCharts.E3 × CylinderReferenceInitialCharts.E3 × CylinderReferenceInitialCharts.E3 =>
     StandardCap.metric.inner z.1 z.2.1 z.2.2) htup

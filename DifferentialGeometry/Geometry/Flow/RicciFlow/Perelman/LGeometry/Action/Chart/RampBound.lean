@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology NNReal
@@ -89,4 +89,4 @@ theorem lRampAction_uniform_bound_on_compact
       (mul_le_mul_of_nonneg_left hsquare (by norm_num)) hscalarC
       (abs_nonneg _) (mul_nonneg (by positivity) homega)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

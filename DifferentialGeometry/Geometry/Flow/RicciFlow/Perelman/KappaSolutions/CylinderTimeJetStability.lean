@@ -13,7 +13,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -106,4 +106,4 @@ theorem tensor02CovDerivNormWith_rescaled_timeJet_error_le
     (|Q / q - 1| + 2 * |u - v|) * (3 * Real.sqrt 3))
     (mul_assoc _ _ _).symm (mul_assoc _ _ _).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

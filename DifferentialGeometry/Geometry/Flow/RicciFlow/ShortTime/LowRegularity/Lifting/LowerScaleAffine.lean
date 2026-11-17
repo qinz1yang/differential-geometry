@@ -38,7 +38,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-noncomputable abbrev LowerScaleAffine.incl32 (g : SmoothRiemannianMetric I M) :
+noncomputable abbrev LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
@@ -177,11 +177,11 @@ def lowAffineSecondOrderAction
       DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   fun t =>
     (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))).comp
       ((radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 3 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))).comp
         (tensorHsCongrL (I := I) (M := M) g 0 2
           (show (1 : ℝ) + 2 = 3 by norm_num)))
@@ -197,16 +197,16 @@ theorem lowAffineSecondOrderAction_norm_le
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖lowAffineSecondOrderAction (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
       ‖lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))‖ := by
   let A2 :=
     lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   let R3 :=
     radialCLM (I := I) (M := M) g
       (show (0 : ℝ) ≤ 3 by norm_num) ρ
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   let Q :=
     tensorHsCongrL (I := I) (M := M) g 0 2
@@ -262,16 +262,16 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
       refine hraw.congr (Filter.Eventually.of_forall fun t => ?_)
       rfl
   have hju : AEStronglyMeasurable
-      (fun t => LowerScaleAffine.incl32 (I := I) (M := M) g (u t)) (timeMeasure T) :=
-    (LowerScaleAffine.incl32 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+      (fun t => LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) (timeMeasure T) :=
+    (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hA2 : AEStronglyMeasurable
       (fun t => lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (LowerScaleAffine.incl32 (I := I) (M := M) g (u t))) (timeMeasure T) :=
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))) (timeMeasure T) :=
     hcont.comp_aestronglyMeasurable hju
   have hR3 : AEStronglyMeasurable
       (fun t => radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 3 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g (u t))) (timeMeasure T) :=
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))) (timeMeasure T) :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hju
   have hQ : AEStronglyMeasurable
       (fun _ : ℝ => tensorHsCongrL (I := I) (M := M) g 0 2
@@ -281,7 +281,7 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
       (fun t =>
         (radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 3 by norm_num) ρ
-            (LowerScaleAffine.incl32 (I := I) (M := M) g (u t))).comp
+            (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t))).comp
           (tensorHsCongrL (I := I) (M := M) g 0 2
             (show (1 : ℝ) + 2 = 3 by norm_num))) (timeMeasure T) :=
     (ContinuousLinearMap.compL ℝ
@@ -315,7 +315,7 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
     refine Filter.Eventually.of_forall fun t => ?_
     exact (lowAffineSecondOrderAction_norm_le (I := I) (M := M)
       g hρ hδ0 hδ_le hreal hT f t).trans
-        (hbd (LowerScaleAffine.incl32 (I := I) (M := M) g (u t)))
+        (hbd (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)))
   exact ⟨C2, rfl, hmeas, hbound⟩
 
 def lowAffineSecondOrderActionHigh
@@ -331,11 +331,11 @@ def lowAffineSecondOrderActionHigh
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   fun t =>
     (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))).comp
       ((radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 4 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))).comp
         (tensorHsCongrL (I := I) (M := M) g 0 2
           (show (2 : ℝ) + 2 = 4 by norm_num)))
@@ -351,16 +351,16 @@ theorem lowAffineSecondOrderActionHigh_norm_le
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖lowAffineSecondOrderActionHigh (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
       ‖lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))‖ := by
   let A2 :=
     lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   let R4 :=
     radialCLM (I := I) (M := M) g
       (show (0 : ℝ) ≤ 4 by norm_num) ρ
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   let Q :=
     tensorHsCongrL (I := I) (M := M) g 0 2
@@ -401,18 +401,18 @@ theorem lowAffineSecondOrderActionHigh_measurable_and_bounded
             g hρ hδ0 hδ_le hreal hT f t‖ ≤ (C2 : ℝ)) := by
   have hu := affState_aemeas (I := I) (M := M) g hT f
   have hju : AEStronglyMeasurable
-      (fun t => LowerScaleAffine.incl32 (I := I) (M := M) g
+      (fun t => LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t)) (timeMeasure T) :=
-    (LowerScaleAffine.incl32 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+    (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hA2 : AEStronglyMeasurable
       (fun t => lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))) (timeMeasure T) :=
     hcont.comp_aestronglyMeasurable hju
   have hR4 : AEStronglyMeasurable
       (fun t => radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 4 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))) (timeMeasure T) :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hju
   have hQ : AEStronglyMeasurable
@@ -423,7 +423,7 @@ theorem lowAffineSecondOrderActionHigh_measurable_and_bounded
       (fun t =>
         (radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 4 by norm_num) ρ
-            (LowerScaleAffine.incl32 (I := I) (M := M) g
+            (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
               (affState (I := I) (M := M) g hT f t))).comp
           (tensorHsCongrL (I := I) (M := M) g 0 2
             (show (2 : ℝ) + 2 = 4 by norm_num))) (timeMeasure T) :=
@@ -481,11 +481,11 @@ theorem lowAffineSecondOrderAction_compatible
           (show (1 : ℝ) + 2 ≤ (2 : ℝ) + 2 by norm_num)) := by
   refine ContinuousLinearMap.ext fun x => ?_
   have hpt := DFunLike.congr_fun
-    (hsq (LowerScaleAffine.incl32 (I := I) (M := M) g
+    (hsq (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
       (affState (I := I) (M := M) g hT f t)))
     ((radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 4 by norm_num) ρ
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t)))
       (tensorHsCongr (I := I) (M := M) g 0 2
         (show (2 : ℝ) + 2 = 4 by norm_num) x))
@@ -493,7 +493,7 @@ theorem lowAffineSecondOrderAction_compatible
     (radialCLM_incl (I := I) (M := M) g
       (show (0 : ℝ) ≤ 3 by norm_num) (show (0 : ℝ) ≤ 4 by norm_num)
       (show (3 : ℝ) ≤ 4 by norm_num) ρ
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t)))
     (tensorHsCongr (I := I) (M := M) g 0 2
       (show (2 : ℝ) + 2 = 4 by norm_num) x)
@@ -520,7 +520,7 @@ def lowFirstOrderAffineOperator
     (FLo (affState (I := I) (M := M) g hT f t)).comp
       ((radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 2 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))).comp
         (tensorHsCongrL (I := I) (M := M) g 0 2
           (show (1 : ℝ) + 1 = 2 by norm_num)))
@@ -537,7 +537,7 @@ theorem lowFirstOrderAffineOperator_norm_le
   let R2 :=
     radialCLM (I := I) (M := M) g
       (show (0 : ℝ) ≤ 2 by norm_num) ρ
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   let Q :=
     tensorHsCongrL (I := I) (M := M) g 0 2
@@ -566,9 +566,9 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
       (lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f) (timeMeasure T) := by
   have hu := affState_aemeas (I := I) (M := M) g hT f
   have hju : AEStronglyMeasurable
-      (fun t => LowerScaleAffine.incl32 (I := I) (M := M) g
+      (fun t => LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t)) (timeMeasure T) :=
-    (LowerScaleAffine.incl32 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+    (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hA1 : AEStronglyMeasurable
       (fun t => FLo (affState (I := I) (M := M) g hT f t))
       (timeMeasure T) :=
@@ -576,7 +576,7 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
   have hR2 : AEStronglyMeasurable
       (fun t => radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 2 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))) (timeMeasure T) :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hju
   have hQ : AEStronglyMeasurable
@@ -587,7 +587,7 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
       (fun t =>
         (radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 2 by norm_num) ρ
-            (LowerScaleAffine.incl32 (I := I) (M := M) g
+            (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
               (affState (I := I) (M := M) g hT f t))).comp
           (tensorHsCongrL (I := I) (M := M) g 0 2
             (show (1 : ℝ) + 1 = 2 by norm_num))) (timeMeasure T) :=
@@ -644,7 +644,7 @@ def highFirstOrderAffineOperator
     (FHi (affState (I := I) (M := M) g hT f t)).comp
       ((radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 3 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))).comp
         (tensorHsCongrL (I := I) (M := M) g 0 2
           (show (2 : ℝ) + 1 = 3 by norm_num)))
@@ -661,7 +661,7 @@ theorem highFirstOrderAffineOperator_norm_le
   let R3 :=
     radialCLM (I := I) (M := M) g
       (show (0 : ℝ) ≤ 3 by norm_num) ρ
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   let Q :=
     tensorHsCongrL (I := I) (M := M) g 0 2
@@ -690,9 +690,9 @@ theorem highFirstOrderAffineOperator_aestronglyMeasurable
       (highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f) (timeMeasure T) := by
   have hu := affState_aemeas (I := I) (M := M) g hT f
   have hju : AEStronglyMeasurable
-      (fun t => LowerScaleAffine.incl32 (I := I) (M := M) g
+      (fun t => LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t)) (timeMeasure T) :=
-    (LowerScaleAffine.incl32 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
+    (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g).continuous.comp_aestronglyMeasurable hu
   have hA1 : AEStronglyMeasurable
       (fun t => FHi (affState (I := I) (M := M) g hT f t))
       (timeMeasure T) :=
@@ -700,7 +700,7 @@ theorem highFirstOrderAffineOperator_aestronglyMeasurable
   have hR3 : AEStronglyMeasurable
       (fun t => radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 3 by norm_num) ρ
-          (LowerScaleAffine.incl32 (I := I) (M := M) g
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
             (affState (I := I) (M := M) g hT f t))) (timeMeasure T) :=
     radialCLM_aemeas (I := I) (M := M) g (by norm_num) hju
   have hQ : AEStronglyMeasurable
@@ -711,7 +711,7 @@ theorem highFirstOrderAffineOperator_aestronglyMeasurable
       (fun t =>
         (radialCLM (I := I) (M := M) g
           (show (0 : ℝ) ≤ 3 by norm_num) ρ
-            (LowerScaleAffine.incl32 (I := I) (M := M) g
+            (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
               (affState (I := I) (M := M) g hT f t))).comp
           (tensorHsCongrL (I := I) (M := M) g 0 2
             (show (2 : ℝ) + 1 = 3 by norm_num))) (timeMeasure T) :=
@@ -765,7 +765,7 @@ theorem firstOrderAffineOperators_compatible
     (hFComm : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp (FHi x) =
-        (FLo x).comp (LowerScaleAffine.incl32 (I := I) (M := M) g))
+        (FLo x).comp (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∀ᵐ t ∂timeMeasure T,
@@ -781,27 +781,27 @@ theorem firstOrderAffineOperators_compatible
           ((FHi (duhamelH3 (I := I) (M := M) g hT f t)).comp
             (radialCLM (I := I) (M := M) g
               (show (0 : ℝ) ≤ 3 by norm_num) ρ
-              (LowerScaleAffine.incl32 (I := I) (M := M) g
+              (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
                 (duhamelH3 (I := I) (M := M) g hT f t)))) =
         ((FLo (duhamelH3 (I := I) (M := M) g hT f t)).comp
             (radialCLM (I := I) (M := M) g
               (show (0 : ℝ) ≤ 2 by norm_num) ρ
-              (LowerScaleAffine.incl32 (I := I) (M := M) g
+              (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
                 (duhamelH3 (I := I) (M := M) g hT f t)))).comp
-          (LowerScaleAffine.incl32 (I := I) (M := M) g) := by
+          (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) := by
     intro t
     refine ContinuousLinearMap.ext fun x => ?_
     have hcoef := DFunLike.congr_fun
       (hFComm (duhamelH3 (I := I) (M := M) g hT f t))
       (radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 3 by norm_num) ρ
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (duhamelH3 (I := I) (M := M) g hT f t)) x)
     have hrad := DFunLike.congr_fun
       (radialCLM_incl (I := I) (M := M) g
         (show (0 : ℝ) ≤ 2 by norm_num) (show (0 : ℝ) ≤ 3 by norm_num)
         (show (2 : ℝ) ≤ 3 by norm_num) ρ
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (duhamelH3 (I := I) (M := M) g hT f t))) x
     simp only [ContinuousLinearMap.comp_apply] at hcoef hrad ⊢
     rw [hcoef, hrad]
@@ -835,7 +835,7 @@ private theorem firstOrderAffineOperator_self
     (v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1))
     (hv : tensorHsCongr (I := I) (M := M) g 0 2
         (show (1 : ℝ) + 1 = 2 by norm_num) v =
-      LowerScaleAffine.incl32 (I := I) (M := M) g
+      LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t)) :
     lowerScaleForce (I := I) (M := M) g +
         (lowAffineSecondOrderAction (I := I) (M := M) g hρ.le hδ0 hδ_le hreal hT f t
@@ -846,7 +846,7 @@ private theorem firstOrderAffineOperator_self
         (affState (I := I) (M := M) g hT f t) := by
   have h3 : radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 3 by norm_num) ρ
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))
         (tensorHsCongr (I := I) (M := M) g 0 2
           (show (1 : ℝ) + 2 = 3 by norm_num)
@@ -858,15 +858,15 @@ private theorem firstOrderAffineOperator_self
       (affState (I := I) (M := M) g hT f t)
   have h2 : radialCLM (I := I) (M := M) g
         (show (0 : ℝ) ≤ 2 by norm_num) ρ
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t))
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t)) =
       lowRadialHs (I := I) (M := M) g ρ
-        (LowerScaleAffine.incl32 (I := I) (M := M) g
+        (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t)) :=
     radialCLM_h2 (I := I) (M := M) g hρ.le
-      (LowerScaleAffine.incl32 (I := I) (M := M) g
+      (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
         (affState (I := I) (M := M) g hT f t))
   simp only [lowAffineSecondOrderAction, lowFirstOrderAffineOperator, lowerScaleNonlinearityWithFirstOrderOperator,
     ContinuousLinearMap.comp_apply, tensorHsCongrL_apply]
@@ -1021,7 +1021,7 @@ theorem low_order_forcing_eq_affine_fixed_point
             hT
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             f).repr t) =
-        LowerScaleAffine.incl32 (I := I) (M := M) g
+        LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g
           (affState (I := I) (M := M) g hT f t) := by
     rw [hr]
     simpa only [affState, field] using
@@ -1105,7 +1105,7 @@ theorem exists_affine_forcing_operator_with_bounds
     (hFComm : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp (FHi x) =
-        (FLo x).comp (LowerScaleAffine.incl32 (I := I) (M := M) g))
+        (FLo x).comp (LowerScaleAffine.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g))
     (hT : 0 < T) (hT1 : T ≤ 1)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hball : ∀ᵐ t ∂timeMeasure T,

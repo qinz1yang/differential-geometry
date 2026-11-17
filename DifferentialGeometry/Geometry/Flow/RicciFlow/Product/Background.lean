@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -56,4 +56,4 @@ theorem isSolutionOn_quotientProduct [I.Boundaryless]
       (D.regular_isOpen.mem_nhds (hcarrier hp.1))).contMDiffWithinAt
   exact isSolutionOn_descendedMetric P hP f hf hsurj hD hjoint hcompat
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

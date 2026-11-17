@@ -195,7 +195,7 @@ private theorem curveEnergy_le_action
     intro r _hr
     change (0 : ℝ) - r ^ 2 ≤ 0
     nlinarith [sq_nonneg r]
-  exact DifferentialGeometry.PDE.RicciFlow.Perelman.curveEnergy_le_two_mul_lRegularizedAction
+  exact DifferentialGeometry.RicciFlow.Perelman.curveEnergy_le_two_mul_lRegularizedAction
     F.S F.isSolution alpha halpha ha hab hdom hmono (by
       simpa only [zero_sub] using hscalar)
 
