@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Estimate.Eigenvalue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Intrinsic
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
+public import DifferentialGeometry.Analysis.Calculus.CompactBounds
 
 @[expose] public section
 
@@ -404,23 +405,6 @@ theorem pinchQuotient_initial_continuous
   refine (htf.mul hpow).congr ?_
   exact Filter.Eventually.of_forall fun _ => rfl
 
-theorem compact_nonneg_upper_bound
-    [CompactSpace M] (f : M -> Real) (hf : Continuous f) :
-    ∃ C : Real, 0 <= C ∧ ∀ x : M, f x <= C := by
-  classical
-  by_cases hne : Nonempty M
-  · have hcompact : IsCompact (Set.univ : Set M) := isCompact_univ
-    rcases hcompact.exists_isMaxOn
-        (show (Set.univ : Set M).Nonempty from ⟨Classical.choice hne, trivial⟩)
-        hf.continuousOn with
-      ⟨x0, _hx0, hmax⟩
-    refine ⟨max 0 (f x0), le_max_left _ _, ?_⟩
-    intro x
-    exact le_trans (hmax trivial) (le_max_right _ _)
-  · refine ⟨0, le_rfl, ?_⟩
-    intro x
-    exact False.elim (hne ⟨x⟩)
-
 omit [Module.Finite ℝ E] in
 theorem pinchQuotient_initial_bound
     [Module.Finite ℝ E]
@@ -435,7 +419,7 @@ theorem pinchQuotient_initial_bound
     ∃ C : Real,
       0 <= C ∧ ∀ x : M,
         pinchQuotient (I := I) S epsilon 0 x <= C :=
-  compact_nonneg_upper_bound (M := M)
+  DifferentialGeometry.Analysis.Calculus.compact_nonneg_upper_bound (M := M)
     (fun x : M => pinchQuotient (I := I) S epsilon 0 x)
     (pinchQuotient_initial_continuous (I := I) S hS epsilon h0D hscalar0)
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartPhase
+public import DifferentialGeometry.Geometry.Metric.Defs
 
 @[expose] public section
 
@@ -72,33 +73,6 @@ private theorem contDiffAt_chartSeed {α : E × ℝ → M} {Z0 : E} {s0 : ℝ} (
   have hpos : ContDiffAt ℝ ∞ (fun Z : E => F (Z, s0)) Z0 := by
     simpa only [Function.comp_def] using hF.comp Z0 hincl
   exact hpos.prodMk ((hF.fderiv contDiffAt_const (by simp)).clm_apply contDiffAt_const)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private theorem continuousAt_lVelocity_lift {c : ℝ → M} {s0 : ℝ}
-    (hc : ∀ᶠ s in 𝓝 s0, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ c s) :
-    ContinuousAt (fun s => (TotalSpace.mk' E (c s) (lVelocity (I := I) c s) :
-      TangentBundle I M)) s0 := by
-  have hc0 := hc.self_of_nhds
-  have hsrc : ∀ᶠ s in 𝓝 s0, c s ∈ (chartAt H (c s0)).source :=
-    hc0.continuousAt.preimage_mem_nhds
-      ((chartAt H (c s0)).open_source.mem_nhds (mem_chart_source H (c s0)))
-  let F : ℝ → E := fun s => extChartAt I (c s0) (c s)
-  have hF : ContDiffAt ℝ ∞ F s0 :=
-    contMDiffAt_iff_contDiffAt.mp
-      ((contMDiffAt_extChartAt' (I := I) (mem_chart_source H (c s0))).comp s0 hc0)
-  have hdF : DifferentiableAt ℝ (fun s => fderiv ℝ F s (1 : ℝ)) s0 :=
-    ((hF.fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const).differentiableAt
-      (by simp)
-  have hV : DifferentiableAt ℝ
-      (chartRepAt (I := I) c (fun s => lVelocity (I := I) c s) s0) s0 := by
-    refine hdF.congr_of_eventuallyEq ?_
-    filter_upwards [hsrc, hc] with s hs hcs
-    exact (lPhaseSeed_velocity (I := I) (c s0) (hcs.mdifferentiableAt (by simp)) hs).symm
-  exact continuousWithinAt_univ _ _ |>.mp
-    (sectionAlongCurve_continuousWithinAt_totalSpace (I := I) c _ (mem_univ s0)
-      hc0.continuousAt.continuousWithinAt hV)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -310,30 +284,6 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
   calc η (Z, s) = β₁ (Z, s) := (hβη ⟨hsKf, hsL⟩).symm
     _ = lRegularizedCurve S T x Z s :=
       (lRegularizedCurve_eqOn S hS T hKfo hKfc h0Kf hcurveZ hsKf).symm
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-theorem tendsto_lVelocity_lift_of_family {c : ℝ → M} {β : ℝ → M} {v δ : ℝ} (hδ : 0 < δ)
-    (hβ : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ β (Ioo (v - δ) (v + δ)))
-    (heq : EqOn β c (Ioo (v - δ) v)) :
-    Tendsto (fun s => (TotalSpace.mk' E (c s) (lVelocity (I := I) c s) : TangentBundle I M))
-      (𝓝[<] v) (𝓝 (TotalSpace.mk' E (β v) (lVelocity (I := I) β v))) := by
-  have hvI : v ∈ Ioo (v - δ) (v + δ) := ⟨by linarith, by linarith⟩
-  have hcont := continuousAt_lVelocity_lift (I := I) (c := β) (s0 := v)
-    (by
-      filter_upwards [isOpen_Ioo.mem_nhds hvI] with s hs
-      exact (hβ s hs).contMDiffAt (isOpen_Ioo.mem_nhds hs))
-  refine (hcont.tendsto.mono_left nhdsWithin_le_nhds).congr' ?_
-  filter_upwards [Ioo_mem_nhdsLT (show v - δ < v by linarith)] with s hs
-  have hgerm : β =ᶠ[𝓝 s] c := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs)
-  have hvel : lVelocity (I := I) β s = lVelocity (I := I) c s := by
-    simp only [lVelocity]
-    rw [hgerm.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)]
-    rfl
-  change TotalSpace.mk' E (β s) (lVelocity (I := I) β s) =
-    TotalSpace.mk' E (c s) (lVelocity (I := I) c s)
-  rw [hvel, heq hs]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

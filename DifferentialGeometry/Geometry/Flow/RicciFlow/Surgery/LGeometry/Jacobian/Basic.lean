@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+public import DifferentialGeometry.Geometry.Metric.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -22,29 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval} {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-theorem lVelocity_affine_eq_mfderiv {β : P × ℝ → M} {V : Set P} {K : Set ℝ} (hV : IsOpen V)
-    (hK : IsOpen K) (hβ : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) I ∞ β (V ×ˢ K)) {Z₀ : P}
-    (hZ₀ : Z₀ ∈ V) (B : P) {r : ℝ} (hr : r ∈ K) :
-    (lVelocity (I := I) (fun u : ℝ => β (Z₀ + u • B, r)) 0 : E) =
-      mfderiv 𝓘(ℝ, P) I (fun Z => β (Z, r)) Z₀ B := by
-  have hβr : MDifferentiableAt 𝓘(ℝ, P) I (fun Z => β (Z, r)) Z₀ :=
-    (((hβ (Z₀, r) ⟨hZ₀, hr⟩).contMDiffAt ((hV.prod hK).mem_nhds ⟨hZ₀, hr⟩)).comp Z₀
-      (contMDiffAt_id.prodMk contMDiffAt_const)).mdifferentiableAt (by simp)
-  have hline : HasDerivAt (fun u : ℝ => Z₀ + u • B) ((1 : ℝ) • B) 0 :=
-    ((hasDerivAt_id (0 : ℝ)).smul_const B).const_add Z₀
-  have hlineM : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, P) (fun u : ℝ => Z₀ + u • B) 0
-      ((1 : ℝ →L[ℝ] ℝ).smulRight ((1 : ℝ) • B)) :=
-    hasMFDerivAt_iff_hasFDerivAt.2 hline.hasFDerivAt
-  have h0 : (fun u : ℝ => Z₀ + u • B) 0 = Z₀ := by simp
-  have hcomp := mfderiv_comp_apply_of_eq (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, P)) (I'' := I) (x := 0)
-    hβr hlineM.mdifferentiableAt h0 (1 : ℝ)
-  rw [hlineM.mfderiv] at hcomp
-  refine hcomp.trans ?_
-  congr 1
-  change ((1 : ℝ →L[ℝ] ℝ).smulRight ((1 : ℝ) • B) : ℝ →L[ℝ] P) 1 = B
-  simp
 
 theorem isLRegularizedJacobi_mfderiv_of_contMDiffOn (S : SolutionOn (I := I) (M := M) D)
     (T : ℝ) {β : P × ℝ → M} {V : Set P} {K : Set ℝ} (hV : IsOpen V) (hK : IsOpen K)

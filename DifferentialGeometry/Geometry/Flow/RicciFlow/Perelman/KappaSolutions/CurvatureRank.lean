@@ -107,31 +107,6 @@ theorem klim_terminal_curvature_trichotomy_of_rankNeTwo_and_rankSplitting
     (terminalNullPlaneSplitting_of_rankNeTwo_and_rankSplitting (I := I) F hne hspl)
     hK (by simp [DifferentialGeometry.Topology.Morse.MorseModel])
 
-section TerminalProductRankInstance
-
-variable {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂]
-variable {H₂ : Type*} [TopologicalSpace H₂]
-variable {I₂ : ModelWithCorners ℝ E₂ H₂} [I₂.Boundaryless]
-variable {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
-  [IsManifold I₂ ∞ M₂] [T2Space M₂]
-
-theorem terminalProductCurvatureOperatorImageRank_eq_one_and_ne_two
-    (g₂ : SmoothRiemannianMetric I₂ M₂) (hdim : Module.finrank ℝ E₂ = 2) (x : M₂ × ℝ)
-    (hscalar : metricScalarAt (I := I₂) g₂ x.1 ≠ 0) :
-    (Module.finrank ℝ
-        (curvatureOperatorImageAt (g₂.prod (euclideanMetric (E := ℝ))) x
-          ⟨metricRm04At (g₂.prod (euclideanMetric (E := ℝ))) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (g₂.prod (euclideanMetric (E := ℝ))) x⟩) = 1) ∧
-      (Module.finrank ℝ
-        (curvatureOperatorImageAt (g₂.prod (euclideanMetric (E := ℝ))) x
-          ⟨metricRm04At (g₂.prod (euclideanMetric (E := ℝ))) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (g₂.prod (euclideanMetric (E := ℝ))) x⟩) ≠ 2) :=
-  ⟨curvatureOperatorImageAt_finrank_prod_real_eq_one g₂ hdim x hscalar,
-    curvatureOperatorImageAt_finrank_prod_real_ne_two g₂ hdim x hscalar⟩
-
-end TerminalProductRankInstance
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

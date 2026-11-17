@@ -80,4 +80,58 @@ theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_range_le
   rw [← hq (-1) (by norm_num)]
   exact finrank_range_le_of_range_le (hnest (-1) (by norm_num))
 
+theorem finrank_range_le_of_continuousWithinAt_of_forall_lt_eq
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (A : ℝ → V →L[ℝ] W) (hA : ContinuousWithinAt A (Iio 0) 0) {q : ℕ}
+    (hq : ∀ t < (0 : ℝ), Module.finrank ℝ (LinearMap.range (A t : V →ₗ[ℝ] W)) = q) :
+    Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) ≤ q :=
+  LinearMap.finrank_range_le_of_continuousWithinAt A hA fun t ht => (hq t ht).le
+
+theorem exists_continuousWithinAt_forall_lt_finrank_range_eq :
+    ∃ A : ℝ → ℝ →L[ℝ] ℝ, Continuous A ∧
+      (∀ t < (0 : ℝ), Module.finrank ℝ (LinearMap.range (A t : ℝ →ₗ[ℝ] ℝ)) = 1) ∧
+      Module.finrank ℝ (LinearMap.range (A 0 : ℝ →ₗ[ℝ] ℝ)) = 1 := by
+  have hfin : ∀ f : ℝ →L[ℝ] ℝ, f = 1 →
+      Module.finrank ℝ (LinearMap.range (f : ℝ →ₗ[ℝ] ℝ)) = 1 := by
+    rintro f rfl
+    rw [show ((1 : ℝ →L[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ) = 1 from rfl]
+    rw [LinearMap.finrank_range_of_inj (f := (1 : ℝ →ₗ[ℝ] ℝ)) fun x y h => h]
+    exact Module.finrank_self ℝ
+  exact ⟨fun _ => 1, continuous_const, fun t _ => hfin 1 rfl, hfin 1 rfl⟩
+
+theorem not_forall_lt_ker_le_of_continuousWithinAt_countermodel :
+    ∃ A : ℝ → ℝ →L[ℝ] ℝ, Continuous A ∧
+      (∀ t < (0 : ℝ), Module.finrank ℝ (LinearMap.range (A t : ℝ →ₗ[ℝ] ℝ)) = 1) ∧
+      ¬ (∀ t < (0 : ℝ),
+        (A 0 : ℝ →ₗ[ℝ] ℝ).ker ≤ (A t : ℝ →ₗ[ℝ] ℝ).ker) ∧
+      Module.finrank ℝ (LinearMap.range (A 0 : ℝ →ₗ[ℝ] ℝ)) = 0 := by
+  let f : ℝ → (ℝ →L[ℝ] ℝ) := fun t => t • (1 : ℝ →L[ℝ] ℝ)
+  have hcoe : ∀ t : ℝ, ((f t : ℝ →L[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ) =
+      t • (1 : ℝ →ₗ[ℝ] ℝ) := fun t => rfl
+  have hrank : ∀ t : ℝ, t ≠ 0 → Module.finrank ℝ
+      (LinearMap.range ((f t : ℝ →L[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ)) = 1 := by
+    intro t ht
+    rw [hcoe t, LinearMap.range_smul (1 : ℝ →ₗ[ℝ] ℝ) t ht]
+    rw [LinearMap.finrank_range_of_inj (f := (1 : ℝ →ₗ[ℝ] ℝ)) fun x y h => h]
+    exact Module.finrank_self ℝ
+  have hzero : ((f 0 : ℝ →L[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ) = 0 := by
+    rw [show f 0 = (0 : ℝ) • (1 : ℝ →L[ℝ] ℝ) from rfl, zero_smul]
+    rfl
+  have htop : ((f 0 : ℝ →L[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ).ker = ⊤ := by
+    rw [hzero, LinearMap.ker_zero]
+  have hbot : ((f (-1) : ℝ →L[ℝ] ℝ) : ℝ →ₗ[ℝ] ℝ).ker = ⊥ := by
+    rw [hcoe (-1), LinearMap.ker_smul (1 : ℝ →ₗ[ℝ] ℝ) (-1) (by norm_num),
+      LinearMap.ker_eq_bot]
+    intro x y hxy
+    simpa using hxy
+  refine ⟨f, continuous_id.smul continuous_const, fun t ht => hrank t (ne_of_lt ht), ?_, ?_⟩
+  · intro h
+    have hle : (⊤ : Submodule ℝ ℝ) ≤ ⊥ := by
+      rw [← htop, ← hbot]
+      exact h (-1) (by norm_num)
+    exact one_ne_zero (by simpa using hle Submodule.mem_top)
+  · rw [hzero, LinearMap.range_zero]
+    exact Submodule.finrank_eq_zero.mpr rfl
+
 end LinearMap

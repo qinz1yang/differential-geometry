@@ -64,26 +64,6 @@ theorem ancientKappa_scalar_bounded_of_universal_mixed_jet_bound {C0 C1 C2 : ℝ
   exact ancientKappa_scalar_bounded_of_time_zero_le_one (F := F')
     hanc (lt_of_lt_of_le zero_lt_one heta1) (hb kappa F' hanc) hzero
 
-theorem exists_scalar_function_pos_time_zero_le_one_not_le_one :
-    ∃ R : ℝ → ℝ, (∀ t ≤ 0, 0 < R t) ∧ R 0 ≤ 1 ∧ ¬ (∀ t ≤ 0, R t ≤ 1) :=
-  ⟨fun t => if t = 0 then 1 else 2, fun t _ => by by_cases h : t = 0 <;> simp [h],
-    by simp, fun h => by
-      have h1 := h (-1) (by norm_num)
-      norm_num at h1⟩
-
-theorem scale_comparison_hypotheses_satisfiable :
-    (∀ t ≤ (0 : ℝ), 0 < (fun _ : ℝ => (1 : ℝ)) t) ∧
-      (∀ t ≤ (0 : ℝ), ∀ s ∈ Set.Icc (t - (2 * (1 / 2 : ℝ) * (fun _ : ℝ => (1 : ℝ)) t)⁻¹) t,
-        (fun _ : ℝ => (1 : ℝ)) s ≤ (fun _ : ℝ => (1 : ℝ)) t) ∧
-      (fun _ : ℝ => (1 : ℝ)) 0 ≤ 1 ∧
-      (∀ t ≤ (0 : ℝ), (fun _ : ℝ => (1 : ℝ)) t ≤ 1) :=
-  ⟨fun _ _ => one_pos,
-    fun _ _ _ _ => le_refl 1,
-    le_refl 1,
-    fun t ht => (DifferentialGeometry.Analysis.ODE.le_one_of_time_zero_le_one_of_retrograde_scale_comparison (R := fun _ : ℝ => (1 : ℝ))
-      (eta := 1 / 2) (by norm_num) (fun _ _ => one_pos) (fun _ _ _ _ => le_refl 1)
-      (le_refl 1)) t ht⟩
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
