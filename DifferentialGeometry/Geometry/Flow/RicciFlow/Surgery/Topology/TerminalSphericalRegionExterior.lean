@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapCore
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
 
 @[expose] public section

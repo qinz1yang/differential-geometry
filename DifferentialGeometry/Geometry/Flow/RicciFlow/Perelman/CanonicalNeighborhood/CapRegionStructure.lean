@@ -30,45 +30,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_closedBall_self :
-    Nonempty (CapCore (M := ThreeSpace) (_root_.Metric.closedBall (0 : ThreeSpace) 1)) :=
-  ⟨CapCore.ball (PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace)
-    (by intro x _; trivial)
-    (by
-      have hid : ((PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace : ThreeSpace → ThreeSpace)) =
-          id := rfl
-      rw [hid, Set.image_id])⟩
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_image_closedBall (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
-    (h : _root_.Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source) :
-    Nonempty (CapCore (F '' _root_.Metric.closedBall (0 : ThreeSpace) 1)) :=
-  ⟨CapCore.ball F h rfl⟩
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
-    (O : TopologicalSpace.Opens M) (hXO : X ⊆ O) :
-    Nonempty (CapCore (Subtype.val ⁻¹' X : Set O)) := by
-  obtain ⟨x, hx⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O
-    ⟨⟨x, hXO hx⟩⟩
-  have hinc_target : inc.target = (O : Set M) :=
-    O.openPartialHomeomorphSubtypeCoe_target _
-  have himage : inc.symm '' X = (Subtype.val ⁻¹' X : Set O) := by
-    ext y
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      change inc (inc.symm z) ∈ X
-      have ht : z ∈ inc.target := hinc_target.symm ▸ hXO hz
-      exact (inc.right_inv' ht).symm ▸ hz
-    · intro hy
-      exact ⟨y.val, hy, inc.left_inv' (mem_univ y)⟩
-  rw [← himage]
-  apply cap.image_of_partialDiffeomorph inc.symm
-  intro y hy
-  change y ∈ inc.target
-  exact hinc_target.symm ▸ hXO hy
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_ge_of_not_mem_riemannianBallOf [PreconnectedSpace M]
@@ -277,38 +240,7 @@ section
 
 open Set _root_.Metric
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.frontier_nonempty {K : Set M} (cap : CapCore K) : (frontier K).Nonempty := by
-  let q : ThreeSpace := EuclideanSpace.single 0 1
-  have hq : q ∈ sphere (0 : ThreeSpace) 1 := by simp [q]
-  cases cap with
-  | ball F hF hK =>
-    have hfront : q ∈ frontier (closedBall (0 : ThreeSpace) 1) := by
-      rwa [frontier_closedBall _ one_ne_zero]
-    have h := (F.toOpenPartialHomeomorph.isImage_image_of_subset_source hF).frontier
-    rw [← hK]
-    exact ⟨F q, (h.apply_mem_iff (hF (sphere_subset_closedBall hq))).mpr hfront⟩
-  | projective Z pr b hb F hF hK =>
-    have hb1 : closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
-      (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
-    have hfront : b q ∈ frontier (b '' _root_.Metric.ball (0 : ThreeSpace) 1) := by
-      rw [DifferentialGeometry.Topology.Manifold.frontier_image_ball_of_partialDiffeomorph b hb1]
-      exact mem_image_of_mem b hq
-    have hopen : IsOpen (b '' _root_.Metric.ball (0 : ThreeSpace) 1) :=
-      b.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
-        (ball_subset_closedBall.trans hb1)
-    have hmem : b q ∈ (b '' _root_.Metric.ball (0 : ThreeSpace) 1)ᶜ := by
-      change b q ∉ b '' _root_.Metric.ball (0 : ThreeSpace) 1
-      simpa only [hopen.interior_eq] using hfront.2
-    have h := (F.toOpenPartialHomeomorph.isImage_image_of_subset_source hF).frontier
-    rw [← hK]
-    refine ⟨F (b q), (h.apply_mem_iff (hF hmem)).mpr ?_⟩
-    simpa only [frontier_compl] using hfront
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.ne_univ {K : Set M} (cap : CapCore K) : K ≠ univ := by
-  intro hK
-  have h := (DifferentialGeometry.Geometry.Neck.CapCore.frontier_nonempty cap)
-  rw [hK, frontier_univ] at h
-  exact not_nonempty_empty h
 
 end
 
@@ -327,11 +259,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_image_open {O : TopologicalSpace.Opens M} {U : Set O}
-    (cap : CapCore U) : Nonempty (CapCore ((Subtype.val : O → M) '' U)) := by
-  obtain ⟨x, _⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) O ⟨x⟩
-  exact cap.image_of_partialDiffeomorph inc (subset_univ U)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

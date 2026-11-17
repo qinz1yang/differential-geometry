@@ -73,18 +73,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_trans
   · rintro ⟨z, ⟨x, hx, rfl⟩, hz⟩
     exact ⟨x, hx, hz⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.homeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
-    {M : Type*} [TopologicalSpace M] (e : P ≃ₜ M) (p : P) :
-    e '' connectedComponent p = connectedComponent (e p) := by
-  simpa [connectedComponentIn_univ] using
-    e.image_connectedComponentIn (s := univ) (x := p) (mem_univ p)
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.diffeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P]
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : P ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M) (p : P) :
-    e '' connectedComponent p = connectedComponent (e p) :=
-  homeomorph_image_connectedComponent (Diffeomorph.toHomeomorph e) p
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P]
@@ -103,13 +91,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_transport_of_partialDi
       (fun y hy => ⟨hc hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
       (by rw [partialDiffeomorph_image_trans])⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_capCore_transport_of_image {M : Type}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
-    (he : Metric.closedBall (0 : ThreeSpace) 1 ⊆ e.source) :
-    Nonempty (Geometry.Neck.CapCore (M := M) (e '' Metric.closedBall (0 : ThreeSpace) 1)) := by
-  obtain ⟨c⟩ := Geometry.Neck.capCore_closedBall_self
-  exact capCore_transport_of_partialDiffeomorph c e he
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P]
@@ -135,12 +116,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.positiveComponent_transport_of
     · rw [partialDiffeomorph_trans_target, htgt]
       exact congrArg (fun s => ↑e.toPartialEquiv '' s) (Set.inter_eq_self_of_subset_right he)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_positiveComponent_transport_sphereThree {M : Type}
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Sphere 3) M ∞) (hsrc : e.source = Set.univ) :
-    Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' Set.univ)) := by
-  obtain ⟨c⟩ := Geometry.Neck.nonempty_positiveComponent_sphereThree
-  exact positiveComponent_transport_of_partialDiffeomorph c e (by rw [hsrc])
 
 theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
@@ -287,44 +262,5 @@ theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
     (Classical.choice (roundComponent_transport_of_comparison R hQ Fmap cmp order eps'
       horderR hepsR hepsR_small horder heps hge horder' heps'half hbase hU_source hUV Phi hPhi))
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
-    ∃ epsR eps' eps : ℝ,
-      0 < epsR ∧ epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order ∧
-      0 < eps' ∧ eps' ≤ 1 / 2 ∧ 0 ≤ eps ∧
-      Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR ∧
-      order ≤ ⌈epsR⁻¹⌉₊ ∧ ⌈eps'⁻¹⌉₊ ≤ order := by
-  have hord : (0 : ℝ) < (order : ℝ) := by exact_mod_cast (by omega : 0 < order)
-  have hK : 0 < Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) :=
-    mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
-  have hsmall_pos : 0 < Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2 := by
-    have := Geometry.Metric.backgroundJetSmallness_pos ThreeSpace order
-    linarith
-  have hhalf_inv_pos : 0 < (2 * (order : ℝ))⁻¹ := by positivity
-  have h2inv : (2 * (order : ℝ))⁻¹ ≤ (order : ℝ)⁻¹ :=
-    (inv_le_inv₀ (by positivity : (0 : ℝ) < 2 * order) hord).mpr (by linarith)
-  have hmin_le : min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2)
-      ≤ (order : ℝ)⁻¹ :=
-    (min_le_left _ _).trans h2inv
-  have hinv_ge : (order : ℝ) ≤ (min ((2 * (order : ℝ))⁻¹)
-      (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2))⁻¹ := by
-    have := (inv_le_inv₀ (inv_pos.mpr hord) (lt_min hhalf_inv_pos hsmall_pos)).mpr hmin_le
-    rwa [inv_inv] at this
-  refine ⟨min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2),
-    (order : ℝ)⁻¹,
-    ((order : ℝ)⁻¹ - min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2)) /
-      (Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact lt_min hhalf_inv_pos hsmall_pos
-  · exact (min_le_right _ _).trans (le_of_lt (by
-      have := Geometry.Metric.backgroundJetSmallness_pos ThreeSpace order
-      linarith))
-  · exact inv_pos.mpr hord
-  · rw [← inv_eq_one_div]
-    exact (inv_le_inv₀ hord (by norm_num : (0 : ℝ) < 2)).mpr (by exact_mod_cast horder)
-  · exact div_nonneg (sub_nonneg.mpr hmin_le) hK.le
-  · rw [mul_div_cancel₀ _ hK.ne']
-  · calc order = ⌈(order : ℝ)⌉₊ := (Nat.ceil_natCast order).symm
-      _ ≤ ⌈(min ((2 * (order : ℝ))⁻¹)
-            (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
-  · rw [inv_inv, Nat.ceil_natCast]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

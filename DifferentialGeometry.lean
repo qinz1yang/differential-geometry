@@ -21667,6 +21667,7 @@ public import DifferentialGeometry.Geometry.Neck.CanonicalMetricSandwich
 public import DifferentialGeometry.Geometry.Neck.CapAnnulusCoordinates
 public import DifferentialGeometry.Geometry.Neck.CapAttachment
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
+public import DifferentialGeometry.Geometry.Neck.CapCore
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Geometry.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Neck.Chart

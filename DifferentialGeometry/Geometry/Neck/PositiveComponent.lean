@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.Diffeomorph
 
 @[expose] public section
 
@@ -33,3 +35,45 @@ noncomputable def _root_.DifferentialGeometry.Geometry.Neck.positiveComponentOfD
     (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open Set
+open scoped Manifold ContDiff
+
+private theorem trans_target_private {n : WithTop ℕ∞}
+    {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+    {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
+    (F : PartialDiffeomorph I J M N n) (e : PartialDiffeomorph J K N P n) :
+    (F.trans e).target = e '' (e.source ∩ F.target) := by
+  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+    PartialEquiv.trans_target'']
+  rfl
+
+variable {M : Type} [TopologicalSpace M]
+  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_positiveComponent_transport_sphereThree
+    (e : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
+      DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3) M ∞)
+    (hsrc : e.source = Set.univ) :
+    Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' Set.univ)) := by
+  let F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
+      DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3)
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3) ∞ :=
+    (Diffeomorph.refl (𝓡 3) (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 3) ∞).toPartialDiffeomorph
+  have hFsrc : F.source = Set.univ := rfl
+  have hFtgt : F.target = Set.univ := rfl
+  refine ⟨Geometry.Neck.PositiveComponent.sphere (PartialDiffeomorph.trans F e) ?_ ?_⟩
+  · rw [PartialDiffeomorph.trans_source, hFsrc, hsrc]
+    simp
+  · rw [trans_target_private, hFtgt, hsrc, Set.univ_inter]
+
+end DifferentialGeometry.Geometry.Neck

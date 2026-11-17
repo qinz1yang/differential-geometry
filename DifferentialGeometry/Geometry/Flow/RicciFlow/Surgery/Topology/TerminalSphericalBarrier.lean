@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalAlternatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapBarrier
 public import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour

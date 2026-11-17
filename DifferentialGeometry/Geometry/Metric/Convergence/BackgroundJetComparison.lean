@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
 
@@ -400,4 +401,43 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
 
 end BackgroundChange
 
+theorem _root_.DifferentialGeometry.Geometry.Metric.exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
+    ∃ epsR eps' eps : ℝ,
+      0 < epsR ∧ epsR ≤ Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order ∧
+      0 < eps' ∧ eps' ≤ 1 / 2 ∧ 0 ≤ eps ∧
+      Geometry.Metric.backgroundJetConstant DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR ∧
+      order ≤ ⌈epsR⁻¹⌉₊ ∧ ⌈eps'⁻¹⌉₊ ≤ order := by
+  have hord : (0 : ℝ) < (order : ℝ) := by exact_mod_cast (by omega : 0 < order)
+  have hK : 0 < Geometry.Metric.backgroundJetConstant DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order * ((order : ℝ) + 1) :=
+    mul_pos (Geometry.Metric.backgroundJetConstant_pos DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order) (by positivity)
+  have hsmall_pos : 0 < Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2 := by
+    have := Geometry.Metric.backgroundJetSmallness_pos DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order
+    linarith
+  have hhalf_inv_pos : 0 < (2 * (order : ℝ))⁻¹ := by positivity
+  have h2inv : (2 * (order : ℝ))⁻¹ ≤ (order : ℝ)⁻¹ :=
+    (inv_le_inv₀ (by positivity : (0 : ℝ) < 2 * order) hord).mpr (by linarith)
+  have hmin_le : min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2)
+      ≤ (order : ℝ)⁻¹ :=
+    (min_le_left _ _).trans h2inv
+  have hinv_ge : (order : ℝ) ≤ (min ((2 * (order : ℝ))⁻¹)
+      (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2))⁻¹ := by
+    have := (inv_le_inv₀ (inv_pos.mpr hord) (lt_min hhalf_inv_pos hsmall_pos)).mpr hmin_le
+    rwa [inv_inv] at this
+  refine ⟨min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2),
+    (order : ℝ)⁻¹,
+    ((order : ℝ)⁻¹ - min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2)) /
+      (Geometry.Metric.backgroundJetConstant DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order * ((order : ℝ) + 1)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact lt_min hhalf_inv_pos hsmall_pos
+  · exact (min_le_right _ _).trans (le_of_lt (by
+      have := Geometry.Metric.backgroundJetSmallness_pos DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order
+      linarith))
+  · exact inv_pos.mpr hord
+  · rw [← inv_eq_one_div]
+    exact (inv_le_inv₀ hord (by norm_num : (0 : ℝ) < 2)).mpr (by exact_mod_cast horder)
+  · exact div_nonneg (sub_nonneg.mpr hmin_le) hK.le
+  · rw [mul_div_cancel₀ _ hK.ne']
+  · calc order = ⌈(order : ℝ)⌉₊ := (Nat.ceil_natCast order).symm
+      _ ≤ ⌈(min ((2 * (order : ℝ))⁻¹)
+            (Geometry.Metric.backgroundJetSmallness DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
+  · rw [inv_inv, Nat.ceil_natCast]
 end DifferentialGeometry.Geometry.Metric

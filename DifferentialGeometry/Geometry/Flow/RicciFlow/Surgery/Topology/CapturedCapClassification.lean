@@ -329,8 +329,8 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
     fun b => (H.event i).transition.trace.tubes.isSmoothEmbedding_boundarySphere b
       ((H.event i).transition.tube_smooth b.1)
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=
-    (H.event i).transition.trace.tubes.exists_capCore_in_cutCore_of_captured_boundary_spheres
-      j cap.coreModel hsmooth
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.exists_capCore_in_cutCore_of_captured_boundary_spheres
+      (H.event i).transition.trace.tubes j cap.coreModel hsmooth
       ((H.event i).transition.trace.tubes.central_and_boundary_spheres_subset_of_closedBand_subset
         j hinside).2
   refine ⟨b, K, hK, hKU, hfront, hcore, ?_⟩

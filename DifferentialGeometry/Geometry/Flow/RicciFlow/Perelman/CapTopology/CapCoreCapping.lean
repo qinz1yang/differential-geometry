@@ -1,11 +1,13 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
 public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 
 @[expose] public section
 
@@ -91,39 +93,7 @@ theorem isPoincareStandard_component_of_capCore_union_cap
   obtain ⟨W⟩ := nonempty_positiveComponent_of_ball_cap_cover B hB capU hcov
   exact isPoincareStandard_of_positiveComponent W
 
-theorem isPoincareStandard_component_of_capCore_and_cap_cover
-    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core)
-    (b : T.Boundary) (c : ConnectedComponents N.Carrier)
-    (hcover : (C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core)) ∪
-      range (C.cap b) = N.componentSet c) :
-    isPoincareStandard (N.component c).Carrier := by
-  obtain ⟨capA⟩ := C.nonempty_capCore_image_coreInclusion cap hK
-  exact C.isPoincareStandard_component_of_capCore_union_cap capA b c hcover
 
-theorem exists_cap_partialDiffeomorph (b : T.Boundary) :
-    ∃ G : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace N.Carrier ∞,
-      closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
-      (∀ z : ClosedCell 3, G z.val = C.cap b z) ∧
-      G '' closedBall (0 : ThreeSpace) 1 = range (C.cap b) ∧
-      G '' sphere (0 : ThreeSpace) 1 = range (C.coreInclusion.comp (T.coreBoundarySphere b)) := by
-  obtain ⟨G, hG, hGeq⟩ := Manifold.exists_partialDiffeomorph_extension_closedCell
-    (C.cap b) (C.cap_embedding b)
-  refine ⟨G, hG, hGeq, ?_, ?_⟩
-  · ext y
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨⟨z, mem_closedBall_zero_iff.mp hz⟩, (hGeq _).symm⟩
-    · rintro ⟨z, rfl⟩
-      exact ⟨z.val, mem_closedBall_zero_iff.mpr z.property, hGeq z⟩
-  · ext y
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      let q : Sphere 2 := ⟨z, hz⟩
-      exact ⟨C.attaching b q, (C.boundary_eq b q).symm.trans (hGeq (sphereToClosedCell q)).symm⟩
-    · rintro ⟨q, rfl⟩
-      exact ⟨((C.attaching b).symm q).val, ((C.attaching b).symm q).property,
-        (hGeq (sphereToClosedCell ((C.attaching b).symm q))).trans
-          ((C.boundary_eq b _).trans (by simp))⟩
 
 theorem nonempty_capCore_union_caps_of_finite_ball_complement
     {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (s : Finset T.Boundary)

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapSide
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
 @[expose] public section
@@ -66,8 +68,8 @@ theorem exists_capCore_in_cutCore_of_terminal_cap_boundary_capture
   have hinterior := DifferentialGeometry.Topology.Embedding.image_interior_of_isOpenEmbedding
     E.incoming.terminalRegularOpen.isOpenEmbedding' U
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=
-    E.transition.trace.tubes.exists_capCore_in_cutCore_of_captured_boundary_spheres j
-      cap.nonempty_image_open.some hsmooth
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.exists_capCore_in_cutCore_of_captured_boundary_spheres
+      E.transition.trace.tubes j cap.nonempty_image_open.some hsmooth
       (fun side => hinterior ▸ hinside side)
   exact ⟨b, K, hK, hinterior.symm ▸ hKU, hfront, hcore⟩
 
