@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -30,10 +31,6 @@ local instance carrierSmoothCircle : IsManifold (𝓡∂ 3) ∞ carrierW.Carrier
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
-theorem norm_toE2 (z : ℂ) : ‖cplxEquiv z‖ = ‖z‖ := cplxEquiv.norm_map z
-
-theorem norm_toE2_symm (w : E2) : ‖cplxEquiv.symm w‖ = ‖w‖ := cplxEquiv.symm.norm_map w
-
 def circleBaseOpens : TopologicalSpace.Opens E2 :=
   ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
@@ -54,12 +51,12 @@ def circlePoint (w : circleBaseOpens) (θ : Circle) : carrierW.Carrier :=
     apply (mem_planarSet_iff (Or.inl rfl) _).mpr
     apply (mem_planarModel_two _).mpr
     change ‖cplxEquiv.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖cplxEquiv.symm w.val‖
-    rw [norm_toE2_symm]
+    rw [DifferentialGeometry.Analysis.norm_cplxEquiv_symm]
     constructor <;> linarith [hw.1, hw.2]⟩
 
 theorem rad_circlePoint (w : circleBaseOpens) (θ : Circle) :
     rad (circlePoint w θ) = ‖w.val‖ :=
-  norm_toE2_symm w.val
+  DifferentialGeometry.Analysis.norm_cplxEquiv_symm w.val
 
 theorem circlePoint_mem (w : circleBaseOpens) (θ : Circle) :
     circlePoint w θ ∈ circleDomain := by
@@ -70,7 +67,7 @@ def circleTrivMap (x : circleDomain) : circleBaseOpens × Circle :=
   (⟨cplxEquiv x.val.val.1.down, by
     have hx := x.2
     change 5 / 4 < ‖cplxEquiv x.val.val.1.down‖ ∧ ‖cplxEquiv x.val.val.1.down‖ < 9 / 4
-    rw [norm_toE2]
+    rw [cplxEquiv.norm_map]
     exact hx⟩, x.val.val.2)
 
 def circleTrivInv (q : circleBaseOpens × Circle) : circleDomain :=
@@ -218,7 +215,7 @@ theorem extportCircle_tube (V : Set circleBaseOpens) :
       rw [mem_circleDomain]
       have h := c.2
       change 5 / 4 < ‖c.val‖ ∧ ‖c.val‖ < 9 / 4 at h
-      rw [hcx, norm_toE2] at h
+      rw [hcx, cplxEquiv.norm_map] at h
       exact h
     refine ⟨⟨x, hx⟩, ?_, rfl⟩
     change circleProj ⟨x, hx⟩ ∈ V
@@ -241,7 +238,7 @@ theorem rad_of_mem_fibre {c : circleBaseOpens} {x : carrierW.Carrier}
     (hx : x ∈ extportCircle.fibre c) : rad x = ‖c.val‖ := by
   rw [extportCircle_fibre] at hx
   change cplxEquiv x.val.1.down = c.val at hx
-  rw [← hx, norm_toE2]
+  rw [← hx, cplxEquiv.norm_map]
   rfl
 
 theorem extportCircle_region :
@@ -253,17 +250,17 @@ theorem extportCircle_region :
   · rintro ⟨c, hc, hcx⟩
     have hr : rad x = ‖c.val‖ := by
       change ‖x.val.1.down‖ = _
-      rw [← norm_toE2, hcx]
+      rw [← cplxEquiv.norm_map, hcx]
     rw [Set.mem_ofPred_eq, hr]
     exact hc
   · intro hx
     refine ⟨⟨cplxEquiv x.val.1.down, ?_⟩, ?_, rfl⟩
     · change 5 / 4 < ‖cplxEquiv x.val.1.down‖ ∧ ‖cplxEquiv x.val.1.down‖ < 9 / 4
-      rw [norm_toE2]
+      rw [cplxEquiv.norm_map]
       change 5 / 4 < rad x ∧ rad x < 9 / 4
       constructor <;> linarith [hx.1, hx.2]
     · change 3 / 2 ≤ ‖cplxEquiv x.val.1.down‖ ∧ ‖cplxEquiv x.val.1.down‖ ≤ 2
-      rw [norm_toE2]
+      rw [cplxEquiv.norm_map]
       exact hx
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort

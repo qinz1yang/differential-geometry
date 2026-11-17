@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+public import DifferentialGeometry.Analysis.Calculus.SmoothSign
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.RingTheory.Etale.Weakly
@@ -195,17 +196,6 @@ theorem hasDerivAt_smoothSign (x : ℝ) :
     simp [smoothSign]
   · ring
 
-theorem smoothSign_deriv_nonneg (x : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (x + 1 / 2) := by
-  have := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (x + 1 / 2)
-  positivity
-
-theorem smoothSign_deriv_pos {x : ℝ} (hx : |x| < 1 / 2) :
-    0 < 2 * deriv Real.smoothTransition (x + 1 / 2) := by
-  rw [abs_lt] at hx
-  have := DifferentialGeometry.Topology.smoothTransition_deriv_pos
-    (show 0 < x + 1 / 2 by linarith) (show x + 1 / 2 < 1 by linarith)
-  positivity
-
 def latRadius (x : ℝ) : ℝ := Real.sqrt (1 - x ^ 2)
 
 theorem latRadius_pos {x : ℝ} (hx : |x| < 1) : 0 < latRadius x := by
@@ -316,7 +306,7 @@ theorem bandHeightDeriv_pos (l : ℕ) {x : ℝ} (hx : |x| < 1) : 0 < bandHeightD
   have hR := hostRadius_pos l (seamHeight_gt hx) (by linarith [seamHeight_le x])
   have hR' := hostRadiusDeriv_neg l (seamHeight_gt hx)
   have hL := latRadius_pos hx
-  have hsd := smoothSign_deriv_nonneg x
+  have hsd := DifferentialGeometry.Analysis.Calculus.smoothSign_deriv_nonneg x
   have hxs := mul_smoothSign_nonneg x
   have e : smoothSign x * (hostRadiusDeriv l (seamHeight x) * (4 * (-x / latRadius x))) =
       (x * smoothSign x) * (-hostRadiusDeriv l (seamHeight x)) * (4 / latRadius x) := by
@@ -328,7 +318,7 @@ theorem bandHeightDeriv_pos (l : ℕ) {x : ℝ} (hx : |x| < 1) : 0 < bandHeightD
     have : 0 < -hostRadiusDeriv l (seamHeight x) := by linarith
     positivity
   by_cases hsmall : |x| < 1 / 2
-  · have := smoothSign_deriv_pos hsmall
+  · have := DifferentialGeometry.Analysis.Calculus.smoothSign_deriv_pos hsmall
     have : 0 < 2 * deriv Real.smoothTransition (x + 1 / 2) * hostRadius l (seamHeight x) :=
       mul_pos this hR
     linarith

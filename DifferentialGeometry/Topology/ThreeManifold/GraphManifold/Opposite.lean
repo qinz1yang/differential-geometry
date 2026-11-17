@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryOrientationReversal
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 
@@ -43,16 +44,6 @@ def BoundaryTori.opposite {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C
 
 theorem BoundaryTori.opposite_incompressible_iff {C : CompactCarrier.{u}} {n : ℕ}
     (T : BoundaryTori C n) : T.opposite.incompressible ↔ T.incompressible := Iff.rfl
-
-theorem reversesBoundaryOrientation_opposite {C : CompactCarrier.{u}}
-    {l r : Torus × EuclideanHalfSpace 1 → C.Carrier}
-    (h : ReversesBoundaryOrientation C l r) : ReversesBoundaryOrientation C.opposite l r := by
-  intro t
-  obtain ⟨L, R, hL, hR, ho⟩ := h t
-  refine ⟨L, R, hL, hR, ?_⟩
-  change Orientation.map (Fin 3) L.symm (-C.orientation.orientation (l (t, halfZero))) =
-    -Orientation.map (Fin 3) R.symm (-C.orientation.orientation (r (t, halfZero)))
-  rw [Orientation.map_neg, Orientation.map_neg, ho]
 
 def TorusPairing.opposite {C : CompactCarrier.{u}} (P : TorusPairing C) :
     TorusPairing C.opposite where

@@ -88,4 +88,39 @@ theorem standardHyperbolicCusp_inner (p : CuspHalfSpace)
       Real.exp (-p.2.val 0) * standardCuspTorusMetric.inner p.1 v.1 w.1 :=
   standardHyperbolicCusp.metric_formula p v w
 
+theorem HyperbolicCusp.abs_exp_mul_torusMetric_inner_le (H : HyperbolicCusp) (p : CuspHalfSpace)
+    (a b : TangentSpace halfCollarModel p) :
+    |Real.exp (-(p.2.val 0)) * H.torusMetric.inner p.1 a.1 b.1| ≤
+      Real.sqrt (H.metric.inner p a a) * Real.sqrt (H.metric.inner p b b) := by
+  set c : ℝ := Real.exp (-(p.2.val 0)) with hc
+  have hc0 : 0 < c := Real.exp_pos _
+  have hA := metric_inner_self_nonneg H.torusMetric p.1 a.1
+  have hB := metric_inner_self_nonneg H.torusMetric p.1 b.1
+  have hcs := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic H.torusMetric p.1
+    a.1 b.1
+  have ha : c * H.torusMetric.inner p.1 a.1 a.1 ≤ H.metric.inner p a a := by
+    rw [H.metric_formula]
+    nlinarith [mul_self_nonneg (a.2 0)]
+  have hb : c * H.torusMetric.inner p.1 b.1 b.1 ≤ H.metric.inner p b b := by
+    rw [H.metric_formula]
+    nlinarith [mul_self_nonneg (b.2 0)]
+  calc
+    |c * H.torusMetric.inner p.1 a.1 b.1|
+        = c * |H.torusMetric.inner p.1 a.1 b.1| := by rw [abs_mul, abs_of_pos hc0]
+    _ ≤ c * (Real.sqrt (H.torusMetric.inner p.1 a.1 a.1) *
+          Real.sqrt (H.torusMetric.inner p.1 b.1 b.1)) :=
+        mul_le_mul_of_nonneg_left hcs hc0.le
+    _ = Real.sqrt (c * H.torusMetric.inner p.1 a.1 a.1) *
+          Real.sqrt (c * H.torusMetric.inner p.1 b.1 b.1) := by
+        rw [Real.sqrt_mul hc0.le, Real.sqrt_mul hc0.le]
+        have hcc : Real.sqrt c * Real.sqrt c = c := Real.mul_self_sqrt hc0.le
+        calc
+          c * (Real.sqrt (H.torusMetric.inner p.1 a.1 a.1) *
+              Real.sqrt (H.torusMetric.inner p.1 b.1 b.1))
+              = (Real.sqrt c * Real.sqrt c) * (Real.sqrt (H.torusMetric.inner p.1 a.1 a.1) *
+                Real.sqrt (H.torusMetric.inner p.1 b.1 b.1)) := by rw [hcc]
+          _ = _ := by ring
+    _ ≤ _ := mul_le_mul (Real.sqrt_le_sqrt ha) (Real.sqrt_le_sqrt hb) (Real.sqrt_nonneg _)
+        (Real.sqrt_nonneg _)
+
 end DifferentialGeometry.Geometry.Hyperbolic

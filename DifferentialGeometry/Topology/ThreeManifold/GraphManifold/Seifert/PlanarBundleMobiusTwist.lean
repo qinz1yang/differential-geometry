@@ -123,6 +123,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
 @[expose] public section
 
@@ -139,16 +140,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusCover
 
-theorem tangentChartEquiv_plane (p x : ℂ)
-    (hx : x ∈ (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p).baseSet) :
-    tangentChartEquiv 𝓘(ℝ, ℂ) ℂ p x hx = LinearEquiv.refl ℝ ℂ := by
-  apply LinearEquiv.ext
-  intro v
-  have h1 := Bundle.Trivialization.continuousLinearMapAt_apply_of_mem ℝ
-    (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p) hx v
-  rw [TangentBundle.continuousLinearMapAt_model_space] at h1
-  exact h1.symm
-
 def planeConst : ManifoldOrientation 𝓘(ℝ, ℂ) ℂ 2 where
   dimension_eq := Complex.finrank_real_complex
   orientation _ := Complex.orientation
@@ -156,7 +147,7 @@ def planeConst : ManifoldOrientation 𝓘(ℝ, ℂ) ℂ 2 where
     have hb : ∀ y : ℂ, y ∈ (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p).baseSet := fun y => by
       simp
     refine ⟨univ, isOpen_univ, mem_univ x, fun y _ => hb y, fun y _ => ?_⟩
-    rw [tangentChartEquiv_plane, tangentChartEquiv_plane]
+    rw [DifferentialGeometry.Geometry.tangentChartEquiv_plane, DifferentialGeometry.Geometry.tangentChartEquiv_plane]
     rfl
 
 theorem bijective_mfderiv_annEmb (x : annulusSurface.{u}.Carrier) :
@@ -754,7 +745,7 @@ theorem contMDiff_deckP :
 theorem bijective_mfderiv_pullProj (q : (pullCarrier F hE hrange).Carrier) :
     Function.Bijective (mfderiv (pullCarrier F hE hrange).model C.model
       (fun q : (pullCarrier F hE hrange).Carrier => pullProj F hrange q) q) := by
-  have h := bijective_mfderiv_of_isLocalHomeomorph (I := C.model)
+  have h := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_coveringChartedSpace (I := C.model)
     (isLocalHomeomorph_pullProj F hE hrange) q
   exact h
 
@@ -773,7 +764,7 @@ theorem orientation_map_pullDiff (q : (pullCarrier F hE hrange).Carrier) :
   have h := Manifold.orientation_map_manifoldOrientationPullback C.model C.model
     (finrank_euclideanSpace_fin) (pullProj F hrange)
     (Manifold.covering_projection_contMDiff (isLocalHomeomorph_pullProj F hE hrange) C.model)
-    (bijective_mfderiv_of_isLocalHomeomorph (isLocalHomeomorph_pullProj F hE hrange))
+    (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_coveringChartedSpace (isLocalHomeomorph_pullProj F hE hrange))
     C.orientation q
   exact h
 

@@ -107,6 +107,16 @@ def collarStretchIso {a : ℝ} (ha : 0 ≤ a) : ℝ ≃o ℝ :=
 theorem collarStretchIso_apply {a : ℝ} (ha : 0 ≤ a) (s : ℝ) :
     collarStretchIso ha s = collarStretch a s := rfl
 
+theorem collarStretch_ge {a : ℝ} (ha : 0 ≤ a) (s : ℝ) : s ≤ collarStretch a s := by
+  have h := mul_nonneg ha (Real.smoothTransition.nonneg (2 * s))
+  unfold collarStretch
+  linarith
+
+theorem collarStretchIso_symm_le {a : ℝ} (ha : 0 ≤ a) (u : ℝ) :
+    (collarStretchIso ha).symm u ≤ u := by
+  have h := collarStretch_ge ha ((collarStretchIso ha).symm u)
+  rwa [← collarStretchIso_apply ha, OrderIso.apply_symm_apply] at h
+
 theorem contDiff_collarStretchIso_symm {a : ℝ} (ha : 0 ≤ a) :
     ContDiff ℝ ∞ (collarStretchIso ha).symm :=
   Homeomorph.contDiff_symm_deriv (collarStretchIso ha).toHomeomorph

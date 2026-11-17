@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RestrictCarrier
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -148,28 +149,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
   {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
 
-theorem contMDiffAt_of_comp_inl {f : M ⊕ M' → N} {a : M}
-    (h : ContMDiffAt I J ∞ (f ∘ Sum.inl) a) : ContMDiffAt I J ∞ f (Sum.inl a) := by
-  have hr : ContMDiff I I ∞ (Sum.elim id (fun _ => a) : M ⊕ M' → M) :=
-    ContMDiff.sumElim contMDiff_id contMDiff_const
-  have h1 : ContMDiffAt I J ∞ ((f ∘ Sum.inl) ∘ (Sum.elim id (fun _ => a) : M ⊕ M' → M))
-      (Sum.inl a) := h.comp (Sum.inl a) (hr _)
-  apply h1.congr_of_eventuallyEq
-  filter_upwards [isOpen_range_inl.mem_nhds (Set.mem_range_self a)] with y hy
-  obtain ⟨b, rfl⟩ := hy
-  rfl
-
-theorem contMDiffAt_of_comp_inr {f : M ⊕ M' → N} {a : M'}
-    (h : ContMDiffAt I J ∞ (f ∘ Sum.inr) a) : ContMDiffAt I J ∞ f (Sum.inr a) := by
-  have hr : ContMDiff I I ∞ (Sum.elim (fun _ => a) id : M ⊕ M' → M') :=
-    ContMDiff.sumElim contMDiff_const contMDiff_id
-  have h1 : ContMDiffAt I J ∞ ((f ∘ Sum.inr) ∘ (Sum.elim (fun _ => a) id : M ⊕ M' → M'))
-      (Sum.inr a) := h.comp (Sum.inr a) (hr _)
-  apply h1.congr_of_eventuallyEq
-  filter_upwards [isOpen_range_inr.mem_nhds (Set.mem_range_self a)] with y hy
-  obtain ⟨b, rfl⟩ := hy
-  rfl
-
 def sumInlPD (φ : PartialDiffeomorph J I N M ∞) (x0 : N) :
     PartialDiffeomorph J I N (M ⊕ M') ∞ where
   toFun p := Sum.inl (φ p)
@@ -190,7 +169,7 @@ def sumInlPD (φ : PartialDiffeomorph J I N M ∞) (x0 : N) :
     φ.contMDiffOn_toFun
   contMDiffOn_invFun := by
     rintro _ ⟨b, hb, rfl⟩
-    exact (contMDiffAt_of_comp_inl ((φ.contMDiffOn_invFun.contMDiffAt
+    exact (DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_comp_inl ((φ.contMDiffOn_invFun.contMDiffAt
       (φ.open_target.mem_nhds hb)))).contMDiffWithinAt
 
 def sumInrPD (φ : PartialDiffeomorph J I N M' ∞) (x0 : N) :
@@ -213,7 +192,7 @@ def sumInrPD (φ : PartialDiffeomorph J I N M' ∞) (x0 : N) :
     φ.contMDiffOn_toFun
   contMDiffOn_invFun := by
     rintro _ ⟨b, hb, rfl⟩
-    exact (contMDiffAt_of_comp_inr ((φ.contMDiffOn_invFun.contMDiffAt
+    exact (DifferentialGeometry.Geometry.Manifold.contMDiffAt_of_comp_inr ((φ.contMDiffOn_invFun.contMDiffAt
       (φ.open_target.mem_nhds hb)))).contMDiffWithinAt
 
 end SumHelpers

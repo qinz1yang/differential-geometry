@@ -260,6 +260,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Directional
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DirectionalContraction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DivergenceProduct
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
@@ -19276,6 +19277,7 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
@@ -29447,6 +29449,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassRealiz
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduction
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassWellDefined
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryOrientationReversal
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ComponentTransport
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ConnectedSum

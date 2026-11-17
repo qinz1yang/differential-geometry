@@ -224,19 +224,6 @@ theorem compactSpace_pullTotal : CompactSpace (PullTotal F hrange) := by
   exact isCompact_iff_compactSpace.mp (isClosed_eq ((continuous_cover hE hrange).comp
     continuous_fst) (F.projection.continuous.comp continuous_snd)).isCompact
 
-theorem bijective_mfderiv_of_isLocalHomeomorph {H X Y : Type*} [TopologicalSpace H]
-    {EH : Type*} [NormedAddCommGroup EH] [NormedSpace ℝ EH] {I : ModelWithCorners ℝ EH H}
-    [TopologicalSpace X] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] {p : X → Y}
-    (hp : IsLocalHomeomorph p) (x : X) :
-    letI := Manifold.coveringChartedSpace (H := H) hp
-    Function.Bijective (mfderiv I I p x) := by
-  let := Manifold.coveringChartedSpace (H := H) hp
-  let := Manifold.covering_isManifold hp I
-  obtain ⟨e, he⟩ :=
-    ((Manifold.covering_projection_isLocalDiffeomorph hp I) x).isInvertible_mfderiv (by simp)
-  rw [← he]
-  exact e.bijective
-
 def pullCarrier : CompactCarrier.{u} where
   kind := C.kind
   Carrier := PullTotal F hrange
@@ -252,7 +239,7 @@ def pullCarrier : CompactCarrier.{u} where
     letI := Manifold.covering_isManifold (isLocalHomeomorph_pullProj F hE hrange) C.model
     exact Manifold.manifoldOrientationPullback C.model C.model (finrank_euclideanSpace_fin)
       (pullProj F hrange) (Manifold.covering_projection_contMDiff _ C.model)
-      (bijective_mfderiv_of_isLocalHomeomorph (isLocalHomeomorph_pullProj F hE hrange))
+      (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_coveringChartedSpace (isLocalHomeomorph_pullProj F hE hrange))
       C.orientation
 
 theorem pullCarrier_model : (pullCarrier F hE hrange).model = C.model := rfl

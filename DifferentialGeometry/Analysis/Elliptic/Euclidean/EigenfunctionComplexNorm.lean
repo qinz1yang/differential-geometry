@@ -97,3 +97,12 @@ theorem exists_positive_first_eigenfunction_complex_norm
   exact hmin φ h1 h2 h3
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+namespace DifferentialGeometry.Analysis
+
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+theorem norm_cplxEquiv_symm (w : EuclideanSpace ℝ (Fin 2)) : ‖cplxEquiv.symm w‖ = ‖w‖ :=
+  cplxEquiv.symm.norm_map w
+
+end DifferentialGeometry.Analysis

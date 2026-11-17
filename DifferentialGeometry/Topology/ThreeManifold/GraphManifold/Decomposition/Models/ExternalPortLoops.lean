@@ -123,7 +123,7 @@ theorem loopFace_rad_eq {j : Fin extportCertificate.1.loopFaceCount}
     rw [← globalFaces_zero globalFaces l]
     exact ⟨hcb, hd'⟩
   have hn : ‖(show circleBaseOpens from p.val).val‖ = rad u'.val :=
-    norm_toE2 _
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.cplxEquiv.norm_map _
   rw [← hn]
   exact hz0
 

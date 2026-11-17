@@ -226,4 +226,17 @@ theorem covering_projection_isLocalDiffeomorph :
   }, ?_, fun y _ => (congrFun he y).symm⟩
   exact hp.self_mem_localInverseAt_target
 
+theorem bijective_mfderiv_of_coveringChartedSpace {H X Y : Type*} [TopologicalSpace H]
+    {EH : Type*} [NormedAddCommGroup EH] [NormedSpace ℝ EH] {I : ModelWithCorners ℝ EH H}
+    [TopologicalSpace X] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] {p : X → Y}
+    (hp : IsLocalHomeomorph p) (x : X) :
+    letI := Manifold.coveringChartedSpace (H := H) hp
+    Function.Bijective (mfderiv I I p x) := by
+  let := Manifold.coveringChartedSpace (H := H) hp
+  let := Manifold.covering_isManifold hp I
+  obtain ⟨e, he⟩ :=
+    ((Manifold.covering_projection_isLocalDiffeomorph hp I) x).isInvertible_mfderiv (by simp)
+  rw [← he]
+  exact e.bijective
+
 end DifferentialGeometry.Topology.Manifold

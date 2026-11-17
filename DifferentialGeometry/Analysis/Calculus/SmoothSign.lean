@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 
 @[expose] public section
 
@@ -161,5 +162,17 @@ theorem smoothSign_deriv_eq_zero {r : ℝ} (hr : 0 < r) {u : ℝ} (hu : r / 2 < 
       filter_upwards [gt_mem_nhds (show u < -(r / 2) by linarith)] with v hv
       exact smoothSign_eq_neg_half hr (le_of_lt hv)
     rw [hev.deriv_eq, deriv_const]
+
+theorem smoothSign_deriv_nonneg (x : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (x + 1 / 2) := by
+  have h : 0 ≤ deriv Real.smoothTransition (x + 1 / 2) :=
+    Real.smoothTransition.monotone.deriv_nonneg
+  positivity
+
+theorem smoothSign_deriv_pos {x : ℝ} (hx : |x| < 1 / 2) :
+    0 < 2 * deriv Real.smoothTransition (x + 1 / 2) := by
+  rw [abs_lt] at hx
+  have := DifferentialGeometry.Topology.smoothTransition_deriv_pos
+    (show 0 < x + 1 / 2 by linarith) (show x + 1 / 2 < 1 by linarith)
+  positivity
 
 end DifferentialGeometry.Analysis.Calculus

@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Topology.Manifold.Orientation
 
 @[expose] public section
 
@@ -106,6 +108,16 @@ theorem contMDiffOn_source_partialWithin {r : V → M} {U : Set V}
 theorem continuous_tangentFibre_real :
     Continuous fun v : TangentBundle 𝓘(ℝ, ℝ) ℝ => (v.2 : ℝ) :=
   continuous_snd.comp (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).continuous
+
+theorem tangentChartEquiv_plane (p x : ℂ)
+    (hx : x ∈ (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p).baseSet) :
+    tangentChartEquiv 𝓘(ℝ, ℂ) ℂ p x hx = LinearEquiv.refl ℝ ℂ := by
+  apply LinearEquiv.ext
+  intro v
+  have h1 := Bundle.Trivialization.continuousLinearMapAt_apply_of_mem ℝ
+    (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p) hx v
+  rw [TangentBundle.continuousLinearMapAt_model_space] at h1
+  exact h1.symm
 
 end DifferentialGeometry.Geometry
 

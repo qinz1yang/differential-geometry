@@ -51,7 +51,8 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-open DifferentialGeometry.Topology.Manifold (collarStretch collarStretchIso)
+open DifferentialGeometry.Topology.Manifold
+  (collarStretch collarStretchIso collarStretchIso_symm_le)
 
 def compress (l : ℝ) {a : ℝ} (ha : 0 ≤ a) (τ : ℝ) : ℝ :=
   -l * (collarStretchIso ha).symm (-τ / l)
@@ -84,16 +85,6 @@ theorem contDiff_compress (ha : 0 ≤ a) : ContDiff ℝ ∞ (compress l ha) :=
 theorem contDiff_compressInv : ContDiff ℝ ∞ (compressInv l a) :=
   contDiff_const.mul ((DifferentialGeometry.Topology.Manifold.contDiff_collarStretch a).comp
     (contDiff_id.neg.div_const l))
-
-theorem collarStretch_ge (ha : 0 ≤ a) (s : ℝ) : s ≤ collarStretch a s := by
-  have h := mul_nonneg ha (Real.smoothTransition.nonneg (2 * s))
-  unfold collarStretch
-  linarith
-
-theorem collarStretchIso_symm_le (ha : 0 ≤ a) (u : ℝ) : (collarStretchIso ha).symm u ≤ u := by
-  have h := collarStretch_ge ha ((collarStretchIso ha).symm u)
-  rwa [← DifferentialGeometry.Topology.Manifold.collarStretchIso_apply ha,
-    OrderIso.apply_symm_apply] at h
 
 theorem compress_of_nonneg (hl : 0 < l) (ha : 0 ≤ a) {τ : ℝ} (hτ : 0 ≤ τ) :
     compress l ha τ = τ := by

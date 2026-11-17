@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Directional
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
@@ -82,24 +83,6 @@ theorem foldMap_of_not_lens {z : ℂ} (h0 : ¬ 3 / 5 < heightOne z.re z.im)
     foldMap z = cornerInf z := by
   simp only [foldMap, h0, h1, h, ↓reduceIte]
 
-theorem fderiv_apply_one_of_hasDerivAt {F : ℂ → ℂ} {z Dx : ℂ} (hF : DifferentiableAt ℝ F z)
-    (h : HasDerivAt (fun t : ℝ => F (z + t)) Dx 0) : fderiv ℝ F z 1 = Dx := by
-  have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ)) 1 0 := by
-    simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).const_add z)
-  have hF' : HasFDerivAt F (fderiv ℝ F z) (z + ((0 : ℝ) : ℂ)) := by simpa using hF.hasFDerivAt
-  have hc := hF'.comp_hasDerivAt (0 : ℝ) hl
-  simpa using hc.unique h
-
-theorem fderiv_apply_I_of_hasDerivAt {F : ℂ → ℂ} {z Dy : ℂ} (hF : DifferentiableAt ℝ F z)
-    (h : HasDerivAt (fun t : ℝ => F (z + t * Complex.I)) Dy 0) :
-    fderiv ℝ F z Complex.I = Dy := by
-  have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * Complex.I) Complex.I 0 := by
-    simpa using (((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const Complex.I).const_add z)
-  have hF' : HasFDerivAt F (fderiv ℝ F z) (z + ((0 : ℝ) : ℂ) * Complex.I) := by
-    simpa using hF.hasFDerivAt
-  have hc := hF'.comp_hasDerivAt (0 : ℝ) hl
-  simpa using hc.unique h
-
 theorem det_fderiv_eq_of_partials {F : ℂ → ℂ} {z Dx Dy : ℂ} (hF : DifferentiableAt ℝ F z)
     (hx : HasDerivAt (fun t : ℝ => F (z + t)) Dx 0)
     (hy : HasDerivAt (fun t : ℝ => F (z + t * Complex.I)) Dy 0) :
@@ -107,7 +90,8 @@ theorem det_fderiv_eq_of_partials {F : ℂ → ℂ} {z Dx Dy : ℂ} (hF : Differ
   rw [ContinuousLinearMap.det, Geometry.complex_linearMap_det]
   change (fderiv ℝ F z 1).re * (fderiv ℝ F z Complex.I).im -
     (fderiv ℝ F z Complex.I).re * (fderiv ℝ F z 1).im = _
-  rw [fderiv_apply_one_of_hasDerivAt hF hx, fderiv_apply_I_of_hasDerivAt hF hy]
+  rw [DifferentialGeometry.Analysis.fderiv_apply_one_of_hasDerivAt hF hx,
+    DifferentialGeometry.Analysis.fderiv_apply_I_of_hasDerivAt hF hy]
 
 theorem polar_partials_det (ρ ρ' a b A : ℝ) :
     ((ρ : ℂ) * a * Complex.I * Complex.exp (Complex.I * A)).re *
