@@ -12,6 +12,9 @@ public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Analysis.ODE.IndexForm.Chain
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+public import DifferentialGeometry.Geometry.Metric.Defs
 
 @[expose] public section
 
@@ -669,12 +672,6 @@ private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpa
     (Filter.Eventually.of_forall fun w => ?_)
   simp only [Function.comp_apply, add_sub_cancel]
 
-theorem lVelocity_eq_of_eventuallyEq {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
-    (lVelocity (I := ThreeModel) γ t : ThreeSpace) = lVelocity (I := ThreeModel) δ t := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
-  with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
-
 def boundaryAccel (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X) (k : ℕ) (s : ℝ) : ℝ :=
   ((ch.W k).S.base.metric (T - s ^ 2)).inner (f k 0 s)
     (covDerivAlong (I := ThreeModel) ((ch.W k).S.base.metric (T - s ^ 2)) (fun u => f k u s)
@@ -710,19 +707,19 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
     filter_upwards [hcurve.eventuallyEq_nhds] with u hu
     rw [← lVelocity_comp_of_isLocalDiffeomorph hF₁ ((hσ₁ u).mdifferentiableAt (by norm_num)),
       ← lVelocity_comp_of_isLocalDiffeomorph hF₂ ((hσ₂ u).mdifferentiableAt (by norm_num))]
-    exact lVelocity_eq_of_eventuallyEq hu
+    exact DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hu
   have hacc₁ := mfderiv_covDerivAlong_of_isLocalDiffeomorph
     ((ch.W k).S.base.metric (T - c ^ 2)) (H.stageMetric (ch.bottom hk').val (T - c ^ 2)) hF₁
     (fun x v w => by rw [hm₁, localPullMetric_inner]) (fun u => f k u c)
     (fun u => lVelocity (I := ThreeModel) (fun w => f k w c) u)
     ((hσ₁ 0).mdifferentiableAt (by norm_num))
-    (differentiableAt_chartRepAt_lVelocity _ _ ((hσ₁ 0).of_le (by norm_num)))
+    (differentiableAt_chartRepAt_curveVelocity (I := ThreeModel) (γ := fun u => f k u c) (t := 0) ((hσ₁ 0).of_le (by norm_num)))
   have hacc₂ := mfderiv_covDerivAlong_of_isLocalDiffeomorph
     ((ch.W (k + 1)).S.base.metric (T - c ^ 2)) (H.stageMetric (ch.top hk).val (T - c ^ 2))
     hF₂ (fun x v w => by rw [hm₂, localPullMetric_inner]) (fun u => f (k + 1) u c)
     (fun u => lVelocity (I := ThreeModel) (fun w => f (k + 1) w c) u)
     ((hσ₂ 0).mdifferentiableAt (by norm_num))
-    (differentiableAt_chartRepAt_lVelocity _ _ ((hσ₂ 0).of_le (by norm_num)))
+    (differentiableAt_chartRepAt_curveVelocity (I := ThreeModel) (γ := fun u => f (k + 1) u c) (t := 0) ((hσ₂ 0).of_le (by norm_num)))
   have hγeq : (F₁ ∘ f k 0) =ᶠ[𝓝 c] (F₂ ∘ f (k + 1) 0) := by
     filter_upwards [isOpen_Ioo.mem_nhds (ch.node k hk).1,
       isOpen_Ioo.mem_nhds (ch.node k hk).2] with s h₁ h₂
@@ -743,7 +740,7 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
     exact DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve _ _ _ hcurve hvel
   · rw [← lVelocity_comp_of_isLocalDiffeomorph hF₁ hsm₁,
       ← lVelocity_comp_of_isLocalDiffeomorph hF₂ hsm₂]
-    exact lVelocity_eq_of_eventuallyEq hγeq
+    exact DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hγeq
 
 end SecondVariation
 
@@ -980,7 +977,7 @@ theorem exists_isSmoothVariation_succ (V : ch.Field) {k : ℕ} (hk : k + 1 < ch.
       (by norm_num))
     have h3 : (lVelocity (I := ThreeModel) (F₂ ∘ σ) 0 : ThreeSpace) =
         lVelocity (I := ThreeModel) (F₁ ∘ fun u => g u c) 0 :=
-      lVelocity_eq_of_eventuallyEq hσF
+      DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq hσF
     rw [h1, h2] at h3
     refine h3.trans ?_
     exact (mfderiv_congr_point (hg0 c) _ _ hgV).trans (hVg k hk)

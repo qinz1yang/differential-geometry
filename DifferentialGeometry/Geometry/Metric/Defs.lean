@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 public import Mathlib.Algebra.Order.Chebyshev
@@ -193,3 +194,18 @@ theorem lVelocity_affine_eq_mfderiv {β : P × ℝ → M} {V : Set P} {K : Set �
 end Affine
 
 end DifferentialGeometry.RicciFlow.Perelman
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open Set Function Filter Manifold Bundle
+open scoped _root_.Topology Manifold ContDiff
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem lVelocity_eq_of_eventuallyEq {N : Type*} [TopologicalSpace N]
+    [ChartedSpace ThreeSpace N] {γ δ : ℝ → N} {t : ℝ} (h : γ =ᶠ[𝓝 t] δ) :
+    (lVelocity (I := ThreeModel) γ t : ThreeSpace) = lVelocity (I := ThreeModel) δ t := by
+  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
+  with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
+
+end DifferentialGeometry.Geometry.Metric

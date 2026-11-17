@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 
 @[expose] public section
 
@@ -415,7 +416,7 @@ theorem lRegularizedAction_second_variation
     D.regular_isOpen.preimage (continuous_const.sub continuous_fst)
   have hQ2 : ContDiffOn Real 2 Q W := by
     simpa only [Q, W, alpha, Y] using
-      contDiffOn_two_metric_inner_variation_field (I := I) S T f hS.smoothMetric hf 0
+      DifferentialGeometry.Geometry.Curvature.contDiffOn_two_metric_inner_variation_field (I := I) S T f hS.smoothMetric hf 0
   have hdQ : ContDiffOn Real 1 dQ W := by
     have hfd : ContDiffOn Real 1 (fderiv Real Q) W :=
       hQ2.fderiv_of_isOpen hWopen (by norm_num)

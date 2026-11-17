@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
 public import Mathlib.Algebra.Ring.IsFormallyReal
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 @[expose] public section
 
@@ -91,22 +92,6 @@ private theorem cov_sq_smul
   change covDerivAlong (I := I) g (squareReparametrization gamma)
     (fun r : Real ↦ (2 * r) • V (r ^ 2)) s = _
   exact hprod
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-theorem differentiableAt_chartRepAt_lVelocity
-    (gamma : Real → M) (s : Real)
-    (hgamma : ContMDiffAt 𝓘(Real, Real) I 2 gamma s) :
-    DifferentiableAt Real
-      (chartRepAt (I := I) gamma
-        (fun r : Real ↦ lVelocity (I := I) gamma r) s) s := by
-  change DifferentiableAt Real
-    (fun u : Real ↦
-      (trivializationAt E (TangentSpace I) (gamma s)).continuousLinearMapAt
-        Real (gamma u) (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))) s
-  exact DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
-    (I := I) gamma s hgamma
 
 noncomputable def lJacobiVelocity
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
@@ -268,7 +253,7 @@ private theorem lPair_second_eq
   have hPZ : P s = Z s := by
     rfl
   obtain ⟨Wb, hWs, hWdiff⟩ :=
-    exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) alpha s halpha.continuousAt W
+    DifferentialGeometry.Geometry.exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) alpha s halpha.continuousAt W
   have hchart : DifferentiableAt Real
       (chartCurve (I := I) (alpha s) alpha) s := by
     change DifferentiableAt Real (extChartAt I (alpha s) ∘ alpha) s

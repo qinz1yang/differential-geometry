@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
+public import DifferentialGeometry.Geometry.Metric.Defs
 
 @[expose] public section
 
@@ -314,7 +315,7 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
     exact congrArg _ (ch.toLWindowChain.bottom_eq_top hk)
   have hvel := (lVelocity_comp_of_isLocalDiffeomorph ((ch.W k).localDiffeomorph (ch.bottom hk'))
     ((ch.contMDiff k).mdifferentiableAt (by simp) (x := c))).symm.trans
-    ((LWindowChain.lVelocity_eq_of_eventuallyEq (ch.comp_eventuallyEq_node hk)).trans
+    ((DifferentialGeometry.Geometry.Metric.lVelocity_eq_of_eventuallyEq (ch.comp_eventuallyEq_node hk)).trans
       (lVelocity_comp_of_isLocalDiffeomorph ((ch.W (k + 1)).localDiffeomorph (ch.top hk))
         ((ch.contMDiff (k + 1)).mdifferentiableAt (by simp) (x := c))))
   have hI : ((ch.W k).S.base.metric (T - c ^ 2)).inner (ch.γ k c)

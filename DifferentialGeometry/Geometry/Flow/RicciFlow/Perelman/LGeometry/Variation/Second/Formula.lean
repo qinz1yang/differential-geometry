@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 @[expose] public section
 
@@ -170,7 +171,7 @@ theorem lLength_second_variation
       change DifferentiableAt Real
         (chartRepAt (I := I) (fun u : Real ↦ f u tau)
           (fun u : Real ↦ lVelocity (I := I) (fun v : Real ↦ f v tau) u) 0) 0
-      exact differentiableAt_chartRepAt_lVelocity (I := I) (fun u : Real ↦ f u tau) 0 hslice
+      exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := fun u : Real ↦ f u tau) (t := 0) hslice
     have hpoint := hasDerivAt_lEulerPair_variation_of_hasLEquationAt (I := I) S hS T f hf tau
       (hgeo.pos htau) (ht tau htau) W hW (hgeo.at htau)
     have hweighted : HasDerivAt (fun u : Real => Eul (u, tau))

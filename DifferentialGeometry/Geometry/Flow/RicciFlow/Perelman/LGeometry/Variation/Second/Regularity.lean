@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
 
 @[expose] public section
 
@@ -100,7 +102,7 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
   have hA : DifferentiableAt Real
       (chartRepAt (I := I) (F 0)
         (fun r : Real ↦ lVelocity (I := I) (F 0) r) s) s := by
-    exact differentiableAt_chartRepAt_lVelocity (I := I) (F 0) s hF02
+    exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := F 0) (t := s) hF02
   have hA_sq : DifferentiableAt Real
       (chartRepAt (I := I) (squareReparametrization gamma)
         (fun r : Real ↦ lVelocity (I := I) (squareReparametrization gamma) r) s) s := by
@@ -150,7 +152,7 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
     simpa only [c] using
       lRegularizedEuler_sq (I := I) S T gamma s DW hs
         (hgamma.mdifferentiableAt (by norm_num))
-        (differentiableAt_chartRepAt_lVelocity (I := I) gamma (s ^ 2)
+        (differentiableAt_chartRepAt_curveVelocity (I := I) (γ := gamma) (t := s ^ 2)
           (hgamma.contMDiffAt.of_le (by norm_num)))
   have hscale (u : Real) :
       c * lEulerPair S T (f u) (s ^ 2) (W u) =
@@ -160,7 +162,7 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
     simpa only [c] using
       lRegularizedEuler_sq (I := I) S T (f u) s (W u) hs
         ((hcurve u).mdifferentiableAt (by norm_num))
-        (differentiableAt_chartRepAt_lVelocity (I := I) (f u) (s ^ 2)
+        (differentiableAt_chartRepAt_curveVelocity (I := I) (γ := f u) (t := s ^ 2)
           ((hcurve u).contMDiffAt.of_le (by norm_num)))
   have hfun :
       (fun u : Real ↦ lRegularizedEulerPair S T (F u) s (W u)) =
@@ -378,7 +380,7 @@ theorem hasDerivAt_integral_lEulerPair_variation
       change DifferentiableAt Real
         (chartRepAt (I := I) (fun u : Real ↦ f u tau)
           (fun u : Real ↦ lVelocity (I := I) (fun v : Real ↦ f v tau) u) 0) 0
-      exact differentiableAt_chartRepAt_lVelocity (I := I) (fun u : Real ↦ f u tau) 0 hslice
+      exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := fun u : Real ↦ f u tau) (t := 0) hslice
     have hpoint := hasDerivAt_lEulerPair_variation_of_hasLEquationAt (I := I)
       S hS T f hf tau (hgeo.pos htau) (ht tau htau)
       W hW (hgeo.at htau)
@@ -468,105 +470,6 @@ theorem lLength_second_variation_eq_integral_lJacobiPair
   rw [hfun]
   simpa only [L, Eul] using hEul
 
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem contDiffOn_two_metric_inner_variation_field
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (f : Real → Real → M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hf : IsSmoothVariation (I := I) f) (u : Real) :
-    ContDiffOn Real 2
-      (fun p : Real × Real =>
-        (S.base.metric (T - p.1)).inner (f u p.2)
-          (lVelocity (I := I) (fun v : Real => f v p.2) u)
-          (lVelocity (I := I) (fun v : Real => f v p.2) u))
-      {p : Real × Real | T - p.1 ∈ D.regular} := by
-  have hswap : IsSmoothVariation (I := I)
-      (fun a b : Real => f b a) := by
-    exact (hf : ContMDiff _ _ _ _).comp
-      (contMDiff_snd.prodMk contMDiff_fst)
-  have hYone : ContMDiff 𝓘(Real, Real) (I.prod 𝓘(Real, E)) (7 : ℕ)
-      (fun tau : Real =>
-        (TotalSpace.mk' E (E := TangentSpace I) (f u tau)
-          (lVelocity (I := I) (fun v : Real => f v tau) u) :
-            TangentBundle I M)) := by
-    have hbase := velocity_totalSpace_contMDiff
-      (I := I) (M := M) (fun a b : Real => f b a) hswap
-    have hcomp := hbase.comp
-      (contMDiff_id.prodMk contMDiff_const : ContMDiff 𝓘(Real, Real)
-        (𝓘(Real, Real).prod 𝓘(Real, Real)) (7 : ℕ)
-        (fun tau : Real => (tau, u)))
-    simpa only [lVelocity, Function.comp_def, id_eq] using hcomp
-  have hYall : ContMDiff
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) (I.prod 𝓘(Real, E)) (7 : ℕ)
-      (fun p : Real × Real =>
-        (TotalSpace.mk' E (E := TangentSpace I) (f u p.2)
-          (lVelocity (I := I) (fun v : Real => f v p.2) u) :
-            TangentBundle I M)) := by
-    have hcomp := hYone.comp
-      (contMDiff_snd : ContMDiff
-        (𝓘(Real, Real).prod 𝓘(Real, Real)) 𝓘(Real, Real) (7 : ℕ)
-        (fun p : Real × Real => p.2))
-    simpa only [Function.comp_def] using hcomp
-  have hbaseAll : ContMDiff
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) I (8 : ℕ)
-      (fun p : Real × Real => f u p.2) := by
-    exact (hf : ContMDiff _ _ (8 : ℕ) _).comp
-      (contMDiff_const.prodMk contMDiff_snd)
-  intro p hp
-  have hbaseAt : ContMDiffAt
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) I (2 : WithTop ℕ∞)
-      (fun q : Real × Real => f u q.2) p :=
-    hbaseAll.contMDiffAt.of_le (by norm_num)
-  have harg : ContMDiffAt
-      (𝓘(Real, Real).prod 𝓘(Real, Real))
-      (𝓘(Real, Real).prod I) (2 : WithTop ℕ∞)
-      (fun q : Real × Real => (T - q.1, f u q.2)) p :=
-    (contMDiffAt_const.sub contMDiffAt_fst).prodMk hbaseAt
-  have hmetric₀ := hG.metricCLMSmoothAt
-    (t := T - p.1) (x := f u p.2) (D.regular_isOpen.mem_nhds hp)
-  have hmetric : ContMDiffAt
-      (𝓘(Real, Real).prod 𝓘(Real, Real))
-      (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) (2 : WithTop ℕ∞)
-      (fun q : Real × Real =>
-        TotalSpace.mk' (E →L[Real] E →L[Real] Real)
-          (E := fun y => TangentSpace I y →L[Real]
-            TangentSpace I y →L[Real] Real)
-          (f u q.2) ((S.base.metric (T - q.1)).inner (f u q.2))) p := by
-    simpa only [SolutionOn.family_metric, Function.comp_def] using
-      (hmetric₀.of_le (by
-        change (↑(2 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-        exact WithTop.coe_le_coe.mpr le_top)).comp p harg
-  have hY : ContMDiffAt
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) (I.prod 𝓘(Real, E))
-      (2 : WithTop ℕ∞)
-      (fun q : Real × Real =>
-        (TotalSpace.mk' E (E := TangentSpace I) (f u q.2)
-          (lVelocity (I := I) (fun v : Real => f v q.2) u) :
-            TangentBundle I M)) p :=
-    hYall.contMDiffAt.of_le (by norm_num)
-  have htotal := ContMDiffAt.clm_bundle_apply₂
-    (E₁ := fun y : M => TangentSpace I y)
-    (E₂ := fun y : M => TangentSpace I y)
-    (E₃ := fun _ : M => Real) hmetric hY hY
-  have hscalar : ContMDiffAt
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) 𝓘(Real, Real)
-      (2 : WithTop ℕ∞)
-      (fun q : Real × Real =>
-        (S.base.metric (T - q.1)).inner (f u q.2)
-          (lVelocity (I := I) (fun v : Real => f v q.2) u)
-          (lVelocity (I := I) (fun v : Real => f v q.2) u)) p := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
-    convert htotal.2 using 1 ; rfl
-  have hcd : ContDiffAt Real 2
-      (fun q : Real × Real =>
-        (S.base.metric (T - q.1)).inner (f u q.2)
-          (lVelocity (I := I) (fun v : Real => f v q.2) u)
-          (lVelocity (I := I) (fun v : Real => f v q.2) u)) p := by
-    rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,
-      ← chartedSpaceSelf_prod]
-    exact hscalar
-  exact hcd.contDiffWithinAt
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -588,7 +491,7 @@ private theorem lVarNorm_c2
       (lVelocity (I := I) (fun v : Real => f v p.2) u)
   have hQ : ContDiffOn Real 2 Q
       {p : Real × Real | T - p.1 ∈ D.regular} := by
-    simpa only [Q] using contDiffOn_two_metric_inner_variation_field S T f hG hf u
+    simpa only [Q] using DifferentialGeometry.Geometry.Curvature.contDiffOn_two_metric_inner_variation_field S T f hG hf u
   have hdiag : ContDiffOn Real 2
       (fun tau : Real => (tau, tau)) V :=
     contDiffOn_id.prodMk contDiffOn_id
@@ -628,7 +531,7 @@ private theorem lVarRicci_c1
     D.regular_isOpen.preimage (continuous_const.sub continuous_fst)
   have hQ2 : ContDiffOn Real 2 Q W := by
     simpa only [Q, W] using
-      contDiffOn_two_metric_inner_variation_field S T f hS.smoothMetric hf u
+      DifferentialGeometry.Geometry.Curvature.contDiffOn_two_metric_inner_variation_field S T f hS.smoothMetric hf u
   have hdQ : ContDiffOn Real 1 dQ W := by
     have hfd : ContDiffOn Real 1 (fderiv Real Q) W :=
       hQ2.fderiv_of_isOpen hWopen (by norm_num)
@@ -723,7 +626,7 @@ theorem differentiableAt_chartRepAt_lJacobiVelocity_variation_field
   have hA : DifferentiableAt Real
       (chartRepAt (I := I) (F 0)
         (fun r : Real => lVelocity (I := I) (F 0) r) s) s := by
-    exact differentiableAt_chartRepAt_lVelocity (I := I) (F 0) s hF02
+    exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := F 0) (t := s) hF02
   have hA_sq : DifferentiableAt Real
       (chartRepAt (I := I) (squareReparametrization gamma)
         (fun r : Real ↦ lVelocity (I := I) (squareReparametrization gamma) r) s) s := by

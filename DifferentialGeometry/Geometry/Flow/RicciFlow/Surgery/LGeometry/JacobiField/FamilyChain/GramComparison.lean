@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.IndexTrace
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 
 @[expose] public section
 
@@ -342,7 +343,7 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
         (ch.jacobiField i k₀ v) (ch.jacobiField i' k₀ v) := by
       ext i j
       exact metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) g x _ _
-    have h := trace_inv_gram_mul_eq_sum_orthonormal
+    have h := _root_.trace_inv_gram_mul_eq_sum_orthonormal
       (ContinuousLinearMap.toLinearMap₁₂ (g.inner x))
       (ContinuousLinearMap.toLinearMap₁₂ (ricciTensor (I := ThreeModel) g x))
       (fun i => ch.jacobiField i k₀ v) (fun l => P l k₀ v) hspan hON

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 @[expose] public section
 
@@ -141,7 +142,7 @@ theorem hasLJacobiAt_lExp
   have hA : DifferentiableAt Real
       (chartRepAt (I := I) delta
         (fun r : Real ↦ lVelocity (I := I) delta r) s) s := by
-    exact differentiableAt_chartRepAt_lVelocity (I := I) delta s hdelta2
+    exact differentiableAt_chartRepAt_curveVelocity (I := I) (γ := delta) (t := s) hdelta2
   have hcurve : Set.EqOn alpha delta (Set.Ioi 0) := by
     intro r hr
     simp only [alpha, delta, gamma, squareReparametrization, lExp]

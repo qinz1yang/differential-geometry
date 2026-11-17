@@ -1356,3 +1356,46 @@ theorem chartRepAtBase_differentiableWithinAt
   rw [(trivializationAt E (TangentSpace I) (γ t)).coe_linearMapAt_of_mem hmem]
 
 end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+namespace DifferentialGeometry.Geometry
+
+open Set Function Filter Manifold Bundle
+open scoped _root_.Topology Manifold ContDiff
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+theorem exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt
+    (beta : Real → M) (s : Real) (hbeta : ContinuousAt beta s)
+    (W0 : TangentSpace I (beta s)) :
+    ∃ W : (u : Real) → TangentSpace I (beta u),
+      W s = W0 ∧
+        DifferentiableAt Real (chartRepAt (I := I) beta W s) s := by
+  let x : M := beta s
+  let e := trivializationAt E (TangentSpace I : M → Type _) x
+  let w : E := e.continuousLinearMapAt Real x W0
+  let W : (u : Real) → TangentSpace I (beta u) :=
+    fun u ↦ e.symmL Real (beta u) w
+  have hxbase : x ∈ e.baseSet :=
+    FiberBundle.mem_baseSet_trivializationAt E
+      (TangentSpace I : M → Type _) x
+  have hWzero : W s = W0 := by
+    change e.symmL Real (beta s) (e.continuousLinearMapAt Real x W0) = W0
+    exact e.symmL_continuousLinearMapAt (R := Real) hxbase W0
+  have hpre : {u : Real | beta u ∈ e.baseSet} ∈ 𝓝 s :=
+    hbeta.preimage_mem_nhds
+      (e.open_baseSet.mem_nhds (by simpa only [x] using hxbase))
+  have hWrep : chartRepAt (I := I) beta W s =ᶠ[𝓝 s]
+      fun _ : Real ↦ w := by
+    filter_upwards [hpre] with u hu
+    change e.continuousLinearMapAt Real (beta u)
+      (e.symmL Real (beta u) w) = w
+    exact e.continuousLinearMapAt_symmL (R := Real) hu w
+  refine ⟨W, hWzero, ?_⟩
+  exact (differentiableAt_const (c := w)).congr_of_eventuallyEq hWrep
+
+end DifferentialGeometry.Geometry

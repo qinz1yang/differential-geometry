@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.TensorDerivativeAlong
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Transport.BackwardConnection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Order.CompletePartialOrder
 
@@ -314,38 +315,6 @@ private theorem lRegularized_ricci_deriv
     fin_cases q <;> rfl
   · rw [Fin.sum_univ_two, hupdate0, hupdate1]
 
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt
-    (beta : Real → M) (s : Real) (hbeta : ContinuousAt beta s)
-    (W0 : TangentSpace I (beta s)) :
-    ∃ W : (u : Real) → TangentSpace I (beta u),
-      W s = W0 ∧
-        DifferentiableAt Real (chartRepAt (I := I) beta W s) s := by
-  let x : M := beta s
-  let e := trivializationAt E (TangentSpace I : M → Type _) x
-  let w : E := e.continuousLinearMapAt Real x W0
-  let W : (u : Real) → TangentSpace I (beta u) :=
-    fun u ↦ tangentConstInChart (I := I) x w (beta u)
-  have hxbase : x ∈ e.baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E
-      (TangentSpace I : M → Type _) x
-  have hWzero : W s = W0 := by
-    change tangentConstInChart (I := I) x
-      (e.continuousLinearMapAt Real x W0) x = W0
-    exact tangentConstInChart_self_continuousLinearMapAt (I := I) x W0
-  have hpre : {u : Real | beta u ∈ e.baseSet} ∈ 𝓝 s :=
-    hbeta.preimage_mem_nhds
-      (e.open_baseSet.mem_nhds (by simpa only [x] using hxbase))
-  have hWrep : chartRepAt (I := I) beta W s =ᶠ[𝓝 s]
-      fun _ : Real ↦ w := by
-    filter_upwards [hpre] with u hu
-    change e.continuousLinearMapAt Real (beta u)
-      (e.symmL Real (beta u) w) = w
-    exact e.continuousLinearMapAt_symmL (R := Real) hu w
-  refine ⟨W, hWzero, ?_⟩
-  exact (differentiableAt_const (c := w)).congr_of_eventuallyEq hWrep
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
@@ -956,7 +925,7 @@ theorem lRegularizedVar_jacobiAt
   dsimp only
   refine ⟨hcentral, hYdiff, hDYdiff, ?_⟩
   intro W0
-  rcases exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) beta 0 hbeta.continuousAt W0 with
+  rcases DifferentialGeometry.Geometry.exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) beta 0 hbeta.continuousAt W0 with
     ⟨W, hWzero, hWdiff⟩
   have hderiv := lRegularizedEuler_deriv (I := I) S T s f W hf hWdiff
   have hEulerZero :
@@ -1795,7 +1764,7 @@ theorem lRegularizedJacobi_dyn_eq
   have hPZ : P s = Z s := by
     rfl
   obtain ⟨Wb, hWs, hWdiff⟩ :=
-    exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) alpha s halpha_s.continuousAt W
+    DifferentialGeometry.Geometry.exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) alpha s halpha_s.continuousAt W
   have hchart : DifferentiableAt Real
       (chartCurve (I := I) (alpha s) alpha) s := by
     change DifferentiableAt Real (extChartAt I (alpha s) ∘ alpha) s
