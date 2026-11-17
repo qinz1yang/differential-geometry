@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceRateBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
 public import DifferentialGeometry.Analysis.Asymptotics.Composition
@@ -93,15 +94,6 @@ theorem eventually_windowDelta_le (H : ℕ → ObservedHistory.{u}) {q : CutoffP
   filter_upwards [hmain] with k hk e hae
   exact hk _ hae.le
 
-theorem three_div_le_of_tendsto {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
-    (hRlim : Tendsto R atTop atTop) :
-    ∀ᶠ k in atTop, 3 / (1 : ℝ) ^ 2 ≤ 2 * (Qb * R k) := by
-  filter_upwards [hRlim.eventually_ge_atTop (3 / 2)] with k hk
-  have h1 : (3 : ℝ) / 1 ^ 2 = 3 := by norm_num
-  have h2 := mul_le_mul hQb hk (by norm_num) (by linarith)
-  rw [h1]
-  linarith
-
 theorem hscale_eventually_of_windowNeck (H : ℕ → ObservedHistory.{u})
     {p : ℕ → CutoffParameters} {T₀ a R r : ℕ → ℝ} {Qb Λ : ℝ} (hQb : 1 ≤ Qb)
     (hΛ : ∀ k, (p k).recenterConstant ≤ Λ)
@@ -151,7 +143,7 @@ theorem hscale_eventually_rescale (H : ℕ → ObservedHistory.{u}) {q : CutoffP
   hscale_eventually_of_windowNeck H (p := fun k => q.rescale (c k) (hc k))
     (r := fun _ => 1) (Λ := q.recenterConstant) hQb (fun _ => le_rfl) records
     (fun _ hε => eventually_windowDelta_le_rescale H hc hδlim hca hε) hW
-    (three_div_le_of_tendsto hQb hRlim)
+    (DifferentialGeometry.Analysis.Asymptotics.three_div_le_of_tendsto hQb hRlim)
 
 theorem not_windowBudget_of_TnLine {Qb d : ℝ} (hQb : 1 ≤ Qb) (hd0 : 0 < d) (hd1 : d < 1) :
     ∃ ρ : ℝ → ℝ, Antitone ρ ∧ (∀ t, 0 < ρ t) ∧ ρ 1 = d ^ 2 ∧

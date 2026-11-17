@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
 
 @[expose] public section
@@ -39,31 +40,6 @@ theorem rNext_lower_of_explicit {R q cMax rSupply : ℝ}
     rw [Real.sqrt_inv, inv_eq_one_div]
     exact div_le_div_of_nonneg_right (min_le_left _ _) hs
   · exact (min_le_right _ _).trans (div_le_div_of_nonneg_right (min_le_right _ _) hs)
-
-theorem le_mul_of_min_lower {rad r c q K : ℝ} (hrad : 0 < rad) (hc : 0 < c) (hq : 0 < q)
-    (hlower : min rad (c / Real.sqrt q) ≤ r) (hscaled : q * rad ^ 2 ≤ K) :
-    rad ≤ max 1 (Real.sqrt K / c) * r := by
-  have hsq : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
-  have hcq : 0 < c / Real.sqrt q := div_pos hc hsq
-  have hr : 0 < r := (lt_min hrad hcq).trans_le hlower
-  rcases le_total rad (c / Real.sqrt q) with h | h
-  · rw [min_eq_left h] at hlower
-    calc rad ≤ r := hlower
-      _ = 1 * r := (one_mul r).symm
-      _ ≤ max 1 (Real.sqrt K / c) * r := mul_le_mul_of_nonneg_right (le_max_left _ _) hr.le
-  · rw [min_eq_right h] at hlower
-    have hroot : Real.sqrt q * rad ≤ Real.sqrt K := by
-      have h1 : Real.sqrt (q * rad ^ 2) = Real.sqrt q * rad := by
-        rw [Real.sqrt_mul hq.le, Real.sqrt_sq hrad.le]
-      rw [← h1]
-      exact Real.sqrt_le_sqrt hscaled
-    have hrad' : rad ≤ Real.sqrt K / c * (c / Real.sqrt q) := by
-      rw [div_mul_div_comm, mul_comm (Real.sqrt K) c, mul_div_mul_left _ _ hc.ne']
-      exact (le_div_iff₀ hsq).mpr (by linarith [mul_comm (Real.sqrt q) rad])
-    calc rad ≤ Real.sqrt K / c * (c / Real.sqrt q) := hrad'
-      _ ≤ Real.sqrt K / c * r :=
-        mul_le_mul_of_nonneg_left hlower (div_nonneg (Real.sqrt_nonneg K) hc.le)
-      _ ≤ max 1 (Real.sqrt K / c) * r := mul_le_mul_of_nonneg_right (le_max_right _ _) hr.le
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -143,7 +119,7 @@ theorem hlook_of_qallScaled {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
       (T.block j).radius ≤ C' * (T.lookahead j).rNext := by
   obtain ⟨K, k₀, hK⟩ := hscaled
   exact ⟨max 1 (Real.sqrt K / c), k₀, fun j hj =>
-    le_mul_of_min_lower (T.block j).radius_pos hc (T.lookahead j).nextClass.Qall_pos
+    DifferentialGeometry.Analysis.Real.le_mul_of_min_le_and_mul_sq_le (T.block j).radius_pos hc (T.lookahead j).nextClass.Qall_pos
       (hlower j) (hK j hj)⟩
 
 theorem hlook_iff_qallScaled {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}

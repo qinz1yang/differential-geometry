@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 
@@ -17,18 +18,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem tendsto_atTop_of_nat_succ_le {T : ℕ → ℝ} (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ T n) :
-    Tendsto T atTop atTop :=
-  tendsto_atTop_mono h (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-
 theorem tendsto_Tn_atTop {H : ℕ → ObservedHistory.{u}} (Tn : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (hlate : ∀ n : ℕ, (n : ℝ) + 1 ≤ (Tn n : ℝ)) :
     Tendsto (fun n => (Tn n : ℝ)) atTop atTop :=
-  tendsto_atTop_of_nat_succ_le hlate
-
-theorem tendsto_Tn_comp_atTop {Tn : ℕ → ℝ} (hTn : Tendsto Tn atTop atTop) {ψ : ℕ → ℕ}
-    (hψ : Tendsto ψ atTop atTop) : Tendsto (fun n => Tn (ψ n)) atTop atTop :=
-  hTn.comp hψ
+  DifferentialGeometry.Analysis.Asymptotics.tendsto_atTop_of_nat_succ_le hlate
 
 theorem tendsto_mul_Tn_atTop {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ → ℝ}
     (hr : ∀ k, 0 < r k) (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -36,26 +29,9 @@ theorem tendsto_mul_Tn_atTop {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ →
     Tendsto (fun k => r k ^ 2 * (((Ho k).rescaleTime (pow_pos (hr k) 2) (Tno k) :
       Icc (0 : ℝ) ((Ho k).rescale (r k ^ 2) (pow_pos (hr k) 2)).toHistory.horizon) : ℝ))
       atTop atTop := by
-  refine tendsto_atTop_of_nat_succ_le fun k => ?_
+  refine DifferentialGeometry.Analysis.Asymptotics.tendsto_atTop_of_nat_succ_le fun k => ?_
   rw [(Ho k).mul_rescaleTime (pow_pos (hr k) 2) (Tno k)]
   exact hlate k
-
-theorem tendsto_Tn_atTop_of_scale_le {Tn c : ℕ → ℝ} {C : ℝ} (hc : ∀ k, 0 < c k)
-    (hbd : ∀ k, c k ≤ C) (hlate : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * Tn k) :
-    Tendsto Tn atTop atTop := by
-  have hC : 0 < C := (hc 0).trans_le (hbd 0)
-  have h1 : Tendsto (fun k : ℕ => ((k : ℝ) + 1) / C) atTop atTop :=
-    (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop).atTop_div_const hC
-  refine tendsto_atTop_mono (fun k => ?_) h1
-  rw [div_le_iff₀ hC]
-  have hTk : 0 ≤ Tn k := by
-    by_contra h
-    have := mul_neg_of_pos_of_neg (hc k) (not_le.mp h)
-    have : (0 : ℝ) ≤ k := k.cast_nonneg
-    linarith [hlate k]
-  calc (k : ℝ) + 1 ≤ c k * Tn k := hlate k
-    _ ≤ C * Tn k := mul_le_mul_of_nonneg_right (hbd k) hTk
-    _ = Tn k * C := mul_comm _ _
 
 theorem smallAtTn_of_tendsto {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
     {p : ℕ → CutoffParameters}

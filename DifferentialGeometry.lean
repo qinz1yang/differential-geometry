@@ -3970,6 +3970,7 @@ public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
 public import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
 public import DifferentialGeometry.Analysis.Real.EscapeRadius
 public import DifferentialGeometry.Analysis.Real.HeightIdentities
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Analysis.Real.InterpolationBounds
 public import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
 public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
@@ -20834,6 +20835,7 @@ public import DifferentialGeometry.Geometry.Metric.RoundingJets
 public import DifferentialGeometry.Geometry.Metric.ScalarComparison
 public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
 public import DifferentialGeometry.Geometry.Metric.ScaleComparison
+public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescaleApplications
 public import DifferentialGeometry.Geometry.Metric.Scaling.EuclideanBalls

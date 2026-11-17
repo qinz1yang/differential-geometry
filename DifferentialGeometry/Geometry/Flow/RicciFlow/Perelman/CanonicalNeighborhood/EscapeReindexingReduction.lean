@@ -127,16 +127,4 @@ theorem finiteHornConeLimitShell_iff_not_nonempty_realizedFiniteHorn
   · rintro ⟨e, he, h⟩
     exact ⟨e, he, fun eps hp hle X hX => absurd hX (h eps hp hle X)⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniformly_locally_bounded_not_globally_bounded :
-    ∃ f : ℕ → ℕ → ℝ, ∃ d : ℕ → ℕ → ℝ,
-      (∀ rho : ℝ, 0 < rho → ∃ C : ℝ, ∀ i n, d i n ≤ rho → f i n ≤ C) ∧
-        ¬ ∃ C : ℝ, ∀ i n, f i n ≤ C := by
-  refine ⟨fun _ n => (n : ℝ), fun _ n => (n : ℝ), ?_, ?_⟩
-  · intro rho _h
-    exact ⟨rho, fun _ n hn => hn⟩
-  · rintro ⟨C, hC⟩
-    have h₁ : ((Nat.ceil (C + 1) : ℕ) : ℝ) ≤ C := hC 0 (Nat.ceil (C + 1))
-    have h₂ : C + 1 ≤ ((Nat.ceil (C + 1) : ℕ) : ℝ) := Nat.le_ceil (C + 1)
-    linarith
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ScalarRescaling
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
@@ -77,28 +78,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem secLower_zero_of_nonnegCone {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (h : ∀ z : M, metricAlgebraicCurvatureTensorAt g z ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
-    SecLower g 0 univ := by
-  intro z _ v w
-  have hz := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-    g z (by simp [ThreeSpace])).mp (h z) v w
-  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
-    funext i
-    fin_cases i <;> rfl
-  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hz
-
-theorem secLower_zero_of_nonnegCone_flow {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    {tau : ℝ} (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (h : ∀ t ∈ Icc (-tau) 0, ∀ y : M, metricAlgebraicCurvatureTensorAt (g t) y ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
-    ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ :=
-  fun t ht => secLower_zero_of_nonnegCone (g t) (h t ht)
-
 theorem tendsto_time_mul_scale {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
     (hr : ∀ n, 0 < r n) (ht : ∀ n, 0 < t n) (hq : ∀ n, 1 ≤ q n)
     (hratio : Tendsto (fun n => r n / Real.sqrt (t n)) atTop (𝓝 0)) :
@@ -118,134 +97,6 @@ theorem tendsto_time_mul_scale {t r q : ℕ → ℝ} {H0 : ℝ} (hH0 : 0 < H0)
   have hpos : 0 ≤ t n * (H0 * (r n ^ 2)⁻¹) :=
     mul_nonneg (ht n).le (mul_nonneg hH0.le (inv_nonneg.mpr hr2.le))
   nlinarith [hq n]
-
-theorem exists_slow_reindex (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
-    ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧ ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i := by
-  classical
-  have hN : ∀ m, ∃ N : ℕ, ∀ i, N ≤ i → T m ≤ s i := fun m =>
-    eventually_atTop.mp (hs.eventually_ge_atTop (T m))
-  let N : ℕ → ℕ := fun m => Nat.find (hN m)
-  have hNspec : ∀ m i, N m ≤ i → T m ≤ s i := fun m => Nat.find_spec (hN m)
-  let σ : ℕ → ℕ := fun n => Nat.findGreatest (fun m => N m ≤ n) n
-  refine ⟨σ, tendsto_atTop.mpr fun m₀ => ?_, ?_⟩
-  · filter_upwards [eventually_ge_atTop (max m₀ (N m₀))] with n hn
-    exact Nat.le_findGreatest ((le_max_left _ _).trans hn) ((le_max_right _ _).trans hn)
-  · filter_upwards [eventually_ge_atTop (N 0)] with n hn i hi
-    have hσ : N (σ n) ≤ n := Nat.findGreatest_spec (P := fun m => N m ≤ n) (Nat.zero_le n) hn
-    exact hNspec _ _ (hσ.trans hi)
-
-theorem slow_reindex_le_of_strictMono {T s : ℕ → ℝ} {σ : ℕ → ℕ}
-    (h : ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i) {k : ℕ → ℕ} (hk : StrictMono k) :
-    ∀ᶠ n in atTop, T (σ n) ≤ s (k n) := by
-  filter_upwards [h] with n hn
-  exact hn (k n) (hk.id_le n)
-
-theorem scaleMetric_scaleMetric_eq {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    scaleMetric a ha (scaleMetric b hb g) = scaleMetric (a * b) (mul_pos ha hb) g :=
-  DifferentialGeometry.scaleMetric_scaleMetric a b ha hb g
-
-private theorem inner_self_nonneg_C11SP {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (y : M)
-    (v : TangentSpace ThreeModel y) : 0 ≤ g.inner y v v := by
-  by_cases hv : v = 0
-  · subst hv
-    simp
-  · exact (g.pos y v hv).le
-
-theorem exists_secondBlowup_comparison
-    (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
-    (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
-    (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
-    (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
-    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf (L.metric.restrictOpen W) (x n)
-      (4 * R / Real.sqrt (metricScalarAt L.metric (x n : L.M))))) :
-    ∃ k : ℕ → ℕ, StrictMono k ∧ ∃ q : ℕ → ℝ, ∃ hq : ∀ n, 0 < q n, (∀ n, 1 ≤ q n) ∧
-      Tendsto (fun n => q n / metricScalarAt L.metric (x n : L.M)) atTop (𝓝 1) ∧
-      ∃ B : ∀ n, PartialDiffeomorph ThreeModel ThreeModel W (X.obj (f (k n))).M ∞,
-        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
-          (x n) R ⊆ (B n).source) ∧
-        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric)
-          (B n (x n)) (R / 4) ⊆
-            (B n) '' riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
-              (x n) R) ∧
-        ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-          ∀ y ∈ riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
-            (x n) R, ∀ v : TangentSpace ThreeModel y,
-            (1 - eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v ≤
-              (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
-                (mfderiv ThreeModel ThreeModel (B n) y v)
-                (mfderiv ThreeModel ThreeModel (B n) y v) ∧
-            (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
-                (mfderiv ThreeModel ThreeModel (B n) y v)
-                (mfderiv ThreeModel ThreeModel (B n) y v) ≤
-              (1 + eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v := by
-  have hcmp := exists_scalar_rescaled_source_comparison X f L maps conv hcanonical W x hR hQ
-    hcompact
-  obtain ⟨k, hk, hq1, hrest⟩ := hcmp
-  let q : ℕ → ℝ := fun n => metricScalarAt (X.obj (f (k n))).metric
-    (maps.partialDiffeomorph (k n) (x n : L.M))
-  have hqpos : ∀ n, 0 < q n := fun n => lt_of_lt_of_le zero_lt_one (hq1 n)
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) W
-    ⟨x 0⟩
-  refine ⟨k, hk, q, hqpos, hq1, hrest.1, fun n => inc.trans (maps.partialDiffeomorph (k n)),
-    fun n => (hrest.2 n).2.1, fun n => (hrest.2 n).2.2.2.1, fun eta heta => ?_⟩
-  have hsmall : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 2) ≤ eta := by
-    have hlim : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) :=
-      squeeze_zero (fun n => by positivity)
-        (fun n => one_div_le_one_div_of_le (by positivity) (by linarith))
-        tendsto_one_div_add_atTop_nhds_zero_nat
-    exact hlim.eventually (ge_mem_nhds heta)
-  filter_upwards [hsmall] with n hn y hy v
-  have hb := ((hrest.2 n).2.2.1 y hy v)
-  have h0 := inner_self_nonneg_C11SP
-    (scaleMetric (q n) (hqpos n) (L.metric.restrictOpen W)) y v
-  constructor
-  · exact le_trans (mul_le_mul_of_nonneg_right (by linarith) h0) hb.1
-  · exact le_trans hb.2 (mul_le_mul_of_nonneg_right (by linarith) h0)
-
-theorem exists_slow_secondBlowup_comparison
-    (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-    (maps : PointedRiemannianConvergenceMaps X L f) (conv : MetricConvergenceData maps)
-    (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
-    (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
-    (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
-    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf (L.metric.restrictOpen W) (x n)
-      (4 * R / Real.sqrt (metricScalarAt L.metric (x n : L.M)))))
-    (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto (fun i => s (f i)) atTop atTop) :
-    ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧
-    ∃ k : ℕ → ℕ, StrictMono k ∧ (∀ᶠ n in atTop, T (σ n) ≤ s (f (k n))) ∧
-    ∃ q : ℕ → ℝ, ∃ hq : ∀ n, 0 < q n, (∀ n, 1 ≤ q n) ∧
-      Tendsto (fun n => q n / metricScalarAt L.metric (x (σ n) : L.M)) atTop (𝓝 1) ∧
-      ∃ B : ∀ n, PartialDiffeomorph ThreeModel ThreeModel W (X.obj (f (k n))).M ∞,
-        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
-          (x (σ n)) R ⊆ (B n).source) ∧
-        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric)
-          (B n (x (σ n))) (R / 4) ⊆
-            (B n) '' riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
-              (x (σ n)) R) ∧
-        ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
-          ∀ y ∈ riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
-            (x (σ n)) R, ∀ v : TangentSpace ThreeModel y,
-            (1 - eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v ≤
-              (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
-                (mfderiv ThreeModel ThreeModel (B n) y v)
-                (mfderiv ThreeModel ThreeModel (B n) y v) ∧
-            (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
-                (mfderiv ThreeModel ThreeModel (B n) y v)
-                (mfderiv ThreeModel ThreeModel (B n) y v) ≤
-              (1 + eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v := by
-  obtain ⟨σ, hσ, hT⟩ := exists_slow_reindex T hs
-  obtain ⟨k, hk, q, hq, hq1, hratio, B, hsrc, hcap, hconv⟩ :=
-    exists_secondBlowup_comparison X f L maps conv hcanonical W (fun n => x (σ n)) hR
-      (fun n => hQ (σ n)) (fun n => hcompact (σ n))
-  exact ⟨σ, hσ, k, hk, slow_reindex_le_of_strictMono hT hk, q, hq, hq1, hratio, B, hsrc,
-    hcap, hconv⟩
 
 theorem exists_local_flow_at_cone_points
     (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
@@ -315,7 +166,7 @@ theorem exists_local_flow_at_cone_points
                     (L.metric.restrictOpen W)) (comparison n y) (comparison n z)).toReal -
                   (riemannianEDistOf (g b) y z).toReal| < eta := by
   obtain ⟨k, hk, q, hq, hq1, hratio, B, hsrc, hcap, hconv⟩ :=
-    exists_secondBlowup_comparison X f L maps conv hcanonical W x hR hQ hcompact
+    DifferentialGeometry.CheegerGromovCompactness.exists_secondBlowup_comparison X f L maps conv hcanonical W x hR hQ hcompact
   refine ⟨k, hk, q, hq, hq1, hratio, B, ?_⟩
   intro X₂ f₂ hf₂ P₂ F₂ C₂ hcan₂ V hp _ hsource D S hS a b hab hslab hreg hterminal hcurv
     Phi hPhi Qs hQpos hQs hpinching

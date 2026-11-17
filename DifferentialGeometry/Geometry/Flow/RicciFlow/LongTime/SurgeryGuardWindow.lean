@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 
 @[expose] public section
@@ -29,15 +30,6 @@ theorem guardWin_of_guardHalf (Hp : AnalyticSurgeryProfile F δ) {C Λ t r : ℝ
   intro n i hi h
   exact hguard n i ⟨by linarith [hi.1], hi.2⟩ h
 
-theorem guard_rescale {C C' r r' ν : ℝ} (hr : 0 < r) (hr' : 0 ≤ r') (hC' : 0 ≤ C')
-    (hCC : C' * r ≤ C * r') (hν : C * ν ≤ r) : C' * ν ≤ r' := by
-  rcases le_or_gt 0 ν with h0 | h0
-  · have h1 : C' * r * ν ≤ C * r' * ν := mul_le_mul_of_nonneg_right hCC h0
-    have h2 : C * ν * r' ≤ r * r' := mul_le_mul_of_nonneg_right hν hr'
-    have h3 : C' * ν * r ≤ r' * r := by nlinarith
-    exact le_of_mul_le_mul_right h3 hr
-  · exact (mul_nonpos_of_nonneg_of_nonpos hC' h0.le).trans hr'
-
 theorem guardWin_restart (Hp : AnalyticSurgeryProfile F δ) {C C' Λ t u r r' : ℝ}
     (hr : 0 < r) (hr' : 0 ≤ r') (hC' : 0 ≤ C') (hCC : C' * r ≤ C * r') (hut : u ≤ t)
     (hwin : t - Λ * r ^ 2 ≤ u - Λ * r' ^ 2)
@@ -48,7 +40,7 @@ theorem guardWin_restart (Hp : AnalyticSurgeryProfile F δ) {C C' Λ t u r r' : 
       (F.tower.history n).time i.succ ∈ Icc (u - Λ * r' ^ 2) u →
         ∀ h, C' * (Hp.records n i).nominalRadius h ≤ r' := by
   intro n i hi h
-  exact guard_rescale hr hr' hC' hCC
+  exact DifferentialGeometry.Analysis.Real.guard_rescale hr hr' hC' hCC
     (hguard n i ⟨hwin.trans hi.1, hi.2.trans hut⟩ h)
 
 theorem restart_guardWin (Hp : AnalyticSurgeryProfile F δ) {C₁ C' Λ b t u r0 r' : ℝ}

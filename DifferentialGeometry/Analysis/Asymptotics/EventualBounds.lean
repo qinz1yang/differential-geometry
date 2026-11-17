@@ -5,6 +5,9 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Topology.Algebra.Order.Field
 
 @[expose] public section
 
@@ -39,3 +42,72 @@ theorem eventually_le_mul_of_forall_nat_mul_le
     _ ≤ C * g x := mul_le_mul_of_nonneg_left hx hC.le
 
 end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis.Asymptotics
+
+theorem tendsto_Tn_atTop_of_scale_le {Tn c : ℕ → ℝ} {C : ℝ} (hc : ∀ k, 0 < c k)
+    (hbd : ∀ k, c k ≤ C) (hlate : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * Tn k) :
+    Tendsto Tn atTop atTop := by
+  have hC : 0 < C := (hc 0).trans_le (hbd 0)
+  have h1 : Tendsto (fun k : ℕ => ((k : ℝ) + 1) / C) atTop atTop :=
+    (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop).atTop_div_const hC
+  refine tendsto_atTop_mono (fun k => ?_) h1
+  rw [div_le_iff₀ hC]
+  have hTk : 0 ≤ Tn k := by
+    by_contra h
+    have := mul_neg_of_pos_of_neg (hc k) (not_le.mp h)
+    have : (0 : ℝ) ≤ k := k.cast_nonneg
+    linarith [hlate k]
+  calc (k : ℝ) + 1 ≤ c k * Tn k := hlate k
+    _ ≤ C * Tn k := mul_le_mul_of_nonneg_right (hbd k) hTk
+    _ = Tn k * C := mul_comm _ _
+
+theorem tendsto_atTop_of_nat_succ_le {T : ℕ → ℝ} (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ T n) :
+    Tendsto T atTop atTop :=
+  tendsto_atTop_mono h (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+
+theorem exists_slow_reindex (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
+    ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧ ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i := by
+  classical
+  have hN : ∀ m, ∃ N : ℕ, ∀ i, N ≤ i → T m ≤ s i := fun m =>
+    eventually_atTop.mp (hs.eventually_ge_atTop (T m))
+  let N : ℕ → ℕ := fun m => Nat.find (hN m)
+  have hNspec : ∀ m i, N m ≤ i → T m ≤ s i := fun m => Nat.find_spec (hN m)
+  let σ : ℕ → ℕ := fun n => Nat.findGreatest (fun m => N m ≤ n) n
+  refine ⟨σ, tendsto_atTop.mpr fun m₀ => ?_, ?_⟩
+  · filter_upwards [eventually_ge_atTop (max m₀ (N m₀))] with n hn
+    exact Nat.le_findGreatest ((le_max_left _ _).trans hn) ((le_max_right _ _).trans hn)
+  · filter_upwards [eventually_ge_atTop (N 0)] with n hn i hi
+    have hσ : N (σ n) ≤ n := Nat.findGreatest_spec (P := fun m => N m ≤ n) (Nat.zero_le n) hn
+    exact hNspec _ _ (hσ.trans hi)
+
+theorem three_div_le_of_tendsto {R : ℕ → ℝ} {Qb : ℝ} (hQb : 1 ≤ Qb)
+    (hRlim : Tendsto R atTop atTop) :
+    ∀ᶠ k in atTop, 3 / (1 : ℝ) ^ 2 ≤ 2 * (Qb * R k) := by
+  filter_upwards [hRlim.eventually_ge_atTop (3 / 2)] with k hk
+  have h1 : (3 : ℝ) / 1 ^ 2 = 3 := by norm_num
+  have h2 := mul_le_mul hQb hk (by norm_num) (by linarith)
+  rw [h1]
+  linarith
+
+theorem exists_not_le_of_tendsto_atTop_mul_pos {Q : ℝ → ℝ} (hQ : Tendsto Q atTop atTop)
+    {h : ℝ} (hh : 0 < h) (Cb : ℝ) : ∃ v : ℝ, ¬ (2 * Q v * h ≤ Cb) := by
+  obtain ⟨v, hv⟩ := (hQ.eventually_gt_atTop (Cb / (2 * h))).exists
+  refine ⟨v, fun hle => ?_⟩
+  have h2 : Cb / (2 * h) * (2 * h) = Cb := div_mul_cancel₀ Cb (by positivity)
+  have h3 := mul_lt_mul_of_pos_right hv (by positivity : 0 < 2 * h)
+  nlinarith
+
+theorem exists_uniformly_locally_bounded_not_globally_bounded :
+    ∃ f : ℕ → ℕ → ℝ, ∃ d : ℕ → ℕ → ℝ,
+      (∀ rho : ℝ, 0 < rho → ∃ C : ℝ, ∀ i n, d i n ≤ rho → f i n ≤ C) ∧
+        ¬ ∃ C : ℝ, ∀ i n, f i n ≤ C := by
+  refine ⟨fun _ n => (n : ℝ), fun _ n => (n : ℝ), ?_, ?_⟩
+  · intro rho _h
+    exact ⟨rho, fun _ n hn => hn⟩
+  · rintro ⟨C, hC⟩
+    have h₁ : ((Nat.ceil (C + 1) : ℕ) : ℝ) ≤ C := hC 0 (Nat.ceil (C + 1))
+    have h₂ : C + 1 ≤ ((Nat.ceil (C + 1) : ℕ) : ℝ) := Nat.le_ceil (C + 1)
+    linarith
+
+end DifferentialGeometry.Analysis.Asymptotics

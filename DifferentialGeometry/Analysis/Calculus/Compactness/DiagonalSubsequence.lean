@@ -76,5 +76,10 @@ theorem exists_strictMono_forall_le_of_eventually {P : ℕ → ℕ → Prop}
   intro n m hmn
   exact hN m (ψ n) ((hψN m).trans (hψ.monotone hmn))
 
+theorem exists_strictMono_ge_of_le (N : ℕ → ℕ) :
+    ∃ η : ℕ → ℕ, StrictMono η ∧ ∀ m n, m ≤ n → N m ≤ η n := by
+  obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge N
+  exact ⟨η, hη, fun m n hmn => (hηN m).trans (hη.monotone hmn)⟩
+
 end CheegerGromovCompactness
 end DifferentialGeometry

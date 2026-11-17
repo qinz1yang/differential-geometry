@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
+public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTowerTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTracedRegion
@@ -37,61 +39,6 @@ open DifferentialGeometry.Topology.ThreeManifold
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {v : M}
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem minimizer_mem_boundary_neck_band
-    (nk : SpatialNeck g eps v) (heps : eps < 1 / 20000)
-    {K : Set M}
-    (hfront : frontier K = range (fun z : Sphere 2 => nk.map (z, 0)))
-    {gamma : ℝ → M} {a t b : ℝ} (hat : a < t) (htb : t < b)
-    (hmin : ∀ s ∈ Icc a b, ∀ u ∈ Icc a b,
-      riemannianEDistOf g (gamma s) (gamma u) = ENNReal.ofReal |s - u|)
-    (ha : gamma a ∉ interior K) (hb : gamma b ∉ interior K)
-    (ht : gamma t ∈ interior K) :
-    gamma t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) := by
-  let _ : LocallyCompactSpace M :=
-    Manifold.locallyCompact_of_finiteDimensional (M := M) ThreeSpaceModel
-  let _ : RegularSpace M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeSpaceModel : M → Type _) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric ThreeSpaceModel M
-  by_contra hband
-  have hlen : (50 : ℝ) < eps⁻¹ := by
-    apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
-    linarith
-  have hroot : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr nk.Q_pos
-  have hrootlow : 9 / 10 ≤ Real.sqrt (1 - eps) := by
-    apply (Real.le_sqrt (by norm_num) (by linarith [nk.eps_pos])).mpr
-    nlinarith
-  have hfar : ENNReal.ofReal (45 / Real.sqrt (metricScalarAt g v)) ≤
-      riemannianEDistOf g v (gamma t) := by
-    have hnot : ¬ riemannianEDistOf g v (gamma t) <
-        ENNReal.ofReal (50 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g v)) := by
-      intro hnear
-      exact hband (nk.ball_subset_image_slab (by norm_num) hlen hnear)
-    exact (ENNReal.ofReal_le_ofReal
-      (div_le_div_of_nonneg_right (by linarith) hroot.le)).trans (le_of_not_gt hnot)
-  have hboundary (z : M) (hz : z ∈ frontier K) :
-      edist v z ≤ ENNReal.ofReal (14 / Real.sqrt (metricScalarAt g v)) := by
-    rw [hfront] at hz
-    obtain ⟨w, rfl⟩ := hz
-    have hbound := nk.central_sphere_subset_closedBall
-      ⟨(w, 0), ⟨mem_univ _, rfl⟩, rfl⟩
-    exact hbound.trans (ENNReal.ofReal_le_ofReal
-      (div_le_div_of_nonneg_right (by norm_num) hroot.le))
-  have hgap : ENNReal.ofReal (2 * (14 / Real.sqrt (metricScalarAt g v))) <
-      edist v (gamma t) := by
-    have hstrict : 2 * (14 / Real.sqrt (metricScalarAt g v)) <
-        45 / Real.sqrt (metricScalarAt g v) := by
-      rw [← mul_div_assoc]
-      exact div_lt_div_of_pos_right (by norm_num) hroot
-    exact ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hstrict).trans_le hfar
-  exact (EMetric.not_mem_interior_of_minimizing_of_frontier_edist_lt hat htb hmin ha hb
-    (fun x hx y hy => EMetric.edist_lt_edist_add_edist_of_close_to_center (by positivity)
-      (hboundary x hx) (hboundary y hy) hgap)) ht
 
 theorem coneAccuracy_lt_twenty_thousandth :
     coneAccuracy < 1 / 20000 := by
@@ -280,24 +227,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem edist_reparam_of_scaled {Z : OrientedThreeStage.{u}} (h : Z.Metric)
-    {c : ℝ} (hc : 0 < c) (gamma : ℝ → Z.Carrier) {L : ℝ}
-    (hmin : ∀ a ∈ Icc (0 : ℝ) L, ∀ b ∈ Icc (0 : ℝ) L,
-      riemannianEDistOf (scaleMetric c hc h) (gamma a) (gamma b) = ENNReal.ofReal |a - b|) :
-    ∀ σ ∈ Icc (0 : ℝ) (L / Real.sqrt c), ∀ τ ∈ Icc (0 : ℝ) (L / Real.sqrt c),
-      riemannianEDistOf h (gamma (Real.sqrt c * σ)) (gamma (Real.sqrt c * τ)) =
-        ENNReal.ofReal |σ - τ| := by
-  have hsc : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  have hmem : ∀ σ ∈ Icc (0 : ℝ) (L / Real.sqrt c), Real.sqrt c * σ ∈ Icc (0 : ℝ) L := by
-    intro σ hσ
-    refine ⟨mul_nonneg hsc.le hσ.1, ?_⟩
-    have := mul_le_mul_of_nonneg_left hσ.2 hsc.le
-    rwa [mul_div_cancel₀ _ hsc.ne'] at this
-  intro σ hσ τ hτ
-  have h1 := hmin _ (hmem σ hσ) _ (hmem τ hτ)
-  rw [edistOf_scale, ← mul_sub, abs_mul, abs_of_pos hsc, ENNReal.ofReal_mul hsc.le] at h1
-  exact (ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr hsc).ne' ENNReal.ofReal_ne_top).mp h1
-
 theorem slice_traced_of_near_segment
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γf : ClosedBirthConstants} {C1 C2 : ℝ}
@@ -336,7 +265,7 @@ theorem slice_traced_of_near_segment
     rw [mul_div_cancel₀ _ hsc.ne']
   have hgL : gamma (Real.sqrt c * (L / Real.sqrt c)) = gamma L := by
     rw [mul_div_cancel₀ _ hsc.ne']
-  have hmin' := edist_reparam_of_scaled s.metric hc gamma hmin
+  have hmin' := DifferentialGeometry.edist_reparam_of_scaled s.metric hc gamma hmin
   have hnear' : riemannianEDistOf s.metric y (gamma (Real.sqrt c * (v / Real.sqrt c))) <
       ENNReal.ofReal (1 / Real.sqrt (metricScalarAt s.metric y)) := by
     rw [hgv]
@@ -355,53 +284,6 @@ theorem slice_traced_of_near_segment
     hv0 hvL' hmin' hnear' (by rw [hgv]; exact hratio) (by rw [hg0]; exact hleft)
     (by rw [hgL]; exact hright)
   exact hneck nk hnk yt hyt
-
-section Convergence
-
-variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-  {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
-  {Φ : PointedRiemannianConvergenceMaps X L σ}
-
-theorem metric_upper_of_canonical (M : MetricConvergenceData Φ)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
-    ∀ K : Set L.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
-      ∀ y ∈ K, ∀ w : TangentSpace ThreeModel y,
-        (X.obj (σ n)).metric.inner (Φ.partialDiffeomorph n y)
-          (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w)
-          (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w) ≤
-            D ^ 2 * L.metric.inner y w w := by
-  have hreference (n : ℕ) : (M.domain n).referenceMetric = (M.domain n).limitMetric := by
-    rw [hcanonical n]
-    rfl
-  intro K hK D hD
-  obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
-    M hreference K hK (D ^ 2 - 1) (by nlinarith)
-  filter_upwards [eventually_ge_atTop N] with n hn
-  intro y hy w
-  have hh := (abs_le.mp ((hN n hn).2 y hy w)).2
-  change (X.obj (σ n)).metric.inner (Φ.partialDiffeomorph n y)
-      (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w)
-      (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w) - L.metric.inner y w w ≤
-    (D ^ 2 - 1) * L.metric.inner y w w at hh
-  nlinarith
-
-theorem tendsto_edist_map_of_inverse (M : MetricConvergenceData Φ)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
-    {x : L.M} (y : ∀ n, (X.obj (σ n)).M) (hy : ∀ᶠ n in atTop, y n ∈ Φ.target n)
-    (hz : Tendsto (fun n => (Φ.partialDiffeomorph n).symm (y n)) atTop (𝓝 x)) :
-    Tendsto (fun n => riemannianEDistOf (X.obj (σ n)).metric (Φ.map n x) (y n))
-      atTop (𝓝 0) := by
-  have hdist := Φ.tendsto_edist_map_zero (metric_upper_of_canonical M hcanonical) hz
-  apply hdist.congr'
-  filter_upwards [hy] with n hn
-  have hinv : Φ.partialDiffeomorph n ((Φ.partialDiffeomorph n).symm (y n)) = y n :=
-    (Φ.partialDiffeomorph n).right_inv hn
-  change riemannianEDistOf _ _ (Φ.partialDiffeomorph n
-    ((Φ.partialDiffeomorph n).symm (y n))) = _
-  rw [hinv]
-  rfl
-
-end Convergence
 
 theorem near_conditions_of_scaled {C2 Q Rx Rg Rg0 Rgl c0 Lv : ℝ} (hQ : 0 < Q)
     (hL : max 2 (|C2| * (|c0| + 1) + 1) < Lv)
@@ -521,7 +403,7 @@ theorem rayNeck_of_segment
     exact h.congr fun n => hnorm n _
   have hdist (v : Ico (0 : ℝ) rho) : Tendsto (fun n => riemannianEDistOf
       (scaleMetric (Q (f n)) (hQ (f n)) (G n)) (Phi.map n (ray v)) (γ n v)) atTop (𝓝 0) :=
-    tendsto_edist_map_of_inverse M hcanonical (fun n => γ n v) (hstay v) (hconv v)
+    DifferentialGeometry.CheegerGromovCompactness.tendsto_edist_map_of_inverse M hcanonical (fun n => γ n v) (hstay v) (hconv v)
   let v0 : Ico (0 : ℝ) rho := ⟨0, le_rfl, hrho⟩
   let c0 : ℝ := metricScalarAt Pl.metric (ray v0)
   have hvpos : ∀ᶠ v : Ico (0 : ℝ) rho in comap (Subtype.val : Ico (0 : ℝ) rho → ℝ) (𝓝 rho),

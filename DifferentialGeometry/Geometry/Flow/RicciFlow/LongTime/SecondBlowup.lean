@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalEndComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
@@ -30,20 +31,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-theorem exists_strictMono_ge_prefix (N : ℕ → ℕ) :
-    ∃ η : ℕ → ℕ, StrictMono η ∧ ∀ m n, m ≤ n → N m ≤ η n := by
-  let η : ℕ → ℕ := fun n => n + ∑ m ∈ Finset.range (n + 1), N m
-  have hη : StrictMono η := strictMono_nat_of_lt_succ fun n => by
-    change n + ∑ m ∈ Finset.range (n + 1), N m < n + 1 + ∑ m ∈ Finset.range (n + 1 + 1), N m
-    rw [Finset.sum_range_succ _ (n + 1)]
-    omega
-  refine ⟨η, hη, fun m n hmn => ?_⟩
-  have h1 : N m ≤ ∑ i ∈ Finset.range (n + 1), N i :=
-    Finset.single_le_sum (f := N) (fun _ _ => Nat.zero_le _)
-      (Finset.mem_range.mpr (Nat.lt_succ_of_le hmn))
-  change N m ≤ n + ∑ i ∈ Finset.range (n + 1), N i
-  omega
 
 theorem secondBlowup_flow_of_traced
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -314,7 +301,7 @@ theorem secondBlowup_assemble
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i))
       Q hQ anchor Pl Phi M hcanonical p r hr hHpos hA.le hQeq hanchor _ (hradial _)
   choose Nm hNm using fun m => eventually_atTop.mp (hψ.tendsto_atTop.eventually (htail m))
-  obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge_prefix Nm
+  obtain ⟨η, hη, hηN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_ge_of_le Nm
   have hδ : StrictMono (fun n => ψ (η n)) := hψ.comp hη
   have hcan' : ∀ n, (M.compSubseq (fun n => ψ (η n)) hδ).domain n =
       CanonicalMetricCompactness.canonicalSourceData (Phi.compSubseq (fun n => ψ (η n)) hδ) n := by

@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.Nonnegative
 public import DifferentialGeometry.Geometry.Neck.ProfileEstimates
 public import DifferentialGeometry.Geometry.Neck.TipCurvature
 public import DifferentialGeometry.Geometry.Metric.RadialCurvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 
 @[expose] public section
 
@@ -14,7 +16,9 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.StandardCap
-open scoped Manifold InnerProductSpace Topology
+open Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff InnerProductSpace Topology
 namespace DifferentialGeometry.Geometry.Neck
 abbrev Curvature.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -148,3 +152,29 @@ theorem sectionalCurvature_nonneg (x u v : DifferentialGeometry.Geometry.Neck.Cu
     (sectionalCurvature_eq_metricRm04StandardAt_div StandardCap.metric x u v).symm
 
 end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+theorem secLower_zero_of_nonnegCone {M : Type*} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (h : ∀ z : M, metricAlgebraicCurvatureTensorAt g z ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
+    SecLower g 0 univ := by
+  intro z _ v w
+  have hz := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
+    g z (by simp [ThreeSpace])).mp (h z) v w
+  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
+    funext i
+    fin_cases i <;> rfl
+  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hz
+
+theorem secLower_zero_of_nonnegCone_flow {M : Type*} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    {tau : ℝ} (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (h : ∀ t ∈ Icc (-tau) 0, ∀ y : M, metricAlgebraicCurvatureTensorAt (g t) y ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
+    ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ :=
+  fun t ht => secLower_zero_of_nonnegCone (g t) (h t ht)
+
+end DifferentialGeometry.Geometry.Curvature

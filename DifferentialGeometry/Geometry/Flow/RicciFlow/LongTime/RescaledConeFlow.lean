@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+public import DifferentialGeometry.Analysis.Real.Inequalities
+public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
 
 @[expose] public section
@@ -25,39 +28,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-theorem scaled_time_inequality_iff {lam : ℝ} (hlam : 0 < lam) (tau s : ℝ) :
-    ((-tau ≤ s * lam ↔ -(tau * lam⁻¹) ≤ s) ∧ (s * lam ≤ 0 ↔ s ≤ 0)) ∧
-    ((-tau < s * lam ↔ -(tau * lam⁻¹) < s) ∧ (s * lam < 0 ↔ s < 0)) := by
-  have e : -(tau * lam⁻¹) * lam = -tau := by field_simp
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · rw [← e]
-    exact mul_le_mul_iff_of_pos_right hlam
-  · constructor
-    · intro h
-      by_contra hc
-      have := mul_pos (lt_of_not_ge hc) hlam
-      linarith
-    · intro h
-      nlinarith
-  · rw [← e]
-    exact mul_lt_mul_iff_of_pos_right hlam
-  · constructor
-    · intro h
-      by_contra hc
-      have := mul_nonneg (le_of_not_gt hc) hlam.le
-      linarith
-    · intro h
-      nlinarith
-
-theorem restrictOpen_scaleMetric {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric ThreeModel N) {c : ℝ} (hc : 0 < c)
-    (U : TopologicalSpace.Opens N) :
-    (scaleMetric c hc g).restrictOpen U = scaleMetric c hc (g.restrictOpen U) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rfl
 
 theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     (W : TopologicalSpace.Opens Pl.M) (xW : ℕ → W) {lam : ℝ} (hlam : 0 < lam)
@@ -136,14 +106,14 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
       h0mem).carrier = (RealTimeInterval.closed (-(tau * lam⁻¹)) 0 (by linarith)).carrier := by
     ext s
     change parabolicTime 0 lam⁻¹ s ∈ Icc (-tau) 0 ↔ s ∈ Icc (-(tau * lam⁻¹)) 0
-    rw [hpt, mem_Icc, mem_Icc, (scaled_time_inequality_iff hlam tau s).1.1,
-      (scaled_time_inequality_iff hlam tau s).1.2]
+    rw [hpt, mem_Icc, mem_Icc, (DifferentialGeometry.Analysis.Real.neg_le_mul_iff_and_mul_le_zero_iff hlam tau s).1.1,
+      (DifferentialGeometry.Analysis.Real.neg_le_mul_iff_and_mul_le_zero_iff hlam tau s).1.2]
   have hreg : (parabolicInterval (RealTimeInterval.closed (-tau) 0 (by linarith)) 0 lam⁻¹
       h0mem).regular = (RealTimeInterval.closed (-(tau * lam⁻¹)) 0 (by linarith)).regular := by
     ext s
     change parabolicTime 0 lam⁻¹ s ∈ Ioo (-tau) 0 ↔ s ∈ Ioo (-(tau * lam⁻¹)) 0
-    rw [hpt, mem_Ioo, mem_Ioo, (scaled_time_inequality_iff hlam tau s).2.1,
-      (scaled_time_inequality_iff hlam tau s).2.2]
+    rw [hpt, mem_Ioo, mem_Ioo, (DifferentialGeometry.Analysis.Real.neg_le_mul_iff_and_mul_le_zero_iff hlam tau s).2.1,
+      (DifferentialGeometry.Analysis.Real.neg_le_mul_iff_and_mul_le_zero_iff hlam tau s).2.2]
   have hsol' := isSolutionOn_cast (I := ThreeModel)
     (parabolicSolution_isSolutionOn (I := ThreeModel) _ hsol 0 lam⁻¹ hli h0mem) hcar hreg
   have hball : ∀ x : V, riemannianClosedBallOf (gV' 0) x (Real.sqrt lam⁻¹ * r) =
@@ -163,11 +133,11 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     refine h1.congr fun n => ?_
     ring
   · change gV' 0 = (scaleMetric lam⁻¹ hli P₂.metric).restrictOpen V
-    rw [hgV0, hG0, restrictOpen_scaleMetric]
+    rw [hgV0, hG0, DifferentialGeometry.scaleMetric_restrictOpen]
   · intro s hs z
     have hs' : parabolicTime 0 lam⁻¹ s ∈ Icc (-tau) 0 := by
-      rw [hpt, mem_Icc, (scaled_time_inequality_iff hlam tau s).1.1,
-        (scaled_time_inequality_iff hlam tau s).1.2]
+      rw [hpt, mem_Icc, (DifferentialGeometry.Analysis.Real.neg_le_mul_iff_and_mul_le_zero_iff hlam tau s).1.1,
+        (DifferentialGeometry.Analysis.Real.neg_le_mul_iff_and_mul_le_zero_iff hlam tau s).1.2]
       exact hs
     change metricAlgebraicCurvatureTensorAt
       (scaleMetric lam⁻¹ hli (gV (parabolicTime 0 lam⁻¹ s))) z ∈ _
@@ -197,15 +167,6 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     calc Real.sqrt lam⁻¹ * |_| < Real.sqrt lam⁻¹ * (eta / Real.sqrt lam⁻¹) :=
           mul_lt_mul_of_pos_left h1 hsq
       _ = eta := by field_simp
-
-theorem closedBall_scale_four {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (X : SmoothRiemannianMetric ThreeModel N) (y : N) (ρ : ℝ) :
-    riemannianClosedBallOf (scaleMetric 4 four_pos X) y ρ = riemannianClosedBallOf X y (ρ / 2) := by
-  have h := riemannianClosedBallOf_scaleMetric 4 four_pos X y (ρ / 2)
-  have hsq4 : Real.sqrt 4 = 2 := by
-    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
-  rw [hsq4, show 2 * (ρ / 2) = ρ by ring] at h
-  exact h
 
 theorem secondBlowup_flow_of_traced_scaled
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -435,7 +396,7 @@ theorem secondBlowup_assemble_neck
         ((F.tower.history (idx i)).toHistory.activeStage (t i)) (t i))
       Q hQ anchor Pl Phi M hcanonical p r hr hHpos hA.le hQeq hanchor _ (hradial _)
   choose Nm hNm using fun m => eventually_atTop.mp (hψ.tendsto_atTop.eventually (htail m))
-  obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge_prefix Nm
+  obtain ⟨η, hη, hηN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_ge_of_le Nm
   have hδ : StrictMono (fun n => ψ (η n)) := hψ.comp hη
   have hcan' : ∀ n, (M.compSubseq (fun n => ψ (η n)) hδ).domain n =
       CanonicalMetricCompactness.canonicalSourceData (Phi.compSubseq (fun n => ψ (η n)) hδ) n := by
@@ -581,13 +542,13 @@ theorem secondBlowup_assemble_neck
   have hBsource4 : ∀ m, riemannianClosedBallOf (scaleMetric (qc m) (hqc m)
       (Pl.metric.restrictOpen W)) (xW (m + N)) R₀ ⊆ (Bk m).source := by
     intro m
-    rw [hmeqW m, closedBall_scale_four]
+    rw [hmeqW m, DifferentialGeometry.closedBall_scaleMetric_four]
     exact (hcmp m).2.1
   have hcapture4 : ∀ m, riemannianClosedBallOf (scaleMetric (R₂ m) (hR₂ m) (gS m)) (yF m)
       (R₀ / 4) ⊆ (Bk m) '' riemannianClosedBallOf (scaleMetric (qc m) (hqc m)
         (Pl.metric.restrictOpen W)) (xW (m + N)) R₀ := by
     intro m
-    rw [hmeqW m, hmeq2 m, closedBall_scale_four, closedBall_scale_four, hmeq1 m,
+    rw [hmeqW m, hmeq2 m, DifferentialGeometry.closedBall_scaleMetric_four, DifferentialGeometry.closedBall_scaleMetric_four, hmeq1 m,
       show R₀ / 4 / 2 = R₀ / 2 / 4 by ring]
     exact (hcmp m).2.2.2.1
   have hBconv4 : ∀ eta : ℝ, 0 < eta → ∀ᶠ m in atTop,
@@ -604,7 +565,7 @@ theorem secondBlowup_assemble_neck
     intro eta heta
     filter_upwards [hlim.eventually (eventually_lt_nhds heta)] with m hm
     intro z hz w
-    rw [hmeqW m, closedBall_scale_four] at hz
+    rw [hmeqW m, DifferentialGeometry.closedBall_scaleMetric_four] at hz
     have hh := (hcmp m).2.2.1 z hz w
     have hg := metric_inner_self_nonneg
       (scaleMetric (qo m) (hqo m) (Pl.metric.restrictOpen W)) z w
@@ -729,7 +690,7 @@ theorem native_coneFlow_of_neckTraced
     fun i => seed_volume_of_parameter_le (hsmall i) hA (by linarith only [hA]) (hvol i)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hneck
   choose Nm hNm using fun m => eventually_atTop.mp (hN (m + N) (Nat.le_add_left N m))
-  obtain ⟨ψ, hψ, hψN⟩ := exists_strictMono_ge_prefix Nm
+  obtain ⟨ψ, hψ, hψN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_ge_of_le Nm
   exact secondBlowup_assemble_neck S F hTower hb A hA Hbase hHpos rho hrhoH idx t p anchor
     r hr htlim htime hsmall hvolF hanchor Q hQ hQeq f hf Pl Phi M hcanonical hradial W xW R₀ hR₀
     hQW hQWlim hcompactW N ψ hψ

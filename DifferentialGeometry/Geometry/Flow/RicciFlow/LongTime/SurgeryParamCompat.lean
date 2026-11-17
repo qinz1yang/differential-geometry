@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
 public import DifferentialGeometry.Analysis.Calculus.StepApproximation
@@ -118,10 +120,6 @@ theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ (5 / 6 : ℝ) * 3 ^ n := by
     rw [Nat.cast_add, Nat.cast_one, pow_succ]
     nlinarith
 
-theorem activation_mono {m n : ℕ} (h : m ≤ n) :
-    (5 / 6 : ℝ) * 3 ^ m ≤ (5 / 6 : ℝ) * 3 ^ n :=
-  mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) h) (by norm_num)
-
 theorem state_neckRadius_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     (j m : ℕ) (hjm : j ≤ m) {t : ℝ} (ht0 : 0 ≤ t) (hright : t ≤ (5 / 6 : ℝ) * 3 ^ j)
     (hleft : ∀ i < j, (5 / 6 : ℝ) * 3 ^ i < t) :
@@ -133,7 +131,7 @@ theorem state_neckRadius_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.Pre
     | succ k => exact (S.successor k).radius_after_activation t (hleft k (Nat.lt_succ_self k))
   | succ m hjm ih =>
     exact ((S.successor m).radius_before_activation t
-      (hright.trans (activation_mono hjm))).trans ih
+      (hright.trans (DifferentialGeometry.Analysis.Real.mul_pow_le_mul_pow_of_le hjm))).trans ih
 
 theorem neckRadius_diagonal_eq_band (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pBase C P g)
     (j : ℕ) {t : ℝ} (ht0 : 0 ≤ t) (hright : t ≤ (5 / 6 : ℝ) * 3 ^ j)
@@ -388,13 +386,5 @@ theorem qcan_state_le_qcanSup {pBase : CutoffParameters}
     (S.state (Nat.ceil v)).prepared.qcan ≤ DifferentialGeometry.RicciFlow.LongTime.qcanSup S v :=
   Finset.le_sup' (fun m => (S.state m).prepared.qcan)
     (Finset.mem_range.mpr (Nat.lt_succ_self _))
-
-theorem not_capBirthParamPoint_of_unbounded {Q : ℝ → ℝ} (hQ : Tendsto Q atTop atTop)
-    {h : ℝ} (hh : 0 < h) (Cb : ℝ) : ∃ v : ℝ, ¬ (2 * Q v * h ≤ Cb) := by
-  obtain ⟨v, hv⟩ := (hQ.eventually_gt_atTop (Cb / (2 * h))).exists
-  refine ⟨v, fun hle => ?_⟩
-  have h2 : Cb / (2 * h) * (2 * h) = Cb := div_mul_cancel₀ Cb (by positivity)
-  have h3 := mul_lt_mul_of_pos_right hv (by positivity : 0 < 2 * h)
-  nlinarith
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
 public import DifferentialGeometry.Geometry.Metric.ChartDistance.HeightBand
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -21,32 +22,6 @@ attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-section Band
-
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mem_band_of_riemannianEDistOf_lt (g : SmoothRiemannianMetric ThreeModel M)
-    {δ : ℝ} {c : neckBuffer δ → M} (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
-    {L : ℝ} (hL : L ≤ δ⁻¹) {K : ℝ≥0} (hK : 0 < K)
-    (hdz : ∀ p ∈ Set.range c, |Neck.chartHeight c p| ≤ L → ∀ v : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) p v) ^ 2 ≤
-        (K : ℝ) ^ 2 * g.inner p v v)
-    (w₀ : neckBuffer δ) {h₀ : ℝ} (hh₀ : |w₀.1.2| ≤ h₀) (hh₀L : h₀ < L)
-    {q : M} (hq : riemannianEDistOf g (c w₀) q < ENNReal.ofReal (L - h₀) / K) :
-    q ∈ Set.range c ∧ |Neck.chartHeight c q| < L := by
-  refine DifferentialGeometry.Geometry.mem_range_of_riemannianEDistOf_lt_of_height_bound
-    g (Neck.isOpen_range_chart_of_embedding hc) ((Neck.contMDiffOn_chartHeight hc).of_le (by norm_num)) ?_ hK hdz
-    w₀ ?_ hh₀L hq
-  · simpa only [Set.mem_Icc, abs_le] using
-      closure_height_set_chart hc (T := Set.Icc (-L) L)
-        (fun z hz => (abs_le.mpr hz).trans hL)
-  · simpa only [Neck.chartHeight_chart hc.isEmbedding.injective] using hh₀
-
-end Band
 
 namespace GeometricCutoffRecord
 
@@ -131,7 +106,7 @@ theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
     congr 1
     field_simp
   rw [hthr] at hq
-  exact (mem_band_of_riemannianEDistOf_lt (H.event e₁).outputMetric
+  exact (DifferentialGeometry.Geometry.mem_band_of_riemannianEDistOf_lt (H.event e₁).outputMetric
     (B.stageChart_smooth nx hnx hn) le_rfl hK hdz w₀ hh₀ hh₀L hq).1
 
 end GeometricCutoffRecord
