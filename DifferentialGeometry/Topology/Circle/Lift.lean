@@ -79,4 +79,38 @@ theorem injective_circleMap_of_strictMono_lift {σ : C(loopCircle, loopCircle)} 
   apply H.injective
   rw [hH, hH, h]
 
+theorem periodic_circle_coe_of_sub_one {ψ : ℝ → ℝ}
+    (hinc : ∀ t, ψ (t + 1) = ψ t - 1) :
+    Function.Periodic (fun t : ℝ => (ψ t : loopCircle)) 1 := by
+  intro t
+  change ((ψ (t + 1) : ℝ) : loopCircle) = ((ψ t : ℝ) : loopCircle)
+  rw [hinc t, sub_eq_add_neg, AddCircle.coe_add, AddCircle.coe_neg, AddCircle.coe_period,
+    neg_zero, add_zero]
+
+theorem circleMapOfLift {ψ : ℝ → ℝ} (hψ : Continuous ψ)
+    (hper : Function.Periodic (fun t : ℝ => (ψ t : loopCircle)) 1) :
+    ∃ σ : C(loopCircle, loopCircle),
+      ∀ t : ℝ, σ (t : loopCircle) = (ψ t : loopCircle) := by
+  let f : ℝ → loopCircle := fun t => (ψ t : loopCircle)
+  have hf : ContinuousOn f (Icc 0 1) :=
+    ((AddCircle.continuous_mk' (1 : ℝ)).comp hψ).continuousOn
+  have h0 : f 0 = f 1 := by
+    simpa only [f, zero_add] using (hper 0).symm
+  have hlift : Continuous (AddCircle.liftIco (p := 1) 0 f) :=
+    AddCircle.liftIco_zero_continuous h0 hf
+  have hEq : hper.lift = AddCircle.liftIco (p := 1) 0 f := by
+    funext x
+    calc
+      hper.lift x = f (AddCircle.equivIco (p := 1) 0 x : ℝ) := by
+        conv_lhs => rw [← AddCircle.coe_equivIco (p := 1) (a := 0) (y := x)]
+        rw [Function.Periodic.lift_coe]
+      _ = AddCircle.liftIco (p := 1) 0 f x := by
+        conv_rhs => rw [← AddCircle.coe_equivIco (p := 1) (a := 0) (y := x)]
+        have hy : (AddCircle.equivIco (p := 1) 0 x : ℝ) ∈ Ico 0 1 := by
+          simpa only [zero_add] using (AddCircle.equivIco (p := 1) 0 x).coe_prop
+        rw [AddCircle.liftIco_zero_coe_apply (p := 1) (f := f) hy]
+  refine ⟨⟨hper.lift, ?_⟩, fun t => hper.lift_coe t⟩
+  rw [hEq]
+  exact hlift
+
 end DifferentialGeometry.Topology

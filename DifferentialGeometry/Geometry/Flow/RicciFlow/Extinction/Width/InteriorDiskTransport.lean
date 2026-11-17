@@ -107,22 +107,4 @@ theorem InteriorSmoothDisk.isHarmonic_comp_diffeomorph_symm [I.Boundaryless]
     (F := F.map) (F.smooth.contMDiffAt (F.isOpen_domain.mem_nhds F.mem_domain))
   exact (mfderiv_eq_zero_iff_of_diffeomorph Φ (diskLocalTension g F.map z)).mp (hnat.symm.trans hzero)
 
-omit [T2Space Q] in
-theorem diskJacobian_pullbackMetricCross_ae
-    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (u : Disk → A) :
-    diskJacobian (Diffeomorph.pullbackMetricCross g Φ.symm) u
-      =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) 1)]
-        diskJacobian g (fun z => Φ.symm (u z)) := by
-  filter_upwards [Geometry.ae_disk_interior] with z hz
-  have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
-    mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-  rw [diskJacobian, diskJacobian,
-    parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds _ _ hmem,
-    parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds _ _ hmem,
-    riemannianAreaDensity_pullbackMetricCross]
-  congr 1
-  funext w
-  by_cases hw : w ∈ Metric.closedBall (0 : ℂ) 1 <;>
-    simp only [diskExtension, hw, ↓reduceDIte]
-
 end DifferentialGeometry.RicciFlow.Extinction.Width

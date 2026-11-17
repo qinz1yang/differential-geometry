@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ConformalAreaDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparison
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
+public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 @[expose] public section
 
@@ -429,7 +431,7 @@ private theorem minimizing_comp_diffeomorph
     change Φ.symm (v.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta)) = γ theta
     rw [hv, Φ.symm_apply_apply]
   have hm := hmin (Width.SmoothDisk.compDiffeomorph Φ.symm v) htr
-  rw [Width.diskArea_pullbackMetricCross, Width.diskArea_pullbackMetricCross]
+  rw [DifferentialGeometry.Geometry.diskArea_pullbackMetricCross, DifferentialGeometry.Geometry.diskArea_pullbackMetricCross]
   have hu : (fun z : DifferentialGeometry.Geometry.Measure.Disk => Φ.symm ((Width.SmoothDisk.compDiffeomorph Φ u).map z)) =
       u.map := by
     funext z

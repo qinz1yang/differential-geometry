@@ -95,19 +95,6 @@ theorem interiorSmoothDiskOfDiskSmoothInterior_isHarmonic (u : C(Disk, Q))
     diskLocalTension_eq_diskMapTension]
   exact hharm z hz
 
-theorem diskArea_le_of_isMorreyDisk_lipschitzDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    {γ : RegularLoop 𝓘(ℝ, E) Q} {u : C(Disk, Q)}
-    (h : Geometry.IsMorreyDisk g γ.toContinuousLoop u)
-    (w : LipschitzDisk (I := 𝓘(ℝ, E)) (Q := Q) g)
-    (hw : ∀ theta, w.map (diskBoundary theta) = γ theta) :
-    diskArea g (⇑u) ≤ diskArea g (⇑w.map) := by
-  have htr : Geometry.DiskWeakJordanTrace γ.toContinuousLoop w.map :=
-    Geometry.DiskWeakJordanTrace.of_diskTrace_eq
-      ((diskTrace_eq_iff w.map γ.toContinuousLoop).mpr hw)
-  have hle := h.minimizesLipschitz w.map htr w.isLipschitz
-  rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea]
-  exact hle
-
 theorem diskArea_le_of_isMorreyDisk_smoothDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {γ : RegularLoop 𝓘(ℝ, E) Q} {u : C(Disk, Q)}
     (h : Geometry.IsMorreyDisk g γ.toContinuousLoop u)
@@ -140,7 +127,7 @@ theorem hasConformalMinimizingInteriorDisk_of_isMorreyDisk
         Geometry.diskExtension_coe u ⟨w, Metric.ball_subset_closedBall hw⟩]
     exact h.integrableArea.congr_fun_ae hae.symm
   · intro w hw
-    exact diskArea_le_of_isMorreyDisk_lipschitzDisk g h w hw
+    exact Geometry.diskArea_le_of_isMorreyDisk_lipschitzDisk g h w hw
   · intro w hw
     exact diskArea_le_of_isMorreyDisk_smoothDisk g h w hw
 

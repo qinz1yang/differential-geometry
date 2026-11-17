@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Topology.Circle.Lift
 
 @[expose] public section
 
@@ -225,41 +227,6 @@ section Trace
 
 variable {Q : Type*} [TopologicalSpace Q]
 
-theorem periodic_circle_coe_of_sub_one {ψ : ℝ → ℝ}
-    (hinc : ∀ t, ψ (t + 1) = ψ t - 1) :
-    Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1 := by
-  intro t
-  change ((ψ (t + 1) : ℝ) : Surgery.Topology.Circle) =
-    ((ψ t : ℝ) : Surgery.Topology.Circle)
-  rw [hinc t, sub_eq_add_neg, AddCircle.coe_add, AddCircle.coe_neg, AddCircle.coe_period,
-    neg_zero, add_zero]
-
-theorem circleMapOfLift {ψ : ℝ → ℝ} (hψ : Continuous ψ)
-    (hper : Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1) :
-    ∃ σ : C(Surgery.Topology.Circle, Surgery.Topology.Circle),
-      ∀ t : ℝ, σ (t : Surgery.Topology.Circle) = (ψ t : Surgery.Topology.Circle) := by
-  let f : ℝ → Surgery.Topology.Circle := fun t => (ψ t : Surgery.Topology.Circle)
-  have hf : ContinuousOn f (Icc 0 1) :=
-    ((AddCircle.continuous_mk' (1 : ℝ)).comp hψ).continuousOn
-  have h0 : f 0 = f 1 := by
-    simpa only [f, zero_add] using (hper 0).symm
-  have hlift : Continuous (AddCircle.liftIco (p := 1) 0 f) :=
-    AddCircle.liftIco_zero_continuous h0 hf
-  have hEq : hper.lift = AddCircle.liftIco (p := 1) 0 f := by
-    funext x
-    calc
-      hper.lift x = f (AddCircle.equivIco (p := 1) 0 x : ℝ) := by
-        conv_lhs => rw [← AddCircle.coe_equivIco (p := 1) (a := 0) (y := x)]
-        rw [Function.Periodic.lift_coe]
-      _ = AddCircle.liftIco (p := 1) 0 f x := by
-        conv_rhs => rw [← AddCircle.coe_equivIco (p := 1) (a := 0) (y := x)]
-        have hy : (AddCircle.equivIco (p := 1) 0 x : ℝ) ∈ Ico 0 1 := by
-          simpa only [zero_add] using (AddCircle.equivIco (p := 1) 0 x).coe_prop
-        rw [AddCircle.liftIco_zero_coe_apply (p := 1) (f := f) hy]
-  refine ⟨⟨hper.lift, ?_⟩, fun t => hper.lift_coe t⟩
-  rw [hEq]
-  exact hlift
-
 theorem isSignedWeaklyMonotoneTrace_iff_diskWeakJordanTrace (u : C(Disk, Q))
     (γ : ContinuousFreeLoop Q) :
     IsSignedWeaklyMonotoneTrace u γ ↔ Geometry.DiskWeakJordanTrace γ u := by
@@ -267,8 +234,8 @@ theorem isSignedWeaklyMonotoneTrace_iff_diskWeakJordanTrace (u : C(Disk, Q))
   · rintro ⟨φ, hφ, hm, ht⟩
     have hper : Function.Periodic (fun t : ℝ => (φ t : Surgery.Topology.Circle)) 1 :=
       hm.elim (fun h => periodic_circle_coe h.2)
-        (fun h => periodic_circle_coe_of_sub_one h.2)
-    obtain ⟨σ, hσ⟩ := circleMapOfLift hφ hper
+        (fun h => DifferentialGeometry.Topology.periodic_circle_coe_of_sub_one h.2)
+    obtain ⟨σ, hσ⟩ := DifferentialGeometry.Topology.circleMapOfLift hφ hper
     refine ⟨σ, ⟨φ, hφ, fun t => (hσ t).symm, hm⟩, ?_⟩
     refine ContinuousMap.ext fun θ => ?_
     refine QuotientAddGroup.induction_on θ ?_
@@ -292,20 +259,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
-theorem isSmoothEmbeddedLoop_iff (γ : ContinuousFreeLoop Q) :
-    Geometry.IsSmoothEmbeddedLoop (E := E) γ ↔
-      ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ) ∧ Topology.IsEmbedding γ ∧
-        ∀ t : ℝ, loopVelocity (I := 𝓘(ℝ, E)) γ t ≠ 0 :=
-  ⟨fun h => ⟨h.smooth, h.embedding, h.immersed⟩,
-    fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
-
-omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
 theorem isSmoothEmbeddedLoop_of_regularLoop (γ : RegularLoop 𝓘(ℝ, E) Q)
     (hsmooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
     (hemb : Topology.IsEmbedding (γ : Surgery.Topology.Circle → Q))
     (himm : ∀ t : ℝ, loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop t ≠ 0) :
     Geometry.IsSmoothEmbeddedLoop (E := E) γ.toContinuousLoop :=
-  (isSmoothEmbeddedLoop_iff γ.toContinuousLoop).mpr ⟨hsmooth, hemb, himm⟩
+  (Geometry.isSmoothEmbeddedLoop_iff γ.toContinuousLoop).mpr ⟨hsmooth, hemb, himm⟩
 
 end Loops
 
@@ -313,12 +272,6 @@ section Competitors
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
-
-omit [FiniteDimensional ℝ E] in
-theorem mem_spanningDiskCompetitors_of_diskCompetitor
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : ContinuousFreeLoop Q)
-    (v : DiskCompetitor g γ) : v.1.map ∈ Geometry.spanningDiskCompetitors g γ :=
-  (mem_spanningDiskCompetitors_iff g γ v.1.map).mpr ⟨v.2, v.1.isLipschitz⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem diskArea_eq_riemannianDiskArea_of_diskCompetitor
@@ -395,58 +348,6 @@ omit [IsManifold I₁ ∞ M₁] [IsManifold I₂ ∞ M₂] in
 theorem SmoothDisk.comp_diffeomorph_map (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
     (u : SmoothDisk (I := I₁) (Q := M₁)) (z : Disk) :
     (SmoothDisk.compDiffeomorph Φ u).map z = Φ (u.map z) := rfl
-
-variable [FiniteDimensional ℝ E₁] [T2Space M₁]
-
-theorem riemannianAreaDensity_pullbackMetricCross
-    (g : SmoothRiemannianMetric I₂ M₂) (Ψ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂) (U : ℂ → M₁) (z : ℂ) :
-    Geometry.riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
-      Geometry.riemannianAreaDensity g (fun w => Ψ (U w)) z := by
-  by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ U z
-  · have hd : mfderiv 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z =
-        (mfderiv I₁ I₂ (Ψ : M₁ → M₂) (U z)).comp (mfderiv 𝓘(ℝ, ℂ) I₁ U z) :=
-      mfderiv_comp z (Ψ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hU
-    have hv (c : ℂ) : (mfderiv I₁ I₂ (Ψ : M₁ → M₂) (U z))
-        ((mfderiv 𝓘(ℝ, ℂ) I₁ U z) c) =
-        (mfderiv 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z) c := by
-      rw [hd]
-      rfl
-    simp only [Geometry.riemannianAreaDensity, Geometry.tangentTwoJacobian,
-      Diffeomorph.pullbackMetricCross_inner, hv]
-  · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z := by
-      intro h
-      refine hU ?_
-      have hcomp : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ (fun w => Ψ.symm (Ψ (U w))) z :=
-        (Ψ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)).comp z h
-      have heq : (fun w => Ψ.symm (Ψ (U w))) = U :=
-        funext fun w => Ψ.symm_apply_apply (U w)
-      rwa [heq] at hcomp
-    rw [Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU,
-      Geometry.riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU']
-
-theorem riemannianDiskArea_pullbackMetricCross
-    (g : SmoothRiemannianMetric I₂ M₂) (Ψ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂) (u : Disk → M₁) :
-    Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
-      Geometry.riemannianDiskArea g (fun z => Ψ (u z)) := by
-  rw [Geometry.riemannianDiskArea, Geometry.riemannianDiskArea]
-  refine integral_congr_ae ?_
-  filter_upwards [Geometry.ae_disk_interior] with z hz
-  rw [riemannianAreaDensity_pullbackMetricCross]
-  refine Geometry.riemannianAreaDensity_congr g ?_
-  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
-  simp only [Geometry.diskExtension, Function.comp_apply]
-
-theorem diskArea_pullbackMetricCross
-    (g : SmoothRiemannianMetric I₂ M₂) (Ψ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂) (u : Disk → M₁) :
-    diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
-  rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
-    riemannianDiskArea_pullbackMetricCross]
-
-theorem diskArea_comp_diffeomorph (Φ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂)
-    (g : SmoothRiemannianMetric I₂ M₂) (u : SmoothDisk (I := I₁) (Q := M₁)) :
-    diskArea (Diffeomorph.pullbackMetricCross g Φ) u.map =
-      diskArea g (fun z => Φ (u.map z)) :=
-  diskArea_pullbackMetricCross g Φ u.map
 
 end Transport
 

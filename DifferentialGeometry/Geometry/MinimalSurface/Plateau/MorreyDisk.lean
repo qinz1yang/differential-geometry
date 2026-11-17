@@ -14,8 +14,10 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
+public import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
+public import DifferentialGeometry.Topology.LoopSpace.Loops
 public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 @[expose] public section
@@ -23,6 +25,7 @@ public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry MeasureTheory Set ContinuousMap
+open DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
@@ -54,10 +57,35 @@ structure IsMorreyDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   minimizesSmooth : ∀ v : C(closedDisk, M), DiskSmoothUpToBoundary (E := E) v → diskTrace v = γ →
     riemannianDiskArea g u ≤ riemannianDiskArea g v
 
+omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
+theorem isSmoothEmbeddedLoop_iff (γ : freeLoop M) :
+    IsSmoothEmbeddedLoop (E := E) γ ↔
+      ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)) ∧
+        Topology.IsEmbedding γ ∧
+          ∀ t : ℝ, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
+            (fun s : ℝ => γ (s : loopCircle)) t 1 ≠ 0 :=
+  ⟨fun h => ⟨h.smooth, h.embedding, h.immersed⟩,
+    fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
+
 theorem IsMorreyDisk.integrableArea {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
     {γ : freeLoop M} {u : C(closedDisk, M)} (h : IsMorreyDisk g γ u) :
     IntegrableOn (riemannianAreaDensity g (diskExtension u)) (Metric.closedBall 0 1) :=
   diskArea_integrable_of_conformal_energy g u h.conformal h.finiteEnergy
+
+theorem diskArea_le_of_isMorreyDisk_lipschitzDisk (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    {γ : freeLoop M} {u : C(Disk, M)}
+    (h : IsMorreyDisk g γ u)
+    (w : LipschitzDisk (I := 𝓘(ℝ, E)) (Q := M) g)
+    (hw : ∀ theta, w.map (Measure.diskBoundary theta) = γ theta) :
+    diskArea g (⇑u) ≤ diskArea g (⇑w.map) := by
+  have htr : DiskWeakJordanTrace γ w.map := by
+    refine ⟨ContinuousMap.id loopCircle, ?_, ?_⟩
+    · exact ⟨fun t : ℝ => t, continuous_id, fun _ => rfl,
+        Or.inl ⟨monotone_id, fun _ => rfl⟩⟩
+    · exact (ContinuousMap.ext hw).trans (ContinuousMap.comp_id γ).symm
+  have hle := h.minimizesLipschitz w.map htr w.isLipschitz
+  rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea]
+  exact hle
 
 theorem IsMorreyDisk.exists_pos_integral_energy_lt
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}

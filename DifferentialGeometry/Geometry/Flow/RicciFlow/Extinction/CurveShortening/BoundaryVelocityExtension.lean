@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparison
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
+public import DifferentialGeometry.Topology.StandardModel
 
 @[expose] public section
 
@@ -111,7 +113,7 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
     change mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) (Icc a b) t₀ 1 =
       mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) T t₀ 1
     exact congrArg (fun L => L 1)
-      (mfderivWithin_Icc_eq_mfderivWithin_of_isOpen ht₀ (hslice z) hTopen hT₀)
+      (DifferentialGeometry.Analysis.mfderivWithin_Icc_eq_mfderivWithin_of_isOpen ht₀ (hslice z) hTopen hT₀)
   have hdiff₁ (z : Disk) : DifferentiableAt ℝ (fun t : ℝ =>
       (W.family.metric t).inner (u.map z) (u.differential z (1 : ℂ))
         (u.differential z (1 : ℂ))) t₀ :=

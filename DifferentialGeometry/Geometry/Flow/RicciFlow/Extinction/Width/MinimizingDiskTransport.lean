@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorDiskTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 @[expose] public section
 
@@ -35,12 +36,12 @@ theorem hasConformalMinimizingInteriorDisk_of_diffeomorph
       exact Φ.symm_apply_apply (gamma z)
     rw [heq] at ht
     exact ht
-  · exact hfinite.congr_fun_ae (diskJacobian_pullbackMetricCross_ae g Φ u.map)
+  · exact hfinite.congr_fun_ae (Geometry.diskJacobian_pullbackMetricCross_ae g Φ u.map)
   · intro w hw
     obtain ⟨w', _, _, harea⟩ :=
       exists_spanning_disk_of_postcomposeDiffeomorph g Φ gamma.toContinuousLoop w hw
     calc diskArea g v.map = diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
-        (diskArea_pullbackMetricCross g Φ.symm u.map).symm
+        (DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm u.map).symm
       _ ≤ diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.1.map := hminL w'.1 w'.2
       _ = diskArea g w.map := harea
   · intro w hw
@@ -48,10 +49,10 @@ theorem hasConformalMinimizingInteriorDisk_of_diffeomorph
     have htr : ∀ theta, w'.map (diskBoundary theta) = (gamma.postcomposeDiffeomorph Φ) theta :=
       fun theta => congrArg Φ (hw theta)
     calc diskArea g v.map = diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
-        (diskArea_pullbackMetricCross g Φ.symm u.map).symm
+        (DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm u.map).symm
       _ ≤ diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.map := hminS w' htr
       _ = diskArea g w.map := by
-        rw [diskArea_pullbackMetricCross]
+        rw [DifferentialGeometry.Geometry.diskArea_pullbackMetricCross]
         congr 1
         funext z
         exact Φ.symm_apply_apply (w.map z)

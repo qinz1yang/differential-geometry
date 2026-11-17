@@ -225,6 +225,11 @@ noncomputable def standardModelCopy
     { Q := ULift.{0} M
       equiv := d.trans qd }
 
+theorem StandardModelCopy.compactSpace
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (c : StandardModelCopy I M F) [CompactSpace M] : CompactSpace c.Q :=
+  c.equiv.toHomeomorph.compactSpace
+
 end Topology
 end Geometry
 end DifferentialGeometry

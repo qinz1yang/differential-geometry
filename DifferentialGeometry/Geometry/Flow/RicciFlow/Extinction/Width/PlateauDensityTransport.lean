@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ theorem plateauDiskDensity_of_diffeomorph (g : SmoothRiemannianMetric I Q)
   have hv'map : ⇑v'.1.map = fun z : Disk => Φ (v.1.map z) := rfl
   have hlim : diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) (⇑v'.1.map) =
       diskArea g (⇑v.1.map) := by
-    rw [hv'map, diskArea_pullbackMetricCross g Φ.symm (fun z : Disk => Φ (v.1.map z))]
+    rw [hv'map, DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm (fun z : Disk => Φ (v.1.map z))]
     congr 1
     funext z
     exact Φ.symm_apply_apply (v.1.map z)
@@ -54,7 +55,7 @@ theorem plateauDiskDensity_of_diffeomorph (g : SmoothRiemannianMetric I Q)
   · have hfun : (fun j => diskArea g (⇑((w j).compDiffeomorph Φ.symm).map)) =
         fun j => diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) (⇑(w j).map) := by
       funext j
-      exact (diskArea_pullbackMetricCross g Φ.symm (⇑(w j).map)).symm
+      exact (DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm (⇑(w j).map)).symm
     rw [hfun, ← hlim]
     exact ht
 

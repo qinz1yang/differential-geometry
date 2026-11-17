@@ -21,32 +21,47 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space Q] [hBoundary : I.Boundaryless]
 
 omit [T2Space Q] hBoundary in
-theorem riemannianAreaDensity_pullbackMetricCross
-    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
+theorem riemannianAreaDensity_pullbackMetricCross_general
+    {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+    {H₁ : Type*} [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁}
+    {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [IsManifold I₁ ∞ M₁]
+    {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    {H₂ : Type*} [TopologicalSpace H₂] {I₂ : ModelWithCorners ℝ E₂ H₂}
+    {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
+    [T2Space M₁]
+    (g : SmoothRiemannianMetric I₂ M₂) (Ψ : M₁ ≃ₘ⟮I₁, I₂⟯ M₂) (U : ℂ → M₁) (z : ℂ) :
     riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
       riemannianAreaDensity g (fun w => Ψ (U w)) z := by
-  by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
-  · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z =
-        (mfderiv 𝓘(ℝ, E) I (Ψ : A → Q) (U z)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) :=
+  by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ U z
+  · have hd : mfderiv 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z =
+        (mfderiv I₁ I₂ (Ψ : M₁ → M₂) (U z)).comp (mfderiv 𝓘(ℝ, ℂ) I₁ U z) :=
       mfderiv_comp z (Ψ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hU
-    have hv (c : ℂ) : (mfderiv 𝓘(ℝ, E) I (Ψ : A → Q) (U z))
-        ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) c) =
-        (mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z) c := by
+    have hv (c : ℂ) : (mfderiv I₁ I₂ (Ψ : M₁ → M₂) (U z))
+        ((mfderiv 𝓘(ℝ, ℂ) I₁ U z) c) =
+        (mfderiv 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z) c := by
       rw [hd]
       rfl
     simp only [riemannianAreaDensity, tangentTwoJacobian,
       Diffeomorph.pullbackMetricCross_inner, hv]
-  · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (U w)) z := by
+  · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I₂ (fun w => Ψ (U w)) z := by
       intro h
       refine hU ?_
-      have hcomp : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Ψ.symm (Ψ (U w))) z :=
+      have hcomp : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ (fun w => Ψ.symm (Ψ (U w))) z :=
         (Ψ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)).comp z h
       have heq : (fun w => Ψ.symm (Ψ (U w))) = U :=
         funext fun w => Ψ.symm_apply_apply (U w)
       rwa [heq] at hcomp
     rw [riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU,
       riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU']
+
+omit [T2Space Q] hBoundary in
+theorem riemannianAreaDensity_pullbackMetricCross
+    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
+    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (U : ℂ → A) (z : ℂ) :
+    riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ) U z =
+      riemannianAreaDensity g (fun w => Ψ (U w)) z :=
+  riemannianAreaDensity_pullbackMetricCross_general
+    (I₁ := 𝓘(ℝ, E)) (M₁ := A) (I₂ := I) (M₂ := Q) g Ψ U z
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [T2Space Q] hBoundary in
 private theorem diskMapPartial_comp_diffeomorphCross

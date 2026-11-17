@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 @[expose] public section
 
@@ -97,10 +98,10 @@ theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : Smo
       congrArg Φ (hw θ)
     calc
       diskArea g v.map = diskArea g' u.map :=
-        (diskArea_pullbackMetricCross g Φ.symm u.map).symm
+        (DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm u.map).symm
       _ ≤ diskArea g' (SmoothDisk.compDiffeomorph Φ w).map := hmin _ htracew
       _ = diskArea g w.map := by
-        rw [diskArea_pullbackMetricCross]
+        rw [DifferentialGeometry.Geometry.diskArea_pullbackMetricCross]
         congr 1
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

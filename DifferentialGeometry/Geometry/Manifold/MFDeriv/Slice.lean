@@ -77,4 +77,12 @@ theorem hasMFDerivWithinAt_smulRight_value_unique {f : ℝ → M} {t : ℝ} {s :
   have h := congrArg (fun L : ℝ →L[ℝ] TangentSpace I (f t) => L 1) hL
   simpa only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul] using h
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
+theorem mfderivWithin_Icc_eq_mfderiv_of_mem_Ico {F : ℝ → M} {a b t₀ : ℝ}
+    (ht₀ : t₀ ∈ Ico a b) (hd : MDifferentiableAt 𝓘(ℝ, ℝ) I F t₀) :
+    mfderivWithin 𝓘(ℝ, ℝ) I F (Icc a b) t₀ = mfderiv 𝓘(ℝ, ℝ) I F t₀ := by
+  have hab : a < b := lt_of_le_of_lt ht₀.1 ht₀.2
+  exact mfderivWithin_eq_mfderiv
+    ((uniqueDiffOn_Icc hab) t₀ ⟨ht₀.1, ht₀.2.le⟩).uniqueMDiffWithinAt hd
+
 end DifferentialGeometry.Geometry

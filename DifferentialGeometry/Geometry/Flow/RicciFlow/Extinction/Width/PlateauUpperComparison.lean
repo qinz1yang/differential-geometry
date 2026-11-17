@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonVariation
+public import DifferentialGeometry.Topology.StandardModel
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
 
 @[expose] public section
 
@@ -13,46 +15,9 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Geometry.Topology
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem StandardModelCopy.compactSpace (c : StandardModelCopy I M F) [CompactSpace M] :
-    CompactSpace c.Q :=
-  c.equiv.toHomeomorph.compactSpace
-
-end DifferentialGeometry.Geometry.Topology
-
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology CurveShortening
-
-section Bridge
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem mfderivWithin_Icc_eq_mfderiv_of_mem_Ico {F : ℝ → Q} {a b t₀ : ℝ}
-    (ht₀ : t₀ ∈ Ico a b) (hd : MDifferentiableAt 𝓘(ℝ, ℝ) I F t₀) :
-    mfderivWithin 𝓘(ℝ, ℝ) I F (Icc a b) t₀ = mfderiv 𝓘(ℝ, ℝ) I F t₀ := by
-  have hab : a < b := lt_of_le_of_lt ht₀.1 ht₀.2
-  exact mfderivWithin_eq_mfderiv
-    ((uniqueDiffOn_Icc hab) t₀ ⟨ht₀.1, ht₀.2.le⟩).uniqueMDiffWithinAt hd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem mfderivWithin_Icc_eq_mfderivWithin_of_isOpen {F : ℝ → Q} {a b t₀ : ℝ} {T : Set ℝ}
-    (ht₀ : t₀ ∈ Ico a b) (hd : MDifferentiableAt 𝓘(ℝ, ℝ) I F t₀)
-    (hTopen : IsOpen T) (hT₀ : t₀ ∈ T) :
-    mfderivWithin 𝓘(ℝ, ℝ) I F (Icc a b) t₀ = mfderivWithin 𝓘(ℝ, ℝ) I F T t₀ :=
-  (mfderivWithin_Icc_eq_mfderiv_of_mem_Ico ht₀ hd).trans
-    (mfderivWithin_of_mem_nhds (hTopen.mem_nhds hT₀)).symm
-
-end Bridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -145,7 +110,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
       exact (hbase.mdifferentiableAt (by simp)).comp t₀
         (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
     exact congrArg (fun L => L 1)
-      (mfderivWithin_Icc_eq_mfderivWithin_of_isOpen ht₀ hmdiff hTopen ht₀T)
+      (DifferentialGeometry.Analysis.mfderivWithin_Icc_eq_mfderivWithin_of_isOpen ht₀ hmdiff hTopen ht₀T)
   have hFluxIcc : IntervalIntegrable
       (u.boundaryFluxDensity (W.family.metric t₀)
         (u.isotopyVelocity Phi (Icc a b) t₀ hid)) volume 0 1 := by

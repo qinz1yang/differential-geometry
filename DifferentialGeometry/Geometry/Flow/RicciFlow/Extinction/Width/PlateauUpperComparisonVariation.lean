@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Diff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonIntegrability
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 @[expose] public section
 
@@ -143,7 +144,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
         simp only [Φ', Diffeomorph.coe_trans, Function.comp_apply, hs]
       rw [hΦ, φ.symm_apply_apply]
     rw [h1, ← diskArea_eq_riemannianDiskArea (g' t) (fun z : Disk => Φ' t (U' (z : ℂ))),
-      diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => Φ' t (U' (z : ℂ)))]
+      DifferentialGeometry.Geometry.diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => Φ' t (U' (z : ℂ)))]
     rw [show (fun z : Disk => φ.symm (Φ' t (U' (z : ℂ)))) =
       (fun z : Disk => Phi t (u.map z)) from funext h2]
   have hfunFix : (fun t => riemannianDiskArea (g' t) (⇑u')) = fun t => diskArea (g t) u.map := by
@@ -153,7 +154,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
       change U' (z : ℂ) = φ (u.map z)
       rw [show U' (z : ℂ) = φ (U (z : ℂ)) from rfl, hUeq z]
     rw [h1, ← diskArea_eq_riemannianDiskArea (g' t) (fun z : Disk => φ (u.map z)),
-      diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => φ (u.map z))]
+      DifferentialGeometry.Geometry.diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => φ (u.map z))]
     rw [show (fun z : Disk => φ.symm (φ (u.map z))) = (fun z : Disk => u.map z) from by
       funext z
       rw [φ.symm_apply_apply]]
@@ -537,7 +538,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
         simp only [Φ', Diffeomorph.coe_trans, Function.comp_apply, hs]
       rw [hΦ, φ.symm_apply_apply]
     rw [h1, ← diskArea_eq_riemannianDiskArea (g' t) (fun z : Disk => Φ' t (U' (z : ℂ))),
-      diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => Φ' t (U' (z : ℂ)))]
+      DifferentialGeometry.Geometry.diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => Φ' t (U' (z : ℂ)))]
     rw [show (fun z : Disk => φ.symm (Φ' t (U' (z : ℂ)))) =
       (fun z : Disk => Phi t (u.map z)) from funext h2]
   have hfunFix : (fun t => riemannianDiskArea (g' t) (⇑u')) = fun t => diskArea (g t) u.map := by
@@ -547,7 +548,7 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
       change U' (z : ℂ) = φ (u.map z)
       rw [show U' (z : ℂ) = φ (U (z : ℂ)) from rfl, hUeq z]
     rw [h1, ← diskArea_eq_riemannianDiskArea (g' t) (fun z : Disk => φ (u.map z)),
-      diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => φ (u.map z))]
+      DifferentialGeometry.Geometry.diskArea_pullbackMetricCross (g t) φ.symm (fun z : Disk => φ (u.map z))]
     rw [show (fun z : Disk => φ.symm (φ (u.map z))) = (fun z : Disk => u.map z) from by
       funext z
       rw [φ.symm_apply_apply]]

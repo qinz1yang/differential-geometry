@@ -89,4 +89,45 @@ theorem riemannianArea_union (g : SmoothRiemannianMetric I M)
     riemannianArea g u (s ∪ t) = riemannianArea g u s + riemannianArea g u t :=
   setIntegral_union₀ hst htm.nullMeasurableSet hs ht
 
+theorem riemannianDiskArea_pullbackMetricCross
+    {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+    {H₁ : Type*} [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁}
+    {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [IsManifold I₁ ∞ M₁]
+    [T2Space M₁]
+    (g : SmoothRiemannianMetric I M) (Ψ : M₁ ≃ₘ⟮I₁, I⟯ M) (u : closedDisk → M₁) :
+    riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
+      riemannianDiskArea g (fun z => Ψ (u z)) := by
+  rw [riemannianDiskArea, riemannianDiskArea]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_disk_interior] with z hz
+  have hdens : riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Ψ)
+      (diskExtension u) z = riemannianAreaDensity g (fun w => Ψ (diskExtension u w)) z := by
+    by_cases hU : MDifferentiableAt 𝓘(ℝ, ℂ) I₁ (diskExtension u) z
+    · have hd : mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (diskExtension u w)) z =
+          (mfderiv I₁ I (Ψ : M₁ → M) (diskExtension u z)).comp
+            (mfderiv 𝓘(ℝ, ℂ) I₁ (diskExtension u) z) :=
+        mfderiv_comp z (Ψ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hU
+      have hv (c : ℂ) : (mfderiv I₁ I (Ψ : M₁ → M) (diskExtension u z))
+          ((mfderiv 𝓘(ℝ, ℂ) I₁ (diskExtension u) z) c) =
+          (mfderiv 𝓘(ℝ, ℂ) I (fun w => Ψ (diskExtension u w)) z) c := by
+        rw [hd]
+        rfl
+      simp only [riemannianAreaDensity, tangentTwoJacobian,
+        Diffeomorph.pullbackMetricCross_inner, hv]
+    · have hU' : ¬ MDifferentiableAt 𝓘(ℝ, ℂ) I (fun w => Ψ (diskExtension u w)) z := by
+        intro h
+        refine hU ?_
+        have hcomp : MDifferentiableAt 𝓘(ℝ, ℂ) I₁
+            (fun w => Ψ.symm (Ψ (diskExtension u w))) z :=
+          (Ψ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)).comp z h
+        have heq : (fun w => Ψ.symm (Ψ (diskExtension u w))) = diskExtension u :=
+          funext fun w => Ψ.symm_apply_apply (diskExtension u w)
+        rwa [heq] at hcomp
+      rw [riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU,
+        riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt _ hU']
+  rw [hdens]
+  refine riemannianAreaDensity_congr g ?_
+  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
+  simp only [diskExtension, Function.comp_apply]
+
 end DifferentialGeometry.Geometry

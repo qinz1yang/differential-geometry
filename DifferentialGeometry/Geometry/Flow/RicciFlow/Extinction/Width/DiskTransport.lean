@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
 @[expose] public section
 
@@ -36,8 +37,8 @@ theorem exists_spanning_disk_of_postcomposeDiffeomorph
   let w : DiskCompetitor (Diffeomorph.pullbackMetricCross g Φ.symm)
       ((⟨Φ, Φ.continuous⟩ : C(Q, A)).comp gamma) :=
     DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g _ ⟨Φ, Φ.continuous⟩ 1 hf gamma ⟨v, htrace⟩
-  refine ⟨w, fun z => rfl, mem_spanningDiskCompetitors_of_diskCompetitor _ _ w, ?_⟩
-  rw [diskArea_pullbackMetricCross]
+  refine ⟨w, fun z => rfl, DifferentialGeometry.Geometry.mem_spanningDiskCompetitors_of_diskCompetitor _ _ w, ?_⟩
+  rw [DifferentialGeometry.Geometry.diskArea_pullbackMetricCross]
   congr 1
   funext z
   exact Φ.symm_apply_apply (v.map z)

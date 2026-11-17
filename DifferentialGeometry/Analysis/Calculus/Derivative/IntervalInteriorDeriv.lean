@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 
 @[expose] public section
 
@@ -68,5 +69,16 @@ theorem derivWithin_Icc_eq_derivWithin_Iic {G : Type*} [NormedAddCommGroup G]
     refine derivWithin_congr_set ?_
     filter_upwards [eventually_gt_nhds hlt] with x hx
     exact propext ⟨fun h => h.2, fun h => ⟨le_of_lt hx, h⟩⟩
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem mfderivWithin_Icc_eq_mfderivWithin_of_isOpen {F : ℝ → M} {a b t₀ : ℝ} {T : Set ℝ}
+    (ht₀ : t₀ ∈ Ico a b) (hd : MDifferentiableAt 𝓘(ℝ, ℝ) I F t₀)
+    (hTopen : IsOpen T) (hT₀ : t₀ ∈ T) :
+    mfderivWithin 𝓘(ℝ, ℝ) I F (Icc a b) t₀ = mfderivWithin 𝓘(ℝ, ℝ) I F T t₀ :=
+  (DifferentialGeometry.Geometry.mfderivWithin_Icc_eq_mfderiv_of_mem_Ico ht₀ hd).trans
+    (mfderivWithin_of_mem_nhds (hTopen.mem_nhds hT₀)).symm
 
 end DifferentialGeometry.Analysis

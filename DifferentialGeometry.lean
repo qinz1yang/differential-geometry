@@ -21419,6 +21419,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectio
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskSmoothLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DomainVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
