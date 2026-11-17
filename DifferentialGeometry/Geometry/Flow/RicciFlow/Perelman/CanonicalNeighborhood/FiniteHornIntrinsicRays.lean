@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornInteriorMinimizers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornInteriorSpheres
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   classical
   let : IsManifold Topology.Manifold.ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel W) := inferInstance
-  obtain ⟨d, hd, hmin⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_subradial_minimizer g H
+  obtain ⟨d, hd, hmin⟩ := Geometry.Neck.FiniteHorn.exists_subradial_minimizer g H
   obtain ⟨delta, hdelta, htail⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
   refine ⟨min d (delta / 4), lt_min hd (by positivity), ?_⟩
   intro x hx
@@ -63,7 +64,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
       (tendsto_natCast_div_add_atTop (1 : ℝ)).const_mul r
   have hspheres (n : ℕ) : ∃ y : W, dist x y = rho n ∧
       dist (y : UniformSpace.Completion W) H.endpoint < 2 * (r - rho n) :=
-    Geometry.Neck.FiniteHorn.finiteHorn_exists_sphere_point_near_endpoint g H x (hrho n) (hrhol n)
+    Geometry.Neck.FiniteHorn.exists_sphere_point_near_endpoint g H x (hrho n) (hrhol n)
   choose y hyDist hyEnd using hspheres
   have hcurves (n : ℕ) := hmin x hrd (y n) (by rw [hyDist n]; exact hrhol n)
   choose R hRl hRh hRc gamma hg0 hg1 hgSmooth hgMem hgLength hgSub using hcurves
@@ -188,11 +189,5 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_i
   intro x hx
   obtain ⟨f, hf0, hf1, hfK, hfDist⟩ := hsegment x hx
   exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_completion_segment g H x f hf0 hf1 hfK hfDist
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
-    ∃ i, ∀ x ∈ H.subend i, ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x := by
-  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
-  obtain ⟨i, hi⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hd
-  exact ⟨i, fun x hx => hrays x (hi x hx)⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

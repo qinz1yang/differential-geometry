@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
 public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
 public import DifferentialGeometry.Topology.Compactness.MapLimits
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
 @[expose] public section
 

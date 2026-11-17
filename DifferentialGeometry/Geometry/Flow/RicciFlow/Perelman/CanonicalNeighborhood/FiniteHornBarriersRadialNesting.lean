@@ -63,26 +63,6 @@ def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.HornRadialOuterPosition
       (1 / 2 : ℝ) < (neckTube g H ray d i).height x
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_contains_ball {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
-    (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) (e : ℝ) :
-    ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
-      {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - e) * d i} ⊆ H.subend j := by
-  obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H 0
-  have hlim : Filter.Tendsto (fun i => (1 - e) * d i) Filter.atTop (nhds 0) := by
-    simpa using hzero.const_mul (1 - e)
-  filter_upwards [hlim.eventually (eventually_lt_nhds hdelta)] with i hi
-  exact ⟨0, fun x hx => hball x (lt_trans hx hi)⟩
-
-omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_inside_ball {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
-    (d : ℕ → ℝ) {e : ℝ} (he : 0 < e) (i : ℕ) (hdi : 0 < d i) :
-    ∃ j : ℕ, H.subend j ⊆
-      {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i} := by
-  obtain ⟨j, hj⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H
-    (eta := (1 + e) * d i) (mul_pos (by linarith only [he]) hdi)
-  exact ⟨j, fun x hx => hj x hx⟩
-
-omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_neckEndScaleWindow {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScaleWindow g H ray d) : SubendRadialNesting g H d :=
@@ -210,34 +190,5 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
     (hout : HornRadialOuterPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
   nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
     ((hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr hout)
-
-omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_unrestricted_subend_radial_nesting {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i)
-    (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
-    ¬ (∀ a b : ℝ, -1 < a → a < b → b < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
-      {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - a) * d i} ⊆ H.subend j ∧
-      H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + b) * d i}) := by
-  intro hnest
-  have hspec : ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
-      {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 - (-0.9)) * d i} ⊆ H.subend j ∧
-      H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + 0.05) * d i} :=
-    hnest (-0.9) 0.05 (by norm_num) (by norm_num) (by norm_num)
-  have hlim : Filter.Tendsto (fun i => 1.2 * d i) Filter.atTop (nhds 0) := by
-    simpa using hzero.const_mul (1.2 : ℝ)
-  have hsmall : ∀ᶠ i in Filter.atTop, 1.2 * d i < H.axial.length :=
-    hlim.eventually (eventually_lt_nhds H.axial.length_pos)
-  obtain ⟨i, hsi, hi⟩ := (hspec.and hsmall).exists
-  obtain ⟨j, hsub, hsup⟩ := hsi
-  have hmem : 1.2 * d i ∈ Set.Ioc 0 H.axial.length := ⟨by linarith [hd i], hi.le⟩
-  have hrad := H.axial.radial (1.2 * d i) hmem
-  have hx1 : dist (H.axial.point (1.2 * d i) : UniformSpace.Completion W) H.endpoint <
-      (1 - (-0.9)) * d i := by
-    rw [hrad, show (1 - (-0.9)) * d i = 1.9 * d i by norm_num]
-    linarith [hd i]
-  have hx2 : dist (H.axial.point (1.2 * d i) : UniformSpace.Completion W) H.endpoint <
-      (1 + 0.05) * d i := hsup (hsub hx1)
-  rw [hrad, show (1 + 0.05) * d i = 1.05 * d i by norm_num] at hx2
-  linarith [hd i]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

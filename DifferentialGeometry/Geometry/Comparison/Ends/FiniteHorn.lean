@@ -6,12 +6,15 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Geodesic.Completion
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
+open Filter Set
 
 namespace DifferentialGeometry.Geometry.Neck
 
@@ -188,5 +191,121 @@ structure FiniteHorn
     ∀ x ∈ subend i, dist (x : UniformSpace.Completion W) endpoint =
       dist (inclusion x) ambientEnd
 
+
+namespace FiniteHorn
+
+omit [SigmaCompactSpace W] in
+theorem eventually_radial_mem_of_rescaled_distance_le
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {d : ℕ → ℝ}
+    {a b lambda delta : ℝ} (H : FiniteHorn g) (ray : EndRay H.endpoint)
+    (ha1 : a < 1) (h1b : 1 < b) (hlambda : 0 < lambda)
+    (hda : delta < lambda / 2 * (1 - a)) (hdb : delta < lambda / 2 * (b - 1))
+    (hd : ∀ i, d i ∈ Ioc 0 ray.length)
+    (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
+    (hscale : Tendsto (fun i => Real.sqrt
+      (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda)) :
+    ∀ᶠ i in atTop, ∀ w : W,
+      Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+        (ray.point (d i)) w ≤ delta →
+      dist (w : UniformSpace.Completion W) H.endpoint / d i ∈ Ioo a b := by
+  have hdist_eq : ∀ {Q r : ℝ} (hQ : 0 < Q), 0 < r → ∀ x y : W,
+      Metric.metricDistance (scaleMetric Q hQ g) x y =
+        Real.sqrt (Q * r ^ 2) * (dist x y / r) := by
+    intro Q r hQ hr x y
+    rw [Metric.metricDistance, edistOf_scale, ENNReal.toReal_mul,
+      ENNReal.toReal_ofReal (Real.sqrt_nonneg Q)]
+    change Real.sqrt Q * Metric.metricDistance g x y = _
+    rw [← H.intrinsic, Real.sqrt_mul hQ.le, Real.sqrt_sq hr.le]
+    field_simp
+  have hradial : ∀ {Q r : ℝ} (hQ : 0 < Q), r ∈ Ioc 0 ray.length → ∀ w : W,
+      |dist (w : UniformSpace.Completion W) H.endpoint / r - 1| ≤
+        Metric.metricDistance (scaleMetric Q hQ g) (ray.point r) w /
+          Real.sqrt (Q * r ^ 2) := by
+    intro Q r hQ hr w
+    have hroot : 0 < Real.sqrt (Q * r ^ 2) := Real.sqrt_pos.mpr (mul_pos hQ (sq_pos_of_pos hr.1))
+    have ht := abs_dist_sub_le (w : UniformSpace.Completion W)
+      (ray.point r : UniformSpace.Completion W) H.endpoint
+    rw [UniformSpace.Completion.dist_eq, ray.radial r hr, dist_comm w (ray.point r)] at ht
+    rw [hdist_eq hQ hr.1, mul_div_cancel_left₀ _ hroot.ne']
+    rw [show dist (w : UniformSpace.Completion W) H.endpoint / r - 1 =
+      (dist (w : UniformSpace.Completion W) H.endpoint - r) / r by
+        field_simp [hr.1.ne'],
+      abs_div, abs_of_pos hr.1]
+    exact div_le_div_of_nonneg_right ht hr.1.le
+  filter_upwards [hscale.eventually (eventually_gt_nhds (by linarith : lambda / 2 < lambda))]
+    with i hi
+  intro w hw
+  have hs : 0 < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) :=
+    lt_trans (by positivity : 0 < lambda / 2) hi
+  have hr := hradial (hQ i) (hd i) w
+  have hb := ((le_div_iff₀ hs).mp hr).trans hw
+  have hda' : delta < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) * (1 - a) :=
+    hda.trans (mul_lt_mul_of_pos_right hi (by linarith))
+  have hdb' : delta < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) * (b - 1) :=
+    hdb.trans (mul_lt_mul_of_pos_right hi (by linarith))
+  have h1 : |dist (w : UniformSpace.Completion W) H.endpoint / d i - 1| < 1 - a :=
+    lt_of_mul_lt_mul_right (by rw [mul_comm (1 - a)]; exact lt_of_le_of_lt hb hda') hs.le
+  have h2 : |dist (w : UniformSpace.Completion W) H.endpoint / d i - 1| < b - 1 :=
+    lt_of_mul_lt_mul_right (by rw [mul_comm (b - 1)]; exact lt_of_le_of_lt hb hdb') hs.le
+  obtain ⟨hlo1, hhi1⟩ := abs_lt.mp h1
+  obtain ⟨hlo2, hhi2⟩ := abs_lt.mp h2
+  exact ⟨by linarith, by linarith⟩
+
+omit [SigmaCompactSpace W] in
+theorem exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+    (H : FiniteHorn g) {alpha : ℝ} (halpha : 0 < alpha) (hsmall : alpha < 1 / 11)
+    (hle : H.neckPrecision ≤ alpha) :
+    ∃ H' : FiniteHorn g, H'.neckPrecision = alpha ∧ H'.collarDepth = H.collarDepth := by
+  have horder : Nat.ceil alpha⁻¹ ≤ Nat.ceil H.neckPrecision⁻¹ :=
+    Nat.ceil_le_ceil (inv_anti₀ H.neck_precision_pos hle)
+  refine ⟨{ H with
+    neckPrecision := alpha
+    neck_precision_pos := halpha
+    neck_precision_small := hsmall
+    cylindrical_tail := ?_ }, rfl, rfl⟩
+  obtain ⟨i, hi⟩ := H.cylindrical_tail
+  refine ⟨i, fun x hx => ?_⟩
+  obtain ⟨cyl, F, p, hcenter, hcross, hsource, hQ, hcmp⟩ := hi x hx
+  obtain ⟨cmp⟩ := hcmp
+  exact ⟨cyl, F, p, hcenter, hcross, hsource, hQ,
+    ⟨Metric.Comparison.MetricComparisonOn.mono cmp (subset_refl _) horder hle⟩⟩
+
+omit [SigmaCompactSpace W] in
+theorem exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+    (H : FiniteHorn g) {collar : ℝ} (hcollar : 0 < collar) (hle : collar ≤ H.collarDepth) :
+    ∃ H' : FiniteHorn g, H'.collarDepth = collar ∧ H'.neckPrecision = H.neckPrecision := by
+  have hsource : (Set.univ : Set (Sphere 2)) ×ˢ Set.Icc (-collar) collar ⊆
+      (Set.univ : Set (Sphere 2)) ×ˢ Set.Icc (-H.collarDepth) H.collarDepth := by
+    rintro ⟨a, b⟩ ⟨-, hb⟩
+    exact ⟨trivial, Set.Icc_subset_Icc (by linarith) hle hb⟩
+  refine ⟨{ H with
+    collarDepth := collar
+    collar_depth_pos := hcollar
+    cylindrical_tail := ?_ }, rfl, rfl⟩
+  obtain ⟨i, hi⟩ := H.cylindrical_tail
+  refine ⟨i, fun x hx => ?_⟩
+  obtain ⟨cyl, F, p, hcenter, hcross, hsource', hQ, hcmp⟩ := hi x hx
+  obtain ⟨cmp⟩ := hcmp
+  exact ⟨cyl, F, p, hcenter, hcross, Set.Subset.trans hsource hsource', hQ,
+    ⟨Metric.Comparison.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
+
+end FiniteHorn
+
+omit [SigmaCompactSpace W] in
+theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {alpha : ℝ}
+    (halpha : 0 < alpha) (hsmall : alpha < 1 / 11) :
+    (∃ H : FiniteHorn g, H.neckPrecision = alpha) ↔
+      ∃ H : FiniteHorn g, H.neckPrecision ≤ alpha :=
+  ⟨fun ⟨H, hH⟩ => ⟨H, hH.le⟩,
+    fun ⟨H, hH⟩ => (FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le H halpha hsmall hH).imp
+      fun _ h => h.1⟩
+
+omit [SigmaCompactSpace W] in
+theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {collar : ℝ}
+    (hcollar : 0 < collar) :
+    (∃ H : FiniteHorn g, H.collarDepth = collar) ↔
+      ∃ H : FiniteHorn g, collar ≤ H.collarDepth :=
+  ⟨fun ⟨H, hH⟩ => ⟨H, hH.symm.le⟩,
+    fun ⟨H, hH⟩ => (FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le H hcollar hH).imp fun _ h => h.1⟩
 
 end DifferentialGeometry.Geometry.Neck

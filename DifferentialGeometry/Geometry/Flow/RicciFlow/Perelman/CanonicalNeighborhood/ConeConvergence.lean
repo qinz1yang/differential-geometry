@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayLocality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndAngleMonotone
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section
 
@@ -105,97 +106,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.dist_div_le_openConeDistance {
     rw [Real.sqrt_sq hq.le]
   rw [hcone]
   exact (div_le_div_iff_of_pos_right hq).mpr hsqrt
-
-theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
-    (H : FiniteHorn g) (d : ℕ → ℝ) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    {b : ℝ} :
-    ∀ᶠ i in Filter.atTop, ∀ w : W,
-      dist (w : UniformSpace.Completion W) H.endpoint ≤ b * d i →
-      ∃ γ : EndRay H.endpoint,
-        γ.point (dist (w : UniformSpace.Completion W) H.endpoint) = w ∧
-        γ.length = dist (w : UniformSpace.Completion W) H.endpoint := by
-  obtain ⟨j, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays g H
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H j
-  have hbd : ∀ᶠ i in Filter.atTop, b * d i < delta := by
-    have h0 : Filter.Tendsto (fun i => b * d i) Filter.atTop (nhds 0) := by
-      simpa using hzero.const_mul b
-    exact h0.eventually (eventually_lt_nhds hdelta)
-  filter_upwards [hbd] with i hi w hw
-  have hx : w ∈ H.subend j := hball w (lt_of_le_of_lt hw hi)
-  obtain ⟨a, ha⟩ := hrays w hx
-  have hlen : a.length = dist (w : UniformSpace.Completion W) H.endpoint := by
-    rw [← ha]
-    exact (a.radial a.length ⟨a.length_pos, le_rfl⟩).symm
-  exact ⟨a, by rw [← hlen]; exact ha, hlen⟩
-
-omit [SigmaCompactSpace W] in
-theorem finiteHorn_isCompact_scaled_radial_annulus (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
-    (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    {a b : ℝ} (ha : 0 < a) :
-    ∀ᶠ i in Filter.atTop, IsCompact {w : W |
-      a ≤ dist (w : UniformSpace.Completion W) H.endpoint / d i ∧
-      dist (w : UniformSpace.Completion W) H.endpoint / d i ≤ b} := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H 0
-  let r : ℝ := delta / 2
-  have hr : 0 < r := half_pos hdelta
-  have hsub : Metric.closedBall H.endpoint r ⊆
-      closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend 0) := by
-    intro z hz
-    change dist z H.endpoint ≤ delta / 2 at hz
-    refine Metric.mem_closure_iff.mpr ?_
-    intro eta heta
-    obtain ⟨x, hx⟩ := (UniformSpace.Completion.denseRange_coe (α := W)).exists_dist_lt z
-      (lt_min heta (half_pos hdelta))
-    have hxd : dist (x : UniformSpace.Completion W) z < delta / 2 := by
-      rw [dist_comm]
-      exact hx.trans_le (min_le_right _ _)
-    have hxend : dist (x : UniformSpace.Completion W) H.endpoint < delta := by
-      have htri := dist_triangle (x : UniformSpace.Completion W) z H.endpoint
-      linarith
-    exact ⟨(x : UniformSpace.Completion W), ⟨x, hball x hxend, rfl⟩,
-      hx.trans_le (min_le_left _ _)⟩
-  have hcompactBall : IsCompact (Metric.closedBall H.endpoint r) :=
-    (finiteHorn_isCompact_closure_subend g H 0).of_isClosed_subset Metric.isClosed_closedBall hsub
-  have hev : ∀ᶠ i in Filter.atTop, b * d i ≤ r := by
-    have h0 : Filter.Tendsto (fun i => b * d i) Filter.atTop (nhds 0) := by
-      simpa using hzero.const_mul b
-    exact (h0.eventually (eventually_lt_nhds hr)).mono (fun i hi => hi.le)
-  refine hev.mono (fun i hi => ?_)
-  have hc : 0 < d i := (hd i).1
-  let S : Set (UniformSpace.Completion W) :=
-    {z | a * d i ≤ dist z H.endpoint ∧ dist z H.endpoint ≤ b * d i}
-  have hcont : Continuous (fun z : UniformSpace.Completion W => dist z H.endpoint) :=
-    continuous_id.dist continuous_const
-  have hSclosed : IsClosed S :=
-    (isClosed_le continuous_const hcont).inter (isClosed_le hcont continuous_const)
-  have hSsub : S ⊆ Metric.closedBall H.endpoint r := by
-    intro z hz
-    change dist z H.endpoint ≤ r
-    exact hz.2.trans hi
-  have hScompact : IsCompact S := hcompactBall.of_isClosed_subset hSclosed hSsub
-  have hSrange : S ⊆ range (fun x : W => (x : UniformSpace.Completion W)) := by
-    intro z hz
-    have hpos : 0 < dist z H.endpoint := lt_of_lt_of_le (mul_pos ha hc) hz.1
-    refine finiteHorn_mem_range_of_mem_closure_subend g H 0 (hsub (hSsub hz)) ?_
-    intro heq
-    rw [heq, dist_self] at hpos
-    exact lt_irrefl 0 hpos
-  have hpre : IsCompact ((fun x : W => (x : UniformSpace.Completion W)) ⁻¹' S) :=
-    ((UniformSpace.Completion.isUniformInducing_coe W).isInducing.isCompact_preimage_iff
-      hSrange).mpr hScompact
-  have hset : {w : W | a ≤ dist (w : UniformSpace.Completion W) H.endpoint / d i ∧
-      dist (w : UniformSpace.Completion W) H.endpoint / d i ≤ b} =
-      (fun x : W => (x : UniformSpace.Completion W)) ⁻¹' S := by
-    ext w
-    change (a ≤ dist (w : UniformSpace.Completion W) H.endpoint / d i ∧
-        dist (w : UniformSpace.Completion W) H.endpoint / d i ≤ b) ↔
-      (a * d i ≤ dist (w : UniformSpace.Completion W) H.endpoint ∧
-        dist (w : UniformSpace.Completion W) H.endpoint ≤ b * d i)
-    exact ⟨fun h => ⟨(le_div_iff₀ hc).mp h.1, (div_le_iff₀ hc).mp h.2⟩,
-      fun h => ⟨(le_div_iff₀ hc).mpr h.1, (div_le_iff₀ hc).mpr h.2⟩⟩
-  rw [hset]
-  exact hpre
 
 theorem EndAngles.classOf_eq_of_common_point {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g}
     (angles : EndAngles H) :

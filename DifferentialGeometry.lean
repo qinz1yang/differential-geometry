@@ -8328,8 +8328,13 @@ public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornLocalCompletion
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornModel
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRayRegularity
 public import DifferentialGeometry.Geometry.Comparison.Ends.Rays
 public import DifferentialGeometry.Geometry.Comparison.Ends.Shortcut
 public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect

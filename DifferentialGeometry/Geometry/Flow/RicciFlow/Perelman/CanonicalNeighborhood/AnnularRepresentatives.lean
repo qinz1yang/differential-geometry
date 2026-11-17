@@ -326,37 +326,6 @@ theorem AnnularConvergence.tendsto_rescaled_distance_of_approximated_representat
   exact Eventually.of_forall fun i =>
     (rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1 (w i) (v i)).symm
 
-theorem eventually_radial_mem_of_rescaled_distance_le
-    {a b lambda delta : ℝ} (H : FiniteHorn g) (ray : EndRay H.endpoint)
-    (ha1 : a < 1) (h1b : 1 < b) (hlambda : 0 < lambda)
-    (hda : delta < lambda / 2 * (1 - a)) (hdb : delta < lambda / 2 * (b - 1))
-    (hd : ∀ i, d i ∈ Ioc 0 ray.length)
-    (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
-    (hscale : Tendsto (fun i => Real.sqrt
-      (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda)) :
-    ∀ᶠ i in atTop, ∀ w : W,
-      Metric.metricDistance (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
-        (ray.point (d i)) w ≤ delta →
-      dist (w : UniformSpace.Completion W) H.endpoint / d i ∈ Ioo a b := by
-  filter_upwards [hscale.eventually (eventually_gt_nhds (by linarith : lambda / 2 < lambda))]
-    with i hi
-  intro w hw
-  have hs : 0 < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) :=
-    lt_trans (by positivity : 0 < lambda / 2) hi
-  have hr := radial_ratio_sub_one_le_rescaled_distance H ray (hQ i) (hd i) w
-  have hb := ((le_div_iff₀ hs).mp hr).trans hw
-  have hda' : delta < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) * (1 - a) :=
-    hda.trans (mul_lt_mul_of_pos_right hi (by linarith))
-  have hdb' : delta < Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) * (b - 1) :=
-    hdb.trans (mul_lt_mul_of_pos_right hi (by linarith))
-  have h1 : |dist (w : UniformSpace.Completion W) H.endpoint / d i - 1| < 1 - a :=
-    lt_of_mul_lt_mul_right (by rw [mul_comm (1 - a)]; exact lt_of_le_of_lt hb hda') hs.le
-  have h2 : |dist (w : UniformSpace.Completion W) H.endpoint / d i - 1| < b - 1 :=
-    lt_of_mul_lt_mul_right (by rw [mul_comm (b - 1)]; exact lt_of_le_of_lt hb hdb') hs.le
-  obtain ⟨hlo1, hhi1⟩ := abs_lt.mp h1
-  obtain ⟨hlo2, hhi2⟩ := abs_lt.mp h2
-  exact ⟨by linarith, by linarith⟩
-
 theorem AnnularConvergence.rescaled_cone_distance_le_of_captured_limit
     (C : AnnularConvergence H angles ray d) {a b lambda delta : ℝ}
     (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)

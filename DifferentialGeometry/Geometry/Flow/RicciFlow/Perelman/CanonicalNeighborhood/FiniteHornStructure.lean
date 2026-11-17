@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBounds
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
 
 @[expose] public section
 
@@ -62,7 +64,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_frontier
   obtain ⟨δ, hδ, hfar⟩ := H.frontier_far
   intro w hw R hR
   have hmem : ∀ᶠ i in Filter.atTop, w i ∈ H.subend i₀ :=
-    Geometry.Neck.FiniteHorn.finiteHorn_eventually_mem_subend g H hw i₀
+    Geometry.Neck.FiniteHorn.eventually_mem_subend g H hw i₀
   have hsmall : ∀ᶠ i in Filter.atTop,
       dist (w i : UniformSpace.Completion W) H.endpoint < δ / (R + 1) := by
     have hpos : 0 < δ / (R + 1) := div_pos hδ (by linarith)
@@ -89,7 +91,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_end_ray
     (H : Geometry.Neck.FiniteHorn g) (hiso : AmbientEndIsometry H) : Nonempty (Geometry.Neck.FiniteHorn.EndGeometry H) :=
   ⟨{ unique_endpoint := Geometry.Neck.FiniteHorn.finiteHorn_unique_endpoint g H
      intrinsic_ambient := hiso.deep
-     rays := Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays g H
+     rays := Geometry.Neck.FiniteHorn.intrinsic_rays_subend g H
      frontier_escape := finiteHorn_frontier_escape_of_ambientEndIsometry H hiso }⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_end_rays {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
@@ -243,7 +245,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_mem_tail
       (fun i => dist (ray.point (d i) : UniformSpace.Completion W) H.endpoint) Filter.atTop
       (nhds 0) := by
     simpa only [ray.radial _ (hd _)] using hzero
-  exact Geometry.Neck.FiniteHorn.finiteHorn_eventually_mem_subend g H
+  exact Geometry.Neck.FiniteHorn.eventually_mem_subend g H
     ((tendsto_iff_dist_tendsto_zero).mpr hdist) (tailIndex g H)
 
 noncomputable def _root_.DifferentialGeometry.Geometry.Neck.transverseShortcutConstant (W : Type u) [MetricSpace W]
