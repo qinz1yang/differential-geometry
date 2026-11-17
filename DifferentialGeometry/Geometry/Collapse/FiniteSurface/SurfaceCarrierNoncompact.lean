@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
+public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

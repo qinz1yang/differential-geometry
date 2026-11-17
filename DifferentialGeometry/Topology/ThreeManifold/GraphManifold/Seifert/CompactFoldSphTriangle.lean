@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphShape
 
 @[expose] public section
@@ -98,12 +99,6 @@ theorem sphMoeb_vertexTwo_refl_zero (z : ℂ) :
     sphMoeb σ.vertexTwo (σ.refl 0 z) = conj (sphMoeb σ.vertexTwo z) := by
   rw [refl_zero_apply_sph, ← sphMoeb_conj, conj_vertexTwo_sph]
 
-theorem conj_mul_exp_two_sph (θ : ℝ) :
-    conj (exp (2 * (θ : ℂ) * I)) * exp (2 * (θ : ℂ) * I) = 1 := by
-  rw [exp_two_mul_eq_sph, map_mul, Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
-  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg θ
-  linear_combination (exp ((θ : ℂ) * I) * exp (-((θ : ℂ) * I)) + 1) * this
-
 theorem vertexOne_eq_exp_two_mul_conj_sph :
     σ.vertexOne = exp (2 * (σ.θ₃ : ℂ) * I) * conj σ.vertexOne := by
   rw [conj_vertexOne_sph, σ.vertexOne_eq_ray, exp_two_mul_eq_sph]
@@ -114,7 +109,7 @@ theorem sphMoeb_vertexOne_refl_one (z : ℂ) :
     sphMoeb σ.vertexOne (σ.refl 1 z) =
       exp (2 * (σ.θ₃ : ℂ) * I) * conj (sphMoeb σ.vertexOne z) := by
   conv_lhs => rw [vertexOne_eq_exp_two_mul_conj_sph, refl_one_apply_sph]
-  rw [sphMoeb_mul_unit (conj_mul_exp_two_sph σ.θ₃), sphMoeb_conj]
+  rw [sphMoeb_mul_unit (conj_exp_two_mul_ofReal_mul_I_mul_self σ.θ₃), sphMoeb_conj]
 
 theorem norm_sphMoeb_vertexTwo_refl_zero (z : ℂ) :
     ‖sphMoeb σ.vertexTwo (σ.refl 0 z)‖ = ‖sphMoeb σ.vertexTwo z‖ := by
@@ -195,14 +190,8 @@ theorem exp_neg_two_mul_eq_sph (θ : ℝ) :
 theorem conj_exp_neg_sph (θ : ℝ) : conj (exp (-((θ : ℂ) * I))) = exp ((θ : ℂ) * I) := by
   rw [← Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.conj_conj]
 
-theorem conj_exp_neg_two_mul_sph (θ : ℝ) :
-    conj (exp (-(2 * (θ : ℂ) * I))) * exp (-(2 * (θ : ℂ) * I)) = 1 := by
-  rw [exp_neg_two_mul_eq_sph, map_mul, conj_exp_neg_sph]
-  have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg θ
-  linear_combination (exp ((θ : ℂ) * I) * exp (-((θ : ℂ) * I)) + 1) * this
-
 theorem norm_exp_neg_two_mul_sph (θ : ℝ) : ‖exp (-(2 * (θ : ℂ) * I))‖ = 1 :=
-  norm_eq_one_of_conj_mul_sph (conj_exp_neg_two_mul_sph θ)
+  norm_eq_one_of_conj_mul_sph (conj_exp_neg_two_mul_ofReal_mul_I_mul_self θ)
 
 theorem one_add_vertexTwo_mul_self_ne_sph : 1 + σ.vertexTwo * σ.vertexTwo ≠ 0 := by
   have := one_add_conj_mul_self_ne_sph σ.vertexTwo
@@ -531,7 +520,8 @@ theorem one_add_vertexTwo_mul_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
 theorem reflTwoAux_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     σ.reflTwoAux (σ.refl 2 z) = sphMoeb σ.vertexTwo z := by
   rw [reflTwoAux_sph hs, sphMoeb_refl_two hs hz, reflTwoAux_sph hs, map_mul,
-    Complex.conj_conj, ← mul_assoc, mul_comm (exp _), conj_exp_neg_two_mul_sph, one_mul]
+    Complex.conj_conj, ← mul_assoc, mul_comm (exp _),
+    conj_exp_neg_two_mul_ofReal_mul_I_mul_self, one_mul]
 
 theorem refl_two_mem_reflChart_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     σ.refl 2 z ∈ σ.reflChart 2 := by
@@ -597,7 +587,7 @@ theorem norm_sphMoeb_vertexOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     ‖sphMoeb σ.vertexOne (σ.refl 2 z)‖ = ‖sphMoeb σ.vertexOne z‖ := by
   set a := sphMoeb σ.vertexTwo σ.vertexOne with ha_def
   set u := exp (-(2 * (σ.θ₂ : ℂ) * I)) with hu_def
-  have hu : conj u * u = 1 := conj_exp_neg_two_mul_sph σ.θ₂
+  have hu : conj u * u = 1 := conj_exp_neg_two_mul_ofReal_mul_I_mul_self σ.θ₂
   have hv : 1 + conj σ.vertexTwo * σ.vertexOne ≠ 0 := by
     rw [conj_vertexTwo_sph]
     exact one_add_vertexTwo_mul_vertexOne_ne_sph hs

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
@@ -55,7 +56,7 @@ theorem discTwo_moebius (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     rw [div_eq_iff hd, σ.vertex_ratio]
   have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z = E * σ.rotOne z := by
     rw [rotOne, discOne, show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
-      exp_neg_mul_I_eq_conj, ← hE, conj_exp_mul_I, ← hE]
+      exp_neg_ofReal_mul_I_eq_conj, ← hE, conj_exp_mul_I, ← hE]
     field_simp
   have hv : Geometry.Hyperbolic.coneDisc σ.vertexOne σ.vertexTwo = (σ.tCone : ℂ) * E :=
     σ.coneDisc_vertexOne_vertexTwo hθ
@@ -473,7 +474,7 @@ theorem cornerConeC_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {a b φa φ
     (hl : φb ≤ discAngle (σ.discOne z)) (hl' : φb ≤ 2 * σ.θ₁ - discAngle (σ.discOne z)) :
     σ.cornerConeC p a b φa φb (σ.refl 2 z) = conj (σ.cornerConeC p a b φa φb z) := by
   rw [cornerConeC, cornerConeC, σ.angleConeC_refl_two hp hφ hb0 hz hl hl', σ.etaOne_refl_two hz.1,
-    map_add, map_mul, Complex.conj_ofReal, ← exp_neg_mul_I_eq_conj]
+    map_add, map_mul, Complex.conj_ofReal, ← exp_neg_ofReal_mul_I_eq_conj]
   simp [map_neg, map_div₀, map_ofNat]
 
 end ConeShape

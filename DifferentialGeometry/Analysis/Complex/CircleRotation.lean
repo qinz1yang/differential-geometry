@@ -40,3 +40,23 @@ theorem exp_neg_two_pi_div_nat_pow {p : ℕ} (hp : 0 < p) :
   exact Complex.exp_int_mul_two_pi_mul_I (-1)
 
 end DifferentialGeometry.Analysis
+
+namespace Complex
+
+theorem conj_exp_two_mul_ofReal_mul_I_mul_self (θ : ℝ) :
+    conj (exp (2 * (θ : ℂ) * I)) * exp (2 * (θ : ℂ) * I) = 1 := by
+  rw [← Complex.exp_conj, ← Complex.exp_add]
+  simp [map_ofNat]
+
+theorem conj_exp_neg_two_mul_ofReal_mul_I_mul_self (θ : ℝ) :
+    conj (exp (-(2 * (θ : ℂ) * I))) * exp (-(2 * (θ : ℂ) * I)) = 1 := by
+  rw [← Complex.exp_conj, ← Complex.exp_add]
+  simp [map_ofNat]
+
+theorem exp_neg_ofReal_mul_I_eq_conj (θ : ℝ) :
+    exp (((-θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
+  rw [← Complex.exp_conj]
+  congr 1
+  simp
+
+end Complex

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
+public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

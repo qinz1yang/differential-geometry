@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Topology.Manifold.LinearModelChange
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier

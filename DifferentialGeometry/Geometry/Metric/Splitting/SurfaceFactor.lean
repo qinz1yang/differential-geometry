@@ -1,0 +1,132 @@
+module
+
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Set Filter WithLp Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry
+
+open DifferentialGeometry.Geometry.ExactSplitting
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
+
+private theorem finrank_euclidean_three_sub_one_aux :
+    Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ = 2 := by
+  rw [finrank_euclideanSpace_fin, Module.finrank_self]
+
+section Kernel
+
+variable {N W : Type*} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
+  [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) N]
+  [CompleteSpace N] [MetricSpace W] {r : ℕ∞}
+
+theorem surfaceFactor_of_exactSplitting [ConnectedSpace N] [CompactSpace W]
+    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((r : ℕ∞ω) + 1) E3
+      (TangentSpace 𝓘(ℝ, E3) : N → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : N) (v : TangentSpace 𝓘(ℝ, E3) x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x v v)))
+    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
+    {D : ℝ} (hD : ∀ a b : W, dist a b ≤ D) (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
+    letI := splittingFactorChartedSpace G hr hnorm e
+    letI := splittingFactor_isManifold_one G hr hnorm e
+    Module.finrank ℝ E3 - Module.finrank ℝ ℝ = 2 ∧
+    CompactSpace {x : N // (e x).fst = 0} ∧ ConnectedSpace {x : N // (e x).fst = 0} ∧
+    (∀ z z' : {x : N // (e x).fst = 0}, dist z z' ≤ D) ∧
+    (𝓘(ℝ, P)).Boundaryless ∧
+    IsManifold 𝓘(ℝ, P) ((r : ℕ∞ω) + 2) {x : N // (e x).fst = 0} ∧
+    (letI : RiemannianBundle (TangentSpace 𝓘(ℝ, P) : {x : N // (e x).fst = 0} → Type _) :=
+      ⟨(inducedMetric G hr hnorm e).toRiemannianMetric⟩
+     IsRiemannianManifold 𝓘(ℝ, P) {x : N // (e x).fst = 0}) ∧
+    (∀ (z : {x : N // (e x).fst = 0}) (v w : TangentSpace 𝓘(ℝ, P) z),
+      0 ≤ (inducedMetric G hr hnorm e).sectionalCurvature z v w) ∧
+    ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) ((r : ℕ∞ω) + 2)
+      (splittingProductDiffeomorph G hr hnorm e) ∧
+    ContMDiff 𝓘(ℝ, E3) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) ((r : ℕ∞ω) + 2)
+      (splittingProductDiffeomorph G hr hnorm e).symm ∧
+    (∀ (p : ℝ × {x : N // (e x).fst = 0})
+      (v w : TangentSpace (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) p),
+      G.inner (splittingProductDiffeomorph G hr hnorm e p)
+        (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) (splittingProductDiffeomorph G hr hnorm e) p v)
+        (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) (splittingProductDiffeomorph G hr hnorm e) p w) =
+      inner ℝ v.1 w.1 + (inducedMetric G hr hnorm e).inner p.2 v.2 w.2) := by
+  let _ : ChartedSpace P {x : N // (e x).fst = 0} :=
+    splittingFactorChartedSpace G hr hnorm e
+  let _ : IsManifold 𝓘(ℝ, P) 1 {x : N // (e x).fst = 0} :=
+    splittingFactor_isManifold_one G hr hnorm e
+  have hreg := exactSplitting_regularity G hr hnorm e
+  let φ : W ≃ᵢ {x : N // (e x).fst = 0} := splittingFactorEquiv e
+  have hdiam : ∀ z z' : {x : N // (e x).fst = 0}, dist z z' ≤ D := by
+    intro z z'
+    exact (φ.symm.dist_eq z z') ▸ hD (φ.symm z) (φ.symm z')
+  exact ⟨finrank_euclidean_three_sub_one_aux, φ.toHomeomorph.compactSpace,
+    hreg.2.2.2.2.2.2.2.2.1 inferInstance, hdiam, inferInstance, hreg.2.1,
+    hreg.2.2.2.2.2.2.1, hreg.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hsec,
+    hreg.2.2.2.2.2.2.2.2.2.2.1, hreg.2.2.2.2.2.2.2.2.2.2.2.1,
+    hreg.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+end Kernel
+
+section NoncompactKernel
+
+variable {N W : Type*} [metricN : MetricSpace N] [chartsN : ChartedSpace E3 N]
+  [manifoldN : IsManifold 𝓘(ℝ, E3) ∞ N]
+  [bundleN : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
+  [riemannianN : IsRiemannianManifold 𝓘(ℝ, E3) N]
+  [completeN : CompleteSpace N] [metricW : MetricSpace W] {r : ℕ∞}
+
+theorem surfaceFactor_of_exactSplitting_noncompact [connectedN : ConnectedSpace N]
+    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((r : ℕ∞ω) + 1) E3
+      (TangentSpace 𝓘(ℝ, E3) : N → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : N) (v : TangentSpace 𝓘(ℝ, E3) x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x v v)))
+    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
+    (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
+    letI := splittingFactorChartedSpace G hr hnorm e
+    letI := splittingFactor_isManifold_one G hr hnorm e
+    Module.finrank ℝ E3 - Module.finrank ℝ ℝ = 2 ∧
+    ConnectedSpace {x : N // (e x).fst = 0} ∧
+    (𝓘(ℝ, P)).Boundaryless ∧
+    IsManifold 𝓘(ℝ, P) ((r : ℕ∞ω) + 2) {x : N // (e x).fst = 0} ∧
+    (letI _factorMetric :
+        RiemannianBundle (TangentSpace 𝓘(ℝ, P) : {x : N // (e x).fst = 0} → Type _) :=
+      ⟨(inducedMetric G hr hnorm e).toRiemannianMetric⟩
+     IsRiemannianManifold 𝓘(ℝ, P) {x : N // (e x).fst = 0}) ∧
+    (∀ (z : {x : N // (e x).fst = 0}) (v w : TangentSpace 𝓘(ℝ, P) z),
+      0 ≤ (inducedMetric G hr hnorm e).sectionalCurvature z v w) ∧
+    ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3) ((r : ℕ∞ω) + 2)
+      (splittingProductDiffeomorph G hr hnorm e) ∧
+    ContMDiff 𝓘(ℝ, E3) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) ((r : ℕ∞ω) + 2)
+      (splittingProductDiffeomorph G hr hnorm e).symm ∧
+    (∀ (p : ℝ × {x : N // (e x).fst = 0})
+      (v w : TangentSpace (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) p),
+      G.inner (splittingProductDiffeomorph G hr hnorm e p)
+        (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3)
+          (splittingProductDiffeomorph G hr hnorm e) p v)
+        (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, P)) 𝓘(ℝ, E3)
+          (splittingProductDiffeomorph G hr hnorm e) p w) =
+      inner ℝ v.1 w.1 + (inducedMetric G hr hnorm e).inner p.2 v.2 w.2) := by
+  let factorCharts := splittingFactorChartedSpace G hr hnorm e
+  let factorManifold := splittingFactor_isManifold_one G hr hnorm e
+  have hs := exactSplitting_regularity G hr hnorm e
+  exact ⟨finrank_euclidean_three_sub_one_aux, hs.2.2.2.2.2.2.2.2.1 connectedN,
+    inferInstance, hs.2.1, hs.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hsec,
+    hs.2.2.2.2.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.2.2.1,
+    hs.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
+
+end NoncompactKernel
+
+end DifferentialGeometry.Geometry

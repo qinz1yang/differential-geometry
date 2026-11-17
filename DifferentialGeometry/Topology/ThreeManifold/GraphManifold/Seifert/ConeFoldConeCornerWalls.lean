@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 
 @[expose] public section
@@ -15,11 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem discAngle_zero : discAngle 0 = 0 := by
   simp [discAngle, halfArg]
-
-theorem exp_neg_mul_I_eq_conj (θ : ℝ) : exp (((-θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
-  rw [← Complex.exp_conj]
-  congr 1
-  simp
 
 namespace ConeShape
 
@@ -117,7 +113,7 @@ theorem cornerCone_refl_two (hθ : σ.θ₂ = 0) {p : ℕ} (hp : σ.θ₁ * p = 
     (hl : φb ≤ discAngle (σ.discOne z)) (hl' : φb ≤ 2 * σ.θ₁ - discAngle (σ.discOne z)) :
     σ.cornerCone p a b φa φb (σ.refl 2 z) = conj (σ.cornerCone p a b φa φb z) := by
   rw [cornerCone, cornerCone, σ.angleCone_refl_two hθ hp hφ hb0 hz hl hl', σ.etaOne_refl_two hz.1,
-    map_add, map_mul, Complex.conj_ofReal, ← exp_neg_mul_I_eq_conj]
+    map_add, map_mul, Complex.conj_ofReal, ← exp_neg_ofReal_mul_I_eq_conj]
   simp [map_neg, map_div₀, map_ofNat]
 
 def apexBefore (p : ℕ) (z : ℂ) : ℂ := -(3 / 2) - conj (σ.discOne z) ^ p / 2

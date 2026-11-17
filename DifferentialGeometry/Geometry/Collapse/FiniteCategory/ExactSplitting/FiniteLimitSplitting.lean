@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingRow
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.Taylor

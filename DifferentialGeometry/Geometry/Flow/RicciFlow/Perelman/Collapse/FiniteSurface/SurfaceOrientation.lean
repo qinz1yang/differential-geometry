@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SurfaceCarrier
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ApplyInput
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
@@ -850,6 +852,383 @@ theorem connTraceCoeff_one_eventually
   rw [coordinateFrameAt_coeff_one_eq (I := I) x₀ hy _ p]
   rw [show ((connTraceField (I := I) g A).toFun y) = connTraceAt (I := I) g (A y) from rfl]
   exact hcoeff_y
+
+private theorem traceCancelAlg_aux
+    {ι : Type*} [Fintype ι]
+    (G V DU : ι → ι → Real)
+    (Γ : ι → ι → Real)
+    (hDU : ∀ p l : ι,
+      DU p l =
+        -((∑ a : ι, Γ a p * G a l) +
+          (∑ a : ι, Γ a l * G p a))) :
+    (∑ p : ι, ∑ l : ι, DU p l * V p l) =
+      -∑ p : ι, ∑ l : ι,
+        G p l *
+          ((∑ a : ι, Γ p a * V a l) +
+           (∑ a : ι, Γ l a * V p a)) := by
+  classical
+  have hfirst :
+      (∑ p : ι, ∑ l : ι,
+        (∑ a : ι, Γ a p * G a l) * V p l) =
+        ∑ p : ι, ∑ l : ι,
+          G p l * (∑ a : ι, Γ p a * V a l) := by
+    calc
+      (∑ p : ι, ∑ l : ι,
+        (∑ a : ι, Γ a p * G a l) * V p l)
+          =
+        ∑ p : ι, ∑ l : ι, ∑ a : ι,
+          Γ a p * G a l * V p l := by
+            refine Finset.sum_congr rfl fun p _ => ?_
+            refine Finset.sum_congr rfl fun l _ => ?_
+            rw [Finset.sum_mul]
+      _ = ∑ a : ι, ∑ l : ι, ∑ p : ι,
+          Γ a p * G a l * V p l := by
+            calc
+              (∑ p : ι, ∑ l : ι, ∑ a : ι,
+                Γ a p * G a l * V p l)
+                  =
+                ∑ p : ι, ∑ a : ι, ∑ l : ι,
+                  Γ a p * G a l * V p l := by
+                    refine Finset.sum_congr rfl fun p _ => ?_
+                    rw [Finset.sum_comm]
+              _ = ∑ a : ι, ∑ p : ι, ∑ l : ι,
+                  Γ a p * G a l * V p l := by
+                    rw [Finset.sum_comm]
+              _ = ∑ a : ι, ∑ l : ι, ∑ p : ι,
+                  Γ a p * G a l * V p l := by
+                    refine Finset.sum_congr rfl fun a _ => ?_
+                    rw [Finset.sum_comm]
+      _ = ∑ p : ι, ∑ l : ι, ∑ a : ι,
+          Γ p a * G p l * V a l := by
+            simp
+      _ = ∑ p : ι, ∑ l : ι,
+          G p l * (∑ a : ι, Γ p a * V a l) := by
+            refine Finset.sum_congr rfl fun p _ => ?_
+            refine Finset.sum_congr rfl fun l _ => ?_
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl fun a _ => ?_
+            ring_nf
+  have hsecond :
+      (∑ p : ι, ∑ l : ι,
+        (∑ a : ι, Γ a l * G p a) * V p l) =
+        ∑ p : ι, ∑ l : ι,
+          G p l * (∑ a : ι, Γ l a * V p a) := by
+    calc
+      (∑ p : ι, ∑ l : ι,
+        (∑ a : ι, Γ a l * G p a) * V p l)
+          =
+        ∑ p : ι, ∑ l : ι, ∑ a : ι,
+          Γ a l * G p a * V p l := by
+            refine Finset.sum_congr rfl fun p _ => ?_
+            refine Finset.sum_congr rfl fun l _ => ?_
+            rw [Finset.sum_mul]
+      _ = ∑ p : ι, ∑ a : ι, ∑ l : ι,
+          Γ a l * G p a * V p l := by
+            refine Finset.sum_congr rfl fun p _ => ?_
+            rw [Finset.sum_comm]
+      _ = ∑ p : ι, ∑ l : ι, ∑ a : ι,
+          Γ l a * G p l * V p a := by
+            simp
+      _ = ∑ p : ι, ∑ l : ι,
+          G p l * (∑ a : ι, Γ l a * V p a) := by
+            refine Finset.sum_congr rfl fun p _ => ?_
+            refine Finset.sum_congr rfl fun l _ => ?_
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl fun a _ => ?_
+            ring_nf
+  calc
+    (∑ p : ι, ∑ l : ι, DU p l * V p l)
+        =
+      ∑ p : ι, ∑ l : ι,
+        -((∑ a : ι, Γ a p * G a l) +
+          (∑ a : ι, Γ a l * G p a)) * V p l := by
+        refine Finset.sum_congr rfl fun p _ => ?_
+        refine Finset.sum_congr rfl fun l _ => ?_
+        rw [hDU p l]
+    _ =
+      -((∑ p : ι, ∑ l : ι,
+          (∑ a : ι, Γ a p * G a l) * V p l) +
+        (∑ p : ι, ∑ l : ι,
+          (∑ a : ι, Γ a l * G p a) * V p l)) := by
+        simp [add_mul, Finset.sum_add_distrib, Finset.sum_neg_distrib]
+    _ =
+      -((∑ p : ι, ∑ l : ι,
+          G p l * (∑ a : ι, Γ p a * V a l)) +
+        (∑ p : ι, ∑ l : ι,
+          G p l * (∑ a : ι, Γ l a * V p a))) := by
+        rw [hfirst, hsecond]
+    _ =
+      -∑ p : ι, ∑ l : ι,
+        G p l *
+          ((∑ a : ι, Γ p a * V a l) +
+           (∑ a : ι, Γ l a * V p a)) := by
+        simp [Finset.sum_add_distrib, mul_add]
+
+private theorem traceUpperAlg_aux
+    {Idx : Type*} [Fintype Idx]
+    (A : Idx -> Idx -> Idx -> Real)
+    (Gamma : Idx -> Idx -> Idx -> Real)
+    (hGamma : ∀ d a k : Idx, Gamma d a k = Gamma a d k)
+    (i j : Idx) :
+    (∑ d : Idx, ∑ a : Idx, Gamma d a d * A a i j) =
+      ∑ d : Idx, A d i j * (∑ a : Idx, Gamma d a a) := by
+  classical
+  calc
+    (∑ d : Idx, ∑ a : Idx, Gamma d a d * A a i j)
+        =
+      ∑ a : Idx, ∑ d : Idx, Gamma d a d * A a i j := by
+      rw [Finset.sum_comm]
+    _ =
+      ∑ a : Idx, ∑ d : Idx, Gamma a d d * A a i j := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      refine Finset.sum_congr rfl fun d _ => ?_
+      rw [hGamma d a d]
+    _ =
+      ∑ a : Idx, A a i j * (∑ d : Idx, Gamma a d d) := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun d _ => ?_
+      ring
+    _ =
+      ∑ d : Idx, A d i j * (∑ a : Idx, Gamma d a a) := rfl
+
+private theorem traceNablaAlg_aux
+    {Idx : Type*} [Fintype Idx]
+    (A : Idx -> Idx -> Idx -> Real)
+    (dA nablaA : Idx -> Idx -> Idx -> Idx -> Real)
+    (Gamma : Idx -> Idx -> Idx -> Real)
+    (hA : ∀ d k i j : Idx,
+      nablaA d k i j =
+        dA d k i j +
+          (∑ a : Idx, Gamma d a k * A a i j) -
+          (∑ a : Idx, Gamma d i a * A k a j) -
+          (∑ a : Idx, Gamma d j a * A k i a))
+    (hGamma : ∀ d a k : Idx, Gamma d a k = Gamma a d k)
+    (i j : Idx) :
+    (∑ d : Idx, nablaA d d i j) =
+      (∑ d : Idx, dA d d i j) +
+        (∑ d : Idx, A d i j * (∑ a : Idx, Gamma d a a)) -
+        (∑ d : Idx,
+          ((∑ a : Idx, Gamma d i a * A d a j) +
+           (∑ a : Idx, Gamma d j a * A d i a))) := by
+  classical
+  calc
+    (∑ d : Idx, nablaA d d i j)
+        =
+      ∑ d : Idx,
+        (dA d d i j +
+          (∑ a : Idx, Gamma d a d * A a i j) -
+          (∑ a : Idx, Gamma d i a * A d a j) -
+          (∑ a : Idx, Gamma d j a * A d i a)) := by
+      refine Finset.sum_congr rfl fun d _ => ?_
+      rw [hA d d i j]
+    _ =
+      (∑ d : Idx, dA d d i j) +
+        (∑ d : Idx, ∑ a : Idx, Gamma d a d * A a i j) -
+        (∑ d : Idx,
+          ((∑ a : Idx, Gamma d i a * A d a j) +
+           (∑ a : Idx, Gamma d j a * A d i a))) := by
+      simp [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      ring
+    _ =
+      (∑ d : Idx, dA d d i j) +
+        (∑ d : Idx, A d i j * (∑ a : Idx, Gamma d a a)) -
+        (∑ d : Idx,
+          ((∑ a : Idx, Gamma d i a * A d a j) +
+           (∑ a : Idx, Gamma d j a * A d i a))) := by
+      rw [traceUpperAlg_aux A Gamma hGamma i j]
+
+theorem connTraceUTrace
+    {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
+    (g : SmoothRiemannianMetric I M)
+    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
+    (gInvDeriv :
+      CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
+        CoordinateIdx (𝕜 := Real) E -> Real)
+    (x : M)
+    (hginvDeriv :
+      ∀ d i j : CoordinateIdx (𝕜 := Real) E,
+        gInvDeriv d i j =
+          mvfderiv (I := I)
+            (fun y : M =>
+              inverseMetricFlatModelInChartComponent (I := I) g x i j
+                (extChartAt I x y))
+            x (coordinateFrameAt (I := I) x d x))
+    (hzero :
+      ∀ d i j : CoordinateIdx (𝕜 := Real) E,
+        inverseMetricCovDerivForMetricCompInFrame
+          (I := I)
+          (fun y : M => fun a b : CoordinateIdx (𝕜 := Real) E =>
+            inverseMetricFlatModelInChartComponent (I := I) g x a b
+              (extChartAt I x y))
+          cov (coordinateFrameAt (I := I) x)
+          (coordinateFrameAt_isLocalFrame_one (I := I) x)
+          x d i j = 0) :
+    ∀ d : CoordinateIdx (𝕜 := Real) E,
+      (∑ i : CoordinateIdx (𝕜 := Real) E,
+        ∑ j : CoordinateIdx (𝕜 := Real) E,
+          gInvDeriv d i j *
+            componentRS (I := I)
+              (coordinateFrameAtBasis (I := I) x
+                (coordinateFrameAt_mem (I := I) x))
+              (A x) (fun _ : Fin 1 => d)
+              (fun q : Fin 2 => if q = 0 then i else j)) =
+        -∑ i : CoordinateIdx (𝕜 := Real) E,
+          ∑ j : CoordinateIdx (𝕜 := Real) E,
+            inverseMetricFlatModelInChartComponent (I := I) g x i j
+                (extChartAt I x x) *
+              ((∑ a : CoordinateIdx (𝕜 := Real) E,
+                christoffelSymbolInFrame cov
+                  (coordinateFrameAt (I := I) x)
+                  (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
+                  componentRS (I := I)
+                    (coordinateFrameAtBasis (I := I) x
+                      (coordinateFrameAt_mem (I := I) x))
+                    (A x) (fun _ : Fin 1 => d)
+                    (fun q : Fin 2 => if q = 0 then a else j)) +
+               (∑ a : CoordinateIdx (𝕜 := Real) E,
+                christoffelSymbolInFrame cov
+                  (coordinateFrameAt (I := I) x)
+                  (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
+                  componentRS (I := I)
+                    (coordinateFrameAtBasis (I := I) x
+                      (coordinateFrameAt_mem (I := I) x))
+                    (A x) (fun _ : Fin 1 => d)
+                    (fun q : Fin 2 => if q = 0 then i else a))) := by
+  classical
+  intro d
+  let Acomp : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
+    fun i j =>
+      componentRS (I := I)
+        (coordinateFrameAtBasis (I := I) x (coordinateFrameAt_mem (I := I) x))
+        (A x) (fun _ : Fin 1 => d) (fun q : Fin 2 => if q = 0 then i else j)
+  let DU : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
+    fun p l =>
+      mvfderiv (I := I)
+        (fun y : M =>
+          inverseMetricFlatModelInChartComponent (I := I) g x p l
+            (extChartAt I x y))
+        x (coordinateFrameAt (I := I) x d x)
+  let G : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
+    fun p l => inverseMetricFlatModelInChartComponent (I := I) g x p l (extChartAt I x x)
+  let Γ : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
+    fun a c =>
+      christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x)
+        (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a c
+  have hDU : ∀ p l : CoordinateIdx (𝕜 := Real) E,
+      DU p l =
+        -((∑ a : CoordinateIdx (𝕜 := Real) E, Γ a p * G a l) +
+          (∑ a : CoordinateIdx (𝕜 := Real) E, Γ a l * G p a)) := by
+    intro p l
+    have hz := hzero d p l
+    unfold inverseMetricCovDerivForMetricCompInFrame at hz
+    change DU p l +
+        (∑ a : CoordinateIdx (𝕜 := Real) E, Γ a p * G a l) +
+        (∑ a : CoordinateIdx (𝕜 := Real) E, Γ a l * G p a) = 0 at hz
+    linarith
+  have hcancel := traceCancelAlg_aux G Acomp DU Γ hDU
+  simpa only [hginvDeriv, Acomp, DU, G, Γ] using hcancel
+
+theorem connTraceATrace
+    {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
+    (A : Tensor0SBundle.TensorRSField (𝕜 := Real) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 2)
+    (nablaChristoffelVariation :
+      M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
+        CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
+    (componentDeriv :
+      CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
+        CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
+    (x : M)
+    (hNabla : ∀ d k i j : CoordinateIdx (𝕜 := Real) E,
+      nablaChristoffelVariation x d k i j =
+        componentDeriv d k i j +
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            christoffelSymbolInFrame cov
+              (coordinateFrameAt (I := I) x)
+              (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k *
+              componentRS (I := I)
+                (coordinateFrameAtBasis (I := I) x
+                  (coordinateFrameAt_mem (I := I) x))
+                (A x) (fun _ : Fin 1 => a)
+                (fun q : Fin 2 => if q = 0 then i else j)) -
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            christoffelSymbolInFrame cov
+              (coordinateFrameAt (I := I) x)
+              (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
+              componentRS (I := I)
+                (coordinateFrameAtBasis (I := I) x
+                  (coordinateFrameAt_mem (I := I) x))
+                (A x) (fun _ : Fin 1 => k)
+                (fun q : Fin 2 => if q = 0 then a else j)) -
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            christoffelSymbolInFrame cov
+              (coordinateFrameAt (I := I) x)
+              (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
+              componentRS (I := I)
+                (coordinateFrameAtBasis (I := I) x
+                  (coordinateFrameAt_mem (I := I) x))
+                (A x) (fun _ : Fin 1 => k)
+                (fun q : Fin 2 => if q = 0 then i else a)))
+    (hGamma : ∀ d a k : CoordinateIdx (𝕜 := Real) E,
+      christoffelSymbolInFrame cov
+        (coordinateFrameAt (I := I) x)
+        (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k =
+      christoffelSymbolInFrame cov
+        (coordinateFrameAt (I := I) x)
+        (coordinateFrameAt_isLocalFrame_one (I := I) x) x a d k) :
+    ∀ i j : CoordinateIdx (𝕜 := Real) E,
+      (∑ d : CoordinateIdx (𝕜 := Real) E,
+        nablaChristoffelVariation x d d i j) =
+        (∑ d : CoordinateIdx (𝕜 := Real) E, componentDeriv d d i j) +
+          (∑ d : CoordinateIdx (𝕜 := Real) E,
+            componentRS (I := I)
+              (coordinateFrameAtBasis (I := I) x
+                (coordinateFrameAt_mem (I := I) x))
+              (A x) (fun _ : Fin 1 => d)
+              (fun q : Fin 2 => if q = 0 then i else j) *
+              (∑ a : CoordinateIdx (𝕜 := Real) E,
+                christoffelSymbolInFrame cov
+                  (coordinateFrameAt (I := I) x)
+                  (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a a)) -
+          (∑ d : CoordinateIdx (𝕜 := Real) E,
+            ((∑ a : CoordinateIdx (𝕜 := Real) E,
+              christoffelSymbolInFrame cov
+                (coordinateFrameAt (I := I) x)
+                (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
+                componentRS (I := I)
+                  (coordinateFrameAtBasis (I := I) x
+                    (coordinateFrameAt_mem (I := I) x))
+                  (A x) (fun _ : Fin 1 => d)
+                  (fun q : Fin 2 => if q = 0 then a else j)) +
+             (∑ a : CoordinateIdx (𝕜 := Real) E,
+              christoffelSymbolInFrame cov
+                (coordinateFrameAt (I := I) x)
+                (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
+                componentRS (I := I)
+                  (coordinateFrameAtBasis (I := I) x
+                    (coordinateFrameAt_mem (I := I) x))
+                  (A x) (fun _ : Fin 1 => d)
+                  (fun q : Fin 2 => if q = 0 then i else a)))) := by
+  classical
+  intro i j
+  let Acomp :
+      CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
+        CoordinateIdx (𝕜 := Real) E -> Real := fun p i j =>
+    componentRS (I := I)
+      (coordinateFrameAtBasis (I := I) x (coordinateFrameAt_mem (I := I) x))
+      (A x) (fun _ : Fin 1 => p) (fun q : Fin 2 => if q = 0 then i else j)
+  let Gamma :
+      CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E ->
+        CoordinateIdx (𝕜 := Real) E -> Real := fun d a k =>
+    christoffelSymbolInFrame cov
+      (coordinateFrameAt (I := I) x)
+      (coordinateFrameAt_isLocalFrame_one (I := I) x) x d a k
+  exact traceNablaAlg_aux (A := Acomp) (dA := componentDeriv)
+    (nablaA := fun d k i j => nablaChristoffelVariation x d k i j)
+    (Gamma := Gamma)
+    hNabla hGamma i j
 
 end
 
