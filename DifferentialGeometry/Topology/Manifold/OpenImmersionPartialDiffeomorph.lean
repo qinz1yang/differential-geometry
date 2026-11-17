@@ -147,4 +147,3 @@ theorem exists_partialDiffeomorph_of_sphere_prod_Icc
   rw [Set.projIcc_of_mem _ hp]
 
 end PartialDiffeomorph
-

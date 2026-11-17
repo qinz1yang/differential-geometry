@@ -21,38 +21,6 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.Geometry.Neck
-
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-
-private theorem CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
-    (O : TopologicalSpace.Opens M) (hXO : X ⊆ O) :
-    Nonempty (CapCore (Subtype.val ⁻¹' X : Set O)) := by
-  obtain ⟨x, hx⟩ := cap.nonempty_carrier
-  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) O
-    ⟨⟨x, hXO hx⟩⟩
-  have hinc_target : inc.target = (O : Set M) :=
-    O.openPartialHomeomorphSubtypeCoe_target _
-  have himage : inc.symm '' X = (Subtype.val ⁻¹' X : Set O) := by
-    ext y
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      change inc (inc.symm z) ∈ X
-      have ht : z ∈ inc.target := hinc_target.symm ▸ hXO hz
-      exact (inc.right_inv' ht).symm ▸ hz
-    · intro hy
-      exact ⟨y.val, hy, inc.left_inv' (mem_univ y)⟩
-  rw [← himage]
-  apply cap.image_of_partialDiffeomorph inc.symm
-  intro y hy
-  change y ∈ inc.target
-  exact hinc_target.symm ▸ hXO hy
-
-end DifferentialGeometry.Geometry.Neck
-
 namespace DifferentialGeometry.Topology.SphericalCapping
 
 open Set _root_.Metric

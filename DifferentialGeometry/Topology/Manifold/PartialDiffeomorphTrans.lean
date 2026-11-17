@@ -93,4 +93,3 @@ theorem toPartialDiffeomorph_trans_target (D : B ≃ₘ⟮J₁, J₁⟯ B)
   exact Set.inter_univ _
 
 end Diffeomorph
-
