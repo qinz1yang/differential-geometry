@@ -5,6 +5,9 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Forcing.GalerkinTerms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.Symmetry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstDerivativePairingBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 
 @[expose] public section
 
@@ -54,7 +57,7 @@ def galerkinFirstOrderActionFixedVectorBackground
     ccTensor02Symm (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-  let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+  let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
   smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
     (operatorFieldApply (I := I) (M := M) g 3 2
       (lowerScaleFirstOrderCoefficientBackgroundDifference (I := I) (M := M) g gBase T hδ hT hZ)
@@ -90,7 +93,7 @@ def galerkinFirstOrderActionRemainderVectorBackground
     ccTensor02Symm (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-  let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+  let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
   let AB := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
   let AS := lowerScaleActionCoefficients (I := I) (M := M) g g T hδ hT hZ
   smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
@@ -209,7 +212,7 @@ theorem galerkinTermPair3_diag
       ccTensor02Symm (I := I) (M := M) g
         (galerkinCoreRep (I := I) (M := M) g R F c)
     let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-    let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+    let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
     let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
     θ * (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
         (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
@@ -226,7 +229,7 @@ theorem galerkinTermPair3_diag
     ccTensor02Symm (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-  let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+  let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
   let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
   have hTfix : ccTensor02Symm (I := I) (M := M) g T = T := by
     dsimp only [T]
@@ -288,7 +291,7 @@ theorem galerkinTermPair4_diag
       ccTensor02Symm (I := I) (M := M) g
         (galerkinCoreRep (I := I) (M := M) g R F c)
     let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-    let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+    let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
     let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
     θ * (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
         (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
@@ -305,7 +308,7 @@ theorem galerkinTermPair4_diag
     ccTensor02Symm (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-  let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+  let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
   let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
   have hTfix : ccTensor02Symm (I := I) (M := M) g T = T := by
     dsimp only [T]
@@ -394,7 +397,7 @@ theorem galerkinFirstOrderActionFixedPairing_h3_bound
     ccTensor02Symm (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-  let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+  let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
   let Correction : SmoothCcTensor g 3 2 :=
     lowerScaleFirstOrderCoefficientBackgroundDifference (I := I) (M := M) g gBase T hδ_lt hT hZ
   let Y : SmoothCcTensor g 0 2 :=

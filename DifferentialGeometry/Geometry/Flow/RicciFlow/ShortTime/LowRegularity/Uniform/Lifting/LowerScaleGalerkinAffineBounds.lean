@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Forcing.GalerkinTerms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.LowerScaleSecondOrderAffineBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
 
 @[expose] public section
 
@@ -99,7 +101,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
     exact galerkinRepFib (I := I) (M := M) g hR0 hreal F c
   have hδZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ :=
-    zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR0 hreal
+    gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR0 hreal
   have hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
     rw [norm_ccHs_eq_smoothHs]
     calc

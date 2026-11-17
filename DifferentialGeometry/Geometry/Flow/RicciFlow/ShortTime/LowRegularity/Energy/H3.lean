@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingTerms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.TameBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
 
 @[expose] public section
 
@@ -114,18 +117,6 @@ theorem galerkinRepresentation_lowOrder_iteratedCovGrad_sum_le (g₀ : SmoothRie
   refine le_trans (by simpa using hbase) ?_
   exact mul_le_mul_of_nonneg_left hball hC
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) (m : ℕ)
-    (T : SmoothCcTensor g 0 2) :
-    Real.sqrt (∑ j ∈ Finset.range m,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
-      ∑ j ∈ Finset.range m, ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
-  exact sqrt_finset_sum_sq_le_sum (Finset.range m)
-    (fun j => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
-    (fun _ _ => norm_nonneg _)
-
 def galerkinActionVector (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 ≤ R)
     (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
@@ -141,14 +132,14 @@ def galerkinActionVector (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 
           (ccTensor02Symm (I := I) (M := M) g₀
             (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
           (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
-          (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).secondOrderAction
+          (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderAction
         (I := I) (M := M)
         (ccTensor02Symm (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c)) +
       (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀
           (ccTensor02Symm (I := I) (M := M) g₀
             (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
           (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
-          (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).firstOrderAction
+          (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).firstOrderAction
         (I := I) (M := M)
         (ccTensor02Symm (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c)))
 
@@ -199,14 +190,14 @@ theorem exists_galerkin_action_h2_tame_bound_constants (hDim : Module.finrank �
             (ccTensor02Symm (I := I) (M := M) g₀
               (galerkinCoreRep (I := I) (M := M) g₀ R S c)) hδ
             (galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
-            (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).secondOrderCoefficient.toSection x) ≤
+            (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderCoefficient.toSection x) ≤
         Cδ ^ 2 := by
     intro S c x
     exact (hsplit _
       (smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M)
         g₀ (galerkinCoreRep (I := I) (M := M) g₀ R S c))
       hδ3 hδ0 (galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
-      (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).2 x
+      (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).2 x
   refine ⟨Chs * Kmid * (1 + Cδ) * (1 + C3) ^ 2 * (1 + CR * R) ^ 2,
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hChs hKmid) (by linarith))
       (sq_nonneg _)) (sq_nonneg _), ?_⟩
@@ -238,21 +229,21 @@ theorem exists_galerkin_action_h2_tame_bound_constants (hDim : Module.finrank �
   have hladb := hlad (ccTensor02Symm (I := I) (M := M) g₀
       (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hsym hδ0 hδ3
     (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
-    (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal) hCδ (hcap F c)
+    (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal) hCδ (hcap F c)
     (mul_nonneg hC3 hs3nn) (mul_nonneg hCR hR) h5 h4 h3
   have hmass := cc_partial_le_norm (I := I) (M := M) g₀ 2 (2 : ℝ)
     ((lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀
           (ccTensor02Symm (I := I) (M := M) g₀
             (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
           (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
-          (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).secondOrderAction
+          (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderAction
         (I := I) (M := M)
         (ccTensor02Symm (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c)) +
       (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀
           (ccTensor02Symm (I := I) (M := M) g₀
             (galerkinCoreRep (I := I) (M := M) g₀ R F c)) hδ
           (galerkinRepFib (I := I) (M := M) g₀ hR hreal F c)
-          (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).firstOrderAction
+          (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).firstOrderAction
         (I := I) (M := M)
         (ccTensor02Symm (I := I) (M := M) g₀ (galerkinCoreRep (I := I) (M := M) g₀ R F c))) F
   refine le_trans (le_trans (Real.sqrt_le_sqrt hmass)

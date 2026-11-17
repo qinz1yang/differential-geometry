@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Ladder
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
 
 @[expose] public section
 
@@ -74,7 +76,7 @@ theorem galerkin_action_all_order_tame_bound_background (g₀ g_bg : SmoothRiema
     exact galerkinRepFib (I := I) (M := M) g₀ hR hreal F c
   have hδZ : gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ :=
-    zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal
+    gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal
   have hT5 :
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ 5 T‖ ≤ R5 := by
     dsimp only [T]

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 public import DifferentialGeometry.Analysis.NormedSpace.FiniteSeminorm
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
 
 @[expose] public section
 
@@ -134,6 +135,31 @@ theorem covariantJetNormSq_mono
   exact Finset.sum_le_sum_of_subset_of_nonneg
     (Finset.range_subset_range.mpr (Nat.add_le_add_right hmn 1))
     (fun _ _ _ => sq_nonneg _)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
+theorem iteratedCovGrad_l2_window_mono
+    (g : SmoothRiemannianMetric I M) {m n : ℕ} (hmn : m ≤ n)
+    (T : SmoothCcTensor g 0 2) :
+    Real.sqrt (∑ j ∈ Finset.range m,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
+      Real.sqrt (∑ j ∈ Finset.range n,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
+  Real.sqrt_le_sqrt (Finset.sum_le_sum_of_subset_of_nonneg
+    (Finset.range_mono hmn) (fun _ _ _ => sq_nonneg _))
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
+theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) (m : ℕ)
+    (T : SmoothCcTensor g 0 2) :
+    Real.sqrt (∑ j ∈ Finset.range m,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
+      ∑ j ∈ Finset.range m, ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
+  exact sqrt_finset_sum_sq_le_sum (Finset.range m)
+    (fun j => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
+    (fun _ _ => norm_nonneg _)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in

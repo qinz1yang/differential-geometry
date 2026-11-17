@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPerIndex
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrderPerIndex
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 
@@ -34,19 +35,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-theorem iteratedCovGrad_l2_window_mono
-    (g : SmoothRiemannianMetric I M) {m n : ℕ} (hmn : m ≤ n)
-    (T : SmoothCcTensor g 0 2) :
-    Real.sqrt (∑ j ∈ Finset.range m,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
-      Real.sqrt (∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
-  Real.sqrt_le_sqrt (Finset.sum_le_sum_of_subset_of_nonneg
-    (Finset.range_mono hmn) (fun _ _ _ => sq_nonneg _))
 
 theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -147,9 +135,9 @@ theorem lower_scale_action_h2_tame_bound (hDim : Module.finrank ℝ E = 3)
   have hJ4nn : (0 : ℝ) ≤ J4 := Real.sqrt_nonneg _
   have hJ5nn : (0 : ℝ) ≤ J5 := Real.sqrt_nonneg _
   have hJ23 : J2 ≤ J3 := by
-    rw [hJ2def, hJ3def]; exact iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
+    rw [hJ2def, hJ3def]; exact DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
   have hJ34 : J3 ≤ J4 := by
-    rw [hJ3def, hJ4def]; exact iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
+    rw [hJ3def, hJ4def]; exact DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_l2_window_mono (I := I) (M := M) g (by norm_num) T
   have hJ2Z : J2 ≤ Z := le_trans hJ23 h3
   have hJ3Y : J3 ≤ Y := le_trans hJ34 h4
   have hXnn : (0 : ℝ) ≤ X := le_trans hJ5nn h5

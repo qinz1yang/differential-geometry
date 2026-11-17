@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.FixedPairing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.LowerScaleFourthOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 
 @[expose] public section
 
@@ -89,7 +92,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_for_smaller_metri
     ccTensor02Symm (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
-  let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
+  let hZ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g hR hreal
   let E3 : ℝ := ∑ i ∈ F,
     tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) * (c i) ^ 2
   let E4 : ℝ := ∑ i ∈ F,

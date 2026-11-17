@@ -258,6 +258,115 @@ theorem ccTensor02Symm_sub (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcT
       ccTensor02Symm (I := I) (M := M) g₀ T - ccTensor02Symm (I := I) (M := M) g₀ T' := by
   rw [sub_eq_add_neg, ccTensor02Symm_add, ccTensor02Symm_neg, sub_eq_add_neg]
 
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem ccTensor_ext_bilin (g : SmoothRiemannianMetric I M)
+    {S S' : SmoothCcTensor g 0 2}
+    (h : ∀ (x : M) (u w : TangentSpace I x),
+      ccTensorBilin (I := I) g S x u w = ccTensorBilin (I := I) g S' x u w) :
+    S = S' := by
+  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
+  refine ContinuousMultilinearMap.ext (fun v => ?_)
+  have key : ∀ W : SmoothCcTensor g 0 2,
+      unitModel (I := I) (M := M) g 2 W x v =
+        ccTensorBilin (I := I) g W x (v 0) (v 1) := by
+    intro W
+    rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g W x (v 0) (v 1)]
+    congr 1
+    funext k
+    fin_cases k <;> rfl
+  rw [key S, key S']
+  exact h x (v 0) (v 1)
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem bilin_ddc_swap (g : SmoothRiemannianMetric I M)
+    (T : SmoothCcTensor g 0 2) (b : M) (u w : TangentSpace I b) :
+    ccTensorBilin (I := I) g
+        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) b u w =
+      ccTensorBilin (I := I) g T b w u := by
+  rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g
+      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) b u w,
+    ← unitModel_eq_ccTensorBilin (I := I) (M := M) g T b w u,
+    domDomCongrSection_unitModel (I := I) g (Equiv.swap (0 : Fin 2) 1) T b,
+    ContinuousMultilinearMap.domDomCongr_apply]
+  congr 1
+  funext k
+  fin_cases k <;> rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem ddc_swap_swap (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
+    domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
+        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) = T := by
+  refine ccTensor_ext_bilin (I := I) (M := M) g (fun x u w => ?_)
+  rw [bilin_ddc_swap (I := I) (M := M) g, bilin_ddc_swap (I := I) (M := M) g]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma ccTensorBilin_sub (g : SmoothRiemannianMetric I M)
+    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
+    ccTensorBilin (I := I) g (S - T) x v w =
+      ccTensorBilin (I := I) g S x v w - ccTensorBilin (I := I) g T x v w := by
+  change smoothCcTensorBilinForm (I := I) g (S - T) x v w =
+    smoothCcTensorBilinForm (I := I) g S x v w -
+      smoothCcTensorBilinForm (I := I) g T x v w
+  rw [sub_eq_add_neg, ccTensorBilin_add]
+  have hneg : smoothCcTensorBilinForm (I := I) g (-T) x v w =
+      -smoothCcTensorBilinForm (I := I) g T x v w := by
+    have h := ccTensorBilin_smul (I := I) g (-1 : ℝ) T x v w
+    simpa using h
+  rw [hneg]
+  ring
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem ddc_swap_sub (g : SmoothRiemannianMetric I M)
+    (A B : SmoothCcTensor g 0 2) :
+    domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) (A - B) =
+      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) A -
+        domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) B := by
+  refine ccTensor_ext_bilin (I := I) (M := M) g (fun x u w => ?_)
+  simp only [bilin_ddc_swap (I := I) (M := M) g,
+    ccTensorBilin_sub (I := I) (M := M) g]
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem ccTensor02Symm_of_swap (g₀ : SmoothRiemannianMetric I M) {X : SmoothCcTensor g₀ 0 2}
+    (h : domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) X = X) :
+    ccTensor02Symm (I := I) (M := M) g₀ X = X := by
+  simp only [ccTensor02Symm, ccTensor02Symm, h, ← two_smul ℝ X, smul_smul,
+    show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul]
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem swap_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) :
+    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
+        (ccTensor02Symm (I := I) (M := M) g₀ T) =
+      ccTensor02Symm (I := I) (M := M) g₀ T := by
+  refine ccTensor_ext_bilin (I := I) (M := M) g₀ (fun x u w => ?_)
+  rw [bilin_ddc_swap (I := I) (M := M) g₀]
+  simp only [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀]
+  exact ccTensorBilinSymm_symm (I := I) g₀ T x w u
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem ccTensor02Symm_idem (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) :
+    ccTensor02Symm (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) =
+      ccTensor02Symm (I := I) (M := M) g₀ T :=
+  ccTensor02Symm_of_swap (I := I) (M := M) g₀ (swap_ccTensor02Symm (I := I) (M := M) g₀ T)
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem swap_of_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M) {X : SmoothCcTensor g₀ 0 2}
+    (h : ccTensor02Symm (I := I) (M := M) g₀ X = X) :
+    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) X = X := by
+  conv_lhs => rw [← h]
+  rw [swap_ccTensor02Symm (I := I) (M := M) g₀, h]
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem bilin_symm_of_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
+    {X : SmoothCcTensor g₀ 0 2} (h : ccTensor02Symm (I := I) (M := M) g₀ X = X)
+    (x : M) (v w : TangentSpace I x) :
+    ccTensorBilin (I := I) g₀ X x v w = ccTensorBilin (I := I) g₀ X x w v := by
+  conv_lhs => rw [← h]
+  conv_rhs => rw [← h]
+  rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ X x v w,
+    smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ X x w v,
+    ccTensorBilinSymm_symm (I := I) g₀ X x v w]
+
 end NormedSpaceModel
 
 section InnerProductSpaceModel

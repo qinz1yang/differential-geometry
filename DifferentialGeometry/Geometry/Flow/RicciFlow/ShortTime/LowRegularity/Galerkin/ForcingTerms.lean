@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Gal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.SmoothIdentification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
 
 @[expose] public section
 
@@ -166,19 +168,6 @@ theorem galerkinRepFib (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 
     (galerkinCoreRep (I := I) (M := M) g₀ R S c)
     (galerkinCoreRep_ball (I := I) (M := M) g₀ hR S c))
 
-omit [BoundarylessManifold I M] in
-theorem zeroMetricPerturbation_fibre_bound (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 ≤ R)
-    (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
-        (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-        gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ := by
-  refine hreal (0 : SmoothCcTensor g₀ 0 2) ?_
-  rw [smoothCcToTensorHs_zero, norm_zero]
-  exact hR
-
 theorem galerkinN_eval (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
@@ -228,7 +217,7 @@ theorem galerkinTermId (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
               (ccTensor02Symm (I := I) (M := M) g₀
                 (galerkinCoreRep (I := I) (M := M) g₀ R S c)) hδ
               (galerkinRepFib (I := I) (M := M) g₀ hR.le hreal S c)
-              (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR.le hreal)).secondOrderAction
+              (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR.le hreal)).secondOrderAction
             (I := I) (M := M)
             (ccTensor02Symm (I := I) (M := M) g₀
               (galerkinCoreRep (I := I) (M := M) g₀ R S c)) +
@@ -236,7 +225,7 @@ theorem galerkinTermId (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
               (ccTensor02Symm (I := I) (M := M) g₀
                 (galerkinCoreRep (I := I) (M := M) g₀ R S c)) hδ
               (galerkinRepFib (I := I) (M := M) g₀ hR.le hreal S c)
-              (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR.le hreal)).firstOrderAction
+              (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR.le hreal)).firstOrderAction
             (I := I) (M := M)
             (ccTensor02Symm (I := I) (M := M) g₀
               (galerkinCoreRep (I := I) (M := M) g₀ R S c))) := by
@@ -249,7 +238,7 @@ theorem galerkinTermId (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
   set Z : lowerState (I := I) (M := M) g₀ 1 R :=
     ⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩ with hZ
   let P := galerkinRepFib (I := I) (M := M) g₀ hR.le hreal S c
-  let P₀ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR.le hreal
+  let P₀ := gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR.le hreal
   let N := deTurckSmoothN (I := I) (M := M) g₀ g₀ 1 W hδ P
   let N₀ := deTurckSmoothN (I := I) (M := M) g₀ g₀ 1
     (0 : SmoothCcTensor g₀ 0 2) hδ P₀
@@ -270,7 +259,7 @@ theorem galerkinTermId (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
     rw [galerkinN_eval (I := I) (M := M) g₀ hR hδ hreal hcore S c,
       deTurckRemainderOnLowerState_zero_eq_deTurckRHS (I := I) (M := M) g₀ g₀ hR hδ hreal hcore,
       ← deTurckSmoothN_zero (I := I) (M := M) g₀ g₀ 1 hδ
-        (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR.le hreal)]
+        (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR.le hreal)]
   have h₂ : N - N₀ =
       smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) (Rm - Rm₀) := by
     dsimp only [N, N₀, Rm, Rm₀, P, P₀]
@@ -303,7 +292,7 @@ theorem galerkinTermCap (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
               (ccTensor02Symm (I := I) (M := M) g₀
                 (galerkinCoreRep (I := I) (M := M) g₀ R S c)) hδ
               (galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
-              (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).secondOrderCoefficient.toSection x) ≤
+              (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).secondOrderCoefficient.toSection x) ≤
           Cδ ^ 2 := by
   obtain ⟨K, hK, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
   refine ⟨K * (δ / (1 - δ) ^ 2),
@@ -313,7 +302,7 @@ theorem galerkinTermCap (g₀ : SmoothRiemannianMetric I M) {R δ : ℝ}
     (smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M)
       g₀ (galerkinCoreRep (I := I) (M := M) g₀ R S c))
     hδ3 hδ0 (galerkinRepFib (I := I) (M := M) g₀ hR hreal S c)
-    (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀ hR hreal)).2 x
+    (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀ hR hreal)).2 x
 
 open scoped Classical in
 theorem galerkinForceTerm (g₀ : SmoothRiemannianMetric I M)
@@ -346,7 +335,7 @@ theorem galerkinForceTerm (g₀ : SmoothRiemannianMetric I M)
                     (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                     (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                       (B1 := B1) (ρ := ρ) hP.le hreal) S c)
-                  (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀
+                  (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀
                     (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                     (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                       (B1 := B1) (ρ := ρ) hP.le hreal))).secondOrderAction (I := I) (M := M)
@@ -361,7 +350,7 @@ theorem galerkinForceTerm (g₀ : SmoothRiemannianMetric I M)
                     (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                     (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                       (B1 := B1) (ρ := ρ) hP.le hreal) S c)
-                  (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀
+                  (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀
                     (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                     (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                       (B1 := B1) (ρ := ρ) hP.le hreal))).firstOrderAction (I := I) (M := M)
@@ -391,7 +380,7 @@ theorem galerkinForceTerm (g₀ : SmoothRiemannianMetric I M)
                   (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                   (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                     (B1 := B1) (ρ := ρ) hP.le hreal) S c)
-                (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀
+                (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀
                   (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                   (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                     (B1 := B1) (ρ := ρ) hP.le hreal))).secondOrderAction (I := I) (M := M)
@@ -406,7 +395,7 @@ theorem galerkinForceTerm (g₀ : SmoothRiemannianMetric I M)
                   (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                   (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                     (B1 := B1) (ρ := ρ) hP.le hreal) S c)
-                (zeroMetricPerturbation_fibre_bound (I := I) (M := M) g₀
+                (gFibreOpBound_zero_of_ball_realization (I := I) (M := M) g₀
                   (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
                   (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop)
                     (B1 := B1) (ρ := ρ) hP.le hreal))).firstOrderAction (I := I) (M := M)
