@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusBallVolume
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallVolume
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
 public import DifferentialGeometry.Geometry.Collapse.SmallVolumeScaleRegister
@@ -38,16 +38,16 @@ theorem torWindowOne_of_numbers (Λ : DifferentialGeometry.FlatTorus.LatticePeri
   have hf := Λ.pos 2
   refine (firstVolumeScale_window_one_iff (g := DifferentialGeometry.FlatTorus.torMetric Λ) (p := DifferentialGeometry.FlatTorus.torPi Λ x)
     finrank_euclideanSpace_fin hw hwc hw' hw'c).mpr ⟨⟨1, one_pos, by norm_num, ?_⟩, ?_⟩
-  · have h := ballVolume_torMetric_toReal_le_slab Λ (DifferentialGeometry.FlatTorus.torPi Λ x) one_pos
+  · have h := DifferentialGeometry.FlatTorus.ballVolume_torMetric_toReal_le_slab Λ (DifferentialGeometry.FlatTorus.torPi Λ x) one_pos
     nlinarith
   · intro r hr hr2
     by_cases hrf : r ≤ Λ.L 2
-    · have h := ballVolume_torMetric_ge Λ x hr hr le_rfl (by linarith) (by linarith)
+    · have h := DifferentialGeometry.FlatTorus.ballVolume_torMetric_ge Λ x hr hr le_rfl (by linarith) (by linarith)
         (by linarith)
       have hr3 : 0 < r ^ 3 := by positivity
       nlinarith
     · have hrf' : Λ.L 2 ≤ r := (not_le.mp hrf).le
-      have h := ballVolume_torMetric_ge Λ x hr hf hrf' (by linarith) (by linarith)
+      have h := DifferentialGeometry.FlatTorus.ballVolume_torMetric_ge Λ x hr hf hrf' (by linarith) (by linarith)
         (by linarith)
       have hr2' : 0 < r ^ 2 := by positivity
       have h1 : w' * r ≤ w' * (1 / 2) := mul_le_mul_of_nonneg_left hr2 hw'.le
@@ -61,7 +61,7 @@ theorem torWindow_right_fibre (Λ : DifferentialGeometry.FlatTorus.LatticePeriod
     (hwin : 1 < 2 * firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric Λ) p w') : w' / 8 < Λ.L 2 := by
   have h1 := (lt_firstVolumeScale_iff (g := DifferentialGeometry.FlatTorus.torMetric Λ) (p := p) (c := 1 / 2)
     finrank_euclideanSpace_fin hw' hw'c).mp (by linarith) (1 / 2) (by norm_num) le_rfl
-  have h2 := ballVolume_torMetric_toReal_le_slab Λ p (r := 1 / 2) (by norm_num)
+  have h2 := DifferentialGeometry.FlatTorus.ballVolume_torMetric_toReal_le_slab Λ p (r := 1 / 2) (by norm_num)
   nlinarith
 
 theorem torWindow_left_fails (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {w : ℝ} (hw : 0 < w)
@@ -76,12 +76,12 @@ theorem torWindow_left_fails (Λ : DifferentialGeometry.FlatTorus.LatticePeriods
     linarith
   · intro r hr hr2
     by_cases hrf : r ≤ Λ.L 2
-    · have h := ballVolume_torMetric_ge Λ x hr hr le_rfl (by linarith) (by linarith)
+    · have h := DifferentialGeometry.FlatTorus.ballVolume_torMetric_ge Λ x hr hr le_rfl (by linarith) (by linarith)
         (by linarith)
       have hr3 : 0 < r ^ 3 := by positivity
       nlinarith
     · have hrf' : Λ.L 2 ≤ r := (not_le.mp hrf).le
-      have h := ballVolume_torMetric_ge Λ x hr hf0 hrf' (by linarith) (by linarith)
+      have h := DifferentialGeometry.FlatTorus.ballVolume_torMetric_ge Λ x hr hf0 hrf' (by linarith) (by linarith)
         (by linarith)
       have hr2' : 0 < r ^ 2 := by positivity
       have h1 : w * r ≤ w * 2 := mul_le_mul_of_nonneg_left hr2 hw.le

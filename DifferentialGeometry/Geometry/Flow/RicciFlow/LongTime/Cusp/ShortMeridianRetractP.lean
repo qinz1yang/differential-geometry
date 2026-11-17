@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCarrier
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepHeight
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
 
 @[expose] public section
@@ -22,7 +24,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 theorem intImg_deepen {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     {b : ℝ} (hb : 2 ≤ b) :
     intImg (deepenTruncationOf T hb) = {p | deepHeight T b p < 0} :=
-  deep_interior_image T (isClosed_range_cuspMap T) hb
+  HyperbolicTruncation.deepCarrier_interior_image T (isClosed_range_cuspMap T) hb
 
 theorem deepSet_subset_domain (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
     (ht : (deepExteriorOf E hb).start ≤ t) (i : Fin cores.count) :
@@ -49,7 +51,7 @@ theorem region_deep_subset (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 
   refine mem_iUnion.mpr ⟨i, y, ?_, rfl⟩
   change y ∈ intImg (deepenTruncationOf (E.truncation i) hb)
   rw [intImg_deepen]
-  exact interior_image_subset_neg (E.truncation i) (by linarith) hy
+  exact HyperbolicTruncation.interior_image_subset_deepHeight_neg (E.truncation i) (by linarith) hy
 
 section Retr
 

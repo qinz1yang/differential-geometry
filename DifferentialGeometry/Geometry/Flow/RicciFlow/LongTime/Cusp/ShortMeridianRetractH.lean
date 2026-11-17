@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepHeight
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepSet
 
 @[expose] public section
@@ -37,14 +40,6 @@ theorem cutoff_eq_self {b : ℝ} (q : CuspHalfSpace) (h : b ≤ q.2.val 0) :
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
-theorem cuspMap_eq {q q' : Fin T.count} {c c' : CuspHalfSpace}
-    (h : T.cuspMap q c = T.cuspMap q' c') : q = q' ∧ c = c' := by
-  have hq : q = q' := by
-    by_contra hne
-    exact Set.disjoint_left.mp (T.cusp_disjoint hne) ⟨c, rfl⟩ ⟨c', h.symm⟩
-  subst hq
-  exact ⟨rfl, (T.cuspEmbedding q).isEmbedding.injective h⟩
-
 def extSet : Set H.Carrier := ⋃ q, range (T.cuspMap q)
 
 def rho (b : ℝ) (p : H.Carrier) : H.Carrier :=
@@ -62,7 +57,7 @@ theorem rho_cuspMap (b : ℝ) (q : Fin T.count) (c : CuspHalfSpace) :
   have key : ∀ (a : Fin T.count) (d : CuspHalfSpace), T.cuspMap a d = T.cuspMap q c →
       T.cuspMap a (cutoff b d) = T.cuspMap q (cutoff b c) := by
     intro a d hd
-    obtain ⟨rfl, rfl⟩ := DifferentialGeometry.RicciFlow.LongTime.cuspMap_eq T hd
+    obtain ⟨rfl, rfl⟩ := HyperbolicTruncation.cuspMap_eq T hd
     rfl
   exact key _ _ h.choose_spec.choose_spec
 
@@ -89,16 +84,6 @@ theorem continuousOn_rho_ext (b : ℝ) : ContinuousOn (rho T b) (extSet T) := by
   exact LocallyFinite.continuousOn_iUnion (locallyFinite_of_finite _) hcl
     (continuousOn_rho_range T b)
 
-theorem cuspMap_not_mem_cuspW_of_height_zero (q : Fin T.count) {c : CuspHalfSpace}
-    (hc : ¬ 0 < c.2.val 0) (j : Fin T.count) : T.cuspMap q c ∉ cuspW T j := by
-  rintro ⟨c', hc', h⟩
-  obtain ⟨-, rfl⟩ := DifferentialGeometry.RicciFlow.LongTime.cuspMap_eq T h
-  exact hc hc'
-
-theorem deepHeight_cuspMap_of_height_zero (b : ℝ) (q : Fin T.count) {c : CuspHalfSpace}
-    (hc : ¬ 0 < c.2.val 0) : deepHeight T b (T.cuspMap q c) = -b :=
-  deepHeight_of_forall_not_mem T b (cuspMap_not_mem_cuspW_of_height_zero T q hc)
-
 theorem deepHeight_rho_nonneg {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count) (c : CuspHalfSpace) :
     0 ≤ deepHeight T b (rho T b (T.cuspMap q c)) := by
   rw [rho_cuspMap]
@@ -110,22 +95,10 @@ theorem deepHeight_rho_nonneg {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count) (c : Cu
   rw [lam_eq h1]
   linarith [le_max_right (c.2.val 0) b]
 
-theorem height_ge_of_deepHeight_nonneg {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count)
-    (c : CuspHalfSpace) (h : 0 ≤ deepHeight T b (T.cuspMap q c)) : b ≤ c.2.val 0 := by
-  by_cases hc : 0 < c.2.val 0
-  · rw [deepHeight_cuspMap T b q hc] at h
-    by_cases h1 : 1 ≤ c.2.val 0
-    · rw [lam_eq h1] at h
-      linarith
-    · have := lam_lt_one (not_le.mp h1)
-      linarith
-  · rw [deepHeight_cuspMap_of_height_zero T b q hc] at h
-    linarith
-
 theorem rho_eq_self_of_deepHeight_nonneg {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count)
     (c : CuspHalfSpace) (h : 0 ≤ deepHeight T b (T.cuspMap q c)) :
     rho T b (T.cuspMap q c) = T.cuspMap q c := by
-  rw [rho_cuspMap, cutoff_eq_self _ (height_ge_of_deepHeight_nonneg T hb q c h)]
+  rw [rho_cuspMap, cutoff_eq_self _ (HyperbolicTruncation.height_ge_of_deepHeight_nonneg T hb q c h)]
 
 theorem rho_eq_or_mem_deepSet {b : ℝ} (hb : 2 ≤ b) (q : Fin T.count) (c : CuspHalfSpace) :
     rho T b (T.cuspMap q c) = T.cuspMap q c ∨
@@ -168,16 +141,5 @@ theorem not_mem_interior_core_iff_mem_cuspExterior (p : H.Carrier) :
     rintro ⟨c, hc, rfl⟩
     obtain ⟨k, hk⟩ := mem_iUnion.mp hp
     exact inclusion_not_mem_range_of_interior T k hc hk
-
-theorem interior_image_subset_neg {b : ℝ} (hb : 0 < b) :
-    T.inclusion '' (T.core.interior : Set T.core.Carrier) ⊆ {p | deepHeight T b p < 0} := by
-  rintro _ ⟨c, hc, rfl⟩
-  have : ∀ i, T.inclusion c ∉ cuspW T i := by
-    intro i hi
-    obtain ⟨q, -, hq⟩ := hi
-    exact inclusion_not_mem_range_of_interior T i hc ⟨q, hq⟩
-  change deepHeight T b _ < 0
-  rw [deepHeight_of_forall_not_mem T b this]
-  linarith
 
 end DifferentialGeometry.RicciFlow.LongTime

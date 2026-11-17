@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepSet
 public import Mathlib.Algebra.Order.PUnit
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
@@ -42,7 +43,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open Set Function Filter Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
@@ -224,5 +225,100 @@ theorem mfderiv_shift {b : ℝ} (hb : 0 ≤ b) (p : CuspHalfSpace) :
     (show MDifferentiableAt torusModel torusModel (id : Topology.Torus → Topology.Torus) p.1 from mdifferentiableAt_id) hg
   rw [mfderiv_id, mfderiv_halfShift hb] at this
   exact this
+
+
+namespace HyperbolicTruncation
+
+variable {H : FiniteVolumeHyperbolicModel.{u}}
+
+private theorem mem_deepSet_cuspMap' (T : HyperbolicTruncation H) {b : ℝ} (hb : 1 ≤ b)
+    (i : Fin T.count) {q : CuspHalfSpace} (h0 : 0 < q.2.val 0) (h1 : q.2.val 0 ≤ b) :
+    T.cuspMap i q ∈ deepSet T b := by
+  change deepHeight T b _ ≤ 0
+  rw [deepHeight_le_zero_iff T hb]
+  intro j q' hq' hqq
+  by_cases hij : j = i
+  · subst hij
+    have := (T.cuspEmbedding j).isEmbedding.injective hqq
+    subst this
+    exact h1
+  · exfalso
+    exact Set.disjoint_left.mp (T.cusp_disjoint hij) ⟨q', hqq⟩ ⟨q, rfl⟩
+
+theorem deepCuspMap_zero (T : HyperbolicTruncation H) {b : ℝ} (i : Fin T.count) (x : Torus) :
+    deepCuspMap T b i (x, halfZero) = T.cuspMap i (x, halfSpaceOneLift b) := by
+  change T.cuspMap i (x, halfSpaceOneLift ((halfZero : EuclideanHalfSpace 1).val 0 + b)) = _
+  have : (halfZero : EuclideanHalfSpace 1).val 0 = 0 := rfl
+  rw [this, zero_add]
+
+theorem range_deepCuspMap_subset (T : HyperbolicTruncation H) (b : ℝ) (i : Fin T.count) :
+    range (deepCuspMap T b i) ⊆ range (T.cuspMap i) := by
+  rintro _ ⟨q, rfl⟩
+  exact ⟨shift b q, rfl⟩
+
+theorem exists_deepCuspMap_of_tail (T : HyperbolicTruncation H) {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count)
+    {q : CuspHalfSpace} (hq : b ≤ q.2.val 0) :
+    ∃ q' : CuspHalfSpace, deepCuspMap T b i q' = T.cuspMap i q := by
+  have hb_keep := hb
+  refine ⟨(q.1, halfSpaceOneLift (q.2.val 0 - b)), ?_⟩
+  change T.cuspMap i (shift b _) = _
+  congr 1
+  refine Prod.ext rfl ?_
+  change halfSpaceOneLift (((halfSpaceOneLift (q.2.val 0 - b)).val 0) + b) = q.2
+  rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith), sub_add_cancel]
+  apply Subtype.ext
+  ext j
+  rw [Subsingleton.elim j 0]
+  change max (q.2.val 0) 0 = _
+  exact max_eq_left q.2.2
+
+theorem deep_intersection (T : HyperbolicTruncation H) {b : ℝ} (hb : 2 ≤ b) (i : Fin T.count) :
+    range (fun x : deepSet T b => x.val) ∩ range (deepCuspMap T b i) =
+      range (fun x : Torus => deepCuspMap T b i (x, halfZero)) := by
+  have hb0 : (0 : ℝ) ≤ b := by linarith
+  ext p
+  constructor
+  · rintro ⟨⟨x, rfl⟩, q, hq⟩
+    have hx := x.2
+    have hq0 : 0 < (shift b q).2.val 0 := by
+      rw [shift_height hb0]
+      have : (0 : ℝ) ≤ q.2.val 0 := q.2.2
+      linarith
+    have hle := (deepHeight_le_zero_iff T (by linarith) x.val).mp hx i (shift b q) hq0 hq
+    rw [shift_height hb0] at hle
+    have hz : q.2.val 0 = 0 := le_antisymm (by linarith) q.2.2
+    have hq2 : q.2 = halfZero := by
+      apply Subtype.ext
+      ext i
+      rw [Subsingleton.elim i 0]
+      exact hz
+    refine ⟨q.1, ?_⟩
+    rw [← hq]
+    change T.cuspMap i (shift b (q.1, halfZero)) = T.cuspMap i (shift b q)
+    congr 2
+    exact Prod.ext rfl hq2.symm
+  · rintro ⟨x, rfl⟩
+    refine ⟨⟨⟨deepCuspMap T b i (x, halfZero), ?_⟩, rfl⟩, ⟨(x, halfZero), rfl⟩⟩
+    rw [deepCuspMap_zero]
+    apply mem_deepSet_cuspMap' T (by linarith) i
+    · rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hb0]; linarith
+    · rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hb0]
+
+theorem deep_exhausts (T : HyperbolicTruncation H) {b : ℝ} (hb : 2 ≤ b) :
+    range (fun x : deepSet T b => x.val) ∪ ⋃ i, range (deepCuspMap T b i) = univ := by
+  have hb0 : (0 : ℝ) ≤ b := by linarith
+  ext p
+  simp only [mem_union, mem_iUnion, mem_univ, iff_true]
+  by_cases hp : p ∈ deepSet T b
+  · exact Or.inl ⟨⟨p, hp⟩, rfl⟩
+  · right
+    have hp' : ¬ deepHeight T b p ≤ 0 := hp
+    rw [deepHeight_le_zero_iff T (by linarith)] at hp'
+    push Not at hp'
+    obtain ⟨i, q, hq0, hqp, hqb⟩ := hp'
+    obtain ⟨q', hq'⟩ := exists_deepCuspMap_of_tail T hb0 i (le_of_lt hqb)
+    exact ⟨i, q', by rw [hq', hqp]⟩
+
+end HyperbolicTruncation
 
 end DifferentialGeometry.Geometry.Hyperbolic

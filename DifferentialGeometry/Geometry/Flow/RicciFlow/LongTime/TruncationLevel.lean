@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepMain
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepShift
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ theorem truncationAtLevel_cuspScaledTorusMetric (T : HyperbolicTruncation H) {S 
 theorem truncationAtLevel_cusp_zero (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (x : Torus) :
     (truncationAtLevel T hS).cuspMap i (x, halfZero) = T.cuspMap i (x, halfSpaceOneLift S) :=
-  deepCuspMap_zero T i x
+  HyperbolicTruncation.deepCuspMap_zero T i x
 
 theorem truncationAtLevel_core_image (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     range (truncationAtLevel T hS).inclusion =

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoLeftNonCore
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Topology.Manifold.ComponentLift
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -22,21 +23,6 @@ open scoped Manifold ContDiff
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem exists_compLift {Q : OrientedThreeStage.{u}} (C : ConnectedComponents Q.toClosedOrientedManifold.Carrier)
-    (L : CuspHalfSpace → Q.toClosedOrientedManifold.Carrier) (hL : ContMDiffOn halfCollarModel (𝓡 3) ∞ L cuspDomain)
-    (q₀ : CuspHalfSpace) (hq₀ : q₀ ∈ cuspDomain)
-    (hq₀C : ConnectedComponents.mk (L q₀) = C) :
-    ∃ L' : CuspHalfSpace → (Q.toClosedOrientedManifold.component C).Carrier,
-      (∀ p ∈ cuspDomain, (L' p).val = L p) ∧
-      ContMDiffOn halfCollarModel (𝓡 3) ∞ L' cuspDomain := by
-  have hC : (Q.toClosedOrientedManifold.componentOpen C :
-      Set Q.toClosedOrientedManifold.Carrier) = connectedComponent (L q₀) := by
-    rw [DifferentialGeometry.Topology.ClosedOrientedManifold.componentOpen_coe, ← hq₀C,
-      DifferentialGeometry.Topology.ClosedOrientedManifold.componentSet_mk]
-  exact DifferentialGeometry.exists_contMDiffOn_componentLift
-    (C := Q.toClosedOrientedManifold.componentOpen C) (s := cuspDomain) (f := L)
-    (x₀ := q₀) isPreconnected_cuspDomain hL hq₀ hC
 
 section Producer
 

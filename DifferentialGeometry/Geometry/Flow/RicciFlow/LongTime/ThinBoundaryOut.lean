@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortMeridianRetractH
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 @[expose] public section
 
@@ -17,17 +18,6 @@ open scoped Manifold ContDiff
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem cuspMap_not_mem_range_inclusion {H : FiniteVolumeHyperbolicModel.{u}}
-    (T : HyperbolicTruncation H) (q : Fin T.count) {p : CuspHalfSpace} (hp : 0 < p.2.val 0) :
-    T.cuspMap q p ∉ range T.inclusion := by
-  intro hmem
-  have h1 : T.cuspMap q p ∈ range T.inclusion ∩ range (T.cuspMap q) := ⟨hmem, p, rfl⟩
-  rw [T.intersection q] at h1
-  obtain ⟨x, hx⟩ := h1
-  have hxp : (x, halfZero) = p := (T.cuspEmbedding q).isEmbedding.injective hx
-  rw [← hxp] at hp
-  exact lt_irrefl _ hp
 
 section Out
 
@@ -51,7 +41,7 @@ theorem stageCusp_ne_collar (x y : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ c
     · subst hc
       have heq : (⟨_, hpd⟩ : cores.domain c t) = ⟨_, hpd'⟩ :=
         (cores.embedding c t ht).isEmbedding.injective (a₁ := ⟨_, hpd⟩) (a₂ := ⟨_, hpd'⟩) h
-      have h2 := (cuspMap_eq (D.truncation c) (congrArg Subtype.val heq)).2
+      have h2 := (HyperbolicTruncation.cuspMap_eq (D.truncation c) (congrArg Subtype.val heq)).2
       have h3 : p.2.val 0 = (halfSpacePoint s hs0).val 0 := congrArg (fun z : CuspHalfSpace => z.2.val 0) h2
       rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero] at h3
       linarith
@@ -70,7 +60,7 @@ theorem stageCusp_ne_collar (x y : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ c
     · subst hc
       have heq : (⟨_, hpd⟩ : cores.domain c t) = ⟨_, hwd⟩ :=
         (cores.embedding c t ht).isEmbedding.injective (a₁ := ⟨_, hpd⟩) (a₂ := ⟨_, hwd⟩) h
-      exact cuspMap_not_mem_range_inclusion (D.truncation c) q (p := p) (by linarith)
+      exact HyperbolicTruncation.cuspMap_not_mem_range_inclusion (D.truncation c) q (p := p) (by linarith)
         (Set.mem_of_eq_of_mem (congrArg Subtype.val heq) hw)
     · exact Set.disjoint_left.mp (cores.disjoint t ht hc) ⟨_, hpd, rfl⟩ ⟨_, hwd, h.symm⟩
 

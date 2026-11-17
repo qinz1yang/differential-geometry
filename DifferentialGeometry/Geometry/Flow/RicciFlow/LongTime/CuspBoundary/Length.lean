@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Metric.CurveLength
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 @[expose] public section
 
@@ -14,54 +15,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topolo
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-
-theorem truncation_slice_inner_eq {H : FiniteVolumeHyperbolicModel.{u}}
-    (τ : HyperbolicTruncation H) (j : Fin τ.count) (loop : freeLoop Torus)
-    (hs : ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop)) (s : ℝ) :
-    H.metric.inner (τ.cuspMap j (loopLift loop s, halfZero))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (loopLift loop s, halfZero)) s 1)
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (loopLift loop s, halfZero)) s 1) =
-      (τ.cusp j).torusMetric.inner (loopLift loop s)
-        (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1)
-        (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1) := by
-  have hφ : ContMDiff 𝓘(ℝ, ℝ) halfCollarModel ∞
-      (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1)) :=
-    hs.prodMk contMDiff_const
-  have hψ : ContMDiff halfCollarModel (𝓡 3) ∞ (τ.cuspMap j) := (τ.cuspEmbedding j).contMDiff
-  have hdφ : MDifferentiableAt 𝓘(ℝ, ℝ) halfCollarModel
-      (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1)) s :=
-    (hφ s).mdifferentiableAt (by simp)
-  have hdψ : MDifferentiableAt halfCollarModel (𝓡 3) (τ.cuspMap j) (loopLift loop s, halfZero) :=
-    (hψ _).mdifferentiableAt (by simp)
-  have hcomp := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := halfCollarModel) (I'' := 𝓡 3) s hdψ hdφ
-  have hprod : mfderiv 𝓘(ℝ, ℝ) halfCollarModel
-      (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1)) s =
-      (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s).prod
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (fun _ : ℝ => (halfZero : EuclideanHalfSpace 1)) s) :=
-    mfderiv_prodMk ((hs s).mdifferentiableAt (by simp)) mdifferentiableAt_const
-  have e : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s => τ.cuspMap j (loopLift loop s, halfZero)) s 1 =
-      mfderiv halfCollarModel (𝓡 3) (τ.cuspMap j) (loopLift loop s, halfZero)
-        (mfderiv 𝓘(ℝ, ℝ) halfCollarModel
-          (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1)) s 1) := by
-    rw [show (fun s => τ.cuspMap j (loopLift loop s, halfZero)) =
-      (τ.cuspMap j) ∘ (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1))
-      from rfl, hcomp]
-    rfl
-  have hv1 : (mfderiv 𝓘(ℝ, ℝ) halfCollarModel
-      (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1)) s 1).1 =
-      mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1 :=
-    congrArg (fun L => (L 1).1) hprod
-  have hv2 : (mfderiv 𝓘(ℝ, ℝ) halfCollarModel
-      (fun s : ℝ => ((loopLift loop s, halfZero) : Torus × EuclideanHalfSpace 1)) s 1).2 = 0 := by
-    have := congrArg (fun L => (L 1).2) hprod
-    refine this.trans ?_
-    simp only [mfderiv_const]
-    rfl
-  have hz : Real.exp (-(halfZero : EuclideanHalfSpace 1).val 0) = 1 := by
-    have h0 : (halfZero : EuclideanHalfSpace 1).val 0 = 0 := rfl
-    rw [h0, neg_zero, Real.exp_zero]
-  rw [e, τ.cuspIsometry j _ _ _, (τ.cusp j).metric_formula, hv1, hv2]
-  simp [hz]
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
@@ -110,7 +63,7 @@ theorem PrescribedCuspMeridian.speed_transported_le (M : PrescribedCuspMeridian 
   have h1 := cores.sqrt_pullback_inner_le M.model t ht' hball
     (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s : ℝ => (M.exterior.truncation M.model).cuspMap M.port
       (loopLift M.loop s, halfZero)) s 1)
-  have h2 := truncation_slice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
+  have h2 := HyperbolicTruncation.cuspSlice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
   have h3 : ((M.exterior.truncation M.model).cusp M.port).torusMetric.inner (loopLift M.loop s)
       (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1)
       (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1) ≤ L ^ 2 := hshort s

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Length
 public import DifferentialGeometry.Geometry.Metric.CurveLength
@@ -64,7 +65,7 @@ theorem PrescribedCuspMeridianTop.speed_transported_le
   have h1 := cores.sqrt_pullback_inner_le M.model t ht' hball
     (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s : ℝ => (M.exterior.truncation M.model).cuspMap M.port
       (loopLift M.loop s, halfZero)) s 1)
-  have h2 := DifferentialGeometry.RicciFlow.LongTime.truncation_slice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
+  have h2 := HyperbolicTruncation.cuspSlice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
   have h3 : ((M.exterior.truncation M.model).cusp M.port).torusMetric.inner (loopLift M.loop s)
       (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1)
       (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1) ≤ L ^ 2 := hshort s

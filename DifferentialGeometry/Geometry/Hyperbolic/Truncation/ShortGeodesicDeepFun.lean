@@ -156,4 +156,17 @@ theorem contMDiff_deepHeight (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) (
     contMDiffAt_finsetSum fun i _ => contMDiff_cuspBump T hclosed i p
   exact hs.sub contMDiffAt_const
 
+
+namespace HyperbolicTruncation
+
+variable {H : FiniteVolumeHyperbolicModel.{u}}
+
+theorem cuspMap_not_mem_cuspW_of_height_zero (T : HyperbolicTruncation H) (q : Fin T.count)
+    {c : CuspHalfSpace} (hc : ¬ 0 < c.2.val 0) (j : Fin T.count) : T.cuspMap q c ∉ cuspW T j := by
+  rintro ⟨c', hc', h⟩
+  obtain ⟨-, rfl⟩ := T.cuspMap_eq h
+  exact hc hc'
+
+end HyperbolicTruncation
+
 end DifferentialGeometry.Geometry.Hyperbolic

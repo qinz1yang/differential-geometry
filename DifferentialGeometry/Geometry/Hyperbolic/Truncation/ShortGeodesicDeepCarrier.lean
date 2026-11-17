@@ -32,4 +32,40 @@ def deepCarrier : CompactCarrier.{u} :=
     Carrier := deepSet T b
     orientation := (deepAtlas T hclosed hb).orientation H.orientation }
 
+
+namespace HyperbolicTruncation
+
+variable {H : FiniteVolumeHyperbolicModel.{u}}
+
+theorem deepCarrier_isInteriorPoint_iff (T : HyperbolicTruncation H)
+    (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
+    (x : (deepCarrier T hclosed hb).Carrier) :
+    (deepCarrier T hclosed hb).model.IsInteriorPoint x ↔ deepHeight T b x.val < 0 :=
+  SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff (𝓡 3) (n := 2)
+    finrank_euclideanSpace_fin (contMDiff_deepHeight T hclosed b) 0
+    (deepHeight_regular T hclosed hb) x
+
+theorem deepCarrier_isBoundaryPoint_iff (T : HyperbolicTruncation H)
+    (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
+    (x : (deepCarrier T hclosed hb).Carrier) :
+    (deepCarrier T hclosed hb).model.IsBoundaryPoint x ↔ deepHeight T b x.val = 0 :=
+  SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 3) (n := 2)
+    finrank_euclideanSpace_fin (contMDiff_deepHeight T hclosed b) 0
+    (deepHeight_regular T hclosed hb) x
+
+theorem deepCarrier_interior_image (T : HyperbolicTruncation H)
+    (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b) :
+    (fun x : deepSet T b => x.val) ''
+      (((deepCarrier T hclosed hb).interior : TopologicalSpace.Opens _) :
+        Set (deepCarrier T hclosed hb).Carrier) = {p | deepHeight T b p < 0} := by
+  ext p
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact (deepCarrier_isInteriorPoint_iff T hclosed hb x).mp hx
+  · intro hp
+    have hp' : deepHeight T b p ≤ 0 := le_of_lt hp
+    exact ⟨⟨p, hp'⟩, (deepCarrier_isInteriorPoint_iff T hclosed hb ⟨p, hp'⟩).mpr hp, rfl⟩
+
+end HyperbolicTruncation
+
 end DifferentialGeometry.Geometry.Hyperbolic

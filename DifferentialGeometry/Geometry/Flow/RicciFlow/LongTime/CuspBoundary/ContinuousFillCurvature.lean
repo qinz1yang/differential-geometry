@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Metric.Pullback.BallNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
 public import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
@@ -49,7 +50,7 @@ theorem PrescribedCuspMeridianTop.slice_velocity_ne_zero
     (s : ℝ) : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s : ℝ => (M.exterior.truncation M.model).cuspMap
       M.port (loopLift M.loop s, halfZero)) s 1 ≠ 0 := by
   intro h0
-  have h2 := DifferentialGeometry.RicciFlow.LongTime.truncation_slice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
+  have h2 := HyperbolicTruncation.cuspSlice_inner_eq (M.exterior.truncation M.model) M.port M.loop M.smooth s
   rw [h0] at h2
   have h3 : ((M.exterior.truncation M.model).cusp M.port).torusMetric.inner
       (loopLift M.loop s) (mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift M.loop) s 1)

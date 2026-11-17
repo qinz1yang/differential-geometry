@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Length
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.LoopRegular
 
@@ -52,7 +53,7 @@ theorem PrescribedCuspMeridian.transported_velocity_ne_zero (M : PrescribedCuspM
   have hβ0 : mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun s : ℝ => (M.exterior.truncation M.model).cuspMap M.port
       (loopLift M.loop s, halfZero)) s 1 ≠ 0 := by
     intro h0
-    have h2 := truncation_slice_inner_eq (M.exterior.truncation M.model) M.port M.loop
+    have h2 := HyperbolicTruncation.cuspSlice_inner_eq (M.exterior.truncation M.model) M.port M.loop
       M.smooth s
     rw [h0] at h2
     have h3 : ((M.exterior.truncation M.model).cusp M.port).torusMetric.inner

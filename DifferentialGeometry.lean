@@ -19212,6 +19212,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLatt
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCarrier
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCollar
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepHeight
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepIso
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepLevel
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepSet
@@ -20413,11 +20414,13 @@ public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
 public import DifferentialGeometry.Geometry.Metric.FirstVariation
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallVolume
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.RiemannianMetric
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Volume
 public import DifferentialGeometry.Geometry.Metric.FoldDescent
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
