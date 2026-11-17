@@ -1,7 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.AsymptoticScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAscrInfinite
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrPointSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
 
 @[expose] public section

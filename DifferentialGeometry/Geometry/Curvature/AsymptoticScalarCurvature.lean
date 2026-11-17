@@ -3,7 +3,12 @@ module
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.PointPicking
+public import DifferentialGeometry.Geometry.Metric.PointSelection
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
 @[expose] public section
 
@@ -208,6 +213,170 @@ theorem scalar_decay_of_ascr_ne_top
   refine ⟨rho + Real.sqrt (B / eps) + 1, by positivity, ?_⟩
   intro x hx
   exact scalar_le_of_scalar_distance_tail_bound g p hrho hB heps hbound x hx
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+private theorem ascr_distance_scale
+    (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (p x : M) :
+    (riemannianEDistOf (scaleMetric c hc g) p x).toReal =
+      Real.sqrt c * (riemannianEDistOf g p x).toReal := by
+  rw [edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg c)]
+
+theorem scalarCurvature_mul_sq_distance_scaleMetric
+    (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (p x : M) :
+    metricScalarAt (I := I) (scaleMetric c hc g) x *
+        ((riemannianEDistOf (scaleMetric c hc g) p x).toReal) ^ 2 =
+      metricScalarAt (I := I) g x * ((riemannianEDistOf g p x).toReal) ^ 2 := by
+  rw [metricScalarAt_scaleMetric (I := I) c hc g x, ascr_distance_scale, mul_pow,
+    Real.sq_sqrt hc.le]
+  calc
+    c⁻¹ * metricScalarAt (I := I) g x *
+        (c * ((riemannianEDistOf g p x).toReal) ^ 2) =
+      (c⁻¹ * c) * (metricScalarAt (I := I) g x *
+        ((riemannianEDistOf g p x).toReal) ^ 2) := by ring
+    _ = _ := by rw [inv_mul_cancel₀ hc.ne', one_mul]
+
+theorem scalarCurvatureDistanceTail_scaleMetric
+    (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (p : M) (rho : ℝ) :
+    scalarCurvatureDistanceTail (scaleMetric c hc g) p (Real.sqrt c * rho) =
+      scalarCurvatureDistanceTail g p rho := by
+  have hsqrt : 0 < Real.sqrt c := Real.sqrt_pos.2 hc
+  unfold scalarCurvatureDistanceTail
+  simp_rw [scalarCurvature_mul_sq_distance_scaleMetric,
+    ascr_distance_scale, mul_le_mul_iff_right₀ hsqrt]
+
+theorem asymptoticScalarCurvatureRatio_scaleMetric
+    (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (p : M) :
+    asymptoticScalarCurvatureRatio (scaleMetric c hc g) p =
+      asymptoticScalarCurvatureRatio g p := by
+  have hsqrt : 0 < Real.sqrt c := Real.sqrt_pos.2 hc
+  apply le_antisymm
+  · refine le_iInf fun rho => le_iInf fun hrho => ?_
+    calc
+      asymptoticScalarCurvatureRatio (scaleMetric c hc g) p ≤
+          scalarCurvatureDistanceTail (scaleMetric c hc g) p (Real.sqrt c * rho) :=
+        asymptoticScalarCurvatureRatio_le_tail _ _ (mul_pos hsqrt hrho)
+      _ = scalarCurvatureDistanceTail g p rho :=
+        scalarCurvatureDistanceTail_scaleMetric g c hc p rho
+  · refine le_iInf fun rho => le_iInf fun hrho => ?_
+    calc
+      asymptoticScalarCurvatureRatio g p ≤
+          scalarCurvatureDistanceTail g p (rho / Real.sqrt c) :=
+        asymptoticScalarCurvatureRatio_le_tail _ _ (div_pos hrho hsqrt)
+      _ = scalarCurvatureDistanceTail (scaleMetric c hc g) p
+          (Real.sqrt c * (rho / Real.sqrt c)) :=
+        (scalarCurvatureDistanceTail_scaleMetric g c hc p _).symm
+      _ = scalarCurvatureDistanceTail (scaleMetric c hc g) p rho := by
+        rw [mul_div_cancel₀ rho hsqrt.ne']
+
+theorem asymptoticScalarCurvatureRatio_eq_top_iff
+    (g : SmoothRiemannianMetric I M) (p : M) :
+    asymptoticScalarCurvatureRatio g p = ⊤ ↔
+      ∀ A D : ℝ, 0 < A → 0 < D → ∃ x : M,
+        D ≤ (riemannianEDistOf g p x).toReal ∧
+          A < metricScalarAt (I := I) g x *
+            ((riemannianEDistOf g p x).toReal) ^ 2 := by
+  constructor
+  · intro htop A D hA hD
+    have htail : scalarCurvatureDistanceTail g p D = ⊤ := by
+      apply top_unique
+      rw [← htop]
+      exact asymptoticScalarCurvatureRatio_le_tail g p hD
+    have hlt : ENNReal.ofReal A < scalarCurvatureDistanceTail g p D := by
+      rw [htail]
+      exact ENNReal.ofReal_lt_top
+    obtain ⟨x, hx⟩ := lt_iSup_iff.mp hlt
+    obtain ⟨hxD, hxA⟩ := lt_iSup_iff.mp hx
+    exact ⟨x, hxD, (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hA.le).mp hxA⟩
+  · intro hfar
+    simp only [asymptoticScalarCurvatureRatio, iInf_eq_top]
+    intro D hD
+    apply iSup_eq_top.mpr
+    intro b hb
+    obtain ⟨x, hxD, hxA⟩ := hfar (b.toReal + 1) D (by positivity) hD
+    have hbA : b < ENNReal.ofReal (b.toReal + 1) := by
+      conv_lhs => rw [← ENNReal.ofReal_toReal hb.ne]
+      exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg).mpr
+        (by linarith)
+    have hAx : ENNReal.ofReal (b.toReal + 1) <
+        ENNReal.ofReal (metricScalarAt (I := I) g x *
+          ((riemannianEDistOf g p x).toReal) ^ 2) :=
+      (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr hxA
+    refine ⟨x, ?_⟩
+    exact lt_iSup_iff.mpr ⟨hxD, hbA.trans hAx⟩
+
+section PointSelection
+
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+theorem exists_scalarAscrPointSelection
+    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete (I := I) g)
+    (p : M) (hASCR : asymptoticScalarCurvatureRatio g p = ⊤) :
+    let d := fun x y : M => (riemannianEDistOf (I := I) g x y).toReal
+    ∃ (x : ℕ → M) (r eps : ℕ → ℝ),
+      (∀ i, 0 < r i ∧ r i ≤ d p (x i) / 6 ∧ 0 < metricScalarAt (I := I) g (x i)) ∧
+      (∀ i, 0 < eps i) ∧ StrictAnti eps ∧ Tendsto eps atTop (𝓝 0) ∧
+      Pairwise (fun i j =>
+        Disjoint {z : M | riemannianEDistOf (I := I) g z (x i) < ENNReal.ofReal (r i)}
+          {z : M | riemannianEDistOf (I := I) g z (x j) < ENNReal.ofReal (r j)}) ∧
+      Tendsto (fun i => d p (x i)) atTop atTop ∧
+      Tendsto (fun i => metricScalarAt (I := I) g (x i) * r i ^ 2) atTop atTop ∧
+      Tendsto (fun i => d p (x i) / r i) atTop atTop ∧
+      ∀ i z, d z (x i) < r i →
+        metricScalarAt (I := I) g z ≤ (1 + eps i) * metricScalarAt (I := I) g (x i) := by
+  classical
+  have hfar := (asymptoticScalarCurvatureRatio_eq_top_iff g p).mp hASCR
+  by_cases hz : Module.finrank ℝ E = 0
+  · let _ : Subsingleton E := Module.finrank_zero_iff.mp hz
+    let _ : Subsingleton H := I.injective.subsingleton
+    let _ : DiscreteTopology H := inferInstance
+    let _ : DiscreteTopology M := ChartedSpace.discreteTopology H M
+    let _ : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
+    obtain ⟨y, hy, _⟩ := hfar 1 1 zero_lt_one zero_lt_one
+    have hyp : y = p := Subsingleton.elim _ _
+    rw [hyp, riemannianEDistOf_self, ENNReal.toReal_zero] at hy
+    norm_num at hy
+  · let _ : NeZero (Module.finrank ℝ E) := ⟨hz⟩
+    let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+    let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+    let _ : T3Space M := inferInstance
+    let _ : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+    let _ : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+      ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
+    let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+    let _ : CompleteSpace M := hcomplete.complete
+    have hEnorm : IsMetricNorm (I := I) (M := M) g := fun x v =>
+      tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    let _ : MetricSpace M := riemMetricSpace (I := I) (M := M)
+    let _ : ProperSpace M := properSpace_riemMetric (I := I) hcomplete.complete g hEnorm
+    have hd (a b : M) : dist a b = (riemannianEDistOf (I := I) g a b).toReal := by
+      rw [riemMetric_dist_eq (I := I),
+        ← riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm]
+    have hfarMetric : ∀ A D : ℝ, 0 < A → 0 < D → ∃ y : M,
+        D ≤ dist p y ∧ A < metricScalarAt (I := I) g y * dist p y ^ 2 := by
+      simpa only [hd] using hfar
+    obtain ⟨x, r, eps, hr, heps, hanti, hlim, hdisjoint, hescape, hprod, hratio, hctrl⟩ :=
+      DifferentialGeometry.Geometry.Metric.exists_pointSelection_of_unbounded_weighted_function
+        (metricScalar_smooth (I := I) g).continuous p hfarMetric
+    refine ⟨x, r, eps, ?_, heps, hanti, hlim, ?_, ?_, hprod, ?_, ?_⟩
+    · simpa only [hd] using hr
+    · intro i j hij
+      apply (hdisjoint hij).mono
+      · intro z hzball
+        rw [Metric.mem_ball, hd]
+        exact ENNReal.toReal_lt_of_lt_ofReal hzball
+      · intro z hzball
+        rw [Metric.mem_ball, hd]
+        exact ENNReal.toReal_lt_of_lt_ofReal hzball
+    · simpa only [hd] using hescape
+    · simpa only [hd] using hratio
+    · simpa only [hd] using hctrl
+
+end PointSelection
 
 end DifferentialGeometry.Geometry.Curvature
 
