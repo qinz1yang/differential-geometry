@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+public import DifferentialGeometry.Geometry.Curvature.ScalarPullback
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -21,24 +22,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem metricScalarAt_restrictOpenOfSubset {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    {U V : TopologicalSpace.Opens M} (hUV : U ≤ V) (g : SmoothRiemannianMetric ThreeModel V)
-    (x : U) :
-    metricScalarAt (g.restrictOpenOfSubset hUV) x =
-      metricScalarAt g (TopologicalSpace.Opens.inclusion hUV x) := by
-  have hinc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (TopologicalSpace.Opens.inclusion hUV) :=
-    fun y => isLocalDiffeomorphAt_subtypeCodRestrict
-      (fun z : U => hUV z.property)
-      (isLocalDiffeomorph_subtype_val U y)
-  have heq : g.restrictOpenOfSubset hUV =
-      localPullMetric g (TopologicalSpace.Opens.inclusion hUV) hinc := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro y v w
-    rw [localPullMetric_inner, mfderiv_opens_incl]
-    rfl
-  rw [heq, metricScalarAt_localPull]
 
 theorem window_init_scalar :
     ∃ ε₁ : ℝ, 0 < ε₁ ∧

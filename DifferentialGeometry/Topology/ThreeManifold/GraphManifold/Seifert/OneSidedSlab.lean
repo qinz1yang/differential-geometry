@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
@@ -111,12 +112,12 @@ theorem mobiusBlowDown_cover (t : Circle) (y : ℝ) :
   apply Complex.ext
   · simp only [Complex.add_re, Complex.real_smul, Complex.mul_re,
       Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.mul_im,
-      Complex.one_re, Complex.one_im, circleExp_re, circleExp_im, Complex.add_im]
+      Complex.one_re, Complex.one_im, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im, Complex.add_im]
     rw [Real.sin_two_mul]
     ring
   · simp only [Complex.add_im, Complex.real_smul, Complex.mul_im,
       Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.mul_re,
-      Complex.one_re, Complex.one_im, circleExp_re, circleExp_im, Complex.add_re]
+      Complex.one_re, Complex.one_im, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im, Complex.add_re]
     rw [Real.cos_two_mul, Real.cos_sq']
     ring
 
@@ -124,7 +125,7 @@ theorem mobiusBlowDown_mk (θ y : ℝ) :
     mobiusBlowDown (mobiusProj (θ, y)) =
       (y - Real.sqrt 2 * Real.sin θ) • ((Circle.exp θ : Circle) : ℂ) +
         ((Real.sqrt 2 : ℝ) : ℂ) * Complex.I := by
-  rw [← mobiusBandCover_exp, mobiusBlowDown_cover, circleExp_im]
+  rw [← mobiusBandCover_exp, mobiusBlowDown_cover, DifferentialGeometry.Analysis.Circle.coe_exp_im]
 
 theorem mobiusHeight_eq_norm_blowDown (x : MobiusBand) :
     mobiusHeight x = ‖mobiusBlowDown x‖ ^ 2 - 1 := by
@@ -133,7 +134,7 @@ theorem mobiusHeight_eq_norm_blowDown (x : MobiusBand) :
     Complex.normSq_apply]
   simp only [Complex.add_re, Complex.real_smul, Complex.mul_re,
     Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.add_im,
-    Complex.mul_im, circleExp_re, circleExp_im]
+    Complex.mul_im, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   have hs := Real.sin_sq_add_cos_sq θ
   rw [Real.cos_two_mul]
   linear_combination (-(y - Real.sqrt 2 * Real.sin θ) ^ 2) * hs +
@@ -176,11 +177,11 @@ theorem mobiusBlowUp_blowDown {x : MobiusBand} (hx : mobiusBlowDown x ≠ mobius
       ring
     rw [he, unitOf_smul (by linarith only [hneg]), norm_smul, Real.norm_eq_abs,
       abs_of_pos (by linarith only [hneg]),
-      Circle.norm_coe, mul_one, circleExp_im, Real.sin_add_pi, mobiusBandCover_exp]
+      Circle.norm_coe, mul_one, DifferentialGeometry.Analysis.Circle.coe_exp_im, Real.sin_add_pi, mobiusBandCover_exp]
     have h2 : -(y - Real.sqrt 2 * Real.sin θ) + Real.sqrt 2 * -Real.sin θ = -y := by ring
     rw [h2, mobiusProj_add_pi]
   · rw [unitOf_smul hpos, norm_smul, Real.norm_eq_abs, abs_of_pos hpos, Circle.norm_coe,
-      mul_one, circleExp_im, mobiusBandCover_exp]
+      mul_one, DifferentialGeometry.Analysis.Circle.coe_exp_im, mobiusBandCover_exp]
     have h2 : y - Real.sqrt 2 * Real.sin θ + Real.sqrt 2 * Real.sin θ = y := by ring
     rw [h2]
 
@@ -351,7 +352,7 @@ theorem ospF_blowDown_shear (θ y : ℝ) :
   rw [mobiusShear_mk, mobiusShearLift, mobiusBlowDown_mk]
   simp only [ospF, Complex.add_re, Complex.real_smul, Complex.mul_re, Complex.ofReal_re,
     Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.add_im, Complex.mul_im,
-    circleExp_re, circleExp_im]
+    DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   have hs := Real.sin_sq_add_cos_sq θ
   have hR := mobiusR_sq θ
   unfold mobiusRadialSqBase ospD at hR

@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.RingTheory.TotallySplit
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -193,30 +194,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem norm_add_real_eq_norm_one_add {a : ℝ} (u : Circle) :
-    ‖(u : ℂ) + a‖ = ‖1 + (a : ℂ) * u‖ := by
-  have hu := Circle.normSq_coe u
-  rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), Complex.sq_norm, Complex.sq_norm,
-    Complex.normSq_apply, Complex.normSq_apply]
-  rw [Complex.normSq_apply] at hu
-  simp only [Complex.add_re, Complex.ofReal_re, Complex.add_im, Complex.ofReal_im, add_zero,
-    Complex.one_re, Complex.one_im, Complex.mul_re, Complex.mul_im, zero_mul, sub_zero,
-    zero_add]
-  linear_combination (1 - a * a) * hu
-
-theorem one_add_mul_ne_zero {a : ℝ} (ha : |a| < 1) (u : Circle) : 1 + (a : ℂ) * u ≠ 0 := by
-  intro h0
-  have h1 : ‖(a : ℂ) * u‖ = |a| := by rw [norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
-    Real.norm_eq_abs]
-  have h2 : (a : ℂ) * u = -1 := by linear_combination h0
-  rw [h2, norm_neg, norm_one] at h1
-  linarith
-
 def blaschkeVal (a : ℝ) (z : ℂ) : ℂ := (z + a) / (1 + (a : ℂ) * z)
 
 theorem norm_blaschkeVal {a : ℝ} (ha : |a| < 1) (u : Circle) : ‖blaschkeVal a (u : ℂ)‖ = 1 := by
-  rw [blaschkeVal, norm_div, norm_add_real_eq_norm_one_add,
-    div_self (norm_ne_zero_iff.mpr (one_add_mul_ne_zero ha u))]
+  rw [blaschkeVal, norm_div, DifferentialGeometry.Analysis.norm_add_real_eq_norm_one_add,
+    div_self (norm_ne_zero_iff.mpr (DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero ha u))]
 
 def blaschke (a : ℝ) (u : Circle) : Circle := unitOf (blaschkeVal a (u : ℂ))
 
@@ -240,7 +222,7 @@ theorem blaschke_neg_blaschke {a : ℝ} (ha : |a| < 1) (u : Circle) :
   apply Circle.ext
   rw [coe_blaschke ha', coe_blaschke ha]
   set z : ℂ := (u : ℂ)
-  have h1 : 1 + (a : ℂ) * z ≠ 0 := one_add_mul_ne_zero ha u
+  have h1 : 1 + (a : ℂ) * z ≠ 0 := DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero ha u
   have h2 : (1 : ℂ) - (a : ℂ) ^ 2 ≠ 0 := by
     intro h
     have : (a : ℂ) ^ 2 = 1 := by linear_combination -h
@@ -407,7 +389,7 @@ theorem contMDiffOn_blaschke_comp {E' H' M' : Type*} [NormedAddCommGroup E'] [No
     hα.prodMk_space (contMDiff_circle_coe.comp_contMDiffOn hβ)
   have hval : ContMDiffOn I' 𝓘(ℝ, ℂ) ∞ (fun x => blaschkeVal (α x) ((β x : Circle) : ℂ)) s := by
     intro x hx
-    have hc := (contDiffAt_blaschkeVal (one_add_mul_ne_zero (h x hx) (β x))).contMDiffAt
+    have hc := (contDiffAt_blaschkeVal (DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero (h x hx) (β x))).contMDiffAt
     exact hc.comp_contMDiffWithinAt x (hpair x hx)
   have hne : MapsTo (fun x => blaschkeVal (α x) ((β x : Circle) : ℂ)) s {z : ℂ | z ≠ 0} := by
     intro x hx h0

@@ -13,6 +13,8 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -611,12 +613,6 @@ theorem contMDiff_mobiusSq : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) ∞ 
   exact (Complex.contDiff_exp.comp ((Complex.ofRealCLM.contDiff.comp
     (contDiff_const.mul contDiff_fst)).mul contDiff_const)).contMDiff
 
-theorem circleExp_re (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).re = Real.cos θ := by
-  rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
-
-theorem circleExp_im (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).im = Real.sin θ := by
-  rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
-
 def mobiusTripleLift (p : ℝ × ℝ) : ℝ × ℝ × ℝ :=
   ((2 - p.2 * Real.cos p.1) * Real.cos (2 * p.1), (2 - p.2 * Real.cos p.1) * Real.sin (2 * p.1),
     -(p.2 * Real.sin p.1))
@@ -626,17 +622,17 @@ def mobiusTriple (x : MobiusBand) : ℝ × ℝ × ℝ :=
     -(mobiusVec x).im)
 
 theorem mobiusVec_mk_re (p : ℝ × ℝ) : (mobiusVec (mobiusProj p)).re = p.2 * Real.cos p.1 := by
-  rw [mobiusVec_mk, Complex.real_smul, Complex.re_ofReal_mul, circleExp_re]
+  rw [mobiusVec_mk, Complex.real_smul, Complex.re_ofReal_mul, DifferentialGeometry.Analysis.Circle.coe_exp_re]
 
 theorem mobiusVec_mk_im (p : ℝ × ℝ) : (mobiusVec (mobiusProj p)).im = p.2 * Real.sin p.1 := by
-  rw [mobiusVec_mk, Complex.real_smul, Complex.im_ofReal_mul, circleExp_im]
+  rw [mobiusVec_mk, Complex.real_smul, Complex.im_ofReal_mul, DifferentialGeometry.Analysis.Circle.coe_exp_im]
 
 theorem mobiusTriple_comp : mobiusTriple ∘ mobiusProj = mobiusTripleLift := by
   funext p
   change ((2 - (mobiusVec (mobiusProj p)).re) * (mobiusSq (mobiusProj p)).re,
     (2 - (mobiusVec (mobiusProj p)).re) * (mobiusSq (mobiusProj p)).im,
     -(mobiusVec (mobiusProj p)).im) = _
-  rw [mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, circleExp_re, circleExp_im]
+  rw [mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   rfl
 
 theorem contDiff_mobiusTripleLift : ContDiff ℝ ∞ mobiusTripleLift := by
@@ -737,10 +733,6 @@ theorem contMDiff_mobiusEmbed :
     ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ mobiusEmbed :=
   euclidThree.contDiff.contMDiff.comp contMDiff_mobiusTriple
 
-theorem circleExp_sq (θ : ℝ) :
-    ((Circle.exp θ : Circle) : ℂ) ^ 2 = ((Circle.exp (2 * θ) : Circle) : ℂ) := by
-  rw [two_mul, Circle.exp_add, Circle.coe_mul, sq]
-
 theorem mobiusEmbed_mk (θ y : ℝ) (hy : y ^ 2 ≤ 1) :
     mobiusEmbed (mobiusProj (θ, y)) =
       mobiusPoint (Circle.exp θ) (Set.projIcc 0 1 zero_le_one ((1 - y) / 2)) := by
@@ -750,8 +742,8 @@ theorem mobiusEmbed_mk (θ y : ℝ) (hy : y ^ 2 ≤ 1) :
   rw [Set.projIcc_of_mem _ hm]
   have h1 := congrFun mobiusTriple_comp (θ, y)
   simp only [Function.comp_apply] at h1
-  rw [mobiusEmbed, h1, euclidThree_apply, mobiusPoint, circleExp_sq, circleExp_re, circleExp_re,
-    circleExp_im, circleExp_im]
+  rw [mobiusEmbed, h1, euclidThree_apply, mobiusPoint, DifferentialGeometry.Analysis.Circle.coe_exp_sq, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_re,
+    DifferentialGeometry.Analysis.Circle.coe_exp_im, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   simp only [mobiusTripleLift]
   ext i
   fin_cases i <;> simp [-mul_eq_mul_right_iff, -mul_eq_mul_left_iff] <;> ring
@@ -790,8 +782,8 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
   have e1 := congrArg Prod.fst h
   have e2 := congrArg (fun w : ℝ × ℝ × ℝ => w.2.1) h
   have e3 := congrArg (fun w : ℝ × ℝ × ℝ => w.2.2) h
-  simp only [mobiusTriple, mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, circleExp_re,
-    circleExp_im] at e1 e2 e3
+  simp only [mobiusTriple, mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, DifferentialGeometry.Analysis.Circle.coe_exp_re,
+    DifferentialGeometry.Analysis.Circle.coe_exp_im] at e1 e2 e3
   have hc := Real.abs_cos_le_one θ
   have hc' := Real.abs_cos_le_one θ'
   have hy := (sq_le_one_iff_abs_le_one y).mp hx
@@ -828,49 +820,14 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
       linarith
   · rw [mobiusSq_mk, mobiusSq_mk]
     apply Complex.ext
-    · rw [circleExp_re, circleExp_re]
+    · rw [DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_re]
       exact hC
-    · rw [circleExp_im, circleExp_im]
+    · rw [DifferentialGeometry.Analysis.Circle.coe_exp_im, DifferentialGeometry.Analysis.Circle.coe_exp_im]
       exact hSn
-
-theorem injective_mfderiv_of_comp_localDiffeomorph {E F G : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {H H' H'' : Type} [TopologicalSpace H] [TopologicalSpace H']
-    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
-    {φ : M → N} {g : N → P} {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x)
-    (hg : MDifferentiableAt J K g (φ x)) (h : Injective (mfderiv I K (g ∘ φ) x)) :
-    Injective (mfderiv J K g (φ x)) := by
-  rw [mfderiv_comp x hg (hφ.mdifferentiableAt (by simp))] at h
-  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
-  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
-  rw [hL] at h
-  intro u u' huu
-  have h1 : L.symm u = L.symm u' := by
-    apply h
-    change mfderiv J K g (φ x) (L (L.symm u)) = mfderiv J K g (φ x) (L (L.symm u'))
-    rw [L.apply_symm_apply, L.apply_symm_apply, huu]
-  simpa using congrArg L h1
-
-theorem injective_mfderiv_comp_localDiffeomorph {E F G : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {H H' H'' : Type} [TopologicalSpace H] [TopologicalSpace H']
-    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
-    {φ : M → N} {g : N → P} {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x)
-    (hg : MDifferentiableAt J K g (φ x)) (h : Injective (mfderiv J K g (φ x))) :
-    Injective (mfderiv I K (g ∘ φ) x) := by
-  rw [mfderiv_comp x hg (hφ.mdifferentiableAt (by simp))]
-  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
-  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
-  rw [hL]
-  exact h.comp L.injective
 
 theorem injective_mfderiv_mobiusEmbed (p : ℝ × ℝ) (hp : |p.2| < 2) :
     Injective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) mobiusEmbed (mobiusProj p)) := by
-  refine injective_mfderiv_of_comp_localDiffeomorph (isLocalDiffeomorph_mobiusProj p)
+  refine DifferentialGeometry.injective_mfderiv_of_comp_isLocalDiffeomorphAt (isLocalDiffeomorph_mobiusProj p)
     (contMDiff_mobiusEmbed.mdifferentiableAt (by simp)) ?_
   have hc : mobiusEmbed ∘ mobiusProj = euclidThree ∘ mobiusTripleLift := by
     rw [← mobiusTriple_comp]
@@ -894,7 +851,7 @@ theorem injective_mfderiv_mobiusEmbed_down (w : MobiusLift.{u}) (hw : mobiusWidt
   obtain ⟨p, hp⟩ := mobiusProj_surjective w.down
   have hφ : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (ULift.down : MobiusLift.{u} → _) w :=
     (uliftDiffeomorph 𝓘(ℝ, ℝ × ℝ) MobiusBand).symm.isLocalDiffeomorph w
-  refine injective_mfderiv_comp_localDiffeomorph (g := mobiusEmbed) hφ
+  refine DifferentialGeometry.injective_mfderiv_comp_of_isLocalDiffeomorphAt (g := mobiusEmbed) hφ
     (contMDiff_mobiusEmbed.mdifferentiableAt (by simp)) ?_
   rw [← hp]
   refine injective_mfderiv_mobiusEmbed p ?_

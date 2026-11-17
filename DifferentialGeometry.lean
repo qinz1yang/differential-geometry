@@ -291,6 +291,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifferen
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneDivergence
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Rational
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RiccatiBarrier
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
@@ -1456,6 +1457,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Uniform
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Dirichlet
 public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets

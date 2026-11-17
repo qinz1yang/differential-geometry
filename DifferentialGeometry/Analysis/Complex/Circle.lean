@@ -50,4 +50,61 @@ theorem coe_exp_pi : ((Circle.exp (Real.pi * 1) : Circle) : ℂ) = -1 := by
   rw [Circle.coe_exp, mul_one]
   exact Complex.exp_pi_mul_I
 
+theorem Circle.coe_exp_re (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).re = Real.cos θ := by
+  rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
+
+theorem Circle.coe_exp_im (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).im = Real.sin θ := by
+  rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
+
+theorem Circle.coe_exp_sq (θ : ℝ) :
+    ((Circle.exp θ : Circle) : ℂ) ^ 2 = ((Circle.exp (2 * θ) : Circle) : ℂ) := by
+  rw [two_mul, Circle.exp_add, Circle.coe_mul, sq]
+
+theorem norm_add_real_eq_norm_one_add {a : ℝ} (u : Circle) :
+    ‖(u : ℂ) + a‖ = ‖1 + (a : ℂ) * u‖ := by
+  have hu := Circle.normSq_coe u
+  rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), Complex.sq_norm, Complex.sq_norm,
+    Complex.normSq_apply, Complex.normSq_apply]
+  rw [Complex.normSq_apply] at hu
+  simp only [Complex.add_re, Complex.ofReal_re, Complex.add_im, Complex.ofReal_im, add_zero,
+    Complex.one_re, Complex.one_im, Complex.mul_re, Complex.mul_im, zero_mul, sub_zero,
+    zero_add]
+  linear_combination (1 - a * a) * hu
+
+theorem Complex.one_add_ofReal_mul_circle_ne_zero {a : ℝ} (ha : |a| < 1) (u : Circle) :
+    1 + (a : ℂ) * u ≠ 0 := by
+  intro h0
+  have h1 : ‖(a : ℂ) * u‖ = |a| := by rw [norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
+    Real.norm_eq_abs]
+  have h2 : (a : ℂ) * u = -1 := by linear_combination h0
+  rw [h2, norm_neg, norm_one] at h1
+  linarith
+
+theorem re_sq_add_im_sq {z : ℂ} (hz : ‖z‖ = 1) : z.re ^ 2 + z.im ^ 2 = 1 := by
+  have h := Complex.sq_norm z
+  rw [hz, Complex.normSq_apply] at h
+  nlinarith
+
+theorem abs_re_le {z : ℂ} (hz : ‖z‖ = 1) : |z.re| ≤ 1 := by
+  rw [← hz]
+  exact Complex.abs_re_le_norm z
+
+theorem one_le_of_abs {z : ℂ} {s : ℝ} (hz : ‖z‖ = 1) (hs : |s| ≤ 1) : 1 ≤ 2 + s * z.re := by
+  have h3 : |s * z.re| ≤ 1 := by
+    rw [abs_mul]
+    nlinarith [abs_nonneg s, abs_nonneg z.re, abs_re_le hz]
+  linarith [neg_abs_le (s * z.re)]
+
+theorem sq_add_one_eq {v : ℂ} (hv : ‖v‖ = 1) : v ^ 2 + 1 = (2 * v.re) • v := by
+  have h1 : v * starRingEnd ℂ v = 1 := by
+    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hv]
+    norm_num
+  have h2 : v + starRingEnd ℂ v = ((2 * v.re : ℝ) : ℂ) := by
+    rw [Complex.add_conj]
+  rw [Complex.real_smul, ← h2, ← h1]
+  ring
+
+theorem norm_real_mul_circle {r : ℝ} (hr : 0 ≤ r) (u : Circle) : ‖(r : ℂ) * (u : ℂ)‖ = r := by
+  rw [norm_mul, Complex.norm_real, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
+
 end DifferentialGeometry.Analysis

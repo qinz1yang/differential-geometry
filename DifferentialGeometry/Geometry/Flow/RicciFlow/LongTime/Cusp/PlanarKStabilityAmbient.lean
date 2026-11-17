@@ -20,26 +20,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T3Space X]
 
-theorem metricScalarAt_eq_of_eventuallyEq (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
-    {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {y : U}
-    (hloc : ∀ᶠ y' : U in 𝓝 y, G.inner y' = (g.restrictOpen U).inner y') :
-    metricScalarAt G y = metricScalarAt g (y : X) := by
-  obtain ⟨V, hVsub, hVo, hyV⟩ := mem_nhds_iff.mp hloc
-  let V' : TopologicalSpace.Opens U := ⟨V, hVo⟩
-  have hres : G.restrictOpen V' = (g.restrictOpen U).restrictOpen V' := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
-    have h := hVsub x.2
-    exact congrArg (fun B => B v w) h
-  have h1 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen G V'
-    ⟨y, hyV⟩
-  have h2 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
-    (g.restrictOpen U) V' ⟨y, hyV⟩
-  have h3 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen g U y
-  rw [hres] at h1
-  exact h1.symm.trans (h2.trans h3)
-
 end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry
@@ -48,104 +28,6 @@ open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T3Space X]
-
-theorem IsMorreyDisk.stability_inequality_conformal_ambient
-    (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
-    {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {γ : freeLoop U}
-    (hγ : IsSmoothEmbeddedLoop (E := E) γ) {q : C(closedDisk, U)} (hu : IsMorreyDisk G γ q)
-    {Q : ℂ → U} (hQ : SmoothDiskExtension (E := E) q Q) (W : Set U) (hW : Set.range q ⊆ W)
-    (o : DifferentialGeometry.ManifoldOrientation 𝓘(ℝ, E) X 3)
-    (hinj : ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
-    (hint : ∀ z ∈ Metric.ball (0 : ℂ) 1, Q z ∈ interior W)
-    (hloc : ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z), G.inner y = (g.restrictOpen U).inner y) :
-    let lam := diskConformalFactor g
-      ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q)
-    ContDiffOn ℝ ∞ lam (Metric.ball (0 : ℂ) 1) ∧ (∀ z ∈ Metric.ball (0 : ℂ) 1, 0 < lam z) ∧
-    ∃ VJ : ℂ → ℝ, ContDiffOn ℝ ∞ VJ (Metric.ball (0 : ℂ) 1) ∧
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, VJ z ≤ -Laplacian.laplacian (fun p => Real.log (lam p)) z /
-          (2 * lam z) - metricScalarAt g (diskExtension
-            ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z) / 2) ∧
-      ∀ Ω : Set ℂ, Ω ⊆ Metric.ball (0 : ℂ) 1 → ∀ ψ : ℂ → ℝ, ContDiff ℝ ∞ ψ →
-        HasCompactSupport ψ → tsupport ψ ⊆ Ω →
-        0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + lam x * VJ x * ψ x ^ 2) := by
-  intro lam
-  let D : TopologicalSpace.Opens ℂ := ⟨Metric.ball (0 : ℂ) 1, Metric.isOpen_ball⟩
-  have hQs := hQ.contMDiff_unitBall
-  have hQi := injective_mfderiv_unitBall hinj
-  have hconf : ∀ z ∈ D, DiskMapConformalAt G Q z :=
-    fun z hz => hu.conformal_of_extension hQ z hz
-  obtain ⟨hlamC, hlamP⟩ := conformalFactor_data G D hQs hQi hconf
-  obtain ⟨VJ, hC, hb, hs⟩ := hu.stability_inequality_conformal_planar hdim hγ hQ W hW
-    (o.restrictOpen U) D subset_rfl hQs hQi hint
-  have hcoef : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapConformalCoefficient G Q z = lam z :=
-    fun z hz => coefficient_eq_diskConformalFactor g G hQ hloc hz
-  refine ⟨hlamC.congr (fun z hz => (hcoef z hz).symm),
-    fun z hz => (hcoef z hz) ▸ hlamP z hz, VJ, hC, fun z hz => ?_, ?_⟩
-  · have h1 := hb z hz
-    have hz' : z ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hz
-    have hev : diskExtension ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) =ᶠ[𝓝 z]
-        (Subtype.val ∘ Q) :=
-      diskExtension_eventuallyEq_of_extension (fun w => congrArg Subtype.val (hQ.1 w)) hz
-    have hpt : diskExtension ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z =
-        ((Q z : U) : X) := hev.eq_of_nhds
-    have hQz : Q z = q ⟨z, hz'⟩ := hQ.1 ⟨z, hz'⟩
-    have hscal : metricScalarAt G (Q z) = metricScalarAt g ((Q z : U) : X) := by
-      apply metricScalarAt_eq_of_eventuallyEq g G
-      have h := hloc ⟨z, hz'⟩
-      rwa [← hQz] at h
-    have hlog : (fun p => Real.log (diskMapConformalCoefficient G Q p)) =ᶠ[𝓝 z]
-        (fun p => Real.log (lam p)) := by
-      filter_upwards [Metric.isOpen_ball.mem_nhds hz] with p hp
-      rw [hcoef p hp]
-    rw [(InnerProductSpace.laplacian_congr_nhds hlog).eq_of_nhds, hcoef z hz,
-      ← metricScalar_eq_scal G, hscal] at h1
-    rwa [hpt]
-  · intro Ω hΩ ψ hψ hψc hψΩ
-    refine hstab_of_coefficient g G hQ hloc VJ ?_ Ω hΩ ψ hψ hψc hψΩ
-    intro Ω' hΩ' ψ' hψ' hψc' hψΩ'
-    have h := (hs ψ' hψ' hψc' (hψΩ'.trans hΩ')).2
-    rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := Ω')] at h
-    · exact h
-    · intro x hx
-      have hx' : x ∉ tsupport ψ' := fun hh => hx (hψΩ' hh)
-      obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
-      simp [h1, h2]
-
-theorem planar_components_of_single {N : TopologicalSpace.Opens ℂ} {Ω : Set ℂ}
-    (hΩ : Ω ⊆ (N : Set ℂ)) {w : ℂ → ℝ} (hw : ContinuousOn w (N : Set ℂ)) {ψ : ℂ → ℝ}
-    (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) (hs : tsupport ψ ⊆ Ω)
-    (h : 0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + w x * ψ x ^ 2)) :
-    0 ≤ (∫ x in Ω, ((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2)) +
-      ∫ x in Ω, w x * ψ x ^ 2 := by
-  rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_norm_form N.isOpen hΩ hw hψ hc
-    hs] at h
-  exact h
-
-theorem IsMorreyDisk.stability_components_ambient
-    (hdim : Module.finrank ℝ E = 3) (g : SmoothRiemannianMetric 𝓘(ℝ, E) X)
-    {U : TopologicalSpace.Opens X} (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {γ : freeLoop U}
-    (hγ : IsSmoothEmbeddedLoop (E := E) γ) {q : C(closedDisk, U)} (hu : IsMorreyDisk G γ q)
-    {Q : ℂ → U} (hQ : SmoothDiskExtension (E := E) q Q) (W : Set U) (hW : Set.range q ⊆ W)
-    (o : DifferentialGeometry.ManifoldOrientation 𝓘(ℝ, E) X 3)
-    (hinj : ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
-    (hint : ∀ z ∈ Metric.ball (0 : ℂ) 1, Q z ∈ interior W)
-    (hloc : ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z), G.inner y = (g.restrictOpen U).inner y) :
-    let lam := diskConformalFactor g
-      ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q)
-    ∃ VJ : ℂ → ℝ, ContDiffOn ℝ ∞ VJ (Metric.ball (0 : ℂ) 1) ∧
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, VJ z ≤ -Laplacian.laplacian (fun p => Real.log (lam p)) z /
-          (2 * lam z) - metricScalarAt g (diskExtension
-            ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z) / 2) ∧
-      ∀ Ω : Set ℂ, Ω ⊆ Metric.ball (0 : ℂ) 1 → ∀ ψ : ℂ → ℝ, ContDiff ℝ ∞ ψ →
-        HasCompactSupport ψ → tsupport ψ ⊆ Ω →
-        0 ≤ (∫ x in Ω, ((fderiv ℝ ψ x 1) ^ 2 + (fderiv ℝ ψ x Complex.I) ^ 2)) +
-          ∫ x in Ω, lam x * VJ x * ψ x ^ 2 := by
-  intro lam
-  obtain ⟨hlamC, -, VJ, hC, hb, hs⟩ :=
-    hu.stability_inequality_conformal_ambient hdim g G hγ hQ W hW o hinj hint hloc
-  refine ⟨VJ, hC, hb, fun Ω hΩ ψ hψ hc hts => ?_⟩
-  exact planar_components_of_single (N := ⟨Metric.ball (0 : ℂ) 1, Metric.isOpen_ball⟩) hΩ
-    ((hlamC.mul hC).continuousOn) hψ hc hts (hs Ω hΩ ψ hψ hc hts)
 
 end DifferentialGeometry.Geometry
 

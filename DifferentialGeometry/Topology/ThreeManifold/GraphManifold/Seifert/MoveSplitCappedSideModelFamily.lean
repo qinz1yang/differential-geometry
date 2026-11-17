@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelNested
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPorts
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Rational
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -196,22 +199,6 @@ theorem hasDerivAt_vBlend (ρ : ℝ) : HasDerivAt vBlend (deriv Real.smoothTrans
   have h := ((Real.smoothTransition.contDiff (n := 1)).differentiable (by simp) (ρ - 1)).hasDerivAt
   exact h.comp_sub_const ρ 1
 
-theorem deriv_smoothTransition_eq_zero_of_lt {y : ℝ} (hy : y < 0) :
-    deriv Real.smoothTransition y = 0 := by
-  have heq : Real.smoothTransition =ᶠ[𝓝 y] fun _ => 0 := by
-    filter_upwards [Iio_mem_nhds hy] with z hz
-    exact Real.smoothTransition.zero_of_nonpos (le_of_lt hz)
-  rw [heq.deriv_eq]
-  simp
-
-theorem deriv_smoothTransition_eq_zero_of_gt {y : ℝ} (hy : 1 < y) :
-    deriv Real.smoothTransition y = 0 := by
-  have heq : Real.smoothTransition =ᶠ[𝓝 y] fun _ => 1 := by
-    filter_upwards [Ioi_mem_nhds hy] with z hz
-    exact Real.smoothTransition.one_of_one_le (le_of_lt hz)
-  rw [heq.deriv_eq]
-  simp
-
 theorem strictAntiOn_vRadius (l : Fin 3) : StrictAntiOn (vRadius l) (Ici 0) := by
   refine strictAntiOn_of_deriv_neg (convex_Ici 0) (continuousOn_vRadius l) ?_
   intro ρ hρ
@@ -234,9 +221,9 @@ theorem strictAntiOn_vRadius (l : Fin 3) : StrictAntiOn (vRadius l) (Ici 0) := b
     have hd0 := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (ρ - 1)
     have key : deriv Real.smoothTransition (ρ - 1) * (6 / ρ - (7 - ρ)) ≤ 0 := by
       by_cases h1 : ρ < 1
-      · rw [deriv_smoothTransition_eq_zero_of_lt (by linarith), zero_mul]
+      · rw [DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_zero_of_nonpos (ρ - 1) (by linarith), zero_mul]
       · by_cases h6 : 6 < ρ
-        · rw [deriv_smoothTransition_eq_zero_of_gt (by linarith), zero_mul]
+        · rw [DifferentialGeometry.Topology.Morse.CellAttachment.Real.smoothTransition_deriv_zero_of_one_le (ρ - 1) (by linarith), zero_mul]
         · push Not at h1 h6
           apply mul_nonpos_of_nonneg_of_nonpos hd0
           rw [sub_nonpos, div_le_iff₀ hρ0]
@@ -578,28 +565,6 @@ section Data
 
 def collarDepth (ρ : ℝ) : ℝ := 2 * (3 - ρ) / 3
 
-theorem hasDerivAt_mobC (A k b : ℝ) {ρ : ℝ} (h : A ^ 2 - (b + k * ρ) ^ 2 ≠ 0) :
-    HasDerivAt (fun x => A / (A ^ 2 - (b + k * x) ^ 2))
-      (2 * A * (b + k * ρ) * k / (A ^ 2 - (b + k * ρ) ^ 2) ^ 2) ρ := by
-  have hg : HasDerivAt (fun x => A ^ 2 - (b + k * x) ^ 2) (-(2 * (b + k * ρ) * k)) ρ := by
-    have h1 := (((hasDerivAt_id ρ).const_mul k).const_add b).pow 2
-    have h2 := h1.const_sub (A ^ 2)
-    exact h2.congr_deriv (by simp only [id]; push_cast; ring)
-  have h3 := (hasDerivAt_const ρ A).div hg h
-  convert h3 using 1
-  ring
-
-theorem hasDerivAt_mobR (A k b σ : ℝ) {ρ : ℝ} (h : σ * ((b + k * ρ) ^ 2 - A ^ 2) ≠ 0) :
-    HasDerivAt (fun x => (b + k * x) / (σ * ((b + k * x) ^ 2 - A ^ 2)))
-      ((k * (σ * ((b + k * ρ) ^ 2 - A ^ 2)) - (b + k * ρ) * (σ * (2 * (b + k * ρ) * k))) /
-        (σ * ((b + k * ρ) ^ 2 - A ^ 2)) ^ 2) ρ := by
-  have hn : HasDerivAt (fun x => b + k * x) k ρ := by
-    simpa using ((hasDerivAt_id ρ).const_mul k).const_add b
-  have hd : HasDerivAt (fun x => σ * ((b + k * x) ^ 2 - A ^ 2)) (σ * (2 * (b + k * ρ) * k)) ρ := by
-    have h1 := ((hn.pow 2).sub_const (A ^ 2)).const_mul σ
-    exact h1.congr_deriv (by push_cast; ring)
-  exact hn.div hd h
-
 theorem outer_margin_aux (A x : ℝ) (hA : |A| = 3 / 2) (hx1 : 17 / 6 ≤ x) (hx2 : x ≤ 3) :
     |2 * A * x * (1 / 6) / (A ^ 2 - x ^ 2) ^ 2| ≤
       -(((1 / 6) * (1 * (x ^ 2 - A ^ 2)) - x * (1 * (2 * x * (1 / 6)))) /
@@ -728,11 +693,11 @@ def outerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) : Coll
   hasDerivC ρ hρ := by
     have hA2 : A ^ 2 = 9 / 4 := by rw [← sq_abs, hA]; norm_num
     have hD : A ^ 2 - (5 / 2 + 1 / 6 * ρ) ^ 2 ≠ 0 := by rw [hA2]; nlinarith [hρ.1]
-    exact (hasDerivAt_mobC A (1 / 6) (5 / 2) hD).ofReal_comp
+    exact (DifferentialGeometry.Analysis.hasDerivAt_div_sub_sq A (1 / 6) (5 / 2) hD).ofReal_comp
   hasDerivR ρ hρ := by
     have hA2 : A ^ 2 = 9 / 4 := by rw [← sq_abs, hA]; norm_num
     have hD : 1 * ((5 / 2 + 1 / 6 * ρ) ^ 2 - A ^ 2) ≠ 0 := by rw [hA2]; nlinarith [hρ.1]
-    exact hasDerivAt_mobR A (1 / 6) (5 / 2) 1 hD
+    exact DifferentialGeometry.Analysis.hasDerivAt_linear_div_sub_sq A (1 / 6) (5 / 2) 1 hD
   margin ρ hρ := by
     rw [Complex.norm_real, Real.norm_eq_abs]
     exact outer_margin_aux A _ hA (by linarith [hρ.1]) (by linarith [hρ.2])
@@ -781,11 +746,11 @@ def innerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3) : CollarDa
   hasDerivC ρ hρ := by
     have hA2 : A ^ 2 = 9 := by rw [← sq_abs, hA]; norm_num
     have hD : A ^ 2 - (1 + (-1 / 6) * ρ) ^ 2 ≠ 0 := by rw [hA2]; nlinarith [hρ.1, hρ.2]
-    exact (hasDerivAt_mobC A (-1 / 6) 1 hD).ofReal_comp
+    exact (DifferentialGeometry.Analysis.hasDerivAt_div_sub_sq A (-1 / 6) 1 hD).ofReal_comp
   hasDerivR ρ hρ := by
     have hA2 : A ^ 2 = 9 := by rw [← sq_abs, hA]; norm_num
     have hD : -1 * ((1 + (-1 / 6) * ρ) ^ 2 - A ^ 2) ≠ 0 := by rw [hA2]; nlinarith [hρ.1, hρ.2]
-    exact hasDerivAt_mobR A (-1 / 6) 1 (-1) hD
+    exact DifferentialGeometry.Analysis.hasDerivAt_linear_div_sub_sq A (-1 / 6) 1 (-1) hD
   margin ρ hρ := by
     rw [Complex.norm_real, Real.norm_eq_abs]
     exact inner_margin_aux A _ hA (by linarith [hρ.2]) (by linarith [hρ.1])
@@ -859,7 +824,7 @@ theorem point_outerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 /
   have hD : x ^ 2 - A ^ 2 ≠ 0 := by rw [hA2]; nlinarith
   have hD' : A ^ 2 - x ^ 2 ≠ 0 := fun h0 => hD (by linarith)
   have hu : (u : ℂ) ≠ 0 := Circle.coe_ne_zero u
-  have h1 : (1 : ℂ) + ((A / x : ℝ) : ℂ) * u ≠ 0 := one_add_mul_ne_zero ha u
+  have h1 : (1 : ℂ) + ((A / x : ℝ) : ℂ) * u ≠ 0 := DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero ha u
   have h2 : (A : ℂ) + (x : ℂ) * (u : ℂ)⁻¹ ≠ 0 := by
     intro h0
     have hn : ‖(x : ℂ) * (u : ℂ)⁻¹‖ = ‖(A : ℂ)‖ := by
@@ -894,7 +859,7 @@ theorem point_innerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3) 
   have hx0 : 0 < x := by rw [hx]; linarith
   have hA0 : A ≠ 0 := by intro h0; rw [h0, abs_zero] at hA; norm_num at hA
   have hD : A ^ 2 - x ^ 2 ≠ 0 := by rw [hA2]; nlinarith
-  have h1 : (1 : ℂ) + ((x / A : ℝ) : ℂ) * u ≠ 0 := one_add_mul_ne_zero ha u
+  have h1 : (1 : ℂ) + ((x / A : ℝ) : ℂ) * u ≠ 0 := DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero ha u
   have h2 : (A : ℂ) + (x : ℂ) * u ≠ 0 := by
     intro h0
     have hn : ‖(x : ℂ) * (u : ℂ)‖ = ‖(A : ℂ)‖ := by

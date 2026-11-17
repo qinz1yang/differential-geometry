@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -115,7 +116,7 @@ theorem continuousOn_blaschke_comp {X : Type*} [TopologicalSpace X] {α : X → 
     have ha : ContinuousOn (fun x => ((α x : ℝ) : ℂ)) s :=
       Complex.continuous_ofReal.comp_continuousOn hα
     exact (hb.add ha).div (continuousOn_const.add (ha.mul hb))
-      (fun x hx => one_add_mul_ne_zero (h x hx) (β x))
+      (fun x hx => DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero (h x hx) (β x))
   have hne : MapsTo (fun x => blaschkeVal (α x) ((β x : Circle) : ℂ)) s {z : ℂ | z ≠ 0} := by
     intro x hx h0
     have hn := norm_blaschkeVal (h x hx) (β x)

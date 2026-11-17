@@ -96,6 +96,41 @@ theorem isLocalDiffeomorphAt_of_comp_left {E F G H H' H'' M N P : Type*}
   filter_upwards [hf.localInverse.open_source.mem_nhds hf.localInverse_mem_source] with y hy
   simp only [Function.comp_apply, hf.localInverse_right_inv hy]
 
+theorem injective_mfderiv_of_comp_isLocalDiffeomorphAt {E F G : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
+    [NormedSpace ℝ G] {H H' H'' : Type} [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
+    {φ : M → N} {g : N → P} {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x)
+    (hg : MDifferentiableAt J K g (φ x)) (h : Function.Injective (mfderiv I K (g ∘ φ) x)) :
+    Function.Injective (mfderiv J K g (φ x)) := by
+  rw [mfderiv_comp x hg (hφ.mdifferentiableAt (by simp))] at h
+  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
+  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
+  rw [hL] at h
+  intro u u' huu
+  have h1 : L.symm u = L.symm u' := by
+    apply h
+    change mfderiv J K g (φ x) (L (L.symm u)) = mfderiv J K g (φ x) (L (L.symm u'))
+    rw [L.apply_symm_apply, L.apply_symm_apply, huu]
+  simpa using congrArg L h1
+
+theorem injective_mfderiv_comp_of_isLocalDiffeomorphAt {E F G : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
+    [NormedSpace ℝ G] {H H' H'' : Type} [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
+    {φ : M → N} {g : N → P} {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x)
+    (hg : MDifferentiableAt J K g (φ x)) (h : Function.Injective (mfderiv J K g (φ x))) :
+    Function.Injective (mfderiv I K (g ∘ φ) x) := by
+  rw [mfderiv_comp x hg (hφ.mdifferentiableAt (by simp))]
+  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
+  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
+  rw [hL]
+  exact h.comp L.injective
+
 theorem continuousAt_tangentMap_of_isLocalDiffeomorphAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

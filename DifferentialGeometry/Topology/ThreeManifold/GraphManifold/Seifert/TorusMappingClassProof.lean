@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -97,9 +98,6 @@ def extMap (G : ℝ → TDiff) (x : ℂ × Circle) : ℂ × Circle :=
   (((‖x.1‖ : ℝ) : ℂ) * ((G (extCut ‖x.1‖) (unitOf x.1, x.2)).1 : ℂ),
     (G (extCut ‖x.1‖) (unitOf x.1, x.2)).2)
 
-theorem norm_real_mul_circle {r : ℝ} (hr : 0 ≤ r) (u : Circle) : ‖(r : ℂ) * (u : ℂ)‖ = r := by
-  rw [norm_mul, Complex.norm_real, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
-
 theorem extMap_of_lt {G : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p) {x : ℂ × Circle}
     (hx : ‖x.1‖ < 1 / 2) : extMap G x = x := by
   simp only [extMap, extCut_of_le hx.le, hG1]
@@ -110,7 +108,7 @@ theorem extMap_of_lt {G : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p) {x : ℂ × Ci
 
 theorem extMap_real_mul (G : ℝ → TDiff) {r : ℝ} (hr : 1 ≤ r) (u w : Circle) :
     extMap G ((r : ℂ) * (u : ℂ), w) = ((r : ℂ) * ((G 0 (u, w)).1 : ℂ), (G 0 (u, w)).2) := by
-  simp only [extMap, norm_real_mul_circle (by linarith : (0 : ℝ) ≤ r),
+  simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle (by linarith : (0 : ℝ) ≤ r),
     DifferentialGeometry.Topology.ThreeManifold.Seifert.unitOf_ofReal_mul (by linarith : (0 : ℝ) < r), extCut_of_ge hr]
 
 theorem extMap_extMap {G H : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p)
@@ -126,7 +124,7 @@ theorem extMap_extMap {G H : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p)
     set q := G t (unitOf x.1, x.2) with hq
     have he : extMap G x = (((‖x.1‖ : ℝ) : ℂ) * (q.1 : ℂ), q.2) := rfl
     rw [he]
-    simp only [extMap, norm_real_mul_circle hpos.le, DifferentialGeometry.Topology.ThreeManifold.Seifert.unitOf_ofReal_mul hpos]
+    simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle hpos.le, DifferentialGeometry.Topology.ThreeManifold.Seifert.unitOf_ofReal_mul hpos]
     change (((‖x.1‖ : ℝ) : ℂ) * ((H t (q.1, q.2)).1 : ℂ), (H t (q.1, q.2)).2) = x
     rw [show ((q.1, q.2) : Torus) = q from rfl, hq, hHG]
     refine Prod.ext ?_ rfl

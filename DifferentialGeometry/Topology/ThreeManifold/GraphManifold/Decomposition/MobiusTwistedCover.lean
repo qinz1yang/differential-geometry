@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusRegularCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.Fibration.FreeInvolutionQuotient
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Units
@@ -92,7 +93,7 @@ theorem mobiusRegularBaseParam_eq_iff (p q : MobiusCoverBase) :
     have hs' : (p.1 : ℂ) ^ 2 = (q.1 : ℂ) ^ 2 := by
       change (Circle.exp (2 * Complex.arg (p.1 : ℂ)) : ℂ) =
         (Circle.exp (2 * Complex.arg (q.1 : ℂ)) : ℂ) at hs
-      simpa only [← circleExp_sq, Circle.exp_arg] using hs
+      simpa only [← DifferentialGeometry.Analysis.Circle.coe_exp_sq, Circle.exp_arg] using hs
     change mobiusVec (mobiusBandCover (p.1, 2 * (p.2 : ℝ) - 1)) =
       mobiusVec (mobiusBandCover (q.1, 2 * (q.2 : ℝ) - 1)) at hv
     rw [mobiusVec_cover, mobiusVec_cover, Complex.real_smul, Complex.real_smul] at hv

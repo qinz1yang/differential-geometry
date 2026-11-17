@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
+public import DifferentialGeometry.Geometry.MinimalSurface.PlanarStabilityForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 
 @[expose] public section
@@ -97,7 +98,7 @@ theorem radius_bound_of_scalar_lower_bound_on_closedDisk (t : ℝ)
     ⟨Metric.ball (0 : ℂ) 1, Metric.isOpen_ball⟩ subset_rfl hQs hQi hint'
   have hlamEq : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapConformalCoefficient G Q z =
       diskConformalFactor (postMetric F.observation t) (ι.comp q) z :=
-    fun z hz => coefficient_eq_diskConformalFactor _ G hQ hloc hz
+    fun z hz => diskMapConformalCoefficient_eq_diskConformalFactor_comp_val _ G hQ hloc hz
   have hVJle : ∀ z ∈ Metric.ball (0 : ℂ) 1, VJ z ≤
       -Laplacian.laplacian (fun p => Real.log (diskConformalFactor
         (postMetric F.observation t) (ι.comp q) p)) z /
@@ -137,7 +138,7 @@ theorem radius_bound_of_scalar_lower_bound_on_closedDisk (t : ℝ)
       obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
       simp [h1, h2]
   exact radius_bound_of_norm_stability_and_scalar_lower_bound (postMetric F.observation t) G hMor hloc hQ
-    (himm Q hQ) VJ hC hVJle (hstab_of_coefficient _ G hQ hloc VJ hstabG) hσ
+    (himm Q hQ) VJ hC hVJle (planarStability_comp_val_of_open _ G hQ hloc VJ hstabG) hσ
 
 variable {K : ℕ} {cores : PersistentHyperbolicCores F K}
 

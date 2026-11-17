@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
@@ -171,15 +172,6 @@ theorem norm_smul_dir (w : ℂ) : ‖w‖ • dir w = w := by
   · simp [h, dir]
   · rw [dir, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr h), one_smul]
 
-theorem re_sq_add_im_sq {z : ℂ} (hz : ‖z‖ = 1) : z.re ^ 2 + z.im ^ 2 = 1 := by
-  have h := Complex.sq_norm z
-  rw [hz, Complex.normSq_apply] at h
-  nlinarith
-
-theorem abs_re_le {z : ℂ} (hz : ‖z‖ = 1) : |z.re| ≤ 1 := by
-  rw [← hz]
-  exact Complex.abs_re_le_norm z
-
 theorem modelOf_neg (z : ℂ) (s : ℝ) : modelOf (-z) (-s) = modelOf z s := by
   ext i
   fin_cases i <;> simp [modelOf]
@@ -191,17 +183,17 @@ theorem eq_of_modelOf_eq {z z' : ℂ} {s s' : ℝ} (hz : ‖z‖ = 1) (hz' : ‖
   have h1 := congrArg (fun X : EuclideanSpace ℝ (Fin 3) => X 1) h
   have h2 := congrArg (fun X : EuclideanSpace ℝ (Fin 3) => X 2) h
   simp only [modelOf_apply_zero, modelOf_apply_one, modelOf_apply_two] at h0 h1 h2
-  have hzz := re_sq_add_im_sq hz
-  have hzz' := re_sq_add_im_sq hz'
+  have hzz := DifferentialGeometry.Analysis.re_sq_add_im_sq hz
+  have hzz' := DifferentialGeometry.Analysis.re_sq_add_im_sq hz'
   have hR : 1 ≤ 2 + s * z.re := by
     have h3 : |s * z.re| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg s, abs_nonneg z.re, abs_re_le hz]
+      nlinarith [abs_nonneg s, abs_nonneg z.re, DifferentialGeometry.Analysis.abs_re_le hz]
     linarith [neg_abs_le (s * z.re)]
   have hR' : 1 ≤ 2 + s' * z'.re := by
     have h3 : |s' * z'.re| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg s', abs_nonneg z'.re, abs_re_le hz']
+      nlinarith [abs_nonneg s', abs_nonneg z'.re, DifferentialGeometry.Analysis.abs_re_le hz']
     linarith [neg_abs_le (s' * z'.re)]
   have hc : (((2 + s * z.re : ℝ)) : ℂ) * z ^ 2 = (((2 + s' * z'.re : ℝ)) : ℂ) * z' ^ 2 := by
     apply Complex.ext
@@ -343,26 +335,11 @@ def localInv (z₀ : ℂ) (X : EuclideanSpace ℝ (Fin 3)) : ℂ :=
 theorem planeOf_modelOf (z : ℂ) (s : ℝ) : planeOf (modelOf z s) = (2 + s * z.re) • z ^ 2 := by
   apply Complex.ext <;> simp [planeOf, modelOf_apply_zero, modelOf_apply_one]
 
-theorem one_le_of_abs {z : ℂ} {s : ℝ} (hz : ‖z‖ = 1) (hs : |s| ≤ 1) : 1 ≤ 2 + s * z.re := by
-  have h3 : |s * z.re| ≤ 1 := by
-    rw [abs_mul]
-    nlinarith [abs_nonneg s, abs_nonneg z.re, abs_re_le hz]
-  linarith [neg_abs_le (s * z.re)]
-
 theorem norm_planeOf_model {w : ℂ} (hw : w ∈ annulus) :
     ‖planeOf (model w)‖ = 2 + ht w * (dir w).re := by
   rw [model, planeOf_modelOf, norm_smul, norm_pow, norm_dir (ne_zero_of_mem_annulus hw), one_pow,
     mul_one, Real.norm_eq_abs, abs_of_pos]
-  linarith [one_le_of_abs (norm_dir (ne_zero_of_mem_annulus hw)) (abs_ht_le hw)]
-
-theorem sq_add_one_eq {v : ℂ} (hv : ‖v‖ = 1) : v ^ 2 + 1 = (2 * v.re) • v := by
-  have h1 : v * conj v = 1 := by
-    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hv]
-    norm_num
-  have h2 : v + conj v = ((2 * v.re : ℝ) : ℂ) := by
-    rw [Complex.add_conj]
-  rw [Complex.real_smul, ← h2, ← h1]
-  ring
+  linarith [DifferentialGeometry.Analysis.one_le_of_abs (norm_dir (ne_zero_of_mem_annulus hw)) (abs_ht_le hw)]
 
 theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annulus)
     (hre : 0 < (w * conj z₀).re) : localInv z₀ (model w) = w := by
@@ -370,7 +347,7 @@ theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annul
   set d := dir w with hd
   have hdn : ‖d‖ = 1 := norm_dir hw0
   have hR := norm_planeOf_model hw
-  have hR1 := one_le_of_abs hdn (abs_ht_le hw)
+  have hR1 := DifferentialGeometry.Analysis.one_le_of_abs hdn (abs_ht_le hw)
   have hu : ‖planeOf (model w)‖⁻¹ • planeOf (model w) = d ^ 2 := by
     rw [hR, model, planeOf_modelOf, smul_smul, inv_mul_cancel₀ (by linarith), one_smul]
   set v := d * conj z₀ with hv
@@ -381,7 +358,7 @@ theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annul
     rw [e, Complex.smul_re] at hre
     exact pos_of_mul_pos_right hre (norm_nonneg w)
   have ha : d ^ 2 * conj z₀ ^ 2 + 1 = (2 * v.re) • v := by
-    rw [← sq_add_one_eq hvn, hv, mul_pow]
+    rw [← DifferentialGeometry.Analysis.sq_add_one_eq hvn, hv, mul_pow]
   have hz : z₀ * (‖(2 * v.re) • v‖⁻¹ • ((2 * v.re) • v)) = d := by
     rw [norm_smul, hvn, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith), smul_smul,
       inv_mul_cancel₀ (by linarith), one_smul, hv, ← mul_assoc, mul_comm z₀ d, mul_assoc,
@@ -391,7 +368,7 @@ theorem localInv_model {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ annul
   rw [hu, ha, hz, hR]
   have hs : d.re * (2 + ht w * d.re - 2) + d.im * model w 2 = ht w := by
     rw [model, modelOf_apply_two, ← hd]
-    have := re_sq_add_im_sq hdn
+    have := DifferentialGeometry.Analysis.re_sq_add_im_sq hdn
     linear_combination ht w * this
   rw [hs, ← norm_eq_of_ht, hd, norm_smul_dir]
 
@@ -433,7 +410,7 @@ theorem contDiffAt_localInv {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ 
   have hw0 := ne_zero_of_mem_annulus hw
   have hdn : ‖dir w‖ = 1 := norm_dir hw0
   have hR := norm_planeOf_model hw
-  have hR1 := one_le_of_abs hdn (abs_ht_le hw)
+  have hR1 := DifferentialGeometry.Analysis.one_le_of_abs hdn (abs_ht_le hw)
   have hP0 : planeOf (model w) ≠ 0 := by
     intro h
     rw [h, norm_zero] at hR
@@ -456,7 +433,7 @@ theorem contDiffAt_localInv {z₀ w : ℂ} (hz₀ : ‖z₀‖ = 1) (hw : w ∈ 
       exact pos_of_mul_pos_right hre (norm_nonneg w)
     have hu : ‖planeOf (model w)‖⁻¹ • planeOf (model w) = dir w ^ 2 := by
       rw [hR, model, planeOf_modelOf, smul_smul, inv_mul_cancel₀ (by linarith), one_smul]
-    rw [hu, ← mul_pow, ← hv, sq_add_one_eq hvn]
+    rw [hu, ← mul_pow, ← hv, DifferentialGeometry.Analysis.sq_add_one_eq hvn]
     intro h
     rcases smul_eq_zero.mp h with h' | h'
     · linarith
