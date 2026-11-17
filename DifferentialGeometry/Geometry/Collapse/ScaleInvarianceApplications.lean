@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
@@ -21,17 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-theorem curvatureDerivativesControlled_iff_curvDerivNorm {g : SmoothRiemannianMetric I M} {K : ℕ}
-    {A : ℝ → ℝ} {w₀ : ℝ} :
-    curvatureDerivativesControlled g K A w₀ ↔
-      ∀ (p : M) (w r : ℝ), w₀ ≤ w → w < euclideanThreeUnitBallVolume →
-        0 < r → ENNReal.ofReal r < curvatureRadius g p →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r →
-        ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf g p r,
-          CheegerGromovCompactness.curvDerivNorm k g q ≤ A w * (r ^ (k + 2))⁻¹ := by
-  unfold curvatureDerivativesControlled
-  simp only [curvatureDerivativeNorm_eq_curvDerivNorm]
 
 end General
 

@@ -10206,6 +10206,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergenc
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction

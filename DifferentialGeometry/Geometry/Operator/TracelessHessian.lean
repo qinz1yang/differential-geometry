@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplac
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
 
 @[expose] public section
 
@@ -18,7 +21,9 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
 open DifferentialGeometry.RicciFlow.Pullback
   (cartan_formula_for_lie_deriv_metric deTurck_evalForm_chain_hasDerivWithinAt)
+open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 
@@ -41,5 +46,25 @@ theorem tracelessHessAt_vec2 (g : SmoothRiemannianMetric I M)
   simp only [tracelessHessAt, sub_apply,
     smul_apply, hessTensorAt_apply, metricTensor0S_apply, smul_eq_mul]
   rfl
+
+omit [CompactSpace M] in
+theorem tracelessHessAt_frameTuple (g : SmoothRiemannianMetric I M)
+    (f : C^∞⟮I, M; ℝ⟯) (x₀ x : M) (n : Fin 2 → CoordinateIdx (𝕜 := ℝ) E) :
+    tracelessHessAt g f x (frameTuple (coordinateFrameAt (I := I) x₀) x n) =
+      iterCov g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f f.contMDiff) 2 x
+          (frameTuple (coordinateFrameAt (I := I) x₀) x n) -
+        ΔG g f x / 2 * g.inner x (coordinateFrameAt (I := I) x₀ (n 0) x)
+          (coordinateFrameAt (I := I) x₀ (n 1) x) := by
+  have hv : frameTuple (coordinateFrameAt (I := I) x₀) x n =
+      vec2 (coordinateFrameAt (I := I) x₀ (n 0) x) (coordinateFrameAt (I := I) x₀ (n 1) x) := by
+    funext i; fin_cases i <;> rfl
+  have hv' : frameTuple (coordinateFrameAt (I := I) x₀) x n =
+      ![coordinateFrameAt (I := I) x₀ (n 0) x, coordinateFrameAt (I := I) x₀ (n 1) x] := by
+    funext i; fin_cases i <;> rfl
+  rw [hv, tracelessHessAt_vec2, ← hv, hv']
+  congr 1
+  change _ = covStep g 1 (covStep g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f
+    f.contMDiff)) x _
+  rw [← duSec_eq_covStep_fromScalarField, covStep_duSec_apply_vec]
 
 end DifferentialGeometry.Geometry

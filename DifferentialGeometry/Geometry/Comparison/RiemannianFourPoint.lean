@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
@@ -14,8 +16,11 @@ open Set Bundle Manifold InnerProductGeometry Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+universe u
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -176,5 +181,61 @@ theorem exists_local_fourPointComparison_of_sectional_lower_bound
   have hradius : 8 * (r / 8) = r := by ring
   rw [hradius] at hy
   exact hball hy
+
+section Sequence
+
+variable {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
+  [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
+  [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
+
+omit [∀ i, T2Space (TangentBundle I (X i))] in
+theorem eventually_fourPointComparison_rescaled_ball_buffer
+    (g : ∀ i, SmoothRiemannianMetric I (X i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    (p : ∀ i, X i) {ρ L : ℕ → ℝ} (hρ : ∀ i, 0 < ρ i) (hL : Tendsto L atTop atTop)
+    (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i * ρ i),
+      SectionalBoundedBelowAt (g i) y (-((L i * ρ i) ^ 2)⁻¹)) (R : ℝ) :
+    ∀ᶠ i in atTop,
+      @fourPointComparison (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) (L i ^ 2)⁻¹
+        (@Metric.ball (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))).toPseudoMetricSpace
+          (p i) R) := by
+  filter_upwards [hL.eventually (eventually_ge_atTop (8 * R))] with i hi
+  let : MetricSpace (X i) := (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
+  have : CompleteSpace (X i) :=
+    ((mX i).rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρ i))).mpr inferInstance
+  exact fourPointComparison_of_sectional_lower_bound_on_eight_ball
+    (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
+    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
+    (p i) (inv_nonneg.mpr (sq_nonneg _)) fun y hy =>
+      DifferentialGeometry.Geometry.Collapse.sectionalBoundedBelowAt_rescaled_ball
+        (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
+        y (_root_.Metric.ball_subset_ball hi hy)
+
+omit [∀ i, T2Space (TangentBundle I (X i))] in
+theorem eventually_fourPointComparison_rescaled_ball
+    (g : ∀ i, SmoothRiemannianMetric I (X i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    (p : ∀ i, X i) {ρ L : ℕ → ℝ} (hρ : ∀ i, 0 < ρ i) (hL : Tendsto L atTop atTop)
+    (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i * ρ i),
+      SectionalBoundedBelowAt (g i) y (-((L i * ρ i) ^ 2)⁻¹)) (R : ℝ) :
+    ∀ᶠ i in atTop,
+      @fourPointComparison (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) 1
+        (@Metric.ball (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))).toPseudoMetricSpace
+          (p i) R) := by
+  filter_upwards [hL.eventually (eventually_ge_atTop (max 1 (8 * R)))] with i hi
+  let : MetricSpace (X i) := (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
+  have : CompleteSpace (X i) :=
+    ((mX i).rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρ i))).mpr inferInstance
+  have h1 : 1 ≤ L i := (le_max_left _ _).trans hi
+  have hκ : -1 ≤ -(L i ^ 2)⁻¹ := neg_le_neg (inv_le_one_of_one_le₀ (one_le_pow₀ h1))
+  exact fourPointComparison_of_sectional_lower_bound_on_eight_ball
+    (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
+    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
+    (p i) zero_le_one fun y hy =>
+      (DifferentialGeometry.Geometry.Collapse.sectionalBoundedBelowAt_rescaled_ball
+        (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
+        y (_root_.Metric.ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
+
+end Sequence
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

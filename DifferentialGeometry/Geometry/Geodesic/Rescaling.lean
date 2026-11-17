@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
+public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 
 @[expose] public section
 
@@ -23,6 +25,9 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.MetricGeometry
+
+universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -206,5 +211,27 @@ theorem exists_forall_radial_scale_geodesic
     rw [← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul]
   rw [hRdist]
   exact hgeo
+
+theorem exists_arbitrarily_short_rescaled_curve
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
+    [∀ i, IsManifold I ∞ (X i)] [∀ i, CompleteSpace (X i)] [∀ i, SigmaCompactSpace (X i)]
+    [∀ i, T2Space (TangentBundle I (X i))]
+    (g : ∀ i, SmoothRiemannianMetric I (X i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    {ρ : ℕ → ℝ} (hρ : ∀ i, 0 < ρ i) :
+    letI : ∀ i, MetricSpace (X i) := fun i => (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
+    ∀ i, ∀ a b : X i, ∀ η : ℝ, 0 < η → ∃ c : unitInterval → X i, Continuous c ∧
+      c 0 = a ∧ c 1 = b ∧ eVariationOn c univ < ENNReal.ofReal (dist a b + η) := by
+  intro i a b η hη
+  let : MetricSpace (X i) := (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
+  have : CompleteSpace (X i) :=
+    ((mX i).rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρ i))).mpr inferInstance
+  exact DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
+    (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
+    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
+    a b hη
 
 end DifferentialGeometry.Geometry

@@ -16,17 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-theorem hasDerivAt_canonForm_comp {ρ : ℂ → ℝ} {z N : ℂ} {τ b : ℝ}
-    (hρ : HasDerivAt (fun t : ℝ => ρ (z + t * N)) b 0) (hD : 1 - ρ z * τ ≠ 0) :
-    HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.canonForm τ (ρ (z + t * N)))
-      ((1 - τ ^ 2) / (1 - ρ z * τ) ^ 2 * b) 0 := by
-  have h0 : ρ (z + ((0 : ℝ) : ℂ) * N) = ρ z := by simp
-  have hc := hasDerivAt_canonForm' (τ := τ) (ϖ := ρ z) hD
-  rw [← h0] at hc
-  have := hc.comp (0 : ℝ) hρ
-  rw [h0] at this
-  exact this
-
 theorem norm_add_re_pos_of_re {w : ℂ} (hw : w ≠ 0) (hre : 0 ≤ w.re) : 0 < ‖w‖ + w.re := by
   have := norm_pos_iff.2 hw
   linarith

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
+public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 

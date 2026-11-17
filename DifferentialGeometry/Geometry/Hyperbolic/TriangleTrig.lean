@@ -136,6 +136,13 @@ theorem hTan_placement (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β)
   rw [hA, hB, hTan, exp_ofReal_mul_I, exp_neg_ofReal_mul_I_eq]
   exact placement_alg hDa.ne' hDb.ne' hDc.ne' hre him
 
+theorem hTan_sq (hα : 0 < α) (hα' : α ≤ Real.pi / 2) (hβ : 0 < β) (hβ' : β ≤ Real.pi / 2)
+    (hγ : 0 < γ) (hγ' : γ ≤ Real.pi / 2) (hs : α + β + γ < Real.pi) :
+    hTan α β γ ^ 2 = (Real.cos γ + Real.cos (α + β)) / (Real.cos γ + Real.cos (α - β)) := by
+  have hD := hTan_den_pos hα hα' hβ hβ' hγ hγ'
+  rw [hTan, div_pow, Real.sq_sqrt (hDelta_pos hα hα' hβ hβ' hγ hγ' hs).le, hDelta_eq]
+  field_simp
+
 end DifferentialGeometry.Geometry.Hyperbolic
 
 end

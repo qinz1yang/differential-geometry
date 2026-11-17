@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -43,35 +44,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-section Single
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem sectionalBoundedBelowAt_rescaled_ball (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    (p : M) {ρ L : ℝ} (hρ : 0 < ρ)
-    (hsec : ∀ y ∈ riemannianBallOf g p (L * ρ),
-      SectionalBoundedBelowAt g y (-((L * ρ) ^ 2)⁻¹))
-    (y : M)
-    (hy : y ∈ @Metric.ball M (m.rescale ρ⁻¹ (inv_pos.mpr hρ)).toPseudoMetricSpace p L) :
-    SectionalBoundedBelowAt (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g) y
-      (-(L ^ 2)⁻¹) := by
-  rw [sectionalBoundedBelowAt_scaleMetric_iff]
-  have hy' : y ∈ riemannianBallOf g p (L * ρ) := by
-    rw [@Metric.mem_ball, MetricSpace.rescale_dist] at hy
-    change riemannianEDistOf g p y < ENNReal.ofReal (L * ρ)
-    rw [hmetric, dist_comm]
-    refine (ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg).mpr ?_
-    rwa [inv_mul_lt_iff₀ hρ, mul_comm] at hy
-  have h := hsec y hy'
-  have heq : -(L ^ 2)⁻¹ * ρ⁻¹ ^ 2 = -((L * ρ) ^ 2)⁻¹ := by
-    rw [mul_pow, mul_inv, inv_pow]
-    ring
-  rwa [heq]
-
-end Single
 
 section Sequence
 
@@ -122,68 +94,6 @@ theorem exists_rescaled_pointed_limit_of_sectional_buffer
     (fun i => (L i ^ 2)⁻¹) L hκ hκzero hL
     (fun i => sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i)
       (hsec i))
-
-omit [∀ i, T2Space (TangentBundle I (X i))] in
-theorem eventually_fourPointComparison_rescaled_ball_buffer
-    (g : ∀ i, SmoothRiemannianMetric I (X i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (p : ∀ i, X i) {ρ L : ℕ → ℝ} (hρ : ∀ i, 0 < ρ i) (hL : Tendsto L atTop atTop)
-    (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i * ρ i),
-      SectionalBoundedBelowAt (g i) y (-((L i * ρ i) ^ 2)⁻¹)) (R : ℝ) :
-    ∀ᶠ i in atTop,
-      @fourPointComparison (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) (L i ^ 2)⁻¹
-        (@Metric.ball (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))).toPseudoMetricSpace
-          (p i) R) := by
-  filter_upwards [hL.eventually (eventually_ge_atTop (8 * R))] with i hi
-  let : MetricSpace (X i) := (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
-  have : CompleteSpace (X i) :=
-    ((mX i).rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρ i))).mpr inferInstance
-  exact fourPointComparison_of_sectional_lower_bound_on_eight_ball
-    (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
-    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
-    (p i) (inv_nonneg.mpr (sq_nonneg _)) fun y hy =>
-      sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
-        y (_root_.Metric.ball_subset_ball hi hy)
-
-omit [∀ i, T2Space (TangentBundle I (X i))] in
-theorem eventually_fourPointComparison_rescaled_ball
-    (g : ∀ i, SmoothRiemannianMetric I (X i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (p : ∀ i, X i) {ρ L : ℕ → ℝ} (hρ : ∀ i, 0 < ρ i) (hL : Tendsto L atTop atTop)
-    (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i * ρ i),
-      SectionalBoundedBelowAt (g i) y (-((L i * ρ i) ^ 2)⁻¹)) (R : ℝ) :
-    ∀ᶠ i in atTop,
-      @fourPointComparison (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) 1
-        (@Metric.ball (X i) ((mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))).toPseudoMetricSpace
-          (p i) R) := by
-  filter_upwards [hL.eventually (eventually_ge_atTop (max 1 (8 * R)))] with i hi
-  let : MetricSpace (X i) := (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
-  have : CompleteSpace (X i) :=
-    ((mX i).rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρ i))).mpr inferInstance
-  have h1 : 1 ≤ L i := (le_max_left _ _).trans hi
-  have hκ : -1 ≤ -(L i ^ 2)⁻¹ := neg_le_neg (inv_le_one_of_one_le₀ (one_le_pow₀ h1))
-  exact fourPointComparison_of_sectional_lower_bound_on_eight_ball
-    (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
-    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
-    (p i) zero_le_one fun y hy =>
-      (sectionalBoundedBelowAt_rescaled_ball (m := mX i) (g i) (hmetric i) (p i) (hρ i) (hsec i)
-        y (_root_.Metric.ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
-
-theorem exists_arbitrarily_short_rescaled_curve
-    (g : ∀ i, SmoothRiemannianMetric I (X i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    {ρ : ℕ → ℝ} (hρ : ∀ i, 0 < ρ i) :
-    letI : ∀ i, MetricSpace (X i) := fun i => (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
-    ∀ i, ∀ a b : X i, ∀ η : ℝ, 0 < η → ∃ c : unitInterval → X i, Continuous c ∧
-      c 0 = a ∧ c 1 = b ∧ eVariationOn c univ < ENNReal.ofReal (dist a b + η) := by
-  intro i a b η hη
-  let : MetricSpace (X i) := (mX i).rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))
-  have : CompleteSpace (X i) :=
-    ((mX i).rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρ i))).mpr inferInstance
-  exact DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
-    (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i))
-    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := mX i) (g i) (hmetric i) (hρ i))
-    a b hη
 
 theorem eventually_rescaled_ceil_nets
     (g : ∀ i, SmoothRiemannianMetric I (X i))

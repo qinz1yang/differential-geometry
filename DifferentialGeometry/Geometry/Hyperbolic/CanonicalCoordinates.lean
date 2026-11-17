@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 @[expose] public section
 
@@ -180,5 +182,65 @@ theorem pairCof_pos {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1
   have := bracketCof_pos ht0 ht1 hX hm1 hN h1 h2
   have : 0 < 1 + a * b := by positivity
   positivity
+
+theorem normSq_circle_placement_eq {a b c α γ : ℝ}
+    (h : (b : ℂ) * exp ((γ : ℂ) * I) - (a : ℂ) =
+      -((c : ℂ) * exp (-((α : ℂ) * I))) * (1 - (a : ℂ) * ((b : ℂ) * exp ((γ : ℂ) * I)))) :
+    c ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * Real.cos γ) =
+      a ^ 2 + b ^ 2 - 2 * a * b * Real.cos γ := by
+  have hn := congrArg normSq h
+  rw [neg_mul, normSq_neg, map_mul, map_mul, normSq_ofReal, exp_ofReal_mul_I,
+    exp_neg_ofReal_mul_I_eq] at hn
+  simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, add_re, add_im, ofReal_re,
+    ofReal_im, I_re, I_im, one_re, one_im, mul_zero, zero_mul, sub_zero, add_zero, zero_add,
+    mul_one, zero_sub] at hn
+  have hcs := Real.sin_sq_add_cos_sq α
+  have hcs' := Real.sin_sq_add_cos_sq γ
+  linear_combination (-1 : ℝ) * hn + b ^ 2 * hcs' -
+    c ^ 2 * ((1 - a * b * Real.cos γ) ^ 2 + (a * b * Real.sin γ) ^ 2) * hcs -
+    c ^ 2 * a ^ 2 * b ^ 2 * hcs'
+
+theorem lt_oplus_of_placement_sq {a b c k : ℝ} (ha : 0 < a) (hb : 0 < b) (ha1 : a < 1)
+    (hb1 : b < 1) (hc : 0 ≤ c) (hk0 : 0 ≤ k) (hk1 : k ≤ 1)
+    (key : c ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * k) = a ^ 2 + b ^ 2 - 2 * a * b * k) :
+    c < oplus a b := by
+  have hab0 : 0 < a * b := mul_pos ha hb
+  have hab1 : a * b < 1 := by nlinarith
+  have h1 : a * b * k ≤ a * b := by nlinarith
+  have hpos : 0 < 1 + a ^ 2 * b ^ 2 - 2 * a * b * k := by nlinarith
+  have hA : 0 < 1 - a ^ 2 := by nlinarith
+  have hB : 0 < 1 - b ^ 2 := by nlinarith
+  have e : (a + b) ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * k) -
+      (a ^ 2 + b ^ 2 - 2 * a * b * k) * (1 + a * b) ^ 2 =
+      2 * (a * b) * (1 - a ^ 2) * (1 - b ^ 2) * (1 + k) := by ring
+  have hpos2 : 0 < 2 * (a * b) * (1 - a ^ 2) * (1 - b ^ 2) * (1 + k) := by positivity
+  have hsq : (c * (1 + a * b)) ^ 2 < (a + b) ^ 2 := by
+    have h2 : (c * (1 + a * b)) ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * k) <
+        (a + b) ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * k) := by
+      have : (c * (1 + a * b)) ^ 2 * (1 + a ^ 2 * b ^ 2 - 2 * a * b * k) =
+          (a ^ 2 + b ^ 2 - 2 * a * b * k) * (1 + a * b) ^ 2 := by
+        rw [mul_pow, mul_right_comm, key]
+      linarith
+    exact lt_of_mul_lt_mul_right h2 hpos.le
+  have h3 : 0 ≤ c * (1 + a * b) := by positivity
+  have h4 : c * (1 + a * b) < a + b := by nlinarith
+  rw [oplus, lt_div_iff₀ (by positivity)]
+  exact h4
+
+theorem hasDerivAt_canonForm_line {ρ : ℂ → ℝ} {z N : ℂ} {τ b : ℝ}
+    (hρ : HasDerivAt (fun t : ℝ => ρ (z + t * N)) b 0) (hD : 1 - ρ z * τ ≠ 0) :
+    HasDerivAt (fun t : ℝ => canonForm τ (ρ (z + t * N)))
+      ((1 - τ ^ 2) / (1 - ρ z * τ) ^ 2 * b) 0 := by
+  have h0 : ρ (z + ((0 : ℝ) : ℂ) * N) = ρ z := by simp
+  have hc : HasDerivAt (canonForm τ) ((1 - τ ^ 2) / (1 - ρ z * τ) ^ 2) (ρ z) := by
+    have h := ((hasDerivAt_id' (ρ z)).sub_const τ).div
+      (((hasDerivAt_id' (ρ z)).mul_const τ).const_sub 1) hD
+    refine h.congr_deriv ?_
+    field_simp
+    ring
+  rw [← h0] at hc
+  have := hc.comp (0 : ℝ) hρ
+  rw [h0] at this
+  exact this
 
 end DifferentialGeometry.Geometry.Hyperbolic

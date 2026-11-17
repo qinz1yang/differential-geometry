@@ -530,4 +530,29 @@ theorem roughLap_iterCov_hessian (hdim : Module.finrank ℝ E = 2)
   rw [hexp, sum1, sum2, sum3, sum4, sum5, sum6]
   ring
 
+omit [I.Boundaryless] in
+private theorem covStep_fromScalarField_apply_aux (g : SmoothRiemannianMetric I M) (f : M → ℝ)
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) (v : Fin 1 → TangentSpace I x) :
+    covStep g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf) x v =
+      mvfderiv I f x (v 0) := by
+  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
+    (n := (⊤ : ℕ∞)) x (v 0)
+  have hv : v = Fin.cons (X x) (fun q : Fin 0 => (Fin.elim0 q :
+      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) x) := by
+    funext i
+    refine Fin.cases ?_ (fun i => Fin.elim0 i) i
+    rw [Fin.cons_zero, hX]
+  rw [hv, covStep_eval_smooth_slots, Fin.cons_zero, hX]
+  simp only [Finset.univ_eq_empty, Finset.sum_empty, sub_zero]
+  congr 1
+
+omit [I.Boundaryless] in
+theorem duSec_eq_covStep_fromScalarField (g : SmoothRiemannianMetric I M) (f : M → ℝ)
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
+    duSec f hf = covStep g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f hf) := by
+  refine DFunLike.ext _ _ fun x => tensor0SSpace_ext 1 x fun v => ?_
+  have hv : v = ![v 0] := by funext i; fin_cases i; rfl
+  rw [covStep_fromScalarField_apply_aux, hv, duSec_apply_vec]
+  rfl
+
 end DifferentialGeometry.Geometry

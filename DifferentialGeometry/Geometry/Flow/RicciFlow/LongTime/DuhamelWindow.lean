@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
 
@@ -111,17 +112,6 @@ theorem rescaled_metricDerivNorm_duhamel {D : RealTimeInterval}
   exact Geometry.Metric.metricDerivNorm_le_of_closed_evolution (rescaledMetric S.base.metric t ht) t u
     (rescaled_hgram S.base.metric ht hgram) h N Ev K (η / t) (div_nonneg hη ht.le)
     hev hb s hs t ⟨le_rfl, htu⟩ x hx
-
-omit [I.Boundaryless] in
-theorem metricDerivNorm_triangle (a : ℕ) (g₁ g₂ g₃ gRef : SmoothRiemannianMetric I M) (x : M) :
-    metricDerivNorm a g₁ g₃ gRef x ≤
-      metricDerivNorm a g₁ g₂ gRef x + metricDerivNorm a g₂ g₃ gRef x := by
-  unfold metricDerivNorm metricDiffCovDerivAt
-  have e : metricCovDeriv g₁ gRef a x - metricCovDeriv g₃ gRef a x =
-      (metricCovDeriv g₁ gRef a x - metricCovDeriv g₂ gRef a x) +
-        (metricCovDeriv g₂ gRef a x - metricCovDeriv g₃ gRef a x) := by abel
-  rw [e]
-  exact sqrt_normSq0S_add_le gRef x (a + 2) _ _
 
 theorem rescaled_metricDerivNorm_window {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

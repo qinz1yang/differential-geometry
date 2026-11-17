@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -13,6 +14,8 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -80,5 +83,18 @@ theorem curvatureDerivativeNorm_eq_curvDerivNorm
   exact congrArg Real.sqrt
     (normSq0S_domDomCongr g x basis hinv (curvatureSlotEquiv k)
       (iterCov g 4 (metricRm04 g) k x)).symm
+
+variable [CompleteSpace E] [SigmaCompactSpace M]
+
+theorem curvatureDerivativesControlled_iff_curvDerivNorm {g : SmoothRiemannianMetric I M} {K : ℕ}
+    {A : ℝ → ℝ} {w₀ : ℝ} :
+    curvatureDerivativesControlled g K A w₀ ↔
+      ∀ (p : M) (w r : ℝ), w₀ ≤ w → w < euclideanThreeUnitBallVolume →
+        0 < r → ENNReal.ofReal r < curvatureRadius g p →
+        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r →
+        ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf g p r,
+          CheegerGromovCompactness.curvDerivNorm k g q ≤ A w * (r ^ (k + 2))⁻¹ := by
+  unfold curvatureDerivativesControlled
+  simp only [curvatureDerivativeNorm_eq_curvDerivNorm]
 
 end DifferentialGeometry.Geometry.Curvature

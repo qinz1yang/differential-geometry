@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 
 @[expose] public section
 
