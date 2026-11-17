@@ -119,7 +119,7 @@ def stageFamily : CollaredTorusFamily (postStage F.observation t).Carrier where
 theorem stageCollar_zero (x : SliceIdx D) (p : Torus) :
     stageCollar D ht x (p, 0) =
       cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 (p, halfZero)) := by
-  rw [stageCollar_apply D ht x _ (GraphManifold.TwistedCover.zero_mem_signedCollarSource p)]
+  rw [stageCollar_apply D ht x _ (TwistedCover.zero_mem_signedCollarSource p)]
   exact congrArg _ (levelSignedCollar_zero (D.base x.1) D.two_le x.2 p)
 
 theorem stageCollar_pos (x : SliceIdx D) (p : Torus) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s < 1) :

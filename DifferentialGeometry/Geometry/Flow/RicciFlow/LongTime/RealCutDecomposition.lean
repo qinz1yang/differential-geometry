@@ -43,7 +43,7 @@ theorem exists_torus_decomposition :
           (postStage F.observation t).Carrier) =
           stageCollar D ht ((cidxEquiv D ht C).symm k).1 (p, 0) := fun k =>
       restrictCollar_apply _ _ _ (cidx_target_subset D ht _) (p, 0)
-        (by rw [stageCollar_source]; exact GraphManifold.TwistedCover.zero_mem_signedCollarSource p)
+        (by rw [stageCollar_source]; exact TwistedCover.zero_mem_signedCollarSource p)
     have key' := key (cidxEquiv D ht C x)
     rw [Equiv.symm_apply_apply] at key'
     exact (congrArg Subtype.val h).trans key'

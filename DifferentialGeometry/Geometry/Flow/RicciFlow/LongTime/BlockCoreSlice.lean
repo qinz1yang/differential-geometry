@@ -110,7 +110,7 @@ theorem mem_zeroSet
       ((((componentFamily D ht C).collar k) (p, 0)).val : (postStage F.observation t).Carrier) =
         stageCollar D ht ((cidxEquiv D ht C).symm k).1 (p, 0) := fun k p =>
     restrictCollar_apply _ _ _ (cidx_target_subset D ht _) (p, 0)
-      (by rw [stageCollar_source]; exact GraphManifold.TwistedCover.zero_mem_signedCollarSource p)
+      (by rw [stageCollar_source]; exact TwistedCover.zero_mem_signedCollarSource p)
   constructor
   · intro hz
     obtain ⟨k, ⟨⟨p, s⟩, ⟨-, hs⟩, hq⟩⟩ := mem_iUnion.mp hz
@@ -169,7 +169,7 @@ theorem corePhi_boundary_zeroSet (c : Fin cores.count) {y : (D.truncation c).cor
   rw [mem_zeroSet]
   refine ⟨⟨c, q⟩, p, ?_, ?_⟩
   · have hsrc : ((p : Torus), (0 : ℝ)) ∈ (stageCollar D ht ⟨c, q⟩).source := by
-      rw [stageCollar_source]; exact GraphManifold.TwistedCover.zero_mem_signedCollarSource p
+      rw [stageCollar_source]; exact TwistedCover.zero_mem_signedCollarSource p
     have hmem := stageCollar_target_subset_comp D ht ⟨c, q⟩
       ((stageCollar D ht ⟨c, q⟩).map_source hsrc)
     have h2 : stageCollar D ht ⟨c, q⟩ (p, 0) =

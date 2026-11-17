@@ -53,7 +53,7 @@ theorem exists_phi
     (by change (0 : ℝ) < 100; norm_num) ?_
   have h0 := stageCollar_zero D ht x.1 (1, 1)
   have hsrc : ((1, 1), (0 : ℝ)) ∈ (stageCollar D ht x.1).source := by
-    rw [stageCollar_source]; exact GraphManifold.TwistedCover.zero_mem_signedCollarSource _
+    rw [stageCollar_source]; exact TwistedCover.zero_mem_signedCollarSource _
   have hmem := stageCollar_target_subset_comp D ht x.1 ((stageCollar D ht x.1).map_source hsrc)
   rw [h0] at hmem
   exact hmem.trans x.2

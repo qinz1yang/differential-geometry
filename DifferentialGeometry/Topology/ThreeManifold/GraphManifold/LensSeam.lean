@@ -89,13 +89,13 @@ theorem halfPoint_congr {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a = b) :
 
 namespace TwistedCover
 
-theorem neg_halfCoord_mem {y : Torus × EuclideanHalfSpace 1} (hy : y ∈ halfCollarSource) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_halfCoord_mem {y : Torus × EuclideanHalfSpace 1} (hy : y ∈ halfCollarSource) :
     (y.1, -y.2.val 0) ∈ signedCollarSource := by
   have h1 : y.2.val 0 < 1 := hy
   have h0 : 0 ≤ y.2.val 0 := y.2.2
   exact ⟨by linarith, by linarith⟩
 
-theorem zero_mem_signedCollarSource (t : Torus) : ((t, 0) : Torus × ℝ) ∈ signedCollarSource :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TwistedCover.zero_mem_signedCollarSource (t : Torus) : ((t, 0) : Torus × ℝ) ∈ signedCollarSource :=
   ⟨by norm_num, by norm_num⟩
 
 end TwistedCover
