@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.Algebra
 public import DifferentialGeometry.Topology.Manifold.StereographicCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.Attachment.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -25,9 +26,6 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
-
-local instance sphereBallsLiftConnected : ConnectedSpace (ULift.{u} (ClosedCell 3)) :=
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
 abbrev SphereBalls.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)

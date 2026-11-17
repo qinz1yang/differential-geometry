@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
 @[expose] public section
 
@@ -69,11 +70,6 @@ theorem IsBall.boundaryImage_eq {v : Vertex W} (h : v.IsBall) :
 
 end Vertex
 
-theorem false_of_homeomorph_sphereTwo_of_homeomorph_torus {X : Type*} [TopologicalSpace X]
-    (φ : X ≃ₜ SphereTwo) (ψ : X ≃ₜ Circle × Circle) : False :=
-  DifferentialGeometry.Topology.Surface.not_isOpenMap_circle_of_homeomorph_sphereTwo φ
-    (continuous_fst.comp ψ.continuous) (isOpenMap_fst.comp ψ.isOpenMap)
-
 def homeomorphRangeOfTorus {Y : Type*} [TopologicalSpace Y] [T2Space Y] {g : Circle × Circle → Y}
     (hg : Continuous g) (hinj : Injective g) : range g ≃ₜ Circle × Circle :=
   ((hg.isClosedEmbedding hinj).isEmbedding.toHomeomorph).symm
@@ -134,7 +130,7 @@ theorem IsBall.isConnected_boundaryImage {v : Vertex W} (hv : v.IsBall) :
 theorem IsBall.false_of_homeomorph_torus {v : Vertex W} (hv : v.IsBall) {S : Set W.Carrier}
     (hS : S = v.boundaryImage) (ψ : S ≃ₜ Circle × Circle) : False := by
   obtain ⟨φ⟩ := hv.nonempty_boundaryImage_homeomorph_sphereTwo
-  exact false_of_homeomorph_sphereTwo_of_homeomorph_torus ((Homeomorph.setCongr hS).trans φ) ψ
+  exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus ((Homeomorph.setCongr hS).trans φ) ψ
 
 end Vertex
 

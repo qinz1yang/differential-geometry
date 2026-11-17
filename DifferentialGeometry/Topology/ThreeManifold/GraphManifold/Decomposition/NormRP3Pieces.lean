@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
 public import DifferentialGeometry.Topology.Manifold.ChartRadius
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.PuncturedShellLift
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -185,7 +186,7 @@ theorem isLocalDiffeomorphAt_transfer (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 
       exact P.smooth.contMDiffAt
     exact (hf.contMDiffAt_of_comp_of_isInteriorPoint le_rfl (by simp) hq h1).contMDiffWithinAt
   obtain ⟨q, rfl, hq⟩ := hat y hy
-  refine isLocalDiffeomorphAt_of_interior_bijective_on hU hsm hy
+  refine _root_.isLocalDiffeomorphAt_of_interior_bijective_on hU hsm hy
     BoundarylessManifold.isInteriorPoint (by rw [transfer_apply hf]; exact P.isInteriorPoint_map hq)
     ?_
   have hd : MDifferentiableAt (𝓡 3) W.model (P.transfer f) (f q) :=

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCap
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -261,7 +262,7 @@ theorem frontier_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
 theorem isPreconnected_capRegion {s₁ : ℝ} (h0 : 0 < s₁) (h1 : s₁ < 1) :
     IsPreconnected (capRegion K i s₁) := by
   have hcap : IsPreconnected (range (K.cap i)) := by
-    have := closedCell_three_connectedSpace
+    have := closedCellConnectedSpace 3
     exact isPreconnected_range (K.cap i).continuous
   have hcol : IsPreconnected (capCollar K i '' {p | 0 ≤ p.2 ∧ p.2 < s₁}) := by
     have he : {p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ | 0 ≤ p.2 ∧ p.2 < s₁} =

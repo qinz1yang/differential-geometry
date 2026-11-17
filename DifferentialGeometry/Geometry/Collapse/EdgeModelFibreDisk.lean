@@ -14,6 +14,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -199,16 +200,6 @@ theorem edgeModelCylinder_regular_boundary {z₀ : Z} {h : Z → ℝ} {W : Set Z
   rw [zero_mul, sub_zero, one_mul]
   exact mul_ne_zero hΔ.ne' hw
 
-omit [ChartedSpace H' Z] in
-theorem closedCell_two_connectedSpace : ConnectedSpace (ClosedCell 2) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact (convex_closedBall 0 1).isConnected (nonempty_closedBall.mpr zero_le_one)
-  exact isConnected_iff_connectedSpace.mp hc
-
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
 theorem edgeModelCylinder_fibre_closedCell [J.Boundaryless] [IsManifold J ∞ Z]
@@ -258,7 +249,7 @@ theorem edgeModelCylinder_fibre_closedCell [J.Boundaryless] [IsManifold J ∞ Z]
       simp]
     exact isCompact_closedBall 0 1
   have _ : CompactSpace (ClosedCell 2) := isCompact_iff_compactSpace.mp hcell
-  have _ := closedCell_two_connectedSpace
+  have _ := closedCellConnectedSpace 2
   refine ⟨⟨φ⟩, φ.toHomeomorph.compactSpace,
     φ.toHomeomorph.surjective.connectedSpace φ.toHomeomorph.continuous, fun y => ?_⟩
   refine (regularSublevel_isBoundaryPoint_iff hF (edgeModelCylinder_contMDiff_time J z₀ Δ h)
@@ -391,7 +382,7 @@ theorem edgeModelCylinder_disk_bundle
       simp]
     exact isCompact_closedBall 0 1
   have _ : CompactSpace (ClosedCell 2) := isCompact_iff_compactSpace.mp hcell
-  have _ := closedCell_two_connectedSpace
+  have _ := closedCellConnectedSpace 2
   exact ⟨⟨φ⟩, φ.toHomeomorph.compactSpace,
     φ.toHomeomorph.surjective.connectedSpace φ.toHomeomorph.continuous, hΘ, hbd⟩
 

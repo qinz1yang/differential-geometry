@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.PuncturedShellLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+public import DifferentialGeometry.Topology.Attachment.Basic
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -484,7 +485,7 @@ theorem capUnion_eq_componentPiece_of_boundaryImage (b : Bool)
   have hx₀U : X.capping.core (X.cutSphere (sideCopy b) z₀) ∈ U :=
     Or.inr (X.core_cutSphere_mem_range_cap _ z₀)
   have hcapconn : IsConnected (range (X.capping.cap (Fin.cast X.h2.symm (sideCopy b)))) := by
-    have := closedCell_three_connectedSpace
+    have := closedCellConnectedSpace 3
     exact isConnected_range (X.capping.cap _).continuous
   have hLconn : IsConnected (range (D.liftVertex c X (D.sphereSide c b)).map) :=
     (D.liftVertex c X (D.sphereSide c b)).isConnected_range

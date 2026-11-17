@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+public import DifferentialGeometry.Topology.Attachment.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
 @[expose] public section
 
@@ -245,7 +247,7 @@ theorem exists_capUnion_ballPiece
   let e' : ULift.{u} (ClosedCell 3) ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
     (DifferentialGeometry.Topology.uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
   have hconn : ConnectedSpace (ULift.{u} (ClosedCell 3)) := by
-    have := closedCell_three_connectedSpace
+    have := closedCellConnectedSpace 3
     exact (Homeomorph.ulift : ULift.{u} (ClosedCell 3) ≃ₜ ClosedCell 3).symm.surjective.connectedSpace
       (Homeomorph.ulift : ULift.{u} (ClosedCell 3) ≃ₜ ClosedCell 3).symm.continuous
   let P' : PieceEmbedding X.Q :=
@@ -360,7 +362,7 @@ theorem faceKind_ne_external_of_sphere (f : Fin D.faceCount)
     (Homeomorph.setCongr h1).trans
       (homeomorphRangeOfTorus (E.torusMap_isEmbedding i).continuous
         (E.torusMap_isEmbedding i).injective)
-  exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
+  exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
 
 theorem boundary_image_sphereIcc (Q : PieceEmbedding W)
     (e₁ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1),

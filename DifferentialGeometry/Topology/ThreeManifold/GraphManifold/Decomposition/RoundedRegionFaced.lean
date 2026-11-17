@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
 @[expose] public section
 
@@ -119,7 +120,7 @@ theorem false_of_face_homeomorph_sphereTwo (hsph : D.sphereSeamCount = 0)
   rcases hkind : D.faceKind f with i | ⟨c, b⟩ | ⟨c, b⟩ | _
   · have hface := (D.face_external f i hkind).1
     have hT := E.torusMap_isEmbedding i
-    exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ
+    exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus φ
       ((Homeomorph.setCongr hface).trans (homeomorphRangeOfTorus hT.continuous hT.injective))
   · have hface := (D.face_torusSeam f c b hkind).1
     have hsrc : ∀ t : Circle × Circle, (t, (0 : ℝ)) ∈ (D.torusSeam c).collar.source := by
@@ -132,12 +133,12 @@ theorem false_of_face_homeomorph_sphereTwo (hsph : D.sphereSeamCount = 0)
     have hinj : Injective fun t : Circle × Circle => (D.torusSeam c).collar (t, 0) := by
       intro t t' h
       exact congrArg Prod.fst ((D.torusSeam c).collar.injOn (hsrc t) (hsrc t') h)
-    exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ
+    exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus φ
       ((Homeomorph.setCongr hface).trans (homeomorphRangeOfTorus hcont hinj))
   · exact absurd c.2 (by omega)
   · rcases hm : D.faceModel f with e | ψ
     · exact hf (D.partitionedSphereFace_ball_of_badVertexCount_eq_zero hbad f hkind ⟨e, hm⟩)
-    · exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
+    · exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
 
 theorem false_of_sphereTwo_boundary_component (hsph : D.sphereSeamCount = 0)
     (hbad : D.badVertexCount = 0) (k : Fin D.vertexCount) (hk : ¬ (D.vertex k).IsBall)

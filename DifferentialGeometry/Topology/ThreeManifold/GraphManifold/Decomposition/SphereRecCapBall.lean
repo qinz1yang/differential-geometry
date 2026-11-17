@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecSides
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -255,7 +256,7 @@ theorem capUnion_eq_componentPiece (b : Bool) (hk : (D.vertex (D.sphereSide c b)
   have hx₀U : X.capping.core (X.cutSphere (sideCopy b) z₀) ∈ U :=
     Or.inr (X.core_cutSphere_mem_range_cap _ z₀)
   have hcapconn : IsConnected (range (X.capping.cap (Fin.cast X.h2.symm (sideCopy b)))) := by
-    have := closedCell_three_connectedSpace
+    have := closedCellConnectedSpace 3
     exact isConnected_range (X.capping.cap _).continuous
   have hLconn : IsConnected (range (D.liftVertex c X (D.sphereSide c b)).map) :=
     (D.liftVertex c X (D.sphereSide c b)).isConnected_range

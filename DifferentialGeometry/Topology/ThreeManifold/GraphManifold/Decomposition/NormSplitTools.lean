@@ -5,8 +5,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
 @[expose] public section
 
@@ -27,96 +29,6 @@ local instance diskCharts_ASMNRM3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 
 local instance diskSmooth_ASMNRM3 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-section IFT
-
-variable {E F H H' S M : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-  [TopologicalSpace S] [ChartedSpace H S] [IsManifold I ∞ S]
-  [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
-
-omit [IsManifold I ∞ S] [IsManifold J ∞ M] in
-private theorem isLocalDiffeomorphAt_of_bijective_in_charts {f : S → M} {U : Set S}
-    (hU : IsOpen U) (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
-    (cS : PartialDiffeomorph I 𝓘(ℝ, E) S E ∞)
-    (cM : PartialDiffeomorph J 𝓘(ℝ, F) M F ∞)
-    (hxS : x ∈ cS.source) (hxM : f x ∈ cM.source)
-    (hbij : Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J ∞ f x := by
-  have hxx : cS.symm (cS x) = x := cS.left_inv hxS
-  have hfat : ContMDiffAt I J ∞ f x := hf.contMDiffAt (hU.mem_nhds hxU)
-  let G : E → F := cM ∘ f ∘ cS.symm
-  let D₀ : Set S := U ∩ f ⁻¹' cM.source
-  have hD₀ : IsOpen D₀ := hf.continuousOn.isOpen_inter_preimage hU cM.open_source
-  let V : Set E := cS.target ∩ cS.symm ⁻¹' D₀
-  have hV : IsOpen V := cS.toOpenPartialHomeomorph.isOpen_inter_preimage_symm hD₀
-  have hcx : cS x ∈ V := ⟨cS.map_source hxS, by
-    change cS.symm (cS x) ∈ D₀
-    rw [hxx]
-    exact ⟨hxU, hxM⟩⟩
-  have hG : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ G V :=
-    cM.contMDiffOn_toFun.comp ((hf.mono inter_subset_left).comp
-      (cS.contMDiffOn_invFun.mono inter_subset_left) (fun y hy => hy.2))
-      (fun y hy => hy.2.2)
-  have hcS : IsLocalDiffeomorphAt 𝓘(ℝ, E) I ∞ cS.symm (cS x) :=
-    cS.symm.isLocalDiffeomorphAt _ _ _ (cS.map_source hxS)
-  have hcM : IsLocalDiffeomorphAt J 𝓘(ℝ, F) ∞ cM (f x) := cM.isLocalDiffeomorphAt _ _ _ hxM
-  let A₁ : E ≃L[ℝ] E := hcS.mfderivToContinuousLinearEquiv (by simp)
-  let A₂ : E ≃L[ℝ] F :=
-    (LinearEquiv.ofBijective (mfderiv I J f x).toLinearMap hbij).toContinuousLinearEquiv
-  let A₃ : F ≃L[ℝ] F := hcM.mfderivToContinuousLinearEquiv (by simp)
-  have h1 : HasMFDerivAt 𝓘(ℝ, E) I cS.symm (cS x) (A₁ : E →L[ℝ] E) :=
-    (hcS.mdifferentiableAt (by simp)).hasMFDerivAt
-  have h2 : HasMFDerivAt I J f (cS.symm (cS x)) (A₂ : E →L[ℝ] F) := by
-    rw [hxx]
-    exact (hfat.mdifferentiableAt (by simp)).hasMFDerivAt
-  have h3 : HasMFDerivAt J 𝓘(ℝ, F) cM (f (cS.symm (cS x))) (A₃ : F →L[ℝ] F) := by
-    rw [hxx]
-    exact (hcM.mdifferentiableAt (by simp)).hasMFDerivAt
-  have hGd : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, F) G (cS x) ((A₁.trans (A₂.trans A₃) : E ≃L[ℝ] F) :
-      E →L[ℝ] F) := by
-    have hc := h3.comp (cS x) (h2.comp (cS x) h1)
-    have heq : ((A₁.trans (A₂.trans A₃) : E ≃L[ℝ] F) : E →L[ℝ] F) =
-        (A₃ : F →L[ℝ] F).comp ((A₂ : E →L[ℝ] F).comp (A₁ : E →L[ℝ] E)) := by
-      ext v
-      rfl
-    rw [heq]
-    exact hc
-  have hGloc : IsLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ G (cS x) :=
-    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
-      G hG hV (cS x) hcx _ hGd
-  have hGx : G (cS x) ∈ cM.target := by
-    change cM (f (cS.symm (cS x))) ∈ cM.target
-    rw [hxx]
-    exact cM.map_source hxM
-  have hcMs : IsLocalDiffeomorphAt 𝓘(ℝ, F) J ∞ cM.symm (G (cS x)) :=
-    cM.symm.isLocalDiffeomorphAt _ _ _ hGx
-  have htot := ((cS.isLocalDiffeomorphAt _ _ _ hxS).comp _ _ hGloc).comp _ _ hcMs
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ htot
-  filter_upwards [cS.open_source.mem_nhds hxS,
-    hf.continuousOn.continuousAt (hU.mem_nhds hxU) |>.preimage_mem_nhds
-      (cM.open_source.mem_nhds hxM)] with y hy hyM
-  have ey : cS.toPartialEquiv.symm (cS.toPartialEquiv y) = y := cS.toPartialEquiv.left_inv hy
-  have eM : cM.toPartialEquiv.symm (cM.toPartialEquiv (f y)) = f y :=
-    cM.toPartialEquiv.left_inv hyM
-  change f y = cM.toPartialEquiv.symm (cM.toPartialEquiv (f (cS.toPartialEquiv.symm
-    (cS.toPartialEquiv y))))
-  rw [ey, eM]
-
-theorem isLocalDiffeomorphAt_of_interior_bijective_on {f : S → M} {U : Set S} (hU : IsOpen U)
-    (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
-    (hx : I.IsInteriorPoint x) (hfx : J.IsInteriorPoint (f x))
-    (hbij : Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J ∞ f x := by
-  let cS := DifferentialGeometry.Manifold.interiorChart I ∞ x
-  let cM := DifferentialGeometry.Manifold.interiorChart J ∞ (f x)
-  have hxS : x ∈ cS.source := (DifferentialGeometry.Manifold.mem_interiorChart_source_iff I ∞ x).mpr hx
-  have hxM : f x ∈ cM.source :=
-    (DifferentialGeometry.Manifold.mem_interiorChart_source_iff J ∞ (f x)).mpr hfx
-  exact isLocalDiffeomorphAt_of_bijective_in_charts hU hf hxU cS cM hxS hxM hbij
-
-end IFT
 
 def iccHalfMap (b : Bool) (t : Icc (0 : ℝ) 1) : Icc (0 : ℝ) 1 :=
   ⟨((t : ℝ) + cond b 0 1) / 2, by
@@ -506,7 +418,7 @@ theorem isLocalDiffeomorphOn_middleCollarMap :
       sphereSignedCollarSource := fun p hp =>
     ((P.smooth.comp e.contMDiff).contMDiffAt.comp p (hm p hp)).contMDiffWithinAt
   rintro ⟨p, hp⟩
-  apply isLocalDiffeomorphAt_of_interior_bijective_on isOpen_sphereSignedCollarSource hsm hp
+  apply _root_.isLocalDiffeomorphAt_of_interior_bijective_on isOpen_sphereSignedCollarSource hsm hp
     (BoundarylessManifold.isInteriorPoint) (P.isInteriorPoint_map (P.isInteriorPoint_middle e hp))
   have hmd : MDifferentiableAt sphereSignedCollarModel ((𝓡 2).prod (𝓡∂ 1))
       (Prod.map id middleCollarParam : ClosureSphere.{u} × ℝ → _) p :=
@@ -701,7 +613,7 @@ theorem false_of_sphereLevel_eq_range_torus {t : Icc (0 : ℝ) 1} {g : Circle ×
   let φ : P.sphereLevel e t ≃ₜ SphereTwo := P.sphereLevelHomeomorph e t
   let ψ : P.sphereLevel e t ≃ₜ Circle × Circle :=
     (Homeomorph.setCongr h).trans (homeomorphRangeOfTorus hg hginj)
-  exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
+  exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus φ ψ
 
 end PieceEmbedding
 

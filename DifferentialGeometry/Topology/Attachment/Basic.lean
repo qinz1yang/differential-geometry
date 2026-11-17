@@ -34,6 +34,9 @@ instance closedCellConnectedSpace (n : ℕ) : ConnectedSpace (ClosedCell n) := b
     exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
   exact isConnected_iff_connectedSpace.mp hc
 
+instance connectedSpace_uliftClosedCell : ConnectedSpace (ULift.{u} (ClosedCell 3)) :=
+  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
+
 instance (n : ℕ) : CompactSpace (CellBoundary n) := by
   have h : IsCompact ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1} : Set (EuclideanSpace ℝ (Fin n))) := by
     have heq : ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1} : Set _) =

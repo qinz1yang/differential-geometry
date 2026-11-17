@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellChart
+public import DifferentialGeometry.Topology.Attachment.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -93,7 +94,7 @@ variable (DQ : X.Q.Components)
 theorem cap_mem_spherePiece (i : Fin X.B.sphereCount) (y : ClosedCell 3) :
     X.capping.cap i y ∈ DQ.piece (X.spherePiece DQ i) := by
   have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
-  have := closedCell_three_connectedSpace
+  have := closedCellConnectedSpace 3
   let z₀ : ClosureSphere.{u} :=
     @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have h₀ : X.capping.cap i (closureSphereToBall z₀) ∈ DQ.piece (X.spherePiece DQ i) := by
@@ -106,7 +107,7 @@ theorem cap_mem_spherePiece (i : Fin X.B.sphereCount) (y : ClosedCell 3) :
 theorem shellChart_image_subset (j : Fin 2) :
     X.shellChart j '' Metric.closedBall 0 2 ⊆
       DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
-  have := closedCell_three_connectedSpace
+  have := closedCellConnectedSpace 3
   obtain ⟨y⟩ := (inferInstance : Nonempty (ClosedCell 3))
   have hy : X.capping.cap (Fin.cast X.h2.symm j) y ∈ X.shellChart j '' Metric.ball 0 1 := by
     rw [X.shellChart_image_ball j]
@@ -217,14 +218,6 @@ variable {X DQ hQ} {j : Fin 2}
     (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier}
   {A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)}
 
-theorem mem_isometry_ball_iff {r : ℝ} {x : EuclideanSpace ℝ (Fin 3)} :
-    A x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) r ↔ x ∈ Metric.ball 0 r := by
-  simp only [mem_ball_zero_iff, LinearIsometryEquiv.norm_map]
-
-theorem mem_isometry_closedBall_iff {r : ℝ} {x : EuclideanSpace ℝ (Fin 3)} :
-    A x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) r ↔ x ∈ Metric.closedBall 0 r := by
-  simp only [mem_closedBall_zero_iff, LinearIsometryEquiv.norm_map]
-
 variable (hβ : ∀ x ∈ Metric.closedBall 0 2,
   (Subtype.val (β.chart x) : X.Q.Carrier) = X.shellChart j (A x))
 include hβ
@@ -235,14 +228,21 @@ theorem mem_chart_image_ball_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
       (Subtype.val x : X.Q.Carrier) ∈ X.shellChart j '' Metric.ball 0 r := by
   constructor
   · rintro ⟨y, hy, rfl⟩
-    refine ⟨A y, mem_isometry_ball_iff.mpr hy, ?_⟩
+    have hy' : A y ∈ Metric.ball 0 r := by
+      simpa only [← Set.mem_preimage, LinearIsometryEquiv.preimage_ball, map_zero] using hy
+    refine ⟨A y, hy', ?_⟩
     rw [hβ y (Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hr) hy)]
   · rintro ⟨y, hy, he⟩
-    refine ⟨A.symm y, (mem_isometry_ball_iff (A := A)).mp (by simpa using hy), ?_⟩
+    have hy' : A.symm y ∈ Metric.ball 0 r := by
+      simpa only [← Set.mem_preimage, LinearIsometryEquiv.preimage_ball, map_zero,
+        LinearIsometryEquiv.apply_symm_apply] using hy
+    refine ⟨A.symm y, hy', ?_⟩
     apply Subtype.ext
-    rw [hβ _ ((mem_isometry_closedBall_iff (A := A)).mp (by
-      simpa using Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hr) hy)),
-      LinearIsometryEquiv.apply_symm_apply, he]
+    have hyc : A.symm y ∈ Metric.closedBall 0 2 := by
+      simpa only [← Set.mem_preimage, LinearIsometryEquiv.preimage_closedBall, map_zero,
+        LinearIsometryEquiv.apply_symm_apply] using
+        Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall hr) hy
+    rw [hβ _ hyc, LinearIsometryEquiv.apply_symm_apply, he]
 
 theorem mem_chart_image_closedBall_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
     {x : (componentModel X.Q DQ hQ (X.spherePiece DQ (Fin.cast X.h2.symm j))).Carrier} :
@@ -250,14 +250,20 @@ theorem mem_chart_image_closedBall_iff_of_isometry {r : ℝ} (hr : r ≤ 2)
       (Subtype.val x : X.Q.Carrier) ∈ X.shellChart j '' Metric.closedBall 0 r := by
   constructor
   · rintro ⟨y, hy, rfl⟩
-    refine ⟨A y, mem_isometry_closedBall_iff.mpr hy, ?_⟩
+    have hy' : A y ∈ Metric.closedBall 0 r := by
+      simpa only [← Set.mem_preimage, LinearIsometryEquiv.preimage_closedBall, map_zero] using hy
+    refine ⟨A y, hy', ?_⟩
     rw [hβ y (_root_.Metric.closedBall_subset_closedBall hr hy)]
   · rintro ⟨y, hy, he⟩
-    refine ⟨A.symm y, (mem_isometry_closedBall_iff (A := A)).mp (by simpa using hy), ?_⟩
+    have hy' : A.symm y ∈ Metric.closedBall 0 r := by
+      simpa only [← Set.mem_preimage, LinearIsometryEquiv.preimage_closedBall, map_zero,
+        LinearIsometryEquiv.apply_symm_apply] using hy
+    refine ⟨A.symm y, hy', ?_⟩
     apply Subtype.ext
-    rw [hβ _ ((mem_isometry_closedBall_iff (A := A)).mp (by
-      simpa using _root_.Metric.closedBall_subset_closedBall hr hy)),
-      LinearIsometryEquiv.apply_symm_apply, he]
+    have hyc : A.symm y ∈ Metric.closedBall 0 2 := by
+      simpa only [← Set.mem_preimage, LinearIsometryEquiv.preimage_closedBall, map_zero,
+        LinearIsometryEquiv.apply_symm_apply] using _root_.Metric.closedBall_subset_closedBall hr hy
+    rw [hβ _ hyc, LinearIsometryEquiv.apply_symm_apply, he]
 
 theorem boundaryMap_val_of_isometry (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     (Subtype.val (β.boundaryMap z).val : X.Q.Carrier) =

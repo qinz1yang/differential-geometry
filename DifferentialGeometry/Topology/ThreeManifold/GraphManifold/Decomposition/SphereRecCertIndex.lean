@@ -4,6 +4,8 @@ public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingConnected
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -117,13 +119,6 @@ theorem piece_eq_of_mem {x : Q.Carrier} {j : Fin DQ.count} (hi : x ∈ DQ.piece 
 
 end Pieces
 
-theorem isPreconnected_signedCollarSource : IsPreconnected signedCollarSource := by
-  have h : signedCollarSource = (univ : Set Torus) ×ˢ Ioo (-1 : ℝ) 1 := by
-    ext p
-    simp [signedCollarSource]
-  rw [h]
-  exact isPreconnected_univ.prod isPreconnected_Ioo
-
 theorem isPreconnected_sphereSignedCollarSource :
     IsPreconnected (sphereSignedCollarSource.{u}) := by
   have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
@@ -132,7 +127,7 @@ theorem isPreconnected_sphereSignedCollarSource :
 theorem TorusSeam.isPreconnected_target {W : CompactCarrier.{u}} (T : TorusSeam W) :
     IsPreconnected T.collar.target := by
   rw [← T.collar.toPartialEquiv.image_source_eq_target]
-  exact (T.source_eq ▸ isPreconnected_signedCollarSource).image _ T.collar.contMDiffOn.continuousOn
+  exact (T.source_eq ▸ DifferentialGeometry.Topology.ThreeManifold.isPreconnected_signedCollarSource).image _ T.collar.contMDiffOn.continuousOn
 
 theorem SphereSeam.isPreconnected_target {W : CompactCarrier.{u}} (S : SphereSeam W) :
     IsPreconnected S.collar.target := by
@@ -148,7 +143,7 @@ variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori
 theorem range_cap_subset_spherePiece (j : Fin 2) :
     range (X.capping.cap (Fin.cast X.h2.symm j)) ⊆
       DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
-  have := closedCell_three_connectedSpace
+  have := closedCellConnectedSpace 3
   let z₀ : ClosureSphere.{u} :=
     @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   exact subset_piece_of_mem (isConnected_range (X.capping.cap _).continuous).isPreconnected

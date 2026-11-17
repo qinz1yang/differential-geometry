@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
 @[expose] public section
 
@@ -143,7 +144,7 @@ theorem vertex_cases_of_face_homeomorph_sphere (f : Fin D.faceCount)
     intro hv
     obtain ⟨X, ⟨R⟩, ⟨ψ⟩⟩ := (D.vertex (D.faceOwner f)).rawPiece_of_torusFaced hv
     obtain ⟨τ⟩ := D.face_homeomorph_torus_of_raw f R ψ
-    exact false_of_homeomorph_sphereTwo_of_homeomorph_torus φ τ
+    exact DifferentialGeometry.Topology.false_of_homeomorph_sphereTwo_of_homeomorph_torus φ τ
   have hempty : (D.vertex (D.faceOwner f)).boundaryImage.Nonempty :=
     D.boundaryImage_nonempty_of_face f
   rcases hk : D.vertex (D.faceOwner f) with ⟨P, m⟩ | C | ⟨P, m⟩ | ⟨P, e⟩

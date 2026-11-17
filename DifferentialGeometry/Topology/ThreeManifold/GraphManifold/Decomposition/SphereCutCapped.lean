@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCapping
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -78,15 +79,6 @@ theorem SphereCutCapped.fold_eq_iff {W : CompactCarrier.{u}} {S : SphereSeam W} 
   · rw [h0, h1]
   · rw [h0, h1]
 
-theorem closedCell_three_connectedSpace : ConnectedSpace (ClosedCell 3) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
-  exact isConnected_iff_connectedSpace.mp hc
-
 theorem exists_mem_componentsPiece {Q : CompactCarrier.{u}} (DQ : Q.Components)
     (x : Q.Carrier) : ∃ i, x ∈ DQ.piece i :=
   mem_iUnion.mp (DQ.covers ▸ mem_univ x)
@@ -121,7 +113,7 @@ theorem sphere_mem_spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount)
 theorem spherePiece_surjective [ConnectedSpace W.Carrier] (DQ : X.Q.Components) :
     Surjective (X.spherePiece DQ) := by
   have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
-  have := closedCell_three_connectedSpace
+  have := closedCellConnectedSpace 3
   intro i
   by_contra hmiss'
   have hmiss : ∀ j, X.spherePiece DQ j ≠ i := fun j hj => hmiss' ⟨j, hj⟩
