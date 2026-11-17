@@ -319,6 +319,22 @@ lemma metricComparisonEndomorphism_self (g₀ : SmoothRiemannianMetric I M) (x :
   rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM, ContinuousLinearMap.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
+theorem metricComparisonEndomorphismField_inner_eq
+    (g gm : SmoothRiemannianMetric I M) (x : M)
+    (v w : TangentSpace I x) :
+    gm.inner x (metricComparisonEndomorphismField (I := I) (M := M) g gm x v) w =
+      g.inner x v w := by
+  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_apply]
+  rw [inverseMetricSharpFib_inner (I := I) gm x
+    (g0FlatCLM (I := I) g x v) w]
+  rw [show cotangentToDualLinear (I := I) (x := x)
+      (g0FlatCLM (I := I) g x v) w =
+        cotangentToDual (I := I) (x := x)
+          (g0FlatCLM (I := I) g x v) w from rfl]
+  rw [cotangentToDual_g0FlatCLM]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma fullRaisedEndo_comp_recovery (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (metricComparisonEndomorphism (I := I) g₀ g₁ x).comp (metricComparisonEndomorphism (I := I) g₁ g₀ x) =

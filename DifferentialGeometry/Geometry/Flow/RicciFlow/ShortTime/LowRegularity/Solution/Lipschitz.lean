@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.PrincipalResidual
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.DeTurckLieSecondOrderCoefficientJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.TopOrderPairing
@@ -1841,7 +1843,7 @@ private theorem omega_pair_h1
               covariantJetNormSq (I := I) (M := M) g 1
                 (metricLoweredConnectionDifferenceCoefficient (I := I) g gT)) := by
   obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 3
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 3
   refine ⟨2 * C₀, mul_nonneg (by norm_num) hC₀, ?_⟩
   intro gT gU
   let AU : SmoothCcTensor g 3 3 :=
@@ -2094,7 +2096,7 @@ private theorem curvF_pair_h1
               riemannCurvatureCoefficientField (I := I) (M := M) g U) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
   obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 2 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 2 4
   let J1w : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (riemannLoweredContractionA (I := I) (M := M) g)
   let J2w : ℝ := covariantJetNormSq (I := I) (M := M) g 2
@@ -2303,7 +2305,7 @@ private theorem quad_pair_h1
               covariantJetNormSq (I := I) (M := M) g 2
                 (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
   obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨C₁, hC₁, happ12⟩ :=
     app_h12_mul_lip (I := I) (M := M) hDim g 0 3 4
   refine ⟨384 * (C₀ + C₁), by positivity, ?_⟩
@@ -3404,7 +3406,7 @@ private theorem quadF_bdd_h1
           (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gT) ≤
         (B R * (A + A ^ 2)) ^ 2 := by
   obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Ba, hBa, harm⟩ :=
     termU_bdd_h2 (I := I) (M := M) hDim g
   obtain ⟨Bh, hBh, hhat⟩ :=
@@ -4299,7 +4301,7 @@ private theorem lieCov_pair_h1
               lieDecompositionQ lieDecompositionEps s)) ≤
         B R * ((1 + A + A ^ 2) ^ 4 * (D2 ^ 2 + N ^ 2)) := by
   obtain ⟨C₂, hC₂, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 6 2
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
   obtain ⟨ρp, Cp, hρp, hCp, hlcvp⟩ :=
     RicciDeTurckLowOrder.pairTrace_pair_h2 (I := I) (M := M) hDim g
   obtain ⟨ρb, Bp, hρb, hBp, hlcvb⟩ :=
@@ -5128,12 +5130,12 @@ private theorem vb_pair_h1
             lieCorrectionZeroVectorBundle (I := I) (M := M) g
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s)) ≤
         B R * ((1 + A + A ^ 2) ^ 4 * (D2 ^ 2 + N ^ 2)) := by
-  obtain ⟨Cout, hCout, happOut⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 4 2
-  obtain ⟨Cin1, hCin1, happIn1⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 1 4
+  obtain ⟨Cout, hCout, happOut⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 4 2
+  obtain ⟨Cin1, hCin1, happIn1⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 1 4
   obtain ⟨Cin12, hCin12, happIn12⟩ := app_h12_mul_lip (I := I) (M := M) hDim g 2 1 4
-  obtain ⟨Cip1, hCip1, happIp1⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 3 1
+  obtain ⟨Cip1, hCip1, happIp1⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 1
   obtain ⟨Cip2, hCip2, happIp2⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 1
-  obtain ⟨Cw1, hCw1, happW1⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 1
+  obtain ⟨Cw1, hCw1, happW1⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 1
   obtain ⟨Cw2, hCw2, happW2⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 1
   obtain ⟨ρt1, Ct1, hρt1, hCt1, htp1⟩ :=
     RicciDeTurckLowOrder.trace1_pair_h2 (I := I) (M := M) hDim g
@@ -5590,15 +5592,15 @@ private theorem amixHalf_pair_h1
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g σlast) ≤
         B R * ((1 + A + A ^ 2) ^ 4 * (D2 ^ 2 + N ^ 2)) := by
   obtain ⟨Ca1, hCa1, happ1⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 4 2
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 4 2
   obtain ⟨Ca2, hCa2, happ2⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 6 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 4
   obtain ⟨Ca3, hCa3, happ3⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 3 6
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 6
   obtain ⟨Ca3f, hCa3f, happ3f⟩ :=
     app_h12_mul_lip (I := I) (M := M) hDim g 2 3 6
   obtain ⟨Ca4, hCa4, happ4⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 5 3
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 5 3
   obtain ⟨Ca4b, hCa4b, happ4b⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 5 3
   obtain ⟨ρt2, Ct2, hρt2, hCt2, htp2⟩ :=
@@ -6728,10 +6730,10 @@ theorem fourtrace_jet_le
   have e1 := covariantJetNormSq_add_le (I := I) (M := M) g 2
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231)
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321)
-  have e2 := covariantJetNormSq_sub_le (I := I) (M := M) g 2
+  have e2 := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
       reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321) F
-  have e3 := covariantJetNormSq_sub_le (I := I) (M := M) g 2
+  have e3 := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
         reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321 - F)
     (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition)
@@ -6821,23 +6823,6 @@ private theorem fourtrace_pair_h2
   refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
   linarith [hF]
 
-omit [BoundarylessManifold I M] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem decompositionKernelContractionMonomialField_sub
-    (g : SmoothRiemannianMetric I M)
-    (G H : SmoothCcTensor g 0 4) (σ : Equiv.Perm (Fin 4)) :
-    decompositionKernelContractionMonomialField (I := I) (M := M) g g (G - H) σ =
-      decompositionKernelContractionMonomialField (I := I) (M := M) g g G σ -
-        decompositionKernelContractionMonomialField (I := I) (M := M) g g H σ := by
-  classical
-  have hiter : ∀ D : SmoothCcTensor g 0 4,
-      slotExtendIter (I := I) (M := M) g 0 4 2 D =
-        slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4 D) := fun _ => rfl
-  simp only [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp, hiter]
-  rw [domDomCongrSection_sub, slotExtend_sub, slotExtend_sub, rsDomDomCongr_sub,
-    ccOperatorFieldComp_sub_right]
-
 private theorem decomposition_sobolev_one_lipschitz_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -6848,7 +6833,7 @@ private theorem decomposition_sobolev_one_lipschitz_bound
               (I := I) (M := M) g g G σ) ≤
           K * covariantJetNormSq (I := I) (M := M) g 1 G := by
   classical
-  obtain ⟨C, hC, happ⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 6 2
+  obtain ⟨C, hC, happ⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
   have hKm : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
       (movingMetricPairTraceOperator (I := I) (M := M) g g) :=
     covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
@@ -6964,7 +6949,7 @@ private theorem dagLow_pair_h1
               RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
           C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ^ 2 := by
   obtain ⟨Ca, hCa, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 3 4 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 3 4 4
   obtain ⟨ρc, Cc, hρc, hCc, hcl⟩ :=
     RicciDeTurckLowOrder.connLow_pair_h2 (I := I) (M := M) hDim g
   have hKp0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
@@ -6998,7 +6983,7 @@ private theorem dagLow_pair_h1
         (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gT -
           RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gU)) ≤
       (Cc * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖) ^ 2 :=
-    (covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g _).trans
+    (DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g _).trans
       (hcl T U gT gU hTtie hUtie hTn hUn)
   rw [hsub]
   refine (happ _ _).trans ?_
@@ -7267,9 +7252,9 @@ private theorem aaBlk_pair_h1
               covariantJetNormSq (I := I) (M := M) g 2
                   (connectionDifferenceContravariantInsertionField (I := I) g gU) *
                 covariantJetNormSq (I := I) (M := M) g 1 (ZT - ZU))) := by
-  obtain ⟨Ca, hCa, hout⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 4 4
+  obtain ⟨Ca, hCa, hout⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 4 4
   obtain ⟨Cf, hCf, hleft⟩ := app_h12_mul_lip (I := I) (M := M) hDim g 2 3 4
-  obtain ⟨Cb, hCb, hright⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 3 4
+  obtain ⟨Cb, hCb, hright⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 4
   refine ⟨2 * Ca * (Cf + Cb), by positivity, ?_⟩
   intro gT gU pm ZT ZU
   have hp0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
@@ -7599,7 +7584,7 @@ private theorem aaKer_pair_h1
   obtain ⟨Cblk, hCblk, hblk⟩ := aaBlk_pair_h1 (I := I) (M := M) hDim g
   obtain ⟨C233, hC233, h233⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 3
   obtain ⟨C233p, hC233p, h233p⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 3 3
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 3
   obtain ⟨Bs, hBs, hci⟩ := connIns_bdd_h2 (I := I) (M := M) hDim g
   obtain ⟨Bn, hBn, hcn⟩ := connInn_bdd_h2 (I := I) (M := M) hDim g
   obtain ⟨Bi0, Bi1, hBi0, hBi1, hcid⟩ :=
@@ -7983,7 +7968,7 @@ private theorem ricciConnectionDifferenceQuadratic_pairing_firstOrder_bound
           (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gT -
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gU) ≤
         B R * ((1 + A + A ^ 2) ^ 4 * (D2 ^ 2 + N ^ 2)) := by
-  obtain ⟨Ca, hCa, happ⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 4 2
+  obtain ⟨Ca, hCa, happ⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 4 2
   obtain ⟨ρp, Cft, hρp, hCft, hftp⟩ :=
     fourtrace_pair_h2 (I := I) (M := M) hDim g
   obtain ⟨ρb, Bft, hρb, hBft, hftb⟩ :=
@@ -8171,7 +8156,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pairing_firstOrder_
   obtain ⟨Cf034, hCf034, h034f⟩ :=
     app_h12_mul_lip (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Ca034, hCa034, h034a⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Cb034, hCb034, h034b⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Kr1, hKr1, hrf1⟩ := decomposition_sobolev_one_lipschitz_bound (I := I) (M := M) hDim g
@@ -8179,7 +8164,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pairing_firstOrder_
   obtain ⟨Cf222, hCf222, h222f⟩ :=
     app_h12_mul_lip (I := I) (M := M) hDim g 2 2 2
   obtain ⟨Ca222, hCa222, h222a⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 2 2
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
   obtain ⟨Be, hBe, hfsb⟩ :=
     RicciDeTurckLowOrder.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
@@ -8275,7 +8260,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pairing_firstOrder_
     (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g Q).trans hQ3
   have hgd1 : covariantJetNormSq (I := I) (M := M) g 1
       (covGrad (I := I) (M := M) g 0 2 (P - Q)) ≤ D2 ^ 2 :=
-    (covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g (P - Q)).trans hPQ2
+    (DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g (P - Q)).trans hPQ2
   have hGcomb : ccOperatorFieldComp (I := I) (M := M) g 0 3 4
         (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
           RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
@@ -8417,7 +8402,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pairing_firstOrder_
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
             (decompositionKernelContractionMonomialField (I := I) (M := M) g g GU σ)
             (ET - EU) := by
-      rw [hfT, hfU, decompositionKernelContractionMonomialField_sub, operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
+      rw [hfT, hfU, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionMonomialField_sub, operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
       module
     rw [hsub]
     have e1 : covariantJetNormSq (I := I) (M := M) g 1
@@ -8491,7 +8476,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pairing_firstOrder_
     rw [hDAT, hDAU]
     abel
   rw [hsplit]
-  refine (covariantJetNormSq_sub_le (I := I) (M := M) g 1 _ _).trans ?_
+  refine (DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 1 _ _).trans ?_
   have hA' := hmono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   have hB' := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
   have hfold : D1 R * (p * u) + D2c R * (p ^ 3 * u) ≤
@@ -9201,7 +9186,7 @@ theorem firstOrderCoefficientDifference_lowAction_tame
   obtain ⟨Ca, hCa, happ12⟩ :=
     app_h12_mul_lip (I := I) (M := M) hDim g 0 2 2
   obtain ⟨Cb, hCb, happ21⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 2
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 2
   obtain ⟨Cs, hCs, hspec⟩ :=
     exists_firstOrderAction_secondToFirstOrder_spectralSobolev_bound (I := I) (M := M) g
   set ρ : ℝ := min ρ0 ρ1 with hρdef

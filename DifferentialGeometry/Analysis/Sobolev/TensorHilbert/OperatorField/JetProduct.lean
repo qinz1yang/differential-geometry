@@ -153,6 +153,61 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
     _ = (2 * C) * covariantJetNormSq (I := I) (M := M) g 2 Φ *
         covariantJetNormSq (I := I) (M := M) g 2 W := by ring
 
+omit [BoundarylessManifold I M] in
+theorem exists_covariantJetNormSq_one_operatorFieldComposition_le
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
+        covariantJetNormSq (I := I) (M := M) g 1
+            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+          C * covariantJetNormSq (I := I) (M := M) g 2 Φ *
+            covariantJetNormSq (I := I) (M := M) g 1 W := by
+  obtain ⟨C₀, hC₀, happ⟩ :=
+    exists_sobolev_norm_comp_le_of_h2_h1 (I := I) (M := M) hDim g p r c
+  refine ⟨C₀ ^ 2, sq_nonneg _, ?_⟩
+  intro Φ W
+  let A : ℝ := Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 Φ)
+  let B : ℝ := Real.sqrt (covariantJetNormSq (I := I) (M := M) g 1 W)
+  have hΦ0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 Φ :=
+    covariantJetNormSq_nonneg (I := I) (M := M) g Φ
+  have hW0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 1 W :=
+    covariantJetNormSq_nonneg (I := I) (M := M) g W
+  have hA : 0 ≤ A := Real.sqrt_nonneg _
+  have hB : 0 ≤ B := Real.sqrt_nonneg _
+  have hAsq : A ^ 2 = covariantJetNormSq (I := I) (M := M) g 2 Φ := by
+    simpa only [A] using Real.sq_sqrt hΦ0
+  have hBsq : B ^ 2 = covariantJetNormSq (I := I) (M := M) g 1 W := by
+    simpa only [B] using Real.sq_sqrt hW0
+  have hnorm := happ Φ W A B hA hB
+    (by
+      simpa only [covariantJetNormSq, Nat.reduceAdd] using
+        (le_of_eq hAsq.symm))
+    (by
+      simpa only [covariantJetNormSq, Nat.reduceAdd] using
+        (le_of_eq hBsq.symm))
+  have hsq := pow_le_pow_left₀
+    (norm_nonneg
+      (⟨ccOperatorFieldComp (I := I) (M := M) g p r c Φ W⟩ :
+        SmoothCcTensorH1 g p c))
+    hnorm 2
+  have hjet :
+      covariantJetNormSq (I := I) (M := M) g 1
+          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+        (C₀ * A * B) ^ 2 := by
+    rw [h1_norm_sq_jet (I := I) (M := M) g p c
+      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)] at hsq
+    simpa only [covariantJetNormSq, Finset.sum_range_succ,
+      Finset.sum_range_zero, zero_add, Nat.reduceAdd,
+      Nat.add_zero, iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq
+  calc
+    covariantJetNormSq (I := I) (M := M) g 1
+        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+      (C₀ * A * B) ^ 2 := hjet
+    _ = C₀ ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 Φ *
+        covariantJetNormSq (I := I) (M := M) g 1 W := by
+      rw [mul_pow, mul_pow, hAsq, hBsq]
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_covGrad_norm_sq
@@ -186,6 +241,22 @@ theorem covariantJetNormSq_two_covGrad_le_three
     Nat.reduceAdd] at h0 h1 h2 ⊢
   rw [h0, h1, h2]
   nlinarith only [sq_nonneg ‖S‖]
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+theorem covariantJetNormSq_one_covGrad_le_two
+    (g : SmoothRiemannianMetric I M) {r s : ℕ}
+    (S : SmoothCcTensor g r s) :
+    covariantJetNormSq (I := I) (M := M) g 1
+        (covGrad (I := I) (M := M) g r s S) ≤
+      covariantJetNormSq (I := I) (M := M) g 2 S := by
+  have h0 := iteratedCovGrad_covGrad_norm_sq (I := I) (M := M) g r s 0 S
+  have h1 := iteratedCovGrad_covGrad_norm_sq (I := I) (M := M) g r s 1 S
+  unfold covariantJetNormSq
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
+    Nat.reduceAdd] at h0 h1 ⊢
+  rw [h0, h1]
+  nlinarith [sq_nonneg ‖S‖]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in

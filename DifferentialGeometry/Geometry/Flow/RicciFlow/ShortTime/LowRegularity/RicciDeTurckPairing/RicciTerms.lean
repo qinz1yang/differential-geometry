@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DerivativePairingBounds
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
 
 @[expose] public section
 
@@ -1933,7 +1935,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
             ccOperatorFieldComp (I := I) (M := M) g 2 2 2
               (decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
-      rw [hfT, hfU, decompositionKernelContractionMonomialField_sub]
+      rw [hfT, hfU, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionMonomialField_sub]
       rw [operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
       exact (sub_add_sub_cancel _ _ _).symm
     have hrDiff :
@@ -2103,7 +2105,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_d
           B1 R * A4 * (D3 + N)) ^ 2 :=
 by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   obtain ⟨ρA, BA0, BA1, hρA, hBA0, hBA1, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD0, BD1, hBD0, hBD1, hda⟩ :=
@@ -2890,7 +2892,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
             ccOperatorFieldComp (I := I) (M := M) g 2 2 2
               (decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
-      rw [hfT, hfU, decompositionKernelContractionMonomialField_sub]
+      rw [hfT, hfU, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionMonomialField_sub]
       exact operatorFieldComposition_sub (I := I) (M := M) g 2 2 2 _ _ _ _
     have hrDiff :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -3113,7 +3115,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U)) ≤
         (B R * (1 + A ^ 2) * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   obtain ⟨ρA, BA, hρA, hBA, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD, hBD, hda⟩ :=

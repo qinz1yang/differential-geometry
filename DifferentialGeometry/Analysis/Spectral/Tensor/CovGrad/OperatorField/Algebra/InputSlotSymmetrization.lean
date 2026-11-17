@@ -1,11 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -220,6 +222,66 @@ lemma sub_ccInputSlotSymm_eq_half_smul_sub_ccOperatorFieldComp (g : SmoothRieman
   nth_rewrite 1 [show C = (1 / 2 : ℝ) • C + (1 / 2 : ℝ) • C from by
     rw [← add_smul, show (1 / 2 + 1 / 2 : ℝ) = 1 from by norm_num, one_smul]]
   abel
+
+omit [CompleteSpace E] in
+theorem exists_ccInputSlotSymm_covariantJetNormSq_two_le
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) :
+    ∃ K : ℝ, 0 ≤ K ∧
+      ∀ C : SmoothCcTensor g 2 2,
+        covariantJetNormSq (I := I) (M := M) g 2
+            (ccInputSlotSymm (I := I) (M := M) g C) ≤
+          K * covariantJetNormSq (I := I) (M := M) g 2 C := by
+  obtain ⟨Ca, hCa, happ⟩ :=
+    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
+  let Ks : ℝ := covariantJetNormSq (I := I) (M := M) g 2
+    (ccSlotSwapField (I := I) (M := M) g)
+  let K : ℝ := 2 * (1 + Ca * Ks)
+  have hKs : 0 ≤ Ks := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
+  have hK : 0 ≤ K :=
+    mul_nonneg (by norm_num) (add_nonneg (by norm_num) (mul_nonneg hCa hKs))
+  refine ⟨K, hK, ?_⟩
+  intro C
+  have hC0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g C
+  have happ' :
+      covariantJetNormSq (I := I) (M := M) g 2
+          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+            (ccSlotSwapField (I := I) (M := M) g)) ≤
+        (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by
+    calc
+      covariantJetNormSq (I := I) (M := M) g 2
+          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+            (ccSlotSwapField (I := I) (M := M) g)) ≤
+        Ca * covariantJetNormSq (I := I) (M := M) g 2 C * Ks := by
+        simpa only [Ks] using happ C
+          (ccSlotSwapField (I := I) (M := M) g)
+      _ = (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by ring
+  unfold ccInputSlotSymm
+  rw [covariantJetNormSq_smul]
+  have hsum0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+    (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+      (ccSlotSwapField (I := I) (M := M) g))
+  calc
+    ((1 : ℝ) / 2) ^ 2 *
+        covariantJetNormSq (I := I) (M := M) g 2
+          (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+            (ccSlotSwapField (I := I) (M := M) g)) ≤
+      covariantJetNormSq (I := I) (M := M) g 2
+        (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+          (ccSlotSwapField (I := I) (M := M) g)) := by
+      nlinarith only [hsum0]
+    _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 C +
+        covariantJetNormSq (I := I) (M := M) g 2
+          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
+            (ccSlotSwapField (I := I) (M := M) g))) :=
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 C _
+    _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 C +
+        (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add le_rfl happ') (by norm_num)
+    _ = K * covariantJetNormSq (I := I) (M := M) g 2 C := by
+      simp only [K]
+      ring
 
 end Spectral
 end Analysis

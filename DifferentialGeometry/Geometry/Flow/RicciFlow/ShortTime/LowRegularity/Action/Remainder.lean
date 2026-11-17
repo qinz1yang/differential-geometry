@@ -20,6 +20,8 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
 
 @[expose] public section
@@ -101,21 +103,6 @@ private theorem koszulOp_app
   rw [koszulOp, ccOperatorFieldComp_smul_left, operatorFieldComposition_sub_left,
     operatorFieldComposition_add_left, hperm, hperm, hperm]
   rw [koszulCovecCc, ccTensor02SymmCovGrad3, hs]
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem metricComparisonEndomorphismField_inner_eq
-    (g gm : SmoothRiemannianMetric I M) (x : M)
-    (v w : TangentSpace I x) :
-    gm.inner x (metricComparisonEndomorphismField (I := I) (M := M) g gm x v) w =
-      g.inner x v w := by
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_apply]
-  rw [inverseMetricSharpFib_inner (I := I) gm x
-    (g0FlatCLM (I := I) g x v) w]
-  rw [show cotangentToDualLinear (I := I) (x := x)
-      (g0FlatCLM (I := I) g x v) w =
-        cotangentToDual (I := I) (x := x)
-          (g0FlatCLM (I := I) g x v) w from rfl]
-  rw [cotangentToDual_g0FlatCLM]
 def connectionDifferenceLowOrderOperator
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
@@ -201,7 +188,7 @@ private theorem connLowerK
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
     (metricComparisonEndomorphismField (I := I) (M := M) g gm x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))]
-  rw [metricComparisonEndomorphismField_inner_eq (I := I) (M := M) g gm x, g.symm x]
+  rw [DifferentialGeometry.Analysis.Spectral.metricComparisonEndomorphismField_inner_eq (I := I) (M := M) g gm x, g.symm x]
   change g.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gm g x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
@@ -3953,14 +3940,14 @@ private theorem fourtrace_h2_rf
   have h123 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂ - F) ≤
         10 * covariantJetNormSq (I := I) (M := M) g 2 F := by
-    have h := covariantJetNormSq_sub_le (I := I) (M := M) g 2 (R₁ + R₂) F
+    have h := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 (R₁ + R₂) F
     have hF0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
     nlinarith only [h, h12, hF0]
   have h1234 :
       covariantJetNormSq (I := I) (M := M) g 2
           (R₁ + R₂ - F - R₃) ≤
         22 * covariantJetNormSq (I := I) (M := M) g 2 F := by
-    have h := covariantJetNormSq_sub_le (I := I) (M := M) g 2
+    have h := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
       (R₁ + R₂ - F) R₃
     rw [hR₃] at h
     have hF0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
@@ -4045,7 +4032,7 @@ private theorem hp_sub
     covariantJetNormSq (I := I) (M := M) g 2 (S - T) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 S +
           covariantJetNormSq (I := I) (M := M) g 2 T) :=
-      covariantJetNormSq_sub_le (I := I) (M := M) g 2 S T
+      DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 S T
     _ ≤ 2 * (A *
           (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n +
         B * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n) :=
@@ -6700,65 +6687,6 @@ private theorem ricciGood_act_tame
       rw [mul_pow, show (D R) ^ 2 = Z R by
         simpa only [D] using Real.sq_sqrt hZ0]
 
-theorem exists_ccInputSlotSymm_covariantJetNormSq_two_le
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ C : SmoothCcTensor g 2 2,
-        covariantJetNormSq (I := I) (M := M) g 2
-            (ccInputSlotSymm (I := I) (M := M) g C) ≤
-          K * covariantJetNormSq (I := I) (M := M) g 2 C := by
-  obtain ⟨Ca, hCa, happ⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
-  let Ks : ℝ := covariantJetNormSq (I := I) (M := M) g 2
-    (ccSlotSwapField (I := I) (M := M) g)
-  let K : ℝ := 2 * (1 + Ca * Ks)
-  have hKs : 0 ≤ Ks := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
-  have hK : 0 ≤ K :=
-    mul_nonneg (by norm_num) (add_nonneg (by norm_num) (mul_nonneg hCa hKs))
-  refine ⟨K, hK, ?_⟩
-  intro C
-  have hC0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g C
-  have happ' :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-            (ccSlotSwapField (I := I) (M := M) g)) ≤
-        (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-            (ccSlotSwapField (I := I) (M := M) g)) ≤
-        Ca * covariantJetNormSq (I := I) (M := M) g 2 C * Ks := by
-        simpa only [Ks] using happ C
-          (ccSlotSwapField (I := I) (M := M) g)
-      _ = (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by ring
-  unfold ccInputSlotSymm
-  rw [covariantJetNormSq_smul]
-  have hsum0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-      (ccSlotSwapField (I := I) (M := M) g))
-  calc
-    ((1 : ℝ) / 2) ^ 2 *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-            (ccSlotSwapField (I := I) (M := M) g)) ≤
-      covariantJetNormSq (I := I) (M := M) g 2
-        (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-          (ccSlotSwapField (I := I) (M := M) g)) := by
-      nlinarith only [hsum0]
-    _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 C +
-        covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-            (ccSlotSwapField (I := I) (M := M) g))) :=
-      covariantJetNormSq_add_le (I := I) (M := M) g 2 C _
-    _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 C +
-        (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C) :=
-      mul_le_mul_of_nonneg_left
-        (add_le_add le_rfl happ') (by norm_num)
-    _ = K * covariantJetNormSq (I := I) (M := M) g 2 C := by
-      simp only [K]
-      ring
-
 private theorem ricciGood_h2_rf
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -6783,7 +6711,7 @@ private theorem ricciGood_h2_rf
   obtain ⟨Kda, hKda, hda⟩ :=
     ricciCovariantDerivativeConnectionDifference_secondOrder_radiusFree_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   obtain ⟨Cs, hCs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   let Kl : ℝ := 2 * (Kaa + Kda)
   let K : ℝ := Cs * Kl
   have hKl : 0 ≤ Kl :=
@@ -8805,7 +8733,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_covariantJetNormSq
   have hTrans : covariantJetNormSq (I := I) (M := M) g 2
       (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g g₁ W) ≤ Zt R := by
     rw [RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient]
-    refine (covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
             (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
@@ -9123,7 +9051,7 @@ private theorem ricciTop_h2
             (ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M) g gm T ricciConnectionDifferenceDerivativeCyclicPermutation) +
           covariantJetNormSq (I := I) (M := M) g 2
             (ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M) g gm T ricciConnectionDifferenceDerivativeFirstPairSwap)) :=
-        covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _
+        DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _
       _ ≤ 4 * (Km * R ^ 2) := by
         nlinarith only [hMono ricciConnectionDifferenceDerivativeCyclicPermutation, hMono ricciConnectionDifferenceDerivativeFirstPairSwap]
       _ = Kt * R ^ 2 := by simp only [Kt]; ring
@@ -10151,7 +10079,7 @@ private theorem lcvR4_h2_tame
         covariantJetNormSq (I := I) (M := M) g 2
           (lcvQuad (I := I) (M := M) g gm)) := by
             simpa only [lcvR4, gm] using
-              covariantJetNormSq_sub_le (I := I) (M := M) g 2
+              DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
                 ((-(s / 2) : ℝ) •
                   lcvCurv (I := I) (M := M) g T)
                 (lcvQuad (I := I) (M := M) g gm)

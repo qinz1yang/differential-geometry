@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivativeBackgroundDifference
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.FirstOrder
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
@@ -9,7 +11,6 @@ import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.Zer
 @[expose] public section
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -430,7 +431,7 @@ private theorem exists_deTurckLieBackgroundDifferenceLoweredCoefficient_differen
               (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gT -
                 deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU) := by
   obtain ⟨C21, hC21, h21⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨C12, hC12, h12⟩ :=
     exists_operatorFieldComposition_covariantJetNormSq_one_le_one_two (I := I) (M := M) hDim g 0 3 4
   refine ⟨C21, C12, hC21, hC12, ?_⟩
@@ -827,7 +828,7 @@ private theorem exists_deTurckLieBackgroundDifferenceCoefficient_difference_raw_
             covariantJetNormSq (I := I) (M := M) g 1
               (deTurckLieBackgroundDifferenceLoweredCoefficient (I := I) (M := M) g gT g_bg)) := by
   obtain ⟨C, hC, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 4 4
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 0 4 4
   refine ⟨C, hC, ?_⟩
   intro gT gU
   let ST : SmoothCcTensor g 4 4 :=
@@ -1288,7 +1289,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
               deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gU g)) ≤
         (B0 R A * D2 + B1 A * N) ^ 2 := by
   obtain ⟨C, hC, happ⟩ :=
-    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 6 2
+    DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
   obtain ⟨Bc, hBc, hcore⟩ :=
     exists_deTurckLieBackgroundDifferenceCoefficient_difference_first_order_bound (I := I) (M := M) hDim g g_bg hδ₀0 hδ₀
   obtain ⟨Bt, hBt, hcoreBdd⟩ :=
@@ -1907,19 +1908,6 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_pairing_s
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq
-    (g g_bg gm : SmoothRiemannianMetric I M) :
-    deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g_bg -
-        deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g =
-      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-        (covGrad (I := I) (M := M) g 0 1
-          (deTurckVectorFieldCovector (I := I) (M := M) g gm g_bg -
-            deTurckVectorFieldCovector (I := I) (M := M) g gm g)) := by
-  unfold deTurckVectorFieldCovariantDerivativeLoweredBase
-  rw [← domDomCongrSection_sub, ← covGrad_sub]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_sub
     (g g_bg gT gU : SmoothRiemannianMetric I M) :
     (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gT g_bg -
@@ -1932,8 +1920,8 @@ theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_su
               deTurckVectorFieldCovector (I := I) (M := M) g gT g) -
             (deTurckVectorFieldCovector (I := I) (M := M) g gU g_bg -
               deTurckVectorFieldCovector (I := I) (M := M) g gU g))) := by
-  rw [deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq (I := I) (M := M) g g_bg gT,
-    deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq (I := I) (M := M) g g_bg gU,
+  rw [DifferentialGeometry.Integral.Connection.deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq (I := I) (M := M) g g_bg gT,
+    DifferentialGeometry.Integral.Connection.deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq (I := I) (M := M) g g_bg gU,
     ← domDomCongrSection_sub, ← covGrad_sub]
 
 private theorem deTurckVectorFieldCovariantDerivativeLoweredBase_background_difference_jet_one_lipschitz_bound
@@ -1965,7 +1953,7 @@ private theorem deTurckVectorFieldCovariantDerivativeLoweredBase_background_diff
   intro T U gT gU hTtie hUtie hTHs hUHs
   rw [deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_sub (I := I) (M := M) g g_bg gT gU,
     covariantJetNormSq_domDomCongrSection]
-  exact (covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g
+  exact (DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g
     ((deTurckVectorFieldCovector (I := I) (M := M) g gT g_bg -
         deTurckVectorFieldCovector (I := I) (M := M) g gT g) -
       (deTurckVectorFieldCovector (I := I) (M := M) g gU g_bg -
@@ -2099,7 +2087,7 @@ private theorem exists_operatorFieldComposition_covariantJetNormSq_one_bound
         covariantJetNormSq (I := I) (M := M) g 1
             (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
           (C * A * B) ^ 2 := by
-  obtain ⟨K, hK, happ⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g p r c
+  obtain ⟨K, hK, happ⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g p r c
   let C : ℝ := Real.sqrt K
   have hCsq : C ^ 2 = K := by
     simpa only [C] using Real.sq_sqrt hK
@@ -2137,7 +2125,7 @@ private theorem exists_operatorFieldComposition_difference_covariantJetNormSq_on
             (ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
               ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU) ≤
           (C * (A * DB + DA * B)) ^ 2 := by
-  obtain ⟨K, hK, happ⟩ := exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g p r c
+  obtain ⟨K, hK, happ⟩ := DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g p r c
   let Q : ℝ := 2 * K
   let C : ℝ := Real.sqrt Q
   have hQ : 0 ≤ Q := mul_nonneg (by norm_num) hK

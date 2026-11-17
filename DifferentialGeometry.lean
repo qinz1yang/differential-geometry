@@ -320,6 +320,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRul
 public import DifferentialGeometry.Analysis.Calculus.DerivativeTest
 public import DifferentialGeometry.Analysis.Calculus.DerivativeThreshold
 public import DifferentialGeometry.Analysis.Calculus.Descent
+public import DifferentialGeometry.Analysis.Calculus.Determinant
 public import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
 public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
 public import DifferentialGeometry.Analysis.Calculus.DiffeomorphismExtension
@@ -1078,6 +1079,7 @@ public import DifferentialGeometry.Analysis.Complex.ConformalGradientHolder
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Analysis.Complex.ConformalStrictRadius
 public import DifferentialGeometry.Analysis.Complex.Continuity
+public import DifferentialGeometry.Analysis.Complex.Derivative
 public import DifferentialGeometry.Analysis.Complex.DirectionalRegularity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism
@@ -3860,6 +3862,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Residua
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ConnectionCommutator
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContraction
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.SharpGradientKoszul
@@ -4045,6 +4048,7 @@ public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Analysis.Real.InterpolationBounds
 public import DifferentialGeometry.Analysis.Real.Monotone
 public import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
+public import DifferentialGeometry.Analysis.Real.Periodic
 public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
 public import DifferentialGeometry.Analysis.Real.Reciprocal
@@ -4640,6 +4644,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Ker
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.Uniform
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.SecondOrderTerm.L2JetBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivative
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivativeBackgroundDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.Bounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.L2Jet.Bound
@@ -10233,6 +10238,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restrictio
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.UniformDerivativeBound
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeComparison
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
@@ -22439,6 +22445,7 @@ public import DifferentialGeometry.Topology.Cellular.RestoreFiber
 public import DifferentialGeometry.Topology.ChartDeformation
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.Circle.GermExtension
+public import DifferentialGeometry.Topology.Circle.Height
 public import DifferentialGeometry.Topology.Circle.IntegerLevelArc
 public import DifferentialGeometry.Topology.Circle.Lift
 public import DifferentialGeometry.Topology.Circle.Logarithm
@@ -31616,17 +31623,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
-public import DifferentialGeometry.Analysis.Complex.Derivative
-public import DifferentialGeometry.Analysis.Calculus.Determinant
-public import DifferentialGeometry.Analysis.Real.Periodic
-public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeComparison
-public import DifferentialGeometry.Topology.Circle.Height
