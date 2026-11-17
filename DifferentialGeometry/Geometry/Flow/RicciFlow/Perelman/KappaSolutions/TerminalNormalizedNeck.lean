@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedCylinder
 
@@ -76,7 +76,7 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
     G.S.family.metric T hT d hproduct G.basepoint hscalar
   refine ⟨yStar, e, hmarked, hmetric, ?_⟩
   intro epsilon hepsilon
-  obtain ⟨k0, hk0⟩ := pointedCylinderLimit_eventually_spatialNeckWitness
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.Geometry.Neck.pointedCylinderLimit_eventually_spatialNeckWitness
     Phi C hcanonical hdim
     (fun k => (terminalCurvatureNormalizedFlowSeq_complete F hK x hQ).complete_on
       k 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))

@@ -33,10 +33,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckCylinder spatialNeckScale spatialNeckScale_inv_sq)
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u uE uH
 
@@ -64,4 +65,4 @@ theorem two_mul_spatialNeckScale_sq_inv_roundCylinder (x : SpatialNeckCylinder) 
       (by rw [roundCylinderMetric_scalar_eq_one x]; norm_num),
     roundCylinderMetric_scalar_eq_one x]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

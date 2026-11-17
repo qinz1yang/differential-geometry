@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckCurvatureDistance
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurvatureDistance
 public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
 public import DifferentialGeometry.Topology.DenseEmbedding
 

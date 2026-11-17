@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFiniteFrontier
+public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Topology.Connected.ComponentFilling
 
 @[expose] public section

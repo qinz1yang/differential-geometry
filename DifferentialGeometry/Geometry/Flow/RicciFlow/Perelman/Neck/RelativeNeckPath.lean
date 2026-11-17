@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFiniteFrontier
+public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFreshBand
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Series.DyadicStepGap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckAnnulus
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckSeparation
 public import DifferentialGeometry.Topology.Connected.FrontierChain
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarUnion

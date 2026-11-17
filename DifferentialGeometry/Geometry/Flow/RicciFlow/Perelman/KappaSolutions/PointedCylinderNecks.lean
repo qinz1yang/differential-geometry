@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckDetection
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
@@ -83,7 +83,7 @@ theorem pointedCylinderFlowLimit_eventually_neckWitnesses
   have hzero : DifferentialGeometry.Diffeomorph.pullbackMetricCross
       (L.S.base.metric 0) e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric :=
     (hmetric 0 le_rfl).trans Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero
-  obtain ⟨i0, hi0⟩ := pointedCylinderLimit_eventually_spatialNeckWitness
+  obtain ⟨i0, hi0⟩ := DifferentialGeometry.Geometry.Neck.pointedCylinderLimit_eventually_spatialNeckWitness
     (Phi.atTime (L := L) 0) C0 hC0 (by simp [ThreeSpace]) hcomplete hscalar
     yStar e hmarked hzero eta heta
   filter_upwards [hstrong, eventually_ge_atTop i0] with i hi hindex

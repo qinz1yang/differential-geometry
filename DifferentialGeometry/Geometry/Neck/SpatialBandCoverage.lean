@@ -10,7 +10,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -41,4 +41,4 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_spatial_neck_of_subse
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hU hx)
   exact DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_at_of_mem_image_central_band (nk i) hsmall hreserve (hcover i hi)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Neck

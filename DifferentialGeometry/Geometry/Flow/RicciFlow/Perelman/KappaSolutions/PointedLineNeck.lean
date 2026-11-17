@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Or
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 
 @[expose] public section
@@ -108,7 +108,7 @@ theorem pointedAncientKappaLimit_eventually_spatialNeckWitness_of_intrinsic_line
       horient hscalar hF ht₀ γ hline
   have hpull := (hmetric 0 le_rfl).trans Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero
   exact ⟨yStar, e, hmarked, hpull,
-    pointedCylinderLimit_eventually_spatialNeckWitness Phi C hcanonical
+    DifferentialGeometry.Geometry.Neck.pointedCylinderLimit_eventually_spatialNeckWitness Phi C hcanonical
       (by simp [ThreeSpace]) hcomplete hscalar yStar e hmarked hpull epsilon hepsilon⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

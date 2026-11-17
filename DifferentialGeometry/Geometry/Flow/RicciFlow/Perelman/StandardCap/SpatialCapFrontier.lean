@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedSpatial
+public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields

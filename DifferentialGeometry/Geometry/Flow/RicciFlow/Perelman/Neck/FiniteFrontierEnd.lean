@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SelectedProperEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialBandCoverage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFiniteFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Geometry.Neck.SpatialBandCoverage
+public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
 public import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
 public import DifferentialGeometry.Topology.Compactness.ComplementCore
 public import DifferentialGeometry.Topology.Compactness.FrontierSurvival

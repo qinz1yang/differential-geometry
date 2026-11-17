@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialBandReturn
+public import DifferentialGeometry.Geometry.Neck.SpatialBandReturn
 
 @[expose] public section
 

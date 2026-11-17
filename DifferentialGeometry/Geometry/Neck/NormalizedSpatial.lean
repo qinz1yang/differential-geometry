@@ -13,11 +13,12 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem NormalizedNeck.exists_partialDiffeomorph
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -141,6 +142,10 @@ theorem NormalizedNeck.exists_spatialNeck
     exact ⟨(sub_lt_self _ zero_lt_one).trans (neg_lt_zero.mpr hp), hp.trans (lt_add_one _)⟩
   exact (hF ⟨(N.sphereMark,0),hm⟩).trans N.marked
 
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.Geometry.Neck
+
 theorem exists_normalized_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -179,4 +184,4 @@ theorem exists_normalized_neck_compact_side_exclusion_tolerance :
   obtain ⟨nk', _, _⟩ := N'.exists_spatialNeck hδ' hsmall hk'
   exact hc ▸ ⟨nk'⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

@@ -44,9 +44,10 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
 
 open Bundle _root_.Manifold Set
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalMetricCompactness
@@ -212,6 +213,6 @@ theorem pointedCylinderLimit_eventually_isSpatialNeckCenter
   obtain ⟨W, _⟩ := hk0 k hk
   exact ⟨W⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck
 
 end
