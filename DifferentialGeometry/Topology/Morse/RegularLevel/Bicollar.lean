@@ -79,7 +79,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Morse
 
-private theorem exists_flow_of_tsupport_interior {E : Type*} [NormedAddCommGroup E]
+theorem exists_flow_of_tsupport_interior {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]

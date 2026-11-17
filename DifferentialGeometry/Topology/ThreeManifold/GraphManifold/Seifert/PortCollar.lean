@@ -2713,7 +2713,7 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
   have hY := contMDiff_portVectorField e F D L (μ := μ) (ν := ν) hesrc hc ha hMa' hw hw1 hV₀s
   have hYsupp := tsupport_portVectorField e F D L (V₀ := V₀) (ν := ν) hesrc ha hMa' hμ hw hμℓw
     (fun p s h1 h2 => hposray p s (by linarith) (by linarith))
-  obtain ⟨Φ, hΦs, hΦ0, hΦadd, hΦY⟩ := exists_flow_of_tsupport_interior Y hY hYsupp.1 hYsupp.2
+  obtain ⟨Φ, hΦs, hΦ0, hΦadd, hΦY⟩ := DifferentialGeometry.Topology.Morse.exists_flow_of_tsupport_interior Y hY hYsupp.1 hYsupp.2
   have hr0 := heightRate_portVectorField_nonneg e F D L hc hcf hw hwL hμ hμℓw hV₀' ha hMa₀
     hrate hν.le hνκ
   have hrhigh : ∀ x, D.level 0 / 4 ≤ portHeight F D x →
