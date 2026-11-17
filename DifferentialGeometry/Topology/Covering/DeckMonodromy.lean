@@ -80,6 +80,26 @@ theorem monodromy_val_of_lift {E X : Type*} [TopologicalSpace E] [TopologicalSpa
   rw [h]
   rfl
 
+theorem monodromy_naturality {P S T W : Type*} [TopologicalSpace P] [TopologicalSpace S]
+    [TopologicalSpace T] [TopologicalSpace W] {r : P → T} {p : S → W}
+    (hr : IsCoveringMap r) (hp : IsCoveringMap p) (f : C(T, W))
+    (L : C(P, S)) (hL : ∀ z, p (L z) = f (r z)) {t : T} (c : Path.Homotopic.Quotient t t)
+    (z : r ⁻¹' {t}) :
+    hp.monodromy (c.map f) ⟨L z, (hL z).trans (congrArg f z.2)⟩ =
+      ⟨L (hr.monodromy c z), (hL _).trans (congrArg f (hr.monodromy c z).2)⟩ := by
+  induction c using Quotient.ind with
+  | _ c =>
+  refine hp.monodromy_eq_of_map_eq (Path.Homotopic.Quotient.mk
+    { toFun := fun s => L (hr.liftPath c z (c.source.trans z.2.symm) s)
+      continuous_toFun := by fun_prop
+      source' := by simp only [hr.liftPath_zero]
+      target' := rfl }) ?_
+  refine congrArg Path.Homotopic.Quotient.mk ?_
+  ext s
+  change p (L (hr.liftPath c z (c.source.trans z.2.symm) s)) = f (c s)
+  rw [hL]
+  exact congrArg f (congrFun (hr.liftPath_lifts _ _ _) s)
+
 private theorem contractibleSpace_ioo : ContractibleSpace (Ioo (0 : ℝ) 1) :=
   (convex_Ioo (0 : ℝ) 1).contractibleSpace ⟨1 / 2, by norm_num, by norm_num⟩
 

@@ -41,6 +41,10 @@ instance instFactFinrankFour : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin
 instance fact_finrank_euclideanThree :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) := ⟨by simp⟩
 
+theorem one_lt_rank_euclideanThree : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+  rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
+  norm_num
+
 end EuclideanSpace
 
 namespace Complex

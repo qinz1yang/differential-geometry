@@ -4,6 +4,10 @@ public import Mathlib.Analysis.SpecialFunctions.Arsinh
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
+public import DifferentialGeometry.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.SpecialFunctions.CosBounds
+public import DifferentialGeometry.Topology.Covering.FundamentalGroup.Naturality
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
@@ -166,14 +170,11 @@ theorem KleinBottleGroup.smul_odd (k m : ℤ) (x : E3) :
 
 def kleinWidth (b : ℝ) : ℝ := √(4 - Real.cos (2 * Real.pi * b) ^ 2)
 
-theorem three_le_kleinWidth_arg (b : ℝ) : 3 ≤ 4 - Real.cos (2 * Real.pi * b) ^ 2 := by
-  nlinarith [Real.cos_sq_le_one (2 * Real.pi * b)]
-
 theorem kleinWidth_pos (b : ℝ) : 0 < kleinWidth b :=
-  Real.sqrt_pos.mpr (by linarith [three_le_kleinWidth_arg b])
+  Real.sqrt_pos.mpr (by linarith [Analysis.three_le_four_sub_cos_sq b])
 
 theorem kleinWidth_sq (b : ℝ) : kleinWidth b ^ 2 = 4 - Real.cos (2 * Real.pi * b) ^ 2 :=
-  Real.sq_sqrt (by linarith [three_le_kleinWidth_arg b])
+  Real.sq_sqrt (by linarith [Analysis.three_le_four_sub_cos_sq b])
 
 theorem kleinWidth_neg (b : ℝ) : kleinWidth (-b) = kleinWidth b := by
   rw [kleinWidth, kleinWidth, mul_neg, Real.cos_neg]
@@ -290,14 +291,6 @@ theorem bundleQuartic_real_smul_eq_zero_iff {t : ℝ} (ht : t ≠ 0) (p : ℂ ×
     bundleQuartic (t • p) = 0 ↔ bundleQuartic p = 0 := by
   rw [bundleQuartic_smul, mul_eq_zero, or_iff_right (pow_ne_zero 4 ht)]
 
-theorem norm_cosh_sq (s θ : ℝ) :
-    ‖Complex.cosh ((s : ℂ) + (θ : ℂ) * Complex.I)‖ ^ 2 =
-      Real.sinh s ^ 2 + Real.cos θ ^ 2 := by
-  rw [Complex.cosh_add, Complex.cosh_mul_I, Complex.sinh_mul_I, ← Complex.ofReal_cosh,
-    ← Complex.ofReal_sinh, ← Complex.ofReal_cos, ← Complex.ofReal_sin, ← mul_assoc,
-    ← Complex.ofReal_mul, ← Complex.ofReal_mul, Complex.sq_norm, Complex.normSq_add_mul_I]
-  nlinarith [Real.cosh_sq s, Real.sin_sq_add_cos_sq θ]
-
 theorem joukowski_exp (z : ℂ) : joukowski (Complex.exp z) = 3 / 2 * Complex.cosh z := by
   rw [joukowski, ← Complex.exp_neg, Complex.cosh]
   ring
@@ -311,14 +304,14 @@ theorem two_mul_kleinArg (b v : ℝ) :
 theorem norm_joukowski_kleinArg_sq (b v : ℝ) :
     ‖joukowski (Complex.exp (2 * kleinArg b v))‖ ^ 2 =
       9 / 4 * (v ^ 2 * (4 - Real.cos (2 * Real.pi * b) ^ 2) + Real.cos (2 * Real.pi * b) ^ 2) := by
-  rw [joukowski_exp, two_mul_kleinArg, norm_mul, mul_pow, norm_cosh_sq, sinh_kleinHeight, mul_pow,
+  rw [joukowski_exp, two_mul_kleinArg, norm_mul, mul_pow, Analysis.norm_cosh_sq, sinh_kleinHeight, mul_pow,
     kleinWidth_sq]
   norm_num
 
 theorem norm_joukowski_kleinArg_le_iff (b v : ℝ) :
     ‖joukowski (Complex.exp (2 * kleinArg b v))‖ ≤ 3 ↔ v ^ 2 ≤ 1 := by
   have h := norm_joukowski_kleinArg_sq b v
-  have hc := three_le_kleinWidth_arg b
+  have hc := Analysis.three_le_four_sub_cos_sq b
   have hn := norm_nonneg (joukowski (Complex.exp (2 * kleinArg b v)))
   constructor
   · intro hle
@@ -331,7 +324,7 @@ theorem norm_joukowski_kleinArg_le_iff (b v : ℝ) :
 theorem norm_joukowski_kleinArg_eq_iff (b v : ℝ) :
     ‖joukowski (Complex.exp (2 * kleinArg b v))‖ = 3 ↔ v ^ 2 = 1 := by
   have h := norm_joukowski_kleinArg_sq b v
-  have hc := three_le_kleinWidth_arg b
+  have hc := Analysis.three_le_four_sub_cos_sq b
   have hn := norm_nonneg (joukowski (Complex.exp (2 * kleinArg b v)))
   constructor
   · intro he
@@ -388,20 +381,13 @@ theorem kleinModel_deck (a b v : ℝ) (k m : ℤ) :
   rw [kleinModel, kleinModel, modelDeck, kleinPhase_add_half_sq, two_mul_kleinArg_neg_add_int,
     Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one, Complex.exp_neg]
 
-theorem exists_int_of_exp_eq {x y : ℝ}
-    (h : Complex.exp ((x : ℂ) * Complex.I) = Complex.exp ((y : ℂ) * Complex.I)) :
-    ∃ n : ℤ, x = y + n * (2 * Real.pi) := by
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
-  refine ⟨n, ?_⟩
-  have him := congrArg Complex.im hn
-  simp at him
-  linarith
-
 theorem kleinPhase_sq_eq_iff (a a' : ℝ) :
     kleinPhase a' ^ 2 = kleinPhase a ^ 2 → ∃ k : ℤ, a' = a + k := by
   intro h
   rw [kleinPhase_sq, kleinPhase_sq] at h
-  obtain ⟨n, hn⟩ := exists_int_of_exp_eq h
+  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
+  have him := congrArg Complex.im hn
+  simp at him
   refine ⟨n, mul_left_cancel₀ (two_ne_zero' ℝ) (mul_left_cancel₀ Real.pi_ne_zero ?_)⟩
   linarith
 
@@ -411,7 +397,9 @@ theorem kleinPhase_sq_eq_neg_iff (a a' : ℝ) :
   rw [kleinPhase_sq, kleinPhase_sq, ← neg_one_mul, ← Complex.exp_pi_mul_I, ← Complex.exp_add,
     show Real.pi * Complex.I + ((2 * Real.pi * a : ℝ) : ℂ) * Complex.I =
       ((2 * Real.pi * a + Real.pi : ℝ) : ℂ) * Complex.I by push_cast; ring] at h
-  obtain ⟨n, hn⟩ := exists_int_of_exp_eq h
+  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
+  have him := congrArg Complex.im hn
+  simp at him
   refine ⟨n, mul_left_cancel₀ (two_ne_zero' ℝ) (mul_left_cancel₀ Real.pi_ne_zero ?_)⟩
   linarith
 
@@ -616,21 +604,21 @@ theorem contDiff_kleinWidth : ContDiff ℝ ∞ kleinWidth :=
   (contDiff_const.sub ((Real.contDiff_cos.comp (contDiff_const.mul contDiff_id)).pow 2)).sqrt
     fun b h => by
       simp only [Function.comp_apply, id] at h
-      linarith [three_le_kleinWidth_arg b]
+      linarith [Analysis.three_le_four_sub_cos_sq b]
 
 theorem contDiff_kleinPairCoord :
     ContDiff ℝ ∞ (fun x : E3 => kleinPair (x 0) (x 1) (x 2)) := by
   have hw : ContDiff ℝ ∞ (fun x : E3 => kleinWidth (x 1)) :=
-    contDiff_kleinWidth.comp (Decomposition.SolidTorus.contDiff_coord 1)
+    contDiff_kleinWidth.comp (EuclideanSpace.contDiff_apply 1)
   have hh : ContDiff ℝ ∞ (fun x : E3 => kleinHeight (x 1) (x 2)) :=
-    Real.contDiff_arsinh.comp ((Decomposition.SolidTorus.contDiff_coord 2).mul hw)
+    Real.contDiff_arsinh.comp ((EuclideanSpace.contDiff_apply 2).mul hw)
   have harg : ContDiff ℝ ∞ (fun x : E3 => kleinArg (x 1) (x 2)) :=
     (Complex.ofRealCLM.contDiff.comp (hh.div_const 2)).add
-      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (Decomposition.SolidTorus.contDiff_coord 1))).mul
+      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (EuclideanSpace.contDiff_apply 1))).mul
         contDiff_const)
   have hph : ContDiff ℝ ∞ (fun x : E3 => kleinPhase (x 0)) :=
     Complex.contDiff_exp.comp
-      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (Decomposition.SolidTorus.contDiff_coord 0))).mul
+      ((Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (EuclideanSpace.contDiff_apply 0))).mul
         contDiff_const)
   exact (hph.mul ((Complex.contDiff_sinh.restrict_scalars ℝ).comp harg)).prodMk
     (hph.mul ((Complex.contDiff_cosh.restrict_scalars ℝ).comp harg))
@@ -706,7 +694,7 @@ theorem exists_smul_unitSquare (x : E3) : ∃ k m : ℤ,
 def kleinBox : Set E3 := {x | x 2 ^ 2 ≤ 1 ∧ 0 ≤ x 0 ∧ x 0 ≤ 1 ∧ 0 ≤ x 1 ∧ x 1 ≤ 1}
 
 theorem isCompact_kleinBox : IsCompact kleinBox := by
-  have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (Decomposition.SolidTorus.contDiff_coord j).continuous
+  have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (EuclideanSpace.contDiff_apply j).continuous
   refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
   · exact (isClosed_le ((hc 2).pow 2) continuous_const).inter
       ((isClosed_le continuous_const (hc 0)).inter ((isClosed_le (hc 0) continuous_const).inter
@@ -779,44 +767,6 @@ theorem isQuotientCoveringMap_kleinSlabMap :
     have h := dist_triangle (γ • z) e z
     rw [dist_comm e z] at h
     exact lt_of_le_of_lt h (by linarith)
-
-section Naturality
-
-variable {P S T W H G : Type*} [TopologicalSpace P] [TopologicalSpace S] [TopologicalSpace T]
-  [TopologicalSpace W] [Group H] [Group G] [MulAction H P] [MulAction G S] {r : P → T}
-  {p : S → W}
-
-theorem monodromy_naturality (hr : IsCoveringMap r) (hp : IsCoveringMap p) (f : C(T, W))
-    (L : C(P, S)) (hL : ∀ z, p (L z) = f (r z)) {t : T} (c : Path.Homotopic.Quotient t t)
-    (z : r ⁻¹' {t}) :
-    hp.monodromy (c.map f) ⟨L z, (hL z).trans (congrArg f z.2)⟩ =
-      ⟨L (hr.monodromy c z), (hL _).trans (congrArg f (hr.monodromy c z).2)⟩ := by
-  induction c using Quotient.ind with
-  | _ c =>
-  refine hp.monodromy_eq_of_map_eq (Path.Homotopic.Quotient.mk
-    { toFun := fun s => L (hr.liftPath c z (c.source.trans z.2.symm) s)
-      continuous_toFun := by fun_prop
-      source' := by simp only [hr.liftPath_zero]
-      target' := rfl }) ?_
-  refine congrArg Path.Homotopic.Quotient.mk ?_
-  ext s
-  change p (L (hr.liftPath c z (c.source.trans z.2.symm) s)) = f (c s)
-  rw [hL]
-  exact congrArg f (congrFun (hr.liftPath_lifts _ _ _) s)
-
-theorem fundamentalGroupToMulOpposite_map (hr : IsQuotientCoveringMap r H)
-    (hp : IsQuotientCoveringMap p G) (f : C(T, W)) (L : C(P, S)) (φ : H →* G)
-    (hL : ∀ z, p (L z) = f (r z)) (hLφ : ∀ (h : H) z, L (h • z) = φ h • L z) {t : T}
-    (z : r ⁻¹' {t}) (γ : FundamentalGroup T t) :
-    hp.fundamentalGroupToMulOpposite ⟨L z, (hL z).trans (congrArg f z.2)⟩
-        (FundamentalGroup.map f t γ) =
-      MulOpposite.op (φ (hr.fundamentalGroupToMulOpposite z γ).unop) := by
-  rw [IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_Iff, MulOpposite.unop_op,
-    ← hLφ, IsQuotientCoveringMap.unop_fundamentalGroupToMulOpposite_smul]
-  exact (congrArg Subtype.val
-    (monodromy_naturality hr.isCoveringMap hp.isCoveringMap f L hL γ z)).symm
-
-end Naturality
 
 def kleinTop : SubMulAction torusTranslations E3 where
   carrier := {x | x 2 = 1}
@@ -896,7 +846,7 @@ def boundaryLift (z : kleinTop) : range f :=
 theorem isQuotientCoveringMap_boundaryLift :
     IsQuotientCoveringMap (boundaryLift f hrange) torusTranslations where
   toIsQuotientMap := by
-    have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (Decomposition.SolidTorus.contDiff_coord j).continuous
+    have hc (j : Fin 3) : Continuous (fun q : E3 => q j) := (EuclideanSpace.contDiff_apply j).continuous
     let K : Set E3 := {x | x 2 = 1 ∧ 0 ≤ x 0 ∧ x 0 ≤ 1 ∧ 0 ≤ x 1 ∧ x 1 ≤ 1}
     have hK : IsCompact K := by
       refine isCompact_kleinBox.of_isClosed_subset ?_ ?_
@@ -1137,8 +1087,8 @@ theorem kleinOpen_eq_iff {x y : E3} :
 
 theorem contMDiff_kleinOpen : ContMDiff (𝓡 3) (𝓡 3) ∞ kleinOpen.{u} :=
   contMDiff_lensUp.comp (mobiusLensGroup.projection_isLocalDiffeomorph.contMDiff.comp
-    (contMDiff_kleinPoint_comp (Decomposition.SolidTorus.contDiff_coord 0) (Decomposition.SolidTorus.contDiff_coord 1)
-      (contDiff_kleinSqueeze.comp (Decomposition.SolidTorus.contDiff_coord 2))))
+    (contMDiff_kleinPoint_comp (EuclideanSpace.contDiff_apply 0) (EuclideanSpace.contDiff_apply 1)
+      (contDiff_kleinSqueeze.comp (EuclideanSpace.contDiff_apply 2))))
 
 theorem mobiusBundleFunction_kleinOpen (x : E3) : mobiusBundleFunction (kleinOpen.{u} x) < 0 := by
   have h := (bundleQuartic_kleinPoint_nonpos_iff (x 0) (x 1) (kleinSqueeze (x 2))).mpr
@@ -1281,8 +1231,8 @@ def kleinSpherePoint (x : E3) : Metric.sphere (0 : E4) 1 :=
   kleinPoint (x 0) (x 1) (kleinSqueeze (x 2))
 
 theorem contMDiff_kleinSpherePoint : ContMDiff (𝓡 3) (𝓡 3) ∞ kleinSpherePoint :=
-  contMDiff_kleinPoint_comp (Decomposition.SolidTorus.contDiff_coord 0) (Decomposition.SolidTorus.contDiff_coord 1)
-    (contDiff_kleinSqueeze.comp (Decomposition.SolidTorus.contDiff_coord 2))
+  contMDiff_kleinPoint_comp (EuclideanSpace.contDiff_apply 0) (EuclideanSpace.contDiff_apply 1)
+    (contDiff_kleinSqueeze.comp (EuclideanSpace.contDiff_apply 2))
 
 private theorem isInvertible_of_bijective_E3 {f : E3 →L[ℝ] E3} (hf : Bijective f) :
     f.IsInvertible :=
@@ -1291,7 +1241,7 @@ private theorem isInvertible_of_bijective_E3 {f : E3 →L[ℝ] E3} (hf : Bijecti
 
 private theorem eventually_abs_lt (x₀ : E3) (j : Fin 3) :
     ∀ᶠ x in 𝓝 x₀, |2 * Real.pi * (x j - x₀ j)| < Real.pi :=
-  ((continuous_const.mul ((Decomposition.SolidTorus.contDiff_coord j).continuous.sub continuous_const)).abs.continuousAt
+  ((continuous_const.mul ((EuclideanSpace.contDiff_apply j).continuous.sub continuous_const)).abs.continuousAt
     ).eventually_lt continuousAt_const (by simp [Real.pi_pos])
 
 theorem mfderiv_kleinSpherePoint_bijective (x₀ : E3) :

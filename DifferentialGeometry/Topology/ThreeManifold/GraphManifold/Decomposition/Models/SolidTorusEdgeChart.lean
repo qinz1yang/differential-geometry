@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusBallChart
 
 @[expose] public section
@@ -231,13 +232,9 @@ theorem edgeMap_edgeInv {p : SphereCarrier.{0}} (hp : p ∈ edgeTarget) :
   · rw [sphereSecond_edgeMap hlt, edgeSecond, hrOf, hzf]
     exact qOf_zOf hp.2
 
-theorem contDiff_coord (i : Fin 3) :
-    ContDiff ℝ ∞ (fun x : EuclideanSpace ℝ (Fin 3) => x i) :=
-  (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).contDiff
-
 theorem contDiff_rho2 : ContDiff ℝ ∞ rho2 := by
   unfold rho2
-  exact ((contDiff_coord 0).pow 2).add ((contDiff_coord 1).pow 2)
+  exact ((EuclideanSpace.contDiff_apply 0).pow 2).add ((EuclideanSpace.contDiff_apply 1).pow 2)
 
 theorem contDiffAt_rOf {x : EuclideanSpace ℝ (Fin 3)} (hx : rho2 x < 4) :
     ContDiffAt ℝ ∞ rOf x := by
@@ -259,7 +256,7 @@ theorem contDiffAt_cR {r : ℝ} (hr : kap < r) : ContDiffAt ℝ ∞ edgeRadialSc
 theorem contDiffAt_zFwd {x : EuclideanSpace ℝ (Fin 3)} (hx : rho2 x < 4) :
     ContDiffAt ℝ ∞ zFwd x := by
   unfold zFwd
-  exact (contDiff_const.sub (contDiff_const.mul (contDiff_coord 2))).contDiffAt.mul
+  exact (contDiff_const.sub (contDiff_const.mul (EuclideanSpace.contDiff_apply 2))).contDiffAt.mul
     ((contDiffAt_cR (kap_lt_rOf hx)).comp x (contDiffAt_rOf hx))
 
 theorem contDiffAt_qOf {f g : EuclideanSpace ℝ (Fin 3) → ℝ} {x : EuclideanSpace ℝ (Fin 3)}
@@ -287,8 +284,8 @@ theorem contDiff_edgeFirst : ContDiff ℝ ∞ edgeFirst := by
     funext x
     apply Complex.ext <;> simp [edgeFirst]
   rw [h]
-  exact (((contDiff_coord 0).div_const 4).smul contDiff_const).add
-    (((contDiff_coord 1).div_const 4).smul contDiff_const)
+  exact (((EuclideanSpace.contDiff_apply 0).div_const 4).smul contDiff_const).add
+    (((EuclideanSpace.contDiff_apply 1).div_const 4).smul contDiff_const)
 
 theorem contDiffAt_tOf {q : ℂ} (hq : kap < ‖q‖) (hre : q.re < ‖q‖) :
     ContDiffAt ℝ ∞ tOf q := by

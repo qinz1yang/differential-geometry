@@ -29,3 +29,23 @@ noncomputable def deckMulEquivFundamentalGroup
 end IsCoveringMap
 
 end DifferentialGeometry.Topology.Covering
+
+namespace DifferentialGeometry.Topology
+
+open scoped Pointwise
+
+theorem coveringDeckGroup_smul_preimage {N : Type*} {p : EuclideanSpace ℝ (Fin 3) → N}
+    (g : coveringDeckGroup p) (S : Set N) : g • (p ⁻¹' S) = p ⁻¹' S := by
+  ext y
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    change p (g • z) ∈ S
+    rw [coveringDeckGroup_map (p := p)]
+    exact hz
+  · intro hy
+    refine ⟨g⁻¹ • y, ?_, by simp⟩
+    change p (g⁻¹ • y) ∈ S
+    rw [coveringDeckGroup_map (p := p)]
+    exact hy
+
+end DifferentialGeometry.Topology

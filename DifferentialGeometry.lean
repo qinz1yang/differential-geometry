@@ -341,6 +341,7 @@ public import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
 public import DifferentialGeometry.Analysis.Calculus.EscapeRadius
 public import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
 public import DifferentialGeometry.Analysis.Calculus.Estimates.SumProductPerturbation
+public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
 public import DifferentialGeometry.Analysis.Calculus.EventualDomination
 public import DifferentialGeometry.Analysis.Calculus.EventuallyForall
 public import DifferentialGeometry.Analysis.Calculus.ExpBounds
@@ -1032,6 +1033,7 @@ public import DifferentialGeometry.Analysis.Combinatorics.FiniteChain
 public import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
 public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.Complex.Beltrami.AnalyticCoordinates
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
@@ -4766,6 +4768,7 @@ public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Trace
 public import DifferentialGeometry.Analysis.SpecialFunctions.Beta
 public import DifferentialGeometry.Analysis.SpecialFunctions.CircleCovering
+public import DifferentialGeometry.Analysis.SpecialFunctions.CosBounds
 public import DifferentialGeometry.Analysis.SpecialFunctions.ExponentialBlocks
 public import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
 public import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
@@ -22690,6 +22693,7 @@ public import DifferentialGeometry.Topology.Covering.FiniteOrderedFiber
 public import DifferentialGeometry.Topology.Covering.FundamentalGroup.Countability
 public import DifferentialGeometry.Topology.Covering.FundamentalGroup.CoveringSquareApplications
 public import DifferentialGeometry.Topology.Covering.FundamentalGroup.CoveringSquareInjective
+public import DifferentialGeometry.Topology.Covering.FundamentalGroup.Naturality
 public import DifferentialGeometry.Topology.Covering.ImmersionLift
 public import DifferentialGeometry.Topology.Covering.Intervals
 public import DifferentialGeometry.Topology.Covering.Isometry
@@ -31243,6 +31247,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCut
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall

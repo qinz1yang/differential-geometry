@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyStage
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
 
 @[expose] public section
 
@@ -66,7 +67,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem stageCollar_target_nonempty (x : SliceIdx D) :
     (stageCollar D ht x).target.Nonempty := by
-  have hs : (@Classical.choice Torus nonemptyTorus, (0 : ℝ)) ∈
+  have hs : (@Classical.choice Torus nonempty_torus, (0 : ℝ)) ∈
       (stageCollar D ht x).source := by
     rw [stageCollar_source]; exact GraphManifold.TwistedCover.zero_mem_signedCollarSource _
   exact ⟨_, (stageCollar D ht x).map_source hs⟩

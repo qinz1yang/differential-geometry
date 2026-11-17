@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
 public import DifferentialGeometry.Topology.Manifold.SliceTorusFamilyEmbed
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
 
 @[expose] public section
 
@@ -28,11 +29,9 @@ theorem collar_source (i : Fin cores.count) (q : Fin (D.base i).count) :
     (D.collar i q).source = signedCollarSource :=
   levelSignedCollar_source (D.base i) D.two_le q
 
-theorem nonemptyTorus : Nonempty Torus := ⟨(1, 1)⟩
-
 theorem collar_target_nonempty (i : Fin cores.count) (q : Fin (D.base i).count) :
     ((D.collar i q).target).Nonempty := by
-  have hs : (@Classical.choice Torus (nonemptyTorus), (0 : ℝ)) ∈ (D.collar i q).source := by
+  have hs : (@Classical.choice Torus nonempty_torus, (0 : ℝ)) ∈ (D.collar i q).source := by
     rw [collar_source]; simp [signedCollarSource]
   exact ⟨_, (D.collar i q).map_source hs⟩
 

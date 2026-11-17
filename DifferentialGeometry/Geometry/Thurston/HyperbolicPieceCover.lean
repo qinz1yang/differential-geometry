@@ -70,24 +70,15 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {N : Type*} [TopologicalSpace N] {p : E3 → N}
 
-theorem isQuotientCoveringMap_deck (hp : IsCoveringMap p) (hsurj : Function.Surjective p) :
-    IsQuotientCoveringMap p (coveringDeckGroup p) :=
-  isQuotientCoveringMap_coveringDeckGroup hp hsurj
-
-theorem properlyDiscontinuousSMul_deck [T2Space N] (hp : IsCoveringMap p)
-    (hsurj : Function.Surjective p) :
-    ProperlyDiscontinuousSMul (coveringDeckGroup p) E3 :=
-  coveringDeckGroup_properlyDiscontinuousSMul hp hsurj
-
 def fundamentalGroupEquivDeck' (hp : IsCoveringMap p) (hsurj : Function.Surjective p) {x : N}
     (e : p ⁻¹' {x}) : FundamentalGroup N x ≃* coveringDeckGroup p :=
-  ((isQuotientCoveringMap_deck hp hsurj).fundamentalGroupEquiv e).trans
+  ((isQuotientCoveringMap_coveringDeckGroup hp hsurj).fundamentalGroupEquiv e).trans
     (MulEquiv.inv' (coveringDeckGroup p)).symm
 
 theorem fundamentalGroupEquivDeck'_smul (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
     {x : N} (e : p ⁻¹' {x}) (γ : FundamentalGroup N x) :
     (fundamentalGroupEquivDeck' hp hsurj e γ)⁻¹ • (e : E3) = hp.monodromy γ e := by
-  have h := (isQuotientCoveringMap_deck hp hsurj).unop_fundamentalGroupToMulOpposite_smul
+  have h := (isQuotientCoveringMap_coveringDeckGroup hp hsurj).unop_fundamentalGroupToMulOpposite_smul
     (e := e) (γ := γ)
   simp only [fundamentalGroupEquivDeck', MulEquiv.trans_apply, MulEquiv.inv'_symm_apply]
   exact h
