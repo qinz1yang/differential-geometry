@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem volume_le_exp_mul_volume_of_scalar_lower_bound
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -74,4 +74,4 @@ theorem volume_le_exp_mul_volume_of_scalar_lower_bound
   · simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.exp_pos _).le] using hmul
   · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

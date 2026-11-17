@@ -115,18 +115,18 @@ noncomputable def velInvC (d : Nat) (Bmax : Real) : Real :=
 noncomputable def velShiC (N : Nat) (Bmax KShi : Real) : Real :=
   2 ^ (2 + N) * Bmax ^ (2 + N) * KShi
 
-noncomputable def velCL
+noncomputable def velocityRecurrenceConstant
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
   Geometry.Metric.Convergence.inverseContractionAffineRecurrenceConstant (velInvC d Bmax) (3 / 2) (velKg N Cg) c
 
 noncomputable def velDBound
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
-  velCL d N Bmax Cg c * (1 + velKg N Cg)
+  velocityRecurrenceConstant d N Bmax Cg c * (1 + velKg N Cg)
 
 noncomputable def velCompC
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real) : Real × Real :=
   aNConst 2 N (velDBound d N Bmax Cg)
-    (velCL d N Bmax Cg (N - 1)) (velShiC N Bmax KShi)
+    (velocityRecurrenceConstant d N Bmax Cg (N - 1)) (velShiC N Bmax KShi)
 
 noncomputable def velFrameC (d : Nat) : Real :=
   (3 / 2) * ((d : Real) + 1)
@@ -155,7 +155,7 @@ private theorem velShiC_nonneg
 
 private theorem velCL_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
-    0 ≤ velCL d N Bmax Cg c :=
+    0 ≤ velocityRecurrenceConstant d N Bmax Cg c :=
   Geometry.Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
 
 private theorem velDBound_nonneg
@@ -281,7 +281,7 @@ private theorem velPerDomain_bound
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     N hN (velDBound (Module.finrank Real E) N Bmax Cg)
     (fun c => velDBound_nonneg (Module.finrank Real E) N Bmax Cg c)
-    (velCL (Module.finrank Real E) N Bmax Cg (N - 1))
+    (velocityRecurrenceConstant (Module.finrank Real E) N Bmax Cg (N - 1))
     (velShiC N Bmax KShi) hKShiC0
   intro g hequivW hmcd hShiPt x hx
   have hchrGw : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
@@ -375,7 +375,7 @@ private theorem velPerDomain_bound
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
           (fun a y' => e₀.localFrame basisE a y')) (c + 1) z) := compL2_nonneg _
-    rw [velDBound, velCL]
+    rw [velDBound, velocityRecurrenceConstant]
     exact h.trans
       (mul_le_mul_of_nonneg_left (by nlinarith [hg]) (hCL0 c))
   have hDtop : ∀ z ∈ w,
@@ -394,7 +394,7 @@ private theorem velPerDomain_bound
             (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) (N - 1) z) ≤
-      velCL (Module.finrank Real E) N Bmax Cg (N - 1) *
+      velocityRecurrenceConstant (Module.finrank Real E) N Bmax Cg (N - 1) *
         (1 + compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
@@ -407,7 +407,7 @@ private theorem velPerDomain_bound
     have h := hCLb (N - 1) g hchrGw hgsmW (Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE)
       hinvW hGinvW (fun z' hz' j h1 h2 => hgB z' hz' j h1 h2) z hz
     rw [show N - 1 + 1 = N from by omega] at h
-    simpa only [velCL] using h
+    simpa only [velocityRecurrenceConstant] using h
   have hShiComp : ∀ z ∈ w, ∀ s : ℕ, s ≤ N →
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')

@@ -61,7 +61,7 @@ theorem s3FibreUnit_comm (s t : ℝ) :
     s3FibreUnit s * s3FibreUnit t = s3FibreUnit t * s3FibreUnit s := by
   rw [← s3FibreUnit_add, ← s3FibreUnit_add, add_comm]
 
-def quatLR (g r : unitary (Quaternion ℝ)) : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ where
+def quaternionLeftRightMul (g r : unitary (Quaternion ℝ)) : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ where
   toFun q := (g : Quaternion ℝ) * q * r
   invFun q := star (g : Quaternion ℝ) * q * star (r : Quaternion ℝ)
   map_add' a b := by simp [mul_add, add_mul]
@@ -80,7 +80,7 @@ def quatLR (g r : unitary (Quaternion ℝ)) : Quaternion ℝ ≃ₗᵢ[ℝ] Quat
       mul_one]
 
 def s3QuatAct (x : S3Lift) : Quaternion ℝ ≃ₗᵢ[ℝ] Quaternion ℝ :=
-  quatLR x.1 (s3FibreUnitary (Multiplicative.toAdd x.2))
+  quaternionLeftRightMul x.1 (s3FibreUnitary (Multiplicative.toAdd x.2))
 
 theorem s3QuatAct_apply (x : S3Lift) (q : Quaternion ℝ) :
     s3QuatAct x q = (x.1 : Quaternion ℝ) * q * s3FibreUnit (Multiplicative.toAdd x.2) :=

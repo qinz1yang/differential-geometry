@@ -66,10 +66,10 @@ namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev Scaling.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Scaling.Sphere2 := Metric.sphere (0 : Scaling.E3) 1
-abbrev Scaling.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev Scaling.PolarCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 def scaledPolarDiffeomorph (h : ℝ) (hh : 0 < h) :
-    PartialDiffeomorph Scaling.IC (𝓡 3) (Scaling.Sphere2 × ℝ) Scaling.E3 ∞ :=
+    PartialDiffeomorph Scaling.PolarCylinderModel (𝓡 3) (Scaling.Sphere2 × ℝ) Scaling.E3 ∞ :=
   (euclideanPolarDiffeomorph (n := 2)).trans
     ((LinearEquiv.smulOfNeZero ℝ Scaling.E3 h⁻¹ (inv_ne_zero hh.ne')).toContinuousLinearEquiv.toDiffeomorph.toPartialDiffeomorph)
 
@@ -92,12 +92,12 @@ def scaledPolarDiffeomorph (h : ℝ) (hh : 0 < h) :
   exact and_iff_right hh.ne'
 
 private theorem scaledPolarDiffeomorph_mfderiv (h : ℝ) (hh : 0 < h)
-    (q : Scaling.Sphere2 × ℝ) (v : TangentSpace Scaling.IC q) :
-    mfderiv Scaling.IC (𝓡 3) (scaledPolarDiffeomorph h hh) q v =
+    (q : Scaling.Sphere2 × ℝ) (v : TangentSpace Scaling.PolarCylinderModel q) :
+    mfderiv Scaling.PolarCylinderModel (𝓡 3) (scaledPolarDiffeomorph h hh) q v =
       (v.2 / h) • (q.1 : Scaling.E3) + (q.2 / h) • dIncl q.1 v.1 := by
-  change mfderiv Scaling.IC (𝓡 3) (h⁻¹ • euclideanPolarMap) q v = _
+  change mfderiv Scaling.PolarCylinderModel (𝓡 3) (h⁻¹ • euclideanPolarMap) q v = _
   rw [const_smul_mfderiv ((euclideanPolarMap_smooth (n := 2)).mdifferentiable (by decide) q)]
-  change h⁻¹ • (mfderiv Scaling.IC (𝓡 3) euclideanPolarMap q v) = _
+  change h⁻¹ • (mfderiv Scaling.PolarCylinderModel (𝓡 3) euclideanPolarMap q v) = _
   rw [euclideanPolarMap_mfderiv q v]
   have halg (a b : ℝ) (u z : Scaling.E3) :
       h⁻¹ • (a • u + b • z) = (a / h) • u + (b / h) • z := by
@@ -116,10 +116,10 @@ theorem scaleMetric_inner_polar (h : ℝ) (hh : 0 < h)
   field_simp
 
 theorem scaleMetric_polar_pullback (h : ℝ) (hh : 0 < h)
-    (q : Scaling.Sphere2 × ℝ) (hq : 0 < q.2) (v w : TangentSpace Scaling.IC q) :
+    (q : Scaling.Sphere2 × ℝ) (hq : 0 < q.2) (v w : TangentSpace Scaling.PolarCylinderModel q) :
     (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric).inner (scaledPolarDiffeomorph h hh q)
-      (mfderiv Scaling.IC (𝓡 3) (scaledPolarDiffeomorph h hh) q v)
-      (mfderiv Scaling.IC (𝓡 3) (scaledPolarDiffeomorph h hh) q w) =
+      (mfderiv Scaling.PolarCylinderModel (𝓡 3) (scaledPolarDiffeomorph h hh) q v)
+      (mfderiv Scaling.PolarCylinderModel (𝓡 3) (scaledPolarDiffeomorph h hh) q w) =
       (h * warpingFunction (q.2 / h)) ^ 2 * (roundMetric (E := Scaling.E3) (n := 2)).inner q.1 v.1 w.1 +
         v.2 * w.2 := by
   rw [scaledPolarDiffeomorph_mfderiv h hh q v,

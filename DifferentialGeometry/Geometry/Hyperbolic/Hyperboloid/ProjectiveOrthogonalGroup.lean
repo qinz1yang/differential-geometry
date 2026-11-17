@@ -234,7 +234,7 @@ theorem continuous_projectiveRepresentative (n : ℕ) :
   have hM := (MatrixSum.continuous_ofMatrix (Fin (n + 1)) (Fin 1) ℝ).comp
     (continuous_projectiveLorentzMatrix n)
   have hL : Continuous (projectiveLorentzLift n) := hM.subtype_mk _
-  exact (DifferentialGeometry.StabilizerCompact.continuous_mk'_to_PO (n := n + 1)).comp hL
+  exact (DifferentialGeometry.StabilizerCompact.continuous_quotientGroupMk'_to_projectiveOrthogonalGroup (n := n + 1)).comp hL
 
 def projectiveOrthogonalGroupEquiv (n : ℕ) :
     (Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ

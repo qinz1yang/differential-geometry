@@ -102,7 +102,16 @@ private theorem trace_component_orthonormal {ι : Type*} [Fintype ι] [Decidable
 
 variable [T2Space M] [BoundarylessManifold I M]
 
-protected theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Fintype ι] [DecidableEq ι]
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.RicciFlow.Evolution
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M] [BoundarylessManifold I M]
+
+protected theorem metricTraceFirstTwo_ricciTimeCorrection {ι : Type*} [Fintype ι] [DecidableEq ι]
     {s : ℕ} {x : M} (g : SmoothRiemannianMetric I M) (T : Tensor0SSpace (s + 2) I x)
     (basis : Module.Basis ι ℝ (TangentSpace I x))
     (horth : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0) :
@@ -112,8 +121,8 @@ protected theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Fintype ι]
           (fun i j => ricciTensor g x (basis i) (basis j)) T := by
   apply ext0S_basis basis
   intro m
-  rw [component0S_add, component0S_smul, trace_basis_component,
-    trace_component_orthonormal g basis horth]
+  rw [component0S_add, component0S_smul, DifferentialGeometry.Geometry.Metric.trace_basis_component,
+    DifferentialGeometry.Geometry.Metric.trace_component_orthonormal g basis horth]
   have hc (r : ℕ) (V : Tensor0SSpace r I x) (n : Fin r → ι) :
       component0S basis (ricciTimeCorrection g V) n =
         covariantEndomorphismActionArray (fun i j => ricciTensor g x (basis i) (basis j))
@@ -122,11 +131,11 @@ protected theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Fintype ι]
   simp only [hc]
   have he : (fun n => component0S basis (metricTraceFirstTwo0STensor g T) n) =
       (fun n => ∑ i : ι, component0S basis T (Fin.cons i (Fin.cons i n))) :=
-    funext (trace_component_orthonormal g basis horth T)
+    funext (DifferentialGeometry.Geometry.Metric.trace_component_orthonormal g basis horth T)
   rw [he]
-  exact trace_ricStar (fun i j => ricciTensor g x (basis i) (basis j))
+  exact DifferentialGeometry.Geometry.Metric.trace_ricStar (fun i j => ricciTensor g x (basis i) (basis j))
     (fun i j => ricciTensor_symm g x (basis i) (basis j)) (component0S basis T) m
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.RicciFlow.Evolution
 
 end

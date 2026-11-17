@@ -232,7 +232,7 @@ theorem metricUnit_quadCont
   change Continuous (fun p : {p : TangentBundle I M //
     g.inner p.proj p.2 p.2 = 1} => tensorQuadraticForm (I := I) (M := M) (A p.1.proj) p.1.2)
   convert
-    (DifferentialGeometry.Geometry.continuous_quad02_tangentBundle
+    (DifferentialGeometry.Geometry.continuous_tensorQuadraticForm_tangentBundle
       (I := I) (M := M) A).comp continuous_subtype_val using 1
   ext p
   rfl

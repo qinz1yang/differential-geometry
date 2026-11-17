@@ -285,7 +285,7 @@ theorem stabilizer_basepoint_po_eq_image (hn : 1 ≤ n) :
     rw [h1]
     exact hA'
 
-theorem continuous_mk'_to_PO :
+theorem continuous_quotientGroupMk'_to_projectiveOrthogonalGroup :
     Continuous fun A : LorGrp n =>
       (QuotientGroup.mk' (Subgroup.center ↥(unitary (MatrixSum (Fin n) (Fin 1) ℝ))) A
         : PO n 1) :=
@@ -294,6 +294,6 @@ theorem continuous_mk'_to_PO :
 theorem isCompact_stabilizer_basepoint (hn : 1 ≤ n) :
     IsCompact {g : PO n 1 | (poMulAction hn).smul g basepointH = basepointH} := by
   rw [stabilizer_basepoint_po_eq_image hn]
-  exact isCompact_stabLorSet.image continuous_mk'_to_PO
+  exact isCompact_stabLorSet.image continuous_quotientGroupMk'_to_projectiveOrthogonalGroup
 
 end DifferentialGeometry.StabilizerCompact

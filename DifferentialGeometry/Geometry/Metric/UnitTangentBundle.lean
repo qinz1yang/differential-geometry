@@ -64,7 +64,7 @@ theorem isClosed_unitTangentBundle
   change IsClosed ((fun p : TangentBundle I M => g.inner p.proj p.2 p.2) ⁻¹' {1})
   exact isClosed_singleton.preimage (continuous_metric_quadraticForm (I := I) (M := M) g)
 
-theorem continuous_quad02_tangentBundle
+theorem continuous_tensorQuadraticForm_tangentBundle
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 2) :
     Continuous (fun p : TangentBundle I M =>

@@ -32,7 +32,7 @@ theorem mk_changeBasepoint_loopDegreeClass {X : Type*} [TopologicalSpace X]
   unfold loopRepresentativeAlong basedCircleFundamentalGroupClass loopDegreeClass
   rw [intLoop_one]
 
-theorem phi_zero_CPP2 :
+theorem homeomorphCircle_zero :
     AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) (0 : loopCircle) = 1 := by
   rw [AddCircle.homeomorphCircle_apply]
   exact AddCircle.toCircle_zero
@@ -41,14 +41,14 @@ theorem standardLoop_class :
     fundamentalGroupCircleEquivInt
       (basedCircleFundamentalGroupClass
         (⟨((AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) : loopCircle ≃ₜ Circle) :
-            C(loopCircle, Circle)), phi_zero_CPP2⟩ :
+            C(loopCircle, Circle)), homeomorphCircle_zero⟩ :
           basedCircleLoop (1 : Circle))) = Multiplicative.ofAdd (1 : ℤ) := by
   have h : basedCircleFundamentalGroupClass
         (⟨((AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) : loopCircle ≃ₜ Circle) :
-            C(loopCircle, Circle)), phi_zero_CPP2⟩ : basedCircleLoop (1 : Circle)) =
+            C(loopCircle, Circle)), homeomorphCircle_zero⟩ : basedCircleLoop (1 : Circle)) =
       FundamentalGroup.mapOfEq
         ((AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)) : C(loopCircle, Circle))
-        phi_zero_CPP2
+        homeomorphCircle_zero
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)) := by
     rw [FundamentalGroup.mapOfEq_apply]
     unfold basedCircleFundamentalGroupClass
@@ -83,10 +83,10 @@ theorem circleClass_of_lift (u : C(loopCircle, Circle)) (F : ℝ → ℝ) (hF : 
   have h2 := circleFG_conj_eq h1
   have hg : FreeLoop.fundamentalGroupRepresentative (φ : C(loopCircle, Circle)) 1 =
       basedCircleFundamentalGroupClass
-        (⟨(φ : C(loopCircle, Circle)), phi_zero_CPP2⟩ : basedCircleLoop (1 : Circle)) := by
+        (⟨(φ : C(loopCircle, Circle)), homeomorphCircle_zero⟩ : basedCircleLoop (1 : Circle)) := by
     apply circleFG_conj_eq
     have := FreeLoop.conjugacyClass_eq_mk_circleToPath (φ : C(loopCircle, Circle)) (1 : Circle)
-      (⟨(φ : C(loopCircle, Circle)), phi_zero_CPP2⟩ : basedCircleLoop (1 : Circle))
+      (⟨(φ : C(loopCircle, Circle)), homeomorphCircle_zero⟩ : basedCircleLoop (1 : Circle))
       (ContinuousMap.Homotopic.refl _)
     exact this
   rw [h2, hg, map_zpow, standardLoop_class, ← ofAdd_zsmul]

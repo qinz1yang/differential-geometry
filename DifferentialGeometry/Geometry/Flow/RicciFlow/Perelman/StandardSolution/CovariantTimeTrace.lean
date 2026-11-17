@@ -111,7 +111,7 @@ theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Finite ι] [Decidable
         (ricciTimeCorrection (g t) (metricTraceFirstTwo0STensor (g t) (T t)) + (2 : ℝ) • R) := by module
     _ = metricTraceFirstTwo0STensor (g t) Tdot +
         metricTraceFirstTwo0STensor (g t) (ricciTimeCorrection (g t) (T t)) := by
-          rw [Geometry.Metric.covariantTimeDerivWithin_metricTrace
+          rw [DifferentialGeometry.RicciFlow.Evolution.metricTraceFirstTwo_ricciTimeCorrection
             (g t) (T t) basis horth]
     _ = metricTraceFirstTwo0STensor (g t) (Tdot + ricciTimeCorrection (g t) (T t)) := (ha _ _).symm
     _ = _ := congrArg (fun V : Tensor0SSpace (s + 2) I x =>

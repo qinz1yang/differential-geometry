@@ -67,13 +67,13 @@ end General
 section Cylinder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
-abbrev JoinJets.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev JoinJets.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
 
 theorem metricCovDeriv_eq_at_height_zero_of_eq_on_negative
     (U : TopologicalSpace.Opens (Cyl (E := E)))
-    (h₁ h₂ gRef : SmoothRiemannianMetric JoinJets.IC U)
-    (heq : ∀ y : U, (y : Cyl (E := E)).2 < 0 → ∀ v w : TangentSpace JoinJets.IC y,
+    (h₁ h₂ gRef : SmoothRiemannianMetric JoinJets.CylinderModel U)
+    (heq : ∀ y : U, (y : Cyl (E := E)).2 < 0 → ∀ v w : TangentSpace JoinJets.CylinderModel y,
       h₁.inner y v w = h₂.inner y v w)
     (x : U) (hx : (x : Cyl (E := E)).2 = 0) (m : ℕ) :
     metricCovDeriv h₁ gRef m x = metricCovDeriv h₂ gRef m x := by

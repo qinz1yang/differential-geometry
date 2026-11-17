@@ -222,7 +222,7 @@ theorem isCompact_orbit_preimage_aux (hn : 1 ≤ n) (R : ℝ) :
         exact hA
       exact hge
   rw [hSeq]
-  exact hTcompact.image continuous_mk'_to_PO
+  exact hTcompact.image continuous_quotientGroupMk'_to_projectiveOrthogonalGroup
 
 private theorem properSMul_po (hn : 1 ≤ n) :
     letI := poMulAction hn

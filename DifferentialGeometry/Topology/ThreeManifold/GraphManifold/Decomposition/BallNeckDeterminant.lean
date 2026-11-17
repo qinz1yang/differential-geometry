@@ -16,7 +16,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1bB : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance BallNeckDeterminant.ballCharts :
+    ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 def ballNeckDetAmb {W : CompactCarrier.{u}} (B : PieceEmbedding W)

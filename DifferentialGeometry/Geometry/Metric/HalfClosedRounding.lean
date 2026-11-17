@@ -46,34 +46,34 @@ namespace DifferentialGeometry.Geometry.Neck.StandardCap
 open DifferentialGeometry.RicciFlow.StandardCap
 abbrev HalfClosedRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev HalfClosedRounding.S2 := Metric.sphere (0 : HalfClosedRounding.E3) 1
-abbrev HalfClosedRounding.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev HalfClosedRounding.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev HalfClosedRounding.cylinder := roundCylinderMetric (E := HalfClosedRounding.E3) (n := 2)
 abbrev D (A : ℝ) := (univ : Set HalfClosedRounding.S2) ×ˢ Ioc (-A) 0
-theorem factor_smooth : ContMDiff HalfClosedRounding.IC 𝓘(ℝ) ∞
+theorem factor_smooth : ContMDiff HalfClosedRounding.CylinderModel 𝓘(ℝ) ∞
     (fun q : HalfClosedRounding.S2 × ℝ => conformalFactor q.2) :=
   contDiff_conformalFactor.contMDiff.comp contMDiff_snd
 theorem interior_subset (A : ℝ) : (roundingCollar A : Set (HalfClosedRounding.S2 × ℝ)) ⊆ D A :=
   fun _q hq => ⟨mem_univ _, hq.1, hq.2.le⟩
 
-def roundingMetricOn {A : ℝ} (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A)) :
-    SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A) :=
+def roundingMetricOn {A : ℝ} (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A)) :
+    SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A) :=
   h.conformal (fun q : HalfClosedRounding.S2 × ℝ => conformalFactor q.2) factor_smooth.contMDiffOn
 
 @[simp] theorem roundingMetricOn_inner {A : ℝ}
-    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A)) (q : HalfClosedRounding.S2 × ℝ)
-    (v w : TangentSpace HalfClosedRounding.IC q) :
+    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A)) (q : HalfClosedRounding.S2 × ℝ)
+    (v w : TangentSpace HalfClosedRounding.CylinderModel q) :
     (roundingMetricOn h).inner q v w = Real.exp (2 * conformalFactor q.2) * h.inner q v w := rfl
 
 theorem roundingMetricOn_restrictOpen {A : ℝ}
-    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A)) :
+    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A)) :
     (roundingMetricOn h).restrictOpen (roundingCollar A) (interior_subset A) =
       roundingMetric A (h.restrictOpen (roundingCollar A) (interior_subset A)) := by
   exact h.conformal_restrictOpen (fun q : HalfClosedRounding.S2 × ℝ => conformalFactor q.2)
     factor_smooth.contMDiffOn (roundingCollar A) (interior_subset A)
 
 theorem halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero {A : ℝ}
-    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A))
-    (gRef : SmoothRiemannianMetric HalfClosedRounding.IC (HalfClosedRounding.S2 × ℝ))
+    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A))
+    (gRef : SmoothRiemannianMetric HalfClosedRounding.CylinderModel (HalfClosedRounding.S2 × ℝ))
     (q : HalfClosedRounding.S2 × ℝ) (hq : q ∈ D A) (hz : q.2 = 0) (m : ℕ) :
     (roundingMetricOn h).halfClosedCovDeriv gRef m q hq =
       h.halfClosedCovDeriv gRef m q hq := by
@@ -82,9 +82,9 @@ theorem halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero {A : ℝ}
       (S := HalfClosedRounding.S2) (I := 𝓡 2) (A := A)
       h.inner h.contMDiffOn h.symm h.pos q hq
   let F : U → ℝ := fun y => conformalFactor (y : HalfClosedRounding.S2 × ℝ).2
-  have hF : ContMDiff HalfClosedRounding.IC 𝓘(ℝ) ∞ F :=
+  have hF : ContMDiff HalfClosedRounding.CylinderModel 𝓘(ℝ) ∞ F :=
     contDiff_conformalFactor.contMDiff.comp
-      (contMDiff_snd.comp (contMDiff_subtype_val (I := HalfClosedRounding.IC) (U := U)))
+      (contMDiff_snd.comp (contMDiff_subtype_val (I := HalfClosedRounding.CylinderModel) (U := U)))
   let kt := conformalMetricOfContDiff k F hF
   exact ((roundingMetricOn h).halfClosedCovDeriv_eq_local gRef U kt
       (fun y hy v w => (conformalMetricOfContDiff_inner k F hF y v w).trans
@@ -96,7 +96,7 @@ theorem halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero {A : ℝ}
       (h.halfClosedCovDeriv_eq_local gRef U k hk m q hq hqU).symm)
 
 theorem halfClosedDerivENormSup_eq_roundingCollar {A : ℝ}
-    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A)) (p : ℕ) :
+    (h : SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A)) (p : ℕ) :
     h.halfClosedDerivENormSup HalfClosedRounding.cylinder HalfClosedRounding.cylinder p =
       metricDerivENormSupOn univ p
         (h.restrictOpen (roundingCollar A) (interior_subset A))
@@ -119,7 +119,7 @@ theorem exists_conformal_rounding :
           max |conformalFactor z| |deriv conformalFactor z| ≤
             εrd * (-deriv (deriv conformalFactor) z)) ∧
       intervalDerivativeNorm contDiff_conformalFactor 2 (-A) 0 < εrd ∧
-      ∀ h : SmoothRiemannianMetricOn (I := HalfClosedRounding.IC) (D A),
+      ∀ h : SmoothRiemannianMetricOn (I := HalfClosedRounding.CylinderModel) (D A),
         h.halfClosedDerivENormSup HalfClosedRounding.cylinder HalfClosedRounding.cylinder 2 < ENNReal.ofReal εrd →
         let g := h.restrictOpen (roundingCollar A) (interior_subset A)
         let gRound := (roundingMetricOn h).restrictOpen (roundingCollar A) (interior_subset A)
@@ -130,7 +130,7 @@ theorem exists_conformal_rounding :
                 crd * (-deriv (deriv conformalFactor) (x : HalfClosedRounding.S2 × ℝ).2) ≤
               2 * leastCurvatureOperatorEigenvalueAt gRound x
                 (metricAlgebraicCurvatureTensorAt gRound x)) ∧
-          ∀ (gRef : SmoothRiemannianMetric HalfClosedRounding.IC (HalfClosedRounding.S2 × ℝ))
+          ∀ (gRef : SmoothRiemannianMetric HalfClosedRounding.CylinderModel (HalfClosedRounding.S2 × ℝ))
             (q : HalfClosedRounding.S2 × ℝ) (hq : q ∈ D A), q.2 = 0 → ∀ m : ℕ,
             (roundingMetricOn h).halfClosedCovDeriv gRef m q hq =
               h.halfClosedCovDeriv gRef m q hq := by

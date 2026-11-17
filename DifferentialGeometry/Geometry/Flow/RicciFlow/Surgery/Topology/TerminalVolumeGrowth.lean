@@ -46,7 +46,7 @@ theorem volume_le_exp_mul_initial {K : ℝ}
       ({ base := { metric := G.flow.base.metric } } :
         SolutionOn (I := ThreeModel) (M := P.Carrier) D) at h
     exact h
-  exact DifferentialGeometry.PDE.RicciFlow.volume_le_exp_mul_volume_of_scalar_lower_bound
+  exact DifferentialGeometry.RicciFlow.volume_le_exp_mul_volume_of_scalar_lower_bound
     (I := ThreeModel) (M := P.Carrier) (g := G.flow.base.metric) (a := a) (t := t) (K := K)
     ht.1 (fun r hr x => hscalar r ⟨hr.1, lt_of_le_of_lt hr.2 ht.2⟩ x) hflow
 

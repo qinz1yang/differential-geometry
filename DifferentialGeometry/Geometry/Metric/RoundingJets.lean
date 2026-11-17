@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
-abbrev RoundingJets.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev RoundingJets.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
 
 omit [InnerProductSpace ℝ E] [Fact (Module.finrank ℝ E = 2 + 1)] in
@@ -32,12 +32,12 @@ private theorem positive_height_closure (U : TopologicalSpace.Opens (Cyl (E := E
 
 theorem metricCovDeriv_conformalFactor_eq_at_height_zero
     (U : TopologicalSpace.Opens (Cyl (E := E)))
-    (h gRef : SmoothRiemannianMetric RoundingJets.IC U) (x : U)
+    (h gRef : SmoothRiemannianMetric RoundingJets.CylinderModel U) (x : U)
     (hx : (x : Cyl (E := E)).2 = 0) (m : ℕ) :
     metricCovDeriv
         (conformalMetricOfContDiff h (fun y : U => conformalFactor (y : Cyl (E := E)).2)
           (contDiff_conformalFactor.contMDiff.comp
-            (contMDiff_snd.comp (contMDiff_subtype_val (I := RoundingJets.IC) (U := U)))))
+            (contMDiff_snd.comp (contMDiff_subtype_val (I := RoundingJets.CylinderModel) (U := U)))))
         gRef m x = metricCovDeriv h gRef m x := by
   classical
   let : FiniteDimensional ℝ E := FiniteDimensional.of_finrank_pos (by
@@ -48,7 +48,7 @@ theorem metricCovDeriv_conformalFactor_eq_at_height_zero
       isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)⟩
   let h' := conformalMetricOfContDiff h (fun y : U => conformalFactor (y : Cyl (E := E)).2)
     (contDiff_conformalFactor.contMDiff.comp
-      (contMDiff_snd.comp (contMDiff_subtype_val (I := RoundingJets.IC) (U := U))))
+      (contMDiff_snd.comp (contMDiff_subtype_val (I := RoundingJets.CylinderModel) (U := U))))
   change metricCovDeriv h' gRef m x = metricCovDeriv h gRef m x
   have hxV : x ∈ closure (V : Set U) := by
     change x ∈ closure {y : U | 0 < (y : Cyl (E := E)).2}

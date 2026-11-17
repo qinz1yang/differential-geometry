@@ -54,10 +54,10 @@ open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev GrowingInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev GrowingInitialCylinderCharts.S2 := Metric.sphere (0 : GrowingInitialCylinderCharts.E3) 1
-abbrev GrowingInitialCylinderCharts.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev GrowingInitialCylinderCharts.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 def initialPolarDiffeomorph (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ) :
-    PartialDiffeomorph GrowingInitialCylinderCharts.IC (𝓡 3) (GrowingInitialCylinderCharts.S2 × ℝ) GrowingInitialCylinderCharts.E3 ∞ :=
+    PartialDiffeomorph GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (GrowingInitialCylinderCharts.S2 × ℝ) GrowingInitialCylinderCharts.E3 ∞ :=
   (roundCylinderDiffeomorph (n := 2) e a).toPartialDiffeomorph.trans
     (euclideanPolarDiffeomorph (n := 2))
 
@@ -97,11 +97,11 @@ theorem initialPolarDiffeomorph_symm_height (e : GrowingInitialCylinderCharts.E3
   rw [roundCylinderDiffeomorph_symm_apply, euclideanPolarDiffeomorph_symm_snd hx]
 
 private theorem initialPolarDiffeomorph_mfderiv (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
-    (q : GrowingInitialCylinderCharts.S2 × ℝ) (v : TangentSpace GrowingInitialCylinderCharts.IC q) :
-    mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialPolarDiffeomorph e a) q v =
-      mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) euclideanPolarMap (roundCylinderDiffeomorph (n := 2) e a q)
-        (mfderiv GrowingInitialCylinderCharts.IC GrowingInitialCylinderCharts.IC (roundCylinderDiffeomorph (n := 2) e a) q v) := by
-  change mfderiv GrowingInitialCylinderCharts.IC (𝓡 3)
+    (q : GrowingInitialCylinderCharts.S2 × ℝ) (v : TangentSpace GrowingInitialCylinderCharts.CylinderModel q) :
+    mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q v =
+      mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) euclideanPolarMap (roundCylinderDiffeomorph (n := 2) e a q)
+        (mfderiv GrowingInitialCylinderCharts.CylinderModel GrowingInitialCylinderCharts.CylinderModel (roundCylinderDiffeomorph (n := 2) e a) q v) := by
+  change mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3)
     (euclideanPolarMap ∘ roundCylinderDiffeomorph (n := 2) e a) q v = _
   rw [mfderiv_comp q
     (euclideanPolarMap_smooth.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
@@ -109,10 +109,10 @@ private theorem initialPolarDiffeomorph_mfderiv (e : GrowingInitialCylinderChart
     ContinuousLinearMap.comp_apply]
 
 theorem initialPolarDiffeomorph_metric_inner (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
-    (q : GrowingInitialCylinderCharts.S2 × ℝ) (hq : transitionEnd ≤ a + q.2) (v w : TangentSpace GrowingInitialCylinderCharts.IC q) :
+    (q : GrowingInitialCylinderCharts.S2 × ℝ) (hq : transitionEnd ≤ a + q.2) (v w : TangentSpace GrowingInitialCylinderCharts.CylinderModel q) :
     metric.inner (initialPolarDiffeomorph e a q)
-      (mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialPolarDiffeomorph e a) q v)
-      (mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialPolarDiffeomorph e a) q w) =
+      (mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q v)
+      (mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q w) =
       (roundCylinderMetric (E := GrowingInitialCylinderCharts.E3) (n := 2)).inner q v w := by
   rw [initialPolarDiffeomorph_mfderiv, initialPolarDiffeomorph_mfderiv]
   change metric.inner (euclideanPolarMap (roundCylinderDiffeomorph (n := 2) e a q))
@@ -120,7 +120,7 @@ theorem initialPolarDiffeomorph_metric_inner (e : GrowingInitialCylinderCharts.E
   rw [metric_polar_pullback_cylindrical _ (by
     simpa only [roundCylinderDiffeomorph_apply] using hq)]
   have h := congrArg
-    (fun g : SmoothRiemannianMetric GrowingInitialCylinderCharts.IC (GrowingInitialCylinderCharts.S2 × ℝ) => g.inner q v w)
+    (fun g : SmoothRiemannianMetric GrowingInitialCylinderCharts.CylinderModel (GrowingInitialCylinderCharts.S2 × ℝ) => g.inner q v w)
     (pullback_roundCylinderMetric_roundCylinderDiffeomorph (n := 2) e a)
   rw [Diffeomorph.pullbackMetric_inner] at h
   exact h
@@ -141,7 +141,7 @@ def initialCylinderImage (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] Gro
 
 def initialCylinderChart (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
-    openCylinder L ≃ₘ⟮GrowingInitialCylinderCharts.IC, 𝓡 3⟯ initialCylinderImage e a L hfit :=
+    openCylinder L ≃ₘ⟮GrowingInitialCylinderCharts.CylinderModel, 𝓡 3⟯ initialCylinderImage e a L hfit :=
   PartialDiffeomorph.toOpensDiffeo (initialPolarDiffeomorph e a)
     (openCylinder_subset_polar_source e hfit)
 
@@ -182,12 +182,12 @@ theorem initialCylinderChart_pullback (e : GrowingInitialCylinderCharts.E3 ≃�
   intro q v w
   rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
     SmoothRiemannianMetric.restrictOpen_inner, initialCylinderChart_apply]
-  rw [show mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialCylinderChart e a L hfit) q v =
-      mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialPolarDiffeomorph e a) q.val v from
+  rw [show mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialCylinderChart e a L hfit) q v =
+      mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q.val v from
     PartialDiffeomorph.mfderiv_toOpensDiffeo _
       (openCylinder_subset_polar_source e hfit) q v]
-  rw [show mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialCylinderChart e a L hfit) q w =
-      mfderiv GrowingInitialCylinderCharts.IC (𝓡 3) (initialPolarDiffeomorph e a) q.val w from
+  rw [show mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialCylinderChart e a L hfit) q w =
+      mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q.val w from
     PartialDiffeomorph.mfderiv_toOpensDiffeo _
       (openCylinder_subset_polar_source e hfit) q w]
   exact initialPolarDiffeomorph_metric_inner e a q.val (by linarith [q.property.1]) v w

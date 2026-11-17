@@ -16,19 +16,19 @@ open scoped Manifold ContDiff InnerProductSpace
 
 namespace DifferentialGeometry.Topology
 
-abbrev SphereLinearIsometry.W4 := EuclideanSpace ℝ (Fin 4)
-abbrev T3 := Metric.sphere (0 : SphereLinearIsometry.W4) 1
+abbrev SphereLinearIsometry.EuclideanSpace4 := EuclideanSpace ℝ (Fin 4)
+abbrev T3 := Metric.sphere (0 : SphereLinearIsometry.EuclideanSpace4) 1
 
-noncomputable def sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.W4 ≃ₗᵢ[ℝ] SphereLinearIsometry.W4) :
+noncomputable def sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.EuclideanSpace4 ≃ₗᵢ[ℝ] SphereLinearIsometry.EuclideanSpace4) :
     T3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ T3 where
   toFun x := ⟨A x, by
-    have hx : ‖(x : SphereLinearIsometry.W4)‖ = 1 := by
-      rw [← dist_zero_right (x : SphereLinearIsometry.W4)]
+    have hx : ‖(x : SphereLinearIsometry.EuclideanSpace4)‖ = 1 := by
+      rw [← dist_zero_right (x : SphereLinearIsometry.EuclideanSpace4)]
       exact Metric.mem_sphere.mp x.2
     rw [Metric.mem_sphere, dist_zero_right, A.norm_map, hx]⟩
   invFun y := ⟨A.symm y, by
-    have hy : ‖(y : SphereLinearIsometry.W4)‖ = 1 := by
-      rw [← dist_zero_right (y : SphereLinearIsometry.W4)]
+    have hy : ‖(y : SphereLinearIsometry.EuclideanSpace4)‖ = 1 := by
+      rw [← dist_zero_right (y : SphereLinearIsometry.EuclideanSpace4)]
       exact Metric.mem_sphere.mp y.2
     rw [Metric.mem_sphere, dist_zero_right, A.symm.norm_map, hy]⟩
   left_inv x := by ext; simp
@@ -40,19 +40,19 @@ noncomputable def sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.W4 �
     apply ContMDiff.codRestrict_sphere
     exact (A.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiff).comp contMDiff_coe_sphere
 
-theorem mfderiv_coe_sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.W4 ≃ₗᵢ[ℝ] SphereLinearIsometry.W4) (x : T3)
+theorem mfderiv_coe_sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.EuclideanSpace4 ≃ₗᵢ[ℝ] SphereLinearIsometry.EuclideanSpace4) (x : T3)
     (v : TangentSpace (𝓡 3) x) :
-    mfderiv (𝓡 3) 𝓘(ℝ, SphereLinearIsometry.W4) (Subtype.val : T3 → SphereLinearIsometry.W4)
+    mfderiv (𝓡 3) 𝓘(ℝ, SphereLinearIsometry.EuclideanSpace4) (Subtype.val : T3 → SphereLinearIsometry.EuclideanSpace4)
         (sphereLinearIsometryDiffeomorph A x)
         (mfderiv (𝓡 3) (𝓡 3) (sphereLinearIsometryDiffeomorph A) x v) =
-      (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.W4 → SphereLinearIsometry.W4)
-        (mfderiv (𝓡 3) 𝓘(ℝ, SphereLinearIsometry.W4) (Subtype.val : T3 → SphereLinearIsometry.W4) x v) := by
+      (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.EuclideanSpace4 → SphereLinearIsometry.EuclideanSpace4)
+        (mfderiv (𝓡 3) 𝓘(ℝ, SphereLinearIsometry.EuclideanSpace4) (Subtype.val : T3 → SphereLinearIsometry.EuclideanSpace4) x v) := by
   set f := sphereLinearIsometryDiffeomorph A with hf
   have hc := mfderiv_comp_apply (x := x)
     ((contMDiff_coe_sphere (n := 3) (m := ∞)).mdifferentiableAt (by simp))
     (f.contMDiff.mdifferentiableAt (by simp)) v
-  have hfun : (Subtype.val : T3 → SphereLinearIsometry.W4) ∘ f =
-      (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.W4 →L[ℝ] SphereLinearIsometry.W4) ∘ (Subtype.val : T3 → SphereLinearIsometry.W4) := by
+  have hfun : (Subtype.val : T3 → SphereLinearIsometry.EuclideanSpace4) ∘ f =
+      (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.EuclideanSpace4 →L[ℝ] SphereLinearIsometry.EuclideanSpace4) ∘ (Subtype.val : T3 → SphereLinearIsometry.EuclideanSpace4) := by
     funext y
     rfl
   rw [hfun] at hc
@@ -64,15 +64,15 @@ theorem mfderiv_coe_sphereLinearIsometryDiffeomorph (A : SphereLinearIsometry.W4
   exact hc.symm
 
 theorem sphereOutwardDeterminant_sphereLinearIsometryDiffeomorph
-    (A : SphereLinearIsometry.W4 ≃ₗᵢ[ℝ] SphereLinearIsometry.W4) (x : T3) (b : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x)) :
+    (A : SphereLinearIsometry.EuclideanSpace4 ≃ₗᵢ[ℝ] SphereLinearIsometry.EuclideanSpace4) (x : T3) (b : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x)) :
     sphereOutwardDeterminant 3 (sphereLinearIsometryDiffeomorph A x)
         (b.map ((sphereLinearIsometryDiffeomorph A).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv) =
-      LinearMap.det (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.W4 →ₗ[ℝ] SphereLinearIsometry.W4) *
+      LinearMap.det (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.EuclideanSpace4 →ₗ[ℝ] SphereLinearIsometry.EuclideanSpace4) *
         sphereOutwardDeterminant 3 x b := by
   classical
   set f := sphereLinearIsometryDiffeomorph A with hf
-  let B : Basis (Fin 4) ℝ SphereLinearIsometry.W4 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
+  let B : Basis (Fin 4) ℝ SphereLinearIsometry.EuclideanSpace4 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
   let D : TangentSpace (𝓡 3) x ≃ₗ[ℝ] TangentSpace (𝓡 3) (f x) :=
     (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
   let c : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) (f x)) := b.map D
@@ -82,19 +82,19 @@ theorem sphereOutwardDeterminant_sphereLinearIsometryDiffeomorph
     rw [hck]
     exact congrArg (fun (L : TangentSpace (𝓡 3) x →L[ℝ] TangentSpace (𝓡 3) (f x)) => L (b k))
       (Diffeomorph.mfderivToContinuousLinearEquiv_coe f (by simp))
-  let xframe : Fin 4 → SphereLinearIsometry.W4 := fun j => Fin.cases (x : SphereLinearIsometry.W4)
-    (fun k => NormedSpace.fromTangentSpace (x : SphereLinearIsometry.W4)
-      (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : T3 → SphereLinearIsometry.W4) x (b k))) j
-  let rframe : Fin 4 → SphereLinearIsometry.W4 := fun j => Fin.cases ((f x : T3) : SphereLinearIsometry.W4)
-    (fun k => NormedSpace.fromTangentSpace ((f x : T3) : SphereLinearIsometry.W4)
-      (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : T3 → SphereLinearIsometry.W4) (f x) (c k))) j
+  let xframe : Fin 4 → SphereLinearIsometry.EuclideanSpace4 := fun j => Fin.cases (x : SphereLinearIsometry.EuclideanSpace4)
+    (fun k => NormedSpace.fromTangentSpace (x : SphereLinearIsometry.EuclideanSpace4)
+      (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : T3 → SphereLinearIsometry.EuclideanSpace4) x (b k))) j
+  let rframe : Fin 4 → SphereLinearIsometry.EuclideanSpace4 := fun j => Fin.cases ((f x : T3) : SphereLinearIsometry.EuclideanSpace4)
+    (fun k => NormedSpace.fromTangentSpace ((f x : T3) : SphereLinearIsometry.EuclideanSpace4)
+      (mfderiv (𝓡 3) (𝓡 4) (Subtype.val : T3 → SphereLinearIsometry.EuclideanSpace4) (f x) (c k))) j
   have hxdet : sphereOutwardDeterminant 3 x b = B.det xframe := by
     rw [Module.Basis.det_apply]
     rfl
   have hrdet : sphereOutwardDeterminant 3 (f x) c = B.det rframe := by
     rw [Module.Basis.det_apply]
     rfl
-  have hframe : (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.W4 →ₗ[ℝ] SphereLinearIsometry.W4) ∘ xframe = rframe := by
+  have hframe : (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.EuclideanSpace4 →ₗ[ℝ] SphereLinearIsometry.EuclideanSpace4) ∘ xframe = rframe := by
     funext j
     refine Fin.cases ?_ ?_ j
     · simp only [Function.comp_apply, xframe, rframe, Fin.cases_zero]
@@ -104,9 +104,9 @@ theorem sphereOutwardDeterminant_sphereLinearIsometryDiffeomorph
       rw [hc k, mfderiv_coe_sphereLinearIsometryDiffeomorph A x (b k)]
       rfl
   rw [hxdet, hrdet, ← Module.Basis.det_comp B
-    (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.W4 →ₗ[ℝ] SphereLinearIsometry.W4) xframe, hframe]
+    (A.toContinuousLinearEquiv.toContinuousLinearMap : SphereLinearIsometry.EuclideanSpace4 →ₗ[ℝ] SphereLinearIsometry.EuclideanSpace4) xframe, hframe]
 
-theorem sphereReflectionDiffeomorph_preservesOrientation_opposite (v : SphereLinearIsometry.W4) (hv : v ≠ 0) :
+theorem sphereReflectionDiffeomorph_preservesOrientation_opposite (v : SphereLinearIsometry.EuclideanSpace4) (hv : v ≠ 0) :
     (sphereLinearIsometryDiffeomorph ((ℝ ∙ v)ᗮ.reflection)).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)).opposite := by
   intro x
@@ -126,10 +126,10 @@ theorem sphereReflectionDiffeomorph_preservesOrientation_opposite (v : SphereLin
     (sphereOrientation_characterization 3 (by decide) x b).mp hb
   have hdet : LinearMap.det
       ((((ℝ ∙ v)ᗮ.reflection).toContinuousLinearEquiv.toContinuousLinearMap :
-        SphereLinearIsometry.W4 →L[ℝ] SphereLinearIsometry.W4) : SphereLinearIsometry.W4 →ₗ[ℝ] SphereLinearIsometry.W4) = -1 := by
+        SphereLinearIsometry.EuclideanSpace4 →L[ℝ] SphereLinearIsometry.EuclideanSpace4) : SphereLinearIsometry.EuclideanSpace4 →ₗ[ℝ] SphereLinearIsometry.EuclideanSpace4) = -1 := by
     have h := Submodule.det_reflection (𝕜 := ℝ) (K := (ℝ ∙ v)ᗮ)
     have hcoe : ((((ℝ ∙ v)ᗮ.reflection).toContinuousLinearEquiv.toContinuousLinearMap :
-        SphereLinearIsometry.W4 →L[ℝ] SphereLinearIsometry.W4) : SphereLinearIsometry.W4 →ₗ[ℝ] SphereLinearIsometry.W4) = ((ℝ ∙ v)ᗮ.reflection).toLinearMap := rfl
+        SphereLinearIsometry.EuclideanSpace4 →L[ℝ] SphereLinearIsometry.EuclideanSpace4) : SphereLinearIsometry.EuclideanSpace4 →ₗ[ℝ] SphereLinearIsometry.EuclideanSpace4) = ((ℝ ∙ v)ᗮ.reflection).toLinearMap := rfl
     rw [hcoe]
     rw [Submodule.orthogonal_orthogonal, finrank_span_singleton hv] at h
     simpa using h
@@ -154,7 +154,7 @@ theorem standardThreeSphere_orientationReversing_diffeomorph :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       standardThreeSphere.opposite.toClosedOrientedManifold
       standardThreeSphere.toClosedOrientedManifold) := by
-  let v : SphereLinearIsometry.W4 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis 0
+  let v : SphereLinearIsometry.EuclideanSpace4 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis 0
   have hv : v ≠ 0 := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.ne_zero 0
   refine ⟨⟨(sphereLinearIsometryDiffeomorph ((ℝ ∙ v)ᗮ.reflection)).symm, ?_⟩⟩
   have h := Diffeomorph.preservesOrientation_symm
