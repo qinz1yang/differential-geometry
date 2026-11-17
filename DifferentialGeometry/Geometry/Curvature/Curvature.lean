@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Neck.TipCurvature
 public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 @[expose] public section
 
@@ -176,5 +178,20 @@ theorem secLower_zero_of_nonnegCone_flow {M : Type*} [TopologicalSpace M]
       algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
     ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ :=
   fun t ht => secLower_zero_of_nonnegCone (g t) (h t ht)
+
+theorem secLower_zero_euclideanMetric (U : Set ThreeSpace) :
+    SecLower (euclideanMetric (E := ThreeSpace)) 0 U := by
+  intro x _ v w
+  rw [DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero x]
+  simp
+
+theorem secLower_zero_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
+    (U : Set ThreeSpace) :
+    SecLower
+      (DifferentialGeometry.scaleMetric (I := Topology.Manifold.ThreeSpaceModel) c hc (euclideanMetric (E := ThreeSpace)))
+      0 U :=
+  (DifferentialGeometry.Geometry.Curvature.DimensionThree.secLower_scaleMetric_iff hc
+    (euclideanMetric (E := ThreeSpace)) U).mpr
+    (by simpa using secLower_zero_euclideanMetric U)
 
 end DifferentialGeometry.Geometry.Curvature

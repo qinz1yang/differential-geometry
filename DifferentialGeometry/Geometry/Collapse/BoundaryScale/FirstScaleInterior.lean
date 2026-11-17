@@ -29,23 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-theorem exists_ballVolume_gt_cube_of_isometricOn
-    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric J M)
-    (hg : RiemannianMetricComplete (I := J) g) (hdim : Module.finrank ℝ F = 3)
-    (Φ : PartialDiffeomorph I J N M ∞)
-    (hmetric : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,
-      h.inner x v w = g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
-    (p : N) {R : ℝ} (hR : 0 < R) (hball : riemannianBallOf h p R ⊆ Φ.source)
-    {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :
-    ∃ a > 0, ∀ r, 0 < r → r ≤ a → w * r ^ 3 < (ballVolume h p r).toReal := by
-  let : NeZero (Module.finrank ℝ F) := ⟨by rw [hdim]; norm_num⟩
-  have hwc' : w < euclideanUnitBallVolume (Module.finrank ℝ F) := by
-    rw [hdim, euclideanUnitBallVolume_three_eq]
-    exact hwc
-  have h := DifferentialGeometry.Geometry.Metric.exists_ballVolume_gt_cube_of_isometricOn
-    (I := I) (J := J) h g hg Φ hmetric p hR hball hw hwc'
-  simpa only [hdim, DifferentialGeometry.Geometry.Collapse.ballVolume] using h
-
 end Transfer
 
 section Carrier

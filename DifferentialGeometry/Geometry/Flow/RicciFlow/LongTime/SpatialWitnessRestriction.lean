@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTransfer
 public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -1,7 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 
 @[expose] public section
 
@@ -319,5 +322,47 @@ theorem abs_edist_map_sub_le_of_metric_close
   refine ⟨hfinh, abs_sub_le_iff.mpr ⟨?_, ?_⟩⟩
   · nlinarith only [hau', hεd]
   · nlinarith only [hal, hεd]
+
+namespace Comparison
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+variable {g : SmoothRiemannianMetric ThreeSpaceModel M}
+variable {h : SmoothRiemannianMetric ThreeSpaceModel N}
+
+omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
+theorem metricDistance_le_of_isometryOn
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
+      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
+    {x : N} {R : ℝ} (hcpt : IsCompact (riemannianClosedBallOf h x R))
+    (hsrc : riemannianClosedBallOf h x R ⊆ e.source) {y : N} (hy : y ∈ e.source)
+    (hyR : e y ∈ riemannianBallOf g (e x) R) :
+    metricDistance h x y ≤ metricDistance g (e x) (e y) := by
+  have hlt : riemannianEDistOf g (e x) (e y) < ENNReal.ofReal R := hyR
+  have hfin : riemannianEDistOf g (e x) (e y) ≠ ⊤ := ne_top_of_lt hlt
+  let d := (riemannianEDistOf g (e x) (e y)).toReal
+  have hd : 0 ≤ d := ENNReal.toReal_nonneg
+  have hdR : d < R := ENNReal.toReal_lt_of_lt_ofReal hlt
+  have hmem : e y ∈ riemannianClosedBallOf g (e x) d := by
+    change riemannianEDistOf g (e x) (e y) ≤ ENNReal.ofReal d
+    rw [show ENNReal.ofReal d = riemannianEDistOf g (e x) (e y) from
+      ENNReal.ofReal_toReal hfin]
+  have hres := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower
+    h g e x (r := d) (L := 1) (R := R) hd (by norm_num) (by simpa using hdR) hcpt hsrc
+    (fun z hz v => by
+      rw [one_pow, one_mul]
+      exact (hiso z (hsrc hz) v v).symm.le) (e y) hmem
+  have hy' := hres.2
+  have hyy : e.symm (e y) = y := e.left_inv' hy
+  rw [hyy, one_mul] at hy'
+  exact ENNReal.toReal_le_of_le_ofReal hd hy'
+
+end Comparison
 
 end DifferentialGeometry.Geometry.Metric

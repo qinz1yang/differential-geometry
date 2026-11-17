@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSpatialNeckTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSourceRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredScalarBoundReduction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
 
 @[expose] public section
@@ -29,17 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
-theorem _root_.DifferentialGeometry.Geometry.Curvature.sectional_nonnegative_of_secLower_zero
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (h : SecLower g 0 univ) : HasNonnegativeSectionalCurvature g := by
-  apply (hasNonnegativeSectionalCurvature_iff g).mpr
-  intro x v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
-    funext i
-    fin_cases i <;> simp [vec4]
-  simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using h x (mem_univ x) v w
 
 theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
     (kappa : ℝ) {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
@@ -80,7 +70,7 @@ theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
     rw [hcanonical i]
     exact canonicalSourceData_referenceMetric_eq_limitMetric F i
   have hsec : HasNonnegativeSectionalCurvature P.metric :=
-    sectional_nonnegative_of_secLower_zero P.metric (B.nonnegative s hs)
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero P.metric (B.nonnegative s hs)
   let q := B.solution.scalar s y
   have hqpos : 0 < q := by dsimp [q]; linarith
   let m := (Lmin + Lmax) / 2

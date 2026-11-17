@@ -2,6 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 
 @[expose] public section
 
@@ -140,5 +144,38 @@ theorem metricRm04StandardAt_eq_of_partialDiffeomorph_restriction
       PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x c,
     show mfderiv I J Ψ x d = mfderiv I J Phi x.val d from
       PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x d]
+
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+variable {g : SmoothRiemannianMetric ThreeSpaceModel M}
+variable {h : SmoothRiemannianMetric ThreeSpaceModel N}
+
+omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
+theorem metricScalarAt_eq_of_isometryOn
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
+      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
+    {z : N} (hz : z ∈ e.source) : metricScalarAt g (e z) = metricScalarAt h z := by
+  let U : TopologicalSpace.Opens N := ⟨e.source, e.open_source⟩
+  let : IsManifold ThreeSpaceModel 1 U := IsManifold.of_le (n := ∞) (by decide)
+  let : BoundarylessManifold ThreeSpaceModel U :=
+    DifferentialGeometry.Topology.Manifold.boundarylessManifold_of_forall_isInteriorPoint U
+      (fun y _ => BoundarylessManifold.isInteriorPoint (I := ThreeSpaceModel) (x := y))
+  have h1 := CheegerGromovCompactness.metricScalarAt_eq_of_partialDiffeomorph_restriction
+    (I := ThreeSpaceModel) e U (fun x hx => hx) (h.restrictOpen U) g
+    (fun x v w => (hiso x x.2 v w).symm) ⟨z, hz⟩
+  have h2 := DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
+    (I := ThreeSpaceModel) h U ⟨z, hz⟩
+  exact h1.symm.trans h2
 
 end DifferentialGeometry.Geometry.Curvature

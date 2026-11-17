@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarSpatialNeck
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
 
@@ -61,7 +62,7 @@ theorem exists_far_point_separating_neck
   let _ : ConnectedSpace L.space.M := L.connected
   let _ : NoncompactSpace L.space.M := ⟨fun h => hnoncompact (isCompact_univ_iff.mp h)⟩
   have hcomplete0 : RiemannianMetricComplete L.space.metric := ⟨L.complete.complete⟩
-  have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
+  have hsec0 := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero L.space.metric L.nonnegative
   obtain ⟨Rn, hRn, hcenter⟩ := hneck heps X L hnoncompact D hD p
   obtain ⟨Rs, Cs, hRs, hCs, hsep⟩ := hseparate L.space.M L.space.metric hcomplete0 hsec0 p D hD
   obtain ⟨Cd, hCd, hdiam⟩ := Neck.exists_uniform_spatial_neck_core_diameter (M := L.space.M)
@@ -98,7 +99,7 @@ theorem exists_far_point_separating_neck
   obtain ⟨neck⟩ := hcenter J B s hs (hdist s hs) y hyn hq4
   have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) :=
     ⟨(B.complete s hs).complete⟩
-  have hsec := sectional_nonnegative_of_secLower_zero
+  have hsec := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero
     (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hsep (B.solution.base.metric s) hcomplete hsec
     (2 * alpha) y neck hatol (hdist s hs) hys hqs (Metric.metricDistance L.space.metric p y)

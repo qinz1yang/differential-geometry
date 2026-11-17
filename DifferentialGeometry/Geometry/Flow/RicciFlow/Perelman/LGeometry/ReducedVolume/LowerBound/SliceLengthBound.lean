@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.FiniteCoverLengthBound
 
 @[expose] public section
@@ -15,42 +16,6 @@ open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-
-theorem sqrt_gap_low
-    {a₀ a₁ a omega T : Real} (ha₀a₁ : a₀ < a₁) (ha₁a : a₁ < a)
-    (haomega : a < omega) (haT : a ≤ T) (hTomega : T ≤ omega) :
-    0 < (a₁ - a₀) / (2 * Real.sqrt (omega - a₀)) ∧
-      (a₁ - a₀) / (2 * Real.sqrt (omega - a₀)) ≤
-        Real.sqrt (T - a₀) - Real.sqrt (T - a₁) := by
-  have hTa₀ : 0 < T - a₀ := by linarith
-  have hTa₁ : 0 < T - a₁ := by linarith
-  have homegaa₀ : 0 < omega - a₀ := by linarith
-  have hbpos : 0 < Real.sqrt (T - a₀) := Real.sqrt_pos.2 hTa₀
-  have hcpos : 0 < Real.sqrt (T - a₁) := Real.sqrt_pos.2 hTa₁
-  have hBpos : 0 < Real.sqrt (omega - a₀) :=
-    Real.sqrt_pos.2 homegaa₀
-  have hcsq : (Real.sqrt (T - a₁)) ^ 2 = T - a₁ :=
-    Real.sq_sqrt hTa₁.le
-  have hbsq : (Real.sqrt (T - a₀)) ^ 2 = T - a₀ :=
-    Real.sq_sqrt hTa₀.le
-  have hcb : Real.sqrt (T - a₁) ≤ Real.sqrt (T - a₀) :=
-    Real.sqrt_le_sqrt (by linarith)
-  have hbB : Real.sqrt (T - a₀) ≤ Real.sqrt (omega - a₀) :=
-    Real.sqrt_le_sqrt (by linarith)
-  have hsum : Real.sqrt (T - a₀) + Real.sqrt (T - a₁) ≤
-      2 * Real.sqrt (omega - a₀) := by
-    linarith
-  have hgap : 0 ≤ Real.sqrt (T - a₀) - Real.sqrt (T - a₁) :=
-    sub_nonneg.mpr hcb
-  have hid :
-      (Real.sqrt (T - a₀) - Real.sqrt (T - a₁)) *
-          (Real.sqrt (T - a₀) + Real.sqrt (T - a₁)) =
-        a₁ - a₀ := by
-    nlinarith
-  refine ⟨div_pos (sub_pos.mpr ha₀a₁) (mul_pos (by norm_num) hBpos), ?_⟩
-  apply (div_le_iff₀ (mul_pos (by norm_num) hBpos)).2
-  rw [← hid]
-  exact mul_le_mul_of_nonneg_left hsum hgap
 
 universe u uE uH
 
@@ -148,7 +113,7 @@ theorem redLen_slice_bound
   · intro y hy
     have hyLen := hAlen y hy
     rw [hbsq] at hyLen
-    have hgap := (sqrt_gap_low ha₀a₁ ha₁a haomega haT hTomega.le).2
+    have hgap := (DifferentialGeometry.Analysis.sqrt_gap_low ha₀a₁ ha₁a haomega haT hTomega.le).2
     change delta ≤ b - c at hgap
     have hbB : b ≤ B := by
       exact Real.sqrt_le_sqrt (by linarith only [hTomega])

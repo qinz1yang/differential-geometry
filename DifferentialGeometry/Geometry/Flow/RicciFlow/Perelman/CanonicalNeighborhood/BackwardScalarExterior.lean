@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarSpatialNeck
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.BallComplement
@@ -110,7 +111,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   have hdist (x y : L.space.M) : dist x y = Geometry.Metric.metricDistance L.space.metric x y := rfl
   obtain ⟨r, hr, hball⟩ := L.exists_uniform_pathConnected_ball_complement
   have hcomplete0 : RiemannianMetricComplete L.space.metric := ⟨L.complete.complete⟩
-  have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
+  have hsec0 := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero L.space.metric L.nonnegative
   obtain ⟨Rn, hRn, hcenter⟩ := hneck heps X L hnoncompact A hA p
   obtain ⟨Rs, Cs, hRs, hCs, hseparate⟩ := hsep L.space.M L.space.metric hcomplete0 hsec0 p A hA
   obtain ⟨Cd, hCd, hdiam⟩ := Geometry.Neck.exists_uniform_spatial_neck_core_diameter (M := L.space.M)
@@ -176,7 +177,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
       by simp only [Geometry.Metric.metricDistance, riemannianEDistOf_comm]] at hsmall
     exact lt_asymm hyr hsmall
   have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) := ⟨(B.complete s hs).complete⟩
-  have hsec := sectional_nonnegative_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
+  have hsec := DifferentialGeometry.Geometry.Curvature.DimensionThree.sectionalCurvature_nonneg_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hseparate (B.solution.base.metric s) hcomplete hsec
     (2 * alpha) y nk htol habs hyrs hqCs (Geometry.Metric.metricDistance L.space.metric p y + r)
   have hz : z ∈ (riemannianBallOf L.space.metric y r)ᶜ := by

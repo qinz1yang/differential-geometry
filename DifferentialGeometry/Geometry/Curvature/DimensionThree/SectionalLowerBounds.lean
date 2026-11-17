@@ -70,6 +70,17 @@ theorem secLower_iff_le_leastCurvatureOperatorEigenvalueAt
       g.symm x w v, ← pow_two, one_pow] using hle
     exact hmain
 
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem sectionalCurvature_nonneg_of_secLower_zero
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (h : SecLower g 0 Set.univ) : HasNonnegativeSectionalCurvature g := by
+  apply (hasNonnegativeSectionalCurvature_iff g).mpr
+  intro x v w
+  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v := by
+    funext i
+    fin_cases i <;> simp [vec4]
+  simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using h x (Set.mem_univ x) v w
+
 omit [SigmaCompactSpace M] in
 theorem secLower_iff_curvatureOperatorLowerBoundAt
     (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)

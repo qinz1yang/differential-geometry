@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 @[expose] public section
 
@@ -165,7 +166,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {g : S
   have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball h g e x
     (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
   intro y hy
-  apply metricDistance_le_of_isometryOn e hiso hcpt hsrc (hdom hy)
+  apply DifferentialGeometry.Geometry.Metric.Comparison.metricDistance_le_of_isometryOn e hiso hcpt hsrc (hdom hy)
   have hy2 : e y ∈ riemannianBallOf g (e x) (2 * W.radius) := by
     rw [← hB2]
     exact ⟨y, W.inside_ball hy, rfl⟩

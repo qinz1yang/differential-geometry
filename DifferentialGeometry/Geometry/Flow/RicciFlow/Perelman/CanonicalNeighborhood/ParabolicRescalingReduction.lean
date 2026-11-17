@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeBlowupLimitReduction
 
 @[expose] public section
@@ -201,57 +202,15 @@ theorem parabolicRescale_curvDerivNormSq {D : RealTimeInterval}
   rw [curvDerivNormSq, curvDerivNormSq, h₁, h₂, metricRm04_apply, metricRm04_apply]
   exact parabolicRescale_rmNormSq F t Q hQ ht s y
 
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [IsManifold Topology.Manifold.ThreeSpaceModel 1 M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (c a : ℝ) (hc : 0 < c) (U : Set M) :
-    SecLower (DifferentialGeometry.scaleMetric (I := Topology.Manifold.ThreeSpaceModel) c hc g) a U ↔
-      SecLower g (c * a) U := by
-  have hrm : ∀ x : M, metricRm04At (I := Topology.Manifold.ThreeSpaceModel)
-      (DifferentialGeometry.scaleMetric (I := Topology.Manifold.ThreeSpaceModel) c hc g) x =
-        c • metricRm04At (I := Topology.Manifold.ThreeSpaceModel) g x := fun x =>
-    (by simpa only [metricRm04_apply] using metricRm_scale (I := Topology.Manifold.ThreeSpaceModel) c hc g x)
-  constructor
-  · intro h x hx v w
-    have h₁ := h x hx v w
-    have h₂ := congrArg (fun A : Tensor04At (I := Topology.Manifold.ThreeSpaceModel) (M := M) x =>
-      A (fun i : Fin 4 => ![v, w, w, v] i)) (hrm x)
-    simp only [smul_apply, smul_eq_mul] at h₂
-    simp only [scaleMetric_inner] at h₁
-    rw [h₂] at h₁
-    refine (mul_le_mul_iff_of_pos_left hc).mp ?_
-    have heq : a * (c * g.inner x v v * (c * g.inner x w w) -
-        (c * g.inner x v w) ^ 2) =
-        c * (c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2)) := by
-      ring
-    rw [heq] at h₁
-    exact h₁
-  · intro h x hx v w
-    have h₁ := h x hx v w
-    have h₂ := congrArg (fun A : Tensor04At (I := Topology.Manifold.ThreeSpaceModel) (M := M) x =>
-      A (fun i : Fin 4 => ![v, w, w, v] i)) (hrm x)
-    simp only [smul_apply, smul_eq_mul] at h₂
-    simp only [scaleMetric_inner]
-    rw [h₂]
-    have heq : a * (c * g.inner x v v * (c * g.inner x w w) -
-        (c * g.inner x v w) ^ 2) =
-        c * (c * a * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2)) := by
-      ring
-    rw [heq]
-    exact mul_le_mul_of_nonneg_left h₁ hc.le
-
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric_zero {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [IsManifold Topology.Manifold.ThreeSpaceModel 1 M] [T2Space M]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (c : ℝ) (hc : 0 < c) (U : Set M) :
-    SecLower (DifferentialGeometry.scaleMetric (I := Topology.Manifold.ThreeSpaceModel) c hc g) 0 U ↔ SecLower g 0 U := by
-  simpa using secLower_scaleMetric g c 0 hc U
-
 theorem secLower_parabolicRescale {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (t Q : ℝ) (hQ : 0 < Q) (ht : t ∈ D.carrier)
     (s : ℝ) (U : Set F.M) :
     SecLower ((parabolicRescale F t Q hQ ht).S.base.metric s) 0 U ↔
       SecLower (F.S.base.metric (parabolicTime t Q s)) 0 U := by
   rw [parabolicRescale_metric]
-  exact secLower_scaleMetric_zero (F.S.base.metric (parabolicTime t Q s)) Q hQ U
+  simpa only [zero_mul] using
+    (DifferentialGeometry.Geometry.Curvature.DimensionThree.secLower_scaleMetric_iff
+      (a := Q) (c := 0) hQ (F.S.base.metric (parabolicTime t Q s)) U)
 
 def ParabolicRmBallBound {D : RealTimeInterval} (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D)
     (s scale ρ C : ℝ) : Prop :=
@@ -480,20 +439,6 @@ theorem not_nonempty_limitConeData {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} (L : RescaledLimitFlow X) :
     ¬ Nonempty (LimitConeData L) :=
   fun h => h.elim fun D => L.false D
-
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_zero_euclideanMetric (U : Set ThreeSpace) :
-    SecLower (euclideanMetric (E := ThreeSpace)) 0 U := by
-  intro x _ v w
-  rw [DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero x]
-  simp
-
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_zero_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
-    (U : Set ThreeSpace) :
-    SecLower
-      (DifferentialGeometry.scaleMetric (I := Topology.Manifold.ThreeSpaceModel) c hc (euclideanMetric (E := ThreeSpace)))
-      0 U :=
-  (secLower_scaleMetric_zero (euclideanMetric (E := ThreeSpace)) c hc U).mpr
-    (secLower_zero_euclideanMetric U)
 
 theorem parabolicRmBallBound_of_flat_slice {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel D) (s scale ρ : ℝ)

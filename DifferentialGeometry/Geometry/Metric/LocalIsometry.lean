@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -114,5 +117,44 @@ theorem infDist_eq_of_ball_isometry {M M' : Type*} [MetricSpace M] [MetricSpace 
         _ < 2 * a + a := by rw [dist_comm]; exact add_lt_add hxy hxj
         _ = 3 * a := by ring
     exact ⟨y', (htrans y' hy'3).mpr hyS, (hdist x' (h3R x' hx3) y' hy'R).symm⟩
+
+namespace LocalIsometry
+
+open scoped Manifold ContDiff
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable {g : SmoothRiemannianMetric ThreeSpaceModel M}
+
+omit [SigmaCompactSpace M] in
+theorem subtypeVal_symm_isometry (O : TopologicalSpace.Opens M)
+    (i : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel O M ∞) (hi : ∀ q : O, i q = q) :
+    ∀ z ∈ i.symm.source, ∀ v w : TangentSpace ThreeSpaceModel z,
+      (g.restrictOpen O).inner (i.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel i.symm z v) (mfderiv ThreeSpaceModel ThreeSpaceModel i.symm z w) =
+        g.inner z v w := by
+  intro z hz v w
+  have hval : ((i.symm z : O) : M) = z := (hi _).symm.trans (i.right_inv' hz)
+  have hd : ∀ u : TangentSpace ThreeSpaceModel z, mfderiv ThreeSpaceModel ThreeSpaceModel i.symm z u = u := by
+    intro u
+    have hloc : (fun q => ((i.symm q : O) : M)) =ᶠ[nhds z] id :=
+      Filter.eventuallyEq_of_mem (i.open_target.mem_nhds hz) fun q hq =>
+        (hi _).symm.trans (i.right_inv' hq)
+    have hcomp := mfderiv_comp z
+      (hasMFDerivAt_subtype_val (I := ThreeSpaceModel) O (i.symm z)).mdifferentiableAt
+      (i.symm.mdifferentiableAt (by decide) hz)
+    rw [mfderiv_subtype_val] at hcomp
+    have h1 : mfderiv ThreeSpaceModel ThreeSpaceModel (fun q => ((i.symm q : O) : M)) z u = mfderiv ThreeSpaceModel ThreeSpaceModel i.symm z u :=
+      DFunLike.congr_fun hcomp u
+    rw [hloc.mfderiv_eq, mfderiv_id] at h1
+    exact h1.symm
+  rw [SmoothRiemannianMetric.restrictOpen_inner, hd, hd]
+  generalize ((i.symm z : O) : M) = a at hval ⊢
+  subst hval
+  rfl
+
+end LocalIsometry
 
 end DifferentialGeometry.Geometry.Metric

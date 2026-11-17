@@ -95,4 +95,13 @@ theorem exists_ballVolume_gt_cube_of_isometricOn
 
 end Transfer
 
+theorem scaled_volume_factor {c : ℝ} (hc : 0 < c) (a b : ℝ) (hb : 0 < b) :
+    a / (c⁻¹ * b * Real.sqrt (c⁻¹ * b)) = Real.sqrt c ^ 3 * (a / (b * Real.sqrt b)) := by
+  obtain ⟨s, hs, rfl⟩ : ∃ s : ℝ, 0 < s ∧ s ^ 2 = c :=
+    ⟨Real.sqrt c, Real.sqrt_pos.mpr hc, Real.sq_sqrt hc.le⟩
+  have hsb : 0 < Real.sqrt b := Real.sqrt_pos.mpr hb
+  rw [Real.sqrt_sq hs.le, Real.sqrt_mul (inv_nonneg.mpr (sq_nonneg s)), Real.sqrt_inv,
+    Real.sqrt_sq hs.le]
+  field_simp
+
 end DifferentialGeometry.Geometry.Metric
