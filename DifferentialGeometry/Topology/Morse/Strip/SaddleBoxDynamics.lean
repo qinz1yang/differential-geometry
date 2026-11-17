@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.Morse
 
 def saddleBox (ε : ℝ) : Set (MorseModel 2) := {y | |saddleQ y| ≤ ε ∧ |saddleK y| ≤ ε}
 
@@ -567,4 +567,4 @@ theorem flow_chart_eq (hk : (ch D).k = 1) {y : MorseModel 2} {T : ℝ} (i : Fin 
   have hwi : w i ≠ 0 := (hgood w hw.1 hw.2.1).2
   exact lt_of_le_of_ne hw.2.2 (mul_ne_zero hwi hy.2).symm
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.Morse

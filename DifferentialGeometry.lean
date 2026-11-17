@@ -25672,6 +25672,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
 public import DifferentialGeometry.Topology.Morse.Strip.RegularBand
 public import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
+public import DifferentialGeometry.Topology.Morse.Strip.SaddleBoxDynamics
 public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
 public import DifferentialGeometry.Topology.Morse.Strip.Substrip
@@ -30834,7 +30835,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Arcs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Dynamics
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Glue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Inverse
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelCircle

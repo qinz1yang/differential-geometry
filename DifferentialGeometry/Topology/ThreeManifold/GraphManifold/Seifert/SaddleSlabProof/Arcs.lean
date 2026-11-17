@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Dynamics
+public import DifferentialGeometry.Topology.Morse.Strip.SaddleBoxDynamics
 
 @[expose] public section
 
