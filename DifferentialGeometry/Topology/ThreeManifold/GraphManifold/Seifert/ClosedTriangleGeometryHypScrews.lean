@@ -77,11 +77,6 @@ theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
   rw [hp]
   exact cay_alg (g 0) (Real.exp (g 1)) (Real.exp (-g 1)) hEE
 
-theorem norm_mobUnit {V : ℂ} (hV : V + I ≠ 0) : ‖mobUnit V‖ = 1 := by
-  unfold mobUnit
-  have h : conj V - I = conj (V + I) := by simp only [map_add, conj_I]; ring
-  rw [norm_div, norm_neg, h, norm_conj, div_self (norm_ne_zero_iff.mpr hV)]
-
 theorem hyperboloidInv_zero (l : ℝ) : hyperboloidInv l 0 = 0 := by
   ext i
   fin_cases i <;> simp [hyperboloidInv, hyperboloidHeight]
@@ -187,39 +182,6 @@ def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (Complex.poincareDiskInv w
 theorem hb_hypVertex {w : ℂ} (hw : ‖w‖ < 1) : hb (hypVertex w) = w := by
   rw [hb, hypVertex, planeOf_ofPlane, Complex.poincareDisk_poincareDiskInv hw]
 
-theorem one_add_sqrt_pos (p : ℂ) : 0 < 1 + Real.sqrt (1 + normSq p) := by positivity
-
-theorem hypDisc_eq_smul (p : ℂ) :
-    Complex.poincareDisk p = (1 + Real.sqrt (1 + normSq p))⁻¹ • p := by
-  exact Complex.poincareDisk_eq_smul p
-
-theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
-  have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
-    funext u; rw [normSq_apply]
-  rw [this]
-  exact (reCLM.contDiff.mul reCLM.contDiff).add (imCLM.contDiff.mul imCLM.contDiff)
-
-theorem contDiff_hypDisc : ContDiff ℝ ∞ Complex.poincareDisk := by
-  exact Complex.contDiff_poincareDisk
-
-theorem hypDiscInv_eq_smul (w : ℂ) :
-    Complex.poincareDiskInv w = (2 / (1 - normSq w)) • w := by
-  simpa [Complex.poincareDiskInv] using Complex.poincareDiskInv_eq_smul w
-
-theorem contDiffAt_hypDiscInv {w : ℂ} (hw : normSq w ≠ 1) :
-    ContDiffAt ℝ ∞ Complex.poincareDiskInv w := by
-  have : Complex.poincareDiskInv = fun w => (2 / (1 - normSq w)) • w := funext hypDiscInv_eq_smul
-  rw [this]
-  exact (contDiffAt_const.div (contDiffAt_const.sub contDiff_normSq.contDiffAt)
-    (sub_ne_zero.mpr (Ne.symm hw))).smul contDiffAt_id
-
-theorem fderiv_hypDisc_injective (p : ℂ) :
-    Function.Injective (fderiv ℝ Complex.poincareDisk p) := by
-  exact Complex.fderiv_poincareDisk_injective p
-
-theorem det_fderiv_hypDisc_ne_zero (p : ℂ) :
-    (fderiv ℝ Complex.poincareDisk p).det ≠ 0 := by
-  exact Complex.det_fderiv_poincareDisk_ne_zero p
 end Hyp
 
 end ClosedTriangle

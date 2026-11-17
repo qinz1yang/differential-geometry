@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
+public import DifferentialGeometry.Topology.Algebra.Group.Bezout
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -16,18 +17,12 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem odd_of_twoCone_bezout (q a b : ℤ) (h : 2 * b - a * q = 1) : Odd q ∧ Odd a := by
-  have hp : Odd (a * q) := by
-    refine odd_iff_exists_bit1.mpr ⟨b - 1, ?_⟩
-    linarith
-  exact ⟨(Int.odd_mul.mp hp).2, (Int.odd_mul.mp hp).1⟩
-
 theorem twoConeBasis_normalization (q a b q₀ b₀ : ℤ)
     (h : 2 * b - a * q = 1) (h₀ : 2 * b₀ - q₀ = 1) :
     ∃ n k : ℤ, q + 2 * n = q₀ ∧ a + 2 * k = 1 ∧
       !![1, 0; n, 1] * chartConventionMatrix 2 q a b =
         chartConventionMatrix 2 q₀ 1 b₀ * !![1, k; 0, 1] := by
-  obtain ⟨hqodd, haodd⟩ := odd_of_twoCone_bezout q a b h
+  obtain ⟨hqodd, haodd⟩ := Algebra.Group.odd_of_two_mul_sub_mul_eq_one q a b h
   obtain ⟨t, ht⟩ := hqodd.exists_bit1
   obtain ⟨s, hs⟩ := haodd.exists_bit1
   have hb : b = 2 * s * t + s + t + 1 := by
@@ -390,14 +385,15 @@ def SeifertBlockCharts.twoConeCanonicalShift {W : CompactCarrier.{u}} {d : Seife
     (m : Fin d.fillingCount) : ℤ := by
   have h := C.bezout m
   rw [hp m] at h
-  exact Classical.choose (odd_of_twoCone_bezout _ _ _ h).2.exists_bit1
+  exact Classical.choose (Algebra.Group.odd_of_two_mul_sub_mul_eq_one _ _ _ h).2.exists_bit1
 
 theorem SeifertBlockCharts.twoConeCanonicalShift_spec {W : CompactCarrier.{u}}
     {d : SeifertData} (C : SeifertBlockCharts W d)
     (hp : ∀ m, (d.fillingSlope m).1 = 2) (m : Fin d.fillingCount) :
     C.a m = 2 * C.twoConeCanonicalShift hp m + 1 := by
   unfold twoConeCanonicalShift
-  exact Classical.choose_spec (odd_of_twoCone_bezout _ _ _ (hp m ▸ C.bezout m)).2.exists_bit1
+  exact Classical.choose_spec
+    (Algebra.Group.odd_of_two_mul_sub_mul_eq_one _ _ _ (hp m ▸ C.bezout m)).2.exists_bit1
 
 def SeifertBlockCharts.canonicalTwoConeCharts {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (hp : ∀ m, (d.fillingSlope m).1 = 2) :

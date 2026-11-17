@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+public import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -114,10 +115,6 @@ theorem contMDiff_chartCircleFlip (s : Bool) :
   · exact contMDiff_id
   · exact contMDiff_id.inv
 
-theorem chartContMDiffComplexMul :
-    ContMDiff 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) ∞ (fun y : ℂ × ℂ => y.1 * y.2) :=
-  (contDiff_fst.mul contDiff_snd).contMDiff
-
 def solidBasisExtension (s t : Bool) (n : ℤ) :
     (ℂ × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯ (ℂ × Circle) where
   toFun x := (chartPlaneFlip s x.1 * ((x.2 ^ n : Circle) : ℂ), chartCircleFlip t x.2)
@@ -140,12 +137,12 @@ def solidBasisExtension (s t : Bool) (n : ℤ) :
     rw [mul_assoc, ← Circle.coe_mul, ← zpow_add, neg_add_cancel, zpow_zero,
       Circle.coe_one, mul_one]
   contMDiff_toFun :=
-    (chartContMDiffComplexMul.comp
+    (Analysis.Complex.contMDiff_mul_prod.comp
       (((contMDiff_chartPlaneFlip s).comp contMDiff_fst).prodMk_space
         (contMDiff_circle_coe.comp ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).comp contMDiff_snd)))).prodMk
       ((contMDiff_chartCircleFlip t).comp contMDiff_snd)
   contMDiff_invFun :=
-    ((contMDiff_chartPlaneFlip s).comp (chartContMDiffComplexMul.comp
+    ((contMDiff_chartPlaneFlip s).comp (Analysis.Complex.contMDiff_mul_prod.comp
       (contMDiff_fst.prodMk_space
         (contMDiff_circle_coe.comp ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-n)).comp
           ((contMDiff_chartCircleFlip t).comp contMDiff_snd)))))).prodMk
@@ -583,11 +580,6 @@ theorem chartConventionMatrix_det (p q a b : ℤ) (h : p * b - a * q = 1) :
     (chartConventionMatrix p q a b).det = -1 := by
   simp only [chartConventionMatrix, Matrix.det_fin_two_of]
   linear_combination -h
-
-theorem neg_mul_modEq_one_of_mul_sub_mul_eq_one (p q a b : ℤ) (h : p * b - a * q = 1) :
-    Int.ModEq p ((-a) * q) 1 := by
-  apply Int.modEq_of_dvd
-  exact ⟨b, by linear_combination -h⟩
 
 theorem SeifertBlockCharts.matrix_firstColumn {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) :

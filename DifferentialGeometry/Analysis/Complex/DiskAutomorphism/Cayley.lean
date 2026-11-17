@@ -88,4 +88,9 @@ theorem mob_cay_affine {a : ℝ} (b : ℝ) (ha : 0 < a) {Z : ℂ} (hZ : 0 < Z.im
     (mul_ne_zero ha' hZI)) hV) (mul_ne_zero (neg_ne_zero.mpr hV) hZI)]
   linear_combination (-(a * (conj V - I) * (V + I) * (Z + I) * Z)) * I_sq
 
+theorem norm_mobUnit {V : ℂ} (hV : V + I ≠ 0) : ‖mobUnit V‖ = 1 := by
+  unfold mobUnit
+  have h : conj V - I = conj (V + I) := by simp only [map_add, conj_I]; ring
+  rw [norm_div, norm_neg, h, norm_conj, div_self (norm_ne_zero_iff.mpr hV)]
+
 end Complex

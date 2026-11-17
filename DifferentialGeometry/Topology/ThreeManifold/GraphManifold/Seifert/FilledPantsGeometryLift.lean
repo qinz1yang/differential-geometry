@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDiffeo
 public import DifferentialGeometry.Analysis.Complex.LocalPower
+import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
@@ -326,7 +327,7 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
       have h2 : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℂ) ∞ (fun x => (eC (a * (x 2 + β (zOf x))) : ℂ)) U :=
         hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
           (contDiffOn_const.mul ht).contMDiffOn)
-      exact chartContMDiffComplexMul.comp_contMDiffOn (h1.contMDiffOn.prodMk_space h2)
+      exact Analysis.Complex.contMDiff_mul_prod.comp_contMDiffOn (h1.contMDiffOn.prodMk_space h2)
     · exact contMDiff_eC.comp_contMDiffOn (contDiffOn_const.mul ht).contMDiffOn
   have hzp : 0 < (zOf p).im := hOup hp
   have hd := hasDerivAt_coneDisc hv hzp

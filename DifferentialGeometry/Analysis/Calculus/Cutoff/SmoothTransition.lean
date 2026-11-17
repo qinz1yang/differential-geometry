@@ -179,4 +179,27 @@ theorem affineProfile {a b c : ℝ} (hab : a < b) (hbc : b ≤ c) :
   · intro r
     simpa [P, χ] using hzero r
 
+theorem deriv_affine_nonneg (ρ : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (2 * ρ - 4) := by
+  have h : 0 ≤ deriv Real.smoothTransition (2 * ρ - 4) :=
+    Real.smoothTransition.monotone.deriv_nonneg
+  linarith
+
+theorem deriv_affine_eq_zero_of_gt {ρ : ℝ} (h : 5 / 2 < ρ) :
+    2 * deriv Real.smoothTransition (2 * ρ - 4) = 0 := by
+  have hy : 1 < 2 * ρ - 4 := by linarith
+  have heq : Real.smoothTransition =ᶠ[𝓝 (2 * ρ - 4)] fun _ => 1 := by
+    filter_upwards [Ioi_mem_nhds hy] with z hz
+    exact Real.smoothTransition.one_of_one_le (le_of_lt hz)
+  rw [heq.deriv_eq]
+  simp
+
+theorem deriv_affine_eq_zero_of_lt {ρ : ℝ} (h : ρ < 2) :
+    2 * deriv Real.smoothTransition (2 * ρ - 4) = 0 := by
+  have hy : 2 * ρ - 4 < 0 := by linarith
+  have heq : Real.smoothTransition =ᶠ[𝓝 (2 * ρ - 4)] fun _ => 0 := by
+    filter_upwards [Iio_mem_nhds hy] with z hz
+    exact Real.smoothTransition.zero_of_nonpos (le_of_lt hz)
+  rw [heq.deriv_eq]
+  simp
+
 end Real.smoothTransition

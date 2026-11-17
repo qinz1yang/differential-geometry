@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
+import DifferentialGeometry.Analysis.Complex.SmoothMul
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -54,7 +55,7 @@ theorem isLocalDiffeomorphAt_flatTubeLift {μ : ℂ} (hμ : μ ≠ 0) (v : ℂ) 
           (fun x => (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ)) U :=
         hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
           (contDiffOn_const.mul ht).contMDiffOn)
-      exact chartContMDiffComplexMul.comp_contMDiffOn (hω.contMDiff.contMDiffOn.prodMk_space h2)
+      exact Complex.contMDiff_mul_prod.comp_contMDiffOn (hω.contMDiff.contMDiffOn.prodMk_space h2)
     · exact contMDiff_eC.comp_contMDiffOn (contDiffOn_const.mul ht).contMDiffOn
   have hωf : HasFDerivAt (fun x => μ * (planeOf x - v)) (μ • planeOfL) p := by
     have := ((hasFDerivAt_planeOf p).sub_const v).const_mul μ

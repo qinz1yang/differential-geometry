@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoebius
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPhase
+import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -83,7 +84,7 @@ theorem isLocalDiffeomorphAt_tubeLift_of_hasDerivAt {g : ℂ → ℂ} {g' : ℂ}
           (fun x => (eC (a * (x 2 / ℓ + β (planeOf x))) : ℂ)) U :=
         hcoe.comp_contMDiffOn (contMDiff_eC.comp_contMDiffOn
           (contDiffOn_const.mul ht).contMDiffOn)
-      exact chartContMDiffComplexMul.comp_contMDiffOn (hω.contMDiffOn.prodMk_space h2)
+      exact Analysis.Complex.contMDiff_mul_prod.comp_contMDiffOn (hω.contMDiffOn.prodMk_space h2)
     · exact contMDiff_eC.comp_contMDiffOn (contDiffOn_const.mul ht).contMDiffOn
   set Lg : ℂ →L[ℝ] ℂ := (ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) g').restrictScalars ℝ
     with hLg

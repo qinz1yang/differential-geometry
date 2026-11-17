@@ -116,6 +116,8 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.ODE.NestedCircles
 
 @[expose] public section
@@ -306,18 +308,6 @@ theorem hasDerivAt_sideBlend (ρ : ℝ) :
   · exact funext fun y => rfl
   · ring
 
-theorem deriv_sideBlend_nonneg (ρ : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (2 * ρ - 4) := by
-  have := DifferentialGeometry.Topology.Morse.CellAttachment.smoothTransition_deriv_nonneg (2 * ρ - 4)
-  linarith
-
-theorem deriv_sideBlend_of_ge {ρ : ℝ} (h : 5 / 2 < ρ) :
-    2 * deriv Real.smoothTransition (2 * ρ - 4) = 0 := by
-  rw [deriv_smoothTransition_eq_zero_of_gt (by linarith), mul_zero]
-
-theorem deriv_sideBlend_of_le {ρ : ℝ} (h : ρ < 2) :
-    2 * deriv Real.smoothTransition (2 * ρ - 4) = 0 := by
-  rw [deriv_smoothTransition_eq_zero_of_lt (by linarith), mul_zero]
-
 def polarDeriv (l : Fin 3) (ρ : ℝ) : ℝ := if l.val = 0 then -(1 / 3) else -(3 / ρ ^ 2)
 
 theorem hasDerivAt_vRadius_two_mul (l : Fin 3) {ρ : ℝ} (hρ : 1 < ρ) :
@@ -478,7 +468,7 @@ theorem famDeriv_bound {ρ : ℝ} (h : ρ ∈ Icc (2 : ℝ) 3) :
     ‖D.famC' ρ‖ ≤ -D.famR' ρ - 1 / 200 := by
   have hχ0 : 0 ≤ sideBlend ρ := Real.smoothTransition.nonneg _
   have hχ1 : sideBlend ρ ≤ 1 := Real.smoothTransition.le_one _
-  have hd := deriv_sideBlend_nonneg ρ
+  have hd := Real.smoothTransition.deriv_affine_nonneg ρ
   set χ' := 2 * deriv Real.smoothTransition (2 * ρ - 4) with hχ'
   have hm := D.margin ρ h
   have hin := D.inside ρ h
@@ -849,18 +839,11 @@ theorem mobius_inner (A x u : ℂ) (hA : A ≠ 0) (hD : A ^ 2 - x ^ 2 ≠ 0) (h2
   field_simp
   ring
 
-theorem coe_exp_pi_mul_one : ((Circle.exp (Real.pi * 1) : Circle) : ℂ) = -1 := by
-  rw [Circle.coe_exp, mul_one]
-  exact Complex.exp_pi_mul_I
-
-theorem coe_exp_pi_mul_zero : ((Circle.exp (Real.pi * 0) : Circle) : ℂ) = 1 := by
-  rw [mul_zero, Circle.exp_zero, Circle.coe_one]
-
 theorem point_zeroData {l : Fin 3} (hl : l.val = 0) (c : ℝ) (hc : |c| = 3 / 2) {u : Circle}
     {ρ : ℝ} (h : 5 / 2 ≤ ρ) :
     (zeroData l hl c hc).point (u, ρ) = c + ((1 + (-1 / 6) * ρ : ℝ) : ℂ) * (u : ℂ) := by
   rw [CollarData.point_of_ge _ h]
-  simp only [zeroData, Circle.coe_mul, coe_exp_pi_mul_zero, one_mul, blaschke_zero]
+  simp only [zeroData, mul_zero, Circle.exp_zero, one_mul, blaschke_zero]
 
 theorem point_outerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) {u : Circle}
     {ρ : ℝ} (h : 5 / 2 ≤ ρ) (h4 : ρ < 4) :
@@ -869,7 +852,7 @@ theorem point_outerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 /
   have hA2 : A ^ 2 = 9 / 4 := by rw [← sq_abs, hA]; norm_num
   rw [CollarData.point_of_ge _ h]
   have ha : |A / (5 / 2 + 1 / 6 * ρ)| < 1 := (outerData l hl A hA).a_lt ρ ⟨by linarith, h4⟩
-  simp only [outerData, Circle.coe_mul, coe_exp_pi_mul_zero, one_mul]
+  simp only [outerData, mul_zero, Circle.exp_zero, one_mul]
   rw [coe_blaschke ha, blaschkeVal]
   set x : ℝ := 5 / 2 + 1 / 6 * ρ with hx
   have hx0 : 0 < x := by rw [hx]; linarith
@@ -905,7 +888,7 @@ theorem point_innerData {l : Fin 3} (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3) 
   have hA2 : A ^ 2 = 9 := by rw [← sq_abs, hA]; norm_num
   rw [CollarData.point_of_ge _ h]
   have ha : |(1 + (-1 / 6) * ρ) / A| < 1 := (innerData l hl A hA).a_lt ρ ⟨by linarith, h4⟩
-  simp only [innerData, Circle.coe_mul, coe_exp_pi_mul_one]
+  simp only [innerData, Circle.coe_mul, DifferentialGeometry.Analysis.coe_exp_pi]
   rw [coe_blaschke ha, blaschkeVal]
   set x : ℝ := 1 + (-1 / 6) * ρ with hx
   have hx0 : 0 < x := by rw [hx]; linarith

@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Mathlib.Data.Int.ModEq
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -40,3 +42,18 @@ theorem zpow_pair_closure_eq_zpowers {G : Type*} [Group G] (u h : G) (p : ℕ+) 
     simpa only [hlongitude] using hmem
 
 end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Topology.Algebra.Group
+
+theorem neg_mul_modEq_one_of_mul_sub_mul_eq_one (p q a b : ℤ) (h : p * b - a * q = 1) :
+    Int.ModEq p ((-a) * q) 1 := by
+  apply Int.modEq_of_dvd
+  exact ⟨b, by linear_combination -h⟩
+
+theorem odd_of_two_mul_sub_mul_eq_one (q a b : ℤ) (h : 2 * b - a * q = 1) : Odd q ∧ Odd a := by
+  have hp : Odd (a * q) := by
+    refine odd_iff_exists_bit1.mpr ⟨b - 1, ?_⟩
+    linarith
+  exact ⟨(Int.odd_mul.mp hp).2, (Int.odd_mul.mp hp).1⟩
+
+end DifferentialGeometry.Topology.Algebra.Group

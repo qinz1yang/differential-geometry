@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
+import DifferentialGeometry.Analysis.Complex.Circle
+import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -113,8 +115,9 @@ theorem outerFwd_outerBwd {y : ℂ × Circle} (hy : ‖y.1‖ < 7 / 2) :
     rw [hpow, hu]
     have hcirc : (unitOf y.1 ^ (-b) * y.2 ^ a) ^ (-p) * (unitOf y.1 ^ (-q) * y.2 ^ p) ^ a =
         unitOf y.1 := by
-      rw [circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-        circle_zpow_congr _ _ (show -b * -p + -q * a = 1 by linear_combination hdet)
+      rw [Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+        Analysis.circle_zpow_mul_zpow_mul,
+        Analysis.circle_zpow_mul_congr _ _ (show -b * -p + -q * a = 1 by linear_combination hdet)
           (show a * -p + p * a = 0 by ring), zpow_one, zpow_zero, mul_one]
     change ((((7 / 2 - (7 - 2 * ‖y.1‖) / 2 : ℝ)) : ℂ) *
       (((unitOf y.1 ^ (-b) * y.2 ^ a) ^ (-p) * (unitOf y.1 ^ (-q) * y.2 ^ p) ^ a : Circle) : ℂ)) =
@@ -124,8 +127,9 @@ theorem outerFwd_outerBwd {y : ℂ × Circle} (hy : ‖y.1‖ < 7 / 2) :
     rw [Complex.real_smul] at h
     rw [show ((7 / 2 - (7 - 2 * ‖y.1‖) / 2 : ℝ) : ℂ) = ((‖y.1‖ : ℝ) : ℂ) by push_cast; ring, h]
   · change unitOf (outerBwd P p q a b y).1 ^ (-q) * (unitOf y.1 ^ (-q) * y.2 ^ p) ^ b = y.2
-    rw [hu, circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-      circle_zpow_congr _ _ (show -b * -q + -q * b = 0 by ring)
+    rw [hu, Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+      Analysis.circle_zpow_mul_zpow_mul,
+      Analysis.circle_zpow_mul_congr _ _ (show -b * -q + -q * b = 0 by ring)
         (show a * -q + p * b = 1 by linear_combination hdet), zpow_zero, zpow_one, one_mul]
 
 include hP in
@@ -143,8 +147,9 @@ theorem outerBwd_outerFwd {y : ℂ × Circle} (hy : ‖y.1‖ ^ P < 7) :
         ← Real.rpow_mul (norm_nonneg _), mul_inv_cancel₀ (by exact_mod_cast hP), Real.rpow_one]
     have hcirc : (unitOf y.1 ^ (-p) * y.2 ^ a) ^ (-b) * (unitOf y.1 ^ (-q) * y.2 ^ b) ^ a =
         unitOf y.1 := by
-      rw [circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-        circle_zpow_congr _ _ (show -p * -b + -q * a = 1 by linear_combination hdet)
+      rw [Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+        Analysis.circle_zpow_mul_zpow_mul,
+        Analysis.circle_zpow_mul_congr _ _ (show -p * -b + -q * a = 1 by linear_combination hdet)
           (show a * -b + b * a = 0 by ring), zpow_one, zpow_zero, mul_one]
     change (((7 - 2 * (7 / 2 - ‖y.1‖ ^ P / 2)) ^ ((P : ℝ)⁻¹) : ℝ) : ℂ) *
       (((unitOf y.1 ^ (-p) * y.2 ^ a) ^ (-b) * (unitOf y.1 ^ (-q) * y.2 ^ b) ^ a : Circle) : ℂ) =
@@ -153,8 +158,9 @@ theorem outerBwd_outerFwd {y : ℂ × Circle} (hy : ‖y.1‖ ^ P < 7) :
     have h := norm_smul_unitOf y.1
     rwa [Complex.real_smul] at h
   · change unitOf (outerFwd P p q a b y).1 ^ (-q) * (unitOf y.1 ^ (-q) * y.2 ^ b) ^ p = y.2
-    rw [hu, circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-      circle_zpow_congr _ _ (show -p * -q + -q * p = 0 by ring)
+    rw [hu, Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+      Analysis.circle_zpow_mul_zpow_mul,
+      Analysis.circle_zpow_mul_congr _ _ (show -p * -q + -q * p = 0 by ring)
         (show a * -q + b * p = 1 by linear_combination hdet), zpow_zero, zpow_one, one_mul]
 
 omit hdet
@@ -180,7 +186,7 @@ theorem contMDiffOn_outerFwd :
     Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp y hN
   have h1 : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => (outerFwd P p q a b y).1) y :=
-    chartContMDiffComplexMul.contMDiffAt.comp y (hreal.prodMk_space hcoe)
+    Analysis.Complex.contMDiff_mul_prod.contMDiffAt.comp y (hreal.prodMk_space hcoe)
   have h2 : ContMDiffAt PlaneCircleModel (𝓡 1) ∞
       (fun y : ℂ × Circle => (outerFwd P p q a b y).2) y :=
     (((contMDiff_circle_zpow (-q)).contMDiffAt).comp y hU).mul
@@ -212,7 +218,7 @@ theorem contMDiffOn_outerBwd :
     Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp y hN
   have h1 : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => (outerBwd P p q a b y).1) y :=
-    chartContMDiffComplexMul.contMDiffAt.comp y (hreal.prodMk_space hcoe)
+    Analysis.Complex.contMDiff_mul_prod.contMDiffAt.comp y (hreal.prodMk_space hcoe)
   have h2 : ContMDiffAt PlaneCircleModel (𝓡 1) ∞
       (fun y : ℂ × Circle => (outerBwd P p q a b y).2) y :=
     (((contMDiff_circle_zpow (-q)).contMDiffAt).comp y hU).mul

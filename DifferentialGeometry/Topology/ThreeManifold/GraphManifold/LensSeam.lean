@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem twistSeamPoint_toCircle_mul {p : ℕ} [NeZero p] (e : ℤ) (y : Torus ×
     (j : ZMod p) :
     twistSeamPoint e y (ZMod.toCircle j * v) = lensTwist p e j (twistSeamPoint e y v) := by
   rw [twistSeamPoint, twistSeamPoint, lensTwist, ← cliffordSeamMap_circle_mul,
-    toCircle_mul_eq_zpow, mul_zpow, mul_left_comm]
+    Analysis.ZMod.toCircle_intCast_mul_eq_zpow, mul_zpow, mul_left_comm]
 
 def twistSeamInv (p : ℕ) (e : ℤ) (x : LensSphere) : Torus × ℝ :=
   ((unitOf (sphereFirst x) * unitOf (sphereSecond x) ^ (-e), unitOf (sphereSecond x) ^ p),
@@ -42,8 +43,8 @@ theorem twistSeamInv_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
   have hh : cliffordHeight (lensTwist p e j x) = cliffordHeight x :=
     cliffordHeight_circlePairAct _ _ x
   rw [twistSeamInv, twistSeamInv, unitOf_sphereFirst_lensTwist h₁, unitOf_sphereSecond_lensTwist h₂,
-    hh, mul_zpow, mul_pow, toCircle_pow_self, one_mul, mul_comm (ZMod.toCircle j ^ e),
-    mul_assoc, zpow_neg (ZMod.toCircle j) e, mul_inv_cancel_left]
+    hh, mul_zpow, mul_pow, Analysis.ZMod.toCircle_pow_card, one_mul,
+    mul_comm (ZMod.toCircle j ^ e), mul_assoc, zpow_neg (ZMod.toCircle j) e, mul_inv_cancel_left]
 
 theorem contMDiffAt_twistSeamInv (p : ℕ) (e : ℤ) {x : LensSphere} (h₁ : sphereFirst x ≠ 0)
     (h₂ : sphereSecond x ≠ 0) :
@@ -324,7 +325,8 @@ theorem pieceDiffeo_torusPoint (t : Torus) :
     have hsf : (√2 : ℝ) * seamFirst (((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2),
         (0 : ℝ)) : Torus × ℝ).2 = 1 := sqrt_two_mul_seamFirst_zero'
     rw [hval, T.discValue_cover hne, twistDiscValue, h2, sphereFirst_cliffordSeamMap, smul_smul,
-      hsf, one_smul, Circle.coe_mul, mul_left_comm, circle_zpow_neg_mul_cancel, mul_one]
+      hsf, one_smul, Circle.coe_mul, mul_left_comm, Analysis.circle_coe_zpow_neg_mul_cancel,
+      mul_one]
   · change T.fiberValue (T.torusPoint t).val = t.2
     rw [hval, T.fiberValue_cover hne, twistFiberValue, h2, DifferentialGeometry.Circle.circleRootOf_pow]
 

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 
 @[expose] public section
 
@@ -236,10 +237,10 @@ theorem contDiff_step : ContDiff ℝ ∞ step :=
 
 theorem contDiff_eta : ContDiff ℝ ∞ eta :=
   contDiff_const.sub (Real.smoothTransition.contDiff.comp
-    ((Hyp.contDiff_normSq.sub contDiff_const).div_const _))
+    ((Complex.contDiff_normSq.sub contDiff_const).div_const _))
 
 theorem contDiff_chi : ContDiff ℝ ∞ chi :=
-  Real.smoothTransition.contDiff.comp ((Hyp.contDiff_normSq.sub contDiff_const).div_const _)
+  Real.smoothTransition.contDiff.comp ((Complex.contDiff_normSq.sub contDiff_const).div_const _)
 
 theorem contDiff_psi (v : ℂ) : ContDiff ℝ ∞ (P.psi v) := by
   have : P.psi v = fun z => -P.c * (v.re * z.im - v.im * z.re) / 2 := by
@@ -255,7 +256,7 @@ theorem contDiffAt_chi_mul_phaseArg_zero {u₀ : ℂ}
   · exact contDiff_chi.contDiffAt.mul (contDiffAt_phaseArg h)
   · have hev : (fun u => chi u * phaseArg 0 u) =ᶠ[nhds u₀] fun _ => (0 : ℝ) := by
       have ho : IsOpen {u : ℂ | normSq u < 121 / 16} :=
-        isOpen_lt Hyp.contDiff_normSq.continuous continuous_const
+        isOpen_lt Complex.contDiff_normSq.continuous continuous_const
       filter_upwards [ho.mem_nhds h] with u hu
       rw [chi_eq_zero (le_of_lt hu), zero_mul]
     exact contDiffAt_const.congr_of_eventuallyEq hev

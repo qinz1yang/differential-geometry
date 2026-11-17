@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+import DifferentialGeometry.Analysis.Complex.Circle
+import DifferentialGeometry.Analysis.Complex.SmoothMul
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -51,23 +53,6 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section CircleAlgebra
-
-theorem circle_mul_zpow_mul (x y : Circle) (a b n : ℤ) :
-    (x ^ a * y ^ b) ^ n = x ^ (a * n) * y ^ (b * n) := by
-  rw [mul_zpow, ← zpow_mul, ← zpow_mul]
-
-theorem circle_zpow_mul_zpow_mul (x y : Circle) (a b c e : ℤ) :
-    x ^ a * y ^ b * (x ^ c * y ^ e) = x ^ (a + c) * y ^ (b + e) := by
-  rw [zpow_add, zpow_add]
-  ac_rfl
-
-theorem circle_zpow_congr (x y : Circle) {a b c e : ℤ} (h1 : a = c) (h2 : b = e) :
-    x ^ a * y ^ b = x ^ c * y ^ e := by
-  rw [h1, h2]
-
-end CircleAlgebra
 
 section Seam
 
@@ -144,8 +129,9 @@ theorem seamFwd_seamBwd {y : ℂ × Circle} (hy : y.1 ≠ c) :
         Real.rpow_one]
     have hcirc : (unitOf (y.1 - c) ^ b * y.2 ^ a) ^ p *
         (unitOf (y.1 - c) ^ q * y.2 ^ p) ^ (-a) = unitOf (y.1 - c) := by
-      rw [circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul]
-      rw [circle_zpow_congr _ _ (show b * p + q * -a = 1 by linear_combination hdet)
+      rw [Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+        Analysis.circle_zpow_mul_zpow_mul]
+      rw [Analysis.circle_zpow_mul_congr _ _ (show b * p + q * -a = 1 by linear_combination hdet)
         (show a * p + p * -a = 0 by ring), zpow_one, zpow_zero, mul_one]
     change c + ((((2 * ‖y.1 - c‖) ^ ((P : ℝ)⁻¹)) ^ P / 2 : ℝ) : ℂ) *
       (((unitOf (y.1 - c) ^ b * y.2 ^ a) ^ p *
@@ -156,8 +142,9 @@ theorem seamFwd_seamBwd {y : ℂ × Circle} (hy : y.1 ≠ c) :
     rw [show ((2 * ‖y.1 - c‖ / 2 : ℝ) : ℂ) = ((‖y.1 - c‖ : ℝ) : ℂ) by push_cast; ring, h]
     ring
   · change unitOf (seamBwd c P p q a b y).1 ^ (-q) * (unitOf (y.1 - c) ^ q * y.2 ^ p) ^ b = y.2
-    rw [hu, circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-      circle_zpow_congr _ _ (show b * -q + q * b = 0 by ring)
+    rw [hu, Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+      Analysis.circle_zpow_mul_zpow_mul,
+      Analysis.circle_zpow_mul_congr _ _ (show b * -q + q * b = 0 by ring)
         (show a * -q + p * b = 1 by linear_combination hdet), zpow_zero, zpow_one, one_mul]
 
 include hP in
@@ -176,8 +163,9 @@ theorem seamBwd_seamFwd {y : ℂ × Circle} (hy : y.1 ≠ 0) :
         ← Real.rpow_mul hpos.le, mul_inv_cancel₀ (by exact_mod_cast hP), Real.rpow_one]
     have hcirc : (unitOf y.1 ^ p * y.2 ^ (-a)) ^ b * (unitOf y.1 ^ (-q) * y.2 ^ b) ^ a =
         unitOf y.1 := by
-      rw [circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-        circle_zpow_congr _ _ (show p * b + -q * a = 1 by linear_combination hdet)
+      rw [Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+        Analysis.circle_zpow_mul_zpow_mul,
+        Analysis.circle_zpow_mul_congr _ _ (show p * b + -q * a = 1 by linear_combination hdet)
           (show -a * b + b * a = 0 by ring), zpow_one, zpow_zero, mul_one]
     change (((2 * (‖y.1‖ ^ P / 2)) ^ ((P : ℝ)⁻¹) : ℝ) : ℂ) *
       (((unitOf y.1 ^ p * y.2 ^ (-a)) ^ b * (unitOf y.1 ^ (-q) * y.2 ^ b) ^ a : Circle) : ℂ) = y.1
@@ -185,8 +173,9 @@ theorem seamBwd_seamFwd {y : ℂ × Circle} (hy : y.1 ≠ 0) :
     have h := norm_smul_unitOf y.1
     rwa [Complex.real_smul] at h
   · change unitOf ((seamFwd c P p q a b y).1 - c) ^ q * (unitOf y.1 ^ (-q) * y.2 ^ b) ^ p = y.2
-    rw [hu, circle_mul_zpow_mul, circle_mul_zpow_mul, circle_zpow_mul_zpow_mul,
-      circle_zpow_congr _ _ (show p * q + -q * p = 0 by ring)
+    rw [hu, Analysis.circle_mul_zpow_mul_assoc, Analysis.circle_mul_zpow_mul_assoc,
+      Analysis.circle_zpow_mul_zpow_mul,
+      Analysis.circle_zpow_mul_congr _ _ (show p * q + -q * p = 0 by ring)
         (show -a * q + b * p = 1 by linear_combination hdet), zpow_zero, zpow_one, one_mul]
 
 omit hdet
@@ -211,7 +200,8 @@ theorem contMDiffOn_seamFwd :
     Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp y hN
   have h1 : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞ (fun y : ℂ × Circle => (seamFwd c P p q a b y).1)
       y :=
-    contMDiffAt_const.add (chartContMDiffComplexMul.contMDiffAt.comp y (hreal.prodMk_space hcoe))
+    contMDiffAt_const.add
+      (Analysis.Complex.contMDiff_mul_prod.contMDiffAt.comp y (hreal.prodMk_space hcoe))
   have h2 : ContMDiffAt PlaneCircleModel (𝓡 1) ∞ (fun y : ℂ × Circle => (seamFwd c P p q a b y).2)
       y :=
     (((contMDiff_circle_zpow (-q)).contMDiffAt).comp y hU).mul
@@ -247,7 +237,7 @@ theorem contMDiffOn_seamBwd :
     Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp y hN
   have h1 : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => (seamBwd c P p q a b y).1) y :=
-    chartContMDiffComplexMul.contMDiffAt.comp y (hreal.prodMk_space hcoe)
+    Analysis.Complex.contMDiff_mul_prod.contMDiffAt.comp y (hreal.prodMk_space hcoe)
   have h2 : ContMDiffAt PlaneCircleModel (𝓡 1) ∞
       (fun y : ℂ × Circle => (seamBwd c P p q a b y).2) y :=
     (((contMDiff_circle_zpow q).contMDiffAt).comp y hU).mul

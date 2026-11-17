@@ -24,7 +24,7 @@ def poincareDisk (z : ℂ) : ℂ := z / ((1 + Real.sqrt (1 + normSq z) : ℝ) : 
 
 def poincareDiskInv (w : ℂ) : ℂ := 2 * w / ((1 - normSq w : ℝ) : ℂ)
 
-private theorem one_add_sqrt_pos (p : ℂ) : 0 < 1 + Real.sqrt (1 + normSq p) := by positivity
+theorem one_add_sqrt_normSq_pos (p : ℂ) : 0 < 1 + Real.sqrt (1 + normSq p) := by positivity
 
 theorem poincareDisk_eq_smul (p : ℂ) :
     poincareDisk p = (1 + Real.sqrt (1 + normSq p))⁻¹ • p := by
@@ -34,8 +34,8 @@ theorem norm_poincareDisk_lt_one (p : ℂ) : ‖poincareDisk p‖ < 1 := by
   have hs : ‖p‖ < Real.sqrt (1 + normSq p) := by
     rw [normSq_eq_norm_sq]
     exact Real.lt_sqrt_of_sq_lt (by linarith)
-  rw [poincareDisk, norm_div, norm_real, Real.norm_of_nonneg (one_add_sqrt_pos p).le,
-    div_lt_one (one_add_sqrt_pos p)]
+  rw [poincareDisk, norm_div, norm_real, Real.norm_of_nonneg (one_add_sqrt_normSq_pos p).le,
+    div_lt_one (one_add_sqrt_normSq_pos p)]
   linarith
 
 theorem poincareDisk_conj (p : ℂ) : poincareDisk (conj p) = conj (poincareDisk p) := by
@@ -57,7 +57,7 @@ theorem poincareDiskInv_eq_smul (w : ℂ) :
   push_cast
   ring
 
-private theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
+theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
   have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
     funext u
     rw [normSq_apply]
@@ -67,7 +67,7 @@ private theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := 
 theorem contDiff_poincareDisk : ContDiff ℝ ∞ poincareDisk := by
   have hf : ContDiff ℝ ∞ (fun p : ℂ => (1 + Real.sqrt (1 + normSq p))⁻¹) := by
     refine ContDiff.inv (contDiff_const.add (ContDiff.sqrt (contDiff_const.add contDiff_normSq)
-      fun p => ?_)) fun p => (one_add_sqrt_pos p).ne'
+      fun p => ?_)) fun p => (one_add_sqrt_normSq_pos p).ne'
     have := normSq_nonneg p
     positivity
   have : poincareDisk = fun p => (1 + Real.sqrt (1 + normSq p))⁻¹ • p :=
@@ -116,7 +116,7 @@ theorem poincareDisk_poincareDiskInv {w : ℂ} (hw : ‖w‖ < 1) :
   field_simp
 
 theorem poincareDiskInv_poincareDisk (p : ℂ) : poincareDiskInv (poincareDisk p) = p := by
-  have hd := one_add_sqrt_pos p
+  have hd := one_add_sqrt_normSq_pos p
   have hn := normSq_nonneg p
   have hs := Real.sq_sqrt (show 0 ≤ 1 + normSq p by linarith)
   have e : 1 - normSq (poincareDisk p) = 2 / (1 + Real.sqrt (1 + normSq p)) := by

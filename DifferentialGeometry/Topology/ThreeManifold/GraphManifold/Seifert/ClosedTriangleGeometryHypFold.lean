@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeWall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypLifts
+import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -296,7 +297,7 @@ theorem liftM_mem_closedDomain (K : HypDatum) {x : ModelCoordinates}
 section Map
 
 theorem continuous_hb : Continuous hb :=
-  contDiff_hypDisc.continuous.comp ScrewGroup.contDiff_planeOf.continuous
+  Complex.contDiff_poincareDisk.continuous.comp ScrewGroup.contDiff_planeOf.continuous
 
 def hypBase (K : HypDatum) : Set ℂ :=
   mainSet K.D ∪ {z | conj z ∈ mainSet K.D} ∪ discOne K.D ∪ discOneMirror K.D ∪ discTwo K.D ∪

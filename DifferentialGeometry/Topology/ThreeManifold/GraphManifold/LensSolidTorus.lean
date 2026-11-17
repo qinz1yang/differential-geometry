@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -49,14 +50,6 @@ theorem contMDiff_discRotate :
     (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr hval
   exact (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).contMDiff.comp h
 
-theorem toCircle_pow_self {p : ℕ} [NeZero p] (j : ZMod p) : ZMod.toCircle j ^ p = 1 := by
-  rw [← AddChar.map_nsmul_eq_pow, nsmul_eq_mul, ZMod.natCast_self, zero_mul,
-    AddChar.map_zero_eq_one]
-
-theorem toCircle_mul_eq_zpow {p : ℕ} [NeZero p] (e : ℤ) (j : ZMod p) :
-    ZMod.toCircle ((e : ZMod p) * j) = ZMod.toCircle j ^ e := by
-  rw [← zsmul_eq_mul, AddChar.map_zsmul_eq_zpow]
-
 theorem unitOf_sphereSecond_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
     (hx : sphereSecond x ≠ 0) (j : ZMod p) :
     unitOf (sphereSecond (lensTwist p e j x)) = ZMod.toCircle j * unitOf (sphereSecond x) := by
@@ -65,11 +58,8 @@ theorem unitOf_sphereSecond_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSp
 theorem unitOf_sphereFirst_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
     (hx : sphereFirst x ≠ 0) (j : ZMod p) :
     unitOf (sphereFirst (lensTwist p e j x)) = ZMod.toCircle j ^ e * unitOf (sphereFirst x) := by
-  rw [lensTwist, sphereFirst_circlePairAct, unitOf_circle_mul _ hx, toCircle_mul_eq_zpow]
-
-theorem circle_zpow_neg_mul_cancel (c : Circle) (e : ℤ) :
-    ((c ^ (-e) : Circle) : ℂ) * ((c ^ e : Circle) : ℂ) = 1 := by
-  rw [← Circle.coe_mul, ← zpow_add, neg_add_cancel, zpow_zero, Circle.coe_one]
+  rw [lensTwist, sphereFirst_circlePairAct, unitOf_circle_mul _ hx,
+    Analysis.ZMod.toCircle_intCast_mul_eq_zpow]
 
 def twistDiscValue (e : ℤ) (x : LensSphere) : ℂ :=
   ((unitOf (sphereSecond x) ^ (-e) : Circle) : ℂ) * ((√2 : ℝ) • sphereFirst x)
@@ -79,10 +69,10 @@ def twistFiberValue (p : ℕ) (x : LensSphere) : Circle := unitOf (sphereSecond 
 theorem twistDiscValue_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
     (hx : sphereSecond x ≠ 0) (j : ZMod p) :
     twistDiscValue e (lensTwist p e j x) = twistDiscValue e x := by
-  have hc := circle_zpow_neg_mul_cancel (ZMod.toCircle j) e
+  have hc := Analysis.circle_coe_zpow_neg_mul_cancel (ZMod.toCircle j) e
   rw [twistDiscValue, twistDiscValue, unitOf_sphereSecond_lensTwist hx]
-  rw [lensTwist, sphereFirst_circlePairAct, toCircle_mul_eq_zpow, mul_zpow, Circle.coe_mul,
-    Complex.real_smul, Complex.real_smul]
+  rw [lensTwist, sphereFirst_circlePairAct, Analysis.ZMod.toCircle_intCast_mul_eq_zpow,
+    mul_zpow, Circle.coe_mul, Complex.real_smul, Complex.real_smul]
   linear_combination ((unitOf (sphereSecond x) ^ (-e) : Circle) : ℂ) * (√2 : ℝ) *
     sphereFirst x * hc
 
@@ -90,7 +80,7 @@ theorem twistFiberValue_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere
     (hx : sphereSecond x ≠ 0) (j : ZMod p) :
     twistFiberValue p (lensTwist p e j x) = twistFiberValue p x := by
   rw [twistFiberValue, twistFiberValue, unitOf_sphereSecond_lensTwist hx, mul_pow,
-    toCircle_pow_self, one_mul]
+    Analysis.ZMod.toCircle_pow_card, one_mul]
 
 theorem norm_twistDiscValue_sq (e : ℤ) (x : LensSphere) :
     ‖twistDiscValue e x‖ ^ 2 = 1 + cliffordHeight x := by
@@ -140,7 +130,8 @@ theorem sectionPoint_toCircle_mul {p : ℕ} [NeZero p] (e : ℤ) (w : UnitDisc.{
     sectionPoint e w (ZMod.toCircle j * v) = lensTwist p e j (sectionPoint e w v) := by
   apply sphere_ext
   · rw [lensTwist, sphereFirst_circlePairAct, sphereFirst_sectionPoint, sphereFirst_sectionPoint,
-      toCircle_mul_eq_zpow, mul_zpow, Circle.coe_mul, mul_assoc, mul_smul_comm]
+      Analysis.ZMod.toCircle_intCast_mul_eq_zpow, mul_zpow, Circle.coe_mul, mul_assoc,
+      mul_smul_comm]
   · rw [lensTwist, sphereSecond_circlePairAct, sphereSecond_sectionPoint,
       sphereSecond_sectionPoint, Circle.coe_mul, mul_smul_comm]
 
@@ -308,7 +299,7 @@ def pieceDiffeo : T.pieceSet ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ Un
       apply Subtype.ext
       change T.discValue (T.cover (sectionPoint e d (Circle.circleRootOf p t))) = d.down.val
       rw [T.discValue_cover hne, twistDiscValue, h2, h1, discRotate_val, ← mul_assoc,
-        circle_zpow_neg_mul_cancel, one_mul]
+        Analysis.circle_coe_zpow_neg_mul_cancel, one_mul]
     · change T.fiberValue (T.cover (sectionPoint e d (Circle.circleRootOf p t))) = t
       rw [T.fiberValue_cover hne, twistFiberValue, h2, DifferentialGeometry.Circle.circleRootOf_pow]
   contMDiff_toFun := by
