@@ -41,7 +41,7 @@ variable {V : Type v} {E : Type w} [Finite E]
       (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctSmooth.E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.CS N endpoint chart s a).toClosedOrientedManifold)
+variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
       ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallDistinctSmooth.E3) 1})
@@ -175,7 +175,7 @@ variable {V : Type v} {E : Type w} [Finite E]
       (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctSmooth.E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.CS N endpoint chart s a).toClosedOrientedManifold)
+variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
       ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallDistinctSmooth.E3) 1})
@@ -269,7 +269,7 @@ variable {V : Type v} {E : Type w} [Finite E]
       (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctSmooth.E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.CS N endpoint chart s a).toClosedOrientedManifold)
+variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
   (H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ
     (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
