@@ -589,6 +589,7 @@ public import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 public import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
@@ -22686,6 +22687,7 @@ public import DifferentialGeometry.Topology.ConnectedExhaustion
 public import DifferentialGeometry.Topology.ConnectedInterior
 public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
 public import DifferentialGeometry.Topology.Connectedness.Components
+public import DifferentialGeometry.Topology.Continuous.EventuallySection
 public import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
 public import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension
 public import DifferentialGeometry.Topology.ContinuousMap.ClosedReplacement
@@ -23194,6 +23196,7 @@ public import DifferentialGeometry.Topology.Fibration.Boundary
 public import DifferentialGeometry.Topology.Fibration.BundleChartSaturation
 public import DifferentialGeometry.Topology.Fibration.FreeInvolutionQuotient
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
+public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 public import DifferentialGeometry.Topology.Fibration.Slice
 public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Topology.Filter.FiniteTail
@@ -24904,6 +24907,7 @@ public import DifferentialGeometry.Topology.Manifold.Reconstruction
 public import DifferentialGeometry.Topology.Manifold.RectangleFieldDeformation
 public import DifferentialGeometry.Topology.Manifold.RegularDomain
 public import DifferentialGeometry.Topology.Manifold.RegularExhaustion
+public import DifferentialGeometry.Topology.Manifold.RegularLevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.AtlasCompatibility
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundaryProduct

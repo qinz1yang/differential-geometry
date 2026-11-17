@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
+public import DifferentialGeometry.Topology.Maps.Frontier
 
 @[expose] public section
 
@@ -72,7 +73,12 @@ theorem edgeEnd_frontier
       (S.closedStagesAt B hT hεr A zero).cut F).cbase) :=
     (F.cbase_compact.image hjo.continuous).isClosed
   rw [← hcb]
-  exact (frontier_image_openEmbedding hjo hcl hjcl (a := c)).2 hc
+  have hEq := DifferentialGeometry.Topology.frontier_image_eq_image_frontier_of_isOpenEmbedding
+    hjo hcl hjcl
+  exact (Iff.symm (Eq.to_iff (congrArg (fun t => j c ∈ t) hEq))).mp
+    ((hjo.injective.mem_set_image (s := frontier (edgeBundleOfCut
+      (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut F).cbase)).mpr hc)
 
 variable {S B hT hεr} in
 theorem edge_hcpt (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr)) :

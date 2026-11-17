@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallCha
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelEmbedding
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedProjectiveSpace
+public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 
 @[expose] public section
@@ -30,11 +31,6 @@ local notation "S2" => sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 def rpMorseEquiv : E3 ≃L[ℝ] MorseModel 3 :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
-
-theorem fiberRadiusSquared_eq_norm_sq {F : Type*} {B : Type*} {V : B → Type*}
-    [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)] (z : TotalSpace F V) :
-    fiberRadiusSquared z = ‖z.2‖ ^ 2 :=
-  real_inner_self_eq_norm_sq _
 
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
@@ -373,7 +369,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
     rw [hfwd, bandFn_projTheta, norm_rankOneParam ν hνS, sq_abs]
   have hfwdS : ∀ z, fiberRadiusSquared z ≤ 1 ^ 2 → bandFn (fwd z) ≤ 1 / 2 := by
     intro z hz
-    rw [fiberRadiusSquared_eq_norm_sq, one_pow] at hz
+    rw [DifferentialGeometry.Topology.VectorBundle.fiberRadiusSquared_eq_norm_sq, one_pow] at hz
     rw [hband, div_le_iff₀ (by positivity)]
     linarith
   have hbwdS : ∀ y, bandFn y ≤ 1 / 2 → fiberRadiusSquared (bwd y) ≤ 1 ^ 2 := by
@@ -389,7 +385,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
       rw [← hproj q, hq, Φ.apply_symm_apply]
       exact realProjectiveToLift.apply_symm_apply y
     have hqle : |q.2| ≤ 1 := bandFn_projTheta_le_half_iff.mp (hpy.symm ▸ hy)
-    rw [fiberRadiusSquared_eq_norm_sq, norm_rankOneParam ν hνS, sq_abs, one_pow,
+    rw [DifferentialGeometry.Topology.VectorBundle.fiberRadiusSquared_eq_norm_sq, norm_rankOneParam ν hνS, sq_abs, one_pow,
       sq_le_one_iff_abs_le_one]
     exact hqle
   let := closedDiscBundleChartedSpace (IB := 𝓡 2) (V := V) hd 1 one_pos

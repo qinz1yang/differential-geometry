@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSection
 public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
+public import DifferentialGeometry.Topology.Continuous.EventuallySection
 
 @[expose] public section
 
@@ -25,17 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem eventually_section_mem {X : Type*} [TopologicalSpace X] {V : Set (ℝ × ℝ)}
-    (hV : IsOpen V) {s : ℝ × ℝ → X} (hsc : ContinuousOn s V) {a b : ℝ} (hab : (a, b) ∈ V)
-    {G : Set X} (hG : G ∈ 𝓝 (s (a, b))) :
-    ∀ᶠ ε in 𝓝 (0 : ℝ), (a, b + ε) ∈ V ∧ s (a, b + ε) ∈ G := by
-  have hι : Tendsto (fun ε : ℝ => (a, b + ε)) (𝓝 0) (𝓝 (a, b)) := by
-    have h := (continuous_const.prodMk (continuous_const.add continuous_id) :
-      Continuous fun ε : ℝ => (a, b + ε)).tendsto 0
-    simpa using h
-  exact (hι.eventually (hV.mem_nhds hab)).and
-    (((hsc.continuousAt (hV.mem_nhds hab)).tendsto.comp hι).eventually_mem hG)
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -80,7 +70,8 @@ theorem verticalFace_subset_remainder {Bs : Bases C.toChain}
     have hqpos : s (σ, 4 * Δ) ∈ interior Kc.M₂ := hs2 _ hσV le_rfl hσ0
     have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
         ((σ, 4 * Δ + ε) ∈ V ∧ s (σ, 4 * Δ + ε) ∈ interior Kc.M₂) ∧ ε ∈ Ioi (0 : ℝ) :=
-      ((eventually_section_mem hV hsc hσV (isOpen_interior.mem_nhds hqpos)).filter_mono
+      ((DifferentialGeometry.Topology.eventually_section_mem hV hsc hσV
+        (isOpen_interior.mem_nhds hqpos)).filter_mono
         nhdsWithin_le_nhds).and
         (eventually_mem_nhdsWithin : ∀ᶠ x in 𝓝[>] (0 : ℝ), x ∈ Ioi (0 : ℝ))
     obtain ⟨ε, ⟨hεV, hεint⟩, hε0⟩ := hev.exists
@@ -139,8 +130,9 @@ theorem remainder_inter_frontier_subset {Bs : Bases C.toChain}
   have hin : s (r / 2, 4 * Δ) ∈ interior Kc.M₂ := hs2 _ hVσ le_rfl hσ
   have hneg : (-(r / 2), 4 * Δ).1 < 0 := neg_neg_of_pos hσ
   have hout : s (-(r / 2), 4 * Δ) ∉ Kc.M₂ := hs3 _ hVσ' le_rfl hneg
-  have hev₁ := eventually_section_mem hV hsc hVσ (isOpen_interior.mem_nhds hin)
-  have hev₂ := eventually_section_mem hV hsc hVσ'
+  have hev₁ := DifferentialGeometry.Topology.eventually_section_mem hV hsc hVσ
+    (isOpen_interior.mem_nhds hin)
+  have hev₂ := DifferentialGeometry.Topology.eventually_section_mem hV hsc hVσ'
     (Kc.isClosed_M₂.isOpen_compl.mem_nhds hout)
   have hev₃ : ∀ᶠ ε in 𝓝 (0 : ℝ), |ε| < r / 2 := by
     have := Metric.ball_mem_nhds (0 : ℝ) hσ

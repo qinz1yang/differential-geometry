@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandPost
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 
 @[expose] public section
 
@@ -17,12 +18,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem mfderiv_sub_const {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    {f : X → ℝ} {x : X} (hf : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) f x) (c : ℝ) :
-    mfderiv ThreeModel 𝓘(ℝ, ℝ) (fun y => f y - c) x = mfderiv ThreeModel 𝓘(ℝ, ℝ) f x :=
-  (hf.hasMFDerivAt.sub (hasMFDerivAt_const (I := ThreeModel) (I' := 𝓘(ℝ, ℝ)) c x)).mfderiv.trans
-    (sub_zero _)
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
@@ -89,8 +84,9 @@ theorem retained_band_data (N : ℕ) (i : Fin (F.observation.history N).eventCou
     retainedSign b * 51, _, hr, hopen, ?_, hcl, ?_, ?_, ?_⟩
   · exact (hsmooth.sub contMDiffOn_const).of_le (by exact_mod_cast le_top)
   · intro x hx hxb w
-    rw [mfderiv_sub_const ((hsmooth.contMDiffAt (hopen.mem_nhds hx)).mdifferentiableAt
-      (by simp)) _]
+    rw [DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const
+      (f := postSliceHeight F N (R.backward b.1.1) h0 hs2) (x := x)
+      (retainedSign b * 51)]
     have hnn : 0 ≤ (postSliceMetric F N (R.backward b.1.1) s).inner x w w := by
       rcases eq_or_ne w 0 with hw | hw
       · rw [hw]

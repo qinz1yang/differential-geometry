@@ -4,6 +4,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 
 @[expose] public section
 
@@ -146,15 +147,12 @@ def constantRegularRepresentative (q : Q) : RegularRepresentative (I := I) (null
   ⟨ContinuousMap.const (Sphere 2) (constantContractibleRegularLoop q), rfl⟩
 
 omit connectedQ in
-theorem regularLeastArea_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
-    Area.FreeLoop.regularLeastArea g (constantContractibleRegularLoop q) = 0 :=
-  Area.FreeLoop.leastArea_const g q
-
-omit connectedQ in
 theorem familyMaximum_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
     familyMaximum g (constantRegularRepresentative (I := I) q).1 = 0 := by
   unfold familyMaximum constantRegularRepresentative
-  simp only [ContinuousMap.const_apply, regularLeastArea_constant, Set.range_const, csSup_singleton]
+  simp only [ContinuousMap.const_apply, Area.FreeLoop.regularLeastArea,
+    constantContractibleRegularLoop, constantRegularLoop, Area.FreeLoop.leastArea_const,
+    Set.range_const, csSup_singleton]
 
 theorem classWidth_null (g : SmoothRiemannianMetric I Q) (q : Q) :
     classWidth g (nullFamilyClass q) = 0 := by

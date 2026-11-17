@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartRecord
+public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 @[expose] public section

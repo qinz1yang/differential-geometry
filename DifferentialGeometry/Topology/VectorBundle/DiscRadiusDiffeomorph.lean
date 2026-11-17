@@ -85,6 +85,11 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsContMDiffRiemannianBundle IB ∞ F V] in
 def fiberRadiusSquared (z : TotalSpace F V) : ℝ := inner ℝ z.2 z.2
 
+theorem fiberRadiusSquared_eq_norm_sq {F : Type*} {B : Type*} {V : B → Type*}
+    [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)] (z : TotalSpace F V) :
+    fiberRadiusSquared z = ‖z.2‖ ^ 2 :=
+  real_inner_self_eq_norm_sq _
+
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
 theorem contMDiff_fiberRadiusSquared :

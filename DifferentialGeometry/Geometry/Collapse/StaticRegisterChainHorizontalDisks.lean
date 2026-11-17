@@ -37,12 +37,6 @@ variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBa
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem frontier_image_openEmbedding {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    {j : α → β} (hj : Topology.IsOpenEmbedding j) {s : Set α} (hs : IsClosed s)
-    (hjs : IsClosed (j '' s)) {a : α} : j a ∈ frontier (j '' s) ↔ a ∈ frontier s := by
-  rw [DifferentialGeometry.Topology.frontier_image_eq_image_frontier_of_isOpenEmbedding hj hs hjs]
-  exact ⟨fun h => hj.injective.mem_set_image.mp h, fun h => mem_image_of_mem j h⟩
-
 theorem edgeBaseOpen_le :
     (S.goodCut B hT hεr).edgeBaseOpens ≤ S.chain.toStageChainWithPlanes.edgeBaseOpens :=
   fun _ hb => ((S.goodCut_bases B hT hεr).1 hb).2
@@ -106,7 +100,12 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExi
         (S.closedStagesAt B hT hεr A zero).cut F).cbase ↔
       j c ∈ frontier (S.chain.edgeC2 (S.goodCut B hT hεr).K₃) := fun c => by
     rw [← hcb]
-    exact (frontier_image_openEmbedding hjo hcl hjcl (a := c)).symm
+    have hEq := DifferentialGeometry.Topology.frontier_image_eq_image_frontier_of_isOpenEmbedding
+      hjo hcl hjcl
+    exact (hjo.injective.mem_set_image (s := frontier (edgeBundleOfCut
+      (S.closedStagesAt B hT hεr A zero).A
+      (S.closedStagesAt B hT hεr A zero).cut F).cbase)).symm.trans
+      (Iff.symm (Eq.to_iff (congrArg (fun t => j c ∈ t) hEq)))
   have hcpt : IsCompact (S.chain.edgeCarrier (S.goodCut B hT hεr).K₃ ∩
       Subtype.val '' {x : S.chain.edgeSource | S.chain.edgeHeight x ≤
         4 * R.later.excl.Δ}) := by
