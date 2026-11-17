@@ -303,7 +303,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   obtain ⟨_, _, _, _, alpha, hAlpha, hAlphaTail1⟩ := hActionHalf
   obtain ⟨hAlpha0, hAlphab, hAlphaNodes, hAlphaAction⟩ := hAlphaTail1
   obtain ⟨a0, ha0t, ha0, V, hV, f, hFlowTail1⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p (strong_seed_traced_region H t p r hseed)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p (strong_seed_traced_region H t p r hseed)
   obtain ⟨hf, hinj, hcross, hlast, hFlowTail2⟩ := hFlowTail1
   obtain ⟨S, hS, hmetric, hRm⟩ := hFlowTail2
   have ha0eq : a0 = aSeed := Subtype.ext (ha0.trans hSeedClock.symm)

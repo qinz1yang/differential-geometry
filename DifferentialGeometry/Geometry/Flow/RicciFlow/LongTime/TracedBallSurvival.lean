@@ -56,7 +56,7 @@ theorem exists_traced_ball_survival (H : ObservedHistory.{u})
         normSq0S (H.stageMetric j t') z 4 (metricRm04At (H.stageMetric j t') z) ≤ K ^ 2 := by
   classical
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H s y htr
+    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H s y htr
   have hat' : (a : ℝ) ≤ t' := by rw [ha]; exact ht'a
   have haj : H.activeStage a ≤ j := H.activeStage_le_of_mem_stageDomain a hdom hat'
   set L : ℝ := Real.exp (9 * K * θ) with hLdef

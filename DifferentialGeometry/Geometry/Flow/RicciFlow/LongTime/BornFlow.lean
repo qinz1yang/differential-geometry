@@ -43,7 +43,7 @@ theorem bornPatch_isTracedRegion (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.
         ∃ B : BackwardPointTrace H (H.activeStage v) (H.activeStage t) (H.activeStage_mono hvt) x,
           B.isRmBoundedBy (hat := hvt) K) :
     H.isTracedRegion t w ρ ((t : ℝ) - ustar) K := by
-  refine DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.isTracedRegion_of_forall_exists_boundedTrace
+  refine DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.isTracedRegion_of_forall_exists_boundedTrace
     H t w hρ (sub_pos.mpr hlt) ustar hut (by ring) ?_
   intro x hx
   rcases hall x hx with ⟨B, hB⟩ | ⟨v, hvt, hvu, B, hB⟩

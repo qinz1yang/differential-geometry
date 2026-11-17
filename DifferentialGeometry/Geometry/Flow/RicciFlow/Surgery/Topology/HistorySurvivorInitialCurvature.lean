@@ -1071,7 +1071,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
     exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) (Ξ x).val.val).mp hregion)
 
-theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time
+theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_terminal_scalar_bound_at_time
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
     [TopologicalSpace X] [ChartedSpace XH X] [IsManifold I ∞ X] [T2Space X]
@@ -1139,7 +1139,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
       (normalized_hamiltonIvey_curvature_bound hq haq)
   exact (Real.sqrt_le_iff.mp hn).2
 
-theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
+theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_terminal_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
     [TopologicalSpace X] [ChartedSpace XH X] [IsManifold I ∞ X] [T2Space X]
@@ -1194,7 +1194,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
       change -3/(a₀+H.time last) ≤ metricScalarAt (G.flow.base.metric (H.time last)) x
       rw [hinit]
       exact (hinitHI x).2)
-  apply curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time
+  apply curvature_bound_normalized_backwardSurvivorIncoming_chart_of_terminal_scalar_bound_at_time
     G L gflow hlast Ξ hΞ hC₀ hq hrQ haq hbound hτ hscalar _ htime S hmetric
   intro x t ht
   have hbefore : t ∈ Ico (H.time last) s := ⟨hτ.1.trans ht.1,ht.2⟩
@@ -1286,7 +1286,7 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
   obtain ⟨Ξ,hΞ,hprojection,hbirth',gflow,hslabs,hlast,S,hS,hSzero,hmetric,hgram⟩ :=
     H.exists_normalized_backwardSurvivorIncoming_chart_solution_of_scalar_bound_at_time
       first last hle G L hinit Ψ hΨ (mul_pos hC₀ hq) hrQ hτ hbound hscalar hbudget J hbirth q hq g₀ hzero
-  have hlate := curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
+  have hlate := curvature_bound_normalized_backwardSurvivorIncoming_chart_of_terminal_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
     G L hinit gflow hlast Ξ hΞ hC₀ hq hrQ haq
     (fun x => by simpa only [hprojection] using hbound x)
     hτ (fun x => by simpa only [hprojection] using hscalar x)

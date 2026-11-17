@@ -39,7 +39,7 @@ end ObservedHistory
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -63,7 +63,7 @@ theorem isTracedRegion_of_forall_exists_boundedTrace
 
 end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -108,7 +108,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
   classical
   have hρ : 0 < ρ := h.1
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
+    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
   have hcurrent : ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
       S.base.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U := by
     intro v hv hvd

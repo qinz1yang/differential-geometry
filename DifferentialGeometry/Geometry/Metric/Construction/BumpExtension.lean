@@ -150,7 +150,7 @@ lemma frameVec_sub_cmdiffAt (U : Opens M)
   rw [mfderiv_subtype_val (I := I) U z]
   rfl
 
-lemma chiGU_coeff_cmdiffAt (U : Opens M)
+lemma contMDiffAt_chi_smul_extZeroForm_frameVec (U : Opens M)
     (gU : SmoothRiemannianMetric I U) (χ : M → ℝ)
     (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (x₀ : M) (i j : Fin (Module.finrank ℝ E))
     {x : M} (hxb : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) (hxU : x ∈ U) :
@@ -179,7 +179,7 @@ lemma chiGU_coeff_cmdiffAt (U : Opens M)
       (frameVec_sub_cmdiffAt (I := I) U x₀ j hxb hxU) le_rfl
   exact hχsub.smul hgUinner
 
-lemma chiGU_coeff_cmdiffOn (U : Opens M)
+lemma contMDiffOn_chi_smul_extZeroForm_frameVec (U : Opens M)
     (gU : SmoothRiemannianMetric I U) (χ : M → ℝ)
     (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (hχsupport : tsupport χ ⊆ (U : Set M))
     (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
@@ -189,7 +189,7 @@ lemma chiGU_coeff_cmdiffOn (U : Opens M)
       (trivializationAt E (TangentSpace I) x₀).baseSet := by
   intro x hxb
   by_cases hxU : x ∈ U
-  · exact (chiGU_coeff_cmdiffAt (I := I) U gU χ hχ x₀ i j hxb hxU).contMDiffWithinAt
+  · exact (contMDiffAt_chi_smul_extZeroForm_frameVec (I := I) U gU χ hχ x₀ i j hxb hxU).contMDiffWithinAt
   · have hx_not_support : x ∉ tsupport χ := fun h => hxU (hχsupport h)
     have hχ0 : (fun y : M => χ y • extZeroForm (I := I) U gU y
         (frameVec (I := I) x₀ i y) (frameVec (I := I) x₀ j y)) =ᶠ[𝓝 x] (fun _ => (0 : ℝ)) := by
@@ -221,7 +221,7 @@ lemma bumpForm_coeff_contMDiffOn (R : SmoothRiemannianMetric I M) (U : Opens M)
     rw [bumpForm_apply]
     simp [smul_eq_mul]
   rw [hrw]
-  have hχgU := chiGU_coeff_cmdiffOn (I := I) U gU χ hχ hχsupport x₀ i j
+  have hχgU := contMDiffOn_chi_smul_extZeroForm_frameVec (I := I) U gU χ hχ hχsupport x₀ i j
   have hR : ContMDiffOn I 𝓘(ℝ) ∞
       (fun x => (1 - χ x) * R.inner x
         (frameVec (I := I) x₀ i x) (frameVec (I := I) x₀ j x))

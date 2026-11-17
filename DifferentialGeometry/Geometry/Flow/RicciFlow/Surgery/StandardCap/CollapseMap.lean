@@ -59,8 +59,8 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev CollapseMap.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CollapseMap.S2 := Metric.sphere (0 : CollapseMap.E3) 1
-abbrev CollapseMap.EC := EuclideanSpace ℝ (Fin 2) × ℝ
-abbrev CollapseMap.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CollapseMap.EuclideanSpaceTimesLine := EuclideanSpace ℝ (Fin 2) × ℝ
+abbrev CollapseMap.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 def collapseMapAmbient (A : ℝ) (q : CollapseMap.S2 × ℝ) : CollapseMap.E3 :=
   max 0 (collapseRadius A q.2) • (q.1 : CollapseMap.E3)
@@ -145,7 +145,7 @@ theorem collapseMap_insertionMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
 theorem contMDiffAt_collapseMap_of_height_ne {A B : ℝ} (hA : 0 < A)
     (hAB : 2 * A < B) (q : DifferentialGeometry.Geometry.Neck.openCylinder B)
     (hq : q.val.2 ≠ collapseTip A) :
-    ContMDiffAt CollapseMap.IC (𝓡 3) ∞ (collapseMap hA hAB) q := by
+    ContMDiffAt CollapseMap.CylinderModel (𝓡 3) ∞ (collapseMap hA hAB) q := by
   apply codRestr_contMDiffAt (fun u => collapseMapAmbient_mem hA hAB u)
   rcases lt_or_gt_of_ne hq with hlt | hgt
   · have heq : (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B => collapseMapAmbient A u.val)
@@ -154,7 +154,7 @@ theorem contMDiffAt_collapseMap_of_height_ne {A B : ℝ} (hA : 0 < A)
         (Iio_mem_nhds hlt))] with u hu
       exact collapseMap_collapsed hA hAB u hu.le
     exact heq.contMDiffAt_iff.mpr contMDiffAt_const
-  · have hs : ContMDiff CollapseMap.IC (𝓡 3) ∞
+  · have hs : ContMDiff CollapseMap.CylinderModel (𝓡 3) ∞
         (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B =>
           collapseRadius A u.val.2 • (u.val.1 : CollapseMap.E3)) :=
       ((contDiff_collapseRadius A).contMDiff.comp
@@ -171,19 +171,19 @@ theorem contMDiffAt_collapseMap_of_height_ne {A B : ℝ} (hA : 0 < A)
 theorem collapseMap_mfderiv_of_height_lt {A B : ℝ} (hA : 0 < A)
     (hAB : 2 * A < B) (q : DifferentialGeometry.Geometry.Neck.openCylinder B)
     (hq : q.val.2 < collapseTip A) :
-    mfderiv CollapseMap.IC (𝓡 3) (collapseMap hA hAB) q = 0 := by
+    mfderiv CollapseMap.CylinderModel (𝓡 3) (collapseMap hA hAB) q = 0 := by
   have heq : collapseMap hA hAB =ᶠ[𝓝 q] (fun _ => collapseMap hA hAB q) := by
     filter_upwards [((continuous_snd.comp continuous_subtype_val).continuousAt
       (Iio_mem_nhds hq))] with u hu
     apply Subtype.ext
     rw [collapseMap_collapsed hA hAB u hu.le, collapseMap_collapsed hA hAB q hq.le]
-  rw [heq.mfderiv_eq (I := CollapseMap.IC) (I' := 𝓡 3), mfderiv_const,
+  rw [heq.mfderiv_eq (I := CollapseMap.CylinderModel) (I' := 𝓡 3), mfderiv_const,
     ContinuousLinearMap.comp_zero]
 
 private def smoothRadialMap (A : ℝ) (q : CollapseMap.S2 × ℝ) : CollapseMap.E3 :=
   collapseRadius A q.2 • (q.1 : CollapseMap.E3)
 
-private theorem smooth_smoothRadialMap (A : ℝ) : ContMDiff CollapseMap.IC (𝓡 3) ∞ (smoothRadialMap A) :=
+private theorem smooth_smoothRadialMap (A : ℝ) : ContMDiff CollapseMap.CylinderModel (𝓡 3) ∞ (smoothRadialMap A) :=
   ((contDiff_collapseRadius A).contMDiff.comp contMDiff_snd).smul
     ((contMDiff_coe_sphere (n := 2)).comp contMDiff_fst)
 
@@ -195,40 +195,40 @@ private theorem profile_mfderiv (A z t : ℝ) :
   change t * deriv (collapseRadius A) z = deriv (collapseRadius A) z * t
   exact mul_comm _ _
 
-private theorem radial_product_mfderiv (A : ℝ) (q : CollapseMap.S2 × ℝ) (v : TangentSpace CollapseMap.IC q) :
-    mfderiv CollapseMap.IC CollapseMap.IC (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v =
+private theorem radial_product_mfderiv (A : ℝ) (q : CollapseMap.S2 × ℝ) (v : TangentSpace CollapseMap.CylinderModel q) :
+    mfderiv CollapseMap.CylinderModel CollapseMap.CylinderModel (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v =
       (v.1, deriv (collapseRadius A) q.2 * v.2) := by
   have h := congrArg (fun D => D v) (mfderiv_prodMap (I := 𝓡 2) (I' := 𝓘(ℝ))
     (J := 𝓡 2) (J' := 𝓘(ℝ)) (f := id) (g := collapseRadius A)
     mdifferentiableAt_id
     ((contDiff_collapseRadius A).contMDiff.mdifferentiable (by decide) q.2))
   rw [mfderiv_id] at h
-  change mfderiv CollapseMap.IC CollapseMap.IC (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v =
+  change mfderiv CollapseMap.CylinderModel CollapseMap.CylinderModel (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v =
     (v.1, mfderiv 𝓘(ℝ) 𝓘(ℝ) (collapseRadius A) q.2 v.2) at h
   exact h.trans (congrArg (fun t : ℝ => (v.1, t)) (profile_mfderiv A q.2 v.2))
 
-private theorem smoothRadialMap_mfderiv (A : ℝ) (q : CollapseMap.S2 × ℝ) (v : TangentSpace CollapseMap.IC q) :
-    mfderiv CollapseMap.IC (𝓡 3) (smoothRadialMap A) q v =
+private theorem smoothRadialMap_mfderiv (A : ℝ) (q : CollapseMap.S2 × ℝ) (v : TangentSpace CollapseMap.CylinderModel q) :
+    mfderiv CollapseMap.CylinderModel (𝓡 3) (smoothRadialMap A) q v =
       (deriv (collapseRadius A) q.2 * v.2) • (q.1 : CollapseMap.E3) +
         collapseRadius A q.2 • DifferentialGeometry.Geometry.dIncl (n := 2) q.1 v.1 := by
-  have hprod : MDifferentiableAt CollapseMap.IC CollapseMap.IC (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q :=
+  have hprod : MDifferentiableAt CollapseMap.CylinderModel CollapseMap.CylinderModel (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q :=
     mdifferentiableAt_id.prodMap
       ((contDiff_collapseRadius A).contMDiff.mdifferentiable (by decide) q.2)
-  have h := congrArg (fun D => D v) (mfderiv_comp (I := CollapseMap.IC) (I' := CollapseMap.IC) (I'' := 𝓡 3) q
+  have h := congrArg (fun D => D v) (mfderiv_comp (I := CollapseMap.CylinderModel) (I' := CollapseMap.CylinderModel) (I'' := 𝓡 3) q
     ((DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap_smooth (E := CollapseMap.E3) (n := 2)).mdifferentiable
       (by decide) _) hprod)
-  change mfderiv CollapseMap.IC (𝓡 3) (smoothRadialMap A) q v =
-    mfderiv CollapseMap.IC (𝓡 3) DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap
+  change mfderiv CollapseMap.CylinderModel (𝓡 3) (smoothRadialMap A) q v =
+    mfderiv CollapseMap.CylinderModel (𝓡 3) DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap
       (q.1, collapseRadius A q.2)
-      (mfderiv CollapseMap.IC CollapseMap.IC (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v) at h
+      (mfderiv CollapseMap.CylinderModel CollapseMap.CylinderModel (Prod.map (id : CollapseMap.S2 → CollapseMap.S2) (collapseRadius A)) q v) at h
   rw [radial_product_mfderiv] at h
   exact h.trans (DifferentialGeometry.Geometry.Riemannian.euclideanPolarMap_mfderiv
     (n := 2) (q.1, collapseRadius A q.2) (v.1, deriv (collapseRadius A) q.2 * v.2))
 
 theorem collapseMap_mfderiv_of_tip_lt {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (q : DifferentialGeometry.Geometry.Neck.openCylinder B) (hq : collapseTip A < q.val.2)
-    (v : TangentSpace CollapseMap.IC q) :
-    mfderiv CollapseMap.IC (𝓡 3) (collapseMap hA hAB) q v =
+    (v : TangentSpace CollapseMap.CylinderModel q) :
+    mfderiv CollapseMap.CylinderModel (𝓡 3) (collapseMap hA hAB) q v =
       (deriv (collapseRadius A) q.val.2 * v.2) • (q.val.1 : CollapseMap.E3) +
         collapseRadius A q.val.2 • DifferentialGeometry.Geometry.dIncl (n := 2) q.val.1 v.1 := by
   have heq : (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B => collapseMapAmbient A u.val)
@@ -240,20 +240,20 @@ theorem collapseMap_mfderiv_of_tip_lt {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     ((contMDiff_subtype_val (I := 𝓡 3) (U := Geometry.Neck.insertionBall B) (n := ∞)).mdifferentiable (by decide)
       (collapseMap hA hAB q))
     ((contMDiffAt_collapseMap_of_height_ne hA hAB q hq.ne').mdifferentiableAt (by decide)))
-  change mfderiv CollapseMap.IC (𝓡 3) (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B =>
+  change mfderiv CollapseMap.CylinderModel (𝓡 3) (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B =>
       collapseMapAmbient A u.val) q v =
     mfderiv (𝓡 3) (𝓡 3) (Subtype.val : Geometry.Neck.insertionBall B → CollapseMap.E3) (collapseMap hA hAB q)
-      (mfderiv CollapseMap.IC (𝓡 3) (collapseMap hA hAB) q v) at hinc
+      (mfderiv CollapseMap.CylinderModel (𝓡 3) (collapseMap hA hAB) q v) at hinc
   rw [mfderiv_subtype_val_apply] at hinc
-  have hlocal := congrArg (fun D => D v) (heq.mfderiv_eq (I := CollapseMap.IC) (I' := 𝓡 3))
+  have hlocal := congrArg (fun D => D v) (heq.mfderiv_eq (I := CollapseMap.CylinderModel) (I' := 𝓡 3))
   have hres := congrArg (fun D => D v) (mfderiv_comp q
     ((smooth_smoothRadialMap A).mdifferentiable (by decide) q.val)
-    ((contMDiff_subtype_val (I := CollapseMap.IC) (U := DifferentialGeometry.Geometry.Neck.openCylinder B) (n := ∞)).mdifferentiable
+    ((contMDiff_subtype_val (I := CollapseMap.CylinderModel) (U := DifferentialGeometry.Geometry.Neck.openCylinder B) (n := ∞)).mdifferentiable
       (by decide) q))
-  change mfderiv CollapseMap.IC (𝓡 3) (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B =>
+  change mfderiv CollapseMap.CylinderModel (𝓡 3) (fun u : DifferentialGeometry.Geometry.Neck.openCylinder B =>
       smoothRadialMap A u.val) q v =
-    mfderiv CollapseMap.IC (𝓡 3) (smoothRadialMap A) q.val
-      (mfderiv CollapseMap.IC CollapseMap.IC (Subtype.val : DifferentialGeometry.Geometry.Neck.openCylinder B → CollapseMap.S2 × ℝ) q v) at hres
+    mfderiv CollapseMap.CylinderModel (𝓡 3) (smoothRadialMap A) q.val
+      (mfderiv CollapseMap.CylinderModel CollapseMap.CylinderModel (Subtype.val : DifferentialGeometry.Geometry.Neck.openCylinder B → CollapseMap.S2 × ℝ) q v) at hres
   rw [mfderiv_subtype_val_apply] at hres
   exact hinc.symm.trans (hlocal.trans (hres.trans (smoothRadialMap_mfderiv A q.val v)))
 
@@ -298,7 +298,7 @@ private def cylinderAmbientInclusion {B : ℝ}
     (q : DifferentialGeometry.Geometry.Neck.openCylinder B) : CollapseMap.E3 × ℝ := ((q.val.1 : CollapseMap.E3), q.val.2)
 
 private theorem cylinderAmbientInclusion_smooth (B : ℝ) :
-    ContMDiff CollapseMap.IC 𝓘(ℝ, CollapseMap.E3 × ℝ) ∞ (cylinderAmbientInclusion (B := B)) :=
+    ContMDiff CollapseMap.CylinderModel 𝓘(ℝ, CollapseMap.E3 × ℝ) ∞ (cylinderAmbientInclusion (B := B)) :=
   (((contMDiff_coe_sphere (n := 2)).comp contMDiff_fst).prodMk_space contMDiff_snd).comp
     (contMDiff_subtype_val (U := DifferentialGeometry.Geometry.Neck.openCylinder B))
 
@@ -307,24 +307,24 @@ private theorem euclidean_open_chart (B : ℝ) (p x : Geometry.Neck.insertionBal
   simp [extChartAt, TopologicalSpace.Opens.chartAt_eq, chartAt_self_eq]
 
 private theorem collapseMap_coordinate_lipschitz {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (g : SmoothRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (g : SmoothRiemannianMetric CollapseMap.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (k : SmoothRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B))
     (p : DifferentialGeometry.Geometry.Neck.openCylinder B) :
-    ∃ C : ℝ≥0, ∃ s ∈ 𝓝 (metricChartEuclideanEquiv g p (extChartAt CollapseMap.IC p p)),
+    ∃ C : ℝ≥0, ∃ s ∈ 𝓝 (metricChartEuclideanEquiv g p (extChartAt CollapseMap.CylinderModel p p)),
       LipschitzOnWith C (euclideanChartExpression g k (collapseMap hA hAB) p
         (collapseMap hA hAB p)) s := by
   let A0 := metricChartEuclideanEquiv g p
   let D := metricChartEuclideanEquiv k (collapseMap hA hAB p)
-  let φ := extChartAt CollapseMap.IC p
+  let φ := extChartAt CollapseMap.CylinderModel p
   let center := A0 (φ p)
   let χ := φ.symm ∘ A0.symm
   let e := cylinderAmbientInclusion ∘ χ
-  have hφi : ContMDiffAt 𝓘(ℝ, CollapseMap.EC) CollapseMap.IC ∞ φ.symm (φ p) := by
-    simpa only [CollapseMap.IC.range_eq_univ, contMDiffWithinAt_univ] using
-      (contMDiffWithinAt_extChartAt_symm_range_self (I := CollapseMap.IC) (n := ∞) p)
-  have hφi' : ContMDiffAt 𝓘(ℝ, CollapseMap.EC) CollapseMap.IC ∞ φ.symm (A0.symm center) := by
+  have hφi : ContMDiffAt 𝓘(ℝ, CollapseMap.EuclideanSpaceTimesLine) CollapseMap.CylinderModel ∞ φ.symm (φ p) := by
+    simpa only [CollapseMap.CylinderModel.range_eq_univ, contMDiffWithinAt_univ] using
+      (contMDiffWithinAt_extChartAt_symm_range_self (I := CollapseMap.CylinderModel) (n := ∞) p)
+  have hφi' : ContMDiffAt 𝓘(ℝ, CollapseMap.EuclideanSpaceTimesLine) CollapseMap.CylinderModel ∞ φ.symm (A0.symm center) := by
     simpa only [center, ContinuousLinearEquiv.symm_apply_apply] using hφi
-  have hχ : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ CollapseMap.EC))) CollapseMap.IC ∞ χ center :=
+  have hχ : ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ CollapseMap.EuclideanSpaceTimesLine))) CollapseMap.CylinderModel ∞ χ center :=
     hφi'.comp center A0.symm.contDiff.contMDiff.contMDiffAt
   have he : ContDiffAt ℝ ∞ e center :=
     ((cylinderAmbientInclusion_smooth B).contMDiffAt.comp center hχ).contDiffAt
@@ -348,7 +348,7 @@ private theorem collapseMap_coordinate_lipschitz {A B : ℝ} (hA : 0 < A) (hAB :
   exact hD
 
 theorem collapseMap_local_intrinsic_bound {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (g : SmoothRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (g : SmoothRiemannianMetric CollapseMap.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (k : SmoothRiemannianMetric (𝓡 3) (Geometry.Neck.insertionBall B))
     (p : DifferentialGeometry.Geometry.Neck.openCylinder B) :
     ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,
@@ -361,15 +361,15 @@ theorem collapseMap_local_intrinsic_bound {A B : ℝ} (hA : 0 < A) (hAB : 2 * A 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem locallyLipschitz_collapseMap {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (hη : 0 < η) (g : SmoothRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (hη : 0 < η) (g : SmoothRiemannianMetric CollapseMap.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     (let cg := g.toContinuousRiemannianMetric
-     letI : RiemannianBundle (TangentSpace CollapseMap.IC : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
+     letI : RiemannianBundle (TangentSpace CollapseMap.CylinderModel : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
        ⟨cg.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle CollapseMap.EC
-       (TangentSpace CollapseMap.IC : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
+     letI : IsContinuousRiemannianBundle CollapseMap.EuclideanSpaceTimesLine
+       (TangentSpace CollapseMap.CylinderModel : DifferentialGeometry.Geometry.Neck.openCylinder B → Type _) :=
        inferInstance
      letI : PseudoEMetricSpace (DifferentialGeometry.Geometry.Neck.openCylinder B) :=
-       .ofRiemannianMetric CollapseMap.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)
+       .ofRiemannianMetric CollapseMap.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)
      let k := Geometry.Neck.insertedMetric hA hAB hη g
      let ck := k.toContinuousRiemannianMetric
      letI : RiemannianBundle (TangentSpace (𝓡 3) : Geometry.Neck.insertionBall B → Type _) :=

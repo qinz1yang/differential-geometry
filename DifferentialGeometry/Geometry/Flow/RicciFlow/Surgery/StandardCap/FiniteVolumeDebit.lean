@@ -58,14 +58,14 @@ private def retainedIndexEquiv {ι : Type*} (P : ι × Bool → Prop)
     | true => rfl
   right_inv _ := rfl
 
-abbrev FiniteVolumeDebit.CurvGE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteVolumeDebit.EuclideanAmbientSpace := EuclideanSpace ℝ (Fin 3)
 private abbrev CurvCap := {x : EuclideanSpace ℝ (Fin 3) // ‖x‖ ≤ transitionEnd}
 private local instance : CompactSpace CurvCap :=
   (closedBallUnitHomeomorph transitionEnd_pos).symm.compactSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3) CurvCap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ CurvCap := closedBall_isManifold transitionEnd_pos
-abbrev FiniteVolumeDebit.CurvGIC := (𝓡 2).prod 𝓘(ℝ)
-local instance FiniteVolumeDebit.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace FiniteVolumeDebit.CurvGE3 (InsertionQuotient hB) :=
+abbrev FiniteVolumeDebit.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+local instance FiniteVolumeDebit.instChartedSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace FiniteVolumeDebit.EuclideanAmbientSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance FiniteVolumeDebit.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -77,7 +77,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteVolumeDebit.CurvGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FiniteVolumeDebit.CylinderModel I ∞ (f i))
 local notation "CurvGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -110,7 +110,7 @@ theorem finiteFullPreparedMetric_volume_add_negative_bands_le [CompactSpace M]
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteVolumeDebit.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FiniteVolumeDebit.EuclideanAmbientSpace CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : CompactSpace CurvGQ := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -131,7 +131,7 @@ theorem finiteFullPreparedMetric_volume_add_negative_bands_le [CompactSpace M]
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteVolumeDebit.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FiniteVolumeDebit.EuclideanAmbientSpace CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace CurvGQ := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -171,7 +171,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
         (hδ : ∀ i, 0 < precision i) (f : ∀ i, bufferedCylinder (precision i) → M)
         (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
         (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-        (hs : ∀ i, IsLocalDiffeomorph FiniteVolumeDebit.CurvGIC I ∞ (f i))
+        (hs : ∀ i, IsLocalDiffeomorph FiniteVolumeDebit.CylinderModel I ∞ (f i))
         (U : Opens M) (g : SmoothRiemannianMetric I U)
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
@@ -199,14 +199,14 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
       (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
       ∀ η : ℝ≥0∞,
       (∀ i, ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-          riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} + η ≤
+          riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.EuclideanAmbientSpace StandardCap.metric {x | ‖x‖ ≤ transitionEnd} + η ≤
         ENNReal.ofReal (2 * Real.pi / precision i) * ENNReal.ofReal (Q ^ (-3 / 2 : ℝ))) →
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteVolumeDebit.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FiniteVolumeDebit.EuclideanAmbientSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : CompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -227,7 +227,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FiniteVolumeDebit.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FiniteVolumeDebit.EuclideanAmbientSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : CompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
@@ -239,7 +239,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
   let e : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} ≃ ι := retainedIndexEquiv
     (fun b : ι × Bool => cuttingSphereComponent hδ f hf hdisj b ∈ R) hone
   let capConst := ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-    riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}
+    riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.EuclideanAmbientSpace StandardCap.metric {x | ‖x‖ ≤ transitionEnd}
   have hcaps : (∑' b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, riemannianVolumeMeasure (𝓡 3)
       (InsertionQuotient (inv_pos.mpr (d b).precision_pos))
       (w b).data.outMetric (range (w b).data.capMap)) ≤ ∑' i : ι, capConst := by
@@ -281,7 +281,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
         (hδ : ∀ i, 0 < precision i) (f : ∀ i, bufferedCylinder (precision i) → M)
         (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
         (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-        (hs : ∀ i, IsLocalDiffeomorph FiniteVolumeDebit.CurvGIC I ∞ (f i))
+        (hs : ∀ i, IsLocalDiffeomorph FiniteVolumeDebit.CylinderModel I ∞ (f i))
         (U : Opens M) (g : SmoothRiemannianMetric I U)
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
@@ -308,13 +308,13 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
       ∀ (Q : ℝ), 0 < Q → (∀ i, metricScalarAt g (x₀ i) = Q) →
       (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
       (∀ i, precision i ≤ Real.pi /
-        (8 * (riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →
+        (8 * (riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.EuclideanAmbientSpace StandardCap.metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FiniteVolumeDebit.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FiniteVolumeDebit.EuclideanAmbientSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : CompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj

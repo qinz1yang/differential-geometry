@@ -124,7 +124,7 @@ def chartLowerAllUpperIndices_modelFn
       (fun i : Fin r => v (Fin.castAdd s i)))
     (fun j : Fin s => v (Fin.natAdd r j))
 
-noncomputable def chartLowerAllUpperIndices_modelML
+noncomputable def chartLowerAllUpperIndices_modelMultilinear
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) :
     MultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ := by
@@ -172,25 +172,25 @@ noncomputable def chartLowerAllUpperIndices_modelML
       rw [ContinuousMultilinearMap.map_update_smul]
 
 @[simp]
-private lemma chartLowerAllUpperIndices_modelML_apply
+private lemma chartLowerAllUpperIndices_modelMultilinear_apply
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    chartLowerAllUpperIndices_modelML (I := I) (M := M) r s g α b T v =
+    chartLowerAllUpperIndices_modelMultilinear (I := I) (M := M) r s g α b T v =
       T (chartSeparableFormAt (I := I) (M := M) g α b r
           (fun i : Fin r => v (Fin.castAdd s i)))
         (fun j : Fin s => v (Fin.natAdd r j)) := by
   classical
-  unfold chartLowerAllUpperIndices_modelML
+  unfold chartLowerAllUpperIndices_modelMultilinear
   rfl
 
-lemma chartLowerAllUpperIndices_modelML_norm_bound
+lemma chartLowerAllUpperIndices_modelMultilinear_norm_bound
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    ‖chartLowerAllUpperIndices_modelML (I := I) (M := M) r s g α b T v‖ ≤
+    ‖chartLowerAllUpperIndices_modelMultilinear (I := I) (M := M) r s g α b T v‖ ≤
       (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b‖) *
         ∏ k : Fin (r + s), ‖v k‖ := by
   classical
-  rw [chartLowerAllUpperIndices_modelML_apply]
+  rw [chartLowerAllUpperIndices_modelMultilinear_apply]
   have hsplit : ∏ j : Fin (r + s), ‖v j‖
       = (∏ i : Fin r, ‖v (Fin.castAdd s i)‖) *
         ∏ j : Fin s, ‖v (Fin.natAdd r j)‖ := by
@@ -255,9 +255,9 @@ lemma chartLowerAllUpperIndices_modelML_norm_bound
 def chartLowerAllUpperIndicesModel
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) : Tensor0SModel (r + s) ℝ E :=
-  (chartLowerAllUpperIndices_modelML (I := I) (M := M) r s g α b T).mkContinuous
+  (chartLowerAllUpperIndices_modelMultilinear (I := I) (M := M) r s g α b T).mkContinuous
     (‖T‖ * ∏ _i : Fin r, ‖DifferentialGeometry.Tensor.Coordinates.chartGramBilin (I := I) (M := M) g α b‖)
-    (chartLowerAllUpperIndices_modelML_norm_bound (I := I) (M := M)
+    (chartLowerAllUpperIndices_modelMultilinear_norm_bound (I := I) (M := M)
       r s g α b T)
 
 @[simp]
@@ -269,9 +269,9 @@ lemma chartLowerAllUpperIndices_model_apply
           (fun i : Fin r => v (Fin.castAdd s i)))
         (fun j : Fin s => v (Fin.natAdd r j)) := by
   unfold chartLowerAllUpperIndicesModel
-  change chartLowerAllUpperIndices_modelML (I := I) (M := M)
+  change chartLowerAllUpperIndices_modelMultilinear (I := I) (M := M)
       r s g α b T v = _
-  rw [chartLowerAllUpperIndices_modelML_apply]
+  rw [chartLowerAllUpperIndices_modelMultilinear_apply]
 
 lemma chartLowerAllUpperIndices_model_zero
     (s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)

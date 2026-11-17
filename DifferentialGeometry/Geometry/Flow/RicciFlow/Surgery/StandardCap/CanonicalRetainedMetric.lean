@@ -53,8 +53,8 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-abbrev CanonicalRetainedMetric.IR := (𝓡 2).prod (𝓡∂ 1)
-abbrev PM := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
+abbrev CanonicalRetainedMetric.HalfSpaceModel := (𝓡 2).prod (𝓡∂ 1)
+abbrev HalfSpaceProductModel := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
 
 def neckRetainedCollarHomeomorph (δ : ℝ) :
     neckRetainedCollar δ ≃ₜ Sphere 2 × Ico (0 : ℝ) δ⁻¹ where
@@ -71,7 +71,7 @@ def neckRetainedCollarHomeomorph (δ : ℝ) :
 @[instance_reducible] def neckRetainedCollarChartedSpace {δ : ℝ} (hδ : 0 < δ) :
     ChartedSpace (EuclideanHalfSpace 3) (neckRetainedCollar δ) :=
   letI := halfClosedIntervalChartedSpace (inv_pos.mpr hδ)
-  letI : ChartedSpace PM (neckRetainedCollar δ) :=
+  letI : ChartedSpace HalfSpaceProductModel (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
   euclideanHalfSpaceProdChartedSpace (neckRetainedCollar δ)
 
@@ -80,10 +80,10 @@ theorem neckRetainedCollar_isManifold {δ : ℝ} (hδ : 0 < δ) :
     IsManifold (𝓡∂ 3) ∞ (neckRetainedCollar δ) := by
   let := halfClosedIntervalChartedSpace (inv_pos.mpr hδ)
   let := halfClosedInterval_isManifold (inv_pos.mpr hδ)
-  let : ChartedSpace PM (neckRetainedCollar δ) :=
+  let : ChartedSpace HalfSpaceProductModel (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
-  let : IsManifold CanonicalRetainedMetric.IR ∞ (neckRetainedCollar δ) :=
-    isManifoldOfHomeomorph CanonicalRetainedMetric.IR (neckRetainedCollarHomeomorph δ)
+  let : IsManifold CanonicalRetainedMetric.HalfSpaceModel ∞ (neckRetainedCollar δ) :=
+    isManifoldOfHomeomorph CanonicalRetainedMetric.HalfSpaceModel (neckRetainedCollarHomeomorph δ)
   exact euclideanHalfSpaceProd_isManifold (neckRetainedCollar δ)
 
 def neckRetainedCollarDiffeomorph {δ : ℝ} (hδ : 0 < δ) :
@@ -92,25 +92,25 @@ def neckRetainedCollarDiffeomorph {δ : ℝ} (hδ : 0 < δ) :
     neckRetainedCollar δ ≃ₘ⟮𝓡∂ 3, (𝓡 2).prod (𝓡∂ 1)⟯ Sphere 2 × Ico (0 : ℝ) δ⁻¹ := by
   letI := halfClosedIntervalChartedSpace (inv_pos.mpr hδ)
   letI := halfClosedInterval_isManifold (inv_pos.mpr hδ)
-  letI : ChartedSpace PM (neckRetainedCollar δ) :=
+  letI : ChartedSpace HalfSpaceProductModel (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
-  letI : IsManifold CanonicalRetainedMetric.IR ∞ (neckRetainedCollar δ) :=
-    isManifoldOfHomeomorph CanonicalRetainedMetric.IR (neckRetainedCollarHomeomorph δ)
+  letI : IsManifold CanonicalRetainedMetric.HalfSpaceModel ∞ (neckRetainedCollar δ) :=
+    isManifoldOfHomeomorph CanonicalRetainedMetric.HalfSpaceModel (neckRetainedCollarHomeomorph δ)
   letI := euclideanHalfSpaceProdChartedSpace (neckRetainedCollar δ)
   exact
     { toEquiv := (neckRetainedCollarHomeomorph δ).toEquiv
       contMDiff_toFun :=
-        (contMDiff_chartedSpaceTransHomeomorph_source_iff CanonicalRetainedMetric.IR (𝓡∂ 3)
+        (contMDiff_chartedSpaceTransHomeomorph_source_iff CanonicalRetainedMetric.HalfSpaceModel (𝓡∂ 3)
           euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
-          euclideanHalfSpaceProdHomeomorph_model CanonicalRetainedMetric.IR).mpr
+          euclideanHalfSpaceProdHomeomorph_model CanonicalRetainedMetric.HalfSpaceModel).mpr
           (contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
-            (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞)
+            (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.HalfSpaceModel ∞)
       contMDiff_invFun :=
-        (contMDiff_chartedSpaceTransHomeomorph_iff CanonicalRetainedMetric.IR (𝓡∂ 3)
+        (contMDiff_chartedSpaceTransHomeomorph_iff CanonicalRetainedMetric.HalfSpaceModel (𝓡∂ 3)
           euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
-          euclideanHalfSpaceProdHomeomorph_model CanonicalRetainedMetric.IR).mpr
+          euclideanHalfSpaceProdHomeomorph_model CanonicalRetainedMetric.HalfSpaceModel).mpr
           (contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph
-            (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞) }
+            (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.HalfSpaceModel ∞) }
 
 theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ) :
     letI := neckRetainedCollarChartedSpace hδ
@@ -118,22 +118,22 @@ theorem neckRetainedCollar_inclusion_isSmoothEmbedding {δ : ℝ} (hδ : 0 < δ)
       (Subtype.val : neckRetainedCollar δ → NeckCylinder) := by
   let := halfClosedIntervalChartedSpace (inv_pos.mpr hδ)
   let := halfClosedInterval_isManifold (inv_pos.mpr hδ)
-  let : ChartedSpace PM (neckRetainedCollar δ) :=
+  let : ChartedSpace HalfSpaceProductModel (neckRetainedCollar δ) :=
     chartedSpaceOfHomeomorph (neckRetainedCollarHomeomorph δ)
-  let : IsManifold CanonicalRetainedMetric.IR ∞ (neckRetainedCollar δ) :=
-    isManifoldOfHomeomorph CanonicalRetainedMetric.IR (neckRetainedCollarHomeomorph δ)
-  let Hd : neckRetainedCollar δ ≃ₘ⟮CanonicalRetainedMetric.IR, CanonicalRetainedMetric.IR⟯ Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
+  let : IsManifold CanonicalRetainedMetric.HalfSpaceModel ∞ (neckRetainedCollar δ) :=
+    isManifoldOfHomeomorph CanonicalRetainedMetric.HalfSpaceModel (neckRetainedCollarHomeomorph δ)
+  let Hd : neckRetainedCollar δ ≃ₘ⟮CanonicalRetainedMetric.HalfSpaceModel, CanonicalRetainedMetric.HalfSpaceModel⟯ Sphere 2 × Ico (0 : ℝ) δ⁻¹ :=
     { toEquiv := (neckRetainedCollarHomeomorph δ).toEquiv
       contMDiff_toFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph
-        (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞
+        (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.HalfSpaceModel ∞
       contMDiff_invFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph
-        (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.IR ∞ }
-  have hp : IsSmoothEmbedding CanonicalRetainedMetric.IR NeckCylinderModel ∞
+        (neckRetainedCollarHomeomorph δ) CanonicalRetainedMetric.HalfSpaceModel ∞ }
+  have hp : IsSmoothEmbedding CanonicalRetainedMetric.HalfSpaceModel NeckCylinderModel ∞
       (Prod.map (id : Sphere 2 → Sphere 2) (Subtype.val : Ico (0 : ℝ) δ⁻¹ → ℝ)) :=
     (IsSmoothEmbedding.id (I := 𝓡 2) (M := Sphere 2)).prodMap
       (isSmoothEmbedding_halfClosedInterval_inclusion (inv_pos.mpr hδ))
   have hh := isSmoothEmbedding_diffeomorph_precomp _ hp Hd
-  exact (isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff CanonicalRetainedMetric.IR (𝓡∂ 3)
+  exact (isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff CanonicalRetainedMetric.HalfSpaceModel (𝓡∂ 3)
     euclideanHalfSpaceProdHomeomorph euclideanHalfSpaceProdCoordinates
     euclideanHalfSpaceProdHomeomorph_model NeckCylinderModel).mpr hh
 
