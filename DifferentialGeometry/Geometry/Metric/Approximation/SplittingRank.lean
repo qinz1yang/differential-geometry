@@ -55,4 +55,50 @@ theorem splittingRank_zero_iff (p : X) (β : ℕ → ℝ) (N : ℕ) :
   classical
   exact Nat.findGreatest_eq_zero_iff (P := fun j => HasEuclideanSplitting.{u, v} p j (β j))
 
+theorem hasSplitting_real_scaled {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
+    @HasEuclideanSplitting.{0, 0} ℝ ((inferInstance : MetricSpace ℝ).rescale r⁻¹ (inv_pos.mpr hr))
+      0 1 δ := by
+  refine ⟨PUnit.{1}, inferInstance, PUnit.unit,
+    kleinerLott_of_scaled_surjective (inv_pos.mpr hr)
+    (fun x => WithLp.toLp 2 ((!₂[r⁻¹ * x] : EuclideanSpace ℝ (Fin 1)), PUnit.unit)) ?_ ?_
+    (p := (0 : ℝ)) (q := WithLp.toLp 2 (0, PUnit.unit)) ?_ hδ hδ1⟩
+  · intro x y
+    rw [(WithLp.isometry_prodMk_right (E := EuclideanSpace ℝ (Fin 1)) PUnit.unit).dist_eq]
+    refine (sq_eq_sq₀ dist_nonneg (by positivity)).mp ?_
+    rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_one, Real.dist_eq, sq_abs, mul_pow,
+      Real.dist_eq, sq_abs]
+    simp
+    ring
+  · rintro ⟨a, u⟩
+    refine ⟨r * a 0, ?_⟩
+    have hu : u = PUnit.unit := Subsingleton.elim _ _
+    subst hu
+    have ha : (!₂[r⁻¹ * (r * a 0)] : EuclideanSpace ℝ (Fin 1)) = a := by
+      ext i
+      fin_cases i
+      simp [hr.ne']
+    change WithLp.toLp 2 ((!₂[r⁻¹ * (r * a 0)] : EuclideanSpace ℝ (Fin 1)), PUnit.unit) = _
+    rw [ha]
+  · simp
+
+theorem hasSplitting_euclidean_scaled (k : ℕ) {r : ℝ} (hr : 0 < r) {δ : ℝ} (hδ : 0 < δ)
+    (hδ1 : δ < 1) :
+    @HasEuclideanSplitting.{0, 0} (EuclideanSpace ℝ (Fin k))
+      ((inferInstance : MetricSpace (EuclideanSpace ℝ (Fin k))).rescale r⁻¹ (inv_pos.mpr hr))
+      0 k δ := by
+  refine ⟨PUnit.{1}, inferInstance, PUnit.unit,
+    kleinerLott_of_scaled_surjective (inv_pos.mpr hr)
+    (fun x => WithLp.toLp 2 (r⁻¹ • x, PUnit.unit)) ?_ ?_
+    (p := (0 : EuclideanSpace ℝ (Fin k))) (q := WithLp.toLp 2 (0, PUnit.unit)) ?_ hδ hδ1⟩
+  · intro x y
+    rw [(WithLp.isometry_prodMk_right (E := EuclideanSpace ℝ (Fin k)) PUnit.unit).dist_eq,
+      dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
+  · rintro ⟨a, u⟩
+    refine ⟨r • a, ?_⟩
+    have hu : u = PUnit.unit := Subsingleton.elim _ _
+    subst hu
+    change WithLp.toLp 2 (r⁻¹ • r • a, PUnit.unit) = _
+    rw [smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
+  · simp
+
 end DifferentialGeometry.MetricGeometry

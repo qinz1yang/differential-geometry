@@ -122,9 +122,4 @@ theorem exists_retainedCoreHistory_extinct_of_isEmpty (P : OrientedThreeStage.{u
     rw [hstage]
     exact hP
 
-theorem not_isEmpty_carrier_of_connectedClosedOrientedManifold
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3) :
-    ¬ IsEmpty M.Carrier :=
-  not_isEmpty_iff.mpr inferInstance
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
+public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
@@ -176,6 +178,27 @@ theorem roundMetric_ricciTensor
       simpa only [one_smul] using round_riemann_one (E := E) (n := n) x X Y Z)
     v w
   simpa [finrank_euclideanSpace_fin] using h
+
+namespace Curvature
+
+theorem constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree :
+    constantPositiveSectionalCurvatureMetric
+      (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) := by
+  apply (constantPositiveSectionalCurvatureMetric_iff _).2
+  refine ⟨1, one_pos, fun x v w hLI => ?_⟩
+  have hden : 0 < (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner x v v *
+      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner x w w -
+      ((roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).inner x v w) ^ 2 := by
+    simpa only [DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_def]
+      using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+        (I := 𝓡 3) (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+        (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) x v w hLI
+  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+    DifferentialGeometry.Geometry.roundMetric_sec_value]
+  field_simp [ne_of_gt hden]
+
+end Curvature
 
 end Geometry
 end DifferentialGeometry

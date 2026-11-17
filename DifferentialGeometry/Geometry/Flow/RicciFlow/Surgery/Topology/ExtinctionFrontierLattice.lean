@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmbeddedCoreExtinctionTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctObservationNucleus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionLevel
+public import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedProperties
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -146,26 +148,6 @@ theorem hasExtinctObservationNucleusOfCutCapCompletion_of_retainedCoreTower_unif
   exact hasExtinctObservationNucleusOfCutCapCompletion_of_retainedCoreTower_extinctByLevelWithin
     P g T hbfr hctrl hB
 
-theorem exists_extinctionThreshold_ge (B : ℝ) :
-    ∃ c A : ℝ, 0 < c ∧ 0 ≤ A ∧ B ≤ extinctionThreshold c A := by
-  by_cases hB : B ≤ 0
-  · exact ⟨1, 0, one_pos, le_rfl,
-      by rw [(extinctionThreshold_eq_zero_iff one_pos le_rfl).mpr rfl]; exact hB⟩
-  · have hBpos : 0 < B := not_le.mp hB
-    have hA : 0 ≤ 8 * Real.pi * ((B + 1) ^ (1 / 4 : ℝ) - 1) := by
-      have hr : 1 < (B + 1) ^ (1 / 4 : ℝ) :=
-        Real.one_lt_rpow (by linarith) (by norm_num)
-      have hp := Real.pi_pos
-      nlinarith
-    refine ⟨1, 8 * Real.pi * ((B + 1) ^ (1 / 4 : ℝ) - 1), one_pos, hA, ?_⟩
-    refine not_lt.mp fun hlt => ?_
-    rw [extinctionThreshold_lt_iff one_pos hA hBpos.le] at hlt
-    have hzero : 8 * Real.pi * ((B + 1) ^ (1 / 4 : ℝ) - 1) / (1 : ℝ) ^ (3 / 4 : ℝ) -
-        8 * Real.pi * ((B + 1) ^ (1 / 4 : ℝ) - (1 : ℝ) ^ (1 / 4 : ℝ)) = 0 := by
-      rw [Real.one_rpow, Real.one_rpow, div_one, sub_self]
-    rw [hzero] at hlt
-    exact lt_irrefl 0 hlt
-
 theorem exists_uniformRecordsAbove_of_hasExtinctionLevel {P : OrientedThreeStage.{u}}
     {g : P.Metric} (T : RetainedCoreObservationTower P g) (h : T.HasExtinctionLevel) :
     ∃ c A : ℝ, T.toObservationTower.UniformRecordsAbove c A := by
@@ -288,12 +270,6 @@ theorem isEmpty_carrier_frontier_collapse (P : OrientedThreeStage.{u}) [hP : IsE
       (fun n j => Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) j)),
       RetainedCoreObservationTower.hasExtinctionLevel_empty P g⟩
   · exact exists_retainedCoreTower_uniformRecordsAbove_of_isEmpty P g
-
-theorem not_exists_isEmpty_carrier_connectedClosedOrientedManifold :
-    ¬ ∃ M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3,
-      IsEmpty M.Carrier := by
-  rintro ⟨M, hM⟩
-  exact not_isEmpty_carrier_of_connectedClosedOrientedManifold M hM
 
 theorem exists_extinctBy_not_extinctByLevelWithin (P : OrientedThreeStage.{u})
     [hP : IsEmpty P.Carrier] (g : P.Metric) :

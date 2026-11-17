@@ -29,49 +29,6 @@ open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCur
 
 universe u
 
-theorem admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorph
-    {D D' : ClosedOrientedManifold.{u} 3}
-    (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
-    (C : ConnectedComponents D.Carrier)
-    (h : admitsConstantPositiveSectionalCurvature
-      (I := ThreeModel) (M := (D.component C).Carrier)) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel)
-      (M := (D'.component (e.1.continuous.connectedComponentsMap C)).Carrier) :=
-  admitsConstantPositiveSectionalCurvature_of_diffeomorph
-    (M := D'.component (e.1.continuous.connectedComponentsMap C)) (N := D.component C)
-    (ClosedOrientedManifold.diffeomorphComponent e.1 C).symm h
-
-theorem admitsConstantPositiveSectionalCurvature_componentwise_of_orientedDiffeomorph
-    {D D' : ClosedOrientedManifold.{u} 3}
-    (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
-    (h : ∀ C : ConnectedComponents D.Carrier,
-      admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := (D.component C).Carrier))
-    (C' : ConnectedComponents D'.Carrier) :
-    admitsConstantPositiveSectionalCurvature
-      (I := ThreeModel) (M := (D'.component C').Carrier) := by
-  obtain ⟨C, rfl⟩ := Continuous.connectedComponentsMap_surjective e.1.continuous
-    (fun y => ⟨e.1.symm y, e.1.apply_symm_apply y⟩) C'
-  exact admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorph e C (h C)
-
-theorem admitsConstantPositiveSectionalCurvature_of_orientedDiffeomorph
-    {M N : ConnectedClosedOrientedManifold.{u} 3}
-    (e : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-      N.toClosedOrientedManifold)
-    (h : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := N.Carrier)) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
-  admitsConstantPositiveSectionalCurvature_of_diffeomorph (M := M) (N := N) e.1 h
-
-theorem admitsConstantPositiveSectionalCurvature_of_orientedDiffeomorph_trans
-    {M N L : ConnectedClosedOrientedManifold.{u} 3}
-    (e : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
-      N.toClosedOrientedManifold)
-    (f : ClosedOrientedManifold.OrientedDiffeomorph N.toClosedOrientedManifold
-      L.toClosedOrientedManifold)
-    (h : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := L.Carrier)) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
-  admitsConstantPositiveSectionalCurvature_of_orientedDiffeomorph
-    (M := M) (N := L) (e.trans f) h
-
 theorem isStandardFactor_of_constantPositiveSectionalCurvature
     {M : ConnectedClosedOrientedManifold.{u} 3} {g : SmoothRiemannianMetric ThreeModel M.Carrier}
     (hg : constantPositiveSectionalCurvatureMetric g) : isStandardFactor M :=
@@ -96,13 +53,6 @@ theorem SphericalCutCapTransition.poincareControlled_of_discardedComponentsRound
   E.poincareControlled_of_componentwiseConnectedSumStandardFactor
     (componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor E.discarded
       (componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct E.discarded h))
-
-theorem ClosedOrientedManifold.disjoint_componentSet_of_ne (D : ClosedOrientedManifold.{u} 3)
-    {C C' : ConnectedComponents D.Carrier} (h : C ≠ C') :
-    Disjoint (D.componentSet C) (D.componentSet C') := by
-  rw [Set.disjoint_left]
-  intro x hx hx'
-  exact h ((D.mem_componentSet C x).mp hx |>.symm.trans ((D.mem_componentSet C' x).mp hx'))
 
 theorem MetricCutCapEvent.finite_discardedComponents {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : MetricCutCapEvent P Q a s) : Finite (ConnectedComponents E.discarded.Carrier) :=

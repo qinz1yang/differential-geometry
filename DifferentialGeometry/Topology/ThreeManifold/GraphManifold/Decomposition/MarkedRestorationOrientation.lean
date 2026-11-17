@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedProperties
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -68,12 +69,6 @@ theorem markedRestorationFill_mfderiv_bijective
     ((markedRestorationSolidMap S g ε).symm.contMDiff.mdifferentiableAt (by simp))]
   exact (regularFibreRestorationFill_bijective_mfderiv M φ h3 _).comp
     ((markedRestorationSolidMap S g ε).symm.mfderivToContinuousLinearEquiv (by simp) y).bijective
-
-theorem orientation_apply_eq_of_eq (M : ConnectedClosedOrientedManifold.{u} 3)
-    (x y : M.Carrier) (hxy : x = y) :
-    M.orientation.orientation x = M.orientation.orientation y := by
-  subst y
-  rfl
 
 private theorem markedOrientation_comp_inverse {E F H : Type*}
     [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
@@ -247,7 +242,8 @@ theorem markedRestorationFill_positive
     have ho := hOF (c p)
     have hpO : M.orientation.orientation (F (c p)) =
         M.orientation.orientation (ι (Γ.collar 0 p)) :=
-      orientation_apply_eq_of_eq M (F (c p)) (ι (Γ.collar 0 p)) hpoint
+      DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.orientation_apply_eq_of_eq
+        M (F (c p)) (ι (Γ.collar 0 p)) hpoint
     exact ho.trans hpO
   have hleft := markedOrientation_comp_inverse L H.toLinearEquiv
     (K.orientation.orientation (Γ.collar 0 p)) (M.orientation.orientation (ι (Γ.collar 0 p))) hHO

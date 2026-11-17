@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
 public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedProperties
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -43,13 +44,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem closedOrientedManifold_t2Space_tangentBundle {n : ℕ}
-    (M : ClosedOrientedManifold.{u} n) :
-    T2Space (TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M.Carrier) := by
-  have : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 M.Carrier :=
-    IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  infer_instance
-
 theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
     (hneg : ¬ SectionalBoundedBelow g 0) (P : Set M.Carrier) :
@@ -86,7 +80,7 @@ theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedMan
         ((J ∩ {i | x ∈ riemannianBallOf g i ((curvatureRadius g i).toReal / 100)}).ncard : ℝ) ≤
           modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (11 / 3) /
             modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (1 / 3) := by
-  have := closedOrientedManifold_t2Space_tangentBundle M.toClosedOrientedManifold
+  have := ClosedOrientedManifold.t2Space_tangentBundle M.toClosedOrientedManifold
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
   have hfin := curvatureRadius_ne_top_of_not_sectionalBoundedBelow hneg
   obtain ⟨J, -, hJ, hdisj, hcover, hmult⟩ :=

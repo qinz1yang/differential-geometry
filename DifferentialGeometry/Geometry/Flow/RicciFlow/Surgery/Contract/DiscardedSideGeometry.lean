@@ -21,7 +21,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature)
+open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature
+  admitsConstantPositiveSectionalCurvature_of_diffeomorph
+  admitsConstantPositiveSectionalCurvature_standardThreeSphereLift)
 
 def DiscardedComponentsRoundOrSphereProduct (D : ClosedOrientedManifold.{u} 3) : Prop :=
   ∀ C : ConnectedComponents D.Carrier,

@@ -113,7 +113,7 @@ theorem closedThreeManifold_fin_subcover
       ∀ x : M.Carrier, (({k | x ∈ domain (F k)} : Set (Fin n)).ncard : ℝ) ≤
         modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (11 / 3) /
           modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (1 / 3) := by
-  have := closedOrientedManifold_t2Space_tangentBundle M.toClosedOrientedManifold
+  have := ClosedOrientedManifold.t2Space_tangentBundle M.toClosedOrientedManifold
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
   have hfin := curvatureRadius_ne_top_of_not_sectionalBoundedBelow hneg
   have h1 (p : M.Carrier) : 1 / 3 * (1 / 100 * (curvatureRadius g p).toReal) =

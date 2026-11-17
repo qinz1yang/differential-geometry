@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
+public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -136,5 +139,74 @@ noncomputable def diffeomorphOfPartialDiffeomorphUniv
       rw [← contMDiffOn_univ, ← ht]
       exact Φ.contMDiffOn_invFun
     simpa using h
+
+theorem admitsConstantPositiveSectionalCurvature_of_diffeomorph
+    {M N : ConnectedClosedOrientedManifold.{u} 3}
+    (e : Diffeomorph ThreeModel ThreeModel M.Carrier N.Carrier ∞)
+    (h : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := N.Carrier)) :
+    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
+  h.elim fun g hg =>
+    ⟨Diffeomorph.pullbackMetric g e,
+      constantPositiveSectionalCurvatureMetric_pullback g hg e⟩
+
+theorem admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorph
+    {D D' : ClosedOrientedManifold.{u} 3}
+    (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
+    (C : ConnectedComponents D.Carrier)
+    (h : admitsConstantPositiveSectionalCurvature
+      (I := ThreeModel) (M := (D.component C).Carrier)) :
+    admitsConstantPositiveSectionalCurvature (I := ThreeModel)
+      (M := (D'.component (e.1.continuous.connectedComponentsMap C)).Carrier) :=
+  admitsConstantPositiveSectionalCurvature_of_diffeomorph
+    (M := D'.component (e.1.continuous.connectedComponentsMap C)) (N := D.component C)
+    (ClosedOrientedManifold.diffeomorphComponent e.1 C).symm h
+
+theorem admitsConstantPositiveSectionalCurvature_componentwise_of_orientedDiffeomorph
+    {D D' : ClosedOrientedManifold.{u} 3}
+    (e : ClosedOrientedManifold.OrientedDiffeomorph D D')
+    (h : ∀ C : ConnectedComponents D.Carrier,
+      admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := (D.component C).Carrier))
+    (C' : ConnectedComponents D'.Carrier) :
+    admitsConstantPositiveSectionalCurvature
+      (I := ThreeModel) (M := (D'.component C').Carrier) := by
+  obtain ⟨C, rfl⟩ := Continuous.connectedComponentsMap_surjective e.1.continuous
+    (fun y => ⟨e.1.symm y, e.1.apply_symm_apply y⟩) C'
+  exact admitsConstantPositiveSectionalCurvature_component_of_orientedDiffeomorph e C (h C)
+
+theorem admitsConstantPositiveSectionalCurvature_of_orientedDiffeomorph
+    {M N : ConnectedClosedOrientedManifold.{u} 3}
+    (e : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
+      N.toClosedOrientedManifold)
+    (h : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := N.Carrier)) :
+    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
+  admitsConstantPositiveSectionalCurvature_of_diffeomorph (M := M) (N := N) e.1 h
+
+theorem admitsConstantPositiveSectionalCurvature_of_orientedDiffeomorph_trans
+    {M N L : ConnectedClosedOrientedManifold.{u} 3}
+    (e : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
+      N.toClosedOrientedManifold)
+    (f : ClosedOrientedManifold.OrientedDiffeomorph N.toClosedOrientedManifold
+      L.toClosedOrientedManifold)
+    (h : admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := L.Carrier)) :
+    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
+  admitsConstantPositiveSectionalCurvature_of_orientedDiffeomorph
+    (M := M) (N := L) (e.trans f) h
+
+theorem admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree
+    (M : ConnectedClosedOrientedManifold.{u} 3)
+    (e : Diffeomorph ThreeModel ThreeModel M.Carrier
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞) :
+    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
+  ⟨Diffeomorph.pullbackMetric
+      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) e,
+    constantPositiveSectionalCurvatureMetric_pullback
+      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
+      constantPositiveSectionalCurvatureMetric_roundMetric_sphereThree e⟩
+
+theorem admitsConstantPositiveSectionalCurvature_standardThreeSphereLift :
+    admitsConstantPositiveSectionalCurvature (I := ThreeModel)
+      (M := standardThreeSphereLift.{u}.Carrier) :=
+  admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree standardThreeSphereLift.{u}
+    ((standardThreeSphereLiftDiffeomorph.{u}).symm)
 
 end DifferentialGeometry.Geometry.Curvature

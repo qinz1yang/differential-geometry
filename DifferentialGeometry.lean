@@ -19633,6 +19633,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ProductFactorCo
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductLimitEvaluation
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductProjectionDistortion
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductResidualBound
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuantitativeReverseStrainer
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuasiInverse
@@ -24200,6 +24201,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Extensi
 public import DifferentialGeometry.Topology.Manifold.ClosedDiskRimCollar.Straighten
 public import DifferentialGeometry.Topology.Manifold.ClosedDiskRotation
 public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedProperties
 public import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
 public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusAction
 public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusBoundary

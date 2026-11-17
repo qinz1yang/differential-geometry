@@ -47,6 +47,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Curvature (admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree)
 
 @[instance_reducible]
 noncomputable instance emptyChartedSpacePEmptyULift :
