@@ -34,7 +34,7 @@ open scoped Manifold ContDiff
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -206,4 +206,4 @@ theorem exists_mergeDiffeomorph_core {M : ConnectedClosedOrientedManifold.{u} 3}
     rw [h4, hzv, hy'2]
     rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold

@@ -24179,6 +24179,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
 public import DifferentialGeometry.Topology.Manifold.AddCircle.PlaneEmbedding
 public import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
 public import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.AddCircle.TwoArcLift
 public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
 public import DifferentialGeometry.Topology.Manifold.AddCirclePeriodicCover
 public import DifferentialGeometry.Topology.Manifold.AffineAction
@@ -28802,6 +28803,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.WedgeLift
 public import DifferentialGeometry.Topology.Planar.BigonFlow
 public import DifferentialGeometry.Topology.Planar.BigonGerm
+public import DifferentialGeometry.Topology.Planar.BigonPush
 public import DifferentialGeometry.Topology.Planar.BoxComplementDisc
 public import DifferentialGeometry.Topology.Planar.BranchSlitChart
 public import DifferentialGeometry.Topology.Planar.CanonicalRounding
@@ -30984,7 +30986,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLoop
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMixedRefinement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOriented
@@ -31024,7 +31025,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Setup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcGlue
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcSlab
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
@@ -31052,7 +31052,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveAnnulus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
@@ -31123,6 +31122,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallMerge
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallMergeDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallPuncturedAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientSmooth

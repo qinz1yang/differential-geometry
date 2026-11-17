@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+namespace DifferentialGeometry.Topology.Manifold.AddCircle
 
 def gapBump (p q s : ℝ) : ℝ := Real.smoothTransition (s - p) * Real.smoothTransition (q - s)
 
@@ -256,4 +256,4 @@ theorem exists_two_piece_lift {g₁ g₂ : ℝ → ℝ} {J₁ J₂ : Set ℝ} {p
     · rw [hdeq₂ t ⟨h2, ht.2.le⟩]
       exact hpos₂ t (hJρ₂ ⟨by linarith, by linarith [ht.2]⟩)
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
+end DifferentialGeometry.Topology.Manifold.AddCircle

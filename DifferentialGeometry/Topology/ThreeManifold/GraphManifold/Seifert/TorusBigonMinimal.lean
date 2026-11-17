@@ -11,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Metric
+open DifferentialGeometry.Topology.Planar
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallMergeDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
 

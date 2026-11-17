@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMerge
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallMergeDiffeomorph
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

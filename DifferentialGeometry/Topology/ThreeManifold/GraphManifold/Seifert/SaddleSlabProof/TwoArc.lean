@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcLift
+public import DifferentialGeometry.Topology.Manifold.AddCircle.TwoArcLift
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -310,7 +310,7 @@ theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T�
     have h2 : deriv g₂ u = deriv r₂ (u - L) := h1.deriv
     rw [h2]
     exact hr₂d _ hm
-  obtain ⟨G, δ, hδ, hG, hGd, hG1, hG2⟩ := exists_two_piece_lift (g₁ := c₁) (g₂ := g₂)
+  obtain ⟨G, δ, hδ, hG, hGd, hG1, hG2⟩ := Manifold.AddCircle.exists_two_piece_lift (g₁ := c₁) (g₂ := g₂)
     (p₀ := -T₃) (p₁ := T₃) (q₀ := L - T₃) (q₁ := L + T₃) isOpen_Ioo isOpen_Ioo hle₃
     (by linarith) (by linarith) hIoo₃ (fun u hu => ⟨by linarith [hu.1], by linarith [hu.2]⟩)
     hc₁s hg₂s hc₁d hg₂d (by

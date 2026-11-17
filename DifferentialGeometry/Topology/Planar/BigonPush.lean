@@ -15,7 +15,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Planar
 
 def bigonPlaneEquiv : (ℝ × ℝ) ≃L[ℝ] Schoenflies.Plane :=
   Complex.equivRealProdCLM.symm.trans Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv
@@ -1041,4 +1041,4 @@ theorem exists_bigon_push_below {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     htr₁ htr₂ himm hinj hN hDN
   exact ⟨H, h1, h2, h3, h4, fun t ht => by linarith [h5 t ht]⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Planar
