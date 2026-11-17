@@ -127,8 +127,8 @@ theorem KLim.rankOne_terminal_scalar_bddAbove {kappa : ℝ} (hK : KLim (I := I) 
           (riemannianBallOf (I := 𝓡 2) P.h p rho) := by
     intro p rho hrho hRm
     rw [hdim2]
-    exact Geometry.Comparison.Volume.noncollapsed_factor_of_product (F.S.base.metric 0) hdim
-      P.h P.Phi P.product kappa hK.kappa_pos.le
+    exact Geometry.Comparison.Volume.noncollapsed_factor_of_product (F.S.base.metric 0) kappa
+      P.h P.Phi P.product
       (klim_terminal_tensor_noncollapsed hK) p rho hrho hRm
   have hbdd : BddAbove (Set.range (metricScalarAt (I := 𝓡 2) P.h)) :=
     static_surface_scalar_bddAbove_of_local_normalized_jets (I := 𝓡 2) P.h
