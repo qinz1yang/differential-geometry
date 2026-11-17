@@ -163,3 +163,16 @@ theorem subsingleton_deckGroup_iff_subsingleton_fundamentalGroup
       (Subsingleton.elim _ _)⟩
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
+
+namespace DifferentialGeometry.Topology
+
+theorem subsingleton_fundamentalGroup_sphereThree
+    (x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
+    Subsingleton (FundamentalGroup (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) x₀) := by
+  let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+  let : SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
+    DifferentialGeometry.Geometry.RoundSphereQuotient.simplyConnectedSpace_sphere_of_one_lt
+      (E := EuclideanSpace ℝ (Fin 4)) (n := 3) (by norm_num)
+  exact inferInstance
+
+end DifferentialGeometry.Topology
