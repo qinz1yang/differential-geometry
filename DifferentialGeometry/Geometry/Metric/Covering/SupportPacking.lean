@@ -5,12 +5,26 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPacking
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.RicciBoundedFiniteScaleCover
+public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Metric
+open Set Metric Bundle Manifold MeasureTheory
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Integral.Measure
+open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -115,5 +129,321 @@ theorem ncard_le_pow_finrank_of_pairwiseDisjoint_balls
     field_simp [hBpos.ne', hr₀.ne']
   rw [hconstant, Set.fintypeCard_eq_ncard] at hpack
   exact hpack
+
+section Metric
+
+variable {X : Type*} [MetricSpace X]
+
+theorem exists_finite_disjoint_lipschitz_scale_selection_of_compact
+    {K : Set X} (hK : IsCompact K) (E : Set X) (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
+    (hΔ : 0 < Δ) (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100) :
+    ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
+      ∀ p ∈ E, ∃ i ∈ I, dist p i < 7 / 10 * Δ * ρ i ∧
+        ρ p < 101 / 100 * ρ i ∧ ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i) := by
+  exact Metric.exists_finite_disjoint_lipschitz_scale_selection_of_compact_envelope
+    (K := K) (E := E) hK hEK hρ hρpos hΔ hsmall
+
+theorem exists_finite_maximal_ball_cover_of_envelope
+    {S : Set X} (htot : TotallyBounded S) (Z : Set X) (r : X → ℝ)
+    (hS : ∀ v, (ball v (r v) ∩ Z).Nonempty → v ∈ S)
+    {rmin R : ℝ} (hmin : 0 < rmin) (hlower : ∀ p, rmin ≤ r p) (hupper : ∀ p, r p ≤ R) :
+    ∃ I : Set X, I.Finite ∧
+      (∀ i ∈ I, (ball i (r i) ∩ Z).Nonempty ∧
+        ∀ q, (ball q (r q) ∩ Z).Nonempty → ball i (r i) ⊆ ball q (r q) → r q ≤ 2 * r i) ∧
+      I.PairwiseDisjoint (fun i => ball i (r i)) ∧
+      (∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i) ∧
+      Z ⊆ ⋃ i ∈ I, ball i (5 * r i) := by
+  exact Metric.exists_finite_maximal_ball_cover_of_totallyBounded_candidates
+    htot Z r hmin hlower hupper hS
+
+variable [MeasurableSpace X] [BorelSpace X]
+
+theorem exists_finite_scale_cover_with_multiplicity_of_compact
+    (μ : Measure X) {K : Set X} (hK : IsCompact K) (E : Set X) (hEK : E ⊆ K) {ρ : X → ℝ}
+    {Λ : NNReal} {Δ C b : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
+    (hΔ : 0 < Δ) (hC : 0 ≤ C) (hb : 0 ≤ b)
+    (hselection : (Λ : ℝ) * Δ ≤ 1 / 100) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
+    (hpos : ∀ i ∈ E, 0 < μ.real (ball i (Δ * ρ i / 3)))
+    (hfinite : ∀ i ∈ E, μ (ball i ((3 * C + 2 * (Δ / 3)) * ρ i)) ≠ ⊤)
+    (hcomparison : ∀ i ∈ E, μ.real (ball i ((3 * C + 2 * (Δ / 3)) * ρ i)) ≤
+      b * μ.real (ball i (Δ * ρ i / 3))) :
+    ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
+      (∀ p ∈ E, ∃ i ∈ I, ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i)) ∧
+      ∀ x : X, ((I ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤ b := by
+  exact DifferentialGeometry.MetricGeometry.exists_finite_scale_cover_with_multiplicity_of_compact_envelope
+    μ (K := K) (E := E) hK hEK hρ hρpos hΔ hC hb hselection hoverlap hpos hfinite hcomparison
+
+end Metric
+
+section Proper
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {Hm : Type*} [TopologicalSpace Hm] {Im : ModelWithCorners ℝ E Hm} [Im.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace Hm M]
+  [IsManifold Im ∞ M] [T2Space (TangentBundle Im M)]
+  [RiemannianBundle (fun x : M ↦ TangentSpace Im x)]
+  [IsRiemannianManifold Im M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace Im x)]
+  [ConnectedSpace M] [ProperSpace M] [SigmaCompactSpace M]
+
+theorem exists_finite_scale_cover_of_ricci_bound_proper
+    (g : SmoothRiemannianMetric Im M) (hEnorm : IsMetricNorm (I := Im) g)
+    {K : Set M} (hK : IsCompact K) (S : Set M) (hSK : S ⊆ K) {ρ : M → ℝ} {Λ : NNReal}
+    {Δ C q : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ p, 0 < ρ p)
+    (hΔ : 0 < Δ) (hC : 0 ≤ C) (hq : 0 ≤ q)
+    (hselection : (Λ : ℝ) * Δ ≤ 1 / 100) (hoverlap : (Λ : ℝ) * C ≤ 1 / 4)
+    (hRic : ∀ p ∈ S, ricciBoundedBelowOn (I := Im) g
+      (ball p ((3 * C + 2 * (Δ / 3)) * ρ p))
+      (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ p) ^ 2)))) :
+    ∃ J : Set M, J ⊆ S ∧ J.Finite ∧ J.PairwiseDisjoint (fun p => ball p (Δ * ρ p / 3)) ∧
+      (∀ p ∈ S, ∃ i ∈ J, ball p (Δ * ρ p) ⊆ ball i (2 * Δ * ρ i)) ∧
+      ∀ x : M, ((J ∩ {i | x ∈ ball i (C * ρ i)}).ncard : ℝ) ≤
+        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * (Δ / 3)) /
+          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (Δ / 3) := by
+  let : MeasurableSpace M := borel M
+  let : BorelSpace M := ⟨rfl⟩
+  let μ := riemannianVolumeMeasure (I := Im) (M := M) g
+  let : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts g
+  let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure g
+  let D := 3 * C + 2 * (Δ / 3)
+  have hs : 0 < Δ / 3 := by positivity
+  have hsD : Δ / 3 ≤ D := by dsimp only [D]; linarith
+  have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
+  have hm (t : ℝ) (ht : 0 < t) : 0 < modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
+    modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
+  have hball (p : M) (r : ℝ) :
+      {y : M | riemannianEDist Im p y < ENNReal.ofReal r} = ball p r := by
+    ext y
+    rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := Im), edist_lt_ofReal]
+    exact dist_comm p y ▸ Iff.rfl
+  apply exists_finite_scale_cover_with_multiplicity_of_compact μ hK S hSK hρ hρpos hΔ hC
+    (div_nonneg (hm D (hs.trans_le hsD)).le (hm _ hs).le) hselection hoverlap
+  · intro p _
+    exact ENNReal.toReal_pos (measure_ball_pos μ p
+      (div_pos (mul_pos hΔ (hρpos p)) (by norm_num))).ne' (measure_ball_lt_top (μ := μ)).ne
+  · intro p _
+    exact (measure_ball_lt_top (μ := μ)).ne
+  · intro p hp
+    have hric := hRic p hp
+    rw [← hball p (D * ρ p)] at hric
+    have hc := ballVolume_mul_scale_le_model_ratio g hEnorm p hq (hρpos p) hs hsD hric
+    have hv (r : ℝ) : VolumeComparison.ballVolume g p r = μ (ball p r) := by
+      simp only [VolumeComparison.ballVolume, μ, hball]
+    rw [hv, hv] at hc
+    have hc' := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+      (measure_ball_lt_top (μ := μ)).ne) hc
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal
+      (div_nonneg (hm D (hs.trans_le hsD)).le (hm _ hs).le)] at hc'
+    have hid : (Δ / 3) * ρ p = Δ * ρ p / 3 := by ring
+    simpa only [hid, D, Measure.real] using hc'
+
+theorem ncard_supports_meeting_ball_le_of_ricci_bound_proper
+    (g : SmoothRiemannianMetric Im M) (hEnorm : IsMetricNorm (I := Im) g)
+    {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {R C a q : ℝ} (hR : 0 ≤ R) (hC : 0 ≤ C)
+    (ha : 0 < a) (hq : 0 ≤ q) (hbudget : Λ * max R C ≤ 1 / 4)
+    (hS : ∀ j ∈ J, S j ⊆ closedBall (c j) (C * ρ (c j)))
+    (hdisj : (J : Set ι).PairwiseDisjoint fun j => ball (c j) (a * ρ (c j))) (p : M)
+    (hRic : ∀ j ∈ J, (S j ∩ ball p (R * ρ p)).Nonempty → ricciBoundedBelowOn (I := Im) g
+      (ball (c j) (4 * (R + 2 * C + a) * ρ (c j)))
+      (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / ρ (c j)) ^ 2)))) :
+    ({j | j ∈ J ∧ (S j ∩ ball p (R * ρ p)).Nonempty}.ncard : ℝ) ≤
+      modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
+        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+  let : MeasurableSpace M := borel M
+  let : BorelSpace M := ⟨rfl⟩
+  let μ := riemannianVolumeMeasure (I := Im) (M := M) g
+  let : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts g
+  let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure g
+  let D := 4 * (R + 2 * C + a)
+  have haD : a ≤ D := by dsimp only [D]; linarith
+  have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
+  have hm (t : ℝ) (ht : 0 < t) : 0 < modelVolume (-(q ^ 2)) (Module.finrank ℝ E) t :=
+    modelVolume_pos hn ht ⟨ht.le, fun h => (not_lt_of_ge (neg_nonpos.mpr (sq_nonneg _)) h).elim⟩
+  have hball (x : M) (r : ℝ) :
+      {y : M | riemannianEDist Im x y < ENNReal.ofReal r} = ball x r := by
+    ext y
+    rw [mem_ofPred_eq, ← IsRiemannianManifold.out (I := Im), edist_lt_ofReal]
+    exact dist_comm x y ▸ Iff.rfl
+  apply DifferentialGeometry.MetricGeometry.card_supports_meeting_ball_le μ J c S hρ hρpos hR hC ha.le
+    (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le) hbudget hS hdisj p
+  · intro j _ _
+    exact ENNReal.toReal_pos (measure_ball_pos μ (c j) (mul_pos ha (hρpos (c j)))).ne'
+      (measure_ball_lt_top (μ := μ)).ne
+  · intro j _ _
+    exact (measure_ball_lt_top (μ := μ)).ne
+  · intro j hj hmeet
+    have hric := hRic j hj hmeet
+    rw [← hball (c j) (D * ρ (c j))] at hric
+    have hcmp := ballVolume_mul_scale_le_model_ratio g hEnorm (c j) hq (hρpos (c j)) ha haD hric
+    have hv (r : ℝ) : VolumeComparison.ballVolume g (c j) r = μ (ball (c j) r) := by
+      simp only [VolumeComparison.ballVolume, μ, hball]
+    rw [hv, hv] at hcmp
+    have hcmp' := ENNReal.toReal_mono
+      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ball_lt_top (μ := μ)).ne) hcmp
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal
+      (div_nonneg (hm D (ha.trans_le haD)).le (hm a ha).le)] at hcmp'
+    simpa only [D, Measure.real] using hcmp'
+
+theorem ncard_supports_meeting_ball_le_of_scaled_ricci_bound_proper
+    (g : SmoothRiemannianMetric Im M) (hEnorm : IsMetricNorm (I := Im) g)
+    {ι : Type*} (J : Finset ι) (c : ι → M) (S : ι → Set M) {ρ : M → ℝ} {Λ : NNReal}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ R C a q : ℝ} (hΔ : 0 < Δ)
+    (hR : 0 ≤ R) (hC : 0 ≤ C) (ha : 0 < a) (hq : 0 ≤ q)
+    (hbudget : Λ * max (R * Δ) (C * Δ) ≤ 1 / 4)
+    (hS : ∀ j ∈ J, S j ⊆ closedBall (c j) (C * Δ * ρ (c j)))
+    (hdisj : (J : Set ι).PairwiseDisjoint fun j => ball (c j) (a * Δ * ρ (c j))) (p : M)
+    (hRic : ∀ j ∈ J, (S j ∩ ball p (R * Δ * ρ p)).Nonempty → ricciBoundedBelowOn (I := Im) g
+      (ball (c j) (4 * (R + 2 * C + a) * Δ * ρ (c j)))
+      (((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (-((q / (Δ * ρ (c j))) ^ 2)))) :
+    ({j | j ∈ J ∧ (S j ∩ ball p (R * Δ * ρ p)).Nonempty}.ncard : ℝ) ≤
+      modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (4 * (R + 2 * C + a)) /
+        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+  have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
+  have h := ncard_supports_meeting_ball_le_of_ricci_bound_proper g hEnorm J c S hρ hρpos
+    (R := R * Δ) (C := C * Δ) (a := a * Δ) (q := q / Δ) (by positivity) (by positivity)
+    (by positivity) (div_nonneg hq hΔ.le) hbudget hS hdisj p (by
+      intro j hj hmeet
+      have hr := hRic j hj hmeet
+      have h1 : 4 * (R * Δ + 2 * (C * Δ) + a * Δ) * ρ (c j) =
+          4 * (R + 2 * C + a) * Δ * ρ (c j) := by ring
+      have h2 : q / Δ / ρ (c j) = q / (Δ * ρ (c j)) := by rw [div_div]
+      rw [h1, h2]
+      exact hr)
+  have h1 : 4 * (R * Δ + 2 * (C * Δ) + a * Δ) = Δ * (4 * (R + 2 * C + a)) := by ring
+  rw [h1, mul_comm a Δ, modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
+    modelVolume_neg_sq_scale q Δ _ _ hq hΔ hn,
+    mul_div_mul_left _ _ (pow_ne_zero _ hΔ.ne')] at h
+  exact h
+
+end Proper
+
+section CurvatureScale
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {Hc : Type*} [TopologicalSpace Hc] {Ic : ModelWithCorners ℝ E Hc} [Ic.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace Hc M]
+  [IsManifold Ic ∞ M] [T2Space (TangentBundle Ic M)]
+  [T3Space M] [ConnectedSpace M] [CompactSpace M]
+
+theorem exists_finite_curvatureScale_cover
+    (g : SmoothRiemannianMetric Ic M) (hfin : ∀ p : M, DifferentialGeometry.Geometry.Collapse.curvatureRadius g p ≠ ⊤)
+    {c Δ C : ℝ} (hc : 0 < c) (hΔ : 0 < Δ) (hC : 0 ≤ C)
+    (hsel : c * Δ ≤ 1 / 100) (hover : c * C ≤ 1 / 4) :
+    letI := inducedMetricSpace g
+    let ρ : M → ℝ := fun p => c * (DifferentialGeometry.Geometry.Collapse.curvatureRadius g p).toReal
+    let q : ℝ := (3 * C + 2 * (Δ / 3))⁻¹
+    ∃ J : Set M, J.Finite ∧ J.PairwiseDisjoint (fun p => Metric.ball p (Δ * ρ p / 3)) ∧
+      (∀ p : M, ∃ i ∈ J, Metric.ball p (Δ * ρ p) ⊆ Metric.ball i (2 * Δ * ρ i)) ∧
+      ∀ x : M, ((J ∩ {i | x ∈ Metric.ball i (C * ρ i)}).ncard : ℝ) ≤
+        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * (Δ / 3)) /
+          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (Δ / 3) := by
+  obtain ⟨J, -, hJ, hdisj, hcover, hmult⟩ :=
+    exists_finite_curvatureScale_cover_of_subset g hfin univ hc hΔ hC hsel hover
+  exact ⟨J, hJ, hdisj, fun p => hcover p (mem_univ p), hmult⟩
+
+end CurvatureScale
+
+section Subcover
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {Hs : Type*} [TopologicalSpace Hs] {Is : ModelWithCorners ℝ E Hs} [Is.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace Hs M]
+  [IsManifold Is ∞ M] [T2Space (TangentBundle Is M)]
+  [T3Space M] [ConnectedSpace M] [CompactSpace M]
+
+theorem exists_fin_subcover_curvatureScale
+    (g : SmoothRiemannianMetric Is M) (hfin : ∀ p : M, DifferentialGeometry.Geometry.Collapse.curvatureRadius g p ≠ ⊤) (S : Set M)
+    {c a C : ℝ} (hc : 0 < c) (ha : 0 < a) (hC : 0 ≤ C)
+    (hsel : c * a ≤ 1 / 100) (hover : c * C ≤ 1 / 4)
+    {Pk : Type*} (center : Pk → M) (plateau domain : Pk → Set M)
+    (hpacket : ∀ p ∈ S, ∃ P : Pk, center P = p ∧
+      riemannianBallOf g p (4 * a * (c * (DifferentialGeometry.Geometry.Collapse.curvatureRadius g p).toReal)) ⊆ plateau P ∧
+      domain P ⊆ riemannianBallOf g p (C * (c * (DifferentialGeometry.Geometry.Collapse.curvatureRadius g p).toReal))) :
+    let ρ : M → ℝ := fun p => c * (DifferentialGeometry.Geometry.Collapse.curvatureRadius g p).toReal
+    let q : ℝ := (3 * C + 2 * a)⁻¹
+    ∃ (n : ℕ) (F : Fin n → Pk), (∀ k, center (F k) ∈ S) ∧
+      Function.Injective (fun k => center (F k)) ∧
+      Pairwise (fun k l => Disjoint (riemannianBallOf g (center (F k)) (a * ρ (center (F k))))
+        (riemannianBallOf g (center (F l)) (a * ρ (center (F l))))) ∧
+      S ⊆ ⋃ k, plateau (F k) ∧
+      ∀ x : M, (({k | x ∈ domain (F k)} : Set (Fin n)).ncard : ℝ) ≤
+        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
+          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+  intro ρ q
+  let := inducedMetricSpace g
+  let : RiemannianBundle (fun x : M => TangentSpace Is x) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian g
+  have := hRM
+  have := hcont
+  have hLip : LipschitzWith ⟨c, hc.le⟩ ρ :=
+    inducedMetricSpace_lipschitzWith_iff.2 (abs_curvatureScale_sub_le g hfin hc.le)
+  have hD : 0 < 3 * C + 2 * a := by positivity
+  have hDc : (3 * C + 2 * a) * c < 1 := by nlinarith only [hsel, hover]
+  have hpacket' : ∀ p ∈ S, ∃ P : Pk, center P = p ∧
+      Metric.ball p (4 * a * ρ p) ⊆ plateau P ∧ domain P ⊆ Metric.ball p (C * ρ p) := by
+    intro p hp
+    simp only [inducedMetricSpace_ball g]
+    exact hpacket p hp
+  have h := exists_fin_bounded_multiplicity_cover_of_ricci_bound g hEnorm S hLip
+    (fun p => mul_pos hc (toReal_curvatureRadius_pos g (hfin p))) ha hC (inv_nonneg.mpr hD.le)
+    (show c * a ≤ 1 / 2 by linarith only [hsel]) hover (fun p _ => by
+      rw [inducedMetricSpace_ball g]
+      exact ricciBoundedBelowOn_curvatureScale g (hfin p) hc hD hDc)
+    center plateau domain hpacket'
+  simp only [inducedMetricSpace_ball g] at h
+  exact h
+
+end Subcover
+
+section Maximal
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {Hx : Type*} [TopologicalSpace Hx] {Ix : ModelWithCorners ℝ E Hx} [Ix.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace Hx M]
+  [IsManifold Ix ∞ M] [T2Space (TangentBundle Ix M)]
+  [T3Space M] [ConnectedSpace M] [CompactSpace M]
+
+theorem exists_maximal_disjoint_ball_selection
+    (g : SmoothRiemannianMetric Ix M) (hfin : ∀ p : M, DifferentialGeometry.Geometry.Collapse.curvatureRadius g p ≠ ⊤) (S : Set M)
+    {c a C : ℝ} (hc : 0 < c) (ha : 0 < a) (hC : 0 ≤ C)
+    (hsel : c * a ≤ 1 / 100) (hover : c * C ≤ 1 / 4) :
+    let ρ : M → ℝ := fun p => c * (DifferentialGeometry.Geometry.Collapse.curvatureRadius g p).toReal
+    let q : ℝ := (3 * C + 2 * a)⁻¹
+    (∃ J : Set M, Maximal (fun K : Set M => K ⊆ S ∧
+      K.PairwiseDisjoint (fun i => riemannianBallOf g i (a * ρ i))) J) ∧
+    ∀ J : Set M, Maximal (fun K : Set M => K ⊆ S ∧
+      K.PairwiseDisjoint (fun i => riemannianBallOf g i (a * ρ i))) J →
+      J.Finite ∧ S ⊆ ⋃ i ∈ J, riemannianBallOf g i (4 * a * ρ i) ∧
+      ∀ x : M, ((J ∩ {i | x ∈ riemannianBallOf g i (C * ρ i)}).ncard : ℝ) ≤
+        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * a) /
+          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) a := by
+  intro ρ q
+  let := inducedMetricSpace g
+  let : RiemannianBundle (fun x : M => TangentSpace Ix x) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian g
+  have := hRM
+  have := hcont
+  have hLip : LipschitzWith ⟨c, hc.le⟩ ρ :=
+    inducedMetricSpace_lipschitzWith_iff.2 (abs_curvatureScale_sub_le g hfin hc.le)
+  have hD : 0 < 3 * C + 2 * a := by positivity
+  have hDc : (3 * C + 2 * a) * c < 1 := by nlinarith
+  have h := maximal_scale_selection_of_ricci_bound g hEnorm S hLip
+    (fun p => mul_pos hc (toReal_curvatureRadius_pos g (hfin p))) ha hC (inv_nonneg.mpr hD.le)
+    (show c * a ≤ 1 / 2 by linarith) hover (fun p _ => by
+      rw [inducedMetricSpace_ball g]
+      exact ricciBoundedBelowOn_curvatureScale g (hfin p) hc hD hDc)
+  simp only [inducedMetricSpace_ball g] at h
+  exact h
+
+end Maximal
 
 end DifferentialGeometry.Geometry.Metric

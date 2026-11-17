@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
@@ -49,19 +51,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 universe u v
-
-theorem exists_finite_maximal_ball_cover_of_envelope {X : Type*} [MetricSpace X]
-    {S : Set X} (htot : TotallyBounded S) (Z : Set X) (r : X → ℝ)
-    (hS : ∀ v, (ball v (r v) ∩ Z).Nonempty → v ∈ S)
-    {rmin R : ℝ} (hmin : 0 < rmin) (hlower : ∀ p, rmin ≤ r p) (hupper : ∀ p, r p ≤ R) :
-    ∃ I : Set X, I.Finite ∧
-      (∀ i ∈ I, (ball i (r i) ∩ Z).Nonempty ∧
-        ∀ q, (ball q (r q) ∩ Z).Nonempty → ball i (r i) ⊆ ball q (r q) → r q ≤ 2 * r i) ∧
-      I.PairwiseDisjoint (fun i => ball i (r i)) ∧
-      (∀ i ∈ I, ∀ q, dist i q ≤ 10 * r i → r q ≤ 20 * r i) ∧
-      Z ⊆ ⋃ i ∈ I, ball i (5 * r i) := by
-  exact Metric.exists_finite_maximal_ball_cover_of_totallyBounded_candidates
-    htot Z r hmin hlower hupper hS
 
 theorem exists_zero_stratum_small_core_cover_envelope {β : ℕ → ℝ} (hβ : 0 < β 1)
     (hβone : β 1 < 1) :
@@ -195,52 +184,6 @@ theorem inducedMetricSpace_segments_of_complete {g : SmoothRiemannianMetric I M}
     (Metric.approximate_midpoints_of_arbitrarily_short_curves
       (fun a b η hη => exists_arbitrarily_short_riemannian_curve
         g (inducedMetricSpace_hmetric g) a b hη)) x y
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem dimH_univ_le_finrank_of_sigmaCompact (g : SmoothRiemannianMetric I M) :
-    letI := inducedMetricSpace g
-    dimH (univ : Set M) ≤ Module.finrank ℝ E := by
-  let _ := inducedMetricSpace g
-  let _ : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian g
-  let _ : MeasurableSpace M := borel M
-  have _ : BorelSpace M := ⟨rfl⟩
-  have h := normalizedHausdorffMeasure_eq_riemannianVolumeMeasure g hEnorm
-  have _ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
-    (I := I) g
-  have hK : ∀ k, dimH (compactCovering M k) ≤ Module.finrank ℝ E := by
-    intro k
-    have hne : (normalizedHausdorffMeasure (Module.finrank ℝ E) : Measure M)
-        (compactCovering M k) ≠ ⊤ := by
-      rw [h]
-      exact (isCompact_compactCovering M k).measure_lt_top.ne
-    have hμ : μH[(Module.finrank ℝ E : ℝ)] (compactCovering M k) ≠ ⊤ := by
-      intro htop
-      apply hne
-      simp only [normalizedHausdorffMeasure, Measure.smul_apply]
-      rw [htop]
-      exact ENNReal.mul_top (by exact_mod_cast (euclideanHausdorffFactor_pos _).ne')
-    have hd := dimH_le_of_hausdorffMeasure_ne_top (d := (Module.finrank ℝ E : NNReal))
-      (s := compactCovering M k) (by simpa only [NNReal.coe_natCast] using hμ)
-    simpa only [ENNReal.coe_natCast] using hd
-  rw [← iUnion_compactCovering M, dimH_iUnion]
-  exact iSup_le hK
-
-omit [SigmaCompactSpace M] in
-theorem fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt
-    [SigmaCompactSpace M] {g : SmoothRiemannianMetric I M}
-    (hg : RiemannianMetricComplete (I := I) g) (o : M) {κ R : ℝ} (hκ : 0 ≤ κ)
-    (hsec : ∀ y ∈ riemannianBallOf g o (8 * R), SectionalBoundedBelowAt g y (-κ)) :
-    letI := inducedMetricSpace g
-    ∀ K : ℝ, κ ≤ K → fourPointComparison K (ball o R) := by
-  let := inducedMetricSpace g
-  let : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
-  intro K hK
-  apply fourPointComparison_of_sectional_lower_bound_on_eight_ball g (inducedMetricSpace_hmetric g)
-    o (hκ.trans hK)
-  intro y hy
-  rw [inducedMetricSpace_ball g o (8 * R)] at hy
-  exact (hsec y hy).mono (by linarith)
 
 end Inputs
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -60,22 +61,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
   [T3Space M] [ConnectedSpace M] [CompactSpace M]
-
-theorem exists_finite_curvatureScale_cover
-    (g : SmoothRiemannianMetric I M) (hfin : ∀ p : M, curvatureRadius g p ≠ ⊤)
-    {c Δ C : ℝ} (hc : 0 < c) (hΔ : 0 < Δ) (hC : 0 ≤ C)
-    (hsel : c * Δ ≤ 1 / 100) (hover : c * C ≤ 1 / 4) :
-    letI := inducedMetricSpace g
-    let ρ : M → ℝ := fun p => c * (curvatureRadius g p).toReal
-    let q : ℝ := (3 * C + 2 * (Δ / 3))⁻¹
-    ∃ J : Set M, J.Finite ∧ J.PairwiseDisjoint (fun p => Metric.ball p (Δ * ρ p / 3)) ∧
-      (∀ p : M, ∃ i ∈ J, Metric.ball p (Δ * ρ p) ⊆ Metric.ball i (2 * Δ * ρ i)) ∧
-      ∀ x : M, ((J ∩ {i | x ∈ Metric.ball i (C * ρ i)}).ncard : ℝ) ≤
-        modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (3 * C + 2 * (Δ / 3)) /
-          modelVolume (-(q ^ 2)) (Module.finrank ℝ E) (Δ / 3) := by
-  obtain ⟨J, -, hJ, hdisj, hcover, hmult⟩ :=
-    exists_finite_curvatureScale_cover_of_subset g hfin univ hc hΔ hC hsel hover
-  exact ⟨J, hJ, hdisj, fun p => hcover p (mem_univ p), hmult⟩
 
 end Inner
 

@@ -3,13 +3,19 @@ module
 public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialAnchors
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialStrainer
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
 @[expose] public section
 
 set_option autoImplicit false
 
 open Set Metric Real
+open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.MetricGeometry
 
@@ -131,5 +137,55 @@ theorem exists_original_radial_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
   refine ⟨Z, mZ, z0, G, ?_⟩
   intro x
   simpa only [MetricSpace.rescale_dist, ← mul_sub] using hG x
+
+section Riemannian
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+universe uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+theorem exists_original_radial_splitting_parameter_riemannian
+    {β : ℝ} (hβ : 0 < β) (hβone : β < 1) :
+    ∃ δstar Λstar : ℝ, 0 < δstar ∧ 0 < Λstar ∧
+      ∀ (M : Type u) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+        [SigmaCompactSpace M] [CompleteSpace M] [ConnectedSpace M]
+        (g : SmoothRiemannianMetric I M),
+      (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) → ∀ p : M,
+      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
+      ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
+      ∀ (lam : ℝ) (hlam : 0 < lam), Λstar ≤ lam →
+      ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
+        ∃ (z : Z) (F : @KleinerLottApprox M
+          (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+          inferInstance q (WithLp.toLp 2 (0, z)) β),
+          ∀ x : M, (@KleinerLottApprox.toFun M
+            (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+            inferInstance q (WithLp.toLp 2 (0, z)) β F x).fst = WithLp.toLp 2
+            (Function.const (Fin 1) (lam * (dist p x - dist p q))) := by
+  have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
+  obtain ⟨δstar, Λstar, hδstar, hΛstar, hproduce⟩ :=
+    exists_original_radial_splitting_parameter.{u, v} hn hβ hβone
+  refine ⟨δstar, Λstar, hδstar, hΛstar, ?_⟩
+  intro M m hcharts hmanifold hsigma hcomplete hconnected g hmetric p hsec C mC o H δ F hδ
+    q hqlo hqhi lam hlam hΛ
+  apply hproduce M
+    (DifferentialGeometry.Geometry.Collapse.segments_of_riemannianEDistOf_eq g hmetric)
+    (dimH_univ_le_finrank_of_riemannian_distance g hmetric) C p o H F hδ
+  · apply fourPointComparison_of_sectional_lower_bound_on_eight_ball g hmetric p
+      (by positivity)
+    intro y hy
+    exact hsec y (by change dist y p < 400; change dist y p < 8 * 21 at hy; linarith)
+  · exact hqlo
+  · exact hqhi
+  · exact hΛ
+
+end Riemannian
 
 end DifferentialGeometry.MetricGeometry

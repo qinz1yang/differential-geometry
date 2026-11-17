@@ -19588,6 +19588,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGe
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneNested
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension

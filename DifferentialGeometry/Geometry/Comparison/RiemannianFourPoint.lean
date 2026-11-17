@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
@@ -12,7 +15,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureH
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold InnerProductGeometry Filter
+open Set Metric Bundle Manifold InnerProductGeometry Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -28,7 +31,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
     (g : SmoothRiemannianMetric I M)
@@ -129,7 +132,7 @@ private theorem fourPointComparison_sq_of_sectional_lower_bound_on_eight_ball
   rw [angle_comm w u] at hca
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem fourPointComparison_of_sectional_lower_bound_on_eight_ball
     (g : SmoothRiemannianMetric I M)
@@ -181,6 +184,7 @@ theorem exists_local_fourPointComparison_of_sectional_lower_bound
   have hradius : 8 * (r / 8) = r := by ring
   rw [hradius] at hy
   exact hball hy
+
 
 section Sequence
 
@@ -237,5 +241,33 @@ theorem eventually_fourPointComparison_rescaled_ball
         y (_root_.Metric.ball_subset_ball ((le_max_right _ _).trans hi) hy)).mono hκ
 
 end Sequence
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T3Space M] [ConnectedSpace M] [SigmaCompactSpace M]
+
+theorem fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt
+    {g : SmoothRiemannianMetric I M}
+    (hg : RiemannianMetricComplete (I := I) g) (o : M) {κ R : ℝ} (hκ : 0 ≤ κ)
+    (hsec : ∀ y ∈ riemannianBallOf g o (8 * R), SectionalBoundedBelowAt g y (-κ)) :
+    letI := inducedMetricSpace g
+    ∀ K : ℝ, κ ≤ K → fourPointComparison K (ball o R) := by
+  exact letI := inducedMetricSpace g
+    letI : CompleteSpace M := (riemannianMetricComplete_iff_completeSpace (I := I) (g := g)
+      (inducedMetricSpace_hmetric g)).mp hg
+    fun K hK => fourPointComparison_of_sectional_lower_bound_on_eight_ball g
+      (inducedMetricSpace_hmetric g) o (hκ.trans hK) (by
+        intro y hy
+        rw [inducedMetricSpace_ball g o (8 * R)] at hy
+        exact (hsec y hy).mono (by linarith))
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

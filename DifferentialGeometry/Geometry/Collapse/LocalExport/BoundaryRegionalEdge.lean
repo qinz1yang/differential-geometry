@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 
@@ -147,7 +148,7 @@ theorem exists_regional_edgeFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ : βc
       (by rw [hΛc]; exact hΛ44) β hβ2 hβ1 p hpS hnonslim C c σ hCseg hCdim hCcomp hσa₀ hf).1
     exact ⟨a, ⟨hmargin p hpU a hd, ha⟩, by rwa [dist_comm]⟩
   obtain ⟨Je, hJeE, hJefin, hJedisj, hcov, hcovE⟩ :=
-    exists_finite_strong_edge_selection_of_compact hKc (E := Es) (N := N) (W := ∅)
+    exists_finite_strong_edge_selection_of_compact_envelope hKc (E := Es) (N := N) (W := ∅)
       (fun a ha => hU₁ ha.1) hρlip hρpos hΔ1 hsmall hN (fun p hp => absurd hp (notMem_empty p))
   have hJeU : ∀ j ∈ Je, j ∈ U₁ := fun j hj => (hJeE hj).1
   have hJeS : ∀ j ∈ Je,

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
 @[expose] public section
 

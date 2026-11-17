@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerExplicit
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -51,21 +53,6 @@ section Inputs
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
   [SigmaCompactSpace M] [ConnectedSpace M]
-
-theorem inducedMetricSpace_fourPointComparison_levels_of_complete
-    {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete (I := I) g) (o : M)
-    {κ R : ℝ} (hκ : 0 ≤ κ)
-    (hsec : ∀ y ∈ riemannianBallOf g o (8 * R), SectionalBoundedBelowAt g y (-κ)) :
-    letI := inducedMetricSpace g
-    ∀ K : ℝ, κ ≤ K → fourPointComparison K (ball o R) := by
-  let := inducedMetricSpace g
-  have : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
-  intro K hK
-  apply fourPointComparison_of_sectional_lower_bound_on_eight_ball g
-    (inducedMetricSpace_hmetric g) o (hκ.trans hK)
-  intro y hy
-  rw [inducedMetricSpace_ball g o (8 * R)] at hy
-  exact (hsec y hy).mono (by linarith)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem dimH_le_finrank_inducedMetricSpace (g : SmoothRiemannianMetric I M) (s : Set M) :
@@ -136,7 +123,7 @@ theorem exists_annular_exact_scale_strainer_riemannian_of_complete {σ : ℝ} (h
       exact (le_max_right _ _).trans hΛ
     change dist y p < 400
     linarith [dist_triangle y q p, dist_comm q p]
-  · refine inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) ?_ _ le_rfl
+  · refine fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt hg p (by positivity) ?_ _ le_rfl
     intro y hy
     apply hsec y
     rw [← inducedMetricSpace_ball g] at hy ⊢
@@ -169,7 +156,7 @@ theorem exists_line_unit_ball_splitting_parameter_riemannian_of_complete {β : �
   intro δ o
   exact hK M (inducedMetricSpace_segments_of_complete hg)
     p (dimH_le_finrank_inducedMetricSpace g _)
-    (inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) hsec' _ le_rfl)
+    (fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt hg p (by positivity) hsec' _ le_rfl)
 
 theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : ℝ} (hσ : 0 < σ)
     (hσone : σ < 1) (hθ : 0 < θ) (hθpi : θ < Real.pi / 2)
@@ -214,7 +201,7 @@ theorem annular_exact_scale_strainer_riemannian_explicit_of_complete {σ θ : �
       exact hσinv
     change dist y p < 400
     linarith [dist_triangle y q p, dist_comm q p]
-  · refine inducedMetricSpace_fourPointComparison_levels_of_complete hg p (by positivity) ?_ _ le_rfl
+  · refine fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt hg p (by positivity) ?_ _ le_rfl
     intro y hy
     apply hsec y
     rw [← inducedMetricSpace_ball g] at hy ⊢

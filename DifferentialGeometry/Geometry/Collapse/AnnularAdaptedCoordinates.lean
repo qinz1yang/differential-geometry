@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
