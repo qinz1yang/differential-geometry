@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocall
 public import DifferentialGeometry.Topology.PiecewiseLinear.Statements
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
 public import DifferentialGeometry.Topology.MetricSpace.LocalDiameter
+public import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
 @[expose] public section
 
@@ -26,25 +27,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] {U : Set M₁}
 
 end Leaves
-
-theorem finite_inter_nonempty_of_isCompact_of_locallyFinite {Λ : Type*} {M : Type*}
-    [TopologicalSpace M] (sc : Λ → Set M) (Y K : Set M) (hK : IsCompact K) (hKY : K ⊆ Y)
-    (hLF : ∀ x ∈ Y, ∃ V ∈ 𝓝 x, {l | (sc l ∩ V).Nonempty}.Finite) :
-    {l | (sc l ∩ K).Nonempty}.Finite := by
-  classical
-  have key : ∀ x : M, ∃ V : Set M, x ∈ K → V ∈ 𝓝 x ∧ {l | (sc l ∩ V).Nonempty}.Finite := by
-    intro x
-    by_cases hx : x ∈ K
-    · obtain ⟨V, hV, hfin⟩ := hLF x (hKY hx)
-      exact ⟨V, fun _ => ⟨hV, hfin⟩⟩
-    · exact ⟨univ, fun hx' => absurd hx' hx⟩
-  choose V hV using key
-  obtain ⟨s, hsK, hs⟩ := hK.elim_nhds_subcover V fun x hx => (hV x hx).1
-  refine (s.finite_toSet.biUnion fun x hx =>
-    (hV x (hsK x (Finset.mem_coe.mp hx))).2).subset ?_
-  rintro l ⟨y, hy, hyK⟩
-  obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp (hs hyK)
-  exact mem_iUnion₂.mpr ⟨x, Finset.mem_coe.mpr hx, ⟨y, hy, hyx⟩⟩
 
 theorem nonempty_carrierSupport {Ea : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {U : Set X}
@@ -92,9 +74,9 @@ theorem exists_carrierControl_of_cellCover {Ea : Type} [NormedAddCommGroup Ea]
       (hrange ▸ hCU i)).image continuous_subtype_val
   have hfib : ∀ i : ι, {τ : 𝒦.complex.faces | idx τ = i}.Finite := by
     intro i
-    refine (finite_inter_nonempty_of_isCompact_of_locallyFinite
-      (fun τ : 𝒦.complex.faces => CarrierSupport 𝒦 (τ : Finset Ea)) U
-      (U ∩ h ⁻¹' C i) (hKcpt i) inter_subset_left (fun x hx => ?_)).subset ?_
+    refine (DifferentialGeometry.Topology.finite_setOf_inter_nonempty_of_isCompact_of_locallyFinite
+      (sc := fun τ : 𝒦.complex.faces => CarrierSupport 𝒦 (τ : Finset Ea)) (Y := U)
+      (K := U ∩ h ⁻¹' C i) (hKcpt i) inter_subset_left (fun x hx => ?_)).subset ?_
     · obtain ⟨V, hV, hfin⟩ := hSlf x hx
       exact ⟨V, hV, (Set.Finite.preimage Subtype.val_injective.injOn hfin).subset
         fun τ hτ => ⟨τ.2, hτ⟩⟩

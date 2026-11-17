@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Geometry.Neck.NeckBufferSigmaCompact
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -242,10 +243,6 @@ theorem first_le_stage_of_time_lt
   exact (not_lt_of_ge ((H.time_strictMono.monotone hj).trans hstart)) ha
 
 variable {δ θ : ℝ} (hθ : 1 < θ)
-
-local instance : SigmaCompactSpace (neckBuffer δ) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
 
 private theorem solution_metric_smooth_on_neckBuffer
     (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)

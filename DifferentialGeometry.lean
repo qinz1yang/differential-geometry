@@ -1922,6 +1922,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EllipsoidNeighborh
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProductCoordinates
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
 public import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphApplicationsSol
 public import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteBoxPacking
@@ -21689,6 +21690,7 @@ public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Neck.Naturality
 public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
 public import DifferentialGeometry.Geometry.Neck.NeckBoundaryChord
+public import DifferentialGeometry.Geometry.Neck.NeckBufferSigmaCompact
 public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.NeckRecenter

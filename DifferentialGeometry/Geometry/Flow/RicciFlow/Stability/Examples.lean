@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
 
 @[expose] public section
 
@@ -186,11 +187,8 @@ theorem flatBallRescale_ne_one (i : ℕ) : flatBallRescale i ≠ 1 := by
   simp only [flatBallRescale] at h
   linarith
 
-theorem finrank_threeSpace : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
-  rw [finrank_euclideanSpace_fin]
-
 theorem finrank_threeSpace_pos : 0 < (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) := by
-  rw [finrank_threeSpace]
+  rw [DifferentialGeometry.Analysis.finrank_euclideanSpace_three]
   norm_num
 
 theorem tendsto_flatBallRescale_abs_sub_one :

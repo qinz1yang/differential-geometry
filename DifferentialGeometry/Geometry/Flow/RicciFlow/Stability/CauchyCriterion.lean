@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Examples
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
 
 @[expose] public section
 
@@ -479,7 +480,7 @@ theorem shortScaledBall_localStabilitySlabDerivativeBound :
     rw [div_le_iff₀ (by positivity : (0 : ℝ) < (i : ℝ) + 1)]
     linarith [(Nat.cast_nonneg i : (0 : ℝ) ≤ (i : ℝ))]
   have hsqrt : Real.sqrt (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) ≤ 2 := by
-    rw [finrank_threeSpace, Real.sqrt_le_iff]
+    rw [DifferentialGeometry.Analysis.finrank_euclideanSpace_three, Real.sqrt_le_iff]
     exact ⟨by norm_num, by norm_num⟩
   have hstep : |flatBallRescale i - 1| * Real.sqrt (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) ≤ 2 :=
     (mul_le_mul habs hsqrt (Real.sqrt_nonneg _) (by norm_num)).trans_eq (by norm_num)
@@ -523,7 +524,7 @@ theorem shortScaledBall_conclusion_sup_pos (i : ℕ) :
         rw [div_le_iff₀ (by positivity : (0 : ℝ) < (i : ℝ) + 1)]
         linarith [(Nat.cast_nonneg i : (0 : ℝ) ≤ (i : ℝ))]
       have hsqrt : Real.sqrt (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) ≤ 2 := by
-        rw [finrank_threeSpace, Real.sqrt_le_iff]
+        rw [DifferentialGeometry.Analysis.finrank_euclideanSpace_three, Real.sqrt_le_iff]
         exact ⟨by norm_num, by norm_num⟩
       exact (mul_le_mul habs hsqrt (Real.sqrt_nonneg _) (by norm_num)).trans_eq (by norm_num)⟩
   have hmem : metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
@@ -591,7 +592,7 @@ theorem metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three (i : ℕ) :
       (flatBallMetric (flatBallRadius i)) (flatBallMetric (flatBallRadius i)) = Real.sqrt 3 := by
     rw [metricDerivNormSupOn_flatBallScaledMetric_eq (flatBallRadius i) 2 (by norm_num)
       (Subtype.val ⁻¹' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) ⟨y, hy⟩ 0,
-      finrank_threeSpace]
+      DifferentialGeometry.Analysis.finrank_euclideanSpace_three]
     norm_num
   rw [twoScaledBallSolution_base_metric]
   simpa only [flatBallMetric] using h
@@ -611,7 +612,7 @@ theorem metricDerivNormSupOn_twoScaledBallSolution_eq_sqrt_three_four (i : ℕ)
       (flatBallMetric (flatBallRadius i)) (flatBallMetric (flatBallRadius i)) = Real.sqrt 3 := by
     rw [metricDerivNormSupOn_flatBallScaledMetric_eq (flatBallRadius i) 2 (by norm_num)
       (Subtype.val ⁻¹' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (1 / 2)) ⟨y, hy⟩ 4,
-      finrank_threeSpace]
+      DifferentialGeometry.Analysis.finrank_euclideanSpace_three]
     norm_num
   rw [twoScaledBallSolution_base_metric]
   simpa only [flatBallMetric] using h

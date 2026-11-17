@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceTwoFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -22,21 +23,12 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-theorem NormalizedNeck.normalizedMetric_eq {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k) :
-    N.normalizedMetric = localPullMetric (scaleMetric N.scale N.scale_pos h) N.chart
-      N.isLocalDiffeomorph_chart := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x V W
-  rw [N.normalized_inner, localPullMetric_inner, scaleMetric_inner]
-
 theorem NormalizedNeck.scalar_normalized_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
     (x : neckBuffer δ) :
     metricScalarAt N.normalizedMetric x = N.scale⁻¹ * metricScalarAt h (N.chart x) := by
-  rw [N.normalizedMetric_eq, metricScalarAt_localPullMetric_scaleMetric]
+  rw [N.normalizedMetric_eq_localPull, metricScalarAt_localPullMetric_scaleMetric]
 
 theorem IncomingBackwardNeckDeep.abs_scalar_ratio_sub_le {H : ObservedHistory.{u}}
     {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}

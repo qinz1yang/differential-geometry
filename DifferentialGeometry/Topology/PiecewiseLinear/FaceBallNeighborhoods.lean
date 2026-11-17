@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSeparatingNeighborhoods
 public import DifferentialGeometry.Topology.PiecewiseLinear.Control
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
+public import DifferentialGeometry.Topology.Compactness.LocallyFinite
 
 @[expose] public section
 
@@ -193,8 +194,8 @@ theorem exists_faceBallNeighborhoods (hU : IsOpen U)
       refine (Set.Finite.preimage Subtype.val_injective.injOn hfin).subset ?_
       intro l hl
       exact ⟨l.2, hl⟩
-    have hSig := finite_inter_nonempty_of_isCompact_of_locallyFinite
-      (fun l : 𝒦.complex.faces => H l.1) (h '' U) (H (ts s).1)
+    have hSig := DifferentialGeometry.Topology.finite_setOf_inter_nonempty_of_isCompact_of_locallyFinite
+      (sc := fun l : 𝒦.complex.faces => H l.1) (Y := h '' U) (K := H (ts s).1)
       (hHcell (ts s).1 (ts s).2.1).isCompact (hHU (ts s).1 (ts s).2.1) hLF
     refine ((hSig.biUnion fun l _ => hcrfin l.1)).subset ?_
     intro w hw

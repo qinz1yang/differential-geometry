@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
 
 @[expose] public section
 
@@ -23,14 +24,6 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-
-theorem profile_cone_tolerance_lt_one_hundredth : DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy < 1 / 100 := by
-  have hmin : min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) ≤
-      1 / 4000000 / 26000 / 64 := min_le_right _ _
-  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy
-  rw [div_lt_iff₀ (by norm_num)]
-  linarith
 
 def capWindowRadius : ℝ :=
   64 * (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002 + 1000) + 1
@@ -414,7 +407,7 @@ theorem EnhancedSurgeryProfile.hscale (E : EnhancedSurgeryProfile F δ) :
 
 theorem EnhancedSurgeryProfile.epsilon_lt (E : EnhancedSurgeryProfile F δ) :
     E.toAnalyticSurgeryProfile.epsilon < 1 / 100 :=
-  lt_of_le_of_lt E.epsilon_cone profile_cone_tolerance_lt_one_hundredth
+  lt_of_le_of_lt E.epsilon_cone coneAccuracy_lt
 
 theorem EnhancedSurgeryProfile.canonical_windows_of_linked
     (E : EnhancedSurgeryProfile F δ) (n : ℕ) (i : Fin (F.tower.history n).eventCount)

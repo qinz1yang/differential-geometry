@@ -8,6 +8,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -50,9 +51,6 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
-
-theorem finrank_euclideanSpace_three :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
 
 abbrev sumArrowProdContinuousLinearEquiv :
     ((Fin 2 → ℝ) × (Fin 1 → ℝ)) ≃L[ℝ] (Fin 2 ⊕ Fin 1 → ℝ) :=
@@ -119,7 +117,7 @@ noncomputable def sphereTwoTimesCircleLiftSmoothOrientation :
 noncomputable def sphereTwoTimesCircleLiftOrientation :
     ManifoldOrientation (𝓡 3) sphereTwoTimesCircleModelCopy.Q 3 :=
   ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
-    (finCongr finrank_euclideanSpace_three)
+    (finCongr DifferentialGeometry.Analysis.finrank_euclideanSpace_three)
     (Classical.choose
       (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
         (𝓡 3) sphereTwoTimesCircleLiftSmoothOrientation))

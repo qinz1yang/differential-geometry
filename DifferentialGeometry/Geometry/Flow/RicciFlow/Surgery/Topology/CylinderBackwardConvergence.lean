@@ -53,6 +53,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Neck.NeckBufferSigmaCompact
 
 @[expose] public section
 
@@ -66,10 +67,6 @@ open scoped Manifold ContDiff Topology NNReal
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-
-local instance (priority := high) instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
 
 local instance (priority := high) instNeckModelNormedAddCommGroup :
     NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) :=

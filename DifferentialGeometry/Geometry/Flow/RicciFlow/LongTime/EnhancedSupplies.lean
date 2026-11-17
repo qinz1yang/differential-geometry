@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Enhanced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ theorem canonicalWindowsSupply_of_linked {P : OrientedThreeStage.{u}} {g : P.Met
   fun n i b => linkedCanonicalWindow_hasCanonicalWindow _ (h n i b)
 
 theorem epsilonSmall_of_cone {ε : ℝ} (h : ConeEpsilonSupply ε) : ε < 1 / 100 :=
-  lt_of_le_of_lt h profile_cone_tolerance_lt_one_hundredth
+  lt_of_le_of_lt h coneAccuracy_lt
 
 theorem coneEpsilonSupply_of_le_coneAccuracy {ε : ℝ} (h : ε ≤ coneAccuracy) :
     ConeEpsilonSupply ε :=
@@ -140,7 +141,7 @@ theorem sampleEnhancedParameters_supplies :
   have hT := DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
   refine ⟨sampleParameters_accuracyDecay, sampleParameters_radiusAntitone,
     ⟨(exists_collarLength.{u}).choose_spec.choose_spec.2, le_rfl⟩,
-    ⟨le_rfl, le_rfl, ?_⟩, ⟨coneAccuracy_pos, profile_cone_tolerance_lt_one_hundredth, le_rfl, le_rfl⟩, le_rfl⟩
+    ⟨le_rfl, le_rfl, ?_⟩, ⟨coneAccuracy_pos, coneAccuracy_lt, le_rfl, le_rfl⟩, le_rfl⟩
   change DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1 ≤
     capWindowRadius + 1
   unfold capWindowRadius
