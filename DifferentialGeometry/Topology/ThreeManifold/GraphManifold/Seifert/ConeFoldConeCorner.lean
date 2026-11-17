@@ -21,20 +21,6 @@ def coneRadial (p : ℕ) (a b y₁ K η : ℝ) : ℝ :=
 
 def discAngle (w : ℂ) : ℝ := halfArg ‖w‖ w.re w.im
 
-theorem halfArg_cos_sin {S x : ℝ} (hS : 0 < S) (hx1 : -Real.pi < x) (hx2 : x < Real.pi) :
-    halfArg S (S * Real.cos x) (S * Real.sin x) = x := by
-  have hc : 0 < Real.cos (x / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
-  have e : S * Real.sin x / (S + S * Real.cos x) = Real.tan (x / 2) := by
-    have h1 : Real.sin x = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by
-      rw [← Real.sin_two_mul]; ring_nf
-    have h2 : Real.cos x = 2 * Real.cos (x / 2) ^ 2 - 1 := by
-      rw [← Real.cos_two_mul]; ring_nf
-    rw [h1, h2, Real.tan_eq_sin_div_cos]
-    field_simp
-    ring
-  rw [halfArg, e, Real.arctan_tan (by linarith) (by linarith)]
-  ring
-
 theorem discAngle_mul_exp {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) {t : ℝ}
     (ht1 : -Real.pi < discAngle w + t) (ht2 : discAngle w + t < Real.pi) :
     discAngle (w * exp ((t : ℂ) * I)) = discAngle w + t := by
@@ -54,7 +40,8 @@ theorem discAngle_mul_exp {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) 
     rw [e, re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
   have him : (w * exp ((t : ℂ) * I)).im = ‖w‖ * Real.sin (discAngle w + t) := by
     rw [e, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-  rw [discAngle, norm_mul_exp_I_sph, hre, him, halfArg_cos_sin hS ht1 ht2]
+  rw [discAngle, norm_mul_exp_I_sph, hre, him,
+    DifferentialGeometry.Geometry.Euclidean.halfArg_mul_cos_mul_sin hS ht1 ht2]
 
 theorem halfArg_polar_self {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) :
     w = (‖w‖ : ℂ) * exp ((discAngle w : ℂ) * I) := by

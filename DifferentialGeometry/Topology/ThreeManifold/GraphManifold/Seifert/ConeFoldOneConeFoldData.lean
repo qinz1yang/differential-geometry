@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 
 @[expose] public section
@@ -149,10 +150,6 @@ theorem norm_neg_conj_add (u : ℂ) : ‖-conj u + 3 / 2‖ = ‖u - 3 / 2‖ :=
   rw [show -conj u + 3 / 2 = conj (-(u - 3 / 2)) by simp [map_ofNat]; ring, Complex.norm_conj,
     norm_neg]
 
-theorem contDiffAt_neg_conj {F : ℂ → ℂ} {z : ℂ} (h : ContDiffAt ℝ ∞ F z) :
-    ContDiffAt ℝ ∞ (fun w => -conj (F w)) z :=
-  (-(conjCLE : ℂ →L[ℝ] ℂ)).contDiff.contDiffAt.comp z h
-
 section Data
 
 variable (hθ : σ.θ₂ = 0) {p : ℕ} (hpθ : σ.θ₁ * p = Real.pi)
@@ -173,10 +170,11 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
   have hU₀o : IsOpen U₀ := isOpen_interior
   have hU₀g : ∀ z ∈ U₀, z ∈ good := fun z hz => interior_subset hz
   have hTU₀ : σ.triangle ⊆ U₀ := fun z hz => mem_interior_iff_mem_nhds.2 (hF2 z hz)
-  have hfc : ∀ z ∈ U₀, ContDiffAt ℝ ∞ f z := fun z hz => contDiffAt_neg_conj (hU₀g z hz).2.1
+  have hfc : ∀ z ∈ U₀, ContDiffAt ℝ ∞ f z := fun z hz =>
+      DifferentialGeometry.Analysis.contDiffAt_neg_conj_comp (hU₀g z hz).2.1
   have hfU₀ : ContDiffOn ℝ ∞ f U₀ := fun z hz => (hfc z hz).contDiffWithinAt
   have hdetf : ∀ z ∈ U₀, (fderiv ℝ f z).det = -(fderiv ℝ F z).det := fun z hz =>
-    det_fderiv_neg_conj ((hU₀g z hz).2.1.differentiableAt (by simp))
+    DifferentialGeometry.Analysis.det_fderiv_neg_conj ((hU₀g z hz).2.1.differentiableAt (by simp))
   have hdetc : ContinuousOn (fun z => (fderiv ℝ f z).det) U₀ :=
     continuous_det_clm.comp_continuousOn (hfU₀.continuousOn_fderiv_of_isOpen hU₀o (by simp))
   have hFE : ∀ z : ℂ, 0 < z.im → 87 / 1000 < ‖σ.coreMap z‖ → F =ᶠ[𝓝 z] σ.foldE p := by

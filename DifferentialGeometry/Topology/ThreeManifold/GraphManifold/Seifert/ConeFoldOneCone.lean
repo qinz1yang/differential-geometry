@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
 public import Mathlib.Analysis.InnerProductSpace.NormDet
@@ -19,17 +20,6 @@ theorem det_neg_conj_clm :
     LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
   rw [Geometry.complex_linearMap_det]
   simp
-
-theorem det_fderiv_neg_conj {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ g z) :
-    (fderiv ℝ (fun w => -conj (g w)) z).det = -(fderiv ℝ g z).det := by
-  have h : HasFDerivAt (fun w => -conj (g w))
-      ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp (fderiv ℝ g z)) z :=
-    (-(conjCLE : ℂ →L[ℝ] ℂ)).hasFDerivAt.comp z hg.hasFDerivAt
-  rw [h.fderiv]
-  change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ
-    (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)) = -LinearMap.det (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)
-  rw [LinearMap.det_comp, det_neg_conj_clm]
-  ring
 
 theorem continuous_det_clm : Continuous fun L : ℂ →L[ℝ] ℂ => L.det := by
   have e : (fun L : ℂ →L[ℝ] ℂ => L.det) =
@@ -173,7 +163,7 @@ theorem det_fderiv_apexBefore_ne_zero {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0
   have hd : DifferentiableAt ℝ (σ.coneApexOne p) z :=
     ((σ.contDiffOn_coneApexOne p).contDiffAt
       ((isOpen_lt continuous_const continuous_im).mem_nhds hz)).differentiableAt (by simp)
-  rw [σ.apexBefore_eq_neg_conj, det_fderiv_neg_conj hd]
+  rw [σ.apexBefore_eq_neg_conj, DifferentialGeometry.Analysis.det_fderiv_neg_conj hd]
   exact neg_ne_zero.2 (σ.det_fderiv_coneApexOne_pos hp hz hzv).ne'
 
 theorem isOpen_upper : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const continuous_im

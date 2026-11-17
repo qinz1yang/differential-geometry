@@ -60,17 +60,12 @@ theorem bridgeOne_polar {z : ℂ} (hz : z ∈ σ.domOne) :
     (by linarith [σ.outerModulus_pos z, σ.bridgeOne_re_neg hz.1]) (σ.bridgeOne_sq hz)
   rw [angleOneInf, ← h]
 
-theorem abs_div_lt_one_of_sq {S R J : ℝ} (hS : 0 < S + R) (hR : 0 < R)
-    (h : R ^ 2 + J ^ 2 = S ^ 2) : |J / (S + R)| < 1 := by
-  rw [abs_div, abs_of_pos hS, div_lt_one hS, abs_lt]
-  constructor <;> nlinarith
-
 theorem angleZeroInf_mem {z : ℂ} (hz : 0 < z.im) :
     σ.angleZeroInf z ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
   have hR := σ.bridgeZero_re_pos hz
   have hS : 0 < 3 / 2 + coneProfile σ.constK z.im + (σ.bridgeZero z).re := by
     linarith [σ.outerModulus_pos z]
-  have h := abs_div_lt_one_of_sq hS hR (σ.bridgeZero_sq hz)
+  have h := DifferentialGeometry.Geometry.Euclidean.abs_div_add_lt_one_of_sq_add_sq hS hR (σ.bridgeZero_sq hz)
   rw [abs_lt] at h
   have h1 := Real.arctan_strictMono h.2
   have h2 := Real.arctan_strictMono h.1
@@ -86,7 +81,7 @@ theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
   have h0 := σ.bridgeOne_sq hz
   have h0' : (-(σ.bridgeOne z).re) ^ 2 + (σ.bridgeOne z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 := by rw [neg_sq]; exact h0
-  have h := abs_div_lt_one_of_sq hS hR h0'
+  have h := DifferentialGeometry.Geometry.Euclidean.abs_div_add_lt_one_of_sq_add_sq hS hR h0'
   rw [abs_lt] at h
   have h1 := Real.arctan_strictMono h.2
   have h2 := Real.arctan_strictMono h.1

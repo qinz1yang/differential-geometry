@@ -70,4 +70,23 @@ theorem halfArg_polar {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S + R) (h : R ^ 2 + 
     (⟨R, J⟩ : ℂ) = (S : ℂ) * exp ((halfArg S R J : ℂ) * I) :=
   polar_of_cos_sin hS (halfArg_cos hS hSR h) (halfArg_sin hS hSR h)
 
+theorem halfArg_mul_cos_mul_sin {S x : ℝ} (hS : 0 < S) (hx1 : -Real.pi < x) (hx2 : x < Real.pi) :
+    halfArg S (S * Real.cos x) (S * Real.sin x) = x := by
+  have hc : 0 < Real.cos (x / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have e : S * Real.sin x / (S + S * Real.cos x) = Real.tan (x / 2) := by
+    have h1 : Real.sin x = 2 * Real.sin (x / 2) * Real.cos (x / 2) := by
+      rw [← Real.sin_two_mul]; ring_nf
+    have h2 : Real.cos x = 2 * Real.cos (x / 2) ^ 2 - 1 := by
+      rw [← Real.cos_two_mul]; ring_nf
+    rw [h1, h2, Real.tan_eq_sin_div_cos]
+    field_simp
+    ring
+  rw [halfArg, e, Real.arctan_tan (by linarith) (by linarith)]
+  ring
+
+theorem abs_div_add_lt_one_of_sq_add_sq {S R J : ℝ} (hS : 0 < S + R) (hR : 0 < R)
+    (h : R ^ 2 + J ^ 2 = S ^ 2) : |J / (S + R)| < 1 := by
+  rw [abs_div, abs_of_pos hS, div_lt_one hS, abs_lt]
+  constructor <;> nlinarith
+
 end DifferentialGeometry.Geometry.Euclidean

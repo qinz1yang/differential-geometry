@@ -57,6 +57,33 @@ theorem adjustment_scalar (O : CloudManifold k K ε cw S T r P) (Q : Submodule �
     v (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = 1 :=
   O.adjustment_level Q v hQ ψ hz hstage
 
+theorem adjust_value_le
+    (O : CloudManifold k K ε cw S T r P)
+    (Q : Submodule ℝ H) (ψ : H → ℝ) (hψ : ∀ z, ψ z ∈ Icc (0 : ℝ) 1) {x z : H} (hx : x ∈ S)
+    (hw : Q.starProjection z ∈ ball x (r x)) :
+    ‖adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z - z‖ ≤
+      ε * r x + dist (Q.starProjection z) x := by
+  set w := Q.starProjection z with hwdef
+  have hval := (O.ambient_value_deriv hx hw).1
+  have hww : Q.starProjection w = w :=
+    Submodule.starProjection_eq_self_iff.mpr (Q.starProjection_apply_mem z)
+  have h1 : adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z - z =
+      ψ z • Q.starProjection (O.ambient w - w) := by
+    rw [adjustmentMap_apply, map_sub, hww, add_sub_cancel_left]
+  have h2 : ‖(w - x) - (P x).starProjection (w - x)‖ ≤ ‖w - x‖ := by
+    rw [← Submodule.starProjection_orthogonal_val]
+    exact Submodule.norm_starProjection_apply_le _ _
+  have h3 : ‖O.ambient w - w‖ ≤ ε * r x + ‖w - x‖ := by
+    have h4 : O.ambient w - w = (O.ambient w - (x + (P x).starProjection (w - x))) -
+        ((w - x) - (P x).starProjection (w - x)) := by abel
+    rw [h4]
+    exact (norm_sub_le _ _).trans (add_le_add hval h2)
+  rw [h1, norm_smul, Real.norm_eq_abs, abs_of_nonneg (hψ z).1, dist_eq_norm]
+  calc ψ z * ‖Q.starProjection (O.ambient w - w)‖ ≤ 1 * ‖O.ambient w - w‖ :=
+        mul_le_mul (hψ z).2 (Submodule.norm_starProjection_apply_le _ _) (norm_nonneg _)
+          zero_le_one
+    _ ≤ ε * r x + ‖w - x‖ := by rw [one_mul]; exact h3
+
 end CloudManifold
 
 theorem chain3_level {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε₂ ε₃ cw₁ cw₂ cw₃ : ℝ}

@@ -50,12 +50,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-theorem mvfderiv_apply_eq_mfderiv_apply_euclidean {X : Type*} [TopologicalSpace X]
-    [ChartedSpace E3 X] {f : X → ℝ} {x : X} {w : TangentSpace 𝓘(ℝ, E3) x} :
-    mvfderiv 𝓘(ℝ, E3) f x w = mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f x w := by
-  rw [mvfderiv]
-  rfl
-
 variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
   [IsRiemannianManifold 𝓘(ℝ, E3) M] [CompleteSpace M]
@@ -110,7 +104,7 @@ theorem strictMonoOn_coord_line (hK : 4 ≤ K) (hΔ : 0 < Δ) (w : P.W) :
 
 theorem mfderiv_fst_vertical (x : P.N) :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun x => (P.e x).fst) x (P.V x) = (1 : ℝ) := by
-  rw [← mvfderiv_apply_eq_mfderiv_apply_euclidean]
+  rw [← mvfderiv_eq_mfderiv]
   exact P.dt_vertical x
 
 theorem mfderiv_coord_vertical_ne_zero (hK : 1 ≤ K) {x : P.N}
@@ -118,7 +112,7 @@ theorem mfderiv_coord_vertical_ne_zero (hK : 1 ≤ K) {x : P.N}
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) c.coord (P.j x)
       (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j x (P.V x)) ≠ (0 : ℝ) := by
   have hpos : (3 : ℝ) / 4 < mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => c.coord (P.j z)) x (P.V x) := by
-    rw [← mvfderiv_apply_eq_mfderiv_apply_euclidean]
+    rw [← mvfderiv_eq_mfderiv]
     exact (P.cylinder x hx).2.2.1
   have h := mfderiv_comp x (c.mdifferentiableAt_coord_of_mem_ball (P.cylinder x hx).1)
     (P.j.mdifferentiableAt (by exact_mod_cast (show K ≠ 0 by omega)) (P.cylinder_subset hx))

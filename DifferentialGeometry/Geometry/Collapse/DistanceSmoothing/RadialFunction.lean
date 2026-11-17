@@ -35,14 +35,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [ChartedSpace H M]
-  [IsManifold I ∞ M] in
-theorem isOpen_radialShell (p : M) (a b : ℝ) : IsOpen {x : M | a < dist x p ∧ dist x p < b} :=
-  (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
-    (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
-
 theorem exists_radialFunction_of_kleinerLottApprox (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ ε e : ℝ}
     (φ : KleinerLottApprox p o δ) (H : RadialConeData o)

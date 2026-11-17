@@ -3,6 +3,10 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
@@ -10,8 +14,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Filter
-open scoped Topology
+open Filter Complex
+open scoped Topology ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Analysis
 
@@ -34,5 +38,24 @@ theorem det_fderiv_ne_zero_of_eventually_leftInverse {E : Type*} [NormedAddCommG
   intro h0
   rw [h0, mul_zero] at hd
   exact zero_ne_one hd
+
+theorem det_fderiv_neg_conj {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ g z) :
+    (fderiv ℝ (fun w => -conj (g w)) z).det = -(fderiv ℝ g z).det := by
+  have h : HasFDerivAt (fun w => -conj (g w))
+      ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp (fderiv ℝ g z)) z :=
+    (-(conjCLE : ℂ →L[ℝ] ℂ)).hasFDerivAt.comp z hg.hasFDerivAt
+  rw [h.fderiv]
+  change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ
+    (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)) = -LinearMap.det (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)
+  rw [LinearMap.det_comp]
+  have hneg : LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
+    rw [Geometry.complex_linearMap_det]
+    simp
+  rw [hneg]
+  ring
+
+theorem contDiffAt_neg_conj_comp {F : ℂ → ℂ} {z : ℂ} (h : ContDiffAt ℝ ∞ F z) :
+    ContDiffAt ℝ ∞ (fun w => -conj (F w)) z :=
+  (-(conjCLE : ℂ →L[ℝ] ℂ)).contDiff.contDiffAt.comp z h
 
 end DifferentialGeometry.Analysis

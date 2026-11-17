@@ -44,6 +44,14 @@ private theorem writtenInExtChartAt_real_apply
   rw [writtenInExtChartAt, extChartAt_model_space_eq_id]
   rfl
 
+theorem mvfderiv_eq_mfderiv {X : Type*} [TopologicalSpace X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {f : X → ℝ} {x : X}
+    {w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x} :
+    mvfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) f x w =
+      mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) f x w := by
+  rw [mvfderiv]
+  rfl
+
 theorem mvfderiv_comp_diffeomorph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}

@@ -8,7 +8,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 noncomputable section
 
-open Set Filter
+open Set Filter Function
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis
@@ -109,5 +109,47 @@ theorem exists_continuousOn_root_of_deriv {Z : Type*} [TopologicalSpace Z] {f : 
   intro t ht
   rw [interior_Icc] at ht
   exact hderiv z t ht
+
+theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} (hL : 0 ≤ L)
+    (hg : ContinuousOn g (Icc (-L) L)) (hmono : StrictMonoOn g (Icc (-L) L))
+    (hlo : g (-L) < -c) (hhi : c < g L) :
+    ∃ h : Ioo (-c) c → ℝ, Continuous h ∧ ∀ a, h a ∈ Ioo (-L) L ∧ g (h a) = a := by
+  by_cases hc : c ≤ 0
+  · refine ⟨fun _ => 0, continuous_const, fun a => ?_⟩
+    exact absurd (a.2.1.trans a.2.2) (by linarith)
+  push Not at hc
+  have hLL : -L ≤ L := by linarith
+  let s : Set ℝ := {t | t ∈ Icc (-L) L ∧ g t ∈ Ioo (-c) c}
+  have hs : s.OrdConnected := by
+    refine ⟨fun x hx y hy t ht => ⟨⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩, ?_, ?_⟩⟩
+    · exact lt_of_lt_of_le hx.2.1
+        (hmono.monotoneOn hx.1 ⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩ ht.1)
+    · exact lt_of_le_of_lt
+        (hmono.monotoneOn ⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩ hy.1 ht.2) hy.2.2
+  have _ := hs
+  let φ : s → Ioo (-c) c := fun t => ⟨g t, t.2.2⟩
+  have hφmono : StrictMono φ := fun a b hab => hmono a.2.1 b.2.1 hab
+  have hφsurj : Surjective φ := by
+    intro a
+    obtain ⟨t, ht, hgt⟩ := intermediate_value_Icc hLL hg
+      (show (a : ℝ) ∈ Icc (g (-L)) (g L) from ⟨by linarith [a.2.1], by linarith [a.2.2]⟩)
+    refine ⟨⟨t, ht, ?_⟩, Subtype.ext hgt⟩
+    rw [hgt]
+    exact a.2
+  let iso : s ≃o Ioo (-c) c := StrictMono.orderIsoOfSurjective φ hφmono hφsurj
+  have hiso : ∀ a, g (iso.symm a : ℝ) = a := fun a =>
+    congrArg Subtype.val (iso.apply_symm_apply a)
+  refine ⟨fun a => (iso.symm a : ℝ), continuous_subtype_val.comp iso.symm.continuous,
+    fun a => ⟨⟨?_, ?_⟩, hiso a⟩⟩
+  · rcases (iso.symm a).2.1.1.eq_or_lt with h | h
+    · have h' := hiso a
+      rw [← h] at h'
+      linarith [a.2.1]
+    · exact h
+  · rcases (iso.symm a).2.1.2.eq_or_lt with h | h
+    · have h' := hiso a
+      rw [h] at h'
+      linarith [a.2.2]
+    · exact h
 
 end DifferentialGeometry.Analysis

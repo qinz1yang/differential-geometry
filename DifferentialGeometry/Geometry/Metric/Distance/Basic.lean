@@ -76,6 +76,16 @@ theorem edist_eq_of_heq {α : Type*} {β : α → Type*} [∀ a, EDist (β a)]
   subst h
   rw [eq_of_heq hx, eq_of_heq hy]
 
+section RadialShell
+
+variable {X : Type*} [MetricSpace X]
+
+theorem isOpen_radialShell (p : X) (a b : ℝ) : IsOpen {x : X | a < dist x p ∧ dist x p < b} :=
+  (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
+    (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
+
+end RadialShell
+
 end DifferentialGeometry
 
 end
