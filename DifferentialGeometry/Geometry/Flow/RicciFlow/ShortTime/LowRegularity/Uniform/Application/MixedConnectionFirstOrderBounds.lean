@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.DeTurckLieFirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 
 @[expose] public section
@@ -36,64 +38,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem sum_iteratedCovGrad_normSq_two_smul
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (W : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((2 : ℝ) • W)‖ ^ 2) =
-      4 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 := by
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
-    norm_smul, Real.norm_eq_abs]
-  norm_num
-  ring
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem sum_iteratedCovGrad_normSq_add_le
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (W Z : SmoothCcTensor g r s) (A B : ℝ)
-    (hW : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
-    (hZ : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ B ^ 2) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2) ≤
-      2 * (A ^ 2 + B ^ 2) := by
-  have hterm : ∀ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2 ≤
-        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) := by
-    intro j _
-    rw [iteratedCovGrad_add]
-    have htri := norm_add_le
-      (iteratedCovGrad (I := I) g r s j W)
-      (iteratedCovGrad (I := I) g r s j Z)
-    have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
-    nlinarith [sq_nonneg
-      (‖iteratedCovGrad (I := I) g r s j W‖ -
-        ‖iteratedCovGrad (I := I) g r s j Z‖)]
-  calc
-    _ ≤ ∑ j ∈ Finset.range n,
-        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) :=
-      Finset.sum_le_sum hterm
-    _ = 2 * ((∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) +
-        (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2)) := by
-      rw [mul_add, Finset.mul_sum, Finset.mul_sum,
-        ← Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
-    _ ≤ 2 * (A ^ 2 + B ^ 2) := by gcongr
 
 theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -378,7 +322,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
     sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g₀ 2 2 2 Oa Ob'
       (Ob R A) (Ob R A) hOa hOb'
   have htwo :=
-    sum_iteratedCovGrad_normSq_two_smul (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
+    DifferentialGeometry.RicciFlow.sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
   have hOa :
       lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g₀ g₁ gBase
           lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = Oa := by

@@ -303,39 +303,6 @@ open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricRaiseSlot0Fib)
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-def lieCorrectionZeroKappaField (g₁ gB : SmoothRiemannianMetric I M) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 3 :=
-  letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
-  ⟨fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ gB x,
-    metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ gB⟩
-
-def lieCorrectionZeroKappa (g₀ g₁ gB : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 3 where
-  toSection :=
-    MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
-      (E := (TangentSpace I : M → Type _)) ∞ (lieCorrectionZeroKappaField (I := I) (M := M) g₁ gB)
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-lemma lieCorrectionZeroKappa_unitModel_apply (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M)
-    (m : Fin 3 → E) :
-    unitModel (I := I) (M := M) g₀ 3 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) x m =
-      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
-  rw [unitModel]
-  rw [show (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB).toSection x
-      (unitTensor (I := I) (M := M) x) =
-      (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (lieCorrectionZeroKappaField (I := I) (M := M) g₁ gB x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-      from rfl]
-  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ gB x m
-
 def lieCorrectionZeroLowFixField (g₀ gB : SmoothRiemannianMetric I M) :
     Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 3 :=
   letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
@@ -4920,6 +4887,47 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
 end LieCorrectionZeroBoundsF4
 
 end LieCorrectionZeroBoundsAll
+
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
+theorem sum_iteratedCovGrad_normSq_add_le
+    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
+    (W Z : SmoothCcTensor g r s) (A B : ℝ)
+    (hW : (∑ j ∈ Finset.range n,
+      ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
+    (hZ : (∑ j ∈ Finset.range n,
+      ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ B ^ 2) :
+    (∑ j ∈ Finset.range n,
+      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2) ≤
+      2 * (A ^ 2 + B ^ 2) := by
+  have hterm : ∀ j ∈ Finset.range n,
+      ‖iteratedCovGrad (I := I) g r s j (W + Z)‖ ^ 2 ≤
+        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
+          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) := by
+    intro j _
+    rw [iteratedCovGrad_add]
+    have htri := norm_add_le
+      (iteratedCovGrad (I := I) g r s j W)
+      (iteratedCovGrad (I := I) g r s j Z)
+    have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
+    nlinarith [sq_nonneg
+      (‖iteratedCovGrad (I := I) g r s j W‖ -
+        ‖iteratedCovGrad (I := I) g r s j Z‖)]
+  calc
+    _ ≤ ∑ j ∈ Finset.range n,
+        2 * (‖iteratedCovGrad (I := I) g r s j W‖ ^ 2 +
+          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) :=
+      Finset.sum_le_sum hterm
+    _ = 2 * ((∑ j ∈ Finset.range n,
+          ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) +
+        (∑ j ∈ Finset.range n,
+          ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2)) := by
+      rw [mul_add, Finset.mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ ≤ 2 * (A ^ 2 + B ^ 2) := by gcongr
 
 end DifferentialGeometry.Analysis.Spectral
 

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.TameEnvelope
 
 @[expose] public section
 
@@ -41,6 +42,40 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 open DifferentialGeometry.RicciFlow.IntrinsicSpectral
+
+theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJetNormSq_two_bound
+    (hDim : Module.finrank ℝ E = 3)
+    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
+    ∃ B : ℝ → ℝ,
+      (∀ A : ℝ, 0 ≤ A → 0 ≤ B A) ∧
+      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
+        (_htie : ∀ (y : M) (v w : TangentSpace I y),
+          g₁.inner y v w = g₀.inner y v w +
+            ccTensorBilinSymm (I := I) g₀ P y v w)
+        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
+        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
+          (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (A : ℝ), 0 ≤ A →
+        (∑ j ∈ Finset.range 4,
+          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
+        (∑ i ∈ Finset.range 3,
+          ‖iteratedCovGrad (I := I) g₀ 3 2 i
+            (linearizedRicciConnectionDifferenceOrder1CoeffField
+              (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (B A) ^ 2 := by
+  obtain ⟨B0, B1, hB0, hB1, htame⟩ :=
+    exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ hδ₀
+  let B : ℝ → ℝ := fun A => B0 A + B1 A * A
+  refine ⟨B, fun A hA =>
+    add_nonneg (hB0 A hA) (mul_nonneg (hB1 A hA) hA), ?_⟩
+  intro g₁ P htie δ hδ_le hδ_nonneg hbound A hA hP3
+  have hP2 : (∑ j ∈ Finset.range 3,
+      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 := by
+    exact (Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.range_subset_range.mpr (by omega))
+      (fun j _ _ => sq_nonneg _)).trans hP3
+  simpa only [B] using htame g₁ P htie hδ_le hδ_nonneg hbound
+    A A hA hA hP2 hP3
+
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -138,23 +173,30 @@ private theorem core_h2
     _ ≤ 9 * A ^ 2 := mul_le_mul_of_nonneg_left hA (by norm_num)
     _ = (3 * A) ^ 2 := by ring
 
+
 private def ko0312 : Equiv.Perm (Fin 4) :=
   ⟨![0, 3, 1, 2], ![0, 2, 3, 1], by decide, by decide⟩
+
 
 private def ko0213 : Equiv.Perm (Fin 4) :=
   ⟨![0, 2, 1, 3], ![0, 2, 1, 3], by decide, by decide⟩
 
+
 private def ko2301 : Equiv.Perm (Fin 4) :=
   ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
+
 
 private def ko1302 : Equiv.Perm (Fin 4) :=
   ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
 
+
 private def ko1203 : Equiv.Perm (Fin 4) :=
   ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
 
+
 private def ki102 : Equiv.Perm (Fin 3) :=
   ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
+
 
 private def ki120 : Equiv.Perm (Fin 3) :=
   ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
@@ -181,6 +223,7 @@ private theorem slotPerm_smooth
   exact congrArg (fun t => TotalSpace.mk'
     (Tensor0SBundle.Tensor0SModel 4 ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace 4 I z) x t) rfl
+
 
 private def slotPermutationCoefficient
     (g₀ : SmoothRiemannianMetric I M)
@@ -356,166 +399,6 @@ private theorem kernel_h2
     _ ≤ 25 * A ^ 2 := mul_le_mul_of_nonneg_left hA (by norm_num)
     _ = (5 * A) ^ 2 := by ring
 
-theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJetNormSq_two_tame_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
-    ∃ B0 B1 : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B0 R) ∧
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
-      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-        (_htie : ∀ (y : M) (v w : TangentSpace I y),
-          g₁.inner y v w = g₀.inner y v w +
-            ccTensorBilinSymm (I := I) g₀ P y v w)
-        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ P) δ)
-        (R A : ℝ), 0 ≤ R → 0 ≤ A →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-        (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
-        (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 3 2 i
-            (linearizedRicciConnectionDifferenceOrder1CoeffField
-              (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤
-          (B0 R + B1 R * A) ^ 2 := by
-  classical
-  obtain ⟨Capp, hCapp, happ⟩ :=
-    operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g₀ 3 4 2
-  obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2 (I := I) (M := M) hDim g₀ hδ₀
-  obtain ⟨Bc0, Bc1, hBc0, hBc1, hconn⟩ :=
-    connLow_tame (I := I) (M := M) hDim g₀ hδ₀
-  let B0 : ℝ → ℝ := fun R => Capp * (2 * Bt R) * (15 * Bc0 R)
-  let B1 : ℝ → ℝ := fun R => Capp * (2 * Bt R) * (15 * Bc1 R)
-  refine ⟨B0, B1, fun R hR => by
-    exact mul_nonneg
-      (mul_nonneg hCapp (mul_nonneg (by norm_num) (hBt R hR)))
-      (mul_nonneg (by norm_num) (hBc0 R hR)), fun R hR => by
-    exact mul_nonneg
-      (mul_nonneg hCapp (mul_nonneg (by norm_num) (hBt R hR)))
-      (mul_nonneg (by norm_num) (hBc1 R hR)), ?_⟩
-  intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
-  let pureF : SmoothCcTensor g₀ 4 2 :=
-    cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁
-  let R1 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceCyclePerm123
-  let R2 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceSwap13Perm
-  let R3 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
-  have hcomb : ricciCometricFourTraceCoefficient (I := I) g₀ g₁ =
-      ((1 : ℝ) / 2) • (R1 + R2 - pureF - R3) := by
-    simpa only [pureF, R1, R2, R3] using
-      ricciCometricFourTraceCoefficient_eq_reindex_combination
-        (I := I) (M := M) g₀ g₁
-  have hreindex : ∀ (ρ : Equiv.Perm (Fin 4)) (i : ℕ),
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF ρ)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ := by
-    intro ρ i
-    rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
-      norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
-  have hpure : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2) ≤
-      (Bt R) ^ 2 := by
-    have ht := htrace g₁ P htie hδ_le hδ_nonneg hbound
-      (Equiv.refl (Fin 4)) R hR hP2
-    calc
-      _ = ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2
-              (Equiv.refl (Fin 4)))‖ ^ 2 := by
-        apply Finset.sum_congr rfl
-        intro i _
-        dsimp only [pureF]
-        rw [lieCorrectionZeroTr, iteratedCovGrad_reindexCoefficientInputSlots
-          (I := I) (M := M),
-          norm_reindexCoefficientInputSlots_eq (I := I) (M := M),
-          pure_eq (I := I) (M := M) g₀ g₁]
-      _ ≤ (Bt R) ^ 2 := ht
-  have hcastNorm : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ≤
-      2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ := by
-    intro i
-    rw [hcomb, iteratedCovGrad_smul,
-      iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add,
-      norm_smul, Real.norm_eq_abs,
-      show |(1 : ℝ) / 2| = 1 / 2 by norm_num]
-    have h1 := norm_add_le
-      (iteratedCovGrad (I := I) g₀ 4 2 i R1)
-      (iteratedCovGrad (I := I) g₀ 4 2 i R2)
-    have h2 := norm_sub_le
-      (iteratedCovGrad (I := I) g₀ 4 2 i R1 +
-        iteratedCovGrad (I := I) g₀ 4 2 i R2)
-      (iteratedCovGrad (I := I) g₀ 4 2 i pureF)
-    have h3 := norm_sub_le
-      (iteratedCovGrad (I := I) g₀ 4 2 i R1 +
-        iteratedCovGrad (I := I) g₀ 4 2 i R2 -
-        iteratedCovGrad (I := I) g₀ 4 2 i pureF)
-      (iteratedCovGrad (I := I) g₀ 4 2 i R3)
-    rw [show ‖iteratedCovGrad (I := I) g₀ 4 2 i R1‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceCyclePerm123 i,
-      show ‖iteratedCovGrad (I := I) g₀ 4 2 i R2‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceSwap13Perm i] at h1
-    rw [show ‖iteratedCovGrad (I := I) g₀ 4 2 i R3‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex Analysis.Spectral.ricciQuadraticPermutationSwapBlocks i] at h3
-    linarith [norm_nonneg
-      (iteratedCovGrad (I := I) g₀ 4 2 i pureF)]
-  have hcast : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
-      (2 * Bt R) ^ 2 := by
-    have hsq : ∀ i : ℕ,
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
-        4 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2 := by
-      intro i
-      have h := pow_le_pow_left₀ (norm_nonneg _) (hcastNorm i) 2
-      nlinarith
-    calc
-      _ ≤ ∑ i ∈ Finset.range 3,
-          4 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2 :=
-        Finset.sum_le_sum fun i _ => hsq i
-      _ = 4 * (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2) := by
-        rw [Finset.mul_sum]
-      _ ≤ 4 * (Bt R) ^ 2 :=
-        mul_le_mul_of_nonneg_left hpure (by norm_num)
-      _ = (2 * Bt R) ^ 2 := by ring
-  have hconnLow := hconn g₁ P htie hδ_le hδ_nonneg hbound
-    R A hR hA hP2 hP3
-  have hcore := core_h2 (I := I) (M := M) hDim g₀ g₁
-    (Bc0 R + Bc1 R * A) hconnLow
-  have hkernel := kernel_h2 (I := I) (M := M) g₀ g₁
-    (3 * (Bc0 R + Bc1 R * A)) hcore
-  have hkernel' : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 3 4 i
-        (linearizedRicciConnectionDifferenceOrder1KernelField
-          (I := I) g₀ g₁)‖ ^ 2) ≤
-      (15 * (Bc0 R + Bc1 R * A)) ^ 2 := by
-    convert hkernel using 1 ; ring
-  rw [linearizedRicciConnectionDifferenceOrder1CoeffField_eq_ccOperatorFieldComp
-    (I := I) (M := M) g₀ g₁]
-  have hout := happ
-      (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)
-      (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)
-      (2 * Bt R) (15 * (Bc0 R + Bc1 R * A))
-      (mul_nonneg (by norm_num) (hBt R hR))
-      (mul_nonneg (by norm_num)
-        (add_nonneg (hBc0 R hR) (mul_nonneg (hBc1 R hR) hA)))
-      hcast hkernel'
-  have hfactor :
-      Capp * (2 * Bt R) * (15 * (Bc0 R + Bc1 R * A)) =
-        B0 R + B1 R * A := by
-    simp only [B0, B1]
-    ring
-  rw [← hfactor]
-  exact hout
 
 theorem exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_two_tame_bound
     {EU : Type*} [NormedAddCommGroup EU] [InnerProductSpace ℝ EU]
@@ -693,39 +576,6 @@ theorem exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_t
     ring
   rw [← hfactor]
   exact hout
-
-theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJetNormSq_two_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
-    ∃ B : ℝ → ℝ,
-      (∀ A : ℝ, 0 ≤ A → 0 ≤ B A) ∧
-      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-        (_htie : ∀ (y : M) (v w : TangentSpace I y),
-          g₁.inner y v w = g₀.inner y v w +
-            ccTensorBilinSymm (I := I) g₀ P y v w)
-        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ_nonneg : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ P) δ)
-        (A : ℝ), 0 ≤ A →
-        (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 →
-        (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 3 2 i
-            (linearizedRicciConnectionDifferenceOrder1CoeffField
-              (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (B A) ^ 2 := by
-  obtain ⟨B0, B1, hB0, hB1, htame⟩ :=
-    exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g₀ hδ₀
-  let B : ℝ → ℝ := fun A => B0 A + B1 A * A
-  refine ⟨B, fun A hA =>
-    add_nonneg (hB0 A hA) (mul_nonneg (hB1 A hA) hA), ?_⟩
-  intro g₁ P htie δ hδ_le hδ_nonneg hbound A hA hP3
-  have hP2 : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ A ^ 2 := by
-    exact (Finset.sum_le_sum_of_subset_of_nonneg
-      (Finset.range_subset_range.mpr (by omega))
-      (fun j _ _ => sq_nonneg _)).trans hP3
-  simpa only [B] using htame g₁ P htie hδ_le hδ_nonneg hbound
-    A A hA hA hP2 hP3
 
 end DifferentialGeometry.RicciFlow
 

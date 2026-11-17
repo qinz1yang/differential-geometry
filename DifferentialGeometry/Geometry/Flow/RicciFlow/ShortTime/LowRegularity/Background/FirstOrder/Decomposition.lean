@@ -846,7 +846,7 @@ private theorem zeroBundle_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 3 W := by
     intro W
     rw [zeroBundle_a1 (I := I) (M := M),
-      covariantJetNormSq_zero (I := I) (M := M)]
+      DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   have hLo : ∀ W : SmoothCcTensor g 0 2,
@@ -855,7 +855,7 @@ private theorem zeroBundle_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 2 W := by
     intro W
     rw [zeroBundle_a1 (I := I) (M := M),
-      covariantJetNormSq_zero (I := I) (M := M)]
+      DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   obtain ⟨hHiNorm, hLoNorm, _⟩ := hpair
@@ -948,7 +948,7 @@ private theorem c0bg_aff
         covariantJetNormSq (I := I) (M := M) g 2
             (A.firstOrderCoefficient - (zeroBundle (I := I) (M := M) g).firstOrderCoefficient) = 0 := by
       simp only [A, backgroundDifferenceLowerScaleActionCoefficients, zeroBundle, sub_zero]
-      exact covariantJetNormSq_zero (I := I) (M := M) g 3 2 2
+      exact DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_zero (I := I) (M := M) g (r := 3) (s := 2) (m := 2)
     have hcoreB :
         lowCoreActionCoefficientsBackground (I := I) (M := M)
             g gB hρ.le hδ0 hδ_le hreal T =
@@ -1269,7 +1269,7 @@ private theorem c0bg_pair
         covariantJetNormSq (I := I) (M := M) g 2 (AT.firstOrderCoefficient - AU.firstOrderCoefficient) ≤ (Kc * D) ^ 2 := by
     have hC1 : covariantJetNormSq (I := I) (M := M) g 2 (AT.firstOrderCoefficient - AU.firstOrderCoefficient) = 0 := by
       simp only [AT, AU, backgroundDifferenceLowerScaleActionCoefficients, sub_self]
-      exact covariantJetNormSq_zero (I := I) (M := M) g 3 2 2
+      exact DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_zero (I := I) (M := M) g (r := 3) (s := 2) (m := 2)
     rw [hC1, add_zero, hsplit]
     refine (covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
     have hsum := add_le_add hbg' hself'

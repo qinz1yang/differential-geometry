@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredRepresentation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
 
 @[expose] public section
 
@@ -22,6 +24,58 @@ open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tens
     ContinuousLinearMap
 open DifferentialGeometry.TensorMultilinear
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+def lieCorrectionZeroKappaField (g₁ gB : SmoothRiemannianMetric I M) :
+    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 3 :=
+  letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 3
+  ⟨fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ gB x,
+    metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ gB⟩
+
+
+def lieCorrectionZeroKappa (g₀ g₁ gB : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 3 where
+  toSection :=
+    MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
+      (E := (TangentSpace I : M → Type _)) ∞ (lieCorrectionZeroKappaField (I := I) (M := M) g₁ gB)
+  hasCompactSupport := HasCompactSupport.of_compactSpace _
+
+omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+lemma lieCorrectionZeroKappa_unitModel_apply (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M)
+    (m : Fin 3 → E) :
+    unitModel (I := I) (M := M) g₀ 3 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) x m =
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
+  rw [unitModel]
+  rw [show (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB).toSection x
+      (unitTensor (I := I) (M := M) x) =
+      (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
+          (lieCorrectionZeroKappaField (I := I) (M := M) g₁ gB x)
+          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
+      from rfl]
+  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
+    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
+  exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ gB x m
+
+end DifferentialGeometry.Analysis.Spectral
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
@@ -992,6 +1046,106 @@ lemma lieFirstOrder_normSq_iteratedCovGrad_ccTensor02Symm_le (g₀ : SmoothRiema
   · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ 0 (2 + j)
       (iteratedCovGrad (I := I) g₀ 0 2 j T)
 
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M] in
+private theorem unit_sub
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (S T : SmoothCcTensor g 0 s) (x : M) :
+    unitModel (I := I) (M := M) g s (S - T) x =
+      unitModel (I := I) (M := M) g s S x -
+        unitModel (I := I) (M := M) g s T x := by
+  rw [unitModel, unitModel, unitModel]
+  have hsec : (S - T).toSection x = S.toSection x - T.toSection x := by
+    rw [SmoothCcTensor.toSection_sub]
+    rfl
+  rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
+        (S - T).toSection x) (unitTensor (I := I) (M := M) x)) =
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
+        S.toSection x) (unitTensor (I := I) (M := M) x) -
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
+        T.toSection x) (unitTensor (I := I) (M := M) x) from by
+        rw [hsec]
+        rfl]
+  rw [Tensor0SSpace.toModel_sub]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [SigmaCompactSpace M] in
+private theorem conn_self_zero
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (u v : TangentSpace I x) :
+    RicciFlow.DeTurck.connectionDifference (I := I) g g x u v = 0 := by
+  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) g g g x u v
+  have h' : RicciFlow.DeTurck.connectionDifference (I := I) g g x u v +
+      RicciFlow.DeTurck.connectionDifference (I := I) g g x u v =
+      RicciFlow.DeTurck.connectionDifference (I := I) g g x u v + 0 := by
+    rw [add_zero]
+    exact h.symm
+  exact add_left_cancel h'
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [SigmaCompactSpace M] in
+private theorem conn_antisymm
+    (gA gB : SmoothRiemannianMetric I M) (x : M)
+    (u v : TangentSpace I x) :
+    RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v =
+      -RicciFlow.DeTurck.connectionDifference (I := I) gB gA x u v := by
+  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
+  rw [conn_self_zero (I := I) (M := M) gA x u v] at h
+  exact eq_neg_of_add_eq_zero_left h.symm
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem lie_kappa_unit
+    (g₀ g₁ gB : SmoothRiemannianMetric I M)
+    (x : M) (m : Fin 3 → E) :
+    unitModel (I := I) (M := M) g₀ 3
+        (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB) x m =
+      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) gB g₁ x
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
+  rw [unitModel]
+  change Tensor0SSpace.toModel
+      (((deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB).toSection x)
+        (unitTensor (I := I) (M := M) x)) m = _
+  rw [show ((deTurckLieFirstOrderBackgroundLoweredConnectionDifference
+      (I := I) (M := M) g₀ g₁ gB).toSection x)
+      (unitTensor (I := I) (M := M) x) =
+      (MixedSection.eval₀ (F := E)
+        (E := (TangentSpace I : M → Type _)) x).smulRight
+          (metricLoweredConnectionDifferenceField (I := I) g₁ gB x)
+          (ContinuousMultilinearMap.constOfIsEmpty ℝ
+            (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) from rfl]
+  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
+    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
+  change Tensor0SSpace.toModel
+      (metricConnectionDifferenceLoweredFib (I := I) g₁ gB g₁ x) m = _
+  exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ gB g₁ x m
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorrectionZeroKappa
+    (g₀ g₁ gB : SmoothRiemannianMetric I M) :
+    deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB =
+      -(lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) := by
+  rw [show -(lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) =
+      lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB -
+        (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB +
+          lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) from by abel]
+  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
+  intro x
+  apply ContinuousMultilinearMap.ext
+  intro m
+  rw [unit_sub (I := I) (M := M) g₀ 3, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) (M := M) g₀ 3]
+  rw [sub_apply, add_apply]
+  rw [lie_kappa_unit (I := I) (M := M) g₀ g₁ gB x m,
+    lieCorrectionZeroKappa_unitModel_apply (I := I) (M := M) g₀ g₁ gB x m]
+  rw [conn_antisymm (I := I) (M := M) gB g₁ x
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)),
+    map_neg, neg_apply]
+  ring
 end DifferentialGeometry.Analysis.Sobolev
 
 end

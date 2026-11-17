@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds
 
 @[expose] public section
@@ -18,7 +19,7 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
-  (covariantJetNormSq exists_covariantJetNormSq_le_spectralSobolevNorm_sq)
+  (covariantJetNormSq exists_covariantJetNormSq_le_spectralSobolevNorm_sq covariantJetNormSq_zero)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
@@ -62,16 +63,6 @@ private theorem zeroData_a1
     (zeroData (I := I) (M := M) g).firstOrderAction (I := I) (M := M) W = 0 := by
   simp only [zeroData, LowerScaleActionCoefficients.firstOrderAction, ← operatorFieldComposition_zero_eq_operatorFieldApply,
     operatorFieldComposition_zero_left, zero_add]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem covariantJetNormSq_zero
-    (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    covariantJetNormSq (I := I) (M := M) g m
-        (0 : SmoothCcTensor g r s) = 0 := by
-  simp only [covariantJetNormSq, ipjb_iteratedCovGrad_zero (I := I) (M := M), norm_zero,
-    ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-    Finset.sum_const_zero]
 
 private theorem zeroData_pair
     (g : SmoothRiemannianMetric I M) :

@@ -21,7 +21,7 @@ open DifferentialGeometry.Analysis.Sobolev
   (covariantJetNormSq exists_covariantJetNormSq_le_spectralSobolevNorm_sq)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
+open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad covariantJetNormSq_zero)
 open DifferentialGeometry.Analysis.Spectral
   (operatorFieldComposition_zero_eq_operatorFieldApply operatorFieldComposition_zero_left ccTensorToHs ccTensorToHs_coeff
     ccToHsLin ccToHsLin_apply ccToHsLin_dense iteratedCovGrad_smul)
