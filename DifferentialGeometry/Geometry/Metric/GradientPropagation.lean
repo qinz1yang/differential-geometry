@@ -19,7 +19,6 @@ open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff Topology ENNReal
 
 open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
-open DifferentialGeometry.Geometry.Operator (hasDerivAt_inv_sqrt)
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -66,12 +65,6 @@ private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
     have hfin : Manifold.riemannianEDist I z (gamma tau) < ENNReal.ofReal (r + eta) :=
       (hd.trans hm).trans_lt hlen
     exact hfin
-
-private nonrec theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
-  hasDerivAt_inv_sqrt hf hpos
 
 private nonrec theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :

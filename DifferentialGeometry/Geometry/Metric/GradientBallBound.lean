@@ -22,7 +22,6 @@ open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff ENNReal Topology
 
 open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
-open DifferentialGeometry.Geometry.Operator (hasDerivAt_inv_sqrt)
 
 universe u uE uH
 
@@ -32,12 +31,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 
 theorem fromTangentSpace_apply {x : ℝ} (v : TangentSpace 𝓘(ℝ, ℝ) x) :
     NormedSpace.fromTangentSpace (𝕜 := ℝ) x v = (show ℝ from v) := rfl
-
-private nonrec theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
-  hasDerivAt_inv_sqrt hf hpos
 
 private nonrec theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
