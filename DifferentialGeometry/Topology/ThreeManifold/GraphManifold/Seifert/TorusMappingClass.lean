@@ -2,6 +2,11 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Product
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+public import DifferentialGeometry.Analysis.Convex.Combination
+public import DifferentialGeometry.Topology.Connected.RealLine
 
 @[expose] public section
 
@@ -403,70 +408,6 @@ end Family
 
 section EasyLayer
 
-theorem pos_or_neg_of_forall_ne_zero {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
-    {f : X → ℝ} (hf : Continuous f) (h : ∀ x, f x ≠ 0) : (∀ x, 0 < f x) ∨ ∀ x, f x < 0 := by
-  by_contra hc
-  push Not at hc
-  obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := hc
-  obtain ⟨c, -, hc⟩ := isPreconnected_univ.intermediate_value (mem_univ a) (mem_univ b)
-    hf.continuousOn ⟨ha, hb⟩
-  exact h c hc
-
-theorem bijective_of_hasDerivAt_sign {f f' : ℝ → ℝ} {ε : ℤ} (hε : ε = 1 ∨ ε = -1)
-    (hf : ∀ x, HasDerivAt f (f' x) x) (hpos : ∀ x, 0 < (ε : ℝ) * f' x)
-    (hper : ∀ x (n : ℤ), f (x + n) = f x + ε * n) : Function.Bijective f := by
-  have hε2 : (ε : ℝ) * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
-  have hg : Function.Bijective (fun x => (ε : ℝ) * f x) := by
-    refine Analysis.bijective_of_deriv_pos_of_add_int (fun x => ?_) (fun x n => ?_)
-    · rw [((hf x).const_mul (ε : ℝ)).deriv]
-      exact hpos x
-    · rw [hper, mul_add, ← mul_assoc, hε2, one_mul]
-  have hmul : Function.Bijective (fun y : ℝ => (ε : ℝ) * y) := by
-    refine ⟨fun y y' h => ?_, fun y => ⟨ε * y, by simp only [← mul_assoc, hε2, one_mul]⟩⟩
-    have := congrArg (fun z => (ε : ℝ) * z) h
-    simpa only [← mul_assoc, hε2, one_mul] using this
-  have hcomp : f = (fun y : ℝ => (ε : ℝ) * y) ∘ (fun x => (ε : ℝ) * f x) := by
-    funext x
-    simp only [Function.comp, ← mul_assoc, hε2, one_mul]
-  rw [hcomp]
-  exact hmul.comp hg
-
-theorem hasDerivAt_comp_prodMk {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {h : E × ℝ → ℝ} (hh : Differentiable ℝ h) (p : E) (x : ℝ) :
-    HasDerivAt (fun y => h (p, y)) (fderiv ℝ h (p, x) (0, 1)) x :=
-  (hh (p, x)).hasFDerivAt.comp_hasDerivAt x ((hasDerivAt_const x p).prodMk (hasDerivAt_id x))
-
-theorem exists_contDiff_inverse_of_sign {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [CompleteSpace E] {h h' : E × ℝ → ℝ} (hh : ContDiff ℝ ∞ h) {ε : ℤ} (hε : ε = 1 ∨ ε = -1)
-    (hd : ∀ p x, HasDerivAt (fun y => h (p, y)) (h' (p, x)) x)
-    (hpos : ∀ p x, 0 < (ε : ℝ) * h' (p, x))
-    (hper : ∀ p x (n : ℤ), h (p, x + n) = h (p, x) + ε * n) :
-    ∃ R : E × ℝ → ℝ, ContDiff ℝ ∞ R ∧ (∀ p x, R (p, h (p, x)) = x) ∧
-      ∀ p y, h (p, R (p, y)) = y := by
-  obtain ⟨e, -, hei, hval⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign hh hε hd hpos hper
-  refine ⟨fun q => (e.symm q).2, hei.snd, ?_, ?_⟩
-  · intro p x
-    have h1 := hval p x
-    rw [← h1]
-    exact congrArg Prod.snd (e.symm_apply_apply (p, x))
-  · intro p y
-    have h3 : e (e.symm (p, y)) = (p, y) := e.apply_symm_apply (p, y)
-    have h2 := congrArg Prod.snd (hval (e.symm (p, y)).1 (e.symm (p, y)).2)
-    rw [h3] at h2
-    have hfirst : (e.symm (p, y)).1 = p := by
-      rw [← congrArg Prod.fst (hval (e.symm (p, y)).1 (e.symm (p, y)).2)]
-      exact congrArg Prod.fst h3
-    rw [hfirst] at h2
-    exact h2.symm
-
-theorem pos_convex_add {s X : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (hX : 0 < X) :
-    0 < (1 - s) * X + s := by
-  rcases eq_or_lt_of_le hs1 with h | h
-  · rw [h]
-    norm_num
-  · nlinarith [mul_pos (sub_pos.mpr h) hX]
-
 theorem exists_fibrePreserving_lift (φ : TDiff)
     (hφ : ∀ u v v' : Circle, (φ (u, v)).1 = (φ (u, v')).1) :
     ∃ (a : ℝ → ℝ) (b : ℝ × ℝ → ℝ), ContDiff ℝ ∞ a ∧ ContDiff ℝ ∞ b ∧
@@ -596,7 +537,7 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
   have hsa : ∀ x, 0 < (torusMatrix φ 0 0 : ℝ) * deriv a x := by
     have h1 := hpa 0 1
     simp only [Int.cast_one, zero_add, mul_one] at h1
-    rcases pos_or_neg_of_forall_ne_zero hda (fun x => (hne x 0).2) with hpos | hneg
+    rcases _root_.DifferentialGeometry.Topology.pos_or_neg_of_continuous_ne_zero hda (fun x => (hne x 0).2) with hpos | hneg
     · have h2 := strictMono_of_deriv_pos hpos (show (0 : ℝ) < 1 by norm_num)
       rw [h1] at h2
       have hA : torusMatrix φ 0 0 = 1 := by
@@ -620,7 +561,7 @@ theorem exists_fibrePreserving_lift (φ : TDiff)
   have hsb' : ∀ x y, 0 < (torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (x, y)) y := by
     have h1 := hpb (0, 0) 0 1
     simp only [Int.cast_zero, Int.cast_one, add_zero, zero_add, mul_zero, mul_one] at h1
-    rcases pos_or_neg_of_forall_ne_zero hdb (fun p => (hne p.1 p.2).1) with hpos | hneg
+    rcases _root_.DifferentialGeometry.Topology.pos_or_neg_of_continuous_ne_zero hdb (fun p => (hne p.1 p.2).1) with hpos | hneg
     · have h2 := strictMono_of_deriv_pos (f := fun y => b (0, y)) (fun y => hpos (0, y))
         (show (0 : ℝ) < 1 by norm_num)
       simp only at h2
@@ -699,7 +640,7 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
   have hpos₁ (q : ℝ) (x : ℝ) : 0 < (torusMatrix φ 0 0 : ℝ) *
       ((fun q : ℝ × ℝ => (1 - cutoff 0 1 q.1) * deriv a q.2 + cutoff 0 1 q.1 *
         torusMatrix φ 0 0) (q, x)) := by
-    have h := pos_convex_add (cutoff_nonneg 0 1 q) (cutoff_le_one 0 1 q) (hsa x)
+    have h := _root_.DifferentialGeometry.Analysis.pos_convex_add (cutoff_nonneg 0 1 q) (cutoff_le_one 0 1 q) (hsa x)
     have he : (torusMatrix φ 0 0 : ℝ) * ((1 - cutoff 0 1 q) * deriv a x +
         cutoff 0 1 q * torusMatrix φ 0 0) =
         (1 - cutoff 0 1 q) * ((torusMatrix φ 0 0 : ℝ) * deriv a x) +
@@ -710,7 +651,7 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
   have hpos₂ (q : ℝ × ℝ) (y : ℝ) : 0 < (torusMatrix φ 1 1 : ℝ) *
       ((fun q : (ℝ × ℝ) × ℝ => (1 - cutoff 0 1 q.1.1) * deriv (fun y => b (q.1.2, y)) q.2 +
         cutoff 0 1 q.1.1 * torusMatrix φ 1 1) (q, y)) := by
-    have h := pos_convex_add (cutoff_nonneg 0 1 q.1) (cutoff_le_one 0 1 q.1) (hsb q.2 y)
+    have h := _root_.DifferentialGeometry.Analysis.pos_convex_add (cutoff_nonneg 0 1 q.1) (cutoff_le_one 0 1 q.1) (hsb q.2 y)
     have he : (torusMatrix φ 1 1 : ℝ) * ((1 - cutoff 0 1 q.1) * deriv (fun y => b (q.2, y)) y +
         cutoff 0 1 q.1 * torusMatrix φ 1 1) =
         (1 - cutoff 0 1 q.1) * ((torusMatrix φ 1 1 : ℝ) * deriv (fun y => b (q.2, y)) y) +
@@ -736,12 +677,50 @@ theorem isotopicDiffeomorph_linear_of_fst_eq (φ : TDiff)
     rw [show ((x + m, y + n) : ℝ × ℝ) = ((x, y).1 + m, (x, y).2 + n) from rfl, hpb]
     push_cast
     ring
-  obtain ⟨R₁, hR₁, hR₁l, hR₁r⟩ := exists_contDiff_inverse_of_sign (E := ℝ)
-    (h' := fun q : ℝ × ℝ => (1 - cutoff 0 1 q.1) * deriv a q.2 + cutoff 0 1 q.1 *
-      torusMatrix φ 0 0) hg₁c hA00 (fun q x => hd₁ q x) hpos₁ hper₁
-  obtain ⟨R₂, hR₂, hR₂l, hR₂r⟩ := exists_contDiff_inverse_of_sign (E := ℝ × ℝ)
-    (h' := fun q : (ℝ × ℝ) × ℝ => (1 - cutoff 0 1 q.1.1) * deriv (fun y => b (q.1.2, y)) q.2 +
-      cutoff 0 1 q.1.1 * torusMatrix φ 1 1) hg₂c hA11 (fun q y => hd₂ q y) hpos₂ hper₂
+  obtain ⟨e₁, -, he₁, hval₁⟩ :=
+    _root_.DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign
+      (E := ℝ) (h := g₁)
+      (h' := fun q : ℝ × ℝ => (1 - cutoff 0 1 q.1) * deriv a q.2 + cutoff 0 1 q.1 *
+        torusMatrix φ 0 0) hg₁c hA00 (fun q x => hd₁ q x) hpos₁ hper₁
+  let R₁ : ℝ × ℝ → ℝ := fun q => (e₁.symm q).2
+  have hR₁ : ContDiff ℝ ∞ R₁ := he₁.snd
+  have hR₁l : ∀ p x, R₁ (p, g₁ (p, x)) = x := by
+    intro p x
+    have h1 := hval₁ p x
+    rw [← h1]
+    exact congrArg Prod.snd (e₁.symm_apply_apply (p, x))
+  have hR₁r : ∀ p y, g₁ (p, R₁ (p, y)) = y := by
+    intro p y
+    have h3 : e₁ (e₁.symm (p, y)) = (p, y) := e₁.apply_symm_apply (p, y)
+    have h2 := congrArg Prod.snd (hval₁ (e₁.symm (p, y)).1 (e₁.symm (p, y)).2)
+    rw [h3] at h2
+    have hfirst : (e₁.symm (p, y)).1 = p := by
+      rw [← congrArg Prod.fst (hval₁ (e₁.symm (p, y)).1 (e₁.symm (p, y)).2)]
+      exact congrArg Prod.fst h3
+    rw [hfirst] at h2
+    exact h2.symm
+  obtain ⟨e₂, -, he₂, hval₂⟩ :=
+    _root_.DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign
+      (E := ℝ × ℝ) (h := g₂)
+      (h' := fun q : (ℝ × ℝ) × ℝ => (1 - cutoff 0 1 q.1.1) * deriv (fun y => b (q.1.2, y)) q.2 +
+        cutoff 0 1 q.1.1 * torusMatrix φ 1 1) hg₂c hA11 (fun q y => hd₂ q y) hpos₂ hper₂
+  let R₂ : (ℝ × ℝ) × ℝ → ℝ := fun q => (e₂.symm q).2
+  have hR₂ : ContDiff ℝ ∞ R₂ := he₂.snd
+  have hR₂l : ∀ p x, R₂ (p, g₂ (p, x)) = x := by
+    intro p x
+    have h1 := hval₂ p x
+    rw [← h1]
+    exact congrArg Prod.snd (e₂.symm_apply_apply (p, x))
+  have hR₂r : ∀ p y, g₂ (p, R₂ (p, y)) = y := by
+    intro p y
+    have h3 : e₂ (e₂.symm (p, y)) = (p, y) := e₂.apply_symm_apply (p, y)
+    have h2 := congrArg Prod.snd (hval₂ (e₂.symm (p, y)).1 (e₂.symm (p, y)).2)
+    rw [h3] at h2
+    have hfirst : (e₂.symm (p, y)).1 = p := by
+      rw [← congrArg Prod.fst (hval₂ (e₂.symm (p, y)).1 (e₂.symm (p, y)).2)]
+      exact congrArg Prod.fst h3
+    rw [hfirst] at h2
+    exact h2.symm
   let G : ℝ × (ℝ × ℝ) → ℝ × ℝ := fun q => (g₁ (q.1, q.2.1), g₂ ((q.1, q.2.1), q.2.2))
   let Ginv : ℝ × (ℝ × ℝ) → ℝ × ℝ := fun q =>
     (R₁ (q.1, q.2.1), R₂ ((q.1, R₁ (q.1, q.2.1)), q.2.2))

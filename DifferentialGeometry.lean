@@ -171,6 +171,8 @@ public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.Operato
 public import DifferentialGeometry.Analysis.Calculus.CriticalHolder
 public import DifferentialGeometry.Analysis.Calculus.CriticalImageDimension
 public import DifferentialGeometry.Analysis.Calculus.CriticalPointPerturbation
+public import DifferentialGeometry.Analysis.Calculus.Crossing.CurveCrossing
+public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Analysis.Calculus.Crossing.UpperArc
 public import DifferentialGeometry.Analysis.Calculus.Curve.DistanceMonotone
 public import DifferentialGeometry.Analysis.Calculus.CurveLength
@@ -273,6 +275,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Monotonicity
 public import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Normalize
 public import DifferentialGeometry.Analysis.Calculus.Derivative.OneSided
@@ -1115,6 +1118,7 @@ public import DifferentialGeometry.Analysis.Convex.CenteredUpperSupport
 public import DifferentialGeometry.Analysis.Convex.Centroid
 public import DifferentialGeometry.Analysis.Convex.CentroidMesh
 public import DifferentialGeometry.Analysis.Convex.Closure
+public import DifferentialGeometry.Analysis.Convex.Combination
 public import DifferentialGeometry.Analysis.Convex.Compact
 public import DifferentialGeometry.Analysis.Convex.CompactFrontier
 public import DifferentialGeometry.Analysis.Convex.Concavity
@@ -8307,6 +8311,7 @@ public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar
 public import DifferentialGeometry.Geometry.Comparison.Ends.Rays
 public import DifferentialGeometry.Geometry.Comparison.Ends.Shortcut
 public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect

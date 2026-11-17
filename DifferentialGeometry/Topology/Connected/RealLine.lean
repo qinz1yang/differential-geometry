@@ -84,4 +84,13 @@ theorem subsingleton_pathHomotopicQuotient_puncturedReal (x y : ({0}ᶜ : Set �
     Subsingleton (Path.Homotopic.Quotient x y) :=
   subsingleton_pathHomotopicQuotient_of_subset_real x y
 
+theorem pos_or_neg_of_continuous_ne_zero {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
+    {f : X → ℝ} (hf : Continuous f) (h : ∀ x, f x ≠ 0) : (∀ x, 0 < f x) ∨ ∀ x, f x < 0 := by
+  by_contra hc
+  push Not at hc
+  obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := hc
+  obtain ⟨c, -, hc⟩ := isPreconnected_univ.intermediate_value (mem_univ a) (mem_univ b)
+    hf.continuousOn ⟨ha, hb⟩
+  exact h c hc
+
 end DifferentialGeometry.Topology

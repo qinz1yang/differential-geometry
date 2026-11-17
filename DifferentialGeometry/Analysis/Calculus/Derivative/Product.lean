@@ -1,6 +1,10 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 @[expose] public section
 
@@ -21,3 +25,12 @@ theorem hasDerivWithinAt_mul_of_eq_zero {f A : ℝ → ℝ} {A' : ℝ} {s : Set 
   exact Filter.Tendsto.mul (hf.mono Set.sdiff_subset) hA
 
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Analysis
+
+theorem hasDerivAt_comp_prodMk {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {h : E × ℝ → ℝ} (hh : Differentiable ℝ h) (p : E) (x : ℝ) :
+    HasDerivAt (fun y => h (p, y)) (fderiv ℝ h (p, x) (0, 1)) x :=
+  (hh (p, x)).hasFDerivAt.comp_hasDerivAt x ((hasDerivAt_const x p).prodMk (hasDerivAt_id x))
+
+end DifferentialGeometry.Analysis

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
+public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
@@ -457,7 +458,7 @@ theorem forall_betaHeight_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix
     have h1 := hper (0, 0) 0 1
     simp only [Int.cast_zero, add_zero, Int.cast_one, zero_add] at h1
     rw [h1, hband (0, 0) (by simpa using hε)]
-  have hall := forall_ne_int_of_eq_endpoint hh hreg (a := 0) (b := 1)
+  have hall := _root_.DifferentialGeometry.Analysis.forall_ne_int_of_eq_endpoint hh hreg (a := 0) (b := 1)
     (by simp only [hg0, hg1]) (fun k hk => by
       simp only [hg0, zero_sub] at hk
       have h1 : (-1 : ℝ) < k := by rw [← hk]; linarith [hθ1.2]

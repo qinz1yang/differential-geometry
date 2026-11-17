@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Monotonicity
 
 @[expose] public section
 
@@ -220,16 +221,6 @@ theorem foldMap_im_pos {z : ℂ} (hz : z ∈ triangleInterior) : 0 < (foldMap z)
   · rw [foldMap_of_not_lens h0 hh hl]
     exact cornerInf_im_pos hy hz.2.1 hz.2.2.1
 
-theorem strictAnti_of_forall_exists_hasDerivAt_neg {g : ℝ → ℝ}
-    (h : ∀ t, ∃ D : ℝ, D < 0 ∧ HasDerivAt g D t) : StrictAnti g := by
-  have hd : ∀ t, HasDerivAt g (deriv g t) t := fun t => by
-    obtain ⟨D, -, hD⟩ := h t
-    exact hD.differentiableAt.hasDerivAt
-  refine strictAnti_of_hasDerivAt_neg hd fun t => ?_
-  obtain ⟨D, hD0, hD⟩ := h t
-  rw [hD.deriv]
-  exact hD0
-
 theorem angleTwoHole_mem (x y : ℝ) :
     Real.pi / 2 < angleTwoHole x y ∧ angleTwoHole x y < 3 * Real.pi / 2 := by
   unfold angleTwoHole
@@ -263,7 +254,7 @@ theorem bridgeTwo_injOn : Set.InjOn bridgeTwo {z : ℂ | 0 < z.im} := by
     obtain ⟨b1, b2⟩ := angleTwoHole_mem z'.re z'.im
     rw [abs_lt]
     constructor <;> linarith [Real.pi_pos]
-  have hg := strictAnti_of_forall_exists_hasDerivAt_neg
+  have hg := _root_.DifferentialGeometry.Analysis.strictAnti_of_hasDerivAt_neg
     (fun t => exists_hasDerivAt_angleTwoHole (X := t) hYpos)
   obtain ⟨e1, e2⟩ := holeInv_holeX (x := z.re) hz0
   obtain ⟨f1, f2⟩ := holeInv_holeX (x := z'.re) hz0'

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
+public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 
 @[expose] public section
 
@@ -412,10 +414,29 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
     exact this
   obtain ⟨X, hX, hXpos, hX1, η, hη, hXη⟩ := exists_reparam_of_cross hξ hξper hd
   have hXint : ∀ (v : ℝ) (m : ℤ), X (v + m) = X v + m := add_int_of_add_one hX1
-  obtain ⟨R, hR, hRX, hXR⟩ := exists_contDiff_inverse_of_sign (E := ℝ) (h := fun q => X q.2)
-    (h' := fun q => deriv X q.2) (hX.comp contDiff_snd) (ε := 1) (Or.inl rfl)
-    (fun _ x => (hX.differentiable (by simp) x).hasDerivAt) (fun _ x => by simpa using hXpos x)
-    (fun _ x n => by simpa using hXint x n)
+  obtain ⟨e, -, he, hval⟩ :=
+    _root_.DifferentialGeometry.Analysis.exists_contDiff_equiv_prodMk_of_fiber_sign
+      (E := ℝ) (h := fun q => X q.2) (h' := fun q => deriv X q.2)
+      (hX.comp contDiff_snd) (ε := 1) (Or.inl rfl)
+      (fun _ x => (hX.differentiable (by simp) x).hasDerivAt) (fun _ x => by simpa using hXpos x)
+      (fun _ x n => by simpa using hXint x n)
+  let R : ℝ × ℝ → ℝ := fun q => (e.symm q).2
+  have hR : ContDiff ℝ ∞ R := he.snd
+  have hRX : ∀ p x, R (p, X x) = x := by
+    intro p x
+    have h1 := hval p x
+    rw [← h1]
+    exact congrArg Prod.snd (e.symm_apply_apply (p, x))
+  have hXR : ∀ p y, X (R (p, y)) = y := by
+    intro p y
+    have h3 : e (e.symm (p, y)) = (p, y) := e.apply_symm_apply (p, y)
+    have h2 := congrArg Prod.snd (hval (e.symm (p, y)).1 (e.symm (p, y)).2)
+    rw [h3] at h2
+    have hfirst : (e.symm (p, y)).1 = p := by
+      rw [← congrArg Prod.fst (hval (e.symm (p, y)).1 (e.symm (p, y)).2)]
+      exact congrArg Prod.fst h3
+    rw [hfirst] at h2
+    exact h2.symm
   set Y : ℝ → ℝ := fun y => R (0, y) with hYdef
   have hY : ContDiff ℝ ∞ Y := hR.comp (contDiff_const.prodMk contDiff_id)
   have hYX : ∀ v, Y (X v) = v := fun v => hRX 0 v
@@ -708,7 +729,7 @@ theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h : torus
     change (Φ (t + 1, 0)).1 - rep θ = (Φ (t, 0)).1 - rep θ + 1
     rw [this]
     ring
-  obtain ⟨t₀, k, hk, hpos, hbetween⟩ := exists_unique_cross_of_add_one hh hreg hper'
+  obtain ⟨t₀, k, hk, hpos, hbetween⟩ := _root_.DifferentialGeometry.Analysis.exists_unique_cross_of_add_one hh hreg hper'
     (fun t t' htt' hc hc' hnoc => hno' t (mem_univ t) t' (mem_univ t') htt' hc hc' hnoc)
   have hd : 0 < deriv (fun t => (Φ (t, 0)).1) t₀ := by
     have he : deriv (fun x => ξ x - rep θ) t₀ = deriv ξ t₀ := deriv_sub_const _
