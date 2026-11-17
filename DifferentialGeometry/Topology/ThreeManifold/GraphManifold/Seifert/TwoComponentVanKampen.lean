@@ -2,6 +2,8 @@ module
 
 public import Mathlib.GroupTheory.HNNExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
 @[expose] public section
@@ -61,34 +63,10 @@ theorem joinedAnchor_self (a : Y) (h : Joined a a) :
     joinedAnchor a a h = 𝟙 (FundamentalGroupoid.mk a) := by
   rw [joinedAnchor, dite_eq_left rfl, eqToHom_refl]
 
-theorem joined_of_hom {a b : FundamentalGroupoid Y} (p : a ⟶ b) : Joined a.as b.as :=
-  Path.Homotopic.Quotient.ind (motive := fun _ => Joined a.as b.as) (fun q => ⟨q⟩) p
-
 end JoinedAnchor
 
 section GroupoidLemmas
 variable {C : Type*} [Groupoid C]
-
-theorem groupoidInv_comp_cancel {a b c : C} (f : a ⟶ b) (g : b ⟶ c) :
-    Groupoid.inv f ≫ f ≫ g = g := by
-  rw [← Category.assoc, Groupoid.inv_comp, Category.id_comp]
-
-theorem comp_groupoidInv_comp_cancel {a b c d : C} (m : a ⟶ b) (γ : c ⟶ b) (k : b ⟶ d) :
-    (m ≫ Groupoid.inv γ) ≫ γ ≫ k = m ≫ k := by
-  rw [Category.assoc, groupoidInv_comp_cancel]
-
-theorem id_conj {x : C} (g : x ⟶ x) : 𝟙 x ≫ g ≫ Groupoid.inv (𝟙 x) = g := by
-  simp
-
-theorem id_comp_comp_groupoidInv {x y : C} (δ : x ⟶ y) : 𝟙 x ≫ δ ≫ Groupoid.inv δ = 𝟙 x := by
-  simp
-
-theorem groupoidInv_id_comp {x y : C} (f : x ⟶ y) : Groupoid.inv (𝟙 x) ≫ f = f := by
-  simp
-
-theorem groupoidInv_comp_groupoidInv_cancel {a b c d : C} (γ : a ⟶ b) (δ : c ⟶ b)
-    (k : b ⟶ d) : Groupoid.inv (γ ≫ Groupoid.inv δ) ≫ γ ≫ k = δ ≫ k := by
-  simp
 
 def endOf {x : C} (f : x ⟶ x) : End x := f
 
@@ -148,25 +126,6 @@ theorem mem_right_of_not_mem_left {X : Type u} {U V : Set X} (hc : U ∪ V = Set
     rw [hc]
     trivial
   exact hx.resolve_left h
-
-section Ambient
-variable {X : Type u} [TopologicalSpace X] {U V : Set X}
-
-theorem ambient_left_map {a b : ↑(U ∩ V)}
-    (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
-    (FundamentalGroupoid.map (subsetToAmbient U)).map
-        ((FundamentalGroupoid.map (interToLeft U V)).map p) =
-      (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map p :=
-  (Path.Homotopic.Quotient.map_comp (p := p)).symm
-
-theorem ambient_right_map {a b : ↑(U ∩ V)}
-    (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
-    (FundamentalGroupoid.map (subsetToAmbient V)).map
-        ((FundamentalGroupoid.map (interToRight U V)).map p) =
-      (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map p :=
-  (Path.Homotopic.Quotient.map_comp (p := p)).symm
-
-end Ambient
 
 structure TwoComponentCover {X : Type u} [TopologicalSpace X] (U V : Set X) where
   left_connected : PathConnectedSpace U
@@ -382,7 +341,7 @@ theorem rightFunctor_map_inter {a b : ↑(U ∩ V)}
 theorem compat_map (a b : ↑(U ∩ V)) (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
     @Eq K.Extension (K.leftFunctor.map ((FundamentalGroupoid.map (interToLeft U V)).map p))
       (K.rightFunctor.map ((FundamentalGroupoid.map (interToRight U V)).map p)) := by
-  have hab : Joined a b := joined_of_hom p
+  have hab : Joined a b := DifferentialGeometry.Topology.VanKampen.joined_of_hom p
   rw [K.leftFunctor_map_inter, K.rightFunctor_map_inter]
   by_cases hj : Joined K.base a
   · have hjb : Joined K.base b := hj.trans hab
@@ -464,7 +423,7 @@ theorem ambient_transition (z : FundamentalGroup V (interToRight U V K.base)) :
       FundamentalGroup.map (subsetToAmbient V) (interToRight U V K.base) z := by
   obtain ⟨y, rfl⟩ := K.right_bijective.2 z
   rw [K.transition_map]
-  exact (ambient_left_map y).trans (ambient_right_map y).symm
+  exact (DifferentialGeometry.Topology.VanKampen.ambient_left_map y).trans (DifferentialGeometry.Topology.VanKampen.ambient_right_map y).symm
 
 theorem connectorLoop_relation (a : K.rightEdge.range) :
     K.connectorLoop * FundamentalGroup.map (subsetToAmbient U) (interToLeft U V K.base) a =
@@ -480,7 +439,7 @@ theorem connectorLoop_relation (a : K.rightEdge.range) :
     change (FundamentalGroupoid.map (subsetToAmbient V)).map (K.rightConnector ≫
       (FundamentalGroupoid.map (interToRight U V)).map ℓ ≫ Groupoid.inv K.rightConnector) = _
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, map_groupoidInv,
-      ambient_right_map]
+      DifferentialGeometry.Topology.VanKampen.ambient_right_map]
     rfl
   have hL : @Eq (FundamentalGroup X K.base.1)
       (FundamentalGroup.map (subsetToAmbient U) (interToLeft U V K.base) (K.leftEdge ℓ))
@@ -489,7 +448,7 @@ theorem connectorLoop_relation (a : K.rightEdge.range) :
     change (FundamentalGroupoid.map (subsetToAmbient U)).map (K.leftConnector ≫
       (FundamentalGroupoid.map (interToLeft U V)).map ℓ ≫ Groupoid.inv K.leftConnector) = _
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, map_groupoidInv,
-      ambient_left_map]
+      DifferentialGeometry.Topology.VanKampen.ambient_left_map]
     rfl
   rw [hR, hL]
   change (K.rightConnectorAmbient ≫ FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ ≫
@@ -500,9 +459,9 @@ theorem connectorLoop_relation (a : K.rightEdge.range) :
       Groupoid.inv K.leftConnectorAmbient)
   simp only [Category.assoc]
   exact congrArg (fun z => K.rightConnectorAmbient ≫ z)
-    ((comp_groupoidInv_comp_cancel (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ)
+    ((DifferentialGeometry.Topology.VanKampen.comp_groupoidInv_comp_cancel (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ)
       K.rightConnectorAmbient (Groupoid.inv K.leftConnectorAmbient)).trans
-      (groupoidInv_comp_cancel K.leftConnectorAmbient _).symm)
+      (DifferentialGeometry.Topology.VanKampen.groupoidInv_comp_cancel K.leftConnectorAmbient _).symm)
 
 def ofExtension :
     K.Extension →* FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)) :=
@@ -515,7 +474,7 @@ theorem leftFunctor_map_base (g : FundamentalGroup U (interToLeft U V K.base)) :
       Groupoid.inv (K.leftAnchor (interToLeft U V K.base))) : K.Extension) *
       (1 : K.Extension)⁻¹ = _
   rw [K.leftAnchor_interToLeft, K.interLeftAnchor_base, one_mul, inv_one, mul_one]
-  exact congrArg (fun z => (HNNExtension.of z : K.Extension)) (id_conj g)
+  exact congrArg (fun z => (HNNExtension.of z : K.Extension)) (DifferentialGeometry.Topology.VanKampen.id_conj g)
 
 theorem ambientFunctor_leftConnectorAmbient :
     @Eq K.Extension (K.ambientFunctor.map K.leftConnectorAmbient) 1 := by
@@ -526,7 +485,7 @@ theorem ambientFunctor_leftConnectorAmbient :
   rw [K.leftAnchor_interToLeft, K.leftAnchor_interToLeft, K.interLeftAnchor_base,
     K.interLeftAnchor_far, one_mul, inv_one, mul_one]
   exact (congrArg (fun z => (HNNExtension.of z : K.Extension))
-    (id_comp_comp_groupoidInv K.leftConnector)).trans (map_one _)
+    (DifferentialGeometry.Topology.VanKampen.id_comp_comp_groupoidInv K.leftConnector)).trans (map_one _)
 
 theorem ambientFunctor_rightConnectorAmbient :
     @Eq K.Extension (K.ambientFunctor.map K.rightConnectorAmbient) HNNExtension.t := by
@@ -541,7 +500,7 @@ theorem ambientFunctor_rightConnectorAmbient :
     inv_one, mul_one]
   calc _ = HNNExtension.t * (HNNExtension.of (K.transition 1) : K.Extension) :=
         congrArg (fun z => HNNExtension.t * (HNNExtension.of (K.transition z) : K.Extension))
-          (id_comp_comp_groupoidInv K.rightConnector)
+          (DifferentialGeometry.Topology.VanKampen.id_comp_comp_groupoidInv K.rightConnector)
     _ = HNNExtension.t := by rw [map_one, map_one, mul_one]
 
 theorem toExtension_connectorLoop : K.toExtension K.connectorLoop = HNNExtension.t := by
@@ -619,8 +578,8 @@ theorem ambientAnchor_right (x : V) :
     by_cases hj : Joined K.base a
     · rw [K.interLeftAnchor_of_joined hj, K.interRightAnchor_of_joined hj,
         K.interTwist_of_joined _ hj, map_one]
-      exact (ambient_left_map _).trans
-        ((ambient_right_map _).symm.trans (groupoidInv_id_comp _).symm)
+      exact (DifferentialGeometry.Topology.VanKampen.ambient_left_map _).trans
+        ((DifferentialGeometry.Topology.VanKampen.ambient_right_map _).symm.trans (DifferentialGeometry.Topology.VanKampen.groupoidInv_id_comp _).symm)
     · rw [K.interLeftAnchor_of_not_joined hj, K.interRightAnchor_of_not_joined hj,
         K.interTwist_of_not_joined _ hj, ofExtension, HNNExtension.lift_t]
       have e1 := CategoryTheory.Functor.map_comp (FundamentalGroupoid.map (subsetToAmbient U))
@@ -629,15 +588,15 @@ theorem ambientAnchor_right (x : V) :
       have e2 := CategoryTheory.Functor.map_comp (FundamentalGroupoid.map (subsetToAmbient V))
         K.rightConnector ((FundamentalGroupoid.map (interToRight U V)).map
           (joinedAnchor K.far a ((K.joined a).resolve_left hj)))
-      rw [e1, e2, ambient_left_map, ambient_right_map]
-      exact (groupoidInv_comp_groupoidInv_cancel K.rightConnectorAmbient K.leftConnectorAmbient
+      rw [e1, e2, DifferentialGeometry.Topology.VanKampen.ambient_left_map, DifferentialGeometry.Topology.VanKampen.ambient_right_map]
+      exact (DifferentialGeometry.Topology.VanKampen.groupoidInv_comp_groupoidInv_cancel K.rightConnectorAmbient K.leftConnectorAmbient
         _).symm
   · have hA : K.ambientAnchor x.1 = K.rightAnchorAmbient x := dite_eq_right h
     have hT : K.twistLoop x = 1 := by
       change K.ofExtension (K.rightTwist HNNExtension.t x) = 1
       rw [show K.rightTwist HNNExtension.t x = 1 from dite_eq_right h, map_one]
     rw [hA, hT]
-    exact (groupoidInv_id_comp _).symm
+    exact (DifferentialGeometry.Topology.VanKampen.groupoidInv_id_comp _).symm
 
 theorem agree_left {a b : FundamentalGroupoid U} (p : a ⟶ b) :
     K.ofExtension (K.leftFunctor.map p) =
@@ -713,7 +672,7 @@ theorem ofExtension_comp_toExtension : K.ofExtension.comp K.toExtension = Monoid
         Groupoid.inv (K.ambientAnchor ((subsetToAmbient U) (interToLeft U V K.base)))) *
     (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))⁻¹ = g
   rw [one_mul, inv_one, mul_one, MonoidHom.id_apply, K.ambientAnchor_base]
-  exact id_conj g
+  exact DifferentialGeometry.Topology.VanKampen.id_conj g
 
 def equivExtension :
     FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)) ≃* K.Extension :=
@@ -772,18 +731,6 @@ theorem bijective_fundamentalGroup_map_of_clopen (i : C(Z, Y)) (r : C(Y, Z))
     Function.Bijective (FundamentalGroup.map i z) :=
   ⟨injective_fundamentalGroup_map_of_leftInverse i r hr z,
     surjective_fundamentalGroup_map_of_clopen i r hr S hS hiS z hz⟩
-
-theorem bijective_fundamentalGroup_map_of_comp (f : C(T, Y)) (g : C(Y, Z)) (t : T)
-    (hf : Function.Bijective (FundamentalGroup.map f t))
-    (hgf : Function.Bijective (FundamentalGroup.map (g.comp f) t)) :
-    Function.Bijective (FundamentalGroup.map g (f t)) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hgf
-  refine ⟨fun a b hab => ?_, fun c => ?_⟩
-  · obtain ⟨a', rfl⟩ := hf.2 a
-    obtain ⟨b', rfl⟩ := hf.2 b
-    rw [hgf.1 hab]
-  · obtain ⟨x, hx⟩ := hgf.2 c
-    exact ⟨_, hx⟩
 
 theorem injective_fundamentalGroup_map_of_comp (f : C(T, Y)) (g : C(Y, Z)) (t : T)
     (hf : Function.Surjective (FundamentalGroup.map f t))
@@ -1115,13 +1062,13 @@ def nonSeparatingCover [ConnectedSpace W.Carrier] (h : ¬ G.IsSeparating j) (t�
         ?_ ⟨ha, by linarith [G.abs_gapTime_lt_one j a, le_abs_self (G.gapTime j a)]⟩)
       rw [G.gapTime_gapLevel]
       norm_num
-  right_bijective := bijective_fundamentalGroup_map_of_comp _ _ t₀
+  right_bijective := DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_gapLevel_neg j t₀) (G.bijective_collar_gapLevel j _ _ _ t₀)
   left_injective := injective_fundamentalGroup_map_of_comp _ _ t₀
     (G.bijective_gapLevel_neg j t₀).2 hl
   left_injective_far := injective_fundamentalGroup_map_of_comp _ _ t₀
     (G.bijective_gapLevel_pos j t₀).2 hr
-  right_injective_far := (bijective_fundamentalGroup_map_of_comp _ _ t₀
+  right_injective_far := (DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right _ _ t₀
     (G.bijective_gapLevel_pos j t₀) (G.bijective_collar_gapLevel j _ _ _ t₀)).1
 
 def nonSeparatingVanKampen [ConnectedSpace W.Carrier] (h : ¬ G.IsSeparating j) (t₀ : Torus)

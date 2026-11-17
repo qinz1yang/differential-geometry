@@ -112,4 +112,31 @@ theorem transportedFundamentalGroupHom_connector
   rw [fundamentalGroupChangeBasepoint_connector β β' g]
   simp only [MulAut.conj_inv_apply, map_mul, map_inv]
 
+
+theorem commute_iff_of_path_conj {X : Type*} [TopologicalSpace X] {a b : X}
+    (γ : Path.Homotopic.Quotient a b) (za : FundamentalGroup X a)
+    (zb : FundamentalGroup X b)
+    (h : Path.Homotopic.Quotient.trans γ zb = Path.Homotopic.Quotient.trans za γ) :
+    (∀ g : FundamentalGroup X a, g * za = za * g) →
+      ∀ g : FundamentalGroup X b, g * zb = zb * g := by
+  intro hza g
+  let γ' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b := γ
+  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za
+  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb
+  let g' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := g
+  have h' : γ' ≫ zb' = za' ≫ γ' := h
+  have hz : zb' = Groupoid.inv γ' ≫ za' ≫ γ' := by
+    rw [← h', ← Category.assoc, Groupoid.inv_comp, Category.id_comp]
+  have hc := hza (γ' ≫ g' ≫ Groupoid.inv γ')
+  change za' ≫ γ' ≫ g' ≫ Groupoid.inv γ' = (γ' ≫ g' ≫ Groupoid.inv γ') ≫ za' at hc
+  change zb' ≫ g' = g' ≫ zb'
+  rw [hz]
+  calc (Groupoid.inv γ' ≫ za' ≫ γ') ≫ g'
+      = Groupoid.inv γ' ≫ (za' ≫ γ' ≫ g' ≫ Groupoid.inv γ') ≫ γ' := by
+        simp only [Category.assoc, Groupoid.inv_comp, Category.comp_id]
+    _ = Groupoid.inv γ' ≫ ((γ' ≫ g' ≫ Groupoid.inv γ') ≫ za') ≫ γ' := by rw [hc]
+    _ = g' ≫ Groupoid.inv γ' ≫ za' ≫ γ' := by
+        simp only [Category.assoc]
+        rw [← Category.assoc (Groupoid.inv γ'), Groupoid.inv_comp, Category.id_comp]
+
 end DifferentialGeometry.Topology

@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Geometry.Torus.DehnFilling
 
@@ -120,3 +121,66 @@ theorem primitiveFillingCorrection_square
   φ'.apply_symm_apply (ψ (φ t))
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+
+namespace DifferentialGeometry.Topology
+
+open CategoryTheory
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+private theorem fundamentalGroup_map_mulEquivOfPath {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] (f : C(X, Y)) {x y : X} (γ : Path x y)
+    (g : FundamentalGroup X x) :
+    FundamentalGroup.map f y (FundamentalGroup.fundamentalGroupMulEquivOfPath γ g) =
+      FundamentalGroup.fundamentalGroupMulEquivOfPath (γ.map f.continuous)
+        (FundamentalGroup.map f x g) := by
+  have h : (FundamentalGroupoid.map f).mapIso ((Groupoid.isoEquivHom _ _).symm ⟦γ⟧) =
+      (Groupoid.isoEquivHom _ _).symm ⟦γ.map f.continuous⟧ := Iso.ext rfl
+  change (FundamentalGroupoid.map f).map (Iso.conj _ g) =
+    Iso.conj _ ((FundamentalGroupoid.map f).map g)
+  rw [Functor.map_conj, h]
+  rfl
+
+private theorem injective_fundamentalGroup_map_iff_of_path {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] (f : C(X, Y)) {x y : X} (γ : Path x y) :
+    Function.Injective (FundamentalGroup.map f x) ↔
+      Function.Injective (FundamentalGroup.map f y) := by
+  have hc : ⇑(FundamentalGroup.map f y) ∘
+      ⇑(FundamentalGroup.fundamentalGroupMulEquivOfPath γ) =
+      ⇑(FundamentalGroup.fundamentalGroupMulEquivOfPath (γ.map f.continuous)) ∘
+        ⇑(FundamentalGroup.map f x) :=
+    funext (fundamentalGroup_map_mulEquivOfPath f γ)
+  constructor
+  · intro hx
+    have h : Function.Injective (⇑(FundamentalGroup.map f y) ∘
+        ⇑(FundamentalGroup.fundamentalGroupMulEquivOfPath γ)) := by
+      rw [hc]
+      exact (MulEquiv.injective _).comp hx
+    exact h.of_comp_right (MulEquiv.surjective _)
+  · intro hy
+    have h : Function.Injective (⇑(FundamentalGroup.fundamentalGroupMulEquivOfPath
+        (γ.map f.continuous)) ∘ ⇑(FundamentalGroup.map f x)) := by
+      rw [← hc]
+      exact hy.comp (MulEquiv.injective _)
+    exact h.of_comp
+
+private theorem injective_fundamentalGroup_map_iff {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [PathConnectedSpace X] (f : C(X, Y)) (x y : X) :
+    Function.Injective (FundamentalGroup.map f x) ↔
+      Function.Injective (FundamentalGroup.map f y) :=
+  injective_fundamentalGroup_map_iff_of_path f (PathConnectedSpace.somePath x y)
+
+theorem torusAut_eq_of_torusMapMatrix_eq {f g : C(Torus, Torus)}
+    (h : torusMapMatrix f = torusMapMatrix g) : torusAut f = torusAut g := by
+  refine MonoidHom.ext fun a => torusCoordinates.injective (Multiplicative.toAdd.injective ?_)
+  rw [← torusMapMatrix_mulVec, ← torusMapMatrix_mulVec, h]
+
+theorem injective_map_of_det_ne_zero {f : C(Torus, Torus)}
+    (h : (torusMapMatrix f).det ≠ 0) (x : Torus) :
+    Function.Injective (FundamentalGroup.map f x) := by
+  rw [← injective_fundamentalGroup_map_iff f torusBase x,
+    ← DifferentialGeometry.Topology.markedMap_injective_iff f torusBase
+      (PathConnectedSpace.somePath _ _)]
+  exact injective_torusAut_of_det_ne_zero h
+
+end DifferentialGeometry.Topology

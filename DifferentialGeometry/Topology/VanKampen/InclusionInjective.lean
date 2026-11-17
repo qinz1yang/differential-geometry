@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoComponentVanKampen
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 
 @[expose] public section
 
@@ -180,8 +182,8 @@ theorem pi1Injective_union_of_amalgam {M : Type u} {T : Type v}
     (pi1Injective_liftTo_iff (A ∪ V) V hVX f (fun t => (hf t).2) t₀).mpr (hfV.2 t₀)
   have hl := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFU
   have hr := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFV
-  have hleft := injective_fundamentalGroup_map_left _ _ hU'o hV'o hcov (F t₀) hl hr
-  have hright := injective_fundamentalGroup_map_right _ _ hU'o hV'o hcov (F t₀) hl hr
+  have hleft := DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_left _ _ hU'o hV'o hcov (F t₀) hl hr
+  have hright := DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_right _ _ hU'o hV'o hcov (F t₀) hl hr
   exact ⟨pi1Injective_of_preimage hAX hApc _ hleft,
     pi1Injective_of_preimage hVX hVpc _ hright⟩
 
@@ -236,7 +238,7 @@ theorem pi1Injective_union_of_hnn {M : Type u} {T : Type v}
             exact h0 ((hsplit _ ha).mpr h1)
           exact Or.inr ((((hN₁pc.preimage_coe (hN₁s.trans hIX)).joinedIn _ hf₁N _ h1).mono
             (hsub N₁ hN₁s)).joined_subtype)
-      right_bijective := bijective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀
+      right_bijective := DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right F₀ _ t₀ hF₀
         (pi1Bijective_liftTo (A ∪ V) V hVX f₀ (fun t => (hf₀ t).2) t₀ hb₀V)
       left_injective := injective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀.2
         ((pi1Injective_liftTo_iff (A ∪ V) A hAX f₀ (fun t => (hf₀ t).1) t₀).mpr (hi₀A.2 t₀))

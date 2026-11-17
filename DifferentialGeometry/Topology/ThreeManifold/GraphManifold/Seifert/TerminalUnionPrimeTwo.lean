@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 
 @[expose] public section
 
@@ -146,7 +148,7 @@ theorem commute_of_cover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcov : U
     change Path.Homotopic.Quotient.mk (γ.map (interToRight U V).continuous) =
       Path.Homotopic.Quotient.mk ((H.evalAt y).map ιV.continuous)
     congr 1
-  have key := commute_of_openCover U V hU hV hcov x c (fun a => hcomm _ a _)
+  have key := DifferentialGeometry.Topology.commute_of_openCover U V hU hV hcov x c (fun a => hcomm _ a _)
     (fun b => by
       rw [hcR]
       exact hcen b) g
@@ -290,7 +292,7 @@ theorem commute_leftRegion (m : Fin d.fillingCount) (u : B.presentation.leftRegi
     (a b : FundamentalGroup (B.presentation.leftRegion (B.seam m)) u) : a * b = b * a := by
   obtain ⟨f, hf⟩ := B.exists_bijective_leafRetraction m
   have := (B.solid m).isCyclic_fundamentalGroup (f u)
-  exact commute_of_injective_isCyclic (FundamentalGroup.map f u) (hf u).1 a b
+  exact DifferentialGeometry.Topology.Group.commute_of_injective_of_isCyclic (FundamentalGroup.map f u) (hf u).1 a b
 
 theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 2) :
     ∃ p, ∀ g : FundamentalGroup W.Carrier (B.productToCarrier p),
@@ -396,10 +398,10 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_two (h2 : d.fillingCount = 
       apply hinj
       rw [map_mul, map_mul]
       exact hc _ _)
-    (fun g => commute_map_of_surjective ιV p₀ hιV.2 _ (commute_turnLoop _ p₀) g)
+    (fun g => DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective ιV p₀ hιV.2 _ (commute_turnLoop _ p₀) g)
     (fun θ => Or.inr (hloop m₀ _ θ))
   have := B.presentation.pathConnectedSpace_piece (B.piece none)
-  have hR₁cen := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
+  have hR₁cen := DifferentialGeometry.Topology.commute_iff_of_path_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV) (PathConnectedSpace.somePath p₀ p₁)) hinner
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion (B.seam m₁))
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion (B.seam m₁))

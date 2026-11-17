@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeTwo
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 
 @[expose] public section
 
@@ -314,9 +316,9 @@ private theorem exists_fibreClass_commute_of_three_fillings
       apply hinj
       rw [map_mul, map_mul]
       exact hc _ _)
-    (fun g => commute_map_of_surjective ιV₀ p₀ hιV₀.2 _ (commute_turnLoop _ p₀) g)
+    (fun g => DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective ιV₀ p₀ hιV₀.2 _ (commute_turnLoop _ p₀) g)
     (fun θ => Or.inr (hloop m₀ _ θ))
-  have hcen₀ := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
+  have hcen₀ := DifferentialGeometry.Topology.commute_iff_of_path_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV₀) (PathConnectedSpace.somePath p₀ p₁)) hinner₀
   have hL₁N : G.leftRegion (B.seam m₁) ∩ (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) = G.seamCollar (B.seam m₁) := by
@@ -363,13 +365,13 @@ private theorem exists_fibreClass_commute_of_three_fillings
       rw [map_mul, map_mul]
       exact hc _ _)
     (fun g => by
-      have h := commute_map_of_surjective (e₁ : C(↥(G.rightRegion (B.seam m₁) ∩
+      have h := DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective (e₁ : C(↥(G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂)), ↥(Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
           G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))))) _
         (bijective_fundamentalGroupMap_homeomorph e₁ _).2 _ hcen₀ g
       rwa [← MonoidHom.comp_apply, ← DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h)
     (fun θ => Or.inr (hloop m₁ _ θ))
-  have hcen₁ := commute_iff_of_conj _ _ _ (turnLoop_naturality B.product.turn
+  have hcen₁ := DifferentialGeometry.Topology.commute_iff_of_path_conj _ _ _ (turnLoop_naturality B.product.turn
     ((subsetToAmbient _).comp ιV₁) (PathConnectedSpace.somePath p₁ p₂)) hinner₁
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion (B.seam m₂))
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion (B.seam m₂))

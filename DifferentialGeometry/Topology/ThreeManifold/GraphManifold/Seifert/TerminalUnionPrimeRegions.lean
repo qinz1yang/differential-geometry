@@ -4,6 +4,9 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Commutativ
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGroupsIndecomposable
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+public import DifferentialGeometry.Topology.FundamentalGroup.Torus
 public import Mathlib.GroupTheory.SpecificGroups.ZGroup
 
 @[expose] public section
@@ -33,43 +36,14 @@ theorem not_isCyclic_of_injective {G H : Type*} [Group G] [Group H] (f : G →* 
     (hf : Function.Injective f) (hG : ¬ IsCyclic G) : ¬ IsCyclic H :=
   fun _ => hG (isCyclic_of_injective f hf)
 
-theorem not_isCyclic_multiplicative_int_prod :
-    ¬ IsCyclic (Multiplicative ℤ × Multiplicative ℤ) := by
-  intro hc
-  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Multiplicative ℤ × Multiplicative ℤ)
-  obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.mp (hg (Multiplicative.ofAdd 1, 1))
-  obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp (hg (1, Multiplicative.ofAdd 1))
-  have h1 : (g.1 ^ m).toAdd = (1 : ℤ) := congrArg (fun p => Multiplicative.toAdd p.1) hm
-  have h3 : (g.1 ^ n).toAdd = (0 : ℤ) := congrArg (fun p => Multiplicative.toAdd p.1) hn
-  have h4 : (g.2 ^ n).toAdd = (1 : ℤ) := congrArg (fun p => Multiplicative.toAdd p.2) hn
-  rw [toAdd_zpow, smul_eq_mul] at h1 h3 h4
-  rcases mul_eq_zero.mp h3 with h | h
-  · rw [h, zero_mul] at h4
-    exact zero_ne_one h4
-  · rw [h, mul_zero] at h1
-    exact zero_ne_one h1
-
-theorem commute_torus (t : Torus) (a b : FundamentalGroup Torus t) : a * b = b * a := by
-  let e := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected t (1, 1)).trans
-    torusFundamentalGroup
-  apply e.injective
-  rw [map_mul, map_mul, mul_comm]
-
 theorem indecomposableNoncyclic_torus (t : Torus) :
     IndecomposableNoncyclic (FundamentalGroup Torus t) := by
   let e := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected t (1, 1)).trans
     torusFundamentalGroup
-  exact ⟨DifferentialGeometry.GroupTheory.commutative_freelyIndecomposable _ (commute_torus t),
-    fun hc => not_isCyclic_multiplicative_int_prod (e.isCyclic.mp hc)⟩
-
-theorem nontrivial_torus (t : Torus) : Nontrivial (FundamentalGroup Torus t) := by
-  let e := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected t (1, 1)).trans
-    torusFundamentalGroup
-  by_contra h
-  rw [not_nontrivial_iff_subsingleton] at h
-  apply not_isCyclic_multiplicative_int_prod
-  have : Subsingleton (Multiplicative ℤ × Multiplicative ℤ) := e.symm.toEquiv.subsingleton
-  infer_instance
+  exact ⟨DifferentialGeometry.GroupTheory.commutative_freelyIndecomposable _
+      (DifferentialGeometry.Topology.commute_torus t),
+    fun hc => not_isCyclic_prod_of_infinite_nontrivial (Multiplicative ℤ) (Multiplicative ℤ)
+      (e.isCyclic.mp hc)⟩
 
 end Groups
 
@@ -82,14 +56,6 @@ theorem indecomposableNoncyclic_iff_of_bijective (f : C(Y, Z)) (y : Y)
       IndecomposableNoncyclic (FundamentalGroup Z (f y)) :=
   ⟨fun h => h.of_mulEquiv (MulEquiv.ofBijective _ hb),
     fun h => h.of_mulEquiv (MulEquiv.ofBijective _ hb).symm⟩
-
-theorem nontrivial_of_injective_comp {T : Type*} [TopologicalSpace T] (f : C(T, Y)) (g : C(Y, Z))
-    (t : T) [Nontrivial (FundamentalGroup T t)]
-    (h : Function.Injective (FundamentalGroup.map (g.comp f) t)) :
-    Nontrivial (FundamentalGroup Y (f t)) := by
-  obtain ⟨a, ha⟩ := exists_ne (1 : FundamentalGroup T t)
-  refine nontrivial_of_ne (FundamentalGroup.map f t a) 1 fun h1 => ha (h ?_)
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.comp_apply, h1, map_one, map_one]
 
 end Maps
 
@@ -162,11 +128,11 @@ theorem RegionFI.union_of_amalgam {U V : Set M} (hU : IsOpen U) (hV : IsOpen V)
   have hl := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFU
   have hr := injective_fundamentalGroup_map_of_comp F _ t₀ hFs hFV
   let x₀ : ↑((Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) ∩ Subtype.val ⁻¹' V) := F t₀
-  have hφ := fundamentalGroupAmalgamation_injective _ _ x₀ hl hr
-  have := nontrivial_torus t₀
+  have hφ := DifferentialGeometry.Topology.VanKampen.fundamentalGroupAmalgamation_injective _ _ x₀ hl hr
+  have := DifferentialGeometry.Topology.nontrivial_torus t₀
   have hC : Nontrivial (FundamentalGroup ↑((Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) ∩
       Subtype.val ⁻¹' V) (overlapBasepoint _ _ x₀.1 x₀.2)) :=
-    nontrivial_of_injective_comp F _ t₀ hFU
+    DifferentialGeometry.Topology.nontrivial_of_injective_comp F _ t₀ hFU
   have hG : ∀ i, IndecomposableNoncyclic (fundamentalGroupFactor
       (Subtype.val ⁻¹' U : Set (U ∪ V : Set M)) (Subtype.val ⁻¹' V) x₀.1 x₀.2 i) := by
     intro i
@@ -239,16 +205,16 @@ theorem RegionFI.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOp
             exact h0 ((hsplit _ ha).mpr h1)
           exact Or.inr ((((hN₁pc.preimage_coe (hN₁s.trans hIX)).joinedIn _ hf₁N _ h1).mono
             (hsub N₁ hN₁s)).joined_subtype)
-      right_bijective := bijective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀
+      right_bijective := DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_comp_right F₀ _ t₀ hF₀
         (bijective_liftTo (A ∪ V) V hVX f₀ (fun t => (hf₀ t).2) t₀ hb₀V)
       left_injective := injective_fundamentalGroup_map_of_comp F₀ _ t₀ hF₀.2
         ((injective_liftTo_iff (A ∪ V) A hAX f₀ (fun t => (hf₀ t).1) t₀).mpr (hi₀A.2 t₀))
       left_injective_far := injective_fundamentalGroup_map_of_comp F₁ _ t₀ hF₁
         ((injective_liftTo_iff (A ∪ V) A hAX f₁ (fun t => (hf₁ t).1) t₀).mpr (hi₁A.2 t₀))
       right_injective_far := injective_fundamentalGroup_map_of_comp F₁ _ t₀ hF₁ hfar }
-  have := nontrivial_torus t₀
+  have := DifferentialGeometry.Topology.nontrivial_torus t₀
   have hD : Nontrivial (FundamentalGroup ↑((Subtype.val ⁻¹' A : Set (A ∪ V : Set M)) ∩
-      Subtype.val ⁻¹' V) K.far) := nontrivial_of_injective_comp F₁ _ t₀ hfar
+      Subtype.val ⁻¹' V) K.far) := DifferentialGeometry.Topology.nontrivial_of_injective_comp F₁ _ t₀ hfar
   have hR : Nontrivial K.rightEdge.range :=
     (MonoidHom.ofInjective K.rightEdge_injective).symm.toEquiv.nontrivial
   have hG : IndecomposableNoncyclic (FundamentalGroup (Subtype.val ⁻¹' A : Set (A ∪ V : Set M))

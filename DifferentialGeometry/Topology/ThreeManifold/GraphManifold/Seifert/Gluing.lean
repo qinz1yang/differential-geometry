@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.TotallySplit
@@ -24,143 +25,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 section OpenCover
 variable {X : Type u} [TopologicalSpace X] {T : Type v} [TopologicalSpace T]
 
-private theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    (f : C(Y, Z)) (y : Y) :
-    FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
-  ext p
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact Path.Homotopic.Quotient.cast_rfl_rfl _
-
-theorem fundamentalGroupAmalgamation_injective (U V : Set X) (x : ↑(U ∩ V))
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    ∀ i, Function.Injective (fundamentalGroupAmalgamation U V x.1 x.2 i)
-  | false => by
-    change Function.Injective (FundamentalGroup.mapOfEq (interToLeft U V)
-      (rfl : interToLeft U V x = interToLeft U V x))
-    rw [mapOfEq_rfl]
-    exact hl
-  | true => by
-    change Function.Injective (FundamentalGroup.mapOfEq (interToRight U V)
-      (rfl : interToRight U V x = interToRight U V x))
-    rw [mapOfEq_rfl]
-    exact hr
-
-theorem fundamentalGroupEquivAmalgamatedProduct_of_false (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U]
-    [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
-    (g : FundamentalGroup U (interToLeft U V x)) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x.1 x.2) false g) =
-      FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x) g := by
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_left U V hU hV hcover x.1 x.2) g
-  change _ = FundamentalGroup.mapOfEq (subsetToAmbient U)
-    (rfl : subsetToAmbient U (interToLeft U V x) = subsetToAmbient U (interToLeft U V x)) g at h
-  rw [mapOfEq_rfl] at h
-  exact h
-
-theorem fundamentalGroupEquivAmalgamatedProduct_of_true (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U]
-    [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
-    (g : FundamentalGroup V (interToRight U V x)) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x.1 x.2) true g) =
-      FundamentalGroup.map (subsetToAmbient V) (interToRight U V x) g := by
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_right U V hU hV hcover x.1 x.2) g
-  change _ = FundamentalGroup.mapOfEq (subsetToAmbient V)
-    (rfl : subsetToAmbient V (interToRight U V x) = subsetToAmbient V (interToRight U V x)) g at h
-  rw [mapOfEq_rfl] at h
-  exact h
-
-theorem fundamentalGroupEquivAmalgamatedProduct_base (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U]
-    [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
-    (w : FundamentalGroup (↑(U ∩ V)) x) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.base (fundamentalGroupAmalgamation U V x.1 x.2) w) =
-      FundamentalGroup.map (subsetToAmbient (U ∩ V)) x w := by
-  rw [← Monoid.PushoutI.of_apply_eq_base _ false]
-  refine (fundamentalGroupEquivAmalgamatedProduct_of_false U V hU hV hcover x _).trans ?_
-  have h2 : fundamentalGroupAmalgamation U V x.1 x.2 false w =
-      FundamentalGroup.map (interToLeft U V) x w := by
-    change FundamentalGroup.mapOfEq (interToLeft U V)
-      (rfl : interToLeft U V x = interToLeft U V x) w = _
-    rw [mapOfEq_rfl]
-  rw [h2]
-  exact (DFunLike.congr_fun
-    (DifferentialGeometry.Topology.fundamentalGroup_map_comp (interToLeft U V) (subsetToAmbient U) x) w).symm
-
-theorem injective_fundamentalGroup_map_inter (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))]
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient (U ∩ V)) x) := by
-  have hleft : Function.Injective (fundamentalGroupInterToLeft U V x.1 x.2).hom := by
-    change Function.Injective (FundamentalGroup.mapOfEq (interToLeft U V)
-      (rfl : (interToLeft U V) (overlapBasepoint U V x.1 x.2) =
-        (interToLeft U V) (overlapBasepoint U V x.1 x.2)))
-    rw [mapOfEq_rfl]
-    exact hl
-  have hright : Function.Injective (fundamentalGroupInterToRight U V x.1 x.2).hom := by
-    change Function.Injective (FundamentalGroup.mapOfEq (interToRight U V)
-      (rfl : (interToRight U V) (overlapBasepoint U V x.1 x.2) =
-        (interToRight U V) (overlapBasepoint U V x.1 x.2)))
-    rw [mapOfEq_rfl]
-    exact hr
-  have h := DifferentialGeometry.Topology.injective_fundamentalGroup_map_inter_of_open_cover
-    U V hU hV hcover x.1 x.2 hleft hright
-  have hcomp : ((fundamentalGroupLeftToAmbient U x.1 (interToLeft U V x).2).hom.comp
-      (fundamentalGroupInterToLeft U V x.1 x.2).hom) =
-      FundamentalGroup.map (subsetToAmbient (U ∩ V))
-        (overlapBasepoint U V x.1 x.2) := by
-    ext p
-    dsimp only [fundamentalGroupLeftToAmbient, fundamentalGroupInterToLeft,
-      GrpCat.Hom.hom, GrpCat.ofHom]
-    simp only [CategoryTheory.ConcreteCategory.hom_ofHom]
-    change (FundamentalGroup.mapOfEq (subsetToAmbient U)
-        (rfl : (subsetToAmbient U) (interToLeft U V x) =
-          (subsetToAmbient U) (interToLeft U V x))).comp
-      (FundamentalGroup.mapOfEq (interToLeft U V)
-        (rfl : (interToLeft U V) (overlapBasepoint U V x.1 x.2) =
-          (interToLeft U V) (overlapBasepoint U V x.1 x.2))) p =
-      (FundamentalGroup.map (subsetToAmbient (U ∩ V))
-        (overlapBasepoint U V x.1 x.2)) p
-    rw [mapOfEq_rfl, mapOfEq_rfl, ← fundamentalGroup_map_comp]
-    congr 1
-  have h' := hcomp ▸ h
-  have hxeq : overlapBasepoint U V x.1 x.2 = x := Subtype.ext rfl
-  cases hxeq
-  exact h'
-
-theorem injective_fundamentalGroup_map_left (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))]
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x)) := by
-  intro a b hab
-  apply Monoid.PushoutI.of_injective (fundamentalGroupAmalgamation_injective U V x hl hr) false
-  apply (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2).injective
-  rw [fundamentalGroupEquivAmalgamatedProduct_of_false,
-    fundamentalGroupEquivAmalgamatedProduct_of_false]
-  exact hab
-
-theorem injective_fundamentalGroup_map_right (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))]
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient V) (interToRight U V x)) := by
-  intro a b hab
-  apply Monoid.PushoutI.of_injective (fundamentalGroupAmalgamation_injective U V x hl hr) true
-  apply (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2).injective
-  rw [fundamentalGroupEquivAmalgamatedProduct_of_true,
-    fundamentalGroupEquivAmalgamatedProduct_of_true]
-  exact hab
-
 private theorem injective_of_surjective_comp {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] (f : C(T, Y)) (g : C(Y, Z)) (t : T)
     (hf : Function.Surjective (FundamentalGroup.map f t))
@@ -173,18 +37,6 @@ private theorem injective_of_surjective_comp {Y Z : Type*} [TopologicalSpace Y]
     rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
     exact hab
   rw [h hab']
-
-theorem injective_fundamentalGroup_map_of_openCover (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))] (f : C(T, ↑(U ∩ V))) (t : T)
-    (hf : Function.Surjective (FundamentalGroup.map f t))
-    (hfU : Function.Injective (FundamentalGroup.map ((interToLeft U V).comp f) t))
-    (hfV : Function.Injective (FundamentalGroup.map ((interToRight U V).comp f) t)) :
-    Function.Injective (FundamentalGroup.map ((subsetToAmbient (U ∩ V)).comp f) t) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  exact (injective_fundamentalGroup_map_inter U V hU hV hcover (f t)
-    (injective_of_surjective_comp f _ t hf hfU) (injective_of_surjective_comp f _ t hf hfV)).comp
-    (DifferentialGeometry.Topology.injective_inner_of_composite f (interToLeft U V) t hfU)
 
 end OpenCover
 
@@ -496,7 +348,7 @@ theorem injective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t
   have := G.pathConnectedSpace_inter j h
   rw [DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (G.seamTorus j) t t₀]
   have hinter := G.leftRegion_inter_rightRegion j h
-  exact injective_fundamentalGroup_map_of_openCover _ _ (G.isOpen_leftRegion j)
+  exact DifferentialGeometry.Topology.injective_fundamentalGroup_map_of_openCover _ _ (G.isOpen_leftRegion j)
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) (G.seamTorusIn j _ hinter.ge) t₀
     (G.bijective_seamTorusIn j _ hinter t₀).2 hl hr
 
@@ -519,7 +371,7 @@ theorem injective_leftRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (
       (FundamentalGroup.map (subsetToAmbient (G.leftRegion j)) (G.seamTorusToLeft j t₀)) := by
   have := G.pathConnectedSpace_inter j h
   have hi := G.injective_inter_maps j h t₀ hl hr
-  exact injective_fundamentalGroup_map_left _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
+  exact DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_left _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
     (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
 
 theorem injective_rightRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t₀ : Torus)
@@ -529,7 +381,7 @@ theorem injective_rightRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) 
       (FundamentalGroup.map (subsetToAmbient (G.rightRegion j)) (G.seamTorusToRight j t₀)) := by
   have := G.pathConnectedSpace_inter j h
   have hi := G.injective_inter_maps j h t₀ hl hr
-  exact injective_fundamentalGroup_map_right _ _ (G.isOpen_leftRegion j)
+  exact DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_right _ _ (G.isOpen_leftRegion j)
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
 
 section Closed

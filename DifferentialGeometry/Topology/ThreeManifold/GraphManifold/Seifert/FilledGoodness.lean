@@ -4,6 +4,8 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
 public import DifferentialGeometry.Topology.VanKampen.PushoutDetection
 public import DifferentialGeometry.Topology.VanKampen.OpenCover
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.Connected.Union
 public import Mathlib.Algebra.Group.Int.TypeTags
 public import Mathlib.Data.Int.Star
@@ -118,59 +120,7 @@ theorem filledBlockPort_ab_injective {p : ℤ} (hp : p ≠ 0) (q r s : ℤ) :
     Function.Injective (filledBlockPort p q r s (FreeGroup.of 0 * FreeGroup.of 1)) :=
   filledBlockPort_injective hp q r s (by simp [bExponent])
 
-section OpenCover
-variable {X : Type u} [TopologicalSpace X]
-
-theorem injective_map_comp_of_hom {Y T : Type*} [TopologicalSpace Y] [TopologicalSpace T]
-    (i : C(Y, X)) (y₀ : Y) {A : Type*} [Monoid A] (F : FundamentalGroup X (i y₀) →* A)
-    (fY : FundamentalGroup Y y₀ →* A) (hF : F.comp (FundamentalGroup.map i y₀) = fY)
-    (g : C(T, Y)) (t : T) (γ : Path y₀ (g t))
-    (hinj : Function.Injective (fY.comp
-      ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm.toMonoidHom.comp
-        (FundamentalGroup.map g t)))) :
-    Function.Injective (FundamentalGroup.map (i.comp g) t) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  intro a b hab
-  apply hinj
-  have key : ∀ c, fY ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm c) =
-      F ((FundamentalGroup.fundamentalGroupMulEquivOfPath (γ.map i.continuous)).symm
-        (FundamentalGroup.map i (g t) c)) := by
-    intro c
-    obtain ⟨c, rfl⟩ := (FundamentalGroup.fundamentalGroupMulEquivOfPath γ).surjective c
-    rw [DifferentialGeometry.Topology.fundamentalGroup_map_mulEquivOfPath, MulEquiv.symm_apply_apply,
-      MulEquiv.symm_apply_apply, ← hF]
-    rfl
-  simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hab ⊢
-  rw [key, key, hab]
-
-end OpenCover
-
 section TorusMatrix
-
-theorem mulVec_injective_of_det_ne_zero {A : Matrix (Fin 2) (Fin 2) ℤ} (h : A.det ≠ 0) :
-    Function.Injective A.mulVec := by
-  intro v w hvw
-  have hc := congrArg A.adjugate.mulVec hvw
-  rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec,
-    Matrix.smul_mulVec, Matrix.one_mulVec, Matrix.one_mulVec] at hc
-  exact smul_right_injective _ h hc
-
-theorem torusAut_eq_of_torusMapMatrix_eq {f g : C(Torus, Torus)}
-    (h : torusMapMatrix f = torusMapMatrix g) : torusAut f = torusAut g := by
-  refine MonoidHom.ext fun a => torusCoordinates.injective (toAdd.injective ?_)
-  rw [← torusMapMatrix_mulVec, ← torusMapMatrix_mulVec, h]
-
-theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
-    (h : (torusMapMatrix f).det ≠ 0) : Function.Injective (torusAut f) := by
-  intro a b hab
-  refine torusCoordinates.injective (toAdd.injective (mulVec_injective_of_det_ne_zero h ?_))
-  rw [torusMapMatrix_mulVec, torusMapMatrix_mulVec, hab]
-
-theorem injective_map_of_det_ne_zero {f : C(Torus, Torus)} (h : (torusMapMatrix f).det ≠ 0)
-    (x : Torus) : Function.Injective (FundamentalGroup.map f x) := by
-  rw [← DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff f torusBase x,
-    ← DifferentialGeometry.Topology.markedMap_injective_iff f torusBase (PathConnectedSpace.somePath _ _)]
-  exact injective_torusAut_of_det_ne_zero h
 
 theorem markedMap_comp_map {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) {z : Z} (β : Path z (g (f x))) :
@@ -338,7 +288,7 @@ theorem injective_of_torusMaps [ConnectedSpace W.Carrier] (hc : G.pairing.count 
     rw [markedMap_comp_map, ← torusAut_eq, ContinuousMap.comp_assoc,
       G.rightRegionRetraction_seamTorus j hfV, ContinuousMap.comp_assoc]
   obtain ⟨F, -, hF⟩ := G.exists_seamHom j hsep torusBase fL fR
-    (by rw [hL, hR, torusAut_eq_of_torusMapMatrix_eq hseam])
+    (by rw [hL, hR, DifferentialGeometry.Topology.torusAut_eq_of_torusMapMatrix_eq hseam])
   have hmem : ∀ y : G.components.piece (G.rightPiece j), G.cutMap y ∈ G.rightRegion j :=
     fun y => G.pieceImage_right_subset_rightRegion j hc hLR ⟨y, y.2, rfl⟩
   let g' : C(Torus, G.rightRegion j) :=
@@ -348,11 +298,11 @@ theorem injective_of_torusMaps [ConnectedSpace W.Carrier] (hc : G.pairing.count 
     ContinuousMap.ext fun t => congrArg ΘR (hfV (g t) (hmem (g t)))
   have hinj : Function.Injective (FundamentalGroup.map ((ΘR.comp fV).comp g') x) := by
     rw [hg']
-    exact injective_map_of_det_ne_zero hg x
+    exact DifferentialGeometry.Topology.injective_map_of_det_ne_zero hg x
   change Function.Injective
     (FundamentalGroup.map ((subsetToAmbient (G.rightRegion j)).comp g') x)
   let γ := PathConnectedSpace.somePath (G.seamTorusToRight j torusBase) (g' x)
-  refine injective_map_comp_of_hom (subsetToAmbient (G.rightRegion j))
+  refine DifferentialGeometry.Topology.injective_map_comp_of_hom (subsetToAmbient (G.rightRegion j))
     (G.seamTorusToRight j torusBase) F fR hF g' x γ fun a b hab => ?_
   have key : ∀ c, FundamentalGroup.map (ΘR.comp fV) (G.seamTorusToRight j torusBase)
       ((FundamentalGroup.fundamentalGroupMulEquivOfPath γ).symm c) =

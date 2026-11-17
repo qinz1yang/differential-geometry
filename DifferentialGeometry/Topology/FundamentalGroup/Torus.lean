@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 @[expose] public section
 
@@ -49,5 +51,21 @@ theorem exists_nontrivial_relation_of_surjective_first_factor
   · intro h
     have hm1 : m = 1 := congrArg Prod.snd h
     exact one_ne_zero (hm_infinite 1 (by simp [hm1]))
+
+
+theorem commute_torus (t : Torus) (a b : FundamentalGroup Torus t) : a * b = b * a := by
+  let e := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected t (1, 1)).trans
+    torusFundamentalGroup
+  apply e.injective
+  rw [map_mul, map_mul, mul_comm]
+
+theorem nontrivial_torus (t : Torus) : Nontrivial (FundamentalGroup Torus t) := by
+  let e := (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected t (1, 1)).trans
+    torusFundamentalGroup
+  by_contra h
+  rw [not_nontrivial_iff_subsingleton] at h
+  apply not_isCyclic_prod_of_infinite_nontrivial (Multiplicative ℤ) (Multiplicative ℤ)
+  have : Subsingleton (Multiplicative ℤ × Multiplicative ℤ) := e.symm.toEquiv.subsingleton
+  infer_instance
 
 end DifferentialGeometry.Topology

@@ -3,6 +3,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Pi
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 @[expose] public section
 
@@ -76,5 +78,20 @@ theorem torusHomeomorphMatrix_mulVec (e : DifferentialGeometry.Topology.Torus �
   rw [MulEquiv.symm_apply_apply,
     torusMarkedHomeomorph_path_independent e _ β,
     torusMarkedHomeomorph_apply, torusVectorEquiv_apply]
+
+
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
+    (h : (torusMapMatrix f).det ≠ 0) : Function.Injective (torusAut f) := by
+  have hmul (g : FundamentalGroup Torus torusBase) :
+      (torusMapMatrix f).mulVec (Multiplicative.toAdd (torusCoordinates g)) =
+        Multiplicative.toAdd (torusCoordinates (torusAut f g)) := by
+    rw [torusMapMatrix, LinearMap.toMatrix'_mulVec]
+    simp [coordinateLinear]
+  intro a b hab
+  refine torusCoordinates.injective (Multiplicative.toAdd.injective
+    (Matrix.mulVec_injective_of_det_ne_zero h ?_))
+  rw [hmul, hmul, hab]
 
 end DifferentialGeometry.Topology

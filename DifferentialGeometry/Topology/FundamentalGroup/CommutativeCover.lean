@@ -8,9 +8,13 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.CollaredClosedCover
 public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 public import DifferentialGeometry.Topology.VanKampen.FreeProduct
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
+public import Mathlib.GroupTheory.SpecificGroups.ZGroup
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
 
 @[expose] public section
+
+universe u
 
 namespace DifferentialGeometry.Topology
 
@@ -85,5 +89,74 @@ theorem ThreeManifold.TwoSidedCollar.simplyConnectedSpace_or_of_closed_cover_of_
     exact Or.inr (ThreeManifold.TwoSidedCollar.simplyConnectedSpace_of_retract
       (d.reverse.domainInclusion hQ hQf.subset) (d.reverse.domainRetraction hdrQ)
       (ContinuousMap.ext (d.reverse.domainRetraction_leftInverse hQ hQf.subset hdrQ)))
+
+
+theorem commute_fundamentalGroup_map_of_surjective {Y Z : Type*} [TopologicalSpace Y]
+    [TopologicalSpace Z] (f : C(Y, Z)) (y : Y)
+    (hs : Function.Surjective (FundamentalGroup.map f y))
+    (z : FundamentalGroup Y y) (hz : ∀ g, g * z = z * g)
+    (g : FundamentalGroup Z (f y)) :
+    g * FundamentalGroup.map f y z = FundamentalGroup.map f y z * g := by
+  obtain ⟨a, rfl⟩ := hs g
+  rw [← map_mul, ← map_mul, hz]
+
+namespace Group
+
+theorem commute_of_injective_of_isCyclic {G H : Type*} [Group G] [Group H] (f : G →* H)
+    (hf : Function.Injective f) [IsCyclic H] (a b : G) : a * b = b * a := by
+  apply hf
+  rw [map_mul, map_mul]
+  exact IsCyclic.commGroup.mul_comm _ _
+
+end Group
+
+theorem commute_of_openCover {X : Type u} [TopologicalSpace X] (U V : Set X) (hU : IsOpen U)
+    (hV : IsOpen V) (hcov : U ∪ V = Set.univ) (x : ↑(U ∩ V))
+    [PathConnectedSpace U] [PathConnectedSpace V] [PathConnectedSpace ↑(U ∩ V)]
+    (c : FundamentalGroup ↑(U ∩ V) x)
+    (hcU : ∀ a : FundamentalGroup U (interToLeft U V x),
+      a * FundamentalGroup.map (interToLeft U V) x c =
+        FundamentalGroup.map (interToLeft U V) x c * a)
+    (hcV : ∀ b : FundamentalGroup V (interToRight U V x),
+      b * FundamentalGroup.map (interToRight U V) x c =
+        FundamentalGroup.map (interToRight U V) x c * b)
+    (g : FundamentalGroup X (subsetToAmbient (U ∩ V) x)) :
+    g * FundamentalGroup.map (subsetToAmbient (U ∩ V)) x c =
+      FundamentalGroup.map (subsetToAmbient (U ∩ V)) x c * g := by
+  let e := fundamentalGroupEquivAmalgamatedProduct U V hU hV hcov x.1 x.2
+  let φ := fundamentalGroupAmalgamation U V x.1 x.2
+  have hb : FundamentalGroup.map (subsetToAmbient (U ∩ V)) x c =
+      e (Monoid.PushoutI.base φ c) :=
+    (fundamentalGroupEquivAmalgamatedProduct_base U V hU hV hcov x c).symm
+  have hφ0 : φ false c = FundamentalGroup.map (interToLeft U V) x c := by
+    change FundamentalGroup.mapOfEq (interToLeft U V)
+      (rfl : interToLeft U V x = interToLeft U V x) c = _
+    rw [mapOfEq_rfl]
+  have hφ1 : φ true c = FundamentalGroup.map (interToRight U V) x c := by
+    change FundamentalGroup.mapOfEq (interToRight U V)
+      (rfl : interToRight U V x = interToRight U V x) c = _
+    rw [mapOfEq_rfl]
+  have hof : ∀ i a, Monoid.PushoutI.of (φ := φ) i a * Monoid.PushoutI.base φ c =
+      Monoid.PushoutI.base φ c * Monoid.PushoutI.of (φ := φ) i a := by
+    intro i a
+    rw [← Monoid.PushoutI.of_apply_eq_base φ i c, ← map_mul, ← map_mul]
+    congr 1
+    cases i
+    · rw [hφ0]
+      exact hcU a
+    · rw [hφ1]
+      exact hcV a
+  obtain ⟨w, rfl⟩ := e.surjective g
+  rw [hb]
+  change (e w * e (Monoid.PushoutI.base φ c) : FundamentalGroup X x.1) =
+    e (Monoid.PushoutI.base φ c) * e w
+  rw [← map_mul, ← map_mul]
+  congr 1
+  induction w using Monoid.PushoutI.induction_on with
+  | of i a => exact hof i a
+  | base c' =>
+    rw [← Monoid.PushoutI.of_apply_eq_base φ false c']
+    exact hof _ _
+  | mul a b ha hb' => rw [mul_assoc, hb', ← mul_assoc, ha, mul_assoc]
 
 end DifferentialGeometry.Topology

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleData
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
+public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 
 @[expose] public section
 
@@ -163,7 +164,7 @@ theorem fibreClass_central_of_closed_three_cones (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (p : B.presentation.components.piece (B.piece none))
     (g : FundamentalGroup W.Carrier (B.productToCarrier p)) :
     g * B.fibreClass p = B.fibreClass p * g := by
-  exact commute_map_of_surjective _ p
+  exact DifferentialGeometry.Topology.commute_fundamentalGroup_map_of_surjective _ p
     (B.surjective_productToCarrier_of_closed_three_cones hclosed hcones p) _
       (commute_turnLoop _ p) g
 

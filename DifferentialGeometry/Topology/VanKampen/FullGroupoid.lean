@@ -343,4 +343,56 @@ theorem seifertVanKampen {X : Type u} [TopologicalSpace X] (U V : Set X)
   · intro L hleft hright
     exact F.extension_unique hU hV hcover L hleft hright
 
+
+section MovedGroupoid
+
+variable {X : Type u} [TopologicalSpace X] {U V : Set X}
+
+theorem ambient_left_map {a b : ↑(U ∩ V)}
+    (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
+    (FundamentalGroupoid.map (subsetToAmbient U)).map
+        ((FundamentalGroupoid.map (interToLeft U V)).map p) =
+      (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map p :=
+  (Path.Homotopic.Quotient.map_comp (p := p)).symm
+
+theorem ambient_right_map {a b : ↑(U ∩ V)}
+    (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
+    (FundamentalGroupoid.map (subsetToAmbient V)).map
+        ((FundamentalGroupoid.map (interToRight U V)).map p) =
+      (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map p :=
+  (Path.Homotopic.Quotient.map_comp (p := p)).symm
+
+end MovedGroupoid
+
+theorem joined_of_hom {Y : Type u} [TopologicalSpace Y] {a b : FundamentalGroupoid Y}
+    (p : a ⟶ b) : Joined a.as b.as :=
+  Path.Homotopic.Quotient.ind (motive := fun _ => Joined a.as b.as) (fun q => ⟨q⟩) p
+
+section MovedCategory
+
+variable {C : Type*} [Groupoid C]
+
+theorem groupoidInv_comp_cancel {a b c : C} (f : a ⟶ b) (g : b ⟶ c) :
+    Groupoid.inv f ≫ f ≫ g = g := by
+  rw [← Category.assoc, Groupoid.inv_comp, Category.id_comp]
+
+theorem comp_groupoidInv_comp_cancel {a b c d : C} (m : a ⟶ b) (γ : c ⟶ b) (k : b ⟶ d) :
+    (m ≫ Groupoid.inv γ) ≫ γ ≫ k = m ≫ k := by
+  rw [Category.assoc, groupoidInv_comp_cancel]
+
+theorem id_conj {x : C} (g : x ⟶ x) : 𝟙 x ≫ g ≫ Groupoid.inv (𝟙 x) = g := by
+  simp
+
+theorem id_comp_comp_groupoidInv {x y : C} (δ : x ⟶ y) : 𝟙 x ≫ δ ≫ Groupoid.inv δ = 𝟙 x := by
+  simp
+
+theorem groupoidInv_id_comp {x y : C} (f : x ⟶ y) : Groupoid.inv (𝟙 x) ≫ f = f := by
+  simp
+
+theorem groupoidInv_comp_groupoidInv_cancel {a b c d : C} (γ : a ⟶ b) (δ : c ⟶ b)
+    (k : b ⟶ d) : Groupoid.inv (γ ≫ Groupoid.inv δ) ≫ γ ≫ k = δ ≫ k := by
+  simp
+
+end MovedCategory
+
 end DifferentialGeometry.Topology.VanKampen

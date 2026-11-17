@@ -39,6 +39,30 @@ abbrev fundamentalGroupAmalgamatedProduct {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :=
   Monoid.PushoutI (fundamentalGroupAmalgamation U V x₀ hx₀)
 
+private theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    (f : C(Y, Z)) (y : Y) :
+    FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
+  ext p
+  rw [FundamentalGroup.mapOfEq_apply]
+  exact Path.Homotopic.Quotient.cast_rfl_rfl _
+
+theorem fundamentalGroupAmalgamation_injective {X : Type u} [TopologicalSpace X]
+    (U V : Set X) (x : ↑(U ∩ V))
+    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
+    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
+    ∀ i, Function.Injective (fundamentalGroupAmalgamation U V x.1 x.2 i)
+  | false => by
+    change Function.Injective (FundamentalGroup.mapOfEq (interToLeft U V)
+      (rfl : interToLeft U V x = interToLeft U V x))
+    rw [mapOfEq_rfl]
+    exact hl
+  | true => by
+    change Function.Injective (FundamentalGroup.mapOfEq (interToRight U V)
+      (rfl : interToRight U V x = interToRight U V x))
+    rw [mapOfEq_rfl]
+    exact hr
+
+
 noncomputable def fundamentalGroupAmalgamatedProductLeft {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     GrpCat.of (FundamentalGroup U (leftBasepoint U x₀ hx₀.1)) ⟶
