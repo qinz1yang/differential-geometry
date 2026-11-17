@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolution
+public import DifferentialGeometry.Geometry.Exponential.Flat.KleinInvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.SphereInvolutionApplications
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -18,6 +18,7 @@ namespace DifferentialGeometry.Topology.VectorBundle
 
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 open DifferentialGeometry.Geometry.Collapse.ZeroModel
+open DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1

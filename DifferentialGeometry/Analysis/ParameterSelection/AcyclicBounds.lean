@@ -42,6 +42,23 @@ theorem exists_positive_parameters_of_acyclic {ι : Type*} [Finite ι] {r : ι �
       exact ⟨x, hx, hxA⟩)
   exact ⟨f, hpos, hf⟩
 
+theorem exists_dependent_parameters_of_acyclic {ι κ : Type*} [Finite ι]
+    {r : ι → ι → Prop} (hacyclic : ∀ i, ¬ Relation.TransGen r i i)
+    (upper : ι → Finset κ) (bound : ∀ i, (∀ j, r j i → ℝ) → κ → ℝ)
+    (hbound : ∀ i v j, j ∈ upper i → 0 < bound i v j) :
+    ∃ f : ι → ℝ, ∀ i, 0 < f i ∧ ∀ j ∈ upper i, f i < bound i (fun j _ => f j) j := by
+  obtain ⟨f, hf⟩ :=
+    exists_positive_parameters_of_acyclic
+      hacyclic (fun i v => {x : ℝ | 0 < x ∧ ∀ j ∈ upper i, x < bound i v j}) (by
+        intro i v _
+        refine Or.inl ⟨(upper i).image (bound i v), ?_, ?_⟩
+        · intro b hb
+          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hb
+          exact hbound i v j hj
+        · intro x hx
+          exact ⟨hx.1, fun j hj => hx.2 (bound i v j) (Finset.mem_image_of_mem _ hj)⟩)
+  exact ⟨f, fun i => hf.2 i⟩
+
 theorem exists_chain_parameters :
     ∃ f : Fin 3 → ℝ, (∀ i, 0 < f i) ∧ f 0 < 1 / 1000 ∧ 100 < f 1 ∧ 1 / f 0 < f 1 ∧
       f 2 < 1 / (1000000 * f 1) ∧ f 2 < f 0 := by

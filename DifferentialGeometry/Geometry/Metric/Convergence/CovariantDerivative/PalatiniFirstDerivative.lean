@@ -14,10 +14,8 @@ open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry
-namespace RicciFlow
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -382,13 +380,13 @@ theorem uniformPalatini1_le
   have hA₂xy : L A₂xy ≤ C₂ * prod4 := by
     simpa only [A₂xy, Ds, Xs, Ys, Zs, extSec, ContMDiffSection.coeFn_mk,
       L, prod4, C₂, mul_assoc] using
-      CheegerGromovCompactness.second_covariant_derivative_connection_difference_norm_le (I := I) hEq hjet1 hjet2 hjet3
+      second_covariant_derivative_connection_difference_norm_le (I := I) hEq hjet1 hjet2 hjet3
         (Set.mem_univ x) D X Y Z
   have hA₂yx : L A₂yx ≤ C₂ * prod4 := by
     have h : L A₂yx ≤ C₂ * (L D * L Y * L X * L Z) := by
       simpa only [A₂yx, Ds, Xs, Ys, Zs, extSec, ContMDiffSection.coeFn_mk,
         L, C₂, mul_assoc] using
-        CheegerGromovCompactness.second_covariant_derivative_connection_difference_norm_le (I := I)
+        second_covariant_derivative_connection_difference_norm_le (I := I)
           hEq hjet1 hjet2 hjet3 (Set.mem_univ x) D Y X Z
     calc
       L A₂yx ≤ C₂ * (L D * L Y * L X * L Z) := h
@@ -508,5 +506,4 @@ theorem uniformPalatini1
   · exact uniformPalatini1_le (I := I) (M := M) gBase g₀
       hΛ hcomp hjet1 hjet2 hjet3
 
-end RicciFlow
-end DifferentialGeometry
+end DifferentialGeometry.CheegerGromovCompactness

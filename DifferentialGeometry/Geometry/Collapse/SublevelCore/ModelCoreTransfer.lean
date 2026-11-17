@@ -59,6 +59,8 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 section Transport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

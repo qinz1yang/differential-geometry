@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphImageCoverage
 public import DifferentialGeometry.Analysis.Calculus.GraphRankAdjustment
-public import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
 
 @[expose] public section
 
@@ -12,9 +11,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Metric
-open scoped ContDiff
+open scoped ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Fibration
+namespace DifferentialGeometry.MetricGeometry
 
 theorem finite_joint_cutoff_strict_error {E V ι : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -40,28 +39,6 @@ theorem finite_joint_cutoff_strict_error {E V ι : Type*}
   have hb := (h x hx).trans_lt hbudget
   exact ⟨(le_max_left _ _).trans_lt hb, (le_max_right _ _).trans_lt hb⟩
 
-theorem exists_dependent_parameters_of_acyclic {ι κ : Type*} [Finite ι]
-    {r : ι → ι → Prop} (hacyclic : ∀ i, ¬ Relation.TransGen r i i)
-    (upper : ι → Finset κ) (bound : ∀ i, (∀ j, r j i → ℝ) → κ → ℝ)
-    (hbound : ∀ i v j, j ∈ upper i → 0 < bound i v j) :
-    ∃ f : ι → ℝ, ∀ i, 0 < f i ∧ ∀ j ∈ upper i, f i < bound i (fun j _ => f j) j := by
-  obtain ⟨f, hf⟩ :=
-    DifferentialGeometry.Analysis.ParameterSelection.exists_positive_parameters_of_acyclic
-      hacyclic (fun i v => {x : ℝ | 0 < x ∧ ∀ j ∈ upper i, x < bound i v j}) (by
-        intro i v _
-        refine Or.inl ⟨(upper i).image (bound i v), ?_, ?_⟩
-        · intro b hb
-          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hb
-          exact hbound i v j hj
-        · intro x hx
-          exact ⟨hx.1, fun j hj => hx.2 (bound i v j) (Finset.mem_image_of_mem _ hj)⟩)
-  exact ⟨f, fun i => hf.2 i⟩
-
-end DifferentialGeometry.Geometry.Fibration
-noncomputable section
-open Set Metric
-open scoped ContDiff InnerProductSpace
-namespace DifferentialGeometry.Geometry.Fibration
 theorem graph_coverage_and_rank {V E H : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -92,8 +69,8 @@ theorem graph_coverage_and_rank {V E H : Type*}
     exact hh.differentiableAt (by norm_num)
   have hrank := Analysis.graph_projection_surjective_and_rank_bounds Φ Q hQ hgraph η F p hΦ ha hea hl hT hL herror
   refine ⟨hrank.1, hrank.2.1, ?_⟩
-  exact MetricGeometry.hausdorffDist_image_graph_le F η D Φ Q
+  exact hausdorffDist_image_graph_le F η D Φ Q
     (fun z => (Q.le_opNorm z).trans (mul_le_of_le_one_left (norm_nonneg _) hQ))
     hgraph p hp hσ hΓ hB he hrlow hrhigh hebudget hcurv hreg hsecond hcoord happrox hcover
 
-end DifferentialGeometry.Geometry.Fibration
+end DifferentialGeometry.MetricGeometry

@@ -20,6 +20,8 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 theorem conormal_scalar_regression :
     0 < (ContinuousLinearMap.id ℝ ℝ) (2 / 3) := by
   have hG : (ContinuousLinearMap.mul ℝ ℝ) 1 = ContinuousLinearMap.id ℝ ℝ := by

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
-public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 
 @[expose] public section

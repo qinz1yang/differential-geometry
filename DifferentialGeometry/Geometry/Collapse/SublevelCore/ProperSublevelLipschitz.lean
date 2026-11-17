@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
 
 @[expose] public section
 
@@ -10,6 +10,8 @@ open Set
 open scoped NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {X : Type*} [MetricSpace X] [ProperSpace X]
 

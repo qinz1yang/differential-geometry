@@ -87,6 +87,78 @@ theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I 
   have hGD : (G : E →ₗ[ℝ] E) = (D : E →ₗ[ℝ] E) := rfl
   rwa [hGD] at hpos
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+private theorem tangentOrientationEquiv_apply_symm_LFR54Q0 (e : E ≃ₗ[ℝ] E)
+    (o : Orientation ℝ E (Fin (Module.finrank ℝ E))) :
+    tangentOrientationEquiv e (tangentOrientationEquiv e.symm o) = o := by
+  have h := tangentOrientationEquiv_symm e.symm o
+  rwa [LinearEquiv.symm_symm] at h
+
+theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I ∞ F)
+    (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : SmoothOrientation I M)
+    {τ : M → M} (hτ : ContMDiff I I ∞ τ) (hτbij : ∀ x, Bijective (mfderiv I I τ x))
+    (hτrev : ∀ x, (pullbackSmoothOrientation I I τ hτ hτbij oM).val x = -oM.val x)
+    {γ : E → E} (hγ : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) γ) (hγF : ∀ z, F (γ z) = τ (F z))
+    (z : E) : LinearMap.det ((fderiv ℝ γ z : E →L[ℝ] E) : E →ₗ[ℝ] E) < 0 := by
+  classical
+  set D : E →L[ℝ] E := fderiv ℝ γ z with hD
+  have hcomp : F ∘ γ = τ ∘ F := funext hγF
+  have hchain : ∀ v, mfderiv 𝓘(ℝ, E) I F (γ z) (D v) =
+      mfderiv I I τ (F z) (mfderiv 𝓘(ℝ, E) I F z v) := by
+    intro v
+    have h1 := mfderiv_comp_apply (x := z) ((hF (γ z)).mdifferentiableAt (by simp)) (hγ z) v
+    have h2 := mfderiv_comp_apply (x := z) ((hτ (F z)).mdifferentiableAt (by simp))
+      ((hF z).mdifferentiableAt (by simp)) v
+    rw [hcomp] at h1
+    have h3 : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) γ z = D := by rw [hD, mfderiv_eq_fderiv]; rfl
+    rw [← h3]
+    exact h1.symm.trans h2
+  let dF := differentialEquivOfBijective 𝓘(ℝ, E) I F hbij
+  let dT := differentialEquivOfBijective I I τ hτbij
+  have hinj : Injective D := by
+    intro a a' h
+    apply (hbij z).1
+    apply (hτbij (F z)).1
+    rw [← hchain a, ← hchain a', h]
+  have hsurj : Surjective (D : E →ₗ[ℝ] E) := LinearMap.injective_iff_surjective.mp hinj
+  let G : E ≃ₗ[ℝ] E := LinearEquiv.ofBijective (D : E →ₗ[ℝ] E) ⟨hinj, hsurj⟩
+  let O := pullbackSmoothOrientation 𝓘(ℝ, E) I F hF hbij oM
+  have hO : ∀ w, O.val w = tangentOrientationEquiv (dF w).toLinearEquiv.symm (oM.val (F w)) :=
+    fun w => by
+      rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm]
+  have hOz : oM.val (F z) = tangentOrientationEquiv (dF z).toLinearEquiv (O.val z) := by
+    rw [hO z, tangentOrientationEquiv_apply_symm_LFR54Q0]
+  have hrev : ∀ x, oM.val (τ x) = tangentOrientationEquiv (dT x).toLinearEquiv (-oM.val x) := by
+    intro x
+    have h := hτrev x
+    rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm] at h
+    rw [← h, tangentOrientationEquiv_apply_symm_LFR54Q0]
+  have hdiff : ((dF z).toLinearEquiv.trans (dT (F z)).toLinearEquiv).trans
+      (dF (γ z)).toLinearEquiv.symm = G := by
+    apply LinearEquiv.ext
+    intro v
+    apply (dF (γ z)).injective
+    change dF (γ z) ((dF (γ z)).symm (dT (F z) (dF z v))) = dF (γ z) (D v)
+    rw [ContinuousLinearEquiv.apply_symm_apply]
+    exact (hchain v).symm
+  have hkey : O.val (γ z) = -tangentOrientationEquiv G (O.val z) := by
+    calc O.val (γ z)
+        = tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm (oM.val (τ (F z))) := by
+          rw [hO (γ z), hγF]
+      _ = tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm
+            (tangentOrientationEquiv (dT (F z)).toLinearEquiv
+              (-tangentOrientationEquiv (dF z).toLinearEquiv (O.val z))) := by
+          rw [hrev, hOz]
+      _ = -tangentOrientationEquiv G (O.val z) := by
+          rw [← hdiff, tangentOrientationEquiv_trans, tangentOrientationEquiv_trans,
+            tangentOrientationEquiv_neg, tangentOrientationEquiv_neg]
+  have hconst : O.val (γ z) = O.val z := smoothOrientation_model_apply_eq O (γ z) z
+  rw [hconst, tangentOrientationEquiv_self] at hkey
+  have hneg : Orientation.map (Fin (Module.finrank ℝ E)) G (O.val z) = -O.val z := by
+    nth_rewrite 2 [hkey]
+    exact (neg_neg (Orientation.map (Fin (Module.finrank ℝ E)) G (O.val z))).symm
+  exact (Orientation.map_eq_neg_iff_det_neg (O.val z) G (by simp)).mp hneg
+
 end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential

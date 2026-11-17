@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 section Kernel
 
@@ -180,4 +180,4 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
 
 end Binding
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric.Comparison

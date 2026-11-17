@@ -12,10 +12,9 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,10 +29,10 @@ theorem sectional_and_volume_lower_of_tested_ball
     (hb : 0 < b) (hbr : b ≤ r)
     (hsec : ∀ x ∈ riemannianBallOf g p r,
       SectionalBoundedBelowAt g x (-(r ^ 2)⁻¹))
-    (hvol : ENNReal.ofReal (w * r ^ 3) ≤ ballVolume g p r) :
+    (hvol : ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume g p r) :
     (∀ x ∈ riemannianBallOf g p b,
       SectionalBoundedBelowAt g x (-(b ^ 2)⁻¹)) ∧
-      ENNReal.ofReal ((Real.exp (-2) / 8 * w) * b ^ 3) ≤ ballVolume g p b := by
+      ENNReal.ofReal ((Real.exp (-2) / 8 * w) * b ^ 3) ≤ Geometry.Collapse.ballVolume g p b := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hr : 0 < r := hb.trans_le hbr
   constructor
@@ -63,4 +62,4 @@ theorem sectional_and_volume_lower_of_tested_ball
       ring
     rwa [hcoeff] at hbound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

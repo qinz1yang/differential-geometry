@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SectionBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.PalatiniFirstDerivative
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.PalatiniFirstDerivative
 public import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
 public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.FirstDerivativeDecomposition

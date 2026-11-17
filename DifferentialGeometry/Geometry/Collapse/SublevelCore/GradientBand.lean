@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
 
@@ -15,6 +15,8 @@ open Set Filter Bundle
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
-public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 
 @[expose] public section
 

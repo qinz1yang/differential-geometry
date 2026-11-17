@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
-public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
 @[expose] public section

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.Manifold.AddCirclePeriodicCover
 public import DifferentialGeometry.Analysis.InnerProductSpace.GlideLattice
 public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
 
 @[expose] public section
 
@@ -16,104 +17,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
-
-section General
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-omit [FiniteDimensional ℝ E] in
-theorem contMDiff_of_comp_isLocalDiffeomorph {EA : Type*} [NormedAddCommGroup EA]
-    [NormedSpace ℝ EA] {HA : Type*} [TopologicalSpace HA] {IA : ModelWithCorners ℝ EA HA}
-    {A : Type*} [TopologicalSpace A] [ChartedSpace HA A]
-    {c : E → M} (hc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ c) {σ : A → E} (hσ : Continuous σ)
-    (hcσ : ContMDiff IA I ∞ (c ∘ σ)) : ContMDiff IA 𝓘(ℝ, E) ∞ σ := by
-  intro y
-  let hq := hc (σ y)
-  have hloc : ContMDiffAt IA 𝓘(ℝ, E) ∞ (hq.localInverse ∘ (c ∘ σ)) y :=
-    hq.contMDiffAt_localInverse.comp y (hcσ y)
-  apply hloc.congr_of_eventuallyEq
-  filter_upwards [hσ.continuousAt (hq.localInverse.open_target.mem_nhds hq.localInverse_mem_target)]
-    with z hz
-  exact (hq.localInverse_left_inv hz).symm
-
-variable [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tangentOrientationEquiv_apply_symm_LFR54Q0 (e : E ≃ₗ[ℝ] E)
-    (o : Orientation ℝ E (Fin (finrank ℝ E))) :
-    tangentOrientationEquiv e (tangentOrientationEquiv e.symm o) = o := by
-  have h := tangentOrientationEquiv_symm e.symm o
-  rwa [LinearEquiv.symm_symm] at h
-
-theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I ∞ F)
-    (hbij : ∀ z, Bijective (mfderiv 𝓘(ℝ, E) I F z)) (oM : SmoothOrientation I M)
-    {τ : M → M} (hτ : ContMDiff I I ∞ τ) (hτbij : ∀ x, Bijective (mfderiv I I τ x))
-    (hτrev : ∀ x, (pullbackSmoothOrientation I I τ hτ hτbij oM).val x = -oM.val x)
-    {γ : E → E} (hγ : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) γ) (hγF : ∀ z, F (γ z) = τ (F z))
-    (z : E) : LinearMap.det ((fderiv ℝ γ z : E →L[ℝ] E) : E →ₗ[ℝ] E) < 0 := by
-  classical
-  set D : E →L[ℝ] E := fderiv ℝ γ z with hD
-  have hcomp : F ∘ γ = τ ∘ F := funext hγF
-  have hchain : ∀ v, mfderiv 𝓘(ℝ, E) I F (γ z) (D v) =
-      mfderiv I I τ (F z) (mfderiv 𝓘(ℝ, E) I F z v) := by
-    intro v
-    have h1 := mfderiv_comp_apply (x := z) ((hF (γ z)).mdifferentiableAt (by simp)) (hγ z) v
-    have h2 := mfderiv_comp_apply (x := z) ((hτ (F z)).mdifferentiableAt (by simp))
-      ((hF z).mdifferentiableAt (by simp)) v
-    rw [hcomp] at h1
-    have h3 : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) γ z = D := by rw [hD, mfderiv_eq_fderiv]; rfl
-    rw [← h3]
-    exact h1.symm.trans h2
-  let dF := differentialEquivOfBijective 𝓘(ℝ, E) I F hbij
-  let dT := differentialEquivOfBijective I I τ hτbij
-  have hinj : Injective D := by
-    intro a a' h
-    apply (hbij z).1
-    apply (hτbij (F z)).1
-    rw [← hchain a, ← hchain a', h]
-  have hsurj : Surjective (D : E →ₗ[ℝ] E) := LinearMap.injective_iff_surjective.mp hinj
-  let G : E ≃ₗ[ℝ] E := LinearEquiv.ofBijective (D : E →ₗ[ℝ] E) ⟨hinj, hsurj⟩
-  let O := pullbackSmoothOrientation 𝓘(ℝ, E) I F hF hbij oM
-  have hO : ∀ w, O.val w = tangentOrientationEquiv (dF w).toLinearEquiv.symm (oM.val (F w)) :=
-    fun w => by
-      rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm]
-  have hOz : oM.val (F z) = tangentOrientationEquiv (dF z).toLinearEquiv (O.val z) := by
-    rw [hO z, tangentOrientationEquiv_apply_symm_LFR54Q0]
-  have hrev : ∀ x, oM.val (τ x) = tangentOrientationEquiv (dT x).toLinearEquiv (-oM.val x) := by
-    intro x
-    have h := hτrev x
-    rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm] at h
-    rw [← h, tangentOrientationEquiv_apply_symm_LFR54Q0]
-  have hdiff : ((dF z).toLinearEquiv.trans (dT (F z)).toLinearEquiv).trans
-      (dF (γ z)).toLinearEquiv.symm = G := by
-    apply LinearEquiv.ext
-    intro v
-    apply (dF (γ z)).injective
-    change dF (γ z) ((dF (γ z)).symm (dT (F z) (dF z v))) = dF (γ z) (D v)
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-    exact (hchain v).symm
-  have hkey : O.val (γ z) = -tangentOrientationEquiv G (O.val z) := by
-    calc O.val (γ z)
-        = tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm (oM.val (τ (F z))) := by
-          rw [hO (γ z), hγF]
-      _ = tangentOrientationEquiv (dF (γ z)).toLinearEquiv.symm
-            (tangentOrientationEquiv (dT (F z)).toLinearEquiv
-              (-tangentOrientationEquiv (dF z).toLinearEquiv (O.val z))) := by
-          rw [hrev, hOz]
-      _ = -tangentOrientationEquiv G (O.val z) := by
-          rw [← hdiff, tangentOrientationEquiv_trans, tangentOrientationEquiv_trans,
-            tangentOrientationEquiv_neg, tangentOrientationEquiv_neg]
-  have hconst : O.val (γ z) = O.val z := smoothOrientation_model_apply_eq O (γ z) z
-  rw [hconst, tangentOrientationEquiv_self] at hkey
-  have hneg : Orientation.map (Fin (finrank ℝ E)) G (O.val z) = -O.val z := by
-    nth_rewrite 2 [hkey]
-    exact (neg_neg (Orientation.map (Fin (finrank ℝ E)) G (O.val z))).symm
-  exact (Orientation.map_eq_neg_iff_det_neg (O.val z) G (by simp)).mp hneg
-
-end General
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 section Flat
 
@@ -191,7 +95,7 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
     refine ⟨y - z, (hfib z y).mp hcz, ?_⟩
     rw [sub_sub_cancel]
     exact (mem_ball_zero_iff.mp hz).le
-  have hZ : IsZLattice ℝ Λ := FlatSurface.isZLattice_of_cocompact Λ hcocpt
+  have hZ : IsZLattice ℝ Λ := isZLattice_of_cocompact Λ hcocpt
   refine ⟨c, Λ, hdisc, hZ, hcloc, hccov, hcsurj, fun y v w => ?_, hfib⟩
   have hlin : ∀ u : E2, mfderiv (𝓡 2) (𝓡 2) (fun x : E2 => eE.symm x) y u = eE.symm u := by
     intro u
@@ -276,7 +180,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
   let σ : E2 → E2 := σc
   have hσ : ∀ y, c (σ y) = τ (c y) := fun y => congrFun hσc y
   have hσs : ContMDiff (𝓡 2) 𝓘(ℝ, E2) ∞ σ := by
-    apply contMDiff_of_comp_isLocalDiffeomorph hcloc σc.continuous
+    apply contMDiff_of_continuous_of_comp_isLocalDiffeomorph hcloc σc.continuous
     have h : c ∘ σ = τ ∘ c := funext hσ
     rw [h]
     exact hτ.comp hcloc.contMDiff
@@ -315,7 +219,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
     intro y v
     have h : fderiv ℝ ψ y = fderiv ℝ σ (y - l₀) := fderiv_comp_sub (f := σ) l₀
     rw [h, hσn]
-  obtain ⟨Aff, hAff⟩ := FlatSurface.exists_affineIsometryEquiv_of_fderiv_norm_le σE hσd
+  obtain ⟨Aff, hAff⟩ := exists_affineIsometryEquiv_of_fderiv_norm_le σE hσd
     (fun y v => (hσn y v).le) hψd (fun y v => (hψn y v).le)
   let A := Aff.linearIsometryEquiv
   have hσaff : ∀ z, σ z = A z + σ 0 := by
@@ -377,4 +281,4 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
 
 end Flat
 
-end DifferentialGeometry.Geometry.Collapse.ZeroModel
+end DifferentialGeometry.Geometry.FlatSurface

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.SublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenGraphStraightening
+public import DifferentialGeometry.Topology.Manifold.OpenGraphStraightening
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -65,6 +65,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 theorem dist_lt_three_mul_of_ball_inter_ball_of_lipschitz
     {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ r T : ℝ} {c p : X}
@@ -100,6 +101,7 @@ theorem dist_lt_three_mul_of_ball_inter_ball_of_lipschitz
 
 open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 section Chart
 
@@ -223,7 +225,7 @@ private theorem openBandChart_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1
   exact ⟨cs₁, hm₁, bc, rfl, rfl, fun y hy => ⟨hGm_val y ⟨hy.1.le, hy.2.le⟩, rfl⟩,
     fun _ => rfl⟩
 
-private theorem exists_openBand_levelChart [T2Space M] [SigmaCompactSpace M] {m : ℕ}
+theorem exists_openBand_levelChart [T2Space M] [SigmaCompactSpace M] {m : ℕ}
     (hdim : Module.finrank ℝ E = m + 1) {η : M → ℝ} (hη : Continuous η) {W : Set M}
     (hW : IsOpen W) (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) {a b : ℝ} (hab : a < b)
     (ha1 : a ≤ 1) (h1b : 1 ≤ b) (hK : IsCompact (η ⁻¹' Icc a b)) (hKW : η ⁻¹' Icc a b ⊆ W)
@@ -271,7 +273,7 @@ private theorem mfderiv_ne_zero_of_mvfderiv_pos' {η : M → ℝ} {x : M}
 
 end Chart
 
-private theorem interior_setOf_le_of_band_flow {X : Type*} [TopologicalSpace X] {η : X → ℝ}
+theorem interior_setOf_le_of_band_flow {X : Type*} [TopologicalSpace X] {η : X → ℝ}
     (hη : Continuous η) {Φ : ℝ → X → X} (hΦc : Continuous fun q : ℝ × X => Φ q.1 q.2)
     (hΦ0 : ∀ x, Φ 0 x = x) {a b ρ : ℝ} (hρ : ρ ∈ Ico a b)
     (hval : ∀ x, η x ∈ Icc a b → ∀ s ∈ Icc a b, η (Φ (s - η x) x) = s) :
@@ -320,7 +322,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace M] in
-private theorem dist_flow_le_of_speed_bound (g : SmoothRiemannianMetric I M)
+theorem dist_flow_le_of_speed_bound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {Φ : ℝ → M → M}
     (hΦc : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Φ q.1 q.2)) (hΦ0 : ∀ x, Φ 0 x = x)
     {η : M → ℝ} {a b C : ℝ} (hC : 0 ≤ C)
@@ -499,7 +501,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     rw [hx] at h
     exact h
   obtain ⟨P, hPs, hPt, hPfst, hPid, hPmono⟩ :=
-    exists_openGraph_straightening (J := 𝓘(ℝ, MorseModel m)) (a := 1 / 8) (c := c) (r := ρ)
+    DifferentialGeometry.Topology.exists_partialDiffeomorph_openGraph_band (J := 𝓘(ℝ, MorseModel m)) (a := 1 / 8) (c := c) (r := ρ)
       hac hcρ hL hLc hcL
   have hbc_src : ∀ y, 1 / 8 < η y → η y < 3 → y ∈ bc.source := fun y h1 h2 => by
     rw [hbcs]

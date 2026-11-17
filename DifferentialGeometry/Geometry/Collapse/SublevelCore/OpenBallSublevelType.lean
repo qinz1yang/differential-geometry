@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.BallComparison
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
 
 @[expose] public section

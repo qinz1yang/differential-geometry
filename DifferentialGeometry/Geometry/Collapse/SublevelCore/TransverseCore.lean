@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransfer
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
 @[expose] public section
@@ -16,6 +16,8 @@ open Set Filter Bundle
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator

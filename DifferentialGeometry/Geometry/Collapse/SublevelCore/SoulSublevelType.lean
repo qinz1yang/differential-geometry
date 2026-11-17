@@ -63,6 +63,8 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 open DifferentialGeometry.Topology.Morse DifferentialGeometry.Manifold.RegularLevel
 open DifferentialGeometry.Topology.VectorBundle
 
