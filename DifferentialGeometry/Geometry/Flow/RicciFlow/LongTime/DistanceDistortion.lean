@@ -352,7 +352,7 @@ theorem ObservedHistory.hdistL_of_witness {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       |derivWithin (fun w => (H.event j).incoming.flow.scalar w x) (Iic r') r'| ≤
         Ctime' * (H.event j).incoming.flow.scalar r' x ^ 2 := by
     intro r' hr' hMr
-    exact H.deriv_of_hgood_slab_Cg haT hsT has seedTrace y R L hgood j r'
+    exact H.scalar_deriv_le_of_good_slab haT hsT has seedTrace y R L hgood j r'
       (hs1.trans hr'.1) (hr'.2.trans hv2) (haS.trans hr'.1.le) (hr'.2.le.trans hvσ)
       (hLs.trans hr'.1.le) h1 h2 x (hGood r' ⟨hr'.1.le, hr'.2.le⟩) (hCgM.trans hMr.le)
   have hbud' : (Ctime' : ℝ) * M * (v - s) ≤ 1 / 2 := by

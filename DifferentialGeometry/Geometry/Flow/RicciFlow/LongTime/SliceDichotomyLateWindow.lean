@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminalWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageMetric
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -23,13 +24,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-
-theorem RetainedCoreHistory.stageMetric_last_restrict (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
-    K.toHistory.stageMetric (Fin.last K.eventCount) v =
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.base.metric v := by
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin) v]
-  rfl
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_pinch_both
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)

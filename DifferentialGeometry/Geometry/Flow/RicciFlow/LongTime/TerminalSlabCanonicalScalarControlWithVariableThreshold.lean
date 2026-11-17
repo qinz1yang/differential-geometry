@@ -132,6 +132,79 @@ theorem witness_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     hR.trans_eq (K.scalar_stage_eq_last hfin hact τ xm x hxm).symm
   exact K.witness_of_stage_last hfin hact τ xm x hxm (hgood τI hav hvs hLτ xm hdm hRm).1
 
+theorem abs_deriv_within_scalar_le_of_good_terminal_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+    {Cg : ℝ} (K : RetainedCoreHistory.{u}) (hfin : K.time (Fin.last K.eventCount) < K.horizon)
+    {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
+    (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (K.toHistory.stageAt Tn).Carrier}
+    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+      (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) pT)
+    (y : (K.toHistory.stageAt σ).Carrier) (R L : ℝ)
+    (hgood : ∀ (v : Icc (0 : ℝ) K.toHistory.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
+      (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
+      ∀ z : (K.toHistory.stageAt v).Carrier,
+        riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
+            (seedTrace.point (K.toHistory.activeStage v) (K.toHistory.activeStage_mono hav)
+              (K.toHistory.activeStage_mono (hvs.trans hsT))) z ≤
+          riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
+              (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
+                (K.toHistory.activeStage_mono hsT)) y +
+            ENNReal.ofReal (L / Real.sqrt R) →
+        Cg * R ≤ metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage v) v) z →
+        K.toHistory.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
+    (τ : ℝ) (hτ1 : K.time (Fin.last K.eventCount) < τ) (hτ2 : τ < K.horizon)
+    (haτ : (aSeed : ℝ) ≤ τ) (hτσ : τ ≤ σ) (hLτ : (σ : ℝ) - L ^ 2 / R ≤ τ)
+    (h1 : K.toHistory.activeStage aSeed ≤ Fin.last K.eventCount)
+    (h2 : Fin.last K.eventCount ≤ K.toHistory.activeStage Tn)
+    (x : (K.stage (Fin.last K.eventCount)).Carrier)
+    (hd : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
+      le_rfl).flow.base.metric τ) (seedTrace.point (Fin.last K.eventCount) h1 h2) x ≤
+      riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
+          (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
+            (K.toHistory.activeStage_mono hsT)) y +
+        ENNReal.ofReal (L / Real.sqrt R))
+    (hR : Cg * R ≤ ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar τ x) :
+    |derivWithin (fun s => ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar s x)
+        (Iic τ) τ| ≤
+      Ctime' * ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar τ x ^ 2 := by
+  have h0 : (0 : ℝ) ≤ τ := (K.toHistory.time_nonneg _).trans hτ1.le
+  let τI : Icc (0 : ℝ) K.toHistory.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
+  have hact : K.toHistory.activeStage τI = Fin.last K.eventCount :=
+    K.toHistory.activeStage_eq_last_of_time_last_le τI hτ1.le
+  have hav : aSeed ≤ τI := haτ
+  have hvs : τI ≤ σ := hτσ
+  let xm : (K.stage (K.toHistory.activeStage τI)).Carrier :=
+    cast (congrArg (fun m => (K.stage m).Carrier) hact.symm) x
+  have hxm : HEq xm x := cast_heq _ _
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq
+    seedTrace hact (K.toHistory.activeStage_mono hav)
+    (K.toHistory.activeStage_mono (hvs.trans hsT)) h1 h2
+  have hdm : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage τI) τI)
+      (seedTrace.point (K.toHistory.activeStage τI) (K.toHistory.activeStage_mono hav)
+        (K.toHistory.activeStage_mono (hvs.trans hsT))) xm ≤
+      riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ)
+          (seedTrace.point (K.toHistory.activeStage σ) (K.toHistory.activeStage_mono has)
+            (K.toHistory.activeStage_mono hsT)) y +
+        ENNReal.ofReal (L / Real.sqrt R) :=
+    (K.edist_stage_eq_last hfin hact τ _ xm _ x hs hxm).trans_le hd
+  have hRm : Cg * R ≤ metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τI) τI) xm :=
+    hR.trans_eq (K.scalar_stage_eq_last hfin hact τ xm x hxm).symm
+  have htv : K.toHistory.time (K.toHistory.activeStage τI) < (τI : ℝ) := by
+    rw [hact]
+    exact hτ1
+  have hctl := (hgood τI hav hvs hLτ xm hdm hRm).2 htv hτ2
+  have aux : ∀ {m : Fin (K.eventCount + 1)}, m = Fin.last K.eventCount →
+      ∀ xm' : (K.stage m).Carrier, HEq xm' x →
+      |derivWithin (fun s => metricScalarAt (K.toHistory.stageMetric m s) xm') (Iic τ) τ| ≤
+        Ctime' * metricScalarAt (K.toHistory.stageMetric m τ) xm' ^ 2 →
+      |derivWithin (fun s => ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar s x)
+          (Iic τ) τ| ≤
+        Ctime' * ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar τ x ^ 2 := by
+    rintro _ rfl xm' hxm' h
+    obtain rfl := eq_of_heq hxm'
+    simp only [K.stageMetric_last_restrict hfin] at h
+    exact h
+  exact aux hact xm hxm hctl
+
 theorem gradient_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ C2')
     (K : RetainedCoreHistory.{u}) (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     {Tn aSeed σ : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)

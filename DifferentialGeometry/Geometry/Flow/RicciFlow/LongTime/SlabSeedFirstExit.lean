@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceEstimateOfRicciLowerBound
-public import DifferentialGeometry.Topology.Metric.FirstExit
+public import DifferentialGeometry.Analysis.Order.FirstExitWindow
 
 @[expose] public section
 
@@ -45,7 +45,7 @@ theorem RetainedCoreHistory.firstExit_distance_stopped (K : RetainedCoreHistory.
       riemannianEDistOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric t)
           p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  DifferentialGeometry.Topology.first_exit_window
+  DifferentialGeometry.Analysis.Order.first_exit_window
     (f := fun s => riemannianEDistOf
       (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric s) p q)
     hat (div_pos (by norm_num) hℓ).le hmargin

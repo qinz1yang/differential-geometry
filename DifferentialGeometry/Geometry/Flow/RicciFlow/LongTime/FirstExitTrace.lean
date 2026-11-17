@@ -122,7 +122,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
   have hσnext : ∀ e : Fin H.eventCount, H.activeStage σ = e.castSucc →
       (σ : ℝ) < H.time e.succ := fun e he =>
     LongTime.lt_time_succ_of_activeStage_le H σ e he.le
-  have hmain := firstExit_window (f := f) (Λ := 8 / ℓ) (X := X)
+  have hmain := DifferentialGeometry.Analysis.Order.first_exit_window (f := f) (Λ := 8 / ℓ) (X := X)
     (show (a : ℝ) ≤ σ from haσ) (div_pos (by norm_num) hℓ).le
     (by rw [hfv σ haσ le_rfl, hFσ]; exact hmargin) ?chain ?usc
   · intro v hav hvσ

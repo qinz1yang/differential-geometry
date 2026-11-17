@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialCapWindowWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageMetric
 
 @[expose] public section
 
@@ -19,13 +20,6 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem stageMetric_last_eq (K : RetainedCoreHistory.{u})
-    (hK : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ) :
-    K.toHistory.stageMetric (Fin.last K.eventCount) v =
-      ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.base.metric v := by
-  rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hK]
-  rfl
-
 theorem exists_spatialCanonicalWitness_finalSlab_of_stage (K : RetainedCoreHistory.{u})
     (hK : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
     (hm : Fin.last K.eventCount = m) (v : ℝ) (z : (K.stage m).Carrier)
@@ -37,7 +31,7 @@ theorem exists_spatialCanonicalWitness_finalSlab_of_stage (K : RetainedCoreHisto
       W.capTubeHasNeckChart ε := by
   subst hm
   obtain rfl := eq_of_heq hz
-  rw [K.stageMetric_last_eq hK]
+  rw [K.stageMetric_last_restrict hK]
   exact h
 
 theorem stageDerivativeBound_of_finalSlab (K : RetainedCoreHistory.{u})
@@ -53,7 +47,7 @@ theorem stageDerivativeBound_of_finalSlab (K : RetainedCoreHistory.{u})
   obtain rfl := eq_of_heq hz
   have hfun : ∀ t, metricScalarAt (K.toHistory.stageMetric (Fin.last K.eventCount) t) z =
       ((K.finalSlab hK).restrictIncoming le_rfl hK le_rfl).flow.scalar t z := fun t => by
-    rw [K.stageMetric_last_eq hK]
+    rw [K.stageMetric_last_restrict hK]
     rfl
   simp only [hfun]
   exact h

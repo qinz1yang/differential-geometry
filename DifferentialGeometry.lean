@@ -3059,6 +3059,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExis
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.Selection
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.CutoffExtension
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ChartBridge
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ChartLocalFlow
@@ -3611,6 +3612,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Fi
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.ParallelNullDistribution
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.PositiveRicciReaction
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Strong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
@@ -4891,6 +4893,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.Pairing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalAction
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalCometricH2
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.TimeDependentH2
@@ -5000,6 +5003,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.LowCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathOrderSplitting
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Basic
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Core
@@ -13588,6 +13592,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Geometrizati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalSurgeryPath
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GoodSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GronwallStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardNeckedRay
@@ -13969,6 +13974,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPick
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabSelectionContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabTraceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCapWindowAvoidance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
@@ -21743,6 +21749,7 @@ public import DifferentialGeometry.Geometry.Neck.InsertionInput
 public import DifferentialGeometry.Geometry.Neck.InsertionMetric
 public import DifferentialGeometry.Geometry.Neck.InsertionOrientation
 public import DifferentialGeometry.Geometry.Neck.InwardCurve
+public import DifferentialGeometry.Geometry.Neck.InwardDatumChart
 public import DifferentialGeometry.Geometry.Neck.LeastRicciField
 public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
 public import DifferentialGeometry.Geometry.Neck.LocalMetricComparison
@@ -21820,6 +21827,7 @@ public import DifferentialGeometry.Geometry.Neck.SignedCollarGraph
 public import DifferentialGeometry.Geometry.Neck.SingleChartRegularData
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Neck.SpatialBandCoverage
+public import DifferentialGeometry.Geometry.Neck.SpatialBandEscape
 public import DifferentialGeometry.Geometry.Neck.SpatialBandReturn
 public import DifferentialGeometry.Geometry.Neck.SpatialBarrierCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
@@ -21830,7 +21838,10 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.SpatialExtension
 public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
 public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
+public import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialImageRadius
 public import DifferentialGeometry.Geometry.Neck.SpatialIsometry
 public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
@@ -21896,6 +21907,9 @@ public import DifferentialGeometry.Geometry.Neck.SphericalRegionFilling
 public import DifferentialGeometry.Geometry.Neck.Stability
 public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseMap
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionDomination
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
+public import DifferentialGeometry.Geometry.Neck.StandardCap.MarkedWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
@@ -25264,7 +25278,6 @@ public import DifferentialGeometry.Topology.Maps.WholeFiberFactorization
 public import DifferentialGeometry.Topology.Metric.Approximation
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 public import DifferentialGeometry.Topology.Metric.DistanceChain
-public import DifferentialGeometry.Topology.Metric.FirstExit
 public import DifferentialGeometry.Topology.Metric.Frontier
 public import DifferentialGeometry.Topology.Metric.Homothety
 public import DifferentialGeometry.Topology.Metric.LipschitzComposition
@@ -31601,15 +31614,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Neck.InwardDatumChart
-public import DifferentialGeometry.Geometry.Neck.SpatialBandEscape
-public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
-public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
-public import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
-public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
-public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
-public import DifferentialGeometry.Geometry.Neck.StandardCap.MarkedWindow
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalAction
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderBound
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow

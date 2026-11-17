@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
-public import DifferentialGeometry.Topology.Metric.FirstExit
+public import DifferentialGeometry.Analysis.Order.FirstExitWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GoodSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
 
 @[expose] public section
@@ -62,61 +63,6 @@ theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   obtain rfl := eq_of_heq hz
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
-
-theorem deriv_of_hgood_slab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
-    (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)
-    (hsT : σ ≤ Tn) (has : aSeed ≤ σ) {pT : (H.stageAt Tn).Carrier}
-    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
-      (H.activeStage_mono haT) pT)
-    (y : (H.stageAt σ).Carrier) (R L : ℝ)
-    (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ σ),
-      (σ : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
-      ∀ z : (H.stageAt v).Carrier,
-        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
-            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
-              (H.activeStage_mono (hvs.trans hsT))) z ≤
-          riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
-              (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
-                (H.activeStage_mono hsT)) y +
-            ENNReal.ofReal (L / Real.sqrt R) →
-        Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
-        H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
-    (j : Fin H.eventCount) (τ : ℝ) (hτ1 : H.time j.castSucc < τ) (hτ2 : τ < H.time j.succ)
-    (haτ : (aSeed : ℝ) ≤ τ) (hτσ : τ ≤ σ) (hLτ : (σ : ℝ) - L ^ 2 / R ≤ τ)
-    (h1 : H.activeStage aSeed ≤ j.castSucc) (h2 : j.castSucc ≤ H.activeStage Tn)
-    (x : (H.stage j.castSucc).Carrier)
-    (hd : riemannianEDistOf ((H.event j).incoming.flow.base.metric τ)
-        (seedTrace.point j.castSucc h1 h2) x ≤
-      riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
-          (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
-            (H.activeStage_mono hsT)) y +
-        ENNReal.ofReal (L / Real.sqrt R))
-    (hR : Cg * R ≤ (H.event j).incoming.flow.scalar τ x) :
-    |derivWithin (fun w => (H.event j).incoming.flow.scalar w x) (Iic τ) τ| ≤
-      Ctime' * (H.event j).incoming.flow.scalar τ x ^ 2 := by
-  have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
-  let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_mem_slab j τI hτ1.le hτ2
-  have hav : aSeed ≤ τI := haτ
-  have hvs : τI ≤ σ := hτσ
-  let xm : (H.stage (H.activeStage τI)).Carrier :=
-    cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) x
-  have hxm : HEq xm x := cast_heq _ _
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
-    (H.activeStage_mono (hvs.trans hsT)) h1 h2
-  have hdm : riemannianEDistOf (H.stageMetric (H.activeStage τI) τI)
-      (seedTrace.point (H.activeStage τI) (H.activeStage_mono hav)
-        (H.activeStage_mono (hvs.trans hsT))) xm ≤
-      riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
-          (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
-            (H.activeStage_mono hsT)) y +
-        ENNReal.ofReal (L / Real.sqrt R) :=
-    (edist_stage_eq j hact τ _ xm _ x hs hxm).trans_le hd
-  have hRm : Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage τI) τI) xm :=
-    hR.trans_eq (scalar_stage_eq j hact τ xm x hxm).symm
-  have hctl := (hgood τI hav hvs hLτ xm hdm hRm).2 (by rw [hact]; exact hτ1)
-    (hτ2.trans_le (H.time_le_horizon_at _))
-  exact deriv_of_stage H j hact.symm τ Ctime' x xm hxm hctl
 
 end ObservedHistory
 
@@ -193,7 +139,7 @@ theorem windowScal_of_pickedTop_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     rwa [mul_div_cancel₀ _ hq.ne'] at h
   have hwl : ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r x ≤ 2 * (Λ * q) :=
     H.scalar_le_two_mul_of_localDeriv j hΛq hs0.le hsv hv2 x (fun r hr hMr =>
-      ObservedHistory.deriv_of_hgood_slab_Cg H haT hsT has seedTrace y R L hgood j r
+      ObservedHistory.scalar_deriv_le_of_good_slab H haT hsT has seedTrace y R L hgood j r
         (hs0.trans hr.1) (hr.2.trans hv2) (haS.trans hr.1.le) (hr.2.le.trans hvσ)
         (hσL.trans hr.1.le) h1 h2 x
         ((hGx r ⟨hr.1.le, hr.2.le⟩).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLcL)))
@@ -282,7 +228,7 @@ theorem ObservedHistory.firstExit_distance_stopped (H : ObservedHistory.{u})
     ∀ s ∈ Icc a t, riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q ≤
       riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
         ENNReal.ofReal ((8 / ℓ) * (t - s)) :=
-  DifferentialGeometry.Topology.first_exit_window
+  DifferentialGeometry.Analysis.Order.first_exit_window
     (f := fun s => riemannianEDistOf ((H.event e).incoming.flow.base.metric s) p q)
     hat (div_pos (by norm_num) hℓ).le hmargin
     (fun s hs hG => H.edist_le_add_of_slab_ricci e hℓ hs.2 (ha.trans_le hs.1) ht p q
