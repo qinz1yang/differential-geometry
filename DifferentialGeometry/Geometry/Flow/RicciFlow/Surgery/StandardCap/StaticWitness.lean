@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Neck.InsertionOrientation
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 
 @[expose] public section
 
@@ -26,7 +27,6 @@ abbrev StaticWitness.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev StaticWitness.S2 := Metric.sphere (0 : StaticWitness.E3) 1
 abbrev StaticWitness.Cap := {x : StaticWitness.E3 // ‖x‖ ≤ transitionEnd}
 abbrev StaticWitness.Retained (δ : ℝ) := StaticWitness.S2 × Ico (0 : ℝ) δ⁻¹
-abbrev StaticWitness.IR := (𝓡 2).prod (𝓡∂ 1)
 local instance StaticWitness.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) StaticWitness.Cap := closedBallChartedSpace transitionEnd_pos
 local instance instIsManifoldStaticWitness : IsManifold (𝓡∂ 3) ∞ StaticWitness.Cap := closedBall_isManifold transitionEnd_pos
 local instance instChartedSpaceStaticWitness : ChartedSpace StaticWitness.E2 (BoundaryManifold (𝓡∂ 3) StaticWitness.Cap) :=
@@ -91,7 +91,7 @@ structure StaticInsertionProperties (d : normalizedDatum g x₀ δ k)
   cap_embedding : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ s.capInclusion
   retained_embedding :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
-    IsSmoothEmbedding StaticWitness.IR (𝓡 3) ∞ s.retainedInclusion
+    IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3) ∞ s.retainedInclusion
   inclusions_cover : range s.capInclusion ∪ range s.retainedInclusion = univ
   inclusions_inter : range s.capInclusion ∩ range s.retainedInclusion =
     range (s.capInclusion ∘ radialCapBoundary transitionEnd_pos)
@@ -100,11 +100,11 @@ structure StaticInsertionProperties (d : normalizedDatum g x₀ δ k)
   outMetric_eq : s.outMetric = d.oriented.positiveSideInsertionMetric hA cut_fit
   retained_metric :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
-    ∀ (q : StaticWitness.Retained δ) (v w : TangentSpace StaticWitness.IR q),
+    ∀ (q : StaticWitness.Retained δ) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR q),
       s.outMetric.inner (s.retainedInclusion q)
-        (mfderiv StaticWitness.IR (𝓡 3) s.retainedInclusion q v) (mfderiv StaticWitness.IR (𝓡 3) s.retainedInclusion q w) =
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3) s.retainedInclusion q v) (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3) s.retainedInclusion q w) =
       g.inner (d.oriented.positiveRetainedMap q)
-        (mfderiv StaticWitness.IR I d.oriented.positiveRetainedMap q v) (mfderiv StaticWitness.IR I d.oriented.positiveRetainedMap q w)
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.oriented.positiveRetainedMap q v) (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.oriented.positiveRetainedMap q w)
   windowMap_eq : s.windowMap = modelWindowMap (inv_pos.mpr d.precision_pos) window_fit
   window_embedding : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ s.windowMap
   window_local : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ s.windowMap

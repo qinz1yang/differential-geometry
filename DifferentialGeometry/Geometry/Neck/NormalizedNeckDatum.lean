@@ -90,10 +90,10 @@ def rotatedDatum (N : NormalizedNeck g δ k) (e : ThreeSpace ≃ₗᵢ[ℝ] Thre
       (N.chart_smooth.isImmersion.isImmersionAt _)).comp
       (by
         let L := ρ.mfderivToContinuousLinearEquiv (by simp) q
-        let Lm : TangentSpace BufferedRotation.IC q →L[ℝ]
-            TangentSpace BufferedRotation.IC (ρ q) := L
+        let Lm : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q →L[ℝ]
+            TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel (ρ q) := L
         have h : Injective ⇑Lm := L.injective
-        have hL : Lm = mfderiv BufferedRotation.IC BufferedRotation.IC ρ q :=
+        have hL : Lm = mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel ρ q :=
           Diffeomorph.mfderivToContinuousLinearEquiv_coe ρ (by simp)
         rw [hL] at h
         exact h)

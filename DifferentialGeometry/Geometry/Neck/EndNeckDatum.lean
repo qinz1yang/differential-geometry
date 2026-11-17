@@ -19,22 +19,21 @@ open DifferentialGeometry.RicciFlow.StandardCap
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 abbrev EndNeckDatum.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev EndNeckDatum.S2 := Metric.sphere (0 : EndNeckDatum.E3) 1
-abbrev EndNeckDatum.IC := (𝓡 2).prod 𝓘(ℝ)
 local instance EndNeckDatum.instFactEqNatFinrankRealE3OfNat : Fact (Module.finrank ℝ EndNeckDatum.E3 = 3) := ⟨by simp⟩
 
 def shift (r δ : ℝ) : bufferedCylinder δ → EndNeckDatum.S2 × ℝ :=
   fun q => cylinderAxialDiffeomorph (I := 𝓡 2) r 1 (by norm_num) q.val
-private theorem shift_smooth (r δ : ℝ) : ContMDiff EndNeckDatum.IC EndNeckDatum.IC ∞ (shift r δ) :=
+private theorem shift_smooth (r δ : ℝ) : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel ∞ (shift r δ) :=
   (cylinderAxialDiffeomorph (I := 𝓡 2) r 1 (by norm_num)).contMDiff.comp contMDiff_subtype_val
 private theorem shift_derivative (r δ : ℝ) (q : bufferedCylinder δ)
-    (v : TangentSpace EndNeckDatum.IC q) : mfderiv EndNeckDatum.IC EndNeckDatum.IC (shift r δ) q v = v := by
+    (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) : mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (shift r δ) q v = v := by
   have h := congrArg (fun D => D v) (mfderiv_comp q
     ((cylinderAxialDiffeomorph (I := 𝓡 2) r 1 (by norm_num)).contMDiff.mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) q.val)
-    ((contMDiff_subtype_val (I := EndNeckDatum.IC) (U := bufferedCylinder δ)).mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) q))
-  change mfderiv EndNeckDatum.IC EndNeckDatum.IC (shift r δ) q v = _ at h
+    ((contMDiff_subtype_val (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (U := bufferedCylinder δ)).mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) q))
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (shift r δ) q v = _ at h
   rw [ContinuousLinearMap.comp_apply, mfderiv_subtype_val] at h
   rw [cylinderAxialDiffeomorph_mfderiv] at h
-  change mfderiv EndNeckDatum.IC EndNeckDatum.IC (shift r δ) q v = (v.1, 1 * v.2) at h
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (shift r δ) q v = (v.1, 1 * v.2) at h
   exact h.trans (by change (v.1, 1 * v.2) = v; rw [one_mul]; rfl)
 private theorem shift_end {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
     (q : bufferedCylinder δ) : transitionEnd < (shift r δ q).2 := by
@@ -48,15 +47,15 @@ theorem endNeckMap_apply (r δ : ℝ) (q : bufferedCylinder δ) :
     endNeckMap r δ q = (r + q.val.2) • (q.val.1 : EndNeckDatum.E3) := by
   simp only [endNeckMap, euclideanPolarMap, shift, cylinderAxialDiffeomorph_apply, one_mul]
 
-theorem end_smooth (r δ : ℝ) : ContMDiff EndNeckDatum.IC (𝓡 3) ∞ (endNeckMap r δ) :=
+theorem end_smooth (r δ : ℝ) : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) ∞ (endNeckMap r δ) :=
   euclideanPolarMap_smooth.comp (shift_smooth r δ)
-private theorem end_derivative (r δ : ℝ) (q : bufferedCylinder δ) (v : TangentSpace EndNeckDatum.IC q) :
-    mfderiv EndNeckDatum.IC (𝓡 3) (endNeckMap r δ) q v =
-      mfderiv EndNeckDatum.IC (𝓡 3) euclideanPolarMap (shift r δ q) v := by
+private theorem end_derivative (r δ : ℝ) (q : bufferedCylinder δ) (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q v =
+      mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) euclideanPolarMap (shift r δ q) v := by
   have h := congrArg (fun D => D v) (mfderiv_comp q
     (euclideanPolarMap_smooth.mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) (shift r δ q))
     ((shift_smooth r δ).mdifferentiable (by decide : (∞ : WithTop ℕ∞) ≠ 0) q))
-  change mfderiv EndNeckDatum.IC (𝓡 3) (endNeckMap r δ) q v = _ at h
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q v = _ at h
   rw [ContinuousLinearMap.comp_apply, shift_derivative] at h
   exact h
 theorem end_injective {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r) :
@@ -67,8 +66,8 @@ theorem end_injective {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r) :
   exact Subtype.val_injective
     ((cylinderAxialDiffeomorph (I := 𝓡 2) r 1 (by norm_num)).injective hs)
 theorem end_immersion {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
-    (q : bufferedCylinder δ) : Injective (mfderiv EndNeckDatum.IC (𝓡 3) (endNeckMap r δ) q) := by
-  have hp := PartialDiffeomorph.isLocalDiffeomorphAt EndNeckDatum.IC (𝓡 3) ∞
+    (q : bufferedCylinder δ) : Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q) := by
+  have hp := PartialDiffeomorph.isLocalDiffeomorphAt DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) ∞
     (euclideanPolarDiffeomorph (n := 2))
     (transitionEnd_pos.trans (shift_end hr q))
   intro v w h
@@ -88,16 +87,16 @@ theorem endNeckMap_scalar {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
   exact (shift_end hr q).le
 
 theorem end_tensor {r δ : ℝ} (hr : transitionEnd + δ⁻¹ + 1 < r)
-    (q : bufferedCylinder δ) (v w : TangentSpace EndNeckDatum.IC q) :
+    (q : bufferedCylinder δ) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
     StandardCap.metric.inner (endNeckMap r δ q)
-      (mfderiv EndNeckDatum.IC (𝓡 3) (endNeckMap r δ) q v)
-    (mfderiv EndNeckDatum.IC (𝓡 3) (endNeckMap r δ) q w) = (referenceMetric δ).inner q v w := by
+      (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q v)
+    (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel (𝓡 3) (endNeckMap r δ) q w) = (referenceMetric δ).inner q v w := by
   rw [end_derivative, end_derivative]
   rw [endNeckMap, referenceMetric, SmoothRiemannianMetric.restrictOpen_inner]
   let gS := scaleMetric 2 (by norm_num)
     (DifferentialGeometry.Geometry.roundMetric (E := EndNeckDatum.E3) (n := 2))
   have hmetric := congrArg
-    (fun g : SmoothRiemannianMetric EndNeckDatum.IC (EndNeckDatum.S2 × ℝ) => g.inner (q : EndNeckDatum.S2 × ℝ) v w)
+    (fun g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (EndNeckDatum.S2 × ℝ) => g.inner (q : EndNeckDatum.S2 × ℝ) v w)
     (pullback_cylinderMetric_cylinderAxialDiffeomorph gS r 1 (by norm_num))
   have hpull := Diffeomorph.pullbackMetric_inner (cylinderMetric gS)
     (cylinderAxialDiffeomorph (I := 𝓡 2) r 1 (by norm_num))

@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev Orientation.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : Orientation.E3) 1
-abbrev Orientation.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem orientation_image_le (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
     cylinderAxialImage (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ) ≤ bufferedCylinder δ := by
@@ -49,12 +48,12 @@ theorem orientationMap_involutive (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
     _ = q.val.2 := by rw [hσ, one_mul]
 
 theorem orientationMap_smooth (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
-    ContMDiff Orientation.IC Orientation.IC ∞ (orientationMap δ σ hσ) :=
+    ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel ∞ (orientationMap δ σ hσ) :=
   (contMDiff_inclusion (orientation_image_le δ σ hσ)).comp
     (cylinderAxialRestrict (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ)).contMDiff
 
 def bufferedCylinderOrientation (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
-    bufferedCylinder δ ≃ₘ⟮Orientation.IC, Orientation.IC⟯ bufferedCylinder δ where
+    bufferedCylinder δ ≃ₘ⟮DifferentialGeometry.Geometry.Neck.CylinderModel, DifferentialGeometry.Geometry.Neck.CylinderModel⟯ bufferedCylinder δ where
   toFun := orientationMap δ σ hσ
   invFun := orientationMap δ σ hσ
   left_inv := orientationMap_involutive δ σ hσ
@@ -68,15 +67,15 @@ def bufferedCylinderOrientation (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
   orientationMap_val δ σ hσ q
 
 theorem bufferedCylinderOrientation_mfderiv (δ σ : ℝ) (hσ : σ ^ 2 = 1)
-    (q : bufferedCylinder δ) (v : TangentSpace Orientation.IC q) :
-    mfderiv Orientation.IC Orientation.IC (bufferedCylinderOrientation δ σ hσ) q v = (v.1, σ * v.2) := by
-  have hinc := (contMDiff_inclusion (I := Orientation.IC) (n := ∞)
+    (q : bufferedCylinder δ) (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ σ hσ) q v = (v.1, σ * v.2) := by
+  have hinc := (contMDiff_inclusion (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (n := ∞)
     (orientation_image_le δ σ hσ)).mdifferentiable (by simp)
   have hax := (cylinderAxialRestrict (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ)).contMDiff
     |>.mdifferentiable (by simp)
-  change mfderiv Orientation.IC Orientation.IC (orientationMap δ σ hσ) q v = _
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (orientationMap δ σ hσ) q v = _
   rw [orientationMap, mfderiv_comp q (hinc _) (hax _), mfderiv_opens_incl]
-  change mfderiv Orientation.IC Orientation.IC (cylinderAxialRestrict (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ)) q v = _
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (cylinderAxialRestrict (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ)) q v = _
   exact cylinderAxialRestrict_mfderiv 0 σ hσ (bufferedCylinder δ) q v
 
 @[simp] theorem bufferedCylinderOrientation_center (δ σ : ℝ) (hσ : σ ^ 2 = 1) (hδ : 0 < δ) :
@@ -111,8 +110,8 @@ theorem pullback_referenceMetric_bufferedCylinderOrientation (δ σ : ℝ) (hσ 
   rw [Diffeomorph.pullbackMetric_inner]
   change (roundCylinderMetric (E := Orientation.E3) (n := 2)).inner
     (bufferedCylinderOrientation δ σ hσ x).val
-    (mfderiv Orientation.IC Orientation.IC (bufferedCylinderOrientation δ σ hσ) x v)
-    (mfderiv Orientation.IC Orientation.IC (bufferedCylinderOrientation δ σ hσ) x w) =
+    (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ σ hσ) x v)
+    (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ σ hσ) x w) =
     (roundCylinderMetric (E := Orientation.E3) (n := 2)).inner x.val v w
   rw [bufferedCylinderOrientation_mfderiv, bufferedCylinderOrientation_mfderiv]
   erw [roundCylinderMetric_inner, roundCylinderMetric_inner]
@@ -124,7 +123,7 @@ theorem pullback_referenceMetric_bufferedCylinderOrientation (δ σ : ℝ) (hσ 
     _ = v.2 * w.2 := by rw [hσ, one_mul]
 
 theorem metricDerivENormSupOn_bufferedCylinderOrientation (δ σ : ℝ) (hσ : σ ^ 2 = 1)
-    (H HInf : SmoothRiemannianMetric Orientation.IC (bufferedCylinder δ)) (p : ℕ) :
+    (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ)) (p : ℕ) :
     metricDerivENormSupOn (controlledCylinder δ) p
       (Diffeomorph.pullbackMetric H (bufferedCylinderOrientation δ σ hσ))
       (Diffeomorph.pullbackMetric HInf (bufferedCylinderOrientation δ σ hσ)) (referenceMetric δ) =
@@ -157,17 +156,17 @@ variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 def oriented (d : normalizedDatum g x₀ δ k) : normalizedDatum g x₀ δ k := by
   let f := bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq
   let φ := d.map ∘ f
-  have hs : ContMDiff Orientation.IC I ∞ φ := d.smooth.comp f.contMDiff
+  have hs : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ φ := d.smooth.comp f.contMDiff
   have hi : Injective φ := d.injective.comp f.injective
-  have hm : ∀ x, Injective (mfderiv Orientation.IC I φ x) := by
+  have hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I φ x) := by
     intro x
     rw [show φ = d.map ∘ f from rfl,
       mfderiv_comp x (d.smooth.mdifferentiable (by simp) _) (f.contMDiff.mdifferentiable (by simp) _)]
     apply (d.immersion _).comp
     intro v w hvw
-    change mfderiv Orientation.IC Orientation.IC f x v = mfderiv Orientation.IC Orientation.IC f x w at hvw
-    change mfderiv Orientation.IC Orientation.IC (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) x v =
-      mfderiv Orientation.IC Orientation.IC (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) x w at hvw
+    change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel f x v = mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel f x w at hvw
+    change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) x v =
+      mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) x w at hvw
     rw [bufferedCylinderOrientation_mfderiv, bufferedCylinderOrientation_mfderiv] at hvw
     have hσ : d.retainedSign ≠ 0 := by
       intro hz
@@ -222,16 +221,16 @@ theorem oriented_map (d : normalizedDatum g x₀ δ k) (q : bufferedCylinder δ)
     d.oriented.retainedSide = true := rfl
 
 theorem oriented_map_mfderiv (d : normalizedDatum g x₀ δ k) (q : bufferedCylinder δ)
-    (v : TangentSpace Orientation.IC q) :
-    mfderiv Orientation.IC I d.oriented.map q v =
-      mfderiv Orientation.IC I d.map (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq q)
+    (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.oriented.map q v =
+      mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq q)
         (v.1, d.retainedSign * v.2) := by
-  change mfderiv Orientation.IC I
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I
     (d.map ∘ bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q v = _
   rw [mfderiv_comp q (d.smooth.mdifferentiable (by simp) _)
     ((bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq).contMDiff.mdifferentiable (by simp) _)]
-  change mfderiv Orientation.IC I d.map _
-    (mfderiv Orientation.IC Orientation.IC (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q v) = _
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map _
+    (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q v) = _
   rw [bufferedCylinderOrientation_mfderiv]
 
 theorem oriented_normalizedMetric (d : normalizedDatum g x₀ δ k) :
@@ -242,8 +241,8 @@ theorem oriented_normalizedMetric (d : normalizedDatum g x₀ δ k) :
   rw [normalizedMetric_inner, Diffeomorph.pullbackMetric_inner, normalizedMetric_inner]
   change metricScalarAt g x₀ *
     g.inner (d.map (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq q))
-      (mfderiv Orientation.IC I (d.map ∘ bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q v)
-      (mfderiv Orientation.IC I (d.map ∘ bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q w) = _
+      (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I (d.map ∘ bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q v)
+      (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I (d.map ∘ bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq) q w) = _
   rw [mfderiv_comp q (d.smooth.mdifferentiable (by simp) _)
     ((bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq).contMDiff.mdifferentiable (by simp) _)]
   rfl

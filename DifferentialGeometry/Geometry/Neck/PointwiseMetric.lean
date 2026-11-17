@@ -17,27 +17,26 @@ namespace DifferentialGeometry.Geometry.Neck
 
 abbrev PointwiseMetric.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : PointwiseMetric.E3) 1
-abbrev PointwiseMetric.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen PointwiseMetric.IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 def pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
-    (H : SmoothRiemannianMetric PointwiseMetric.IC (openCylinder L)) :
-    SmoothRiemannianMetric PointwiseMetric.IC (bufferedCylinder d) :=
+    (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder L)) :
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder d) :=
   Diffeomorph.pullbackMetric
     (H.restrictOpenOfSubset (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL))
     (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d))
 
 theorem pointwiseMetric_inner (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
-    (H : SmoothRiemannianMetric PointwiseMetric.IC (openCylinder L))
-    (x : bufferedCylinder d) (v w : TangentSpace PointwiseMetric.IC x) :
+    (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder L))
+    (x : bufferedCylinder d) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel x) :
     (pointwiseMetric e z₀ hfit hBL H).inner x v w =
       H.inner (pointwiseCylinderMap e z₀ hfit hBL x)
-        (mfderiv PointwiseMetric.IC PointwiseMetric.IC (pointwiseCylinderMap e z₀ hfit hBL) x v)
-        (mfderiv PointwiseMetric.IC PointwiseMetric.IC (pointwiseCylinderMap e z₀ hfit hBL) x w) := by
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (pointwiseCylinderMap e z₀ hfit hBL) x v)
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (pointwiseCylinderMap e z₀ hfit hBL) x w) := by
   rw [pointwiseMetric, Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictSubset_inner]
   rw [roundCylinderRestrict_mfderiv, roundCylinderRestrict_mfderiv,
@@ -54,7 +53,7 @@ theorem pointwiseMetric_reference (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] Pointwi
 
 theorem metricDerivNorm_pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
-    (H HInf : SmoothRiemannianMetric PointwiseMetric.IC (openCylinder L)) (j : ℕ)
+    (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder L)) (j : ℕ)
     (x : bufferedCylinder d) :
     metricDerivNorm j (pointwiseMetric e z₀ hfit hBL H)
       (pointwiseMetric e z₀ hfit hBL HInf) (referenceMetric d) x =
@@ -71,7 +70,7 @@ theorem metricDerivNorm_pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] P
 
 theorem metricDerivENormSupOn_pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
-    (H HInf : SmoothRiemannianMetric PointwiseMetric.IC (openCylinder L))
+    (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder L))
     (K : Set (bufferedCylinder d)) (p : ℕ) :
     metricDerivENormSupOn K p (pointwiseMetric e z₀ hfit hBL H)
       (pointwiseMetric e z₀ hfit hBL HInf) (referenceMetric d) =
@@ -81,7 +80,7 @@ theorem metricDerivENormSupOn_pointwiseMetric (e : PointwiseMetric.E3 ≃ₗᵢ[
 
 theorem pointwiseMetric_error_lt (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
-    (H : SmoothRiemannianMetric PointwiseMetric.IC (openCylinder L)) (k : ℕ) {η : ℝ}
+    (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder L)) (k : ℕ) {η : ℝ}
     (hsmall : metricDerivENormSupOn {q : openCylinder L | q.val.2 ∈ Icc (-B) B} k H
       ((roundCylinderMetric (E := PointwiseMetric.E3) (n := 2)).restrictOpen (openCylinder L))
       ((roundCylinderMetric (E := PointwiseMetric.E3) (n := 2)).restrictOpen (openCylinder L)) < ENNReal.ofReal η) :
@@ -104,18 +103,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space M] in
 theorem original_local {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff PointwiseMetric.IC I ∞ Φ) (hm : ∀ x, Injective (mfderiv PointwiseMetric.IC I Φ x)) :
-    IsLocalDiffeomorph PointwiseMetric.IC I ∞ Φ :=
+    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x)) :
+    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ :=
   isLocalDiffeomorph_of_injective_mfderiv Φ hΦ hm (by
     rw [show Module.finrank ℝ E = 3 from Fact.out]
     simp)
 
 omit [T2Space M] in
 theorem pointwise_local {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff PointwiseMetric.IC I ∞ Φ) (hm : ∀ x, Injective (mfderiv PointwiseMetric.IC I Φ x))
+    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x))
     (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3) (z₀ : ℝ) {d B : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
-    IsLocalDiffeomorph PointwiseMetric.IC I ∞ (pointwiseChart Φ e z₀ hfit hBL) :=
+    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ (pointwiseChart Φ e z₀ hfit hBL) :=
   isLocalDiffeomorph_of_injective_mfderiv _ (contMDiff_pointwiseChart Φ hΦ e z₀ hfit hBL)
     (immersion_pointwiseChart Φ hΦ hm e z₀ hfit hBL) (by
       rw [show Module.finrank ℝ E = 3 from Fact.out]
@@ -123,8 +122,8 @@ theorem pointwise_local {L : ℝ} (Φ : openCylinder L → M)
 
 theorem scale_pointwiseMetric_eq_pullback {L : ℝ}
     (g : SmoothRiemannianMetric I M) (Φ : openCylinder L → M)
-    (hΦ : ContMDiff PointwiseMetric.IC I ∞ Φ) (hinj : Injective Φ)
-    (hm : ∀ x, Injective (mfderiv PointwiseMetric.IC I Φ x)) (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3)
+    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hinj : Injective Φ)
+    (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x)) (e : PointwiseMetric.E3 ≃ₗᵢ[ℝ] PointwiseMetric.E3)
     (z₀ : ℝ) {d B : ℝ} (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L)
     (q : ℝ) (hq : 0 < q) (qNew : ℝ) (hqNew : 0 < qNew) :
     scaleMetric (qNew / q) (div_pos hqNew hq)

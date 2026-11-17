@@ -16,7 +16,6 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Neck
-abbrev ScalarNormalization.IC := (𝓡 2).prod 𝓘(ℝ)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -27,7 +26,7 @@ theorem exists_normalizedDatum_of_cylinder_pullback_close
     (g : SmoothRiemannianMetric I M) {δ η q : ℝ} {k : ℕ}
     (hδ : 0 < δ) (hδ1 : δ < 1) (hη : 0 < η) (hηsmall : η ≤ 1 / 40000)
     (hηδ : 20000 * η ≤ δ) (hq : 0 < q) (hk : 2 ≤ k)
-    (Φ : bufferedCylinder δ → M) (hΦ : IsLocalDiffeomorph ScalarNormalization.IC I ∞ Φ)
+    (Φ : bufferedCylinder δ → M) (hΦ : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ)
     (hinj : Injective Φ)
     (hclose : metricDerivENormSupOn (controlledCylinder δ) k
       (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ hΦ hinj)
@@ -65,7 +64,7 @@ theorem exists_normalizedDatum_of_cylinder_pullback_close
   have hdim : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) : ℝ) = 3 := by norm_num
   rw [hscaled,hdim] at herr
   let hsm := hΦ.contMDiff
-  let hm : ∀ x, Injective (mfderiv ScalarNormalization.IC I Φ x) :=
+  let hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x) :=
     fun x => (hΦ x).mfderivToContinuousLinearEquiv (by simp) |>.injective
   let out : normalizedDatum g p δ k :=
     { precision_pos := hδ

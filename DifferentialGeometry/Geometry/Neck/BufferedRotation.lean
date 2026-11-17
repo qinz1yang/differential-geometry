@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovComp
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 abbrev BufferedRotation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev BufferedRotation.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem rotation_image_le (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3) :
     roundCylinderImage (n := 2) e 0 (bufferedCylinder δ) ≤ bufferedCylinder δ := by
@@ -31,12 +30,12 @@ private theorem rotationMap_val (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[�
   exact (roundCylinderRestrict_apply e 0 (bufferedCylinder δ) q).trans (by rw [zero_add])
 
 theorem rotationMap_smooth (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3) :
-    ContMDiff BufferedRotation.IC BufferedRotation.IC ∞ (rotationMap δ e) :=
+    ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel ∞ (rotationMap δ e) :=
   (contMDiff_inclusion (rotation_image_le δ e)).comp
     (roundCylinderRestrict (n := 2) e 0 (bufferedCylinder δ)).contMDiff
 
 def bufferedCylinderRotation (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3) :
-    bufferedCylinder δ ≃ₘ⟮BufferedRotation.IC, BufferedRotation.IC⟯ bufferedCylinder δ where
+    bufferedCylinder δ ≃ₘ⟮DifferentialGeometry.Geometry.Neck.CylinderModel, DifferentialGeometry.Geometry.Neck.CylinderModel⟯ bufferedCylinder δ where
   toFun := rotationMap δ e
   invFun := rotationMap δ e.symm
   left_inv q := by
@@ -62,12 +61,12 @@ def bufferedCylinderRotation (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] 
   rotationMap_val δ e q
 
 theorem bufferedCylinderRotation_mfderiv (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3)
-    (q : bufferedCylinder δ) (v : TangentSpace BufferedRotation.IC q) :
-    mfderiv BufferedRotation.IC BufferedRotation.IC (bufferedCylinderRotation δ e) q v =
+    (q : bufferedCylinder δ) (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderRotation δ e) q v =
       (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) q.val.1 v.1, v.2) := by
-  have hinc := (contMDiff_inclusion (I := BufferedRotation.IC) (n := ∞) (rotation_image_le δ e)).mdifferentiable (by simp)
+  have hinc := (contMDiff_inclusion (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (n := ∞) (rotation_image_le δ e)).mdifferentiable (by simp)
   have hrot := (roundCylinderRestrict (n := 2) e 0 (bufferedCylinder δ)).contMDiff.mdifferentiable (by simp)
-  change mfderiv BufferedRotation.IC BufferedRotation.IC (rotationMap δ e) q v = _
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (rotationMap δ e) q v = _
   rw [rotationMap, mfderiv_comp q (hinc _) (hrot _), mfderiv_opens_incl]
   exact roundCylinderRestrict_mfderiv e 0 (bufferedCylinder δ) q v
 
@@ -91,8 +90,8 @@ theorem pullback_referenceMetric_bufferedCylinderRotation (δ : ℝ) (e : Buffer
   intro x v w
   rw [Diffeomorph.pullbackMetric_inner]
   change (roundCylinderMetric (E := BufferedRotation.E3) (n := 2)).inner (bufferedCylinderRotation δ e x).val
-    (mfderiv BufferedRotation.IC BufferedRotation.IC (bufferedCylinderRotation δ e) x v)
-    (mfderiv BufferedRotation.IC BufferedRotation.IC (bufferedCylinderRotation δ e) x w) =
+    (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderRotation δ e) x v)
+    (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinderRotation δ e) x w) =
       (roundCylinderMetric (E := BufferedRotation.E3) (n := 2)).inner x.val v w
   rw [bufferedCylinderRotation_mfderiv, bufferedCylinderRotation_mfderiv, bufferedCylinderRotation_apply]
   have h := congrArg (fun g => g.inner x.val v w)
@@ -109,7 +108,7 @@ theorem pullback_referenceMetric_bufferedCylinderRotation (δ : ℝ) (e : Buffer
     fun he => hx ▸ he
 
 theorem metricDerivENormSupOn_bufferedCylinderRotation (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3)
-    (H HInf : SmoothRiemannianMetric BufferedRotation.IC (bufferedCylinder δ)) (p : ℕ) :
+    (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ)) (p : ℕ) :
     metricDerivENormSupOn (controlledCylinder δ) p
       (Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e))
       (Diffeomorph.pullbackMetric HInf (bufferedCylinderRotation δ e)) (referenceMetric δ) =

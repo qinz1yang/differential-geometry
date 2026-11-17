@@ -18,25 +18,24 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev RecenteringMetric.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : RecenteringMetric.E3) 1
-abbrev RecenteringMetric.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen RecenteringMetric.IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 def recenteringMetric {ε δ σ : ℝ} (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹)
-    (H : SmoothRiemannianMetric RecenteringMetric.IC (bufferedCylinder δ)) :
-    SmoothRiemannianMetric RecenteringMetric.IC (bufferedCylinder ε) :=
+    (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ)) :
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder ε) :=
   Diffeomorph.pullbackMetric
     (H.restrictOpenOfSubset (cylinderAxialImage_bufferedCylinder_le hσ hfit))
     (cylinderAxialRestrict (I := 𝓡 2) σ σ hσ (bufferedCylinder ε))
 
 theorem recenteringMetric_inner {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
-    (hfit : ε⁻¹ + 1 ≤ δ⁻¹) (H : SmoothRiemannianMetric RecenteringMetric.IC (bufferedCylinder δ))
-    (x : bufferedCylinder ε) (v w : TangentSpace RecenteringMetric.IC x) :
+    (hfit : ε⁻¹ + 1 ≤ δ⁻¹) (H : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ))
+    (x : bufferedCylinder ε) (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel x) :
     (recenteringMetric hσ hfit H).inner x v w =
       H.inner (recenteringCylinderMap hσ hfit x)
-        (mfderiv RecenteringMetric.IC RecenteringMetric.IC (recenteringCylinderMap hσ hfit) x v)
-        (mfderiv RecenteringMetric.IC RecenteringMetric.IC (recenteringCylinderMap hσ hfit) x w) := by
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (recenteringCylinderMap hσ hfit) x v)
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (recenteringCylinderMap hσ hfit) x w) := by
   rw [recenteringMetric, Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictSubset_inner]
   rw [cylinderAxialRestrict_mfderiv, cylinderAxialRestrict_mfderiv,
@@ -53,7 +52,7 @@ theorem recenteringMetric_reference {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
 
 theorem metricDerivNorm_recenteringMetric {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹)
-    (H HInf : SmoothRiemannianMetric RecenteringMetric.IC (bufferedCylinder δ))
+    (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ))
     (j : ℕ) (x : bufferedCylinder ε) :
     metricDerivNorm j (recenteringMetric hσ hfit H) (recenteringMetric hσ hfit HInf)
       (referenceMetric ε) x =
@@ -71,7 +70,7 @@ theorem metricDerivNorm_recenteringMetric {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
 
 theorem metricDerivENormSupOn_recenteringMetric {ε δ σ : ℝ} (hσ : σ ^ 2 = 1)
     (hfit : ε⁻¹ + 1 ≤ δ⁻¹)
-    (H HInf : SmoothRiemannianMetric RecenteringMetric.IC (bufferedCylinder δ))
+    (H HInf : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (bufferedCylinder δ))
     (K : Set (bufferedCylinder ε)) (p : ℕ) :
     metricDerivENormSupOn K p (recenteringMetric hσ hfit H) (recenteringMetric hσ hfit HInf)
       (referenceMetric ε) =
@@ -104,7 +103,7 @@ theorem recenteringMetric_error_lt (d : normalizedDatum g x₀ δ k) {ε σ : �
 
 theorem recenteringMap_local (d : normalizedDatum g x₀ δ k) {ε σ : ℝ}
     (hσ : σ ^ 2 = 1) (hfit : ε⁻¹ + 1 ≤ δ⁻¹) :
-    IsLocalDiffeomorph RecenteringMetric.IC I ∞ (d.recenteringMap hσ hfit) :=
+    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ (d.recenteringMap hσ hfit) :=
   isLocalDiffeomorph_of_injective_mfderiv _ (d.contMDiff_recenteringMap hσ hfit)
     (d.immersion_recenteringMap hσ hfit) (by
       rw [show Module.finrank ℝ E = 3 from Fact.out]

@@ -63,22 +63,21 @@ namespace DifferentialGeometry.Geometry.Neck.StandardCap
 open DifferentialGeometry.RicciFlow.StandardCap
 abbrev ScalarRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScalarRounding.S2 := Metric.sphere (0 : ScalarRounding.E3) 1
-abbrev ScalarRounding.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev ScalarRounding.cylinder := roundCylinderMetric (E := ScalarRounding.E3) (n := 2)
 private abbrev sphereMetric := scaleMetric 2 (by norm_num) (roundMetric (E := ScalarRounding.E3) (n := 2))
 
 def roundingCollar (A : ℝ) : TopologicalSpace.Opens (ScalarRounding.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-A) 0}, isOpen_Ioo.preimage continuous_snd⟩
 
-abbrev roundingReference (A : ℝ) : SmoothRiemannianMetric ScalarRounding.IC (roundingCollar A) :=
+abbrev roundingReference (A : ℝ) : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A) :=
   ScalarRounding.cylinder.restrictOpen (roundingCollar A)
 
 theorem height_smooth (A : ℝ) :
-    ContMDiff ScalarRounding.IC 𝓘(ℝ) ∞ (fun y : roundingCollar A => (y : ScalarRounding.S2 × ℝ).2) :=
-  contMDiff_snd.comp (contMDiff_subtype_val (I := ScalarRounding.IC) (U := roundingCollar A))
+    ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel 𝓘(ℝ) ∞ (fun y : roundingCollar A => (y : ScalarRounding.S2 × ℝ).2) :=
+  contMDiff_snd.comp (contMDiff_subtype_val (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (U := roundingCollar A))
 
-def roundingMetric (A : ℝ) (h : SmoothRiemannianMetric ScalarRounding.IC (roundingCollar A)) :
-    SmoothRiemannianMetric ScalarRounding.IC (roundingCollar A) :=
+def roundingMetric (A : ℝ) (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A)) :
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A) :=
   conformalMetricOfContDiff h (fun y : roundingCollar A => conformalFactor (y : ScalarRounding.S2 × ℝ).2)
     (contDiff_conformalFactor.contMDiff.comp (height_smooth A))
 
@@ -96,7 +95,7 @@ private theorem height_gradient_unit (A : ℝ) (x : roundingCollar A) :
   exact cylinderMetric_axis_unit sphereMetric (x : ScalarRounding.S2 × ℝ)
 
 private theorem height_hessian_zero (A : ℝ) (x : roundingCollar A)
-    (v w : TangentSpace ScalarRounding.IC x) :
+    (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel x) :
     hessFun (roundingReference A) (fun y : roundingCollar A => (y : ScalarRounding.S2 × ℝ).2) x v w = 0 := by
   apply (hessFun_restrictOpen_of_contMDiff ScalarRounding.cylinder (roundingCollar A) Prod.snd contMDiff_snd x v w).trans
   exact DifferentialGeometry.Geometry.Connection.hessFun_height_cylinderMetric sphereMetric
@@ -110,7 +109,7 @@ theorem exists_scalar_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : η �
           max |conformalFactor z| |deriv conformalFactor z| ≤
             η * (-deriv (deriv conformalFactor) z)) ∧
       intervalDerivativeNorm contDiff_conformalFactor 2 (-A) 0 < η ∧
-      ∀ h : SmoothRiemannianMetric ScalarRounding.IC (roundingCollar A),
+      ∀ h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (roundingCollar A),
         metricDerivENormSupOn univ 2 h (roundingReference A) (roundingReference A) <
           ENNReal.ofReal (1 / 10000 : ℝ) →
         ∀ x : roundingCollar A,

@@ -19,7 +19,6 @@ universe u v w
 namespace DifferentialGeometry.Geometry.Neck
 abbrev PointwiseRecentering.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : PointwiseRecentering.E3) 1
-abbrev PointwiseRecentering.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem scaled_error_lt_of_abs_sub_one_le {η c : ℝ} (hη : 0 < η)
     (hsmall : η ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * η) :
@@ -40,16 +39,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [T2Space M] in
 theorem pointwise_original_local {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff PointwiseRecentering.IC I ∞ Φ) (hm : ∀ x, Injective (mfderiv PointwiseRecentering.IC I Φ x)) :
-    IsLocalDiffeomorph PointwiseRecentering.IC I ∞ Φ :=
+    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x)) :
+    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ :=
   isLocalDiffeomorph_of_injective_mfderiv Φ hΦ hm (by
     rw [show Module.finrank ℝ E = 3 from Fact.out]
     simp)
 
 variable {L B d η : ℝ} {k : ℕ}
   (g : SmoothRiemannianMetric I M) (Φ : openCylinder L → M)
-  (hΦ : ContMDiff PointwiseRecentering.IC I ∞ Φ) (hinj : Injective Φ)
-  (hm : ∀ x, Injective (mfderiv PointwiseRecentering.IC I Φ x))
+  (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hinj : Injective Φ)
+  (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x))
   (q : ℝ) (hq : 0 < q) (hk : 2 ≤ k)
   (hη : 0 < η) (hηsmall : η ≤ 1 / 40000)
   (herr : metricDerivENormSupOn {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k
@@ -126,8 +125,8 @@ theorem exists_pointwise_recentering :
         (H : Type v) [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
         (M : Type w) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
         (L B : ℝ) (g : SmoothRiemannianMetric I M) (Φ : openCylinder L → M)
-        (hΦ : ContMDiff PointwiseRecentering.IC I ∞ Φ) (hinj : Injective Φ)
-        (hm : ∀ x, Injective (mfderiv PointwiseRecentering.IC I Φ x)) (q : ℝ) (hq : 0 < q)
+        (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hinj : Injective Φ)
+        (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x)) (q : ℝ) (hq : 0 < q)
         (k : ℕ), 2 ≤ k → ∀ η : ℝ, 0 < η → η ≤ ηpt →
         metricDerivENormSupOn {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k
           (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ

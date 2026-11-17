@@ -20,10 +20,9 @@ namespace DifferentialGeometry.Geometry.Neck
 
 abbrev ScalarControl.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ScalarControl.S2 := Metric.sphere (0 : ScalarControl.E3) 1
-abbrev ScalarControl.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance (O : Opens (ScalarControl.S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ScalarControl.IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -32,7 +31,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
     [BoundarylessManifold I M]
     (O : Opens (ScalarControl.S2 × ℝ)) (g : SmoothRiemannianMetric I M) (f : O → M)
-    (hf : IsLocalDiffeomorph ScalarControl.IC I ∞ f) (hinj : Injective f)
+    (hf : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ f) (hinj : Injective f)
     (q : ℝ) (hq : 0 < q) (K : Set O) (k : ℕ) (hk : 2 ≤ k)
     (η : ℝ) (hη : η ≤ 1 / 2)
     (hsmall : metricDerivENormSupOn K k

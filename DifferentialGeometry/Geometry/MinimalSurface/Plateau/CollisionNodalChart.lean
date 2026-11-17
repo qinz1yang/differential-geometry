@@ -45,16 +45,6 @@ theorem exists_localModelMetric (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   rw [hg', hbeq y hy]
   exact metricForm_apply G e y v w
 
-omit [FiniteDimensional ℝ E] in
-theorem christoffel_F3A_congr {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
-    [IsManifold 𝓘(ℝ, E) ∞ M'] {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)
-    (G' : SmoothRiemannianMetric 𝓘(ℝ, E) M') (e' : OpenPartialHomeomorph M' E)
-    (b : Module.Basis ι ℝ E) {y : E}
-    (h : ∀ ξ η : E, metricCoeff G e ξ η =ᶠ[𝓝 y] metricCoeff G' e' ξ η) (i j k : ι) :
-    christoffel G e b i j k y = christoffel G' e' b i j k y := by
-  exact christoffel_congr_of_metric_eventuallyEq G e G' e' b h i j k
-
 theorem christoffelBilin_congr_of_metricCoeff_eventuallyEq {M' : Type*} [TopologicalSpace M'] [ChartedSpace E M']
     [IsManifold 𝓘(ℝ, E) ∞ M'] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : OpenPartialHomeomorph M E)

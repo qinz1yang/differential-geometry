@@ -46,7 +46,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 abbrev UniformTerminalCutCapEvents.UniformE3 := EuclideanSpace ℝ (Fin 3)
-abbrev UniformTerminalCutCapEvents.UniformIC := (𝓡 2).prod 𝓘(ℝ)
 local instance UniformTerminalCutCapEvents.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace UniformTerminalCutCapEvents.UniformE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInsertionQuotientUniformTerminalCutCapEvents {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -56,7 +55,7 @@ theorem UniformTerminalCutCapEvents.actualNeck_local
     [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {δ : ℝ} {k : ℕ}
-    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph UniformTerminalCutCapEvents.UniformIC I ∞ (neckAmbientMap U d) := by
+    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ (neckAmbientMap U d) := by
   apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_neckAmbientMap U d) _ (by simpa using (Fact.out : Module.finrank ℝ E = 3).symm)
   intro x

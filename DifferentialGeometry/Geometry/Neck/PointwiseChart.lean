@@ -45,7 +45,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 abbrev PointwiseChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PointwiseChart.S2 := Metric.sphere (0 : PointwiseChart.E3) 1
-abbrev PointwiseChart.IC := (𝓡 2).prod 𝓘(ℝ)
 
 def openCylinder (L : ℝ) : Opens (PointwiseChart.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-L) L}, isOpen_Ioo.preimage continuous_snd⟩
@@ -82,7 +81,7 @@ theorem pointwiseCylinderMap_height_mem_Ioo (e : PointwiseChart.E3 ≃ₗᵢ[ℝ
 
 theorem contMDiff_pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
-    ContMDiff PointwiseChart.IC PointwiseChart.IC ∞ (pointwiseCylinderMap e z₀ hfit hBL) :=
+    ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel ∞ (pointwiseCylinderMap e z₀ hfit hBL) :=
   (contMDiff_inclusion (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL)).comp
     (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)).contMDiff
 
@@ -111,15 +110,15 @@ theorem range_pointwiseCylinderMap (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] Pointwi
 
 theorem pointwiseCylinderMap_mfderiv (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B L : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d)
-    (v : TangentSpace PointwiseChart.IC q) :
-    mfderiv PointwiseChart.IC PointwiseChart.IC (pointwiseCylinderMap e z₀ hfit hBL) q v =
+    (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (pointwiseCylinderMap e z₀ hfit hBL) q v =
       (mfderiv (𝓡 2) (𝓡 2) (sphereDiffeo (n := 2) e) q.val.1 v.1, v.2) := by
-  have hinc := (contMDiff_inclusion (I := PointwiseChart.IC) (n := ∞)
+  have hinc := (contMDiff_inclusion (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (n := ∞)
     (roundCylinderImage_bufferedCylinder_le e z₀ hfit hBL)).mdifferentiable (by simp)
   have hax := (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)).contMDiff
     |>.mdifferentiable (by simp)
   rw [pointwiseCylinderMap, mfderiv_comp q (hinc _) (hax _), mfderiv_opens_incl]
-  change mfderiv PointwiseChart.IC PointwiseChart.IC (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)) q v = _
+  change mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel DifferentialGeometry.Geometry.Neck.CylinderModel (roundCylinderRestrict (n := 2) e z₀ (bufferedCylinder d)) q v = _
   exact roundCylinderRestrict_mfderiv e z₀ (bufferedCylinder d) q v
 
 theorem image_pointwiseCylinderMap_controlledCylinder_subset (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3)
@@ -161,9 +160,9 @@ theorem pointwiseChart_apply {L : ℝ} (Φ : openCylinder L → M) (e : Pointwis
   exact pointwiseCylinderMap_val e z₀ hfit hBL q
 
 theorem contMDiff_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff PointwiseChart.IC I ∞ Φ) (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B : ℝ}
+    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) :
-    ContMDiff PointwiseChart.IC I ∞ (pointwiseChart Φ e z₀ hfit hBL) :=
+    ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ (pointwiseChart Φ e z₀ hfit hBL) :=
   hΦ.comp (contMDiff_pointwiseCylinderMap e z₀ hfit hBL)
 
 omit [TopologicalSpace M] in
@@ -174,10 +173,10 @@ theorem injective_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
   hΦ.comp (injective_pointwiseCylinderMap e z₀ hfit hBL)
 
 theorem immersion_pointwiseChart {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff PointwiseChart.IC I ∞ Φ) (hm : ∀ q, Injective (mfderiv PointwiseChart.IC I Φ q))
+    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hm : ∀ q, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ q))
     (e : PointwiseChart.E3 ≃ₗᵢ[ℝ] PointwiseChart.E3) (z₀ : ℝ) {d B : ℝ}
     (hfit : |z₀| + d⁻¹ + 1 ≤ B) (hBL : B < L) (q : bufferedCylinder d) :
-    Injective (mfderiv PointwiseChart.IC I (pointwiseChart Φ e z₀ hfit hBL) q) := by
+    Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I (pointwiseChart Φ e z₀ hfit hBL) q) := by
   have hd := hΦ.mdifferentiable (by simp)
   have hc := (contMDiff_pointwiseCylinderMap e z₀ hfit hBL).mdifferentiable (by simp)
   rw [pointwiseChart, mfderiv_comp q (hd _) (hc _)]

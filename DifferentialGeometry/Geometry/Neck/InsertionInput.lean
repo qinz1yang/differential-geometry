@@ -19,10 +19,9 @@ namespace DifferentialGeometry.Geometry.Neck
 
 abbrev InsertionInput.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : InsertionInput.E3) 1
-abbrev InsertionInput.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen InsertionInput.IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen DifferentialGeometry.Geometry.Neck.CylinderModel O.isOpen)
 
 theorem openCylinder_inv_le_bufferedCylinder (δ : ℝ) :
     openCylinder δ⁻¹ ≤ bufferedCylinder δ := by
@@ -48,7 +47,7 @@ theorem controlledMap_apply (d : normalizedDatum g x₀ δ k) (q : openCylinder 
   rfl
 
 theorem controlledMap_smooth (d : normalizedDatum g x₀ δ k) :
-    ContMDiff InsertionInput.IC I ∞ d.controlledMap :=
+    ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ d.controlledMap :=
   d.smooth.comp (contMDiff_inclusion (openCylinder_inv_le_bufferedCylinder δ))
 
 theorem controlledMap_isOpenEmbedding (d : normalizedDatum g x₀ δ k) :
@@ -57,26 +56,26 @@ theorem controlledMap_isOpenEmbedding (d : normalizedDatum g x₀ δ k) :
     (openCylinder_inv_le_bufferedCylinder δ))
 
 theorem controlledMap_mfderiv (d : normalizedDatum g x₀ δ k) (q : openCylinder δ⁻¹)
-    (v : TangentSpace InsertionInput.IC q) :
-    mfderiv InsertionInput.IC I d.controlledMap q v =
-      mfderiv InsertionInput.IC I d.map (Opens.inclusion (openCylinder_inv_le_bufferedCylinder δ) q) v := by
+    (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledMap q v =
+      mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.map (Opens.inclusion (openCylinder_inv_le_bufferedCylinder δ) q) v := by
   have h := mfderiv_comp q
     (d.smooth.mdifferentiable (by decide) _)
-    ((contMDiff_inclusion (I := InsertionInput.IC) (n := ∞)
+    ((contMDiff_inclusion (I := DifferentialGeometry.Geometry.Neck.CylinderModel) (n := ∞)
       (openCylinder_inv_le_bufferedCylinder δ)).mdifferentiable (by decide) q)
   have hv := congrArg (fun f => f v) h
   simpa only [controlledMap, mfderiv_opens_incl, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.id_apply] using! hv
 
 def controlledMetric (d : normalizedDatum g x₀ δ k) :
-    SmoothRiemannianMetric InsertionInput.IC (openCylinder δ⁻¹) :=
+    SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CylinderModel (openCylinder δ⁻¹) :=
   d.normalizedMetric.restrictOpenOfSubset (openCylinder_inv_le_bufferedCylinder δ)
 
 theorem controlledMetric_inner (d : normalizedDatum g x₀ δ k) (q : openCylinder δ⁻¹)
-    (v w : TangentSpace InsertionInput.IC q) :
+    (v w : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
     d.controlledMetric.inner q v w = metricScalarAt g x₀ *
-      g.inner (d.controlledMap q) (mfderiv InsertionInput.IC I d.controlledMap q v)
-        (mfderiv InsertionInput.IC I d.controlledMap q w) := by
+      g.inner (d.controlledMap q) (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledMap q v)
+        (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledMap q w) := by
   rw [controlledMap_mfderiv, controlledMap_mfderiv]
   exact d.normalizedMetric_inner
     (Opens.inclusion (openCylinder_inv_le_bufferedCylinder δ) q) v w
@@ -105,7 +104,7 @@ theorem controlledMetric_error_lt (d : normalizedDatum g x₀ δ k) :
   exact ⟨q.property.1.le, q.property.2.le⟩
 
 theorem controlledMetric_cylinder_lower (d : normalizedDatum g x₀ δ k) :
-    0 < 1 - Real.sqrt δ ∧ ∀ (q : openCylinder δ⁻¹) (v : TangentSpace InsertionInput.IC q),
+    0 < 1 - Real.sqrt δ ∧ ∀ (q : openCylinder δ⁻¹) (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q),
       (1 - Real.sqrt δ) * (roundCylinderMetric (E := InsertionInput.E3) (n := 2)).inner q.val v v ≤
         d.controlledMetric.inner q v v := by
   constructor
