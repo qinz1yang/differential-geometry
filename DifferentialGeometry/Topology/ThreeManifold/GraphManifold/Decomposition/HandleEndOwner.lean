@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleFaceResidual
+public import DifferentialGeometry.Topology.Separation.ClosedCover
 
 @[expose] public section
 

@@ -100,10 +100,6 @@ theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) 
     DifferentialGeometry.FlatTorus.Tor Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
     fun y _ => FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
 
-theorem euclid_hmetric (a b : E3) :
-    riemannianEDistOf (gE3) a b = ENNReal.ofReal (dist a b) := by
-  rw [DifferentialGeometry.riemannianEDistOf_euclid, dist_eq_norm]
-
 theorem euclid_sec (x : E3) : SectionalBoundedBelowAt (gE3) x 0 := by
   intro v w
   simp only [zero_mul, metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero,
@@ -137,11 +133,11 @@ theorem torAtSmall (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ
   unfold radialConeWitnessAt
   refine ⟨E3, inferInstance, inferInstance, inferInstance,
     weakMetric _ hn (gE3), 0, inferInstance, inferInstance,
-    isRiemannianManifold_weak _ hn (gE3) euclid_hmetric,
+    isRiemannianManifold_weak _ hn (gE3) riemannianEDistOf_euclid,
     weakMetric_sectional _ hn (gE3) euclid_sec,
     fourPointComparison_zero_univ_of_sectional_nonneg (gE3)
-      euclid_hmetric euclid_sec,
-    segments_of_riemannianEDistOf_eq (gE3) euclid_hmetric,
+      riemannianEDistOf_euclid euclid_sec,
+    segments_of_riemannianEDistOf_eq (gE3) riemannianEDistOf_euclid,
     E3, inferInstance, 0, ⟨RadialConeData.ofInnerProductSpace E3⟩, inferInstance,
     fun τ hτ hτ1 => ⟨0, fun R' hR' _ =>
       RadialConeData.nonempty_kleinerLottApprox_rescale_self

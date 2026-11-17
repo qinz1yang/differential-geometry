@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Sets.Opens
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 @[expose] public section
 
@@ -39,5 +41,28 @@ theorem not_mem_relInterior {X : Type*} [TopologicalSpace X] {A S : Set X} {x : 
 theorem relInterior_empty {X : Type*} [TopologicalSpace X] (A : Set X) :
     relInterior A ∅ = ∅ :=
   eq_empty_of_subset_empty ((relInterior_subset A ∅).trans inter_subset_right)
+
+theorem interior_inter_subset_relInt {X : Type*} [TopologicalSpace X] {A S : Set X} :
+    interior S ∩ A ⊆ relInterior A S := by
+  rintro x ⟨hxS, hxA⟩
+  refine ⟨⟨x, hxA⟩, ?_, rfl⟩
+  have hO : IsOpen ((Subtype.val : A → X) ⁻¹' interior S) :=
+    isOpen_interior.preimage continuous_subtype_val
+  exact interior_maximal (preimage_mono interior_subset) hO hxS
+
+theorem relInterior_subtype_iff {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.Opens X}
+    {M Ed : Set X} {x : Q} :
+    (x : X) ∈ relInterior M Ed ↔
+      x ∈ relInterior (Subtype.val ⁻¹' M : Set Q) (Subtype.val ⁻¹' Ed : Set Q) := by
+  unfold relInterior
+  rw [mem_image_interior_preimage_val_iff, mem_image_interior_preimage_val_iff]
+  constructor
+  · rintro ⟨hM, O, hO, hxO, hOE⟩
+    exact ⟨hM, Subtype.val ⁻¹' O, hO.preimage continuous_subtype_val, hxO,
+      fun y hy => hOE ⟨hy.1, hy.2⟩⟩
+  · rintro ⟨hM, O', hO', hxO', hO'E⟩
+    refine ⟨hM, Subtype.val '' O', Q.isOpen.isOpenMap_subtype_val O' hO', ⟨x, hxO', rfl⟩, ?_⟩
+    rintro _ ⟨⟨y, hy, rfl⟩, hyM⟩
+    exact hO'E ⟨hy, hyM⟩
 
 end DifferentialGeometry.Topology

@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 public import Mathlib.NumberTheory.Modular
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 
@@ -9,8 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open UpperHalfPlane Matrix
-open scoped MatrixGroups ComplexConjugate
+open UpperHalfPlane Matrix Filter
+open scoped MatrixGroups ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
@@ -44,6 +46,14 @@ theorem wallSide_two (z : ℍ) : wallSide 2 z = z.re ^ 2 + z.im ^ 2 - z.re / 2 :
   change ‖(z : ℂ) - 1 / 4‖ ^ 2 - 1 / 16 = _
   rw [norm_sub_quarter_sq]
   ring
+
+
+theorem continuous_wallSide (i : Fin 3) : Continuous (wallSide i) := by
+  fin_cases i
+  · exact (funext wallSide_zero).symm ▸ UpperHalfPlane.continuous_re
+  · exact (funext wallSide_one).symm ▸ (continuous_const.sub UpperHalfPlane.continuous_re)
+  · exact (funext wallSide_two).symm ▸ (((UpperHalfPlane.continuous_re.pow 2).add
+      (UpperHalfPlane.continuous_im.pow 2)).sub (UpperHalfPlane.continuous_re.div_const 2))
 
 theorem quarter_le_norm_iff (z : ℍ) : 1 / 4 ≤ ‖(z : ℂ) - 1 / 4‖ ↔ 0 ≤ wallSide 2 z := by
   rw [← sq_le_sq₀ (by norm_num) (norm_nonneg _)]
@@ -150,6 +160,11 @@ theorem val_det_wallReflection (i : Fin 3) : (wallReflection i).det.val = -1 := 
   rw [GeneralLinearGroup.val_det_apply, det_fin_two]
   simp only [wallReflection_apply]
   fin_cases i <;> simp [wallMatrix]
+
+
+theorem det_wallReflection_mul_zero (i : Fin 3) : (wallReflection i * wallReflection 0).det = 1 :=
+  Units.ext (by rw [map_mul, Units.val_mul, val_det_wallReflection, val_det_wallReflection,
+    Units.val_one]; norm_num)
 
 theorem coe_smul_of_det_neg {g : GL (Fin 2) ℝ} (hg : g.det.val < 0) (z : ℍ) :
     ((g • z : ℍ) : ℂ) = conj (num g z / denom g z) := by
@@ -268,6 +283,16 @@ theorem wallReflection_smul_of_mem_wall {i : Fin 3} {z : ℍ} (hz : z ∈ wall i
       linarith
     · rw [im_wallReflection_two_smul, hz]
       simp
+
+
+theorem conj_eq_of_mem_wall {F : ℂ → ℂ}
+    (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
+      ∀ z ∈ V, F ((wallReflection i • z : ℍ) : ℂ) = conj (F z))
+    (i : Fin 3) (z : ℍ) (hz : z ∈ wall i) : conj (F z) = F z := by
+  obtain ⟨V, -, hV, hF⟩ := hwall i
+  have h := hF z (hV hz)
+  rw [wallReflection_smul_of_mem_wall hz] at h
+  exact h.symm
 
 theorem isometry_J_smul : Isometry (fun z : ℍ ↦ J • z) := by
   refine Isometry.of_dist_eq fun z w ↦ ?_
@@ -624,5 +649,41 @@ theorem exists_mem_closure_smul_eq_of_det_eq_one {w : GL (Fin 2) ℝ}
     obtain ⟨γ, hγ, hxγ⟩ := hx
     refine ⟨γ⁻¹, inv_mem hγ, fun z ↦ ?_⟩
     rw [inv_smul_eq_iff, hxγ, smul_inv_smul]
+
+theorem exists_mem_wall_of_im_eq_zero_mem_idealTriangle {F : ℂ → ℂ} {U : Set ℂ}
+    (hU : IsOpen U) (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U)
+    (hF : ContDiffOn ℝ ∞ F U)
+    (hdet : ∀ z : ℍ, z ∈ idealTriangle → (fderiv ℝ F z).det ≠ 0)
+    (him : ∀ z : ℍ, z ∈ idealTriangle → 0 ≤ (F z).im) {z : ℍ} (hz : z ∈ idealTriangle)
+    (h : (F z).im = 0) : ∃ i, z ∈ wall i := by
+  by_contra hcon
+  push Not at hcon
+  have hzI : z ∈ idealTriangleInterior :=
+    (mem_idealTriangleInterior_iff z).2 fun i => pos_wallSide_of_mem_idealTriangle hz (hcon i)
+  have hopen : IsOpen (UpperHalfPlane.coe '' idealTriangleInterior) :=
+    isOpenEmbedding_coe.isOpenMap _ (interior_idealTriangle ▸ isOpen_interior)
+  have hstrict := (hF.contDiffAt (hU.mem_nhds (hΔU z hz))).hasStrictFDerivAt (by decide)
+  have hrange : LinearMap.range (fderiv ℝ F (z : ℂ) : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
+    have hu : IsUnit ((fderiv ℝ F (z : ℂ)) : ℂ →ₗ[ℝ] ℂ) :=
+      (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (hdet z hz))
+    exact (LinearMap.isUnit_iff_range_eq_top _).1 hu
+  have hmem : F '' (UpperHalfPlane.coe '' idealTriangleInterior) ∈ 𝓝 (F z) := by
+    rw [← hstrict.map_nhds_eq_of_surj hrange]
+    exact Filter.image_mem_map (hopen.mem_nhds ⟨z, hzI, rfl⟩)
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hmem
+  have hv : F z - ((ε / 2 : ℝ) : ℂ) * Complex.I ∈ Metric.ball (F z) ε := by
+    rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
+      mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
+    linarith
+  obtain ⟨-, ⟨y, hy, rfl⟩, hyv⟩ := hball hv
+  have hy0 := him y (idealTriangleInterior_subset hy)
+  rw [hyv] at hy0
+  simp [h] at hy0
+  linarith
+
+theorem modularT_inv_smul_eq_wallReflection_zero {z : ℍ} (hz : z ∈ wall 1) :
+    ModularGroup.T⁻¹ • z = wallReflection 0 • z := by
+  rw [inv_smul_eq_iff, ← wallReflection_one_mul_zero_smul_eq, mul_smul, wallReflection_smul_smul,
+    wallReflection_smul_of_mem_wall hz]
 
 end DifferentialGeometry.Geometry.Hyperbolic

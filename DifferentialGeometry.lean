@@ -20513,6 +20513,7 @@ public import DifferentialGeometry.Geometry.Metric.Isometry.TransitionSubconverg
 public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 public import DifferentialGeometry.Geometry.Metric.JoinJets
 public import DifferentialGeometry.Geometry.Metric.Klein.Defs
+public import DifferentialGeometry.Geometry.Metric.Klein.Distance
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
@@ -28808,6 +28809,7 @@ public import DifferentialGeometry.Topology.Schoenflies.SphereCompression
 public import DifferentialGeometry.Topology.Semicontinuity
 public import DifferentialGeometry.Topology.Semicontinuity.Infimum
 public import DifferentialGeometry.Topology.Semicontinuity.Sequential
+public import DifferentialGeometry.Topology.Separation.ClosedCover
 public import DifferentialGeometry.Topology.Separation.ComplementPair
 public import DifferentialGeometry.Topology.Separation.FiniteCompact
 public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation

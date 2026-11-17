@@ -21,10 +21,6 @@ theorem pantsU₄_eq_triangleU₄ : pantsU₄ = Geometry.Hyperbolic.triangleU₄
 theorem pantsGroup_eq_closure : pantsGroup = Subgroup.closure {ModularGroup.T, Geometry.Hyperbolic.triangleU₄} :=
   rfl
 
-theorem det_wallReflection_mul_zero (i : Fin 3) : (Geometry.Hyperbolic.wallReflection i * Geometry.Hyperbolic.wallReflection 0).det = 1 :=
-  Units.ext (by rw [map_mul, Units.val_mul, Geometry.Hyperbolic.val_det_wallReflection, Geometry.Hyperbolic.val_det_wallReflection,
-    Units.val_one]; norm_num)
-
 theorem exists_pantsGroup_smul_eq {w : GL (Fin 2) ℝ} (hw : w ∈ Geometry.Hyperbolic.triangleGroup) (hdet : w.det = 1) :
     ∃ γ ∈ pantsGroup, ∀ z : ℍ, w • z = γ • z :=
   Geometry.Hyperbolic.exists_mem_closure_smul_eq_of_det_eq_one hw hdet
@@ -35,9 +31,9 @@ theorem exists_triangleGroup_smul_eq {γ : SL(2, ℤ)} (hγ : γ ∈ pantsGroup)
   | mem x hx =>
     rcases hx with rfl | rfl
     · exact ⟨_, mul_mem (Geometry.Hyperbolic.wallReflection_mem_triangleGroup 1) (Geometry.Hyperbolic.wallReflection_mem_triangleGroup 0),
-        det_wallReflection_mul_zero 1, fun z => (Geometry.Hyperbolic.wallReflection_one_mul_zero_smul_eq z).symm⟩
+        Geometry.Hyperbolic.det_wallReflection_mul_zero 1, fun z => (Geometry.Hyperbolic.wallReflection_one_mul_zero_smul_eq z).symm⟩
     · exact ⟨_, mul_mem (Geometry.Hyperbolic.wallReflection_mem_triangleGroup 2) (Geometry.Hyperbolic.wallReflection_mem_triangleGroup 0),
-        det_wallReflection_mul_zero 2, fun z => (Geometry.Hyperbolic.wallReflection_two_mul_zero_smul_eq z).symm⟩
+        Geometry.Hyperbolic.det_wallReflection_mul_zero 2, fun z => (Geometry.Hyperbolic.wallReflection_two_mul_zero_smul_eq z).symm⟩
   | one => exact ⟨1, Subgroup.one_mem _, map_one _, fun z => by rw [one_smul, one_smul]⟩
   | mul x y _ _ hx hy =>
     obtain ⟨w, hw, hdw, hxw⟩ := hx
@@ -102,11 +98,6 @@ theorem mem_wall_of_smul_mem_reflected {γ : SL(2, ℤ)} (hγ : γ ∈ pantsGrou
     rw [mul_smul, ← hγw] at h1
     have h' := congrArg (fun u : ℍ => Geometry.Hyperbolic.wallReflection 0 • u) h1
     simpa only [Geometry.Hyperbolic.wallReflection_smul_smul] using h'
-
-theorem modularT_inv_smul_of_mem_wall_one {z : ℍ} (hz : z ∈ Geometry.Hyperbolic.wall 1) :
-    ModularGroup.T⁻¹ • z = Geometry.Hyperbolic.wallReflection 0 • z := by
-  rw [inv_smul_eq_iff, ← Geometry.Hyperbolic.wallReflection_one_mul_zero_smul_eq, mul_smul, Geometry.Hyperbolic.wallReflection_smul_smul,
-    Geometry.Hyperbolic.wallReflection_smul_of_mem_wall hz]
 
 theorem pantsU₄_inv_smul_of_mem_wall_two {z : ℍ} (hz : z ∈ Geometry.Hyperbolic.wall 2) :
     pantsU₄⁻¹ • z = Geometry.Hyperbolic.wallReflection 0 • z := by

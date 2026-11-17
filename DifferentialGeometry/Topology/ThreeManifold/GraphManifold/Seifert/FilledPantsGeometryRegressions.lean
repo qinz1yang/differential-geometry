@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryMap
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+public import DifferentialGeometry.Geometry.Hyperbolic.IdealTriangle
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Pi
@@ -118,11 +120,11 @@ variable (C : SeifertBlockCharts W d) (h0 : d.fillingCount = 0) (hk : d.k = 3)
 
 def coreChartFold : (⊤ : TopologicalSpace.Opens ModelCoordinates) → W.pieceInterior ⊤ :=
   C.foldThroughProduct ⊤ (coreFoldMap F)
-    (fun p _ => coreFoldMap_mem_planarOpen hk (core_conj_of_mem_wall hwall) hbij p)
+    (fun p _ => coreFoldMap_mem_planarOpen hk (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall) hbij p)
 
 def coreChartQuotientMap : PantsQuotient → W.pieceInterior ⊤ :=
-  C.throughProduct (coreQuotientMap (core_conj_of_mem_wall hwall))
-    (coreQuotientMap_mem_planarOpen hk (core_conj_of_mem_wall hwall) hbij)
+  C.throughProduct (coreQuotientMap (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall))
+    (coreQuotientMap_mem_planarOpen hk (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall) hbij)
 
 theorem coreChartFold_eq (p : (⊤ : TopologicalSpace.Opens ModelCoordinates)) :
     coreChartFold C hk hwall hbij p =
@@ -132,10 +134,10 @@ theorem coreChartFold_eq (p : (⊤ : TopologicalSpace.Opens ModelCoordinates)) :
 include hU hΔU hF hdet in
 theorem injective_coreChartQuotientMap :
     Function.Injective (coreChartQuotientMap C hk hwall hbij) := by
-  have hreal := core_conj_of_mem_wall hwall
+  have hreal := Geometry.Hyperbolic.conj_eq_of_mem_wall hwall
   have him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
   have hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i := fun z hz h =>
-    core_exists_mem_wall_of_im_eq_zero hU hΔU hF hdet him hz h
+    Geometry.Hyperbolic.exists_mem_wall_of_im_eq_zero_mem_idealTriangle hU hΔU hF hdet him hz h
   intro q q' h
   exact injective_coreQuotientMap hreal hbij.injOn him hwim
     ((C.throughProduct_eq_iff _ _).1 h)
@@ -145,7 +147,7 @@ theorem surjective_coreChartQuotientMap :
     Function.Surjective (coreChartQuotientMap C hk hwall hbij) := by
   intro x
   obtain ⟨y, rfl⟩ := C.exists_chartProductMap_eq (C.exists_mem_productRegion h0 x)
-  obtain ⟨q, hq⟩ := exists_coreQuotientMap_eq hk (core_conj_of_mem_wall hwall) hbij y
+  obtain ⟨q, hq⟩ := exists_coreQuotientMap_eq hk (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall) hbij y
   exact ⟨q, C.throughProduct_eq_chartProductMap _ _ hq⟩
 
 include h0 in
@@ -184,10 +186,10 @@ theorem coreChartFold_pair (y y' : (⊤ : TopologicalSpace.Opens ModelCoordinate
           (V : Set ModelCoordinates) ⊆ (⊤ : TopologicalSpace.Opens ModelCoordinates) ∧
           Set.MapsTo γ (V : Set ModelCoordinates) (⊤ : TopologicalSpace.Opens ModelCoordinates) ∧
           ∀ z ∈ V, coreFoldMap F (γ z) = coreFoldMap F z := by
-  have hreal := core_conj_of_mem_wall hwall
+  have hreal := Geometry.Hyperbolic.conj_eq_of_mem_wall hwall
   have him : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 ≤ (F z).im := fun z hz => (hbij.mapsTo hz).2
   have hwim : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (F z).im = 0 → ∃ i, z ∈ Hyperbolic.wall i := fun z hz h =>
-    core_exists_mem_wall_of_im_eq_zero hU hΔU hF hdet him hz h
+    Geometry.Hyperbolic.exists_mem_wall_of_im_eq_zero_mem_idealTriangle hU hΔU hF hdet him hz h
   have hq : (Quotient.mk'' (y : ModelCoordinates) : PantsQuotient) =
       Quotient.mk'' (y' : ModelCoordinates) :=
     injective_coreQuotientMap hreal hbij.injOn him hwim h
@@ -196,17 +198,6 @@ theorem coreChartFold_pair (y y' : (⊤ : TopologicalSpace.Opens ModelCoordinate
     trivial, fun _ _ => trivial, fun _ _ => trivial, fun z _ => coreFoldMap_smul hreal γ⁻¹ z⟩
   change γ⁻¹ • (y : ModelCoordinates) = y'
   rw [inv_smul_eq_iff, hγ]
-
-theorem localPullMetric_congr_fun {E E' H H' M M' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H] [TopologicalSpace H']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [TopologicalSpace M']
-    [ChartedSpace H' M'] [IsManifold J ∞ M'] (g : SmoothRiemannianMetric J M') {f f' : M → M'}
-    (hf : IsLocalDiffeomorph I J ∞ f) (hf' : IsLocalDiffeomorph I J ∞ f') (h : f = f') :
-    localPullMetric g f hf = localPullMetric g f' hf' := by
-  cases h
-  rfl
 
 def unfilledCoreInteriorGeometryOfCharts : W.InteriorGeometry ⊤ := by
   letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)

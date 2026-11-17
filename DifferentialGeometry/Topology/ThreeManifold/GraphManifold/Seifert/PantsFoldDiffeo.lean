@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -171,11 +172,6 @@ theorem range_pantsFold (hI : PantsFoldImageBound) (hB : PantsFoldCoreBijective)
       rw [pantsFold_wallReflection_smul, pantsFold_of_mem_idealTriangle hz, hzu,
         Complex.conj_conj]
 
-theorem injective_of_det_pos {f : ℂ →L[ℝ] ℂ} (h : 0 < f.det) : Function.Injective f := by
-  have hu : IsUnit (f : ℂ →ₗ[ℝ] ℂ) :=
-    (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h.ne')
-  exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu)
-
 theorem pantsFold_ofComplex_eventuallyEq {u : ℂ} (hu : 0 < u.im) :
     ∀ᶠ v in 𝓝 u, pantsFold (ofComplex v) = foldSign (foldChoice ⟨u, hu⟩)
       (foldCore ((foldChoice ⟨u, hu⟩ • ofComplex v : ℍ) : ℂ)) := by
@@ -196,7 +192,7 @@ theorem exists_hasFDerivAt_foldSign (w : GL (Fin 2) ℝ) :
 
 theorem injective_smulFDeriv (g : GL (Fin 2) ℝ) (z : ℍ) : Function.Injective (smulFDeriv g z) := by
   have hc : (g.det.val : ℂ) / denom g z ^ 2 ≠ 0 :=
-    div_ne_zero (by exact_mod_cast val_det_ne_zero g) (pow_ne_zero 2 (denom_ne_zero g z))
+    div_ne_zero (by exact_mod_cast g.det.ne_zero) (pow_ne_zero 2 (denom_ne_zero g z))
   intro a b hab
   simp only [smulFDeriv, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.toSpanSingleton_apply,

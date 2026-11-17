@@ -197,6 +197,17 @@ noncomputable def localPullMetric
     rw [← hf.mfderivToContinuousLinearEquiv_coe Local.infty_ne_zero]
     exact (hf.mfderivToContinuousLinearEquiv Local.infty_ne_zero x).injective
 
+theorem localPullMetric_congr_fun {E E' H H' M M' : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    [TopologicalSpace H] [TopologicalSpace H']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [TopologicalSpace M']
+    [ChartedSpace H' M'] [IsManifold J ∞ M'] (g : SmoothRiemannianMetric J M') {f f' : M → M'}
+    (hf : IsLocalDiffeomorph I J ∞ f) (hf' : IsLocalDiffeomorph I J ∞ f') (h : f = f') :
+    localPullMetric g f hf = localPullMetric g f' hf' := by
+  cases h
+  rfl
+
 omit [FiniteDimensional ℝ F] in
 theorem localPullMetric_eq_pullback [T2Space M]
     (g : SmoothRiemannianMetric J N) (f : M → N)

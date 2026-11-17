@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
+public import DifferentialGeometry.Geometry.Hyperbolic.IdealTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
 
 @[expose] public section
@@ -357,12 +359,9 @@ theorem foldSign_conj (w : GL (Fin 2) ℝ) (u : ℂ) : foldSign w (conj u) = con
   unfold foldSign
   split_ifs <;> rfl
 
-theorem val_det_ne_zero (w : GL (Fin 2) ℝ) : w.det.val ≠ 0 :=
-  w.det.ne_zero
-
 theorem foldSign_mul_of_det_neg {w v : GL (Fin 2) ℝ} (hv : v.det.val < 0) (u : ℂ) :
     foldSign (w * v) u = conj (foldSign w u) := by
-  have hw := val_det_ne_zero w
+  have hw := w.det.ne_zero
   unfold foldSign
   rw [map_mul, Units.val_mul]
   rcases hw.lt_or_gt with h | h
@@ -374,7 +373,7 @@ theorem foldSign_mul_of_det_neg {w v : GL (Fin 2) ℝ} (hv : v.det.val < 0) (u :
 
 theorem foldSign_mul_of_det_pos {w v : GL (Fin 2) ℝ} (hv : 0 < v.det.val) (u : ℂ) :
     foldSign (w * v) u = foldSign w u := by
-  have hw := val_det_ne_zero w
+  have hw := w.det.ne_zero
   unfold foldSign
   rw [map_mul, Units.val_mul]
   rcases hw.lt_or_gt with h | h
@@ -448,13 +447,6 @@ theorem pantsFold_smul {γ : SL(2, ℤ)} (hγ : γ ∈ pantsGroup) (z : ℍ) :
     foldSign_mul_of_det_pos (by rw [map_inv, hdet, inv_one, Units.val_one]; norm_num)]
   rfl
 
-theorem continuous_wallSide (i : Fin 3) : Continuous (Geometry.Hyperbolic.wallSide i) := by
-  fin_cases i
-  · exact (funext Geometry.Hyperbolic.wallSide_zero).symm ▸ UpperHalfPlane.continuous_re
-  · exact (funext Geometry.Hyperbolic.wallSide_one).symm ▸ (continuous_const.sub UpperHalfPlane.continuous_re)
-  · exact (funext Geometry.Hyperbolic.wallSide_two).symm ▸ (((UpperHalfPlane.continuous_re.pow 2).add
-      (UpperHalfPlane.continuous_im.pow 2)).sub (UpperHalfPlane.continuous_re.div_const 2))
-
 theorem continuous_cuspHeight (j : Fin 3) : Continuous (fun z : ℍ => cuspHeight j z) := by
   have hre := UpperHalfPlane.continuous_re
   have him := UpperHalfPlane.continuous_im
@@ -489,7 +481,7 @@ theorem pantsFold_eventuallyEq (z₀ : ℍ) :
   · have hev : ∀ᶠ z in 𝓝 z₀, ∀ i, 0 < Geometry.Hyperbolic.wallSide i (w₀ • z) := by
       rw [Filter.eventually_all]
       intro i
-      exact ((continuous_wallSide i).comp hc).continuousAt.eventually (lt_mem_nhds (hint i))
+      exact ((Geometry.Hyperbolic.continuous_wallSide i).comp hc).continuousAt.eventually (lt_mem_nhds (hint i))
     exact hev.mono fun z hz =>
       pantsFold_eq hw₀ ((Geometry.Hyperbolic.mem_idealTriangle_iff _).2 fun i => (hz i).le)
   · obtain ⟨i, hi⟩ := not_forall.mp hint
@@ -509,7 +501,7 @@ theorem pantsFold_eventuallyEq (z₀ : ℍ) :
       intro j
       by_cases hj : j = i
       · exact Filter.Eventually.of_forall fun z h => absurd hj h
-      · exact (((continuous_wallSide j).comp hc).continuousAt.eventually
+      · exact (((Geometry.Hyperbolic.continuous_wallSide j).comp hc).continuousAt.eventually
           (lt_mem_nhds (hother j hj))).mono fun z hz _ => hz
     have e2 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < Geometry.Hyperbolic.wallSide j (Geometry.Hyperbolic.wallReflection i • w₀ • z) := by
       rw [Filter.eventually_all]
@@ -519,7 +511,7 @@ theorem pantsFold_eventuallyEq (z₀ : ℍ) :
       · have h0 : 0 < Geometry.Hyperbolic.wallSide j (Geometry.Hyperbolic.wallReflection i • w₀ • z₀) := by
           rw [hfix]
           exact hother j hj
-        exact (((continuous_wallSide j).comp hc2).continuousAt.eventually
+        exact (((Geometry.Hyperbolic.continuous_wallSide j).comp hc2).continuousAt.eventually
           (lt_mem_nhds h0)).mono fun z hz _ => hz
     have e3 : ∀ᶠ z in 𝓝 z₀, w₀ • z ∈ wallNbhd i := by
       have h1 := (((continuous_cuspHeight i).comp hc).continuousAt.eventually
@@ -620,24 +612,6 @@ theorem cuspRadius_pos (j : Fin 3) (t : ℝ) : 0 < cuspRadius j t := by
   fin_cases j
   exacts [holeRadius_pos t, holeRadius_pos t, outerRadius_pos t]
 
-theorem sin_two_pi_mul_nonneg {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1 / 2) :
-    0 ≤ Real.sin (2 * Real.pi * t) :=
-  Real.sin_nonneg_of_nonneg_of_le_pi (by positivity) (by nlinarith [Real.pi_pos])
-
-theorem sin_two_pi_mul_pos {t : ℝ} (h0 : 0 < t) (h1 : t < 1 / 2) :
-    0 < Real.sin (2 * Real.pi * t) :=
-  Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])
-
-theorem sin_two_pi_mul_nonpos {t : ℝ} (h0 : t ≤ 0) (h1 : -(1 / 2) ≤ t) :
-    Real.sin (2 * Real.pi * t) ≤ 0 :=
-  Real.sin_nonpos_of_nonpos_of_neg_pi_le (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos])
-
-theorem sin_two_pi_mul_neg {t : ℝ} (h0 : t < 0) (h1 : -(1 / 2) < t) :
-    Real.sin (2 * Real.pi * t) < 0 := by
-  have h := sin_two_pi_mul_pos (t := -t) (by linarith) (by linarith)
-  rw [mul_neg, Real.sin_neg] at h
-  linarith
-
 theorem cuspModel_im_nonneg {z : ℍ} (hz : z ∈ Geometry.Hyperbolic.idealTriangle) (j : Fin 3) :
     0 ≤ (cuspModel j z).im := by
   obtain ⟨h0, h1, h2⟩ := hz
@@ -648,17 +622,17 @@ theorem cuspModel_im_nonneg {z : ℍ} (hz : z ∈ Geometry.Hyperbolic.idealTrian
   fin_cases j
   · simp only [Fin.zero_eta, cuspSign, cuspCoord_zero_re, coe_re, coe_im, one_mul] at hr ⊢
     have hD : 0 < (4 * z.re - 2) ^ 2 + (4 * z.im) ^ 2 := by positivity
-    refine mul_nonneg hr.le (sin_two_pi_mul_nonneg (div_nonneg (by linarith) hD.le) ?_)
+    refine mul_nonneg hr.le (Real.sin_two_mul_pi_mul_nonneg (div_nonneg (by linarith) hD.le) ?_)
     rw [div_le_iff₀ hD]
     nlinarith
   · simp only [Fin.mk_one, cuspSign, cuspCoord_one_re, coe_re, coe_im] at hr ⊢
     have hD : 0 < (4 * z.re) ^ 2 + (4 * z.im) ^ 2 := by positivity
-    have hs := sin_two_pi_mul_nonpos (t := -(4 * z.re) / ((4 * z.re) ^ 2 + (4 * z.im) ^ 2))
+    have hs := Real.sin_two_mul_pi_mul_nonpos (t := -(4 * z.re) / ((4 * z.re) ^ 2 + (4 * z.im) ^ 2))
       (div_nonpos_of_nonpos_of_nonneg (by linarith) hD.le)
       (by rw [le_div_iff₀ hD]; nlinarith)
     nlinarith
   · simp only [Fin.reduceFinMk, cuspSign, cuspCoord_two_re, coe_re] at hr ⊢
-    have hs := sin_two_pi_mul_nonpos (t := -z.re) (by linarith) (by linarith)
+    have hs := Real.sin_two_mul_pi_mul_nonpos (t := -z.re) (by linarith) (by linarith)
     nlinarith
 
 theorem cuspModel_im_pos {z : ℍ} (hz : ∀ i, 0 < Geometry.Hyperbolic.wallSide i z) (j : Fin 3) :
@@ -675,17 +649,17 @@ theorem cuspModel_im_pos {z : ℍ} (hz : ∀ i, 0 < Geometry.Hyperbolic.wallSide
   fin_cases j
   · simp only [Fin.zero_eta, cuspSign, cuspCoord_zero_re, coe_re, coe_im, one_mul] at hr ⊢
     have hD : 0 < (4 * z.re - 2) ^ 2 + (4 * z.im) ^ 2 := by positivity
-    refine mul_pos hr (sin_two_pi_mul_pos (div_pos (by linarith) hD) ?_)
+    refine mul_pos hr (Real.sin_two_mul_pi_mul_pos (div_pos (by linarith) hD) ?_)
     rw [div_lt_iff₀ hD]
     nlinarith
   · simp only [Fin.mk_one, cuspSign, cuspCoord_one_re, coe_re, coe_im] at hr ⊢
     have hD : 0 < (4 * z.re) ^ 2 + (4 * z.im) ^ 2 := by positivity
-    have hs := sin_two_pi_mul_neg (t := -(4 * z.re) / ((4 * z.re) ^ 2 + (4 * z.im) ^ 2))
+    have hs := Real.sin_two_mul_pi_mul_neg (t := -(4 * z.re) / ((4 * z.re) ^ 2 + (4 * z.im) ^ 2))
       (div_neg_of_neg_of_pos (by linarith) hD)
       (by rw [lt_div_iff₀ hD]; nlinarith)
     nlinarith
   · simp only [Fin.reduceFinMk, cuspSign, cuspCoord_two_re, coe_re] at hr ⊢
-    have hs := sin_two_pi_mul_neg (t := -z.re) (by linarith) (by linarith)
+    have hs := Real.sin_two_mul_pi_mul_neg (t := -z.re) (by linarith) (by linarith)
     nlinarith
 
 theorem foldCore_im (z : ℂ) :
@@ -737,7 +711,7 @@ theorem exists_mem_pantsGroup_smul_eq_of_pantsFold_eq
     refine ⟨(foldChoice z')⁻¹ * foldChoice z, mul_mem (inv_mem hw') hw, ?_, ?_⟩
     · refine Units.val_eq_one.mp ?_
       rw [map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val, hd,
-        inv_mul_cancel₀ (val_det_ne_zero _)]
+        inv_mul_cancel₀ (foldChoice z').det.ne_zero]
     · rw [mul_smul, heq, inv_smul_smul]
   have hwall (heq : foldChoice z • z = foldChoice z' • z') (i : Fin 3)
       (hiw : foldChoice z • z ∈ Geometry.Hyperbolic.wall i)
@@ -748,7 +722,7 @@ theorem exists_mem_pantsGroup_smul_eq_of_pantsFold_eq
     · refine Units.val_eq_one.mp ?_
       rw [map_mul, map_mul, map_inv, Units.val_mul, Units.val_mul, Units.val_inv_eq_inv_val,
         Geometry.Hyperbolic.val_det_wallReflection, hd]
-      have := val_det_ne_zero (foldChoice z')
+      have := (foldChoice z').det.ne_zero
       field_simp
     · rw [mul_smul, mul_smul, Geometry.Hyperbolic.wallReflection_smul_of_mem_wall hiw, heq, inv_smul_smul]
   rcases Geometry.Hyperbolic.val_det_eq_one_or_of_mem_triangleGroup hw with hd | hd <;>

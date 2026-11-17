@@ -24,21 +24,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem relInt_open {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.Opens X}
-    {M Ed : Set X} {x : Q} :
-    (x : X) ∈ Topology.relInterior M Ed ↔
-      x ∈ Topology.relInterior (Subtype.val ⁻¹' M : Set Q) (Subtype.val ⁻¹' Ed : Set Q) := by
-  unfold Topology.relInterior
-  rw [mem_image_interior_preimage_val_iff, mem_image_interior_preimage_val_iff]
-  constructor
-  · rintro ⟨hM, O, hO, hxO, hOE⟩
-    exact ⟨hM, Subtype.val ⁻¹' O, hO.preimage continuous_subtype_val, hxO,
-      fun y hy => hOE ⟨hy.1, hy.2⟩⟩
-  · rintro ⟨hM, O', hO', hxO', hO'E⟩
-    refine ⟨hM, Subtype.val '' O', Q.isOpen.isOpenMap_subtype_val O' hO', ⟨x, hxO', rfl⟩, ?_⟩
-    rintro _ ⟨⟨y, hy, rfl⟩, hyM⟩
-    exact hO'E ⟨hy, hyM⟩
-
 theorem exists_cornerRank_descended_of_local {A : SmoothDecompositionGeometry W E}
     {D : CutChoice A} {R : CutRows A D} {F : JunctionFaceFacts A D R}
     {G : JunctionRimFacts A D R} (e : R.edge.EdgeEnd) (d : CornerDescent F G e)
@@ -96,7 +81,7 @@ theorem exists_cornerRank_descended_of_local {A : SmoothDecompositionGeometry W 
         rw [hT] at h2
         exact sub_nonpos.1 h2
     · have hreg := Set.ext_iff.1 (D.region_circleBundleOfCut_eq_M₃ R.circleFacts) (x : W.Carrier)
-      have hrel := relInt_open (Q := R.circle.domain) (M := D.M₂) (Ed := D.edgeSet) (x := x)
+      have hrel := relInterior_subtype_iff (Q := R.circle.domain) (M := D.M₂) (Ed := D.edgeSet) (x := x)
       have hk := (hres x hx.2).2
       change x ∈ (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain) \
         Topology.relInterior (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain)

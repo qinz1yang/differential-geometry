@@ -266,7 +266,7 @@ theorem im_eq_zero_of_boundary {F : ℂ → ℂ}
     rw [Geometry.Hyperbolic.norm_eq_quarter_iff, Geometry.Hyperbolic.wallSide_two]
     exact h.symm
   obtain ⟨i, hi⟩ := hreal
-  have := core_conj_of_mem_wall hwall i p hi
+  have := Geometry.Hyperbolic.conj_eq_of_mem_wall hwall i p hi
   rw [hp] at this
   exact Complex.conj_eq_iff_im.1 this
 

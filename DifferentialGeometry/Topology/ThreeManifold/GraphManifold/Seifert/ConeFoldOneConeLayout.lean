@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldLayout
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 
 @[expose] public section
 
@@ -619,23 +620,6 @@ theorem lt_foldPhiA_of_sinhN_gt {z : ℂ} (hz : z ∈ σ.domOne) (he : σ.etaOne
     Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) (by linarith) (by linarith)
   linarith
 
-theorem abs_sub_lt_pi_div_two_of_cos_pos {φ θ : ℝ} (hφ : φ ∈ Set.Ioo (-Real.pi) Real.pi)
-    (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2) (hc : 0 < Real.cos (θ - φ)) :
-    |θ - φ| < Real.pi / 2 := by
-  rw [abs_lt]
-  constructor
-  · by_contra hle
-    push Not at hle
-    have : Real.cos (θ - φ) ≤ 0 := by
-      rw [← Real.cos_neg]
-      exact Real.cos_nonpos_of_pi_div_two_le_of_le (by linarith) (by linarith [hφ.2])
-    linarith
-  · by_contra hle
-    push Not at hle
-    have : Real.cos (θ - φ) ≤ 0 :=
-      Real.cos_nonpos_of_pi_div_two_le_of_le hle (by linarith [hφ.1])
-    linarith
-
 include h₁ h₂ in
 theorem foldPhiB_lt_of_band {z : ℂ} (hz : z ∈ σ.domOne) (ha : σ.foldA₁ ≤ σ.etaOne z)
     (hc : 0 < (exp (-(σ.θ₁ * I)) * σ.discOne z).re) (hs : |σ.sinhN z| < 1 / 80) :
@@ -651,7 +635,7 @@ theorem foldPhiB_lt_of_band {z : ℂ} (hz : z ∈ σ.domOne) (ha : σ.foldA₁ �
   have hr : 0 < ‖σ.discOne z‖ := norm_pos_iff.2 (σ.discOne_ne_zero hz)
   rw [σ.rotRe_eq_polar hz] at hc
   have hcos : 0 < Real.cos (σ.θ₁ - discAngle (σ.discOne z)) := pos_of_mul_pos_right hc hr.le
-  have hab := abs_sub_lt_pi_div_two_of_cos_pos hm σ.θ₁_pos σ.θ₁_le hcos
+  have hab := Real.abs_sub_lt_pi_div_two_of_cos_pos hm σ.θ₁_pos σ.θ₁_le hcos
   rw [σ.sinhN_eq_sinhRad hz, abs_mul, abs_of_pos (lt_of_lt_of_le hRpos hmono)] at hs
   have hsin : |Real.sin (σ.θ₁ - discAngle (σ.discOne z))| < Real.sin (σ.θ₁ - σ.foldPhiB) := by
     rw [σ.sin_sub_foldPhiB h₁ h₂]
