@@ -305,6 +305,46 @@ theorem exists_iterated_ds_tensor_unitTangent_bound
     (fun y => A t (γ y t) (fun _ => unitTangent (g t) (fun z => γ z t) y)) x| ≤ _
   exact (hC x t ht).trans (le_max_right _ _)
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
+theorem curve_inner_contDiff (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
+    (V W : ∀ x, TangentSpace I (gamma x))
+    (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
+    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun x => TotalSpace.mk' E (gamma x) (V x)))
+    (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun x => TotalSpace.mk' E (gamma x) (W x))) :
+    ContDiff ℝ ∞ (fun x => g.inner (gamma x) (V x) (W x)) := by
+  have htotal : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
+      (fun x => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ)
+        (gamma x) (g.inner (gamma x) (V x) (W x))) := by
+    apply ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
+    · exact g.contMDiff.comp hg
+    · exact hV
+    · exact hW
+  apply contMDiff_iff_contDiff.mp
+  intro x
+  have hx := htotal x
+  simp only [contMDiffAt_totalSpace] at hx
+  exact hx.2
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
+theorem curve_velocity_contMDiff (gamma : ℝ → M)
+    (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma) :
+    ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun x => TotalSpace.mk' E (gamma x) (mfderiv 𝓘(ℝ, ℝ) I gamma x (1 : ℝ))) := by
+  have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
+      (fun x : ℝ => TotalSpace.mk' ℝ
+        (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ)) := by
+    intro x
+    rw [contMDiffAt_totalSpace]
+    refine ⟨contMDiffAt_id, ?_⟩
+    simpa only [trivializationAt_model_space_apply] using
+      (contMDiffAt_const (c := (1 : ℝ)))
+  change ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
+    (tangentMap 𝓘(ℝ, ℝ) I gamma ∘ fun x : ℝ =>
+      TotalSpace.mk' ℝ (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ))
+  exact (hg.contMDiff_tangentMap (le_refl _)).comp hunit
+
 end DifferentialGeometry.Geometry.Curve.TensorJetBounds
 
 end

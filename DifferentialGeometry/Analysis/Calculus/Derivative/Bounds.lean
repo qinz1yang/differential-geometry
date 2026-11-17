@@ -115,4 +115,22 @@ theorem abs_derivWithin_Iic_le_mul_sq_of_interior_bound
   · rw [derivWithin_zero_of_not_differentiableWithinAt hd, abs_zero]
     exact ge_of_tendsto hg (hb.mono fun r hr => (norm_nonneg (deriv f r)).trans hr)
 
+theorem deriv_inv_mul_nonpos_of_eq_zero {σ φ : ℝ → ℝ} {x₀ L : ℝ}
+    (hσ : ContinuousAt σ x₀) (hσpos : 0 < σ x₀)
+    (hφ0 : φ x₀ = 0) (hφ : HasDerivAt φ L x₀) (hL : L ≤ 0) :
+    deriv (fun y => (σ y)⁻¹ * φ y) x₀ ≤ 0 := by
+  have hderiv : HasDerivAt (fun y => (σ y)⁻¹ * φ y) ((σ x₀)⁻¹ * L) x₀ := by
+    rw [hasDerivAt_iff_tendsto_slope]
+    have h1 : Tendsto (fun y => (σ y)⁻¹) (𝓝[≠] x₀) (𝓝 ((σ x₀)⁻¹)) :=
+      (hσ.inv₀ (ne_of_gt hσpos)).tendsto.mono_left inf_le_left
+    have h2 : Tendsto (fun y => (φ y - φ x₀) / (y - x₀)) (𝓝[≠] x₀) (𝓝 L) := by
+      simpa only [slope_fun_def_field] using hφ.tendsto_slope
+    refine Tendsto.congr' ?_ (h1.mul h2)
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    simp only [slope_def_field]
+    rw [hφ0]
+    ring
+  rw [hderiv.deriv]
+  exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr hσpos.le) hL
+
 end DifferentialGeometry.Analysis

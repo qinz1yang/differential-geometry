@@ -3,7 +3,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Analysis.Integration.Periodic
 public import DifferentialGeometry.Analysis.Integration.WeightedComparison
 
@@ -1711,83 +1713,6 @@ private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannian
     (fun x => c.X x t) (fun x => c.X x t) hγ hX hX
   exact hinner.sqrt (fun x => ne_of_gt ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)))
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] hBoundary in
-theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
-    (hmax : IsLocalMax G x₀) (hG : ContDiffAt ℝ 2 G x₀) :
-    deriv (deriv G) x₀ ≤ 0 := by
-  by_contra hcon
-  rw [not_le] at hcon
-  have hd0 : deriv G x₀ = 0 := hmax.deriv_eq_zero
-  have h2 : HasDerivAt (deriv G) (deriv (deriv G) x₀) x₀ :=
-    ((hG.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasDerivAt
-  have hEv : ∀ᶠ y in 𝓝 x₀, y ≠ x₀ → deriv (deriv G) x₀ / 2 < slope (deriv G) x₀ y := by
-    exact eventually_nhdsWithin_iff.mp
-      (h2.tendsto_slope.eventually (eventually_gt_nhds (by linarith)))
-  obtain ⟨δ, hδpos, hδ⟩ := Metric.eventually_nhds_iff.mp hEv
-  obtain ⟨ε, hεpos, hε⟩ := Metric.eventually_nhds_iff.mp hmax
-  obtain ⟨v, hvopen, hvmem, hvCD⟩ :=
-    (hG.contDiffWithinAt (s := univ)).contDiffOn' (m := 2) le_rfl (by simp)
-  have hvmem' : v ∈ 𝓝 x₀ := hvopen.mem_nhds hvmem
-  have hvCD' : ContDiffOn ℝ 2 G v := by simpa using hvCD
-  obtain ⟨ρ, hρpos, hρ⟩ := Metric.mem_nhds_iff.mp hvmem'
-  have hm : 0 < min δ (min ε ρ) := lt_min hδpos (lt_min hεpos hρpos)
-  have hhδ : min δ (min ε ρ) / 2 < δ := by
-    have := min_le_left δ (min ε ρ); linarith
-  have hhε : min δ (min ε ρ) / 2 < ε := by
-    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_left ε ρ; linarith
-  have hhρ : min δ (min ε ρ) / 2 < ρ := by
-    have h1 := min_le_right δ (min ε ρ); have h2 := min_le_right ε ρ; linarith
-  have hderivpos : ∀ y ∈ Ioo x₀ (x₀ + min δ (min ε ρ) / 2), 0 < deriv G y := by
-    intro y hy
-    have hdist : dist y x₀ < δ := by
-      rw [Real.dist_eq, abs_of_pos (by linarith [hy.1])]
-      linarith [hy.2, hhδ]
-    have hne : y ≠ x₀ := by linarith [hy.1]
-    have hb := hδ hdist hne
-    have hsl : slope (deriv G) x₀ y = deriv G y / (y - x₀) := by
-      rw [slope_def_field, hd0, sub_zero]
-    rw [hsl] at hb
-    have hyx : 0 < y - x₀ := by linarith [hy.1]
-    have : 0 < deriv G y / (y - x₀) := by linarith
-    exact (div_pos_iff_of_pos_right hyx).mp this
-  have hcont : ContinuousOn G (Icc x₀ (x₀ + min δ (min ε ρ) / 2)) := by
-    refine hvCD'.continuousOn.mono ?_
-    intro y hy
-    refine hρ ?_
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    exact ⟨by linarith [hy.1, hm], by linarith [hy.2, hhρ]⟩
-  have hmono := strictMonoOn_of_deriv_pos (convex_Icc _ _) hcont
-    (fun y hy => by
-      rw [interior_Icc] at hy
-      exact hderivpos y hy)
-  have hlt : G x₀ < G (x₀ + min δ (min ε ρ) / 2) :=
-    hmono (left_mem_Icc.mpr (by linarith)) (right_mem_Icc.mpr (by linarith))
-      (by linarith)
-  have hle : G (x₀ + min δ (min ε ρ) / 2) ≤ G x₀ :=
-    hε (by rw [Real.dist_eq, abs_lt]; exact ⟨by linarith [hm], by linarith [hhε]⟩)
-  linarith
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] hBoundary in
-theorem deriv_inv_mul_nonpos_of_eq_zero {σ φ : ℝ → ℝ} {x₀ L : ℝ}
-    (hσ : ContinuousAt σ x₀) (hσpos : 0 < σ x₀)
-    (hφ0 : φ x₀ = 0) (hφ : HasDerivAt φ L x₀) (hL : L ≤ 0) :
-    deriv (fun y => (σ y)⁻¹ * φ y) x₀ ≤ 0 := by
-  have hderiv : HasDerivAt (fun y => (σ y)⁻¹ * φ y) ((σ x₀)⁻¹ * L) x₀ := by
-    rw [hasDerivAt_iff_tendsto_slope]
-    have h1 : Tendsto (fun y => (σ y)⁻¹) (𝓝[≠] x₀) (𝓝 ((σ x₀)⁻¹)) :=
-      (hσ.inv₀ (ne_of_gt hσpos)).tendsto.mono_left inf_le_left
-    have h2 : Tendsto (fun y => (φ y - φ x₀) / (y - x₀)) (𝓝[≠] x₀) (𝓝 L) := by
-      simpa only [slope_fun_def_field] using hφ.tendsto_slope
-    refine Tendsto.congr' ?_ (h1.mul h2)
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    simp only [slope_def_field]
-    rw [hφ0]
-    ring
-  rw [hderiv.deriv]
-  exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr hσpos.le) hL
-
 end MaxPrincipleHelpers
 
 theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
@@ -1977,7 +1902,7 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
       (WithTop.coe_le_coe.mpr le_top))
   have hderiv0 : deriv (fun x => f.lift x p₀.2) p₀.1 = 0 := hlocmaxf.deriv_eq_zero
   have hsecond : deriv (deriv (fun x => f.lift x p₀.2)) p₀.1 ≤ 0 :=
-    mp_deriv_deriv_nonpos_of_isLocalMax hlocmaxf hslice2
+    hlocmaxf.deriv_deriv_nonpos hslice2.continuousAt
   have hds0 : c.ds g f.lift p₀.1 p₀.2 = 0 := by
     simp only [CurveMap.ds, hderiv0, mul_zero]
   have hdsds : c.ds g (c.ds g f.lift) p₀.1 p₀.2 ≤ 0 := by
@@ -1988,7 +1913,7 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
         (deriv (deriv (fun z => f.lift z p₀.2)) p₀.1) p₀.1 :=
       ((hslice2.derivWithin (m := 1) (by norm_num)).differentiableAt
         (by norm_num)).hasDerivAt
-    have hkey := deriv_inv_mul_nonpos_of_eq_zero hσcont hσpos hderiv0 hφderiv hsecond
+    have hkey := DifferentialGeometry.Analysis.deriv_inv_mul_nonpos_of_eq_zero hσcont hσpos hderiv0 hφderiv hsecond
     have hfund : c.ds g (c.ds g f.lift) p₀.1 p₀.2 =
         (c.speed g p₀.1 p₀.2)⁻¹ *
           deriv (fun y => (c.speed g y p₀.2)⁻¹ * deriv (fun z => f.lift z p₀.2) y) p₀.1 :=

@@ -34,6 +34,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
 public import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleCover
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleSeparation
+public import DifferentialGeometry.Analysis.Asymptotics.ScaleSequences
 public import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
@@ -746,6 +747,7 @@ public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Commute
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Counterexamples
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
@@ -1806,6 +1808,7 @@ public import DifferentialGeometry.Analysis.FiniteSum.Basic
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
 public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
+public import DifferentialGeometry.Analysis.FiniteSum.WeightedSum
 public import DifferentialGeometry.Analysis.Fourier.LpCompatibility
 public import DifferentialGeometry.Analysis.Fourier.Multiplier
 public import DifferentialGeometry.Analysis.Fourier.PeriodicVariations
@@ -6024,6 +6027,7 @@ public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Comparison
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Curve
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.FaceFunctions
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
 public import DifferentialGeometry.Geometry.Boundary.Distance
 public import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
@@ -24357,6 +24361,7 @@ public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
 public import DifferentialGeometry.Topology.Manifold.ContMDiffOnProductIcc
 public import DifferentialGeometry.Topology.Manifold.Corner
+public import DifferentialGeometry.Topology.Manifold.Corner.DefiningFunctions
 public import DifferentialGeometry.Topology.Manifold.CornerRounding
 public import DifferentialGeometry.Topology.Manifold.CornerRounding.Applications
 public import DifferentialGeometry.Topology.Manifold.CornerRounding.Chart

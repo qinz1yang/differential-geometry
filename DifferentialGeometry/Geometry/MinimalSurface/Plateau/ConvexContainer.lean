@@ -1,7 +1,8 @@
 module
 
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesPatch
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 
 @[expose] public section
@@ -55,7 +56,9 @@ theorem isOpen_convexGood (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M �
   have hsurj : ∀ x : M, Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x) ↔
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 := by
     intro x
-    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.surjective_iff_ne_zero
+    exact (LinearMap.surjective_iff_ne_zero (f := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x).toLinearMap)).trans
+      ⟨fun h h0 => h (LinearMap.ext fun w => DFunLike.congr_fun h0 w),
+       fun h h0 => h (ContinuousLinearMap.ext fun w => LinearMap.congr_fun h0 w)⟩
   convert h1.inter h2 using 1
   ext x
   simp only [Set.mem_ofPred_eq, mem_inter_iff, zero_mul, hsurj x]

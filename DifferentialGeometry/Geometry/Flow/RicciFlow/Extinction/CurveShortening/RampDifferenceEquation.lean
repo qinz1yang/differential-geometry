@@ -1,6 +1,9 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.AlongCurveKato
+public import DifferentialGeometry.Geometry.Curve.TensorJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IntegralBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampUniqueness
@@ -139,10 +142,10 @@ private theorem speed_contDiff (g : ℝ → SmoothRiemannianMetric I M) (lambda 
   have hX : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.projection.lift x t)
         (c.projection.X (I := I) x t)) := by
-    have h := slice_velocity_contMDiff (E := E) (H := H) (I := I) (M := M)
+    have h := Geometry.Curve.TensorJetBounds.curve_velocity_contMDiff (E := E) (H := H) (I := I) (M := M)
       (fun x : ℝ => c.projection.lift x t) hγ
     simpa only [CurveMap.X] using h
-  have hinner := slice_inner_contDiff (E := E) (H := H) (I := I) (M := M) (g t)
+  have hinner := Geometry.Curve.TensorJetBounds.curve_inner_contDiff (E := E) (H := H) (I := I) (M := M) (g t)
     (fun x : ℝ => c.projection.lift x t)
     (fun x => c.projection.X x t) (fun x => c.projection.X x t) hγ hX hX
   have hslice : ContDiff ℝ ∞ (fun x : ℝ => c.y x t) := by
@@ -359,7 +362,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
       (WithTop.coe_le_coe.mpr le_top))
   have hderiv0 : deriv (fun x => f x p₀.2) p₀.1 = 0 := hlocmaxf.deriv_eq_zero
   have hsecond : deriv (deriv (fun x => f x p₀.2)) p₀.1 ≤ 0 :=
-    mp_deriv_deriv_nonpos_of_isLocalMax hlocmaxf hslice2
+    hlocmaxf.deriv_deriv_nonpos hslice2.continuousAt
   have hds0 : c.ds g lambda f p₀.1 p₀.2 = 0 := by
     simp only [ProductCurve.ds, hderiv0, mul_zero]
   have hdsds : c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 ≤ 0 := by
@@ -405,7 +408,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
         (deriv (deriv (fun z => f z p₀.2)) p₀.1) p₀.1 :=
       ((hslice2.derivWithin (m := 1) (by norm_num)).differentiableAt
         (by norm_num)).hasDerivAt
-    have hkey := deriv_inv_mul_nonpos_of_eq_zero hσcont hσpos hderiv0 hφderiv hsecond
+    have hkey := DifferentialGeometry.Analysis.deriv_inv_mul_nonpos_of_eq_zero hσcont hσpos hderiv0 hφderiv hsecond
     have hfund : c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 =
         (c.speed g lambda p₀.1 p₀.2)⁻¹ *
           deriv (fun y => (c.speed g lambda y p₀.2)⁻¹ * deriv (fun z => f z p₀.2) y) p₀.1 :=
@@ -599,11 +602,5 @@ theorem rampShortTimeUniqueness_of_differenceSubsolution
     B lambda (rampLocalUniqueness_of_differenceSubsolution (I := I) (M := M) B lambda hlambda h)
 
 end Wiring
-
-theorem exists_subsolution_of_zero_initial_not_vanishing :
-    ∃ ρ : ℝ → ℝ → ℝ, ρ 0 0 = 0 ∧
-      (∀ x t, deriv (fun s : ℝ => ρ x s) t ≤ deriv (deriv (fun y : ℝ => ρ y t)) x) ∧
-      ∃ x t, ρ x t ≠ 0 :=
-  ⟨fun _ t => -t, by norm_num, fun x t => by simp, 1, 1, by norm_num⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
