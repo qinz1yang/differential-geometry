@@ -12,7 +12,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -98,6 +98,6 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
   exact DifferentialGeometry.Geometry.Neck.CompactDomain.map_strict_ball_sandwich U (h s) (g s) F p (houter.trans hsource)
     ha hA hL hinner houter hsource hlow hupp hreserve
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Neck
 
 end

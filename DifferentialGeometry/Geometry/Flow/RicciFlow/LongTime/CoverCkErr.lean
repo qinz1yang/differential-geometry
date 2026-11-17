@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
+public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricError
 public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
+public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 
 @[expose] public section

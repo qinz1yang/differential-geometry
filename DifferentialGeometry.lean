@@ -10181,6 +10181,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAc
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.ParametricSmoothness
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.UnitEvaluation
 public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.BallProperties
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
@@ -14289,7 +14290,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparationConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckThresholdNoSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckThresholdObstruction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckVolumeDeficit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedMissingRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewbornCapScaleBound
@@ -14399,7 +14399,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiring
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathDrift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathLengthFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
@@ -15298,7 +15297,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalClassificationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalDiffeomorphTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalInnerRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalMetricSandwich
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalModelLimitCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalProperEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalRadialReserve
@@ -15330,7 +15328,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTubeBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CenteredCylinderMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedBadPointSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedOpenPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
@@ -15507,7 +15504,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MetricComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MetricPinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MixedCurvatureJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
@@ -19182,6 +19178,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.RawThinnessTolerances
 public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
 public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.Boundary
 public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.MostowPrasad
+public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.SmoothFamilyPath
 public import DifferentialGeometry.Geometry.Hyperbolic.Stability
 public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolume
@@ -20214,6 +20211,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakDerivative
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 public import DifferentialGeometry.Geometry.Metric.Cylinder
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CenteredCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderChartMetric
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckDifferential
@@ -21637,6 +21635,7 @@ public import DifferentialGeometry.Geometry.Neck.BoundaryFiber
 public import DifferentialGeometry.Geometry.Neck.BufferedPatch
 public import DifferentialGeometry.Geometry.Neck.BufferedRegularData
 public import DifferentialGeometry.Geometry.Neck.BufferedRotation
+public import DifferentialGeometry.Geometry.Neck.CanonicalMetricSandwich
 public import DifferentialGeometry.Geometry.Neck.CapAnnulusCoordinates
 public import DifferentialGeometry.Geometry.Neck.CapAttachment
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
@@ -21814,6 +21813,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTransport
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckVolumeDeficit
 public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Geometry.Neck.SpatialOscillation
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap

@@ -20,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -114,4 +114,4 @@ theorem spatialNeck_ballVolume_le_half_euclideanBallVolume (nk : Geometry.Neck.S
   exact (ENNReal.mul_le_mul_iff_right (pow_ne_zero _ (ENNReal.ofReal_pos.mpr hs).ne')
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp h
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Neck

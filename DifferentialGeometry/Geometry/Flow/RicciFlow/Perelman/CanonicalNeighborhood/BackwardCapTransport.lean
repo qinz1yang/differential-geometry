@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalInnerRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalMetricSandwich
+public import DifferentialGeometry.Geometry.Neck.CanonicalMetricSandwich
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonDistanceConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction

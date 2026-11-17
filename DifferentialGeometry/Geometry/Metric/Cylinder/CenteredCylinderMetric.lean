@@ -13,9 +13,10 @@ open Bundle
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (SpatialNeckCylinder SpatialNeckCylinderModel)
 
 theorem scalarOneShrinkingCylinderMetric_pullback_lineTranslation
     (t : ℝ) (ht : t < 1) (c : ℝ) :
@@ -53,6 +54,6 @@ theorem cylinderLineTranslation_centered_pullback
     rw [← Diffeomorph.pullbackMetricCross_trans, hmetric t ht,
       scalarOneShrinkingCylinderMetric_pullback_lineTranslation]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

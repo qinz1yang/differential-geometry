@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckVolumeDeficit
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckVolumeDeficit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundPositive
 
 @[expose] public section
@@ -101,7 +101,7 @@ theorem exists_ball_volume_deficit_of_riemannianEDist
   | neck data =>
     refine ⟨q, 30 / Real.sqrt (metricScalarAt g q),
       div_pos (by norm_num) (Real.sqrt_pos.mpr W.Q_pos), ?_,
-      spatialNeck_ballVolume_le_half_euclideanBallVolume data.neck heps100⟩
+      Geometry.Neck.spatialNeck_ballVolume_le_half_euclideanBallVolume data.neck heps100⟩
     have hA : (30 : ℝ) ≤ 2 * max C1 1 + 30 * max C2 1 := by
       nlinarith [le_max_right C1 1, le_max_right C2 1]
     simp only [riemannianEDistOf_self, zero_add]
@@ -110,7 +110,7 @@ theorem exists_ball_volume_deficit_of_riemannianEDist
     obtain ⟨z, ⟨nk⟩, hdist⟩ := exists_spatialNeck_of_cap_alternative W hchart data depth halt
     exact ⟨z, 30 / Real.sqrt (metricScalarAt g z),
       div_pos (by norm_num) (Real.sqrt_pos.mpr nk.Q_pos), hdist,
-      spatialNeck_ballVolume_le_half_euclideanBallVolume nk heps100⟩
+      Geometry.Neck.spatialNeck_ballVolume_le_half_euclideanBallVolume nk heps100⟩
   | positive whole _ hsec =>
     exact (false_of_spatialCanonicalWitness_and_secLower W hneg whole hsec).elim
   | round whole data =>

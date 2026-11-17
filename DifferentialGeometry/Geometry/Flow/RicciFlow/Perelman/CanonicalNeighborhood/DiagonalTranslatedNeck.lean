@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CenteredCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CenteredCylinderMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarFromConnection
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
@@ -84,7 +84,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_diagonal_proje
       cylinderDiagonalQuotientMap_isLocalDiffeomorph
         (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)]
     rw [localPullMetric_comp]
-  rw [hfun, hmetric, scalarOneShrinkingCylinderMetric_pullback_lineTranslation]
+  rw [hfun, hmetric, Metric.Cylinder.scalarOneShrinkingCylinderMetric_pullback_lineTranslation]
 
 omit [SigmaCompactSpace M] in
 theorem exists_strongNeck_diagonal_projection_translate

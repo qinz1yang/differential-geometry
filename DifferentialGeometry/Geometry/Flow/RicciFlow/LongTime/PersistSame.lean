@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistBall
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.BallProperties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
 

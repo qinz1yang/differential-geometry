@@ -18,7 +18,7 @@ open DifferentialGeometry.Tensor0SBundle
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -122,4 +122,4 @@ theorem exists_riemann_bound [CompactSpace M] (g : SmoothRiemannianMetric I M) (
   refine (sqrt_inner_riemannOp_le g x u v w).trans ?_
   gcongr
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian

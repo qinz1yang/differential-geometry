@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CenteredCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CenteredCylinderMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticCylinderNecks
 import all Mathlib.Algebra.CharZero.Defs
@@ -80,7 +80,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
             (Phi.map i ∘ e) '' (univ ×ˢ ({0} : Set ℝ)) := by
   let z := d.symm L.basepoint
   let e := (Geometry.Metric.Cylinder.cylinderLineTranslation z.2).trans d
-  obtain ⟨hmarked, hmap, hemetric⟩ := cylinderLineTranslation_centered_pullback h d hmetric L.basepoint
+  obtain ⟨hmarked, hmap, hemetric⟩ := Geometry.Metric.Cylinder.cylinderLineTranslation_centered_pullback h d hmetric L.basepoint
   have hterminal : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
       Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
     simpa only [hzero, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using hemetric 0 le_rfl
