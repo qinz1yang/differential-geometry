@@ -856,7 +856,8 @@ theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :
 
 theorem norm_pChartInv_aux {w : ℂ} (hw : ‖w‖ < 1) :
     ‖-(exp (-((σ.θ₂ : ℂ) * I)) * mobInv (tauTwo σ : ℂ) w)‖ < 1 := by
-  rw [norm_neg, norm_mul, norm_exp_neg_mul_I, one_mul]
+  rw [norm_neg, norm_mul, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
+    Complex.norm_exp_ofReal_mul_I, one_mul]
   exact norm_mobInv_lt_one (tauTwo_norm_lt_one h) hw
 
 theorem norm_pChartInv_lt_one {w : ℂ} (hw : ‖w‖ < 1) : ‖pChartInv σ w‖ < 1 :=

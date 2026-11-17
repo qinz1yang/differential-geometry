@@ -272,18 +272,6 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     exact ofReal_mem_wedgeSet htp (by linarith [σ.θ₃_pos])
 
 omit hσ in
-theorem im_exp_mul_ofReal (θ R : ℝ) : (exp ((θ : ℂ) * I) * (R : ℂ)).im = R * Real.sin θ := by
-  rw [mul_im, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, ofReal_re, ofReal_im]
-  ring
-
-omit hσ in
-theorem im_exp_neg_mul_ofReal (θ R : ℝ) :
-    (exp (-((θ : ℂ) * I)) * (R : ℂ)).im = -(R * Real.sin θ) := by
-  rw [show -((θ : ℂ) * I) = ((-θ : ℝ) : ℂ) * I by push_cast; ring, im_exp_mul_ofReal,
-    Real.sin_neg]
-  ring
-
-omit hσ in
 theorem eq_of_mob_eq_zero {v z : ℂ} (hd : 1 - conj v * z ≠ 0) (h : Complex.diskMoebius v z = 0) :
     z = v := by
   have h' : Complex.diskMoebius v z = 0 := by
@@ -372,7 +360,8 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have hrot : σ.rotTwo z = (r : ℂ) := Complex.ext (by simp [hrdef]) (by simp [him])
   have hr0 : 0 ≤ r := by
     have := (HypFold.sector_two hσ hz).2
-    rw [hrot, im_exp_neg_mul_ofReal] at this
+    rw [hrot, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
+      Complex.im_mul_ofReal, Complex.exp_ofReal_mul_I_im, Real.sin_neg] at this
     nlinarith only [this, s2]
   have hrne : r ≠ 0 := by
     intro h
@@ -402,7 +391,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     rw [← hR1, ← mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, one_mul]
   have hR0 : 0 ≤ R := by
     have := (HypFold.sector_one hσ hz).1
-    rw [hrotOne, im_exp_mul_ofReal] at this
+    rw [hrotOne, Complex.im_mul_ofReal, Complex.exp_ofReal_mul_I_im] at this
     nlinarith only [this, s1]
   have hRne : R ≠ 0 := by
     intro h
@@ -420,7 +409,9 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     refine ⟨hz1, ?_⟩
     rw [hrot, Complex.norm_real, Real.norm_of_nonneg hr0]
     have e := HypFold.rotTwo_rot_im_mul_normSq hσ z
-    rw [hrot, im_exp_neg_mul_ofReal] at e
+    rw [hrot, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring,
+      Complex.im_mul_ofReal, Complex.exp_ofReal_mul_I_im, Real.sin_neg, neg_mul,
+      mul_comm (Real.sin σ.θ₂) r] at e
     have hN : (1 - σ.sideTanTwo) ^ 2 ≤ normSq (1 - σ.vertexTwo * z) := by
       refine normSq_one_sub_ge ?_ ht2 hz1
       rw [σ.vertexTwo_eq_real, Complex.norm_real, Real.norm_of_nonneg ht20.le]
@@ -442,7 +433,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     refine ⟨hz1, ?_⟩
     rw [hnR]
     have e := HypFold.rotOne_im_mul_normSq hσ hz1
-    rw [hrotOne, im_exp_mul_ofReal] at e
+    rw [hrotOne, Complex.im_mul_ofReal, Complex.exp_ofReal_mul_I_im, mul_comm (Real.sin σ.θ₁) R] at e
     have hN : (1 - σ.sideTanOne) ^ 2 ≤ normSq (1 - conj σ.vertexOne * z) := by
       refine normSq_one_sub_ge ?_ ht1 hz1
       rw [Complex.norm_conj, σ.norm_vertexOne]

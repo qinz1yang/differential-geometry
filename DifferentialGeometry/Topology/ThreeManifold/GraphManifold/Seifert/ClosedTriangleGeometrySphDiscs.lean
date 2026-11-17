@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldWallSide
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
+public import DifferentialGeometry.Analysis.Complex.Argument
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -138,37 +139,6 @@ theorem re_mul_ge (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z)
   rw [norm_mul] at h2
   have h3 := (abs_le.mp h2).1
   linarith only [h, h3]
-
-theorem sides_of_arg {w : ℂ} {θ : ℝ} (hθ : θ ≤ Real.pi) (h0 : 0 ≤ arg w) (h1 : arg w ≤ θ) :
-    0 ≤ w.im ∧ 0 ≤ (exp ((θ : ℂ) * I) * conj w).im := by
-  refine ⟨arg_nonneg_iff.mp h0, ?_⟩
-  rw [CompactShape.im_exp_mul_conj_sph, ← Complex.norm_mul_cos_arg w,
-    ← Complex.norm_mul_sin_arg w]
-  have e : Real.sin θ * (‖w‖ * Real.cos (arg w)) - Real.cos θ * (‖w‖ * Real.sin (arg w)) =
-      ‖w‖ * Real.sin (θ - arg w) := by
-    rw [Real.sin_sub]
-    ring1
-  rw [e]
-  exact mul_nonneg (norm_nonneg _)
-    (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith only [h1]) (by linarith only [hθ, h0]))
-
-theorem arg_mem_Icc_of_sides' {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hw : w ≠ 0)
-    (h1 : 0 ≤ w.im) (h2 : 0 ≤ (exp ((θ : ℂ) * I) * conj w).im) : 0 ≤ arg w ∧ arg w ≤ θ := by
-  refine ⟨arg_nonneg_iff.mpr h1, ?_⟩
-  by_contra hlt
-  rw [not_le] at hlt
-  have hπ := arg_le_pi w
-  have hr : 0 < ‖w‖ := norm_pos_iff.mpr hw
-  rw [CompactShape.im_exp_mul_conj_sph, ← Complex.norm_mul_cos_arg w,
-    ← Complex.norm_mul_sin_arg w] at h2
-  have e : Real.sin θ * (‖w‖ * Real.cos (arg w)) - Real.cos θ * (‖w‖ * Real.sin (arg w)) =
-      -(‖w‖ * Real.sin (arg w - θ)) := by
-    rw [Real.sin_sub]
-    ring1
-  rw [e] at h2
-  have hs : 0 < Real.sin (arg w - θ) :=
-    Real.sin_pos_of_pos_of_lt_pi (by linarith only [hlt, hθ0]) (by linarith only [hπ, hθ0])
-  linarith only [h2, mul_pos hr hs]
 
 end Generic
 
@@ -411,14 +381,11 @@ end Fields
 
 section Sectors
 
-theorem normSq_pos_of_re {w : ℂ} (h : 0 < w.re) : 0 < normSq w :=
-  normSq_pos.mpr fun h0 => by rw [h0, zero_re] at h; exact lt_irrefl _ h
-
 theorem discOne_sector : ∀ z ∈ discOneR K (radOne K), 0 ≤ arg (K.σ.rotOne z) →
     arg (K.σ.rotOne z) ≤ K.σ.θ₁ → z ∈ K.σ.triangle := by
   intro z hz h0 h1
-  obtain ⟨a, b⟩ := sides_of_arg (by linarith only [K.σ.θ₁_le, Real.pi_pos]) h0 h1
-  have hp1 := normSq_pos_of_re (re_one_add_conj_vertexOne_of_discOne K hz)
+  obtain ⟨a, b⟩ := Complex.im_nonneg_of_arg_mem (by linarith only [K.σ.θ₁_le, Real.pi_pos]) h0 h1
+  have hp1 := normSq_pos.mpr (Complex.ne_zero_of_re_pos (re_one_add_conj_vertexOne_of_discOne K hz))
   have hr2 := re_one_add_vertexTwo_of_discOne K hz
   refine (CompactShape.mem_triangle_iff_sph K.hσ).2 ⟨?_, ?_, ?_⟩
   · exact (discOne_im_pos K z hz).le
@@ -441,7 +408,7 @@ theorem discOne_sector : ∀ z ∈ discOneR K (radOne K), 0 ≤ arg (K.σ.rotOne
 theorem discTwo_sector : ∀ z ∈ discTwoR K (radTwo K), 0 ≤ arg (K.σ.rotTwo z) →
     arg (K.σ.rotTwo z) ≤ K.σ.θ₂ → z ∈ K.σ.triangle := by
   intro z hz h0 h1
-  obtain ⟨a, b⟩ := sides_of_arg (by linarith only [K.σ.θ₂_le, Real.pi_pos]) h0 h1
+  obtain ⟨a, b⟩ := Complex.im_nonneg_of_arg_mem (by linarith only [K.σ.θ₂_le, Real.pi_pos]) h0 h1
   refine (CompactShape.mem_triangle_iff_sph K.hσ).2 ⟨?_, ?_, ?_⟩
   · have e := CompactShape.wallSide_zero_eq_rotTwo_sph K.hσ z
     have ht : 0 < 1 + K.σ.sideTanTwo ^ 2 := by positivity
@@ -458,7 +425,7 @@ theorem discTwo_sector : ∀ z ∈ discTwoR K (radTwo K), 0 ≤ arg (K.σ.rotTwo
 theorem discThree_sector : ∀ z ∈ discThreeR (radThree K), 0 ≤ arg z → arg z ≤ K.σ.θ₃ →
     z ∈ K.σ.triangle := by
   intro z hz h0 h1
-  obtain ⟨a, b⟩ := sides_of_arg (by linarith only [K.σ.θ₃_le, Real.pi_pos]) h0 h1
+  obtain ⟨a, b⟩ := Complex.im_nonneg_of_arg_mem (by linarith only [K.σ.θ₃_le, Real.pi_pos]) h0 h1
   refine (CompactShape.mem_triangle_iff_sph K.hσ).2 ⟨a, b, ?_⟩
   have h := wallSide_two_gt_of_mem_discThree K hz
   have hμ := sphMu_pos K
@@ -492,18 +459,18 @@ theorem triangle_sector_one : ∀ z ∈ K.σ.triangle, z ∈ discOneR K (radOne 
     z ≠ K.σ.vertexOne → 0 ≤ arg (K.σ.rotOne z) ∧ arg (K.σ.rotOne z) ≤ K.σ.θ₁ := by
   intro z hT hz h1
   obtain ⟨a, b⟩ := CompactShape.sector_one_sph K.hσ hT
-  exact arg_mem_Icc_of_sides' K.σ.θ₁_pos (rotOne_ne_zero K hz.1 h1) a b
+  exact Complex.arg_mem_Icc_of_im_nonneg K.σ.θ₁_pos (rotOne_ne_zero K hz.1 h1) a b
 
 theorem triangle_sector_two : ∀ z ∈ K.σ.triangle, z ∈ discTwoR K (radTwo K) →
     z ≠ K.σ.vertexTwo → 0 ≤ arg (K.σ.rotTwo z) ∧ arg (K.σ.rotTwo z) ≤ K.σ.θ₂ := by
   intro z hT hz h2
   obtain ⟨a, b⟩ := CompactShape.sector_two_sph K.hσ hT
-  exact arg_mem_Icc_of_sides' K.σ.θ₂_pos (rotTwo_ne_zero K hz.1 h2) a b
+  exact Complex.arg_mem_Icc_of_im_nonneg K.σ.θ₂_pos (rotTwo_ne_zero K hz.1 h2) a b
 
 theorem triangle_sector_three : ∀ z ∈ K.σ.triangle, z ∈ discThreeR (radThree K) → z ≠ 0 →
     0 ≤ arg z ∧ arg z ≤ K.σ.θ₃ := by
   intro z hT _ h0
-  exact arg_mem_Icc_of_sides' K.σ.θ₃_pos h0 (hT.2 0) (hT.2 1)
+  exact Complex.arg_mem_Icc_of_im_nonneg K.σ.θ₃_pos h0 (hT.2 0) (hT.2 1)
 
 end Sectors
 

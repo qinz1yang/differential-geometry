@@ -52,4 +52,53 @@ theorem oplus_radTan {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (
     field_simp
   rw [e, Real.sqrt_sq pa.le, uncay_cay ha1]
 
+theorem uncay_lt_one {q : ℝ} (hq : 0 < q) : uncay q < 1 := by
+  unfold uncay
+  rw [div_lt_one (by linarith)]
+  linarith
+
+theorem neg_one_lt_uncay {q : ℝ} (hq : 0 < q) : -1 < uncay q := by
+  unfold uncay
+  rw [lt_div_iff₀ (by linarith)]
+  linarith
+
+theorem uncay_pos {q : ℝ} (hq : 1 < q) : 0 < uncay q :=
+  div_pos (by linarith) (by linarith)
+
+theorem cay_mul_cay {a b : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb1 : b < 1) :
+    cay a * cay b = cay (oplus a b) := by
+  have hab : 0 < 1 + a * b := by nlinarith
+  unfold cay oplus
+  have e1 : 1 + (a + b) / (1 + a * b) = (1 + a) * (1 + b) / (1 + a * b) := by
+    field_simp
+    ring
+  have e2 : 1 - (a + b) / (1 + a * b) = (1 - a) * (1 - b) / (1 + a * b) := by
+    field_simp
+    ring
+  rw [e1, e2, div_div_div_cancel_right₀ hab.ne', div_mul_div_comm]
+
+theorem cay_lt_cay {a b : ℝ} (hb : b < 1) (hab : a < b) : cay a < cay b := by
+  unfold cay
+  rw [div_lt_div_iff₀ (by linarith) (by linarith)]
+  nlinarith
+
+theorem radTan_comm (a b c : ℝ) : radTan a b c = radTan b a c := by
+  rw [radTan, radTan, mul_comm (cay a)]
+
+theorem radTan_lt_one (a b c : ℝ) : radTan a b c < 1 := by
+  unfold radTan uncay
+  have h := Real.sqrt_nonneg (cay a * cay b / cay c)
+  rw [div_lt_one (by linarith)]
+  linarith
+
+theorem radTan_pos {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb1 : b < 1)
+    (hc0 : -1 < c) (hc1 : c < 1) (h : c < oplus a b)
+    (hab1 : oplus a b < 1) : 0 < radTan a b c := by
+  have pa := cay_pos ha0 ha1
+  have pb := cay_pos hb0 hb1
+  have pc := cay_pos hc0 hc1
+  apply uncay_pos
+  rw [Real.lt_sqrt zero_le_one, one_pow, one_lt_div pc, cay_mul_cay ha0 ha1 hb0 hb1]
+  exact cay_lt_cay hab1 h
+
 end DifferentialGeometry.Geometry.Hyperbolic

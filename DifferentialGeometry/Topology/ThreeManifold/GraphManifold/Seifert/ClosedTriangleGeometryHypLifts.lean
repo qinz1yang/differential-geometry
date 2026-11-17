@@ -4,6 +4,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Calculus.Determinant
+public import DifferentialGeometry.Analysis.Complex.Derivative
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
@@ -309,7 +312,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discOne K
       arg (K.σ.rotOne (hb x)) < 3 * K.σ.θ₁ / 2) :
     K.liftP x = seamFwd ((3 / 2 : ℝ) : ℂ) K.σ.p₁ K.σ.p₁ K.q₁ K.a₁ K.b₁ (K.tubeOne x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ) h1 h2
+  obtain ⟨b1, b2⟩ := Complex.mul_arg_bounds (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ) h1 h2
   set z := hb x with hz
   set η := K.σ.rotOne z with hη
   have hap := seamFwd_apex (c := ((3 / 2 : ℝ) : ℂ)) (P := K.σ.p₁) (p := K.σ.p₁) (q := K.q₁)
@@ -343,7 +346,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K
       arg (K.σ.rotTwo (hb x)) < 3 * K.σ.θ₂ / 2) :
     K.liftP x = seamFwd ((-(3 / 2) : ℝ) : ℂ) K.σ.p₂ K.σ.p₂ K.q₂ K.a₂ K.b₂ (K.tubeTwo x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ) h1 h2
+  obtain ⟨b1, b2⟩ := Complex.mul_arg_bounds (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ) h1 h2
   set z := hb x with hz
   set η := K.σ.rotTwo z with hη
   have hap := seamFwd_apex (c := ((-(3 / 2) : ℝ) : ℂ)) (P := K.σ.p₂) (p := K.σ.p₂) (q := K.q₂)
@@ -382,7 +385,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : hb x ∈ discTh
     (hs : hb x ≠ 0 ∧ -(K.σ.θ₃ / 2) < arg (hb x) ∧ arg (hb x) < 3 * K.σ.θ₃ / 2) :
     K.liftP x = outerFwd K.σ.p₃ K.σ.p₃ K.q₃ K.a₃ K.b₃ (K.tubeThree x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ) h1 h2
+  obtain ⟨b1, b2⟩ := Complex.mul_arg_bounds (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ) h1 h2
   set z := hb x with hz
   have hap := outerFwd_apex (P := K.σ.p₃) (p := K.σ.p₃) (q := K.q₃) (a := K.a₃) (b := K.b₃)
     K.bez₃ K.p₃_pos.ne' rfl z hne (K.sThree x)
@@ -654,11 +657,6 @@ theorem contMDiffOn_psiC : ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 1) ∞ K.psiC (mainS
     (hθ.comp z (contDiffAt_id.prodMk hf)).neg
   exact (contMDiff_circleExp.contMDiffAt.comp z hc.contMDiffAt).contMDiffWithinAt
 
-theorem det_fderiv_comp_hypDisc {f : ℂ → ℂ} {p : ℂ} (hf : DifferentiableAt ℝ f (Complex.poincareDisk p)) :
-    (fderiv ℝ (f ∘ Complex.poincareDisk) p).det = (fderiv ℝ f (Complex.poincareDisk p)).det * (fderiv ℝ Complex.poincareDisk p).det := by
-  rw [fderiv_comp p hf ((Complex.contDiff_poincareDisk.differentiable (by simp)) p)]
-  exact LinearMap.det_comp _ _
-
 theorem isLocalDiffeomorphAt_liftP {x : ModelCoordinates} (hm : hb x ∈ mainSet K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.liftP x := by
   obtain ⟨hne1, hne2⟩ := mainSet_ne_vertex K.hσ hm
@@ -673,7 +671,7 @@ theorem isLocalDiffeomorphAt_liftP {x : ModelCoordinates} (hm : hb x ∈ mainSet
   have hfd : DifferentiableAt ℝ K.D.f (Complex.poincareDisk (planeOf x)) :=
     (K.D.contDiffOn_f.contDiffAt (K.D.isOpen_U.mem_nhds hU)).differentiableAt (by simp)
   have hdet : (fderiv ℝ (K.D.f ∘ Complex.poincareDisk) (planeOf x)).det ≠ 0 := by
-    rw [det_fderiv_comp_hypDisc hfd]
+    rw [Analysis.det_fderiv_comp_poincareDisk hfd]
     exact mul_ne_zero (K.D.det_fderiv_pos _ hU hne1 hne2).ne'
       (Complex.det_fderiv_poincareDisk_ne_zero _)
   exact DifferentialGeometry.Analysis.isLocalDiffeomorphAt_flatBaseLift hOo hfO hΨ K.ℓ_ne hm hdet
@@ -686,13 +684,6 @@ theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
   have h1 := IsLocalDiffeomorphAt.comp (hf := (reflectDiffeo K.c₀).isLocalDiffeomorph x)
     (hg := K.isLocalDiffeomorphAt_liftP hm')
   exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := TwoConeFold.Fold.conjPairDiffeo.isLocalDiffeomorph _)
-
-theorem injective_fderiv_of_hasDerivAt {f : ℂ → ℂ} {f' z : ℂ} (h : HasDerivAt f f' z)
-    (hne : f' ≠ 0) : Function.Injective (fderiv ℝ f z) := by
-  rw [(h.hasFDerivAt.restrictScalars ℝ).fderiv]
-  intro u v huv
-  have h' : u * f' = v * f' := by simpa using huv
-  exact mul_right_cancel₀ hne h'
 
 theorem hasDerivAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     ∃ d : ℂ, d ≠ 0 ∧ HasDerivAt K.σ.rotOne d z := by
@@ -767,12 +758,6 @@ theorem contDiffOn_betaTwo : ContDiffOn ℝ ∞ K.betaTwo (discTwo K.D) := by
   exact (((hψ.div_const _).neg).sub
     ((contDiffAt_const.mul h).div_const _)).contDiffWithinAt
 
-theorem injective_fderiv_comp_hypDisc {g : ℂ → ℂ} {p : ℂ} {d : ℂ} (hd : d ≠ 0)
-    (hg : HasDerivAt g d (Complex.poincareDisk p)) : Function.Injective (fderiv ℝ (g ∘ Complex.poincareDisk) p) := by
-  rw [fderiv_comp p (hg.hasFDerivAt.restrictScalars ℝ).differentiableAt
-    ((Complex.contDiff_poincareDisk.differentiable (by simp)) p)]
-  exact (injective_fderiv_of_hasDerivAt hg hd).comp (Complex.fderiv_poincareDisk_injective p)
-
 theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeOne x := by
   set O := Complex.poincareDisk ⁻¹' discOne K.D with hO
@@ -784,7 +769,7 @@ theorem isLocalDiffeomorphAt_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discO
     K.contDiffOn_betaOne.comp Complex.contDiff_poincareDisk.contDiffOn (fun p hp => hp)
   obtain ⟨d, hd0, hdd⟩ := K.hasDerivAt_rotOne hd.1
   exact isLocalDiffeomorphAt_hypTubeLift hOo hg K.a₁ K.p₁_pos.ne' K.ℓ_ne hβ hd
-    (injective_fderiv_comp_hypDisc hd0 hdd)
+    (Analysis.Complex.injective_fderiv_comp_poincareDisk hd0 hdd)
 
 theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeTwo x := by
@@ -797,7 +782,7 @@ theorem isLocalDiffeomorphAt_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discT
     K.contDiffOn_betaTwo.comp Complex.contDiff_poincareDisk.contDiffOn (fun p hp => hp)
   obtain ⟨d, hd0, hdd⟩ := K.hasDerivAt_rotTwo hd.1
   exact isLocalDiffeomorphAt_hypTubeLift hOo hg K.a₂ K.p₂_pos.ne' K.ℓ_ne hβ hd
-    (injective_fderiv_comp_hypDisc hd0 hdd)
+    (Analysis.Complex.injective_fderiv_comp_poincareDisk hd0 hdd)
 
 theorem isLocalDiffeomorphAt_tubeThree (x : ModelCoordinates) :
     IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeThree x := by
@@ -809,7 +794,7 @@ theorem isLocalDiffeomorphAt_tubeThree (x : ModelCoordinates) :
       ((Circle.exp (Real.pi / K.σ.p₃) : ℂ))
   have h := isLocalDiffeomorphAt_hypTubeLift isOpen_univ hg K.a₃ K.p₃_pos.ne' K.ℓ_ne
     (β := fun _ => K.betaThree) contDiffOn_const (mem_univ (planeOf x))
-    (injective_fderiv_comp_hypDisc (Circle.coe_ne_zero _) hdd)
+    (Analysis.Complex.injective_fderiv_comp_poincareDisk (Circle.coe_ne_zero _) hdd)
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_) h
   rfl
 

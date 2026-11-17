@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 @[expose] public section
 
@@ -15,39 +17,6 @@ open Complex
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem contDiffAt_arg_of_mem_slitPlane {z : ℂ} (h : z ∈ slitPlane) :
-    ContDiffAt ℝ ∞ (fun u : ℂ => arg u) z := by
-  have hl : ContDiffAt ℝ ∞ log z := (contDiffAt_log h).restrict_scalars ℝ
-  have e : (fun u : ℂ => arg u) = fun u => (log u).im := by
-    funext u
-    rw [log_im]
-  rw [e]
-  exact imCLM.contDiff.contDiffAt.comp z hl
-
-theorem norm_exp_neg_mul_I (α : ℝ) : ‖exp (-((α : ℂ) * I))‖ = 1 := by
-  rw [show -((α : ℂ) * I) = ((-α : ℝ) : ℂ) * I by push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I]
-
-theorem conj_div_norm_eq {u : ℂ} (hu : u ≠ 0) (α : ℝ) :
-    conj u / ‖u‖ = exp (-(((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
-  have hn : (0 : ℝ) < ‖u‖ := norm_pos_iff.2 hu
-  have hn' : ‖u * exp (-((α : ℂ) * I))‖ = ‖u‖ := by
-    rw [norm_mul, norm_exp_neg_mul_I, mul_one]
-  have hp := norm_mul_exp_arg_mul_I (u * exp (-((α : ℂ) * I)))
-  rw [hn'] at hp
-  have hu' : u = ‖u‖ * exp ((((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
-    push_cast
-    rw [add_mul, Complex.exp_add, ← mul_assoc, hp, mul_assoc, ← Complex.exp_add, neg_add_cancel,
-      Complex.exp_zero, mul_one]
-  have hc : conj u = ‖u‖ * exp (-(((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
-    conv_lhs => rw [hu']
-    rw [map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
-    congr 2
-    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
-    ring
-  rw [hc]
-  have : (‖u‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hn.ne'
-  field_simp
 
 theorem compactOuterGerm_eq_polar (p : ℕ) (α : ℝ) {u : ℂ} (hu : u ≠ 0) :
     compactOuterGerm p u = 0 + ((7 / 2 - ‖u‖ ^ p / 2 : ℝ) : ℂ) *
@@ -104,7 +73,7 @@ theorem det_fderiv_compactOuterGerm_pos {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz :
   have hρ : DifferentiableAt ℝ (fun u : ℂ => ‖u‖) z :=
     (contDiffAt_norm ℝ hz : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z).differentiableAt (by simp)
   have hargd : DifferentiableAt ℝ (fun u : ℂ => arg (u * exp (-((α : ℂ) * I)))) z := by
-    have h1 := (contDiffAt_arg_of_mem_slitPlane hslit).differentiableAt (by simp)
+    have h1 := (DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hslit).differentiableAt (by simp)
     have h2 : DifferentiableAt ℝ (fun u : ℂ => u * exp (-((α : ℂ) * I))) z :=
       differentiableAt_id.mul_const _
     exact h1.comp z h2

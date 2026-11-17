@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
+public import DifferentialGeometry.Analysis.Complex.Argument
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -229,7 +230,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
       arg (K.σ.rotOne (planeOf x)) < 3 * K.σ.θ₁ / 2) :
     K.liftP x = seamFwd ((3 / 2 : ℝ) : ℂ) K.σ.p₁ K.σ.p₁ K.q₁ K.a₁ K.b₁ (K.tubeOne x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds K.θ₁_mul h1 h2
+  obtain ⟨b1, b2⟩ := Complex.mul_arg_bounds K.θ₁_mul h1 h2
   set z := planeOf x with hz
   set η := K.σ.rotOne z with hη
   have hap := seamFwd_apex (c := ((3 / 2 : ℝ) : ℂ)) (P := K.σ.p₁) (p := K.σ.p₁) (q := K.q₁)
@@ -265,7 +266,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates}
       arg (K.σ.rotTwo (planeOf x)) < 3 * K.σ.θ₂ / 2) :
     K.liftP x = seamFwd ((-(3 / 2) : ℝ) : ℂ) K.σ.p₂ K.σ.p₂ K.q₂ K.a₂ K.b₂ (K.tubeTwo x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds K.θ₂_mul h1 h2
+  obtain ⟨b1, b2⟩ := Complex.mul_arg_bounds K.θ₂_mul h1 h2
   set z := planeOf x with hz
   set η := K.σ.rotTwo z with hη
   have hap := seamFwd_apex (c := ((-(3 / 2) : ℝ) : ℂ)) (P := K.σ.p₂) (p := K.σ.p₂) (q := K.q₂)
@@ -300,7 +301,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates}
     (hs : planeOf x ≠ 0 ∧ -(K.σ.θ₃ / 2) < arg (planeOf x) ∧ arg (planeOf x) < 3 * K.σ.θ₃ / 2) :
     K.liftP x = outerFwd K.σ.p₃ K.σ.p₃ K.q₃ K.a₃ K.b₃ (K.tubeThree x) := by
   obtain ⟨hne, h1, h2⟩ := hs
-  obtain ⟨b1, b2⟩ := FlatDatum.mul_arg_bounds K.θ₃_mul h1 h2
+  obtain ⟨b1, b2⟩ := Complex.mul_arg_bounds K.θ₃_mul h1 h2
   set z := planeOf x with hz
   have hap := outerFwd_apex (P := K.σ.p₃) (p := K.σ.p₃) (q := K.q₃) (a := K.a₃) (b := K.b₃)
     K.bez₃ K.p₃_pos.ne' rfl z hne (K.sThree x)

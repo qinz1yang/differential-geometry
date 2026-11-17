@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 noncomputable section
 
 open Set
-open scoped Manifold ContDiff Topology Real
+open scoped Manifold ContDiff Topology Real ComplexConjugate
 
 theorem HasDerivAt.arg_of_mem_slitPlane {f : ℝ → ℂ} {f' : ℂ} {x : ℝ}
     (hf : HasDerivAt f f' x) (hx : f x ∈ Complex.slitPlane) :
@@ -325,6 +325,82 @@ theorem arg_window_of_sector {w : ℂ} {θ : ℝ} (hθ : 0 < θ) (h : 0 ≤ arg 
     rw [show 3 * θ / 2 = θ + θ / 2 by ring]
     exact lt_add_of_pos_right θ hθ2
   exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr hθ2) h.1, lt_of_le_of_lt h.2 hθ3⟩
+
+theorem mul_arg_bounds {θ : ℝ} {p : ℕ} (hθ : θ * p = Real.pi) {w : ℂ}
+    (h1 : -(θ / 2) < arg w) (h2 : arg w < 3 * θ / 2) :
+    -(Real.pi / 2) < p * arg w ∧ p * arg w < 3 * Real.pi / 2 := by
+  have hp : (0 : ℝ) < p := by
+    rcases (Nat.cast_nonneg p : (0 : ℝ) ≤ p).lt_or_eq with h | h
+    · exact h
+    · rw [← h, mul_zero] at hθ
+      exact absurd hθ.symm Real.pi_ne_zero
+  have e1 := mul_lt_mul_of_pos_left h1 hp
+  have e2 := mul_lt_mul_of_pos_left h2 hp
+  constructor <;> nlinarith
+
+theorem arg_conj_of_abs_lt {w : ℂ} {a : ℝ} (ha : a ≤ Real.pi) (h : |arg w| < a) :
+    arg (conj w) = -arg w := by
+  rw [arg_conj, ite_eq_right]
+  intro hπ
+  rw [hπ, abs_of_pos Real.pi_pos] at h
+  linarith
+
+theorem conj_div_norm_eq {u : ℂ} (hu : u ≠ 0) (α : ℝ) :
+    conj u / ‖u‖ = exp (-(((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
+  have hn : (0 : ℝ) < ‖u‖ := norm_pos_iff.2 hu
+  have hn' : ‖u * exp (-((α : ℂ) * I))‖ = ‖u‖ := by
+    rw [norm_mul, show -((α : ℂ) * I) = ((-α : ℝ) : ℂ) * I by push_cast; ring,
+      norm_exp_ofReal_mul_I, mul_one]
+  have hp := norm_mul_exp_arg_mul_I (u * exp (-((α : ℂ) * I)))
+  rw [hn'] at hp
+  have hu' : u = ‖u‖ * exp ((((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
+    push_cast
+    rw [add_mul, exp_add, ← mul_assoc, hp, mul_assoc, ← exp_add, neg_add_cancel,
+      exp_zero, mul_one]
+  have hc : conj u = ‖u‖ * exp (-(((arg (u * exp (-((α : ℂ) * I))) + α : ℝ) : ℂ) * I)) := by
+    conv_lhs => rw [hu']
+    rw [map_mul, conj_ofReal, ← exp_conj]
+    congr 2
+    simp only [map_mul, conj_ofReal, conj_I]
+    ring
+  rw [hc]
+  have : (‖u‖ : ℂ) ≠ 0 := ofReal_ne_zero.2 hn.ne'
+  field_simp
+
+theorem im_nonneg_of_arg_mem {w : ℂ} {θ : ℝ} (hθ : θ ≤ Real.pi) (h0 : 0 ≤ arg w)
+    (h1 : arg w ≤ θ) : 0 ≤ w.im ∧ 0 ≤ (exp ((θ : ℂ) * I) * conj w).im := by
+  refine ⟨arg_nonneg_iff.mp h0, ?_⟩
+  have him : (exp ((θ : ℂ) * I) * conj w).im = Real.sin θ * w.re - Real.cos θ * w.im := by
+    rw [mul_im, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, conj_re, conj_im]
+    ring
+  rw [him, ← norm_mul_cos_arg w, ← norm_mul_sin_arg w]
+  have e : Real.sin θ * (‖w‖ * Real.cos (arg w)) - Real.cos θ * (‖w‖ * Real.sin (arg w)) =
+      ‖w‖ * Real.sin (θ - arg w) := by
+    rw [Real.sin_sub]
+    ring1
+  rw [e]
+  exact mul_nonneg (norm_nonneg _)
+    (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith only [h1]) (by linarith only [hθ, h0]))
+
+theorem arg_mem_Icc_of_im_nonneg {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hw : w ≠ 0)
+    (h1 : 0 ≤ w.im) (h2 : 0 ≤ (exp ((θ : ℂ) * I) * conj w).im) : 0 ≤ arg w ∧ arg w ≤ θ := by
+  refine ⟨arg_nonneg_iff.mpr h1, ?_⟩
+  by_contra hlt
+  rw [not_le] at hlt
+  have hπ := arg_le_pi w
+  have hr : 0 < ‖w‖ := norm_pos_iff.mpr hw
+  have him : (exp ((θ : ℂ) * I) * conj w).im = Real.sin θ * w.re - Real.cos θ * w.im := by
+    rw [mul_im, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, conj_re, conj_im]
+    ring
+  rw [him, ← norm_mul_cos_arg w, ← norm_mul_sin_arg w] at h2
+  have e : Real.sin θ * (‖w‖ * Real.cos (arg w)) - Real.cos θ * (‖w‖ * Real.sin (arg w)) =
+      -(‖w‖ * Real.sin (arg w - θ)) := by
+    rw [Real.sin_sub]
+    ring1
+  rw [e] at h2
+  have hs : 0 < Real.sin (arg w - θ) :=
+    Real.sin_pos_of_pos_of_lt_pi (by linarith only [hlt, hθ0]) (by linarith only [hπ, hθ0])
+  linarith only [h2, mul_pos hr hs]
 
 end Complex
 

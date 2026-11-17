@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatDiscs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryDomain
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -388,14 +389,6 @@ theorem refl_mem_intT_of_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) (hT : z ∉ 
   · change 0 < σ.wallSide 2 (σ.refl 2 z)
     rw [σ.wallSide_refl]
     linarith
-
-omit D in
-theorem arg_conj_of_abs_lt {w : ℂ} {a : ℝ} (ha : a ≤ Real.pi) (h : |arg w| < a) :
-    arg (conj w) = -arg w := by
-  rw [arg_conj, ite_eq_right]
-  intro hπ
-  rw [hπ, abs_of_pos Real.pi_pos] at h
-  linarith
 
 omit D in
 theorem conj_mem_wedgeSet {w : ℂ} {a : ℝ} (ha : a ≤ Real.pi) (h : w ∈ wedgeSet a) :

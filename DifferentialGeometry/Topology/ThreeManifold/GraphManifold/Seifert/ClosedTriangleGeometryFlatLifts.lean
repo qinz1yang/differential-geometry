@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+public import DifferentialGeometry.Analysis.Complex.Argument
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
@@ -327,18 +328,6 @@ theorem norm_rotOne_pow_le {z : ℂ} (hd : z ∈ discOne K.D) : ‖K.σ.rotOne z
 theorem norm_rotTwo_pow_le {z : ℂ} (hd : z ∈ discTwo K.D) : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 := by
   rw [EuclidShape.norm_rotTwo]
   exact pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith [radTwo_le_half K.D]))
-
-theorem mul_arg_bounds {θ : ℝ} {p : ℕ} (hθ : θ * p = Real.pi) {w : ℂ}
-    (h1 : -(θ / 2) < arg w) (h2 : arg w < 3 * θ / 2) :
-    -(Real.pi / 2) < p * arg w ∧ p * arg w < 3 * Real.pi / 2 := by
-  have hp : (0 : ℝ) < p := by
-    rcases (Nat.cast_nonneg p : (0 : ℝ) ≤ p).lt_or_eq with h | h
-    · exact h
-    · rw [← h, mul_zero] at hθ
-      exact absurd hθ.symm Real.pi_ne_zero
-  have e1 := mul_lt_mul_of_pos_left h1 hp
-  have e2 := mul_lt_mul_of_pos_left h2 hp
-  constructor <;> nlinarith
 
 theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D)
     (hs : K.σ.rotOne (planeOf x) ≠ 0 ∧ -(K.σ.θ₁ / 2) < arg (K.σ.rotOne (planeOf x)) ∧

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Analysis.Calculus.Determinant
 
 @[expose] public section
 
@@ -70,15 +71,6 @@ theorem le_oplus_left {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hb0 : 0 ≤ b) 
     a ≤ Geometry.Hyperbolic.oplus a b := by
   rw [Geometry.Hyperbolic.oplus, le_div_iff₀ (by positivity)]
   nlinarith [mul_nonneg hb0 (by nlinarith : (0 : ℝ) ≤ 1 - a ^ 2)]
-
-theorem continuousAt_det_fderiv {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
-    ContinuousAt (fun u => (fderiv ℝ f u).det) z :=
-  ContinuousLinearMap.continuous_det.continuousAt.comp
-    (hf.fderiv_right (m := 0) (by simp)).continuousAt
-
-theorem ev_det_pos {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z)
-    (h : 0 < (fderiv ℝ f z).det) : ∀ᶠ u in 𝓝 z, 0 < (fderiv ℝ f u).det :=
-  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_det_fderiv hf) h
 
 variable (σ : CompactShape)
 
@@ -230,7 +222,8 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
     rw [σ.vertexOne_eq_ray, this, norm_mul, hu, one_mul]
   have e0 : hd σ 1 z = ‖Complex.diskMoebius (CompactShape.sideTanTwo σ : ℂ) z‖ := rfl
   have n1 : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
-    rw [norm_mul, norm_exp_neg_mul_I, one_mul]
+    rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
+      Complex.norm_exp_ofReal_mul_I, one_mul]
   have b1 := sub_le_norm_mob (sideOneThree_pos h).le (sideOneThree_lt_one h) (n1 ▸ hz1)
   have b2 := sub_le_norm_mob (sideTwoThree_pos h).le (sideTwoThree_lt_one h) hz1
   rw [n1] at b1
@@ -406,19 +399,19 @@ theorem contDiffAt_foldCornerThree {z : ℂ} (hz : z ∈ smoothThree σ) :
 theorem isOpen_validOne : IsOpen (validOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   filter_upwards [(isOpen_smoothOne h).mem_nhds hz.1,
-    ev_det_pos (contDiffAt_foldCornerOne h hz.1) hz.2] with u a b
+    Analysis.eventually_det_fderiv_pos (contDiffAt_foldCornerOne h hz.1) hz.2] with u a b
   exact ⟨a, b⟩
 
 theorem isOpen_validTwo : IsOpen (validTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   filter_upwards [(isOpen_smoothTwo h).mem_nhds hz.1,
-    ev_det_pos (contDiffAt_foldCornerTwo h hz.1) hz.2] with u a b
+    Analysis.eventually_det_fderiv_pos (contDiffAt_foldCornerTwo h hz.1) hz.2] with u a b
   exact ⟨a, b⟩
 
 theorem isOpen_validThree : IsOpen (validThree σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   filter_upwards [(isOpen_smoothThree h).mem_nhds hz.1,
-    ev_det_pos (contDiffAt_foldCornerThree h hz.1) hz.2] with u a b
+    Analysis.eventually_det_fderiv_pos (contDiffAt_foldCornerThree h hz.1) hz.2] with u a b
   exact ⟨a, b⟩
 
 theorem isOpen_validLens : IsOpen (validLens σ) := by
@@ -428,7 +421,7 @@ theorem isOpen_validLens : IsOpen (validLens σ) := by
   filter_upwards [(isOpen_domOneTwo h).mem_nhds h2,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
-    ev_det_pos (contDiffAt_bridgeTwo h h2) hd] with u a b c d
+    Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeTwo h h2) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_validJunctionOne : IsOpen (validJunctionOne σ) := by
@@ -438,7 +431,7 @@ theorem isOpen_validJunctionOne : IsOpen (validJunctionOne σ) := by
   filter_upwards [(isOpen_domOneThree h).mem_nhds h1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp3,
-    ev_det_pos (contDiffAt_bridgeOne h h1) hd] with u a b c d
+    Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeOne h h1) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_validJunctionTwo : IsOpen (validJunctionTwo σ) := by
@@ -448,7 +441,7 @@ theorem isOpen_validJunctionTwo : IsOpen (validJunctionTwo σ) := by
   filter_upwards [(isOpen_domZeroThree h).mem_nhds h0,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp3,
-    ev_det_pos (contDiffAt_bridgeZero h h0) hd] with u a b c d
+    Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeZero h h0) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_pieceApexOne : IsOpen (pieceApexOne σ) := by
