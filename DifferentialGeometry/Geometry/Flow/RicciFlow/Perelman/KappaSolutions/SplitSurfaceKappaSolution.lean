@@ -69,7 +69,7 @@ variable (Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ Univers
 include hproduct
 
 theorem splitSurface_noncollapsed_all_scales {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
+    (hF : IsAncientKappaSolution (I := I) kappa F) :
     PointedFlowNoncollapsedAllScales (I := 𝓡 2) G (kappa / 2) := by
   let _ : ConnectedSpace F.M := hF.connected
   intro time B hRm
@@ -127,7 +127,7 @@ theorem splitSurface_toIsAncientKappaSolution {kappa : ℝ}
       complete := fun t ht => hcompleteG t (by simpa using ht)
       nonnegativeCurvatureOperator := fun t ht => hsign t (by simpa using ht)
       globalScalarBound := ⟨C, hscalar⟩
-      noncollapsed := splitSurface_noncollapsed_all_scales F G Phi hproduct hF hdim
+      noncollapsed := splitSurface_noncollapsed_all_scales F G Phi hproduct hF
       notFlat := hnotFlat }
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
