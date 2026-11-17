@@ -1994,6 +1994,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSect
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalizationStability
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
 public import DifferentialGeometry.Analysis.InnerProductSpace.OperatorPerturbation
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal.RotationPlane
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalBasis
 public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
@@ -19797,6 +19798,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustmentChain
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldFlat
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldKernel
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocalityFlat
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldMarkedPoint

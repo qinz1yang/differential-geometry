@@ -178,7 +178,7 @@ theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0
           (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = z →
           ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) Pst ψ y - y‖ ≤
             Ξ 0 Γ * (sg * ρ (sel x)) + ‖z - x‖) := by
-    apply stage_projection_of_nearest
+    apply starProjection_comp_and_adjustmentMap_bounds
     · exact fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 0 hx
     · exact fun x hx => (hdimQ x hx).2
     · exact hsm

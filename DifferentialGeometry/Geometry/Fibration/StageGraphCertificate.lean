@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
@@ -15,54 +17,12 @@ open scoped ContDiff Manifold Topology InnerProductSpace
 
 namespace DifferentialGeometry.MetricGeometry
 
-section Gap
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-
-theorem norm_le_norm_add_orthogonal (L : Submodule ℝ H) {t n : H} (ht : t ∈ L)
-    (hn : n ∈ Lᗮ) : ‖t‖ ≤ ‖t + n‖ := by
-  have h := norm_add_sq_eq_norm_sq_add_norm_sq_real (Submodule.inner_right_of_mem_orthogonal ht hn)
-  have h0 : ‖t‖ * ‖t‖ ≤ ‖t + n‖ * ‖t + n‖ := by nlinarith [mul_self_nonneg ‖n‖]
-  exact (mul_self_le_mul_self_iff (norm_nonneg _) (norm_nonneg _)).mpr h0
-
-end Gap
-
 section Output
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
 namespace CloudManifold
-
-theorem graph_tangent (O : CloudManifold k K ε cw S T r P) (x : S) {t₀ : P x}
-    (ht₀ : t₀ ∈ ball (0 : P x) (4 * ε⁻¹ * r x))
-    (hw : (x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀) ∈ cloudDomain S r)
-    (u : P x) :
-    (u : H) + (fderiv ℝ (O.g x) t₀ u : H) ∈ LinearMap.range
-      (fderiv ℝ O.ambient ((x : H) + orthogonalCoordinateSum (P x) (t₀, O.g x t₀))).toLinearMap := by
-  let γ : P x → H := fun t => (x : H) + orthogonalCoordinateSum (P x) (t, O.g x t)
-  have hgd : DifferentiableAt ℝ (O.g x) t₀ :=
-    ((O.graph_smooth x).contDiffAt (isOpen_ball.mem_nhds ht₀)).differentiableAt (by simp)
-  let Dγ : P x →L[ℝ] H := (orthogonalCoordinateSum (P x)).comp
-    ((ContinuousLinearMap.id ℝ (P x)).prod (fderiv ℝ (O.g x) t₀))
-  have hγd : HasFDerivAt γ Dγ t₀ :=
-    (((orthogonalCoordinateSum (P x)).hasFDerivAt.comp t₀
-      ((hasFDerivAt_id t₀).prodMk hgd.hasFDerivAt)).const_add (x : H))
-  have hev : (fun t => O.ambient (γ t)) =ᶠ[𝓝 t₀] γ := by
-    have h1 : ∀ᶠ t in 𝓝 t₀, γ t ∈ cloudDomain S r :=
-      hγd.continuousAt.preimage_mem_nhds ((cloudDomain S r).isOpen.mem_nhds hw)
-    have h2 : ∀ᶠ t in 𝓝 t₀, t ∈ ball (0 : P x) (4 * ε⁻¹ * r x) := isOpen_ball.mem_nhds ht₀
-    filter_upwards [h1, h2] with t hΩt hbt
-    have hZ : γ t ∈ O.zeroSet := (O.graph_mem x t hbt).2
-    rw [O.ambient_eq (γ t) hΩt, O.retraction ⟨γ t, hZ⟩ hΩt]
-  have hDa : DifferentiableAt ℝ O.ambient (γ t₀) := (O.ambient_contDiffAt hw).differentiableAt (by simp)
-  have huniq := (hDa.hasFDerivAt.comp t₀ hγd).unique (hγd.congr_of_eventuallyEq hev)
-  refine ⟨Dγ u, ?_⟩
-  have h := congrArg (fun A : P x →L[ℝ] H => A u) huniq
-  simp only [ContinuousLinearMap.comp_apply] at h
-  change (fderiv ℝ O.ambient (γ t₀)) (Dγ u) = _
-  rw [h]
-  rfl
 
 theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
     (hdim : ∀ x ∈ S, Module.finrank ℝ (P x) = k) (x : S) (z : O.zeroSet)
@@ -137,7 +97,7 @@ theorem normal_projector_bound (O : CloudManifold k K ε cw S T r P)
       _ ≤ ‖fderiv ℝ (O.g x) t₀‖ * ‖u‖ := (fderiv ℝ (O.g x) t₀).le_opNorm _
       _ ≤ ε / 3 * ‖(u : H)‖ := mul_le_mul_of_nonneg_right hDg (norm_nonneg _)
       _ ≤ ε / 3 * ‖(u : H) + (fderiv ℝ (O.g x) t₀ u : H)‖ :=
-          mul_le_mul_of_nonneg_left (norm_le_norm_add_orthogonal (P x) u.2
+          mul_le_mul_of_nonneg_left (Submodule.norm_le_norm_add_orthogonal (P x) u.2
             (fderiv ℝ (O.g x) t₀ u).2) ha
   have hgap := Submodule.norm_starProjection_sub_le_two_mul (P x) (actualZeroSetTangentSpace k O.zeroSet z)
     ha hR hL
@@ -194,7 +154,7 @@ theorem graph_properties (O : CloudManifold k K ε cw S T r P)
       obtain ⟨⟨t, -, rfl⟩, -⟩ := hz3
       refine ⟨⟨t, ?_, rfl⟩, hzb⟩
       rw [mem_ball, dist_zero_right]
-      have hle := norm_le_norm_add_orthogonal (P x) t.2 (O.g x t).2
+      have hle := Submodule.norm_le_norm_add_orthogonal (P x) t.2 (O.g x t).2
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left] at hzb
       have heq : orthogonalCoordinateSum (P x) (t, O.g x t) = (t : H) + (O.g x t : H) := rfl
       rw [heq] at hzb

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSetLocalInverse
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 
 @[expose] public section

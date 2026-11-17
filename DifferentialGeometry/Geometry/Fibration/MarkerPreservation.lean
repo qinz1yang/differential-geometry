@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
 @[expose] public section
 
@@ -29,12 +30,6 @@ section Kernel
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem starProjection_ker_orthogonal_eq_zero_iff {v : H →L[ℝ] ℝ} {w : H} :
-    (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w = 0 ↔ v w = 0 := by
-  rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.orthogonal_orthogonal,
-    LinearMap.mem_ker]
-  rfl
-
 theorem scalar_step {M A : Type*}
     (Q : Submodule ℝ H) (Pst : H → H) (hP : ∀ z, Pst z ∈ Q) (ψ : H → ℝ)
     (F f : M → H) (ρ : M → ℝ) (v : A → H →L[ℝ] ℝ) (R : A → ℝ) (hR : ∀ i, 0 < R i)
@@ -55,10 +50,10 @@ theorem scalar_step {M A : Type*}
   have h := actualCloud_stage_small_marker_preservation Q Pst hP ψ F f ρ
     (fun i => (LinearMap.ker (v i : H →ₗ[ℝ] ℝ))ᗮ) (fun i y => v i y) R hR hsupport hfull S select
     hselect hσ he hloc herror
-    (fun x hx z hz q hq i hi => (starProjection_ker_orthogonal_eq_zero_iff (v := v i)).mpr
+    (fun x hx z hz q hq i hi => (Submodule.starProjection_ker_orthogonal_eq_zero_iff (v := v i)).mpr
       (hnear x hx z hz q hq i hi)) hretained
-    (fun q i hi => (starProjection_ker_orthogonal_eq_zero_iff (v := v i)).mpr (hinput q i hi)) q i hi
-  exact (starProjection_ker_orthogonal_eq_zero_iff (v := v i)).mp h
+    (fun q i hi => (Submodule.starProjection_ker_orthogonal_eq_zero_iff (v := v i)).mpr (hinput q i hi)) q i hi
+  exact (Submodule.starProjection_ker_orthogonal_eq_zero_iff (v := v i)).mp h
 
 end Kernel
 

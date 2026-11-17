@@ -54,56 +54,10 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem norm_sub_self_le_of_affine (W : Submodule ℝ H) {Pz x z : H} {B : ℝ}
-    (h : ‖Pz - (x + W.starProjection (z - x))‖ ≤ B) : ‖Pz - z‖ ≤ B + ‖z - x‖ := by
-  have hperp : ‖(x + W.starProjection (z - x)) - z‖ ≤ ‖z - x‖ := by
-    have heq : (x + W.starProjection (z - x)) - z = -(Wᗮ.starProjection (z - x)) := by
-      rw [Submodule.starProjection_orthogonal_val]
-      abel
-    rw [heq, norm_neg]
-    exact Wᗮ.norm_starProjection_apply_le _
-  calc ‖Pz - z‖ = ‖(Pz - (x + W.starProjection (z - x))) +
-        ((x + W.starProjection (z - x)) - z)‖ := by rw [sub_add_sub_cancel]
-    _ ≤ ‖Pz - (x + W.starProjection (z - x))‖ + ‖(x + W.starProjection (z - x)) - z‖ :=
-        norm_add_le _ _
-    _ ≤ B + ‖z - x‖ := add_le_add h hperp
-
 theorem norm_id_sub_starProjection_le_of_finiteDimensional (W : Submodule ℝ H) :
     ‖ContinuousLinearMap.id ℝ H - W.starProjection‖ ≤ 1 := by
   rw [← Submodule.starProjection_orthogonal]
   exact Wᗮ.starProjection_norm_le
-
-theorem stage_projection_of_nearest (Q : Submodule ℝ H) (S : Set H) (r : H → ℝ)
-    (plane : H → Submodule ℝ H) (a : H → H) {Ξ : ℝ} (hSQ : ∀ x ∈ S, x ∈ Q)
-    (hplane : ∀ x ∈ S, plane x ≤ Q) (hsm : ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)))
-    (hpt : ∀ x ∈ S, ∀ z ∈ ball x (r x),
-      ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧ DifferentiableAt ℝ a z ∧
-        ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ) :
-    (∀ z, Q.starProjection (a z) ∈ Q) ∧
-      ContDiffOn ℝ ∞ (fun z => Q.starProjection (a z)) (⋃ x ∈ S, ball x (r x)) ∧
-      ∀ x ∈ S, ∀ z ∈ ball x (r x),
-        ‖Q.starProjection (a z) - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧
-        DifferentiableAt ℝ (fun z => Q.starProjection (a z)) z ∧
-        ‖fderiv ℝ (fun z => Q.starProjection (a z)) z - (plane x).starProjection‖ ≤ Ξ ∧
-        ∀ (ψ : H → ℝ) (y : H), ψ y ∈ Icc (0 : ℝ) 1 → Q.starProjection y = z →
-          ‖adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y - y‖ ≤ Ξ * r x + ‖z - x‖ := by
-  refine ⟨fun z => starProjection_comp_mem Q a z,
-    Q.starProjection.contDiff.comp_contDiffOn hsm, fun x hx z hz => ?_⟩
-  obtain ⟨hv, hd, hD⟩ := hpt x hx z hz
-  have hval :=
-    norm_starProjection_comp_sub_affine_le Q (plane x) a (hSQ x hx) (hplane x hx) hv
-  obtain ⟨hdiff, hder⟩ :=
-    norm_fderiv_starProjection_comp_sub_le Q (plane x) hd (hplane x hx) hD
-  refine ⟨hval, hdiff, hder, fun ψ y hψ hy => ?_⟩
-  have h1 := norm_sub_self_le_of_affine (plane x) hval
-  have h1' : ‖Q.starProjection (a (Q.starProjection y)) - Q.starProjection y‖ ≤
-      (Ξ * r x + ‖z - x‖) * 1 := by
-    rw [hy, mul_one]
-    exact h1
-  have h0 : ‖y - y‖ ≤ 0 * 1 := by simp
-  have h2 := adjustmentMap_step_value Q (P := fun z => Q.starProjection (a z)) hψ h1' h0
-  rw [zero_add, mul_one] at h2
-  exact h2
 
 end Generic
 
@@ -170,7 +124,7 @@ theorem slim_stage_projection (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     P hΛ hΔ hμ hτ (le_one_eighth_of_lt_one_fortieth_GAF3 he) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
     (hcloud sel hsel)
   obtain ⟨a, hsm, hpt⟩ := ha
-  have hproj := stage_projection_of_nearest (gafStageQ P.toLocalChartFamily P.zero 2)
+  have hproj := starProjection_comp_and_adjustmentMap_bounds (gafStageQ P.toLocalChartFamily P.zero 2)
     (gafCloud P.toLocalChartFamily P.zero 2) (fun x => sg * ρ (sel x)) plane a
     (fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 2 hx)
     (fun x hx => (hdimQ x hx).2) hsm

@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
 @[expose] public section
 
@@ -124,6 +126,40 @@ theorem adjustmentMap_step_deriv (Q : Submodule ℝ H) [Q.HasOrthogonalProjectio
     _ ≤ (H₀ * N + (d * ((L + H₀) * N) + (ν * N + H₀ * N))) + a * b * ((L + H₀) * N) :=
         add_le_add (add_le_add hprior hmid) hcutu
     _ = (a * b * (L + H₀) + d * (L + H₀) + ν + 2 * H₀) * N := by ring
+
+open Metric
+
+theorem starProjection_comp_and_adjustmentMap_bounds [FiniteDimensional ℝ H] (Q : Submodule ℝ H) (S : Set H) (r : H → ℝ)
+    (plane : H → Submodule ℝ H) (a : H → H) {Ξ : ℝ} (hSQ : ∀ x ∈ S, x ∈ Q)
+    (hplane : ∀ x ∈ S, plane x ≤ Q) (hsm : ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)))
+    (hpt : ∀ x ∈ S, ∀ z ∈ ball x (r x),
+      ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧ DifferentiableAt ℝ a z ∧
+        ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ) :
+    (∀ z, Q.starProjection (a z) ∈ Q) ∧
+      ContDiffOn ℝ ∞ (fun z => Q.starProjection (a z)) (⋃ x ∈ S, ball x (r x)) ∧
+      ∀ x ∈ S, ∀ z ∈ ball x (r x),
+        ‖Q.starProjection (a z) - (x + (plane x).starProjection (z - x))‖ ≤ Ξ * r x ∧
+        DifferentiableAt ℝ (fun z => Q.starProjection (a z)) z ∧
+        ‖fderiv ℝ (fun z => Q.starProjection (a z)) z - (plane x).starProjection‖ ≤ Ξ ∧
+        ∀ (ψ : H → ℝ) (y : H), ψ y ∈ Icc (0 : ℝ) 1 → Q.starProjection y = z →
+          ‖adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y - y‖ ≤ Ξ * r x + ‖z - x‖ := by
+  refine ⟨fun z => Q.starProjection_apply_mem (a z),
+    Q.starProjection.contDiff.comp_contDiffOn hsm, fun x hx z hz => ?_⟩
+  obtain ⟨hv, hd, hD⟩ := hpt x hx z hz
+  have hval :=
+    Submodule.norm_starProjection_comp_sub_le Q (plane x) a (hSQ x hx) (hplane x hx) hv
+  obtain ⟨hdiff, hder⟩ :=
+    Submodule.norm_fderiv_starProjection_comp_sub_le Q (plane x) hd (hplane x hx) hD
+  refine ⟨hval, hdiff, hder, fun ψ y hψ hy => ?_⟩
+  have h1 := Submodule.norm_sub_self_le_of_affine (plane x) hval
+  have h1' : ‖Q.starProjection (a (Q.starProjection y)) - Q.starProjection y‖ ≤
+      (Ξ * r x + ‖z - x‖) * 1 := by
+    rw [hy, mul_one]
+    exact h1
+  have h0 : ‖y - y‖ ≤ 0 * 1 := by simp
+  have h2 := adjustmentMap_step_value Q (P := fun z => Q.starProjection (a z)) hψ h1' h0
+  rw [zero_add, mul_one] at h2
+  exact h2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {G : Type*} [TopologicalSpace G]
   {I : ModelWithCorners ℝ E G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]

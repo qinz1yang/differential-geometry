@@ -23,30 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem stage_selection_budget_kernel (k : ℕ) (bb : ℝ) :
-    ∃ cw : ℝ, 0 ≤ cw ∧ (1 ≤ bb →
-      ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-        (S St : Set H), S ⊆ St → ∀ r : H → ℝ, (∀ x ∈ S, 0 < r x) →
-        ∀ plane : H → Submodule ℝ H, (∀ x ∈ S, Module.finrank ℝ (plane x) = k) →
-        (∀ x ∈ S, ∀ y ∈ S, dist y x ≤ 128 * bb * max (r y) (r x) →
-          r x / (5 / 3) ≤ r y ∧ r y ≤ (5 / 3) * r x) →
-        ∀ δc : ℝ, 0 < δc → δc * ((80 * (5 / 3) + 31) * bb + 2) < 1 →
-        (∀ x ∈ S, hausdorffEDist (St ∩ ball x (r x / δc))
-          ((AffineSubspace.mk' x (plane x) : Set H) ∩ ball x (r x / δc)) ≤
-            ENNReal.ofReal (δc * r x)) →
-        ∀ (I : Set H) (hI : I.Finite), I ⊆ S → I.PairwiseDisjoint (fun i => ball i (r i)) →
-          (∀ x ∈ S,
-            ((I ∩ {i | (closedBall i (80 * bb * r i) ∩ ball x (30 * bb * r x)).Nonempty}).ncard :
-                ℝ) ≤ (⌈(1 + 2 * (5 / 3) * 165 * bb) ^ k⌉₊ : ℝ) ∧
-            ∀ i ∈ I, (closedBall i (80 * bb * r i) ∩ ball x (30 * bb * r x)).Nonempty →
-              r x / (5 / 3) ≤ r i ∧ r i ≤ (5 / 3) * r x ∧ dist i x < 165 * bb * r x) ∧
-          ((⋃ x ∈ S, ball x (8 * bb * r x)) ⊆ ⋃ i ∈ I, ball i (20 * bb * r i) →
-            ∀ x ∈ S, ∀ y ∈ ball x (8 * bb * r x),
-              (∑ i ∈ hI.toFinset, ‖fderiv ℝ (fun y' => ballCutoff i (40 * bb * r i)
-                  (2 * (40 * bb * r i)) y' / (∑ a ∈ hI.toFinset,
-                    ballCutoff a (40 * bb * r a) (2 * (40 * bb * r a)) y')) y‖) ≤ cw / r x)) :=
-  DifferentialGeometry.Geometry.Metric.exists_selection_cutoff_budget.{0} k bb
-
 local instance instMetricNC14SI_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

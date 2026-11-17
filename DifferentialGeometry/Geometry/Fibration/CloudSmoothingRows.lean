@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
 import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
@@ -13,51 +14,6 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.MetricGeometry.CloudManifold
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-  {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
-
-theorem smoothing_properties (O : CloudManifold k K ε cw S T r P) :
-    ((∀ x ∈ S,
-      hausdorffEDist (((fun y => (r x)⁻¹ • (y - x)) '' T) ∩ closedBall 0 ε⁻¹)
-          (((fun y => (r x)⁻¹ • (y - x)) '' O.zeroSet) ∩ closedBall 0 ε⁻¹) ≤ ENNReal.ofReal ε ∧
-        hausdorffEDist (((fun y => (r x)⁻¹ • (y - x)) '' T) ∩ ball 0 ε⁻¹)
-          (((fun y => (r x)⁻¹ • (y - x)) '' O.zeroSet) ∩ ball 0 ε⁻¹) ≤ ENNReal.ofReal ε) ∧
-      O.zeroSet ⊆ ⋃ q ∈ T, ball q (ε * r q)) ∧
-    (IsProperMap (Subtype.val :
-        {z : (⋃ x ∈ S, ball x (r x) : Set H) | (z : H) ∈ O.zeroSet} → (⋃ x ∈ S, ball x (r x) : Set H)) ∧
-      (let _ := O.cs
-       ∀ x : S, ∀ z : O.zeroSet, (z : H) ∈ ball (x : H) (r x) →
-        ‖actualZeroSetNormalProjector k O.zeroSet z - (P x)ᗮ.starProjection‖ ≤ ε)) ∧
-    (let _ := O.cs
-     _root_.Manifold.IsSubmersion 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) ∞ O.p ∧
-      (∀ z : cloudDomain S r,
-        IsMinOn (fun y => dist (z : H) y) O.zeroSet (O.p z : H) ∧
-          (∀ y ∈ O.zeroSet, IsMinOn (fun w => dist (z : H) w) O.zeroSet y → y = (O.p z : H))) ∧
-      (∀ z : cloudDomain S r, O.ambient z = O.p z) ∧
-      ∀ x ∈ S, ∀ z ∈ ball x (r x),
-        ‖O.ambient z - (x + (P x).starProjection (z - x))‖ ≤ ε * r x ∧
-        ∀ q, 1 ≤ q → q ≤ K →
-          ‖iteratedFDeriv ℝ q (fun y => O.ambient y - (x + (P x).starProjection (y - x))) z‖ ≤
-            ε * r x * (r x)⁻¹ ^ q) := by
-  have hε := O.eps_pos
-  have h716 : ENNReal.ofReal (7 * ε / 16) ≤ ENNReal.ofReal ε :=
-    ENNReal.ofReal_le_ofReal (by linarith)
-  refine ⟨⟨fun x hx => ⟨(O.hausdorff x hx).1.trans h716, (O.hausdorff x hx).2.trans h716⟩,
-    O.near_cloud⟩, ⟨O.proper_over, O.normal_proj⟩, O.submersion, O.nearest,
-    fun z => O.ambient_eq z z.2, fun x hx z hz => ⟨(O.ambient_value_deriv hx hz).1, ?_⟩⟩
-  intro q _ hqK
-  have hrx := O.radius_pos x hx
-  have hj := O.ambient_jets ⟨x, hx⟩ z hz q hqK
-  have hnn : 0 ≤ r x * (r x)⁻¹ ^ q := by positivity
-  calc ‖iteratedFDeriv ℝ q (fun y => O.ambient y - (x + (P x).starProjection (y - x))) z‖
-      ≤ ε / 3 * r x * (r x)⁻¹ ^ q := hj
-    _ = ε / 3 * (r x * (r x)⁻¹ ^ q) := by ring
-    _ ≤ ε * (r x * (r x)⁻¹ ^ q) := mul_le_mul_of_nonneg_right (by linarith) hnn
-    _ = ε * r x * (r x)⁻¹ ^ q := by ring
-
-end DifferentialGeometry.MetricGeometry.CloudManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 

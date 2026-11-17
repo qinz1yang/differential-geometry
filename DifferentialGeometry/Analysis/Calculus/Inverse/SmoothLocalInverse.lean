@@ -48,6 +48,55 @@ theorem exists_smooth_localInverse {f : E → E} {s : Set E} {x : E}
     exact (hfy.differentiableAt (by simp)).hasFDerivAt
   · exact hfy
 
+section
+
+open Metric
+
+theorem exists_smooth_localInverse_of_bijective_fderiv
+    {Φ : E → F} {U : Set E} (hU : IsOpen U) (hΦ : ContDiffOn ℝ ∞ Φ U) {t₀ : E} (ht₀ : t₀ ∈ U)
+    (hbij : Bijective (fderiv ℝ Φ t₀)) :
+    ∃ (V : Set E) (δ : ℝ) (ψ : F → E), IsOpen V ∧ t₀ ∈ V ∧ V ⊆ U ∧ 0 < δ ∧
+      ContDiffOn ℝ ∞ ψ (ball (Φ t₀) δ) ∧
+      (∀ b ∈ ball (Φ t₀) δ, ψ b ∈ V ∧ Φ (ψ b) = b) ∧
+      (∀ t ∈ V, Φ t ∈ ball (Φ t₀) δ → ψ (Φ t) = t) := by
+  set e₀ : E ≃L[ℝ] F := ContinuousLinearEquiv.ofBijective (fderiv ℝ Φ t₀)
+    (LinearMap.ker_eq_bot.mpr hbij.1) (LinearMap.range_eq_top.mpr hbij.2) with he₀
+  have hd : ContDiffAt ℝ ∞ Φ t₀ := hΦ.contDiffAt (hU.mem_nhds ht₀)
+  have hf' : HasFDerivAt Φ (e₀ : E →L[ℝ] F) t₀ := by
+    rw [he₀, ContinuousLinearEquiv.coe_ofBijective]
+    exact (hd.differentiableAt (by simp)).hasFDerivAt
+  let h := hd.toOpenPartialHomeomorph Φ hf' (by simp)
+  have hcoe : (h : E → F) = Φ := rfl
+  let Vinv : Set E := U ∩ (fderiv ℝ Φ) ⁻¹' range ((↑) : (E ≃L[ℝ] F) → E →L[ℝ] F)
+  have hVinv : IsOpen Vinv :=
+    (hΦ.continuousOn_fderiv_of_isOpen hU (by simp)).isOpen_inter_preimage hU
+      ContinuousLinearEquiv.isOpen
+  let V : Set E := h.source ∩ Vinv
+  have hV : IsOpen V := h.open_source.inter hVinv
+  have ht₀V : t₀ ∈ V :=
+    ⟨hd.mem_toOpenPartialHomeomorph_source hf' (by simp), ht₀, e₀, by
+      rw [he₀, ContinuousLinearEquiv.coe_ofBijective]⟩
+  have hT : IsOpen (h '' V) := h.isOpen_image_of_subset_source hV inter_subset_left
+  have hΦt₀ : Φ t₀ ∈ h '' V := ⟨t₀, ht₀V, rfl⟩
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hT (Φ t₀) hΦt₀
+  have hinv : ∀ b ∈ ball (Φ t₀) δ, h.symm b ∈ V ∧ Φ (h.symm b) = b ∧ b ∈ h.target := by
+    intro b hb
+    obtain ⟨t, htV, rfl⟩ := hball hb
+    have hts : h.symm (h t) = t := h.left_inv htV.1
+    refine ⟨by rw [hts]; exact htV, by rw [hts]; rfl, h.map_source htV.1⟩
+  refine ⟨V, δ, h.symm, hV, ht₀V, fun t ht => ht.2.1, hδ, ?_, fun b hb => ⟨(hinv b hb).1,
+    (hinv b hb).2.1⟩, fun t ht _ => h.left_inv ht.1⟩
+  intro b hb
+  obtain ⟨hbV, -, hbT⟩ := hinv b hb
+  obtain ⟨-, hbU, e, he⟩ := hbV
+  have hcd : ContDiffAt ℝ ∞ Φ (h.symm b) := hΦ.contDiffAt (hU.mem_nhds hbU)
+  have hfd : HasFDerivAt (h : E → F) (e : E →L[ℝ] F) (h.symm b) := by
+    rw [hcoe, he]
+    exact (hcd.differentiableAt (by simp)).hasFDerivAt
+  exact (h.contDiffAt_symm hbT hfd hcd).contDiffWithinAt
+
+end
+
 theorem exists_smooth_local_leftInverse {f : E → F} {s : Set E} {x : E}
     (hs : IsOpen s) (hf : ContDiffOn ℝ ∞ f s) (hx : x ∈ s)
     (hi : Injective (fderiv ℝ f x)) :

@@ -30,10 +30,6 @@ section Projected
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem starProjection_comp_mem (Q : Submodule ℝ H) (a : H → H) (z : H) :
-    Q.starProjection (a z) ∈ Q :=
-  Q.starProjection_apply_mem _
-
 theorem norm_starProjection_comp_sub_affine_le (Q W : Submodule ℝ H) (a : H → H)
     {x z : H} (hx : x ∈ Q) (hW : W ≤ Q) {B : ℝ}
     (h : ‖a z - (x + W.starProjection (z - x))‖ ≤ B) :
@@ -46,16 +42,6 @@ theorem norm_fderiv_starProjection_comp_sub_le (Q W : Submodule ℝ H) {a : H �
     DifferentiableAt ℝ (fun y => Q.starProjection (a y)) z ∧
       ‖fderiv ℝ (fun y => Q.starProjection (a y)) z - W.starProjection‖ ≤ B :=
   Submodule.norm_fderiv_starProjection_comp_sub_le Q W ha hW h
-
-omit [FiniteDimensional ℝ H] in
-theorem exists_nearestAmbientExtension {k : ℕ} {Z : Set H} [ChartedSpace (Fin k → ℝ) Z]
-    (Ω : TopologicalSpace.Opens H) (p : C^∞⟮𝓘(ℝ, H), Ω; 𝓘(ℝ, Fin k → ℝ), Z⟯)
-    (hemb : _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞
-      (Subtype.val : Z → H)) :
-    ∃ a : H → H, (∀ y (hy : y ∈ Ω), a y = p ⟨y, hy⟩) ∧ (∀ y ∈ Ω, ContDiffAt ℝ ∞ a y) ∧
-      ∀ y (hy : y ∈ Ω),
-        fderiv ℝ a y = mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun w : Ω => (p w : H)) ⟨y, hy⟩ :=
-  Manifold.exists_contDiffAt_extension_of_smoothEmbedding hemb Ω p
 
 end Projected
 
@@ -152,7 +138,7 @@ theorem row_nearest_abstract (Kj : ℕ) :
   obtain ⟨I, hI, hIS, -, -, htube, hrest⟩ := happ
   obtain ⟨⟨-, cs, hcs⟩, -⟩ := hrest
   obtain ⟨-, hemb, p, -, -, hval, -⟩ := hcs
-  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension _ p hemb
+  obtain ⟨a, hext, hcd, hfd⟩ := _root_.Manifold.exists_contDiffAt_extension_of_smoothEmbedding hemb _ p
   have hΩ : ∀ x ∈ S, ∀ z ∈ ball x (r x), z ∈ ⋃ x : ↥S, ball (x : H) (r x) :=
     fun x hx z hz => mem_iUnion.mpr ⟨⟨x, hx⟩, hz⟩
   refine ⟨a, ?_, ?_⟩

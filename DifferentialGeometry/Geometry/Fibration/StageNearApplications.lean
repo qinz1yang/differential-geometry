@@ -185,7 +185,7 @@ theorem slim_stage_hnear (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
     P hΛ hΔ hμ hτ (le_trans he.le (by norm_num)) hLΛ sel hsel sg hsg hsgΞ plane
     (fun x hx => (hdimQ x hx).1) (hcloud sel hsel)
   obtain ⟨a, hsm, hpt⟩ := ha
-  have hproj := stage_projection_of_nearest (gafStageQ P.toLocalChartFamily P.zero 2)
+  have hproj := starProjection_comp_and_adjustmentMap_bounds (gafStageQ P.toLocalChartFamily P.zero 2)
     (gafCloud P.toLocalChartFamily P.zero 2) (fun x => sg * ρ (sel x)) plane a
     (fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 2 hx)
     (fun x hx => (hdimQ x hx).2) hsm

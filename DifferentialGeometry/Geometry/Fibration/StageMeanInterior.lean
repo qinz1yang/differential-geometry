@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageNearest
 public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
@@ -106,7 +107,7 @@ theorem exists_cloud_projection_modulus (k : ℕ) :
   obtain ⟨I, hI, hIS, hdisj, -, htube, hrest'⟩ := happ
   obtain ⟨⟨-, cs, hcs⟩, -⟩ := hrest'
   obtain ⟨-, hemb, p, -, -, hval, -⟩ := hcs
-  obtain ⟨a, hext, hcd, hfd⟩ := exists_nearestAmbientExtension _ p hemb
+  obtain ⟨a, hext, hcd, hfd⟩ := _root_.Manifold.exists_contDiffAt_extension_of_smoothEmbedding hemb _ p
   have hΩ : ∀ x ∈ S, ∀ z ∈ ball x (r x), z ∈ ⋃ x : ↥S, ball (x : H) (r x) :=
     fun x hx z hz => mem_iUnion.mpr ⟨⟨x, hx⟩, hz⟩
   have hwb' := hwb H S T hST r P hdim hr Γ hΓ hΓA
