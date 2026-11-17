@@ -275,6 +275,7 @@ theorem ordinary_metric_time_jet_components_contDiffOn_of_closed_interval {D : R
   intro y _hy
   rw [(hB q t ht ((extChartAt I x₀).symm y)).1]
 
+omit [BoundarylessManifold I M] in
 theorem ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
