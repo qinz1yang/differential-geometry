@@ -138,4 +138,25 @@ theorem surjective_orthogonal_projection_comp_of_c1_close {V H : Type*} [AddComm
     have hν0 := Real.sqrt_nonneg (B v v)
     nlinarith
 
+theorem norm_orthogonal_projection_le_of_scaled {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
+    [W.HasOrthogonalProjection] (D : T →L[ℝ] H) {c : ℝ} (hc : 0 < c) (v : T) {eg n : ℝ}
+    (h : ‖c • D v - ((W.orthogonalProjectionOnto.comp (c • D)) v : H)‖ ≤
+      eg * Real.sqrt (c ^ 2 * n)) :
+    ‖(ContinuousLinearMap.id ℝ H - W.starProjection) (D v)‖ ≤ eg * Real.sqrt n := by
+  have hs : Real.sqrt (c ^ 2 * n) = c * Real.sqrt n := by
+    rw [Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le]
+  have heq : (ContinuousLinearMap.id ℝ H - W.starProjection) (D v) =
+      c⁻¹ • (c • D v - ((W.orthogonalProjectionOnto.comp (c • D)) v : H)) := by
+    simp only [sub_apply, ContinuousLinearMap.id_apply, smul_apply,
+      ContinuousLinearMap.comp_apply, map_smul, Submodule.coe_smul]
+    rw [smul_sub, smul_smul, smul_smul, inv_mul_cancel₀ hc.ne', one_smul, one_smul]
+    rfl
+  rw [heq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hc)]
+  calc c⁻¹ * ‖c • D v - ((W.orthogonalProjectionOnto.comp (c • D)) v : H)‖ ≤
+      c⁻¹ * (eg * Real.sqrt (c ^ 2 * n)) := mul_le_mul_of_nonneg_left h (inv_nonneg.mpr hc.le)
+    _ = eg * Real.sqrt n := by
+      rw [hs]
+      field_simp
+
 end DifferentialGeometry.Analysis

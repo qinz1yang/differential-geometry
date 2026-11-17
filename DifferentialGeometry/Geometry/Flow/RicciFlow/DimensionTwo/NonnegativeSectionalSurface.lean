@@ -71,13 +71,6 @@ theorem exists_smooth_curvature_nonneg_of_metric2_dim_two [ConnectedSpace M]
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
   exists_smooth_curvature_nonneg_of_finite_metric_dim_two hdim le_rfl g hsec
 
-theorem exists_smooth_curvature_nonneg_of_smooth_dim_two [ConnectedSpace M]
-    (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
-    (hg : SectionalBoundedBelow g 0) :
-    ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
-  exists_smooth_curvature_nonneg_of_finite_metric_dim_two hdim (by simp) g
-    (sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
-
 theorem exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -107,18 +100,5 @@ theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
       ∃ h : SmoothRiemannianMetric (𝓡 2) M, ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
   exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two finrank_euclideanSpace_fin le_rfl g
     hsec
-
-theorem exists_smooth_curvature_nonneg_roundTwoSphere_via_metric2 :
-    ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
-      SectionalBoundedBelow h 0 :=
-  have :=
-    isConnected_iff_connectedSpace.mp
-      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
-  exists_smooth_curvature_nonneg_of_metric2_dim_two finrank_euclideanSpace_fin
-    (SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric) fun x v w =>
-      (sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric x v w).symm ▸
-        sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero roundTwoSphereShrinkerMetric
-          roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero x v w
 
 end DifferentialGeometry.RicciFlow

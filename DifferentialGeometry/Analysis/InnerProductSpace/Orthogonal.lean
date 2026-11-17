@@ -40,4 +40,31 @@ theorem norm_sub_self_le_of_affine [FiniteDimensional ℝ H] (W : Submodule ℝ 
         norm_add_le _ _
     _ ≤ B + ‖z - x‖ := add_le_add h hperp
 
+theorem normal_error_of_unit {T : Type*} [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
+    [W.HasOrthogonalProjection] (D : T →L[ℝ] H) (B : T →L[ℝ] T →L[ℝ] ℝ)
+    (hB : ∀ v, v ≠ 0 → 0 < B v v) {c : ℝ} (hc : 0 < c) {eg : ℝ}
+    (h : ∀ w, c ^ 2 * B w w = 1 → ‖c • D w - W.starProjection (c • D w)‖ < eg) (v : T) :
+    ‖(ContinuousLinearMap.id ℝ H - W.starProjection) (D v)‖ ≤ eg * Real.sqrt (B v v) := by
+  by_cases hv : v = 0
+  · subst hv
+    simp
+  have hBv := hB v hv
+  have hs : 0 < Real.sqrt (B v v) := Real.sqrt_pos.mpr hBv
+  have hss : Real.sqrt (B v v) ^ 2 = B v v := Real.sq_sqrt hBv.le
+  set s := Real.sqrt (B v v) with hsdef
+  have hw : c ^ 2 * B ((c * s)⁻¹ • v) ((c * s)⁻¹ • v) = 1 := by
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    rw [← hss]
+    field_simp
+  have hlt := h _ hw
+  have heq : c • D ((c * s)⁻¹ • v) - W.starProjection (c • D ((c * s)⁻¹ • v)) =
+      s⁻¹ • (ContinuousLinearMap.id ℝ H - W.starProjection) (D v) := by
+    have hcs : c * (c * s)⁻¹ = s⁻¹ := by field_simp
+    rw [map_smul, smul_smul, hcs, map_smul, sub_apply, ContinuousLinearMap.id_apply, smul_sub]
+  rw [heq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hs)] at hlt
+  have h2 : ‖(ContinuousLinearMap.id ℝ H - W.starProjection) (D v)‖ < eg * s := by
+    rw [inv_mul_lt_iff₀ hs] at hlt
+    linarith
+  exact h2.le
+
 end Submodule

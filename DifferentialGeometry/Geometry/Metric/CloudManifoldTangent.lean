@@ -113,6 +113,57 @@ theorem ambient_tangent_coframe {H E : Type*} [NormedAddCommGroup H]
     rw [hG.fderiv] at hcf
     exact hcf
 
+theorem range_fderiv_ambient {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : ℝ} {S T : Set H}
+    {r : H → ℝ} {P : H → Submodule ℝ H} (O : CloudManifold k K ε cw S T r P) {y : H}
+    (hy : y ∈ cloudDomain S r) :
+    let _ := O.cs
+    LinearMap.range (fderiv ℝ O.ambient y).toLinearMap =
+        actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩) ∧
+      Module.finrank ℝ (actualZeroSetTangentSpace k O.zeroSet (O.p ⟨y, hy⟩)) = k := by
+  let _ := O.cs
+  have := O.isManifold
+  let A : (Fin k → ℝ) →L[ℝ] H :=
+    mfderiv 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) (Subtype.val : O.zeroSet → H) (O.p ⟨y, hy⟩)
+  let B : H →L[ℝ] (Fin k → ℝ) := mfderiv 𝓘(ℝ, H) 𝓘(ℝ, Fin k → ℝ) O.p ⟨y, hy⟩
+  have hchain : mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : cloudDomain S r => (O.p z : H)) ⟨y, hy⟩ =
+      A.comp B := by
+    exact mfderiv_comp (⟨y, hy⟩ : cloudDomain S r)
+      (O.embedding.contMDiff.mdifferentiableAt (by simp))
+      (O.p.contMDiff.mdifferentiableAt (by simp))
+  have hBsurj : Function.Surjective B :=
+    (DifferentialGeometry.Topology.Manifold.isSubmersionAt_iff_surjective_mfderiv
+      O.p O.p.contMDiff ⟨y, hy⟩).mp (O.submersion.isSubmersionAt ⟨y, hy⟩)
+  refine ⟨?_, ?_⟩
+  · rw [O.ambient_fderiv hy, hchain]
+    change LinearMap.range (A.toLinearMap.comp B.toLinearMap) = LinearMap.range A.toLinearMap
+    exact LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr hBsurj)
+  · change Module.finrank ℝ (LinearMap.range A.toLinearMap) = k
+    have hAinj : Function.Injective A :=
+      O.embedding.isImmersion.mfderiv_injective (by simp) (O.p ⟨y, hy⟩)
+    calc _ = Module.finrank ℝ (Fin k → ℝ) := LinearMap.finrank_range_of_inj hAinj
+      _ = k := by simp
+
+theorem ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
+    (O : CloudManifold k K ε cw Sc T r P) (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x))
+    (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) {m : ℝ} (hm : ∀ v ∈ P x, m * ‖v‖ ≤ ‖u v‖) (hεm : ε / 3 < m) :
+    ∃ Tm : Submodule ℝ H, LinearMap.range (fderiv ℝ O.ambient z : H →ₗ[ℝ] H) ≤ Tm ∧
+      Module.finrank ℝ Tm = Module.finrank ℝ (P x) ∧ Set.InjOn u Tm := by
+  obtain ⟨Tm, hle, hdim, hcf⟩ :=
+    _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O x hz u hu hm hεm
+  refine ⟨Tm, hle, hdim, fun a ha b hb hab => ?_⟩
+  have hε := O.eps_pos
+  have h := hcf (a - b) (Tm.sub_mem ha hb)
+  rw [map_sub, hab, sub_self, norm_zero, mul_zero] at h
+  have hpos : 0 < m - ε / 3 := by linarith
+  have h0 : ‖a - b‖ ≤ 0 := by
+    by_contra hneg
+    have := mul_pos hpos (lt_of_not_ge hneg)
+    linarith
+  exact sub_eq_zero.mp (norm_le_zero_iff.mp h0)
+
 end CloudManifold
 
 end DifferentialGeometry.MetricGeometry

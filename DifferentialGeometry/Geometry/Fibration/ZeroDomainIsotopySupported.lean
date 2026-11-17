@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+public import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 
 @[expose] public section
 
@@ -21,31 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-section Generic
-
-variable {M : Type*} [TopologicalSpace M]
-
-theorem level_sign_of_isotopy (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ) (Φ : ℝ → M → M)
-    (hΦ : Continuous fun q : ℝ × M => Φ q.1 q.2) (hΦ0 : ∀ x, Φ 0 x = x)
-    (hinj : ∀ t, Injective (Φ t))
-    (hlev : ∀ t, Φ t '' {x | Ψ (0, x) = 0} = {x | Ψ (t, x) = 0}) (t : ℝ) (x : M) :
-    (Ψ (t, Φ t x) = 0 ↔ Ψ (0, x) = 0) ∧ (Ψ (t, Φ t x) < 0 ↔ Ψ (0, x) < 0) := by
-  exact DifferentialGeometry.Topology.level_sign_of_isotopy (M := M) (P := ℝ) (p₀ := 0)
-    (Ψ := Ψ) hΨ (fun x => hΦ.comp (continuous_id.prodMk continuous_const))
-    hΦ0 hinj hlev t x
-
-theorem image_sublevel_of_level_isotopy (Ψ : ℝ × M → ℝ) (hΨ : Continuous Ψ)
-    (Φ : ℝ → M → M) (hΦ : Continuous fun q : ℝ × M => Φ q.1 q.2) (hΦ0 : ∀ x, Φ 0 x = x)
-    (hinj : ∀ t, Injective (Φ t)) (hsurj : ∀ t, Surjective (Φ t))
-    (hlev : ∀ t, Φ t '' {x | Ψ (0, x) = 0} = {x | Ψ (t, x) = 0}) (t : ℝ) :
-    Φ t '' {x | Ψ (0, x) ≤ 0} = {x | Ψ (t, x) ≤ 0} := by
-  exact (DifferentialGeometry.Topology.level_sign_and_image_sublevel_of_isotopy
-    (M := M) (P := ℝ) (p₀ := 0) (Ψ := Ψ) hΨ
-    (fun x => hΦ.comp (continuous_id.prodMk continuous_const))
-    hΦ0 hinj hsurj hlev t).2
-
-end Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -170,9 +146,11 @@ theorem supported_isotopy_kernel
     have h := hΦW 0 t
     simp only [zero_le_one, and_true] at h
     exact h
-  have hsubt := image_sublevel_of_level_isotopy (zspIsoFamily L Z k f) hΨ.continuous
-    (fun t => Φ₂ 0 t) hΦc hΦ0' (fun t => (Φ₂ 0 t).injective) (fun t => (Φ₂ 0 t).surjective)
-    hlevt 1
+  have hsubt := (DifferentialGeometry.Topology.level_sign_and_image_sublevel_of_isotopy
+    (M := X) (P := ℝ) (p₀ := (0 : ℝ)) (Ψ := zspIsoFamily L Z k f) hΨ.continuous
+    (fun x => hΦc.comp (continuous_id.prodMk continuous_const))
+    hΦ0' (fun t => (Φ₂ 0 t).injective) (fun t => (Φ₂ 0 t).surjective)
+    hlevt (1 : ℝ)).2
   have hs0 : ∀ x, zspIsoFamily L Z k f (0, x) =
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) - 2 / 5 := by
     intro x

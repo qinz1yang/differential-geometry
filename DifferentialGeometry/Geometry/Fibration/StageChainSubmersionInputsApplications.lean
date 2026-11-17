@@ -23,26 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem StageOutput.ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
-    (O : CloudManifold k K ε cw Sc T r P) (x : Sc) {z : H} (hz : z ∈ ball (x : H) (r x))
-    (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) {m : ℝ} (hm : ∀ v ∈ P x, m * ‖v‖ ≤ ‖u v‖) (hεm : ε / 3 < m) :
-    ∃ Tm : Submodule ℝ H, LinearMap.range (fderiv ℝ O.ambient z : H →ₗ[ℝ] H) ≤ Tm ∧
-      Module.finrank ℝ Tm = Module.finrank ℝ (P x) ∧ Set.InjOn u Tm := by
-  obtain ⟨Tm, hle, hdim, hcf⟩ :=
-    _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O x hz u hu hm hεm
-  refine ⟨Tm, hle, hdim, fun a ha b hb hab => ?_⟩
-  have hε := O.eps_pos
-  have h := hcf (a - b) (Tm.sub_mem ha hb)
-  rw [map_sub, hab, sub_self, norm_zero, mul_zero] at h
-  have hpos : 0 < m - ε / 3 := by linarith
-  have h0 : ‖a - b‖ ≤ 0 := by
-    by_contra hneg
-    have := mul_pos hpos (lt_of_not_ge hneg)
-    linarith
-  exact sub_eq_zero.mp (norm_le_zero_iff.mp h0)
-
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

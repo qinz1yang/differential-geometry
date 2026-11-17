@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
+public import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
 
 @[expose] public section
 
@@ -153,9 +154,11 @@ theorem exists_supported_isotopy_zeroDomain
     have h := hΦW 0 t
     simp only [zero_le_one, and_true] at h
     exact h
-  have hsubt := image_sublevel_of_level_isotopy (levelIsotopyFamily L Z k f) hΨ.continuous
-    (fun t => Φ₂ 0 t) hΦc hΦ0' (fun t => (Φ₂ 0 t).injective) (fun t => (Φ₂ 0 t).surjective)
-    hlevt 1
+  have hsubt := (DifferentialGeometry.Topology.level_sign_and_image_sublevel_of_isotopy
+    (M := X) (P := ℝ) (p₀ := (0 : ℝ)) (Ψ := levelIsotopyFamily L Z k f) hΨ.continuous
+    (fun x => hΦc.comp (continuous_id.prodMk continuous_const))
+    hΦ0' (fun t => (Φ₂ 0 t).injective) (fun t => (Φ₂ 0 t).surjective)
+    hlevt (1 : ℝ)).2
   have hs0 : ∀ x, levelIsotopyFamily L Z k f (0, x) =
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x) - 2 / 5 := by
     intro x

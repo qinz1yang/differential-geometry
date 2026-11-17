@@ -21066,6 +21066,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.MetricScalar
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.NonnegativeSectional
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape

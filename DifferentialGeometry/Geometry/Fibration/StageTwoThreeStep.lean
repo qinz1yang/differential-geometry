@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 public import DifferentialGeometry.Geometry.Fibration.StageOneStep
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
 @[expose] public section
 
@@ -21,34 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem normal_error_of_unit {H T : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (W : Submodule ℝ H)
-    [W.HasOrthogonalProjection] (D : T →L[ℝ] H) (B : T →L[ℝ] T →L[ℝ] ℝ)
-    (hB : ∀ v, v ≠ 0 → 0 < B v v) {c : ℝ} (hc : 0 < c) {eg : ℝ}
-    (h : ∀ w, c ^ 2 * B w w = 1 → ‖c • D w - W.starProjection (c • D w)‖ < eg) (v : T) :
-    ‖(ContinuousLinearMap.id ℝ H - W.starProjection) (D v)‖ ≤ eg * Real.sqrt (B v v) := by
-  by_cases hv : v = 0
-  · subst hv
-    simp
-  have hBv := hB v hv
-  have hs : 0 < Real.sqrt (B v v) := Real.sqrt_pos.mpr hBv
-  have hss : Real.sqrt (B v v) ^ 2 = B v v := Real.sq_sqrt hBv.le
-  set s := Real.sqrt (B v v) with hsdef
-  have hw : c ^ 2 * B ((c * s)⁻¹ • v) ((c * s)⁻¹ • v) = 1 := by
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    rw [← hss]
-    field_simp
-  have hlt := h _ hw
-  have heq : c • D ((c * s)⁻¹ • v) - W.starProjection (c • D ((c * s)⁻¹ • v)) =
-      s⁻¹ • (ContinuousLinearMap.id ℝ H - W.starProjection) (D v) := by
-    have hcs : c * (c * s)⁻¹ = s⁻¹ := by field_simp
-    rw [map_smul, smul_smul, hcs, map_smul, sub_apply, ContinuousLinearMap.id_apply, smul_sub]
-  rw [heq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hs)] at hlt
-  have h2 : ‖(ContinuousLinearMap.id ℝ H - W.starProjection) (D v)‖ < eg * s := by
-    rw [inv_mul_lt_iff₀ hs] at hlt
-    linarith
-  exact h2.le
 
 section Model
 
@@ -156,7 +130,7 @@ theorem gafStage_three_normal
   have hq : cgpProjMap L Z (cgpSlimProjectionTags L Z) p =
       (gafStageQ L Z 2).starProjection (cgpGlobalMap L Z p) :=
     (gafStageQ_starProjection_globalMap L Z 2 p).symm
-  have hn := normal_error_of_rank _ _ (inv_pos.mpr (hρ i.1)) w (hi p hq w)
+  have hn := norm_orthogonal_projection_le_of_scaled _ _ (inv_pos.mpr (hρ i.1)) w (hi p hq w)
   simpa only [show cgpSlimProjectionTags L Z = gafStageTags L Z 2 from rfl,
     gafStage_projMap_mvfderiv L Z 2 (hF p)] using hn
 

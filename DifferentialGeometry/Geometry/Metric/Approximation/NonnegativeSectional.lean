@@ -46,6 +46,20 @@ theorem sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
       · simp [hu]
       · exact (g.pos x u hu).le) v w
 
+omit [NeZero (Module.finrank ℝ E)] in
+theorem exists_smooth_curvature_nonneg_of_smooth_dim_two [ConnectedSpace M]
+    (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
+    (hg : SectionalBoundedBelow g 0) :
+    ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 := by
+  have hdim' : Module.finrank ℝ E = 2 := hdim
+  have hComplete : CompleteSpace E := inferInstance
+  have hBoundaryless : I.Boundaryless := inferInstance
+  have hSigma : SigmaCompactSpace M := inferInstance
+  have hT2 : T2Space M := inferInstance
+  have hCompact : CompactSpace M := inferInstance
+  have hManifoldBoundary : BoundarylessManifold I M := inferInstance
+  exact ⟨g, hg⟩
+
 def SmoothRiemannianMetric.toMetric2 (g : SmoothRiemannianMetric I M) :
     Bundle.ContMDiffRiemannianMetric I (2 : ℕ∞ω) E (TangentSpace I : M → Type _) where
   inner := g.inner

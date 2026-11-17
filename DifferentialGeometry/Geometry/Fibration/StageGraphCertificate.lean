@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 import all Mathlib.Geometry.Manifold.Submersion
 
