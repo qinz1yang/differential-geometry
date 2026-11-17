@@ -287,7 +287,7 @@ theorem edgePlaneCircle_planeComparison {x y : M}
     one_smul]
   exact (planeReferenceIsometry.symm.map_sub y.1 x.1).symm
 
-def edgePlaneCirclePlaneKL (x : M) (hx : x ∈ ball (0 : M) 10000000000) :
+def edgePlaneCircleKleinerLottApprox (x : M) (hx : x ∈ ball (0 : M) 10000000000) :
     @KleinerLottApprox M (WithLp 2 (ℝ × ℝ))
       ((edgePlaneCircleIntrinsicMetric.rescale (1 : ℝ)⁻¹ (by norm_num))) inferInstance
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) := by
@@ -564,7 +564,7 @@ noncomputable def edgePlaneCircleChart :
       norm_num at hl
       exact hl
     refine ⟨by norm_num [edgePlaneCircleRho], ?_, ?_⟩
-    · exact ⟨edgePlaneCirclePlaneKL x hx', fun _y => rfl⟩
+    · exact ⟨edgePlaneCircleKleinerLottApprox x hx', fun _y => rfl⟩
     · have h := edgePlaneCircle_collar x hx' hl'
       simpa only [edgePlaneCircleJ, edgePlaneCircleRho, mul_one, div_one, one_smul,
         show (100 : ℝ) * (1 / 100) = 1 by norm_num,

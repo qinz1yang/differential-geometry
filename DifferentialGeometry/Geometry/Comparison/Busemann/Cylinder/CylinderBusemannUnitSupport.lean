@@ -21,15 +21,15 @@ namespace DifferentialGeometry.Geometry.Metric
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderBusemannUnitSupport.Sphere3 := Metric.sphere (0 : E3) 1
 abbrev C := CylinderBusemannUnitSupport.Sphere3 × ℝ
-abbrev CylinderBusemannUnitSupport.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CylinderBusemannUnitSupport.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_busemann_unit_upper_supports_on_cylinder
-    (g : SmoothRiemannianMetric CylinderBusemannUnitSupport.IC C) (hcomplete : RiemannianMetricComplete g)
-    (hRic : ∀ x : C, ∀ v : TangentSpace CylinderBusemannUnitSupport.IC x, 0 ≤ ricciTensor g x v v) :
+    (g : SmoothRiemannianMetric CylinderBusemannUnitSupport.CylinderModel C) (hcomplete : RiemannianMetricComplete g)
+    (hRic : ∀ x : C, ∀ v : TangentSpace CylinderBusemannUnitSupport.CylinderModel x, 0 ≤ ricciTensor g x v v) :
     ∃ gamma : ℝ → C,
-      ContMDiff 𝓘(ℝ, ℝ) CylinderBusemannUnitSupport.IC ∞ gamma ∧ IsGeodesic g gamma ∧
+      ContMDiff 𝓘(ℝ, ℝ) CylinderBusemannUnitSupport.CylinderModel ∞ gamma ∧ IsGeodesic g gamma ∧
       (gamma 0).2 = 0 ∧
       (∀ s t : ℝ, riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t|) ∧
       let bplus : C → ℝ := fun y ↦ ⨅ t : ℝ,
@@ -41,8 +41,8 @@ theorem exists_busemann_unit_upper_supports_on_cylinder
       ∀ x : C, ∀ epsilon : ℝ, 0 < epsilon →
         ∃ (phiPlus phiMinus : C → ℝ) (U : Set C),
           IsOpen U ∧ x ∈ U ∧
-          ContMDiffOn CylinderBusemannUnitSupport.IC 𝓘(ℝ, ℝ) ∞ phiPlus U ∧
-          ContMDiffOn CylinderBusemannUnitSupport.IC 𝓘(ℝ, ℝ) ∞ phiMinus U ∧
+          ContMDiffOn CylinderBusemannUnitSupport.CylinderModel 𝓘(ℝ, ℝ) ∞ phiPlus U ∧
+          ContMDiffOn CylinderBusemannUnitSupport.CylinderModel 𝓘(ℝ, ℝ) ∞ phiMinus U ∧
           phiPlus x = bplus x ∧ phiMinus x = bminus x ∧
           (∀ y ∈ U, bplus y ≤ phiPlus y) ∧
           (∀ y ∈ U, bminus y ≤ phiMinus y) ∧

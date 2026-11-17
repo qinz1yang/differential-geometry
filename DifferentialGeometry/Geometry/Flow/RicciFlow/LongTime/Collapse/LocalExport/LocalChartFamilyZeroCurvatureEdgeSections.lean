@@ -251,7 +251,7 @@ theorem eventually_nonempty_localChartFamily_with_zero_curvature_and_edge_sectio
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ cap hβζ hζone hcap => ?_⟩
   have hEA := h β hβ2 hβ1 hβ1b hβone hβ3
   obtain ⟨εr, δ', Λ5, hεr, hεr4, hεrcap, hδ', hΛ5, h5⟩ :=
-    selected_zero_packets_capped hβ1 hβone hβζ hζone hcap
+    exists_capped_zeroModelFamily hβ1 hβone hβζ hζone hcap
   refine ⟨εr, δ', Λ5, hεr, hεr4, hεrcap, hδ', hΛ5,
     fun T hT hTΛ e he he1 X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
   obtain ⟨V, hTV, δ, hδ0, hδδ', h5⟩ := h5 T hT hTΛ e he he1 X g hmetric

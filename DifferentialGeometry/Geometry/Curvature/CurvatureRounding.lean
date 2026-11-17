@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CurvatureRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CurvatureRounding.S2 := Metric.sphere (0 : DifferentialGeometry.Geometry.Neck.CurvatureRounding.E3) 1
-abbrev CurvatureRounding.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CurvatureRounding.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 theorem exists_curvature_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : η ≤ 1 / 10000) :
     ∃ A : ℝ, 0 < A ∧ 2 * A < 1 / 2 ∧
@@ -37,7 +37,7 @@ theorem exists_curvature_rounding_collar {η : ℝ} (hη : 0 < η) (hηsmall : �
           max |StandardCap.conformalFactor z| |deriv StandardCap.conformalFactor z| ≤
             η * (-deriv (deriv StandardCap.conformalFactor) z)) ∧
       intervalDerivativeNorm StandardCap.contDiff_conformalFactor 2 (-A) 0 < η ∧
-      ∀ h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CurvatureRounding.IC (StandardCap.roundingCollar A),
+      ∀ h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.CurvatureRounding.CylinderModel (StandardCap.roundingCollar A),
         metricDerivENormSupOn univ 2 h (StandardCap.roundingReference A) (StandardCap.roundingReference A) <
           ENNReal.ofReal (1 / 100000000 : ℝ) →
         ∀ x : StandardCap.roundingCollar A,

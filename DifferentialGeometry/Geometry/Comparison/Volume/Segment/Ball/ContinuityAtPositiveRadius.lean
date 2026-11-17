@@ -34,7 +34,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem segmentBall_vol_cont_HGI [RiemannianBundle (fun x : M => TangentSpace I x)]
+theorem continuousAt_volume_segmentBall [RiemannianBundle (fun x : M => TangentSpace I x)]
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]

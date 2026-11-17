@@ -43,7 +43,7 @@ namespace BoundaryStageChainWithBounds
 variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryDecompositionSourceBufferedFive C.toChain} {zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
 
-theorem regionM1_eq (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec) :
+theorem zeroCuspComplement_eq (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec) :
     zeroCuspComplement zc.zero zc.cusp = C.toChain.zeroDomainCuspCoreInteriorComplement := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
   have h1 : (⋃ i, range (zc.zero.piece i).map) = ⋃ k, C.toChain.actualZeroDomain k := by
@@ -59,7 +59,7 @@ theorem cutCover (P : BoundaryStageGeometryOfBufferedDecomposition zc) {rd : ℝ
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) : CutCoverFacts P.stageGeometry P.cut := by
-  have hM1 := C.regionM1_eq zc
+  have hM1 := C.zeroCuspComplement_eq zc
   have hS : P.cut.slimSet = dec.slim.piece :=
     (stageSetSrc P.slim_ident P.cut.D₃).trans (by rw [P.cut_D₃]; rfl)
   have hE : P.cut.edgeSet = dec.slim.edgePiece :=
@@ -111,7 +111,7 @@ theorem cut_M₂_M₃_eq (P : BoundaryStageGeometryOfBufferedDecomposition zc) :
     P.cut.M₂ = dec.slim.M₂ ∧ P.cut.M₃ = dec.slim.remainder := by
   have hM2 : P.cut.M₂ = dec.slim.M₂ := by
     unfold CutChoice.M₂
-    rw [C.regionM1_eq zc, C.cut_slimSet_eq P]
+    rw [C.zeroCuspComplement_eq zc, C.cut_slimSet_eq P]
     rfl
   refine ⟨hM2, ?_⟩
   unfold CutChoice.M₃

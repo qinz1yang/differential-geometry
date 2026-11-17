@@ -69,7 +69,7 @@ theorem frontier_slim_relInt (zc : BoundaryZeroCuspExitOfBufferedDecomposition C
     (hxf : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) (hxs : x ∈ dec.slim.piece) :
     x ∈ Topology.relInterior C.toChain.zeroDomainCuspCoreInteriorComplement dec.slim.piece := by
   have hM1c : IsClosed C.toChain.zeroDomainCuspCoreInteriorComplement :=
-    (C.regionM1_eq zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_zeroCuspComplement zc.zero zc.cusp
+    (C.zeroCuspComplement_eq zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_zeroCuspComplement zc.zero zc.cusp
   have hxX : x ∈ dec.bases.source 2 := hxs.1
   have hfx := dec.slim.faces_subset ⟨x, ⟨hxf, hxX⟩, rfl⟩
   exact relInt_slimPiece_of_faces (f := C.toChain.stageMap 2)
@@ -85,7 +85,7 @@ theorem neighbourSet_inter_slimSet_subset_relInt (geom : BoundaryGeometricExport
         Topology.relInterior (zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet := by
   intro F x ⟨hxF, hxs⟩
   have hM1 : zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp = C.toChain.zeroDomainCuspCoreInteriorComplement :=
-    C.regionM1_eq zc
+    C.zeroCuspComplement_eq zc
   have hS : P.cut.slimSet = dec.slim.piece := C.cut_slimSet_eq P
   refine (congrArg₂ Topology.relInterior hM1 hS).symm ▸
     C.frontier_slim_relInt zc ?_ (hS ▸ hxs)

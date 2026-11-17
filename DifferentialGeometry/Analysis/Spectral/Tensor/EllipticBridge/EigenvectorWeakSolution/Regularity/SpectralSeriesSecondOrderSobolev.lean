@@ -132,45 +132,45 @@ namespace TensorHsSmoothRepresentative
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
-def partialSum_unconditional
+def smoothEigenvectorPartialSum
     (S : Finset (TensorEigenIdx (I := I) (M := M) g r s))
     (c : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     SmoothCcTensor g r s :=
   ∑ i ∈ S, c i • eigenvectorSmooth (I := I) (M := M) g r s i
 
 omit [CompleteSpace E] in
-private lemma partialSum_empty_unconditional
+private lemma smoothEigenvectorPartialSum_empty
     (c : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
-    partialSum_unconditional (I := I) (M := M) g r s (∅ :
+    smoothEigenvectorPartialSum (I := I) (M := M) g r s (∅ :
       Finset (TensorEigenIdx (I := I) (M := M) g r s)) c =
       (0 : SmoothCcTensor g r s) := by
-  unfold partialSum_unconditional; simp
+  unfold smoothEigenvectorPartialSum; simp
 
 open scoped Classical in
 omit [CompleteSpace E] in
-private lemma partialSum_insert_unconditional
+private lemma smoothEigenvectorPartialSum_insert
     {S : Finset (TensorEigenIdx (I := I) (M := M) g r s)}
     {j : TensorEigenIdx (I := I) (M := M) g r s} (hj : j ∉ S)
     (c : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
-    partialSum_unconditional (I := I) (M := M) g r s (insert j S) c =
+    smoothEigenvectorPartialSum (I := I) (M := M) g r s (insert j S) c =
       c j • eigenvectorSmooth (I := I) (M := M) g r s j +
-        partialSum_unconditional (I := I) (M := M) g r s S c := by
-  unfold partialSum_unconditional; rw [Finset.sum_insert hj]
+        smoothEigenvectorPartialSum (I := I) (M := M) g r s S c := by
+  unfold smoothEigenvectorPartialSum; rw [Finset.sum_insert hj]
 
 omit [CompleteSpace E] in
-private lemma partialSum_memWtwokTwo_unconditional
+private lemma smoothEigenvectorPartialSum_memWtwokTwo
     (k : ℕ)
     (S : Finset (TensorEigenIdx (I := I) (M := M) g r s))
     (c : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     MemWtwokTwo (I := I) (M := M) g k
-      (partialSum_unconditional (I := I) (M := M) g r s S c) := by
+      (smoothEigenvectorPartialSum (I := I) (M := M) g r s S c) := by
   classical
   induction S using Finset.induction with
   | empty =>
-      rw [partialSum_empty_unconditional (I := I) (M := M) g r s c]
+      rw [smoothEigenvectorPartialSum_empty (I := I) (M := M) g r s c]
       exact MemWtwokTwo_zero_section (I := I) (M := M) g k
   | insert j A hj ih =>
-      rw [partialSum_insert_unconditional (I := I) (M := M) g r s hj c]
+      rw [smoothEigenvectorPartialSum_insert (I := I) (M := M) g r s hj c]
       refine MemWtwokTwo_add (I := I) (M := M) g ?_ ih
       exact MemWtwokTwo_smul (I := I) (M := M) g (c j)
         (tensorEigenvector_memWtwokTwo (I := I) (M := M) g r s j k)
@@ -182,7 +182,7 @@ noncomputable def tensorHsSmoothRepr
     {σ : ℝ} (T : TensorHs (I := I) (M := M) g r s σ)
     (hT_fs : (Function.support T.coeff).Finite) :
     SmoothCcTensor g r s :=
-  TensorHsSmoothRepresentative.partialSum_unconditional (I := I) (M := M) g r s
+  TensorHsSmoothRepresentative.smoothEigenvectorPartialSum (I := I) (M := M) g r s
     hT_fs.toFinset T.coeff
 
 omit [CompleteSpace E] in
@@ -202,7 +202,7 @@ theorem tensorHsSmoothRepr_memWtwokTwo
     (hT_fs : (Function.support T.coeff).Finite) (k : ℕ) :
     MemWtwokTwo (I := I) (M := M) g k
       (tensorHsSmoothRepr (I := I) (M := M) T hT_fs) :=
-  TensorHsSmoothRepresentative.partialSum_memWtwokTwo_unconditional
+  TensorHsSmoothRepresentative.smoothEigenvectorPartialSum_memWtwokTwo
     (I := I) (M := M) g r s k hT_fs.toFinset T.coeff
 
 omit [CompleteSpace E] in
@@ -287,7 +287,7 @@ namespace TensorHsSmoothRepresentative
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ)
 
 omit [CompleteSpace E] in
-private lemma summand_wtwokTwoNorm_le_unconditional
+private lemma summand_wtwokTwoNorm_le
     {C : ℝ} (_hC_nn : 0 ≤ C)
     (hC_bound : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       wtwokTwoNorm (I := I) (M := M) g k
@@ -327,7 +327,7 @@ private lemma summand_wtwokTwoNorm_le_unconditional
   exact mul_le_mul_of_nonneg_left h_bd (zero_le)
 
 omit [CompleteSpace E] in
-private lemma partialSum_wtwokTwoNorm_le_sum_unconditional
+private lemma smoothEigenvectorPartialSum_wtwokTwoNorm_le_sum
     {C : ℝ} (hC_nn : 0 ≤ C)
     (hC_bound : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       wtwokTwoNorm (I := I) (M := M) g k
@@ -341,30 +341,30 @@ private lemma partialSum_wtwokTwoNorm_le_sum_unconditional
     (S : Finset (TensorEigenIdx (I := I) (M := M) g r s))
     (c : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
     wtwokTwoNorm (I := I) (M := M) g k
-        (partialSum_unconditional (I := I) (M := M) g r s S c)
+        (smoothEigenvectorPartialSum (I := I) (M := M) g r s S c)
       ≤ ∑ i ∈ S, ENNReal.ofReal |c i| *
           ENNReal.ofReal (C * (i.fst.val)⁻¹ ^ (2 * k + 1)) := by
   classical
   induction S using Finset.induction with
   | empty =>
-      rw [partialSum_empty_unconditional (I := I) (M := M) g r s c,
+      rw [smoothEigenvectorPartialSum_empty (I := I) (M := M) g r s c,
         wtwokTwoNorm_zero_section (I := I) (M := M) g k, Finset.sum_empty]
   | insert j A hj ih =>
-      rw [partialSum_insert_unconditional (I := I) (M := M) g r s hj c]
+      rw [smoothEigenvectorPartialSum_insert (I := I) (M := M) g r s hj c]
       have h_mem_summand : MemWtwokTwo (I := I) (M := M) g k
           (c j • eigenvectorSmooth (I := I) (M := M) g r s j) :=
         MemWtwokTwo_smul (I := I) (M := M) g (c j)
           (tensorEigenvector_memWtwokTwo
             (I := I) (M := M) g r s j k)
       have h_mem_partial : MemWtwokTwo (I := I) (M := M) g k
-          (partialSum_unconditional (I := I) (M := M) g r s A c) :=
-        partialSum_memWtwokTwo_unconditional (I := I) (M := M) g r s k A c
+          (smoothEigenvectorPartialSum (I := I) (M := M) g r s A c) :=
+        smoothEigenvectorPartialSum_memWtwokTwo (I := I) (M := M) g r s k A c
       have h_tri := wtwokTwoNorm_add_le (I := I) (M := M) g
         h_mem_summand h_mem_partial
       refine le_trans h_tri ?_
       rw [Finset.sum_insert hj]
       have h_sumand_bd :=
-        summand_wtwokTwoNorm_le_unconditional (I := I) (M := M) g r s k
+        summand_wtwokTwoNorm_le (I := I) (M := M) g r s k
           hC_nn hC_bound c j
       exact add_le_add h_sumand_bd ih
 
@@ -390,7 +390,7 @@ theorem tensorHsSmoothRepr_wtwokTwoNorm_le_uniform
   intro σ T hT_fs
   unfold tensorHsSmoothRepr
   refine le_trans
-    (TensorHsSmoothRepresentative.partialSum_wtwokTwoNorm_le_sum_unconditional
+    (TensorHsSmoothRepresentative.smoothEigenvectorPartialSum_wtwokTwoNorm_le_sum
       (I := I) (M := M) g r s k hC_nn hC_bound hT_fs.toFinset T.coeff)
     ?_
   have h_eigval_inv_one_le :

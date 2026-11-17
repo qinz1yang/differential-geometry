@@ -83,19 +83,19 @@ private theorem rounding_numeric_bounds {F p D ε s : ℝ}
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
-abbrev ConformalLeastImprovement.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev ConformalLeastImprovement.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev ConformalLeastImprovement.Cyl := Metric.sphere (0 : E) 1 × ℝ
 private abbrev ConformalLeastImprovement.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem restricted_height_smooth (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E))) :
-    ContMDiff ConformalLeastImprovement.IC 𝓘(ℝ) ∞ (fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2) :=
-  contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.IC) (U := U))
+    ContMDiff ConformalLeastImprovement.CylinderModel 𝓘(ℝ) ∞ (fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2) :=
+  contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.CylinderModel) (U := U))
 
 private theorem restricted_height_geometry (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E))) (x : U) :
     let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
     let u := fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2
     g.inner x (gradFun g u x) (gradFun g u x) = 1 ∧
-      ∀ v w : TangentSpace ConformalLeastImprovement.IC x, hessFun g u x v w = 0 := by
+      ∀ v w : TangentSpace ConformalLeastImprovement.CylinderModel x, hessFun g u x v w = 0 := by
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   constructor
   · have h := gradFun_restrictOpen (roundCylinderMetric (E := E) (n := 2))
@@ -112,15 +112,15 @@ private theorem restricted_height_geometry (U : TopologicalSpace.Opens (Conforma
     apply (hessFun_restrictOpen_of_contMDiff (roundCylinderMetric (E := E) (n := 2))
       U Prod.snd contMDiff_snd x v w).trans
     have h := hessFun_comp_height_cylinderMetric gS (f := id) contDiff_id (x : ConformalLeastImprovement.Cyl (E := E))
-      (mfderiv ConformalLeastImprovement.IC ConformalLeastImprovement.IC (Subtype.val : U → ConformalLeastImprovement.Cyl (E := E)) x v)
-      (mfderiv ConformalLeastImprovement.IC ConformalLeastImprovement.IC (Subtype.val : U → ConformalLeastImprovement.Cyl (E := E)) x w)
+      (mfderiv ConformalLeastImprovement.CylinderModel ConformalLeastImprovement.CylinderModel (Subtype.val : U → ConformalLeastImprovement.Cyl (E := E)) x v)
+      (mfderiv ConformalLeastImprovement.CylinderModel ConformalLeastImprovement.CylinderModel (Subtype.val : U → ConformalLeastImprovement.Cyl (E := E)) x w)
     rw [deriv_id', deriv_const] at h
     simpa only [id_eq, roundCylinderMetric, gS, zero_mul] using! h
 
 private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets_of_manifold
     (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E)))
-    [IsManifold ConformalLeastImprovement.IC ∞ U] [T2Space U]
-    (h : SmoothRiemannianMetric ConformalLeastImprovement.IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
+    [IsManifold ConformalLeastImprovement.CylinderModel ∞ U] [T2Space U]
+    (h : SmoothRiemannianMetric ConformalLeastImprovement.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
@@ -133,14 +133,14 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
     (hprel : deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 / 10000)
     (hdsmall : -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 1 / 10000) :
     let h' := conformalMetricOfContDiff h (fun y : U => f (y : ConformalLeastImprovement.Cyl (E := E)).2)
-      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.IC) (U := U))))
+      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.CylinderModel) (U := U))))
     2 * leastCurvatureOperatorEigenvalueAt h x (metricAlgebraicCurvatureTensorAt h x) +
         (-deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2) / 2 ≤
       2 * leastCurvatureOperatorEigenvalueAt h' x (metricAlgebraicCurvatureTensorAt h' x) := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
   let u := fun y : U => (y : ConformalLeastImprovement.Cyl (E := E)).2
   let F := fun y : U => f (u y)
-  let hF : ContMDiff ConformalLeastImprovement.IC 𝓘(ℝ) ∞ F := hf.contMDiff.comp (restricted_height_smooth U)
+  let hF : ContMDiff ConformalLeastImprovement.CylinderModel 𝓘(ℝ) ∞ F := hf.contMDiff.comp (restricted_height_smooth U)
   let h' := conformalMetricOfContDiff h F hF
   let p := deriv f (u x)
   let D := -deriv (deriv f) (u x)
@@ -150,7 +150,7 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
   have hD : 0 ≤ D := by
     change 0 ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2
     linarith only [hp0, hprel]
-  let B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalLeastImprovement.IC x) :=
+  let B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalLeastImprovement.CylinderModel x) :=
     (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x).choose.reindex (finCongr (by
       change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3
       simp))
@@ -226,7 +226,7 @@ private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_je
 
 theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
     (U : TopologicalSpace.Opens (ConformalLeastImprovement.Cyl (E := E)))
-    (h : SmoothRiemannianMetric ConformalLeastImprovement.IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
+    (h : SmoothRiemannianMetric ConformalLeastImprovement.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
@@ -239,7 +239,7 @@ theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
     (hprel : deriv f (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 / 10000)
     (hdsmall : -deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2 ≤ 1 / 10000) :
     let h' := conformalMetricOfContDiff h (fun y : U => f (y : ConformalLeastImprovement.Cyl (E := E)).2)
-      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.IC) (U := U))))
+      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalLeastImprovement.CylinderModel) (U := U))))
     2 * leastCurvatureOperatorEigenvalueAt h x (metricAlgebraicCurvatureTensorAt h x) +
         (-deriv (deriv f) (x : ConformalLeastImprovement.Cyl (E := E)).2) / 2 ≤
       2 * leastCurvatureOperatorEigenvalueAt h' x (metricAlgebraicCurvatureTensorAt h' x) := by

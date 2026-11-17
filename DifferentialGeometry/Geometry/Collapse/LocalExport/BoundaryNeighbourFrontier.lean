@@ -48,7 +48,7 @@ include C in
 theorem neighbourSet_subset_frontier (geom : BoundaryGeometricExportsSourceBufferedFive C.toChain dec)
     (F : NeighbourFace zc.zero zc.cusp) :
     neighbourSet F ⊆ frontier (zeroCuspComplement zc.zero zc.cusp) := by
-  rw [C.regionM1_eq zc, geom.frontierM₁]
+  rw [C.zeroCuspComplement_eq zc, geom.frontierM₁]
   intro x hxF
   rcases F with ⟨i, Fm⟩ | ⟨b, Fb⟩
   · obtain ⟨σ, hσ⟩ := zc.zero_link
@@ -74,7 +74,7 @@ theorem neighbourSet_subset_frontier (geom : BoundaryGeometricExportsSourceBuffe
 include C in
 theorem frontier_subset_neighbours (geom : BoundaryGeometricExportsSourceBufferedFive C.toChain dec) :
     frontier (zeroCuspComplement zc.zero zc.cusp) ⊆ ⋃ F : NeighbourFace zc.zero zc.cusp, neighbourSet F := by
-  rw [C.regionM1_eq zc, geom.frontierM₁]
+  rw [C.zeroCuspComplement_eq zc, geom.frontierM₁]
   rintro x (hx | hx)
   · obtain ⟨k, hk⟩ := mem_iUnion.1 hx
     obtain ⟨σ, hσ⟩ := zc.zero_link

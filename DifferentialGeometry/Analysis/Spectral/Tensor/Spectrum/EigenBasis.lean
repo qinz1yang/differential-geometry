@@ -143,7 +143,7 @@ theorem TensorNonzeroResolventEigenvalue.finiteDimensional_ofCompact
   tensorResolventEigenspace_finiteDim
     (I := I) (M := M) g r s h_compact μ.val_ne_zero
 
-noncomputable def tensorResolventEigenspaceONB
+noncomputable def tensorResolventEigenspaceOrthonormalBasis
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
@@ -196,7 +196,7 @@ noncomputable def tensorResolventEigenbasisVec
             (tensorResolventEigenspace
               (I := I) (M := M) g r s μ.val))) :
     TensorL2 r s g :=
-  ((tensorResolventEigenspaceONB
+  ((tensorResolventEigenspaceOrthonormalBasis
         (I := I) (M := M) h_compact i.1 i.2 :
       tensorResolventEigenspace (I := I) (M := M) g r s i.1.val) :
     TensorL2 r s g)
@@ -214,7 +214,7 @@ theorem tensorResolventEigenbasisVec_mem
     tensorResolventEigenbasisVec (I := I) (M := M) h_compact i ∈
       tensorResolventEigenspace (I := I) (M := M) g r s i.1.val := by
   unfold tensorResolventEigenbasisVec
-  exact (tensorResolventEigenspaceONB
+  exact (tensorResolventEigenspaceOrthonormalBasis
     (I := I) (M := M) h_compact i.1 i.2).property
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -231,10 +231,10 @@ theorem tensorResolventEigenbasisVec_orthonormal
   have h_each : ∀ μ : TensorNonzeroResolventEigenvalue
         (I := I) (M := M) g r s,
       Orthonormal ℝ
-        (tensorResolventEigenspaceONB
+        (tensorResolventEigenspaceOrthonormalBasis
           (I := I) (M := M) h_compact μ) :=
     fun μ =>
-      (tensorResolventEigenspaceONB
+      (tensorResolventEigenspaceOrthonormalBasis
         (I := I) (M := M) h_compact μ).orthonormal
   have h_sig := h_fam.orthonormal_sigma_orthonormal h_each
   exact h_sig
@@ -271,7 +271,7 @@ private lemma tensorResolventEigenspace_le_span_tensorResolventEigenbasisVec
   let : FiniteDimensional ℝ
       (tensorResolventEigenspace (I := I) (M := M) g r s μ.val) :=
     μ.finiteDimensional_ofCompact h_compact
-  let b := tensorResolventEigenspaceONB (I := I) (M := M) h_compact μ
+  let b := tensorResolventEigenspaceOrthonormalBasis (I := I) (M := M) h_compact μ
   have hmap : Submodule.map
       (tensorResolventEigenspace (I := I) (M := M) g r s μ.val).subtype
       (Submodule.span ℝ (Set.range b)) ≤

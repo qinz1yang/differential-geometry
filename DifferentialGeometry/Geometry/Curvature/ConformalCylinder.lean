@@ -21,12 +21,12 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 abbrev ConformalCylinder.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev S2 := Metric.sphere (0 : ConformalCylinder.E3) 1
-abbrev ConformalCylinder.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev ConformalCylinder.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 local notation "gC" => (roundCylinderMetric (E := ConformalCylinder.E3) (n := 2))
 local notation "gS" => (roundMetric (E := ConformalCylinder.E3) (n := 2))
 private abbrev gS2 := scaleMetric 2 (by norm_num) gS
 
-private theorem axis_inner (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.IC q) :
+private theorem axis_inner (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.CylinderModel q) :
     (gC).inner q (cylinderAxis q) v = v.2 := by
   erw [roundCylinderMetric, cylinderMetric_inner]
   change gS2.inner q.1 0 v.1 + (1 : ℝ) * v.2 = v.2
@@ -35,18 +35,18 @@ private theorem axis_inner (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.I
   ring
 
 private theorem metricRm04_tangential_base (q : S2 × ℝ)
-    (u v : TangentSpace ConformalCylinder.IC q) :
+    (u v : TangentSpace ConformalCylinder.CylinderModel q) :
     metricRm04StandardAt gC q u v v u =
       metricRm04StandardAt gS2 q.1 u.1 v.1 v.1 u.1 := by
   erw [eq_inner_riem, roundCylinderMetric, inner_riemannOp_cylinderMetric,
     eq_inner_riem]
 
 private theorem roundCylinder_inner_tangential (q : S2 × ℝ)
-    (u v : TangentSpace ConformalCylinder.IC q) (hvz : v.2 = 0) :
+    (u v : TangentSpace ConformalCylinder.CylinderModel q) (hvz : v.2 = 0) :
     (gC).inner q u v = 2 * (gS).inner q.1 u.1 v.1 := by
   erw [roundCylinderMetric, cylinderMetric_inner, hvz, mul_zero, add_zero, scaleMetric_inner]
 
-private theorem metricRm04_tangential (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.IC q)
+private theorem metricRm04_tangential (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.CylinderModel q)
     (huz : u.2 = 0) (hvz : v.2 = 0) :
     metricRm04StandardAt gC q u v v u =
       (1 / 2 : ℝ) * ((gC).inner q u u * (gC).inner q v v - ((gC).inner q u v) ^ 2) := by
@@ -56,7 +56,7 @@ private theorem metricRm04_tangential (q : S2 × ℝ) (u v : TangentSpace Confor
   simp only [roundCylinder_inner_tangential, huz, hvz]
   ring
 
-theorem sectionalCurvature_roundCylinder_radial (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.IC q)
+theorem sectionalCurvature_roundCylinder_radial (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.CylinderModel q)
     (hv : (gC).inner q v v = 1) (hvz : v.2 = 0) :
     sectionalCurvature gC q (cylinderAxis q) v = 0 := by
   have haxis : (gC).inner q (cylinderAxis q) (cylinderAxis q) = 1 :=
@@ -65,7 +65,7 @@ theorem sectionalCurvature_roundCylinder_radial (q : S2 × ℝ) (v : TangentSpac
   erw [sectionalCurvature_eq_metricRm04StandardAt_of_unit_orthogonal _ _ _ _ haxis hv horth,
     eq_inner_riem, roundCylinderMetric, riemannOp_cylinderAxis_left, map_zero]
 
-theorem sectionalCurvature_roundCylinder_tangential (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.IC q)
+theorem sectionalCurvature_roundCylinder_tangential (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.CylinderModel q)
     (hu : (gC).inner q u u = 1) (hv : (gC).inner q v v = 1) (huv : (gC).inner q u v = 0)
     (huz : u.2 = 0) (hvz : v.2 = 0) :
     sectionalCurvature gC q u v = 1 / 2 := by
@@ -74,13 +74,13 @@ theorem sectionalCurvature_roundCylinder_tangential (q : S2 × ℝ) (u v : Tange
   norm_num
 
 private theorem differential_comp_height {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
-    (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.IC q) :
-    mvfderiv ConformalCylinder.IC (fun y : S2 × ℝ => f y.2) q v = deriv f q.2 * v.2 := by
+    (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.CylinderModel q) :
+    mvfderiv ConformalCylinder.CylinderModel (fun y : S2 × ℝ => f y.2) q v = deriv f q.2 * v.2 := by
   erw [← gradFun_metricDual_mvfderiv gC, gradFun_comp_height_cylinderMetric gS2 hf,
     map_smul, smul_apply, smul_eq_mul, axis_inner]
 
 theorem sectionalCurvature_conformal_roundCylinder_radial {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.IC q)
+    (hf : ContDiff ℝ ∞ f) (q : S2 × ℝ) (v : TangentSpace ConformalCylinder.CylinderModel q)
     (hv : (gC).inner q v v = 1) (hvz : v.2 = 0) :
     sectionalCurvature
       (conformalMetricOfContDiff gC (fun y : S2 × ℝ => f y.2) (hf.contMDiff.comp contMDiff_snd)) q
@@ -101,7 +101,7 @@ theorem sectionalCurvature_conformal_roundCylinder_radial {f : ℝ → ℝ}
     zero_sub, add_zero, add_sub_cancel_right, mul_neg, neg_mul]
 
 theorem sectionalCurvature_conformal_roundCylinder_tangential {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.IC q)
+    (hf : ContDiff ℝ ∞ f) (q : S2 × ℝ) (u v : TangentSpace ConformalCylinder.CylinderModel q)
     (hu : (gC).inner q u u = 1) (hv : (gC).inner q v v = 1) (huv : (gC).inner q u v = 0)
     (huz : u.2 = 0) (hvz : v.2 = 0) :
     sectionalCurvature

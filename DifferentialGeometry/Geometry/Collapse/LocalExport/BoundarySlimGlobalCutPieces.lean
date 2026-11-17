@@ -192,7 +192,7 @@ theorem hend_of_slimEnds (dec : BoundaryDecompositionSourceBufferedFive C.toChai
         (slimCutPiecesOfExit Xe).pieces.endKind e = some F' ∧
           x ∈ (slimCutPiecesOfExit Xe).pieces.endSet e) := by
   rintro x ⟨hxS, hxf⟩
-  have hxf' : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := (C.regionM1_eq zc) ▸ hxf
+  have hxf' : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := (C.zeroCuspComplement_eq zc) ▸ hxf
   have hS := stageSetSrc P.slim_ident P.cut.D₃
   rw [P.cut_D₃] at hS
   obtain ⟨hxX, hxD⟩ := hS.subset hxS

@@ -89,7 +89,7 @@ def closedEarlyData (K : ℕ) : ClosedEarlyData where
   Ξ_pos := fun j _ hΓ => closedModulus_pos K j hΓ
   Ξ_tendsto := closedModulus_tendsto K
 
-theorem ClosedStage.Γ_lt_cfs15Range {K : ℕ} (st : ClosedStage (closedEarlyData K))
+theorem ClosedStage.Γ_lt_smoothingModulusRange {K : ℕ} (st : ClosedStage (closedEarlyData K))
     (j : Fin 3) : st.Γ j < smoothingModulusRange (gafStageDim j) K := by
   by_contra h
   have hlt := st.Ξ_lt j
@@ -112,7 +112,7 @@ theorem closedEarlyData_fields (K : ℕ) :
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _),
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _), le_max_right _ _,
     fun j => ?_, fun st j => closedModulus_spec K j (st.Γ_pos j)
-      (st.Γ_lt_cfs15Range j), fun j => le_rfl⟩
+      (st.Γ_lt_smoothingModulusRange j), fun j => le_rfl⟩
   obtain ⟨hθ, -, -⟩ := smoothingModulusRange_spec (gafStageDim j) K
   exact ⟨_, hθ, closedModulus_tendsto K j,
     fun Γ hΓ hΓ1 => closedModulus_spec K j hΓ hΓ1⟩

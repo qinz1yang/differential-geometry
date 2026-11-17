@@ -66,7 +66,7 @@ private theorem riemannianBallOf_volume_continuity_data
     let _ : CompleteSpace M := hcomplete.complete
     have hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) g := fun x v =>
       Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
-    exact ⟨Geometry.Riemannian.VolumeComparison.segmentBall_vol_cont_HGI g hEnorm p hR,
+    exact ⟨Geometry.Riemannian.VolumeComparison.continuousAt_volume_segmentBall g hEnorm p hR,
       (Geometry.Riemannian.VolumeComparison.segmentBall_vol_fin g hEnorm p (R := R)).ne⟩
 
 theorem continuousAt_riemannianBallOf_volume

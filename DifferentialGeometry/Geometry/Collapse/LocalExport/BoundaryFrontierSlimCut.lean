@@ -58,7 +58,7 @@ theorem hfree_of_fibre
   obtain ⟨y, hy, hsub⟩ := hexp e
   obtain ⟨hxX, hxy⟩ := hsub hx
   have hxf' : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := by
-    have h := C.regionM1_eq zc
+    have h := C.zeroCuspComplement_eq zc
     rw [← h]
     exact hxf
   exact hy ⟨x, ⟨hxf', hxX⟩, hxy⟩
