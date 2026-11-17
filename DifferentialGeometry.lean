@@ -10305,7 +10305,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciTimeCorr
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiveSectional
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceClassification
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBallBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic

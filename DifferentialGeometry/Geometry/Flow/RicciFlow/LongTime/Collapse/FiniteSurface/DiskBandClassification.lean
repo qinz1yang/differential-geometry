@@ -44,4 +44,16 @@ theorem nonempty_homeomorph_disk_closedBall (o : ManifoldOrientation (𝓡 2) Z 
   rw [← hbd]
   exact ⟨x, hx, rfl⟩
 
+theorem finiteSurface_noncompact_plane_or_cylinder [NoncompactSpace Z]
+    (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ∞}
+    (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2 (TangentSpace (𝓡 2) : Z → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : Z) (w : TangentSpace (𝓡 2) x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (k.inner x w w)))
+    (hK : ∀ x (v w : TangentSpace (𝓡 2) x), 0 ≤ k.sectionalCurvature x v w) :
+    Nonempty (Z ≃ₜ E2) ∨ Nonempty (Z ≃ₜ AddCircle (1 : ℝ) × ℝ) := by
+  have htypes := finiteSurface_types o k hr hnorm hK
+  rcases htypes with ⟨hc, -⟩ | ⟨-, h⟩
+  · exact absurd hc (not_compactSpace_iff.mpr inferInstance)
+  · exact h
+
 end DifferentialGeometry.Geometry.Collapse
