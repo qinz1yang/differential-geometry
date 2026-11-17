@@ -32,18 +32,6 @@ section Generic
 variable {κ : Type*} [Finite κ] {W : κ → Type*} [∀ i, NormedAddCommGroup (W i)]
   [∀ i, InnerProductSpace ℝ (W i)]
 
-theorem block_fderiv_eq_zero_of_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (Φ : E → BlockSpace W) (t : κ) (hc : ∀ u, Φ u t = 0) (a h : E) :
-    fderiv ℝ Φ a h t = 0 := by
-  have := Fintype.ofFinite κ
-  by_cases hd : DifferentiableAt ℝ Φ a
-  · have hzero := DifferentialGeometry.Analysis.clm_apply_fderiv_eq_zero
-      (L := PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t) hd
-      (Filter.Eventually.of_forall fun u => by simp [hc u]) h
-    simpa using hzero
-  · rw [fderiv_zero_of_not_differentiableAt hd]
-    rfl
-
 end Generic
 
 section Models

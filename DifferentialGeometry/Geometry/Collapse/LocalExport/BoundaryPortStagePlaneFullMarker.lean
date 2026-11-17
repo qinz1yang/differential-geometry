@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStagePlaneTypes
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -236,7 +237,7 @@ theorem FirstStagePlaneFamily.full_marker
           P.toLocalChartFamilyWithEdgeFamilyOn a.1)
       (A.Ac a) (A.cc a) (A.scalarBlockLinearMap a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inl i) (A.coord a q) = _
     simp only [modelComponent, hia, hlist, ite_true, ite_false]
-  have hcl := block_close (.inl i) hTG hyt
+  have hcl := norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
   rw [hmt] at hcl
   exact scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)

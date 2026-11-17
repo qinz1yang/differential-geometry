@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCir
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModelFacts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -247,7 +248,7 @@ theorem circle_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (Sum.inl (.inl j)) =
       WithLp.toLp 2 ((S.rho j.1 * 1) • S.circleEta j.1 p, S.rho j.1 * 1) := by
     rw [S.circleBlock_stageZero j p, hcp]
-  have hblk := dist_block_lt_of_eq (S.circleBlock_stageZero j q) hxb hFD
+  have hblk := BlockSpace.dist_lt_of_eq (S.circleBlock_stageZero j q) hxb hFD
   have hfv := fv_of_block_dist hrj le_rfl (by simpa only [mul_one] using hpη) hblk
   have hζ := hfv.1
   have hv := hfv.2

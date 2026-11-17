@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
+public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 
 @[expose] public section
 
@@ -48,36 +49,6 @@ theorem hslabK_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
   eventSlabsDerivative_of_supply_last hTD hC (ind n) fun _ ht0 htL =>
     ceil_of_antitone hρ hpos (hQs n) ht0 htL.le
 
-theorem ceil_of_ratio {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
-    (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hΛ : 1 ≤ Λ)
-    (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
-    {σ T Q : ℝ} (hσ : 0 ≤ σ) (hT : T ≤ σ + τ₀) (hQ : Λ ^ 2 * (ρ σ ^ 2)⁻¹ ≤ Q) :
-    ∀ t : ℝ, 0 ≤ t → t ≤ T → (ρ t ^ 2)⁻¹ ≤ Q := by
-  intro t ht0 htT
-  have hbound := DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn_of_ratio
-    (ρ := ρ) hpos hσ hΛ (fun t ht0 htσ => hρ ht0 hσ htσ)
-    (fun t hσt htτ => hratio σ t hσ hσt htτ) t ht0 (htT.trans hT)
-  exact hbound.trans hQ
-
-theorem inv_mul_sq_le_of_antitoneOn_of_ratio_window {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
-    (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hΛ : 1 ≤ Λ)
-    (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
-    {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
-    (hsel : Tno - σo ≤ r ^ 2 / 2) (hτ : 1 + r ^ 2 / 2 ≤ τ₀) (hQ : Λ ^ 2 * (ρ σo ^ 2)⁻¹ ≤ Q) :
-    (ρ H ^ 2)⁻¹ ≤ Q := by
-  have hT : H ≤ σo + τ₀ := by linarith
-  exact ceil_of_ratio hρ hpos hΛ hratio hσo hT hQ H hH0 le_rfl
-
-theorem inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
-    (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {τ₀ Λ : ℝ} (hτ₀ : 2 ≤ τ₀) (hΛ : 1 ≤ Λ)
-    (hratio : ∀ t' t : ℝ, 0 ≤ t' → t' ≤ t → t ≤ t' + τ₀ → ρ t' ≤ Λ * ρ t)
-    {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
-    (hsel : Tno - σo ≤ r ^ 2 / 2) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
-    (hQ : Λ ^ 2 * (ρ σo ^ 2)⁻¹ ≤ Q) : (ρ H ^ 2)⁻¹ ≤ Q := by
-  have hr2 : r ^ 2 ≤ 1 := pow_le_one₀ hr0 hr1
-  exact inv_mul_sq_le_of_antitoneOn_of_ratio_window hρ hpos hΛ hratio hσo hH0 hind hsel
-    (by linarith) hQ
-
 theorem event_slabs_derivative_last_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀)
@@ -89,7 +60,7 @@ theorem event_slabs_derivative_last_of_time_derivative_supply {P : OrientedThree
     ∀ n, (F.tower.history (ind n)).EventSlabsDerivative Ctime₀ (Qs n)
       (Fin.last (F.tower.history (ind n)).eventCount) :=
   hslabK_of_supply hTD hC hρ hpos ind Qs fun n =>
-    inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window hρ hpos hτ₀ hΛ hratio (hσo n)
+    DifferentialGeometry.Analysis.inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window hρ hpos hτ₀ hΛ hratio (hσo n)
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQs n)
 
@@ -109,7 +80,7 @@ theorem event_slabs_and_last_slab_derivative_of_time_derivative_supply {P : Orie
         (((K n).finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).DerivativeBoundBefore
           Ctime₀ (c n * Qo n) (K n).horizon) :=
   hfinalDt_of_supply hTD hC hρ hpos ind c hc Qo fun n =>
-    inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window hρ hpos hτ₀ hΛ hratio (hσo n)
+    DifferentialGeometry.Analysis.inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window hρ hpos hτ₀ hΛ hratio (hσo n)
       ((F.tower.horizon_eq (ind n)).symm ▸ Nat.cast_nonneg (ind n))
       ((F.tower.horizon_eq (ind n)).le.trans (hind n)) (hsel n) (hr0 n) (hr1 n) (hQo n)
 

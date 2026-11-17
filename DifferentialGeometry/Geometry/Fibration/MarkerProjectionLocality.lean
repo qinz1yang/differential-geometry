@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
 public import DifferentialGeometry.Geometry.Fibration.BlockLocality
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -24,17 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem blockRestrict_singleton_eq_zero {κ : Type*} [Finite κ] [DecidableEq κ] (t : κ)
-    (w : BlockSpace (fun _ : κ => ℝ²)) (hw : w t = 0) :
-    blockRestrict {t} w = 0 := by
-  have := Fintype.ofFinite κ
-  refine PiLp.ext fun s => ?_
-  rw [blockRestrict_apply]
-  split_ifs with hs
-  · rw [Finset.mem_singleton.mp hs, hw]
-    rfl
-  · rfl
 
 namespace StageChainWithPlanes
 
@@ -73,8 +63,8 @@ theorem blockRestrict_marker_starProjection_eq_zero (C : StageChainWithPlanes P 
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
     intro u hu hmeet
     have h := C.whole_block_locality st hpx hx (O.I_subset hu) hmeet i hi
-    refine ⟨blockRestrict_singleton_eq_zero _ u h.1, fun w hw => ?_⟩
-    exact blockRestrict_singleton_eq_zero _ w (h.2 w hw)
+    refine ⟨DifferentialGeometry.Geometry.Metric.blockRestrict_singleton_eq_zero _ u h.1, fun w hw => ?_⟩
+    exact DifferentialGeometry.Geometry.Metric.blockRestrict_singleton_eq_zero _ w (h.2 w hw)
   exact (marker_locality C.toChain st O hO {cgpMarkerTag P.toLocalChartFamily P.zero i} hx
     hZL).2.2.1
 

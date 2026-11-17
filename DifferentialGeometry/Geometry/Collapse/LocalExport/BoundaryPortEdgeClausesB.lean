@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeModelFacts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableA
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -205,7 +206,7 @@ theorem edge_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (Sum.inl (.inr (.inr (.inl i)))) =
       WithLp.toLp 2 ((S.rho i.1 * 1) • planeAxis (S.edgeEta i.1 p), S.rho i.1 * 1) := by
     rw [S.edgeBlock_stageOne i p, hcp]
-  have hblk := dist_block_lt_of_eq (S.edgeBlock_stageOne i q) hxb hFD
+  have hblk := BlockSpace.dist_lt_of_eq (S.edgeBlock_stageOne i q) hxb hFD
   have hfv := fv_of_block_dist hri hΔ1 (by rw [norm_planeAxis]; exact hpη) hblk
   have hζ := hfv.1
   have hv := hfv.2

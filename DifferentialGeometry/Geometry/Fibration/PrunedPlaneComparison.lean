@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.BlockLocality
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -174,7 +175,7 @@ theorem stage0 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     exact keep_deleted P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
     obtain ⟨h, rfl⟩ := hw
-    exact block_fderiv_eq_zero_of_zero _ _
+    exact BlockSpace.fderiv_eq_zero_of_eq_zero _ _
       (fun v => keep_deleted P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
@@ -215,7 +216,7 @@ theorem stage1 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     exact keep_deleted P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
     obtain ⟨h, rfl⟩ := hw
-    exact block_fderiv_eq_zero_of_zero _ _
+    exact BlockSpace.fderiv_eq_zero_of_eq_zero _ _
       (fun v => keep_deleted P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in
@@ -262,7 +263,7 @@ theorem stage2 (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     exact keep_deleted P.toLocalChartFamily P.zero i hi _
   · rw [hdef] at hw
     obtain ⟨h, rfl⟩ := hw
-    exact block_fderiv_eq_zero_of_zero _ _
+    exact BlockSpace.fderiv_eq_zero_of_eq_zero _ _
       (fun v => keep_deleted P.toLocalChartFamily P.zero i hi _) _ h
 
 open Classical in

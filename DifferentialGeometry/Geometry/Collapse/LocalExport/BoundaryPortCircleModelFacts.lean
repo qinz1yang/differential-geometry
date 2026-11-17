@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -81,7 +82,7 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
       Ac cc A1 c1 Bτ cτ (.inl j) u = _
     simp only [modelComponent, hji, hlist, ite_true, ite_false]
   have hnum := plateau_numbers le_rfl hs heg0 heg
-  have hcl := block_close (κ := BlockTag L Z) (V := fun _ => ℝ²)
+  have hcl := norm_sub_block_of_fullBlock_eq (κ := BlockTag L Z) (V := fun _ => ℝ²)
     (y := y) (m := tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u)
     (r := ρ i) (e := eg) (R := ρ j.1) (.inl j) (η := η) hTG hy
   rw [hmt] at hcl

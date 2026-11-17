@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClauses
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -31,20 +32,9 @@ section Generic
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-theorem dist_inl_le (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
-    dist (y (Sum.inl t)) (x (Sum.inl t)) ≤ dist y x := by
-  rw [dist_eq_norm, dist_eq_norm]
-  exact norm_inl_sub_le y x t
-
 theorem lt_of_le_support {d Δ r : ℝ} (hΔ : 0 < Δ) (hr : 0 < r) (h : d ≤ 910000 * Δ * r) :
     d < 1000000 * Δ * r := by
   nlinarith [mul_pos hΔ hr]
-
-theorem dist_block_lt_of_eq {y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)} {t : ι}
-    {u v : WithLp 2 (ℝ² × ℝ)} (hy : y (Sum.inl t) = u) (hx : x (Sum.inl t) = v) {r : ℝ}
-    (h : dist y x < r) : dist u v < r := by
-  rw [← hy, ← hx]
-  exact (dist_inl_le y x t).trans_lt h
 
 end Generic
 
@@ -225,7 +215,7 @@ theorem slim_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       (Sum.inl (.inr (.inl i))) =
       WithLp.toLp 2 ((S.rho i.1 * 1) • planeAxis (S.slimEta i.1 p), S.rho i.1 * 1) := by
     rw [S.slimBlock_stageTwo i p, hcp]
-  have hblk := dist_block_lt_of_eq (S.slimBlock_stageTwo i q) hxb hFD
+  have hblk := BlockSpace.dist_lt_of_eq (S.slimBlock_stageTwo i q) hxb hFD
   have hfv := fv_of_block_dist hri hℓ (by rw [norm_planeAxis]; exact hpη) hblk
   have hζ := hfv.1
   have hv := hfv.2

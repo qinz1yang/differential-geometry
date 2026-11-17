@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 

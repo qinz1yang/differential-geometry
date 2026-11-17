@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -60,21 +61,8 @@ theorem plateau_numbers {e s ℓ : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s)
   have ht0 : 0 ≤ e / s := div_nonneg he0 hs0.le
   nlinarith
 
-theorem smul_fullBlock {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (R r : ℝ) (η : F) :
-    r⁻¹ • (WithLp.toLp 2 ((R * 1) • η, R * 1) : WithLp 2 (F × ℝ)) =
-      WithLp.toLp 2 ((R / r) • η, R / r) := by
-  rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul, mul_one, div_eq_inv_mul]
-
 variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
   [∀ i, InnerProductSpace ℝ (V i)]
-
-theorem block_close {y m : BlockSpace V} {r e R : ℝ} (t : κ) {η : V t}
-    (h : ‖r⁻¹ • y - m‖ < e) (hy : y t = WithLp.toLp 2 ((R * 1) • η, R * 1)) :
-    ‖(WithLp.toLp 2 ((R / r) • η, R / r) : WithLp 2 (V t × ℝ)) - m t‖ < e := by
-  have h1 : ‖(r⁻¹ • y - m) t‖ ≤ ‖r⁻¹ • y - m‖ := PiLp.norm_apply_le _ _
-  have h2 : (r⁻¹ • y - m) t = r⁻¹ • y t - m t := rfl
-  rw [h2, hy, smul_fullBlock] at h1
-  exact lt_of_le_of_lt h1 h
 
 end Generic
 
@@ -89,7 +77,8 @@ theorem lift_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ
     rw [blockLift_apply]
     change _ = WithLp.toLp 2 (planeAxis ((R * 1) • η), R * 1)
     rw [map_smul]
-  rw [h2, hy, hm, h3, ← map_smul, ← map_sub, norm_blockLift_apply, smul_fullBlock] at h1
+  rw [h2, hy, hm, h3, ← map_smul, ← map_sub, norm_blockLift_apply,
+    DifferentialGeometry.Geometry.Metric.smul_fullBlock] at h1
   exact lt_of_le_of_lt h1 h
 
 theorem embed_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ => ℝ²)}
@@ -102,7 +91,8 @@ theorem embed_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : �
       sgpBlockEmbed (WithLp.toLp 2 ((R * 1) • η, R * 1)) := by
     change _ = WithLp.toLp 2 (planeAxis ((R * 1) • η), R * 1)
     rw [map_smul]
-  rw [h2, hy, hm, h3, ← map_smul, ← map_sub, LinearIsometry.norm_map, smul_fullBlock] at h1
+  rw [h2, hy, hm, h3, ← map_smul, ← map_sub, LinearIsometry.norm_map,
+    DifferentialGeometry.Geometry.Metric.smul_fullBlock] at h1
   exact lt_of_le_of_lt h1 h
 
 section C14
@@ -405,7 +395,7 @@ theorem FirstStagePlanes.full_marker
       (tcpListedTags P.toLocalChartFamily P.zero a.1) (tcpListedEdges P.toLocalChartFamily a.1)
       (A.Ac a) (A.cc a) (A.scalarLinearCoefficient a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inl i) (A.coord a q) = _
     simp only [tcpModelComponent, hia, hlist, ite_true, ite_false]
-  have hcl := block_close (.inl i) hTG hyt
+  have hcl := norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
   rw [hmt] at hcl
   exact scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)

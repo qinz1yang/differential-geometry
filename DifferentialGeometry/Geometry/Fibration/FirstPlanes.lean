@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
 public import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -49,12 +50,6 @@ local instance instMetricCC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem own_block_fderiv {κ : Type*} [Finite κ] (f : ℝ² → BlockSpace (fun _ : κ => ℝ²))
-    (t : κ) (hown : ∀ u, f u t = WithLp.toLp 2 (u, (1 : ℝ))) (u₀ : ℝ²)
-    (hd : DifferentiableAt ℝ f u₀) (v : ℝ²) :
-    fderiv ℝ f u₀ v t = WithLp.toLp 2 (v, (0 : ℝ)) := by
-  exact fderiv_apply_own_block f t (ContinuousLinearMap.id ℝ ℝ²) 1 hown u₀ hd v
 
 section Row
 
@@ -125,7 +120,7 @@ theorem FirstStagePlanes.plane_graph
   obtain ⟨-, -, -, hplane⟩ := hpl x hx
   obtain ⟨hsm, hown, -, -⟩ := hpk (A.ref ⟨x, hx⟩)
   rw [hplane]
-  exact ⟨_, ⟨v, rfl⟩, own_block_fderiv _ _ hown _ (hsm.differentiable (by simp) _) v⟩
+  exact ⟨_, ⟨v, rfl⟩, DifferentialGeometry.Geometry.Metric.own_block_fderiv _ _ hown _ (hsm.differentiable (by simp) _) v⟩
 
 end Row
 

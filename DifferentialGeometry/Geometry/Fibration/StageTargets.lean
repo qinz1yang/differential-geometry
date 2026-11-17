@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -25,35 +26,15 @@ section Generic
 variable {κ : Type*} [DecidableEq κ] {V : κ → Type*}
   [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace ℝ (V i)]
 
-theorem blockRestrict_idem (s : Finset κ) :
-    (blockRestrict (V := V) s).comp (blockRestrict s) = blockRestrict s := by
-  rw [blockRestrict_comp, Finset.inter_self]
-
-theorem inner_blockRestrict [Fintype κ] (s : Finset κ) (x y : BlockSpace V) :
-    ⟪blockRestrict s x, y⟫_ℝ = ⟪x, blockRestrict s y⟫_ℝ := by
-  rw [PiLp.inner_apply, PiLp.inner_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [blockRestrict_apply, blockRestrict_apply]
-  split_ifs <;> simp
-
-theorem mem_range_blockRestrict_iff {s : Finset κ} {v : BlockSpace V} :
-    v ∈ (blockRestrict (V := V) s).range ↔ blockRestrict s v = v := by
-  constructor
-  · rintro ⟨w, rfl⟩
-    change (blockRestrict s).comp (blockRestrict s) w = blockRestrict s w
-    rw [blockRestrict_idem]
-  · intro h
-    exact ⟨v, h⟩
-
 variable [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)]
 
 theorem blockRestrict_eq_starProjection (s : Finset κ) :
     ((blockRestrict (V := V) s).range).starProjection = blockRestrict s := by
   have hP : IsStarProjection (blockRestrict (V := V) s) := by
-    refine ⟨blockRestrict_idem s, ?_⟩
+    refine ⟨DifferentialGeometry.Geometry.Metric.blockRestrict_idem s, ?_⟩
     refine ContinuousLinearMap.isSelfAdjoint_iff'.mpr ?_
     exact ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr
-      fun x y => inner_blockRestrict s x y).symm
+      fun x y => DifferentialGeometry.Geometry.Metric.inner_blockRestrict s x y).symm
   obtain ⟨_, h⟩ := isStarProjection_iff_eq_starProjection_range.mp hP
   exact h.symm
 

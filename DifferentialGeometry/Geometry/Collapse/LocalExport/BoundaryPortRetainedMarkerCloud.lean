@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -85,7 +86,7 @@ theorem lipschitzWith_markerValue
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
         :
     LipschitzWith 1 (markerValue L Z i) :=
-  lipschitzWith_blockSnd (markerTag L Z i)
+  lipschitzWith_blockSpace_snd (markerTag L Z i)
 
 theorem mem_marker_ball_of_markerCutoff_ne_zero
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

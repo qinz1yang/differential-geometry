@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Metric.CloudSupportScale
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -25,12 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 section Marker
 
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
-
-theorem lipschitzWith_blockSnd [Fintype κ] (t : κ) :
-    LipschitzWith 1 (fun y : BlockSpace V => (y t).snd) :=
-  LipschitzWith.of_dist_le_mul fun y y' => by
-    rw [NNReal.coe_one, one_mul]
-    exact (WithLp.dist_snd_le (y t) (y' t)).trans (PiLp.dist_apply_le y y' t)
 
 theorem extend_val_restrict_eq {Y : Type*} {S : Set Y} {f : Y → ℝ}
     (hf : ∀ p, f p ≠ 0 → p ∈ S) (p : Y) :
@@ -100,7 +95,7 @@ theorem lipschitzWith_cgpMarker
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (i : RetainedMarkerIndex L) :
     LipschitzWith 1 (cgpMarker L Z i) :=
-  lipschitzWith_blockSnd (cgpMarkerTag L Z i)
+  lipschitzWith_blockSpace_snd (cgpMarkerTag L Z i)
 
 theorem cgpMarkerCutoff_ne_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
@@ -237,7 +232,7 @@ theorem retained_cloud_radius_comparison (L : LocalChartFamily X g hmetric ρ h�
     (cgpRetainedCloud L) (fun p hp => hp) hsg hL' hLsg
   have hscale : ∀ p q : X, |ρ p - ρ q| ≤ dist (cgpGlobalMap L Z p) (cgpGlobalMap L Z q) := by
     intro p q
-    have h := (lipschitzWith_blockSnd (V := fun _ : GlobalBlockIndex L Z => ℝ²)
+    have h := (lipschitzWith_blockSpace_snd (V := fun _ : GlobalBlockIndex L Z => ℝ²)
       (cgpScaleTag L Z)).dist_le_mul (cgpGlobalMap L Z p) (cgpGlobalMap L Z q)
     rw [NNReal.coe_one, one_mul, Real.dist_eq, cgpGlobalMap_scale, cgpGlobalMap_scale] at h
     exact h

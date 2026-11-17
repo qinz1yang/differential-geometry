@@ -1,17 +1,19 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
 
 @[expose] public section
 
 open Set Function
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -255,5 +257,158 @@ theorem marker_recovery_of_blockMap_dist {U : κ → Set M} (s : Finset κ) {i :
   linarith
 
 end Marker
+
+end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open DifferentialGeometry.Geometry.Collapse
+
+section ScaleBlock
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem smul_fullBlock (R r : ℝ) (η : F) :
+    r⁻¹ • (WithLp.toLp 2 ((R * 1) • η, R * 1) : WithLp 2 (F × ℝ)) =
+      WithLp.toLp 2 ((R / r) • η, R / r) := by
+  rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul, mul_one, div_eq_inv_mul]
+
+end ScaleBlock
+
+section Segment
+
+variable {κ : Type}
+
+theorem segment_apply_mem (t : κ) {x y z : BlockSpace (fun _ : κ => EuclideanSpace ℝ (Fin 2))}
+    (hz : z ∈ segment ℝ x y) : z t ∈ segment ℝ (x t) (y t) := by
+  obtain ⟨a, b, ha, hb, hab, rfl⟩ := hz
+  exact ⟨a, b, ha, hb, hab, rfl⟩
+
+end Segment
+
+section Singleton
+
+variable {κ : Type*} [Finite κ] [DecidableEq κ]
+
+theorem blockRestrict_singleton_eq_zero (t : κ)
+    (w : BlockSpace (fun _ : κ => EuclideanSpace ℝ (Fin 2))) (hw : w t = 0) :
+    blockRestrict {t} w = 0 := by
+  have := Fintype.ofFinite κ
+  refine PiLp.ext fun s => ?_
+  rw [blockRestrict_apply]
+  split_ifs with hs
+  · rw [Finset.mem_singleton.mp hs, hw]
+    rfl
+  · rfl
+
+end Singleton
+
+section RestrictLaws
+
+variable {κ : Type*} [DecidableEq κ] {V : κ → Type*}
+  [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace ℝ (V i)]
+
+theorem blockRestrict_idem (s : Finset κ) :
+    (blockRestrict (V := V) s).comp (blockRestrict s) = blockRestrict s := by
+  rw [blockRestrict_comp, Finset.inter_self]
+
+theorem inner_blockRestrict [Fintype κ] (s : Finset κ) (x y : BlockSpace V) :
+    ⟪blockRestrict s x, y⟫_ℝ = ⟪x, blockRestrict s y⟫_ℝ := by
+  rw [PiLp.inner_apply, PiLp.inner_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [blockRestrict_apply, blockRestrict_apply]
+  split_ifs <;> simp
+
+end RestrictLaws
+
+section OwnBlock
+
+variable {κ : Type*} [Finite κ]
+
+theorem own_block_fderiv (f : EuclideanSpace ℝ (Fin 2) → BlockSpace (fun _ : κ => EuclideanSpace ℝ (Fin 2)))
+    (t : κ) (hown : ∀ u, f u t = WithLp.toLp 2 (u, (1 : ℝ))) (u₀ : EuclideanSpace ℝ (Fin 2))
+    (hd : DifferentiableAt ℝ f u₀) (v : EuclideanSpace ℝ (Fin 2)) :
+    fderiv ℝ f u₀ v t = WithLp.toLp 2 (v, (0 : ℝ)) := by
+  exact fderiv_apply_own_block f t (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) 1 hown u₀ hd v
+
+end OwnBlock
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+section NormSubBlock
+
+variable {κ : Type*} [Fintype κ] {V : κ → Type*}
+  [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace ℝ (V i)]
+
+theorem norm_sub_block_of_fullBlock_eq {y m : BlockSpace V} {r e R : ℝ} (t : κ) {η : V t}
+    (h : ‖r⁻¹ • y - m‖ < e) (hy : y t = WithLp.toLp 2 ((R * 1) • η, R * 1)) :
+    ‖(WithLp.toLp 2 ((R / r) • η, R / r) : WithLp 2 (V t × ℝ)) - m t‖ < e := by
+  have h1 : ‖(r⁻¹ • y - m) t‖ ≤ ‖r⁻¹ • y - m‖ := PiLp.norm_apply_le _ _
+  have h2 : (r⁻¹ • y - m) t = r⁻¹ • y t - m t := rfl
+  rw [h2, hy, DifferentialGeometry.Geometry.Metric.smul_fullBlock] at h1
+  exact lt_of_le_of_lt h1 h
+
+end NormSubBlock
+
+section Lipschitz
+
+variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
+
+theorem lipschitzWith_blockSpace_snd [Fintype κ] (t : κ) :
+    LipschitzWith 1 (fun y : BlockSpace V => (y t).snd) :=
+  LipschitzWith.of_dist_le_mul fun y y' => by
+    rw [NNReal.coe_one, one_mul]
+    exact (WithLp.dist_snd_le (y t) (y' t)).trans (PiLp.dist_apply_le y y' t)
+
+end Lipschitz
+
+section BlockSpaceAPI
+
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+theorem BlockSpace.dist_lt_of_eq {y x : BlockSpace (fun _ : ι ⊕ κ => EuclideanSpace ℝ (Fin 2))} {t : ι}
+    {u v : WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)} (hy : y (Sum.inl t) = u)
+    (hx : x (Sum.inl t) = v) {r : ℝ} (h : dist y x < r) : dist u v < r := by
+  rw [← hy, ← hx]
+  exact (PiLp.dist_apply_le y x (Sum.inl t)).trans_lt h
+
+end BlockSpaceAPI
+
+section BlockSpaceDeriv
+
+variable {κ : Type*} [Finite κ] {W : κ → Type*} [∀ i, NormedAddCommGroup (W i)]
+  [∀ i, InnerProductSpace ℝ (W i)]
+
+theorem BlockSpace.fderiv_eq_zero_of_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Φ : E → BlockSpace W) (t : κ) (hc : ∀ u, Φ u t = 0) (a h : E) :
+    fderiv ℝ Φ a h t = 0 := by
+  have := Fintype.ofFinite κ
+  by_cases hd : DifferentiableAt ℝ Φ a
+  · have hzero := DifferentialGeometry.Analysis.clm_apply_fderiv_eq_zero
+      (L := PiLp.proj (𝕜 := ℝ) 2 (fun i => WithLp 2 (W i × ℝ)) t) hd
+      (Filter.Eventually.of_forall fun u => by simp [hc u]) h
+    simpa using hzero
+  · rw [fderiv_zero_of_not_differentiableAt hd]
+    rfl
+
+end BlockSpaceDeriv
+
+section BlockRestrictRange
+
+variable {κ : Type*} [DecidableEq κ] {V : κ → Type*}
+  [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace ℝ (V i)]
+
+theorem mem_range_blockRestrict_iff {s : Finset κ} {v : BlockSpace V} :
+    v ∈ (blockRestrict (V := V) s).range ↔ blockRestrict s v = v := by
+  constructor
+  · rintro ⟨w, rfl⟩
+    change (blockRestrict s).comp (blockRestrict s) w = blockRestrict s w
+    rw [DifferentialGeometry.Geometry.Metric.blockRestrict_idem]
+  · intro h
+    exact ⟨v, h⟩
+
+end BlockRestrictRange
 
 end DifferentialGeometry.Geometry.Collapse

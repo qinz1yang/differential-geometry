@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -36,11 +37,6 @@ section C14
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
-
-theorem segment_apply_mem {κ : Type} (t : κ) {x y z : BlockSpace (fun _ : κ => ℝ²)}
-    (hz : z ∈ segment ℝ x y) : z t ∈ segment ℝ (x t) (y t) := by
-  obtain ⟨a, b, ha, hb, hab, rfl⟩ := hz
-  exact ⟨a, b, ha, hb, hab, rfl⟩
 
 theorem StageChainWithPlanes.delta_lt (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     200 * c 2 / T < 1 / 1000 := by
@@ -78,7 +74,7 @@ theorem StageChainWithPlanes.zeroBlock_eq_zero_on_stages_and_segment (Ĉ : Stage
       (Ĉ.toChain.stageOut st p) (.inr (.inr (.inr (.inl i)))) = 0
     rw [gafStageQ_starProjection_zeroTag P st i]
     exact hout st
-  · have hz' := segment_apply_mem (.inr (.inr (.inr (.inl i))) :
+  · have hz' := DifferentialGeometry.Geometry.Metric.segment_apply_mem (.inr (.inr (.inr (.inl i))) :
       GlobalBlockIndex P.toLocalChartFamily P.zero) hz
     rw [hF, h3, segment_same] at hz'
     exact hz'
