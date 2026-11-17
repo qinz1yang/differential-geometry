@@ -31,7 +31,7 @@ theorem circleFiberBundle_enclosures {M Y : Type*} [MetricSpace M] [MetricSpace 
   have hR : (200 : ℝ) ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβpos]
     linarith
-  have h := GC.MetricGeometry.dist_lt_of_kleinerLottApprox_enclosure
+  have h := DifferentialGeometry.MetricGeometry.dist_lt_of_kleinerLottApprox_enclosure
     (R := 200) (S := 1) (e := 1 / 10) F hβ hR hres hclose
   refine ⟨fun x hx h100 => ?_, fun x hx h0 => ?_⟩
   · exact mem_ball.mpr (by linarith [h.1 x hx 100 h100, hβpos, hβ])

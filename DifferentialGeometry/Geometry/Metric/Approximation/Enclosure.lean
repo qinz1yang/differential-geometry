@@ -12,9 +12,7 @@ noncomputable section
 open Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
-
-open DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
@@ -86,4 +84,4 @@ theorem dist_lt_of_kleinerLottApprox_enclosure {X Y : Type*} [MetricSpace X] [Me
     have hprod := hdist x hx
     linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

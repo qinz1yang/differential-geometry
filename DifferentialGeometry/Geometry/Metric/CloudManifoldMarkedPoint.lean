@@ -205,9 +205,7 @@ theorem exists_marked_witness {E M : Type*} [NormedAddCommGroup E] [NormedSpace 
 
 end DifferentialGeometry.MetricGeometry
 
-namespace GC.MetricGeometry
-
-open DifferentialGeometry.MetricGeometry
+namespace DifferentialGeometry.MetricGeometry
 
 theorem _root_.DifferentialGeometry.MetricGeometry.CloudSmoothing.linearMap_eq_zero_on_ball {H F : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -228,4 +226,4 @@ theorem _root_.DifferentialGeometry.MetricGeometry.CloudSmoothing.linearMap_eq_z
   simp only [v, ContinuousLinearMap.comp_apply, innerSL_apply_apply] at h
   exact inner_self_eq_zero.mp h
 
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry
