@@ -193,7 +193,7 @@ theorem det_fderiv_cornerInfC_ne_zero {ν : ℂ → ℝ} {ν' Y₁ Y₂ : ℝ} (
   rw [hfun] at hdet
   simp only [I_re, one_im, one_re, I_im, mul_zero, mul_one, zero_sub] at hdet
   intro h0'
-  simp only [ContinuousLinearMap.det] at h0'
+  simp only [ContinuousLinearMap.det] at h0' hdet
   rw [h0', zero_mul] at hdet
   have := two_lt_outerProfile σ.constK_pos hK (by linarith) hY₂ (Y₁ := Y₁) hz.1
   have : 0 < outerProfile σ.constK Y₁ Y₂ z.im * S' * a * 1 := by positivity

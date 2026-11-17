@@ -723,7 +723,7 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
       exp ((σ.angleHole a b u : ℂ) * I)) = σ.cornerZero a b := rfl
   rw [hfun] at hdet
   intro h0
-  simp only [ContinuousLinearMap.det] at h0
+  simp only [ContinuousLinearMap.det] at h0 hdet
   rw [h0, zero_mul] at hdet
   have hS0 := σ.holeModulus_pos z
   have hS' : 0 < 4 * σ.constK * Geometry.Hyperbolic.cuspZeroHeight z / (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + σ.constK) ^ 2 := by

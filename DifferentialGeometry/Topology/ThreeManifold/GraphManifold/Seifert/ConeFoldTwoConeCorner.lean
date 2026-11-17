@@ -354,7 +354,7 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
       σ.cornerConeC p a b φa φb := rfl
   rw [hfun] at hdet
   intro h0'
-  simp only [ContinuousLinearMap.det] at h0'
+  simp only [ContinuousLinearMap.det] at h0' hdet
   rw [h0', zero_mul] at hdet
   have hS0 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) := by
     have hτ0 := coneStep_nonneg a b (σ.etaOne z)
