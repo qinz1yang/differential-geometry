@@ -753,12 +753,6 @@ private theorem uhlenbeckRup_sum_smul_basis_eq_ricciSharp
   apply Tensor0SBundle.eq_of_inner_basis_eq
     (I := I) (S.family.metric t) x (basisAt x)
   intro j
-  change (S.family.metric t).inner x
-      (∑ k : Idx,
-        uhlenbeckRupOfSolution (I := I) S gInv
-          (fun a x => basisAt x a) t x l k • basisAt x k) (basisAt x j) =
-    (S.family.metric t).inner x
-      (ricciSharp (I := I) (S.family.metric t) x (basisAt x l)) (basisAt x j)
   rw [map_sum]
   simp only [map_smul, FunLike.coe_sum, FunLike.coe_smul,
     Finset.sum_apply, Pi.smul_apply, smul_eq_mul]

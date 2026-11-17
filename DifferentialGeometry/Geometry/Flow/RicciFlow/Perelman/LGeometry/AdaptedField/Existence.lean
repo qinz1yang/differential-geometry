@@ -166,8 +166,6 @@ private theorem movingRicciPair_smooth
     refine hcoord'.congr_of_eventuallyEq ?_
     filter_upwards [hbase] with s hs
     rw [chartRepAtBase_apply]
-    change (trivializationAt E (TangentSpace I) (alpha t)).continuousLinearMapAt
-        Real (alpha s) (W s) = _
     rw [(trivializationAt E (TangentSpace I) (alpha t)).continuousLinearMapAt_apply
       (R := Real)]
     rw [(trivializationAt E (TangentSpace I) (alpha t)).coe_linearMapAt_of_mem hs]
