@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
+public import DifferentialGeometry.Analysis.ODE.Gronwall
 
 @[expose] public section
 
@@ -21,54 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
 variable {D : RealTimeInterval} {a b : ℝ}
-
-omit [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
-theorem exists_exp_mul_sub_one_lt (k : ℝ) (hk : 0 ≤ k) {θ : ℝ} (hθ : 0 < θ) :
-    ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, Real.exp (k * h) - 1 < θ := by
-  have hcont : Continuous fun h : ℝ => Real.exp (k * h) :=
-    Real.continuous_exp.comp (continuous_const.mul continuous_id)
-  obtain ⟨δ, hδpos, hδ⟩ := Metric.continuous_iff.mp hcont 0 θ hθ
-  refine ⟨δ, hδpos, fun h hh => ?_⟩
-  have hd : dist h 0 < δ := by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hh.1]
-    exact hh.2
-  have h1 := hδ h hd
-  rw [Real.dist_eq, mul_zero, Real.exp_zero] at h1
-  have h2 : 0 ≤ Real.exp (k * h) - 1 := by
-    have h3 : (1 : ℝ) ≤ Real.exp (k * h) := Real.one_le_exp (mul_nonneg hk hh.1.le)
-    linarith
-  rwa [abs_of_nonneg h2] at h1
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-  [CompactSpace M] [Nonempty M] [I.Boundaryless] in
-theorem le_exp_mul_of_right_slope_bound (F : ℝ → ℝ) {s t k : ℝ} (hst : s ≤ t)
-    (hcont : ContinuousOn F (Icc s t))
-    (hslope : ∀ v ∈ Ico s t, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
-      (F (v + h) - F v) / h ≤ k * F v + ε) :
-    F t ≤ Real.exp (k * (t - s)) * F s := by
-  have hDini : ∀ v ∈ Ico s t, v ∉ (∅ : Finset ℝ) → ∀ ε > 0, ∃ δ > 0,
-      ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
-        (F (v + h) - F v) / h ≤ -(-k) * F v + 0 + ε := by
-    intro v hv _ ε hε
-    obtain ⟨δ, hδpos, hδ⟩ := hslope v hv ε hε
-    exact ⟨δ, hδpos, fun h hh hb => by
-      simpa only [neg_neg, add_zero] using hδ h hh hb⟩
-  have hmain := DifferentialGeometry.Analysis.ODE.area_comparison_ode F
-    (fun _ : ℝ => -k) (fun _ : ℝ => 0) s t hst
-    hcont continuousOn_const continuousOn_const ∅ hDini
-  have hInt : (∫ w in s..t, (-k : ℝ)) = -k * (t - s) := by
-    rw [intervalIntegral.integral_const, smul_eq_mul]
-    ring
-  have hzero : (∫ v in s..t, Real.exp (∫ w in s..v, (-k : ℝ)) * (0 : ℝ)) = 0 := by
-    simp
-  rw [hInt, hzero, add_zero] at hmain
-  have hexp : Real.exp (k * (t - s)) * Real.exp (-k * (t - s)) = 1 := by
-    rw [← Real.exp_add, show k * (t - s) + -k * (t - s) = 0 by ring, Real.exp_zero]
-  calc F t = (Real.exp (k * (t - s)) * Real.exp (-k * (t - s))) * F t := by
-        rw [hexp, one_mul]
-    _ = Real.exp (k * (t - s)) * (Real.exp (-k * (t - s)) * F t) := by ring
-    _ ≤ Real.exp (k * (t - s)) * F s :=
-        mul_le_mul_of_nonneg_left hmain (Real.exp_nonneg _)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in
@@ -99,7 +52,7 @@ theorem curveShorteningTotalCurvatureBound_of_slope
   intro lambda hlambda hlambda_one c hc t ht
   obtain ⟨hcont, hslope⟩ := h lambda hlambda hlambda_one c hc
   have hsub : Icc a t ⊆ Icc a b := Icc_subset_Icc le_rfl ht.2
-  have hmain := le_exp_mul_of_right_slope_bound
+  have hmain := DifferentialGeometry.Analysis.ODE.le_exp_mul_of_right_slope_bound
     (fun u => c.totalCurvature B.family.metric lambda u + c.length B.family.metric lambda u)
     (k := B.C + B.B₀) ht.1 (hcont.mono hsub) ?_
   · exact hmain
@@ -194,16 +147,6 @@ theorem curveShorteningLeastAreaSlope_iff_integratedBound
       curveShorteningLeastAreaIntegratedBound (I := I) (M := M) B :=
   ⟨curveShorteningLeastAreaIntegratedBound_of_slope B,
     curveShorteningLeastAreaSlope_of_integratedBound B⟩
-
-omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
-theorem exists_right_slope_bound_data (k : ℝ) (hk : 0 ≤ k) :
-    ∃ F : ℝ → ℝ, ContinuousOn F (Icc (0 : ℝ) 1) ∧
-      ∀ v ∈ Ico (0 : ℝ) 1, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ 1 →
-        (F (v + h) - F v) / h ≤ k * F v + ε := by
-  refine ⟨fun _ => 1, continuousOn_const,
-    fun v hv ε hε => ⟨1, one_pos, fun h hh hb => ?_⟩⟩
-  rw [sub_self, zero_div]
-  linarith [hk, hε]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in

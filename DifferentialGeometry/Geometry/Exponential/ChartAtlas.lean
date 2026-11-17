@@ -427,4 +427,26 @@ theorem transfer_family_good (A : CkAtlas I M) {D : Set M} (hD : IsCompact D)
     exact hpq'
 
 end Complete2
+
+theorem exists_pos_le_forall_le_nat (k : ℕ) (η : (j : ℕ) → j ≤ k → ℝ)
+    (hη : ∀ j hj, 0 < η j hj) : ∃ θ : ℝ, 0 < θ ∧ ∀ j (hj : j ≤ k), θ ≤ η j hj := by
+  have key : ∀ m, m ≤ k → ∃ θ : ℝ, 0 < θ ∧ ∀ j (hj : j ≤ k), j ≤ m → θ ≤ η j hj := by
+    intro m
+    induction m with
+    | zero =>
+      intro h0
+      refine ⟨η 0 h0, hη 0 h0, fun j hj hjm => ?_⟩
+      obtain rfl : j = 0 := by omega
+      exact le_rfl
+    | succ m ih =>
+      intro hm
+      obtain ⟨θ, hθ, h⟩ := ih (by omega)
+      refine ⟨min θ (η (m + 1) hm), lt_min hθ (hη _ _), fun j hj hjm => ?_⟩
+      rcases Nat.lt_or_ge j (m + 1) with h1 | h1
+      · exact (min_le_left _ _).trans (h j hj (by omega))
+      · obtain rfl : j = m + 1 := by omega
+        exact min_le_right _ _
+  obtain ⟨θ, hθ, h⟩ := key k le_rfl
+  exact ⟨θ, hθ, fun j hj => h j hj hj⟩
+
 end DifferentialGeometry.Geometry.Riemannian.Exponential

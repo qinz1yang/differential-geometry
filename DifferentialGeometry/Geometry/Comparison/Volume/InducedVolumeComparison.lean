@@ -14,6 +14,7 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -381,6 +382,17 @@ theorem ballVolume_rescaled_two_le_of_buffer [CompleteSpace M'] (hdim : Module.f
 end BufferMove
 
 end MovedInstances
+
+
+theorem ballVolume_le_modelVolume_three {M : Type*} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
+    (hg : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g) (x : M)
+    {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
+    (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
+    ballVolume g x s ≤ ENNReal.ofReal (modelVolume (-κ) 3 s) := by
+  exact ballVolume_le_modelVolume_of_sectional_lower_on_ball g hg (by simp [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace]) x hκ hs hsec
 
 end DifferentialGeometry.Geometry.Comparison.Volume
 

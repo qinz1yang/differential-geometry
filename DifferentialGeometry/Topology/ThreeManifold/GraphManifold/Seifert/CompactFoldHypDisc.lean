@@ -165,31 +165,6 @@ theorem normSq_mob_eq (p W : ℂ) :
     normSq (diskMoebius p W) = normSq (W - p) / normSq (1 - conj p * W) := by
   exact DifferentialGeometry.Geometry.Hyperbolic.normSq_mob_eq p W
 
-theorem normSq_sub_circle (p W : ℂ) (t : ℝ) :
-    normSq (W * exp ((t : ℂ) * I) - p) =
-      normSq W - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p := by
-  have hn : normSq (exp ((t : ℂ) * I)) = 1 := by
-    rw [Complex.normSq_eq_norm_sq, _root_.Complex.norm_exp_ofReal_mul_I]
-    norm_num
-  have e : normSq (W * exp ((t : ℂ) * I) - p) =
-      normSq (W * exp ((t : ℂ) * I)) - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p := by
-    simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im]
-    ring
-  rw [e, map_mul, hn, mul_one]
-
-theorem normSq_one_sub_circle (p W : ℂ) (t : ℝ) :
-    normSq (1 - conj p * (W * exp ((t : ℂ) * I))) =
-      1 - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p * normSq W := by
-  have hn : normSq (exp ((t : ℂ) * I)) = 1 := by
-    rw [Complex.normSq_eq_norm_sq, _root_.Complex.norm_exp_ofReal_mul_I]
-    norm_num
-  have e : normSq (1 - conj p * (W * exp ((t : ℂ) * I))) =
-      1 - 2 * (conj p * (W * exp ((t : ℂ) * I))).re +
-        normSq (conj p * (W * exp ((t : ℂ) * I))) := by
-    simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im, one_re, one_im]
-    ring
-  rw [e, map_mul, map_mul, hn, mul_one, Complex.normSq_conj]
-
 theorem hasDerivAt_re_conj_mul_circle (p W : ℂ) :
     HasDerivAt (fun t : ℝ => (conj p * (W * exp ((t : ℂ) * I))).re)
       (-(conj p * W).im) 0 := by

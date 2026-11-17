@@ -231,4 +231,10 @@ noncomputable def sigma_connected_components_homeomorph (X : Type*)
     ⟨⟨ConnectedComponents.mk x, ⟨x, rfl⟩⟩, rfl⟩
   exact IsHomeomorph.homeomorph f (isHomeomorph_iff_continuous_bijective.mpr ⟨hf, hi, hs⟩)
 
+
+theorem connectedComponents_mk_eq_of_mem_preconnected {α : Type*} [TopologicalSpace α] {s : Set α}
+    (h : IsPreconnected s) {p q : α} (hp : p ∈ s) (hq : q ∈ s) :
+    ConnectedComponents.mk p = ConnectedComponents.mk q :=
+  ConnectedComponents.coe_eq_coe'.mpr ((h.subset_connectedComponent hq) hp)
+
 end DifferentialGeometry.Topology

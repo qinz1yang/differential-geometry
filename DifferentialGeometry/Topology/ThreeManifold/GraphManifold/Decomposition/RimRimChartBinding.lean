@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.CurveCoordinates
+public import DifferentialGeometry.Topology.Compactness.TubeLemma
 
 @[expose] public section
 
@@ -277,7 +279,7 @@ theorem PreparedGraphManifoldRows.exists_endRimChart (Pr : PreparedGraphManifold
     intro θ
     refine ⟨⟨by rw [abs_zero, one_mul]; exact hδ0, hwin0 0 (by rw [abs_zero]; exact div_pos hε (by norm_num))⟩, ?_⟩
     exact hfibTube (hrimFib ▸ hcentralRim θ)
-  obtain ⟨η, hη, hbox⟩ := exists_tube_box (fun q => (j (F q) : W.Carrier)) hΩF hFcont hTo
+  obtain ⟨η, hη, hbox⟩ := DifferentialGeometry.Topology.exists_box_subset_of_continuousOn (F := fun q => (j (F q) : W.Carrier)) hΩF hFcont hTo
     ((0 : ℝ), endCoord b 0) hz₀
   have hdesc : ∀ y : Y, (j y : W.Carrier) ∈ Pr.rows.circle.tube (Pr.rows.labelledTubes.base e) →
       Pr.rows.slim.residualFn (Pr.rows.junctions.horizontal e) (j y) =
@@ -362,7 +364,7 @@ theorem PreparedGraphManifoldRows.exists_endRimChart (Pr : PreparedGraphManifold
     exact h2
   have ha : (if b then (-1 : ℝ) else 1) ≠ 0 := by
     cases b <;> norm_num
-  obtain ⟨l₁, hl₁, hprof⟩ := exists_endProfile_of_curve (N := Pr.rows.edge.Base) Ud.isOpen hUd
+  obtain ⟨l₁, hl₁, hprof⟩ := DifferentialGeometry.Topology.Manifold.exists_endProfile_of_curve (N := Pr.rows.edge.Base) Ud.isOpen hUd
     (by rw [hγ0]; exact hUde) hδ₀ hγsm hV hφ (by rw [hγ0, he1]; exact hrange (mem_range_self _))
     ha (fun s hs => by
       rw [hφγ s (rcb_interval_abs hs hδ₀ε), endCoord_affine])

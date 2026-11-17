@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
 
@@ -95,7 +96,7 @@ private theorem localCollapse_mem_cap (b : G.ChildBoundary c)
     have hball : (G.static b.1).witness.radial p.1.1.2 • p.1.1.1.1 ∈
         standardCapClosedCore := by
       rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul,
-        spherePoint_norm, mul_one, Real.norm_eq_abs, abs_of_nonneg hr.1]
+        norm_eq_of_mem_sphere, mul_one, Real.norm_eq_abs, abs_of_nonneg hr.1]
       exact hr.2
     rw [(G.static b.1).witness.collapse_radial p (lt_of_not_ge htip) hz hball]
     rw [← (G.static b.1).witness.capChart_range]

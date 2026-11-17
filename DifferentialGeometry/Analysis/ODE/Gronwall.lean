@@ -3,6 +3,7 @@ module
 public import Mathlib.Basic.ENNReal.Real
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Interval.Set.WithBotTop
+public import DifferentialGeometry.Analysis.ODE.DiniComparison
 
 @[expose] public section
 
@@ -59,5 +60,35 @@ theorem le_add_mul_of_forall_near_le {f : ℝ → ℝ≥0∞} {τ₀ t h c : ℝ
   intro s hs
   obtain ⟨n, hn⟩ := exists_nat_ge ((t - s) / h)
   exact key n s hs (by rwa [div_le_iff₀ hh] at hn)
+
+
+theorem le_exp_mul_of_right_slope_bound (F : ℝ → ℝ) {s t k : ℝ} (hst : s ≤ t)
+    (hcont : ContinuousOn F (Icc s t))
+    (hslope : ∀ v ∈ Ico s t, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
+      (F (v + h) - F v) / h ≤ k * F v + ε) :
+    F t ≤ Real.exp (k * (t - s)) * F s := by
+  have hDini : ∀ v ∈ Ico s t, v ∉ (∅ : Finset ℝ) → ∀ ε > 0, ∃ δ > 0,
+      ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
+        (F (v + h) - F v) / h ≤ -(-k) * F v + 0 + ε := by
+    intro v hv _ ε hε
+    obtain ⟨δ, hδpos, hδ⟩ := hslope v hv ε hε
+    exact ⟨δ, hδpos, fun h hh hb => by
+      simpa only [neg_neg, add_zero] using hδ h hh hb⟩
+  have hmain := DifferentialGeometry.Analysis.ODE.area_comparison_ode F
+    (fun _ : ℝ => -k) (fun _ : ℝ => 0) s t hst
+    hcont continuousOn_const continuousOn_const ∅ hDini
+  have hInt : (∫ w in s..t, (-k : ℝ)) = -k * (t - s) := by
+    rw [intervalIntegral.integral_const, smul_eq_mul]
+    ring
+  have hzero : (∫ v in s..t, Real.exp (∫ w in s..v, (-k : ℝ)) * (0 : ℝ)) = 0 := by
+    simp
+  rw [hInt, hzero, add_zero] at hmain
+  have hexp : Real.exp (k * (t - s)) * Real.exp (-k * (t - s)) = 1 := by
+    rw [← Real.exp_add, show k * (t - s) + -k * (t - s) = 0 by ring, Real.exp_zero]
+  calc F t = (Real.exp (k * (t - s)) * Real.exp (-k * (t - s))) * F t := by
+        rw [hexp, one_mul]
+    _ = Real.exp (k * (t - s)) * (Real.exp (-k * (t - s)) * F t) := by ring
+    _ ≤ Real.exp (k * (t - s)) * F s :=
+        mul_le_mul_of_nonneg_left hmain (Real.exp_nonneg _)
 
 end DifferentialGeometry.Analysis.ODE

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 
 @[expose] public section
@@ -34,80 +35,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem spatialNeck_ball_volume_lt {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M}
-    (nk : Geometry.Neck.SpatialNeck g eps p) (heps : eps < 1 / 100) :
-    ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) <
-      ENNReal.ofReal ((30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
-  set Q := metricScalarAt g p with hQdef
-  have hQ : 0 < Q := nk.Q_pos
-  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  set gn := scaleMetric Q nk.Q_pos g with hgn
-  set ρ := 30 / Real.sqrt Q with hρ
-  have hρpos : 0 < ρ := by positivity
-  have hsρ : Real.sqrt Q * ρ = 30 := by rw [hρ]; field_simp
-  have hdimM : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hscale := ballVolume_scaleMetric hdimM Q nk.Q_pos g p ρ
-  rw [hsρ] at hscale
-  have hepspos := nk.eps_pos
-  have hinv : (100 : ℝ) < eps⁻¹ := by
-    rw [lt_inv_comm₀ (by norm_num) hepspos]; linarith
-  have hball : riemannianBallOf gn p 30 ⊆ nk.map '' (univ ×ˢ Icc (-60) 60) := by
-    have h := nk.ball_subset_closed_slab (r := 60) (by norm_num) (by linarith)
-    have h30 : (60 : ℝ) / 2 = 30 := by norm_num
-    rw [h30] at h
-    exact h
-  let K : Set Geometry.Neck.Cylinder := univ ×ˢ Icc (-60 : ℝ) 60
-  have hK : IsCompact K := isCompact_univ.prod isCompact_Icc
-  have hKV : K ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
-    rintro z ⟨-, hz1, hz2⟩
-    exact ⟨mem_univ _, by linarith, by linarith⟩
-  have hle := Geometry.Metric.Comparison.MetricComparisonOn.volume_image_le nk.map nk.comparison
-    (by simp : (0 : ℝ) ∈ ({0} : Set ℝ)) hepspos.le (by linarith)
-    (isOpen_univ.prod isOpen_Ioo) Subset.rfl nk.domain hK hKV
-  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
-  rw [hdim] at hle
-  have hcyl : riemannianVolumeMeasure Geometry.Neck.CylinderModel Geometry.Neck.Cylinder (nk.cylinder.metric 0) K =
-      ENNReal.ofReal (8 * Real.pi) * ENNReal.ofReal (60 - (-60)) := by
-    rw [Geometry.Neck.CylinderReference.metric_zero_eq_roundCylinder nk.cylinder]
-    exact Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval (-60) 60
-  rw [hcyl] at hle
-  have hfac : Real.sqrt ((1 + eps) ^ 3) ≤ 2 := by
-    rw [Real.sqrt_le_left (by norm_num)]
-    have h1 : 1 + eps ≤ 101 / 100 := by linarith
-    have h0 : 0 ≤ 1 + eps := by linarith
-    have := pow_le_pow_left₀ h0 h1 3
-    nlinarith
-  have hpi : Real.pi < 4 := by linarith [Real.pi_lt_d2]
-  have hupper : ENNReal.ofReal (Real.sqrt Q) ^ 3 * ballVolume g p ρ ≤ ENNReal.ofReal 7680 := by
-    rw [← hscale]
-    calc ballVolume gn p 30
-        ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M gn (nk.map '' K) := measure_mono hball
-      _ ≤ _ := hle
-      _ = ENNReal.ofReal (Real.sqrt ((1 + eps) ^ 3) * (8 * Real.pi) * (60 - (-60))) := by
-        rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-          ← ENNReal.ofReal_mul (by positivity)]
-      _ ≤ ENNReal.ofReal 7680 := by
-        apply ENNReal.ofReal_le_ofReal
-        have h8 : 8 * Real.pi ≤ 32 := by linarith
-        calc Real.sqrt ((1 + eps) ^ 3) * (8 * Real.pi) * (60 - (-60))
-            ≤ 2 * 32 * 120 := by
-              have := Real.sqrt_nonneg ((1 + eps) ^ 3)
-              have hp := Real.pi_pos
-              nlinarith
-          _ = 7680 := by norm_num
-  have htarget : ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal (ρ ^ 3) =
-      ENNReal.ofReal 27000 := by
-    rw [← ENNReal.ofReal_pow hsQ.le, ← ENNReal.ofReal_mul (by positivity), ← mul_pow, hsρ]
-    norm_num
-  have hlt : ENNReal.ofReal (Real.sqrt Q) ^ 3 * ballVolume g p ρ <
-      ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal (ρ ^ 3) := by
-    rw [htarget]
-    exact hupper.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num))
-  have h0 : ENNReal.ofReal (Real.sqrt Q) ^ 3 ≠ 0 :=
-    pow_ne_zero _ (ne_of_gt (ENNReal.ofReal_pos.mpr hsQ))
-  have htop : ENNReal.ofReal (Real.sqrt Q) ^ 3 ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
-  exact (ENNReal.mul_lt_mul_iff_right h0 htop).1 hlt
-
 private theorem neck_case_O10 {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 L : ℝ} {x v : M}
     (heps : eps < 1 / 100) (nk : Geometry.Neck.SpatialNeck g eps v) (hR : 0 < metricScalarAt g x)
     (hC2 : 0 < C2) (hRv : C2⁻¹ * metricScalarAt g x ≤ metricScalarAt g v)
@@ -121,7 +48,7 @@ private theorem neck_case_O10 {g : SmoothRiemannianMetric Topology.Manifold.Thre
   have hRv0 : 0 < metricScalarAt g v := nk.Q_pos
   have hsRv : 0 < Real.sqrt (metricScalarAt g v) := Real.sqrt_pos.mpr hRv0
   refine ⟨v, 30 / Real.sqrt (metricScalarAt g v), ?_, div_pos (by norm_num) hsRv, ?_,
-    spatialNeck_ball_volume_lt nk heps⟩
+    DifferentialGeometry.Geometry.Neck.spatialNeck_ball_volume_lt nk heps⟩
   · exact hdist.trans (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hL2 hsR.le))
   · have hRR : metricScalarAt g x ≤ C2 * metricScalarAt g v := by
       have := mul_le_mul_of_nonneg_left hRv hC2.le
@@ -140,12 +67,6 @@ omit [T2Space M] [SigmaCompactSpace M] in
 private theorem mem_ball_mono_O10 {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {x y : M} {r s : ℝ}
     (hy : y ∈ riemannianBallOf g x r) (hrs : r ≤ s) : y ∈ riemannianBallOf g x s :=
   lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal hrs)
-
-theorem ballVolume_le_modelVolume_component (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
-    (hg : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g) (x : M) {κ s : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s)
-    (hsec : ∀ q ∈ riemannianBallOf g x s, SectionalBoundedBelowAt g q (-κ)) :
-    ballVolume g x s ≤ ENNReal.ofReal (VolumeComparison.modelVolume (-κ) 3 s) := by
-  exact DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_le_modelVolume_of_sectional_lower_on_ball g hg (by simp [ThreeSpace]) x hκ hs hsec
 
 private theorem component_case_O10 {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
     (hg : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) g) {eps C1 C2 L : ℝ} {x : M}
@@ -190,7 +111,7 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric Topology.Manifold
     rw [Real.sq_sqrt hC2R]
     exact sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le g q (W.rm_bound q hqd)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hBG := ballVolume_le_modelVolume_component g hg x
+  have hBG := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_le_modelVolume_three g hg x
     (κ := Real.sqrt (C2 * R) ^ 2) (by positivity) hspos hsec
   have hmodel := modelVolume_neg_sq_three_le (Real.sqrt_nonneg (C2 * R)) hspos.le
   have hqs : 2 * Real.sqrt (C2 * R) * s = 4 * C1 * Real.sqrt C2 := by

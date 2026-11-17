@@ -22,7 +22,7 @@ private theorem normSq_diskMoebius_eq (p W : ℂ) :
     normSq (diskMoebius p W) = normSq (W - p) / normSq (1 - conj p * W) := by
   rw [diskMoebius, map_div₀]
 
-private theorem normSq_sub_circle (p W : ℂ) (t : ℝ) :
+theorem normSq_sub_circle (p W : ℂ) (t : ℝ) :
     normSq (W * exp ((t : ℂ) * I) - p) =
       normSq W - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p := by
   have hn : normSq (exp ((t : ℂ) * I)) = 1 := by
@@ -34,7 +34,7 @@ private theorem normSq_sub_circle (p W : ℂ) (t : ℝ) :
     ring
   rw [e, map_mul, hn, mul_one]
 
-private theorem normSq_one_sub_circle (p W : ℂ) (t : ℝ) :
+theorem normSq_one_sub_circle (p W : ℂ) (t : ℝ) :
     normSq (1 - conj p * (W * exp ((t : ℂ) * I))) =
       1 - 2 * (conj p * (W * exp ((t : ℂ) * I))).re + normSq p * normSq W := by
   have hn : normSq (exp ((t : ℂ) * I)) = 1 := by

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
+public import DifferentialGeometry.Topology.Connected.Components
+public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
 
 @[expose] public section
@@ -48,10 +50,6 @@ theorem tipPoint_mem_child (b : G.ChildBoundary c) :
 
 abbrev spherePoint : Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
 
-theorem spherePoint_norm (y : Sphere 2) : ‖(y : ThreeSpace)‖ = 1 := by
-  have h : dist (y : ThreeSpace) 0 = 1 := Metric.mem_sphere.mp y.2
-  rwa [dist_eq_norm, sub_zero] at h
-
 theorem capCentralDomain_preconnectedSpace (b : G.ChildBoundary c) :
     PreconnectedSpace ↑(Ioo (-(G.static b.1).delta⁻¹) (G.static b.1).delta⁻¹) :=
   isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
@@ -81,7 +79,7 @@ theorem radialZero_mem_closedCore (b : G.ChildBoundary c) (y : Sphere 2) :
   have htip := G.tipCoordinate_negative c b
   have h0mem : (0 : ℝ) ∈ Icc (G.static b.1).witness.tipCoordinate 0 := ⟨htip.le, le_rfl⟩
   obtain ⟨hnn, hle⟩ := (G.static b.1).witness.radial_range h0mem
-  rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul, spherePoint_norm y,
+  rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul, norm_eq_of_mem_sphere y,
     mul_one, Real.norm_eq_abs, abs_of_nonneg hnn]
   exact hle
 
@@ -130,11 +128,6 @@ theorem capCollapseMap_base_mem_child (b : G.ChildBoundary c) (y : Sphere 2) :
   rw [← ht]
   exact G.capPoint_mem_child c b t
 
-theorem connectedComponents_mk_eq_of_mem_preconnected {α : Type*} [TopologicalSpace α] {s : Set α}
-    (h : IsPreconnected s) {p q : α} (hp : p ∈ s) (hq : q ∈ s) :
-    ConnectedComponents.mk p = ConnectedComponents.mk q :=
-  ConnectedComponents.coe_eq_coe'.mpr ((h.subset_connectedComponent hq) hp)
-
 theorem capCollapseMap_preconnected (b : G.ChildBoundary c) :
     IsPreconnected (Set.range (G.capCollapseMap c b)) := by
   have : PreconnectedSpace (Sphere 2) :=
@@ -154,7 +147,7 @@ theorem collapsePoint_mem_child (b : G.ChildBoundary c)
     have hxeq : G.capCentralElement c b (x.1.1.1, ⟨x.1.1.2, x.2.1, x.2.2⟩) = x :=
       Subtype.ext (Subtype.ext rfl)
     rw [capCollapseMap, hxeq]
-  exact (connectedComponents_mk_eq_of_mem_preconnected (G.capCollapseMap_preconnected c b)
+  exact (DifferentialGeometry.Topology.connectedComponents_mk_eq_of_mem_preconnected (G.capCollapseMap_preconnected c b)
     hxmem (Set.mem_range_self (spherePoint, G.capCentralZero c b))).trans
     (G.capCollapseMap_base_mem_child c b spherePoint)
 

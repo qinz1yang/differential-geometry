@@ -13,7 +13,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem exists_exp_mul_sub_one_lt (k : ℝ) (hk : 0 ≤ k) {θ : ℝ} (hθ : 0 < θ) :
+theorem exists_exp_mul_sub_one_lt (k : ℝ) (hk : 0 ≤ k) {θ : ℝ} (hθ : 0 < θ) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, Real.exp (k * h) - 1 < θ := by
   have hcont : Continuous fun h : ℝ => Real.exp (k * h) :=
     Real.continuous_exp.comp (continuous_const.mul continuous_id)

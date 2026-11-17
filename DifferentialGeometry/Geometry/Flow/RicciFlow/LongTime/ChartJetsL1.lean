@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.JetBound
+public import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
+public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
@@ -72,16 +74,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-theorem exists_leftInv_bilinearTensor02 :
-    ∃ γ : Tensor0SModel 2 ℝ E3 →L[ℝ] (E3 →L[ℝ] E3 →L[ℝ] ℝ),
-      ∀ B : E3 →L[ℝ] E3 →L[ℝ] ℝ, γ (Metric.Pullback.bilinearTensor02 B) = B := by
-  refine ⟨(ContinuousLinearMap.compL ℝ E3 (Tensor0SModel 1 ℝ E3) (E3 →L[ℝ] ℝ)
-      (continuousMultilinearCurryFin1 ℝ E3 ℝ).toContinuousLinearMap).comp
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E3) ℝ).toContinuousLinearMap,
-    fun B => ?_⟩
-  ext v w
-  simp [Metric.Pullback.bilinearTensor02]
 
 theorem chartGram_facts (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier) :
     ContDiffOn ℝ ∞ (pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm)
@@ -163,7 +155,7 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   have hKzT : Kz ⊆ (extChartAt (𝓡 3) c).target := fun y hy => (hKzW hy).1
   obtain ⟨η, hη, C, hC⟩ := chart_jet_bound hT hP hsym hpos hKz hKzT n
   obtain ⟨C₁, hC₁, hcov⟩ := Metric.chartCov H.metric c hW hKz hKzW 2 (n + 1)
-  obtain ⟨γ, hγ⟩ := exists_leftInv_bilinearTensor02
+  obtain ⟨γ, hγ⟩ := DifferentialGeometry.Geometry.Metric.Pullback.exists_leftInverse_bilinearTensor02
   obtain ⟨R₀, hR₀⟩ := hKz.isBounded.exists_norm_le
   have hden : 0 < (‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2) := by positivity
   refine ⟨η / ((‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2)), div_pos hη hden, C + (1 + |R₀|), ?_⟩
@@ -246,27 +238,6 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     (by exact_mod_cast le_top)) (contDiffAt_id.of_le (by exact_mod_cast le_top))]
   exact (norm_sub_le _ _).trans (add_le_add hbd hid)
 
-theorem exists_pos_le_forall_le (k : ℕ) (η : (j : ℕ) → j ≤ k → ℝ)
-    (hη : ∀ j hj, 0 < η j hj) : ∃ θ : ℝ, 0 < θ ∧ ∀ j (hj : j ≤ k), θ ≤ η j hj := by
-  have key : ∀ m, m ≤ k → ∃ θ : ℝ, 0 < θ ∧ ∀ j (hj : j ≤ k), j ≤ m → θ ≤ η j hj := by
-    intro m
-    induction m with
-    | zero =>
-      intro h0
-      refine ⟨η 0 h0, hη 0 h0, fun j hj hjm => ?_⟩
-      obtain rfl : j = 0 := by omega
-      exact le_rfl
-    | succ m ih =>
-      intro hm
-      obtain ⟨θ, hθ, h⟩ := ih (by omega)
-      refine ⟨min θ (η (m + 1) hm), lt_min hθ (hη _ _), fun j hj hjm => ?_⟩
-      rcases Nat.lt_or_ge j (m + 1) with h1 | h1
-      · exact (min_le_left _ _).trans (h j hj (by omega))
-      · obtain rfl : j = m + 1 := by omega
-        exact min_le_right _ _
-  obtain ⟨θ, hθ, h⟩ := key k le_rfl
-  exact ⟨θ, hθ, fun j hj => h j hj hj⟩
-
 theorem chart_small_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W : Set H.Carrier} (hW : IsOpen W) {Kz : Set E3} (hKz : IsCompact Kz)
     (hKzW : Kz ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W) (k : ℕ)
@@ -284,7 +255,7 @@ theorem chart_small_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   have hc : 0 < r / ((k : ℝ) + 1) := by positivity
   choose η hη hsmall using fun j (hj : j ≤ k) =>
     small_iteratedFDeriv_of_norm_le (E := E3) (F := E3) k hc (le_max_right C 0) j hj ε hε
-  obtain ⟨θ₀, hθ₀, hθle⟩ := exists_pos_le_forall_le k η hη
+  obtain ⟨θ₀, hθ₀, hθle⟩ := DifferentialGeometry.Geometry.Riemannian.Exponential.exists_pos_le_forall_le_nat k η hη
   refine ⟨δ, hδ, θ₀, hθ₀, ?_⟩
   intro Ψ hΨ herr V hV hVK hVs j hj y hy
   have hVW : V ⊆ (extChartAt (𝓡 3) c).target ∩ (extChartAt (𝓡 3) c).symm ⁻¹' W :=

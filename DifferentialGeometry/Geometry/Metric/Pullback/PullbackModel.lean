@@ -123,4 +123,20 @@ theorem pullbackError_model_eq
     (mfderiv 𝓘(ℝ, E) I c.symm y (slots 0))
     (mfderiv 𝓘(ℝ, E) I c.symm y (slots 1))) htarget.symm
 
+
+theorem exists_leftInverse_bilinearTensor02 :
+    ∃ γ : Tensor0SModel 2 ℝ (EuclideanSpace ℝ (Fin 3)) →L[ℝ]
+        (EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ),
+      ∀ B : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ,
+        γ (bilinearTensor02 B) = B := by
+  refine ⟨(ContinuousLinearMap.compL ℝ (EuclideanSpace ℝ (Fin 3))
+      (Tensor0SModel 1 ℝ (EuclideanSpace ℝ (Fin 3)))
+      (EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)
+      (continuousMultilinearCurryFin1 ℝ (EuclideanSpace ℝ (Fin 3)) ℝ).toContinuousLinearMap).comp
+      (continuousMultilinearCurryLeftEquiv ℝ
+        (fun _ : Fin 2 => EuclideanSpace ℝ (Fin 3)) ℝ).toContinuousLinearMap,
+    fun B => ?_⟩
+  ext v w
+  simp [bilinearTensor02]
+
 end DifferentialGeometry.Geometry.Metric.Pullback

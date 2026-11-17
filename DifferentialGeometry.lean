@@ -297,6 +297,8 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Rational
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RiccatiBarrier
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+public import DifferentialGeometry.Analysis.Calculus.Derivative.RightDerivative
+public import DifferentialGeometry.Analysis.Calculus.Derivative.RightSlope
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
 public import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
