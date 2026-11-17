@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientation
+public import DifferentialGeometry.Topology.Manifold.OrientationDifferentials
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant.Prod
 
 @[expose] public section
 
@@ -114,29 +117,6 @@ theorem hasFDerivAt_neckProduct (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] E
   refine (h2.prodMk h4).congr_fderiv ?_
   cases b <;> ext v <;> simp
 
-theorem det_neckProductDeriv (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
-    (a c : ℝ) :
-    LinearMap.det (((a • ((A.toContinuousLinearEquiv : EuclideanSpace ℝ (Fin 2) →L[ℝ]
-          EuclideanSpace ℝ (Fin 2)).comp
-          (ContinuousLinearMap.fst ℝ (EuclideanSpace ℝ (Fin 2)) ℝ))).prod
-        (c • ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ) :
-          (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) :
-          (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) =
-      a ^ 2 * LinearMap.det A.toLinearMap * c := by
-  have h : (((a • ((A.toContinuousLinearEquiv : EuclideanSpace ℝ (Fin 2) →L[ℝ]
-          EuclideanSpace ℝ (Fin 2)).comp
-          (ContinuousLinearMap.fst ℝ (EuclideanSpace ℝ (Fin 2)) ℝ))).prod
-        (c • ContinuousLinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ) :
-          (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) :
-          (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) =
-      LinearMap.prodMap (a • A.toLinearMap) (c • LinearMap.id) := by
-    apply LinearMap.ext
-    intro v
-    rfl
-  rw [h, LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_smul, LinearMap.det_id,
-    finrank_euclideanSpace_fin, Module.finrank_self]
-  ring
-
 theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : EdgeHandle W)
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
@@ -248,7 +228,7 @@ theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : 
         (EuclideanSpace ℝ (Fin 2) × ℝ) ≃ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) :
         (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) =
       P 0 ^ 2 * LinearMap.det A.toLinearMap * ((if b then -1 else 1) * deriv T (δ / 2)) := by
-    rw [← det_neckProductDeriv A (P 0) ((if b then -1 else 1) * deriv T (δ / 2)), ← hder.fderiv]
+    rw [← LinearMap.det_prod_smul A (P 0) ((if b then -1 else 1) * deriv T (δ / 2)), ← hder.fderiv]
     congr 1
     refine LinearMap.ext fun v => ?_
     have hsymm : ∀ w, (differentialEquivOfBijective ((𝓡∂ 2).prod (𝓡∂ 1)) W.model H.map
@@ -274,7 +254,7 @@ theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : 
     rw [neckDiffEquiv_apply, hDv, hsymm, hιv]
   refine ⟨Ψ qs, ?_⟩
   rw [hpres, neckPreservesAt_iff hqs, hNev.self_of_nhds]
-  refine (orientationMap_eq_iff_det_pos DifferentialGeometry.Topology.ThreeManifold.GraphManifold.finrank_neckSpace _).trans (iff_congr Iff.rfl ?_)
+  refine (Orientation.orientationMap_eq_iff_det_pos DifferentialGeometry.Topology.ThreeManifold.GraphManifold.finrank_neckSpace _).trans (iff_congr Iff.rfl ?_)
   rw [hdet]
   have hpos : 0 < P 0 ^ 2 * deriv T (δ / 2) := by
     have := hTd (δ / 2) hτs.le hτsδ.le
@@ -320,7 +300,7 @@ theorem neckPreservesAt_iff_det_mul_neg {W : CompactCarrier.{u}} (H : EdgeHandle
   have hne : ∀ F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2),
       LinearMap.det F.toLinearMap ≠ 0 := by
     intro F
-    rcases det_linearIsometryEquiv_eq_one_or_neg_one F with h | h <;> rw [h] <;> norm_num
+    rcases LinearEquiv.det_linearIsometryEquiv_eq_one_or_neg_one F with h | h <;> rw [h] <;> norm_num
   rw [iff_iff_iff_pos_iff_mul_pos (by simpa using hne A₀) (by simpa using hne A₁)]
   simp only [Bool.false_eq_true, ite_false, ite_true]
   constructor <;> intro h <;> nlinarith

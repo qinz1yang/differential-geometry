@@ -1,11 +1,13 @@
 module
 
 public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Order.SetNotation
 
 @[expose] public section
 
 noncomputable section
 
+open Set
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Calculus
@@ -46,6 +48,35 @@ theorem rpow_mul_le_of_weighted_bounds (wi wl CS CT LambdaS LambdaT NS NT Iphi I
       ≤ CS * CT * ((LambdaT ^ 2 * NS ^ 2) ^ wi * (LambdaS ^ 2 * NT ^ 2) ^ wl) := hprod
     _ ≤ CS * CT * (wi * (LambdaT ^ 2 * NS ^ 2) + wl * (LambdaS ^ 2 * NT ^ 2)) :=
         mul_le_mul_of_nonneg_left hyoung (by positivity)
+
+theorem backwardForward_time_error_le (a s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0) :
+    |(1 - s / a) - (1 - s)| ≤ |a⁻¹ - 1| := by
+  have hidentity : (1 - s / a) - (1 - s) = s * (1 - a⁻¹) := by
+    rw [div_eq_mul_inv]
+    ring
+  have hsabs : |s| ≤ 1 := abs_le.mpr ⟨hs.1, hs.2.trans zero_le_one⟩
+  rw [hidentity, abs_mul, abs_sub_comm 1]
+  exact (mul_le_mul_of_nonneg_right hsabs (abs_nonneg (a⁻¹ - 1))).trans_eq
+    (one_mul _)
+
+theorem seed_control_radius (C : ℝ) (hC : 0 < C) :
+    0 < 1 / (4 * (C + 1)) ∧ 1 / (4 * (C + 1)) ≤ 1 ∧
+      (1 / (4 * (C + 1))) ^ 4 * (3 * C ^ 2) ≤ 1 := by
+  let rho : ℝ := 1 / (4 * (C + 1))
+  have hrho : 0 < rho := by dsimp only [rho]; positivity
+  have hprod : rho * (C + 1) = 1 / 4 := by
+    dsimp only [rho]
+    field_simp [ne_of_gt (by linarith : 0 < C + 1)]
+  have hrhoQuarter : rho ≤ 1 / 4 := by
+    nlinarith [mul_nonneg hrho.le hC.le]
+  have hmulQuarter : rho * C ≤ 1 / 4 := by nlinarith
+  have hsquare := pow_le_pow_left₀ hrho.le hrhoQuarter 2
+  have hmulSquare := pow_le_pow_left₀ (mul_nonneg hrho.le hC.le) hmulQuarter 2
+  have hproduct := mul_le_mul hsquare hmulSquare
+    (sq_nonneg (rho * C)) (by norm_num : (0 : ℝ) ≤ (1 / 4) ^ 2)
+  refine ⟨hrho, by linarith, ?_⟩
+  change rho ^ 4 * (3 * C ^ 2) ≤ 1
+  nlinarith [hproduct]
 
 end DifferentialGeometry.Analysis.Calculus
 

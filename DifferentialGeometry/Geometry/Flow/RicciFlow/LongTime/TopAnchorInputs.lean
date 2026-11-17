@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalL
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
 public import DifferentialGeometry.Analysis.Order.EventualBound
+public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section
 
@@ -691,10 +692,6 @@ theorem exists_subseq_depth_toHistory_eventSlab :
     (hbcadC_seq_of_eventPrefix hHs' hσ' hysK hbcadC)
   exact ⟨ψ, hψ, fun T hT => depthExtendable_of_eventPrefix hHs' hσ' hysK (hall T hT)⟩
 
-theorem natCast_le_strictMono {φ : ℕ → ℕ} (hφ : StrictMono φ) (n : ℕ) :
-    (n : ℝ) ≤ (φ n : ℝ) := by
-  exact_mod_cast hφ.id_le n
-
 theorem hdepth_toHistory_eventSlab :
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       {ε : ℝ} → (hε : 0 < ε) → (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) →
@@ -819,7 +816,7 @@ theorem hdepth_toHistory_eventSlab :
     hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC φ hφ
   subst hKh
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hφn := natCast_le_strictMono hφ
+  have hφn := DifferentialGeometry.Topology.Sequences.natCast_le_strictMono hφ
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith only [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧
@@ -1463,7 +1460,7 @@ theorem hdepth_toHistory_finalSlab :
     σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC φ hφ
   subst hKh
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hφn := natCast_le_strictMono hφ
+  have hφn := DifferentialGeometry.Topology.Sequences.natCast_le_strictMono hφ
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith only [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧

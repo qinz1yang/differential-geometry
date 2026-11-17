@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Maps.CompactRelativeRemoval
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
+public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 
@@ -318,7 +319,7 @@ theorem limit_witness (C : StageChain P Kj Ξ Γ S eg c cw) {qs : ℕ → X} {q 
           C.scale p ≤ 4 * Δ} ∧
       q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 q| < 401 / 100 * Δ ∧
       P.edge.smoothing q / ρ q < 401 / 100 * Δ ∧ P.edge.cutoff j.1 q = 1 := by
-  obtain ⟨j, -, φ, hφ, hφj⟩ := exists_strictMono_eq_of_mem_finite Set.finite_univ
+  obtain ⟨j, -, φ, hφ, hφj⟩ := DifferentialGeometry.Topology.Sequences.exists_strict_mono_eq_of_mem_finite Set.finite_univ
     (w := w) (fun n => Set.mem_univ (w n))
   refine ⟨j, C.tendsto_marker_eq_radius j (hq.comp hφ.tendsto_atTop) (fun n => ?_) (fun n => ?_)
     (fun n => hV (φ n))⟩

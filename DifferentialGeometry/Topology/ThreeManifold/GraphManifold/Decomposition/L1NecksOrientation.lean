@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Topology.Manifold.OrientationMap
+public import DifferentialGeometry.Topology.Manifold.OrientationDifferentials
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -54,21 +56,6 @@ section Linear
 variable {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
   [AddCommGroup V₃] [Module ℝ V₃]
 
-theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.finrank ℝ V₁ = 3)
-    {D : V₁ ≃ₗ[ℝ] V₂} (G : V₂ ≃ₗ[ℝ] V₁) {o : Orientation ℝ V₁ (Fin 3)}
-    {oT : Orientation ℝ V₂ (Fin 3)} :
-    Orientation.map (Fin 3) D o = oT ↔
-      (Orientation.map (Fin 3) G oT = o ↔ 0 < LinearMap.det ((D.trans G : V₁ ≃ₗ[ℝ] V₁) :
-        V₁ →ₗ[ℝ] V₁)) := by
-  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ V₁ := by rw [h3, Fintype.card_fin]
-  rw [← (Orientation.map (Fin 3) G).injective.eq_iff, ← DifferentialGeometry.Topology.Manifold.Orientation.map_trans]
-  rcases Orientation.eq_or_eq_neg (Orientation.map (Fin 3) G oT) o hcard with hT | hT
-  · rw [hT, Orientation.map_eq_iff_det_pos _ _ hcard]
-    simp
-  · rw [hT, ← Orientation.ne_iff_eq_neg _ _ hcard, Ne, Orientation.map_eq_iff_det_pos _ _ hcard]
-    have hne : ¬ -o = o := fun h => Module.Ray.ne_neg_self o h.symm
-    simp only [hne, false_iff]
-
 end Linear
 
 section Generic
@@ -81,45 +68,6 @@ variable {E F V H K X Y : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
   [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
   [TopologicalSpace Y] [ChartedSpace K Y] [IsManifold J ∞ Y]
-
-theorem orientationMap_differentials_iff [PreconnectedSpace X] {f : X → Y}
-    (hf : ContMDiff I J ∞ f) {hbf : ∀ x, Bijective (mfderiv I J f x)} {g : X → V}
-    (hg : ContMDiff I 𝓘(ℝ, V) ∞ g) {hbg : ∀ x, Bijective (mfderiv I 𝓘(ℝ, V) g x)} {n : ℕ}
-    {oY : ManifoldOrientation J Y n} {oV : Orientation ℝ V (Fin n)} (x y : X) :
-    Orientation.map (Fin n) ((differentialEquivOfBijective I J f hbf x).symm.trans
-        (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg x)).toLinearEquiv
-        (oY.orientation (f x)) = oV ↔
-      Orientation.map (Fin n) ((differentialEquivOfBijective I J f hbf y).symm.trans
-        (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg y)).toLinearEquiv
-        (oY.orientation (f y)) = oV := by
-  have hd := oY.dimension_eq
-  subst hd
-  have hFV : Module.finrank ℝ F = Module.finrank ℝ V :=
-    ((differentialEquivOfBijective I J f hbf x).symm.trans
-      (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg x)).toLinearEquiv.finrank_eq
-  let sY := smoothOrientationOfManifoldOrientation J oY
-  let s₁ := pullbackSmoothOrientation I J f hf hbf sY
-  let s₂ := pullbackSmoothOrientation I 𝓘(ℝ, V) g hg hbg
-    (euclideanSmoothOrientation V (Orientation.reindex ℝ V (finCongr hFV) oV))
-  have hc := (smoothOrientation_agreement_locallyConstant I s₁ s₂).apply_eq_of_preconnectedSpace
-    x y
-  have key : ∀ z : X, (s₁.val z = s₂.val z) ↔
-      Orientation.map (Fin (Module.finrank ℝ F))
-        ((differentialEquivOfBijective I J f hbf z).symm.trans
-          (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg z)).toLinearEquiv
-        (oY.orientation (f z)) = oV := by
-    intro z
-    have htr := tangentOrientationEquiv_trans
-      (differentialEquivOfBijective I J f hbf z).symm.toLinearEquiv
-      (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg z).toLinearEquiv (oY.orientation (f z))
-    rw [← (tangentOrientationEquiv (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg
-      z).toLinearEquiv).injective.eq_iff, pullbackSmoothOrientation_pushforward]
-    change tangentOrientationEquiv (differentialEquivOfBijective I 𝓘(ℝ, V) g hbg z).toLinearEquiv
-      (tangentOrientationEquiv (differentialEquivOfBijective I J f hbf z).symm.toLinearEquiv
-        (oY.orientation (f z))) = Orientation.reindex ℝ V (finCongr hFV) oV ↔ _
-    rw [← htr]
-    exact (Orientation.reindex ℝ V (finCongr hFV)).injective.eq_iff
-  exact (key x).symm.trans ((Iff.of_eq hc).trans (key y))
 
 theorem orientationMap_mfderiv_iff_of_isPreconnected
     {Φ : PartialDiffeomorph 𝓘(ℝ, V) J V Y ∞} {n : ℕ} {oY : ManifoldOrientation J Y n}
@@ -244,7 +192,7 @@ theorem PieceEmbedding.neckPreservesAt_iff_ballSide {W : CompactCarrier.{u}}
     rfl
   rw [neckPreservesAt_iff h, neckSpaceOrientation, ← DifferentialGeometry.Topology.Manifold.Orientation.map_trans, ← hx]
   rw [← hdet]
-  exact orientationMap_eq_iff_det_pos h3 _
+  exact Orientation.orientationMap_eq_iff_det_pos h3 _
 
 theorem PieceEmbedding.neckPreservesAt_iff_ballNeckDetAmb {W : CompactCarrier.{u}}
     (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)

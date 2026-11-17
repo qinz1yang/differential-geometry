@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 
 @[expose] public section
 
@@ -14,9 +16,61 @@ theorem det_neg_eq_neg_one_of_odd (hodd : Odd (Module.finrank R E)) :
   rw [← neg_one_smul R (LinearMap.id : E →ₗ[R] E), LinearMap.det_smul, LinearMap.det_id, mul_one]
   exact hodd.neg_one_pow
 
+
+theorem det_linearIsometryEquiv_eq_one_or_neg_one
+    (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) :
+    LinearMap.det F.toLinearMap = 1 ∨ LinearMap.det F.toLinearMap = -1 := by
+  classical
+  let b := EuclideanSpace.basisFun (Fin 2) ℝ
+  have h : b.toBasis.det ⇑(b.map F) = LinearMap.det F.toLinearMap := by
+    have hcomp : ⇑(b.map F) = ⇑F.toLinearMap ∘ ⇑b.toBasis := by
+      funext i
+      rw [OrthonormalBasis.map_apply, OrthonormalBasis.coe_toBasis]
+      rfl
+    rw [hcomp, Module.Basis.det_comp, Module.Basis.det_self, mul_one]
+  rw [← h]
+  exact b.det_to_matrix_orthonormalBasis_real (b.map F)
+
+theorem exists_linearIsometryEquiv_det_neg :
+    ∃ R : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2),
+      LinearMap.det R.toLinearMap < 0 := by
+  let v : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
+  have hv : v ≠ 0 := by
+    intro h
+    have := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) h
+    simp [v] at this
+  refine ⟨(ℝ ∙ v)ᗮ.reflection, ?_⟩
+  have hdet := Submodule.det_reflection (ℝ ∙ v)ᗮ
+  rw [Submodule.orthogonal_orthogonal, finrank_span_singleton hv] at hdet
+  change LinearMap.det ((ℝ ∙ v)ᗮ.reflection.toLinearEquiv :
+    EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)) < 0
+  rw [hdet]
+  norm_num
+
 end LinearEquiv
 
 namespace Orientation
+
+variable {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
+
+theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.finrank ℝ V₁ = 3)
+    {D : V₁ ≃ₗ[ℝ] V₂} (G : V₂ ≃ₗ[ℝ] V₁) {o : Orientation ℝ V₁ (Fin 3)}
+    {oT : Orientation ℝ V₂ (Fin 3)} :
+    Orientation.map (Fin 3) D o = oT ↔
+      (Orientation.map (Fin 3) G oT = o ↔ 0 < LinearMap.det ((D.trans G : V₁ ≃ₗ[ℝ] V₁) :
+        V₁ →ₗ[ℝ] V₁)) := by
+  have hcard : Fintype.card (Fin 3) = Module.finrank ℝ V₁ := by rw [h3, Fintype.card_fin]
+  have htrans : Orientation.map (Fin 3) (D.trans G) o =
+      Orientation.map (Fin 3) G (Orientation.map (Fin 3) D o) := by
+    induction o using Module.Ray.ind with | h v hv => rfl
+  rw [← (Orientation.map (Fin 3) G).injective.eq_iff, ← htrans]
+  rcases Orientation.eq_or_eq_neg (Orientation.map (Fin 3) G oT) o hcard with hT | hT
+  · rw [hT, Orientation.map_eq_iff_det_pos _ _ hcard]
+    simp
+  · rw [hT, ← Orientation.ne_iff_eq_neg _ _ hcard, Ne, Orientation.map_eq_iff_det_pos _ _ hcard]
+    have hne : ¬ -o = o := fun h => Module.Ray.ne_neg_self o h.symm
+    simp only [hne, false_iff]
+
 
 variable {R E ι : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup E] [Module R E] [Fintype ι]

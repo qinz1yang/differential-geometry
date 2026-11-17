@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
+public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section
 
@@ -260,7 +261,7 @@ theorem hdepth_toHistory_finalSlab_no :
   subst hHs
   obtain rfl := eq_of_heq hts'
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  have hφn := natCast_le_strictMono hφ
+  have hφn := DifferentialGeometry.Topology.Sequences.natCast_le_strictMono hφ
   have hqcan' : ∀ n : ℕ, (n : ℝ) + 1 ≤ qcan (φ n) := fun n => by linarith [hqcan (φ n), hφn n]
   have hpar' : ∀ n : ℕ, (p (φ n)).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D (φ n) ∧
       D (φ n) ≤ (p (φ n)).modelRadius ∧ n + 2 ≤ (p (φ n)).modelOrder ∧

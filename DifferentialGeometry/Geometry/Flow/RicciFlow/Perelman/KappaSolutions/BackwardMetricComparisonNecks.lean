@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardComparisonTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardNeckWitness
+public import DifferentialGeometry.Topology.Sequences.Subsequence
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -93,7 +94,7 @@ theorem backwardMetricComparisons_eventually_strongNeckWitness
   have hcoeff (b : ℕ) : ∀ᶠ i in atTop, |c i * (-(c i)⁻¹) ^ b| ≤ 2 := by
     have hlim : Tendsto (fun i => |c i * (-(c i)⁻¹) ^ b|) atTop (𝓝 (1 : ℝ)) := by
       simpa only [abs_pow, abs_neg, abs_one, one_pow] using
-        (backwardForward_jet_coefficient_tendsto hfactor b).abs
+        (DifferentialGeometry.Topology.Sequences.tendsto_mul_neg_inv_pow_of_tendsto_one hfactor b).abs
     exact ((tendsto_order.1 hlim).2 2 (by norm_num)).mono fun _ hi => hi.le
   have hcoeffs : ∀ᶠ i in atTop,
       ∀ b ∈ Finset.range (order + 1), |c i * (-(c i)⁻¹) ^ b| ≤ 2 :=

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientationHandle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksRim
 public import DifferentialGeometry.Topology.Separation.FiniteCompact
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 
 @[expose] public section
 
@@ -95,7 +96,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
     obtain ⟨y, hy, hyT⟩ := hTσ k b
     rw [← hyT]
     exact hσlt k b y hy
-  obtain ⟨R, hR⟩ := exists_linearIsometryEquiv_det_neg
+  obtain ⟨R, hR⟩ := LinearEquiv.exists_linearIsometryEquiv_det_neg
   let F : Fin C.len → Bool → EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
     fun k b => if (NeckPreservesAt (N₀ k b) 0 ↔ b = false) then LinearIsometryEquiv.refl ℝ _
       else R
@@ -264,9 +265,9 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
         rw [hor, hor]
         simp
       have hnn := not_lt.mp (fun h => hL (hE4.mpr h))
-      rcases det_linearIsometryEquiv_eq_one_or_neg_one ((F k false).trans (A k false)) with
+      rcases LinearEquiv.det_linearIsometryEquiv_eq_one_or_neg_one ((F k false).trans (A k false)) with
         h1 | h1 <;>
-      rcases det_linearIsometryEquiv_eq_one_or_neg_one ((F k true).trans (A k true)) with
+      rcases LinearEquiv.det_linearIsometryEquiv_eq_one_or_neg_one ((F k true).trans (A k true)) with
         h2 | h2 <;>
       simp only [h1, h2] at hnn ⊢ <;> norm_num at hnn
     · obtain ⟨y, hy, hyT⟩ := hTσ k false

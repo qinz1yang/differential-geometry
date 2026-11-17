@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardMixedJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardUniformJets
+public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section
 
@@ -75,7 +76,7 @@ theorem backwardForwardErrorJet_eventually_control
   have hcoeff (q : ℕ) : ∀ᶠ i in atTop, |c i * (-(c i)⁻¹) ^ q| ≤ 2 := by
     have hlim : Tendsto (fun i => |c i * (-(c i)⁻¹) ^ q|) atTop (𝓝 (1 : ℝ)) := by
       simpa only [abs_pow, abs_neg, abs_one, one_pow] using
-        (backwardForward_jet_coefficient_tendsto hc q).abs
+        (DifferentialGeometry.Topology.Sequences.tendsto_mul_neg_inv_pow_of_tendsto_one hc q).abs
     exact ((tendsto_order.1 hlim).2 2 (by norm_num)).mono fun _ hi => hi.le
   have hcoeffs : ∀ᶠ i in atTop,
       ∀ q ∈ Finset.range (order + 1), |c i * (-(c i)⁻¹) ^ q| ≤ 2 :=

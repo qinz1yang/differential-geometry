@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 public import DifferentialGeometry.Topology.Separation.FiniteCompact
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -89,7 +90,7 @@ theorem exists_flipNeck_neckPreservesAt_iff {W : CompactCarrier.{u}}
     ∃ F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2),
       NeckPreservesAt (flipNeck N F) 0 ↔ P := by
   classical
-  obtain ⟨R, hR⟩ := exists_linearIsometryEquiv_det_neg
+  obtain ⟨R, hR⟩ := LinearEquiv.exists_linearIsometryEquiv_det_neg
   by_cases h : (NeckPreservesAt N 0 ↔ P)
   · refine ⟨LinearIsometryEquiv.refl ℝ _, ?_⟩
     rw [neckPreservesAt_flipNeck_iff hε' hN]

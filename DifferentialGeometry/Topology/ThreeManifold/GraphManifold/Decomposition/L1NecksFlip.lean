@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
 public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -207,12 +208,6 @@ theorem mfderiv_flipNeck_zero {W : CompactCarrier.{u}}
     (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model N y (neckFlipEquiv F v) :
       EuclideanSpace ℝ (Fin 3))) (map_zero (neckFlipEquiv F))
 
-theorem orientation_neg_eq_iff_ne {M : Type*} [AddCommGroup M] [Module ℝ M]
-    [FiniteDimensional ℝ M] (hM : Module.finrank ℝ M = 3) {X Y : Orientation ℝ M (Fin 3)} :
-    -X = Y ↔ ¬ X = Y := by
-  have hc : Fintype.card (Fin 3) = Module.finrank ℝ M := by rw [hM, Fintype.card_fin]
-  exact Orientation.neg_eq_iff_ne hc
-
 theorem neckPreservesAt_flipNeck_iff {W : CompactCarrier.{u}}
     {N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞}
@@ -261,7 +256,18 @@ theorem neckPreservesAt_flipNeck_iff {W : CompactCarrier.{u}}
       exact hdet
     rw [hmap, Orientation.map_neg]
     simp only [hdet, iff_false]
-    exact orientation_neg_eq_iff_ne (by simp)
+    have hY : W.orientation.orientation ((flipNeck N F) 0) =
+        W.orientation.orientation (N ((neckFlipEquiv F) 0)) := by
+      rw [flipNeck_apply, neckFlipEquiv_apply]
+    rw [hY]
+    let X : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
+      (Orientation.map (Fin 3) (neckDiffEquiv N hp)) neckSpaceOrientation
+    let Y : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
+      W.orientation.orientation (N ((neckFlipEquiv F) 0))
+    change -X = Y ↔ ¬ X = Y
+    have h := (Orientation.ne_iff_eq_neg (M := EuclideanSpace ℝ (Fin 3)) Y X (by simp)).symm
+    rw [← eq_comm (a := Y) (b := -X)]
+    exact h.trans ne_comm
 
 theorem ballNeckDetAmb_flipNeck {W : CompactCarrier.{u}} (B : PieceEmbedding W)
     (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (x : ClosedCell 3)
@@ -344,34 +350,5 @@ theorem ballNeckDetAmb_ne_zero {W : CompactCarrier.{u}} (B : PieceEmbedding W)
   have hu := LinearEquiv.isUnit_det' (LinearEquiv.ofBijective _ hbij)
   exact hu.ne_zero
 
-theorem det_linearIsometryEquiv_eq_one_or_neg_one
-    (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) :
-    LinearMap.det F.toLinearMap = 1 ∨ LinearMap.det F.toLinearMap = -1 := by
-  classical
-  let b := EuclideanSpace.basisFun (Fin 2) ℝ
-  have h : b.toBasis.det ⇑(b.map F) = LinearMap.det F.toLinearMap := by
-    have hcomp : ⇑(b.map F) = ⇑F.toLinearMap ∘ ⇑b.toBasis := by
-      funext i
-      rw [OrthonormalBasis.map_apply, OrthonormalBasis.coe_toBasis]
-      rfl
-    rw [hcomp, Module.Basis.det_comp, Module.Basis.det_self, mul_one]
-  rw [← h]
-  exact b.det_to_matrix_orthonormalBasis_real (b.map F)
-
-theorem exists_linearIsometryEquiv_det_neg :
-    ∃ R : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2),
-      LinearMap.det R.toLinearMap < 0 := by
-  let v : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
-  have hv : v ≠ 0 := by
-    intro h
-    have := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) h
-    simp [v] at this
-  refine ⟨(ℝ ∙ v)ᗮ.reflection, ?_⟩
-  have hdet := Submodule.det_reflection (ℝ ∙ v)ᗮ
-  rw [Submodule.orthogonal_orthogonal, finrank_span_singleton hv] at hdet
-  change LinearMap.det ((ℝ ∙ v)ᗮ.reflection.toLinearEquiv :
-    EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)) < 0
-  rw [hdet]
-  norm_num
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
