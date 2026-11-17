@@ -148,7 +148,7 @@ theorem ker_fderiv_comp_eq_of_local_left_inverse {X H G : Type*} [NormedAddCommG
   have := congrArg (fun T : X →L[ℝ] H => T x) h1
   simpa using this
 
-theorem chart_comp_eq {M H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+private theorem chart_comp_eq {M H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (f πE : M → H) (Θ : H → H) (κ : H →L[ℝ] E)
     (U : Set M) (hfac : ∀ p ∈ U, πE p = Θ (f p)) (hret : ∀ p ∈ U, κ (Θ (f p)) = κ (f p)) :
     ∀ p ∈ U, κ (πE p) = κ (f p) := fun p hp => by rw [hfac p hp, hret p hp]

@@ -30,7 +30,7 @@ section Kernel
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem scalar_step {M A : Type*}
+private theorem scalar_step {M A : Type*}
     (Q : Submodule ℝ H) (Pst : H → H) (hP : ∀ z, Pst z ∈ Q) (ψ : H → ℝ)
     (F f : M → H) (ρ : M → ℝ) (v : A → H →L[ℝ] ℝ) (R : A → ℝ) (hR : ∀ i, 0 < R i)
     (hsupport : ∀ i q, 0 < v i (Q.starProjection (F q)) →

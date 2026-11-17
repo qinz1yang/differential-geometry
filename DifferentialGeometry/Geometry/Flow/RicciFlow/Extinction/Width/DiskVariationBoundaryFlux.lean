@@ -51,7 +51,7 @@ theorem inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
   exact DifferentialGeometry.Analysis.inner_le_norm_sub_smul_of_inner_eq_zero_and_norm_eq_one
     W T ν a (by rw [← hg ν T]; exact hνT) hνnorm
 
-theorem inner_le_sqrt_inner_sub_smul_self_attained :
+private theorem inner_le_sqrt_inner_sub_smul_self_attained :
     (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ((10 : ℂ) + Complex.I) (1 : ℂ) ≤
       Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ)
         (((10 : ℂ) + Complex.I) - (1 : ℝ) • Complex.I)
@@ -62,7 +62,7 @@ theorem inner_le_sqrt_inner_sub_smul_self_attained :
     (by change inner ℝ (1 : ℂ) Complex.I = 0; simp)
     (by change inner ℝ (1 : ℂ) (1 : ℂ) = 1; simp)
 
-theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_eq_zero :
+private theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_eq_zero :
     ¬ (∀ (W T ν : ℂ) (a : ℝ),
       (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ν ν = 1 →
       (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) W ν ≤
@@ -76,7 +76,7 @@ theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_eq_zero :
       (((10 : ℂ) + Complex.I) - (10 : ℝ) • (1 : ℂ))) at h1
   simp at h1
 
-theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
+private theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
     ¬ (∀ (W T ν : ℂ) (a : ℝ),
       (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ν T = 0 →
       (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) W ν ≤

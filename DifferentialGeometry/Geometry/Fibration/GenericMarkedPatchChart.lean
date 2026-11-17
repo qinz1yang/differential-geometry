@@ -110,7 +110,7 @@ end Uniqueness
 
 section Existence
 
-theorem exists_section_coordinate_eq {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
+private theorem exists_section_coordinate_eq {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} (f F' : M → H) (s : E → M)
     (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1) (ρ : M → ℝ) {R c r₀ : ℝ} (hR : 0 < R) (hc : 0 ≤ c) (a : E)
     (hcont : ContinuousOn (fun b => f (s b)) (closedBall a r₀))

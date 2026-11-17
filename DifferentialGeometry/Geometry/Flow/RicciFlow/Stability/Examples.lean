@@ -187,7 +187,7 @@ theorem flatBallRescale_ne_one (i : ℕ) : flatBallRescale i ≠ 1 := by
   simp only [flatBallRescale] at h
   linarith
 
-theorem finrank_threeSpace_pos : 0 < (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) := by
+private theorem finrank_threeSpace_pos : 0 < (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) := by
   rw [DifferentialGeometry.Analysis.finrank_euclideanSpace_three]
   norm_num
 

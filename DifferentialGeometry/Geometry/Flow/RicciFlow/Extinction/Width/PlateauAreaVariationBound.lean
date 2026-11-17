@@ -107,7 +107,7 @@ theorem SmoothDisk.integral_boundaryCurvatureDensity_sub_boundaryFlux_le_areaErr
     (fun x hx => SmoothDisk.boundaryCurvatureDensity_sub_boundaryFluxDensity_le
       u g gamma sigma htrace hU V x (hconf x hx))
 
-theorem not_variation_le_of_curvatureFlux_of_reversed_flux :
+private theorem not_variation_le_of_curvatureFlux_of_reversed_flux :
     ¬ (∀ B C D F Err S A Mv : ℝ, Mv = -2 * B - C → 2 * Real.pi ≤ B + D →
       F - D ≤ Err → S * A ≤ C →
       (1 / 2 : ℝ) * Mv - F ≤ -2 * Real.pi - S * A / 2 + Err) := by
@@ -149,7 +149,7 @@ theorem SmoothDisk.transportedAreaVariation_le
     linarith
   exact DifferentialGeometry.Analysis.variation_le_of_curvatureFlux hMv hcurv hflux' hscal
 
-theorem exists_variation_le_of_curvatureFlux_tight :
+private theorem exists_variation_le_of_curvatureFlux_tight :
     ∃ B C D F Err S A Mv : ℝ, Mv = -2 * B - C ∧ 2 * Real.pi ≤ B + D ∧
       -Err ≤ F - D ∧ S * A ≤ C ∧
       (1 / 2 : ℝ) * Mv - F = -2 * Real.pi - S * A / 2 + Err :=

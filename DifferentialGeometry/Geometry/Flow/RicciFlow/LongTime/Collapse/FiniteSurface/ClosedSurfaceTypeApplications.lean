@@ -56,7 +56,7 @@ theorem smoothSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2
   finiteSurface_sphere_or_flat_torus o (by simp) g
     (MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero g hg)
 
-theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) := by
+private theorem roundTwoSphere_finiteSurface_sphere : Nonempty (S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) := by
   have :=
     isConnected_iff_connectedSpace.mp
       (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))

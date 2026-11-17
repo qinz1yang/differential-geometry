@@ -535,10 +535,10 @@ theorem hfin_of_hevF (Kh : ℕ → ObservedHistory.{u}) (σ : ∀ k, Icc (0 : �
     ∀ k, (Kh k).time (Fin.last (Kh k).eventCount) < (Kh k).horizon :=
   fun k => (hevF k).1.trans (hevF k).2
 
-theorem guard_excludes_center {Cg R : ℝ} (hCg : 1 < Cg) (hR : 0 < R) : ¬ Cg * R ≤ R := by
+private theorem guard_excludes_center {Cg R : ℝ} (hCg : 1 < Cg) (hR : 0 < R) : ¬ Cg * R ≤ R := by
   exact not_le.mpr (by simpa only [one_mul] using mul_lt_mul_of_pos_right hCg hR)
 
-theorem eventually_div_four_mul_sq_succ_add_four_le_quarter (T : ℝ) (hT : 0 < T) :
+private theorem eventually_div_four_mul_sq_succ_add_four_le_quarter (T : ℝ) (hT : 0 < T) :
     ∀ᶠ k : ℕ in atTop, T / (4 * ((k : ℝ) + 1) ^ 2 + 4) ≤ 1 / 4 := by
   refine Filter.eventually_atTop.2 ⟨⌈4 * T⌉₊, fun k hk => ?_⟩
   have hk' : 4 * T ≤ (k : ℝ) := (Nat.ceil_le).1 hk
@@ -547,7 +547,7 @@ theorem eventually_div_four_mul_sq_succ_add_four_le_quarter (T : ℝ) (hT : 0 < 
   have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   nlinarith [sq_nonneg ((k : ℝ))]
 
-theorem scalarPremises :
+private theorem scalarPremises :
     ∃ (Tn aSeed s R L : ℕ → ℝ),
       (∀ k, aSeed k = Tn k - 1 ^ 2) ∧ (∀ k, 1 ≤ aSeed k) ∧ (∀ k, aSeed k ≤ s k) ∧
       (∀ k, s k ≤ Tn k) ∧ (∀ k : ℕ, (k : ℝ) + 1 ≤ Tn k) ∧ (∀ k, 2 * (1 : ℝ) ^ 2 < Tn k) ∧
@@ -586,7 +586,7 @@ theorem scalarPremises :
       nlinarith
     linarith
 
-theorem conj1_concl_fail (R S : ℕ → ℝ) (M : ℝ) (hM : 0 ≤ M)
+private theorem conj1_concl_fail (R S : ℕ → ℝ) (M : ℝ) (hM : 0 ≤ M)
     (hfreq : ∃ᶠ k in atTop, S k ≤ M * R k) :
     ¬ ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) < S k := by
   intro h
@@ -596,7 +596,7 @@ theorem conj1_concl_fail (R S : ℕ → ℝ) (M : ℝ) (hM : 0 ≤ M)
   have hm2 := le_max_right (3 / ((1 : ℝ) / 100) ^ 2) (M * R k)
   linarith
 
-theorem recent_no_ceiling_gap :
+private theorem recent_no_ceiling_gap :
     ∃ (R S ρ2 : ℕ → ℝ), (∀ k, 0 < ρ2 k) ∧
       (∀ N : ℝ, ∀ᶠ k in atTop, N * ρ2 k ≤ S k) ∧ (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) ∧
       ¬ ∀ C : ℝ, 0 ≤ C → ∀ᶠ k in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) < S k := by

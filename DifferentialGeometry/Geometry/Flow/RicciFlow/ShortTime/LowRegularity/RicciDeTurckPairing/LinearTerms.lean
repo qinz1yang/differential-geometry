@@ -50,11 +50,11 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-lemma one_le_one_add_sq {A : ℝ} (hA : 0 ≤ A) :
+private lemma one_le_one_add_sq {A : ℝ} (hA : 0 ≤ A) :
     1 ≤ (1 + A) ^ 2 := by
   nlinarith
 
-lemma sq_le_one_add_sq {A : ℝ} (hA : 0 ≤ A) :
+private lemma sq_le_one_add_sq {A : ℝ} (hA : 0 ≤ A) :
     A ^ 2 ≤ (1 + A) ^ 2 := by
   nlinarith
 

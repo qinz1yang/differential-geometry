@@ -86,7 +86,7 @@ theorem real_line_scaledSplittingRank_one :
   have h0 : (2 : ℝ)⁻¹ * |x - y| - |x - y| / 2 = 0 := by ring
   rw [h0, abs_zero]
 
-theorem euclidean_plane_scaled_dist (x y : EuclideanSpace ℝ (Fin 2)) :
+private theorem euclidean_plane_scaled_dist (x y : EuclideanSpace ℝ (Fin 2)) :
     |((2 : ℝ)⁻¹ * dist x y - ‖(2 : ℝ)⁻¹ • x - (2 : ℝ)⁻¹ • y‖)| ≤ 0 := by
   rw [dist_eq_norm, ← smul_sub, norm_smul]
   simp
@@ -111,7 +111,7 @@ theorem euclidean_plane_scaledSplittingRank_le_two :
 
 local notation "HP" => {v : EuclideanSpace ℝ (Fin 2) // 0 ≤ v 1}
 
-theorem halfplane_scaled_dist (x y : HP) :
+private theorem halfplane_scaled_dist (x y : HP) :
     |((2 : ℝ)⁻¹ * dist x y - ‖(2 : ℝ)⁻¹ • x.1 - (2 : ℝ)⁻¹ • y.1‖)| ≤ 0 := by
   rw [Subtype.dist_eq, dist_eq_norm, ← smul_sub, norm_smul]
   simp

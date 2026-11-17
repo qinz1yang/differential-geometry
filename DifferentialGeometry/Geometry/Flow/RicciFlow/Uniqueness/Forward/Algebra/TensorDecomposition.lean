@@ -155,7 +155,7 @@ section Deriv
 variable {x : M}
 
 omit [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem innerCurve_deriv (g : Real -> SmoothRiemannianMetric I M)
+private theorem innerCurve_deriv (g : Real -> SmoothRiemannianMetric I M)
     (V : Real -> TangentSpace I x) (Vdot Z : TangentSpace I x) {t : Real}
     (hV : HasDerivAt V Vdot t)
     (hPDE : ∀ X Y : TangentSpace I x,

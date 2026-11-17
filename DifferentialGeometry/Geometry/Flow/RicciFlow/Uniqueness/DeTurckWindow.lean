@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-theorem chartDeTurckRicci_eq_on_right_of_eq_at
+private theorem chartDeTurckRicci_eq_on_right_of_eq_at
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ} (hab : a < b)
     (hc : c ∈ Ioo a b) (g_bg : SmoothRiemannianMetric I M)
     (hsmooth₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -102,7 +102,7 @@ theorem chartDeTurckRicci_eq_on_right_of_eq_at
   intro t ht
   simpa only [G₁, G₂, Solution₁, Solution₂, SolutionOn.family] using huniq t ht
 
-theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
+private theorem chartDeTurckRicci_eq_on_Ico_of_eq_at
     (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b c : Real} (hab : a < b)
     (hc : c ∈ Ioo a b) (g_bg : SmoothRiemannianMetric I M)
     (hsmooth₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),

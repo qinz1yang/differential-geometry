@@ -20,7 +20,7 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem conj_three_halves : (starRingEnd ℂ) (3 / 2 : ℂ) = 3 / 2 := by
+private theorem conj_three_halves : (starRingEnd ℂ) (3 / 2 : ℂ) = 3 / 2 := by
   rw [show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring, Complex.conj_ofReal]
 
 theorem norm_bridgeZero_sub {z : ℂ} (hz : 0 < z.im) :

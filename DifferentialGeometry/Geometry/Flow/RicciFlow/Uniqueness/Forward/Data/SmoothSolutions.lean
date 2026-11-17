@@ -1165,7 +1165,7 @@ theorem forwardUniquenessFluxSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
     (hB₂ t hIcc x) hBPx (hBackground t hIcc x)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem forwardUniquenessVolSlab (g₁ : Real → SmoothRiemannianMetric I M) {a b : Real}
+private theorem forwardUniquenessVolSlab (g₁ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M => chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)

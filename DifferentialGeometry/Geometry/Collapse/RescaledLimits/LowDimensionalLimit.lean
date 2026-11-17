@@ -40,7 +40,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem integral_sinh_sq_nonneg : 0 ≤ ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
+private theorem integral_sinh_sq_nonneg : 0 ≤ ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
   intervalIntegral.integral_nonneg zero_le_one fun t _ => sq_nonneg (Real.sinh t)
 
 section Single

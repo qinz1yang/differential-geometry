@@ -7062,22 +7062,22 @@ open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
-lemma le_one_add_sq (x : ℝ) :
+private lemma le_one_add_sq (x : ℝ) :
     x ≤ (1 + x) ^ 2 := by
   nlinarith only [sq_nonneg x]
 
-lemma second_le_four_term_sum
+private lemma second_le_four_term_sum
     (D3 D2 A N : ℝ) (hD3 : 0 ≤ D3) (hD2 : 0 ≤ D2)
     (hA : 0 ≤ A) (hN : 0 ≤ N) :
     D2 ≤ D3 + D2 + A * D2 + N := by
   nlinarith only [hD3, hN, mul_nonneg hA hD2]
 
-lemma first_le_four_term_sum
+private lemma first_le_four_term_sum
     (D3 D2 A N : ℝ) (hD2 : 0 ≤ D2) (hA : 0 ≤ A) (hN : 0 ≤ N) :
     D3 ≤ D3 + D2 + A * D2 + N := by
   nlinarith only [hD2, hN, mul_nonneg hA hD2]
 
-lemma middle_le_four_term_sum
+private lemma middle_le_four_term_sum
     (D3 D2 A N : ℝ) (hD3 : 0 ≤ D3) (hN : 0 ≤ N) :
     D2 + A * D2 ≤ D3 + D2 + A * D2 + N := by
   linarith only [hD3, hN]
