@@ -26,6 +26,12 @@ def spherePoint : NormalizedDatum.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
 def bufferedCylinder (δ : ℝ) : Opens (NormalizedDatum.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-δ⁻¹ - 1) (δ⁻¹ + 1)}, isOpen_Ioo.preimage continuous_snd⟩
 
+theorem abs_snd_lt_three_of_mem_bufferedCylinder_half {q : NormalizedDatum.S2 × ℝ}
+    (hq : q ∈ bufferedCylinder (1 / 2)) : |q.2| < 3 := by
+  have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.2 ∧ q.2 < (1 / 2 : ℝ)⁻¹ + 1 := hq
+  norm_num at h
+  exact abs_lt.mpr h
+
 def controlledCylinder (δ : ℝ) : Set (bufferedCylinder δ) :=
   {q | q.val.2 ∈ Icc (-δ⁻¹) δ⁻¹}
 

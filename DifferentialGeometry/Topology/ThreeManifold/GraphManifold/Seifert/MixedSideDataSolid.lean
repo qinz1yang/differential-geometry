@@ -103,7 +103,7 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
       (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>
         S.solMap_eq_fakeMap_of_mem hq'.1 hq'.2
-    · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation.SideCap.norm_two_smul]
+    · rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
       linarith [(S.V_shell hV).2]
   · rcases lt_trichotomy (sgnR t * σ.sideLevel h t q) 2 with hlt | heq | hgt
     · refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
 
 @[expose] public section
 
@@ -214,7 +215,7 @@ theorem contDiffAt_sphCofBridgeOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
     contDiffAt_sphCanon_of hs
       (d := fun w => ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
-      ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hL)
+      ((contDiffAt_norm_sphMoeb_ofReal h2 hne).comp z hL)
       (Filter.Eventually.of_forall (sphDist_zero_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖exp (-((σ.θ₃ : ℂ) * I)) * w‖)
@@ -232,7 +233,7 @@ theorem contDiffAt_sphCofBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
   obtain ⟨h1, h2, h3, -, -, -⟩ := id hz
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
   have c1 : ContDiffAt ℝ ∞ (σ.sphCanon 1) z :=
-    contDiffAt_sphCanon_of hs (contDiffAt_norm_sphMoeb_real h2 hne)
+    contDiffAt_sphCanon_of hs (contDiffAt_norm_sphMoeb_ofReal h2 hne)
       (Filter.Eventually.of_forall (sphDist_one_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖w‖)
@@ -253,7 +254,7 @@ theorem one_add_conj_vertexOne_ne_of_domOne {z : ℂ} (hz : z ∈ σ.sphDomOne) 
     rw [conj_vertexOne_sph]
     ring
   rw [e]
-  exact one_add_real_mul_ne_sph h2
+  exact Complex.one_add_real_mul_ne_sph h2
 
 theorem sphMoeb_vertexOne_ne_of_domOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
     sphMoeb σ.vertexOne z ≠ 0 := by
@@ -272,7 +273,7 @@ omit hs in
 theorem one_add_vertexTwo_ne_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     1 + conj σ.vertexTwo * z ≠ 0 := by
   rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real]
-  exact one_add_real_mul_ne_sph hz.2.1
+  exact Complex.one_add_real_mul_ne_sph hz.2.1
 
 omit hs in
 theorem im_conj_vertexOne_mul (z : ℂ) :
@@ -448,7 +449,7 @@ theorem contDiffAt_sphCofBridgeTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
     filter_upwards [c1.eventually_ne hv2, c2.eventually_ne hv1] with w e1 e2
     exact sphDist_zero_eq_two hs e2 e1
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
-    contDiffAt_sphCanon_of hs ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hR) hev
+    contDiffAt_sphCanon_of hs ((contDiffAt_norm_sphMoeb_ofReal h2 hne).comp z hR) hev
   have c1 : ContDiffAt ℝ ∞ (σ.sphCanon 1) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖σ.rotTwo w‖)
       (hR.norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)) (Filter.Eventually.of_forall fun w => rfl)
@@ -543,7 +544,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
   obtain ⟨K, hK, hd⟩ := exists_hasDerivAt_canonF_sphCirc (a := σ.vertexTwo) (b := 0)
     (z := z) (sphTau_pos hs 2).le hv2 (by simp) (by simp) (by rwa [sphMoeb_zero])
   have hN : 0 < Complex.normSq (1 + σ.sideTanTwo * z) :=
-    Complex.normSq_pos.2 (one_add_real_mul_ne_sph (t := σ.sideTanTwo) (ζ := z) hz.2.1)
+    Complex.normSq_pos.2 (Complex.one_add_real_mul_ne_sph (t := σ.sideTanTwo) (ζ := z) hz.2.1)
   have hB : HasDerivAt (fun t => σ.sphModThree (sphCirc σ.vertexTwo z t))
       (σ.wallSide 0 z * (compactProfileSlope * K *
         (σ.sideTanTwo * (1 + σ.sideTanTwo ^ 2)) / Complex.normSq (1 + σ.sideTanTwo * z)))

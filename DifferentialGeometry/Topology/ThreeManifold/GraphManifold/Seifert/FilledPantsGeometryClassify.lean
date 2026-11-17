@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryReduce
+public import DifferentialGeometry.Analysis.Combinatorics.Bezout
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -73,20 +74,6 @@ theorem exists_int_of_eC_eq {s t : ℝ} (h : eC s = eC t) : ∃ m : ℤ, s = t +
   refine ⟨m, mul_left_cancel₀ (by positivity : (2 * Real.pi) ≠ 0) ?_⟩
   rw [hm]
   ring
-
-theorem vertex_bezout {P : ℕ} {q a b : ℤ} (hP : P ≠ 0) (hb : (P : ℤ) * b - a * q = 1) (m : ℤ) :
-    ∃ j : ℕ, ∃ t : ℤ, (t : ℝ) * P - j * q = -m := by
-  refine ⟨((-m) * a + |(-m) * a| * P).toNat, (-m) * b + |(-m) * a| * q, ?_⟩
-  have hP1 : (1 : ℤ) ≤ P := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hP
-  have hj0 : 0 ≤ (-m) * a + |(-m) * a| * P := by
-    nlinarith [neg_abs_le ((-m) * a), abs_nonneg ((-m) * a)]
-  have hjz : ((((-m) * a + |(-m) * a| * P).toNat : ℕ) : ℤ) = (-m) * a + |(-m) * a| * P :=
-    Int.toNat_of_nonneg hj0
-  have h : ((-m) * b + |(-m) * a| * q) * (P : ℤ) -
-      ((((-m) * a + |(-m) * a| * P).toNat : ℕ) : ℤ) * q = -m := by
-    rw [hjz]
-    linear_combination (-m) * hb
-  exact_mod_cast h
 
 namespace Fold
 
@@ -318,7 +305,7 @@ theorem foldRel_vertexOne {x x' : ModelCoordinates} (hx : zOf x = σ.vertexOne)
   obtain ⟨-, hs⟩ := (C.tubeMap_eq_iff_of_core (norm_zero_lt C _) (norm_zero_lt C _)).1 h
   obtain ⟨m, hm⟩ := exists_int_of_eC_eq (congrArg Prod.snd hs)
   have hp₁ := p₁_ne_zero hθ₁
-  obtain ⟨j, t, hjt⟩ := vertex_bezout hp₁ (chartNumbers_bezout₁ C m₁ m₂ hp) m
+  obtain ⟨j, t, hjt⟩ := DifferentialGeometry.Analysis.exists_int_mul_sub_int_mul_eq_of_coprime hp₁ (chartNumbers_bezout₁ C m₁ m₂ hp) m
   obtain ⟨hz1, h21⟩ := screwOne_iter_vertex C m₁ m₂ hx j
   have hrel := foldRel_screwOne_iter C m₁ m₂ hk hp D hθ₁ hθ₂
     (by rw [hx]; exact vertexOne_mem_discOne D hθ₁) j
@@ -343,7 +330,7 @@ theorem foldRel_vertexTwo {x x' : ModelCoordinates} (hx : zOf x = σ.vertexTwo)
   obtain ⟨-, hs⟩ := (C.tubeMap_eq_iff_of_core (norm_zero_lt C _) (norm_zero_lt C _)).1 h
   obtain ⟨m, hm⟩ := exists_int_of_eC_eq (congrArg Prod.snd hs)
   have hp₂ := p₂_ne_zero hθ₂
-  obtain ⟨j, t, hjt⟩ := vertex_bezout hp₂ (chartNumbers_bezout₂ C m₁ m₂ hp) m
+  obtain ⟨j, t, hjt⟩ := DifferentialGeometry.Analysis.exists_int_mul_sub_int_mul_eq_of_coprime hp₂ (chartNumbers_bezout₂ C m₁ m₂ hp) m
   obtain ⟨hz1, h21⟩ := screwTwo_iter_vertex C m₁ m₂ hθ₂ hx j
   have hrel := foldRel_screwTwo_iter C m₁ m₂ hk hp D hθ₁ hθ₂
     (by rw [hx]; exact vertexTwo_mem_discTwo D hθ₂) j

@@ -263,11 +263,6 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
       · exact arcSet_subset hS hw
     · exact Complex.re_add_im u
 
-theorem norm_of_im_eq_zero {u : ℂ} (h : u.im = 0) : ‖u‖ = |u.re| := by
-  have e : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [h])
-  calc ‖u‖ = ‖(u.re : ℂ)‖ := by rw [← e]
-    _ = |u.re| := by rw [Complex.norm_real, Real.norm_eq_abs]
-
 theorem norm_add_three_halves_of_im_eq_zero {u : ℂ} (h : u.im = 0) :
     ‖u + 3 / 2‖ = |u.re + 3 / 2| := by
   have e : u + 3 / 2 = ((u.re + 3 / 2 : ℝ) : ℂ) := Complex.ext (by simp) (by simp [h])
@@ -723,7 +718,8 @@ variable {f : ℂ → ℂ}
 theorem re_lt_three_of_mem_basePlus {u : ℂ} (hu : u ∈ σ.basePlus) (h : u.im = 0) :
     |u.re| < 3 := by
   have := hu.1
-  rwa [norm_of_im_eq_zero h] at this
+  have e : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [h])
+  rwa [e, Complex.norm_real, Real.norm_eq_abs] at this
 
 theorem exists_wallOne_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     (hreal : ∀ i : Fin 3, ∀ z ∈ σ.triangle, σ.wallSide i z = 0 → (f z).im = 0)
@@ -750,7 +746,10 @@ theorem exists_wallOne_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     obtain ⟨hz, hw⟩ := σ.wallOnePt_mem hY'2
     have h1 := hY _ hz (by rw [wallOnePt_im]; exact hY'1)
     have h2 := hw1 _ hz hw
-    rw [norm_of_im_eq_zero (hreal 1 _ hz hw), abs_of_nonneg (by linarith)] at h1
+    have him := hreal 1 _ hz hw
+    have e : f (σ.wallOnePt Y') = ((f (σ.wallOnePt Y')).re : ℂ) :=
+      Complex.ext (by simp) (by simp [him])
+    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by linarith)] at h1
     simp only [hg]
     linarith
   obtain ⟨y, hy, hgy⟩ := intermediate_value_Icc hY'2 hgc ⟨by rw [hga]; exact ht1, hgb.le⟩
@@ -784,7 +783,10 @@ theorem exists_wallZero_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     obtain ⟨hz, hw⟩ := σ.wallZeroPt_mem (le_trans hsin hY'2) (by linarith)
     have h1 := hY _ hz (by rw [wallZeroPt_im]; exact hY'1)
     have h2 := hw0 _ hz hw
-    rw [norm_of_im_eq_zero (hreal 0 _ hz hw), abs_of_neg (by linarith)] at h1
+    have him := hreal 0 _ hz hw
+    have e : f (wallZeroPt Y') = ((f (wallZeroPt Y')).re : ℂ) :=
+      Complex.ext (by simp) (by simp [him])
+    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_neg (by linarith)] at h1
     simp only [hg]
     linarith
   have key : ∀ y₀, 0 < y₀ → Real.sin σ.θ₂ / 4 ≤ y₀ → y₀ ≤ Y' → t ≤ g y₀ →

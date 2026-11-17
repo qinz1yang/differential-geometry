@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedBelow
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 @[expose] public section
 
@@ -180,9 +181,9 @@ theorem exists_cappedConditions (hT : T = σ.splitSeamTube S hlin) :
   have h3 : δ₂ ≤ ε c₀ := hδ₁.trans (min_le_right _ _)
   refine ⟨hδ, h1, by linarith, fun a' => Subsingleton.elim (α := Unit) a' a, ?_, ?_⟩
   · intro k hkV hkH y hy
-    exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation.core_of_not_tube fun a' q =>
+    exact _root_.DifferentialGeometry.Topology.SphericalTubeSystem.mem_core_of_forall_tube_ne fun a' q =>
       σ.tubeMap_ne_cutMap S hlin (abs_lt_three_of_tube q) hkV hkH hy
   · intro c hc τ s hs
-    exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation.core_of_not_tube (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
+    exact _root_.DifferentialGeometry.Topology.SphericalTubeSystem.mem_core_of_forall_tube_ne (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

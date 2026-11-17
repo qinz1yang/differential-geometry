@@ -56,6 +56,30 @@ theorem IsLocalDiffeomorphAt.of_eventuallyEq
               (by rintro z ⟨w, hw, rfl⟩; exact φ.map_source hw.1) },
     ⟨hx, hxW⟩, fun y hy => rfl⟩
 
+theorem isLocalDiffeomorphAt_invFunOn {E F H H' M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace M] [TopologicalSpace N]
+    [ChartedSpace H M] [ChartedSpace H' N] [Nonempty M]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    {f : M → N} {W : Set M} (hW : IsOpen W) (hinj : InjOn f W) {x : M} (hx : x ∈ W)
+    (hf : IsLocalDiffeomorphAt I J ∞ f x) :
+    IsLocalDiffeomorphAt J I ∞ (invFunOn f W) (f x) := by
+  obtain ⟨Φ, hxΦ, hEq⟩ := hf
+  have hS : IsOpen (Φ.source ∩ W) := Φ.open_source.inter hW
+  have hT : IsOpen (Φ '' (Φ.source ∩ W)) :=
+    Φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source hS inter_subset_left
+  have hfx : f x = Φ x := hEq hxΦ
+  have hmem : f x ∈ Φ '' (Φ.source ∩ W) := ⟨x, ⟨hxΦ, hx⟩, hfx.symm⟩
+  refine IsLocalDiffeomorphAt.of_eventuallyEq ?_
+    (Φ.symm.isLocalDiffeomorphAt _ _ ∞ (show f x ∈ Φ.target from hfx ▸ Φ.map_source hxΦ))
+  filter_upwards [hT.mem_nhds hmem] with y hy
+  obtain ⟨a, ⟨ha, haW⟩, rfl⟩ := hy
+  have e1 : invFunOn f W (Φ a) = a := by
+    rw [← hEq ha]
+    exact hinj.leftInvOn_invFunOn haW
+  rw [e1]
+  exact (Φ.left_inv ha).symm
+
 theorem OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.Compactness.UniformAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.TubeAvoidance
 import all Mathlib.Algebra.CharZero.Defs
@@ -101,14 +102,6 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin E.toTorus.pair
       (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact (E.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampPants hmem)).symm
 
-theorem core_of_not_tube {T : SphericalTubeSystem Q.toClosedOrientedManifold} {x : Q.Carrier}
-    (hx : ∀ a q, T.tube a q ≠ x) : x ∈ T.core ∧ ∀ b' z, T.boundarySphere b' z ≠ x := by
-  refine ⟨?_, fun b' z => hx b'.1 (z, SphericalTubeSystem.boundaryLevel b'.2)⟩
-  intro hmem
-  simp only [mem_iUnion, SphericalTubeSystem.removedBand, mem_image] at hmem
-  obtain ⟨a, q, -, hq⟩ := hmem
-  exact hx a q hq
-
 theorem exists_cappedConditions {T : SphericalTubeSystem Q.toClosedOrientedManifold}
     (hT : T = E.splitSeamTube j b h hlin) (a : T.Index) :
     ∃ δ₁ > 0, ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₁ → E.CappedConditions h a δ₂ := by
@@ -140,9 +133,9 @@ theorem exists_cappedConditions {T : SphericalTubeSystem Q.toClosedOrientedManif
   have h3 : δ₂ ≤ ε c₀ := hδ₁.trans (min_le_right _ _)
   refine ⟨hδ, h1, by linarith, fun a' => Subsingleton.elim (α := Unit) a' a, ?_, ?_⟩
   · intro k hkV hkH y hy
-    exact core_of_not_tube fun a' q => E.tubeMap_ne_cutMap h hlin (habs q) hkV hkH hy
+    exact SphericalTubeSystem.mem_core_of_forall_tube_ne fun a' q => E.tubeMap_ne_cutMap h hlin (habs q) hkV hkH hy
   · intro c hc τ s hs
-    exact core_of_not_tube (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
+    exact SphericalTubeSystem.mem_core_of_forall_tube_ne (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
 
 end ElementaryPresentation
 

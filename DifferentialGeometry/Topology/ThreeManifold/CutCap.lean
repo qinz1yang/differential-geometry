@@ -59,6 +59,15 @@ def boundarySphere (b : T.Boundary) : C(S², M.Carrier) :=
   (T.tube b.1).comp
     ⟨fun z => (z, boundaryLevel b.2), continuous_id.prodMk continuous_const⟩
 
+theorem mem_core_of_forall_tube_ne {Q : ConnectedClosedOrientedManifold.{u} 3}
+    {T : SphericalTubeSystem Q.toClosedOrientedManifold} {x : Q.Carrier}
+    (hx : ∀ a q, T.tube a q ≠ x) : x ∈ T.core ∧ ∀ b' z, T.boundarySphere b' z ≠ x := by
+  refine ⟨?_, fun b' z => hx b'.1 (z, SphericalTubeSystem.boundaryLevel b'.2)⟩
+  intro hmem
+  simp only [mem_iUnion, removedBand, mem_image] at hmem
+  obtain ⟨a, q, -, hq⟩ := hmem
+  exact hx a q hq
+
 theorem boundarySphere_mem_core (b : T.Boundary) (z : S²) :
     T.boundarySphere b z ∈ T.core := by
   intro h

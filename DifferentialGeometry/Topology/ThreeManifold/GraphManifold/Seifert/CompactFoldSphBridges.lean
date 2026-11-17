@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
+public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
 
 @[expose] public section
 
@@ -15,19 +16,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem contDiffAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
-    ContDiffAt ℝ ∞ (sphMoeb a) z := by
-  have h1 : ContDiffAt ℂ ∞ (fun w : ℂ => w - a) z := contDiffAt_id.sub contDiffAt_const
-  have h2 : ContDiffAt ℂ ∞ (fun w : ℂ => 1 + conj a * w) z :=
-    contDiffAt_const.add (contDiffAt_const.mul contDiffAt_id)
-  exact (h1.div h2 h).restrict_scalars ℝ
-
-theorem one_add_real_mul_ne_sph {t : ℝ} {ζ : ℂ} (h : 0 < 1 + t * ζ.re) : (1 : ℂ) + t * ζ ≠ 0 := by
-  intro h0
-  have := congrArg Complex.re h0
-  simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero, zero_re] at this
-  linarith
 
 def sphPairDom (t : ℝ) : Set ℂ :=
   {ζ | 0 < ‖ζ‖ + ζ.re ∧ 0 < 1 + t * ζ.re ∧ 0 < sphPairNum t ζ ∧ 0 < sphPairQ t ζ ∧ ‖ζ‖ < 2 ∧
@@ -43,7 +31,7 @@ theorem ne_zero_of_pos_norm_add_re_sph {ζ : ℂ} (h : 0 < ‖ζ‖ + ζ.re) : �
 theorem sphMoeb_ne_zero_of_pairNum {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
     (h3 : 0 < sphPairNum t ζ) : sphMoeb t ζ ≠ 0 := by
   intro h0
-  have hne := one_add_real_mul_ne_sph h2
+  have hne := Complex.one_add_real_mul_ne_sph h2
   have hζ : ζ = t := by
     rw [sphMoeb, Complex.conj_ofReal, div_eq_zero_iff] at h0
     rcases h0 with h0 | h0
@@ -53,15 +41,11 @@ theorem sphMoeb_ne_zero_of_pairNum {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
   rw [h0, norm_zero, hζ, ofReal_re] at h3
   linarith
 
-theorem contDiffAt_norm_sphMoeb_real {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
-    (hne : sphMoeb t ζ ≠ 0) : ContDiffAt ℝ ∞ (fun w : ℂ => ‖sphMoeb t w‖) ζ :=
-  (contDiffAt_sphMoeb (by rw [Complex.conj_ofReal]; exact one_add_real_mul_ne_sph h2)).norm ℝ hne
-
 theorem contDiffAt_pairNum_sph {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re) (hne : sphMoeb t ζ ≠ 0) :
     ContDiffAt ℝ ∞ (sphPairNum t) ζ := by
   have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := EuclidShape.contDiff_re_aux.contDiffAt
   exact ((contDiffAt_const.add (contDiffAt_const.mul hr)).mul
-    (contDiffAt_norm_sphMoeb_real h2 hne)).add contDiffAt_const |>.sub hr
+    (contDiffAt_norm_sphMoeb_ofReal h2 hne)).add contDiffAt_const |>.sub hr
 
 theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h2 : 0 < 1 + t * ζ.re)
     (h3 : 0 < sphPairNum t ζ) : ContDiffAt ℝ ∞ (sphPairQ t) ζ := by
@@ -70,7 +54,7 @@ theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h
   have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
     contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
-  have hm := contDiffAt_norm_sphMoeb_real h2 hne
+  have hm := contDiffAt_norm_sphMoeb_ofReal h2 hne
   have hN : (fun w : ℂ => Complex.normSq (1 + t * w)) =
       fun w : ℂ => (1 + t * w.re) ^ 2 + t ^ 2 * w.im ^ 2 := funext (normSq_one_add_real_sph t)
   have hNs : ContDiffAt ℝ ∞ (fun w : ℂ => Complex.normSq (1 + t * w)) ζ := by
@@ -96,7 +80,7 @@ theorem isOpen_pairDom_sph (t : ℝ) : IsOpen (sphPairDom t) := by
   have c4 : ContinuousAt (sphPairQ t) ζ := (contDiffAt_pairQ_sph h1 h2 h3).continuousAt
   have c5 : ContinuousAt (fun w : ℂ => ‖w‖) ζ := by fun_prop
   have c6 : ContinuousAt (fun w : ℂ => ‖sphMoeb t w‖) ζ :=
-    (contDiffAt_norm_sphMoeb_real h2 hne).continuousAt
+    (contDiffAt_norm_sphMoeb_ofReal h2 hne).continuousAt
   filter_upwards [continuousAt_const.eventually_lt c1 h1, continuousAt_const.eventually_lt c2 h2,
     continuousAt_const.eventually_lt c3 h3, continuousAt_const.eventually_lt c4 h4,
     c5.eventually_lt continuousAt_const h5, c6.eventually_lt continuousAt_const h6]
@@ -134,7 +118,7 @@ theorem contDiffAt_pairCof_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 �
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
     contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
-  have hm := contDiffAt_norm_sphMoeb_real h2 hne
+  have hm := contDiffAt_norm_sphMoeb_ofReal h2 hne
   have hd : 0 < (1 + ‖ζ‖ * a) * (1 + ‖sphMoeb (t : ℂ) ζ‖ * b) := by
     have := norm_nonneg ζ
     have := norm_nonneg (sphMoeb (t : ℂ) ζ)
@@ -231,7 +215,7 @@ theorem rotTwo_eq_fun_sph : σ.rotTwo = fun w => -exp ((σ.θ₂ : ℂ) * I) * s
 theorem contDiffAt_rotTwo_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.rotTwo z := by
   rw [rotTwo_eq_fun_sph hs]
-  exact contDiffAt_const.mul (contDiffAt_sphMoeb (by rwa [conj_vertexTwo_sph]))
+  exact contDiffAt_const.mul (Complex.contDiffAt_sphMoeb (by rwa [conj_vertexTwo_sph]))
 
 theorem isOpen_sphDomTwo : IsOpen σ.sphDomTwo := by
   rw [isOpen_iff_mem_nhds]
@@ -581,7 +565,7 @@ theorem contDiffAt_sphBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
   obtain ⟨h1, h2, h3, -, -, -⟩ := id hz
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
   have c1 : ContDiffAt ℝ ∞ (σ.sphCanon 1) z :=
-    contDiffAt_sphCanon_of hs (contDiffAt_norm_sphMoeb_real h2 hne)
+    contDiffAt_sphCanon_of hs (contDiffAt_norm_sphMoeb_ofReal h2 hne)
       (Filter.Eventually.of_forall (sphDist_one_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖w‖)
@@ -605,7 +589,7 @@ theorem contDiffAt_sphBridgeOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
     contDiffAt_sphCanon_of hs
       (d := fun w => ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
-      ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hL)
+      ((contDiffAt_norm_sphMoeb_ofReal h2 hne).comp z hL)
       (Filter.Eventually.of_forall (sphDist_zero_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖exp (-((σ.θ₃ : ℂ) * I)) * w‖)
@@ -632,7 +616,7 @@ theorem contDiffAt_sphBridgeTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
     filter_upwards [c1.eventually_ne hv2, c2.eventually_ne hv1] with w e1 e2
     exact sphDist_zero_eq_two hs e2 e1
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
-    contDiffAt_sphCanon_of hs ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hR) hev
+    contDiffAt_sphCanon_of hs ((contDiffAt_norm_sphMoeb_ofReal h2 hne).comp z hR) hev
   have c1 : ContDiffAt ℝ ∞ (σ.sphCanon 1) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖σ.rotTwo w‖)
       (hR.norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)) (Filter.Eventually.of_forall fun w => rfl)

@@ -1034,6 +1034,7 @@ public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
 public import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
 public import DifferentialGeometry.Analysis.Calculus.Young
 public import DifferentialGeometry.Analysis.Calculus.ZeroSet
+public import DifferentialGeometry.Analysis.Combinatorics.Bezout
 public import DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
 public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 public import DifferentialGeometry.Analysis.Combinatorics.FinRotate
@@ -1133,6 +1134,7 @@ public import DifferentialGeometry.Analysis.Complex.SmoothImageCircle
 public import DifferentialGeometry.Analysis.Complex.SmoothMul
 public import DifferentialGeometry.Analysis.Complex.SquareRoot
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
+public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
 public import DifferentialGeometry.Analysis.Complex.StrictRadius
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Analysis.Complex.Univalent

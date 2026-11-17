@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 
@@ -409,20 +410,15 @@ section Tube
 
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-theorem abs_lt_three_of_mem {q : S2 × ℝ} (hq : q ∈ bufferedCylinder (1 / 2)) : |q.2| < 3 := by
-  have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.2 ∧ q.2 < (1 / 2 : ℝ)⁻¹ + 1 := hq
-  norm_num at h
-  exact abs_lt.mpr h
-
 def cylMap (q : bufferedCylinder (1 / 2)) : M := C.tubeMap q.1
 
 theorem isLocalDiffeomorph_cylMap :
     IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) ∞ C.cylMap := fun q =>
   ((isLocalDiffeomorph_subtype_val (I := (𝓡 2).prod 𝓘(ℝ)) (bufferedCylinder (1 / 2))) q).comp
-    (𝓡 3) M (C.isLocalDiffeomorphAt_tubeMap (abs_lt_three_of_mem q.2))
+    (𝓡 3) M (C.isLocalDiffeomorphAt_tubeMap (abs_snd_lt_three_of_mem_bufferedCylinder_half q.2))
 
 theorem injective_cylMap : Injective C.cylMap := fun q q' h =>
-  Subtype.ext (C.tubeMap_injOn (abs_lt_three_of_mem q.2) (abs_lt_three_of_mem q'.2) h)
+  Subtype.ext (C.tubeMap_injOn (abs_snd_lt_three_of_mem_bufferedCylinder_half q.2) (abs_snd_lt_three_of_mem_bufferedCylinder_half q'.2) h)
 
 theorem isOpenEmbedding_cylMap : Topology.IsOpenEmbedding C.cylMap :=
   C.isLocalDiffeomorph_cylMap.isLocalHomeomorph.isOpenEmbedding_of_injective C.injective_cylMap
