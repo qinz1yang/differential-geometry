@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
 public import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
 public import Mathlib.Order.CompletePartialOrder

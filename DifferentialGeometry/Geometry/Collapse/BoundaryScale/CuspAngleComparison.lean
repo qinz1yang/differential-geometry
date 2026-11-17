@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
+public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 public import DifferentialGeometry.Topology.Manifold.HalfLine
@@ -15,6 +15,7 @@ noncomputable section
 open Set MeasureTheory Function
 open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Real
 
 namespace DifferentialGeometry.Geometry.Collapse

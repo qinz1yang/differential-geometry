@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspHalfBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
+public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
 
 @[expose] public section
 
@@ -14,6 +14,7 @@ noncomputable section
 open Set MeasureTheory Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse

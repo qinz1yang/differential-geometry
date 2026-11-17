@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
 public import DifferentialGeometry.Topology.UniformSpace.Periodic

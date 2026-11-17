@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
 
@@ -218,7 +218,7 @@ theorem circle_descent
   have hfc : IsClosedMap C.circleProj := C.circleProj_isProper.isClosedMap
   have hN' : IsOpen {y : C.circleDomain | (y : X) ∈ C.edgeSource} :=
     C.edgeSource.isOpen.preimage continuous_subtype_val
-  obtain ⟨U, hU, hxU, hUV, hUN⟩ := EdgeDisk.exists_open_tube_subset hfc hN' (c₀ :=
+  obtain ⟨U, hU, hxU, hUV, hUN⟩ := exists_open_tube_subset hfc hN' (c₀ :=
     C.circleProj x₀) (fun y hy => hfib y hy) hV₀ hx₀O
   have hTsm : ContDiffOn ℝ ∞ (fun w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero =>
       ℝ²) => EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero w) /
@@ -403,7 +403,7 @@ theorem base_chart
     filter_upwards [(V.isOpen.preimage hf.continuous).mem_nhds hxV] with z hz
     obtain ⟨-, -, h1, h2⟩ := hdes z hz
     exact Prod.ext h1 h2
-  exact EdgeDisk.exists_rankTwo_descended_chart74 (I := 𝓘(ℝ, E3)) (IB := 𝓘(ℝ, ℝ²))
+  exact exists_rankTwo_descended_chart74 (I := 𝓘(ℝ, E3)) (IB := 𝓘(ℝ, ℝ²))
     (by simp) ((hf x₀).mdifferentiableAt (by simp)) hxV hTb hhb hev hrank'
 
 theorem edge_rim_and_corner_properties

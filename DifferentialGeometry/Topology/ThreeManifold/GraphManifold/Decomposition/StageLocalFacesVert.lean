@@ -99,7 +99,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts A D R)
     change R.edge.proj z ∈ Uc
     rw [hz1]
     exact hc'Uc
-  obtain ⟨V, hVo, hcV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
+  obtain ⟨V, hVo, hcV, -, hVsub⟩ := DifferentialGeometry.Topology.Ehresmann.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' O₀ : Set R.circle.domain)) (hO₀.preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial
   let Vo : TopologicalSpace.Opens R.circle.Base := ⟨V, hVo⟩

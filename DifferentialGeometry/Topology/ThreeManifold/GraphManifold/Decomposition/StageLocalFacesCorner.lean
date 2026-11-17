@@ -212,7 +212,7 @@ theorem localFaces_corner [IsEmpty (Fin n)] (F : JunctionFaceFacts A D R)
     change R.edge.proj ⟨(x : W.Carrier), hxS⟩ ∈ U'
     rw [hxe]
     exact heU'
-  obtain ⟨V, hVo, hcV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
+  obtain ⟨V, hVo, hcV, -, hVsub⟩ := DifferentialGeometry.Topology.Ehresmann.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' Ω : Set R.circle.domain))
     (((isOpen_interior.inter hN'o).inter hΩs).preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial

@@ -28,7 +28,7 @@ noncomputable section
 open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
@@ -136,4 +136,4 @@ theorem exists_corner_chart_of_surjective_mfderiv (hEB : Module.finrank ℝ EB =
     rw [h1, h2]
     exact hsign y hyN
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Topology.Ehresmann

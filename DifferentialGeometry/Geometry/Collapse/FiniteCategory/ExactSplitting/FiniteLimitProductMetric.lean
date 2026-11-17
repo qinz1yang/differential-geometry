@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistance
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.Taylor

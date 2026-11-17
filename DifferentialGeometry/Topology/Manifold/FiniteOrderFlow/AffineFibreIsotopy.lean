@@ -13,7 +13,7 @@ open Set Function
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -206,4 +206,4 @@ theorem exists_edgeInterp_fibre_isotopy {r : ℕ} (hr : 2 ≤ r) {u₀ w : M →
   · rw [← hB0, ← hB1]
     exact h1b
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold

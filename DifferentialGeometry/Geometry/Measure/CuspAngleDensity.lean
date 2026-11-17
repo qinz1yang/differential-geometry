@@ -17,7 +17,7 @@ open Set MeasureTheory Function Matrix
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal Real
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Measure
 
 local notation "E₂" => EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -171,4 +171,4 @@ theorem setLIntegral_smul_modelHaar_eq {K : Set E₃} (hK : MeasurableSet K)
   simp only [Function.comp_apply, ContinuousLinearEquiv.apply_symm_apply] at h
   exact h
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Measure

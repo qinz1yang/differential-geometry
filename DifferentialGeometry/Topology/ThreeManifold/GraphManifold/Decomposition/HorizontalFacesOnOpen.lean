@@ -122,7 +122,7 @@ theorem localFaces_horizontal_loc (F : JunctionFaceFacts A D R)
     intro x hx
     have hxf : (x : W.Carrier) ∈ R.circle.fibre c := ⟨x, hx, rfl⟩
     exact ⟨hfibP hxf, hnoE _ hxf⟩
-  obtain ⟨V, hVo, hcV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
+  obtain ⟨V, hVo, hcV, -, hVsub⟩ := DifferentialGeometry.Topology.Ehresmann.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' O₀ : Set R.circle.domain))
     ((isOpen_interior.inter hEc.isOpen_compl).preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial

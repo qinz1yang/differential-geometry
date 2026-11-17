@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 @[expose] public section
@@ -15,6 +15,7 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Ehresmann
 
 theorem relInterior_edge_iff_of_cornerTube {Y : Type*} [TopologicalSpace Y]
     {M₂ Medge U : Set Y} (hU : IsOpen U) {F : Y → ℝ × ℝ} (hF : ContinuousOn F U)

@@ -16,6 +16,7 @@ open Set MeasureTheory Function
 open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Real
 
 namespace DifferentialGeometry.Geometry.Hyperbolic

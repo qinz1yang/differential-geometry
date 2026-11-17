@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter Function Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Manifold
 
 variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -140,4 +140,4 @@ theorem core_radial_collar (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace
       rw [this]
       exact hxfr
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Manifold

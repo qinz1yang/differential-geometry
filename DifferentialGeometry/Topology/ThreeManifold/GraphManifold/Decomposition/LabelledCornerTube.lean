@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
@@ -50,7 +50,7 @@ theorem labelledCornerTube_fields (W : CompactCarrier.{u}) (R : CircleBundle W)
   have hf : MDifferentiableAt W.model (𝓡 2) R.proj x₀ :=
     (R.proj_smooth x₀).mdifferentiableAt (by simp)
   obtain ⟨Φ, hc₀Φ, -, hcen', htube, hcoord, hside⟩ :=
-    DifferentialGeometry.Geometry.Collapse.EdgeDisk.exists_corner_chart_of_surjective_mfderiv hEB
+    DifferentialGeometry.Topology.Ehresmann.exists_corner_chart_of_surjective_mfderiv hEB
       R.proj.continuous hcl hc₀ hTb hhb hdesc hcen hx₀ hf hrank hN hfib
       (Vtx := Subtype.val ⁻¹' Vtx) (Edg := Subtype.val ⁻¹' Edg) (Reg := Subtype.val ⁻¹' Reg)
       hsign

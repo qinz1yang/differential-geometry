@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.AffineFibreIsotopy
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.AffineFibreInterpolation
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.IntervalBundleTrivialization
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
@@ -17,6 +17,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Manifold.RegularLevel DifferentialGeometry.Topology.Manifold.SmoothApproximation
+open DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

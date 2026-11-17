@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerTube
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -60,7 +60,7 @@ theorem exists_cornerTubeFields {A : SmoothDecompositionGeometry W E} {D : CutCh
   have hf : MDifferentiableAt W.model (𝓡 2) R.circle.proj k.point :=
     (R.circle.proj_smooth k.point).mdifferentiableAt (by simp)
   obtain ⟨Φ, hc₀Φ, -, hcen', htube, hcoord, hside⟩ :=
-    DifferentialGeometry.Geometry.Collapse.EdgeDisk.exists_corner_chart_of_surjective_mfderiv hEB
+    DifferentialGeometry.Topology.Ehresmann.exists_corner_chart_of_surjective_mfderiv hEB
       R.circle.proj.continuous hcl d.rim_mem d.Tb_smooth d.hb_smooth d.desc d.center
       k.point_proj hf k.rank k.nbhd_open k.fibre_sub
       (Vtx := Subtype.val ⁻¹' R.slimPieces.rowSet (R.slimPieces.residualOwner (F.horizontal e)))

@@ -40,7 +40,7 @@ theorem exists_cornerPatch_loc (F : JunctionFaceFacts A D R) (G : JunctionRimFac
     have hd : (x : W.Carrier) ∈ R.edge.disk e.1 := ⟨z, ⟨hzp, le_of_eq hzh⟩, hzx⟩
     exact R.slimPieces.residualSet_subset_residualNear (F.horizontal e)
       (F.horizontal_disk e hd)
-  obtain ⟨V, hV, hbV, -, hVsub⟩ := Geometry.Collapse.EdgeDisk.exists_open_tube_subset hcl
+  obtain ⟨V, hV, hbV, -, hVsub⟩ := DifferentialGeometry.Topology.Ehresmann.exists_open_tube_subset hcl
     (N := (Subtype.val ⁻¹' U : Set R.circle.domain)) (hU.preimage continuous_subtype_val) hfib
     (V := Set.univ) isOpen_univ trivial
   exact ⟨⟨V, hV⟩, hbV, fun x hx => ⟨(hVsub hx).1.1, (hVsub hx).1.2, (hVsub hx).2⟩⟩
