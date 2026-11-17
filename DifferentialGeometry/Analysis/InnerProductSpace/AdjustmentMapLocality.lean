@@ -16,6 +16,20 @@ namespace DifferentialGeometry.Analysis
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+theorem adjustmentMap_comp_eq_of_ker (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+    {P : H → H} (hP : ∀ z, P z ∈ Q) (ψ : H → ℝ) (b : H →L[ℝ] F) (hb : ∀ q ∈ Q, b q = 0)
+    (x : H) : b (adjustmentMap Q P ψ x) = b x := by
+  rw [adjustmentMap_apply, map_add, map_smul,
+    hb _ (Q.sub_mem (hP _) (Q.starProjection_apply_mem x)), smul_zero, add_zero]
+
+theorem adjustmentMap_comp_two_eq_of_ker (Q₂ Q₃ : Submodule ℝ H)
+    [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {P₂ P₃ : H → H}
+    (hP₂ : ∀ z, P₂ z ∈ Q₂) (hP₃ : ∀ z, P₃ z ∈ Q₃) (ψ₂ ψ₃ : H → ℝ) (b : H →L[ℝ] F)
+    (hb : ∀ q ∈ Q₂, b q = 0) (x : H) :
+    b (adjustmentMap Q₃ P₃ ψ₃ (adjustmentMap Q₂ P₂ ψ₂ x)) = b x := by
+  rw [adjustmentMap_comp_eq_of_ker Q₃ hP₃ ψ₃ b (fun q hq => hb q (h32 hq)),
+    adjustmentMap_comp_eq_of_ker Q₂ hP₂ ψ₂ b hb]
+
 theorem clm_apply_starProjection_of_orth_le_ker (Q : Submodule ℝ H)
     [Q.HasOrthogonalProjection] (J : H →L[ℝ] F) (hQ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F))
     (w : H) : J (Q.starProjection w) = J w := by

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarkerApplications
 
@@ -25,16 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem marker_starProjection_orth_ker {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] (v : H →L[ℝ] ℝ) (w : H) :
-    v ((LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w) = v w := by
-  have h : w - (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w ∈
-      (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮᗮ :=
-    Submodule.sub_starProjection_mem_orthogonal w
-  rw [Submodule.orthogonal_orthogonal, LinearMap.mem_ker, map_sub] at h
-  have h' : v w - v ((LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w) = 0 := h
-  linarith
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -159,8 +150,8 @@ theorem marker_eq_on_tube_circle {vs ζ Λz : ℝ}
   let v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i))
-  exact (DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v ((C.slot 0).map z)).symm.trans
-    ((congrArg v hloc).trans ((DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v _).trans hself.1))
+  exact (Submodule.apply_starProjection_orthogonal_ker v ((C.slot 0).map z)).symm.trans
+    ((congrArg v hloc).trans ((Submodule.apply_starProjection_orthogonal_ker v _).trans hself.1))
 
 theorem edge {vs ζ Λz : ℝ}
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
@@ -299,8 +290,8 @@ theorem slim {vs ζ Λz : ℝ}
   let v : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i)))
-  exact (DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v ((C.slot 2).map z)).symm.trans
-    ((congrArg v hloc).trans ((DifferentialGeometry.Geometry.Collapse.marker_starProjection_orth_ker v _).trans hself.1))
+  exact (Submodule.apply_starProjection_orthogonal_ker v ((C.slot 2).map z)).symm.trans
+    ((congrArg v hloc).trans ((Submodule.apply_starProjection_orthogonal_ker v _).trans hself.1))
 
 end StageChain
 

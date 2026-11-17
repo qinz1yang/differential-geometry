@@ -679,12 +679,12 @@ theorem keeps_orthogonal_coordinates (C : StageChain P Kj Ξ Γ S eg c cw) (z : 
     (∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 1 → C.Ψ₂ z t = z t) ∧
     ∀ t, t ∉ gafStageTags P.toLocalChartFamily P.zero 2 → C.Ψ₃ z t = z t := by
   rw [C.Ψ_eq.1, C.Ψ_eq.2.1, C.Ψ_eq.2.2]
-  have h1 := adjustmentMap_sub_mem (gafStageQ P.toLocalChartFamily P.zero 0) (C.slot 0).map
+  have h1 := adjustmentMap_starProjection_sub_mem (gafStageQ P.toLocalChartFamily P.zero 0) (C.slot 0).map
     (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
       (gafCircleMarker P)) z
-  have h2 := adjustmentMap_sub_mem (gafStageQ P.toLocalChartFamily P.zero 1) (C.slot 1).map
+  have h2 := adjustmentMap_starProjection_sub_mem (gafStageQ P.toLocalChartFamily P.zero 1) (C.slot 1).map
     (gafStageTwoCutoff P.toLocalChartFamily P.zero) z
-  have h3 := adjustmentMap_sub_mem (gafStageQ P.toLocalChartFamily P.zero 2) (C.slot 2).map
+  have h3 := adjustmentMap_starProjection_sub_mem (gafStageQ P.toLocalChartFamily P.zero 2) (C.slot 2).map
     (gafStageThreeCutoff P.toLocalChartFamily P.zero) z
   refine ⟨h1, h2, h3, ?_, ?_, fun t ht => ?_, fun t ht => ?_⟩
   · rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff]
@@ -761,9 +761,9 @@ theorem inactive_stage_id (C : StageChain P Kj Ξ Γ S eg c cw) :
 theorem empty_family_stage_id (C : StageChain P Kj Ξ Γ S eg c cw) :
     (P.circle.centres = ∅ → C.Ψ₁ = id) ∧ (P.edge.centres = ∅ → C.Ψ₂ = id) ∧
     (P.slim.centres = ∅ → C.Ψ₃ = id) :=
-  ⟨fun h => adjustmentMap_eq_id_of_cutoff _ _ ((gafStage_cutoff_empty P).1 h),
-    fun h => adjustmentMap_eq_id_of_cutoff _ _ ((gafStage_cutoff_empty P).2.1 h),
-    fun h => adjustmentMap_eq_id_of_cutoff _ _ ((gafStage_cutoff_empty P).2.2 h)⟩
+  ⟨fun h => adjustmentMap_eq_id_of_eq_zero _ _ ((gafStage_cutoff_empty P).1 h),
+    fun h => adjustmentMap_eq_id_of_eq_zero _ _ ((gafStage_cutoff_empty P).2.1 h),
+    fun h => adjustmentMap_eq_id_of_eq_zero _ _ ((gafStage_cutoff_empty P).2.2 h)⟩
 
 theorem stage_id_off_support (C : StageChain P Kj Ξ Γ S eg c cw) (z : BlockSpace (fun _ : GlobalBlockIndex
     P.toLocalChartFamily P.zero => ℝ²)) :

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Fibration.StageCoreKernel
 
 @[expose] public section
@@ -46,24 +47,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem adjustmentMap_sub_mem (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
-    (ψ : H → ℝ) (z : H) :
-    adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z - z ∈ Q := by
-  rw [adjustmentMap_apply, add_sub_cancel_left]
-  exact Q.smul_mem _ (Q.sub_mem (Submodule.starProjection_apply_mem _ _)
-    (Submodule.starProjection_apply_mem _ _))
-
-theorem adjustmentMap_eq_id_of_cutoff (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
-    (P : H → H) {ψ : H → ℝ} (hψ : ∀ z, ψ z = 0) : adjustmentMap Q P ψ = id := by
-  funext z
-  rw [adjustmentMap_apply, hψ z, zero_smul, add_zero, id]
-
-theorem adjustmentMap_starProjection_eq_id (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
-    (ψ : H → ℝ) : adjustmentMap Q (fun y => Q.starProjection y) ψ = id := by
-  funext z
-  rw [adjustmentMap_apply, Submodule.starProjection_eq_self_iff.mpr
-    (Submodule.starProjection_apply_mem Q z), sub_self, smul_zero, add_zero, id]
-
 end Generic
 
 section Actual
@@ -88,7 +71,7 @@ theorem gafStage_adjust_kept (st : Fin 3)
     {t : GlobalBlockIndex L Z} (ht : t ∉ gafStageTags L Z st) :
     adjustmentMap (gafStageQ L Z st) (fun y => (gafStageQ L Z st).starProjection (a y)) ψ z t =
       z t := by
-  have h := gafStageQ_apply_eq_zero L Z (adjustmentMap_sub_mem _ a ψ z) ht
+  have h := gafStageQ_apply_eq_zero L Z (adjustmentMap_starProjection_sub_mem _ a ψ z) ht
   rwa [PiLp.sub_apply, sub_eq_zero] at h
 
 theorem gafStage_kept_tags :

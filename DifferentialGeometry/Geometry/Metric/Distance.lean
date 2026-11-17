@@ -149,3 +149,20 @@ theorem isCompact_core : IsCompact core := by
   exact compact_euclidean_radial_ball transitionEnd
 
 end DifferentialGeometry.Geometry.Neck.StandardCap
+
+namespace DifferentialGeometry.Geometry.Metric
+
+theorem ratio_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
+    (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X}
+    (hqa : dist q a < Ca * ρ a) (hqt : dist q t < Ct * ρ t) :
+    (1 - Λ * Ca) * ρ a ≤ (1 + Λ * Ct) * ρ t := by
+  have h1 := hρL.dist_le_mul q a
+  have h2 := hρL.dist_le_mul q t
+  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1 h2
+  have h1' : Λ * dist q a ≤ Λ * (Ca * ρ a) := mul_le_mul_of_nonneg_left hqa.le hΛ
+  have h2' : Λ * dist q t ≤ Λ * (Ct * ρ t) := mul_le_mul_of_nonneg_left hqt.le hΛ
+  have ha := (abs_le.mp (h1.trans h1')).1
+  have ht := (abs_le.mp (h2.trans h2')).2
+  nlinarith
+
+end DifferentialGeometry.Geometry.Metric

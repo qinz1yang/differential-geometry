@@ -219,7 +219,7 @@ theorem StageChain.slot_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           P.zero => ℝ²) (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero)) :
         BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))ᗮᗮ
             := fun y hy hwy =>
-    zeroBlock_input _ _ (C.contributor_zero st i hp rfl hx hy hwy) (hZB st p hp y hy
+    Submodule.starProjection_orthogonal_ker_eq_zero_and_le_of_le _ _ (C.contributor_zero st i hp rfl hx hy hwy) (hZB st p hp y hy
         hwy)
   have hloc' := ((C.slot st).bounds _ hx _ hz).2.2.2 _ 0 hcontrib
   rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.orthogonal_orthogonal,

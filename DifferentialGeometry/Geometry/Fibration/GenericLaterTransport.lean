@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
+public import DifferentialGeometry.Analysis.LinearAlgebra.Kernel
 public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
 
 @[expose] public section
@@ -20,60 +22,6 @@ section Adjustment
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem adjustmentMap_retains_block {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {P : H → H} (hP : ∀ z, P z ∈ Q)
-    (ψ : H → ℝ) (b : H →L[ℝ] F) (hb : ∀ q ∈ Q, b q = 0) (x : H) :
-    b (adjustmentMap Q P ψ x) = b x := by
-  rw [adjustmentMap_apply, map_add, map_smul,
-    hb _ (Q.sub_mem (hP _) (Q.starProjection_apply_mem x)), smul_zero, add_zero]
-
-theorem theta_one_retains_block {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection]
-    (h32 : Q₃ ≤ Q₂) {P₂ P₃ : H → H} (hP₂ : ∀ z, P₂ z ∈ Q₂) (hP₃ : ∀ z, P₃ z ∈ Q₃)
-    (ψ₂ ψ₃ : H → ℝ) (b : H →L[ℝ] F) (hb : ∀ q ∈ Q₂, b q = 0) (x : H) :
-    b (adjustmentMap Q₃ P₃ ψ₃ (adjustmentMap Q₂ P₂ ψ₂ x)) = b x := by
-  rw [adjustmentMap_retains_block Q₃ hP₃ ψ₃ b (fun q hq => hb q (h32 hq)),
-    adjustmentMap_retains_block Q₂ hP₂ ψ₂ b hb]
-
-theorem cutoff_comp_starProjection_of_factor (Q₂ : Submodule ℝ H)
-    [Q₂.HasOrthogonalProjection] (ψ' : H → ℝ) (z : H) :
-    (ψ' ∘ Q₂.starProjection) (Q₂.starProjection z) = (ψ' ∘ Q₂.starProjection) z := by
-  simp only [comp_apply, Submodule.starProjection_eq_self_iff.mpr (Q₂.starProjection_apply_mem z)]
-
-theorem adjustmentMap_factor_eq_of_mem (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
-    [Q₃.HasOrthogonalProjection] (P₃ : H → H) (ψ' : H → ℝ) {y : H} (hy : y ∈ Q₂) :
-    adjustmentMap Q₃ P₃ ψ' y = adjustmentMap Q₃ P₃ (ψ' ∘ Q₂.starProjection) y := by
-  rw [adjustmentMap_apply, adjustmentMap_apply, comp_apply,
-    Submodule.starProjection_eq_self_iff.mpr hy]
-
-theorem starProjection_adjustmentMap_comm (Q₂ Q₃ : Submodule ℝ H)
-    [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {P : H → H}
-    (hP : ∀ z, P z ∈ Q₃) {ψ : H → ℝ} (hψ : ∀ z, ψ (Q₂.starProjection z) = ψ z) (x : H) :
-    Q₂.starProjection (adjustmentMap Q₃ P ψ x) = adjustmentMap Q₃ P ψ (Q₂.starProjection x) := by
-  have hfun : ψ = ψ ∘ Q₂.starProjection := funext fun z => (hψ z).symm
-  have h := starProjection_adjustmentMap_of_le Q₃ h32 hP ψ x
-  rwa [← hfun] at h
-
-theorem stage_two_factor {M : Type*} (Q₂ Q₃ : Submodule ℝ H)
-    [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {P₃ : H → H}
-    (hP₃ : ∀ z, P₃ z ∈ Q₃) {ψ₃ : H → ℝ} (hψ : ∀ z, ψ₃ (Q₂.starProjection z) = ψ₃ z)
-    (g₂ : M → H) (p : M) :
-    Q₂.starProjection (adjustmentMap Q₃ P₃ ψ₃ (g₂ p)) =
-      adjustmentMap Q₃ P₃ ψ₃ (Q₂.starProjection (g₂ p)) :=
-  starProjection_adjustmentMap_comm Q₂ Q₃ h32 hP₃ hψ (g₂ p)
-
-theorem adjustmentMap_add_orthogonal (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
-    [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) (P : H → H) {ψ : H → ℝ}
-    (hψ : ∀ z, ψ (Q₂.starProjection z) = ψ z) {n : H} (hn : n ∈ Q₂ᗮ) (z : H) :
-    adjustmentMap Q₃ P ψ (z + n) = adjustmentMap Q₃ P ψ z + n := by
-  have hn₂ : Q₂.starProjection n = 0 := (Submodule.starProjection_apply_eq_zero_iff Q₂).mpr hn
-  have hn₃ : Q₃.starProjection n = 0 :=
-    (Submodule.starProjection_apply_eq_zero_iff Q₃).mpr (Submodule.orthogonal_le h32 hn)
-  have hψn : ψ (z + n) = ψ z := by
-    rw [← hψ (z + n), map_add, hn₂, add_zero, hψ]
-  rw [adjustmentMap_apply, adjustmentMap_apply, hψn, map_add Q₃.starProjection, hn₃, add_zero]
-  abel
-
 theorem contDiffAt_adjustmentMap_starProjection (Q₂ Q₃ : Submodule ℝ H)
     [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) (P : H → H)
     {ψ : H → ℝ} (hψ : ∀ z, ψ (Q₂.starProjection z) = ψ z) {y : H}
@@ -91,14 +39,6 @@ theorem contDiffAt_adjustmentMap_starProjection (Q₂ Q₃ : Submodule ℝ H)
     (contDiffAt_id.add contDiffAt_const)).sub contDiffAt_const
 
 end Adjustment
-
-theorem contDiffAt_of_mem_image {M H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (V : Set H) (g : M → H) (B : Set M) (Ψ : H → F)
-    (hV : ∀ w ∈ V, ∃ p ∈ B, g p = w) (hΨ : ∀ p ∈ B, ContDiffAt ℝ ∞ Ψ (g p)) :
-    ∀ w ∈ V, ContDiffAt ℝ ∞ Ψ w := by
-  intro w hw
-  obtain ⟨p, hp, rfl⟩ := hV w hw
-  exact hΨ p hp
 
 section Theta
 
@@ -189,20 +129,6 @@ theorem rf_fiber_eq {M H Y : Type*} (f : M → H) (πE : M → Y) (Θ : H → Y)
   rw [hfac p hp hpV]
   exact ⟨fun h => hinj hpV hw₀ h, fun h => by rw [h]⟩
 
-theorem ker_comp_eq_of_left_inverse {R X F G : Type*} [Semiring R] [AddCommMonoid X]
-    [AddCommMonoid F] [AddCommMonoid G] [Module R X] [Module R F] [Module R G]
-    (A : X →ₗ[R] F) (B : F →ₗ[R] G) (Λ : G →ₗ[R] F) (h : Λ.comp (B.comp A) = A) :
-    LinearMap.ker (B.comp A) = LinearMap.ker A := by
-  ext x
-  simp only [LinearMap.mem_ker, LinearMap.comp_apply]
-  constructor
-  · intro hx
-    have := congrArg (fun T : X →ₗ[R] F => T x) h
-    simp only [LinearMap.comp_apply, hx, map_zero] at this
-    exact this.symm
-  · intro hx
-    rw [hx, map_zero]
-
 theorem ker_fderiv_comp_eq_of_local_left_inverse {X H G : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup G]
     [NormedSpace ℝ G] {f : X → H} {Θ : H → G} {lam : G → H} {p : X}
@@ -210,7 +136,7 @@ theorem ker_fderiv_comp_eq_of_local_left_inverse {X H G : Type*} [NormedAddCommG
     (hlam : DifferentiableAt ℝ lam (Θ (f p))) (hleft : (fun y => lam (Θ (f y))) =ᶠ[𝓝 p] f) :
     LinearMap.ker (fderiv ℝ (Θ ∘ f) p : X →ₗ[ℝ] G) = LinearMap.ker (fderiv ℝ f p : X →ₗ[ℝ] H) := by
   rw [fderiv_comp p hΘ hf]
-  refine ker_comp_eq_of_left_inverse (fderiv ℝ f p : X →ₗ[ℝ] H)
+  refine LinearMap.ker_comp_eq_of_left_inverse (fderiv ℝ f p : X →ₗ[ℝ] H)
     (fderiv ℝ Θ (f p) : H →ₗ[ℝ] G) (fderiv ℝ lam (Θ (f p)) : G →ₗ[ℝ] H) ?_
   have h1 : fderiv ℝ (fun y => lam (Θ (f y))) p = fderiv ℝ f p := hleft.fderiv_eq
   have h2 : fderiv ℝ (fun y => lam (Θ (f y))) p =
@@ -273,11 +199,16 @@ theorem stage_two {M ι : Type*} (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogon
         Q₂.starProjection (g₂ p) = w₀}) ∧
     ∀ i p, u i (Q₂.starProjection (adjustmentMap Q₃ P₃ ψ₃ (g₂ p))) =
       u i (Q₂.starProjection (g₂ p)) := by
-  have hfac := stage_two_factor Q₂ Q₃ h32 hP₃ hψ g₂
+  have hfac : ∀ p, Q₂.starProjection (adjustmentMap Q₃ P₃ ψ₃ (g₂ p)) =
+      adjustmentMap Q₃ P₃ ψ₃ (Q₂.starProjection (g₂ p)) := by
+    intro p
+    have h := starProjection_adjustmentMap_of_le (Q := Q₃) h32 hP₃ ψ₃ (g₂ p)
+    have hfun : ψ₃ = ψ₃ ∘ Q₂.starProjection := funext fun z => (hψ z).symm
+    rwa [← hfun] at h
   have hret : ∀ i, ∀ w ∈ ⋃ k, markedPatch Z (u k) (v k) (R k) (ℓ k),
       u i (adjustmentMap Q₃ P₃ ψ₃ w) = u i w ∧ v i (adjustmentMap Q₃ P₃ ψ₃ w) = v i w :=
-    fun i w _ => ⟨adjustmentMap_retains_block Q₃ hP₃ ψ₃ (u i) (hu i) w,
-      adjustmentMap_retains_block Q₃ hP₃ ψ₃ (v i) (hv i) w⟩
+    fun i w _ => ⟨adjustmentMap_comp_eq_of_ker Q₃ hP₃ ψ₃ (u i) (hu i) w,
+      adjustmentMap_comp_eq_of_ker Q₃ hP₃ ψ₃ (v i) (hv i) w⟩
   have hΘinj := injOn_theta Z u v R ℓ _ hret hinj
   refine ⟨hfac, hΘinj, theta_image_inter_marked Z u v R ℓ _ hret, fun w₀ hw₀ => ?_,
     fun i p => ?_⟩
@@ -287,7 +218,7 @@ theorem stage_two {M ι : Type*} (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogon
   · exact chart_comp_eq (fun q => Q₂.starProjection (g₂ q))
       (fun q => Q₂.starProjection (adjustmentMap Q₃ P₃ ψ₃ (g₂ q))) _ (u i) univ
       (fun p _ => hfac p)
-      (fun p _ => adjustmentMap_retains_block Q₃ hP₃ ψ₃ (u i) (hu i) _) p trivial
+      (fun p _ => adjustmentMap_comp_eq_of_ker Q₃ hP₃ ψ₃ (u i) (hu i) _) p trivial
 
 theorem stage_one {M ι : Type*} (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
     [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) {P₂ P₃ : H → H} (hP₂ : ∀ z, P₂ z ∈ Q₂)
@@ -311,11 +242,11 @@ theorem stage_one {M ι : Type*} (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogon
   have hret : ∀ i, ∀ w ∈ ⋃ k, markedPatch Z (u k) (v k) (R k) (ℓ k),
       u i (adjustmentMap Q₃ P₃ ψ₃ (adjustmentMap Q₂ P₂ ψ₂ w)) = u i w ∧
         v i (adjustmentMap Q₃ P₃ ψ₃ (adjustmentMap Q₂ P₂ ψ₂ w)) = v i w :=
-    fun i w _ => ⟨theta_one_retains_block Q₂ Q₃ h32 hP₂ hP₃ ψ₂ ψ₃ (u i) (hu i) w,
-      theta_one_retains_block Q₂ Q₃ h32 hP₂ hP₃ ψ₂ ψ₃ (v i) (hv i) w⟩
+    fun i w _ => ⟨adjustmentMap_comp_two_eq_of_ker Q₂ Q₃ h32 hP₂ hP₃ ψ₂ ψ₃ (u i) (hu i) w,
+      adjustmentMap_comp_two_eq_of_ker Q₂ Q₃ h32 hP₂ hP₃ ψ₂ ψ₃ (v i) (hv i) w⟩
   have hΘinj := injOn_theta Z u v R ℓ _ hret hinj
   refine ⟨hΘinj, theta_image_inter_marked Z u v R ℓ _ hret, fun w₀ hw₀ => ?_,
-    fun i p => theta_one_retains_block Q₂ Q₃ h32 hP₂ hP₃ ψ₂ ψ₃ (u i) (hu i) (g₁ p)⟩
+    fun i p => adjustmentMap_comp_two_eq_of_ker Q₂ Q₃ h32 hP₂ hP₃ ψ₂ ψ₃ (u i) (hu i) (g₁ p)⟩
   exact rf_fiber_eq g₁ (fun q => adjustmentMap Q₃ P₃ ψ₃ (adjustmentMap Q₂ P₂ ψ₂ (g₁ q)))
     (fun w => adjustmentMap Q₃ P₃ ψ₃ (adjustmentMap Q₂ P₂ ψ₂ w)) _ B6 hΘinj
     (fun p _ _ => rfl) hw₀

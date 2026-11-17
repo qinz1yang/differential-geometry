@@ -39,6 +39,24 @@ theorem ker_le_ker_of_hasFDerivAt_comp {E H' : Type*} [NormedAddCommGroup E] [No
   change DΨ (Df v) = 0
   rw [hv', map_zero]
 
+theorem adjustmentMap_add_orthogonal (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
+    [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) (P : H → H) {ψ : H → ℝ}
+    (hψ : ∀ z, ψ (Q₂.starProjection z) = ψ z) {n : H} (hn : n ∈ Q₂ᗮ) (z : H) :
+    adjustmentMap Q₃ P ψ (z + n) = adjustmentMap Q₃ P ψ z + n := by
+  have hn₂ : Q₂.starProjection n = 0 := (Submodule.starProjection_apply_eq_zero_iff Q₂).mpr hn
+  have hn₃ : Q₃.starProjection n = 0 :=
+    (Submodule.starProjection_apply_eq_zero_iff Q₃).mpr (Submodule.orthogonal_le h32 hn)
+  have hψn : ψ (z + n) = ψ z := by
+    rw [← hψ (z + n), map_add, hn₂, add_zero, hψ]
+  rw [adjustmentMap_apply, adjustmentMap_apply, hψn, map_add Q₃.starProjection, hn₃, add_zero]
+  abel
+
+theorem adjustmentMap_factor_eq_of_mem (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
+    [Q₃.HasOrthogonalProjection] (P₃ : H → H) (ψ' : H → ℝ) {y : H} (hy : y ∈ Q₂) :
+    adjustmentMap Q₃ P₃ ψ' y = adjustmentMap Q₃ P₃ (ψ' ∘ Q₂.starProjection) y := by
+  rw [adjustmentMap_apply, adjustmentMap_apply, Function.comp_apply,
+    Submodule.starProjection_eq_self_iff.mpr hy]
+
 variable (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] [Qᗮ.HasOrthogonalProjection]
 
 theorem starProjection_orthogonal_adjustmentMap {P : H → H} (hP : ∀ z, P z ∈ Q) (ψ : H → ℝ)

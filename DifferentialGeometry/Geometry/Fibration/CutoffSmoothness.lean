@@ -150,10 +150,18 @@ theorem smooth (C : StageChain P Kj Ξ Γ S eg c cw) :
   obtain ⟨W₃, hW₃, hK₃, -, hs₃⟩ := C.stage_neighborhood 2 _ C.g₂ isOpen_univ
     (fun _ => mem_univ _) s1.contDiffOn fun p hp => (C.stage_input_mem_tube p).2.2 hp
   refine ⟨⟨W₂, hW₂, hK₂, hWO₂, hs₂⟩, ⟨W₃, hW₃, hK₃, hs₃⟩, fun z => ?_⟩
-  exact starProjection_adjustmentMap_comm (gafStageQ P.toLocalChartFamily P.zero 1)
-    (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P)
+  have h := starProjection_adjustmentMap_of_le
+    (Q := gafStageQ P.toLocalChartFamily P.zero 2)
+    (P := fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y))
+    (gafStageQ_two_le_one P)
     (fun z => Submodule.starProjection_apply_mem _ _)
-    (gafStageThreeCutoff_starProjection P) z
+    (gafStageThreeCutoff P.toLocalChartFamily P.zero) z
+  have hfun : gafStageThreeCutoff P.toLocalChartFamily P.zero =
+      gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
+        (gafStageQ P.toLocalChartFamily P.zero 1).starProjection :=
+    funext fun z => (gafStageThreeCutoff_starProjection P z).symm
+  rw [← hfun] at h
+  exact h
 
 theorem uniform_cutoff_bounds (C : StageChain P Kj Ξ Γ S eg c cw) :
     (∀ q, ‖C.g₁ q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q ∧

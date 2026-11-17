@@ -77,7 +77,7 @@ theorem stage_output_marker_const {H : Type*} [NormedAddCommGroup H] [InnerProdu
   intro z hz
   have h := congrArg ℓ ((O.locality_of_cloud hx (LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ))ᗮ
     ((LinearMap.ker (ℓ : H →ₗ[ℝ] ℝ))ᗮ.starProjection x) hcontrib).2.2 z hz)
-  rw [marker_starProjection_orth_ker, marker_starProjection_orth_ker] at h
+  rw [Submodule.apply_starProjection_orthogonal_ker, Submodule.apply_starProjection_orthogonal_ker] at h
   rw [h, hvx]
 
 open Classical in

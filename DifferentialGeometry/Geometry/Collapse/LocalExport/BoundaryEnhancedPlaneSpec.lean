@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupplyRows
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 
 @[expose] public section
 
@@ -279,7 +280,7 @@ theorem input (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {εc σ : ℝ} (hε : 
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hF := hR.full_marker εc σ hε hσ hσε x₀ m hm p hp y hy ⟨z, hz1, hz2⟩
   have hv2 := hF.1.trans hvx.symm
-  exact markerLine_input (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+  exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     _ _ hv2 hF.2
 
 theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
@@ -299,7 +300,7 @@ theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR 
   intro y hy hmeet
   obtain ⟨z, hz1, hz2⟩ := hmeet
   have hZ := hR.zero_block εc σ hε hσε x₀ k p hx hρp y hy ⟨z, hz1, hz2⟩
-  exact zeroBlock_input (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+  exact Submodule.starProjection_orthogonal_ker_eq_zero_and_le_of_le (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     _ _ hZ.1 hZ.2
 
 end BoundaryEnhancedPlaneSpec

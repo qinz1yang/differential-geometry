@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
 
 @[expose] public section
@@ -24,19 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem contDiffAt_adjust_of_tube {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
-    (ψ : H → ℝ) {z : H} (hψ : ContDiffAt ℝ ∞ ψ z)
-    (ha : z ∈ tsupport ψ → ContDiffAt ℝ ∞ a (Q.starProjection z)) :
-    ContDiffAt ℝ ∞ (adjustmentMap Q (fun y => Q.starProjection (a y)) ψ) z := by
-  by_cases hz : z ∈ tsupport ψ
-  · have hπ : ContDiffAt ℝ ∞ (fun y => Q.starProjection y) z :=
-      Q.starProjection.contDiff.contDiffAt
-    have hπa : ContDiffAt ℝ ∞ (fun y => Q.starProjection (a (Q.starProjection y))) z :=
-      Q.starProjection.contDiff.contDiffAt.comp z ((ha hz).comp z hπ)
-    exact contDiffAt_id.add (hψ.smul (hπa.sub hπ))
-  · exact contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id Q _ hz)
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -144,10 +132,18 @@ theorem third_stage_factors_through (C : StageChain P Kj Ξ Γ S eg c cw) :
       C.Ψ₃₂ (C.stageMap 1 p) := by
   refine ⟨gafStageThreeCutoff_starProjection P, fun p => ?_⟩
   rw [C.Ψ₃₂_eq_Ψ₃]
-  exact stage_two_factor (gafStageQ P.toLocalChartFamily P.zero 1)
-    (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P)
-    (fun z => Submodule.starProjection_apply_mem _ _) (gafStageThreeCutoff_starProjection P)
-    C.g₂ p
+  have h := starProjection_adjustmentMap_of_le
+    (Q := gafStageQ P.toLocalChartFamily P.zero 2)
+    (P := fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y))
+    (gafStageQ_two_le_one P)
+    (fun z => Submodule.starProjection_apply_mem _ _)
+    (gafStageThreeCutoff P.toLocalChartFamily P.zero) (C.g₂ p)
+  have hfun : gafStageThreeCutoff P.toLocalChartFamily P.zero =
+      gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
+        (gafStageQ P.toLocalChartFamily P.zero 1).starProjection :=
+    funext fun z => (gafStageThreeCutoff_starProjection P z).symm
+  rw [← hfun] at h
+  exact h
 
 def laterTransport (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
@@ -182,7 +178,7 @@ theorem theta_retains_circle (C : StageChain P Kj Ξ Γ S eg c cw)
         y (.inl j) = 0 → bb y = 0) →
       bb (C.laterTransport 0 w) = bb w := by
     intro F _ _ bb hbb
-    exact theta_one_retains_block (gafStageQ P.toLocalChartFamily P.zero 1)
+    exact adjustmentMap_comp_two_eq_of_ker (gafStageQ P.toLocalChartFamily P.zero 1)
       (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P)
       (fun z => Submodule.starProjection_apply_mem _ _)
       (fun z => Submodule.starProjection_apply_mem _ _) _ _ bb
@@ -214,7 +210,7 @@ theorem theta_retains_edge (C : StageChain P Kj Ξ Γ S eg c cw)
       bb (C.laterTransport 1 w) = bb w := by
     intro F _ _ bb hbb
     change bb (C.Ψ₃₂ w) = bb w
-    exact adjustmentMap_retains_block (gafStageQ P.toLocalChartFamily P.zero 2)
+    exact adjustmentMap_comp_eq_of_ker (gafStageQ P.toLocalChartFamily P.zero 2)
       (fun z => Submodule.starProjection_apply_mem _ _) _ bb
       (fun q hq => hbb q (apply_eq_zero_of_mem_stageQ P hnot hq)) w
   refine ⟨hb (gafEdgeVector P.toLocalChartFamily P.zero j) fun y hy => ?_,
@@ -245,14 +241,14 @@ theorem contDiffAt_Ψ₂ (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
     isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous
   have hψ : ContDiffAt ℝ ∞ (gafStageTwoCutoff P.toLocalChartFamily P.zero) (C.g₁ p) :=
     (cb.2.1.1 _ hscale).contDiffAt (hopen.mem_nhds hscale)
-  refine contDiffAt_adjust_of_tube _ _ _ hψ fun hz => ?_
+  refine contDiffAt_adjustmentMap_of_tube _ _ _ hψ fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.1 hz
   exact C.slot_contDiffAt 1 hx hy
 
 theorem contDiffAt_Ψ₃ (C : StageChain P Kj Ξ Γ S eg c cw) (p : X) :
     ContDiffAt ℝ ∞ C.Ψ₃ (C.g₂ p) := by
   have cb := C.cutoff_bindings
-  refine contDiffAt_adjust_of_tube _ _ _ cb.2.2.1.contDiffAt fun hz => ?_
+  refine contDiffAt_adjustmentMap_of_tube _ _ _ cb.2.2.1.contDiffAt fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.2 hz
   exact C.slot_contDiffAt 2 hx hy
 

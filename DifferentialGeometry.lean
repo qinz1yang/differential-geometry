@@ -629,6 +629,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannChartBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannianAbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.WeightedBlendBounds
 public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
@@ -2635,6 +2636,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Finsupp.FiniteFibers
 public import DifferentialGeometry.Analysis.LinearAlgebra.Gram
 public import DifferentialGeometry.Analysis.LinearAlgebra.HyperplaneInterpolation
 public import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
+public import DifferentialGeometry.Analysis.LinearAlgebra.Kernel
 public import DifferentialGeometry.Analysis.LinearAlgebra.LinearFunctional
 public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative

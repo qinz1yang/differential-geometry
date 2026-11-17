@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 
 @[expose] public section
 
@@ -95,7 +96,7 @@ theorem FirstStagePlanes.marker_contributor_input
       (t := gafStageTags P.toLocalChartFamily P.zero 0) (Finset.mem_univ _)]
     change ρ i.1 * P.circle.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
+  exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le _ _ (hvy.trans hvx.symm) hpl
 
 theorem EdgeStagePlanes.marker_contributor_input
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
@@ -138,7 +139,7 @@ theorem EdgeStagePlanes.marker_contributor_input
       (edge_marker_mem_cgpEdgeProjectionTags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.edge.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
+  exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le _ _ (hvy.trans hvx.symm) hpl
 
 theorem SlimStagePlanes.marker_contributor_input
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
@@ -181,7 +182,7 @@ theorem SlimStagePlanes.marker_contributor_input
       (slim_marker_mem_cgpSlimProjectionTags P.toLocalChartFamily P.zero i)]
     change ρ i.1 * P.slim.cutoff i.1 p = ρ i.1
     rw [hcutp, mul_one]
-  exact markerLine_input _ _ (hvy.trans hvx.symm) hpl
+  exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le _ _ (hvy.trans hvx.symm) hpl
 
 end C14
 

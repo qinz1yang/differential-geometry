@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+public import DifferentialGeometry.Geometry.Metric.Distance
 
 @[expose] public section
 
@@ -167,24 +169,11 @@ end Plateau
 
 section Ratio
 
-theorem ratio_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
-    (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X}
-    (hqa : dist q a < Ca * ρ a) (hqt : dist q t < Ct * ρ t) :
-    (1 - Λ * Ca) * ρ a ≤ (1 + Λ * Ct) * ρ t := by
-  have h1 := hρL.dist_le_mul q a
-  have h2 := hρL.dist_le_mul q t
-  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1 h2
-  have h1' : Λ * dist q a ≤ Λ * (Ca * ρ a) := mul_le_mul_of_nonneg_left hqa.le hΛ
-  have h2' : Λ * dist q t ≤ Λ * (Ct * ρ t) := mul_le_mul_of_nonneg_left hqt.le hΛ
-  have ha := (abs_le.mp (h1.trans h1')).1
-  have ht := (abs_le.mp (h2.trans h2')).2
-  nlinarith
-
 theorem ratio_ge_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}
     (hρL : LipschitzWith (Real.toNNReal Λ) ρ) (hΛ : 0 ≤ Λ) {a t q : X} (ha : 0 < ρ a)
     (ht : 0 < ρ t) (hqa : dist q a < Ca * ρ a) (hqt : dist q t < Ct * ρ t)
     (hCa : Λ * Ca ≤ 1 / 200) (hCt : Λ * Ct ≤ 1 / 200) : 99 / 100 * ρ a ≤ ρ t := by
-  have h := ratio_of_common_point hρL hΛ hqa hqt
+  have h := DifferentialGeometry.Geometry.Metric.ratio_of_common_point hρL hΛ hqa hqt
   have h1 : (1 - 1 / 200) * ρ a ≤ (1 - Λ * Ca) * ρ a :=
     mul_le_mul_of_nonneg_right (by linarith) ha.le
   have h2 : (1 + Λ * Ct) * ρ t ≤ (1 + 1 / 200) * ρ t :=
@@ -197,28 +186,6 @@ section Gaf03
 
 variable {H W : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
-
-theorem markerLine_input (v : H →L[ℝ] ℝ) (P : Submodule ℝ H) {x y : H} (hv : v y = v x)
-    (hP : P ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
-    (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection y =
-        (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
-      P ≤ (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮᗮ := by
-  rw [Submodule.orthogonal_orthogonal]
-  refine ⟨?_, hP⟩
-  rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff,
-    Submodule.orthogonal_orthogonal, LinearMap.mem_ker]
-  change v (y - x) = 0
-  rw [map_sub, hv, sub_self]
-
-theorem zeroBlock_input (J : H →L[ℝ] W) (P : Submodule ℝ H) {y : H} (hy : J y = 0)
-    (hP : P ≤ LinearMap.ker (J : H →ₗ[ℝ] W)) :
-    (LinearMap.ker (J : H →ₗ[ℝ] W))ᗮ.starProjection y = 0 ∧
-      P ≤ (LinearMap.ker (J : H →ₗ[ℝ] W))ᗮᗮ := by
-  rw [Submodule.orthogonal_orthogonal]
-  refine ⟨?_, hP⟩
-  rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.orthogonal_orthogonal,
-    LinearMap.mem_ker]
-  exact hy
 
 end Gaf03
 

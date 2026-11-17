@@ -50,6 +50,43 @@ theorem norm_fderiv_starProjection_comp_sub_le (Q W : Submodule ℝ H) [Q.HasOrt
     _ ≤ 1 * B := mul_le_mul Q.starProjection_norm_le h (norm_nonneg _) zero_le_one
     _ = B := one_mul B
 
+theorem starProjection_comp_starProjection (Q₂ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
+    (ψ' : H → ℝ) (z : H) :
+    (ψ' ∘ Q₂.starProjection) (Q₂.starProjection z) = (ψ' ∘ Q₂.starProjection) z := by
+  simp only [Function.comp_apply, Submodule.starProjection_eq_self_iff.mpr (Q₂.starProjection_apply_mem z)]
+
+theorem apply_starProjection_orthogonal_ker [FiniteDimensional ℝ H] (v : H →L[ℝ] ℝ) (w : H) :
+    v ((LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w) = v w := by
+  have h : w - (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w ∈
+      (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮᗮ :=
+    Submodule.sub_starProjection_mem_orthogonal w
+  rw [Submodule.orthogonal_orthogonal, LinearMap.mem_ker, map_sub] at h
+  have h' : v w - v ((LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection w) = 0 := h
+  linarith
+
+theorem starProjection_orthogonal_ker_eq_zero_and_le_of_le [FiniteDimensional ℝ H]
+    {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (J : H →L[ℝ] W) (P : Submodule ℝ H)
+    {y : H} (hy : J y = 0) (hP : P ≤ LinearMap.ker (J : H →ₗ[ℝ] W)) :
+    (LinearMap.ker (J : H →ₗ[ℝ] W))ᗮ.starProjection y = 0 ∧
+      P ≤ (LinearMap.ker (J : H →ₗ[ℝ] W))ᗮᗮ := by
+  rw [Submodule.orthogonal_orthogonal]
+  refine ⟨?_, hP⟩
+  rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.orthogonal_orthogonal,
+    LinearMap.mem_ker]
+  exact hy
+
+theorem starProjection_orthogonal_ker_eq_and_le_of_eq_of_le [FiniteDimensional ℝ H]
+    (v : H →L[ℝ] ℝ) (P : Submodule ℝ H) {x y : H} (hv : v y = v x)
+    (hP : P ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) :
+    (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection y =
+        (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮ.starProjection x ∧
+      P ≤ (LinearMap.ker (v : H →ₗ[ℝ] ℝ))ᗮᗮ := by
+  have hv' : v (y - x) = 0 := by rw [map_sub, hv, sub_self]
+  obtain ⟨h0, hle⟩ := starProjection_orthogonal_ker_eq_zero_and_le_of_le v P hv' hP
+  refine ⟨?_, hle⟩
+  rw [map_sub, sub_eq_zero] at h0
+  exact h0
+
 end Submodule
 
 namespace InnerProductSpace.Core
