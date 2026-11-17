@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedNeighborhood
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
 
@@ -12,7 +13,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev PatchE3 := EuclideanSpace ℝ (Fin 3)
-abbrev PatchIC := (𝓡 2).prod 𝓘(ℝ)
 
 def finiteCapRestrictedBall (L r : ℝ) : Opens PatchE3 :=
   ⟨{x | ‖x‖ < L + r}, isOpen_lt continuous_norm continuous_const⟩
@@ -25,7 +25,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph PatchIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 local notation "PatchQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 def finiteCapRestrictedDiffeomorph (b : ι × Bool) (r : ℝ)

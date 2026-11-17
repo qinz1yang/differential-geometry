@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
@@ -24,7 +25,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev InteriorE3 := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteCoreInteriorSmooth.InteriorIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -33,7 +33,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteCoreInteriorSmooth.InteriorIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 local notation "InteriorQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "oldMap" => finiteCoreInteriorMap hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 

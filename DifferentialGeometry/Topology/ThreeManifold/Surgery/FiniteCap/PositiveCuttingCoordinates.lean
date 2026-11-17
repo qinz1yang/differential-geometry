@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -20,7 +21,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev PositiveE3 := EuclideanSpace ℝ (Fin 3)
 abbrev PositiveS2 := Metric.sphere (0 : PositiveE3) 1
-abbrev PositiveIC := (𝓡 2).prod 𝓘(ℝ)
 
 def positiveCuttingCylinder (r : ℝ) : Opens (PositiveS2 × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < r}, isOpen_Ioo.preimage continuous_snd⟩
@@ -66,13 +66,13 @@ theorem positiveRadial_right {L : ℝ} (hL : 0 < L) (r : ℝ) (x : positiveCutti
   rw [back_direction, show L + (‖x.val‖ - L) = ‖x.val‖ by ring,
     smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr (point_ne_zero hL x)), one_smul]
 theorem positiveRadial_smooth {L : ℝ} (hL : 0 < L) (r : ℝ) :
-    ContMDiff PositiveIC (𝓡 3) ∞ (positiveRadial hL r) := by
+    ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (positiveRadial hL r) := by
   apply (ContMDiff.subtypeVal_comp_iff (positiveCuttingAnnulus L r) (positiveRadial hL r)).mp
-  have hv := contMDiff_subtype_val (I := PositiveIC) (n := ∞) (U := positiveCuttingCylinder r)
+  have hv := contMDiff_subtype_val (I := DifferentialGeometry.Topology.Manifold.SphereCylinderModel) (n := ∞) (U := positiveCuttingCylinder r)
   exact (contMDiff_const.add (contMDiff_snd.comp hv)).smul
     ((contMDiff_coe_sphere (n := 2)).comp (contMDiff_fst.comp hv))
 theorem positiveRadialBack_smooth {L : ℝ} (hL : 0 < L) (r : ℝ) :
-    ContMDiff (𝓡 3) PositiveIC ∞ (positiveRadialBack hL r) := by
+    ContMDiff (𝓡 3) DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ (positiveRadialBack hL r) := by
   have hn : ContMDiff (𝓡 3) 𝓘(ℝ) ∞ (fun x : positiveCuttingAnnulus L r => ‖x.val‖) := by
     intro x
     apply (contMDiffAt_subtype_iff (U := positiveCuttingAnnulus L r)).mpr
@@ -100,7 +100,7 @@ private theorem positiveRadialBack_eq_general {L : ℝ} (hL : 0 < L) (r : ℝ) :
     exact (sphereProdAnnulusDiffeomorph_symm_direction (E := PositiveE3) (n := 2) (L := L) (r := r) hL x).symm
   · rfl
 def positiveCuttingDiffeomorph {L : ℝ} (hL : 0 < L) (r : ℝ) :
-    positiveCuttingCylinder r ≃ₘ⟮PositiveIC, 𝓡 3⟯ positiveCuttingAnnulus L r where
+    positiveCuttingCylinder r ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, 𝓡 3⟯ positiveCuttingAnnulus L r where
   toEquiv :=
     { toFun := positiveRadial hL r
       invFun := positiveRadialBack hL r

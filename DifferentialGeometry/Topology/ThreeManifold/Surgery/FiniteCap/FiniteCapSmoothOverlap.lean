@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreInteriorCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapAtlas
@@ -14,7 +15,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev OverlapE3 := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteCapSmoothOverlap.OverlapIC := (𝓡 2).prod 𝓘(ℝ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -43,7 +43,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [ChartedSpace H M]
 
 theorem contMDiff_finiteCapAnnulusOldMap
-    (hs : ∀ i, ContMDiff FiniteCapSmoothOverlap.OverlapIC I ∞ (f i)) (b : ι × Bool) :
+    (hs : ∀ i, ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i)) (b : ι × Bool) :
     ContMDiff (𝓡 3) I ∞ (finiteCapAnnulusOldMap hL hδ f hf hdisj b) := by
   apply (ContMDiff.subtypeVal_comp_iff (coreInteriorDomain f)
     (finiteCapAnnulusOldMap hL hδ f hf hdisj b)).mp
@@ -51,7 +51,7 @@ theorem contMDiff_finiteCapAnnulusOldMap
 
 omit hf hdisj [Finite ι] [T2Space M] in
 theorem finiteCapAnnulusAmbient_isLocalDiffeomorph
-    (hs : ∀ i, IsLocalDiffeomorph FiniteCapSmoothOverlap.OverlapIC I ∞ (f i)) (b : ι × Bool) :
+    (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i)) (b : ι × Bool) :
     IsLocalDiffeomorph (𝓡 3) I ∞ (f b.1 ∘ cuttingAnnulusCylinderMap hL (hδ b.1) b.2) := by
   intro x
   exact (cuttingAnnulusCylinderMap_isLocalDiffeomorph hL (hδ b.1) b.2 x).comp I M

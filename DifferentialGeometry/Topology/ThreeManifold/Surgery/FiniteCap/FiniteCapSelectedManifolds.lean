@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -13,7 +14,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev SelectedE3 := EuclideanSpace ℝ (Fin 3)
-abbrev SelectedIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M]
@@ -32,7 +32,7 @@ variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 local notation "CappedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 theorem finiteCapSelected_isManifold
-    (hs : ∀ i, IsLocalDiffeomorph SelectedIC I ∞ (f i)) (R : Set (ConnectedComponents (cutCore f))) :
+    (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i)) (R : Set (ConnectedComponents (cutCore f))) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace SelectedE3 CappedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsManifold (𝓡 3) ∞ (finiteCapRetained hL hδ f hf hdisj R) ∧
@@ -43,7 +43,7 @@ theorem finiteCapSelected_isManifold
   exact ⟨inferInstance, inferInstance⟩
 
 theorem finiteCapSelected_closedManifold_properties [CompactSpace M]
-    (hs : ∀ i, IsLocalDiffeomorph SelectedIC I ∞ (f i)) (R : Set (ConnectedComponents (cutCore f))) :
+    (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i)) (R : Set (ConnectedComponents (cutCore f))) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace SelectedE3 CappedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsManifold (𝓡 3) ∞ (finiteCapRetained hL hδ f hf hdisj R) ∧

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedSmooth
 
@@ -14,7 +15,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev LocalE3 := EuclideanSpace ℝ (Fin 3)
 abbrev LocalS2 := Metric.sphere (0 : LocalE3) 1
-abbrev LocalIC := (𝓡 2).prod 𝓘(ℝ)
 theorem radialSubset {L r B : ℝ} (h : r ≤ B) :
     finiteCapRestrictedBall L r ≤ finiteCapRestrictedBall L B :=
   fun _ hx => (show ‖_‖ < L + r from hx).trans_le (add_le_add le_rfl h)
@@ -38,7 +38,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph LocalIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 variable (b : ι × Bool) (r : ℝ) (hfit : r ≤ cuttingCollarWidth (precision b.1))
 variable (hB : 0 < B) (hstatic : r ≤ B)
 local notation "LocalQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj

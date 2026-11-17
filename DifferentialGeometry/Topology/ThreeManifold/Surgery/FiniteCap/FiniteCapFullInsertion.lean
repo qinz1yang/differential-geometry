@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapLocalInsertion
 
 @[expose] public section
@@ -13,7 +14,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FullE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FullS2 := Metric.sphere (0 : FullE3) 1
-abbrev FullIC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem preparedFullCapWidth_bounds (c δ : ℝ) (hc : 4 ≤ c) (hδ : 0 < δ) :
     0 < (c * δ)⁻¹ ∧ (c * δ)⁻¹ < cuttingCollarWidth δ := by
@@ -32,7 +32,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FullIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 variable (b : ι × Bool) (hfit : B ≤ cuttingCollarWidth (precision b.1)) (hB : 0 < B)
 local notation "FullQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "FullPatch" => finiteCapRestrictedNeighborhood hL hδ f hf hdisj b B

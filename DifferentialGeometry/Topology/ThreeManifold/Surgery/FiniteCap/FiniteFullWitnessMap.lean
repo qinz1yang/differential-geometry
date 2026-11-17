@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapFullInsertion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
@@ -25,7 +26,6 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.A
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev EuclideanThreeSpace := EuclideanSpace ℝ (Fin 3)
-abbrev FullWIC := (𝓡 2).prod 𝓘(ℝ)
 local instance instChartedSpaceFiniteFullWitnessMap {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace EuclideanThreeSpace (RadialManifold.CapAdjunction hL hB) :=
   radialCapAttachmentChartedSpace hL hB
 private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (RadialManifold.CapAdjunction hL hB) :=
@@ -40,7 +40,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FullWIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 variable (R : Set (ConnectedComponents (cutCore f))) (c : ℝ) (hc : 4 ≤ c)
 local notation "FullWQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "FullWRet" => finiteCapRetained hL hδ f hf hdisj R

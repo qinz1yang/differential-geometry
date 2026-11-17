@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -12,20 +13,19 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
-abbrev NeckIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem contMDiff_neckAmbientMap (U : Opens M) {g : SmoothRiemannianMetric I U}
     {x₀ : U} {δ : ℝ} {k : ℕ} (d : normalizedDatum g x₀ δ k) :
-    ContMDiff NeckIC I ∞ (neckAmbientMap U d) :=
+    ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (neckAmbientMap U d) :=
   (contMDiff_subtype_val (I := I) (U := U)).comp d.smooth
 
 theorem neckAmbientMap_mfderiv (U : Opens M) {g : SmoothRiemannianMetric I U}
     {x₀ : U} {δ : ℝ} {k : ℕ} (d : normalizedDatum g x₀ δ k) (x : bufferedCylinder δ) :
-    mfderiv NeckIC I (neckAmbientMap U d) x = mfderiv NeckIC I d.map x := by
-  change mfderiv NeckIC I ((Subtype.val : U → M) ∘ d.map) x = _
+    mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (neckAmbientMap U d) x = mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel I d.map x := by
+  change mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Subtype.val : U → M) ∘ d.map) x = _
   rw [mfderiv_comp x
     ((contMDiff_subtype_val (I := I) (U := U) (n := ∞)).mdifferentiable (by decide) (d.map x))
     (d.smooth.mdifferentiable (by decide) x), mfderiv_subtype_val]

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPositiveOverlap
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
@@ -14,7 +15,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev RetPosE3 := EuclideanSpace ℝ (Fin 3)
-abbrev RetPosIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -23,7 +23,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph RetPosIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 variable (R : Set (ConnectedComponents (cutCore f))) (b : ι × Bool)
 variable (hb : cuttingSphereComponent hδ f hf hdisj b ∈ R)
 variable (r : ℝ) (hfit : r ≤ cuttingCollarWidth (precision b.1))
@@ -52,7 +52,7 @@ theorem finiteRetainedPositiveMap_val (q : positiveCuttingCylinder r) :
 theorem contMDiff_finiteRetainedPositiveMap :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    ContMDiff RetPosIC (𝓡 3) ∞ (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit) := by
+    ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   apply (ContMDiff.subtypeVal_comp_iff RetPosOld (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit)).mp
@@ -62,8 +62,8 @@ theorem contMDiff_finiteRetainedPositiveMap :
 theorem finiteRetainedPositiveMap_mfderiv (q : positiveCuttingCylinder r) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    mfderiv RetPosIC (𝓡 3) (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit) q =
-      mfderiv RetPosIC (𝓡 3) (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) q := by
+    mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit) q =
+      mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) q := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let alpha := finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit
@@ -71,13 +71,13 @@ theorem finiteRetainedPositiveMap_mfderiv (q : positiveCuttingCylinder r) :
   have ha := contMDiff_finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit
   have hb' := contMDiff_finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit
   have he : (Subtype.val : RetPosOld → RetPosQ) ∘ alpha = (Subtype.val : RetPosPatch → RetPosQ) ∘ beta := rfl
-  have hleft : mfderiv RetPosIC (𝓡 3) ((Subtype.val : RetPosOld → RetPosQ) ∘ alpha) q =
-      mfderiv RetPosIC (𝓡 3) alpha q := by
+  have hleft : mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ((Subtype.val : RetPosOld → RetPosQ) ∘ alpha) q =
+      mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) alpha q := by
     rw [mfderiv_comp q ((contMDiff_subtype_val (U := RetPosOld) (n := ∞)).mdifferentiable (by simp) (alpha q))
       (ha.mdifferentiable (by simp) q), mfderiv_subtype_val]
     rfl
-  have hright : mfderiv RetPosIC (𝓡 3) ((Subtype.val : RetPosPatch → RetPosQ) ∘ beta) q =
-      mfderiv RetPosIC (𝓡 3) beta q := by
+  have hright : mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ((Subtype.val : RetPosPatch → RetPosQ) ∘ beta) q =
+      mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) beta q := by
     rw [mfderiv_comp q ((contMDiff_subtype_val (U := RetPosPatch) (n := ∞)).mdifferentiable (by simp) (beta q))
       (hb'.mdifferentiable (by simp) q), mfderiv_subtype_val]
     rfl

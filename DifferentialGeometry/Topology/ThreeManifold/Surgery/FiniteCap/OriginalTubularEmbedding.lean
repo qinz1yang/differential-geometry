@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
@@ -19,7 +20,6 @@ abbrev TubeE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev TubeE2 := EuclideanSpace ℝ (Fin 2)
 abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
 abbrev tubeHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
 
 def originalTubularDomainMap (hδ : 0 < δ) (hδ1 : δ < 1) :
@@ -57,25 +57,25 @@ variable [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem originalTubularMap_isSmoothEmbedding (hdim : Module.finrank ℝ E = 3)
     (hδ : 0 < δ) (hδ1 : δ < 1) (f : bufferedCylinder δ → M)
-    (hf : _root_.Topology.IsOpenEmbedding f) (hs : IsLocalDiffeomorph TubeIC I ∞ f) :
+    (hf : _root_.Topology.IsOpenEmbedding f) (hs : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ f) :
     IsSmoothEmbedding tubeHalfSpaceProdModel I ∞ (originalTubularMap hδ hδ1 f) := by
   let : Nonempty H := ⟨I.toHomeomorph.symm 0⟩
   let j := originalTubularDomainMap hδ hδ1
-  have hj : IsSmoothEmbedding tubeHalfSpaceProdModel TubeIC ∞ j :=
-    isSmoothEmbedding_intoOpen tubeHalfSpaceProdModel TubeIC (bufferedCylinder δ) j
+  have hj : IsSmoothEmbedding tubeHalfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ j :=
+    isSmoothEmbedding_intoOpen tubeHalfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (bufferedCylinder δ) j
       ((IsSmoothEmbedding.id : IsSmoothEmbedding (𝓡 2) (𝓡 2) ∞ (id : TubeS2 → TubeS2)).prodMap
         (isSmoothEmbedding_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2)))
   let ψ := coreAmbientNormalizingHomeomorph I hdim 0 1 (by norm_num)
-  let B : (ModelProd TubeE2 ℝ) ≃ₘ⟮TubeIC, I⟯ H :=
+  let B : (ModelProd TubeE2 ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, I⟯ H :=
     { toEquiv := ψ.toEquiv
       contMDiff_toFun := coreAmbientNormalizingHomeomorph_contMDiff I hdim 0 1 (by norm_num)
       contMDiff_invFun := coreAmbientNormalizingHomeomorph_symm_contMDiff I hdim 0 1 (by norm_num) }
   let A := (coreAmbientLinearEquiv hdim).symm
-  have hA (y : ModelProd TubeE2 ℝ) : I (B y) = A (TubeIC y) := by
+  have hA (y : ModelProd TubeE2 ℝ) : I (B y) = A (DifferentialGeometry.Topology.Manifold.SphereCylinderModel y) := by
     change I (ψ y) = (coreAmbientLinearEquiv hdim).symm (y.1, y.2)
     have h := coreAmbientNormalizingHomeomorph_extend I hdim 0 1 (by norm_num) y
     simpa only [zero_add, one_mul] using h
-  exact isSmoothEmbedding_openLocalDiffeomorph_comp tubeHalfSpaceProdModel TubeIC I j hj f hf hs B A hA
+  exact isSmoothEmbedding_openLocalDiffeomorph_comp tubeHalfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel I j hj f hf hs B A hA
 end Smooth
 
 variable {ι : Type*} {precision : ι → ℝ}

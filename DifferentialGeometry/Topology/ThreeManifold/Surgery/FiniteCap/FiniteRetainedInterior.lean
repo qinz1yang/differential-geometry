@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorSmooth
 import all Mathlib.Algebra.Module.Defs
@@ -24,7 +25,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev RetainedE3 := EuclideanSpace ℝ (Fin 3)
-abbrev RetainedIC := (𝓡 2).prod 𝓘(ℝ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -95,7 +95,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [ChartedSpace H M] [IsManifold I ∞ M]
 variable (hdim : Module.finrank ℝ E = 3)
-variable (hs : ∀ i, IsLocalDiffeomorph RetainedIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
 
 include hs in
 theorem contMDiff_finiteRetainedInteriorOriginalMap (U : Opens M) (R : Set (ConnectedComponents (cutCore f)))

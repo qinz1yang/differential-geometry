@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapForwardTransition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapHomogeneousTransitions
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapReverseTransition
@@ -14,7 +15,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCapSmoothManifold.SmoothE3 := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteCapSmoothManifold.SmoothIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
@@ -26,7 +26,7 @@ variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
 local notation "SmoothQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 theorem finiteCapQuotient_isManifold
-    (hs : ∀ i, IsLocalDiffeomorph FiniteCapSmoothManifold.SmoothIC I ∞ (f i)) :
+    (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i)) :
     let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsManifold (𝓡 3) ∞ SmoothQ := by
   let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
@@ -51,8 +51,8 @@ theorem finiteCapQuotient_boundary_eq_empty :
   exact ModelWithCorners.Boundaryless.boundary_eq_empty
 
 theorem finiteCapQuotient_isManifold_of_immersion
-    (hs : ∀ i, ContMDiff FiniteCapSmoothManifold.SmoothIC I ∞ (f i))
-    (hi : ∀ i x, Injective (mfderiv FiniteCapSmoothManifold.SmoothIC I (f i) x)) :
+    (hs : ∀ i, ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (f i))
+    (hi : ∀ i x, Injective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (f i) x)) :
     let : ChartedSpace FiniteCapSmoothManifold.SmoothE3 SmoothQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsManifold (𝓡 3) ∞ SmoothQ :=
   finiteCapQuotient_isManifold hdim hL hδ f hf hdisj (fun i =>
