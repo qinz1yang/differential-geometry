@@ -4,13 +4,16 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic
 
 @[expose] public section
 
 set_option autoImplicit false
 
 open Set Filter
+open scoped Topology
 
 namespace Filter
 
@@ -50,3 +53,53 @@ theorem exists_positive_test_bound_of_pointwise_eventual_bounds
   exact ⟨A, fun w => (hA w).1, fun w => (hA w).2.1, fun w => (hA w).2.2⟩
 
 end Filter
+
+namespace DifferentialGeometry.Analysis.Order
+
+theorem eventually_mul_lt_of_tendsto_atTop_of_bounded {c Θ R : ℕ → ℝ} (hR : Tendsto R atTop atTop) {B : ℝ}
+    (hB : ∀ᶠ n in atTop, c n * Θ n ≤ B) : ∀ᶠ n in atTop, c n * Θ n < R n :=
+  (hB.and (hR.eventually_gt_atTop B)).mono fun _ h => h.1.trans_lt h.2
+
+theorem eventually_half_le {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n)
+    (h : Tendsto (fun n => R' n / R n) atTop (𝓝 1)) : ∀ᶠ n in atTop, R n / 2 ≤ R' n := by
+  filter_upwards [h.eventually (lt_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))] with n hn
+  have := (lt_div_iff₀ (hR n)).1 hn
+  linarith
+
+theorem hhalf_of_room {Tn σ R r L : ℕ → ℝ} (hR : ∀ n, 0 < R n)
+    (hroom : ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
+    ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n := fun n => by
+  have h : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hR n).le
+  linarith [hroom n]
+
+theorem hlate_of_hwin_hRa (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
+    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, a n ≤ s n - T / R n)
+    (hRa : ∀ n, 1 ≤ R n * a n) :
+    ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * (s n - T / R n) := by
+  intro T hT
+  filter_upwards [hwin T hT] with n hn
+  exact (hRa n).trans (mul_le_mul_of_nonneg_left hn (hR n).le)
+
+theorem exists_const_eventually_of_subseq_mono {P : ℕ → ℝ → Prop} {G : ℕ → Prop}
+    (hvac : ∀ n, ¬ G n → ∀ C : ℝ, P n C)
+    (hmono : ∀ n (C C' : ℝ), 1 ≤ C → C ≤ C' → P n C → P n C')
+    (h : ∀ φ : ℕ → ℕ, StrictMono φ → (∀ k, G (φ k)) → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
+      ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ᶠ i in atTop, P (φ (ψ i)) C₀) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop, P n C := by
+  by_contra hcon
+  have hfreq : ∀ k : ℕ, ∃ᶠ n in atTop, ¬ P n ((k : ℝ) + 1) := by
+    intro k
+    refine Filter.not_eventually.mp fun hev => hcon ⟨(k : ℝ) + 1, ?_, hev⟩
+    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    linarith
+  obtain ⟨φ, hφ, hbad⟩ := Filter.extraction_forall_of_frequently hfreq
+  have hG : ∀ k, G (φ k) := fun k => by
+    by_contra hk
+    exact hbad k (hvac _ hk _)
+  obtain ⟨ψ, hψ, C₀, hC₀, hev⟩ := h φ hφ hG
+  obtain ⟨N, hN⟩ := exists_nat_ge C₀
+  obtain ⟨i, hi, hiN⟩ := (hev.and (eventually_ge_atTop N)).exists
+  have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
+  exact hbad (ψ i) (hmono _ _ _ hC₀ (by linarith) hi)
+
+end DifferentialGeometry.Analysis.Order

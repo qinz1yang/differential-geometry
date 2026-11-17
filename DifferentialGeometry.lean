@@ -2766,6 +2766,7 @@ public import DifferentialGeometry.Analysis.ODE.BackwardBarrier
 public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Analysis.ODE.Comparison
 public import DifferentialGeometry.Analysis.ODE.Comparison.Bernoulli
+public import DifferentialGeometry.Analysis.ODE.Comparison.Ceiling
 public import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
 public import DifferentialGeometry.Analysis.ODE.Comparison.Scalar
 public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison

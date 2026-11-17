@@ -23,6 +23,7 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+public import DifferentialGeometry.Analysis.Order.Intervals
 
 @[expose] public section
 
@@ -78,19 +79,6 @@ def curveShorteningLoopFamilyExtension
                   (solutions' p).IsSolutionOn B.family.metric (Icc a (min d (T + window))) ∧
                     ∀ z, solutions' p z a = p.1.map z)
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
-theorem min_add_min_eq_min_add_of_nonneg {w x d : ℝ} (hw : 0 ≤ w) :
-    min d (min d x + w) = min d (x + w) := by
-  rcases le_total x d with h | h
-  · rw [min_eq_right h]
-  · rw [min_eq_left h]
-    rcases le_total (x + w) d with h2 | h2
-    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_right h2]
-      linarith
-    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_left h2]
-
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
 theorem rfs_csf_family_dependence_of_familyExtension
     (B : SmoothMetricWindow (I := I) (M := M) D a b)
@@ -144,7 +132,7 @@ theorem rfs_csf_family_dependence_of_familyExtension
             have hrw : a + ((n : ℝ) + 1) * window + window =
                 a + (n : ℝ) * window + window + window := by ring
             rw [hrw, hTeq]
-            exact min_add_min_eq_min_add_of_nonneg hwpos.le
+            exact DifferentialGeometry.Analysis.Order.min_add_min_eq_min_add_of_nonneg hwpos.le
           have hgoal : min d (a + ((n : ℝ) + 1) * window + window) =
               min d (a + ((n + 1 : ℕ) : ℝ) * window + window) := by
             congr 1

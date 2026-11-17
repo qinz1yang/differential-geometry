@@ -208,17 +208,6 @@ open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open Perelman.CanonicalNeighborhood
 
-theorem hhalf_of_room {Tn σ R r L : ℕ → ℝ} (hR : ∀ n, 0 < R n)
-    (hroom : ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
-    ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n := fun n => by
-  have h : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hR n).le
-  linarith [hroom n]
-
-theorem hRr_of_selection {xs R r : ℕ → ℝ} (hRQ : ∀ n, xs n ≤ R n)
-    (hdiv : Tendsto (fun n => xs n * r n ^ 2) atTop atTop) :
-    Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
-  tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hRQ n) (sq_nonneg _)) hdiv
-
 variable {Kh : ℕ → ObservedHistory.{u}} {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon}
   {haT : ∀ n, aSeed n ≤ Tn n} {hsT : ∀ n, σ n ≤ Tn n} {has : ∀ n, aSeed n ≤ σ n}
   {pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier}

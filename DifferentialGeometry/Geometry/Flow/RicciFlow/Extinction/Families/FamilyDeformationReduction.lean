@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependenceFrontier
+public import DifferentialGeometry.Analysis.Order.Intervals
 
 @[expose] public section
 
@@ -150,7 +151,7 @@ theorem rampFamilyInput_of_windowExtension
             have hrw : a + ((n : ℝ) + 1) * omega + omega =
                 a + (n : ℝ) * omega + omega + omega := by ring
             rw [hrw, hTeq]
-            exact min_add_min_eq_min_add_of_nonneg homega.le
+            exact DifferentialGeometry.Analysis.Order.min_add_min_eq_min_add_of_nonneg homega.le
           have hgoal : min b (a + ((n : ℝ) + 1) * omega + omega) =
               min b (a + ((n + 1 : ℕ) : ℝ) * omega + omega) := by
             congr 1

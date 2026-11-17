@@ -464,11 +464,6 @@ theorem inverse_root_gradient_bound_iff {R G C : Real} (hR : 0 < R) :
   rw [div_le_iff₀ hpos]
   constructor <;> intro h <;> linarith
 
-theorem inverse_time_derivative_bound_iff {R T C : Real} (hR : 0 < R) :
-    T / R ^ 2 ≤ C ↔ T ≤ C * R ^ 2 := by
-  have hpos : (0 : Real) < R ^ 2 := by positivity
-  exact div_le_iff₀ hpos
-
 end CurvatureScaleDerivatives
 
 section GoodPointDerivatives
@@ -508,7 +503,7 @@ theorem inverse_curvature_derivative_bounds
             (S.scalar t x * Real.sqrt (S.scalar t x)) ≤
           CStar * Real.sqrt ((S.base.metric t).inner x v v)) ∧
       |deriv (fun tau : Real => S.scalar tau x) t| / S.scalar t x ^ 2 ≤ CStar := by
-  refine ⟨fun v => ?_, (inverse_time_derivative_bound_iff hR).2 htime⟩
+  refine ⟨fun v => ?_, (div_le_iff₀ (pow_pos hR 2)).2 htime⟩
   rw [inverse_root_gradient_bound_iff hR]
   calc |scalarDifferential (I := I) S t x v|
       ≤ 2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
@@ -617,16 +612,6 @@ theorem movingShi_of_ancient_kappa_solution
       F.rmNormSq (I := I) t y ≤ (Cn * C) ^ 2 := fun t ht y => hbound t (hslab ht) y
   exact movingShi_complete (I := I) F hab hbp hslab hreg (hF.complete alpha halpha)
     (by positivity) hcurv N
-
-theorem tendsto_neg_mul_atBot_of_theta
-    {Q tSeq : Nat → Real} {theta : Real} (htheta : 0 < theta)
-    (hQ : Filter.Tendsto Q Filter.atTop Filter.atTop)
-    (ht : ∀ i : Nat, theta ≤ tSeq i) :
-    Filter.Tendsto (fun i : Nat => -(Q i * tSeq i)) Filter.atTop Filter.atBot := by
-  rw [Filter.tendsto_neg_atBot_iff]
-  refine Filter.tendsto_atTop_mono' Filter.atTop ?_ (hQ.atTop_mul_const htheta)
-  filter_upwards [hQ.eventually_ge_atTop 0] with i hi
-  exact mul_le_mul_of_nonneg_left (ht i) hi
 
 theorem exists_pointed_limit_of_scalar_normalized
     {alpha b : Real} (h0 : (0 : Real) ∈ Set.Ioo alpha b)

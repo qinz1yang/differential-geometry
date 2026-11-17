@@ -21,31 +21,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem depth_advance (𝒟 : Set ℝ) {τ₀ c : ℝ} (hc : 0 < c) (h0 : (0 : ℝ) ∈ 𝒟)
-    (hdown : ∀ d ∈ 𝒟, ∀ d' : ℝ, 0 ≤ d' → d' ≤ d → d' ∈ 𝒟)
-    (hstep : ∀ d ∈ 𝒟, d < τ₀ → ∃ e ∈ 𝒟, d + c ≤ e) :
-    ∀ d : ℝ, 0 ≤ d → d < τ₀ → d ∈ 𝒟 := by
-  have key : ∀ n : ℕ, ∀ d : ℝ, 0 ≤ d → d ≤ n * c → d < τ₀ → d ∈ 𝒟 := by
-    intro n
-    induction n with
-    | zero =>
-      intro d hd0 hdn _
-      have hd : d = 0 := le_antisymm (by simpa using hdn) hd0
-      exact hd ▸ h0
-    | succ n ih =>
-      intro d hd0 hdn hdτ
-      by_cases hle : d ≤ n * c
-      · exact ih d hd0 hle hdτ
-      · rw [not_le] at hle
-        have hn0 : 0 ≤ (n : ℝ) * c := by positivity
-        have hmem := ih ((n : ℝ) * c) hn0 le_rfl (by linarith)
-        obtain ⟨e, he, hce⟩ := hstep _ hmem (by linarith)
-        push_cast at hdn
-        exact hdown e he d hd0 (by linarith)
-  intro d hd0 hdτ
-  obtain ⟨n, hn⟩ := Archimedean.arch d hc
-  exact key n d hd0 (by simpa [nsmul_eq_mul] using hn) hdτ
-
 theorem child_select {w ε : ℝ} (hw : 0 < w) (hε : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 / 4 ∧
       ∀ (H : ObservedHistory.{u}) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v).Carrier)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtenda
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
+public import DifferentialGeometry.Analysis.Order.EventualBound
 
 @[expose] public section
 
@@ -330,28 +331,6 @@ theorem selectionSchedule {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → CutoffPar
 
 namespace ObservedHistory
 
-theorem exists_const_eventually_of_subseq_mono {P : ℕ → ℝ → Prop} {G : ℕ → Prop}
-    (hvac : ∀ n, ¬ G n → ∀ C : ℝ, P n C)
-    (hmono : ∀ n (C C' : ℝ), 1 ≤ C → C ≤ C' → P n C → P n C')
-    (h : ∀ φ : ℕ → ℕ, StrictMono φ → (∀ k, G (φ k)) → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-      ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ᶠ i in atTop, P (φ (ψ i)) C₀) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop, P n C := by
-  by_contra hcon
-  have hfreq : ∀ k : ℕ, ∃ᶠ n in atTop, ¬ P n ((k : ℝ) + 1) := by
-    intro k
-    refine Filter.not_eventually.mp fun hev => hcon ⟨(k : ℝ) + 1, ?_, hev⟩
-    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    linarith
-  obtain ⟨φ, hφ, hbad⟩ := Filter.extraction_forall_of_frequently hfreq
-  have hG : ∀ k, G (φ k) := fun k => by
-    by_contra hk
-    exact hbad k (hvac _ hk _)
-  obtain ⟨ψ, hψ, C₀, hC₀, hev⟩ := h φ hφ hG
-  obtain ⟨N, hN⟩ := exists_nat_ge C₀
-  obtain ⟨i, hi, hiN⟩ := (hev.and (eventually_ge_atTop N)).exists
-  have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
-  exact hbad (ψ i) (hmono _ _ _ hC₀ (by linarith) hi)
-
 theorem hscalW_body_mono (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
     (y o : (H.stageAt σ).Carrier) {R D T Lg C C' : ℝ} (hR : 0 < R) (hC : 1 ≤ C) (hCC : C ≤ C')
     (h : ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y (D / Real.sqrt R),
@@ -484,7 +463,7 @@ theorem hscalW_eventually_of_subseqDriver (Kh : ℕ → ObservedHistory.{u})
               ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq_mono
+  refine DifferentialGeometry.Analysis.Order.exists_const_eventually_of_subseq_mono
     (P := fun n C =>
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),
@@ -527,7 +506,7 @@ theorem eventually_scalar_bound_at_last_stage_of_subseq_driver (Kh : ℕ → Obs
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :
     ObservedHistory.hscalW Kh Tn aSeed σ haT hsT has pT seedTrace y R L := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq_mono
+  refine DifferentialGeometry.Analysis.Order.exists_const_eventually_of_subseq_mono
     (P := fun n C => (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount →
       ∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
             (D / Real.sqrt (R n)),

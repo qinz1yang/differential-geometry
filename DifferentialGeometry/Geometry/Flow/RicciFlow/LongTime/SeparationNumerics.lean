@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
 public import DifferentialGeometry.Analysis.Estimates.SeparationThreshold
+public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
+public import DifferentialGeometry.Analysis.Order.EventualBound
 
 @[expose] public section
 
@@ -65,21 +67,6 @@ theorem div_le_of_le_mul_of_pos (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n) (
   rw [div_le_iff₀ (hc n)]
   linarith [h n]
 
-theorem hRr_of_hRn1 (R : ℕ → ℝ) (hR1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {rX : ℝ}
-    (hrX : 0 < rX) : Tendsto (fun n => R n * rX ^ 2) atTop atTop := by
-  have hT : Tendsto R atTop atTop :=
-    tendsto_atTop_mono (fun n => (le_add_of_nonneg_right zero_le_one).trans (hR1 n))
-      tendsto_natCast_atTop_atTop
-  exact hT.atTop_mul_const (pow_pos hrX 2)
-
-theorem hlate_of_hwin_hRa (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, a n ≤ s n - T / R n)
-    (hRa : ∀ n, 1 ≤ R n * a n) :
-    ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, 1 ≤ R n * (s n - T / R n) := by
-  intro T hT
-  filter_upwards [hwin T hT] with n hn
-  exact (hRa n).trans (mul_le_mul_of_nonneg_left hn (hR n).le)
-
 theorem ObservedHistory.event_slab_distance_control_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
@@ -129,8 +116,8 @@ theorem ObservedHistory.event_slab_distance_control_of_long_depth_admission (Kh 
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
   Topology.ObservedHistory.hclosC_of_hclosG Kh Tn aSeed σ haT hsT has pT seedTrace y R L
     (Topology.ObservedHistory.hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => rX) hL hsmall hclock (hRr_of_hRn1 R hRn1 hrX) hwin
-      (hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
+      (fun _ => rX) hL hsmall hclock (DifferentialGeometry.Analysis.Asymptotics.hRr_of_hRn1 R hRn1 hrX) hwin
+      (DifferentialGeometry.Analysis.Order.hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
       ha₀ hpin
       (Topology.ObservedHistory.scalar_bound_first_exit_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU))
 
@@ -189,8 +176,8 @@ theorem ObservedHistory.terminal_slab_distance_control_of_long_depth_admission (
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
   Topology.ObservedHistory.terminal_slab_scalar_control_on_subsequence_of_global Kh Tn aSeed σ haT hsT has pT seedTrace y R L
     (Topology.ObservedHistory.last_slab_closure_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => rX) hL hsmall hclock (hRr_of_hRn1 R hRn1 hrX) hwin
-      (hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
+      (fun _ => rX) hL hsmall hclock (DifferentialGeometry.Analysis.Asymptotics.hRr_of_hRn1 R hRn1 hrX) hwin
+      (DifferentialGeometry.Analysis.Order.hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
       ha₀ hpin hUF)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

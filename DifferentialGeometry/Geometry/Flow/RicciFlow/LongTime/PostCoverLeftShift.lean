@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PostCover
+public import DifferentialGeometry.Analysis.Order.Intervals
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -111,16 +112,6 @@ theorem postCover (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrie
 
 end GeometricCutoffRecord
 
-theorem left_dichotomy (B : ℝ → Prop) (σ : ℝ) :
-    (∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v) ∨
-      ∃ δ : ℝ, 0 < δ ∧ ∀ v : ℝ, σ - δ < v → v < σ → ¬ B v := by
-  by_cases h : ∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v
-  · exact Or.inl h
-  · right
-    push Not at h
-    obtain ⟨δ, hδ, h⟩ := h
-    exact ⟨δ, hδ, h⟩
-
 namespace ObservedHistory
 
 theorem left_dichotomy_good (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -129,7 +120,7 @@ theorem left_dichotomy_good (H : ObservedHistory.{u}) {eps C1 C2 : ℝ} {Ctime :
       ∃ z : (H.stageAt v).Carrier, ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) ∨
     ∃ δ : ℝ, 0 < δ ∧ ∀ v : Icc (0 : ℝ) H.horizon, σ - δ < v → (v : ℝ) < σ →
       ∀ z : (H.stageAt v).Carrier, H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z := by
-  rcases left_dichotomy (fun v => ∃ hv : 0 ≤ v ∧ v ≤ H.horizon,
+  rcases DifferentialGeometry.Analysis.Order.left_dichotomy (fun v => ∃ hv : 0 ≤ v ∧ v ≤ H.horizon,
       ∃ z : (H.stageAt ⟨v, hv⟩).Carrier,
         ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime ⟨v, hv⟩ z) σ with h | ⟨δ, hδ, h⟩
   · refine Or.inl fun δ hδ => ?_
@@ -242,12 +233,6 @@ theorem leftShift_params {R R' L σ σ' : ℝ} (hR : 0 < R) (hRR' : R / 2 ≤ R'
     field_simp
   rw [this]
   nlinarith
-
-theorem eventually_half_le {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n)
-    (h : Tendsto (fun n => R' n / R n) atTop (𝓝 1)) : ∀ᶠ n in atTop, R n / 2 ≤ R' n := by
-  filter_upwards [h.eventually (lt_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))] with n hn
-  have := (lt_div_iff₀ (hR n)).1 hn
-  linarith
 
 theorem rerun_dist_le {R R' L : ℝ} (hR : 0 < R) (hL : 0 ≤ L) (hRR' : R / 2 ≤ R')
     {D0 D1 d : ℝ≥0∞} (hcen : D1 ≤ D0 + ENNReal.ofReal (L / (4 * Real.sqrt R)))

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarScaleSeparation
+public import DifferentialGeometry.Analysis.Order.Archimedean
 
 @[expose] public section
 
@@ -46,6 +47,6 @@ theorem sq_mul_lt_of_le_max {pBase : CutoffParameters}
     let c : ℕ → ℝ := fun k => r k ^ 2
     let Qs : ℕ → ℝ := fun n => DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon
     ∀ n, c n * Qs n < R n :=
-  mul_lt_of_le_max hQt hR1 henv
+  DifferentialGeometry.Analysis.Order.lt_of_le_max hQt hR1 henv
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

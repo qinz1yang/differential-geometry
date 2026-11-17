@@ -25,4 +25,24 @@ theorem disjoint_uIcc_of_not_mem {x₁ x₂ y₁ y₂ : ℝ}
     rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂ <;> rcases h₃ with h₃ | h₃ <;>
     linarith [hz.1, hz.2, hz'.1, hz'.2]
 
+theorem min_add_min_eq_min_add_of_nonneg {w x d : ℝ} (hw : 0 ≤ w) :
+    min d (min d x + w) = min d (x + w) := by
+  rcases le_total x d with h | h
+  · rw [min_eq_right h]
+  · rw [min_eq_left h]
+    rcases le_total (x + w) d with h2 | h2
+    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_right h2]
+      linarith
+    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_left h2]
+
+theorem left_dichotomy (B : ℝ → Prop) (σ : ℝ) :
+    (∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v) ∨
+      ∃ δ : ℝ, 0 < δ ∧ ∀ v : ℝ, σ - δ < v → v < σ → ¬ B v := by
+  by_cases h : ∀ δ : ℝ, 0 < δ → ∃ v : ℝ, σ - δ < v ∧ v < σ ∧ B v
+  · exact Or.inl h
+  · right
+    push Not at h
+    obtain ⟨δ, hδ, h⟩ := h
+    exact ⟨δ, hδ, h⟩
+
 end DifferentialGeometry.Analysis.Order

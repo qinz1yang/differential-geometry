@@ -17,9 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem mul_lt_iff_lt_div {c Q R : ℝ} (hc : 0 < c) : c * Q < R ↔ Q < R / c := by
-  rw [lt_div_iff₀ hc, mul_comm]
-
 theorem scalar_congr (H : ObservedHistory.{u}) {v w : Icc (0 : ℝ) H.horizon} (h : v = w)
     {z : (H.stageAt v).Carrier} {z' : (H.stageAt w).Carrier} (hz : HEq z z') :
     metricScalarAt (H.stageMetric (H.activeStage v) v) z =
@@ -74,7 +71,15 @@ theorem rescaled_scalar_lt_iff_original_scalar_lt (Ho : ℕ → RetainedCoreHist
       (((Ho n).rescale (c n) (hc n)).toHistory.activeStage (σ n)) (σ n)) (y n)) :
     (∀ n, c n * Θ n < R n) ↔ ∀ n, Θ n < origScalar (Ho n) (hc n) (σ n) (y n) := by
   refine forall_congr' fun n => ?_
-  rw [mul_lt_iff_lt_div (hc n), div_eq_origScalar (Ho n) (hc n) (σ n) (y n) (hRdef n)]
+  rw [← div_eq_origScalar (Ho n) (hc n) (σ n) (y n) (hRdef n)]
+  constructor
+  · intro h
+    rw [mul_comm (c n) (Θ n)] at h
+    exact (lt_div_iff₀ (hc n)).2 h
+  · intro h
+    have h' : Θ n * c n < R n := (lt_div_iff₀ (hc n)).1 h
+    rwa [mul_comm (Θ n) (c n)] at h'
+
 
 theorem rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -88,15 +93,6 @@ theorem rescaled_qcanSup_lt_scalar_of_qcanSup_lt_original_scalar {pBase : Cutoff
       origScalar (Ho n) (hc n) (σ n) (y n)) :
     ∀ n, c n * DifferentialGeometry.RicciFlow.LongTime.qcanSup S (Ho n).horizon < R n :=
   (rescaled_scalar_lt_iff_original_scalar_lt Ho hc σ y R hRdef).2 hsep
-
-theorem mul_lt_of_le_max {c Θ R Qt : ℕ → ℝ} (hQt : ∀ n, Qt n < R n)
-    (hR1 : ∀ n : ℕ, (n : ℝ) + 1 < R n) (henv : ∀ n, c n * Θ n ≤ max (Qt n) ((n : ℝ) + 1)) :
-    ∀ n, c n * Θ n < R n :=
-  fun n => (henv n).trans_lt (max_lt (hQt n) (hR1 n))
-
-theorem eventually_mul_lt_of_tendsto_atTop_of_bounded {c Θ R : ℕ → ℝ} (hR : Tendsto R atTop atTop) {B : ℝ}
-    (hB : ∀ᶠ n in atTop, c n * Θ n ≤ B) : ∀ᶠ n in atTop, c n * Θ n < R n :=
-  (hB.and (hR.eventually_gt_atTop B)).mono fun _ h => h.1.trans_lt h.2
 
 theorem exists_Qs_slab (Ho : ℕ → RetainedCoreHistory.{u}) (Ctime₀ : ℝ≥0)
     (c Θ R Q Cb : ℕ → ℝ) {ι : ℕ → Type*} (scale : ∀ n, ι n → ℝ)

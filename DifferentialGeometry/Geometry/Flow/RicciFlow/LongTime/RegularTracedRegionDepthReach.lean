@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceRegularity
+public import DifferentialGeometry.Analysis.Order.Archimedean
 
 @[expose] public section
 
@@ -183,7 +184,7 @@ theorem depth_reach_R {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
     rw [le_div_iff₀ hr2]
     nlinarith
   intro d hd hdτ
-  obtain ⟨-, a, hau, X, ha, hreg⟩ := depth_advance 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
+  obtain ⟨-, a, hau, X, ha, hreg⟩ := DifferentialGeometry.Analysis.Order.depth_advance 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
   exact ⟨a, hau, X, ha, hreg⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

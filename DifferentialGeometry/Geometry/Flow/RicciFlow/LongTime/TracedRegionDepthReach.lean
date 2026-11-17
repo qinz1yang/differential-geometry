@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarVolumeBound
+public import DifferentialGeometry.Analysis.Order.Archimedean
 
 @[expose] public section
 
@@ -225,7 +226,7 @@ theorem depth_reach {w : ℝ} (hw : 0 < w) :
     rw [le_div_iff₀ hr2]
     nlinarith
   intro d hd hdτ
-  obtain ⟨-, a, hau, X, ha, hf, hs⟩ := depth_advance 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
+  obtain ⟨-, a, hau, X, ha, hf, hs⟩ := DifferentialGeometry.Analysis.Order.depth_advance 𝒟 (half_pos hc) h0 hdown hstep d hd hdτ
   exact ⟨a, hau, X, ha, hf, hs⟩
 
 end DifferentialGeometry.RicciFlow.LongTime
