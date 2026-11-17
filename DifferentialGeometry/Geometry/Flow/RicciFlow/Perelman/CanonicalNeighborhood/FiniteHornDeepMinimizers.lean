@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.Shortcut
 
 set_option autoImplicit false
 noncomputable section
-open Filter Manifold Set
+open Filter Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
@@ -21,6 +21,16 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem pathELength_add_metricPathELength (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
+    (gamma : ℝ → W) {a s b : ℝ} (has : a ≤ s) (hsb : s ≤ b) :
+    metricPathELength g gamma a s + metricPathELength g gamma s b =
+      metricPathELength g gamma a b := by
+  let : RiemannianBundle (fun x : W => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+    ⟨g.toRiemannianMetric⟩
+  exact Manifold.pathELength_add has hsb
 
 variable [SigmaCompactSpace W]
 
@@ -98,7 +108,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
     rw [hstart, H.edist_eq_ofReal_dist] at hleft
     rw [hend, H.edist_eq_ofReal_dist] at hright
     have hsum := ((add_le_add hleft hright).trans_eq
-      (Geometry.Neck.metricPathELength_add g gamma hs.1 hs.2)).trans hnear
+      (pathELength_add_metricPathELength g gamma hs.1 hs.2)).trans hnear
     rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg, H.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_add dist_nonneg heta.le] at hsum
     have hlength : dist x (gamma s) + dist (gamma s) y ≤ dist x y + eta :=
@@ -242,7 +252,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
     rw [hstart, H.edist_eq_ofReal_dist] at hleft
     rw [hend, H.edist_eq_ofReal_dist] at hright
     have hsum := ((add_le_add hleft hright).trans_eq
-      (Geometry.Neck.metricPathELength_add g gamma hs.1 hs.2)).trans hnear
+      (pathELength_add_metricPathELength g gamma hs.1 hs.2)).trans hnear
     rw [← ENNReal.ofReal_add dist_nonneg dist_nonneg, H.edist_eq_ofReal_dist,
       ← ENNReal.ofReal_add dist_nonneg heta.le] at hsum
     have hlength : dist x (gamma s) + dist (gamma s) y ≤ dist x y + eta :=

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Curvature.ScalarDistance
+public import DifferentialGeometry.Geometry.Curvature.SumRangeInvSqrtPow
 
 @[expose] public section
 open DifferentialGeometry.Geometry.Neck
@@ -94,39 +95,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_sum_range_inv_s
       (Finset.sum_nonneg fun k _ => inv_nonneg.mpr (pow_nonneg (Real.sqrt_nonneg _) k))
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.exists_le_sum_range_inv_sqrt_pow {C2 A : ℝ} (hC2 : 1 ≤ C2)
-    (hA : A * (Real.sqrt C2 - 1) < Real.sqrt C2) :
-    ∃ n : ℕ, A ≤ ∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹ := by
-  have hs : 1 ≤ Real.sqrt C2 := Real.one_le_sqrt.mpr hC2
-  rcases hs.eq_or_lt with heq | hlt
-  · obtain ⟨n, hn⟩ := exists_nat_ge A
-    refine ⟨n, ?_⟩
-    rw [← heq]
-    simpa using hn
-  · set s := Real.sqrt C2 with hsdef
-    have hs0 : 0 < s := zero_lt_one.trans hlt
-    set r := s⁻¹ with hr
-    have hr0 : 0 ≤ r := inv_nonneg.mpr hs0.le
-    have hr1 : r < 1 := inv_lt_one_of_one_lt₀ hlt
-    have hAr : A * (1 - r) < 1 := by
-      have h1 : A * (1 - r) = (A * (s - 1)) / s := by
-        rw [hr]
-        field_simp
-      rw [h1, div_lt_one hs0]
-      exact hA
-    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr hAr) hr1
-    refine ⟨n, ?_⟩
-    have hsum : ∑ k ∈ Finset.range n, (s ^ k)⁻¹ = (1 - r ^ n) / (1 - r) := by
-      have hgeom := geom_sum_eq hr1.ne n
-      have hrew : ∑ k ∈ Finset.range n, (s ^ k)⁻¹ = ∑ k ∈ Finset.range n, r ^ k :=
-        Finset.sum_congr rfl fun k _ => by rw [hr, inv_pow]
-      rw [hrew, hgeom]
-      have hne : r - 1 ≠ 0 := sub_ne_zero.mpr hr1.ne
-      have hne' : 1 - r ≠ 0 := sub_ne_zero.mpr hr1.ne'
-      field_simp
-      ring
-    rw [hsum, le_div_iff₀ (sub_pos.mpr hr1)]
-    linarith
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.scalar_bounds_of_riemannianEDistOf_lt_of_spatialCanonicalWitness {q : ℝ} (hq : 0 ≤ q)
     (hC2 : 1 ≤ C2)

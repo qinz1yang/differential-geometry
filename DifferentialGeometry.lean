@@ -10589,6 +10589,7 @@ public import DifferentialGeometry.Geometry.Curvature.SphericalCover
 public import DifferentialGeometry.Geometry.Curvature.SplittingFactorCurvature
 public import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.StabilityConformal
+public import DifferentialGeometry.Geometry.Curvature.SumRangeInvSqrtPow
 public import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMap
@@ -21673,6 +21674,8 @@ public import DifferentialGeometry.Geometry.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Neck.Chart
 public import DifferentialGeometry.Geometry.Neck.ChartAxis
 public import DifferentialGeometry.Geometry.Neck.ChartHeight
+public import DifferentialGeometry.Geometry.Neck.CollarBallCapture
+public import DifferentialGeometry.Geometry.Neck.CollarBandDiameter
 public import DifferentialGeometry.Geometry.Neck.CollarGraphBand
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
 public import DifferentialGeometry.Geometry.Neck.CollarPartition
@@ -21690,6 +21693,7 @@ public import DifferentialGeometry.Geometry.Neck.CrossSectionStrip
 public import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 public import DifferentialGeometry.Geometry.Neck.CurveLength
 public import DifferentialGeometry.Geometry.Neck.CylinderAffine
+public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion

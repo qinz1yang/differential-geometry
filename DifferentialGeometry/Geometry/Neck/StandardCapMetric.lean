@@ -12,6 +12,7 @@ noncomputable section
 
 open Bundle Set Filter Topology DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
@@ -223,5 +224,71 @@ theorem edist_linearIsometryEquiv (f : StandardCapMetric.E3 ≃ₗᵢ[ℝ] Stand
   simpa only [f.symm_apply_apply] using edist_linearIsometryEquiv_le f.symm (f x) (f y)
 
 end LinearIsometryEquiv
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.pi_div_four_le_transitionStart_div :
+    Real.pi / 4 ≤ RicciFlow.Surgery.Topology.standardCapShift / Real.sqrt 2 := by
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hs1 : 1 ≤ Real.sqrt 2 := by nlinarith
+  have hpi := Real.pi_gt_three
+  have hpis : Real.pi * 1 ≤ Real.pi * Real.sqrt 2 := mul_le_mul_of_nonneg_left hs1 Real.pi_pos.le
+  have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
+    rw [div_eq_div_iff hs0.ne' (by norm_num)]
+    linear_combination (-Real.pi) * hsq
+  rw [le_div_iff₀ hs0, RicciFlow.Surgery.Topology.standardCapShift, hdiv]
+  nlinarith
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.transitionStart_div_le_pi_div_two :
+    RicciFlow.Surgery.Topology.standardCapShift / Real.sqrt 2 ≤ Real.pi / 2 := by
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
+    rw [div_eq_div_iff hs0.ne' (by norm_num)]
+    linear_combination (-Real.pi) * hsq
+  rw [div_le_iff₀ hs0, RicciFlow.Surgery.Topology.standardCapShift, hdiv]
+  nlinarith
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
+    (hK : Real.pi / 2 ≤ K) : r / K ≤ warpingFunction r := by
+  have hpi := Real.pi_pos
+  have hKpos : 0 < K := lt_of_lt_of_le (by positivity) hK
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  rcases le_total r RicciFlow.Surgery.Topology.standardCapShift with hrs | hrs
+  · rw [warpingFunction_eq_sqrt_two_mul_sin hrs]
+    have hy0 : 0 ≤ r / Real.sqrt 2 := div_nonneg hr.le hs0.le
+    have hy1 : r / Real.sqrt 2 ≤ Real.pi / 2 :=
+      (div_le_div_of_nonneg_right hrs hs0.le).trans _root_.DifferentialGeometry.Geometry.Neck.transitionStart_div_le_pi_div_two
+    have hj := Real.mul_le_sin hy0 hy1
+    have h3 : Real.sqrt 2 * (2 / Real.pi * (r / Real.sqrt 2)) = 2 * r / Real.pi := by
+      field_simp
+    have h4 : r / K ≤ 2 * r / Real.pi := by
+      rw [div_le_div_iff₀ hKpos hpi]
+      nlinarith
+    calc r / K ≤ 2 * r / Real.pi := h4
+      _ = Real.sqrt 2 * (2 / Real.pi * (r / Real.sqrt 2)) := h3.symm
+      _ ≤ Real.sqrt 2 * Real.sin (r / Real.sqrt 2) := mul_le_mul_of_nonneg_left hj hs0.le
+  · have hang : Real.pi / 4 ≤ angle r :=
+      _root_.DifferentialGeometry.Geometry.Neck.pi_div_four_le_transitionStart_div.trans
+        ((angle_eq_div_sqrt_two le_rfl).symm.le.trans (monotone_angle hrs))
+    have hsin : Real.sin (Real.pi / 4) ≤ Real.sin (angle r) :=
+      Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith) (angle_le_pi_div_two r) hang
+    rw [Real.sin_pi_div_four] at hsin
+    have hmul := mul_le_mul_of_nonneg_left hsin hs0.le
+    have hw1 : 1 ≤ warpingFunction r := by
+      change 1 ≤ Real.sqrt 2 * Real.sin (angle r)
+      nlinarith
+    calc r / K ≤ 1 := (div_le_one hKpos).mpr hrK
+      _ ≤ _ := hw1
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.norm_sq_le_metric {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
+    (hK : Real.pi / 2 ≤ K) :
+    ‖v‖ ^ 2 ≤ K ^ 2 * metric.inner y v v := by
+  have h := DifferentialGeometry.Geometry.Metric.norm_sq_le_radial_metric
+    (E := ThreeSpace) (g := metricField) (a := warpingFunction)
+    hK (fun v w => metricField_zero v w)
+    (fun x hx v w => by rw [metricField_of_ne_zero hx])
+    (fun r hr hrK => _root_.DifferentialGeometry.Geometry.Neck.warpingFunction_ge_div hr hrK hK) (x := y) (v := v) hyK
+  simpa only [metric_inner] using h
 
 end DifferentialGeometry.Geometry.Neck.StandardCap

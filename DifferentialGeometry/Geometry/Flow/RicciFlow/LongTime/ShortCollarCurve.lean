@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
+public import DifferentialGeometry.Analysis.InnerProductSpace.Interpolation
+public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+public import DifferentialGeometry.Geometry.Geodesic.CompleteMetricMinimizingCurve
 public import DifferentialGeometry.Analysis.InnerProductSpace.AnnulusPath
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
@@ -25,120 +28,6 @@ universe u
 local instance instContinuousSMulThreeSpace : ContinuousSMul ℝ ThreeSpace :=
   IsBoundedSMul.continuousSMul
 
-theorem pi_div_four_le_transitionStart_div :
-    Real.pi / 4 ≤ Topology.standardCapShift / Real.sqrt 2 := by
-  have hs0 : 0 < Real.sqrt 2 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  have hs1 : 1 ≤ Real.sqrt 2 := by nlinarith
-  have hpi := Real.pi_gt_three
-  have hpis : Real.pi * 1 ≤ Real.pi * Real.sqrt 2 := mul_le_mul_of_nonneg_left hs1 Real.pi_pos.le
-  have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
-    rw [div_eq_div_iff hs0.ne' (by norm_num)]
-    linear_combination (-Real.pi) * hsq
-  rw [le_div_iff₀ hs0, Topology.standardCapShift, hdiv]
-  nlinarith
-
-theorem transitionStart_div_le_pi_div_two :
-    Topology.standardCapShift / Real.sqrt 2 ≤ Real.pi / 2 := by
-  have hs0 : 0 < Real.sqrt 2 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  have hdiv : Real.pi / Real.sqrt 2 = Real.pi * Real.sqrt 2 / 2 := by
-    rw [div_eq_div_iff hs0.ne' (by norm_num)]
-    linear_combination (-Real.pi) * hsq
-  rw [div_le_iff₀ hs0, Topology.standardCapShift, hdiv]
-  nlinarith
-
-theorem warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
-    (hK : Real.pi / 2 ≤ K) : r / K ≤ StandardCap.warpingFunction r := by
-  have hpi := Real.pi_pos
-  have hKpos : 0 < K := lt_of_lt_of_le (by positivity) hK
-  have hs0 : 0 < Real.sqrt 2 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  rcases le_total r Topology.standardCapShift with hrs | hrs
-  · rw [StandardCap.warpingFunction_eq_sqrt_two_mul_sin hrs]
-    have hy0 : 0 ≤ r / Real.sqrt 2 := div_nonneg hr.le hs0.le
-    have hy1 : r / Real.sqrt 2 ≤ Real.pi / 2 :=
-      (div_le_div_of_nonneg_right hrs hs0.le).trans transitionStart_div_le_pi_div_two
-    have hj := Real.mul_le_sin hy0 hy1
-    have h3 : Real.sqrt 2 * (2 / Real.pi * (r / Real.sqrt 2)) = 2 * r / Real.pi := by
-      field_simp
-    have h4 : r / K ≤ 2 * r / Real.pi := by
-      rw [div_le_div_iff₀ hKpos hpi]
-      nlinarith
-    calc r / K ≤ 2 * r / Real.pi := h4
-      _ = Real.sqrt 2 * (2 / Real.pi * (r / Real.sqrt 2)) := h3.symm
-      _ ≤ Real.sqrt 2 * Real.sin (r / Real.sqrt 2) := mul_le_mul_of_nonneg_left hj hs0.le
-  · have hang : Real.pi / 4 ≤ StandardCap.angle r :=
-      pi_div_four_le_transitionStart_div.trans
-        ((StandardCap.angle_eq_div_sqrt_two le_rfl).symm.le.trans (StandardCap.monotone_angle hrs))
-    have hsin : Real.sin (Real.pi / 4) ≤ Real.sin (StandardCap.angle r) :=
-      Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith) (StandardCap.angle_le_pi_div_two r) hang
-    rw [Real.sin_pi_div_four] at hsin
-    have hmul := mul_le_mul_of_nonneg_left hsin hs0.le
-    have hw1 : 1 ≤ StandardCap.warpingFunction r := by
-      change 1 ≤ Real.sqrt 2 * Real.sin (StandardCap.angle r)
-      nlinarith
-    calc r / K ≤ 1 := (div_le_one hKpos).mpr hrK
-      _ ≤ _ := hw1
-
-theorem norm_sq_le_metric {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
-    (hK : Real.pi / 2 ≤ K) :
-    ‖v‖ ^ 2 ≤ K ^ 2 * Neck.StandardCap.metric.inner y v v := by
-  have h := DifferentialGeometry.Geometry.Metric.norm_sq_le_radial_metric
-    (E := ThreeSpace) (g := Neck.StandardCap.metricField) (a := StandardCap.warpingFunction)
-    hK (fun v w => Neck.StandardCap.metricField_zero v w)
-    (fun x hx v w => by rw [Neck.StandardCap.metricField_of_ne_zero hx])
-    (fun r hr hrK => warpingFunction_ge_div hr hrK hK) (x := y) (v := v) hyK
-  simpa only [Neck.StandardCap.metric_inner] using h
-
-theorem norm_add_smul_sub_sq (x z : ThreeSpace) (τ : ℝ) :
-    ‖x + τ • (z - x)‖ ^ 2 =
-      (1 - τ) * ‖x‖ ^ 2 + τ * ‖z‖ ^ 2 - τ * (1 - τ) * ‖z - x‖ ^ 2 := by
-  exact _root_.norm_add_smul_sub_sq x z τ
-
-theorem collarPath_bounds {x z : ThreeSpace} {R m τ : ℝ}
-    (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
-    (hh : ‖z - x‖ ≤ 1) (hτ0 : 0 ≤ τ) (hτ1 : τ ≤ 1) :
-    m ≤ ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ ∧
-    ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ ≤ (1 + ‖z - x‖ ^ 2 / 4) * R ∧
-    ‖(‖z - x‖ ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x)) +
-        (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (z - x)‖ ≤ ‖z - x‖ * (R + 2) := by
-  exact norm_smul_affine_interpolation_bounds hxR hzR hm1 hmx hmz hh hτ0 hτ1
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_minimizing_curve_speed
-    (Q : OrientedThreeStage.{u}) (g : SmoothRiemannianMetric ThreeModel Q.Carrier)
-    (p q : Q.Carrier) (hfin : riemannianEDistOf g p q ≠ ⊤) :
-    ∃ (γ : ℝ → Q.Carrier) (c : ℝ), 0 ≤ c ∧
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ γ ∧ γ 0 = p ∧ γ 1 = q ∧
-      (∀ t : ℝ, riemannianCurveSpeed g γ t = c) ∧
-      (∀ l r : ℝ, l ≤ r → riemannianCurveELength g γ l r = ENNReal.ofReal (c * (r - l))) ∧
-      (∀ l r : ℝ, 0 ≤ l → l ≤ r → r ≤ 1 →
-        riemannianEDistOf g (γ l) (γ r) = ENNReal.ofReal (c * (r - l))) := by
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let : IsManifold ThreeModel 1 Q.Carrier :=
-    IsManifold.of_le (I := ThreeModel) (M := Q.Carrier) (n := (∞ : WithTop ℕ∞))
-      (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let : MetrizableSpace Q.Carrier := Manifold.metrizableSpace ThreeModel Q.Carrier
-  let : T3Space Q.Carrier := inferInstance
-  let : RiemannianBundle (fun x : Q.Carrier => TangentSpace ThreeModel x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace (fun x : Q.Carrier => TangentSpace ThreeModel x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace Q.Carrier := EMetricSpace.ofRiemannianMetric ThreeModel Q.Carrier
-  let : PseudoEMetricSpace Q.Carrier :=
-    (EMetricSpace.ofRiemannianMetric ThreeModel Q.Carrier).toPseudoEMetricSpace
-  let : CompleteSpace Q.Carrier := (RiemannianMetricComplete.of_compact g).complete
-  have hEnorm : Riemannian.IsMetricNorm (I := ThreeModel) (M := Q.Carrier) g := by
-    intro x v
-    exact Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := ThreeModel) g x v
-  obtain ⟨γ, c, hc, hγ, hγ0, hγ1, hspeed, hlen, hdist⟩ :=
-    Riemannian.Exponential.exists_minimizing_geodesic_of_finite_distance g hEnorm p q hfin
-  refine ⟨γ, c, hc, hγ, hγ0, hγ1, fun t => ?_, fun l r hlr => ?_, hdist⟩
-  · exact (ENNReal.ofReal_eq_ofReal_iff (riemannianCurveSpeed_nonneg g γ t) hc).mp
-      ((hEnorm (γ t) (mfderiv 𝓘(ℝ, ℝ) ThreeModel γ t (1 : ℝ))).symm.trans (hspeed t))
-  · rw [riemannianCurveELength_eq_pathELength]
-    exact hlen l r hlr
 
 local notation "𝒯" => StandardCap.transitionEnd
 
@@ -221,7 +110,7 @@ theorem lift_deriv_norm_le {E : MetricCutCapEvent P Q a s}
         (fun (p : Q.Carrier) (v : ThreeSpace) => E.outputMetric.inner p v v)
         hpoint.symm hγD)
     have hquad := (actual_window_quad_bounds S hcanonical hε (η t) hD v).1
-    have hlow := norm_sq_le_metric (v := v) hK hKpi
+    have hlow := Neck.norm_sq_le_metric (v := v) hK hKpi
     have hY0 := metric_inner_self_nonneg E.outputMetric (S.window (η t))
       (mfderiv ThreeModel ThreeModel S.window (η t) v)
     rw [hspeed] at hγspeed
@@ -262,7 +151,7 @@ theorem short_lift (E : MetricCutCapEvent P Q a s)
   have hσ : 0 < Real.sqrt S.neck.scale := Real.sqrt_pos.mpr hsc
   have hfin : riemannianEDistOf E.outputMetric (S.window x) q ≠ ⊤ := ne_top_of_lt hlt
   obtain ⟨γ, c₀, hc₀, hγ, hγ0, hγ1, hspeed, hlen, hseg⟩ :=
-    exists_minimizing_curve_speed Q E.outputMetric (S.window x) q hfin
+    DifferentialGeometry.Geometry.Geodesic.exists_minimizing_curve_constant_speed Q E.outputMetric (S.window x) q hfin
   have hd : riemannianEDistOf E.outputMetric (S.window x) q = ENNReal.ofReal c₀ := by
     have h := hseg 0 1 le_rfl zero_le_one le_rfl
     rw [hγ0, hγ1, sub_zero, mul_one] at h

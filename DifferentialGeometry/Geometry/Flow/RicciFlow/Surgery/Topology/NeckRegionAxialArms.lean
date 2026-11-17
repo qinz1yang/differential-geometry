@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornNeckImprovement
+public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 
 @[expose] public section
 
