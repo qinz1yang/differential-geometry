@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
@@ -230,14 +231,14 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_de
   rcases h with h | h | h
   · exact mul_nonpos_of_nonneg_of_nonpos (deriv_coneStep_nonneg hβ x) h
   · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hβ h, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
     (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (timeCutoff β β') x * y := by
   rcases h with h | h | h
   · exact mul_nonneg (deriv_coneStep_nonneg hβ x) h
   · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hβ h, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDerivAt_angleCornerOne_circ {a b β β' : ℝ} (hβ : β < β')
     {z : ℂ} (hz1 : z ∈ σ.domOne) (hz2 : z ∈ σ.domTwo)
@@ -715,7 +716,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     rw [e]
     positivity
   · rw [deriv_coneStep_eq_zero_of_lt hwlt h, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hwlt h, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt h, zero_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDerivAt_angleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)
     (hδ : 0 < δ) {z : ℂ} (hz1 : z ∈ σ.domOne) (hz0 : z ∈ σ.domZero) (hψ : 0 < ‖z‖ + z.re)

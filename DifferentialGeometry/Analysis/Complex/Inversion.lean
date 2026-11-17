@@ -11,7 +11,7 @@ noncomputable section
 
 namespace Complex
 
-private theorem normSq_add_inv_mul (c : ℝ) {w : ℂ} (hw : w ≠ 0) :
+theorem normSq_add_inv_mul (c : ℝ) {w : ℂ} (hw : w ≠ 0) :
     normSq ((c : ℂ) + w⁻¹) * normSq w =
       c ^ 2 * normSq w + 2 * c * w.re + 1 := by
   have h1 : (c : ℂ) + w⁻¹ = ((c : ℂ) * w + 1) / w := by field_simp
@@ -110,5 +110,23 @@ theorem lt_norm_add_inv_iff (c k : ℝ) (hk : 0 ≤ k) {w : ℂ} (hw : w ≠ 0) 
     linarith
 
 end DifferentialGeometry.Analysis
+
+namespace Complex
+
+theorem inv_re_im_bound {u : ℂ} (hu : u ≠ 0) {C R : ℝ} (hR : 0 ≤ R)
+    (h : 1 - 2 * C * u.re ≤ (R ^ 2 - C ^ 2) * Complex.normSq u) :
+    |(u⁻¹).re - C| ≤ R ∧ |(u⁻¹).im| ≤ R := by
+  have hnorm : ‖(-(C : ℂ)) + u⁻¹‖ ≤ R := by
+    simpa only [Complex.ofReal_neg] using
+      (DifferentialGeometry.Analysis.norm_add_inv_le_iff (-C) R hR hu).mpr (by nlinarith)
+  constructor
+  · have hre := (Complex.abs_re_le_norm ((-(C : ℂ)) + u⁻¹)).trans hnorm
+    convert hre using 2
+    simp only [Complex.add_re, Complex.neg_re, Complex.ofReal_re]
+    ring
+  · have him := (Complex.abs_im_le_norm ((-(C : ℂ)) + u⁻¹)).trans hnorm
+    simpa only [Complex.add_im, Complex.neg_im, Complex.ofReal_im, neg_zero, zero_add] using him
+
+end Complex
 
 end

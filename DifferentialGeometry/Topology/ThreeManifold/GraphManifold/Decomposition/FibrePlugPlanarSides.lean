@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DifferentialGeometry.Analysis.Convex.Connected
+public import DifferentialGeometry.Analysis.Complex.Inversion
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -22,18 +24,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 def fibrePlugPlanarSide (l : Fin 3) (t : Bool) : Set ℂ :=
   {z | z ∈ planarModel 3 ∧ 0 < sgnR t * stripLevel l (hostInv l z)}
-
-theorem fibrePlug_convex_exterior_connected (A : Set ℂ) (hA : Convex ℝ A)
-    (c : ℂ) (r : ℝ) (hr : 0 < r) (hs : Metric.sphere c r ⊆ A) :
-    IsConnected {x : ℂ | x ∈ A ∧ r ≤ ‖x - c‖} := by
-  have hsphere : IsPathConnected (Metric.sphere c r) :=
-    isPathConnected_sphere (x := c) (r := r)
-      (by rw [Complex.rank_real_complex]; norm_num) hr.le
-  have h := Convex.isConnected_sdiff_ball
-    (A := A) hA (c := c) (r := r) hr hsphere hs
-  convert h using 1
-  ext x
-  simp [Metric.mem_ball, dist_eq_norm]
 
 theorem fibrePlugPlanarSide_zero_false_eq :
     fibrePlugPlanarSide 0 false =
@@ -134,10 +124,10 @@ theorem fibrePlug_inner_chart_domain {w : ℂ} (hw : w ≠ 0) :
         2 / 35 ≤ ‖w - ((-(12 / 35) : ℝ) : ℂ)‖ := by
   have hn := Complex.normSq_pos.mpr hw
   have hn0 := norm_pos_iff.mpr hw
-  have he0 := normSq_add_inv_mul (3 / 2) hw
-  have he2 := normSq_add_inv_mul 3 hw
-  have hf0 := normSq_sub_ofReal w (2 / 9)
-  have hf2 := normSq_sub_ofReal w (-(12 / 35))
+  have he0 := Complex.normSq_add_inv_mul (3 / 2) hw
+  have he2 := Complex.normSq_add_inv_mul 3 hw
+  have hf0 := Complex.normSq_sub_ofReal w (2 / 9)
+  have hf2 := Complex.normSq_sub_ofReal w (-(12 / 35))
   rw [← _root_.Complex.sq_norm] at hf0 hf2
   rw [← _root_.Complex.sq_norm ((3 / 2 : ℝ) + w⁻¹)] at he0
   rw [← _root_.Complex.sq_norm ((3 : ℝ) + w⁻¹)] at he2
@@ -151,7 +141,7 @@ theorem fibrePlug_inner_chart_domain {w : ℂ} (hw : w ≠ 0) :
       have hm := mul_le_mul_of_nonneg_right hsq hn.le
       nlinarith [norm_nonneg (w - ((2 / 9 : ℝ) : ℂ))]
     · intro h
-      apply norm_add_inv_le_of (3 / 2) 3 hw (by norm_num)
+      apply (DifferentialGeometry.Analysis.norm_add_inv_le_iff (3 / 2) 3 (by norm_num) hw).mpr
       have hsq : (4 / 9 : ℝ) ^ 2 ≤ ‖w - ((2 / 9 : ℝ) : ℂ)‖ ^ 2 := by
         nlinarith [norm_nonneg (w - ((2 / 9 : ℝ) : ℂ))]
       nlinarith
@@ -164,7 +154,7 @@ theorem fibrePlug_inner_chart_domain {w : ℂ} (hw : w ≠ 0) :
       have hm := mul_le_mul_of_nonneg_right hsq hn.le
       nlinarith [norm_nonneg (w - ((-(12 / 35) : ℝ) : ℂ))]
     · intro h
-      apply le_norm_add_inv_of 3 (1 / 2) hw (by norm_num)
+      apply (DifferentialGeometry.Analysis.le_norm_add_inv_iff 3 (1 / 2) (by norm_num) hw).mpr
       have hsq : (2 / 35 : ℝ) ^ 2 ≤ ‖w - ((-(12 / 35) : ℝ) : ℂ)‖ ^ 2 := by
         nlinarith [norm_nonneg (w - ((-(12 / 35) : ℝ) : ℂ))]
       nlinarith

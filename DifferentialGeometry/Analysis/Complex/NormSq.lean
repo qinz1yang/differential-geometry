@@ -1,16 +1,20 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
 noncomputable section
 
 open Complex
+open scoped ContDiff
 
 theorem HasDerivAt.normSq {γ : ℝ → ℂ} {V : ℂ} {t : ℝ} (hγ : HasDerivAt γ V t) :
     HasDerivAt (fun s => Complex.normSq (γ s))
@@ -42,6 +46,65 @@ theorem abs_re_sq_div_normSq_le (u : ℂ) : |(u ^ 2).re / normSq u| ≤ 1 := by
   have hs : 0 < normSq u := normSq_pos.mpr hu
   rw [abs_div, abs_of_pos hs, div_le_one hs, re_sq_eq, normSq_apply, abs_le]
   constructor <;> nlinarith [sq_nonneg u.re, sq_nonneg u.im]
+
+theorem contDiffAt_normSq_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
+    ContDiffAt ℝ ∞ (fun u => normSq (f u)) z := by
+  have hr : ContDiffAt ℝ ∞ (fun u => (f u).re) z := reCLM.contDiff.contDiffAt.comp z hf
+  have hi : ContDiffAt ℝ ∞ (fun u => (f u).im) z := imCLM.contDiff.contDiffAt.comp z hf
+  simp only [normSq_apply]
+  exact (hr.mul hr).add (hi.mul hi)
+
+theorem normSq_sub_real (z : ℂ) (c : ℝ) :
+    Complex.normSq (z - c) = (z.re - c) * (z.re - c) + z.im * z.im := by
+  rw [Complex.normSq_apply]
+  simp
+
+theorem normSq_sub_ofReal (w : ℂ) (C : ℝ) :
+    Complex.normSq (w - C) = Complex.normSq w - 2 * C * w.re + C ^ 2 := by
+  rw [Complex.normSq_apply, Complex.normSq_apply]
+  simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
+  ring
+
+theorem normSq_ge_of_norm_ge {x : ℂ} {r : ℝ} (hr : 0 ≤ r) (h : r ≤ ‖x‖) :
+    r ^ 2 ≤ Complex.normSq x := by
+  rw [← Complex.sq_norm]; exact pow_le_pow_left₀ hr h 2
+
+theorem normSq_gt_of_norm_gt {x : ℂ} {r : ℝ} (hr : 0 ≤ r) (h : r < ‖x‖) :
+    r ^ 2 < Complex.normSq x := by
+  rw [← Complex.sq_norm]; exact pow_lt_pow_left₀ h hr two_ne_zero
+
+theorem norm_lt_of_norm_sub_lt {z : ℂ} {γ : ℝ} (h : ‖z - γ‖ < 1) : ‖z‖ < |γ| + 1 := by
+  have h1 := norm_sub_norm_le z (γ : ℂ)
+  rw [Complex.norm_real, Real.norm_eq_abs] at h1
+  linarith
+
+theorem lt_norm_sub_of_norm_sub_lt {z : ℂ} {γ γ' : ℝ} (h : ‖z - γ‖ < 1) :
+    |γ - γ'| - 1 < ‖z - γ'‖ := by
+  have h1 : ‖((γ - γ' : ℝ) : ℂ)‖ ≤ ‖z - γ'‖ + ‖z - γ‖ := by
+    have h2 : ((γ - γ' : ℝ) : ℂ) = (z - γ') - (z - γ) := by push_cast; ring
+    rw [h2]
+    exact norm_sub_le _ _
+  rw [Complex.norm_real, Real.norm_eq_abs] at h1
+  linarith
+
+theorem ofReal_add_mem_closedBall_iff (x y : ℝ) :
+    (x : ℂ) + (y : ℂ) * I ∈ Metric.closedBall (0 : ℂ) 3 ↔ x ^ 2 + y ^ 2 ≤ 9 := by
+  rw [Metric.mem_closedBall, dist_zero_right]
+  have h1 : ‖(x : ℂ) + (y : ℂ) * I‖ ^ 2 = x ^ 2 + y ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp
+    ring
+  have h0 := norm_nonneg ((x : ℂ) + (y : ℂ) * I)
+  constructor
+  · intro h
+    nlinarith
+  · intro h
+    nlinarith
+
+theorem re_sq_add_im_sq_le_of_mem_closedBall {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 3) :
+    z.re ^ 2 + z.im ^ 2 ≤ 9 := by
+  have h := (ofReal_add_mem_closedBall_iff z.re z.im).mp (by rwa [Complex.re_add_im])
+  exact h
 
 end Complex
 

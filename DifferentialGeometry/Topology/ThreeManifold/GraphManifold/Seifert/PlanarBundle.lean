@@ -123,6 +123,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.Planar.BoxComplementDisc
+public import DifferentialGeometry.Analysis.Complex.NormSq
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -497,20 +498,6 @@ theorem gridBox_inter_eq_of_not_hole {n : ℕ} {i j : ℤ} {γ : ℝ} {T : Set �
   · rintro ⟨hz, hz'⟩
     exact ⟨hz, hz', (mem_holeOut_iff γ z).mpr (hp z hz)⟩
 
-theorem norm_le_of_norm_sub_lt {z : ℂ} {γ : ℝ} (h : ‖z - γ‖ < 1) : ‖z‖ < |γ| + 1 := by
-  have h1 := norm_sub_norm_le z (γ : ℂ)
-  rw [Complex.norm_real, Real.norm_eq_abs] at h1
-  linarith
-
-theorem lt_norm_sub_of_norm_sub_lt {z : ℂ} {γ γ' : ℝ} (h : ‖z - γ‖ < 1) :
-    |γ - γ'| - 1 < ‖z - γ'‖ := by
-  have h1 : ‖((γ - γ' : ℝ) : ℂ)‖ ≤ ‖z - γ'‖ + ‖z - γ‖ := by
-    have h2 : ((γ - γ' : ℝ) : ℂ) = (z - γ') - (z - γ) := by push_cast; ring
-    rw [h2]
-    exact norm_sub_le _ _
-  rw [Complex.norm_real, Real.norm_eq_abs] at h1
-  linarith
-
 theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : ℕ}
     (hk : k ∈ ({1, 2, 3} : Finset ℕ)) (i j : ℤ) (hne : (gridBox n i j ∩ planarModel k).Nonempty) :
     ContractibleSpace ↥(gridBox n i j ∩ planarModel k) := by
@@ -528,7 +515,7 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
     rw [he2] at hne ⊢
     by_cases hp : ∃ p ∈ gridBox n i j, ‖p - (((0 : ℤ) * gridH n : ℝ) : ℂ)‖ < 1 / 2
     · refine contractibleSpace_gridBox_inter_of_hole hn 0 (fun z hz => ?_) hp hne
-      have h1 := norm_le_of_norm_sub_lt hz
+      have h1 := Complex.norm_lt_of_norm_sub_lt hz
       rw [h0, abs_zero] at h1
       rw [Metric.mem_closedBall, dist_zero_right]
       linarith only [h1]
@@ -544,12 +531,12 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
     rw [he] at hne ⊢
     by_cases hp : ∃ p ∈ gridBox n i j, ‖p - (((((12 * n : ℕ) : ℤ)) * gridH n : ℝ) : ℂ)‖ < 1 / 2
     · refine contractibleSpace_gridBox_inter_of_hole hn _ (fun z hz => ⟨?_, ?_⟩) hp hne
-      · have h1 := norm_le_of_norm_sub_lt hz
+      · have h1 := Complex.norm_lt_of_norm_sub_lt hz
         rw [h32, abs_of_pos (by norm_num)] at h1
         rw [Metric.mem_closedBall, dist_zero_right]
         linarith only [h1]
       · rw [mem_holeOut_iff]
-        have h1 := lt_norm_sub_of_norm_sub_lt
+        have h1 := Complex.lt_norm_sub_of_norm_sub_lt
           (γ' := ((-((12 * n : ℕ) : ℤ) : ℤ) : ℝ) * gridH n) hz
         rw [h32, hm32] at h1
         rw [hm32]
@@ -559,7 +546,7 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
     by_cases hq : ∃ p ∈ gridBox n i j,
         ‖p - ((((-((12 * n : ℕ) : ℤ) : ℤ)) * gridH n : ℝ) : ℂ)‖ < 1 / 2
     · refine contractibleSpace_gridBox_inter_of_hole hn _ (fun z hz => ?_) hq hne
-      have h1 := norm_le_of_norm_sub_lt hz
+      have h1 := Complex.norm_lt_of_norm_sub_lt hz
       rw [hm32, abs_of_neg (by norm_num)] at h1
       rw [Metric.mem_closedBall, dist_zero_right]
       linarith only [h1]
@@ -641,34 +628,16 @@ theorem hSliceGood_stripPiece {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L R) :
     simp only [stripPiece, mem_ofPred_eq, (re_im_ofReal_add _ _).1, (re_im_ofReal_add _ _).2]
     exact ⟨hy.1, hy.2, hx₀.1, hx₀.2⟩
 
-theorem ofReal_add_mem_closedBall_iff (x y : ℝ) :
-    (x : ℂ) + (y : ℂ) * I ∈ Metric.closedBall (0 : ℂ) 3 ↔ x ^ 2 + y ^ 2 ≤ 9 := by
-  rw [Metric.mem_closedBall, dist_zero_right]
-  have h1 : ‖(x : ℂ) + (y : ℂ) * I‖ ^ 2 = x ^ 2 + y ^ 2 := by
-    rw [Complex.sq_norm, Complex.normSq_apply, (re_im_ofReal_add x y).1, (re_im_ofReal_add x y).2]
-    ring
-  have h0 := norm_nonneg ((x : ℂ) + (y : ℂ) * I)
-  constructor
-  · intro h
-    nlinarith
-  · intro h
-    nlinarith
-
-theorem re_sq_add_im_sq_le_of_mem_closedBall {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 3) :
-    z.re ^ 2 + z.im ^ 2 ≤ 9 := by
-  have h := (ofReal_add_mem_closedBall_iff z.re z.im).mp (by rwa [Complex.re_add_im])
-  exact h
-
 theorem hSliceGood_stripPiece_ball {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L R) (ha : -(1 / 2) ≤ a)
     (hb : b ≤ 1 / 2) (hx₀' : x₀ ^ 2 ≤ 35 / 4) :
     HSliceGood (stripPiece a b L R ∩ Metric.closedBall (0 : ℂ) 3) x₀ a b := by
   have hP := hSliceGood_stripPiece (a := a) (b := b) hx₀
   refine ⟨fun z hz t ht => ⟨hP.1 z hz.1 t ht, ?_⟩,
     fun z hz y₀ hy₀ t ht => ⟨hP.2 z hz.1 y₀ hy₀ t ht, ?_⟩⟩
-  · have h1 := re_sq_add_im_sq_le_of_mem_closedBall hz.2
+  · have h1 := Complex.re_sq_add_im_sq_le_of_mem_closedBall hz.2
     have h2 := sq_convex_comb_le (u := z.re) (v := x₀) ht
     obtain ⟨hz1, hz2, -, -⟩ := hz.1
-    rw [ofReal_add_mem_closedBall_iff]
+    rw [Complex.ofReal_add_mem_closedBall_iff]
     have h3 : z.im ^ 2 ≤ 1 / 4 := by nlinarith only [hz1, hz2, ha, hb]
     rcases le_total (z.re ^ 2) (x₀ ^ 2) with h | h
     · rw [max_eq_right h] at h2
@@ -677,7 +646,7 @@ theorem hSliceGood_stripPiece_ball {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L 
       linarith only [h1, h2]
   · obtain ⟨hz1, hz2, -, -⟩ := hz.1
     have hy := convex_comb_mem_Ioo ht ⟨hz1, hz2⟩ hy₀
-    rw [ofReal_add_mem_closedBall_iff]
+    rw [Complex.ofReal_add_mem_closedBall_iff]
     have h3 : ((1 - t) * z.im + t * y₀) ^ 2 ≤ 1 / 4 := by
       nlinarith only [hy.1, hy.2, ha, hb]
     linarith only [h3, hx₀']

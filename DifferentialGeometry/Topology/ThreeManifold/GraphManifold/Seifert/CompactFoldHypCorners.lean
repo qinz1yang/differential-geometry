@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
@@ -296,7 +298,7 @@ theorem contDiffAt_lensCoord {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ (
   have hr := contDiffAt_rotTwo h hz
   have hd : 1 - normSq (σ.rotTwo z) ≠ 0 := by linarith [normSq_rotTwo_lt_one h hz]
   exact (contDiffAt_const.mul (imCLM.contDiff.contDiffAt.comp z hr)).div
-    (contDiffAt_const.sub (contDiffAt_normSq_comp hr)) hd
+    (contDiffAt_const.sub (Complex.contDiffAt_normSq_comp hr)) hd
 
 theorem hasDerivAt_lensCoord_hcircOne {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (fun t => lensCoord σ (hcirc σ.vertexOne z t))
@@ -959,7 +961,7 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
     rw [e]
     positivity
   · rw [deriv_coneStep_eq_zero_of_lt hwlt hh, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hwlt hh, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt hh, zero_mul]
 
 theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
     (hz1 : z ∈ domOneThree σ) (hz0 : z ∈ domZeroThree σ) (hψ : 0 < ‖z‖ + z.re)

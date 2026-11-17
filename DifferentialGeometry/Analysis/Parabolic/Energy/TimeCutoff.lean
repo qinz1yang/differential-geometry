@@ -95,6 +95,17 @@ theorem timeCutoff_eq_one_of_le {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
   rw [one_le_div (sub_pos.mpr hab)]
   linarith
 
+theorem monotone_timeCutoff {a b : ℝ} (hab : a < b) : Monotone (timeCutoff a b) := fun s t hst =>
+  Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
+
+theorem deriv_timeCutoff_eq_zero_of_lt {a b : ℝ} (hab : a < b) {t : ℝ} (ht : t < a) :
+    deriv (timeCutoff a b) t = 0 := by
+  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 0 := by
+    filter_upwards [Iio_mem_nhds ht] with s hs
+    exact timeCutoff_eq_zero_of_le hab (le_of_lt hs)
+  rw [h.deriv_eq]
+  simp
+
 theorem backwardTimeCutoff_eq_one_of_le
     {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
     backwardTimeCutoff a b t = 1 := by

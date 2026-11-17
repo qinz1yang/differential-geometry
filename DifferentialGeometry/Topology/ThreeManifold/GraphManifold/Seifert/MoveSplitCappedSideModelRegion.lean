@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
+public import DifferentialGeometry.Analysis.Complex.Inversion
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -128,50 +130,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem normSq_add_inv_mul (c : ℝ) {w : ℂ} (hw : w ≠ 0) :
-    Complex.normSq ((c : ℂ) + w⁻¹) * Complex.normSq w =
-      c ^ 2 * Complex.normSq w + 2 * c * w.re + 1 := by
-  have h1 : (c : ℂ) + w⁻¹ = ((c : ℂ) * w + 1) / w := by field_simp
-  rw [h1, Complex.normSq_div, div_mul_cancel₀ _ (Complex.normSq_pos.mpr hw).ne']
-  rw [Complex.normSq_apply, Complex.normSq_apply]
-  simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
-    sub_zero, Complex.one_re, Complex.add_im, Complex.mul_im, add_zero, Complex.one_im]
-  ring
-
-theorem normSq_sub_ofReal (w : ℂ) (C : ℝ) :
-    Complex.normSq (w - C) = Complex.normSq w - 2 * C * w.re + C ^ 2 := by
-  rw [Complex.normSq_apply, Complex.normSq_apply]
-  simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
-  ring
-
-theorem norm_add_inv_le_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
-    (h : c ^ 2 * Complex.normSq w + 2 * c * w.re + 1 ≤ k ^ 2 * Complex.normSq w) :
-    ‖(c : ℂ) + w⁻¹‖ ≤ k :=
-  (DifferentialGeometry.Analysis.norm_add_inv_le_iff c k hk hw).mpr h
-
-theorem le_norm_add_inv_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
-    (h : k ^ 2 * Complex.normSq w ≤ c ^ 2 * Complex.normSq w + 2 * c * w.re + 1) :
-    k ≤ ‖(c : ℂ) + w⁻¹‖ :=
-  (DifferentialGeometry.Analysis.le_norm_add_inv_iff c k hk hw).mpr h
-
-theorem lt_norm_add_inv_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
-    (h : k ^ 2 * Complex.normSq w < c ^ 2 * Complex.normSq w + 2 * c * w.re + 1) :
-    k < ‖(c : ℂ) + w⁻¹‖ :=
-  (DifferentialGeometry.Analysis.lt_norm_add_inv_iff c k hk hw).mpr h
-
-theorem norm_add_inv_lt_of (c k : ℝ) {w : ℂ} (hw : w ≠ 0) (hk : 0 ≤ k)
-    (h : c ^ 2 * Complex.normSq w + 2 * c * w.re + 1 < k ^ 2 * Complex.normSq w) :
-    ‖(c : ℂ) + w⁻¹‖ < k :=
-  (DifferentialGeometry.Analysis.norm_add_inv_lt_iff c k hk hw).mpr h
-
-theorem normSq_ge_of_norm_ge {x : ℂ} {r : ℝ} (hr : 0 ≤ r) (h : r ≤ ‖x‖) :
-    r ^ 2 ≤ Complex.normSq x := by
-  rw [← Complex.sq_norm]; exact pow_le_pow_left₀ hr h 2
-
-theorem normSq_gt_of_norm_gt {x : ℂ} {r : ℝ} (hr : 0 ≤ r) (h : r < ‖x‖) :
-    r ^ 2 < Complex.normSq x := by
-  rw [← Complex.sq_norm]; exact pow_lt_pow_left₀ h hr two_ne_zero
-
 def circleSign (p : Fin 3) (z : ℂ) : ℝ := planarSign p * (‖z - planarCenter 3 p‖ - planarRadius p)
 
 theorem mem_planarModel_of_circleSign {z : ℂ} (h : ∀ p : Fin 3, 0 ≤ circleSign p z) :
@@ -287,8 +245,8 @@ theorem circleSign_port_aux (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 �
       convert (show 4 / 9 + k ≤ ‖w - ((A / (9 / 4 - 9) : ℝ) : ℂ)‖ by
         push_cast at h ⊢; linarith) using 4
       ring
-    have hn := normSq_ge_of_norm_ge (by positivity) hR
-    rw [normSq_sub_ofReal] at hn
+    have hn := Complex.normSq_ge_of_norm_ge (by positivity) hR
+    rw [Complex.normSq_sub_ofReal] at hn
     have e : circleSign (sidePort l t) (hostChart l w) =
         3 - ‖((planarCenter 3 l : ℝ) : ℂ) + w⁻¹‖ := by
       simp only [circleSign, planarSign, planarRadius, hp, ↓reduceIte, hostChart, hl,
@@ -298,15 +256,15 @@ theorem circleSign_port_aux (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 �
     simp only [hl, ↓reduceIte, mul_zero]
     have hns := Complex.normSq_nonneg w
     refine ⟨?_, ?_, ?_⟩
-    · have := norm_add_inv_le_of (-A) 3 hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+    · have := (DifferentialGeometry.Analysis.norm_add_inv_le_iff (-A) 3 (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
       push_cast at this ⊢
       linarith
     · intro _
-      have := norm_add_inv_le_of (-A) 3 hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+      have := (DifferentialGeometry.Analysis.norm_add_inv_le_iff (-A) 3 (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
       push_cast at this ⊢
       linarith
     · intro hk'
-      have := norm_add_inv_lt_of (-A) 3 hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+      have := (DifferentialGeometry.Analysis.norm_add_inv_lt_iff (-A) 3 (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
       push_cast at this ⊢
       linarith
   · simp only [innerData] at h
@@ -326,8 +284,8 @@ theorem circleSign_port_aux (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 �
       convert (show 2 / 35 + k ≤ ‖w - ((A / (9 - 1 / 4) : ℝ) : ℂ)‖ by
         push_cast at h ⊢; linarith) using 4
       ring
-    have hn := normSq_ge_of_norm_ge (by positivity) hR
-    rw [normSq_sub_ofReal] at hn
+    have hn := Complex.normSq_ge_of_norm_ge (by positivity) hR
+    rw [Complex.normSq_sub_ofReal] at hn
     have e : circleSign (sidePort l t) (hostChart l w) =
         ‖((-A : ℝ) : ℂ) + w⁻¹‖ - 1 / 2 := by
       simp only [circleSign, planarSign, planarRadius, hp, ↓reduceIte, hostChart, hl, one_mul]
@@ -339,13 +297,13 @@ theorem circleSign_port_aux (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 �
     simp only [hl, ↓reduceIte, mul_zero]
     have hns := Complex.normSq_nonneg w
     refine ⟨?_, ?_, ?_⟩
-    · have := le_norm_add_inv_of (-A) (1 / 2) hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+    · have := (DifferentialGeometry.Analysis.le_norm_add_inv_iff (-A) (1 / 2) (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
       linarith
     · intro _
-      have := le_norm_add_inv_of (-A) (1 / 2) hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+      have := (DifferentialGeometry.Analysis.le_norm_add_inv_iff (-A) (1 / 2) (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
       linarith
     · intro hk'
-      have := lt_norm_add_inv_of (-A) (1 / 2) hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+      have := (DifferentialGeometry.Analysis.lt_norm_add_inv_iff (-A) (1 / 2) (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
       linarith
 
 theorem fin3_cases (l : Fin 3) (t : Bool) (p : Fin 3) :

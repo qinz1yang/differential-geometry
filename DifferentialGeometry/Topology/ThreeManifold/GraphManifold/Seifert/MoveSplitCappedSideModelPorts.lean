@@ -115,6 +115,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Analysis.Complex.Inversion
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -184,10 +185,6 @@ theorem planarCollarFormula_mem_outerCollarRegion (p : Fin 3) (θ : Circle) {s :
   rw [planarSign_mul_collar p θ hs0 (by linarith)]
   linarith
 
-theorem abs_le_of_mul_self_le {x r : ℝ} (hr : 0 ≤ r) (h : x * x ≤ r * r) : |x| ≤ r := by
-  rw [abs_le]
-  constructor <;> nlinarith
-
 theorem three_lt_stripLevel_of_margin (l : Fin 3) (w : ℂ) {σ : ℝ} (hW : |w.im| ≤ 1)
     (hm : 1 / 100 ≤ σ * (stripCenter l * stripBump w.im - w.re)) :
     3 < σ * stripLevel l w := by
@@ -200,20 +197,6 @@ theorem three_lt_stripLevel_of_margin (l : Fin 3) (w : ℂ) {σ : ℝ} (hW : |w.
     linarith
   nlinarith
 
-theorem inv_re_im_bound {u : ℂ} (hu : u ≠ 0) {C R : ℝ} (hR : 0 ≤ R)
-    (h : 1 - 2 * C * u.re ≤ (R ^ 2 - C ^ 2) * Complex.normSq u) :
-    |(u⁻¹).re - C| ≤ R ∧ |(u⁻¹).im| ≤ R := by
-  have hnorm : ‖(-(C : ℂ)) + u⁻¹‖ ≤ R := by
-    simpa only [Complex.ofReal_neg] using
-      (DifferentialGeometry.Analysis.norm_add_inv_le_iff (-C) R hR hu).mpr (by nlinarith)
-  constructor
-  · have hre := (Complex.abs_re_le_norm ((-(C : ℂ)) + u⁻¹)).trans hnorm
-    convert hre using 2
-    simp only [Complex.add_re, Complex.neg_re, Complex.ofReal_re]
-    ring
-  · have him := (Complex.abs_im_le_norm ((-(C : ℂ)) + u⁻¹)).trans hnorm
-    simpa only [Complex.add_im, Complex.neg_im, Complex.ofReal_im, neg_zero, zero_add] using him
-
 theorem three_lt_of_inv_bound (l : Fin 3) (w : ℂ) {C R σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (h1 : |w.re - C| ≤ R) (h2 : |w.im| ≤ R) (hR : R ≤ 1 / 2)
     (hm : 1 / 100 + R ≤ σ * (stripCenter l - C)) : 3 < σ * stripLevel l w := by
@@ -222,11 +205,6 @@ theorem three_lt_of_inv_bound (l : Fin 3) (w : ℂ) {C R σ : ℝ} (hσ : σ = 1
   rw [hB, mul_one]
   have h1' := abs_le.mp h1
   rcases hσ with rfl | rfl <;> linarith [h1'.1, h1'.2]
-
-theorem normSq_sub_real (z : ℂ) (c : ℝ) :
-    Complex.normSq (z - c) = (z.re - c) * (z.re - c) + z.im * z.im := by
-  rw [Complex.normSq_apply]
-  simp
 
 theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     (hz : z ∈ outerCollarRegion (sidePort l t)) :
@@ -245,15 +223,15 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
   · simp only [sidePort, planarSign, planarRadius, planarCenter] at hz'
     norm_num at hz'
     have hn := hsq _ _ (by norm_num) (show ‖z - ((3 / 2 : ℝ) : ℂ)‖ ≤ 5 / 8 by push_cast; linarith)
-    rw [normSq_sub_real] at hn
+    rw [Complex.normSq_sub_real] at hn
     have him : z.im * z.im ≤ (5 / 8) * (5 / 8) := by nlinarith [mul_self_nonneg (z.re - 3 / 2)]
     have hre : (z.re - 3 / 2) * (z.re - 3 / 2) ≤ (5 / 8) * (5 / 8) := by
       nlinarith [mul_self_nonneg z.im]
-    have hre' := abs_le.mp (abs_le_of_mul_self_le (by norm_num) hre)
+    have hre' := abs_le.mp (abs_le_of_sq_le_sq (a := z.re - 3 / 2) (b := 5 / 8) (by rw [sq, sq]; exact hre) (by norm_num))
     refine ⟨by simp, ?_⟩
     rw [hostInv_of_zero (by simp)]
     refine three_lt_stripLevel_of_margin _ z ?_ ?_
-    · linarith [abs_le_of_mul_self_le (by norm_num) him]
+    · linarith [abs_le_of_sq_le_sq (a := z.im) (b := 5 / 8) (by rw [sq, sq]; exact him) (by norm_num)]
     · simp only [stripCenter, sgnR]
       norm_num
       linarith [hre'.1]
@@ -261,15 +239,15 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     norm_num at hz'
     have hn := hsq _ _ (by norm_num) (show ‖z - ((-(3 / 2) : ℝ) : ℂ)‖ ≤ 5 / 8 by
       convert hz' using 2; push_cast; ring)
-    rw [normSq_sub_real] at hn
+    rw [Complex.normSq_sub_real] at hn
     have him : z.im * z.im ≤ (5 / 8) * (5 / 8) := by nlinarith [mul_self_nonneg (z.re + 3 / 2)]
     have hre : (z.re + 3 / 2) * (z.re + 3 / 2) ≤ (5 / 8) * (5 / 8) := by
       nlinarith [mul_self_nonneg z.im]
-    have hre' := abs_le.mp (abs_le_of_mul_self_le (by norm_num) hre)
+    have hre' := abs_le.mp (abs_le_of_sq_le_sq (a := z.re + 3 / 2) (b := 5 / 8) (by rw [sq, sq]; exact hre) (by norm_num))
     refine ⟨by simp, ?_⟩
     rw [hostInv_of_zero (by simp)]
     refine three_lt_stripLevel_of_margin _ z ?_ ?_
-    · linarith [abs_le_of_mul_self_le (by norm_num) him]
+    · linarith [abs_le_of_sq_le_sq (a := z.im) (b := 5 / 8) (by rw [sq, sq]; exact him) (by norm_num)]
     · simp only [stripCenter, sgnR]
       norm_num
       linarith [hre'.2]
@@ -284,8 +262,8 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
       rw [this] at hn
       simp at hn
       norm_num at hn
-    have hb := inv_re_im_bound hu (C := 96 / 385) (R := 184 / 385) (by norm_num) (by
-      rw [normSq_sub_real]
+    have hb := Complex.inv_re_im_bound hu (C := 96 / 385) (R := 184 / 385) (by norm_num) (by
+      rw [Complex.normSq_sub_real]
       simp only [Complex.sub_re, Complex.ofReal_re]
       nlinarith)
     dsimp only
@@ -297,7 +275,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     norm_num at hz'
     have hn := hsq _ _ (by norm_num) (show ‖z - ((-(3 / 2) : ℝ) : ℂ)‖ ≤ 5 / 8 by
       convert hz' using 2; push_cast; ring)
-    rw [normSq_sub_real] at hn
+    rw [Complex.normSq_sub_real] at hn
     have hc : planarCenter 3 (⟨1, by norm_num⟩ : Fin 3) = 3 / 2 := by simp [planarCenter]
     have hu : z - ((3 / 2 : ℝ) : ℂ) ≠ 0 := by
       intro h0
@@ -305,8 +283,8 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
       rw [this] at hn
       simp at hn
       norm_num at hn
-    have hb := inv_re_im_bound hu (C := -(192 / 551)) (R := 40 / 551) (by norm_num) (by
-      rw [normSq_sub_real]
+    have hb := Complex.inv_re_im_bound hu (C := -(192 / 551)) (R := 40 / 551) (by norm_num) (by
+      rw [Complex.normSq_sub_real]
       simp only [Complex.sub_re, Complex.ofReal_re]
       nlinarith)
     dsimp only
@@ -318,7 +296,7 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
     norm_num at hz'
     have hn := hsq _ _ (by norm_num) (show ‖z - ((3 / 2 : ℝ) : ℂ)‖ ≤ 5 / 8 by
       push_cast; linarith)
-    rw [normSq_sub_real] at hn
+    rw [Complex.normSq_sub_real] at hn
     have hc : planarCenter 3 (⟨2, by norm_num⟩ : Fin 3) = -(3 / 2) := by simp [planarCenter]
     have hu : z - ((-(3 / 2) : ℝ) : ℂ) ≠ 0 := by
       intro h0
@@ -326,8 +304,8 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
       rw [this] at hn
       simp at hn
       norm_num at hn
-    have hb := inv_re_im_bound hu (C := 192 / 551) (R := 40 / 551) (by norm_num) (by
-      rw [normSq_sub_real]
+    have hb := Complex.inv_re_im_bound hu (C := 192 / 551) (R := 40 / 551) (by norm_num) (by
+      rw [Complex.normSq_sub_real]
       simp only [Complex.sub_re, Complex.ofReal_re]
       nlinarith)
     dsimp only
@@ -346,8 +324,8 @@ theorem lt_sgnR_mul_stripLevel (l : Fin 3) (t : Bool) {z : ℂ}
       rw [this] at hn
       simp at hn
       norm_num at hn
-    have hb := inv_re_im_bound hu (C := -(96 / 385)) (R := 184 / 385) (by norm_num) (by
-      rw [normSq_sub_real]
+    have hb := Complex.inv_re_im_bound hu (C := -(96 / 385)) (R := 184 / 385) (by norm_num) (by
+      rw [Complex.normSq_sub_real]
       simp only [Complex.sub_re, Complex.ofReal_re]
       nlinarith)
     dsimp only

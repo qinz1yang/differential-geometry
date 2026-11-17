@@ -31,29 +31,18 @@ theorem coneStep_nonneg (a b t : ℝ) : 0 ≤ timeCutoff a b t := Real.smoothTra
 
 theorem coneStep_le_one (a b t : ℝ) : timeCutoff a b t ≤ 1 := Real.smoothTransition.le_one _
 
-theorem monotone_coneStep (hab : a < b) : Monotone (timeCutoff a b) := fun s t hst =>
-  Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
-
 theorem hasDerivAt_coneStep (a b t : ℝ) :
     HasDerivAt (timeCutoff a b) (deriv (timeCutoff a b) t) t :=
   ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).differentiable (by simp) t).hasDerivAt
 
 theorem deriv_coneStep_nonneg (hab : a < b) (t : ℝ) : 0 ≤ deriv (timeCutoff a b) t :=
-  (monotone_coneStep hab).deriv_nonneg
+  (Analysis.Parabolic.Energy.monotone_timeCutoff hab).deriv_nonneg
 
 theorem deriv_coneStep_eq_zero_of_lt (hab : a < b) {t : ℝ} (ht : b < t) :
     deriv (timeCutoff a b) t = 0 := by
   have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 1 := by
     filter_upwards [Ioi_mem_nhds ht] with s hs
     exact coneStep_eq_one hab (le_of_lt hs)
-  rw [h.deriv_eq]
-  simp
-
-theorem deriv_coneStep_eq_zero_of_gt (hab : a < b) {t : ℝ} (ht : t < a) :
-    deriv (timeCutoff a b) t = 0 := by
-  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 0 := by
-    filter_upwards [Iio_mem_nhds ht] with s hs
-    exact coneStep_eq_zero hab (le_of_lt hs)
   rw [h.deriv_eq]
   simp
 

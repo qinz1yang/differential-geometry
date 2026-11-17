@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPoints
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
+public import DifferentialGeometry.Analysis.Complex.Inversion
+public import DifferentialGeometry.Analysis.Complex.NormSq
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -99,7 +101,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
       ring
     have hn : Complex.normSq (w - ((-(4 / 27) * A : ℝ) : ℂ)) ≤ (4 / 9) ^ 2 := by
       rw [← _root_.Complex.sq_norm]; exact pow_le_pow_left₀ (norm_nonneg _) hR 2
-    rw [normSq_sub_ofReal] at hn
+    rw [Complex.normSq_sub_ofReal] at hn
     have e : circleSign (sidePort l t) (hostChart l w) =
         3 - ‖((planarCenter 3 l : ℝ) : ℂ) + w⁻¹‖ := by
       simp only [circleSign, planarSign, planarRadius, hp, ↓reduceIte, hostChart, hl,
@@ -107,7 +109,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
       ring
     rw [e, hcl]
     have hns := Complex.normSq_nonneg w
-    have := le_norm_add_inv_of (-A) 3 hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+    have := (DifferentialGeometry.Analysis.le_norm_add_inv_iff (-A) 3 (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
     push_cast at this ⊢
     linarith
   · simp only [innerData] at h
@@ -129,7 +131,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
       ring
     have hn : Complex.normSq (w - (((4 / 35) * A : ℝ) : ℂ)) ≤ (2 / 35) ^ 2 := by
       rw [← _root_.Complex.sq_norm]; exact pow_le_pow_left₀ (norm_nonneg _) hR 2
-    rw [normSq_sub_ofReal] at hn
+    rw [Complex.normSq_sub_ofReal] at hn
     have e : circleSign (sidePort l t) (hostChart l w) =
         ‖((-A : ℝ) : ℂ) + w⁻¹‖ - 1 / 2 := by
       simp only [circleSign, planarSign, planarRadius, hp, ↓reduceIte, hostChart, hl, one_mul]
@@ -139,7 +141,7 @@ theorem circleSign_port_nonpos (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 
       ring
     rw [e]
     have hns := Complex.normSq_nonneg w
-    have := norm_add_inv_le_of (-A) (1 / 2) hw0 (by norm_num) (by rw [neg_sq, hA2]; nlinarith)
+    have := (DifferentialGeometry.Analysis.norm_add_inv_le_iff (-A) (1 / 2) (by norm_num) hw0).mpr (by rw [neg_sq, hA2]; nlinarith)
     linarith
 
 theorem three_lt_of_inside_port (l : Fin 3) (t : Bool) {w : ℂ} (hw : l.val ≠ 0 → w ≠ 0)

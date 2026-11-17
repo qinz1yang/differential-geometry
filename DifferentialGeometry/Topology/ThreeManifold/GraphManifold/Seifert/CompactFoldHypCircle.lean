@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
 @[expose] public section
 
@@ -33,16 +35,12 @@ theorem hcirc_zero : hcirc v z 0 = z := by
   rw [hcirc, ofReal_zero, zero_mul, Complex.exp_zero, mul_one,
     mobInv_mob (normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv hz)]
 
-theorem norm_mob_mul_exp_lt (t : ℝ) : ‖Complex.diskMoebius v z * exp ((t : ℂ) * I)‖ < 1 := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
-  exact Complex.norm_diskMoebius_lt_one hv hz
-
 theorem norm_hcirc_lt_one (t : ℝ) : ‖hcirc v z t‖ < 1 :=
-  norm_mobInv_lt_one hv (norm_mob_mul_exp_lt hv hz t)
+  norm_mobInv_lt_one hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t)
 
 theorem mob_hcirc (t : ℝ) : Complex.diskMoebius v (hcirc v z t) = Complex.diskMoebius v z * exp ((t : ℂ) * I) :=
   mob_mobInv (normSq_lt_one_of_norm_lt hv).ne
-    (one_add_conj_mul_ne_zero hv (norm_mob_mul_exp_lt hv hz t))
+    (one_add_conj_mul_ne_zero hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t))
 
 theorem norm_mob_hcirc (t : ℝ) : ‖Complex.diskMoebius v (hcirc v z t)‖ = ‖Complex.diskMoebius v z‖ := by
   rw [mob_hcirc hv hz, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
@@ -136,31 +134,6 @@ theorem differentiableAt_comp_hcirc {f : ℂ → ℝ} (hf : ContDiffAt ℝ ∞ f
 
 end Disc
 
-theorem hasDerivAt_norm_mob_circle {q m : ℂ} (h : 1 - conj q * m ≠ 0) (hne : Complex.diskMoebius q m ≠ 0) :
-    HasDerivAt (fun t : ℝ => ‖Complex.diskMoebius q (m * exp ((t : ℂ) * I))‖)
-      ((conj q * m).im * (1 - normSq q) * (1 - normSq m) /
-        (normSq (1 - conj q * m) ^ 2 * ‖Complex.diskMoebius q m‖)) 0 := by
-  have hn : HasDerivAt (fun t : ℝ => normSq (Complex.diskMoebius q (m * exp ((t : ℂ) * I))))
-      (2 * (conj q * m).im * (1 - normSq q) * (1 - normSq m) /
-        normSq (1 - conj q * m) ^ 2) 0 := by
-    simpa only [Complex.diskMoebius, Complex.diskMoebius] using
-      DifferentialGeometry.Geometry.Hyperbolic.Complex.diskMoebius_hasDerivAt_norm_circle
-        (p := q) (W := m) h
-  have h0 : normSq (Complex.diskMoebius q (m * exp (((0 : ℝ) : ℂ) * I))) ≠ 0 := by
-    simpa using normSq_eq_zero.not.2 hne
-  have hs := hn.sqrt h0
-  have e : (fun t : ℝ => ‖Complex.diskMoebius q (m * exp ((t : ℂ) * I))‖) =
-      fun t : ℝ => Real.sqrt (normSq (Complex.diskMoebius q (m * exp ((t : ℂ) * I)))) := by
-    funext t
-    rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  rw [e]
-  refine hs.congr_deriv ?_
-  simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-  rw [Complex.normSq_eq_norm_sq (Complex.diskMoebius q m), Real.sqrt_sq (norm_nonneg _)]
-  have hm : ‖Complex.diskMoebius q m‖ ≠ 0 := norm_ne_zero_iff.2 hne
-  have hN : normSq (1 - conj q * m) ≠ 0 := normSq_eq_zero.not.2 h
-  field_simp
-
 theorem hasDerivAt_norm_mob_hcirc {v z a : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) (ha : ‖a‖ < 1)
     (hne : Complex.diskMoebius a z ≠ 0) :
     HasDerivAt (fun t : ℝ => ‖Complex.diskMoebius a (hcirc v z t)‖)
@@ -175,18 +148,10 @@ theorem hasDerivAt_norm_mob_hcirc {v z a : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖
   have hne' : Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z) ≠ 0 := by
     rw [← norm_ne_zero_iff, hnn]
     exact norm_ne_zero_iff.2 hne
-  have h := hasDerivAt_norm_mob_circle h1 hne'
+  have h := Complex.hasDerivAt_norm_diskMoebius_circle h1 hne'
   rw [hnn] at h
   refine h.congr_of_eventuallyEq ?_
   exact Eventually.of_forall fun t => norm_mob_hcirc_other hv hz ha t
-
-theorem hasDerivAt_canonForm {d : ℝ → ℝ} {d' τ : ℝ} (hd : HasDerivAt d d' 0)
-    (hden : 1 - d 0 * τ ≠ 0) :
-    HasDerivAt (fun t => (d t - τ) / (1 - d t * τ)) ((1 - τ ^ 2) / (1 - d 0 * τ) ^ 2 * d') 0 := by
-  have h := (hd.sub_const τ).div ((hd.mul_const τ).const_sub 1) hden
-  refine h.congr_deriv ?_
-  field_simp
-  ring
 
 theorem hasDerivAt_halfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ} {z : ℂ}
     {γ : ℝ → ℂ} (hγ0 : γ 0 = z) (hγ : DifferentiableAt ℝ γ 0)

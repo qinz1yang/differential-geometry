@@ -346,6 +346,11 @@ def diskAutomorphismCircle (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) 
 theorem coe_diskAutomorphismCircle_apply (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1)
     (z : Circle) : (diskAutomorphismCircle a η ha hη z : ℂ) = η * diskMoebius a z := rfl
 
+theorem norm_diskMoebius_mul_exp_lt {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) (t : ℝ) :
+    ‖diskMoebius v z * exp ((t : ℂ) * I)‖ < 1 := by
+  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+  exact norm_diskMoebius_lt_one hv hz
+
 end Complex
 
 end

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
     have := tOneThree_pos_sph hs
     positivity
   · rw [deriv_coneStep_eq_zero_of_lt hwlt h, zero_mul]
-  · rw [deriv_coneStep_eq_zero_of_gt hwlt h, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt h, zero_mul]
 
 theorem contDiffAt_sphAngleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ σ.sphDomOne)
     (hz0 : z ∈ σ.sphDomZero) (hψ : 0 < ‖z‖ + z.re)

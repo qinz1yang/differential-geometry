@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Calculus.Deriv.Mobius
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -64,13 +66,6 @@ theorem hasDerivAt_norm_mob_hcirc_coord {v z a u : ℂ} (hu : ‖u‖ = 1) (hv :
   refine h.congr_deriv ?_
   rw [e1, e2, Complex.mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]
   ring
-
-theorem contDiffAt_normSq_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
-    ContDiffAt ℝ ∞ (fun u => normSq (f u)) z := by
-  have hr : ContDiffAt ℝ ∞ (fun u => (f u).re) z := reCLM.contDiff.contDiffAt.comp z hf
-  have hi : ContDiffAt ℝ ∞ (fun u => (f u).im) z := imCLM.contDiff.contDiffAt.comp z hf
-  simp only [normSq_apply]
-  exact (hr.mul hr).add (hi.mul hi)
 
 variable (σ : CompactShape)
 
@@ -149,7 +144,7 @@ theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 
   have hden : 1 - ‖Complex.diskMoebius (vtx σ j) (hcirc v z 0)‖ * tau σ j ≠ 0 := by
     rw [hd0]
     nlinarith
-  have hc := hasDerivAt_canonForm hdd hden
+  have hc := DifferentialGeometry.Analysis.HasDerivAt.sub_div_one_sub_mul hdd hden
   have hm := Complex.norm_diskMoebius_lt_one hv hz
   have hm2 : 0 < 1 - normSq (Complex.diskMoebius v z) := by
     have := normSq_lt_one_of_norm_lt hm
@@ -465,14 +460,14 @@ theorem sideTwo_eq_g {z : ℂ} (hz : ‖z‖ < 1) :
 
 omit h in
 theorem contDiffAt_gOne (z : ℂ) : ContDiffAt ℝ ∞ (gOne σ) z :=
-  (contDiffAt_normSq_comp (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id))).div_const _
+  (Complex.contDiffAt_normSq_comp (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id))).div_const _
 
 omit h in
 theorem contDiffAt_gZero (z : ℂ) : ContDiffAt ℝ ∞ (gZero σ) z :=
-  (contDiffAt_normSq_comp (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id))).div_const _
+  (Complex.contDiffAt_normSq_comp (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id))).div_const _
 
 theorem contDiffAt_gTwo {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ (gTwo σ) z :=
-  (contDiffAt_normSq_comp (contDiffAt_const.sub (contDiffAt_const.mul
+  (Complex.contDiffAt_normSq_comp (contDiffAt_const.sub (contDiffAt_const.mul
     (contDiffAt_rotTwo h hz)))).div_const _
 
 theorem angleOneAtOne_eq {z : ℂ} (hz : ‖z‖ < 1) : angleOneAtOne σ z =
