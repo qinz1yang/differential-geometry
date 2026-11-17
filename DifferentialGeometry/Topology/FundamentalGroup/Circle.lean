@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Topology.Covering.AddCircle
@@ -74,5 +75,10 @@ noncomputable def fundamentalGroupProdCircleEquivIntOfSimplyConnected
     FundamentalGroup (X × Circle) (x, 1) ≃* Multiplicative ℤ :=
   (fundamentalGroupProdRightEquivOfSimplyConnected x (1 : Circle)).trans
     fundamentalGroupCircleEquivInt
+
+theorem isCyclic_fundamentalGroup_circle (u : Circle) : IsCyclic (FundamentalGroup Circle u) :=
+  isCyclic_of_surjective ((fundamentalGroupMulEquivOfHomotopyEquiv
+    (Homeomorph.mulLeft u).toHomotopyEquiv 1 u (mul_one u)).symm.trans
+      fundamentalGroupCircleEquivInt).symm (MulEquiv.surjective _)
 
 end DifferentialGeometry.Topology

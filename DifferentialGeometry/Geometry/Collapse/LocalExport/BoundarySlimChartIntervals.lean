@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFrontierImageFinite
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSlabsCompact
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
+public import DifferentialGeometry.Topology.Sets.Basic
 
 @[expose] public section
 
@@ -19,21 +20,6 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-theorem compl_interior_subset_closure_interior {X : Type*} [TopologicalSpace X] {P : Set X}
-    (hP : IsClosed P) : (interior P)ᶜ ⊆ closure (interior (interior P)ᶜ) := by
-  intro p hp
-  rw [_root_.mem_closure_iff]
-  intro N hN hpN
-  by_contra hne
-  have hN0 : N ∩ interior (interior P)ᶜ = ∅ := not_nonempty_iff_eq_empty.mp hne
-  have hNP : N ⊆ P := by
-    intro q hq
-    by_contra hqP
-    have hq' : q ∈ interior (interior P)ᶜ :=
-      mem_interior.mpr ⟨Pᶜ, fun y hy hyi => hy (interior_subset hyi), hP.isOpen_compl, hqP⟩
-    exact (eq_empty_iff_forall_notMem.mp hN0) q ⟨hq, hq'⟩
-  exact hp (mem_interior.mpr ⟨N, hNP, hN, hpN⟩)
 
 theorem image_subset_closure_relInterior {X H : Type*} [TopologicalSpace X] [TopologicalSpace H]
     {f : X → H} {U : Set X} {Bs : Set H} (hU : IsOpen U) (hcont : ContinuousOn f U)

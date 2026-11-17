@@ -5,6 +5,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
+public import DifferentialGeometry.Topology.Algebra.Group.Commutative
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.PushoutI
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 
 @[expose] public section
 
@@ -20,43 +23,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-section Algebra
-variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Monoid (G i)] [Monoid H]
-  {φ : ∀ i, H →* G i}
-
-theorem pushoutI_base_surjective (hφ : ∀ i, Function.Surjective (φ i)) :
-    Function.Surjective (Monoid.PushoutI.base φ) := by
-  intro x
-  induction x using Monoid.PushoutI.induction_on with
-  | of i g =>
-    obtain ⟨h, rfl⟩ := hφ i g
-    exact ⟨h, (Monoid.PushoutI.of_apply_eq_base φ i h).symm⟩
-  | base h => exact ⟨h, rfl⟩
-  | mul x y hx hy =>
-    obtain ⟨a, rfl⟩ := hx
-    obtain ⟨b, rfl⟩ := hy
-    exact ⟨a * b, map_mul _ a b⟩
-
-theorem mul_comm_of_surjective_monoidHom {A B : Type*} [Monoid A] [Monoid B] (f : A →* B)
-    (hf : Function.Surjective f) (hA : ∀ x y : A, x * y = y * x) (x y : B) :
-    x * y = y * x := by
-  obtain ⟨x, rfl⟩ := hf x
-  obtain ⟨y, rfl⟩ := hf y
-  rw [← map_mul, hA, map_mul]
-
-theorem pushoutI_commutative_of_surjective (hH : ∀ x y : H, x * y = y * x)
-    (hφ : ∀ i, Function.Surjective (φ i)) (a b : Monoid.PushoutI φ) : a * b = b * a := by
-  obtain ⟨x, rfl⟩ := pushoutI_base_surjective hφ a
-  obtain ⟨y, rfl⟩ := pushoutI_base_surjective hφ b
-  rw [← map_mul, hH, map_mul]
-
-theorem pushoutI_of_surjective (hφ : ∀ i, Function.Surjective (φ i)) (i : ι) :
-    Function.Surjective (Monoid.PushoutI.of (φ := φ) i) := by
-  intro x
-  obtain ⟨h, rfl⟩ := pushoutI_base_surjective hφ x
-  exact ⟨φ i h, Monoid.PushoutI.of_apply_eq_base φ i h⟩
-
-end Algebra
 
 section FundamentalGroup
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
@@ -102,11 +68,6 @@ theorem PlanarBase.simplyConnectedSpace_one (B : PlanarBase.{u} 1) :
     (convex_closedBall 0 3).contractibleSpace (Metric.nonempty_closedBall.2 (by norm_num))
   have : ContractibleSpace B.surface.Carrier := he.toHomotopyEquiv.contractibleSpace
   infer_instance
-
-theorem isCyclic_fundamentalGroup_circle (u : Circle) : IsCyclic (FundamentalGroup Circle u) :=
-  isCyclic_of_surjective ((fundamentalGroupMulEquivOfHomotopyEquiv
-    (Homeomorph.mulLeft u).toHomotopyEquiv 1 u (mul_one u)).symm.trans
-      fundamentalGroupCircleEquivInt).symm (MulEquiv.surjective _)
 
 namespace ProductFibredPiece
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
@@ -640,11 +601,11 @@ theorem mul_comm_of_surjective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSep
   have hbij := G.bijective_seamTorusIn j _ hinter torusBase
   have hH : ∀ x y : FundamentalGroup (↑(G.leftRegion j ∩ G.rightRegion j))
       (overlapBasepoint _ _ _ (G.seamTorus_mem_inter j torusBase)), x * y = y * x :=
-    mul_comm_of_surjective_monoidHom _ hbij.2 torus_mul_comm
+    DifferentialGeometry.Algebra.Group.mul_comm_of_surjective_monoidHom _ hbij.2 torus_mul_comm
   let e := G.seamVanKampen j h torusBase
   obtain ⟨a, rfl⟩ := e.surjective a
   obtain ⟨b, rfl⟩ := e.surjective b
-  rw [← map_mul, pushoutI_commutative_of_surjective hH (G.surjective_seamAmalgamation j h hl hr),
+  rw [← map_mul, Monoid.PushoutI.commutative_of_surjective hH (G.surjective_seamAmalgamation j h hl hr),
     map_mul]
 
 theorem surjective_seamTorus_of_twoSolidTori (hext : G.externalCount = 0)
@@ -685,7 +646,7 @@ theorem isCyclic_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCo
     exact isCyclic_of_surjective (MulEquiv.ofBijective _ (hf y)).symm (MulEquiv.surjective _)
   exact isCyclic_of_surjective ((G.seamVanKampen j h torusBase).toMonoidHom.comp
     (Monoid.PushoutI.of false)) ((G.seamVanKampen j h torusBase).surjective.comp
-      (pushoutI_of_surjective (G.surjective_seamAmalgamation j h hl hr) false))
+      (Monoid.PushoutI.of_surjective (G.surjective_seamAmalgamation j h hl hr) false))
 
 end TorusPresentation
 

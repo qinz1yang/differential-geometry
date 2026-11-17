@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -69,43 +70,6 @@ private lemma one_mem_Ioo_oneEighth_three : (1 : ℝ) ∈ Ioo (1 / 8 : ℝ) 3 :=
 private lemma one_mem_Icc_oneFifth_two : (1 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 :=
   ⟨by norm_num1, by norm_num1⟩
 
-section Generic
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
-
-theorem image_frontier_subset_frontier_image (j : PartialDiffeomorph I I N M ∞) {D : Set N}
-    (hD : IsClosed D) (hDs : D ⊆ j.source) :
-    (j : N → M) '' frontier D ⊆ frontier ((j : N → M) '' D) := by
-  rintro _ ⟨x, hx, rfl⟩
-  have hxD : x ∈ D := hD.frontier_subset hx
-  refine ⟨subset_closure ⟨x, hxD, rfl⟩, fun hint => hx.2 ?_⟩
-  let T := interior ((j : N → M) '' D)
-  have hO : IsOpen (j.source ∩ (j : N → M) ⁻¹' T) :=
-    j.contMDiffOn.continuousOn.isOpen_inter_preimage j.open_source isOpen_interior
-  refine interior_maximal ?_ hO ⟨hDs hxD, hint⟩
-  rintro y ⟨hys, hyT⟩
-  obtain ⟨z, hz, hzy⟩ := interior_subset hyT
-  rwa [← j.injOn (hDs hz) hys hzy]
-
-theorem exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j : PartialDiffeomorph I I N M ∞) (n : N)
-    (H₁ : Diffeomorph I I M M ∞) {η : M → ℝ} {S : Set M} (hS : S ⊆ η ⁻¹' Ioo (1 / 8) 3)
-    (hfix : ∀ x, x ∉ S → H₁ x = x) (hn : η (j n) < 1 / 8) {D : Set N}
-    (himg : H₁ '' ((j : N → M) '' D) = {x | η x ≤ 1}) :
-    ∃ j₁ : PartialDiffeomorph I I N M ∞, j₁.source = j.source ∧ (∀ x, j₁ x = H₁ (j x)) ∧
-      j₁ n = j n ∧ (j₁ : N → M) '' D = {x | η x ≤ 1} := by
-  refine ⟨j.trans H₁.toPartialDiffeomorph, ?_, fun x => rfl, ?_, ?_⟩
-  · rw [PartialDiffeomorph.trans_source]
-    change j.source ∩ (j : N → M) ⁻¹' univ = j.source
-    rw [preimage_univ, inter_univ]
-  · exact hfix (j n) (fun h => absurd (hS h).1 (not_lt.mpr hn.le))
-  · change ((H₁ : M → M) ∘ (j : N → M)) '' D = _
-    rw [image_comp]
-    exact himg
-
-end Generic
 
 section Single
 
@@ -291,7 +255,7 @@ theorem exists_core_sublevel_isotopy_of_source_collar {N : Type*} [TopologicalSp
   have hfrU : frontier DN ⊆ U := by
     intro x hx
     have hxs : x ∈ j.source := hDNs (hDNc.frontier_subset hx)
-    have hjx : j x ∈ Wc := hfrWc (image_frontier_subset_frontier_image j hDNc hDNs ⟨x, hx, rfl⟩)
+    have hjx : j x ∈ Wc := hfrWc (DifferentialGeometry.Topology.PartialDiffeomorph.image_frontier_subset_frontier_image j hDNc hDNs ⟨x, hx, rfl⟩)
     obtain ⟨y, ⟨hyO, hys⟩, hyx⟩ := hWcO hjx
     rw [j.injOn hys hxs hyx] at hyO
     exact ⟨hyO, hxs, hjx⟩
@@ -396,7 +360,7 @@ theorem eventually_exists_core_sublevel_representation
     have h := (abs_lt.mp (hclose (j i n))).2
     rw [dist_self, sub_zero] at h
     linarith only [h, he]
-  obtain ⟨j₁, hjrest⟩ := exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j i) n (Hs 1)
+  obtain ⟨j₁, hjrest⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j i) n (Hs 1)
     hSrest.2.1 (fun x hx => (hSrest.2.2 1 x hx).1) hn hHsrest.2.2.2.2
   exact ⟨j₁, hjrest.1.trans (hj i), hjrest.2.2.1, ⟨Hs 1, hjrest.2.1⟩, hjrest.2.2.2,
     radial_sublevel_clauses (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad

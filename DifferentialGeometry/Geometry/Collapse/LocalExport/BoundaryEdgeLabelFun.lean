@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFun
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
+public import DifferentialGeometry.Topology.Sets.Basic
 
 @[expose] public section
 
@@ -60,25 +61,6 @@ theorem Ioo_label_subset (e : Bool) {t : ℝ} (ht : t ∈ Ioo (slimLabelLo e)
     exact ⟨ht.1, by linarith [ht.2]⟩
   · simp only [slimLabelLo, slimLabelHi] at ht
     exact ⟨by linarith [ht.1], ht.2⟩
-
-theorem pointwise_sign_of_fibre {W' H' : Type*} {X : Set W'} {f : W' → H'} {R P : Set W'}
-    (hRP : Disjoint R P) {h : ℝ} {y : H'} {p : W'} (hp : p ∈ X ∩ f ⁻¹' {y})
-    (h1 : h < 0 ↔ X ∩ f ⁻¹' {y} ⊆ R) (h2 : h = 0 ↔ X ∩ f ⁻¹' {y} ⊆ P)
-    (h3 : 0 < h ↔ X ∩ f ⁻¹' {y} ⊆ (R ∪ P)ᶜ) :
-    (h < 0 ↔ p ∈ R) ∧ (h = 0 ↔ p ∈ P) ∧ (0 < h ↔ p ∉ R ∪ P) := by
-  rcases lt_trichotomy h 0 with hlt | heq | hgt
-  · have hpR : p ∈ R := h1.mp hlt hp
-    refine ⟨⟨fun _ => hpR, fun _ => hlt⟩, ⟨fun h0 => absurd h0 hlt.ne, fun hpP => ?_⟩,
-      ⟨fun hg => absurd hg hlt.not_gt, fun hn => absurd (Or.inl hpR) hn⟩⟩
-    exact absurd hpP (Set.disjoint_left.mp hRP hpR)
-  · have hpP : p ∈ P := h2.mp heq hp
-    exact ⟨⟨fun hl => absurd heq hl.ne, fun hpR => absurd hpR (Set.disjoint_right.mp hRP hpP)⟩,
-      ⟨fun _ => hpP, fun _ => heq⟩,
-      ⟨fun hg => absurd heq hg.ne', fun hn => absurd (Or.inr hpP) hn⟩⟩
-  · have hpn : p ∉ R ∪ P := h3.mp hgt hp
-    exact ⟨⟨fun hl => absurd hl hgt.not_gt, fun hpR => absurd (Or.inl hpR) hpn⟩,
-      ⟨fun h0 => absurd h0 hgt.ne', fun hpP => absurd (Or.inr hpP) hpn⟩,
-      ⟨fun _ => hpn, fun _ => hgt⟩⟩
 
 namespace BoundaryStageChainWithBounds
 

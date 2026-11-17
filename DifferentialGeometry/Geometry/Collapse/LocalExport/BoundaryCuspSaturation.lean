@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionApply
+public import DifferentialGeometry.Topology.Sets.Basic
 
 @[expose] public section
 
@@ -20,24 +21,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe u
 
-section Abstract
-
-variable {W H Y Z : Type*}
-
-theorem mem_of_factor (E : W → H) (π : H → Y) (J : H → Z)
-    (hJ : ∀ v w, π v = π w → J v = J w) (S : Set Z) {p q : W} (hp : J (E p) ∈ S)
-    (hpq : π (E q) = π (E p)) : J (E q) ∈ S := by
-  rw [hJ _ _ hpq]
-  exact hp
-
-theorem preimage_image_eq_of_factor (E : W → H) (π : H → Y) (J : H → Z)
-    (hJ : ∀ v w, π v = π w → J v = J w) (S : Set Z) :
-    (π ∘ E) ⁻¹' ((π ∘ E) '' {x | J (E x) ∈ S}) = {x | J (E x) ∈ S} := by
-  refine Subset.antisymm ?_ (subset_preimage_image _ _)
-  rintro q ⟨p, hp, hpq⟩
-  exact mem_of_factor E π J hJ S hp hpq.symm
-
-end Abstract
 
 section Encoding
 
@@ -129,7 +112,7 @@ theorem cuspFront_preimage_image (Q : Submodule ℝ (BlockSpace (fun _ : ι ⊕ 
       {x | 9 / 10 ≤ (augmentedBoundaryCoord b (E x)).2 ∧
         (augmentedBoundaryCoord b (E x)).1 =
           40 * (augmentedBoundaryCoord b (E x)).2} :=
-  preimage_image_eq_of_factor E Q.starProjection (augmentedBoundaryCoord b)
+  DifferentialGeometry.Topology.preimage_image_eq_of_factor E Q.starProjection (augmentedBoundaryCoord b)
     (fun _ _ h => augmentedBoundaryCoord_eq_of_starProjection_eq Q hQ b h)
     {z | 9 / 10 ≤ z.2 ∧ z.1 = 40 * z.2}
 

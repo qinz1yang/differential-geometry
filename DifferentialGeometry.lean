@@ -9999,6 +9999,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Weighted
 public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 public import DifferentialGeometry.Geometry.Curvature.BoundaryIntegral
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ComponentNorm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Intrinsic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.JetDifference
 public import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
@@ -22234,6 +22235,7 @@ public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 public import DifferentialGeometry.Topology.Algebra.Group.AmalgamatedProduct
 public import DifferentialGeometry.Topology.Algebra.Group.Bezout
 public import DifferentialGeometry.Topology.Algebra.Group.BezoutShift
+public import DifferentialGeometry.Topology.Algebra.Group.Commutative
 public import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
 public import DifferentialGeometry.Topology.Algebra.Group.Conjugacy
 public import DifferentialGeometry.Topology.Algebra.Group.CosetGrowth
@@ -22259,6 +22261,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGro
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.PushoutI
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
@@ -28801,6 +28804,7 @@ public import DifferentialGeometry.Topology.Sequences.RescalingFactor
 public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
+public import DifferentialGeometry.Topology.Sets.Basic
 public import DifferentialGeometry.Topology.Sets.RegularClosed
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.Simplex

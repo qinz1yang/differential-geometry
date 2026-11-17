@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -24,33 +25,17 @@ section Transport
 variable {M N : Type} [TopologicalSpace M] [ChartedSpace E3 M] [TopologicalSpace N]
   [ChartedSpace E3 N]
 
-theorem partialDiffeomorph_image_diffeomorph (Ψ : M ≃ₘ⟮I3, I3⟯ M)
-    (Ψ' : PartialDiffeomorph I3 I3 M N ∞) {A : Set M} (hA : A ⊆ Ψ'.source) :
-    Ψ '' A ⊆ (Ψ.symm.toPartialDiffeomorph.trans Ψ').source ∧
-      (Ψ.symm.toPartialDiffeomorph.trans Ψ') '' (Ψ '' A) = Ψ' '' A := by
-  have hap : ∀ a, (Ψ.symm.toPartialDiffeomorph.trans Ψ') (Ψ a) = Ψ' a := fun a => by
-    change Ψ' (Ψ.symm (Ψ a)) = Ψ' a
-    rw [Ψ.symm_apply_apply]
-  refine ⟨?_, ?_⟩
-  · rintro _ ⟨a, ha, rfl⟩
-    refine ⟨mem_univ _, ?_⟩
-    change Ψ.symm (Ψ a) ∈ Ψ'.source
-    rw [Ψ.symm_apply_apply]
-    exact hA ha
-  · rw [image_image]
-    exact image_congr fun a _ => hap a
-
 theorem pointSoulCoreSublevel_image (Ψ : M ≃ₘ⟮I3, I3⟯ M) {A : Set M}
     (h : PointSoulCoreSublevel N A) : PointSoulCoreSublevel N (Ψ '' A) := by
   obtain ⟨F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀, hT₀, Ψ', hs, hi, hr⟩ := h
-  obtain ⟨hs', hi'⟩ := partialDiffeomorph_image_diffeomorph Ψ Ψ' hs
+  obtain ⟨hs', hi'⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.image_diffeomorph Ψ Ψ' hs
   exact ⟨F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀, hT₀,
     Ψ.symm.toPartialDiffeomorph.trans Ψ', hs', hi'.trans hi, hr⟩
 
 theorem circleSoulCoreSublevel_image (Ψ : M ≃ₘ⟮I3, I3⟯ M) {A : Set M}
     (h : CircleSoulCoreSublevel N A) : CircleSoulCoreSublevel N (Ψ '' A) := by
   obtain ⟨F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀, hT₀, Ψ', hs, hi, hr⟩ := h
-  obtain ⟨hs', hi'⟩ := partialDiffeomorph_image_diffeomorph Ψ Ψ' hs
+  obtain ⟨hs', hi'⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.image_diffeomorph Ψ Ψ' hs
   exact ⟨F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀, hT₀,
     Ψ.symm.toPartialDiffeomorph.trans Ψ', hs', hi'.trans hi, hr⟩
 
@@ -58,7 +43,7 @@ theorem projectiveSoulCoreSublevel_image (Ψ : M ≃ₘ⟮I3, I3⟯ M) {A : Set 
     (h : ProjectiveSoulCoreSublevel N A) : ProjectiveSoulCoreSublevel N (Ψ '' A) := by
   obtain ⟨B, j1, j2, j3, j4, j5, j6, F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀,
     hT₀, Ψ', hs, hi, hr⟩ := h
-  obtain ⟨hs', hi'⟩ := partialDiffeomorph_image_diffeomorph Ψ Ψ' hs
+  obtain ⟨hs', hi'⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.image_diffeomorph Ψ Ψ' hs
   exact ⟨B, j1, j2, j3, j4, j5, j6, F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀,
     hT₀, Ψ.symm.toPartialDiffeomorph.trans Ψ', hs', hi'.trans hi, hr⟩
 
@@ -66,7 +51,7 @@ theorem kleinSoulCoreSublevel_image (Ψ : M ≃ₘ⟮I3, I3⟯ M) {A : Set M}
     (h : KleinSoulCoreSublevel N A) : KleinSoulCoreSublevel N (Ψ '' A) := by
   obtain ⟨B, j1, j2, j3, j4, j5, j6, F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀,
     hT₀, Ψ', hs, hi, hr⟩ := h
-  obtain ⟨hs', hi'⟩ := partialDiffeomorph_image_diffeomorph Ψ Ψ' hs
+  obtain ⟨hs', hi'⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.image_diffeomorph Ψ Ψ' hs
   exact ⟨B, j1, j2, j3, j4, j5, j6, F, i1, i2, i3, V, i4, i5, i6, i7, i8, i9, i10, D, hd, T₀,
     hT₀, Ψ.symm.toPartialDiffeomorph.trans Ψ', hs', hi'.trans hi, hr⟩
 

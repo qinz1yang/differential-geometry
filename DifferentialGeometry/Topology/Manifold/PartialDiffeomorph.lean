@@ -5,8 +5,10 @@ Authors: Bennett Chow, OpenAI
 -/
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -15,7 +17,71 @@ open Manifold Set Topology
 open scoped Manifold ContDiff
 noncomputable section
 
+
 namespace DifferentialGeometry.Topology.PartialDiffeomorph
+section Moved
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+
+theorem image_frontier_subset_frontier_image (j : _root_.PartialDiffeomorph I I N M ∞) {D : Set N}
+    (hD : IsClosed D) (hDs : D ⊆ j.source) :
+    (j : N → M) '' frontier D ⊆ frontier ((j : N → M) '' D) := by
+  rintro _ ⟨x, hx, rfl⟩
+  have hxD : x ∈ D := hD.frontier_subset hx
+  refine ⟨subset_closure ⟨x, hxD, rfl⟩, fun hint => hx.2 ?_⟩
+  let T := interior ((j : N → M) '' D)
+  have hO : IsOpen (j.source ∩ (j : N → M) ⁻¹' T) :=
+    j.contMDiffOn.continuousOn.isOpen_inter_preimage j.open_source isOpen_interior
+  refine interior_maximal ?_ hO ⟨hDs hxD, hint⟩
+  rintro y ⟨hys, hyT⟩
+  obtain ⟨z, hz, hzy⟩ := interior_subset hyT
+  rwa [← j.injOn (hDs hz) hys hzy]
+
+theorem exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp
+    (j : _root_.PartialDiffeomorph I I N M ∞) (n : N)
+    (H₁ : Diffeomorph I I M M ∞) {η : M → ℝ} {S : Set M} (hS : S ⊆ η ⁻¹' Ioo (1 / 8) 3)
+    (hfix : ∀ x, x ∉ S → H₁ x = x) (hn : η (j n) < 1 / 8) {D : Set N}
+    (himg : H₁ '' ((j : N → M) '' D) = {x | η x ≤ 1}) :
+    ∃ j₁ : _root_.PartialDiffeomorph I I N M ∞, j₁.source = j.source ∧ (∀ x, j₁ x = H₁ (j x)) ∧
+      j₁ n = j n ∧ (j₁ : N → M) '' D = {x | η x ≤ 1} := by
+  refine ⟨j.trans H₁.toPartialDiffeomorph, ?_, fun x => rfl, ?_, ?_⟩
+  · rw [_root_.PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_source]
+    change j.source ∩ (j : N → M) ⁻¹' univ = j.source
+    rw [preimage_univ, inter_univ]
+  · exact hfix (j n) (fun h => absurd (hS h).1 (not_lt.mpr hn.le))
+  · change ((H₁ : M → M) ∘ (j : N → M)) '' D = _
+    rw [image_comp]
+    exact himg
+
+end Moved
+
+section Transport
+
+local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
+
+variable {M N : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
+
+theorem image_diffeomorph (Ψ : M ≃ₘ⟮I3, I3⟯ M)
+    (Ψ' : _root_.PartialDiffeomorph I3 I3 M N ∞) {A : Set M} (hA : A ⊆ Ψ'.source) :
+    Ψ '' A ⊆ (Ψ.symm.toPartialDiffeomorph.trans Ψ').source ∧
+      (Ψ.symm.toPartialDiffeomorph.trans Ψ') '' (Ψ '' A) = Ψ' '' A := by
+  have hap : ∀ a, (Ψ.symm.toPartialDiffeomorph.trans Ψ') (Ψ a) = Ψ' a := fun a => by
+    change Ψ' (Ψ.symm (Ψ a)) = Ψ' a
+    rw [Ψ.symm_apply_apply]
+  refine ⟨?_, ?_⟩
+  · rintro _ ⟨a, ha, rfl⟩
+    refine ⟨mem_univ _, ?_⟩
+    change Ψ.symm (Ψ a) ∈ Ψ'.source
+    rw [Ψ.symm_apply_apply]
+    exact hA ha
+  · rw [image_image]
+    exact image_congr fun a _ => hap a
+
+end Transport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
