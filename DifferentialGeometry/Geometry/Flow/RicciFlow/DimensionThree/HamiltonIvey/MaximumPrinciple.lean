@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Hamilt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RegionTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -2544,7 +2546,7 @@ private theorem fiberRegion_pulledRmComp_eq_rm
           simp [moving, uhlenbeckMovingBasis_apply]
     _ = S.base.rm04 t x (vec4 (I := I) (moving a) (moving b) (moving c) (moving d)) := rfl
     _ = rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (moving i) (moving j))) a b c d := by
-          have h := rm04Comp_ortho_eq_rm (I := I) S t (hdim x) moving hmovingOrth (slots4 a b c d)
+          have h := rm04_ortho_basis_eq_dim3_rm (I := I) S t (hdim x) moving hmovingOrth (slots4 a b c d)
           have hslots : (fun p : Fin 4 =>
               moving (if p = 0 then a else if p = 1 then b else if p = 2 then c else d)) =
               vec4 (I := I) (moving a) (moving b) (moving c) (moving d) := by
@@ -4158,7 +4160,7 @@ theorem curvatureOperatorRegionPropagationOn_of_initial_lower_bound
     curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T := by
   apply curvatureOperatorRegionPropagationOn_of_initial_region S hS hT hK hslab hreg hdim
   intro x basis horth
-  exact curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
+  exact curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
     S hK basis horth (hinit x)
 
 theorem hamilton_ivey_pinching

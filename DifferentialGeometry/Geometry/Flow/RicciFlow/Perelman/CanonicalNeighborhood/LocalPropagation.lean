@@ -4,10 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 public import DifferentialGeometry.Geometry.Metric.GradientBallBound
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
-import all DifferentialGeometry.Analysis.Calculus.SqrtComparison
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 import all DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
-import all DifferentialGeometry.Geometry.Operator.GradientEstimate
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -17,8 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
-open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
-open DifferentialGeometry.Geometry.Operator (hasDerivAt_inv_sqrt)
 open DifferentialGeometry.Geometry.Comparison (mul_localPropagationRadius_lt)
 
 universe u uE uH
@@ -34,73 +32,6 @@ open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 section Crossing
 
 end Crossing
-
-section InverseDerivatives
-
-private theorem hasDerivAt_inv_sqrt_shift {f : Real → Real} {fp tau : Real}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : Real => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
-  hasDerivAt_inv_sqrt hf hpos
-
-theorem hasDerivAt_inv_sqrt {f : Real → Real} {fp tau : Real}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : Real => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau := by
-  exact hasDerivAt_inv_sqrt_shift hf hpos
-
-private theorem abs_deriv_inv_sqrt_le_two_mul {R fp K : Real}
-    (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
-    |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
-  have h := abs_deriv_inv_sqrt_le (R := R) (fp := fp) (C := 2 * K) hpos (by
-    calc |fp| ≤ 2 * K * (R * Real.sqrt R) := hb
-      _ = 2 * K * R * Real.sqrt R := by ring)
-  convert h using 1
-  ring
-
-theorem abs_deriv_inv_sqrt_le {R fp K : Real}
-    (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
-    |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
-  exact abs_deriv_inv_sqrt_le_two_mul hpos hb
-
-theorem hasDerivAt_inv_of {f : Real → Real} {fp tau : Real}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : Real => (f sigma)⁻¹) (-fp / f tau ^ 2) tau :=
-  hf.inv (ne_of_gt hpos)
-
-theorem abs_deriv_inv_le {R fp K : Real}
-    (hpos : 0 < R) (hb : |fp| ≤ K * R ^ 2) :
-    |-fp / R ^ 2| ≤ K := by
-  have hsq : (0 : Real) < R ^ 2 := by positivity
-  rw [abs_div, abs_neg, abs_of_pos hsq, div_le_iff₀ hsq]
-  linarith [hb]
-
-end InverseDerivatives
-
-section
-
-open MeasureTheory
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_path_lintegral_speed_lt_of_mem_closedBall
-    (g : SmoothRiemannianMetric I M) {z y : M} {r eta : Real}
-    (hr : 0 ≤ r) (heta : 0 < eta)
-    (hy : y ∈ riemannianClosedBallOf (I := I) g z r) :
-    ∃ gamma : Real → M, ContMDiff 𝓘(Real, Real) I 1 gamma ∧ gamma 0 = z ∧ gamma 1 = y ∧
-      (∫⁻ tau in Set.Icc (0 : Real) 1, ENNReal.ofReal (Real.sqrt
-        (g.inner (gamma tau) (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))
-          (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))))) <
-        ENNReal.ofReal (r + eta) := by
-  exact DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
-    (I := I) g hr heta hy
-
-end
 
 section Interfaces
 
@@ -317,7 +248,7 @@ theorem scalar_le_of_good_locus
           (-(deriv (fun rho : Real => S.scalar rho y) (s - w * (s - v)) *
               -(s - v)) / S.scalar (s - w * (s - v)) y ^ 2) (Set.Icc uu vv) w := by
       intro w hw
-      exact (hasDerivAt_inv_of (hftd w (hsub hw)) (hpos w hw)).hasDerivWithinAt
+      exact ((hftd w (hsub hw)).inv (ne_of_gt (hpos w hw))).hasDerivWithinAt
     have hbdd : ∀ w ∈ Set.Icc uu vv,
         ‖-(deriv (fun rho : Real => S.scalar rho y) (s - w * (s - v)) *
             -(s - v)) / S.scalar (s - w * (s - v)) y ^ 2‖ ≤ CStar * (s - v) := by

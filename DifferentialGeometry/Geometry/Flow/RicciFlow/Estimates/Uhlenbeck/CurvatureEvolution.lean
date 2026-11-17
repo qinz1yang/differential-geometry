@@ -32,6 +32,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -206,58 +207,6 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem solution_metricRm04_eq_kulkarni_of_orthonormalBasis
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
-    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-      (I := I) (S.base.metric t) x basis)
-    (X Y Z W : TangentSpace I x) :
-    S.base.rm04 t x (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W) =
-      -(S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X Z))
-          * (S.base.metric t).inner x Y W
-        + S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) Y Z)
-          * (S.base.metric t).inner x X W
-        + S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X W)
-          * (S.base.metric t).inner x Y Z
-        - S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) Y W)
-          * (S.base.metric t).inner x X Z
-        + (S.scalar t x / 2)
-          * ((S.base.metric t).inner x X Z * (S.base.metric t).inner x Y W
-              - (S.base.metric t).inner x Y Z * (S.base.metric t).inner x X W) := by
-  have h :=
-    DifferentialGeometry.Geometry.Curvature.kn_gform (I := I)
-      (riemann_from_ricci_trace (I := I) S horth) X Y Z W
-  simp only [neg_apply] at h
-  rw [h]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem solution_metricRm04_eq_kulkarni_of_finrank_three
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : Real) (x : M)
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (X Y Z W : TangentSpace I x) :
-    S.base.rm04 s x (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W) =
-      -(S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X Z))
-          * (S.base.metric s).inner x Y W
-        + S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) Y Z)
-          * (S.base.metric s).inner x X W
-        + S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) X W)
-          * (S.base.metric s).inner x Y Z
-        - S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) Y W)
-          * (S.base.metric s).inner x X Z
-        + (S.scalar s x / 2)
-          * ((S.base.metric s).inner x X Z * (S.base.metric s).inner x Y W
-              - (S.base.metric s).inner x Y Z * (S.base.metric s).inner x X W) := by
-  obtain ⟨basis, horth⟩ :=
-    DifferentialGeometry.Geometry.Curvature.exists_orthonormalBasisAt (I := I)
-      (S.base.metric s) x hdim
-  exact solution_metricRm04_eq_kulkarni_of_orthonormalBasis (I := I) S s x horth X Y Z W
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
 theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
@@ -329,7 +278,7 @@ theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
             + (S.scalar σ x / 2)
               * ((S.base.metric σ).inner x X Z * (S.base.metric σ).inner x Y W
                   - (S.base.metric σ).inner x Y Z * (S.base.metric σ).inner x X W) :=
-    funext fun σ => solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S σ x hdim X Y Z W
+    funext fun σ => rm04_eq_kulkarni_of_finrank_three (I := I) S σ x hdim X Y Z W
   rw [hfield]
   have hg : ∀ P Q : TangentSpace I x,
       HasDerivWithinAt (fun σ : Real => (S.base.metric σ).inner x P Q)
@@ -345,33 +294,6 @@ theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
   refine (hd.congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ => rfl) rfl).congr_deriv ?_
   simp only [Pi.neg_apply, Pi.mul_apply, Pi.sub_apply]
   ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem scalar_eq_trace_ortho
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
-    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-      (I := I) (S.base.metric t) x basis) :
-    S.scalar t x =
-      S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis 0) (basis 0))
-        + S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis 1) (basis 1))
-        + S.ricciAt t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis 2)
-          (basis 2)) := by
-  classical
-  have h : DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-        (S.base.metric t) (S.ricciAt t x) =
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        DifferentialGeometry.Geometry.Curvature.delta3 i j *
-          S.ricciAt t x
-            (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) :=
-    scalarTrace_delta (I := I) (S.base.metric t) (S.ricciAt t x) horth
-  rw [show S.scalar t x =
-        DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-          (S.base.metric t) (S.ricciAt t x) from
-      SolutionOn.scalar_eq_metricTrace (I := I) S t x, h]
-  simp [DifferentialGeometry.Geometry.Curvature.delta3, Fin.sum_univ_three]
 
 open DifferentialGeometry.Dim3Reaction in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -411,37 +333,6 @@ theorem scalarDot_ortho
     rfl
   unfold ricciNormAt normSq
   simp only [hcomp]
-
-open DifferentialGeometry.Dim3Reaction in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem rm04CompknOrtho
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
-    (frame : Fin 3 -> (x : M) -> TangentSpace I x)
-    (t : Real) (x : M)
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (hsec : forall v : Fin 4 -> TangentSpace I x, Rm04 t x v = S.base.rm04 t x v)
-    (horthf : forall i j : Fin 3,
-      (S.base.metric t).inner x (frame i x) (frame j x) = (if i = j then (1 : Real) else 0))
-    (R : Fin 3 -> Fin 3 -> Real)
-    (hRdef : forall i j : Fin 3,
-      R i j = S.ricciAt t x
-        (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)))
-    (htr : S.scalar t x = sc R)
-    (i k j l : Fin 3) :
-    DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x i k j l
-      = rm R i k j l := by
-  have hR' : forall a b : Fin 3,
-      S.ricciAt t x
-          (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame a x) (frame b x))
-        = R a b := fun a b => (hRdef a b).symm
-  unfold DifferentialGeometry.Geometry.Curvature.rm04Comp
-  rw [hsec, solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S t x hdim, htr]
-  simp only [horthf, hR']
-  unfold rm kd
-  ring
 
 open DifferentialGeometry.Dim3Reaction in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -525,7 +416,7 @@ theorem ricDot_of_solution
     intro a b
     simpa [DifferentialGeometry.Geometry.Curvature.delta3] using horth a b
   have htr : S.scalar (t : Real) x = sc (R (t : Real)) := by
-    rw [scalar_eq_trace_ortho (I := I) S (t : Real) x horth]
+    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x horth]
     unfold sc
     rw [hR (t : Real) 0 0, hR (t : Real) 1 1, hR (t : Real) 2 2]
   have hRm : ∀ a k b l : Fin 3,
@@ -534,7 +425,7 @@ theorem ricDot_of_solution
             (basis a) (basis k) (basis b) (basis l)) =
         rm (R (t : Real)) a k b l := by
     intro a k b l
-    rw [solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S (t : Real) x hdim, htr]
+    rw [rm04_eq_kulkarni_of_finrank_three (I := I) S (t : Real) x hdim, htr]
     simp only [horthf, hRic]
     unfold rm kd
     ring
@@ -636,31 +527,6 @@ theorem ricci_symmetric_in_frame
     {Idx : Type*} (frame : Idx -> (x : M) -> TangentSpace I x) :
     RicciSymmetricInFrameOn (I := I) S frame :=
   fun t x i j => ricci_is_symmetric (I := I) S t x (frame i x) (frame j x)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem solution_metricRm04_apply_eq_kulkarni_of_finrank_three
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (s : Real) (x : M)
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (v : Fin 4 -> TangentSpace I x) :
-    S.base.rm04 s x v =
-      -(S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)))
-          * (S.base.metric s).inner x (v 1) (v 3)
-        + S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 2))
-          * (S.base.metric s).inner x (v 0) (v 3)
-        + S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 3))
-          * (S.base.metric s).inner x (v 1) (v 2)
-        - S.ricciAt s x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3))
-          * (S.base.metric s).inner x (v 0) (v 2)
-        + (S.scalar s x / 2)
-          * ((S.base.metric s).inner x (v 0) (v 2) * (S.base.metric s).inner x (v 1) (v 3)
-              - (S.base.metric s).inner x (v 1) (v 2) * (S.base.metric s).inner x (v 0) (v 3)) := by
-  have hv : v = DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
-    funext q
-    fin_cases q <;> rfl
-  rw [hv]
-  exact solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S s x hdim (v 0) (v 1) (v 2) (v 3)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1117,7 +983,7 @@ private theorem knField_eq_rm04
     fin_cases j
     · simpa [DifferentialGeometry.Geometry.Curvature.vec2] using h0
     · simpa [DifferentialGeometry.Geometry.Curvature.vec2] using h1
-  have hrm := solution_metricRm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x (hdim x) v
+  have hrm := rm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x (hdim x) v
   change Tensor0SSpace.eval (S.base.rm04 t x) v = _ at hrm
   rw [hrm]
   have hricT (e : Fin (2 + 2) ≃ Fin (2 + 2)) :
@@ -1682,7 +1548,7 @@ theorem riemann_component_evolution_in_orthonormal_frame_of_solution
     simpa [lapS] using scalarDot_ortho (I := I) S scalarLap hscalar t y horth
       (R (t : Real)) (fun _ _ => rfl)
   have htr : S.scalar (t : Real) y = sc (R (t : Real)) := by
-    rw [scalar_eq_trace_ortho (I := I) S (t : Real) y horth]
+    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) y horth]
     simp [R, sc]
   have hbase := rm04BaseEvolution_at (I := I) S hS t y (hdim y)
     (fun i => basis i) horth R (fun _ _ _ => rfl) lap lapS hRicDot hScDot htr
@@ -1767,13 +1633,13 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
     unfold ricciCompInFrame
     rw [hframe0 i, hframe0 j]
   have htr : S.scalar (t : Real) x₀ = sc (R (t : Real)) := by
-    rw [scalar_eq_trace_ortho (I := I) S (t : Real) x₀ horthB]
+    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x₀ horthB]
     unfold sc
     rw [hRdefB 0 0, hRdefB 1 1, hRdefB 2 2]
   have hkn : forall i k j l : Fin 3,
       DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 (t : Real)) frame x₀ i k j l
         = rm (R (t : Real)) i k j l :=
-    rm04CompknOrtho (I := I) S Rm04 frame (t : Real) x₀ hdim hsec horthf (R (t : Real))
+    rm04_comp_kn_ortho (I := I) S Rm04 frame (t : Real) x₀ hdim hsec horthf (R (t : Real))
       (fun a b => by rw [hRdef]; rfl) htr
   have hRicDot := fun i j : Fin 3 =>
     ricDot_ortho (I := I) S Rm04 gInv frame roughLapRic hlich t x₀ hginv R hRdef hsym hkn i j

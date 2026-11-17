@@ -61,45 +61,27 @@ theorem translatedFlow_equation {D D' : RealTimeInterval}
     ext t
     simp only [RealTimeInterval.timeShift_regular, mem_ofPred_eq, sub_eq_add_neg]
 
-theorem preimage_Ico_translate (s e a : ℝ) :
-    Ico (s + a) (e + a) = {t | t - a ∈ Ico s e} := by
-  ext t
-  simp only [mem_Ico, mem_ofPred_eq]
-  constructor <;> intro ht <;> constructor <;> linarith [ht.1, ht.2]
-
-theorem preimage_Ioo_translate (s e a : ℝ) :
-    Ioo (s + a) (e + a) = {t | t - a ∈ Ioo s e} := by
-  ext t
-  simp only [mem_Ioo, mem_ofPred_eq]
-  constructor <;> intro ht <;> constructor <;> linarith [ht.1, ht.2]
-
-theorem preimage_Icc_translate (s e a : ℝ) :
-    Icc (s + a) (e + a) = {t | t - a ∈ Icc s e} := by
-  ext t
-  simp only [mem_Icc, mem_ofPred_eq]
-  constructor <;> intro ht <;> constructor <;> linarith [ht.1, ht.2]
-
 def IncomingSlab.timeTranslate {s e : ℝ} (G : P.IncomingSlab s e) (a : ℝ) :
     P.IncomingSlab (s + a) (e + a) where
   lt := add_lt_add_left G.lt a
   flow := translatedFlow G.flow a _
   equation := translatedFlow_equation G.equation a
-    (preimage_Ico_translate s e a) (preimage_Ioo_translate s e a)
+    (Set.preimage_sub_const_Ico a s e).symm (Set.preimage_sub_const_Ioo a s e).symm
   smoothUpTo := by
     simpa only [translatedFlow_metric_eq] using G.smoothUpTo.timeTranslate a
       (show MapsTo (fun t => t - a) (Ico (s + a) (e + a)) (Ico s e) from
-        fun t ht => by rwa [preimage_Ico_translate s e a] at ht)
+        fun t ht => by rwa [← Set.preimage_sub_const_Ico a s e] at ht)
 
 def ClosedSlab.timeTranslate {s e : ℝ} (G : P.ClosedSlab s e) (a : ℝ) :
     P.ClosedSlab (s + a) (e + a) where
   lt := add_lt_add_left G.lt a
   flow := translatedFlow G.flow a _
   equation := translatedFlow_equation G.equation a
-    (preimage_Icc_translate s e a) (preimage_Ioo_translate s e a)
+    (Set.preimage_sub_const_Icc a s e).symm (Set.preimage_sub_const_Ioo a s e).symm
   smoothUpTo := by
     simpa only [translatedFlow_metric_eq] using G.smoothUpTo.timeTranslate a
       (show MapsTo (fun t => t - a) (Icc (s + a) (e + a)) (Icc s e) from
-        fun t ht => by rwa [preimage_Icc_translate s e a] at ht)
+        fun t ht => by rwa [← Set.preimage_sub_const_Icc a s e] at ht)
 
 @[simp] theorem IncomingSlab.timeTranslate_metric {s e : ℝ}
     (G : P.IncomingSlab s e) (a t : ℝ) :

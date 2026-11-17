@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
@@ -841,5 +842,23 @@ theorem kn_gform
   simp [DifferentialGeometry.Geometry.Curvature.vec4, slots4, Fin.prod_univ_four,
     Module.Basis.coord_apply, delta3, Fin.sum_univ_three]
   ring
+
+theorem ric_trace (R : Fin 3 → Fin 3 → ℝ) (a c : Fin 3) :
+    ∑ b : Fin 3, DifferentialGeometry.Dim3Reaction.rm R a b c b = - R a c := by
+  fin_cases a <;> fin_cases c <;>
+    simp only [Fin.sum_univ_three, DifferentialGeometry.Dim3Reaction.rm,
+      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd,
+      Fin.isValue, Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
+    ring
+
+theorem drift_piece (R : Fin 3 → Fin 3 → ℝ) (a : Fin 3) (g : Fin 3 → ℝ) :
+    (∑ e : Fin 3, ∑ f : Fin 3, DifferentialGeometry.Dim3Reaction.rm R a e f e * g f) =
+      - ∑ p : Fin 3, R a p * g p := by
+  rw [Finset.sum_comm]
+  have h : ∀ f : Fin 3,
+      (∑ e : Fin 3, DifferentialGeometry.Dim3Reaction.rm R a e f e * g f) = -(R a f * g f) := by
+    intro f
+    rw [← Finset.sum_mul, ric_trace, neg_mul]
+  simp only [h, Finset.sum_neg_distrib]
 
 end DifferentialGeometry.Geometry.Curvature

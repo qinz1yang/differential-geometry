@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -17,7 +18,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
 open Bundle Tensor0SBundle
 open Set
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -26,40 +27,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
-
-omit [SigmaCompactSpace M] in
-theorem scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis) :
-    S.scalar t x =
-      2 * ∑ i : Fin 3,
-        orderedSectionalCurvaturesAt (I := I) x basis
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ i := by
-  let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨metricRm04At (I := I) (M := M) (S.base.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t) x⟩
-  change S.scalar t x =
-    2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i
-  have htrace := traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt
-    (I := I) (M := M) (S.base.metric t) x basis horth
-  calc
-    S.scalar t x = metricScalarAt (I := I) (M := M) (S.base.metric t) x := rfl
-    _ = (traceNormalizedMetricCurvatureOperatorMatrixAt (I := I) (M := M)
-          (S.base.metric t) x basis).trace := htrace.symm
-    _ = 2 * (curvatureOperatorMatrixAt (I := I) x basis
-          (metricAlgebraicCurvatureTensorAt (I := I) (M := M) (S.base.metric t) x)).trace := by
-          rw [traceNormalizedMetricCurvatureOperatorMatrixAt,
-            traceNormalizedCurvatureOperatorMatrixAt,
-            traceNormalizedCurvatureOperatorMatrix3,
-            Matrix.trace_smul]
-          norm_num
-    _ = 2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := by
-          rw [curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
-          simp only [A, metricAlgebraicCurvatureTensorAt]
 
 omit [SigmaCompactSpace M] in
 theorem sum_orderedSectionalCurvaturesAt_basis_independent
@@ -79,66 +46,6 @@ theorem sum_orderedSectionalCurvaturesAt_basis_independent
   have h₂ := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
     (I := I) (M := M) S basis₂ horth₂
   nlinarith
-
-omit [SigmaCompactSpace M] in
-theorem curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {t0 K : Real} (hK : 0 < K)
-    {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) (S.base.metric t0) x basis)
-    (hinit : curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-      ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric t0) x⟩ K) :
-    curvatureOperatorMatrixAt (I := I) x basis
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ ∈
-      hamiltonIveyConvexMatrixRegion K 0 := by
-  let A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t0) x⟩
-  let M : Matrix (Fin 3) (Fin 3) Real := curvatureOperatorMatrixAt (I := I) x basis A
-  have hM : M.IsHermitian := by
-    dsimp [M]
-    exact curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
-  have hM_canonical :
-      hM = (show M.IsHermitian from
-        curvatureOperatorMatrixAt_isHermitian (I := I) x basis A) :=
-    Subsingleton.elim _ _
-  have hmin : -K ≤ orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-    have h := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
-      (I := I) (S.base.metric t0) basis horth).mp hinit
-    linarith
-  have htrace : -3 * K ≤ M.trace := by
-    dsimp only [M]
-    rw [curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
-    rw [Fin.sum_univ_three]
-    have h21 := orderedSectionalCurvaturesAt_two_le_one (I := I) x basis A
-    have h20 : orderedSectionalCurvaturesAt (I := I) x basis A 2 ≤
-        orderedSectionalCurvaturesAt (I := I) x basis A 0 :=
-      h21.trans (orderedSectionalCurvaturesAt_one_le_zero (I := I) x basis A)
-    linarith
-  have hMQ : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M =
-      orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-    rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM,
-      hM_canonical]
-    rfl
-  have hlog : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M ≤ -K →
-      (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M) *
-        (Real.log ((-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M) / K) - 3)
-          ≤ M.trace := by
-    intro hle
-    have hge : -K ≤ DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M := by
-      rw [hMQ]
-      exact hmin
-    have hEq : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 M = -K :=
-      le_antisymm hle hge
-    rw [hEq]
-    have hlog1 : Real.log (K / K) = 0 := by
-      rw [div_self hK.ne', Real.log_one]
-    norm_num [hlog1]
-    linarith
-  change M ∈ hamiltonIveyConvexMatrixRegion K 0
-  exact (mem_hamiltonIveyConvexMatrixRegion_initial_iff hK).mpr ⟨hM, htrace, hlog⟩
 
 omit [SigmaCompactSpace M] in
 theorem scalar_ge_two_mul_negative_sectional_barrier
@@ -823,7 +730,7 @@ theorem curvatureOperatorRegionPropagationOn_initial
       _ = 3 := hdim
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (S.base.metric t0) x hdimT
   refine ⟨basis, horth, ?_⟩
-  simpa using curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
+  simpa using curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
     (I := I) (M := M) S hK basis horth (hinit x)
 
 omit [SigmaCompactSpace M] in

@@ -59,4 +59,26 @@ theorem abs_inv_sqrt_sub_le_of_deriv_le_mul_sqrt
     (convex_Icc a b) (left_mem_Icc.mpr hab) (right_mem_Icc.mpr hab)
   simpa [g, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hab)] using hmain
 
+theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
+    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
+    HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
+      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
+  ((Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hf).inv (ne_of_gt (Real.sqrt_pos.2 hpos))
+
+theorem abs_deriv_inv_sqrt_le_two_mul_bound {R fp K : ℝ}
+    (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
+    |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
+  have h := abs_deriv_inv_sqrt_le (R := R) (fp := fp) (C := 2 * K) hpos (by
+    calc |fp| ≤ 2 * K * (R * Real.sqrt R) := hb
+      _ = 2 * K * R * Real.sqrt R := by ring)
+  convert h using 1
+  ring
+
+theorem abs_deriv_inv_le {R fp K : ℝ}
+    (hpos : 0 < R) (hb : |fp| ≤ K * R ^ 2) :
+    |-fp / R ^ 2| ≤ K := by
+  have hsq : (0 : ℝ) < R ^ 2 := by positivity
+  rw [abs_div, abs_neg, abs_of_pos hsq, div_le_iff₀ hsq]
+  linarith [hb]
+
 end DifferentialGeometry.Analysis.Calculus

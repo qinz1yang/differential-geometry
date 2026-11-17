@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
 
@@ -103,7 +104,7 @@ private theorem scalar_le_on_backward_window_of_derivativeBoundBefore
       (hpos x ⟨hx.1, hx.2.le⟩).ne').hasDerivWithinAt
   · intro x hx
     rw [Real.norm_eq_abs]
-    refine Perelman.CanonicalNeighborhood.abs_deriv_inv_le (hpos x ⟨hx.1, hx.2.le⟩) ?_
+    refine DifferentialGeometry.Analysis.Calculus.abs_deriv_inv_le (hpos x ⟨hx.1, hx.2.le⟩) ?_
     exact hder y x ⟨by linarith [hx.1], by linarith [hx.2]⟩
       (lt_of_lt_of_le hq (hge' x ⟨hx.1, hx.2.le⟩))
 

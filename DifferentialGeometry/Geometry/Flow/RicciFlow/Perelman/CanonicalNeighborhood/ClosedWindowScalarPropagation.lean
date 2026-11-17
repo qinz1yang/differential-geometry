@@ -1,8 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
 public import DifferentialGeometry.Geometry.Metric.GradientPropagation
+public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section
 
@@ -83,8 +85,8 @@ theorem scalar_le_of_left_derivative_bounds
     div_pos hcpos (Real.sqrt_pos.2 hP)
   have hsqP : (0 : Real) < Real.sqrt (Q * L) := Real.sqrt_pos.2 hP
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
-    exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) (S.base.metric s)
-      hradpos.le hradpos hy
+    DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
+      (I := I) (S.base.metric s) hradpos.le hradpos hy
   have hspeed2 := hspeed.le
   rw [show localPropagationRadius CStar / Real.sqrt (Q * L) +
         localPropagationRadius CStar / Real.sqrt (Q * L) =
@@ -119,7 +121,7 @@ theorem scalar_le_of_left_derivative_bounds
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
               (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))) := by
         intro w hw
-        refine abs_deriv_inv_sqrt_le (hpos w hw) ?_
+        refine abs_deriv_inv_sqrt_le_two_mul_bound (hpos w hw) ?_
         have hgd := (hbound (gam w) s hsJ (hge w hw)).1
           (mfderiv 𝓘(Real, Real) I gam w (realTangentOne w))
         have hring : 2 * (CStar * Real.sqrt ((S.base.metric s).inner (gam w)

@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.InverseMetric
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -149,38 +151,6 @@ private lemma fixedFrame_ginvP_eq_kd
     _ = (1 : Matrix (Fin 3) (Fin 3) ℝ) E G := congrFun (congrFun h2 E) G
     _ = kd E G := by
           rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-lemma rm04Comp_ortho_eq_rm
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real)
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (f : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
-    (I0 : Fin 4 → Fin 3) :
-    S.base.rm04 t x (fun p : Fin 4 => f (I0 p)) =
-      rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (f i) (f j)))
-        (I0 0) (I0 1) (I0 2) (I0 3) := by
-  classical
-  let Rf : Fin 3 → Fin 3 → Real := fun i j =>
-    S.ricciAt t x (vec2 (I := I) (f i) (f j))
-  have horth' : OrthonormalBasisAt (I := I) (S.base.metric t) x f := by
-    intro i j
-    simpa [OrthonormalBasisAt, delta3, kd] using horth i j
-  have hsc : metricScalarAt (I := I) (S.base.metric t) x = sc Rf := by
-    have h := scalar_eq_trace_ortho (I := I) S t x horth'
-    simpa [Rf, sc, SolutionFamily.scalar, SolutionOn.scalar] using h
-  have hvec : (fun p : Fin 4 => f (I0 p)) =
-      vec4 (I := I) (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3)) := by
-    funext p
-    fin_cases p <;> rfl
-  rw [hvec]
-  have h := metricRm04StdAt_eq_ricci3 (I := I) (S.base.metric t) x hdim
-    (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3))
-  rw [metricRm04StandardAt_apply] at h
-  rw [SolutionFamily.rm04, metricRm04_apply]
-  rw [h]
-  simp only [SolutionFamily.ricciAt, SolutionOn.ricciAt, Rf, rm, sc, kd, horth, hsc]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma rm04Comp_expand
@@ -502,29 +472,6 @@ private lemma sum_comp_perm
   exact Fintype.sum_equiv e (fun J => F (fun p : Fin 4 => J (σ p))) (fun J => F J)
     (by intro J; rfl)
 
-lemma sixfold_sum_reindex
-    (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
-    (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
-        ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
-      (∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
-        ∑ E : Fin 3, ∑ F0 : Fin 3, F A E B F0 C D) := by
-  classical
-  conv_lhs =>
-    enter [2]; intro j0
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro j1
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E; enter [2]; intro j1
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E
-    rw [Finset.sum_comm]
-
 private lemma sum22_const_mul (H : Fin 3 → Fin 3 → ℝ) (c : ℝ) :
     (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0 * c) =
       (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0) * c := by
@@ -827,7 +774,7 @@ private lemma uhlenbeckPair_ginv
               S.base.rm04 t x (vec4 (I := I) (f j0) (f j1) (f j2) (f j3)) *
                 P j0 a * P j2 b *
                 S.base.rm04 t x (vec4 (I := I) (f E) (f j1) (f F0) (f j3)) * P E c * P F0 d := by
-            rw [sixfold_sum_reindex (fun j0 j1 j2 j3 E F0 =>
+            rw [DifferentialGeometry.Analysis.sixfold_sum_reindex (fun j0 j1 j2 j3 E F0 =>
               S.base.rm04 t x (vec4 (I := I) (f j0) (f j1) (f j2) (f j3)) *
                 P j0 a * P j2 b *
                 S.base.rm04 t x (vec4 (I := I) (f E) (f j1) (f F0) (f j3)) * P E c * P F0 d)]
@@ -866,7 +813,7 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
   have hrm : ∀ (u v w z : Fin 3),
       S.base.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z)) = rm Rf u v w z := by
     intro u v w z
-    have h := rm04Comp_ortho_eq_rm (I := I) S t hdim f horth (slots4 u v w z)
+    have h := rm04_ortho_basis_eq_dim3_rm (I := I) S t hdim f horth (slots4 u v w z)
     calc
       S.base.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z))
           = S.base.rm04 t x (fun p : Fin 4 => f (slots4 u v w z p)) := by
@@ -951,7 +898,7 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
   have hrm : ∀ (u v w z : Fin 3),
       S.base.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z)) = rm Rf u v w z := by
     intro u v w z
-    have h := rm04Comp_ortho_eq_rm (I := I) S t hdim f horth (slots4 u v w z)
+    have h := rm04_ortho_basis_eq_dim3_rm (I := I) S t hdim f horth (slots4 u v w z)
     calc
       S.base.rm04 t x (vec4 (I := I) (f u) (f v) (f w) (f z))
           = S.base.rm04 t x (fun p : Fin 4 => f (slots4 u v w z p)) := by

@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -901,23 +903,8 @@ theorem rmComp_eq_rm
   have : NeZero (Module.finrank Real E) :=
     ⟨by have h : Module.finrank Real E = 3 := hdim; omega⟩
   rw [nablaKRm04Field_zero,
-    solution_metricRm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x hdim (fun p => basis (n p))]
+    rm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x hdim (fun p => basis (n p))]
   simp only [← hR, horth, htr, rm, sc, kd]
-
-theorem ricTrace (R : Fin 3 → Fin 3 → Real) (a c : Fin 3) :
-    ∑ b : Fin 3, rm R a b c b = - R a c := by
-  fin_cases a <;> fin_cases c <;>
-    simp only [Fin.sum_univ_three, rm, sc, kd, Fin.isValue, Fin.reduceFinMk, Fin.reduceEq,
-      reduceIte] <;>
-    ring
-
-theorem driftPiece (R : Fin 3 → Fin 3 → Real) (a : Fin 3) (g : Fin 3 → Real) :
-    (∑ e : Fin 3, ∑ f : Fin 3, rm R a e f e * g f) = - ∑ p : Fin 3, R a p * g p := by
-  rw [Finset.sum_comm]
-  have h : ∀ f : Fin 3, (∑ e : Fin 3, rm R a e f e * g f) = -(R a f * g f) := by
-    intro f
-    rw [← Finset.sum_mul, ricTrace, neg_mul]
-  simp only [h, Finset.sum_neg_distrib]
 
 section TermIdentities
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -1141,10 +1128,10 @@ theorem e0Field_comp
   simp only [rmComp_eq_rm (I := I) S t hdim basis horth R hR htr,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
     Matrix.tail_cons, Matrix.cons_val_three]
-  rw [driftPiece R (n 0) (fun f => rm R f (n 1) (n 2) (n 3)),
-    driftPiece R (n 1) (fun f => rm R (n 0) f (n 2) (n 3)),
-    driftPiece R (n 2) (fun f => rm R (n 0) (n 1) f (n 3)),
-    driftPiece R (n 3) (fun f => rm R (n 0) (n 1) (n 2) f)]
+  rw [drift_piece R (n 0) (fun f => rm R f (n 1) (n 2) (n 3)),
+    drift_piece R (n 1) (fun f => rm R (n 0) f (n 2) (n 3)),
+    drift_piece R (n 2) (fun f => rm R (n 0) (n 1) f (n 3)),
+    drift_piece R (n 3) (fun f => rm R (n 0) (n 1) (n 2) f)]
   simp only [Bt, drift, Finset.sum_add_distrib]
   ring
 
@@ -1202,7 +1189,7 @@ theorem residualStarSum_zero
     ⟨by have h : Module.finrank Real E = 3 := hdim x; omega⟩
   have htr : S.scalar (t : Real) x
       = sc (fun i j => S.ricciAt (t : Real) x (vec2 (I := I) (basis i) (basis j))) := by
-    rw [scalar_eq_trace_ortho (I := I) S (t : Real) x horth]
+    rw [scalar_eq_trace_orthonormal_basis (I := I) S (t : Real) x horth]
     simp only [sc]
   have hlhs : (fun r : Real => tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r 0 x)
         (fun i => basis i) I0)

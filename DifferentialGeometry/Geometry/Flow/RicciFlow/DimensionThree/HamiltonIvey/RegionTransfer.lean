@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Transport
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.FrameChange
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
 
@@ -130,7 +132,7 @@ theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
     Classical.choose_spec (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x hdim)
   have hbregion : curvatureOperatorMatrixAt (I := I) x b A ∈
       hamiltonIveyConvexMatrixRegion K 0 :=
-    curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
+    curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
       (I := I) (M := M) S hK b hb hinit
   have hC : ∀ O : Matrix (Fin 3) (Fin 3) Real,
       O.transpose * O = 1 → ∀ B : Matrix (Fin 3) (Fin 3) Real,
@@ -145,17 +147,6 @@ theorem uhlenbeckPulledRm04At_initial_mem_fiberHamiltonIveyRegion
     hamiltonIveyConvexMatrixRegion K 0
   exact (curvatureOperatorMatrixAt_mem_iff_of_orthonormalBasis
     (I := I) (S.base.metric 0) hC hb (horth0 x) A).mp hbregion
-
-omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-  [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma curvatureOperatorMatrixAt_independent_of_membership
-    (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (A : Tensor04At (I := I) (M := M) x)
-    (h h' : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-    curvatureOperatorMatrixAt (I := I) x basis ⟨A, h⟩ =
-      curvatureOperatorMatrixAt (I := I) x basis ⟨A, h'⟩ := by
-  ext i j
-  rfl
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] in

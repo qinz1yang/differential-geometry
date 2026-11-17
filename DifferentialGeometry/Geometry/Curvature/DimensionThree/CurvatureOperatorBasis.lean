@@ -607,6 +607,17 @@ theorem tensor04CurvatureOperatorMatrixAt_conj_of_orthonormal
           intro q hq
           simp only [O, bivectorFrameChangeMatrix]
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
+  [SigmaCompactSpace M] [T2Space M] in
+theorem curvatureOperatorMatrixAt_independent_of_membership
+    (x : M) (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
+    (A : Tensor04At (I := I) (M := M) x)
+    (h h' : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
+    curvatureOperatorMatrixAt (I := I) x basis ⟨A, h⟩ =
+      curvatureOperatorMatrixAt (I := I) x basis ⟨A, h'⟩ := by
+  ext i j
+  rfl
+
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 end

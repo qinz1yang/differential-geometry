@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section
 
@@ -55,7 +57,8 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
     rw [div_le_iff₀ (by positivity)]
     nlinarith
   obtain ⟨gam, hgam, hgam0, hgam1, hspeed⟩ :=
-    exists_path_lintegral_speed_lt_of_mem_closedBall (I := I) (S.base.metric t) hr0 hη hy0
+    DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
+      (I := I) (S.base.metric t) hr0 hη hy0
   have hcont : ContinuousOn (fun sig : ℝ => S.scalar t (gam sig)) (Icc 0 1) :=
     (((scalarSmoothOfSolution (I := I) S t).continuous).comp hgam.continuous).continuousOn
   have hkey : ∀ τ ∈ Icc (0 : ℝ) 1, (fun sig : ℝ => S.scalar t (gam sig)) τ ≤ 4 * N := by
@@ -82,7 +85,7 @@ theorem scalar_le_four_mul_of_gradient_bound (S : SolutionOn (I := I) (M := M) D
             (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))
             (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))) := by
       intro w hw
-      refine abs_deriv_inv_sqrt_le (hpos w hw) ?_
+      refine abs_deriv_inv_sqrt_le_two_mul_bound (hpos w hw) ?_
       have hgd := hgrad (gam w) (hqw w hw) (mfderiv 𝓘(ℝ, ℝ) I gam w (realTangentOne w))
       refine hgd.trans_eq ?_
       ring

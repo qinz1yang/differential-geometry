@@ -1772,6 +1772,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
+public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.Fourier.LpCompatibility
 public import DifferentialGeometry.Analysis.Fourier.Multiplier
@@ -2662,6 +2663,7 @@ public import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
 public import DifferentialGeometry.Analysis.Matrix.Rank
 public import DifferentialGeometry.Analysis.Matrix.Rayleigh
 public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
+public import DifferentialGeometry.Analysis.Matrix.Spectrum
 public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
 public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
 public import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
@@ -20359,6 +20361,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.CurveDistance
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Metric.Family.Descent
 public import DifferentialGeometry.Geometry.Metric.Family.DescentTensor
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative
