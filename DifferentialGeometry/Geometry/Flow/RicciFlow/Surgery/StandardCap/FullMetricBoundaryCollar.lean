@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
 public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
@@ -52,12 +54,10 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev BoundaryGE3 := EuclideanSpace ℝ (Fin 3)
-abbrev BoundaryGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace BoundaryGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-abbrev BoundaryIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev BoundaryS2 := Metric.sphere (0 : BoundaryGE3) 1
 section Correspondence
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -87,7 +87,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph BoundaryGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph CylinderModel I ∞ (f i))
 local notation "BoundaryGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -151,8 +151,8 @@ theorem finiteRetained_closed_collar_smooth (b : BoundaryGB) :
     let : IsManifold (𝓡 3) ∞ BoundaryGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (c * precision b.val.1)⁻¹) :=
       halfClosedIntervalChartedSpace (inv_pos.mpr (d b).precision_pos)
-    ContMDiff BoundaryIR (𝓡 3) ∞ (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)) ∧
-      ContMDiff BoundaryIR I ∞ (retainedCoreDomainMap f R U hRet ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)) := by
+    ContMDiff ProductHalfSpaceBoundary.IR (𝓡 3) ∞ (finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)) ∧
+      ContMDiff ProductHalfSpaceBoundary.IR I ∞ (retainedCoreDomainMap f R U hRet ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace BoundaryGE3 BoundaryGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ BoundaryGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -172,9 +172,9 @@ theorem finiteFullPreparedMetric_closed_collar (b : BoundaryGB) :
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
     let Ψ := retainedCoreDomainMap f R U hRet ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
-    ∀ (q : BoundaryS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v z : TangentSpace BoundaryIR q),
-      gRet.inner (Φ q) (mfderiv BoundaryIR (𝓡 3) Φ q v) (mfderiv BoundaryIR (𝓡 3) Φ q z) =
-        g.inner (Ψ q) (mfderiv BoundaryIR I Ψ q v) (mfderiv BoundaryIR I Ψ q z) := by
+    ∀ (q : BoundaryS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v z : TangentSpace ProductHalfSpaceBoundary.IR q),
+      gRet.inner (Φ q) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ q v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ q z) =
+        g.inner (Ψ q) (mfderiv ProductHalfSpaceBoundary.IR I Ψ q v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ q z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace BoundaryGE3 BoundaryGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ BoundaryGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs

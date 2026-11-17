@@ -301,52 +301,6 @@ theorem cometricTrace_riemannianFiberNormSq_p
         _ = d ^ ((p + 6) + 1) := (pow_succ d (p + 6)).symm
         _ = d ^ ((p + 1) + 6) := by congr 1
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma combinedTrace42Model_apply_symbolic
-    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
-    (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
-    combinedTrace42Model (E := E) L D m =
-      (1 / 2 : ℝ) *
-        (modelDoubleTrace (E := E) 2 L
-            (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D) m
-          + modelDoubleTrace (E := E) 2 L
-              (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D)
-              (fun j : Fin 2 => m ((Equiv.swap (0 : Fin 2) 1) j))
-          - modelDoubleTrace (E := E) 2 L D m) := by
-  classical
-  have hpermApply :
-      koszulSlotPerm 0 = 0 ∧ koszulSlotPerm 1 = 2 ∧
-        koszulSlotPerm 2 = 3 ∧ koszulSlotPerm 3 = 1 := by
-    unfold koszulSlotPerm
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
-  obtain ⟨hp0, hp1, hp2, hp3⟩ := hpermApply
-  have hT03 : ∀ (mm : Fin 2 → E),
-      modelDoubleTrace (E := E) 2 L
-          (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D) mm =
-        ∑ k : Fin (Module.finrank ℝ E),
-          D (Fin.cons (L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-              ![mm 0, mm 1, (Module.finBasis ℝ E) k]) := by
-    intro mm
-    rw [modelDoubleTrace_apply (E := E) 2 L _ mm]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    congr 1
-    funext j
-    have hperm : koszulSlotPerm j = ![(0 : Fin 4), 2, 3, 1] j := by
-      fin_cases j
-      · exact hp0
-      · exact hp1
-      · exact hp2
-      · exact hp3
-    rw [hperm]
-    fin_cases j <;> rfl
-  rw [ricciPrincipalCoefficientDoubleTraceModel_apply (E := E) L D m, hT03 m,
-    hT03 (fun i => m (Equiv.swap (0 : Fin 2) 1 i)),
-    modelDoubleTrace_apply (E := E) 2 L D m]
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  congr 1
-
 omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

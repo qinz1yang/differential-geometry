@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+
 public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.ClosedBallInducedBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCoreInducedBoundaryOrientation
@@ -44,16 +47,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCapIntrinsicBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapIntrinsicBoundaryOrientation.Ball (L : ℝ) := {x : FiniteCapIntrinsicBoundaryOrientation.E3 // ‖x‖ ≤ L}
 abbrev FiniteCapIntrinsicBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev FiniteCapIntrinsicBoundaryOrientation.ER := FiniteCapIntrinsicBoundaryOrientation.E2 × EuclideanSpace ℝ (Fin 1)
 abbrev FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev FiniteCapIntrinsicBoundaryOrientation.IH := ModelProd FiniteCapIntrinsicBoundaryOrientation.E2 (EuclideanHalfSpace 1)
 abbrev FiniteCapIntrinsicBoundaryOrientation.S2 := Metric.sphere (0 : FiniteCapIntrinsicBoundaryOrientation.E3) 1
-abbrev FiniteCapIntrinsicBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance FiniteCapIntrinsicBoundaryOrientation.instHasSmoothBoundaryERIHIR : HasSmoothBoundary FiniteCapIntrinsicBoundaryOrientation.ER IH FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel := productHalfSpaceBoundaryModel
+local instance FiniteCapIntrinsicBoundaryOrientation.instHasSmoothBoundary : HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel) := show Nonempty FiniteCapIntrinsicBoundaryOrientation.E2 from inferInstance
-local instance FiniteCapIntrinsicBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH X] [IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ X] :
+local instance FiniteCapIntrinsicBoundaryOrientation.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ X] :
     ChartedSpace FiniteCapIntrinsicBoundaryOrientation.E2 (BoundaryManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel)
-local instance FiniteCapIntrinsicBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH X] [IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ X] :
+local instance FiniteCapIntrinsicBoundaryOrientation.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopBoundaryManifoldProdModelProdEuclideanHalfSpaceIR {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel)
 local instance instChartedSpaceFiniteCapIntrinsicBoundaryOrientation {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 3) X] [IsManifold (𝓡∂ 3) ∞ X] :
     ChartedSpace FiniteCapIntrinsicBoundaryOrientation.E2 (BoundaryManifold (𝓡∂ 3) X) := BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
@@ -71,7 +71,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapIntrinsicBoundaryOrientation.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 local notation "OrientedQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 theorem exists_finiteCapSelectedSmoothOrientations_with_intrinsic_boundary
@@ -79,11 +79,11 @@ theorem exists_finiteCapSelectedSmoothOrientations_with_intrinsic_boundary
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
     let : IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
-    let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
     let : IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
     let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
@@ -175,7 +175,7 @@ theorem exists_finiteCapSelectedSmoothOrientations_with_intrinsic_boundary
           letI := retainedFaceChartedSpace hB
           letI := retainedFace_isManifold hB
           ∀ q : retainedFace (cuttingCollarWidth (precision b.1)), ∀ t : ℝ, ∀ v : FiniteCapIntrinsicBoundaryOrientation.E2,
-            let D : FiniteCapIntrinsicBoundaryOrientation.E2 →L[ℝ] ER := mfderiv (𝓡 2) FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel (boundaryInclusion FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
+            let D : FiniteCapIntrinsicBoundaryOrientation.E2 →L[ℝ] DifferentialGeometry.Manifold.ProdSpace := mfderiv (𝓡 2) FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel (boundaryInclusion FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel (cutCore f)) (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val
             let K := differentialEquivOfBijective FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
               (cuttingCollarMap_mfderiv_bijective I hdim hδ f hf hdisj hs b) q.val
             let T := differentialEquivOfBijective FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel (𝓡 3) (radialCollarOrientationMap L (cuttingCollarWidth (precision b.1)))
@@ -192,11 +192,11 @@ theorem exists_finiteCapSelectedSmoothOrientations_with_intrinsic_boundary
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
-  let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let : IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ (retainedCore f R) := retainedCore_isManifold I hdim hδ f hf hdisj R hs
-  let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.IH (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f Rᶜ) := retainedCoreChartedSpace I hdim hδ f hf hdisj Rᶜ
   let : IsManifold FiniteCapIntrinsicBoundaryOrientation.halfSpaceProdModel ∞ (retainedCore f Rᶜ) := retainedCore_isManifold I hdim hδ f hf hdisj Rᶜ hs
   let : ChartedSpace FiniteCapIntrinsicBoundaryOrientation.E3 OrientedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OrientedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs

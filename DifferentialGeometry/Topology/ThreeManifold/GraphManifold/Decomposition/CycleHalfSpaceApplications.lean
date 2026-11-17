@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 
@@ -17,11 +19,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsG1A : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmoothG1A : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] diskCharts diskSmooth
 
 variable {W : CompactCarrier.{u}}
 

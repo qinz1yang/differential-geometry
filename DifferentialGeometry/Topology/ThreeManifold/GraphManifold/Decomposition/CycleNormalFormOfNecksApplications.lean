@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleNormalFormOfNecks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
@@ -21,11 +23,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance ballCharts_ASML1bP : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] diskCharts ballCharts
 
 namespace RimProductAt
 

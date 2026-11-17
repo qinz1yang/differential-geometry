@@ -53,10 +53,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma combinedTrace42Model_apply_symbolic
+private lemma ricciPrincipalCoefficientDoubleTraceModel_apply_symbolic
     (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
     (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
-    combinedTrace42Model (E := E) L D m =
+    ricciPrincipalCoefficientDoubleTraceModel (E := E) L D m =
       (1 / 2 : ℝ) *
         (modelDoubleTrace (E := E) 2 L
             (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D) m
@@ -133,7 +133,7 @@ private theorem ricciSelf_twice_eq
                 (cometricDoubleTraceField (I := I) g 2)) koszulSlotPerm).toSection x) w -
           ((cometricDoubleTraceField (I := I) g 2).toSection x) w) m
   rw [Tensor0SSpace.toModel_add, add_apply,
-    ricciDeTurckPrincipalCoefficientFiber_toModel, combinedTrace42Model_apply_symbolic,
+    ricciDeTurckPrincipalCoefficientFiber_toModel, ricciPrincipalCoefficientDoubleTraceModel_apply_symbolic,
     Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_add,
     sub_apply, add_apply]
   simp_rw [reindexCoefficientInputSlots_toSection, rsDomDomCongrSection_toSection,

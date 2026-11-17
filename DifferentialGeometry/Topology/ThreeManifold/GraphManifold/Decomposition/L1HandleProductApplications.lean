@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1HandleProduct
 
@@ -17,11 +19,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1b3A : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmooth_ASML1b3A : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] diskCharts diskSmooth
 
 theorem BallHandleCycle.exists_handleReparams_of_product {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 8)

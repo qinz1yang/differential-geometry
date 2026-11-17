@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.SetTheory.Cardinal.Finite
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCuttingSpheres
@@ -36,17 +39,14 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev NativeBoundaryComponents.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev NativeBoundaryComponents.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev NativeBoundaryComponents.ER := NativeBoundaryComponents.E2 × EuclideanSpace ℝ (Fin 1)
-abbrev NativeBoundaryComponents.IH := ModelProd NativeBoundaryComponents.E2 (EuclideanHalfSpace 1)
 abbrev NativeBoundaryComponents.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev NativeBoundaryComponents.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev NativeBoundaryComponents.S2 := Metric.sphere (0 : NativeBoundaryComponents.E3) 1
 private abbrev Collar (B : ℝ) := NativeBoundaryComponents.S2 × Ico (0 : ℝ) B
-local instance NativeBoundaryComponents.instHasSmoothBoundaryERIHIR : HasSmoothBoundary NativeBoundaryComponents.ER NativeBoundaryComponents.IH NativeBoundaryComponents.halfSpaceProdModel := productHalfSpaceBoundaryModel
+local instance NativeBoundaryComponents.instHasSmoothBoundary : HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel NativeBoundaryComponents.halfSpaceProdModel := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeBoundaryComponents.halfSpaceProdModel) := show Nonempty NativeBoundaryComponents.E2 from inferInstance
-local instance NativeBoundaryComponents.instChartedSpaceE2BoundaryManifold {X : Type*} [TopologicalSpace X] [ChartedSpace NativeBoundaryComponents.IH X] [IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ X] :
+local instance NativeBoundaryComponents.instChartedSpaceE2BoundaryManifold {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ X] :
     ChartedSpace NativeBoundaryComponents.E2 (BoundaryManifold NativeBoundaryComponents.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := NativeBoundaryComponents.halfSpaceProdModel)
-private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace NativeBoundaryComponents.IH X] [IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ X] :
+private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold NativeBoundaryComponents.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := NativeBoundaryComponents.halfSpaceProdModel)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -56,14 +56,14 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph NativeBoundaryComponents.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 
 theorem nativeCuttingSphereMap_connectedComponent (b : ι × Bool) (y : NativeBoundaryComponents.S2) :
-    let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     connectedComponent (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y) =
       range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b) := by
-  let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ConnectedSpace NativeBoundaryComponents.S2 := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : NativeBoundaryComponents.E3) (by norm_num : (0 : ℝ) ≤ 1))
@@ -73,10 +73,10 @@ theorem nativeCuttingSphereMap_connectedComponent (b : ι × Bool) (y : NativeBo
   exact Subset.antisymm (ho.connectedComponent_subset ⟨y, rfl⟩) (hc.subset_connectedComponent ⟨y, rfl⟩)
 
 def nativeCuttingSphereComponentsEquiv :
-    let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     (ι × Bool) ≃ ConnectedComponents (BoundaryManifold NativeBoundaryComponents.halfSpaceProdModel (cutCore f)) := by
-  let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ConnectedSpace NativeBoundaryComponents.S2 := isConnected_iff_connectedSpace.mp (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : NativeBoundaryComponents.E3) (by norm_num : (0 : ℝ) ≤ 1))
   let U : (ι × Bool) → Set (BoundaryManifold NativeBoundaryComponents.halfSpaceProdModel (cutCore f)) := fun b => range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b)
@@ -97,11 +97,11 @@ def nativeCuttingSphereComponentsEquiv :
   exact Equiv.ofBijective g (by simpa [hg] using E.bijective)
 
 theorem nativeCuttingSphereComponentsEquiv_apply (b : ι × Bool) (y : NativeBoundaryComponents.S2) :
-    let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     nativeCuttingSphereComponentsEquiv I hdim hδ f hf hdisj hs b =
       ConnectedComponents.mk (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y) := by
-  let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let : ConnectedSpace NativeBoundaryComponents.S2 := isConnected_iff_connectedSpace.mp (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : NativeBoundaryComponents.E3) (by norm_num : (0 : ℝ) ≤ 1))
   let U : (ι × Bool) → Set (BoundaryManifold NativeBoundaryComponents.halfSpaceProdModel (cutCore f)) := fun b => range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b)
@@ -129,10 +129,10 @@ theorem nativeCuttingSphereComponentsEquiv_apply (b : ι × Bool) (y : NativeBou
   exact hspec.trans ((congrFun hg b).trans (hEb.trans hsphere))
 
 theorem nativeCuttingSphereComponents_card :
-    let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+    let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     Nat.card (ConnectedComponents (BoundaryManifold NativeBoundaryComponents.halfSpaceProdModel (cutCore f))) = 2 * Nat.card ι := by
-  let : ChartedSpace NativeBoundaryComponents.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
+  let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold NativeBoundaryComponents.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   have h := (Nat.card_congr (nativeCuttingSphereComponentsEquiv I hdim hδ f hf hdisj hs)).symm
   simpa only [Nat.card_prod, Nat.card_eq_fintype_card, Fintype.card_bool, mul_comm] using h

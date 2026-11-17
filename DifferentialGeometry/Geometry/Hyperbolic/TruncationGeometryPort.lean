@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlas
+
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TruncationInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
@@ -50,7 +52,7 @@ theorem exists_hyperbolic_structure_interior_of_truncated_image
   let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
   obtain ⟨ψ, hc, hk, hv, _, hf, hi⟩ :=
     Tr.exists_complete_metric_interior_of_truncated_image D e he hcore
-  let G := hyperbolicGeometricStructure_HGI2 (Diffeomorph.pullbackMetric H.metric ψ)
+  let G := DifferentialGeometry.Geometry.Hyperbolic.hyperbolicGeometricStructure (Diffeomorph.pullbackMetric H.metric ψ)
     hk hc (hv.trans_lt H.finite_volume)
   exact ⟨ψ, G, rfl, rfl, hf, hi⟩
 

@@ -196,12 +196,7 @@ theorem LocalChartFamilyWithZeroSublevelTypes.slim_slab_subset_tsupport
 
 section Consumer
 
-local instance metricSpacePEmpty_FPRE3 : MetricSpace PEmpty.{1} :=
-  (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
-    inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
-
-local instance chartedSpacePEmpty_FPRE3 : ChartedSpace E3 PEmpty.{1} :=
-  ChartedSpace.empty E3 PEmpty.{1}
+attribute [local instance] instMetricSpacePEmpty instChartedSpacePEmpty
 
 theorem whole_contributors_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
     (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)

@@ -376,11 +376,6 @@ noncomputable def ricciPrincipalCoefficientDoubleTraceModel
               koszulDoubleTraceSlotPerm).toContinuousLinearEquiv.toContinuousLinearMap))
       - modelDoubleTrace (E := E) 2 L)
 
-abbrev combinedTrace42Model
-    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
-    Tensor0SBundle.Tensor0SModel 4 ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel 2 ℝ E :=
-  ricciPrincipalCoefficientDoubleTraceModel L
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciPrincipalCoefficientDoubleTraceModel_apply
     (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)

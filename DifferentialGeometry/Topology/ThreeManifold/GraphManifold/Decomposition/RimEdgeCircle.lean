@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
@@ -22,11 +24,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance diskChartsEC_GRND : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmoothEC_GRND : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] diskCharts diskSmooth
 
 local instance unitDiscSetCompact : CompactSpace unitDiscSet :=
   isCompact_iff_compactSpace.mp isCompact_unitDiscSet
@@ -39,20 +37,15 @@ local instance solidProdCharts :
       (UnitDisc.{u} × Circle) :=
   prodChartedSpace (EuclideanHalfSpace 2) UnitDisc (EuclideanSpace ℝ (Fin 1)) Circle
 
-local instance solidProdCharts11 :
-    ChartedSpace (ModelProd (EuclideanHalfSpace (1 + 1)) (EuclideanSpace ℝ (Fin 1)))
-      (UnitDisc.{u} × Circle) :=
-  solidProdCharts
-
 local instance solidProdSmooth :
-    IsManifold ((𝓡∂ (1 + 1)).prod (𝓡 1)) ∞ (UnitDisc.{u} × Circle) :=
+    IsManifold ((𝓡∂ 2).prod (𝓡 1)) ∞ (UnitDisc.{u} × Circle) :=
   IsManifold.prod (I := 𝓡∂ 2) (I' := 𝓡 1) UnitDisc Circle
 
 local instance solidHalfCharts : ChartedSpace (EuclideanHalfSpace 3) (UnitDisc.{u} × Circle) :=
-  euclideanHalfSpaceProdLeftChartedSpace 1 1 (UnitDisc.{u} × Circle)
+  @euclideanHalfSpaceProdLeftChartedSpace 1 1 (UnitDisc.{u} × Circle) inferInstance solidProdCharts
 
 local instance solidHalfSmooth : IsManifold (𝓡∂ 3) ∞ (UnitDisc.{u} × Circle) :=
-  euclideanHalfSpaceProdLeft_isManifold 1 1 (UnitDisc.{u} × Circle)
+  @euclideanHalfSpaceProdLeft_isManifold 1 1 (UnitDisc.{u} × Circle) inferInstance solidProdCharts solidProdSmooth
 
 def solidModelChange :
     (UnitDisc.{u} × Circle) ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ (UnitDisc.{u} × Circle) :=

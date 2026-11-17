@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
+
 public import DifferentialGeometry.Geometry.Neck.InsertionMetric
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
 import all Mathlib.Algebra.Group.Action.Pi
@@ -42,8 +44,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev InsertionQuotient.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionQuotient.S2 := Metric.sphere (0 : InsertionQuotient.E3) 1
-abbrev InsertionQuotient.IC := (𝓡 2).prod 𝓘(ℝ)
-abbrev InsertionQuotient.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev InsertionQuotient.Retained (B : ℝ) := InsertionQuotient.S2 × Ico (0 : ℝ) B
 abbrev InsertionQuotient.Cap := {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd}
 
@@ -86,7 +86,7 @@ end InsertionQuotient
 
 def insertedQuotientMetric {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionQuotient.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     let hB : 0 < B := insertionBuffer_pos hA hAB
     letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
     SmoothRiemannianMetric (𝓡 3) (InsertionQuotient hB) := by
@@ -96,7 +96,7 @@ def insertedQuotientMetric {A B η : ℝ}
 
 theorem insertedQuotientMetric_inner {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionQuotient.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (x : InsertionQuotient (insertionBuffer_pos hA hAB)) (v w : TangentSpace (𝓡 3) x) :
     (insertedQuotientMetric hA hAB hη h).inner x v w =
       (Neck.insertedMetric hA hAB hη h).inner
@@ -111,30 +111,30 @@ private def retainedInterpolation {A B : ℝ} (hA : 0 < A) : InsertionQuotient.R
   fun q => ⟨(q.1, q.2.val), ⟨by linarith [q.2.property.1], q.2.property.2⟩⟩
 private theorem retainedInterpolation_smooth {A B : ℝ} (hA : 0 < A) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
-    ContMDiff InsertionQuotient.IR InsertionQuotient.IC ∞ (retainedInterpolation (B := B) hA) := by
+    ContMDiff ProductHalfSpaceBoundary.IR Neck.CylinderModel ∞ (retainedInterpolation (B := B) hA) := by
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   intro q
-  exact codRestr_contMDiffAt (I := InsertionQuotient.IR) (J := InsertionQuotient.IC) (V := Neck.insertionCylinder A B)
+  exact codRestr_contMDiffAt (I := ProductHalfSpaceBoundary.IR) (J := Neck.CylinderModel) (V := Neck.insertionCylinder A B)
     (fun p => (retainedInterpolation (B := B) hA p).property)
     (contMDiff_fst.prodMk
       ((isSmoothEmbedding_halfClosedInterval_inclusion hB).contMDiff.comp contMDiff_snd)).contMDiffAt
 
 theorem insertedQuotientMetric_retained {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionQuotient.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     let hB : 0 < B := insertionBuffer_pos hA hAB
     letI := halfClosedIntervalChartedSpace hB
-    ∀ (q : InsertionQuotient.Retained B) (v w : TangentSpace InsertionQuotient.IR q),
+    ∀ (q : InsertionQuotient.Retained B) (v w : TangentSpace ProductHalfSpaceBoundary.IR q),
       (insertedQuotientMetric hA hAB hη h).inner
         (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB) q)
-        (mfderiv InsertionQuotient.IR (𝓡 3)
+        (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3)
           (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) q v)
-        (mfderiv InsertionQuotient.IR (𝓡 3)
+        (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3)
           (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) q w) =
       h.inner ⟨(q.1, q.2.val), ⟨by linarith [q.2.property.1], q.2.property.2⟩⟩
-        (mfderiv InsertionQuotient.IR InsertionQuotient.IC (fun p : InsertionQuotient.Retained B => (p.1, p.2.val)) q v)
-        (mfderiv InsertionQuotient.IR InsertionQuotient.IC (fun p : InsertionQuotient.Retained B => (p.1, p.2.val)) q w) := by
+        (mfderiv ProductHalfSpaceBoundary.IR Neck.CylinderModel (fun p : InsertionQuotient.Retained B => (p.1, p.2.val)) q v)
+        (mfderiv ProductHalfSpaceBoundary.IR Neck.CylinderModel (fun p : InsertionQuotient.Retained B => (p.1, p.2.val)) q w) := by
   let hB : 0 < B := insertionBuffer_pos hA hAB
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -143,37 +143,37 @@ theorem insertedQuotientMetric_retained {A B η : ℝ}
   let d := radialCapAttachmentDiffeomorph transitionEnd_pos hB
   let j := adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB)
   let ρ := retainedInterpolation (B := B) hA
-  have hj : ContMDiff InsertionQuotient.IR (𝓡 3) ∞ j :=
+  have hj : ContMDiff ProductHalfSpaceBoundary.IR (𝓡 3) ∞ j :=
     (isSmoothEmbedding_radialCapAttachment_retained transitionEnd_pos hB).contMDiff
-  have hρ : ContMDiff InsertionQuotient.IR InsertionQuotient.IC ∞ ρ := retainedInterpolation_smooth hA hB
+  have hρ : ContMDiff ProductHalfSpaceBoundary.IR Neck.CylinderModel ∞ ρ := retainedInterpolation_smooth hA hB
   have heq : (d ∘ j : InsertionQuotient.Retained B → Neck.insertionBall B) = Neck.insertionMap hA hAB ∘ ρ := by
     funext p
     apply Subtype.ext
     change (transitionEnd + p.2.val) • p.1.val = conformalRadius p.2.val • p.1.val
     rw [conformalRadius_cylindrical p.2.property.1]
   have hpoint : d (j q) = Neck.insertionMap hA hAB (ρ q) := congrFun heq q
-  have hdiff (u : TangentSpace InsertionQuotient.IR q) :
-      mfderiv (𝓡 3) (𝓡 3) d (j q) (mfderiv InsertionQuotient.IR (𝓡 3) j q u) =
-        mfderiv InsertionQuotient.IC (𝓡 3) (Neck.insertionMap hA hAB) (ρ q) (mfderiv InsertionQuotient.IR InsertionQuotient.IC ρ q u) := by
-    have hh := congrArg (β := TangentSpace InsertionQuotient.IR q →L[ℝ] InsertionQuotient.E3)
-      (fun f : InsertionQuotient.Retained B → Neck.insertionBall B => mfderiv InsertionQuotient.IR (𝓡 3) f q) heq
+  have hdiff (u : TangentSpace ProductHalfSpaceBoundary.IR q) :
+      mfderiv (𝓡 3) (𝓡 3) d (j q) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) j q u) =
+        mfderiv Neck.CylinderModel (𝓡 3) (Neck.insertionMap hA hAB) (ρ q) (mfderiv ProductHalfSpaceBoundary.IR Neck.CylinderModel ρ q u) := by
+    have hh := congrArg (β := TangentSpace ProductHalfSpaceBoundary.IR q →L[ℝ] InsertionQuotient.E3)
+      (fun f : InsertionQuotient.Retained B → Neck.insertionBall B => mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) f q) heq
     erw [mfderiv_comp q (d.contMDiff.mdifferentiableAt (by decide))
         (hj.mdifferentiableAt (by decide)),
       mfderiv_comp q ((Neck.contMDiff_insertionMap hA hAB).mdifferentiableAt (by decide))
         (hρ.mdifferentiableAt (by decide))] at hh
     exact congrArg (fun D => D u) hh
-  have hcoord (u : TangentSpace InsertionQuotient.IR q) :
-      mfderiv InsertionQuotient.IR InsertionQuotient.IC ρ q u =
-        mfderiv InsertionQuotient.IR InsertionQuotient.IC (fun p : InsertionQuotient.Retained B => (p.1, p.2.val)) q u := by
+  have hcoord (u : TangentSpace ProductHalfSpaceBoundary.IR q) :
+      mfderiv ProductHalfSpaceBoundary.IR Neck.CylinderModel ρ q u =
+        mfderiv ProductHalfSpaceBoundary.IR Neck.CylinderModel (fun p : InsertionQuotient.Retained B => (p.1, p.2.val)) q u := by
     have hh := mfderiv_comp q
-      ((contMDiff_subtype_val (I := InsertionQuotient.IC) (U := Neck.insertionCylinder A B) (n := ∞)).mdifferentiableAt (by decide))
+      ((contMDiff_subtype_val (I := Neck.CylinderModel) (U := Neck.insertionCylinder A B) (n := ∞)).mdifferentiableAt (by decide))
       (hρ.mdifferentiableAt (by decide))
     rw [mfderiv_subtype_val] at hh
     exact (congrArg (fun D => D u) hh).symm
   rw [insertedQuotientMetric_inner]
   change (Neck.insertedMetric hA hAB hη h).inner (d (j q))
-    (mfderiv (𝓡 3) (𝓡 3) d (j q) (mfderiv InsertionQuotient.IR (𝓡 3) j q v))
-    (mfderiv (𝓡 3) (𝓡 3) d (j q) (mfderiv InsertionQuotient.IR (𝓡 3) j q w)) = _
+    (mfderiv (𝓡 3) (𝓡 3) d (j q) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) j q v))
+    (mfderiv (𝓡 3) (𝓡 3) d (j q) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) j q w)) = _
   rw [hdiff, hdiff]
   erw [hpoint]
   rw [Neck.insertedMetric_retained hA hAB hη h (ρ q) q.2.property.1, hcoord, hcoord]
@@ -181,7 +181,7 @@ theorem insertedQuotientMetric_retained {A B η : ℝ}
 
 theorem insertedQuotientMetric_cap {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionQuotient.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     let hB : 0 < B := insertionBuffer_pos hA hAB
     letI := closedBallChartedSpace transitionEnd_pos
     ∀ (x : InsertionQuotient.Cap) (v w : TangentSpace (𝓡∂ 3) x),
@@ -227,7 +227,7 @@ theorem insertedQuotientMetric_cap {A B η : ℝ}
 
 theorem insertedQuotientMetric_cap_of_inner {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionQuotient.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     let hB : 0 < B := insertionBuffer_pos hA hAB
     letI := closedBallChartedSpace transitionEnd_pos
     ∀ (x : InsertionQuotient.Cap), ‖x.val‖ < conformalRadius (-7 * A / 4) →
