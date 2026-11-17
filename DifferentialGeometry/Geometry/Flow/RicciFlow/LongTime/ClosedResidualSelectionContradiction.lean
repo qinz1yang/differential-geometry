@@ -26,7 +26,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-private theorem one_le_scaleTarget (n : ℕ) (Q : ℝ) :
+theorem one_le_scaleTarget (n : ℕ) (Q : ℝ) :
     1 ≤ ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q := by
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have h : (n : ℝ) + 1 ≤ max ((n : ℝ) + 1) Q := le_max_left _ _
