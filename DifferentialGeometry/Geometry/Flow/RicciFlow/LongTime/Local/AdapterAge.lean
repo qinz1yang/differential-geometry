@@ -16,7 +16,7 @@ open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem half_le_age_ratio {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
+theorem half_le_age_ratio {a₀ s t Q B : ℝ} (has : 0 < a₀ + s) (hQ : 0 < Q)
     (hB : 2 * B ≤ (a₀ + s) * Q) (ht : s - B / Q ≤ t) :
     1 / 2 ≤ (a₀ + t) / (a₀ + s) := by
   rw [le_div_iff₀ has]
