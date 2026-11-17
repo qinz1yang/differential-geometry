@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionManifoldFrontier
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
+public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
 
 @[expose] public section
 
@@ -51,83 +53,6 @@ def LoopFamilyVelocityExtensionLocalCover (γ : ℝ → ContinuousFreeLoop M) (a
   ∀ t ∈ Icc a b, ∀ x : ℝ,
     LoopFamilyVelocityExtensionLocalAt (I := I) γ a b (t, γ t (x : Surgery.Topology.Circle))
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty
-  [SigmaCompactSpace M] in
-theorem contMDiff_assembledLoopFamilySection {ι : Type*} [Fintype ι]
-    (ρ : SmoothPartitionOfUnity ι (𝓘(ℝ, ℝ).prod I) (ℝ × M) univ)
-    {U : ι → Set (ℝ × M)} (hUo : ∀ i, IsOpen (U i)) (hsub : ρ.IsSubordinate U)
-    (Y : ι → ℝ → (p : M) → TangentSpace I p)
-    (hY : ∀ i, ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y i q.1 q.2) : TangentBundle I M)) (U i)) :
-    ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M =>
-        (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2) : TangentBundle I M)) := by
-  classical
-  intro q₀
-  rw [Bundle.contMDiffAt_totalSpace]
-  refine ⟨contMDiffAt_snd, ?_⟩
-  set x₀ : M := q₀.2 with hx₀
-  set e := trivializationAt E (TangentSpace I) x₀ with he
-  set g : ι → ℝ × M → E := fun i q => e.continuousLinearMapAt ℝ q.2 (Y i q.1 q.2) with hg
-  have hsummand : ∀ i, q₀ ∈ tsupport (fun q : ℝ × M => ρ i q) →
-      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞ (g i) q₀ := by
-    intro i hi
-    have hq₀U : q₀ ∈ U i := hsub i hi
-    have hbase : x₀ ∈ e.baseSet := by
-      rw [he, TangentBundle.trivializationAt_baseSet]
-      exact mem_chart_source H x₀
-    have hYat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-        (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y i q.1 q.2) : TangentBundle I M)) q₀ :=
-      (hY i q₀ hq₀U).contMDiffAt ((hUo i).mem_nhds hq₀U)
-    have hYat' : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
-        (fun q : ℝ × M => (e (TotalSpace.mk' E q.2 (Y i q.1 q.2))).2) q₀ := by
-      have hsrc : (TotalSpace.mk' E q₀.2 (Y i q₀.1 q₀.2) : TangentBundle I M) ∈
-          e.source := by
-        rw [Trivialization.mem_source]; exact hbase
-      exact ((e.contMDiffAt_iff (n := ∞) (IM := 𝓘(ℝ, ℝ).prod I) (IB := I)
-        (f := fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y i q.1 q.2) : TangentBundle I M))
-        hsrc).mp hYat).2
-    refine hYat'.congr_of_eventuallyEq ?_
-    have hpre : (fun q : ℝ × M => q.2) ⁻¹' e.baseSet ∈ 𝓝 q₀ :=
-      continuous_snd.continuousAt (e.open_baseSet.mem_nhds hbase)
-    filter_upwards [hpre] with q hq
-    show g i q = (e (TotalSpace.mk' E q.2 (Y i q.1 q.2))).2
-    rw [← chartE_section_repr_eq_trivialization_snd (I := I) x₀ (Y i q.1) hq]
-    rfl
-  have hfib_eq : (fun q : ℝ × M =>
-      (e (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2))).2)
-      =ᶠ[𝓝 q₀] (fun q : ℝ × M => ∑ i, ρ i q • g i q) := by
-    have hbase : x₀ ∈ e.baseSet := by
-      rw [he, TangentBundle.trivializationAt_baseSet]; exact mem_chart_source H x₀
-    have hpre : (fun q : ℝ × M => q.2) ⁻¹' e.baseSet ∈ 𝓝 q₀ :=
-      continuous_snd.continuousAt (e.open_baseSet.mem_nhds hbase)
-    filter_upwards [hpre] with q hq
-    have hcl : (e (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2))).2
-        = e.continuousLinearMapAt ℝ q.2 (∑ i, ρ i q • Y i q.1 q.2) :=
-      (chartE_section_repr_eq_trivialization_snd (I := I) x₀
-        (fun y => ∑ i, ρ i q • Y i q.1 y) hq).symm
-    rw [hcl, map_sum]
-    exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
-  change ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
-    (fun q : ℝ × M => (e (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2))).2) q₀
-  refine ContMDiffAt.congr_of_eventuallyEq ?_ hfib_eq
-  refine ContMDiffAt.sum fun i _ => ?_
-  by_cases hi : q₀ ∈ tsupport (fun q : ℝ × M => ρ i q)
-  · exact (((ρ i).contMDiff.contMDiffAt).smul (hsummand i hi))
-  · exact contMDiffAt_of_notMem (compl_subset_compl.mpr
-      (tsupport_smul_subset_left (fun q : ℝ × M => ρ i q) (g i)) hi) ∞
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] hBoundary hT2 hCompact
-  hNonempty [SigmaCompactSpace M] in
-theorem hasMFDerivWithinAt_smulRight_value_unique {f : ℝ → M} {t : ℝ} {s : Set ℝ}
-    (hs : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) s t) {v w : TangentSpace I (f t)}
-    (h₁ : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I f s t ((1 : ℝ →L[ℝ] ℝ).smulRight v))
-    (h₂ : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I f s t ((1 : ℝ →L[ℝ] ℝ).smulRight w)) :
-    v = w := by
-  have hL := hs.eq h₁ h₂
-  have h := congrArg (fun L : ℝ →L[ℝ] TangentSpace I (f t) => L 1) hL
-  simpa only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul] using h
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] hBoundary hT2 hCompact
   hNonempty [SigmaCompactSpace M] in
 theorem loopFamilyVelocityExtensionOn_value_unique {O O' : Set (ℝ × M)}
@@ -137,7 +62,7 @@ theorem loopFamilyVelocityExtensionOn_value_unique {O O' : Set (ℝ × M)}
     {t : ℝ} (ht : t ∈ Ico a b) {z : Surgery.Topology.Circle}
     (hmem : (t, γ t z) ∈ O) (hmem' : (t, γ t z) ∈ O') :
     X t (γ t z) = X' t (γ t z) :=
-  hasMFDerivWithinAt_smulRight_value_unique (I := I)
+  DifferentialGeometry.Geometry.hasMFDerivWithinAt_smulRight_value_unique (I := I)
     (uniqueDiffWithinAt_Ici t).uniqueMDiffWithinAt (hX.1 t ht z hmem) (hX'.1 t ht z hmem')
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] hBoundary hT2 hCompact
@@ -149,7 +74,7 @@ theorem loopFamilyVelocityExtensionOn_value_unique' {O O' : Set (ℝ × M)}
     {t : ℝ} (ht : t ∈ Ioc a b) {z : Surgery.Topology.Circle}
     (hmem : (t, γ t z) ∈ O) (hmem' : (t, γ t z) ∈ O') :
     X t (γ t z) = X' t (γ t z) :=
-  hasMFDerivWithinAt_smulRight_value_unique (I := I)
+  DifferentialGeometry.Geometry.hasMFDerivWithinAt_smulRight_value_unique (I := I)
     (uniqueDiffWithinAt_Iic t).uniqueMDiffWithinAt (hX.2 t ht z hmem) (hX'.2 t ht z hmem')
 
 omit [CompleteSpace E] hBoundary hCompact hNonempty in
@@ -210,7 +135,7 @@ theorem loopFamilyVelocityExtension_of_localCover
         (contMDiff_snd (I := 𝓘(ℝ, ℝ)) (J := I) (n := ∞))).contMDiffOn
     · exact hXs p.1
   refine ⟨fun t x => ∑ o, ρ o (t, x) • Y o t x, ?_, ?_, ?_⟩
-  · exact contMDiff_assembledLoopFamilySection (I := I) ρ hUo hρsub Y hY
+  · exact DifferentialGeometry.Geometry.Bundle.contMDiff_assembledLoopFamilySection (I := I) ρ hUo hρsub Y hY
   · intro t ht z
     obtain ⟨x, hx, hxz⟩ := Geometry.VectorField.exists_lift_mem_Icc z
     have htIcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩

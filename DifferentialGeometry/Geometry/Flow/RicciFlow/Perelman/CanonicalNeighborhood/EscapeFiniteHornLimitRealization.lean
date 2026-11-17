@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructureHonest
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -186,33 +187,12 @@ theorem escapeFiniteHornRealization_iff_hornOnLimitRealization
       nonempty_realizedFiniteHorn_iff_exists_cheegerGromovLimit_horn.mpr
         (hmain eps hp hle X hX)⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_ricciTensor_eq_zero
-    {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
-    (hric : ∀ x (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), ricciTensor g x v w = 0) :
-    ¬ Nonempty (FiniteHorn g) := by
-  rintro ⟨H⟩
-  obtain ⟨i, hi⟩ := H.curvature_diverges 0
-  obtain ⟨d, hd, hdle, htail⟩ := H.cofinal_axial i
-  have hs : d / 2 ∈ Set.Ioc (0 : ℝ) d := ⟨by linarith, by linarith⟩
-  have hmem : H.axial.point (d / 2) ∈ H.subend i := htail (d / 2) hs
-  have hpos : 0 < metricScalarAt g (H.axial.point (d / 2)) := hi _ hmem
-  have hzero : metricScalarAt g (H.axial.point (d / 2)) = 0 :=
-    metricScalarAt_eq_zero_of_ricciTensor_eq_zero g _ (hric _)
-  rw [hzero] at hpos
-  exact lt_irrefl 0 hpos
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_euclideanMetric :
-    ¬ Nonempty (FiniteHorn (euclideanMetric (E := ThreeSpace))) :=
-  not_nonempty_finiteHorn_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace))
-    (fun x v w => _root_.DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)
-
 theorem not_nonempty_hornOnLimit_of_ricciTensor_eq_zero {X : FlowSequence.{u}}
     (L : CheegerGromovLimit X)
     (hric : ∀ x (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x), ricciTensor L.metric x v w = 0) :
     ¬ Nonempty (HornOnLimit X L) := by
   rintro ⟨K⟩
-  exact not_nonempty_finiteHorn_of_ricciTensor_eq_zero L.metric hric ⟨K.horn⟩
+  exact DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_ricciTensor_eq_zero L.metric hric ⟨K.horn⟩
 
 theorem hornOnLimit_annularConvergence {X : FlowSequence.{u}} (L : CheegerGromovLimit X)
     (K : HornOnLimit X L) (endData : FiniteHorn.EndGeometry K.horn) (angles : FiniteHorn.EndAngles K.horn)
@@ -261,6 +241,6 @@ theorem nonempty_cheegerGromovLimit_euclideanFlowSequence :
 theorem not_nonempty_hornOnLimit_euclideanFlowSequence :
     ¬ Nonempty (HornOnLimit euclideanFlowSequence cheegerGromovLimitEuclidean) := by
   rintro ⟨K⟩
-  exact not_nonempty_finiteHorn_euclideanMetric ⟨K.horn⟩
+  exact DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_euclideanMetric ⟨K.horn⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

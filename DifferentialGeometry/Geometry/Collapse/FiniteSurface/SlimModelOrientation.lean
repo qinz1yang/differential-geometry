@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -34,31 +35,6 @@ local notation "𝓘P2" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank
 
 local notation "𝓘P" =>
   ModelWithCorners.prod 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
-
-theorem hasDerivAt_mul_arctan (c t : ℝ) :
-    HasDerivAt (fun s : ℝ => c * Real.arctan s) (c * (1 / (1 + t ^ 2))) t :=
-  (Real.hasDerivAt_arctan t).const_mul c
-
-theorem abs_mul_arctan_lt {c : ℝ} (hc : 0 < c) (t : ℝ) : |c * Real.arctan t| < 2 * c := by
-  have h1 := Real.arctan_lt_pi_div_two t
-  have h2 := Real.neg_pi_div_two_lt_arctan t
-  have h4 := Real.pi_le_four
-  rw [abs_mul, abs_of_pos hc]
-  have : |Real.arctan t| < 2 := abs_lt.mpr ⟨by linarith, by linarith⟩
-  nlinarith
-
-theorem bijective_mfderiv_mul_arctan {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
-    Bijective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => c * Real.arctan s) t) := by
-  have hd : c * (1 / (1 + t ^ 2)) ≠ 0 := mul_ne_zero hc (by positivity)
-  have hF : (fderiv ℝ (fun s : ℝ => c * Real.arctan s) t : ℝ → ℝ) =
-      fun v => v * (c * (1 / (1 + t ^ 2))) := by
-    rw [(hasDerivAt_mul_arctan c t).hasFDerivAt.fderiv]
-    funext v
-    simp
-  rw [mfderiv_eq_fderiv]
-  change Bijective (fderiv ℝ (fun s : ℝ => c * Real.arctan s) t : ℝ → ℝ)
-  rw [hF]
-  exact ⟨fun v w h => mul_right_cancel₀ hd h, fun w => ⟨w / _, div_mul_cancel₀ w hd⟩⟩
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E3) ∞ M]
   [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E3) x)]
@@ -94,7 +70,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source
   have hcyl : ∀ x, |(P.e (C x)).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by
     intro x
     rw [hfst]
-    have := abs_mul_arctan_lt hL (Ψ.symm x).1
+    have := Real.abs_mul_arctan_lt hL (Ψ.symm x).1
     have h0 : 0 < 10 ^ 6 * Δ := by positivity
     change |10 ^ 6 * Δ / 5 * Real.arctan (Ψ.symm x).1| ≤ _
     linarith
@@ -142,7 +118,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source
   have hb3 : Bijective ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) s (Ψ.symm x).1).prodMap
       (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2)) := by
     rw [ContinuousLinearMap.coe_prodMap']
-    exact (bijective_mfderiv_mul_arctan hL.ne' _).prodMap hid
+    exact (Real.bijective_mfderiv_mul_arctan hL.ne' _).prodMap hid
   change Bijective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (P.j ∘ C) x)
   rw [hD.mfderiv]
   exact hb1.comp (hb2.comp (hb3.comp hb4))

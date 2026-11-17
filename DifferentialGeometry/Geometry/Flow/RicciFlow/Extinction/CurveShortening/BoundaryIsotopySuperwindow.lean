@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionManifoldFrontier
+public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 public import DifferentialGeometry.Analysis.Calculus.LoopExtension
 public import DifferentialGeometry.Topology.Diffeomorph.CompactIsotopy
 
@@ -136,7 +137,7 @@ theorem loopFamilyGlobalSmoothExtension_of_smoothOn_superwindow {α β : ℝ}
       hα hab hβ hγ hemb hi'
   refine ⟨γtilde, hagree, hγtilde, hembtilde, ?_⟩
   rintro ⟨t, x⟩
-  exact injective_fderiv_graphLift_of_slice_deriv_ne hγtilde (hitilde x t)
+  exact DifferentialGeometry.Geometry.VectorField.injective_fderiv_graphLift_of_slice_deriv_ne hγtilde (hitilde x t)
 
 theorem loopFamilyVelocityExtension_modelSpace_of_smoothOn_superwindow {α β : ℝ}
     (hα : α < a) (hab : a ≤ b) (hβ : b < β) {γ : ℝ → ContinuousFreeLoop E}

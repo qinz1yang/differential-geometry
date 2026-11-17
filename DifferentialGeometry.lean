@@ -8314,6 +8314,7 @@ public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornModel
 public import DifferentialGeometry.Geometry.Comparison.Ends.Rays
 public import DifferentialGeometry.Geometry.Comparison.Ends.Shortcut
 public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
@@ -10335,6 +10336,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 public import DifferentialGeometry.Geometry.Curvature.MetricDifference
 public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
+public import DifferentialGeometry.Geometry.Curvature.ModelExamples
 public import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
 public import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
 public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
@@ -10560,6 +10562,7 @@ public import DifferentialGeometry.Geometry.Curve.ArcLengthBounds
 public import DifferentialGeometry.Geometry.Curve.Connecting
 public import DifferentialGeometry.Geometry.Curve.Curvature
 public import DifferentialGeometry.Geometry.Curve.Frenet
+public import DifferentialGeometry.Geometry.Curve.LoopSlice
 public import DifferentialGeometry.Geometry.Curve.NormalField
 public import DifferentialGeometry.Geometry.Curve.NormalVelocityErrorDensity
 public import DifferentialGeometry.Geometry.Curve.OneSidedDerivative
@@ -19232,6 +19235,7 @@ public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction

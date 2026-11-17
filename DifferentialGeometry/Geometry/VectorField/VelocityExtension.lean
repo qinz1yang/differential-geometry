@@ -33,6 +33,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
 
 @[expose] public section
 
@@ -282,5 +283,48 @@ theorem exists_contDiff_loopFamilyVelocity (a b : ℝ) (γ : ℝ → ContinuousF
   intro y hyA
   obtain ⟨p, hps, hyp⟩ := mem_iUnion₂.mp (hs ⟨y, hyA, rfl⟩)
   exact (hGeq p hps (graphLift γ y) ⟨⟨y, hyA, rfl⟩, hyp⟩).trans (hgval p y hyA hyp)
+
+omit [FiniteDimensional ℝ E] in
+theorem fderiv_graphLift_apply {γ : ℝ → ContinuousFreeLoop E}
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    (q : ℝ × ℝ) :
+    fderiv ℝ (graphLift γ) q =
+      (ContinuousLinearMap.fst ℝ ℝ ℝ).prod
+        (fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q) := by
+  have hΓ : DifferentiableAt ℝ
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q :=
+    (hγ.differentiable (by norm_num)).differentiableAt
+  rw [show graphLift γ = fun p : ℝ × ℝ =>
+    (p.1, γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) from rfl]
+  rw [(differentiableAt_fst (p := q)).fderiv_prodMk hΓ, fderiv_fst]
+
+omit [FiniteDimensional ℝ E] in
+theorem injective_fderiv_graphLift_of_slice_deriv_ne {γ : ℝ → ContinuousFreeLoop E}
+    (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+    {q : ℝ × ℝ}
+    (hne : deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.2 ≠ 0) :
+    Function.Injective (fderiv ℝ (graphLift γ) q) := by
+  have hg : DifferentiableAt ℝ
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q :=
+    (hγ.differentiable (by norm_num)).differentiableAt
+  have hiff := DifferentialGeometry.Analysis.injective_fderiv_prod_mk_fst (g :=
+    fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) hg
+  have hslice : fderiv ℝ
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q (0, 1) =
+      deriv (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q.2 := by
+    have hin : HasFDerivAt (fun y : ℝ => (q.1, y)) (ContinuousLinearMap.inr ℝ ℝ ℝ) q.2 :=
+      hasFDerivAt_prodMk_right q.1 q.2
+    have hcomp := hg.hasFDerivAt.comp q.2 hin
+    have hslice' : (fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
+        (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ∘
+          (fun y : ℝ => (q.1, y)) := rfl
+    rw [← fderiv_apply_one_eq_deriv
+      (f := fun y : ℝ => γ q.1 (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) (x := q.2),
+      hslice', hcomp.fderiv]
+    simp [ContinuousLinearMap.comp_apply]
+  have hne' : fderiv ℝ
+      (fun p : ℝ × ℝ => γ p.1 (p.2 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) q (0, 1) ≠ 0 := by
+    rwa [hslice]
+  exact hiff.mpr hne'
 
 end DifferentialGeometry.Geometry.VectorField

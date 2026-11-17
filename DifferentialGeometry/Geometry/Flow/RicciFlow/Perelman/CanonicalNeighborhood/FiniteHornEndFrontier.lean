@@ -195,28 +195,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.scalarBoundedAbove_of_ricciTen
   ⟨0, fun x => by
     rw [metricScalarAt_eq_zero_of_ricciTensor_eq_zero g x (hric x)]⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_compactSpace {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] [CompactSpace W]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} : ¬ Nonempty (FiniteHorn g) := by
-  rintro ⟨H⟩
-  obtain ⟨d, hd, -, htail⟩ := H.cofinal_axial 0
-  have hne : (Set.univ : Set W).Nonempty := ⟨H.axial.point (d / 2), Set.mem_univ _⟩
-  obtain ⟨x, -, hmax⟩ := isCompact_univ.exists_isMaxOn hne
-    (metricScalar_smooth g).continuous.continuousOn
-  obtain ⟨i, hi⟩ := H.curvature_diverges (metricScalarAt g x)
-  obtain ⟨d', hd', -, htail'⟩ := H.cofinal_axial i
-  have hs : d' / 2 ∈ Set.Ioc (0 : ℝ) d' := ⟨by linarith, by linarith⟩
-  have hlt : metricScalarAt g x < metricScalarAt g (H.axial.point (d' / 2)) :=
-    hi _ (htail' (d' / 2) hs)
-  have hle : metricScalarAt g (H.axial.point (d' / 2)) ≤ metricScalarAt g x :=
-    hmax (Set.mem_univ _)
-  linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_roundSphere_three :
-    ¬ Nonempty (FiniteHorn (DifferentialGeometry.Geometry.roundMetric
-      (E := EuclideanSpace ℝ (Fin 4)) (n := 3))) :=
-  not_nonempty_finiteHorn_of_compactSpace
-
 theorem _root_.DifferentialGeometry.Geometry.Neck.scalarBoundedAbove_roundCylinderMetric :
     ScalarBoundedAbove (DifferentialGeometry.Geometry.Metric.roundCylinderMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :=

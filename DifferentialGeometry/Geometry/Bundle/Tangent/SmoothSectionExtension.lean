@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 
 @[expose] public section
 
@@ -84,5 +86,111 @@ theorem exists_contMDiff_vectorFieldAlong_zero_endpoints
     rw [hχb, mul_zero, zero_smul]
   · change (k * χ c) • X (gamma c) = k • P
     rw [hχc, mul_one, hXc]
+
+
+namespace Geometry.Bundle
+
+open DifferentialGeometry.Geometry.Connection
+
+omit [FiniteDimensional ℝ E] in
+theorem contMDiff_tangentSection_of_contDiff {X : ℝ → E → E}
+    (hX : ContDiff ℝ ∞ (fun q : ℝ × E => X q.1 q.2)) :
+    ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × E => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle 𝓘(ℝ, E) E)) := by
+  have hg : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
+      (fun q : ℝ × E => X q.1 q.2) := by
+    rw [← modelWithCornersSelf_prod (𝕜 := ℝ) (E := ℝ) (F := E),
+      chartedSpaceSelf_prod (H := ℝ) (H' := E)]
+    exact hX.contMDiff
+  intro q
+  rw [Bundle.contMDiffAt_totalSpace]
+  refine ⟨?_, ?_⟩
+  · exact (contMDiffAt_snd :
+      ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun q : ℝ × E => q.2) q)
+  · refine hg.contMDiffAt.congr_of_eventuallyEq ?_
+    filter_upwards with y
+    rw [trivializationAt_model_space_apply]
+
+theorem exists_contMDiff_tangentSection_eqOn_of_localCover {ι : Type*} {K : Set (ℝ × E)}
+    (hK : IsCompact K) (s : Finset ι) (U : ι → Set (ℝ × E)) (hUo : ∀ i, IsOpen (U i))
+    (hcover : K ⊆ ⋃ i ∈ s, U i) {g : ι → ℝ × E → E}
+    (hg : ∀ i, ContDiffOn ℝ ∞ (g i) (U i))
+    (hcons : ∀ i ∈ s, ∀ j ∈ s, ∀ q ∈ (K ∩ U i) ∩ U j, g i q = g j q) :
+    ∃ G : ℝ × E → E,
+      ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+        (fun q : ℝ × E =>
+          (TotalSpace.mk' E q.2 (G q) : TangentBundle 𝓘(ℝ, E) E)) ∧
+      ∀ i ∈ s, ∀ q ∈ K ∩ U i, G q = g i q := by
+  obtain ⟨G, hG, hGeq⟩ := DifferentialGeometry.Analysis.exists_contDiff_eqOn_of_localCover
+    (X := ℝ × E) (Y := E) (K := K) (s := s) (U := U) hK hUo hcover hg hcons
+  exact ⟨G, contMDiff_tangentSection_of_contDiff (X := fun t p => G (t, p))
+    (by simpa using hG), hGeq⟩
+
+omit [FiniteDimensional ℝ E] [T2Space M] in
+theorem contMDiff_assembledLoopFamilySection {ι : Type*} [Fintype ι]
+    (ρ : SmoothPartitionOfUnity ι (𝓘(ℝ, ℝ).prod I) (ℝ × M) univ)
+    {U : ι → Set (ℝ × M)} (hUo : ∀ i, IsOpen (U i)) (hsub : ρ.IsSubordinate U)
+    (Y : ι → ℝ → (p : M) → TangentSpace I p)
+    (hY : ∀ i, ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y i q.1 q.2) : TangentBundle I M)) (U i)) :
+    ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M =>
+        (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2) : TangentBundle I M)) := by
+  classical
+  intro q₀
+  rw [Bundle.contMDiffAt_totalSpace]
+  refine ⟨contMDiffAt_snd, ?_⟩
+  set x₀ : M := q₀.2 with hx₀
+  set e := trivializationAt E (TangentSpace I) x₀ with he
+  set g : ι → ℝ × M → E := fun i q => e.continuousLinearMapAt ℝ q.2 (Y i q.1 q.2) with hg
+  have hsummand : ∀ i, q₀ ∈ tsupport (fun q : ℝ × M => ρ i q) →
+      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞ (g i) q₀ := by
+    intro i hi
+    have hq₀U : q₀ ∈ U i := hsub i hi
+    have hbase : x₀ ∈ e.baseSet := by
+      rw [he, TangentBundle.trivializationAt_baseSet]
+      exact mem_chart_source H x₀
+    have hYat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+        (fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y i q.1 q.2) : TangentBundle I M)) q₀ :=
+      (hY i q₀ hq₀U).contMDiffAt ((hUo i).mem_nhds hq₀U)
+    have hYat' : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
+        (fun q : ℝ × M => (e (TotalSpace.mk' E q.2 (Y i q.1 q.2))).2) q₀ := by
+      have hsrc : (TotalSpace.mk' E q₀.2 (Y i q₀.1 q₀.2) : TangentBundle I M) ∈
+          e.source := by
+        rw [Trivialization.mem_source]; exact hbase
+      exact ((e.contMDiffAt_iff (n := ∞) (IM := 𝓘(ℝ, ℝ).prod I) (IB := I)
+        (f := fun q : ℝ × M => (TotalSpace.mk' E q.2 (Y i q.1 q.2) : TangentBundle I M))
+        hsrc).mp hYat).2
+    refine hYat'.congr_of_eventuallyEq ?_
+    have hpre : (fun q : ℝ × M => q.2) ⁻¹' e.baseSet ∈ 𝓝 q₀ :=
+      continuous_snd.continuousAt (e.open_baseSet.mem_nhds hbase)
+    filter_upwards [hpre] with q hq
+    show g i q = (e (TotalSpace.mk' E q.2 (Y i q.1 q.2))).2
+    rw [← chartE_section_repr_eq_trivialization_snd (I := I) x₀ (Y i q.1) hq]
+    rfl
+  have hfib_eq : (fun q : ℝ × M =>
+      (e (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2))).2)
+      =ᶠ[𝓝 q₀] (fun q : ℝ × M => ∑ i, ρ i q • g i q) := by
+    have hbase : x₀ ∈ e.baseSet := by
+      rw [he, TangentBundle.trivializationAt_baseSet]; exact mem_chart_source H x₀
+    have hpre : (fun q : ℝ × M => q.2) ⁻¹' e.baseSet ∈ 𝓝 q₀ :=
+      continuous_snd.continuousAt (e.open_baseSet.mem_nhds hbase)
+    filter_upwards [hpre] with q hq
+    have hcl : (e (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2))).2
+        = e.continuousLinearMapAt ℝ q.2 (∑ i, ρ i q • Y i q.1 q.2) :=
+      (chartE_section_repr_eq_trivialization_snd (I := I) x₀
+        (fun y => ∑ i, ρ i q • Y i q.1 y) hq).symm
+    rw [hcl, map_sum]
+    exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
+  change ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, E) ∞
+    (fun q : ℝ × M => (e (TotalSpace.mk' E q.2 (∑ i, ρ i q • Y i q.1 q.2))).2) q₀
+  refine ContMDiffAt.congr_of_eventuallyEq ?_ hfib_eq
+  refine ContMDiffAt.sum fun i _ => ?_
+  by_cases hi : q₀ ∈ tsupport (fun q : ℝ × M => ρ i q)
+  · exact (((ρ i).contMDiff.contMDiffAt).smul (hsummand i hi))
+  · exact contMDiffAt_of_notMem (compl_subset_compl.mpr
+      (tsupport_smul_subset_left (fun q : ℝ × M => ρ i q) (g i)) hi) ∞
+
+end Geometry.Bundle
 
 end DifferentialGeometry

@@ -197,30 +197,4 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_coneChart_not_exi
       Nonempty (ConeChart g U) ∧ ¬ ∃ x ∈ U, metricScalarAt g x ≠ 0 :=
   ⟨euclideanMetric (E := ThreeSpace), ∅, ⟨⟨emptyConeChart⟩, by simp⟩⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨Geometry.Neck.StandardCap.metric, 0, by
-    rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
-    norm_num⟩
-
-theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
-    ∃ g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel ThreeSpace,
-      (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := ThreeSpace) g x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := Topology.Manifold.ThreeSpaceModel) (M := ThreeSpace)) ∧
-      ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨Geometry.Neck.StandardCap.metric,
-    fun x => DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x,
-    0, by
-      rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
-      norm_num⟩
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
-    [ChartedSpace ThreeSpace W] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W]
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) :
-    ∃ x : W, metricScalarAt g x ≠ 0 := by
-  obtain ⟨i, hi⟩ := H.curvature_diverges 0
-  obtain ⟨d, hd, _hdle, hmem⟩ := H.cofinal_axial i
-  exact ⟨H.axial.point (d / 2),
-    ne_of_gt (hi _ (hmem (d / 2) ⟨by linarith, by linarith⟩))⟩
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
