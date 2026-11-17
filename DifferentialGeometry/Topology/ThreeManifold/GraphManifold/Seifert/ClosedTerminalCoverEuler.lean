@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEulerGlue
 public import DifferentialGeometry.Topology.Algebra.Matrix.TriangleRepresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
+public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem fibreClass_ne_one_of_closed_three_cones (B : SeifertBlock W d) (hclosed 
     intro m
     have hr := hιrel (e.symm m)
     simp only [Equiv.apply_symm_apply] at hr
-    exact incl_relation_of_slope ι (w m) hr (B.torusMatrix_meridian m)
+    exact monoidHom_prod_eq_one_of_eq_or_neg ι (w m) hr (B.torusMatrix_meridian m)
   obtain ⟨z, Φ, hΦ⟩ := B.exists_closedTriangle_portHom h3 ι κ w (fun m γ => hκ _ γ) hM
   let m₀ : Fin d.fillingCount := ⟨0, by omega⟩
   refine B.fibreClass_ne_one_transfer p (B.product.portMap (B.port (.inr m₀)) torusBase) ?_

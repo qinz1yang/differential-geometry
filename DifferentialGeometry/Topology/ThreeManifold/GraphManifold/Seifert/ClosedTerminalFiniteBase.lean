@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePantsRelations
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
 @[expose] public section
 
@@ -64,7 +65,7 @@ theorem exists_closedTriangleBoundaryGenerators (P : PlanarBase.{u} 3) :
     intro j
     rw [← P.closedPantsHomeomorph_symm_boundaryMap j]
     refine ⟨(β j).map e.symm.continuous, fun a => ?_⟩
-    exact (DFunLike.congr_fun (map_comp_markedMap (closedPantsCircle j) f 1 (β j)) a).symm
+    exact (DFunLike.congr_fun (fundamentalGroup_map_comp_markedMap (closedPantsCircle j) f 1 (β j)) a).symm
   choose γ hγ using hpaths
   let x := fun j => DifferentialGeometry.Topology.markedMap (closedPantsCircle j) 1 (β j)
     (FundamentalGroup.fromPath ⟦circleLoop⟧)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteGeneration
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFiniteRelations
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleData
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
@@ -177,7 +178,7 @@ theorem filledMarkedSection_eq_baseSlice
       FundamentalGroup.map (B.productToCarrier.comp B.product.closedTriangleBaseSlice) b
         (DifferentialGeometry.Topology.markedMap (B.product.base.boundaryCircle (B.port (.inr m))) 1 β
           (FundamentalGroup.fromPath ⟦circleLoop⟧)) := by
-  have h := DFunLike.congr_fun (map_comp_markedMap
+  have h := DFunLike.congr_fun (fundamentalGroup_map_comp_markedMap
     (B.product.base.boundaryCircle (B.port (.inr m)))
     (B.productToCarrier.comp B.product.closedTriangleBaseSlice) 1 β)
       (FundamentalGroup.fromPath ⟦circleLoop⟧)

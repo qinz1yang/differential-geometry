@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeVertex
 
 @[expose] public section
@@ -120,15 +121,19 @@ theorem filledMeridian_torusAut_map_eq_one (B : SeifertBlock W d) (m : Fin d.fil
         (FundamentalGroup.map circleInc 1 a)) = 1 := by
   let M := B.presentation.matchingMap (B.seam m)
   let β := PathConnectedSpace.somePath torusBase (M torusBase)
+  let g : FundamentalGroup Torus (M torusBase) :=
+    FundamentalGroup.map M torusBase
+      (show FundamentalGroup Torus torusBase from FundamentalGroup.map circleInc 1 a)
   rw [torusAut_eq M β]
   change FundamentalGroup.map (B.filledBoundaryMap m) torusBase
-    (fundamentalGroupChangeBasepoint β
-      (FundamentalGroup.map M torusBase (FundamentalGroup.map circleInc 1 a))) = 1
-  rw [changeBasepoint_map]
+    (fundamentalGroupChangeBasepoint β g) = 1
+  have hcb := DFunLike.congr_fun
+    (fundamentalGroupChangeBasepoint_naturality (B.filledBoundaryMap m) β) g
+  simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] at hcb
+  rw [hcb]
   have h := B.filledMeridian_map_eq_one m a
   rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
-  change FundamentalGroup.map (B.filledBoundaryMap m) (M torusBase)
-    (FundamentalGroup.map M torusBase (FundamentalGroup.map circleInc 1 a)) = 1 at h
+  change FundamentalGroup.map (B.filledBoundaryMap m) (M torusBase) g = 1 at h
   rw [h, map_one]
 
 theorem filledMeridian_coordinates (B : SeifertBlock W d) (m : Fin d.fillingCount)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.VanKampen.Generation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
 @[expose] public section
 
@@ -76,7 +77,7 @@ private theorem circleHomAt_comp_map {Y Y' : Type*} [TopologicalSpace Y] [Topolo
     circleHomAt ρ (i y) β (FundamentalGroup.map i y a) = circleHomAt (ρ.comp i) y β a := by
   change fundamentalGroupCircleEquivInt (markedMap ρ (i y) β (FundamentalGroup.map i y a)) =
     fundamentalGroupCircleEquivInt (markedMap (ρ.comp i) y β a)
-  rw [← ThreeManifold.Seifert.markedMap_comp_map i ρ y β]
+  rw [← DifferentialGeometry.Topology.markedMap_comp_map i ρ y β]
   rfl
 
 private theorem circleHom_map {Y Y' : Type*} [TopologicalSpace Y] [TopologicalSpace Y']

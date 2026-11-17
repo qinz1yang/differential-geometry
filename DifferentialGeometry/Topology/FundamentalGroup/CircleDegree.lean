@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 public import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 @[expose] public section
@@ -100,5 +101,14 @@ theorem fundamentalGroupUnitAddCircleEquivInt_map_multiply (k : ℤ)
     map_zpow, fundamentalGroupUnitAddCircleEquivInt_generator]
   simp only [← ofAdd_zsmul, zsmul_eq_mul, mul_one,
     toAdd_ofAdd, mul_comm]
+
+theorem circleInt_markedMap_eq {X : Type*} [TopologicalSpace X] (f : C(X, Circle)) (x : X)
+    (δ δ' : Path 1 (f x)) (a : FundamentalGroup X x) :
+    fundamentalGroupCircleEquivInt (markedMap f x δ a) =
+      fundamentalGroupCircleEquivInt (markedMap f x δ' a) := by
+  obtain ⟨k, hk⟩ := exists_conj_markedMap fundamentalGroupCircleEquivInt.toMonoidHom f x δ δ'
+  have h := hk a
+  simp only [MulEquiv.coe_toMonoidHom] at h
+  rw [h, mul_comm k, mul_inv_cancel_right]
 
 end DifferentialGeometry.Topology

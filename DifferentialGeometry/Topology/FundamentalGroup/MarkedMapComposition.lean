@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 
 @[expose] public section
@@ -57,6 +58,35 @@ open DifferentialGeometry.Topology
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
+theorem markedMap_comp_map {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) {z : Z} (β : Path z (g (f x))) :
+    (markedMap g (f x) β).comp (FundamentalGroup.map f x) =
+      markedMap (g.comp f) x β := by
+  rw [markedMap, markedMap, fundamentalGroup_map_comp, MonoidHom.comp_assoc]
+
+theorem fundamentalGroup_map_comp_markedMap {X Y Z : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X)
+    {y : Y} (γ : Path y (f x)) :
+    (FundamentalGroup.map g y).comp (markedMap f x γ) =
+      markedMap (g.comp f) x (γ.map g.continuous) := by
+  ext a
+  simp only [markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
+  change (FundamentalGroup.map g y) ((fundamentalGroupChangeBasepoint γ).toMonoidHom
+    (FundamentalGroup.map f x a)) =
+    (fundamentalGroupChangeBasepoint (γ.map g.continuous))
+      ((FundamentalGroup.map (g.comp f) x) a)
+  rw [← MonoidHom.comp_apply, fundamentalGroupChangeBasepoint_naturality, MonoidHom.comp_apply]
+  exact congrArg (fundamentalGroupChangeBasepoint (γ.map g.continuous))
+    (DFunLike.congr_fun (fundamentalGroup_map_comp f g x) a).symm
+
+theorem markedMap_trans {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (x : X) {y y' : Y} (β : Path y y') (γ : Path y' (f x))
+    (a : FundamentalGroup X x) :
+    markedMap f x (β.trans γ) a =
+      fundamentalGroupChangeBasepoint β (markedMap f x γ a) :=
+  DFunLike.congr_fun (fundamentalGroupChangeBasepoint_trans β γ)
+    (FundamentalGroup.map f x a)
+
 theorem markedMap_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X) {y : Y} {z : Z}
     (α : Path y (f x)) (β : Path z (g y)) :
     markedMap (g.comp f) x (β.trans (α.map g.continuous)) =
@@ -71,6 +101,16 @@ theorem markedMap_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X) {y : Y} {z : Z}
   exact congrArg (fundamentalGroupChangeBasepoint β)
     (congrArg (fun k => k (FundamentalGroup.map f x p))
       (fundamentalGroupChangeBasepoint_naturality g α)).symm
+
+theorem markedMap_eq_one_of_homotopy {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] {f : C(X, Y)} (c : Y) (H : f.Homotopy (ContinuousMap.const X c))
+    (x : X) {y : Y} (β : Path y (f x)) (a : FundamentalGroup X x) :
+    markedMap f x β a = 1 := by
+  have h := congrArg (fun φ => φ a) (homotopy_track f _ H x)
+  have h1 : FundamentalGroup.map f x a = 1 := by
+    rw [← h]
+    simp only [markedMap, MonoidHom.comp_apply, fundamentalGroup_map_const, map_one]
+  simp only [markedMap, MonoidHom.comp_apply, h1, map_one]
 
 theorem markedMap_homotopy_track (f g : C(X, Y)) (H : f.Homotopy g)
     (x : X) {y : Y} (α : Path y (f x)) :

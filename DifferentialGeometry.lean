@@ -22285,6 +22285,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeF
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.PushoutI
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
+public import DifferentialGeometry.Topology.Algebra.Group.FundamentalGroup.Transfer
 public import DifferentialGeometry.Topology.Algebra.Group.Generation
 public import DifferentialGeometry.Topology.Algebra.Group.GluingAlgebra
 public import DifferentialGeometry.Topology.Algebra.Group.IndexBound
@@ -28752,6 +28753,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
 public import DifferentialGeometry.Topology.PlanarJordan.VertexFan
 public import DifferentialGeometry.Topology.PlanarJordan.VertexNeighborhood
 public import DifferentialGeometry.Topology.PlanarJordan.VertexStraightening
+public import DifferentialGeometry.Topology.Plane.Convex
 public import DifferentialGeometry.Topology.Plane.Jordan
 public import DifferentialGeometry.Topology.ProjectiveSpace.Affine
 public import DifferentialGeometry.Topology.ProjectiveSpace.AffineChart
@@ -31511,12 +31513,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid

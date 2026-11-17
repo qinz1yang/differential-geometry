@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
+public import DifferentialGeometry.Topology.FundamentalGroup.Conjugacy
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+public import DifferentialGeometry.Topology.VanKampen.SeamGluing
 
 @[expose] public section
 
@@ -88,16 +91,16 @@ theorem exists_hom_glue_region (A L : Set X) (hA : IsOpen A) (hL : IsOpen L)
     refine (congrArg FA h1).trans ?_
     rw [conj_zpow]
     exact hk₀ g
-  obtain ⟨FS, hFS⟩ := exists_hom_glue_solid U V hU hV hcover τ hτ (φ.comp eU) hφ' fR _ hfR
+  obtain ⟨FS, hFS⟩ := exists_hom_of_openCover_of_seam_surjective U V hU hV hcover τ hτ (φ.comp eU) hφ' fR _ hfR
   refine ⟨(τ torusBase).1, FS, fun p hp E hE δ => ?_⟩
   let pV : C(Torus, V) := ⟨fun t => ⟨⟨p t, Or.inr (hp t)⟩, hp t⟩,
     (p.continuous.subtype_mk _).subtype_mk _⟩
-  refine forall_conj_congr FS (show closedTriangleCod p Z (fun t => Or.inr (hp t)) =
+  refine forall_conj_markedMap_congr FS (show closedTriangleCod p Z (fun t => Or.inr (hp t)) =
     (subsetToAmbient V).comp pV from ContinuousMap.ext fun t => rfl) torusBase E ?_ δ
-  refine forall_conj_push (subsetToAmbient V) v₀ FS fR hFS pV torusBase
+  refine forall_conj_markedMap_push (subsetToAmbient V) v₀ FS fR hFS pV torusBase
     (PathConnectedSpace.somePath _ _) E ?_
-  refine forall_conj_comp FA eV v₀ β pV torusBase E ?_
-  exact forall_conj_congr FA (show eV.comp pV = closedTriangleCod p A hp from
+  refine forall_conj_markedMap_comp FA eV v₀ β pV torusBase E ?_
+  exact forall_conj_markedMap_congr FA (show eV.comp pV = closedTriangleCod p A hp from
     ContinuousMap.ext fun t => rfl) torusBase E hE
 
 end Glue
@@ -164,7 +167,7 @@ theorem forall_conj_seam_of_port {H : Type*} [Group H]
     change B.presentation.seamTorus (B.seam m) t = B.presentation.cutMap
       (B.product.portMap (B.port (.inr m)) (B.presentation.pairing.matching (B.seam m) t))
     rw [B.presentation.seamTorus_eq_cutMap_right, B.portMap_filled_val]
-  refine forall_conj_congr FA heq torusBase _ ?_
+  refine forall_conj_markedMap_congr FA heq torusBase _ ?_
   intro δ
   obtain ⟨k, hk⟩ := forall_conj_comp_torus FA _ (B.presentation.matchingMap (B.seam m)) _ h δ
   exact ⟨k, fun g => by rw [hk g, port_matching_value ι w _ hM g]⟩
@@ -307,8 +310,8 @@ theorem exists_closedTriangle_portHom (h3 : d.fillingCount = 3) {H : Type*} [Gro
     · exact Or.inl (B.pieceImage_solid_subset_leftRegion m₂ h)
   let ιS : C(W.Carrier, S₂) := ⟨fun x => ⟨x, huniv x⟩, continuous_id.subtype_mk _⟩
   refine ⟨s₂.1, F₂.comp (FundamentalGroup.map ιS s₂.1), fun m δ => ?_⟩
-  refine forall_conj_pull ιS F₂ (π m) torusBase (E m) ?_ δ
-  refine forall_conj_congr F₂ (show ιS.comp (π m) = closedTriangleCod (π m) S₂
+  refine forall_conj_markedMap_pull ιS F₂ (π m) torusBase (E m) ?_ δ
+  refine forall_conj_markedMap_congr F₂ (show ιS.comp (π m) = closedTriangleCod (π m) S₂
     (fun t => Or.inr (hπS₁ m t)) from ContinuousMap.ext fun t => rfl) torusBase (E m) ?_
   exact T₂ (π m) (hπS₁ m) (E m) (T₁ (π m) (hπS₀ m) (E m) (T₀ (π m) (hπM m) (E m) (hFM m)))
 

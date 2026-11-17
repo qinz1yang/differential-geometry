@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Tactic.Ring
 
@@ -9,6 +10,8 @@ public import Mathlib.Tactic.Ring
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Topology
+
+open Multiplicative
 
 theorem exists_ne_zero_of_addMonoidHom_fin_int {n : ℕ} (hn : 2 ≤ n)
     (f : (Fin n → ℤ) →+ ℤ) : ∃ x, x ≠ 0 ∧ f x = 0 := by
@@ -45,5 +48,21 @@ theorem exists_ne_zero_of_addMonoidHom_fin_int {n : ℕ} (hn : 2 ≤ n)
         f x = f (f v • u) - f (f u • v) := by simp [x, map_sub]
         _ = f v • f u - f u • f v := by rw [map_zsmul, map_zsmul]
         _ = 0 := by ring
+
+theorem monoidHom_prod_eq_one_of_eq_or_neg {H : Type*} [Group H]
+    (ι : FreeGroup (Fin 2) × Multiplicative ℤ →* H) (w : FreeGroup (Fin 2)) {p q x y : ℤ}
+    (hpq : ι (w ^ p, ofAdd q) = 1) (hxy : (x, y) = (p, q) ∨ (x, y) = -(p, q)) :
+    ι (w ^ x, ofAdd y) = 1 := by
+  rcases hxy with h | h
+  · simp only [Prod.mk.injEq] at h
+    rw [h.1, h.2, hpq]
+  · simp only [Prod.neg_mk, Prod.mk.injEq] at h
+    have he : ((w ^ x, ofAdd y) : FreeGroup (Fin 2) × Multiplicative ℤ) =
+        (w ^ p, ofAdd q)⁻¹ := by
+      rw [h.1, h.2]
+      refine Prod.ext ?_ ?_
+      · simp [zpow_neg]
+      · rfl
+    rw [he, map_inv, hpq, inv_one]
 
 end DifferentialGeometry.Topology

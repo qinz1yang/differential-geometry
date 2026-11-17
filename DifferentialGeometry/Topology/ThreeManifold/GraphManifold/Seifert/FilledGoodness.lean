@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.VanKampen.PushoutDetection
 public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.Connected.Union
 public import Mathlib.Algebra.Group.Int.TypeTags
@@ -121,13 +122,6 @@ theorem filledBlockPort_ab_injective {p : ℤ} (hp : p ≠ 0) (q r s : ℤ) :
   filledBlockPort_injective hp q r s (by simp [bExponent])
 
 section TorusMatrix
-
-theorem markedMap_comp_map {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X) {z : Z} (β : Path z (g (f x))) :
-    (DifferentialGeometry.Topology.markedMap g (f x) β).comp (FundamentalGroup.map f x) =
-      DifferentialGeometry.Topology.markedMap (g.comp f) x β := by
-  rw [DifferentialGeometry.Topology.markedMap, DifferentialGeometry.Topology.markedMap, DifferentialGeometry.Topology.fundamentalGroup_map_comp,
-    MonoidHom.comp_assoc]
 
 end TorusMatrix
 

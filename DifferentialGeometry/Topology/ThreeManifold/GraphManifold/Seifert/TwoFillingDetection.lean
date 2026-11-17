@@ -1,6 +1,12 @@
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
+public import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
+public import DifferentialGeometry.Topology.FundamentalGroup.Conjugacy
+public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+public import DifferentialGeometry.Topology.Plane.Convex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
 public import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
 public import DifferentialGeometry.Topology.VanKampen.SeamGluing
@@ -27,110 +33,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 section Marked
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-theorem changeBasepoint_map (f : C(X, Y)) {z m : X} (β : Path z m) (g : FundamentalGroup X m) :
-    FundamentalGroup.map f z (fundamentalGroupChangeBasepoint β g) =
-      fundamentalGroupChangeBasepoint (β.map f.continuous) (FundamentalGroup.map f m g) := by
-  simp only [fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply]
-  induction g using Path.Homotopic.Quotient.ind with | mk p => ?_
-  have hq : ∀ {x y : X} (q : Path x y),
-      (⟦q⟧ : Path.Homotopic.Quotient x y) = Path.Homotopic.Quotient.mk q := fun q => rfl
-  have hq' : ∀ {x y : Y} (q : Path x y),
-      (⟦q⟧ : Path.Homotopic.Quotient x y) = Path.Homotopic.Quotient.mk q := fun q => rfl
-  simp only [hq, hq', ← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_trans,
-    ← Path.Homotopic.Quotient.mk_symm]
-  simp only [Path.map_trans, Path.map_symm]
-
-theorem map_comp_markedMap (f : C(X, Y)) (g : C(Y, Z)) (x : X) {y : Y} (γ : Path y (f x)) :
-    (FundamentalGroup.map g y).comp (DifferentialGeometry.Topology.markedMap f x γ) =
-      DifferentialGeometry.Topology.markedMap (g.comp f) x (γ.map g.continuous) := by
-  ext a
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-  rw [changeBasepoint_map, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  rfl
-
-theorem markedMap_comp_markedMap (f : C(X, Y)) (g : C(Y, Z)) (x : X) {y : Y} {z : Z}
-    (γ : Path y (f x)) (δ : Path z (g y)) :
-    (DifferentialGeometry.Topology.markedMap g y δ).comp (DifferentialGeometry.Topology.markedMap f x γ) =
-      DifferentialGeometry.Topology.markedMap (g.comp f) x (δ.trans (γ.map g.continuous)) := by
-  ext a
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-  rw [changeBasepoint_map, ← changeBasepoint_trans, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  rfl
-
-theorem markedMap_refl (f : C(X, Y)) (x : X) :
-    DifferentialGeometry.Topology.markedMap f x (Path.refl (f x)) = FundamentalGroup.map f x := by
-  ext a
-  exact changeBasepoint_refl _
-
-theorem markedMap_trans (f : C(X, Y)) (x : X) {y y' : Y} (β : Path y y') (γ : Path y' (f x))
-    (a : FundamentalGroup X x) :
-    DifferentialGeometry.Topology.markedMap f x (β.trans γ) a =
-      fundamentalGroupChangeBasepoint β (DifferentialGeometry.Topology.markedMap f x γ a) :=
-  changeBasepoint_trans β γ _
-
 variable {G : Type*} [Group G]
-
-theorem exists_conj_markedMap {x : X} (F : FundamentalGroup X x →* G) (f : C(Y, X)) (y : Y)
-    (δ δ' : Path x (f y)) : ∃ k : G, ∀ a,
-      F (DifferentialGeometry.Topology.markedMap f y δ' a) = k * F (DifferentialGeometry.Topology.markedMap f y δ a) * k⁻¹ := by
-  refine ⟨(F (connectorLoop δ δ'))⁻¹, fun a => ?_⟩
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-  rw [fundamentalGroupChangeBasepoint_connector δ δ', MulAut.conj_apply]
-  simp only [map_mul, map_inv, inv_inv]
-
-theorem forall_conj_of_exists {x : X} (F : FundamentalGroup X x →* G) (f : C(Y, X)) (y : Y)
-    (E : FundamentalGroup Y y → G)
-    (h : ∃ δ : Path x (f y), ∃ k : G, ∀ a, F (DifferentialGeometry.Topology.markedMap f y δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path x (f y), ∃ k : G, ∀ a, F (DifferentialGeometry.Topology.markedMap f y δ a) = k * E a * k⁻¹ := by
-  obtain ⟨δ₀, k₀, h₀⟩ := h
-  intro δ
-  obtain ⟨k, hk⟩ := exists_conj_markedMap F f y δ₀ δ
-  refine ⟨k * k₀, fun a => ?_⟩
-  rw [hk, h₀]
-  group
-
-theorem forall_conj_push {T : Type*} [TopologicalSpace T] (i : C(Y, X)) (y₀ : Y)
-    (F : FundamentalGroup X (i y₀) →* G) (FY : FundamentalGroup Y y₀ →* G)
-    (hF : F.comp (FundamentalGroup.map i y₀) = FY) (g : C(T, Y)) (t : T) (δ₀ : Path y₀ (g t))
-    (E : FundamentalGroup T t → G)
-    (h : ∀ δ : Path y₀ (g t), ∃ k : G, ∀ a,
-      FY (DifferentialGeometry.Topology.markedMap g t δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path (i y₀) ((i.comp g) t), ∃ k : G, ∀ a,
-      F (DifferentialGeometry.Topology.markedMap (i.comp g) t δ a) = k * E a * k⁻¹ := by
-  refine forall_conj_of_exists F _ t E ⟨δ₀.map i.continuous, ?_⟩
-  obtain ⟨k, hk⟩ := h δ₀
-  refine ⟨k, fun a => ?_⟩
-  rw [← map_comp_markedMap, MonoidHom.comp_apply, ← MonoidHom.comp_apply F, hF]
-  exact hk a
-
-theorem forall_conj_comp {W' T : Type*} [TopologicalSpace W'] [TopologicalSpace T] {w : W'}
-    (F : FundamentalGroup W' w →* G) (g : C(Y, W')) (y₀ : Y) (β : Path w (g y₀))
-    (f : C(T, Y)) (t : T) (E : FundamentalGroup T t → G)
-    (h : ∀ δ : Path w ((g.comp f) t), ∃ k : G, ∀ a,
-      F (DifferentialGeometry.Topology.markedMap (g.comp f) t δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path y₀ (f t), ∃ k : G, ∀ a,
-      (F.comp (DifferentialGeometry.Topology.markedMap g y₀ β)) (DifferentialGeometry.Topology.markedMap f t δ a) =
-        k * E a * k⁻¹ := by
-  intro δ
-  obtain ⟨k, hk⟩ := h (β.trans (δ.map g.continuous))
-  refine ⟨k, fun a => ?_⟩
-  rw [MonoidHom.comp_apply, ← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap g y₀ β),
-    markedMap_comp_markedMap]
-  exact hk a
 
 end Marked
 
 section CircleTools
-
-theorem fundamentalGroup_map_eq_one_of_homotopy {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {f : C(X, Y)} (c : Y) (H : f.Homotopy (ContinuousMap.const X c))
-    (x : X) {y : Y} (β : Path y (f x)) (a : FundamentalGroup X x) :
-    DifferentialGeometry.Topology.markedMap f x β a = 1 := by
-  have h := congrArg (fun φ => φ a) (DifferentialGeometry.Topology.homotopy_track f _ H x)
-  have h1 : FundamentalGroup.map f x a = 1 := by
-    rw [← h]
-    simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, DifferentialGeometry.Topology.fundamentalGroup_map_const, map_one]
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, h1, map_one]
 
 def circleInc : C(Circle, Torus) := ⟨fun t => (t, 1), by fun_prop⟩
 
@@ -161,7 +68,7 @@ theorem circleInt_markedMap (u : C(Circle, Circle)) (β : Path 1 (u 1))
       FundamentalGroup.map circleInc 1 (DifferentialGeometry.Topology.markedMap u 1 β a) := by
     let γ : Path torusBase (circleMapTorus u torusBase) := β.map circleInc.continuous
     have h1 := DFunLike.congr_fun (markedMap_comp_map circleInc (circleMapTorus u) 1 γ) a
-    have h2 := DFunLike.congr_fun (map_comp_markedMap u circleInc 1 β) a
+    have h2 := DFunLike.congr_fun (fundamentalGroup_map_comp_markedMap u circleInc 1 β) a
     rw [torusAut_eq _ γ]
     exact h1.trans h2.symm
   have hm := torusMapMatrix_mulVec (circleMapTorus u) (FundamentalGroup.map circleInc 1 a)
@@ -220,42 +127,6 @@ end CircleTools
 
 section PlanePaths
 
-theorem isPathConnected_diff_singleton {K : Set ℂ} (hK : Convex ℝ K) {c : ℂ} {r : ℝ}
-    (hr : 0 < r) (hS : Metric.sphere c r ⊆ K) : IsPathConnected (K \ {c}) := by
-  have hSP : IsPathConnected (Metric.sphere c r) :=
-    isPathConnected_sphere (by rw [Complex.rank_real_complex]; norm_num) c hr.le
-  have hSK : Metric.sphere c r ⊆ K \ {c} := fun z hz => ⟨hS hz, fun h => by
-    rw [Set.mem_singleton_iff] at h
-    rw [h, Metric.mem_sphere, dist_self] at hz
-    exact hr.ne' hz.symm⟩
-  obtain ⟨b, hb⟩ := hSP.nonempty
-  refine ⟨b, hSK hb, fun y hy => ?_⟩
-  have hyc : y - c ≠ 0 := sub_ne_zero.2 hy.2
-  have hn : 0 < ‖y - c‖ := norm_pos_iff.2 hyc
-  set p : ℂ := c + ((r / ‖y - c‖ : ℝ) : ℂ) * (y - c) with hp_def
-  have hp : p ∈ Metric.sphere c r := by
-    rw [Metric.mem_sphere, dist_eq_norm, hp_def, add_sub_cancel_left, norm_mul,
-      Complex.norm_real, Real.norm_of_nonneg (div_nonneg hr.le hn.le), div_mul_cancel₀ _ hn.ne']
-  refine ((hSP.joinedIn b hb p hp).mono hSK).trans ⟨Path.segment p y, fun t => ?_⟩
-  have ht : (t : ℝ) ∈ Set.Icc (0 : ℝ) 1 := t.2
-  change AffineMap.lineMap p y (t : ℝ) ∈ K \ {c}
-  refine ⟨hK.lineMap_mem (hS hp) hy.1 ht, fun h => ?_⟩
-  rw [Set.mem_singleton_iff, AffineMap.lineMap_apply_module'] at h
-  have hl : 0 < (1 - (t : ℝ)) * (r / ‖y - c‖) + t := by
-    have hq : 0 < r / ‖y - c‖ := div_pos hr hn
-    rcases eq_or_lt_of_le ht.1 with h0 | h0
-    · rw [← h0]
-      linarith
-    · nlinarith [mul_nonneg (sub_nonneg.2 ht.2) hq.le]
-  have h2 : ((((1 - (t : ℝ)) * (r / ‖y - c‖) + t : ℝ) : ℂ)) * (y - c) = 0 := by
-    rw [← sub_eq_zero.2 h, hp_def]
-    simp only [Complex.real_smul]
-    push_cast
-    ring
-  rcases mul_eq_zero.1 h2 with h3 | h3
-  · exact hl.ne' (Complex.ofReal_eq_zero.1 h3)
-  · exact hyc h3
-
 end PlanePaths
 
 section CircleHom
@@ -277,7 +148,7 @@ theorem circleHom_markedMap (ρ : C(Y, Circle)) (y : Y) (f : C(Circle, Y)) (β :
     toAdd (circleHom ρ y (DifferentialGeometry.Topology.markedMap f 1 β a)) =
       circleDegree (ρ.comp f) * toAdd (fundamentalGroupCircleEquivInt a) := by
   rw [circleHom, MonoidHom.comp_apply, ← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap ρ y _),
-    markedMap_comp_markedMap]
+    ← markedMap_comp]
   exact circleInt_markedMap _ _ a
 
 private theorem circleHom_map_from_general (ρ : C(Y, Circle)) (i : C(Y', Y)) (y : Y')
@@ -320,7 +191,7 @@ theorem circleHom_eq_one (f : C(Y, Circle)) (c : Circle)
       map_one_left := fun y => by
         apply Circle.coe_injective
         simp [coe_circleNormalize, V] }
-  rw [circleHom, MonoidHom.comp_apply, fundamentalGroup_map_eq_one_of_homotopy c H y _ a,
+  rw [circleHom, MonoidHom.comp_apply, markedMap_eq_one_of_homotopy c H y _ a,
     map_one]
 
 end CircleHom
@@ -774,7 +645,7 @@ theorem pantsHom_hole_right (u : G) (κ : FundamentalGroup PantsPlane pantsBase.
     ∀ δ : Path pantsBase.1 (pantsCircle 1 1), ∃ k : G, ∀ a,
       κ (DifferentialGeometry.Topology.markedMap (pantsCircle 1) 1 δ a) =
         k * u ^ toAdd (fundamentalGroupCircleEquivInt a) * k⁻¹ := by
-  refine forall_conj_push (subsetToAmbient pantsRight)
+  refine forall_conj_markedMap_push (subsetToAmbient pantsRight)
     (interToRight pantsLeft pantsRight pantsBase) κ (pantsRightHom u) hR pantsCircleRight 1
     (PathConnectedSpace.somePath _ _) (fun a => u ^ toAdd (fundamentalGroupCircleEquivInt a))
     (fun δ => ⟨1, fun a => ?_⟩)
@@ -790,7 +661,7 @@ theorem pantsHom_hole_left (v : G) (κ : FundamentalGroup PantsPlane pantsBase.1
     ∀ δ : Path pantsBase.1 (pantsCircle 2 1), ∃ k : G, ∀ a,
       κ (DifferentialGeometry.Topology.markedMap (pantsCircle 2) 1 δ a) =
         k * v ^ toAdd (fundamentalGroupCircleEquivInt a) * k⁻¹ := by
-  refine forall_conj_push (subsetToAmbient pantsLeft)
+  refine forall_conj_markedMap_push (subsetToAmbient pantsLeft)
     (interToLeft pantsLeft pantsRight pantsBase) κ (pantsLeftHom v) hL pantsCircleLeft 1
     (PathConnectedSpace.somePath _ _) (fun a => v ^ toAdd (fundamentalGroupCircleEquivInt a))
     (fun δ => ⟨1, fun a => ?_⟩)
@@ -889,7 +760,7 @@ theorem pantsHom_outer (B : PlanarBase.{u} 3) (u v : G)
   refine forall_conj_of_exists κ _ 1 _ ⟨(Path.refl _).trans
     ((PathConnectedSpace.somePath 1 (circleRotate circleI⁻¹ 1)).map
       pantsOuter.continuous), 1, fun a => ?_⟩
-  rw [← markedMap_comp_markedMap, MonoidHom.comp_apply, markedMap_refl,
+  rw [markedMap_comp, MonoidHom.comp_apply, markedMap_refl,
     pantsHom_outer_map B u v κ hL hR, circleInt_markedMap, circleDegree_circleRotate, one_mul]
   group
 
@@ -922,7 +793,7 @@ theorem exists_pantsHom (B : PlanarBase.{u} 3) {G : Type*} [Group G] (u v : G) :
     fun j β => ?_⟩
   have h := hX j
   rw [← he j] at h
-  exact forall_conj_comp κ e _ _ (B.boundaryCircle j) 1 _ h β
+  exact forall_conj_markedMap_comp κ e _ _ (B.boundaryCircle j) 1 _ h β
 
 end PlanarBase
 
@@ -1338,20 +1209,11 @@ end SeifertBlock
 section CircleMarked
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem circleInt_markedMap_eq (f : C(X, Circle)) (x : X) (δ δ' : Path 1 (f x))
-    (a : FundamentalGroup X x) :
-    fundamentalGroupCircleEquivInt (DifferentialGeometry.Topology.markedMap f x δ a) =
-      fundamentalGroupCircleEquivInt (DifferentialGeometry.Topology.markedMap f x δ' a) := by
-  obtain ⟨k, hk⟩ := exists_conj_markedMap fundamentalGroupCircleEquivInt.toMonoidHom f x δ δ'
-  have h := hk a
-  simp only [MulEquiv.coe_toMonoidHom] at h
-  rw [h, mul_comm k, mul_inv_cancel_right]
-
 theorem circleHom_markedMap_eq (ρ : C(Y, Circle)) (f : C(X, Y)) (x : X) {y : Y}
     (δ : Path y (f x)) (a : FundamentalGroup X x) :
     circleHom ρ y (DifferentialGeometry.Topology.markedMap f x δ a) = circleHom (ρ.comp f) x a := by
   simp only [circleHom, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-  rw [← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap ρ y _), markedMap_comp_markedMap]
+  rw [← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap ρ y _), ← markedMap_comp]
   exact circleInt_markedMap_eq _ x _ _ a
 
 private theorem circleHom_snd_from_general (g : FundamentalGroup Torus torusBase) :
@@ -1377,14 +1239,6 @@ end CircleMarked
 section Conj
 variable {X T : Type*} [TopologicalSpace X] [TopologicalSpace T] {G : Type*} [Group G] {x : X}
 
-theorem forall_conj_congr (F : FundamentalGroup X x →* G) {f g : C(T, X)} (hfg : f = g) (t : T)
-    (E : FundamentalGroup T t → G)
-    (h : ∀ δ : Path x (g t), ∃ k : G, ∀ a,
-      F (DifferentialGeometry.Topology.markedMap g t δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path x (f t), ∃ k : G, ∀ a, F (DifferentialGeometry.Topology.markedMap f t δ a) = k * E a * k⁻¹ := by
-  subst hfg
-  exact h
-
 theorem forall_conj_comp_torus (F : FundamentalGroup X x →* G) (f : C(Torus, X))
     (M : C(Torus, Torus)) (E : FundamentalGroup Torus torusBase → G)
     (h : ∀ δ : Path x (f torusBase), ∃ k : G, ∀ g,
@@ -1397,41 +1251,10 @@ theorem forall_conj_comp_torus (F : FundamentalGroup X x →* G) (f : C(Torus, X
     ⟨(δ.trans (γ.symm.map f.continuous)).trans (γ.map f.continuous), ?_⟩ δ
   obtain ⟨k, hk⟩ := h (δ.trans (γ.symm.map f.continuous))
   refine ⟨k, fun g => ?_⟩
-  rw [← markedMap_comp_markedMap, MonoidHom.comp_apply]
+  rw [markedMap_comp, MonoidHom.comp_apply]
   exact hk _
 
-theorem forall_conj_changeBasepoint {y : X} (F : FundamentalGroup X y →* G) (β : Path y x)
-    (f : C(T, X)) (t : T) (E : FundamentalGroup T t → G)
-    (h : ∀ δ : Path y (f t), ∃ k : G, ∀ a,
-      F (DifferentialGeometry.Topology.markedMap f t δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path x (f t), ∃ k : G, ∀ a,
-      (F.comp (fundamentalGroupChangeBasepoint β).toMonoidHom)
-        (DifferentialGeometry.Topology.markedMap f t δ a) = k * E a * k⁻¹ := by
-  intro δ
-  obtain ⟨k, hk⟩ := h (β.trans δ)
-  refine ⟨k, fun a => ?_⟩
-  rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, ← markedMap_trans]
-  exact hk a
-
 end Conj
-
-theorem exists_hom_glue_solid {Z : Type*} [TopologicalSpace Z] (U V : Set Z) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = univ) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace ↑(U ∩ V)] (τ : C(Torus, ↑(U ∩ V)))
-    (hτ : Function.Surjective (FundamentalGroup.map τ torusBase)) (φ : C(U, Circle))
-    (hφ : φ.comp ((DifferentialGeometry.Topology.VanKampen.interToLeft U V).comp τ) =
-      ContinuousMap.snd)
-    {G : Type*} [Group G]
-    (fR : FundamentalGroup V
-      (DifferentialGeometry.Topology.VanKampen.interToRight U V (τ torusBase)) →* G) (y : G)
-    (hfR : ∀ g, fR (FundamentalGroup.map
-      ((DifferentialGeometry.Topology.VanKampen.interToRight U V).comp τ) torusBase g) =
-        y ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2) :
-    ∃ F : FundamentalGroup Z (τ torusBase).1 →* G,
-      F.comp (FundamentalGroup.map (DifferentialGeometry.Topology.VanKampen.subsetToAmbient V)
-        (DifferentialGeometry.Topology.VanKampen.interToRight U V (τ torusBase))) = fR := by
-  exact DifferentialGeometry.Topology.VanKampen.exists_hom_of_openCover_of_seam_surjective
-    U V hU hV hcover τ hτ φ hφ fR y hfR
 
 namespace ProductFibredPiece
 
@@ -1477,7 +1300,7 @@ theorem productHom_port (P : ProductFibredPiece T i k) {H : Type*} [Group H]
   have hbase : ∀ δ' : Path b₀ ((P.baseMap.comp (P.portMap j)) torusBase), ∃ c : H, ∀ g,
       κ (DifferentialGeometry.Topology.markedMap (P.baseMap.comp (P.portMap j)) torusBase δ' g) =
         c * w ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1 * c⁻¹ := by
-    refine forall_conj_congr κ (P.baseMap_comp_portMap j) torusBase _ fun δ' => ?_
+    refine forall_conj_markedMap_congr κ (P.baseMap_comp_portMap j) torusBase _ fun δ' => ?_
     obtain ⟨c, hc⟩ := hκ δ'
     refine ⟨c, fun g => ?_⟩
     rw [← markedMap_comp_map ContinuousMap.fst (P.base.boundaryCircle j) torusBase δ',
@@ -1487,7 +1310,7 @@ theorem productHom_port (P : ProductFibredPiece T i k) {H : Type*} [Group H]
   refine ⟨(c, 1), fun g => Prod.ext ?_ ?_⟩
   · simp only [productHom, MonoidHom.prod_apply, MonoidHom.comp_apply, Prod.fst_mul,
       Prod.fst_inv]
-    rw [← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap P.baseMap y β), markedMap_comp_markedMap,
+    rw [← MonoidHom.comp_apply (DifferentialGeometry.Topology.markedMap P.baseMap y β), ← markedMap_comp,
       hc]
   · simp only [productHom, MonoidHom.prod_apply, Prod.snd_mul, Prod.snd_inv, one_mul, inv_one,
       mul_one]
@@ -1533,21 +1356,6 @@ theorem twoFillingPort_inv (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) (v : 
       ((zpowersHom _ (FreeGroup.of 0 * FreeGroup.of 1)) v.1⁻¹, v.2) = _
   rw [zpowersHom_apply, toAdd_inv, zpow_neg, inv_zpow]
 
-theorem incl_relation_of_slope {H : Type*} [Group H]
-    (ι : FreeGroup (Fin 2) × Multiplicative ℤ →* H) (w : FreeGroup (Fin 2)) {p q x y : ℤ}
-    (hpq : ι (w ^ p, ofAdd q) = 1) (hxy : (x, y) = (p, q) ∨ (x, y) = -(p, q)) :
-    ι (w ^ x, ofAdd y) = 1 := by
-  rcases hxy with h | h
-  · simp only [Prod.mk.injEq] at h
-    rw [h.1, h.2, hpq]
-  · simp only [Prod.neg_mk, Prod.mk.injEq] at h
-    have he : ((w ^ x, ofAdd y) : FreeGroup (Fin 2) × Multiplicative ℤ) = (w ^ p, ofAdd q)⁻¹ := by
-      rw [h.1, h.2]
-      refine Prod.ext ?_ ?_
-      · simp [zpow_neg]
-      · rfl
-    rw [he, map_inv, hpq, inv_one]
-
 theorem seam_value {H : Type*} [Group H] (ι : FreeGroup (Fin 2) × Multiplicative ℤ →* H)
     (w : FreeGroup (Fin 2)) (M : Matrix (Fin 2) (Fin 2) ℤ)
     (hM : ι (w ^ M 0 0, ofAdd (M 1 0)) = 1) (c : FreeGroup (Fin 2) × Multiplicative ℤ)
@@ -1592,30 +1400,6 @@ end Relations
 section ConjTools
 variable {X Y T : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace T]
   {G : Type*} [Group G]
-
-theorem forall_conj_pull (h : C(Y, X)) {y : Y} (F' : FundamentalGroup X (h y) →* G)
-    (p : C(T, Y)) (t : T) (E : FundamentalGroup T t → G)
-    (H : ∀ δ : Path (h y) ((h.comp p) t), ∃ k : G, ∀ a,
-      F' (DifferentialGeometry.Topology.markedMap (h.comp p) t δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path y (p t), ∃ k : G, ∀ a,
-      (F'.comp (FundamentalGroup.map h y)) (DifferentialGeometry.Topology.markedMap p t δ a) = k * E a * k⁻¹ := by
-  intro δ
-  obtain ⟨k, hk⟩ := H (δ.map h.continuous)
-  refine ⟨k, fun a => ?_⟩
-  rw [MonoidHom.comp_apply, ← MonoidHom.comp_apply (FundamentalGroup.map h y),
-    map_comp_markedMap]
-  exact hk a
-
-theorem forall_conj_map {H : Type*} [Group H] (ι : G →* H) {x : X}
-    (F : FundamentalGroup X x →* G) (f : C(T, X)) (t : T) (E : FundamentalGroup T t → G)
-    (h : ∀ δ : Path x (f t), ∃ k : G, ∀ a,
-      F (DifferentialGeometry.Topology.markedMap f t δ a) = k * E a * k⁻¹) :
-    ∀ δ : Path x (f t), ∃ k : H, ∀ a,
-      (ι.comp F) (DifferentialGeometry.Topology.markedMap f t δ a) = k * ι (E a) * k⁻¹ := by
-  intro δ
-  obtain ⟨k, hk⟩ := h δ
-  refine ⟨ι k, fun a => ?_⟩
-  rw [MonoidHom.comp_apply, hk, map_mul, map_mul, map_inv]
 
 end ConjTools
 
@@ -1680,8 +1464,8 @@ theorem forall_conj_product (B : SeifertBlock W d) {H : Type*} [Group H]
           (DifferentialGeometry.Topology.torusFundamentalGroup (torusAut M g)).2) * k⁻¹ := by
   let E : FundamentalGroup Torus torusBase → H := fun g =>
     ι (w ^ toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1, (DifferentialGeometry.Topology.torusFundamentalGroup g).2)
-  refine forall_conj_pull f _ p torusBase (fun g => E (torusAut M g)) ?_
-  refine forall_conj_congr _ hp torusBase (fun g => E (torusAut M g)) ?_
+  refine forall_conj_markedMap_pull f _ p torusBase (fun g => E (torusAut M g)) ?_
+  refine forall_conj_markedMap_congr _ hp torusBase (fun g => E (torusAut M g)) ?_
   refine forall_conj_comp_torus _ _ M E ?_
   intro δ
   obtain ⟨k, hk⟩ := B.product.productHom_port κ (f y) β c w hκ δ
@@ -1811,10 +1595,10 @@ theorem exists_inner_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm
           (torusAut (B.presentation.matchingMap (B.seam m')) g)).1,
           (DifferentialGeometry.Topology.torusFundamentalGroup
             (torusAut (B.presentation.matchingMap (B.seam m')) g)).2) * k⁻¹ := by
-    refine forall_conj_pull eV
+    refine forall_conj_markedMap_pull eV
       ((ι.comp (B.product.productHom κ (f yV) βV)).comp
         (FundamentalGroup.map f yV)) ((interToRight U' V').comp τ') torusBase _ ?_
-    refine forall_conj_congr _ (show eV.comp ((interToRight U' V').comp τ') = p' from
+    refine forall_conj_markedMap_congr _ (show eV.comp ((interToRight U' V').comp τ') = p' from
       ContinuousMap.ext fun t => rfl) torusBase _ ?_
     exact B.forall_conj_product ι κ f yV βV p' _ _ hp' w' hκ'
   obtain ⟨k₁, hk₁⟩ := hR' (Path.refl _)
@@ -1826,17 +1610,17 @@ theorem exists_inner_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm
     rw [← markedMap_refl]
     refine (hk₁ g).trans ?_
     rw [port_matching_value ι w' _ hM' g, conj_zpow]
-  obtain ⟨F₀, hF₀⟩ := exists_hom_glue_solid U' V' hU' hV' hcover' τ' hτ' φ' hφ' fR' _ hfR'
+  obtain ⟨F₀, hF₀⟩ := DifferentialGeometry.Topology.VanKampen.exists_hom_of_openCover_of_seam_surjective U' V' hU' hV' hcover' τ' hτ' φ' hφ' fR' _ hfR'
   refine ⟨(τ' torusBase).1, F₀, fun p c M hp w hκc => ?_⟩
   let p'' : C(Torus, V') := ⟨fun t => ⟨⟨(p t).1, (p t).2.1⟩, (p t).2.2⟩,
     (continuous_subtype_val.comp p.continuous).subtype_mk _ |>.subtype_mk _⟩
-  refine forall_conj_congr F₀ (show (interToLeft (B.presentation.rightRegion (B.seam m))
+  refine forall_conj_markedMap_congr F₀ (show (interToLeft (B.presentation.rightRegion (B.seam m))
     (B.presentation.rightRegion (B.seam m'))).comp p = (subsetToAmbient V').comp p'' from
       ContinuousMap.ext fun t => rfl) torusBase _ ?_
-  refine forall_conj_push (subsetToAmbient V') (interToRight U' V' (τ' torusBase)) F₀ fR' hF₀ p''
+  refine forall_conj_markedMap_push (subsetToAmbient V') (interToRight U' V' (τ' torusBase)) F₀ fR' hF₀ p''
     torusBase (PathConnectedSpace.somePath _ _) _ ?_
-  refine forall_conj_pull eV _ p'' torusBase _ ?_
-  refine forall_conj_congr _ (show eV.comp p'' = p from ContinuousMap.ext fun t => rfl)
+  refine forall_conj_markedMap_pull eV _ p'' torusBase _ ?_
+  refine forall_conj_markedMap_congr _ (show eV.comp p'' = p from ContinuousMap.ext fun t => rfl)
     torusBase _ ?_
   exact B.forall_conj_product ι κ f yV βV p c M hp w hκc
 
@@ -1907,7 +1691,7 @@ theorem exists_core_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm 
   have hp : f.comp p =
       (B.product.portMap (B.port (.inr m))).comp (B.presentation.matchingMap (B.seam m)) :=
     ContinuousMap.ext fun t => B.middle_seam f hf m t _
-  have hR := forall_conj_congr fR (show (interToRight (B.presentation.leftRegion (B.seam m))
+  have hR := forall_conj_markedMap_congr fR (show (interToRight (B.presentation.leftRegion (B.seam m))
       (B.presentation.rightRegion (B.seam m))).comp τ = (interToLeft (B.presentation.rightRegion
         (B.seam m)) (B.presentation.rightRegion (B.seam m'))).comp p from
       ContinuousMap.ext fun t => rfl) torusBase _
@@ -1922,7 +1706,7 @@ theorem exists_core_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm 
     rw [← markedMap_refl]
     refine (hk₀ g).trans ?_
     rw [port_matching_value ι w _ hM g, conj_zpow]
-  obtain ⟨F, hF⟩ := exists_hom_glue_solid _ _ (B.presentation.isOpen_leftRegion _)
+  obtain ⟨F, hF⟩ := DifferentialGeometry.Topology.VanKampen.exists_hom_of_openCover_of_seam_surjective _ _ (B.presentation.isOpen_leftRegion _)
     (B.presentation.isOpen_rightRegion _) (B.presentation.leftRegion_union_rightRegion _) τ hτ
     φ hφ fR _ hfR
   have hPR : ∀ x : B.presentation.components.piece (B.piece none),
@@ -1942,8 +1726,8 @@ theorem exists_core_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm 
           (B.presentation.rightRegion (B.seam m'))).comp pf) := by
     rw [B.external_boundaryMap_free]
     exact ContinuousMap.ext fun t => rfl
-  have hconj := forall_conj_congr F hport torusBase _
-    (forall_conj_push (subsetToAmbient (B.presentation.rightRegion (B.seam m)))
+  have hconj := forall_conj_markedMap_congr F hport torusBase _
+    (forall_conj_markedMap_push (subsetToAmbient (B.presentation.rightRegion (B.seam m)))
       (interToRight (B.presentation.leftRegion (B.seam m))
         (B.presentation.rightRegion (B.seam m)) (τ torusBase)) F fR hF _ torusBase
       (PathConnectedSpace.somePath _ _) _
@@ -2022,12 +1806,12 @@ theorem twoFillingDetection_of_fillingCount_eq_two (B : SeifertBlock W d)
   let ι := twoFillingIncl (P₀ : ℤ) (d.fillingSlope m₀).2 0 0 (P₁ : ℤ) (d.fillingSlope m₁).2 0 0
   have hM₀ : ι (FreeGroup.of 0 ^ torusMapMatrix (B.presentation.matchingMap (B.seam m₀)) 0 0,
       ofAdd (torusMapMatrix (B.presentation.matchingMap (B.seam m₀)) 1 0)) = 1 := by
-    refine incl_relation_of_slope ι (FreeGroup.of 0) (twoFillingIncl_first _ _ _ _ _ _ _ _) ?_
+    refine monoidHom_prod_eq_one_of_eq_or_neg ι (FreeGroup.of 0) (twoFillingIncl_first _ _ _ _ _ _ _ _) ?_
     rw [hP₀]
     exact B.torusMatrix_meridian m₀
   have hM₁ : ι (FreeGroup.of 1 ^ torusMapMatrix (B.presentation.matchingMap (B.seam m₁)) 0 0,
       ofAdd (torusMapMatrix (B.presentation.matchingMap (B.seam m₁)) 1 0)) = 1 := by
-    refine incl_relation_of_slope ι (FreeGroup.of 1) (twoFillingIncl_second _ _ _ _ _ _ _ _) ?_
+    refine monoidHom_prod_eq_one_of_eq_or_neg ι (FreeGroup.of 1) (twoFillingIncl_second _ _ _ _ _ _ _ _) ?_
     rw [hP₁]
     exact B.torusMatrix_meridian m₁
   obtain ⟨u', v', k', h0, h1, hf⟩ := exists_pants_values (Fin.cast hk' (B.port (.inr m₀)))

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
 @[expose] public section
 
@@ -288,7 +289,7 @@ theorem exists_closedPants_outerBoundaryPath :
   rw [← hc]
   let γ := PathConnectedSpace.somePath (1 : Circle) (circleRotate Seifert.circleI⁻¹ 1)
   refine ⟨(Path.refl _).trans (γ.map closedPantsOuter.continuous), ?_⟩
-  rw [← markedMap_comp_markedMap, MonoidHom.comp_apply, markedMap_refl]
+  rw [markedMap_comp, MonoidHom.comp_apply, markedMap_refl]
   apply congrArg (FundamentalGroup.map closedPantsOuter 1)
   apply fundamentalGroupCircleEquivInt.injective
   apply toAdd.injective
@@ -336,14 +337,14 @@ theorem exists_closedPants_boundary_generators :
         (FundamentalGroup.fromPath ⟦circleLoop⟧) = l := by
     rw [← closedPantsLeftCircle_toAmbient]
     refine ⟨γL.map (subsetToAmbient closedPantsLeft).continuous, ?_⟩
-    exact (DFunLike.congr_fun (map_comp_markedMap closedPantsLeftCircle
+    exact (DFunLike.congr_fun (fundamentalGroup_map_comp_markedMap closedPantsLeftCircle
       (subsetToAmbient closedPantsLeft) 1 γL) (FundamentalGroup.fromPath ⟦circleLoop⟧)).symm
   have hright : ∃ β1 : Path closedPantsBase.1 (closedPantsCircle 1 1),
       DifferentialGeometry.Topology.markedMap (closedPantsCircle 1) 1 β1
         (FundamentalGroup.fromPath ⟦circleLoop⟧) = r := by
     rw [← closedPantsRightCircle_toAmbient]
     refine ⟨γR.map (subsetToAmbient closedPantsRight).continuous, ?_⟩
-    exact (DFunLike.congr_fun (map_comp_markedMap closedPantsRightCircle
+    exact (DFunLike.congr_fun (fundamentalGroup_map_comp_markedMap closedPantsRightCircle
       (subsetToAmbient closedPantsRight) 1 γR) (FundamentalGroup.fromPath ⟦circleLoop⟧)).symm
   obtain ⟨β1, h1⟩ := hright
   obtain ⟨β2, h2⟩ := hleft
