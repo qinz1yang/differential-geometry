@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowMaximalTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiTower
-public import DifferentialGeometry.Geometry.Operator.TracelessHessianField.lean; DifferentialGeometry.Geometry.Metric.Convergence.Metric.RateComparison
+public import DifferentialGeometry.Geometry.Operator.TracelessHessianField
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.RateComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedDiameterAndScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolutionDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceNormalizedMetricScalarRate
