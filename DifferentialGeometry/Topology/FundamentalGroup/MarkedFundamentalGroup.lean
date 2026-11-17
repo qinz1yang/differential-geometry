@@ -32,6 +32,13 @@ theorem fundamentalGroup_map_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X) :
   ext p
   exact Path.Homotopic.Quotient.map_comp
 
+theorem fundamentalGroup_map_comp_injective (f : C(X, Y)) (g : C(Y, Z)) (x : X)
+    (hf : Function.Injective (FundamentalGroup.map f x))
+    (hg : Function.Injective (FundamentalGroup.map g (f x))) :
+    Function.Injective (FundamentalGroup.map (g.comp f) x) := by
+  rw [fundamentalGroup_map_comp, MonoidHom.coe_comp]
+  exact hg.comp hf
+
 theorem injective_inner_of_composite (f : C(X, Y)) (g : C(Y, Z)) (x : X)
     (h : Function.Injective (FundamentalGroup.map (g.comp f) x)) :
     Function.Injective (FundamentalGroup.map f x) := by

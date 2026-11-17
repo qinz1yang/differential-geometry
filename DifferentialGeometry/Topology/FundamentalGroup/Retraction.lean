@@ -5,10 +5,14 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
 
 @[expose] public section
 
+open Set
 open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology
@@ -44,5 +48,42 @@ theorem bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
   refine ⟨injective_fundamentalGroup_map_of_leftInverse f e.toFun hf x, ?_⟩
   intro a
   exact ⟨FundamentalGroup.mapOfEq e.toFun (hf x) a, he.1 (hi _)⟩
+
+private noncomputable def clopenRetract {M : Type*} [TopologicalSpace M] (S : Set M) (hS : IsClopen S)
+    (x : S) : C(M, S) := by
+  classical
+  refine ⟨fun y => ⟨if y ∈ S then y else (x : M), ?_⟩, ?_⟩
+  · split_ifs with hy
+    exacts [hy, x.2]
+  · refine Continuous.subtype_mk (Continuous.if (fun a ha => ?_) continuous_id
+      continuous_const) _
+    rw [show {y : M | y ∈ S} = S from rfl, hS.frontier_eq] at ha
+    exact ha.elim
+
+private theorem clopenRetract_apply_of_mem {M : Type*} [TopologicalSpace M] (S : Set M)
+    (hS : IsClopen S) (x : S) (y : M) (hy : y ∈ S) :
+    (clopenRetract S hS x y : M) = y := by
+  simp [clopenRetract, hy]
+
+theorem injective_fundamentalGroup_map_subsetToAmbient_of_isClopen
+    {M : Type*} [TopologicalSpace M] (S : Set M) (hS : IsClopen S) (x : S) :
+    Function.Injective (FundamentalGroup.map (VanKampen.subsetToAmbient S) x) :=
+  injective_fundamentalGroup_map_of_leftInverse (VanKampen.subsetToAmbient S)
+    (clopenRetract S hS x)
+    (fun z => Subtype.ext (clopenRetract_apply_of_mem S hS x _ z.2)) x
+
+theorem isSimplyConnected_preimage_of_contractible {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
+    (hε : _root_.Topology.IsEmbedding ε) {T M : Set ℂ} (hM : range ε = M)
+    (hT : (T ∩ M).Nonempty → ContractibleSpace ↥(T ∩ M)) (hne : (ε ⁻¹' T).Nonempty) :
+    IsSimplyConnected (ε ⁻¹' T) := by
+  have h1 : ε '' (ε ⁻¹' T) = T ∩ M := by rw [image_preimage_eq_inter_range, hM]
+  have h2 : (T ∩ M).Nonempty := by
+    rw [← h1]
+    exact hne.image ε
+  have h3 : ContractibleSpace ↥(ε '' (ε ⁻¹' T)) := by
+    rw [h1]
+    exact hT h2
+  have : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
+  exact SimplyConnectedSpace.ofContractible ↥(ε ⁻¹' T)
 
 end DifferentialGeometry.Topology

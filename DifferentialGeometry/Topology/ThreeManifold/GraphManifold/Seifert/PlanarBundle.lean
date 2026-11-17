@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.Homotopy.Contractible
 public import DifferentialGeometry.Topology.Homotopy.ContractibleSlices
+public import DifferentialGeometry.Topology.MetricSpace.CompactCover
+public import DifferentialGeometry.Topology.OpenCover.Disjoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Order.CompletePartialOrder
@@ -292,107 +296,6 @@ private theorem convex_comb_lt {c u v t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (
   have h := lt_convex_comb (c := -c) (u := -u) (v := -v) ht0 ht1 (by linarith) (by linarith)
   linarith
 
-theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ} (hy₁ : b ≤ y₁)
-    (hw : b + 1 / 2 < y₂ ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - (y₂ - b) ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut a b).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut a b) := by
-  exact DifferentialGeometry.Topology.contractibleSpace_planarBox_inter_holeOut hy₁ hw hne
-
-theorem contractibleSpace_of_mem_iff (φ : ℂ ≃ₜ ℂ) {S S' : Set ℂ} (h : ∀ z, z ∈ S ↔ φ z ∈ S')
-    [ContractibleSpace S'] : ContractibleSpace S := by
-  have hS : S = φ.symm '' S' := by
-    ext z
-    rw [h]
-    constructor
-    · intro hz
-      exact ⟨φ z, hz, φ.symm_apply_apply z⟩
-    · rintro ⟨w, hw, rfl⟩
-      rwa [φ.apply_symm_apply]
-  subst hS
-  exact (φ.symm.image S').symm.contractibleSpace
-
-theorem nonempty_of_mem_iff (φ : ℂ ≃ₜ ℂ) {S S' : Set ℂ} (h : ∀ z, z ∈ S ↔ φ z ∈ S')
-    (hne : S.Nonempty) : S'.Nonempty := by
-  obtain ⟨z, hz⟩ := hne
-  exact ⟨φ z, (h z).mp hz⟩
-
-def reflectAt (c : ℝ) : ℂ ≃ₜ ℂ :=
-  Complex.conjCLE.toHomeomorph.trans (Homeomorph.subLeft ((2 * c : ℝ) : ℂ))
-
-theorem reflectAt_re (c : ℝ) (z : ℂ) : (reflectAt c z).re = 2 * c - z.re := by
-  simp [reflectAt]
-
-theorem reflectAt_im (c : ℝ) (z : ℂ) : (reflectAt c z).im = z.im := by
-  simp [reflectAt]
-
-theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ : ℝ} (hy₂ : y₂ ≤ 0)
-    (hw : y₁ < -(1 / 2) ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - y₁ ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) := by
-  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
-      Complex.conjCLE.toHomeomorph z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 := by
-    intro z
-    change z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
-      starRingEnd ℂ z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ DifferentialGeometry.Topology.Planar.holeOut c 0
-    simp only [planarBox, DifferentialGeometry.Topology.Planar.holeOut, mem_inter_iff, mem_ofPred_eq, Complex.conj_re, Complex.conj_im]
-    constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
-      refine ⟨⟨h1, h2, by linarith only [h4], by linarith only [h3]⟩, by nlinarith only [h5]⟩
-  have : ContractibleSpace ↥(planarBox x₁ x₂ (-y₂) (-y₁) ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) :=
-    contractibleSpace_planarBox_inter_holeOut (by linarith only [hy₂])
-      (by rcases hw with hw | hw
-          · exact Or.inl (by linarith only [hw])
-          · exact Or.inr (by nlinarith only [hw]))
-      (nonempty_of_mem_iff _ h hne)
-  exact contractibleSpace_of_mem_iff _ h
-
-theorem contractibleSpace_planarBox_inter_holeOut_right {c x₁ x₂ y₁ y₂ : ℝ} (hx₁ : c ≤ x₁)
-    (hw : c + 1 / 2 < x₂ ∨ (y₂ - y₁) ^ 2 < 4 * (1 / 4 - (x₂ - c) ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) := by
-  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
-      swapReImHomeomorph z ∈ planarBox y₁ y₂ x₁ x₂ ∩ DifferentialGeometry.Topology.Planar.holeOut 0 c := by
-    intro z
-    change _ ↔ swapReIm z ∈ _
-    simp only [planarBox, DifferentialGeometry.Topology.Planar.holeOut, mem_inter_iff, mem_ofPred_eq, swapReIm_re, swapReIm_im]
-    constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
-      refine ⟨⟨by assumption, by assumption, by assumption, by assumption⟩,
-        by nlinarith only [h5]⟩
-  have : ContractibleSpace ↥(planarBox y₁ y₂ x₁ x₂ ∩ DifferentialGeometry.Topology.Planar.holeOut 0 c) :=
-    contractibleSpace_planarBox_inter_holeOut hx₁ hw (nonempty_of_mem_iff _ h hne)
-  exact contractibleSpace_of_mem_iff _ h
-
-theorem contractibleSpace_planarBox_inter_holeOut_left {c x₁ x₂ y₁ y₂ : ℝ} (hx₂ : x₂ ≤ c)
-    (hw : x₁ < c - 1 / 2 ∨ (y₂ - y₁) ^ 2 < 4 * (1 / 4 - (x₁ - c) ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) := by
-  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
-      reflectAt c z ∈ planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 := by
-    intro z
-    simp only [planarBox, DifferentialGeometry.Topology.Planar.holeOut, mem_inter_iff, mem_ofPred_eq, reflectAt_re, reflectAt_im]
-    constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
-      refine ⟨⟨by linarith only [h2], by linarith only [h1], h3, h4⟩, by nlinarith only [h5]⟩
-  have : ContractibleSpace ↥(planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) :=
-    contractibleSpace_planarBox_inter_holeOut_right (by linarith only [hx₂])
-      (by rcases hw with hw | hw
-          · exact Or.inl (by linarith)
-          · exact Or.inr (by nlinarith))
-      (nonempty_of_mem_iff _ h hne)
-  exact contractibleSpace_of_mem_iff _ h
-
-theorem mem_holeOut_iff (c : ℝ) (z : ℂ) : z ∈ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔ 1 / 2 ≤ ‖z - c‖ := by
-  have h : ‖z - c‖ ^ 2 = (z.re - c) ^ 2 + (z.im - 0) ^ 2 := by
-    rw [Complex.sq_norm, Complex.normSq_apply]
-    simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
-    ring
-  change 1 / 4 ≤ (z.re - c) ^ 2 + (z.im - 0) ^ 2 ↔ _
-  rw [← h]
-  have h0 := norm_nonneg (z - c)
-  constructor
-  · intro h1
-    nlinarith only [h1, h0]
-  · intro h1
-    nlinarith only [h1, h0]
-
 theorem planarModel_two : planarModel 2 = Metric.closedBall (0 : ℂ) 3 ∩ DifferentialGeometry.Topology.Planar.holeOut 0 0 := by
   ext z
   simp only [planarModel, mem_ofPred_eq, mem_inter_iff, Metric.mem_closedBall, dist_zero_right,
@@ -529,24 +432,6 @@ theorem contractibleSpace_gridBox_inter_holeOut {n : ℕ} (hn : 0 < n) (g i j : 
     rw [Int.cast_natCast]
     exact four_mul_gridH hn
   exact contractibleSpace_box_aux (gridH_pos hn) hh8 hN g i j hne
-
-theorem convex_planarBox (x₁ x₂ y₁ y₂ : ℝ) : Convex ℝ (planarBox x₁ x₂ y₁ y₂) := by
-  have h1 : Convex ℝ {z : ℂ | x₁ < Complex.reCLM z} :=
-    convex_halfSpace_gt Complex.reCLM.toLinearMap.isLinear x₁
-  have h2 : Convex ℝ {z : ℂ | Complex.reCLM z < x₂} :=
-    convex_halfSpace_lt Complex.reCLM.toLinearMap.isLinear x₂
-  have h3 : Convex ℝ {z : ℂ | y₁ < Complex.imCLM z} :=
-    convex_halfSpace_gt Complex.imCLM.toLinearMap.isLinear y₁
-  have h4 : Convex ℝ {z : ℂ | Complex.imCLM z < y₂} :=
-    convex_halfSpace_lt Complex.imCLM.toLinearMap.isLinear y₂
-  exact h1.inter (h2.inter (h3.inter h4))
-
-theorem isOpen_planarBox (x₁ x₂ y₁ y₂ : ℝ) : IsOpen (planarBox x₁ x₂ y₁ y₂) := by
-  unfold planarBox
-  refine (isOpen_lt continuous_const Complex.continuous_re).inter
-    ((isOpen_lt Complex.continuous_re continuous_const).inter
-      ((isOpen_lt continuous_const Complex.continuous_im).inter
-        (isOpen_lt Complex.continuous_im continuous_const)))
 
 theorem norm_sub_lt_of_mem_gridBox {n : ℕ} (hn : 0 < n) {i j : ℤ} {z w : ℂ}
     (hz : z ∈ gridBox n i j) (hw : w ∈ gridBox n i j) : ‖z - w‖ < 1 / 4 := by
@@ -756,11 +641,6 @@ theorem hSliceGood_stripPiece {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L R) :
     simp only [stripPiece, mem_ofPred_eq, (re_im_ofReal_add _ _).1, (re_im_ofReal_add _ _).2]
     exact ⟨hy.1, hy.2, hx₀.1, hx₀.2⟩
 
-theorem ofReal_add_mem_holeOut_iff (x y γ b : ℝ) :
-    (x : ℂ) + (y : ℂ) * I ∈ DifferentialGeometry.Topology.Planar.holeOut γ b ↔ 1 / 4 ≤ (x - γ) ^ 2 + (y - b) ^ 2 := by
-  change 1 / 4 ≤ (((x : ℂ) + (y : ℂ) * I).re - γ) ^ 2 + (((x : ℂ) + (y : ℂ) * I).im - b) ^ 2 ↔ _
-  rw [(re_im_ofReal_add x y).1, (re_im_ofReal_add x y).2]
-
 theorem ofReal_add_mem_closedBall_iff (x y : ℝ) :
     (x : ℂ) + (y : ℂ) * I ∈ Metric.closedBall (0 : ℂ) 3 ↔ x ^ 2 + y ^ 2 ≤ 9 := by
   rw [Metric.mem_closedBall, dist_zero_right]
@@ -948,50 +828,6 @@ theorem planarSweep_line {ε : B → ℂ} (hε : _root_.Topology.IsEmbedding ε)
   exact hk N
 
 end SweepLine
-
-section Transfer
-
-variable {B : Type*} [TopologicalSpace B]
-
-theorem isSimplyConnected_preimage_of_contractible {ε : B → ℂ}
-    (hε : _root_.Topology.IsEmbedding ε) {T M : Set ℂ} (hM : range ε = M)
-    (hT : (T ∩ M).Nonempty → ContractibleSpace ↥(T ∩ M)) (hne : (ε ⁻¹' T).Nonempty) :
-    IsSimplyConnected (ε ⁻¹' T) := by
-  have h1 : ε '' (ε ⁻¹' T) = T ∩ M := by rw [image_preimage_eq_inter_range, hM]
-  have h2 : (T ∩ M).Nonempty := by
-    rw [← h1]
-    exact hne.image ε
-  have h3 : ContractibleSpace ↥(ε '' (ε ⁻¹' T)) := by
-    rw [h1]
-    exact hT h2
-  have : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
-  exact SimplyConnectedSpace.ofContractible ↥(ε ⁻¹' T)
-
-theorem exists_lebesgue_good [CompactSpace B] {ε : B → ℂ} (hε : _root_.Topology.IsEmbedding ε)
-    (Good : Set B → Prop) (hmono : ∀ V W : Set B, IsOpen W → W ⊆ V → Good V → Good W)
-    (hempty : Good ∅) (hloc : ∀ b, ∃ V, IsOpen V ∧ b ∈ V ∧ Good V) :
-    ∃ δ > 0, ∀ T : Set ℂ, IsOpen T → (∀ z ∈ T, ∀ w ∈ T, ‖z - w‖ < δ) → Good (ε ⁻¹' T) := by
-  choose V hVo hbV hV using hloc
-  have hc : ∀ b, ∃ t : Set ℂ, IsOpen t ∧ ε ⁻¹' t = V b := fun b =>
-    hε.isInducing.isOpen_iff.mp (hVo b)
-  choose t hto htV using hc
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_range hε.continuous) hto
-    (by
-      rintro _ ⟨y, rfl⟩
-      have hy : y ∈ ε ⁻¹' t y := by rw [htV]; exact hbV y
-      exact mem_iUnion.mpr ⟨y, hy⟩)
-  refine ⟨δ, hδ, fun T hTo hT => ?_⟩
-  rcases (ε ⁻¹' T).eq_empty_or_nonempty with he | ⟨y, hy⟩
-  · rw [he]
-    exact hempty
-  obtain ⟨b, hb⟩ := hball (ε y) (mem_range_self y)
-  refine hmono _ _ (hTo.preimage hε.continuous) (fun y' hy' => ?_) (hV b)
-  rw [← htV b]
-  apply hb
-  rw [Metric.mem_ball, dist_eq_norm]
-  exact hT _ hy' _ hy
-
-end Transfer
 
 theorem stripPiece_eq_planarBox (a b L R : ℝ) : stripPiece a b L R = planarBox L R a b := by
   ext z
@@ -1386,41 +1222,6 @@ private theorem isGloballyTrivial_of_fibreGood_univ (F : CircleFibration C U)
   exact τ.fst_eq _
 
 end FibreGood
-
-theorem exists_finset_opens_of_fin {X : Type*} [TopologicalSpace X] {V₁ V₂ : Set X} {m : ℕ}
-    (O : Fin m → Set X) (hOo : ∀ i, IsOpen (O i)) (hOeq : V₁ ∩ V₂ = ⋃ i, O i)
-    (hOd : Pairwise (Function.onFun Disjoint O))
-    (hOs : ∀ i, (O i).Nonempty → IsSimplyConnected (O i)) :
-    ∃ O' : Finset (TopologicalSpace.Opens X), V₁ ∩ V₂ = ⋃ W ∈ O', (W : Set X) ∧
-      (O' : Set (TopologicalSpace.Opens X)).PairwiseDisjoint id ∧
-      ∀ W ∈ O', IsSimplyConnected (W : Set X) := by
-  classical
-  let f : Fin m → TopologicalSpace.Opens X := fun i => ⟨O i, hOo i⟩
-  refine ⟨(Finset.univ.filter fun i => (O i).Nonempty).image f, ?_, ?_, ?_⟩
-  · rw [hOeq]
-    ext x
-    simp only [mem_iUnion, Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and,
-      exists_prop]
-    constructor
-    · rintro ⟨i, hi⟩
-      exact ⟨f i, ⟨i, ⟨x, hi⟩, rfl⟩, hi⟩
-    · rintro ⟨W, ⟨i, -, rfl⟩, hx⟩
-      exact ⟨i, hx⟩
-  · intro W hW W' hW' hne
-    simp only [Finset.coe_image, Finset.coe_filter, Finset.mem_univ, true_and, mem_image,
-      mem_ofPred_eq] at hW hW'
-    obtain ⟨i, -, rfl⟩ := hW
-    obtain ⟨j, -, rfl⟩ := hW'
-    have hij : i ≠ j := fun h => hne (h ▸ rfl)
-    have h := hOd hij
-    rw [Function.onFun] at h
-    change Disjoint (f i) (f j)
-    rw [← TopologicalSpace.Opens.coe_disjoint]
-    exact h
-  · intro W hW
-    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and] at hW
-    obtain ⟨i, hi, rfl⟩ := hW
-    exact hOs i hi
 
 section FibreGlue
 

@@ -1178,6 +1178,7 @@ public import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteC
 public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
 public import DifferentialGeometry.Analysis.Convex.TriangleComplement
 public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
+public import DifferentialGeometry.Analysis.Convex.UnitInterval
 public import DifferentialGeometry.Analysis.Convex.UpperSupport
 public import DifferentialGeometry.Analysis.Convex.Weights
 public import DifferentialGeometry.Analysis.DenseExtension
@@ -23673,6 +23674,7 @@ public import DifferentialGeometry.Topology.Homotopy.ClosedCell
 public import DifferentialGeometry.Topology.Homotopy.ClosedCoverHomotopy
 public import DifferentialGeometry.Topology.Homotopy.CollapseMaps
 public import DifferentialGeometry.Topology.Homotopy.Connectivity
+public import DifferentialGeometry.Topology.Homotopy.Contractible
 public import DifferentialGeometry.Topology.Homotopy.ContractibleSlices
 public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 public import DifferentialGeometry.Topology.Homotopy.CoordinateSwap

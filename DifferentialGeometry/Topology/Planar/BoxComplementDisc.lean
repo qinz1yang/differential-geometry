@@ -2,7 +2,10 @@ module
 
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.Homotopy.ContractibleSlices
 
 @[expose] public section
 
@@ -24,68 +27,6 @@ def holeOut (a b : ℝ) : Set ℂ := {z | 1 / 4 ≤ (z.re - a) ^ 2 + (z.im - b) 
 end Planar
 
 open Planar
-
-private def spinePoint (s : ℝ → ℝ) (x : ℝ) : ℂ := (x : ℂ) + (s x : ℂ) * I
-
-private theorem continuous_spinePoint {s : ℝ → ℝ} (hs : Continuous s) : Continuous (spinePoint s) := by
-  unfold spinePoint
-  fun_prop
-
-private theorem contractibleSpace_of_verticalSlices {S : Set ℂ} (hne : S.Nonempty) {s : ℝ → ℝ}
-    (hs : Continuous s) (x₀ : ℝ)
-    (hvert : ∀ z ∈ S, ∀ t ∈ Icc (0 : ℝ) 1,
-      (z.re : ℂ) + (((1 - t) * z.im + t * s z.re : ℝ) : ℂ) * I ∈ S)
-    (hspine : ∀ z ∈ S, ∀ t ∈ Icc (0 : ℝ) 1, spinePoint s ((1 - t) * z.re + t * x₀) ∈ S) :
-    ContractibleSpace S := by
-  have : Nonempty S := hne.to_subtype
-  rw [contractible_iff_id_nullhomotopic]
-  have hz₀ : spinePoint s x₀ ∈ S := by
-    obtain ⟨z, hz⟩ := hne
-    have h := hspine z hz 1 ⟨zero_le_one, le_rfl⟩
-    simpa using h
-  let F₁ : C(S, S) := ⟨fun z => ⟨spinePoint s z.1.re, by
-      have h := hvert z.1 z.2 1 ⟨zero_le_one, le_rfl⟩
-      simpa [spinePoint] using h⟩, by
-    refine Continuous.subtype_mk ?_ _
-    exact (continuous_spinePoint hs).comp (Complex.continuous_re.comp continuous_subtype_val)⟩
-  have h1 : (ContinuousMap.id S).Homotopic F₁ := by
-    refine ⟨{
-      toFun := fun p => ⟨(p.2.1.re : ℂ) + (((1 - (p.1 : ℝ)) * p.2.1.im + (p.1 : ℝ) *
-        s p.2.1.re : ℝ) : ℂ) * I, hvert p.2.1 p.2.2 p.1 p.1.2⟩
-      continuous_toFun := by
-        refine Continuous.subtype_mk ?_ _
-        have hre : Continuous fun p : unitInterval × S => p.2.1.re :=
-          Complex.continuous_re.comp (continuous_subtype_val.comp continuous_snd)
-        have him : Continuous fun p : unitInterval × S => p.2.1.im :=
-          Complex.continuous_im.comp (continuous_subtype_val.comp continuous_snd)
-        have ht : Continuous fun p : unitInterval × S => (p.1 : ℝ) :=
-          continuous_subtype_val.comp continuous_fst
-        have hsr : Continuous fun p : unitInterval × S => s p.2.1.re := hs.comp hre
-        fun_prop
-      map_zero_left := fun z => by
-        apply Subtype.ext
-        simp [Complex.re_add_im]
-      map_one_left := fun z => by
-        apply Subtype.ext
-        simp [F₁, spinePoint] }⟩
-  have h2 : F₁.Homotopic (ContinuousMap.const S ⟨spinePoint s x₀, hz₀⟩) := by
-    refine ⟨{
-      toFun := fun p => ⟨spinePoint s ((1 - (p.1 : ℝ)) * p.2.1.re + (p.1 : ℝ) * x₀),
-        hspine p.2.1 p.2.2 p.1 p.1.2⟩
-      continuous_toFun := by
-        refine Continuous.subtype_mk ?_ _
-        have hre : Continuous fun p : unitInterval × S => p.2.1.re :=
-          Complex.continuous_re.comp (continuous_subtype_val.comp continuous_snd)
-        have ht : Continuous fun p : unitInterval × S => (p.1 : ℝ) :=
-          continuous_subtype_val.comp continuous_fst
-        exact (continuous_spinePoint hs).comp (by fun_prop)
-      map_zero_left := fun z => by
-        apply Subtype.ext
-        simp [F₁]
-      map_one_left := fun z => by
-        apply Subtype.ext
-        simp }⟩
-  exact ⟨_, h1.trans h2⟩
 
 private def holeHeight (a b x : ℝ) : ℝ := b + Real.sqrt (1 / 4 - (x - a) ^ 2)
 
@@ -273,5 +214,110 @@ theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ
       exact hs1
     · rw [him]
       exact hsy
+
+private theorem nonempty_of_mem_iff (φ : ℂ ≃ₜ ℂ) {S S' : Set ℂ} (h : ∀ z, z ∈ S ↔ φ z ∈ S')
+    (hne : S.Nonempty) : S'.Nonempty := by
+  obtain ⟨z, hz⟩ := hne
+  exact ⟨φ z, (h z).mp hz⟩
+
+private def reflectAt (c : ℝ) : ℂ ≃ₜ ℂ :=
+  Complex.conjCLE.toHomeomorph.trans (Homeomorph.subLeft ((2 * c : ℝ) : ℂ))
+
+private theorem reflectAt_re (c : ℝ) (z : ℂ) : (reflectAt c z).re = 2 * c - z.re := by
+  simp [reflectAt]
+
+private theorem reflectAt_im (c : ℝ) (z : ℂ) : (reflectAt c z).im = z.im := by
+  simp [reflectAt]
+
+theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ : ℝ} (hy₂ : y₂ ≤ 0)
+    (hw : y₁ < -(1 / 2) ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - y₁ ^ 2))
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0) := by
+  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
+      Complex.conjCLE.toHomeomorph z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0 := by
+    intro z
+    change z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
+      starRingEnd ℂ z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0
+    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, Complex.conj_re, Complex.conj_im]
+    constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
+      refine ⟨⟨h1, h2, by linarith only [h4], by linarith only [h3]⟩, by nlinarith only [h5]⟩
+  have : ContractibleSpace ↥(planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0) :=
+    contractibleSpace_planarBox_inter_holeOut (by linarith only [hy₂])
+      (by rcases hw with hw | hw
+          · exact Or.inl (by linarith only [hw])
+          · exact Or.inr (by nlinarith only [hw]))
+      (nonempty_of_mem_iff _ h hne)
+  exact contractibleSpace_of_mem_iff _ h
+
+theorem contractibleSpace_planarBox_inter_holeOut_right {c x₁ x₂ y₁ y₂ : ℝ} (hx₁ : c ≤ x₁)
+    (hw : c + 1 / 2 < x₂ ∨ (y₂ - y₁) ^ 2 < 4 * (1 / 4 - (x₂ - c) ^ 2))
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0) := by
+  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
+      swapReImHomeomorph z ∈ planarBox y₁ y₂ x₁ x₂ ∩ holeOut 0 c := by
+    intro z
+    change _ ↔ swapReIm z ∈ _
+    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, swapReIm_re, swapReIm_im]
+    constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
+      refine ⟨⟨by assumption, by assumption, by assumption, by assumption⟩,
+        by nlinarith only [h5]⟩
+  have : ContractibleSpace ↥(planarBox y₁ y₂ x₁ x₂ ∩ holeOut 0 c) :=
+    contractibleSpace_planarBox_inter_holeOut hx₁ hw (nonempty_of_mem_iff _ h hne)
+  exact contractibleSpace_of_mem_iff _ h
+
+theorem contractibleSpace_planarBox_inter_holeOut_left {c x₁ x₂ y₁ y₂ : ℝ} (hx₂ : x₂ ≤ c)
+    (hw : x₁ < c - 1 / 2 ∨ (y₂ - y₁) ^ 2 < 4 * (1 / 4 - (x₁ - c) ^ 2))
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0) := by
+  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
+      reflectAt c z ∈ planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ holeOut c 0 := by
+    intro z
+    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, reflectAt_re, reflectAt_im]
+    constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
+      refine ⟨⟨by linarith only [h2], by linarith only [h1], h3, h4⟩, by nlinarith only [h5]⟩
+  have : ContractibleSpace ↥(planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ holeOut c 0) :=
+    contractibleSpace_planarBox_inter_holeOut_right (by linarith only [hx₂])
+      (by rcases hw with hw | hw
+          · exact Or.inl (by linarith)
+          · exact Or.inr (by nlinarith))
+      (nonempty_of_mem_iff _ h hne)
+  exact contractibleSpace_of_mem_iff _ h
+
+theorem mem_holeOut_iff (c : ℝ) (z : ℂ) : z ∈ holeOut c 0 ↔ 1 / 2 ≤ ‖z - c‖ := by
+  have h : ‖z - c‖ ^ 2 = (z.re - c) ^ 2 + (z.im - 0) ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
+    ring
+  change 1 / 4 ≤ (z.re - c) ^ 2 + (z.im - 0) ^ 2 ↔ _
+  rw [← h]
+  have h0 := norm_nonneg (z - c)
+  constructor
+  · intro h1
+    nlinarith only [h1, h0]
+  · intro h1
+    nlinarith only [h1, h0]
+
+theorem convex_planarBox (x₁ x₂ y₁ y₂ : ℝ) : Convex ℝ (planarBox x₁ x₂ y₁ y₂) := by
+  have h1 : Convex ℝ {z : ℂ | x₁ < Complex.reCLM z} :=
+    convex_halfSpace_gt Complex.reCLM.toLinearMap.isLinear x₁
+  have h2 : Convex ℝ {z : ℂ | Complex.reCLM z < x₂} :=
+    convex_halfSpace_lt Complex.reCLM.toLinearMap.isLinear x₂
+  have h3 : Convex ℝ {z : ℂ | y₁ < Complex.imCLM z} :=
+    convex_halfSpace_gt Complex.imCLM.toLinearMap.isLinear y₁
+  have h4 : Convex ℝ {z : ℂ | Complex.imCLM z < y₂} :=
+    convex_halfSpace_lt Complex.imCLM.toLinearMap.isLinear y₂
+  exact h1.inter (h2.inter (h3.inter h4))
+
+theorem isOpen_planarBox (x₁ x₂ y₁ y₂ : ℝ) : IsOpen (planarBox x₁ x₂ y₁ y₂) := by
+  unfold planarBox
+  refine (isOpen_lt continuous_const Complex.continuous_re).inter
+    ((isOpen_lt Complex.continuous_re continuous_const).inter
+      ((isOpen_lt continuous_const Complex.continuous_im).inter
+        (isOpen_lt Complex.continuous_im continuous_const)))
+
+theorem ofReal_add_mem_holeOut_iff (x y γ b : ℝ) :
+    (x : ℂ) + (y : ℂ) * I ∈ holeOut γ b ↔ 1 / 4 ≤ (x - γ) ^ 2 + (y - b) ^ 2 := by
+  change 1 / 4 ≤ (((x : ℂ) + (y : ℂ) * I).re - γ) ^ 2 + (((x : ℂ) + (y : ℂ) * I).im - b) ^ 2 ↔ _
+  simp
 
 end DifferentialGeometry.Topology

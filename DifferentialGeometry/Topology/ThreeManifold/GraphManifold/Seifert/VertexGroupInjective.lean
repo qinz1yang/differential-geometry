@@ -72,7 +72,7 @@ theorem inclusionInj_of_pathComponentIn [LocallyPathConnectedSpace M] {O O' : Se
   have hx : (x : M) ∈ pathComponentIn O (x : M) := mem_pathComponentIn_self x.2
   have hDO : pathComponentIn O (x : M) ⊆ O := pathComponentIn_subset
   have hcl : IsClopen (Subtype.val ⁻¹' pathComponentIn O (x : M) : Set O) := by
-    refine isClopen_preimage_of_cover (hO.pathComponentIn _) (isOpen_diff_pathComponentIn hO _)
+    refine isClopen_preimage_of_disjoint_open_cover (hO.pathComponentIn _) (isOpen_diff_pathComponentIn hO _)
       (fun y hy => ?_) Set.disjoint_sdiff_right
     by_cases hd : y ∈ pathComponentIn O (x : M)
     · exact Or.inl hd
@@ -190,7 +190,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
         hcolPos hiNeg (hBA ▸ hiPos)
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
-        refine isClopen_preimage_of_cover (D := O \ A) (hAo.union hCo)
+        refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
           (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -230,7 +230,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
       have hgapcov : ∀ y, y ∈ (G.seamSurface j)ᶜ ∩ C → y ∈ G.negHalf j ∪ G.posHalf j :=
         fun y hy => (G.gap_eq j) ▸ hy
       have hcl1 : IsClopen (Subtype.val ⁻¹' (C ∩ B) : Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
+        refine isClopen_preimage_of_disjoint_open_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inr (hnegA h)
           · exact Or.inl ⟨hposC h, hposB h⟩
@@ -250,7 +250,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
           hposB (G.levelPos_mem_posHalf j t₀)⟩
       have hcl2 : IsClopen (Subtype.val ⁻¹' (A ∩ (C ∪ B)) :
           Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
+        refine isClopen_preimage_of_disjoint_open_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
           (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inl (hAV ▸ h)
@@ -269,7 +269,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
       have hXO' : A ∪ (C ∪ B) ⊆ O' :=
         Set.union_subset (hAO.trans hOO') (Set.union_subset hCO' (hBO.trans hOO'))
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
-        refine isClopen_preimage_of_cover (D := (O \ A) ∩ (O \ B))
+        refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
           ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
@@ -299,7 +299,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
   have hDA : Disjoint (pathComponentIn O p) A := disjoint_pathComponentIn hA'
   have hDB : Disjoint (pathComponentIn O p) B := disjoint_pathComponentIn hB'
   refine inclusionInj_of_isClopen (pathComponentIn_subset.trans hOO')
-    (isClopen_preimage_of_cover (D := (O \ pathComponentIn O p) ∪ C) (hO.pathComponentIn p)
+    (isClopen_preimage_of_disjoint_open_cover (D := (O \ pathComponentIn O p) ∪ C) (hO.pathComponentIn p)
       ((isOpen_diff_pathComponentIn hO p).union hCo) (fun y hy => ?_) ?_)
   · rcases hO'cov hy with h | h
     · by_cases hd : y ∈ pathComponentIn O p
@@ -339,7 +339,7 @@ theorem injective_cutOpen_empty (hext : G.externalCount = 0)
     rw [G.cutOpen_univ]
     exact isClopen_univ
   rw [he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.injective_subsetToAmbient_of_isClopen _ hcl _).comp (hinj y)
+  exact (DifferentialGeometry.Topology.injective_fundamentalGroup_map_subsetToAmbient_of_isClopen _ hcl _).comp (hinj y)
 
 theorem injective_comp_cutOpen_empty (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) {X : Type*} [TopologicalSpace X]

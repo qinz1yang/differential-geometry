@@ -124,6 +124,6 @@ theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
   have h1 : Function.Injective (FundamentalGroup.map ι ⟨z, hzC⟩) :=
     injective_fundamentalGroup_map_of_leftInverse ι r hri _
   have h2 : Function.Injective (FundamentalGroup.map (subsetToAmbient K) (ι ⟨z, hzC⟩)) := hK
-  exact injective_comp ι (subsetToAmbient K) _ h1 h2
+  exact fundamentalGroup_map_comp_injective ι (subsetToAmbient K) _ h1 h2
 
 end DifferentialGeometry.RicciFlow.LongTime

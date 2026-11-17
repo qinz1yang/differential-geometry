@@ -370,12 +370,6 @@ def sector : Set ℂ := {w | 0 < w.re + w.im ∧ 0 < w.im - w.re}
 
 def sectorBox : Set (ℝ × ℝ) := Ioo (-1 : ℝ) 1 ×ˢ Icc (1 / 2 : ℝ) 3
 
-theorem sqrt_sq_add_one_pos (a : ℝ) : 0 < Real.sqrt (a ^ 2 + 1) :=
-  Real.sqrt_pos.mpr (by positivity)
-
-theorem sq_sqrt_sq_add_one (a : ℝ) : Real.sqrt (a ^ 2 + 1) ^ 2 = a ^ 2 + 1 :=
-  Real.sq_sqrt (by positivity)
-
 def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
   toFun w := ⟨(w.1.re / w.1.im, ‖w.1‖), by
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := w.2
@@ -387,7 +381,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       linarith⟩
   invFun p := ⟨⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1), p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩, by
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := p.2
-    have hs := sqrt_sq_add_one_pos p.1.1
+    have hs : 0 < Real.sqrt (p.1.1 ^ 2 + 1) := Real.sqrt_pos.mpr (by positivity)
     have hr : 0 < p.1.2 := by linarith
     have hn : ‖(⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)‖ = p.1.2 := by
@@ -396,7 +390,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       simp only at h
       have e : (p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 +
           (p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 = p.1.2 ^ 2 := by
-        rw [div_pow, div_pow, sq_sqrt_sq_add_one]
+        rw [div_pow, div_pow, Real.sq_sqrt (by positivity)]
         field_simp
       rw [e] at h
       exact (pow_left_inj₀ (norm_nonneg _) hr.le two_ne_zero).mp h
@@ -429,7 +423,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       field_simp
   right_inv p := by
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := p.2
-    have hs := sqrt_sq_add_one_pos p.1.1
+    have hs : 0 < Real.sqrt (p.1.1 ^ 2 + 1) := Real.sqrt_pos.mpr (by positivity)
     have hr : 0 < p.1.2 := by linarith
     have hn : ‖(⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)‖ = p.1.2 := by
@@ -438,7 +432,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       simp only at h
       have e : (p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 +
           (p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 = p.1.2 ^ 2 := by
-        rw [div_pow, div_pow, sq_sqrt_sq_add_one]
+        rw [div_pow, div_pow, Real.sq_sqrt (by positivity)]
         field_simp
       rw [e] at h
       exact (pow_left_inj₀ (norm_nonneg _) hr.le two_ne_zero).mp h
@@ -462,7 +456,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
     have hsq : Continuous fun p : ↥sectorBox => Real.sqrt (p.1.1 ^ 2 + 1) :=
       ((hu.pow 2).add continuous_const).sqrt
     have hne : ∀ p : ↥sectorBox, Real.sqrt (p.1.1 ^ 2 + 1) ≠ 0 := fun p =>
-      (sqrt_sq_add_one_pos _).ne'
+      (Real.sqrt_pos.mpr (by positivity)).ne'
     have hc : Continuous fun p : ↥sectorBox =>
         ((p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1) : ℝ) : ℂ) +
           ((p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1) : ℝ) : ℂ) * Complex.I :=

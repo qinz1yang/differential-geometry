@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionStep
 
 @[expose] public section
@@ -97,7 +98,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
         hcolPos hiNeg (hBA ▸ hiPos)
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
-        refine isClopen_preimage_of_cover (D := O \ A) (hAo.union hCo)
+        refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
           (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -142,7 +143,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
       have hgapcov : ∀ y, y ∈ (G.seamSurface j)ᶜ ∩ C → y ∈ G.negHalf j ∪ G.posHalf j :=
         fun y hy => (G.gap_eq j) ▸ hy
       have hcl1 : IsClopen (Subtype.val ⁻¹' (C ∩ B) : Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
+        refine isClopen_preimage_of_disjoint_open_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inr (hnegA h)
           · exact Or.inl ⟨hposC h, hposB h⟩
@@ -162,7 +163,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
           hposB (G.levelPos_mem_posHalf j t₀)⟩
       have hcl2 : IsClopen (Subtype.val ⁻¹' (A ∩ (C ∪ B)) :
           Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
+        refine isClopen_preimage_of_disjoint_open_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
           (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inl (hAV ▸ h)
@@ -181,7 +182,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
       have hXO' : A ∪ (C ∪ B) ⊆ O' :=
         Set.union_subset (hAO.trans hOO') (Set.union_subset hCO' (hBO.trans hOO'))
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
-        refine isClopen_preimage_of_cover (D := (O \ A) ∩ (O \ B))
+        refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
           ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
@@ -214,7 +215,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
       Disjoint D B → ∀ h : D ⊆ O', inclusionInjective h := by
     intro D hDo hDO hDc hDA hDB h
     have hcl : IsClopen (Subtype.val ⁻¹' D : Set O') := by
-      refine isClopen_preimage_of_cover (D := (O \ D) ∪ C) hDo (hDc.union hCo) ?_ ?_
+      refine isClopen_preimage_of_disjoint_open_cover (D := (O \ D) ∪ C) hDo (hDc.union hCo) ?_ ?_
       · intro y hy
         rcases hO'cov hy with h | h
         · by_cases hd : y ∈ D

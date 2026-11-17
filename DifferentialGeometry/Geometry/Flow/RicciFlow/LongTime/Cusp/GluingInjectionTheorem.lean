@@ -31,7 +31,7 @@ theorem injective_component_inclusion {M : Type u} [TopologicalSpace M]
     (h : pathComponentIn O x ⊆ O) :
     Function.Injective (FundamentalGroup.map (inclusionMap h) ⟨x, mem_pathComponentIn_self hx⟩) := by
   refine injective_inclusion_of_isClopen h ?_ _
-  refine isClopen_preimage_of_cover (D := O \ pathComponentIn O x) (hO.pathComponentIn x)
+  refine isClopen_preimage_of_disjoint_open_cover (D := O \ pathComponentIn O x) (hO.pathComponentIn x)
     (isOpen_diff_pathComponentIn hO x) (fun y hy => ?_) ?_
   · by_cases hm : y ∈ pathComponentIn O x
     · exact Or.inl hm

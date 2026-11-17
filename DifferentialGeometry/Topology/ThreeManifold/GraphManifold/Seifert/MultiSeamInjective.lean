@@ -1,5 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.Convex.UnitInterval
+public import DifferentialGeometry.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.FundamentalGroup.InjectiveCompHomeomorph
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.VanKampen.InclusionInjective
 public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.ExtremalEpi
@@ -73,28 +78,6 @@ theorem InjInto.of_isClopen {S S' : Set M} {f : C(Torus, M)} (h : S ⊆ S')
     (hcl : IsClopen (Subtype.val ⁻¹' S : Set S')) (hS : InjInto S f) : InjInto S' f :=
   hS.mono h (injective_inclusion_of_isClopen h hcl)
 
-theorem injective_map_iff_of_homeomorph {Y Y' : Type*} [TopologicalSpace Y]
-    [TopologicalSpace Y'] (e : Y ≃ₜ Y') (g : C(Torus, Y)) (h : C(Torus, Y'))
-    (hgh : ∀ t, e (g t) = h t) (t : Torus) :
-    Function.Injective (FundamentalGroup.map g t) ↔
-      Function.Injective (FundamentalGroup.map h t) := by
-  have hh : h = (e : C(Y, Y')).comp g := ContinuousMap.ext fun s => (hgh s).symm
-  subst hh
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  exact ⟨fun hg => (injective_fundamentalGroup_map_of_leftInverse (e : C(Y, Y'))
-    (e.symm : C(Y', Y)) e.symm_apply_apply (g t)).comp hg, fun hc => hc.of_comp⟩
-
-theorem surjective_map_of_homeomorph {Y Y' : Type*} [TopologicalSpace Y]
-    [TopologicalSpace Y'] (e : Y ≃ₜ Y') (g : C(Torus, Y)) (h : C(Torus, Y'))
-    (hgh : ∀ t, e (g t) = h t) (t : Torus)
-    (hs : Function.Surjective (FundamentalGroup.map g t)) :
-    Function.Surjective (FundamentalGroup.map h t) := by
-  have hh : h = (e : C(Y, Y')).comp g := ContinuousMap.ext fun s => (hgh s).symm
-  subst hh
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  exact (bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse e.symm.toHomotopyEquiv
-    (e : C(Y, Y')) e.symm_apply_apply (g t)).2.comp hs
-
 def preimageValHomeo (X S : Set M) (h : S ⊆ X) : (Subtype.val ⁻¹' S : Set X) ≃ₜ S where
   toFun x := ⟨x.1.1, x.2⟩
   invFun y := ⟨⟨y.1, h y.2⟩, y.2⟩
@@ -145,21 +128,6 @@ theorem InjInto.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpe
   exact fun g hg => (pi1Injective_union_of_hnn hA hV hApc hVpc hN hN₀ hN₁ hdisj hN₀pc
     hN₁pc f₀ f₁ hf₀ hf₁ t₀ hf₀N hf₁N hb₀ hb₀V hs₁ hi₁V hi₀A hi₁A).injInto hg
 
-theorem isClopen_preimage_of_cover {S X D : Set M} (hX : IsOpen X) (hD : IsOpen D)
-    (hcov : S ⊆ X ∪ D) (hdisj : Disjoint X D) : IsClopen (Subtype.val ⁻¹' X : Set S) := by
-  refine ⟨?_, hX.preimage continuous_subtype_val⟩
-  have he : (Subtype.val ⁻¹' X : Set S) = (Subtype.val ⁻¹' D)ᶜ := by
-    ext y
-    constructor
-    · intro hy hy'
-      exact hdisj.le_bot ⟨hy, hy'⟩
-    · intro hy
-      rcases hcov y.2 with h | h
-      · exact h
-      · exact (hy h).elim
-  rw [he]
-  exact (hD.preimage continuous_subtype_val).isClosed_compl
-
 theorem surjective_toSubset_of_isClopen {S S' : Set M} (h : S ⊆ S')
     (hcl : IsClopen (Subtype.val ⁻¹' S : Set S')) (f : C(Torus, M)) (hf : ∀ t, f t ∈ S)
     (t : Torus)
@@ -200,44 +168,6 @@ theorem InjInto.injective_of_eq_univ {S : Set M} {f : C(Torus, M)} (h : InjInto 
   obtain ⟨hf, hinj⟩ := h
   exact (injective_map_iff_of_homeomorph (Homeomorph.Set.univ M) (toSubset f Set.univ hf) f
     (fun _ => rfl) t).mp (hinj t)
-
-theorem injective_fundamentalGroup_map_of_homotopy {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {F₀ F₁ : C(X, Y)} (H : F₀.Homotopy F₁) (x : X)
-    (h : Function.Injective (FundamentalGroup.map F₁ x)) :
-    Function.Injective (FundamentalGroup.map F₀ x) := by
-  have key : ∀ a : FundamentalGroup X x,
-      (FundamentalGroupoid.map F₀).map a ≫ Path.Homotopic.Quotient.mk (H.evalAt x) =
-        Path.Homotopic.Quotient.mk (H.evalAt x) ≫ (FundamentalGroupoid.map F₁).map a := by
-    intro a
-    induction a using Path.Homotopic.Quotient.ind with
-    | mk ℓ => exact Path.Homotopic.Quotient.eq.mpr (Path.Homotopic.map_trans_evalAt H ℓ)
-  intro a b hab
-  apply h
-  change (FundamentalGroupoid.map F₀).map a = (FundamentalGroupoid.map F₀).map b at hab
-  change (FundamentalGroupoid.map F₁).map a = (FundamentalGroupoid.map F₁).map b
-  have ha := key a
-  rw [hab, key b] at ha
-  exact ((cancel_epi (show FundamentalGroupoid.mk (F₀ x) ⟶ FundamentalGroupoid.mk (F₁ x) from
-    Path.Homotopic.Quotient.mk (H.evalAt x))).mp ha).symm
-
-def clopenRetract (S : Set M) (hS : IsClopen S) (x : S) : C(M, S) := by
-  classical
-  refine ⟨fun y => ⟨if y ∈ S then y else (x : M), ?_⟩, ?_⟩
-  · split_ifs with hy
-    exacts [hy, x.2]
-  · refine Continuous.subtype_mk (Continuous.if (fun a ha => ?_) continuous_id
-      continuous_const) _
-    rw [show {y : M | y ∈ S} = S from rfl, hS.frontier_eq] at ha
-    exact ha.elim
-
-theorem clopenRetract_apply_of_mem (S : Set M) (hS : IsClopen S) (x : S) (y : M) (hy : y ∈ S) :
-    (clopenRetract S hS x y : M) = y := by
-  simp [clopenRetract, hy]
-
-theorem injective_subsetToAmbient_of_isClopen (S : Set M) (hS : IsClopen S) (x : S) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient S) x) :=
-  injective_fundamentalGroup_map_of_leftInverse (subsetToAmbient S) (clopenRetract S hS x)
-    (fun z => Subtype.ext (clopenRetract_apply_of_mem S hS x _ z.2)) x
 
 end Regions
 
@@ -477,7 +407,7 @@ theorem injInto_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (f : C(Torus, W.C
         hcolPos hiNeg (hBA ▸ hiPos)
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
-        refine isClopen_preimage_of_cover (D := O \ A) (hAo.union hCo)
+        refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
           (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -516,7 +446,7 @@ theorem injInto_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (f : C(Torus, W.C
       have hgapcov : ∀ y, y ∈ (G.seamSurface j)ᶜ ∩ C → y ∈ G.negHalf j ∪ G.posHalf j :=
         fun y hy => (G.gap_eq j) ▸ hy
       have hcl1 : IsClopen (Subtype.val ⁻¹' (C ∩ B) : Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
+        refine isClopen_preimage_of_disjoint_open_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inr (hnegA h)
           · exact Or.inl ⟨hposC h, hposB h⟩
@@ -536,7 +466,7 @@ theorem injInto_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (f : C(Torus, W.C
           hposB (G.levelPos_mem_posHalf j t₀)⟩
       have hcl2 : IsClopen (Subtype.val ⁻¹' (A ∩ (C ∪ B)) :
           Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
+        refine isClopen_preimage_of_disjoint_open_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
           (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inl (hAV ▸ h)
@@ -555,7 +485,7 @@ theorem injInto_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (f : C(Torus, W.C
       have hXO' : A ∪ (C ∪ B) ⊆ O' :=
         Set.union_subset (hAO.trans hOO') (Set.union_subset hCO' (hBO.trans hOO'))
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
-        refine isClopen_preimage_of_cover (D := (O \ A) ∩ (O \ B))
+        refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
           ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
@@ -580,7 +510,7 @@ theorem injInto_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (f : C(Torus, W.C
       Disjoint D B → ∀ g, InjInto D g → InjInto O' g := by
     intro D hDo hDO hDc hDA hDB g hg
     refine hg.of_isClopen (hDO.trans hOO')
-      (isClopen_preimage_of_cover (D := (O \ D) ∪ C) hDo (hDc.union hCo) ?_ ?_)
+      (isClopen_preimage_of_disjoint_open_cover (D := (O \ D) ∪ C) hDo (hDc.union hCo) ?_ ?_)
     · intro y hy
       rcases hO'cov hy with h | h
       · by_cases hd : y ∈ D
@@ -688,21 +618,16 @@ def pieceLevel (s : G.Side) (c : ℝ) (hc : 0 ≤ c ∧ c < 1) :
       ((G.sideCollar s).map_source' (G.halfPoint_mem_source s t hc))⟩,
     (G.sideLevel s c hc).continuous.subtype_mk _⟩
 
-theorem mul_mem_unit {c : ℝ} (hc : 0 ≤ c ∧ c < 1) (τ : unitInterval) :
-    0 ≤ (1 - (τ : ℝ)) * c ∧ (1 - (τ : ℝ)) * c < 1 := by
-  have h0 := τ.2.1
-  have h1 := τ.2.2
-  constructor <;> nlinarith [hc.1, hc.2]
-
 def pieceLevelHomotopy (s : G.Side) (c : ℝ) (hc : 0 ≤ c ∧ c < 1) :
     (G.pieceLevel s c hc).Homotopy (G.pieceLevel s 0 ⟨le_rfl, one_pos⟩) where
-  toFun z := ⟨G.sideCollar s (z.2, halfSpacePoint ((1 - (z.1 : ℝ)) * c) (mul_mem_unit hc z.1).1),
+  toFun z := ⟨G.sideCollar s (z.2, halfSpacePoint ((1 - (z.1 : ℝ)) * c)
+      (DifferentialGeometry.Analysis.mul_mem_unit hc z.1).1),
     G.sideCollar_target_subset s ((G.sideCollar s).map_source'
-      (G.halfPoint_mem_source s z.2 (mul_mem_unit hc z.1)))⟩
+      (G.halfPoint_mem_source s z.2 (DifferentialGeometry.Analysis.mul_mem_unit hc z.1)))⟩
   continuous_toFun := by
     refine Continuous.subtype_mk ((G.sideCollar s).contMDiffOn.continuousOn.comp_continuous
       (continuous_snd.prodMk (Continuous.subtype_mk (by fun_prop) _))
-      fun z => G.halfPoint_mem_source s z.2 (mul_mem_unit hc z.1)) _
+      fun z => G.halfPoint_mem_source s z.2 (DifferentialGeometry.Analysis.mul_mem_unit hc z.1)) _
   map_zero_left t := by
     apply Subtype.ext
     change G.sideCollar s (t, halfSpacePoint ((1 - 0) * c) _) = G.sideCollar s (t, halfSpacePoint c _)
@@ -730,9 +655,9 @@ theorem injective_sideLevel (s : G.Side)
     (hports : (G.pieceBoundaryTori (G.sidePiece s)).incompressible) (c : ℝ)
     (hc : 0 ≤ c ∧ c < 1) (t : Torus) :
     Function.Injective (FundamentalGroup.map (G.sideLevel s c hc) t) := by
-  have h1 := injective_fundamentalGroup_map_of_homotopy (G.pieceLevelHomotopy s c hc) t
+  have h1 := (homotopic_injective_iff _ _ (G.pieceLevelHomotopy s c hc) t).mpr
     (G.injective_pieceLevel_zero s hports t)
-  have h2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.injective_subsetToAmbient_of_isClopen
+  have h2 := DifferentialGeometry.Topology.injective_fundamentalGroup_map_subsetToAmbient_of_isClopen
     ((G.components.piece (G.sidePiece s) : Set G.cutCarrier.Carrier))
     ⟨G.components.closed _, (G.components.piece _).isOpen⟩ (G.pieceLevel s c hc t)
   have hc' := h2.comp h1

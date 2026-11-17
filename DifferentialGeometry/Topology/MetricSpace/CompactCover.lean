@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Compactness.Compact
@@ -74,3 +75,32 @@ theorem IsCompact.exists_finite_cover_compact_closure_subset {E X : Type*}
     change w ∈ interior (Metric.closedBall (zc (e.symm ⟨z, hzt⟩)) (r (zc (e.symm ⟨z, hzt⟩))))
     rw [hz]
     exact Metric.ball_subset_interior_closedBall hwz
+
+namespace DifferentialGeometry.Topology
+
+theorem exists_lebesgue_good {B : Type*} [TopologicalSpace B] [CompactSpace B] {ε : B → ℂ}
+    (hε : _root_.Topology.IsEmbedding ε) (Good : Set B → Prop)
+    (hmono : ∀ V W : Set B, IsOpen W → W ⊆ V → Good V → Good W)
+    (hempty : Good ∅) (hloc : ∀ b, ∃ V, IsOpen V ∧ b ∈ V ∧ Good V) :
+    ∃ δ > 0, ∀ T : Set ℂ, IsOpen T → (∀ z ∈ T, ∀ w ∈ T, ‖z - w‖ < δ) → Good (ε ⁻¹' T) := by
+  choose V hVo hbV hV using hloc
+  have hc : ∀ b, ∃ t : Set ℂ, IsOpen t ∧ ε ⁻¹' t = V b := fun b =>
+    hε.isInducing.isOpen_iff.mp (hVo b)
+  choose t hto htV using hc
+  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_range hε.continuous) hto
+    (by
+      rintro _ ⟨y, rfl⟩
+      have hy : y ∈ ε ⁻¹' t y := by rw [htV]; exact hbV y
+      exact mem_iUnion.mpr ⟨y, hy⟩)
+  refine ⟨δ, hδ, fun T hTo hT => ?_⟩
+  rcases (ε ⁻¹' T).eq_empty_or_nonempty with he | ⟨y, hy⟩
+  · rw [he]
+    exact hempty
+  obtain ⟨b, hb⟩ := hball (ε y) (mem_range_self y)
+  refine hmono _ _ (hTo.preimage hε.continuous) (fun y' hy' => ?_) (hV b)
+  rw [← htV b]
+  apply hb
+  rw [Metric.mem_ball, dist_eq_norm]
+  exact hT _ hy' _ hy
+
+end DifferentialGeometry.Topology

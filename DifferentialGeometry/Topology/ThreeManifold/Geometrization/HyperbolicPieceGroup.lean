@@ -187,6 +187,6 @@ theorem injective_interiorCollarTorus (hports : (G.pieceBoundaryTori i).incompre
     (m : Fin (Fintype.card (G.OwnedSide i))) (t : Torus) :
     Function.Injective (FundamentalGroup.map (G.interiorCollarTorus i hs0 hs1 m) t) :=
   DifferentialGeometry.Topology.injective_inner_of_composite _ (G.pieceInteriorToPiece i) t
-    (injective_fundamentalGroup_map_of_homotopy (G.collarLowering i hs0 hs1 m) t (hports m t))
+    ((homotopic_injective_iff _ _ (G.collarLowering i hs0 hs1 m) t).mpr (hports m t))
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

@@ -29,4 +29,20 @@ theorem eq_of_isCompact_of_isOpen_inter {Y : Type*} [TopologicalSpace Y] [T2Spac
   · obtain ⟨x, hxK⟩ := hKne
     exact (hXT (hKX hxK) (hKT hxK)).elim
 
+theorem isClopen_preimage_of_disjoint_open_cover {M : Type*} [TopologicalSpace M]
+    {S X D : Set M} (hX : IsOpen X) (hD : IsOpen D)
+    (hcov : S ⊆ X ∪ D) (hdisj : Disjoint X D) : IsClopen (Subtype.val ⁻¹' X : Set S) := by
+  refine ⟨?_, hX.preimage continuous_subtype_val⟩
+  have he : (Subtype.val ⁻¹' X : Set S) = (Subtype.val ⁻¹' D)ᶜ := by
+    ext y
+    constructor
+    · intro hy hy'
+      exact hdisj.le_bot ⟨hy, hy'⟩
+    · intro hy
+      rcases hcov y.2 with h | h
+      · exact h
+      · exact (hy h).elim
+  rw [he]
+  exact (hD.preimage continuous_subtype_val).isClosed_compl
+
 end DifferentialGeometry.Topology

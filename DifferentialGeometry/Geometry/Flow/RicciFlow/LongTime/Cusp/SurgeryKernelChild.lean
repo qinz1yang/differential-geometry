@@ -22,17 +22,6 @@ section Child
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-theorem isClopen_component (c : ConnectedComponents Q.Carrier) :
-    IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
-  have : LocallyConnectedSpace Q.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-  have h : {y : Q.Carrier | ConnectedComponents.mk y = ConnectedComponents.mk x} =
-      connectedComponent x := by
-    ext y
-    rw [Set.mem_ofPred_eq, ConnectedComponents.coe_eq_coe, connectedComponent_eq_iff_mem]
-  rw [h]
-  exact isClopen_connectedComponent
-
 def childCoreToQ (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
   ⟨fun y => (E.childCoreInclusion c y).1,
     continuous_subtype_val.comp (E.childCoreInclusion c).continuous⟩
@@ -69,14 +58,24 @@ theorem injective_childCoreInclusion (c : ConnectedComponents Q.Carrier)
     injective_fundamentalGroup_map_of_leftInverse _
       (E.childCoreNeighborhoodRetraction c hr hr1)
       (fun y => E.childCoreNeighborhoodRetraction_childCoreInclusion c hr hr1 y) x
-  exact injective_comp j (subsetToAmbient (E.childCoreNeighborhood c r)) x hH hU
+  exact fundamentalGroup_map_comp_injective j (subsetToAmbient (E.childCoreNeighborhood c r)) x hH hU
 
 theorem injective_childCoreToQ (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
     Function.Injective (FundamentalGroup.map (childCoreToQ E c) x) := by
   have h1 := injective_childCoreInclusion E c x
-  have h2 := ThreeManifold.Seifert.injective_subsetToAmbient_of_isClopen {y : Q.Carrier | ConnectedComponents.mk y = c}
-    (isClopen_component c) (E.childCoreInclusion c x)
-  exact injective_comp (E.childCoreInclusion c)
+  have hcl : IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
+    have : LocallyConnectedSpace Q.Carrier :=
+      ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
+    obtain ⟨x₀, rfl⟩ := ConnectedComponents.surjective_coe c
+    have h : {y : Q.Carrier | ConnectedComponents.mk y = ConnectedComponents.mk x₀} =
+        connectedComponent x₀ := by
+      ext y
+      rw [Set.mem_ofPred_eq, ConnectedComponents.coe_eq_coe, connectedComponent_eq_iff_mem]
+    rw [h]
+    exact isClopen_connectedComponent
+  have h2 := injective_fundamentalGroup_map_subsetToAmbient_of_isClopen
+    {y : Q.Carrier | ConnectedComponents.mk y = c} hcl (E.childCoreInclusion c x)
+  exact fundamentalGroup_map_comp_injective (E.childCoreInclusion c)
     (subsetToAmbient {y : Q.Carrier | ConnectedComponents.mk y = c}) x h1 h2
 
 end Child

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 public import DifferentialGeometry.Topology.VanKampen.SurgeryKernelCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
 
@@ -16,14 +17,6 @@ open scoped Manifold ContDiff unitInterval
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem injective_comp {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (x : X)
-    (hf : Function.Injective (FundamentalGroup.map f x))
-    (hg : Function.Injective (FundamentalGroup.map g (f x))) :
-    Function.Injective (FundamentalGroup.map (g.comp f) x) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-  exact hg.comp hf
 
 section Parent
 
@@ -105,7 +98,7 @@ theorem injective_coreComponent_parent (z : E.trace.tubes.core) :
   have h1 : Function.Injective (FundamentalGroup.map ι ⟨z, rfl⟩) :=
     injective_fundamentalGroup_map_of_leftInverse ι r hri _
   have h2 : Function.Injective (FundamentalGroup.map (subsetToAmbient K) (ι ⟨z, rfl⟩)) := hK
-  exact injective_comp ι (subsetToAmbient K) _ h1 h2
+  exact fundamentalGroup_map_comp_injective ι (subsetToAmbient K) _ h1 h2
 
 theorem injective_coreComponentToParent (c : ConnectedComponents E.trace.tubes.core)
     (y : ComponentCarrier c) :
