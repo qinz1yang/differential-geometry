@@ -13,7 +13,7 @@ noncomputable section
 open Set Function Metric
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
@@ -123,4 +123,4 @@ theorem exists_trivial_proper_slab_of_enclosure [FiniteDimensional ℝ E] [I.Bou
   exact ⟨hf, hsub, hprop, fun R hR hRr =>
     exists_trivialization_over_normedBallInner_of_proper f hf hprop hsub hR hRr⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Ehresmann

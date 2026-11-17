@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Topology.MetricSpace.GromovHausdorff
 public import Mathlib.Topology.UniformSpace.Dini
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
+public import DifferentialGeometry.Topology.Ehresmann.RealSlabTrivialization
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 

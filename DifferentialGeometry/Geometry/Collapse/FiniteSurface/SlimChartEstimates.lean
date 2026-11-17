@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Enclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
+public import DifferentialGeometry.Topology.Ehresmann.RealSlabTrivialization
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 
 @[expose] public section

@@ -6614,9 +6614,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbe
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSlabBundle
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
@@ -19723,6 +19721,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientA
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatibilityTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingDerivative
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
@@ -22957,6 +22956,7 @@ public import DifferentialGeometry.Topology.Ehresmann.ProductBoundary
 public import DifferentialGeometry.Topology.Ehresmann.ProductHeight
 public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 public import DifferentialGeometry.Topology.Ehresmann.PuncturedPlane
+public import DifferentialGeometry.Topology.Ehresmann.RealSlabTrivialization
 public import DifferentialGeometry.Topology.Ehresmann.RegularBand
 public import DifferentialGeometry.Topology.Ehresmann.RegularFiber
 public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows

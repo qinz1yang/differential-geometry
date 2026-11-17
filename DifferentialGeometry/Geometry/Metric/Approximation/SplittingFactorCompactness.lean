@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Function Metric WithLp
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
 open DifferentialGeometry.MetricGeometry
 
@@ -70,7 +70,7 @@ theorem dist_le_of_splitting_limit (q : N) (J : ∀ i, N → X i) (p : ∀ i, X 
     rw [abs_le]
     constructor <;> linarith
   have hΦ : dist ((Φ i).toFun (J i x)) ((Φ i).toFun (J i y)) ≤ ε / 4 + D := by
-    refine (dist_withLp_le_sqrt hfst (hD i _ _)).trans ?_
+    refine (DifferentialGeometry.Geometry.dist_withLp_le_sqrt hfst (hD i _ _)).trans ?_
     rw [Real.sqrt_le_left (by positivity)]
     nlinarith
   have hdis := abs_le.mp ((Φ i).distortion _ hJx _ hJy)
@@ -153,4 +153,4 @@ theorem eventually_ball_subset_image_of_partialDiffeomorph
 
 end Coverage
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

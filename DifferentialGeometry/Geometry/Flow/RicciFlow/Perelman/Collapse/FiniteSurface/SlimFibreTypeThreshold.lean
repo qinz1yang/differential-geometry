@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact

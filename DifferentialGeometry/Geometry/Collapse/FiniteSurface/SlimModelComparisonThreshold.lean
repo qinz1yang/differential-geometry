@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
