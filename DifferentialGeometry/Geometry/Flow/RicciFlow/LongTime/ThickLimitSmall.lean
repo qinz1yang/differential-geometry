@@ -73,7 +73,7 @@ theorem exists_small_hyperbolic_model
       basepoint := e.symm L.basepoint
       curvature := by
         intro x v w hvw
-        rw [DifferentialGeometry.RicciFlow.Extinction.Width.sectionalCurvature_pullbackMetricCross]
+        rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullbackMetricCross]
         refine hcurv _ _ _ ?_
         let A := e.mfderivToContinuousLinearEquiv (by simp) x
         have h := hvw.map' A.toLinearEquiv.toLinearMap (LinearMap.ker_eq_bot.mpr A.injective)

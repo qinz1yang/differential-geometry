@@ -45,7 +45,7 @@ def uliftModel (M : FiniteVolumeHyperbolicModel.{0}) :
     basepoint := ULift.up M.basepoint
     curvature := by
       intro x v w hvw
-      rw [DifferentialGeometry.RicciFlow.Extinction.Width.sectionalCurvature_pullbackMetricCross]
+      rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullbackMetricCross]
       refine M.curvature _ _ _ ?_
       let f := Φ.mfderivToContinuousLinearEquiv (by simp) x
       have h := hvw.map' (f.toLinearEquiv.toLinearMap)

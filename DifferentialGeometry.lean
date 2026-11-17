@@ -24022,11 +24022,13 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphCircleNeg
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 public import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 public import DifferentialGeometry.Topology.Manifold.AddCircle.PeriodicExtension
 public import DifferentialGeometry.Topology.Manifold.AddCircle.PiQuotient
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PlaneEmbedding
 public import DifferentialGeometry.Topology.Manifold.AddCircle.RegularLiftExtension
 public import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField

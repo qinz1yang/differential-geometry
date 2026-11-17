@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Natural
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.ChainRule
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 @[expose] public section
 
@@ -72,32 +74,6 @@ theorem unitTangent_postcomposeDiffeomorph [T2Space A] (c : CurveMap Q)
     CurveMap.X_postcomposeDiffeomorph c Φ x t hf, map_smul]
   rfl
 
-theorem covDerivAlong_comp_symm [I.Boundaryless] [T2Space Q] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (γ : ℝ → Q) (V : ∀ s, TangentSpace I (γ s)) (t : ℝ)
-    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hV : DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t) :
-    covDerivAlong (Diffeomorph.pullbackMetricCross g Φ.symm) (fun s => Φ (γ s))
-        (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ s) (V s)) t =
-      mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ t) (covDerivAlong g γ V t) := by
-  have hγ' : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun s => Φ (γ s)) t :=
-    Φ.contMDiff.contMDiffAt.comp t hγ
-  have hV' : DifferentiableAt ℝ
-      (chartRepAt (I := 𝓘(ℝ, E)) (fun s => Φ (γ s))
-        (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ s) (V s)) t) t :=
-    chartRep_map_diff (I := I) (J := 𝓘(ℝ, E)) Φ γ V t
-      (hγ.mdifferentiableAt (by simp)) hV
-  have hnat := covAlong_natCrossAt (I := 𝓘(ℝ, E)) (J := I) g Φ.symm
-    (fun s => Φ (γ s))
-    (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ s) (V s)) t hγ' hV'
-  have h1 := congrArg
-    (fun x => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (Φ.symm (Φ (γ t))) x) hnat
-  simp only [Diffeomorph.mfderiv_apply_mfderiv_symm_apply] at h1
-  rw [show (fun s => Φ.symm (Φ (γ s))) = γ from
-    funext fun s => Φ.symm_apply_apply (γ s)] at h1
-  rw [show Φ.symm (Φ (γ t)) = γ t from Φ.symm_apply_apply (γ t)] at h1
-  simpa only [Geometry.mfderiv_symm_apply_mfderiv_apply] using h1
-
 theorem Dx_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] [T2Space A]
     (c : CurveMap Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : ℝ → SmoothRiemannianMetric I Q)
     (V : c.Field (I := I)) (x t : ℝ)
@@ -108,7 +84,8 @@ theorem Dx_postcomposeDiffeomorph [I.Boundaryless] [T2Space Q] [T2Space A]
         (fun y t' => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift y t') (V y t')) x t =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift x t) (c.Dx g V x t) := by
   simp only [CurveMap.Dx]
-  exact covDerivAlong_comp_symm (g t) Φ (fun y => c.lift y t) (fun y => V y t) x hγ hV
+  exact DifferentialGeometry.Geometry.Connection.covDerivAlong_pullbackMetricCross_symm
+    (g t) Φ (fun y => c.lift y t) (fun y => V y t) x hγ hV
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 theorem slice_contMDiffAt (c : CurveMap Q) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
@@ -201,16 +178,6 @@ theorem SmoothDisk.differential_comp_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E
   rw [hcomp]
   rfl
 
-theorem SmoothDisk.inner_pullback_comp_diffeomorph [T2Space A]
-    (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q) (p : Q)
-    (v w : TangentSpace I p) :
-    (Diffeomorph.pullbackMetricCross g Φ.symm).inner (Φ p)
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p v)
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p w) = g.inner p v w := by
-  rw [Diffeomorph.pullbackMetricCross_inner]
-  simp only [Geometry.mfderiv_symm_apply_mfderiv_apply]
-  rw [Φ.symm_apply_apply]
-
 theorem SmoothDisk.inner_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) (X Y : ℂ) :
@@ -221,7 +188,7 @@ theorem SmoothDisk.inner_comp_diffeomorph [T2Space A]
       g.inner (u.map z) (u.differential z X) (u.differential z Y) := by
   rw [SmoothDisk.comp_diffeomorph_map]
   rw [SmoothDisk.differential_comp_diffeomorph, SmoothDisk.differential_comp_diffeomorph]
-  exact SmoothDisk.inner_pullback_comp_diffeomorph Φ g (u.map z)
+  exact Diffeomorph.inner_pullbackMetricCross_comp g Φ (u.map z)
     (u.differential z X) (u.differential z Y)
 
 theorem SmoothDisk.conformalFactor_comp_diffeomorph [T2Space A]
@@ -242,35 +209,6 @@ theorem SmoothDisk.isConformal_comp_diffeomorph [T2Space A]
     (SmoothDisk.inner_comp_diffeomorph Φ g u z 1 1).trans
       (h2.trans (SmoothDisk.inner_comp_diffeomorph Φ g u z Complex.I Complex.I).symm)⟩
 
-theorem sectionalCurvature_pullbackMetricCross [I.Boundaryless] [T2Space Q] [T2Space A]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) A) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (x : Q) (v w : TangentSpace I x) :
-    sectionalCurvature (I := I) (Diffeomorph.pullbackMetricCross g Φ) x v w =
-      sectionalCurvature (I := 𝓘(ℝ, E)) g (Φ x)
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x v)
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x w) := by
-  rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
-    Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
-  rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross]
-  simp only [Diffeomorph.pullbackMetricCross_inner]
-
-theorem sectionalCurvature_pullbackMetricCross_comp [I.Boundaryless] [T2Space Q] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (x : Q) (v w : TangentSpace I x) :
-    sectionalCurvature (I := 𝓘(ℝ, E)) (Diffeomorph.pullbackMetricCross g Φ.symm) (Φ x)
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x v)
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x w) = sectionalCurvature (I := I) g x v w := by
-  rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
-    Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
-  rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross
-    (g := g) (Phi := Φ.symm) (x := Φ x)
-    (X := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x v)
-    (Y := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x w)
-    (Z := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x w)
-    (W := mfderiv I 𝓘(ℝ, E) (Φ : Q → A) x v)]
-  simp only [Diffeomorph.pullbackMetricCross_inner, Geometry.mfderiv_symm_apply_mfderiv_apply]
-  rw [Φ.symm_apply_apply]
-
 theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q] [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) :
@@ -282,8 +220,8 @@ theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q
   · rw [ite_eq_left hpos, ite_eq_left hpos]
     congr 1
     rw [SmoothDisk.differential_comp_diffeomorph, SmoothDisk.differential_comp_diffeomorph]
-    exact sectionalCurvature_pullbackMetricCross_comp g Φ (u.map z)
-      (u.differential z 1) (u.differential z Complex.I)
+    exact DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_pullbackMetricCross_symm
+      g Φ (u.map z) (u.differential z 1) (u.differential z Complex.I)
   · rw [ite_eq_right hpos, ite_eq_right hpos]
 
 theorem SmoothDisk.inwardConormal_comp_diffeomorph [T2Space A]
@@ -434,7 +372,8 @@ theorem covDerivAlong_straightLine_natCross [I.Boundaryless] [T2Space Q] [T2Spac
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun t : ℝ => F (z + t • v))
       (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0) 0 :=
     chartRepAt_straightLine_differentiableAt (I := I) hF
-  have hnat := CurveMap.covDerivAlong_comp_symm (g := g) (Φ := Φ)
+  have hnat := DifferentialGeometry.Geometry.Connection.covDerivAlong_pullbackMetricCross_symm
+    (g := g) (Φ := Φ)
     (γ := fun t : ℝ => F (z + t • v))
     (V := fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 hγ hV
   have hfield : (fun t : ℝ => (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F (z + t • v))

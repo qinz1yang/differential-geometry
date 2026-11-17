@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryD
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Analysis.Normed.ClosedBall
+public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphCircleNeg
+public import DifferentialGeometry.Topology.Manifold.AddCircle.PlaneEmbedding
 
 @[expose] public section
 
@@ -32,29 +35,6 @@ attribute [local instance] finrank_real_complex_fact'
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 local notation "𝔸" => Complex.orthonormalBasisOneI.repr
-
-theorem addCircle_diffeomorphCircle_neg (w : AddCircle (1 : ℝ)) :
-    AddCircle.diffeomorphCircle (-w) = (AddCircle.diffeomorphCircle w)⁻¹ := by
-  obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective w
-  rw [← QuotientAddGroup.mk_neg]
-  change AddCircle.diffeomorphCircle ((-x : ℝ) : AddCircle (1 : ℝ)) =
-    (AddCircle.diffeomorphCircle (x : AddCircle (1 : ℝ)))⁻¹
-  rw [AddCircle.diffeomorphCircle_apply_coe, AddCircle.diffeomorphCircle_apply_coe, mul_neg, Circle.exp_neg]
-
-theorem norm_le_one_iff_of_image_closedBall {Ψ : ℂ → ℂ} (hΨ : Injective Ψ)
-    (h : Ψ '' closedBall (0 : ℂ) 1 = closedBall 0 1) {w : ℂ} : ‖Ψ w‖ ≤ 1 ↔ ‖w‖ ≤ 1 := by
-  constructor
-  · intro hw
-    have hmem : Ψ w ∈ Ψ '' closedBall (0 : ℂ) 1 := by
-      rw [h]
-      exact mem_closedBall_zero_iff.mpr hw
-    obtain ⟨v, hv, hvw⟩ := hmem
-    rw [← hΨ hvw]
-    exact mem_closedBall_zero_iff.mp hv
-  · intro hw
-    have hmem : Ψ w ∈ Ψ '' closedBall (0 : ℂ) 1 := ⟨w, mem_closedBall_zero_iff.mpr hw, rfl⟩
-    rw [h] at hmem
-    exact mem_closedBall_zero_iff.mp hmem
 
 def circleRimPoint (z : Circle) : ClosedCell 2 :=
   ⟨𝔸 (z : ℂ), by rw [LinearIsometryEquiv.norm_map, Circle.norm_coe]⟩
@@ -136,15 +116,6 @@ theorem diskRimDiffeomorph_val (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
   change (μ (circleRimPoint z)).val = (circleRimPoint (diskRimCircleMap μ z)).val
   rw [circleRimPoint_diskRimCircleMap]
 
-theorem isSmoothEmbedding_addCircle_plane :
-    Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun θ : AddCircle (1 : ℝ) => ((AddCircle.diffeomorphCircle θ : Circle) : ℂ)) := by
-  have hA : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 1) ∞
-      (AddCircle.diffeomorphCircle : AddCircle (1 : ℝ) → Circle) :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
-      AddCircle.diffeomorphCircle.isLocalDiffeomorph AddCircle.diffeomorphCircle.injective
-  exact (isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp_of_boundarylessManifold hA (by simp)
-
 theorem exists_diskIsotopy_from_refl_of_rim_lift
     (μ : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2) {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
     (hper : ∀ t, F (t + 1) = F t + 1) (hpos : ∀ t, 0 < deriv F t)
@@ -156,7 +127,8 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
       ∃ ε : ℝ, 0 < ε ∧ (∀ t x, t < ε → K t x = x) ∧ (∀ t x, 1 - ε < t → K t x = μ x) := by
   set C := AddCircle.diffeomorphCircle
   let f : AddCircle (1 : ℝ) → ℂ := fun θ => ((C θ : Circle) : ℂ)
-  have hf : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ f := isSmoothEmbedding_addCircle_plane
+  have hf : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ f :=
+    AddCircle.isSmoothEmbedding_diffeomorphCircle_plane
   obtain ⟨Φ, hΦ, hΦi, hΦ0, htrack, Kc, -, hKc, hfix⟩ :=
     DifferentialGeometry.Topology.PeriodicCurve.exists_compactly_supported_ambient_isotopy_of_increasing_lift
       hf hF hper hpos isOpen_compl_singleton
@@ -210,7 +182,8 @@ theorem exists_diskIsotopy_from_refl_of_rim_lift
       D s '' closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 = closedBall 0 1 := by
     intro s hs
     have hn : ∀ w : ℂ, ‖Φ s w‖ ≤ 1 ↔ ‖w‖ ≤ 1 := fun w =>
-      norm_le_one_iff_of_image_closedBall (Ψ := Φ s) (w := w) (Φ s).injective (hball s hs)
+      DifferentialGeometry.Analysis.norm_le_one_iff_of_image_closedBall (Ψ := Φ s) (w := w)
+        (Φ s).injective (hball s hs)
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
@@ -414,7 +387,7 @@ theorem exists_diskIsotopy_from_refl_of_preservesOrientation
         𝔸 ((C (F t : AddCircle (1 : ℝ)) : Circle) : ℂ) := by
       intro t
       change planeReflection (μ (circleRimPoint (C (t : AddCircle (1 : ℝ))))).val = _
-      rw [diskRimDiffeomorph_val, hQ, h t, addCircle_diffeomorphCircle_neg, planeReflection_apply,
+      rw [diskRimDiffeomorph_val, hQ, h t, AddCircle.diffeomorphCircle_neg, planeReflection_apply,
         LinearIsometryEquiv.symm_apply_apply, Circle.coe_inv_eq_conj, Complex.conj_conj]
     obtain ⟨K, hK, -, ε, hε, hlo, hhi⟩ :=
       exists_diskIsotopy_from_refl_of_rim_lift μ₂ hFs hper hpos hrim₂

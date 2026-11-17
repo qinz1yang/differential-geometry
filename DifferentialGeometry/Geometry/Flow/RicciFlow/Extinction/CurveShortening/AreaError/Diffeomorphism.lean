@@ -55,8 +55,9 @@ theorem curvatureVector_postcomposeDiffeomorph_of_mem [I.Boundaryless] [T2Space 
         (fun y => Φ (c.lift y t))
         (fun y => (c.postcomposeDiffeomorph Φ).unitTangent
           (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm) y t) x = _
-  rw [hVT, covDerivAlong_comp_symm (g t) Φ (fun y => c.lift y t)
-    (fun y => c.unitTangent g y t) x (slice_contMDiffAt c J hc t ht x) hV,
+  rw [hVT, DifferentialGeometry.Geometry.Connection.covDerivAlong_pullbackMetricCross_symm
+      (g t) Φ (fun y => c.lift y t)
+      (fun y => c.unitTangent g y t) x (slice_contMDiffAt c J hc t ht x) hV,
     speed_postcomposeDiffeomorph c Φ g x t (slice_mdifferentiableAt c J hc t ht x)]
   exact (map_smul _ _ _).symm
 

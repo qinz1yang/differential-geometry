@@ -251,4 +251,13 @@ theorem exists_boundaryModel_derivative_bounds :
   calc R * P < 1 * P := mul_lt_mul_of_pos_right hR1 hP0
     _ = P := one_mul P
 
+theorem exists_modelBlock_derivative_bounds (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    ∃ P : ℝ, 1 ≤ P ∧ ∀ (s₀ R : ℝ) (A : E →L[ℝ] ℝ) (z₀ z : E), 0 < R → ‖A‖ ≤ 1 →
+      ‖fderiv ℝ (boundaryModel s₀ R A z₀) z‖ ≤ P ∧
+        ‖fderiv ℝ (fderiv ℝ (boundaryModel s₀ R A z₀)) z‖ ≤ R * P := by
+  obtain ⟨P, hP1, hP, hP'⟩ := exists_boundaryBlock_derivative_bounds
+  exact ⟨P, hP1, fun s₀ R A z₀ z hR hA =>
+    ⟨norm_fderiv_boundaryModel_le hP s₀ hR.ne' hA z₀ z,
+      norm_fderiv_fderiv_boundaryModel_le hP' s₀ hR hA z₀ z⟩⟩
+
 end DifferentialGeometry.Analysis

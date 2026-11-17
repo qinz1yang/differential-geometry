@@ -237,24 +237,6 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
     rfl
   rw [h0, zero_sub]
 
-theorem inner_leviCivitaConnection_eq_koszul_of_commuting {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (G : SmoothRiemannianMetric I M) {X Y Z : (x : M) → TangentSpace I x} {x : M}
-    (hX : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, X y⟩ : TotalSpace E (TangentSpace I))) x)
-    (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, Y y⟩ : TotalSpace E (TangentSpace I))) x)
-    (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (fun y => (⟨y, Z y⟩ : TotalSpace E (TangentSpace I))) x)
-    (hXY : VectorField.mlieBracket I X Y x = 0) (hYZ : VectorField.mlieBracket I Y Z x = 0)
-    (hZX : VectorField.mlieBracket I Z X x = 0) :
-    G.inner x ((leviCivitaConnection G Y x) (X x)) (Z x) =
-      (1 / 2 : ℝ) * (mvfderiv I (fun y => G.inner y (Y y) (Z y)) x (X x) +
-        mvfderiv I (fun y => G.inner y (Z y) (X y)) x (Y x) -
-        mvfderiv I (fun y => G.inner y (X y) (Y y)) x (Z x)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h := leviCivitaConnection_inner_eq_koszulScalar G X Y Z x hX hY hZ
-  rw [h]
-  simp only [koszulScalar, hXY, hYZ, hZX, map_zero, sub_zero, add_zero]
-
 theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (Va Vb Vc : ContMDiffSection halfCollarModel Ec ∞

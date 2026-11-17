@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 @[expose] public section
@@ -579,6 +580,54 @@ theorem sectionalCurvature_pullback
   simp only [sectionalCurvature_def, sectionalCurvatureNumerator_eq_metricRm04StandardAt,
     Curvature.metricRm04Standard_pullback, sectionalCurvatureDenominator_def,
     Diffeomorph.pullbackMetric_inner]
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem sectionalCurvature_pullbackMetricCross
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ N)
+    (x : Q) (v w : TangentSpace I x) :
+    sectionalCurvature (I := I) (Diffeomorph.pullbackMetricCross g Φ) x v w =
+      sectionalCurvature (I := 𝓘(ℝ, E)) g (Φ x)
+        (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x v)
+        (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x w) := by
+  rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+    Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+  rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross]
+  simp only [Diffeomorph.pullbackMetricCross_inner]
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem sectionalCurvature_pullbackMetricCross_symm
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ N)
+    (x : Q) (v w : TangentSpace I x) :
+    sectionalCurvature (I := 𝓘(ℝ, E)) (Diffeomorph.pullbackMetricCross g Φ.symm) (Φ x)
+        (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x v)
+        (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x w) = sectionalCurvature (I := I) g x v w := by
+  have hsymm (X : TangentSpace I x) :
+      mfderiv 𝓘(ℝ, E) I (Φ.symm : N → Q) (Φ x)
+        (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x X) = X := by
+    have h1 : MDifferentiableAt I 𝓘(ℝ, E) (Φ : Q → N) x :=
+      Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have h2 : MDifferentiableAt 𝓘(ℝ, E) I (Φ.symm : N → Q) (Φ x) :=
+      Φ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have hid : (fun y => Φ.symm (Φ y)) = id := funext fun y => Φ.symm_apply_apply y
+    have hcomp := mfderiv_comp (I := I) (I' := 𝓘(ℝ, E)) (I'' := I)
+      (f := (Φ : Q → N)) (g := (Φ.symm : N → Q)) x h2 h1
+    simp only [Function.comp_def] at hcomp
+    rw [hid, mfderiv_id] at hcomp
+    exact (congrArg (fun (L : TangentSpace I x →L[ℝ] TangentSpace I x) => L X) hcomp).symm
+  rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+    Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+  rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross
+    (g := g) (Phi := Φ.symm) (x := Φ x)
+    (X := mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x v)
+    (Y := mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x w)
+    (Z := mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x w)
+    (W := mfderiv I 𝓘(ℝ, E) (Φ : Q → N) x v)]
+  simp only [Diffeomorph.pullbackMetricCross_inner, hsymm]
+  rw [Φ.symm_apply_apply]
 
 end Riemannian
 end Geometry

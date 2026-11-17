@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
 
 @[expose] public section
 
@@ -73,5 +76,65 @@ theorem covDerivAlong_comp_apply
       fderiv ℝ F (c t) (deriv c t) := hcurve.deriv
   erw [hchart]
   exact add_right_comm _ _ _
+
+theorem covDerivAlong_pullbackMetricCross_symm {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ N)
+    (γ : ℝ → Q) (V : ∀ s, TangentSpace I (γ s)) (t : ℝ)
+    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
+    (hV : DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t) :
+    covDerivAlong (Diffeomorph.pullbackMetricCross g Φ.symm) (fun s => Φ (γ s))
+        (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s)) t =
+      mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ t) (covDerivAlong g γ V t) := by
+  have hsymm_comp (y : Q) (X : TangentSpace I y) :
+      mfderiv 𝓘(ℝ, E) I (Φ.symm : N → Q) (Φ y)
+        (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) y X) = X := by
+    have h1 : MDifferentiableAt 𝓘(ℝ, E) I (Φ.symm : N → Q) (Φ y) :=
+      Φ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have h2 : MDifferentiableAt I 𝓘(ℝ, E) (Φ : Q → N) y :=
+      Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have hid : (fun z => Φ.symm (Φ z)) = id := funext fun z => Φ.symm_apply_apply z
+    have hcomp := mfderiv_comp (I := I) (I' := 𝓘(ℝ, E)) (I'' := I)
+      (f := (Φ : Q → N)) (g := (Φ.symm : N → Q)) y h1 h2
+    simp only [Function.comp_def] at hcomp
+    rw [hid, mfderiv_id] at hcomp
+    exact (congrArg (fun (L : TangentSpace I y →L[ℝ] TangentSpace I y) => L X) hcomp).symm
+  have hsymm_comp' (y : N) (X : TangentSpace 𝓘(ℝ, E) y) :
+      mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (Φ.symm y)
+        (mfderiv 𝓘(ℝ, E) I (Φ.symm : N → Q) y X) = X := by
+    have h1 : MDifferentiableAt I 𝓘(ℝ, E) (Φ : Q → N) (Φ.symm y) :=
+      Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have h2 : MDifferentiableAt 𝓘(ℝ, E) I (Φ.symm : N → Q) y :=
+      Φ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have hid : (fun z => Φ (Φ.symm z)) = id := funext fun z => Φ.apply_symm_apply z
+    have hcomp := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := I) (I'' := 𝓘(ℝ, E))
+      (f := (Φ.symm : N → Q)) (g := (Φ : Q → N)) y h1 h2
+    simp only [Function.comp_def] at hcomp
+    rw [hid, mfderiv_id] at hcomp
+    exact (congrArg (fun (L : TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y) => L X) hcomp).symm
+  have hVfun : (fun s => mfderiv 𝓘(ℝ, E) I (Φ.symm : N → Q) (Φ (γ s))
+      (mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s))) = V := by
+    funext s
+    exact hsymm_comp (γ s) (V s)
+  have hγ' : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun s => Φ (γ s)) t :=
+    Φ.contMDiff.contMDiffAt.comp t hγ
+  have hV' : DifferentiableAt ℝ
+      (chartRepAt (I := 𝓘(ℝ, E)) (fun s => Φ (γ s))
+        (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s)) t) t :=
+    chartRep_map_diff (I := I) (J := 𝓘(ℝ, E)) Φ γ V t
+      (hγ.mdifferentiableAt (by simp)) hV
+  have hnat := covAlong_natCrossAt (I := 𝓘(ℝ, E)) (J := I) g Φ.symm
+    (fun s => Φ (γ s))
+    (fun s => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (γ s) (V s)) t hγ' hV'
+  have h1 := congrArg
+    (fun x => mfderiv I 𝓘(ℝ, E) (Φ : Q → N) (Φ.symm (Φ (γ t))) x) hnat
+  rw [hsymm_comp'] at h1
+  rw [show (fun s => Φ.symm (Φ (γ s))) = γ from
+    funext fun s => Φ.symm_apply_apply (γ s)] at h1
+  rw [show Φ.symm (Φ (γ t)) = γ t from Φ.symm_apply_apply (γ t)] at h1
+  rw [hVfun] at h1
+  exact h1
 
 end DifferentialGeometry.Geometry.Connection

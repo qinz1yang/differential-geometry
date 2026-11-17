@@ -272,19 +272,6 @@ theorem CuspEmbedding.smooth_height_differential_bounds_of_contract (e : CuspEmb
       rwa [hdz2, one_pow, mul_one] at h
     exact ⟨u₀, bcp01b_differential_witness_bound hδ hε hηu hgu⟩
 
-theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hf : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f x) : MDiffAtCotangent (mvfderiv W.model f) x :=
-  DifferentialGeometry.Geometry.Connection.mdiffAtCotangent_mvfderiv_of_contMDiffAt hf
-
-theorem hessian_add_apply_of_contMDiffAt {f₁ f₂ : W.Carrier → ℝ} {x : W.Carrier}
-    (h₁ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₁ x) (h₂ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₂ x)
-    (u w : TangentSpace W.model x) :
-    (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g)
-        (fun y => f₁ y + f₂ y) x u w =
-      (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f₁ x u w +
-        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (leviCivitaConnection g) f₂ x u w :=
-  DifferentialGeometry.Geometry.Connection.hessian_add_apply_of_contMDiffAt g h₁ h₂ u w
-
 theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (hz : 0 < p.2.val 0) (u w : TangentSpace W.model (e.toFun p)) :
