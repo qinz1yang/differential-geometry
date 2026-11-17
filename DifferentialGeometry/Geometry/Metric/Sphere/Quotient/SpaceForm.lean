@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -74,5 +77,33 @@ theorem constant_positive_sectional_curvature_iff_spherical_space_form
       (I := I) (M := M) hM
   · exact spherical_space_form_admits_constant_positive_sectional_curvature
       (I := I) (M := M)
+
+namespace Neck
+
+open DifferentialGeometry.Topology
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+
+theorem exists_subsingleton_deckGroup_iff_exists_injective_proj :
+    (∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel M, Subsingleton P.quotient.Γ) ↔
+      (∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel M, Function.Injective P.quotient.proj) := by
+  constructor
+  · rintro ⟨P, hP⟩
+    exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mp hP⟩
+  · rintro ⟨P, hP⟩
+    exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mpr hP⟩
+
+theorem subsingleton_deckGroup_of_subsingleton_fundamentalGroup
+    (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) (x₀ : D.Q)
+    (h : Subsingleton (FundamentalGroup D.Q x₀)) : Subsingleton D.Γ :=
+  (RoundSphereQuotient.subsingleton_deckGroup_iff_subsingleton_fundamentalGroup
+    D x₀ (by norm_num)).mpr h
+
+theorem not_subsingleton_fundamentalGroup_of_not_subsingleton_deckGroup
+    (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) (x₀ : D.Q)
+    (h : ¬ Subsingleton D.Γ) : ¬ Subsingleton (FundamentalGroup D.Q x₀) :=
+  fun h' => h (subsingleton_deckGroup_of_subsingleton_fundamentalGroup D x₀ h')
+
+end Neck
 
 end DifferentialGeometry.Geometry

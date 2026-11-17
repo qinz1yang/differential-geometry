@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 public import DifferentialGeometry.Geometry.Metric.CkCloseness
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
 @[expose] public section
 
@@ -74,12 +75,12 @@ theorem ckErr_inverse (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier
     e.contMDiff.contMDiffOn
   have hinje : ∀ y ∈ (U : Set H.Carrier),
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) y) :=
-    fun y _ => mfderiv_inj H e y
+    fun y _ => Diffeomorph.injective_mfderiv e y
   have hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e.symm : H.Carrier → H.Carrier)
       (diffImage H e U) := e.symm.contMDiff.contMDiffOn
   have hinjf : ∀ y ∈ diffImage H e U,
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e.symm : H.Carrier → H.Carrier) y) :=
-    fun y _ => mfderiv_inj H e.symm y
+    fun y _ => Diffeomorph.injective_mfderiv e.symm y
   have hid := fixedPullback_inverse_eq H e U hf hinjf
   have hK := pullbackRestrict_self_eq_fixed H e U he hinje
   have key := h3 (H.metric.restrictOpen U) (H.metric.restrictOpen U)

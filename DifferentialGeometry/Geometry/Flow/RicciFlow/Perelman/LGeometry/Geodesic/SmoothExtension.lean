@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.Uniqueness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 
 @[expose] public section
@@ -28,35 +29,6 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 variable {D : RealTimeInterval}
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-theorem continuousAt_lPhaseState_of_contMDiffAt_one
-    {alpha : ℝ → M} {b : ℝ}
-    (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b) :
-    ContinuousAt (fun r : ℝ =>
-      (chartCurve (I := I) (alpha b) alpha r,
-        chartRepAtBase (I := I) (alpha b) alpha
-          (fun t => lVelocity (I := I) alpha t) r)) b := by
-  have hchart : ContDiffAt ℝ 1 (chartCurve (I := I) (alpha b) alpha) b := by
-    exact contMDiffAt_iff_contDiffAt.mp
-      ((contMDiffAt_extChartAt (I := I) (x := alpha b)).comp b hC1)
-  have hsrc : ∀ᶠ r in 𝓝 b, alpha r ∈ (chartAt H (alpha b)).source :=
-    hC1.continuousAt.eventually
-      ((chartAt H (alpha b)).open_source.mem_nhds (mem_chart_source H (alpha b)))
-  have hC1' : ∀ᶠ r in 𝓝 b, ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha r :=
-    (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by decide)).mp hC1
-  have heq : chartRepAtBase (I := I) (alpha b) alpha
-      (fun t => lVelocity (I := I) alpha t) =ᶠ[𝓝 b]
-        (fun r => fderiv ℝ (chartCurve (I := I) (alpha b) alpha) r (1 : ℝ)) := by
-    filter_upwards [hsrc, hC1'] with r hr hCr
-    exact DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
-      (hCr.mdifferentiableAt (by norm_num)) (alpha b) hr
-  have hderiv : ContinuousAt
-      (fun r => fderiv ℝ (chartCurve (I := I) (alpha b) alpha) r (1 : ℝ)) b :=
-    (hchart.fderiv_right (m := 0) (by norm_num)).continuousAt.clm_apply continuousAt_const
-  exact hchart.continuousAt.prodMk (hderiv.congr_of_eventuallyEq heq)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -123,7 +95,7 @@ theorem exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
     apply mem_interior_iff_mem_nhds.mpr
     exact extChartAt_target_mem_nhds (I := I) x
   have hzab : ContinuousWithinAt za (Iic b) b :=
-    (continuousAt_lPhaseState_of_contMDiffAt_one hC1).continuousWithinAt
+    (DifferentialGeometry.Geometry.Metric.continuousAt_lPhaseState_of_contMDiffAt_one hC1).continuousWithinAt
   have hzbb : ContinuousWithinAt zb (Iic b) b := by
     have h := hbeta.2.2 b hbU
     have hsrcb : beta b ∈ (chartAt H x).source := by

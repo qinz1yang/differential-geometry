@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 import all Mathlib.Algebra.MonoidAlgebra.Defs
@@ -146,33 +147,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-theorem exists_roundSphereQuotient_metricScalarAt_const
-    (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :
-    ∃ R : ℝ, 0 < R ∧ ∀ x : Dq.Q, metricScalarAt (I := 𝓡 3) Dq.gQuot x = R := by
-  classical
-  obtain ⟨c, hc, hsec⟩ := Dq.gQuot_constPosSec
-  refine ⟨6 * c, by linarith, fun x => ?_⟩
-  have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-    simp
-  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
-  rw [hdim] at hb
-  obtain ⟨bas, hbas⟩ := hb
-  have hentry : ∀ i j : Fin 3,
-      metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j) =
-        c * ((if j = j then (1 : ℝ) else 0) * (if i = i then (1 : ℝ) else 0) -
-          (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
-    intro i j
-    rw [hsec, hbas, hbas, hbas]
-  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
-  change (∑ i : Fin 3, ∑ j : Fin 3,
-    metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
-  simp only [hentry, Fin.sum_univ_three]
-  norm_num [(by decide : ¬((0 : Fin 3) = 1)), (by decide : ¬((0 : Fin 3) = 2)),
-    (by decide : ¬((1 : Fin 3) = 0)), (by decide : ¬((1 : Fin 3) = 2)),
-    (by decide : ¬((2 : Fin 3) = 0)), (by decide : ¬((2 : Fin 3) = 1))]
-  ring
-
 variable (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
 
 theorem sphericalSpaceFormFlow_scalar_eq
@@ -180,7 +154,7 @@ theorem sphericalSpaceFormFlow_scalar_eq
     {t : ℝ} (ht : t ≤ 0) (y z : F.M) :
     F.S.scalar t y = F.S.scalar t z := by
   obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
-  obtain ⟨R, _, hR⟩ := exists_roundSphereQuotient_metricScalarAt_const Dq
+  obtain ⟨R, _, hR⟩ := DifferentialGeometry.Geometry.RoundSphereQuotient.exists_roundSphereQuotient_metricScalarAt_const Dq
   have hpos : 0 < 4 * (T - t) := by
     have : 0 < T - t := by linarith
     linarith

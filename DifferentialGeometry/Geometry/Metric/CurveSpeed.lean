@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
@@ -196,5 +199,179 @@ theorem exists_speed_sq_le_of_periodic (g : SmoothRiemannianMetric I M) (f : ℝ
     rw [hst]
     exact hB ⟨t, ⟨ht.1, ht.2.le⟩, rfl⟩
   exact this.trans (le_max_left _ _)
+
+section FamilyContinuity
+
+open DifferentialGeometry.RicciFlow.Perelman
+
+variable {F E H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem continuousOn_lVelocity_family
+    {alpha : F × Real → M} {V : Set F} {K : Set Real}
+    (hVopen : IsOpen V) (hKopen : IsOpen K)
+    (halpha : ContMDiffOn
+      (𝓘(Real, F).prod 𝓘(Real, Real)) I 1 alpha (V ×ˢ K)) :
+    ContinuousOn
+      (fun q : F × Real ↦
+        (TotalSpace.mk' E (E := TangentSpace I)
+          (alpha q)
+          (lVelocity (I := I) (fun s ↦ alpha (q.1, s)) q.2) :
+            TangentBundle I M)) (V ×ˢ K) := by
+  let J := 𝓘(Real, F).prod 𝓘(Real, Real)
+  let U := V ×ˢ K
+  have hUopen : IsOpen U := hVopen.prod hKopen
+  have htm :=
+    halpha.continuousOn_tangentMapWithin le_rfl hUopen.uniqueMDiffOn
+  have hunit : ContMDiff J J.tangent ∞
+      (fun q : F × Real ↦
+        (TotalSpace.mk' (F × Real) q ((0 : F), (1 : Real)) :
+          TangentBundle J (F × Real))) := by
+    have hF : ContMDiff 𝓘(Real, F) 𝓘(Real, F).tangent ∞
+        (fun z : F ↦ (TotalSpace.mk' F z (0 : F) : TangentBundle 𝓘(Real, F) F)) :=
+      (contMDiff_vectorSpace_iff_contDiff
+        (V := fun _ : F ↦ (0 : F))).mpr contDiff_const
+    have hR : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real).tangent ∞
+        (fun r : Real ↦
+          (TotalSpace.mk' Real r (1 : Real) : TangentBundle 𝓘(Real, Real) Real)) :=
+      (contMDiff_vectorSpace_iff_contDiff
+        (V := fun _ : Real ↦ (1 : Real))).mpr contDiff_const
+    have hpair := (hF.comp contMDiff_fst).prodMk (hR.comp contMDiff_snd)
+    have hsymm : ContMDiff
+        (𝓘(Real, F).tangent.prod 𝓘(Real, Real).tangent) J.tangent ∞
+        ((equivTangentBundleProd 𝓘(Real, F) F
+          𝓘(Real, Real) Real).symm) :=
+      contMDiff_equivTangentBundleProd_symm
+    change ContMDiff J J.tangent ∞
+      ((equivTangentBundleProd 𝓘(Real, F) F
+        𝓘(Real, Real) Real).symm ∘ fun q : F × Real ↦
+          ((TotalSpace.mk' F q.1 (0 : F) : TangentBundle 𝓘(Real, F) F),
+            (TotalSpace.mk' Real q.2 (1 : Real) :
+              TangentBundle 𝓘(Real, Real) Real)))
+    exact hsymm.comp hpair
+  have hcomp : ContinuousOn
+      (fun q : F × Real ↦ tangentMapWithin J I alpha U
+        (TotalSpace.mk' (F × Real) q ((0 : F), (1 : Real)))) U :=
+    htm.comp hunit.continuous.continuousOn (fun _ hq ↦ hq)
+  refine hcomp.congr ?_
+  intro q hq
+  have hwithin : mfderivWithin J I alpha U q = mfderiv J I alpha q :=
+    mfderivWithin_of_isOpen hUopen hq
+  have hdiff : MDifferentiableAt J I alpha q :=
+    ((halpha q hq).contMDiffAt (hUopen.mem_nhds hq)).mdifferentiableAt (by simp)
+  have hsplit := mfderiv_prod_eq_add_apply
+    (I := 𝓘(Real, F)) (I' := 𝓘(Real, Real)) (I'' := I)
+    (f := alpha) (p := q) (v := ((0 : F), (1 : Real))) hdiff
+  have hzero :
+      mfderiv 𝓘(Real, F) I (fun z : F ↦ alpha (z, q.2)) q.1 (0 : F) = 0 :=
+    (mfderiv 𝓘(Real, F) I (fun z : F ↦ alpha (z, q.2)) q.1).map_zero
+  change TotalSpace.mk' E (E := TangentSpace I) (alpha q)
+      (lVelocity (I := I) (fun s ↦ alpha (q.1, s)) q.2) =
+    tangentMapWithin J I alpha U
+      (TotalSpace.mk' (F × Real) q ((0 : F), (1 : Real)))
+  simp only [tangentMapWithin, hwithin]
+  refine TotalSpace.ext rfl ?_
+  exact heq_of_eq (by
+    simpa only [lVelocity, hzero, zero_add] using hsplit.symm)
+
+end FamilyContinuity
+
+section ParameterRay
+
+open DifferentialGeometry.RicciFlow.Perelman
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+
+theorem lVelocity_parameter_ray_eq_mfderiv
+    (f : P → M) (hf : MDifferentiableAt 𝓘(ℝ, P) I f 0) (ξ : P) :
+    (lVelocity (I := I) (fun u : ℝ => f (u • ξ)) 0 : E) =
+      (mfderiv 𝓘(ℝ, P) I f 0 ξ : E) := by
+  have hline : HasDerivAt (fun u : ℝ => u • ξ) ξ 0 := by
+    simpa only [one_smul, id_eq] using (hasDerivAt_id (0 : ℝ)).smul_const ξ
+  unfold lVelocity
+  have hendAt : HasMFDerivAt 𝓘(ℝ, P) I f ((0 : ℝ) • ξ)
+      (mfderiv 𝓘(ℝ, P) I f 0) := by
+    rw [zero_smul]
+    exact hf.hasMFDerivAt
+  have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun u : ℝ => f (u • ξ)) 0 _ :=
+    hendAt.comp 0 hline.hasFDerivAt.hasMFDerivAt
+  rw [hcomp.mfderiv]
+  change mfderiv 𝓘(ℝ, P) I f 0
+    ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) ξ) 1) = _
+  simp
+
+end ParameterRay
+
+section PhaseState
+
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
+theorem continuousAt_lPhaseState_of_contMDiffAt_one
+    {alpha : ℝ → M} {b : ℝ}
+    (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha b) :
+    ContinuousAt (fun r : ℝ =>
+      (chartCurve (I := I) (alpha b) alpha r,
+        chartRepAtBase (I := I) (alpha b) alpha
+          (fun t => lVelocity (I := I) alpha t) r)) b := by
+  have hchart : ContDiffAt ℝ 1 (chartCurve (I := I) (alpha b) alpha) b := by
+    exact contMDiffAt_iff_contDiffAt.mp
+      ((contMDiffAt_extChartAt (I := I) (x := alpha b)).comp b hC1)
+  have hsrc : ∀ᶠ r in 𝓝 b, alpha r ∈ (chartAt H (alpha b)).source :=
+    hC1.continuousAt.eventually
+      ((chartAt H (alpha b)).open_source.mem_nhds (mem_chart_source H (alpha b)))
+  have hC1' : ∀ᶠ r in 𝓝 b, ContMDiffAt 𝓘(ℝ, ℝ) I 1 alpha r :=
+    (contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by decide)).mp hC1
+  have heq : chartRepAtBase (I := I) (alpha b) alpha
+      (fun t => lVelocity (I := I) alpha t) =ᶠ[𝓝 b]
+        (fun r => fderiv ℝ (chartCurve (I := I) (alpha b) alpha) r (1 : ℝ)) := by
+    filter_upwards [hsrc, hC1'] with r hr hCr
+    exact DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      (hCr.mdifferentiableAt (by norm_num)) (alpha b) hr
+  have hderiv : ContinuousAt
+      (fun r => fderiv ℝ (chartCurve (I := I) (alpha b) alpha) r (1 : ℝ)) b :=
+    (hchart.fderiv_right (m := 0) (by norm_num)).continuousAt.clm_apply continuousAt_const
+  exact hchart.continuousAt.prodMk (hderiv.congr_of_eventuallyEq heq)
+
+end PhaseState
+
+section CompDiffeomorph
+
+open DifferentialGeometry.RicciFlow.Perelman
+
+variable {E F H G M N : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [TopologicalSpace H] [TopologicalSpace G]
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+  [I.Boundaryless] [J.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+  [I.Boundaryless] [J.Boundaryless]
+  [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M] [T2Space N] in
+theorem lVelocity_comp_diffeomorph (Φ : M ≃ₘ⟮I, J⟯ N) (alpha : ℝ → M) (s : ℝ) :
+    lVelocity (I := J) (Φ ∘ alpha) s =
+      mfderiv I J Φ (alpha s) (lVelocity (I := I) alpha s) := by
+  change (mfderiv 𝓘(ℝ, ℝ) J (Φ ∘ alpha) s) 1 = _
+  rw [Φ.mfderiv_comp (by decide)]
+  rfl
+
+end CompDiffeomorph
 
 end DifferentialGeometry.Geometry.Metric

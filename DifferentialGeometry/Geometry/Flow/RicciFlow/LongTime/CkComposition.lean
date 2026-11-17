@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
 @[expose] public section
 
@@ -36,9 +37,9 @@ theorem metricPullbackError_comp_le_of_diffeomorph (H : FiniteVolumeHyperbolicMo
     e.contMDiff.contMDiffOn
   have hinje : ∀ y ∈ (U : Set H.Carrier),
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) y) :=
-    fun y _ => mfderiv_inj H e y
-  have hFe := contMDiffOn_comp_diff H e U f hf
-  have hinjFe := mfderiv_inj_comp_diff H e U f hf hinj
+    fun y _ => Diffeomorph.injective_mfderiv e y
+  have hFe := Diffeomorph.contMDiffOn_comp e U f hf
+  have hinjFe := Diffeomorph.injective_mfderiv_comp e U f hf hinj
   have h1 : ∀ y : U, ∀ r : ℕ, r ≤ p →
       metricDerivNorm (I := 𝓡 3) r
         (Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)

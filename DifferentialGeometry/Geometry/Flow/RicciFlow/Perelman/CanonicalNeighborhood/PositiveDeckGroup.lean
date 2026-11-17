@@ -15,36 +15,6 @@ namespace DifferentialGeometry.Geometry.RoundSphereQuotient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
 
-theorem finite_deckGroup (D : RoundSphereQuotient E n) : Finite D.Γ :=
-  inferInstance
-
-theorem subsingleton_deckGroup_iff_injective_proj (D : RoundSphereQuotient E n) :
-    Subsingleton D.Γ ↔ Function.Injective D.proj := by
-  constructor
-  · intro h a b hab
-    obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
-    have hγ1 : γ = 1 := Subsingleton.elim γ 1
-    have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
-    have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
-      rw [hρ]
-      apply Subtype.ext
-      rw [sphereDiffeo_coe]
-      simp
-    rw [ha] at hγ
-    exact hγ
-  · intro h
-    have hpos : 0 < Module.finrank ℝ E := by
-      have hf : Module.finrank ℝ E = n + 1 := Fact.out
-      rw [hf]
-      exact Nat.succ_pos n
-    let : Nontrivial E := Module.nontrivial_of_finrank_pos hpos
-    refine ⟨fun γ γ' => ?_⟩
-    obtain ⟨x⟩ : Nonempty (sphere (0 : E) 1) :=
-      (NormedSpace.sphere_nonempty (x := (0 : E)) (r := 1)).mpr zero_le_one |>.coe_sort
-    have hγx : sphereDiffeo (n := n) (D.ρ γ) x = x := h (D.proj_smul γ x)
-    have hγ'x : sphereDiffeo (n := n) (D.ρ γ') x = x := h (D.proj_smul γ' x)
-    rw [D.action_free γ x hγx, D.action_free γ' x hγ'x]
-
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
 namespace DifferentialGeometry.Geometry.Neck
@@ -98,15 +68,6 @@ theorem exists_subsingleton_deckGroup_sphericalSpaceFormQuotientModel_sphereThre
     ∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel (Sphere 3), Subsingleton P.quotient.Γ :=
   ⟨sphericalSpaceFormQuotientModelSphereThree,
     instSubsingletonSphericalSpaceFormQuotientModelSphereThreeDeckGroup⟩
-
-theorem exists_subsingleton_deckGroup_iff_exists_injective_proj :
-    (∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel M, Subsingleton P.quotient.Γ) ↔
-      (∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel M, Function.Injective P.quotient.proj) := by
-  constructor
-  · rintro ⟨P, hP⟩
-    exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mp hP⟩
-  · rintro ⟨P, hP⟩
-    exact ⟨P, (RoundSphereQuotient.subsingleton_deckGroup_iff_injective_proj P.quotient).mpr hP⟩
 
 theorem nonempty_diffeomorph_sphereThree_sphereThree :
     Nonempty (Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel (Sphere 3) (Sphere 3) ∞) :=

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -257,6 +258,94 @@ theorem proj_surjective : Function.Surjective D.proj := by
   exact ⟨(D.sectionAt x).toSphere ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩,
     (D.sectionAt x).toSphere_proj ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩⟩
 
+theorem proj_injective_of_subsingleton_deckGroup [Subsingleton D.Γ] :
+    Function.Injective D.proj := by
+  intro a b hab
+  obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
+  have hγ1 : γ = 1 := Subsingleton.elim γ 1
+  have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
+  have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
+    rw [hρ]
+    apply Subtype.ext
+    simp
+  rw [ha] at hγ
+  exact hγ
+
+theorem proj_isLocalDiffeomorph_of_subsingleton_deckGroup [Subsingleton D.Γ] :
+    IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ D.proj := by
+  classical
+  have hinj := D.proj_injective_of_subsingleton_deckGroup
+  intro a
+  let S := D.sectionAt (D.proj a)
+  let ψ : D.Q → sphere (0 : E) 1 := fun r =>
+    if hr : r ∈ S.baseNeighborhood then S.toSphere ⟨r, hr⟩ else a
+  have hψ : ∀ r ∈ (S.baseNeighborhood : Set D.Q), D.proj (ψ r) = r := by
+    intro r hr
+    dsimp only [ψ]
+    split_ifs with h
+    · exact S.toSphere_proj ⟨r, h⟩
+    · exact absurd hr h
+  have hψsmooth : ContMDiff (𝓡 n) (𝓡 n) ∞
+      (fun r : S.baseNeighborhood => S.toSphere r) := S.toSphere_contMDiff
+  refine ⟨{
+    toFun := D.proj
+    invFun := ψ
+    source := D.proj ⁻¹' (S.baseNeighborhood : Set D.Q)
+    target := (S.baseNeighborhood : Set D.Q)
+    map_source' := fun y hy => hy
+    map_target' := fun r hr => by
+      change D.proj (ψ r) ∈ (S.baseNeighborhood : Set D.Q)
+      rw [hψ r hr]
+      exact hr
+    left_inv' := fun y hy => hinj (hψ (D.proj y) hy)
+    right_inv' := fun r hr => hψ r hr
+    open_source := S.baseNeighborhood.isOpen.preimage D.proj_smooth.continuous
+    open_target := S.baseNeighborhood.isOpen
+    contMDiffOn_toFun := D.proj_smooth.contMDiffOn
+    contMDiffOn_invFun := by
+      intro r hr
+      apply ContMDiffAt.contMDiffWithinAt
+      rw [← contMDiffAt_subtype_iff (U := S.baseNeighborhood) (x := ⟨r, hr⟩)]
+      refine hψsmooth.contMDiffAt.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq ?_)
+      funext z
+      dsimp only [ψ]
+      split_ifs with h
+      · exact congrArg (fun z : S.baseNeighborhood => S.toSphere z) (Subtype.ext rfl)
+      · exact absurd z.2 h }, ?_, ?_⟩
+  · exact S.mem_baseNeighborhood
+  · intro y hy
+    rfl
+
+theorem finite_deckGroup : Finite D.Γ :=
+  inferInstance
+
+theorem subsingleton_deckGroup_iff_injective_proj :
+    Subsingleton D.Γ ↔ Function.Injective D.proj := by
+  constructor
+  · intro h a b hab
+    obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
+    have hγ1 : γ = 1 := Subsingleton.elim γ 1
+    have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
+    have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
+      rw [hρ]
+      apply Subtype.ext
+      rw [sphereDiffeo_coe]
+      simp
+    rw [ha] at hγ
+    exact hγ
+  · intro h
+    have hpos : 0 < Module.finrank ℝ E := by
+      have hf : Module.finrank ℝ E = n + 1 := Fact.out
+      rw [hf]
+      exact Nat.succ_pos n
+    let : Nontrivial E := Module.nontrivial_of_finrank_pos hpos
+    refine ⟨fun γ γ' => ?_⟩
+    obtain ⟨x⟩ : Nonempty (sphere (0 : E) 1) :=
+      (NormedSpace.sphere_nonempty (x := (0 : E)) (r := 1)).mpr zero_le_one |>.coe_sort
+    have hγx : sphereDiffeo (n := n) (D.ρ γ) x = x := h (D.proj_smul γ x)
+    have hγ'x : sphereDiffeo (n := n) (D.ρ γ') x = x := h (D.proj_smul γ' x)
+    rw [D.action_free γ x hγx, D.action_free γ' x hγ'x]
+
 def gm (x : D.Q) : TangentSpace (𝓡 n) x →L[ℝ] TangentSpace (𝓡 n) x →L[ℝ] ℝ :=
   let xW : (D.sectionAt x).baseNeighborhood := ⟨x, (D.sectionAt x).mem_baseNeighborhood⟩
   let e := (tangentOpenEquiv (D.sectionAt x).baseNeighborhood xW).toContinuousLinearMap
@@ -497,6 +586,33 @@ theorem gQuot_constPosSec :
           - D.gQuot.inner x X Y * D.gQuot.inner x X Y) := by
   exact ⟨1, one_pos, fun x X Y =>
     (D.gQuot_sectional_one x X Y).trans (one_mul _).symm⟩
+
+theorem exists_roundSphereQuotient_metricScalarAt_const
+    (Dq : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) :
+    ∃ R : ℝ, 0 < R ∧ ∀ x : Dq.Q, metricScalarAt (I := 𝓡 3) Dq.gQuot x = R := by
+  classical
+  obtain ⟨c, hc, hsec⟩ := Dq.gQuot_constPosSec
+  refine ⟨6 * c, by linarith, fun x => ?_⟩
+  have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
+    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
+    simp
+  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
+  rw [hdim] at hb
+  obtain ⟨bas, hbas⟩ := hb
+  have hentry : ∀ i j : Fin 3,
+      metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j) =
+        c * ((if j = j then (1 : ℝ) else 0) * (if i = i then (1 : ℝ) else 0) -
+          (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
+    intro i j
+    rw [hsec, hbas, hbas, hbas]
+  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
+  change (∑ i : Fin 3, ∑ j : Fin 3,
+    metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
+  simp only [hentry, Fin.sum_univ_three]
+  norm_num [(by decide : ¬((0 : Fin 3) = 1)), (by decide : ¬((0 : Fin 3) = 2)),
+    (by decide : ¬((1 : Fin 3) = 0)), (by decide : ¬((1 : Fin 3) = 2)),
+    (by decide : ¬((2 : Fin 3) = 0)), (by decide : ¬((2 : Fin 3) = 1))]
+  ring
 
 end RoundSphereQuotient
 

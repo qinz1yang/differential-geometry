@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
@@ -604,4 +606,47 @@ theorem metricDerivNorm_localPullback
 end Local
 
 end CheegerGromovCompactness
+namespace CheegerGromovCompactness
+
+open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Tensor0SBundle
+
+section MetricRicciPullbackEval
+
+variable {E1 : Type*} [NormedAddCommGroup E1] [NormedSpace ℝ E1] [FiniteDimensional ℝ E1]
+variable {H1 : Type*} [TopologicalSpace H1] {I1 : ModelWithCorners ℝ E1 H1}
+variable {M1 : Type*} [TopologicalSpace M1] [ChartedSpace H1 M1] [IsManifold I1 ∞ M1]
+variable {N1 : Type*} [TopologicalSpace N1] [ChartedSpace H1 N1] [IsManifold I1 ∞ N1]
+
+theorem metricRicci_pullback_eval
+    [T2Space M1] [BoundarylessManifold I1 M1]
+    [T2Space N1] [BoundarylessManifold I1 N1]
+    [IsManifold I1 1 M1]
+    [IsManifold I1 1 N1]
+    (g : SmoothRiemannianMetric I1 N1) (Φ : M1 ≃ₘ⟮I1, I1⟯ N1) (x : M1)
+    (slots : Fin 2 → TangentSpace I1 x) :
+    metricRicci (I := I1) (Diffeomorph.pullbackMetric (I := I1) g Φ) x slots
+      = metricRicci (I := I1) g (Φ x)
+          (fun q : Fin 2 => mfderiv I1 I1 (Φ : M1 → N1) x (slots q)) := by
+  have hLHS : metricRicci (I := I1) (Diffeomorph.pullbackMetric (I := I1) g Φ) x
+        (vec2 (slots 0) (slots 1))
+      = ricciTensor (I := I1) (Diffeomorph.pullbackMetric (I := I1) g Φ) x (slots 0) (slots 1) := by
+    rw [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor]
+  have hRHS : metricRicci (I := I1) g (Φ x)
+        (vec2 (mfderiv I1 I1 (Φ : M1 → N1) x (slots 0)) (mfderiv I1 I1 (Φ : M1 → N1) x (slots 1)))
+      = ricciTensor (I := I1) g (Φ x)
+          (mfderiv I1 I1 (Φ : M1 → N1) x (slots 0)) (mfderiv I1 I1 (Φ : M1 → N1) x (slots 1)) := by
+    rw [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor]
+  have hpb := ricciTensor_pullback (I := I1) g Φ x (slots 0) (slots 1)
+  rw [show vec2 (slots 0) (slots 1) = slots from by funext i; fin_cases i <;> rfl] at hLHS
+  rw [show vec2 (mfderiv I1 I1 (Φ : M1 → N1) x (slots 0)) (mfderiv I1 I1 (Φ : M1 → N1) x (slots 1))
+        = (fun q : Fin 2 => mfderiv I1 I1 (Φ : M1 → N1) x (slots q)) from by
+      funext i; fin_cases i <;> rfl] at hRHS
+  rw [hLHS, hpb, ← hRHS]
+
+end MetricRicciPullbackEval
+
+end CheegerGromovCompactness
+
 end DifferentialGeometry

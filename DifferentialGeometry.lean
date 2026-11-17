@@ -23759,6 +23759,7 @@ public import DifferentialGeometry.Topology.Homotopy.PathModel
 public import DifferentialGeometry.Topology.Homotopy.PathReparametrization
 public import DifferentialGeometry.Topology.Homotopy.PathTransport
 public import DifferentialGeometry.Topology.Homotopy.PreconnectedFamily
+public import DifferentialGeometry.Topology.Homotopy.ProjectiveSpace
 public import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
 public import DifferentialGeometry.Topology.Homotopy.PuncturedSphere
 public import DifferentialGeometry.Topology.Homotopy.RadialAnnulus

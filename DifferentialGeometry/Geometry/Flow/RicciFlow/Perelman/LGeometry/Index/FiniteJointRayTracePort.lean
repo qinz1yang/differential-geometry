@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteTraceEnergy
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
 
 @[expose] public section
@@ -17,28 +18,6 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH uP
-
-theorem lVelocity_parameter_ray_eq_mfderiv
-    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (f : P → M) (hf : MDifferentiableAt 𝓘(ℝ, P) I f 0) (ξ : P) :
-    (lVelocity (I := I) (fun u : ℝ => f (u • ξ)) 0 : E) =
-      (mfderiv 𝓘(ℝ, P) I f 0 ξ : E) := by
-  have hline : HasDerivAt (fun u : ℝ => u • ξ) ξ 0 := by
-    simpa only [one_smul, id_eq] using (hasDerivAt_id (0 : ℝ)).smul_const ξ
-  unfold lVelocity
-  have hendAt : HasMFDerivAt 𝓘(ℝ, P) I f ((0 : ℝ) • ξ)
-      (mfderiv 𝓘(ℝ, P) I f 0) := by
-    rw [zero_smul]
-    exact hf.hasMFDerivAt
-  have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun u : ℝ => f (u • ξ)) 0 _ :=
-    hendAt.comp 0 hline.hasFDerivAt.hasMFDerivAt
-  rw [hcomp.mfderiv]
-  change mfderiv 𝓘(ℝ, P) I f 0
-    ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) ξ) 1) = _
-  simp
 
 theorem sum_lRegularizedIndex_parameter_rays_eq_energy
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -122,7 +101,7 @@ theorem sum_lRegularizedIndex_parameter_rays_eq_energy
   have hray (i : Fin (n + 1)) (ξ : P) (r : ℝ) :
       (lVelocity (I := I) (fun u : ℝ => f i (u • ξ, r)) 0 : E) =
         (mfderiv 𝓘(ℝ, P) I (fun z => f i (z, r)) 0 ξ : E) :=
-    lVelocity_parameter_ray_eq_mfderiv (fun z => f i (z, r)) (hslice i r) ξ
+    DifferentialGeometry.Geometry.Metric.lVelocity_parameter_ray_eq_mfderiv (fun z => f i (z, r)) (hslice i r) ξ
   have hfieldRay (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
       (t : ℝ) (ht : t ∈ Icc (s i.castSucc) (s i.succ)) :
       Filter.EventuallyEq (β := E) (𝓝 t)

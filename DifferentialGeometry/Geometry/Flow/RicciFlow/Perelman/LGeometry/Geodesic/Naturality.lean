@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Curvature.RicciPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Geometry.Operator.Pullback
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph
@@ -45,7 +47,7 @@ private theorem mfderiv_apply_symm_apply
     (Phi : M ≃ₘ⟮I, I⟯ N) (x : M) (Y : TangentSpace I (Phi x)) :
     mfderiv I I (Phi : M → N) x
         (mfderiv I I (Phi.symm : N → M) (Phi x) Y) = Y := by
-  rw [← mfderiv_symm_apply (I := I) Phi x Y]
+  rw [← Diffeomorph.mfderiv_symm_apply Phi x Y]
   rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
   exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).apply_symm_apply Y
 
@@ -57,7 +59,7 @@ private theorem mfderiv_symm_apply_apply
     (Phi : M ≃ₘ⟮I, I⟯ N) (x : M) (X : TangentSpace I x) :
     mfderiv I I (Phi.symm : N → M) (Phi x)
         (mfderiv I I (Phi : M → N) x X) = X := by
-  rw [← mfderiv_symm_apply (I := I) Phi x]
+  rw [← Diffeomorph.mfderiv_symm_apply Phi x]
   rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
   exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm_apply_apply X
 
@@ -110,7 +112,7 @@ theorem lRegularizedAccel_pull
           (vec2 Y (mfderiv I I (Phi : M → N) x A)) := by
     change metricRicci (I := I)
         (Diffeomorph.pullbackMetric (I := I) g Phi) x (vec2 (Yback Y) A) = _
-    rw [metricRicci_pullback_eval (I := I) g Phi]
+    rw [DifferentialGeometry.CheegerGromovCompactness.metricRicci_pullback_eval g Phi]
     congr 1
     funext q
     fin_cases q
@@ -350,16 +352,6 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   {D : RealTimeInterval}
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
-  [I.Boundaryless] [J.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M] [T2Space N] in
-theorem lVelocity_comp_diffeomorph (Φ : M ≃ₘ⟮I, J⟯ N) (alpha : ℝ → M) (s : ℝ) :
-    lVelocity (I := J) (Φ ∘ alpha) s =
-      mfderiv I J Φ (alpha s) (lVelocity (I := I) alpha s) := by
-  change (mfderiv 𝓘(ℝ, ℝ) J (Φ ∘ alpha) s) 1 = _
-  rw [Φ.mfderiv_comp (by decide)]
-  rfl
-
 theorem IsLRegularizedGeodesicOn.comp_diffeomorph
     (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)
     {T : ℝ} {alpha : ℝ → M} {K : Set ℝ}
@@ -370,14 +362,14 @@ theorem IsLRegularizedGeodesicOn.comp_diffeomorph
   refine ⟨ht, (Φ.contMDiff.mdifferentiableAt (by decide)).comp s hmd, ?_, ?_⟩
   · have hmap := chartRep_map_diff Φ alpha
       (fun r => lVelocity (I := I) alpha r) s hmd hvel
-    simpa only [← lVelocity_comp_diffeomorph, Function.comp_def] using hmap
+    simpa only [← DifferentialGeometry.Geometry.Metric.lVelocity_comp_diffeomorph, Function.comp_def] using hmap
   · have hnat := covDerivAlong_pullback (S.base.metric (T - s ^ 2)) Φ alpha
       (fun r => lVelocity (I := I) alpha r) s hmd hvel
     change covDerivAlong
       (Diffeomorph.pullbackMetricCross (S.base.metric (T - s ^ 2)) Φ) alpha
       (fun r => lVelocity (I := I) alpha r) s = _ at hacc
     rw [hacc, lRegularizedAccel_pullback] at hnat
-    simpa only [← lVelocity_comp_diffeomorph, Function.comp_def] using hnat.symm
+    simpa only [← DifferentialGeometry.Geometry.Metric.lVelocity_comp_diffeomorph, Function.comp_def] using hnat.symm
 
 theorem isLRegularizedGeodesicOn_pullback_iff
     (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)

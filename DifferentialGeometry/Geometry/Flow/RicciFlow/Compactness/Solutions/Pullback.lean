@@ -207,34 +207,6 @@ theorem gradientFun_pullback
   simp only [he]
   rfl
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [IsManifold I ∞ M] [IsManifold I ∞ N] in
-theorem mfderiv_symm_apply
-    (Φ : M ≃ₘ⟮I, I⟯ N) (y : M) (v : TangentSpace I (Φ y)) :
-    (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm v
-      = mfderiv I I (Φ.symm : N → M) (Φ y) v := by
-  have he : mfderiv I I (Φ : M → N) y
-      = ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y :
-          TangentSpace I y →L[ℝ] TangentSpace I (Φ y))) :=
-    (Φ.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (x := y)).symm
-  have heq : ((Φ.symm : N → M) ∘ (Φ : M → N)) =ᶠ[nhds y] id :=
-    Filter.Eventually.of_forall (fun z => Φ.symm_apply_apply z)
-  have hli : (mfderiv I I (Φ.symm : N → M) (Φ y)
-      (mfderiv I I (Φ : M → N) y ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm v))
-        : TangentSpace I y)
-      = (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm v := by
-    rw [← ContinuousLinearMap.comp_apply,
-      ← mfderiv_comp y (Φ.symm.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
-        (Φ.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)),
-      heq.mfderiv_eq, mfderiv_id]
-    exact ContinuousLinearMap.id_apply
-      ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm v)
-  have h2 : mfderiv I I (Φ : M → N) y
-      ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm v) = v := by
-    rw [he, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
-  rw [h2] at hli
-  exact hli.symm
-
 def solutionOnPullback [hSigma : SigmaCompactSpace M] [T2Space M]
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := N) D) (Φ : M ≃ₘ⟮I, I⟯ N) :
@@ -372,35 +344,6 @@ theorem scalarTime_pullback
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem metricRicci_pullback_eval
-    [T2Space M] [BoundarylessManifold I M]
-    [T2Space N] [BoundarylessManifold I N]
-    [IsManifold I 1 M]
-    [IsManifold I 1 N]
-    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M)
-    (slots : Fin 2 → TangentSpace I x) :
-    metricRicci (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x slots
-      = metricRicci (I := I) g (Φ x)
-          (fun q : Fin 2 => mfderiv I I (Φ : M → N) x (slots q)) := by
-  have hLHS : metricRicci (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x
-        (vec2 (slots 0) (slots 1))
-      = ricciTensor (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x (slots 0) (slots 1) := by
-    rw [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor]
-  have hRHS : metricRicci (I := I) g (Φ x)
-        (vec2 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1)))
-      = ricciTensor (I := I) g (Φ x)
-          (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1)) := by
-    rw [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor]
-  have hpb := DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback (I := I) g Φ x
-    (slots 0) (slots 1)
-  rw [show vec2 (slots 0) (slots 1) = slots from by funext i; fin_cases i <;> rfl] at hLHS
-  rw [show vec2 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
-        = (fun q : Fin 2 => mfderiv I I (Φ : M → N) x (slots q)) from by
-      funext i; fin_cases i <;> rfl] at hRHS
-  rw [hLHS, hpb, ← hRHS]
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciNorm_pullback
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
@@ -422,7 +365,7 @@ theorem ricciNorm_pullback
     (g := S.base.metric t) Φ x 2 B hB
     (metricRicci (I := I) (Diffeomorph.pullbackMetric (I := I) (S.base.metric t) Φ) x)
     (metricRicci (I := I) (S.base.metric t) (Φ x))
-    (fun slots => metricRicci_pullback_eval (I := I) (S.base.metric t) Φ x slots)
+    (fun slots => metricRicci_pullback_eval (S.base.metric t) Φ x slots)
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -466,7 +409,7 @@ theorem ricciCont_pullback
       (fun t x => S.ricci t x) hS.ricciCont Φ)
   intro t _ht x
   ext slots
-  exact (metricRicci_pullback_eval (I := I) (S.base.metric t) Φ x slots).symm
+  exact (metricRicci_pullback_eval (S.base.metric t) Φ x slots).symm
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

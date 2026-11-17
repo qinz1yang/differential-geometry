@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 import all Mathlib.Algebra.CharZero.Defs
@@ -45,66 +46,6 @@ namespace DifferentialGeometry.Geometry.RoundSphereQuotient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
-
-theorem proj_injective_of_subsingleton_deckGroup
-    (D : RoundSphereQuotient E n) [Subsingleton D.Γ] :
-    Function.Injective D.proj := by
-  intro a b hab
-  obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
-  have hγ1 : γ = 1 := Subsingleton.elim γ 1
-  have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
-  have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
-    rw [hρ]
-    apply Subtype.ext
-    simp
-  rw [ha] at hγ
-  exact hγ
-
-theorem proj_isLocalDiffeomorph_of_subsingleton_deckGroup
-    (D : RoundSphereQuotient E n) [Subsingleton D.Γ] :
-    IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ D.proj := by
-  classical
-  have hinj := D.proj_injective_of_subsingleton_deckGroup
-  intro a
-  let S := D.sectionAt (D.proj a)
-  let ψ : D.Q → sphere (0 : E) 1 := fun r =>
-    if hr : r ∈ S.baseNeighborhood then S.toSphere ⟨r, hr⟩ else a
-  have hψ : ∀ r ∈ (S.baseNeighborhood : Set D.Q), D.proj (ψ r) = r := by
-    intro r hr
-    dsimp only [ψ]
-    split_ifs with h
-    · exact S.toSphere_proj ⟨r, h⟩
-    · exact absurd hr h
-  have hψsmooth : ContMDiff (𝓡 n) (𝓡 n) ∞
-      (fun r : S.baseNeighborhood => S.toSphere r) := S.toSphere_contMDiff
-  refine ⟨{
-    toFun := D.proj
-    invFun := ψ
-    source := D.proj ⁻¹' (S.baseNeighborhood : Set D.Q)
-    target := (S.baseNeighborhood : Set D.Q)
-    map_source' := fun y hy => hy
-    map_target' := fun r hr => by
-      change D.proj (ψ r) ∈ (S.baseNeighborhood : Set D.Q)
-      rw [hψ r hr]
-      exact hr
-    left_inv' := fun y hy => hinj (hψ (D.proj y) hy)
-    right_inv' := fun r hr => hψ r hr
-    open_source := S.baseNeighborhood.isOpen.preimage D.proj_smooth.continuous
-    open_target := S.baseNeighborhood.isOpen
-    contMDiffOn_toFun := D.proj_smooth.contMDiffOn
-    contMDiffOn_invFun := by
-      intro r hr
-      apply ContMDiffAt.contMDiffWithinAt
-      rw [← contMDiffAt_subtype_iff (U := S.baseNeighborhood) (x := ⟨r, hr⟩)]
-      refine hψsmooth.contMDiffAt.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq ?_)
-      funext z
-      dsimp only [ψ]
-      split_ifs with h
-      · exact congrArg (fun z : S.baseNeighborhood => S.toSphere z) (Subtype.ext rfl)
-      · exact absurd z.2 h }, ?_, ?_⟩
-  · exact S.mem_baseNeighborhood
-  · intro y hy
-    rfl
 
 noncomputable def sphereDiffeomorphOfSubsingletonDeckGroup
     (D : RoundSphereQuotient E n) [Subsingleton D.Γ] :
