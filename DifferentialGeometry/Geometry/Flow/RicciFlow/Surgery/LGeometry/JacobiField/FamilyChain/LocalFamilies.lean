@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.SmoothFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LCurveFamilyAgreement
@@ -186,7 +187,8 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
           ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩ r = W.f j (β (Z, r)))
     {x y : ℝ} (hxy : x < y) (hx0 : 0 < x) (hsub : Icc x y ⊆ K) (hyv : y ≤ v) :
     FamilyPiece hle hfst T w v p Z₀ x y := by
-  obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ := exists_bump_eq_one hK hxy.le hsub
+  obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ :=
+    DifferentialGeometry.Analysis.exists_bump_one_on_open_nhd_Icc hK hxy.le hsub
   set ε := min δ x with hε
   have hε0 : 0 < ε := lt_min hδ hx0
   set e := min (min δ (w - v)) (min v ((T - v ^ 2 - H.time fst) / (4 * v))) / 2 with he
@@ -330,8 +332,9 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
     (sub_le_sub_left (pow_le_pow_left₀ hb'0.le (hb'c.trans hc₁b).le 2) T)
   have h3 : lo' ≤ last := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hT (sub_le_self _ (sq_nonneg b'))
   let W' := W₀.restrict h1 le_rfl h3 ha₀.le hb'0 (hb'c.trans hc₁b).le (by simpa using hT) hlo'm
-  obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ := exists_bump_eq_one hK hb'0.le
-    (fun s hs => hIccK ⟨hs.1, hs.2.trans (hb'c.trans hc₁b).le⟩)
+  obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ :=
+    DifferentialGeometry.Analysis.exists_bump_one_on_open_nhd_Icc hK hb'0.le
+      (fun s hs => hIccK ⟨hs.1, hs.2.trans (hb'c.trans hc₁b).le⟩)
   have hβZ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (fun s => β₀ (Z₀.1, s)) K :=
     hβ₀.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn fun s hs => ⟨hZ₀V, hs⟩
   obtain ⟨γ, hγ, hγeq⟩ := LWindowChain.exists_contMDiff_eqOn hb'0.le hδ (hβZ.mono hIoo)

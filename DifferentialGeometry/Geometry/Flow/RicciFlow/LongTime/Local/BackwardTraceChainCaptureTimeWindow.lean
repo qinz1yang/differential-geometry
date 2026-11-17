@@ -343,7 +343,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_wi
   let y' : U := ⟨pc 0, htr (pc 0) hyS⟩
   let z' : U := ⟨zs, htr zs hzs⟩
   obtain ⟨kz, hkz, hzk⟩ := hzs
-  have hz'' := riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
+  have hz'' := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain_restrictOpen
     (H.toHistory.stageMetric (H.toHistory.activeStage t) t) U
     (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
       le_rfl hlj) (Real.exp_pos (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *

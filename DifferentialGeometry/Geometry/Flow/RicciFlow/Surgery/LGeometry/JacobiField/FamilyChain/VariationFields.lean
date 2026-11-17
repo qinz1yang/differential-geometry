@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.Defs
@@ -27,45 +28,6 @@ open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 universe u
-
-theorem exists_bump_eq_one {K : Set ℝ} (hK : IsOpen K) {a b : ℝ} (hab : a ≤ b)
-    (hsub : Icc a b ⊆ K) :
-    ∃ ρ : ℝ → ℝ, ∃ δ > 0, ContDiff ℝ ∞ ρ ∧ (∀ s ∈ Ioo (a - δ) (b + δ), ρ s = 1) ∧
-      (∀ s, s ∉ K → ∀ᶠ r in 𝓝 s, ρ r = 0) ∧ Ioo (a - δ) (b + δ) ⊆ K := by
-  obtain ⟨χ, hχsmooth, _hχcompact, hχone, hχsupport, _hχrange⟩ :=
-    DifferentialGeometry.Analysis.exists_bump_compact
-      (K := Icc a b) (U := K) isCompact_Icc hK hsub
-  obtain ⟨O, hOopen, hKO, hOone⟩ := eventually_nhdsSet_iff_exists.mp hχone
-  have hseg : Icc a b ⊆ O ∩ K := fun x hx => ⟨hKO hx, hsub hx⟩
-  obtain ⟨margin, hmargin, hbuffer⟩ :=
-    isCompact_Icc.exists_cthickening_subset_open (hOopen.inter hK) hseg
-  let δ : ℝ := margin / 2
-  have hδ : 0 < δ := by
-    dsimp only [δ]
-    linarith
-  have hthick : ∀ s ∈ Ioo (a - δ) (b + δ), s ∈ Metric.cthickening margin (Icc a b) := by
-    intro s hs
-    by_cases hsa : s ≤ a
-    · refine Metric.mem_cthickening_of_dist_le s a margin (Icc a b)
-        ⟨le_rfl, hab⟩ ?_
-      rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hsa)]
-      dsimp only [δ] at hs
-      linarith only [hs.1, hmargin]
-    · by_cases hsb : s ≤ b
-      · exact Metric.mem_cthickening_of_dist_le s s margin (Icc a b)
-          ⟨(not_le.mp hsa).le, hsb⟩ (by simpa using hmargin.le)
-      · refine Metric.mem_cthickening_of_dist_le s b margin (Icc a b)
-          ⟨hab, le_rfl⟩ ?_
-        rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (not_le.mp hsb).le)]
-        dsimp only [δ] at hs
-        linarith only [hs.2, hmargin]
-  have hIooK : Ioo (a - δ) (b + δ) ⊆ K :=
-    fun s hs => (hbuffer (hthick s hs)).2
-  refine ⟨χ, δ, hδ, hχsmooth, ?_, ?_, hIooK⟩
-  · intro s hs
-    exact hOone s (hbuffer (hthick s hs)).1
-  · intro s hs
-    exact (notMem_tsupport_iff_eventuallyEq).mp (fun h => hs (hχsupport h))
 
 private theorem totalSpace_mk_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     {x y : X} (h : x = y) (v : ThreeSpace) :
@@ -107,7 +69,9 @@ variable (ch : H.LFamilyChain hle hfst T w v p Z₀)
 open Classical in
 def bump (k : ℕ) : ℝ → ℝ :=
   if hk : k < ch.n then
-    Classical.choose (exists_bump_eq_one (ch.isOpen_K k) (ch.lt k hk).le (ch.piece_K k hk))
+    Classical.choose
+      (DifferentialGeometry.Analysis.exists_bump_one_on_open_nhd_Icc
+        (ch.isOpen_K k) (ch.lt k hk).le (ch.piece_K k hk))
   else 0
 
 theorem bump_spec {k : ℕ} (hk : k < ch.n) : ∃ δ > 0, ContDiff ℝ ∞ (ch.bump k) ∧
@@ -115,7 +79,8 @@ theorem bump_spec {k : ℕ} (hk : k < ch.n) : ∃ δ > 0, ContDiff ℝ ∞ (ch.b
     (∀ s, s ∉ ch.K k → ∀ᶠ r in 𝓝 s, ch.bump k r = 0) ∧
     Ioo (ch.c k - δ) (ch.c (k + 1) + δ) ⊆ ch.K k := by
   have h := Classical.choose_spec
-    (exists_bump_eq_one (ch.isOpen_K k) (ch.lt k hk).le (ch.piece_K k hk))
+    (DifferentialGeometry.Analysis.exists_bump_one_on_open_nhd_Icc
+      (ch.isOpen_K k) (ch.lt k hk).le (ch.piece_K k hk))
   simp only [bump, dite_eq_left hk]
   exact h
 
@@ -415,7 +380,8 @@ theorem exists_adaptedFrame (hn : 0 < ch.n) :
       IsLAdapted (ch.W k).S T (ch.γ k) (P l k) (Ioo (ch.c k - δ) (ch.c (k + 1) + δ)) := by
     intro l k hk
     obtain ⟨Ω, hΩ, hsub, hsm, had⟩ := hP l k (by omega) hk
-    obtain ⟨ρ, δ, hδ, hρ, hone, hzero, hIoo⟩ := exists_bump_eq_one hΩ (ch.lt k hk).le hsub
+    obtain ⟨ρ, δ, hδ, hρ, hone, hzero, hIoo⟩ :=
+      DifferentialGeometry.Analysis.exists_bump_one_on_open_nhd_Icc hΩ (ch.lt k hk).le hsub
     refine ⟨ρ, δ, hδ, hone, fun t => ?_, fun s hs => had s (hIoo hs)⟩
     by_cases ht : t ∈ Ω
     · exact Geometry.Bundle.contMDiffAt_totalSpace_smul hρ.contMDiff.contMDiffAt

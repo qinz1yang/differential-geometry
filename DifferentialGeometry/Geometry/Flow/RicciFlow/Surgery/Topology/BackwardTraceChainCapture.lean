@@ -27,66 +27,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_time_su
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (normSq_stageMetric_le_of_backwardPointTrace_of_final)
 
-section Chain
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-
-theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain (g : SmoothRiemannianMetric ThreeModel M)
-    (U : Opens M) [T2Space U] (h : SmoothRiemannianMetric ThreeModel U) {c : ℝ} (hc : 0 < c)
-    {N : ℕ} {p : ℕ → M} {δ : ℕ → ℝ} (hδ : ∀ k ≤ N, 0 < δ k)
-    (hU : ∀ k ≤ N, riemannianBallOf g (p k) (δ k) ⊆ U)
-    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf g (p k) (δ k))
-    (hdom : ∀ q : U, (∃ k ≤ N, (q : M) ∈ riemannianBallOf g (p k) (δ k)) →
-      ∀ v : TangentSpace ThreeModel q, h.inner q v v ≤ c * (g.restrictOpen U).inner q v v)
-    (y : U) (hy : (y : M) = p 0) :
-    ∀ k ≤ N, ∀ w : U, (w : M) ∈ riemannianBallOf g (p k) (δ k) →
-      riemannianEDistOf h y w <
-        ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1), δ i) := by
-  let gU := g.restrictOpen U
-  have hmem (k : ℕ) (hk : k ≤ N) : p k ∈ U := by
-    refine hU k hk ?_
-    change riemannianEDistOf g (p k) (p k) < ENNReal.ofReal (δ k)
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (hδ k hk)
-  let pU : ℕ → U := fun k =>
-    if hk : k ≤ N then ⟨p k, hmem k hk⟩ else ⟨p 0, hmem 0 (Nat.zero_le N)⟩
-  have hpU (k : ℕ) (hk : k ≤ N) : (pU k : M) = p k := by
-    simp only [pU, hk, dite_true]
-  have hchainU : ∀ k < N, pU (k + 1) ∈ riemannianBallOf gU (pU k) (δ k) := by
-    intro k hk
-    change riemannianEDistOf gU (pU k) (pU (k + 1)) < ENNReal.ofReal (δ k)
-    have hamb : riemannianEDistOf g (pU k : M) (pU (k + 1) : M) <
-        ENNReal.ofReal (δ k) := by
-      change (pU (k + 1) : M) ∈ riemannianBallOf g (pU k) (δ k)
-      simpa only [hpU k hk.le, hpU (k + 1) hk] using hchain k hk
-    exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-      g U (pU k) (pU (k + 1)) (by simpa only [hpU k hk.le] using hU k hk.le) hamb
-  have hdomU : ∀ q : U, (∃ k ≤ N, q ∈ riemannianBallOf gU (pU k) (δ k)) →
-      ∀ v : TangentSpace ThreeModel q, h.inner q v v ≤ c * gU.inner q v v := by
-    intro q hq v
-    obtain ⟨k, hk, hqk⟩ := hq
-    have hqM : (q : M) ∈ riemannianBallOf g (p k) (δ k) := by
-      change riemannianEDistOf g (p k) (q : M) < ENNReal.ofReal (δ k)
-      have hlt : riemannianEDistOf g (pU k : M) (q : M) < ENNReal.ofReal (δ k) :=
-        (riemannianEDistOf_le_restrictOpen g U (pU k) q).trans_lt hqk
-      simpa only [hpU k hk] using hlt
-    simpa only [gU] using hdom q ⟨k, hk, hqM⟩ v
-  have hmain := Geometry.Metric.riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
-    gU h hc hδ hchainU hdomU
-  have hpU0 : pU 0 = y := by
-    apply Subtype.ext
-    rw [hpU 0 (Nat.zero_le N), ← hy]
-  intro k hk w hw
-  have hwU : w ∈ riemannianBallOf gU (pU k) (δ k) := by
-    change riemannianEDistOf gU (pU k) w < ENNReal.ofReal (δ k)
-    have hamb : riemannianEDistOf g (pU k : M) (w : M) < ENNReal.ofReal (δ k) := by
-      change (w : M) ∈ riemannianBallOf g (pU k) (δ k)
-      simpa only [hpU k hk] using hw
-    exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-      g U (pU k) w (by simpa only [hpU k hk] using hU k hk) hamb
-  simpa only [hpU0] using hmain k hk w hwU
-
-end Chain
 
 namespace RetainedCoreHistory
 
@@ -303,7 +243,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
   let y' : U := ⟨pc 0, htr (pc 0) hyS⟩
   let z' : U := ⟨zs, htr zs hzs⟩
   obtain ⟨kz, hkz, hzk⟩ := hzs
-  have hz'' := riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
+  have hz'' := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain_restrictOpen
     (H.toHistory.stageMetric (H.toHistory.activeStage t) t) U
     (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
       le_rfl hlj) (Real.exp_pos (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *

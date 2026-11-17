@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Modulus
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.HigherOrder
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
@@ -43,15 +44,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorHsCongr_coeff (g : SmoothRiemannianMetric I M) (r s : ℕ) {a b : ℝ}
-    (h : a = b) (v : TensorHs (I := I) (M := M) g r s a)
-    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
-    (tensorHsCongr (I := I) (M := M) g r s h v).coeff i = v.coeff i := by
-  cases h
-  rfl
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (ccTensor02Symm) in
 noncomputable def deTurckRemainderSection (g : SmoothRiemannianMetric I M)

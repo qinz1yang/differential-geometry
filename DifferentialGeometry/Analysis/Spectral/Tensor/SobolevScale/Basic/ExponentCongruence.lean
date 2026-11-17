@@ -33,6 +33,14 @@ def tensorHsCongr (g : SmoothRiemannianMetric I M) (r s : ℕ) {a b : ℝ}
   cases h
   exact LinearIsometryEquiv.refl ℝ _
 
+omit [NeZero (Module.finrank ℝ E)] in
+theorem tensorHsCongr_coeff (g : SmoothRiemannianMetric I M) (r s : ℕ) {a b : ℝ}
+    (h : a = b) (v : TensorHs (I := I) (M := M) g r s a)
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (tensorHsCongr (I := I) (M := M) g r s h v).coeff i = v.coeff i := by
+  cases h
+  rfl
+
 def tensorHsCongrL (g : SmoothRiemannianMetric I M) (r s : ℕ) {a b : ℝ}
     (h : a = b) :
     TensorHs (I := I) (M := M) g r s a →L[ℝ]

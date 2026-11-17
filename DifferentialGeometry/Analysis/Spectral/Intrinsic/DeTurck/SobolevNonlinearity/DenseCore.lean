@@ -90,6 +90,15 @@ def smoothCore (g₀ : SmoothRiemannianMetric I M) (R : ℝ) :
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)) R
 
 omit [BoundarylessManifold I M] in
+theorem zero_mem_smoothCore (g₀ : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 ≤ R) :
+    (⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR⟩ :
+        lowerState (I := I) (M := M) g₀ 1 R) ∈
+      smoothCore (I := I) (M := M) g₀ R := by
+  change (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) ∈
+    Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2))
+  exact ⟨0, smoothCcToTensorHs_zero (I := I) (M := M) g₀ _⟩
+
+omit [BoundarylessManifold I M] in
 theorem smoothCore_dense (g₀ : SmoothRiemannianMetric I M)
     {R : ℝ} (hR : 0 < R) : Dense (smoothCore (I := I) (M := M) g₀ R) := by
   exact dense_lowerCore

@@ -46,6 +46,45 @@ theorem exists_bump_compact
         exact hx (hχzero x hxL))
       hL.isClosed).trans hLU
 
+theorem exists_bump_one_on_open_nhd_Icc {K : Set ℝ} (hK : IsOpen K) {a b : ℝ} (hab : a ≤ b)
+    (hsub : Icc a b ⊆ K) :
+    ∃ ρ : ℝ → ℝ, ∃ δ > 0, ContDiff ℝ ∞ ρ ∧ (∀ s ∈ Ioo (a - δ) (b + δ), ρ s = 1) ∧
+      (∀ s, s ∉ K → ∀ᶠ r in 𝓝 s, ρ r = 0) ∧ Ioo (a - δ) (b + δ) ⊆ K := by
+  obtain ⟨χ, hχsmooth, _hχcompact, hχone, hχsupport, _hχrange⟩ :=
+    DifferentialGeometry.Analysis.exists_bump_compact
+      (K := Icc a b) (U := K) isCompact_Icc hK hsub
+  obtain ⟨O, hOopen, hKO, hOone⟩ := eventually_nhdsSet_iff_exists.mp hχone
+  have hseg : Icc a b ⊆ O ∩ K := fun x hx => ⟨hKO hx, hsub hx⟩
+  obtain ⟨margin, hmargin, hbuffer⟩ :=
+    isCompact_Icc.exists_cthickening_subset_open (hOopen.inter hK) hseg
+  let δ : ℝ := margin / 2
+  have hδ : 0 < δ := by
+    dsimp only [δ]
+    linarith
+  have hthick : ∀ s ∈ Ioo (a - δ) (b + δ), s ∈ Metric.cthickening margin (Icc a b) := by
+    intro s hs
+    by_cases hsa : s ≤ a
+    · refine Metric.mem_cthickening_of_dist_le s a margin (Icc a b)
+        ⟨le_rfl, hab⟩ ?_
+      rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hsa)]
+      dsimp only [δ] at hs
+      linarith only [hs.1, hmargin]
+    · by_cases hsb : s ≤ b
+      · exact Metric.mem_cthickening_of_dist_le s s margin (Icc a b)
+          ⟨(not_le.mp hsa).le, hsb⟩ (by simpa using hmargin.le)
+      · refine Metric.mem_cthickening_of_dist_le s b margin (Icc a b)
+          ⟨hab, le_rfl⟩ ?_
+        rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (not_le.mp hsb).le)]
+        dsimp only [δ] at hs
+        linarith only [hs.2, hmargin]
+  have hIooK : Ioo (a - δ) (b + δ) ⊆ K :=
+    fun s hs => (hbuffer (hthick s hs)).2
+  refine ⟨χ, δ, hδ, hχsmooth, ?_, ?_, hIooK⟩
+  · intro s hs
+    exact hOone s (hbuffer (hthick s hs)).1
+  · intro s hs
+    exact (notMem_tsupport_iff_eventuallyEq).mp (fun h => hs (hχsupport h))
+
 theorem exists_bump_compact_with_fderiv_bound
     {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -27,22 +27,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem OrientedThreeStage.exists_first_touch_of_not_subset (P : OrientedThreeStage.{u})
-    (g : P.Metric) (U : Opens P.Carrier) {y : P.Carrier} (hy : y ∈ U) {r : ℝ}
-    (hnot : ¬ riemannianBallOf g y r ⊆ U) :
-    ∃ q : P.Carrier, q ∉ U ∧ ∃ d : ℝ, 0 < d ∧ d < r ∧
-      riemannianEDistOf g y q = ENNReal.ofReal d ∧ riemannianBallOf g y d ⊆ U ∧
-      q ∈ closure (riemannianBallOf g y d) := by
-  have hcomplete : RiemannianMetricComplete g := by
-    refine ⟨?_⟩
-    infer_instance
-  have hcompact : IsCompact (riemannianClosedBallOf g y r) :=
-    (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf g y r).isCompact
-  exact exists_nearest_complement_point_of_riemannianBall_not_subset g hcomplete U.isOpen hy
-    hcompact hnot
-
 namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})

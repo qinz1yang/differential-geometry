@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNorm
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
@@ -57,15 +58,6 @@ theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
   have htoReal := ENNReal.toReal_mono hne hmeas
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at htoReal
   exact htoReal
-
-omit [BoundarylessManifold I M] in
-theorem zero_mem_smoothCore (g₀ : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 ≤ R) :
-    (⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR⟩ :
-        lowerState (I := I) (M := M) g₀ 1 R) ∈
-      smoothCore (I := I) (M := M) g₀ R := by
-  change (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) ∈
-    Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2))
-  exact ⟨0, smoothCcToTensorHs_zero (I := I) (M := M) g₀ _⟩
 
 omit [CompactSpace M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
