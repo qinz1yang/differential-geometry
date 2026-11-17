@@ -148,7 +148,7 @@ private theorem scalar_path_differential_inequality
         (1 / 4 : Real) *
           metricRicci (I := I) (M := M) (S.base.metric t) (gamma t)
             (vec2 w w) := by
-    have hscale := tensor02_smul2 (I := I) (M := M)
+    have hscale := DifferentialGeometry.Analysis.Parabolic.tensor02_smul2 (I := I) (M := M)
       (metricRicci (I := I) (M := M) (S.base.metric t) (gamma t))
       (1 / 2 : Real) w w
     norm_num [pow_two] at hscale ⊢
@@ -1518,7 +1518,7 @@ theorem hamilton_ancient_trace_harnack_optimized
         (1 / 4 : Real) *
           metricRicci (I := I) (M := M) (S.base.metric t) x
             (vec2 Y Y) := by
-    have hscale := tensor02_smul2 (I := I) (M := M)
+    have hscale := DifferentialGeometry.Analysis.Parabolic.tensor02_smul2 (I := I) (M := M)
       (metricRicci (I := I) (M := M) (S.base.metric t) x)
       (-1 / 2 : Real) Y Y
     norm_num [pow_two] at hscale ⊢
@@ -1658,7 +1658,7 @@ theorem hamilton_ancient_backward_time_trace
           (S.base.metric (T - (tau : Real))) x (vec2 (-V) (-V)) =
         metricRicci (I := I) (M := M)
           (S.base.metric (T - (tau : Real))) x (vec2 V V) := by
-    have hscale := tensor02_smul2 (I := I) (M := M)
+    have hscale := DifferentialGeometry.Analysis.Parabolic.tensor02_smul2 (I := I) (M := M)
       (metricRicci (I := I) (M := M)
         (S.base.metric (T - (tau : Real))) x) (-1 : Real) V V
     simpa [pow_two] using hscale

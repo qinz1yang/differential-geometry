@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 

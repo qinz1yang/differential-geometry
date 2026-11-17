@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 

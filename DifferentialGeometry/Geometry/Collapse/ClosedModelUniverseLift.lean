@@ -35,7 +35,16 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-namespace Boundary.ClosedModel
+end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Boundary.ClosedModel
+
+universe u
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Geometry.Collapse
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   (M : Boundary.ClosedModel W g)
@@ -93,7 +102,16 @@ theorem _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.closedCollapse
     rw [← M.curvatureDerivativeNorm_eq] at e4
     exact e4
 
-end ClosedModel
+end DifferentialGeometry.Geometry.Boundary.ClosedModel
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+open DifferentialGeometry.Geometry.Boundary
 
 theorem closed_aux_univ {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
     (hDI : ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]

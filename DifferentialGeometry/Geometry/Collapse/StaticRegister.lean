@@ -3,6 +3,7 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
