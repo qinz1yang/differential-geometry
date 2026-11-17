@@ -23,7 +23,7 @@ theorem differentiableAt_of_mem_source {E : Type*} [NormedAddCommGroup E] [Norme
     (p.open_source.mem_nhds hx)).differentiableAt (by simp)
 
 theorem det_fderiv_ne_zero_of_mem_source {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (p : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) {x : E}
+    (p : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) {x : E}
     (hx : x ∈ p.source) : (fderiv ℝ p x).det ≠ 0 := by
   have hd := differentiableAt_of_mem_source p hx
   have hdi : DifferentiableAt ℝ p.symm (p x) :=

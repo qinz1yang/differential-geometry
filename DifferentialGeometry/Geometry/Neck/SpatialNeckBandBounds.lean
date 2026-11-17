@@ -153,7 +153,7 @@ private theorem isCompact_neckHeightLe (δ c : ℝ) (hc : c ≤ δ⁻¹) :
   exact isCompact_univ.prod isCompact_Icc
 
 private theorem closure_height_set_chart {M : Type*} [TopologicalSpace M] [T2Space M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    [ChartedSpace ThreeSpace M]
     {δ : ℝ} {c : neckBuffer δ → M}
     (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) {T : Set ℝ}
     (hT : ∀ z ∈ T, |z| ≤ δ⁻¹) :

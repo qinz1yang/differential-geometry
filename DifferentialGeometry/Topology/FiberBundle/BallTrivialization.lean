@@ -103,7 +103,7 @@ theorem compactSupportFlowDiffeomorph_eq_add_smul {v : F → F} (hv : ContDiff �
 end VectorSpace
 
 private theorem norm_sum_smul_orthonormal_le {n : ℕ} {F : Type*}
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (b : OrthonormalBasis (Fin n) ℝ F) (s : Finset (Fin n)) (w : F) :
     ‖∑ i ∈ s, ⟪b i, w⟫ • b i‖ ≤ ‖w‖ := by
   have hsum : ∀ t : Finset (Fin n),

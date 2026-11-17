@@ -84,7 +84,7 @@ theorem stereoHeight_sq_injective {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
   have hsq : s ^ 2 = t ^ 2 := by nlinarith
   nlinarith [sq_nonneg (s - t), sq_nonneg (s + t)]
 
-theorem stereoHeight_mem_Icc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem stereoHeight_mem_Icc {E : Type*} [NormedAddCommGroup E]
     {y : E} (h1 : -3 / 5 ≤ (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4))
     (h2 : (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) ≤ 3 / 5) : ‖y‖ ∈ Set.Icc (1 : ℝ) 4 := by
   rw [le_stereoHeight_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num)] at h1
