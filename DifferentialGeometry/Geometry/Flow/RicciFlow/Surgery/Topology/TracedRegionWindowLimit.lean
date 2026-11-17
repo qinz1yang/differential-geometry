@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenClosedGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitBaseScalar
+public import DifferentialGeometry.Geometry.Metric.Convergence.CurvatureLimit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitWindowTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPointedFlowLimitNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets
@@ -128,63 +130,6 @@ theorem curvDerivNormSq_zero_le_of_survivor_maps_of_isTracedRegion (H : Observed
     _ = K ^ 2 := by
         rw [zero_add, mul_pow, inv_pow, ← mul_assoc, mul_comm ((R ^ 2)⁻¹), mul_assoc,
           inv_mul_cancel₀ (pow_ne_zero 2 hR.ne'), mul_one]
-
-theorem normSq0S_metricRm04At_le_of_local_flow_limit_on_window
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
-    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
-    {V : ℕ → Opens P.M} (hVmono : Monotone V) (hVcover : ∀ x : P.M, ∃ k, x ∈ V k)
-    {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)}
-    {T : ℝ} {c : ℕ → ℝ} (hcmono : Monotone c) (hcT : ∀ s ∈ Ioc (-T) 0, ∃ k, -c k < s)
-    {G : ℝ → SmoothRiemannianMetric ThreeModel P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
-    (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
-      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ s ∈ Icc (-c k) 0,
-        metricDerivNormSupOn K p
-          (localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi))
-          ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
-    {K : ℝ} (hbound : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-c k) 0, ∀ x : W k n,
-      curvDerivNormSq 0 (h k n s) x ≤ K ^ 2) :
-    ∀ s ∈ Ioc (-T) 0, ∀ x : P.M,
-      Tensor0SBundle.normSq0S (G s) x 4 (metricRm04At (G s) x) ≤ K ^ 2 := by
-  intro s hs x
-  rw [← FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
-  obtain ⟨k, hxk⟩ := hVcover x
-  obtain ⟨l, hl⟩ := hcT s hs
-  set m := max k l with hm
-  have hxm : x ∈ V m := hVmono (le_max_left k l) hxk
-  have hsm : s ∈ Icc (-c m) 0 :=
-    ⟨(neg_le_neg (hcmono (le_max_right k l))).trans hl.le, hs.2⟩
-  have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  obtain ⟨i0, hi0⟩ := eventually_atTop.mp
-    ((hψ.tendsto_atTop.eventually (eventually_ge_atTop (N m))).and
-      (hfψ.eventually (hbound m)))
-  let seq : ℕ → SmoothRiemannianMetric ThreeModel (V m) := fun i =>
-    localPullMetric (h m (f (ψ (i + i0))) s) (φ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-      (hφ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-  have hconvU : MetricCInfConvergenceOnCompacts seq ((G s).restrictOpen (V m))
-      (P.metric.restrictOpen (V m)) := by
-    intro K' hK' p η hη
-    obtain ⟨j₀, hj₀⟩ := hconv m K' hK' p η hη
-    refine ⟨j₀, fun i hi => ?_⟩
-    obtain ⟨hi', hb⟩ := hj₀ (i + i0) (by omega)
-    exact hb s hsm
-  have hKs : IsCompact ({⟨x, hxm⟩} : Set (V m)) := isCompact_singleton
-  have hlim := (hconvU _ hKs 2).tendsto_normSq_metricRm04At hKs (mem_singleton _)
-  have hterm : ∀ i, Tensor0SBundle.normSq0S (seq i) ⟨x, hxm⟩ 4
-      (metricRm04At (seq i) ⟨x, hxm⟩) ≤ K ^ 2 := by
-    intro i
-    have h1 := (hi0 (i + i0) (by omega)).2 s hsm
-      (φ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1 ⟨x, hxm⟩)
-    rw [← curvDerivNormSq_localPullMetric (h m (f (ψ (i + i0))) s)
-      (φ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-      (hφ m (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-      0 ⟨x, hxm⟩, FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At] at h1
-    exact h1
-  have hle := le_of_tendsto hlim (Eventually.of_forall hterm)
-  rw [← FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At, curvDerivNormSq_restrictOpen] at hle
-  exact hle
 
 theorem exists_window_pointed_flow_limit_of_isTracedRegion
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -373,7 +318,8 @@ theorem exists_window_pointed_flow_limit_of_isTracedRegion
     rwa [ObservedHistory.riemannianBallOf_scaleMetric_eq _ (hR n)] at hx
   have hRmG : ∀ s ∈ Ioc (-T) 0, ∀ x : P.M,
       Tensor0SBundle.normSq0S (G s) x 4 (metricRm04At (G s) x) ≤ K ^ 2 :=
-    normSq0S_metricRm04At_le_of_local_flow_limit_on_window hf hVmono hVcover hcmono hcT' hψ
+    DifferentialGeometry.Geometry.normSq0S_metricRm04At_le_of_local_flow_limit_on_window
+      hf hVmono hVcover hcmono hcT' hψ
       hconvG fun k => (hRm k).mono fun n hn s hs x =>
         hn s ⟨(neg_le_neg (hcT k).le).trans hs.1, hs.2⟩ x
   have hbase : (∀ n, metricScalarAt ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) =

@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 @[expose] public section
 
@@ -878,6 +880,92 @@ theorem metricWindowSubsequence_of_bounds
   exact
     ⟨exists_metric_subsequence_tendsto_uniformly_on_time_interval
       (I := I) hne K hK beta psiT p gSeq gRef e he hdense L hL hgLip hbdd hlow⟩
+
+omit [Module.Finite ℝ E] in
+omit [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M]
+    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
+    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [SigmaCompactSpace M] in
+theorem metricInner_tendsto
+    [Module.Finite ℝ E]
+    (gk : Nat → SmoothRiemannianMetric I M)
+    (gLim gRef : SmoothRiemannianMetric I M) (x : M)
+    (hconv : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
+      metricDerivNorm (I := I) 0 (gk k) gLim gRef x < ε)
+    (v w : TangentSpace I x) :
+    Filter.Tendsto (fun k => (gk k).inner x v w) Filter.atTop
+      (nhds (gLim.inner x v w)) := by
+  have hmd0 : Filter.Tendsto
+      (fun k => metricDerivNorm (I := I) 0 (gk k) gLim gRef x)
+      Filter.atTop (nhds 0) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    obtain ⟨k0, hk0⟩ := hconv ε hε
+    refine ⟨k0, fun k hk => ?_⟩
+    have hnn : (0 : Real) ≤ metricDerivNorm (I := I) 0 (gk k) gLim gRef x :=
+      Real.sqrt_nonneg _
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
+    exact hk0 k hk
+  have hbound : ∀ k : Nat,
+      dist ((gk k).inner x v w) (gLim.inner x v w)
+        ≤ (Module.finrank Real (TangentSpace I x) : Real)
+            * metricDerivNorm (I := I) 0 (gk k) gLim gRef x
+            * (gRef.inner x (v + w) (v + w) + gRef.inner x v v
+                + gRef.inner x w w) := by
+    intro k
+    rw [Real.dist_eq]
+    exact metricInnerApply_diff_le (I := I) (gk k) gLim gRef x v w
+  have hb : Filter.Tendsto (fun k =>
+      (Module.finrank Real (TangentSpace I x) : Real)
+        * metricDerivNorm (I := I) 0 (gk k) gLim gRef x
+        * (gRef.inner x (v + w) (v + w) + gRef.inner x v v
+            + gRef.inner x w w)) Filter.atTop (nhds 0) := by
+    have hb0 := (hmd0.const_mul
+      ((Module.finrank Real (TangentSpace I x) : Real))).mul_const
+      (gRef.inner x (v + w) (v + w) + gRef.inner x v v + gRef.inner x w w)
+    simpa using hb0
+  rw [tendsto_iff_dist_tendsto_zero]
+  exact squeeze_zero (fun k => dist_nonneg) hbound hb
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [IsManifold I 1 M] [IsManifold I 2 M]
+    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
+    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+theorem metric_limit_hasDerivWithinAt_neg_two_ricci
+    (gSeq : Nat → Real → SmoothRiemannianMetric I M)
+    (β ψ : Real)
+    (gInf : Real → SmoothRiemannianMetric I M)
+    (x : M) (v w : TangentSpace I x)
+    (hderiv : ∃ kd : Nat, ∀ k : Nat, kd ≤ k → ∀ u ∈ Set.Icc β ψ,
+      HasDerivWithinAt (fun s : Real => (gSeq k s).inner x v w)
+        (-2 * ricciTensor (I := I) (gSeq k u) x v w) (Set.Icc β ψ) u)
+    (hinner : ∀ u ∈ Set.Icc β ψ,
+      Filter.Tendsto (fun k => (gSeq k u).inner x v w)
+        Filter.atTop (nhds ((gInf u).inner x v w)))
+    (hRicConvergence : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
+      ∀ u ∈ Set.Icc β ψ,
+        |ricciTensor (I := I) (gSeq k u) x v w
+          - ricciTensor (I := I) (gInf u) x v w| < ε)
+    {t : Real} (ht : t ∈ Set.Icc β ψ) :
+    HasDerivWithinAt (fun s : Real => (gInf s).inner x v w)
+      (-2 * ricciTensor (I := I) (gInf t) x v w) (Set.Icc β ψ) t := by
+  refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+    (convex_Icc β ψ) ht
+    (f := fun k s => (gSeq k s).inner x v w)
+    (f' := fun k u => -2 * ricciTensor (I := I) (gSeq k u) x v w)
+    (g := fun s => (gInf s).inner x v w)
+    (h := fun u => -2 * ricciTensor (I := I) (gInf u) x v w)
+    hderiv hinner ?_
+  intro ε hε
+  obtain ⟨k0, hk0⟩ := hRicConvergence (ε / 2) (by positivity)
+  refine ⟨k0, fun k hk u hu => ?_⟩
+  have h1 := hk0 k hk u hu
+  rw [Real.norm_eq_abs]
+  have hfactor : -2 * ricciTensor (I := I) (gSeq k u) x v w
+      - -2 * ricciTensor (I := I) (gInf u) x v w
+      = -2 * (ricciTensor (I := I) (gSeq k u) x v w
+          - ricciTensor (I := I) (gInf u) x v w) := by ring
+  rw [hfactor, abs_mul, show |(-2 : Real)| = 2 by norm_num]
+  linarith
 
 end CheegerGromovCompactness
 end DifferentialGeometry

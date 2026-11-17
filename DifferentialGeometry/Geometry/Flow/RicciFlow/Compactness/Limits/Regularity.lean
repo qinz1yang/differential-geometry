@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.Convergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section
@@ -18,7 +20,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-open Bundle
+open _root_.Bundle
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -49,165 +51,6 @@ private theorem continuousOn_subtype_prod
       {q : {a : α // a ∈ s} × β | q.2 ∈ t} :=
   hf.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
     (fun q hq => ⟨q.1.2, hq⟩)
-
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem chartGramBound_contOn
-    (gRef : SmoothRiemannianMetric I M) (x₀ : M)
-    (i j : Fin (Module.finrank Real E)) :
-    ContinuousOn (fun x : M =>
-      Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x))
-        * Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)))
-      (trivializationAt E (TangentSpace I) x₀).baseSet := by
-  have hii : ContinuousOn (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x₀ x i i)
-      (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) gRef x₀ i i).continuousOn
-  have hjj : ContinuousOn (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gRef x₀ x j j)
-      (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) gRef x₀ j j).continuousOn
-  exact (Real.continuous_sqrt.comp_continuousOn hii).mul
-    (Real.continuous_sqrt.comp_continuousOn hjj)
-
-omit [SigmaCompactSpace M] in
-theorem chartGram_sub_le
-    (gRef u u' : SmoothRiemannianMetric I M) (x₀ x : M)
-    (i j : Fin (Module.finrank Real E)) :
-    |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x₀ x i j - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x₀ x i j|
-      ≤ metricDerivNorm (I := I) 0 u u' gRef x
-        * (Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x))
-          * Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x))) := by
-  classical
-  have hentry : DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u x₀ x i j - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) u' x₀ x i j
-      = (metricDiffCovDerivAt (I := I) 0 u u' gRef x)
-          ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x] := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    have hu := Tensor0SBundle.metricTensorField_apply (I := I) u x
-      (fun a => (![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x,
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x] : Fin 2 → TangentSpace I x) a)
-    have hu' := Tensor0SBundle.metricTensorField_apply (I := I) u' x
-      (fun a => (![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x,
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x] : Fin 2 → TangentSpace I x) a)
-    simp only [metricDiffCovDerivAt]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hu hu'
-    change u.inner x _ _ - u'.inner x _ _
-      = (metricCovDeriv (I := I) u gRef 0 x) _ - (metricCovDeriv (I := I) u' gRef 0 x) _
-    rw [show (metricCovDeriv (I := I) u gRef 0 x)
-          = Tensor0SBundle.metricTensorField (I := I) u x from rfl,
-      show (metricCovDeriv (I := I) u' gRef 0 x)
-          = Tensor0SBundle.metricTensorField (I := I) u' x from rfl,
-      hu, hu']
-  rw [hentry]
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gRef x
-  have h := abs_apply_le_sqrt_normSq0S (I := I) (g := gRef) (x := x) (s := 2)
-    basis hON (metricDiffCovDerivAt (I := I) 0 u u' gRef x)
-    ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x]
-  refine h.trans (le_of_eq ?_)
-  rw [Fin.prod_univ_two]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rfl
-
-omit [SigmaCompactSpace M] in
-theorem chartGramLim_contOn
-    [LocallyCompactSpace M]
-    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
-    (gInf : ℝ → SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M) (β ψ : ℝ)
-    (hconv : ∀ K : Set M, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-      ∀ t ∈ Set.Icc β ψ, ∀ x ∈ K,
-        metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x < ε)
-    (x₀ : M) (i j : Fin (Module.finrank Real E))
-    (hkcont : ∀ k : ℕ, ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
-      (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    ContinuousOn (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
-      (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-  classical
-  intro p₀ hp₀
-  obtain ⟨hp₀t, hp₀x⟩ := hp₀
-  obtain ⟨K, hKc, hKint, hKsub⟩ := exists_compact_subset
-    (trivializationAt E (TangentSpace I) x₀).open_baseSet hp₀x
-  have hKne : K.Nonempty := ⟨p₀.2, interior_subset hKint⟩
-  set c : M → ℝ := fun x =>
-    Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x))
-      * Real.sqrt (gRef.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)) with hc
-  have hcnonneg : ∀ x : M, 0 ≤ c x := fun x =>
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  obtain ⟨z, hzK, hz⟩ := hKc.exists_isMaxOn hKne
-    ((chartGramBound_contOn (I := I) gRef x₀ i j).mono hKsub)
-  set Cb : ℝ := c z with hCb
-  have hCb0 : 0 ≤ Cb := hcnonneg z
-  have hzle : ∀ x ∈ K, c x ≤ Cb := fun x hx => isMaxOn_iff.mp hz x hx
-  have htu : TendstoUniformlyOn
-      (fun (k : ℕ) (p : ℝ × M) => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
-      atTop (Set.Icc β ψ ×ˢ K) := by
-    rw [Metric.tendstoUniformlyOn_iff]
-    intro ε hε
-    obtain ⟨k0, hk0⟩ := hconv K hKc (ε / (Cb + 1)) (by positivity)
-    filter_upwards [Filter.eventually_ge_atTop k0] with k hk
-    rintro ⟨t, x⟩ ⟨ht, hx⟩
-    have hd : metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x ≤ ε / (Cb + 1) :=
-      (hk0 k hk t ht x hx).le
-    have hcs := chartGram_sub_le (I := I) gRef (gSeq k t) (gInf t) x₀ x i j
-    calc dist (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf t) x₀ x i j)
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k t) x₀ x i j)
-        = |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k t) x₀ x i j
-            - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf t) x₀ x i j| := by
-          rw [Real.dist_eq, abs_sub_comm]
-      _ ≤ metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x * c x := hcs
-      _ ≤ (ε / (Cb + 1)) * Cb := by
-          exact mul_le_mul hd (hzle x hx) (hcnonneg x) (by positivity)
-      _ < (ε / (Cb + 1)) * (Cb + 1) := by
-          have hpos : 0 < ε / (Cb + 1) := by positivity
-          exact mul_lt_mul_of_pos_left (by linarith) hpos
-      _ = ε := div_mul_cancel₀ ε (by positivity)
-  have hcOn : ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gInf p.1) x₀ p.2 i j)
-      (Set.Icc β ψ ×ˢ K) :=
-    htu.continuousOn (Filter.Eventually.of_forall (fun k =>
-      (hkcont k).mono (Set.prod_mono le_rfl hKsub))).frequently
-  have hmem : Set.Icc β ψ ×ˢ K
-      ∈ 𝓝[Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet] p₀ := by
-    have hnhds : (Set.univ ×ˢ interior K : Set (ℝ × M)) ∈ 𝓝 p₀ :=
-      prod_mem_nhds Filter.univ_mem (isOpen_interior.mem_nhds hKint)
-    refine Filter.mem_of_superset
-      (inter_mem_nhdsWithin _ hnhds) ?_
-    rintro ⟨t, x⟩ ⟨⟨ht, _⟩, _, hxK⟩
-    exact ⟨ht, interior_subset hxK⟩
-  exact (hcOn.continuousWithinAt
-    ⟨hp₀t, interior_subset hKint⟩).mono_of_mem_nhdsWithin hmem
-
-omit [SigmaCompactSpace M] in
-theorem metricTensorContLim
-    [LocallyCompactSpace M]
-    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
-    (gInf : ℝ → SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M) (β ψ : ℝ)
-    (hconv : ∀ K : Set M, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-      ∀ t ∈ Set.Icc β ψ, ∀ x ∈ K,
-        metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x < ε)
-    (hkcont : ∀ (k : ℕ) (x₀ : M) (i j : Fin (Module.finrank Real E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
-      (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
-      (I := I) (M := M) 2 (Set.Icc β ψ)
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (gInf t) x) := by
-  apply metricTensorCont_of_chartGram (I := I) (K := Set.Icc β ψ) gInf
-  intro x₀ i j
-  have hlim := chartGramLim_contOn (I := I) gSeq gInf gRef β ψ hconv x₀ i j
-    (fun k => hkcont k x₀ i j)
-  have hincl : ContinuousOn
-      (fun q : {t : ℝ // t ∈ Set.Icc β ψ} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ Set.Icc β ψ} × M |
-        q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-  have h := hlim.comp hincl (fun q hq => ⟨q.1.2, hq⟩)
-  exact h
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 private theorem metricCLMSection_Ioo
@@ -1377,7 +1220,11 @@ theorem gramPDE
     have hd := hk₀ k hk u hu
     rw [Real.dist_eq] at hd
     simpa only [f', h, abs_sub_comm] using hd
-  exact hasDeriv_lim_tail (convex_Icc β ψ) ht f f' g h hderiv hfg huniform
+  refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+    (convex_Icc β ψ) ht (f := f) (f' := f') (g := g) (h := h) hderiv hfg ?_
+  intro ε hε
+  obtain ⟨k₀, hk₀⟩ := huniform ε hε
+  exact ⟨k₀, fun k hk u hu => by simpa only [Real.norm_eq_abs] using hk₀ k hk u hu⟩
 
 omit [CompleteSpace E] [NeZero (Module.finrank Real E)] in
 private theorem gramModel_to_mfld

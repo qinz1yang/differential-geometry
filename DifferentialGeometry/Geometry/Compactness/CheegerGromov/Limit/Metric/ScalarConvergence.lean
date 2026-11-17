@@ -1,6 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ChartGramRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
@@ -208,5 +215,192 @@ theorem tendsto_metricScalarAt_inverse_sub_of_chain_pullback_convergence
     (metricScalarAt (I := I) (g (φ k)) (Φ k ((Φ k).symm (y k)))) < ε at hb
   rw [hforward] at hb
   simpa only [Real.dist_eq, sub_zero, abs_sub_comm] using hb
+
+theorem tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
+    [IsManifold I ∞ M] [SigmaCompactSpace M]
+    (R : SmoothRiemannianMetric I M)
+    {gSeq : ℕ → ℝ → SmoothRiemannianMetric I M}
+    {gInf : ℝ → SmoothRiemannianMetric I M}
+    {β ψ : ℝ} {K : Set M} (hK : IsCompact K)
+    (lam B : ℝ) (hlam : 0 < lam)
+    (hlowSeq : ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc β ψ →
+      ∀ x ∈ K, ∀ v : TangentSpace I x,
+        lam * R.inner x v v ≤ (gSeq k t).inner x v v)
+    (hlowInf : ∀ (t : ℝ), t ∈ Set.Icc β ψ →
+      ∀ x ∈ K, ∀ v : TangentSpace I x,
+        lam * R.inner x v v ≤ (gInf t).inner x v v)
+    (hbddSeq : ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc β ψ →
+      ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
+        metricCovDerivNorm (I := I) a (gSeq k t) R x ≤ B)
+    (hbddInf : ∀ t : ℝ, t ∈ Set.Icc β ψ →
+      ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
+        metricCovDerivNorm (I := I) a (gInf t) R x ≤ B)
+    (hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc β ψ →
+      metricDerivNormSupOn (I := I) K 2 (gSeq k t) (gInf t) R < ε) :
+    TendstoUniformlyOn
+      (fun k (q : ℝ × M) => metricScalarAt (I := I) (gSeq k q.1) q.2)
+      (fun q : ℝ × M => metricScalarAt (I := I) (gInf q.1) q.2)
+      Filter.atTop (Set.Icc β ψ ×ˢ K) := by
+  classical
+  obtain ⟨C, hC, hbound⟩ :=
+    exists_abs_metricScalarAt_sub_le (I := I) R hK lam B hlam
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε hε
+  let δ : ℝ := ε / (3 * C + 1)
+  have hden : 0 < 3 * C + 1 := by positivity
+  have hδ : 0 < δ := div_pos hε hden
+  filter_upwards [hconv δ hδ, hbddSeq] with k hk hB
+  rintro ⟨t, x⟩ ⟨ht, hx⟩
+  have hsum :
+      (∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x) ≤
+        3 * δ := by
+    calc
+      (∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x)
+          ≤ ∑ _a ∈ Finset.range 3, δ :=
+            Finset.sum_le_sum fun a ha =>
+              ((derivNorm_le_sup (I := I) hK
+                (Nat.le_of_lt_succ (Finset.mem_range.mp ha))
+                (gSeq k t) (gInf t) R hx).trans_lt (hk t ht)).le
+      _ = 3 * δ := by norm_num
+  have hlocal := hbound (gSeq k t) (gInf t)
+    (fun y hy v => hlowSeq k t ht y hy v)
+    (fun y hy v => hlowInf t ht y hy v)
+    (fun y hy a ha => hB t ht y hy a ha)
+    (fun y hy a ha => hbddInf t ht y hy a ha) x hx
+  have hδEq : δ * (3 * C + 1) = ε := by
+    dsimp only [δ]
+    exact div_mul_cancel₀ ε (ne_of_gt hden)
+  have hδC : C * (3 * δ) < ε := by
+    have hδ0 : 0 < δ := hδ
+    nlinarith [hδ0, hC, hδEq]
+  have hmetric :
+      |metricScalarAt (I := I) (gSeq k t) x - metricScalarAt (I := I) (gInf t) x| < ε :=
+    hlocal.trans_lt ((mul_le_mul_of_nonneg_left hsum hC.le).trans_lt hδC)
+  change dist (metricScalarAt (I := I) (gInf t) x)
+    (metricScalarAt (I := I) (gSeq k t) x) < ε
+  simpa only [Real.dist_eq, abs_sub_comm] using hmetric
+
+section MetricTensorContinuity
+
+variable [CompleteSpace E]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+variable [IsManifold I 1 M]
+
+omit [I.Boundaryless] in
+omit [SigmaCompactSpace M] in
+theorem metricTensorContLim
+    [LocallyCompactSpace M]
+    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
+    (gInf : ℝ → SmoothRiemannianMetric I M)
+    (gRef : SmoothRiemannianMetric I M) (β ψ : ℝ)
+    (hconv : ∀ K : Set M, IsCompact K → ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
+      ∀ t ∈ Set.Icc β ψ, ∀ x ∈ K,
+        metricDerivNorm (I := I) 0 (gSeq k t) (gInf t) gRef x < ε)
+    (hkcont : ∀ (k : ℕ) (x₀ : M) (i j : Fin (Module.finrank Real E)), ContinuousOn
+      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gSeq k p.1) x₀ p.2 i j)
+      (Set.Icc β ψ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
+    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet
+      (I := I) (M := M) 2 (Set.Icc β ψ)
+      (fun t x => Tensor0SBundle.metricTensorField (I := I) (gInf t) x) := by
+  apply metricTensorCont_of_chartGram (I := I) (K := Set.Icc β ψ) gInf
+  intro x₀ i j
+  have hlim := chartGramLim_contOn (I := I) gSeq gInf gRef β ψ hconv x₀ i j
+    (fun k => hkcont k x₀ i j)
+  have hincl : ContinuousOn
+      (fun q : {t : ℝ // t ∈ Set.Icc β ψ} × M => ((q.1 : ℝ), q.2))
+      {q : {t : ℝ // t ∈ Set.Icc β ψ} × M |
+        q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} :=
+    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+  have h := hlim.comp hincl (fun q hq => ⟨q.1.2, hq⟩)
+  exact h
+
+end MetricTensorContinuity
+
+section LocalFlowLimitBaseScalar
+
+universe u
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel)
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact
+
+private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+
+theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    {f : ℕ → ℕ} (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
+    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
+    {V : ℕ → Opens P.M} {N : ℕ → ℕ}
+    (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
+    {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)}
+    (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
+      ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
+    {c : ℕ → ℝ} (hc0 : 0 ≤ c 0) {G : ℝ → SmoothRiemannianMetric ThreeModel P.M}
+    (hG0 : G 0 = P.metric) {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
+    (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
+      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
+        metricDerivNormSupOn K p
+          (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
+          ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
+    (hW0 : ∀ᶠ n in atTop, ∀ z : W 0 n,
+      metricScalarAt (h 0 n 0) z = metricScalarAt (X.obj n).metric z)
+    {a : ℝ} (hbase : ∀ n, metricScalarAt (X.obj n).metric (X.obj n).basepoint = a) :
+    metricScalarAt P.metric P.basepoint = a := by
+  have hmem : P.basepoint ∈ (V 0 : Set P.M) := by
+    rw [hV 0]
+    change riemannianEDistOf P.metric P.basepoint P.basepoint < _
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (by norm_num)
+  let x₀ : V 0 := ⟨P.basepoint, hmem⟩
+  obtain ⟨i0, hi0⟩ := eventually_atTop.mp
+    (hψ.tendsto_atTop.eventually (eventually_ge_atTop (N 0)))
+  have hN0 : ∀ i, N 0 ≤ ψ (i + i0) := fun i => hi0 (i + i0) (Nat.le_add_left _ _)
+  let g : ℕ → SmoothRiemannianMetric ThreeModel (V 0) := fun i =>
+    localPullMetric (h 0 (f (ψ (i + i0))) 0) (φ 0 (ψ (i + i0)) (hN0 i))
+      (hφ 0 (ψ (i + i0)) (hN0 i))
+  have hconv' : ∀ K : Set (V 0), IsCompact K → ∀ e : ℝ, 0 < e → ∀ᶠ i in atTop,
+      metricDerivNormSupOn K 2 (g i) ((G 0).restrictOpen (V 0))
+        (P.metric.restrictOpen (V 0)) < e := by
+    intro K hK e he
+    obtain ⟨j₀, hj₀⟩ := hconv 0 K hK 2 e he
+    filter_upwards [eventually_ge_atTop j₀] with i hi
+    obtain ⟨hi', hbound⟩ := hj₀ (i + i0) (by omega)
+    exact hbound 0 ⟨neg_nonpos.mpr hc0, le_rfl⟩
+  let _ : LocallyCompactSpace (V 0) := Manifold.locallyCompact_of_finiteDimensional ThreeModel
+  obtain ⟨Klim, hKlim, hKlimx⟩ := exists_compact_mem_nhds x₀
+  have hcp : MetricCPConvergenceOn Klim 2 g ((G 0).restrictOpen (V 0))
+      (P.metric.restrictOpen (V 0)) := fun e he =>
+    eventually_atTop.mp (hconv' Klim hKlim e he)
+  have hlim := (hcp.tendstoUniformlyOn_metricScalarAt hKlim).tendsto_comp
+    (metricScalar_smooth ((G 0).restrictOpen (V 0))).continuous.continuousWithinAt
+    (tendsto_nhdsWithin_iff.mpr ⟨tendsto_const_nhds, tendsto_const_nhds.eventually_mem hKlimx⟩)
+  have hG0' : metricScalarAt ((G 0).restrictOpen (V 0)) x₀ =
+      metricScalarAt P.metric P.basepoint := by
+    rw [metricScalarAt_restrictOpen, hG0]
+  rw [hG0'] at hlim
+  have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
+  have hev : ∀ᶠ i in atTop, metricScalarAt (g i) x₀ = a := by
+    filter_upwards [(hfψ.comp (tendsto_add_atTop_nat i0)).eventually hW0] with i hW
+    have hW' : ∀ z : W 0 (f (ψ (i + i0))), metricScalarAt (h 0 (f (ψ (i + i0))) 0) z =
+        metricScalarAt (X.obj (f (ψ (i + i0)))).metric z := hW
+    have hb : F.map (ψ (i + i0)) (x₀ : P.M) = (X.obj (f (ψ (i + i0)))).basepoint :=
+      F.basepoint_map (ψ (i + i0))
+    change metricScalarAt (localPullMetric (h 0 (f (ψ (i + i0))) 0) (φ 0 (ψ (i + i0)) (hN0 i))
+      (hφ 0 (ψ (i + i0)) (hN0 i))) x₀ = a
+    rw [metricScalarAt_localPull, hW', hφF, hb]
+    exact hbase _
+  exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm))
+
+end LocalFlowLimitBaseScalar
 
 end DifferentialGeometry.CheegerGromovCompactness

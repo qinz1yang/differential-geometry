@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Topology.UniformConvergence
@@ -27,71 +28,6 @@ variable {X : PointedFlowSeq (I := I)}
 variable {P : PointedRiemannianManifold (I := I)}
 variable {subseq : ℕ → ℕ}
 variable (Φ : PointedCGHMaps (I := I) X P subseq)
-
-theorem tendstoUniformlyOn_metricScalarAt_of_uniform_bounds
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M]
-    (R : SmoothRiemannianMetric I M)
-    {gSeq : ℕ → ℝ → SmoothRiemannianMetric I M}
-    {gInf : ℝ → SmoothRiemannianMetric I M}
-    {β ψ : ℝ} {K : Set M} (hK : IsCompact K)
-    (lam B : ℝ) (hlam : 0 < lam)
-    (hlowSeq : ∀ (k : ℕ) (t : ℝ), t ∈ Set.Icc β ψ →
-      ∀ x ∈ K, ∀ v : TangentSpace I x,
-        lam * R.inner x v v ≤ (gSeq k t).inner x v v)
-    (hlowInf : ∀ (t : ℝ), t ∈ Set.Icc β ψ →
-      ∀ x ∈ K, ∀ v : TangentSpace I x,
-        lam * R.inner x v v ≤ (gInf t).inner x v v)
-    (hbddSeq : ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc β ψ →
-      ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
-        metricCovDerivNorm (I := I) a (gSeq k t) R x ≤ B)
-    (hbddInf : ∀ t : ℝ, t ∈ Set.Icc β ψ →
-      ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
-        metricCovDerivNorm (I := I) a (gInf t) R x ≤ B)
-    (hconv : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in Filter.atTop, ∀ t : ℝ, t ∈ Set.Icc β ψ →
-      metricDerivNormSupOn (I := I) K 2 (gSeq k t) (gInf t) R < ε) :
-    TendstoUniformlyOn
-      (fun k (q : ℝ × M) => metricScalarAt (I := I) (gSeq k q.1) q.2)
-      (fun q : ℝ × M => metricScalarAt (I := I) (gInf q.1) q.2)
-      Filter.atTop (Set.Icc β ψ ×ˢ K) := by
-  classical
-  obtain ⟨C, hC, hbound⟩ :=
-    exists_abs_metricScalarAt_sub_le (I := I) R hK lam B hlam
-  rw [Metric.tendstoUniformlyOn_iff]
-  intro ε hε
-  let δ : ℝ := ε / (3 * C + 1)
-  have hden : 0 < 3 * C + 1 := by positivity
-  have hδ : 0 < δ := div_pos hε hden
-  filter_upwards [hconv δ hδ, hbddSeq] with k hk hB
-  rintro ⟨t, x⟩ ⟨ht, hx⟩
-  have hsum :
-      (∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x) ≤
-        3 * δ := by
-    calc
-      (∑ a ∈ Finset.range 3, metricDerivNorm (I := I) a (gSeq k t) (gInf t) R x)
-          ≤ ∑ _a ∈ Finset.range 3, δ :=
-            Finset.sum_le_sum fun a ha =>
-              ((derivNorm_le_sup (I := I) hK
-                (Nat.le_of_lt_succ (Finset.mem_range.mp ha))
-                (gSeq k t) (gInf t) R hx).trans_lt (hk t ht)).le
-      _ = 3 * δ := by norm_num
-  have hlocal := hbound (gSeq k t) (gInf t)
-    (fun y hy v => hlowSeq k t ht y hy v)
-    (fun y hy v => hlowInf t ht y hy v)
-    (fun y hy a ha => hB t ht y hy a ha)
-    (fun y hy a ha => hbddInf t ht y hy a ha) x hx
-  have hδEq : δ * (3 * C + 1) = ε := by
-    dsimp only [δ]
-    exact div_mul_cancel₀ ε (ne_of_gt hden)
-  have hδC : C * (3 * δ) < ε := by
-    have hδ0 : 0 < δ := hδ
-    nlinarith [hδ0, hC, hδEq]
-  have hmetric :
-      |metricScalarAt (I := I) (gSeq k t) x - metricScalarAt (I := I) (gInf t) x| < ε :=
-    hlocal.trans_lt ((mul_le_mul_of_nonneg_left hsum hC.le).trans_lt hδC)
-  change dist (metricScalarAt (I := I) (gInf t) x)
-    (metricScalarAt (I := I) (gSeq k t) x) < ε
-  simpa only [Real.dist_eq, abs_sub_comm] using hmetric
 
 theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
     (R : letI : TopologicalSpace P.M := P.topology

@@ -46,8 +46,14 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.hasDerivAt_of_uniforml
     rw [hfactor, abs_mul]
     norm_num only [abs_of_neg (by norm_num : (-2 : ℝ) < 0), neg_neg]
     linarith
-  have hlimit := hasDeriv_lim_tail (convex_Icc a b) ⟨hat.le, htb.le⟩
-    f (fun i s => -2 * r i s) g (fun s => -2 * R s) hderiv hvalue hunif
+  have hlimit : HasDerivWithinAt g (-2 * R t) (Set.Icc a b) t := by
+    refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+      (convex_Icc a b) ⟨hat.le, htb.le⟩
+      (f := f) (f' := fun i s => -2 * r i s) (g := g) (h := fun s => -2 * R s)
+      hderiv hvalue ?_
+    intro eps heps
+    obtain ⟨i0, hi0⟩ := hunif eps heps
+    exact ⟨i0, fun i hi s hs => by simpa only [Real.norm_eq_abs] using hi0 i hi s hs⟩
   exact hlimit.hasDerivAt (Icc_mem_nhds hat htb)
 
 theorem slabComparison_metric_hasDerivAt

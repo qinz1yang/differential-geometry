@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ChartGramRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
 

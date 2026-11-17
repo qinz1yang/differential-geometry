@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ChartGramRegularity
 
 @[expose] public section
 
@@ -9,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
