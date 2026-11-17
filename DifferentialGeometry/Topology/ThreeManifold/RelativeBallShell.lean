@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 abbrev RelativeBallShell.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RelativeBallShell.S2 := sphere (0 : RelativeBallShell.E3) 1
-abbrev RelativeBallShell.CI := (𝓡 2).prod (𝓡∂ 1)
+abbrev RelativeBallShell.BoundaryCollarModel := (𝓡 2).prod (𝓡∂ 1)
 
 private theorem frontier_closed_sdiff_interior_of_subset_interior
     {X : Type*} [TopologicalSpace X] {U K : Set X}
@@ -48,7 +48,7 @@ private theorem exists_parametrized_embeddedBallShell
     ∃ (e : PartialEquiv (RelativeBallShell.S2 × unitInterval) RelativeBallShell.E3)
       (η : Diffeomorph (𝓡 2) (𝓡 2) RelativeBallShell.S2 RelativeBallShell.S2 ∞),
       e.source = univ ∧ e.target = closedBall (0 : RelativeBallShell.E3) 1 \ B '' ball (0 : RelativeBallShell.E3) 1 ∧
-      ContMDiff RelativeBallShell.CI (𝓡 3) ∞ e ∧ ContMDiffOn (𝓡 3) RelativeBallShell.CI ∞ e.symm e.target ∧
+      ContMDiff RelativeBallShell.BoundaryCollarModel (𝓡 3) ∞ e ∧ ContMDiffOn (𝓡 3) RelativeBallShell.BoundaryCollarModel ∞ e.symm e.target ∧
       (∀ z : RelativeBallShell.S2, e (z, 0) = f z) ∧ ∀ z : RelativeBallShell.S2, e (η z, 1) = z.val := by
   let _ : Fact (Module.finrank ℝ RelativeBallShell.E3 = 2 + 1) := ⟨by simp [RelativeBallShell.E3]⟩
   let v : RelativeBallShell.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
@@ -90,7 +90,7 @@ theorem exists_smooth_nested_ball_shell_with_boundary
     ∃ (e : PartialEquiv (RelativeBallShell.S2 × unitInterval) M)
       (η : Diffeomorph (𝓡 2) (𝓡 2) RelativeBallShell.S2 RelativeBallShell.S2 ∞),
       e.source = univ ∧ e.target = C '' closedBall (0 : RelativeBallShell.E3) 1 \ B '' ball (0 : RelativeBallShell.E3) 1 ∧
-      ContMDiff RelativeBallShell.CI (𝓡 3) ∞ e ∧ ContMDiffOn (𝓡 3) RelativeBallShell.CI ∞ e.symm e.target ∧
+      ContMDiff RelativeBallShell.BoundaryCollarModel (𝓡 3) ∞ e ∧ ContMDiffOn (𝓡 3) RelativeBallShell.BoundaryCollarModel ∞ e.symm e.target ∧
       (∀ z : RelativeBallShell.S2, e (z, 0) = f z) ∧ ∀ z : RelativeBallShell.S2, e (η z, 1) = C z.val := by
   have hinside : range f ⊆ C '' ball (0 : RelativeBallShell.E3) 1 :=
     hBf ▸ (image_mono sphere_subset_closedBall).trans hnested
@@ -154,11 +154,11 @@ theorem exists_smooth_nested_ball_shell_with_boundary
       rintro ⟨y, hy, hB₀yz⟩
       apply hxB
       exact ⟨y, hy, (hcancel y (ball_subset_closedBall hy)).symm.trans (congrArg C hB₀yz)⟩
-  have he : ContMDiff RelativeBallShell.CI (𝓡 3) ∞ e := by
+  have he : ContMDiff RelativeBallShell.BoundaryCollarModel (𝓡 3) ∞ e := by
     apply contMDiffOn_univ.mp
     exact C.contMDiffOn_toFun.comp he₀.contMDiffOn
       (fun p _ => he₀C (e₀.map_source (he₀s ▸ mem_univ p)))
-  have hei : ContMDiffOn (𝓡 3) RelativeBallShell.CI ∞ e.symm e.target :=
+  have hei : ContMDiffOn (𝓡 3) RelativeBallShell.BoundaryCollarModel ∞ e.symm e.target :=
     he₀i.comp (C.contMDiffOn_invFun.mono (fun _ hx => hx.1)) (fun _ hx => hx.2)
   refine ⟨e, η, hes, het, he, hei, ?_, ?_⟩
   · intro z
@@ -186,7 +186,7 @@ theorem exists_smooth_ball_shell_of_compact_regular_sphere_frontier
       B '' sphere (0 : RelativeBallShell.E3) 1 = range f ∧
       (∀ z : RelativeBallShell.S2, B (β z).val = f z) ∧
       e.source = univ ∧ e.target = C '' closedBall (0 : RelativeBallShell.E3) 1 \ interior K ∧
-      ContMDiff RelativeBallShell.CI (𝓡 3) ∞ e ∧ ContMDiffOn (𝓡 3) RelativeBallShell.CI ∞ e.symm e.target ∧
+      ContMDiff RelativeBallShell.BoundaryCollarModel (𝓡 3) ∞ e ∧ ContMDiffOn (𝓡 3) RelativeBallShell.BoundaryCollarModel ∞ e.symm e.target ∧
       (∀ z : RelativeBallShell.S2, e (z, 0) = f z) ∧ ∀ z : RelativeBallShell.S2, e (η z, 1) = C z.val := by
   have hneK : K.Nonempty := by
     let z : RelativeBallShell.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩

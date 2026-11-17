@@ -29,7 +29,7 @@ abbrev Oriented.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Oriented.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Oriented.S2 := Metric.sphere (0 : Oriented.E3) 1
 abbrev Oriented.S3 := Metric.sphere (0 : Oriented.E4) 1
-abbrev Oriented.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev Oriented.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 private theorem exists_orientation_diffeomorph_pullback {M N : Type*}
     [TopologicalSpace M] [ChartedSpace Oriented.E3 M] [IsManifold (𝓡 3) ∞ M]
@@ -55,8 +55,8 @@ variable (P : Oriented.S3) (a : Oriented.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Oriented.
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
-  (hJ : ContMDiff Oriented.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-  (hJi : ContMDiff Oriented.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+  (hJ : ContMDiff Oriented.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+  (hJi : ContMDiff Oriented.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
 
 theorem exists_sphereSelfAttachment_oriented_diffeomorph :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget

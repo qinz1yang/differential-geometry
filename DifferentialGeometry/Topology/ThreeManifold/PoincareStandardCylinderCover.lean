@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 abbrev PoincareStandardCylinderCover.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PoincareStandardCylinderCover.S2 := Metric.sphere (0 : PoincareStandardCylinderCover.E3) 1
-abbrev PoincareStandardCylinderCover.CI := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PoincareStandardCylinderCover.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 universe u
 variable {M N : ConnectedClosedOrientedManifold.{u} 3}
@@ -26,7 +26,7 @@ theorem isPoincareStandard_of_outer_caps_cylinder_cover
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) N.Carrier P ∞)
-    (T : PartialDiffeomorph PoincareStandardCylinderCover.CI (𝓡 3) (PoincareStandardCylinderCover.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph PoincareStandardCylinderCover.CollarModel (𝓡 3) (PoincareStandardCylinderCover.S2 × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)

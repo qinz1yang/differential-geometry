@@ -34,7 +34,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.DoubleCylinder
 
-abbrev DoubleCylinderClosing.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev DoubleCylinderClosing.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -42,9 +42,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_mappingTorus_diffeomorph_of_opposite_slabs
     (J : SphereMappingTorusIsotopy)
-    (hJ : ContMDiff DoubleCylinderClosing.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff DoubleCylinderClosing.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (A P : PartialDiffeomorph DoubleCylinderClosing.IC I (SphereTwo × ℝ) M ∞)
+    (hJ : ContMDiff DoubleCylinderClosing.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff DoubleCylinderClosing.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (A P : PartialDiffeomorph DoubleCylinderClosing.CollarModel I (SphereTwo × ℝ) M ∞)
     (η κ : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo)
     (hmonodromy : J.target = κ.symm.trans η)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
@@ -54,17 +54,17 @@ theorem exists_mappingTorus_diffeomorph_of_opposite_slabs
     (hmeet : A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
       P '' (univ ×ˢ ({0} : Set ℝ)) ∪ P '' (univ ×ˢ ({1} : Set ℝ)))
     (hcover : A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1) = univ) :
-    ∃ K : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderClosing.IC,DoubleCylinderClosing.IC⟯ (SphereTwo × ℝ),
+    ∃ K : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderClosing.CollarModel,DoubleCylinderClosing.CollarModel⟯ (SphereTwo × ℝ),
       K '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 ∧
       (∀ z : SphereTwo, K (z,0) = (η.symm z,1)) ∧
       (∀ z : SphereTwo, K (z,1) = (η.symm z,0)) ∧
       (∀ z : SphereTwo, (fun q => A (K q)) =ᶠ[𝓝 (z,0)] (fun q => P (q.1,-q.2))) ∧
       (∀ z : SphereTwo, (fun q => A (K q)) =ᶠ[𝓝 (z,1)] (fun q => P (J.target.symm q.1,2-q.2))) ∧
       let _ := sphereMappingTorusChartedSpace J.flatten
-      ∃ D : M ≃ₘ⟮I,DoubleCylinderClosing.IC⟯ SphereMappingTorus J.target,
+      ∃ D : M ≃ₘ⟮I,DoubleCylinderClosing.CollarModel⟯ SphereMappingTorus J.target,
         (∀ p : Cylinder, D (A (K (p.1,p.2.val))) = bandToMappingTorus J.target p) ∧
         ∀ p : Cylinder, D (P (p.1,p.2.val)) = coreToMappingTorus J.target p := by
-  let R : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderClosing.IC,DoubleCylinderClosing.IC⟯ (SphereTwo × ℝ) :=
+  let R : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderClosing.CollarModel,DoubleCylinderClosing.CollarModel⟯ (SphereTwo × ℝ) :=
     (η.symm.prodCongr (Diffeomorph.refl 𝓘(ℝ) ℝ ∞)).trans
       (Diffeomorph.fiberwiseAffine (fun _ => (1:ℝ)) (fun _ => (-1:ℝ))
         contMDiff_const contMDiff_const (fun _ => by norm_num))
@@ -115,7 +115,7 @@ theorem exists_mappingTorus_diffeomorph_of_opposite_slabs
   · exact hD
 
 theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_opposite_slabs
-    (A P : PartialDiffeomorph DoubleCylinderClosing.IC I (SphereTwo × ℝ) M ∞)
+    (A P : PartialDiffeomorph DoubleCylinderClosing.CollarModel I (SphereTwo × ℝ) M ∞)
     (η κ : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo)
     (hdegree : Manifold.sphereDiffeomorphDegree (κ.symm.trans η) = 1)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
@@ -137,7 +137,7 @@ theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M]
     (o : Manifold.SmoothOrientation (𝓡 3) M)
-    (A P : PartialDiffeomorph DoubleCylinderClosing.IC (𝓡 3) (SphereTwo × ℝ) M ∞)
+    (A P : PartialDiffeomorph DoubleCylinderClosing.CollarModel (𝓡 3) (SphereTwo × ℝ) M ∞)
     (η κ : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
     (hP : univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source)
@@ -147,7 +147,7 @@ theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs
       P '' (univ ×ˢ ({0} : Set ℝ)) ∪ P '' (univ ×ˢ ({1} : Set ℝ)))
     (hcover : A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1) = univ) :
     Nonempty (M ≃ₘ⟮𝓡 3,(𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) := by
-  let R : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderClosing.IC,DoubleCylinderClosing.IC⟯ (SphereTwo × ℝ) :=
+  let R : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderClosing.CollarModel,DoubleCylinderClosing.CollarModel⟯ (SphereTwo × ℝ) :=
     (η.symm.prodCongr (Diffeomorph.refl 𝓘(ℝ) ℝ ∞)).trans
       (Diffeomorph.fiberwiseAffine (fun _ => (1:ℝ)) (fun _ => (-1:ℝ))
         contMDiff_const contMDiff_const (fun _ => by norm_num))

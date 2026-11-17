@@ -29,7 +29,7 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 abbrev ConnectedSumSmooth.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ConnectedSumSmooth.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev ConnectedSumSmooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
@@ -65,15 +65,15 @@ def smoothSelfAttachmentConnectedSum : SmoothSelfAttachment c' d' hcd' b := by
       (SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) :=
     isLocalDiffeomorph_pullback_of_comp H _
       (selfAttachmentConnectedSumHomeomorph_core_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he')
-  have hband : IsLocalDiffeomorph ConnectedSumSmooth.IC (𝓡 3) ∞
+  have hband : IsLocalDiffeomorph ConnectedSumSmooth.CollarModel (𝓡 3) ∞
       (SelfAttachment.bandInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) :=
     isLocalDiffeomorph_pullback_of_comp H _
       (selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he')
-  have hlower : ∀ z, IsLocalDiffeomorphAt ConnectedSumSmooth.IC (𝓡 3) ∞
+  have hlower : ∀ z, IsLocalDiffeomorphAt ConnectedSumSmooth.CollarModel (𝓡 3) ∞
       (SelfAttachment.lowerCollar c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) (SelfAttachment.collarZero z) :=
     fun z => isLocalDiffeomorphAt_pullback_of_comp H _ _
       (selfAttachmentConnectedSumHomeomorph_lower_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he' z)
-  have hupper : ∀ z, IsLocalDiffeomorphAt ConnectedSumSmooth.IC (𝓡 3) ∞
+  have hupper : ∀ z, IsLocalDiffeomorphAt ConnectedSumSmooth.CollarModel (𝓡 3) ∞
       (SelfAttachment.upperCollar c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) (SelfAttachment.collarZero z) :=
     fun z => isLocalDiffeomorphAt_pullback_of_comp H _ _
       (selfAttachmentConnectedSumHomeomorph_upper_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he' z)

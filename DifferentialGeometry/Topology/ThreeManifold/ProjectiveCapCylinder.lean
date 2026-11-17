@@ -65,7 +65,7 @@ abbrev ProjectiveCapCylinder.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ProjectiveCapCylinder.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev ProjectiveCapCylinder.S2 := Metric.sphere (0 : ProjectiveCapCylinder.E3) 1
 abbrev ProjectiveCapCylinder.S3 := Metric.sphere (0 : ProjectiveCapCylinder.E4) 1
-abbrev CI := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 universe u
 
@@ -143,7 +143,7 @@ private theorem standard_of_marked_ball_complements
     {P : Type u} [TopologicalSpace P] [ChartedSpace ProjectiveCapCylinder.E3 P] [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) N.Carrier P ∞)
-    (T : PartialDiffeomorph CI (𝓡 3) (ProjectiveCapCylinder.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph CollarModel (𝓡 3) (ProjectiveCapCylinder.S2 × ℝ) P ∞)
     (hF₀ : (b₀ '' Metric.ball 0 1)ᶜ ⊆ F₀.source)
     (hF₁ : (b₁ '' Metric.ball 0 1)ᶜ ⊆ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
@@ -217,7 +217,7 @@ theorem isPoincareStandard_of_projective_ball_complements_cylinder_cover
     (hb₁ : Metric.closedBall 0 2 ⊆ b₁.source)
     (F₀ : PartialDiffeomorph (𝓡 3) (𝓡 3) Z₀ P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) Z₁ P ∞)
-    (T : PartialDiffeomorph CI (𝓡 3) (ProjectiveCapCylinder.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph CollarModel (𝓡 3) (ProjectiveCapCylinder.S2 × ℝ) P ∞)
     (hF₀ : (b₀ '' Metric.ball 0 1)ᶜ ⊆ F₀.source)
     (hF₁ : (b₁ '' Metric.ball 0 1)ᶜ ⊆ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)

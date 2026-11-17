@@ -35,10 +35,10 @@ abbrev PositiveLocalMaps.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev PositiveLocalMaps.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev PositiveLocalMaps.S2 := Metric.sphere (0 : PositiveLocalMaps.E3) 1
 abbrev PositiveLocalMaps.S3 := Metric.sphere (0 : PositiveLocalMaps.E4) 1
-abbrev PositiveLocalMaps.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PositiveLocalMaps.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 private def angularCollarDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
-    Diffeomorph PositiveLocalMaps.IC PositiveLocalMaps.IC SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=
+    Diffeomorph PositiveLocalMaps.CollarModel PositiveLocalMaps.CollarModel SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=
   (Geometry.sphereDiffeo (n := 2) B).prodCongr
     (Diffeomorph.refl 𝓘(ℝ, ℝ) ConnectedSumQuotient.collarInterval ∞)
 
@@ -47,7 +47,7 @@ private def angularBand (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMa
   ⟨(Geometry.sphereDiffeo (n := 2) B p.val.1, p.val.2), mem_univ _, p.property.2⟩
 
 private theorem angularBand_isLocalDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
-    IsLocalDiffeomorph PositiveLocalMaps.IC PositiveLocalMaps.IC ∞ (angularBand B) := by
+    IsLocalDiffeomorph PositiveLocalMaps.CollarModel PositiveLocalMaps.CollarModel ∞ (angularBand B) := by
   let F := (Geometry.sphereDiffeo (n := 2) B).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
   have hr := DifferentialGeometry.isLocalDiffeomorph_restrict_open SelfAttachment.bandInterior
     (F.isLocalDiffeomorph.isLocalDiffeomorphOn SelfAttachment.bandInterior)
@@ -103,7 +103,7 @@ theorem positiveSphereAttachment_lower_localDiffeomorph
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
-    IsLocalDiffeomorphAt PositiveLocalMaps.IC (𝓡 3) ∞
+    IsLocalDiffeomorphAt PositiveLocalMaps.CollarModel (𝓡 3) ∞
       (SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
       (SelfAttachment.collarZero z) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
@@ -131,7 +131,7 @@ theorem positiveSphereAttachment_upper_localDiffeomorph
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
-    IsLocalDiffeomorphAt PositiveLocalMaps.IC (𝓡 3) ∞
+    IsLocalDiffeomorphAt PositiveLocalMaps.CollarModel (𝓡 3) ∞
       (SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
       (SelfAttachment.collarZero z) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
@@ -158,7 +158,7 @@ theorem positiveSphereAttachment_band_localDiffeomorph :
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
-    IsLocalDiffeomorph PositiveLocalMaps.IC (𝓡 3) ∞
+    IsLocalDiffeomorph PositiveLocalMaps.CollarModel (𝓡 3) ∞
       (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
@@ -169,7 +169,7 @@ theorem positiveSphereAttachment_band_localDiffeomorph :
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hraw (angularBand_isLocalDiffeomorph B)
   have hback := DifferentialGeometry.isLocalDiffeomorph_comp G.symm.isLocalDiffeomorph hcomp
-  change IsLocalDiffeomorph PositiveLocalMaps.IC (𝓡 3) ∞
+  change IsLocalDiffeomorph PositiveLocalMaps.CollarModel (𝓡 3) ∞
     (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
   intro x
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun p => ?_) (hback x)

@@ -184,7 +184,7 @@ end DifferentialGeometry.Topology.PairedBallGluing
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-abbrev PairedBallSeam.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PairedBallSeam.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
@@ -213,11 +213,11 @@ variable [ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hd
 theorem isLocalDiffeomorph_seamQuotient_of_comp_local_maps
     (hcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (seamCoreInclusion N endpoint chart hdisj s a))
-    (hseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
+    (hseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
     (f : Quot (seamRel N endpoint chart hdisj s a) → Y)
     (hfcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (f ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hfseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (f ∘ seamChart N endpoint chart hdisj s a)) :
+    (hfseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (f ∘ seamChart N endpoint chart hdisj s a)) :
     IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ f :=
   DifferentialGeometry.isLocalDiffeomorph_of_comp_cover _ _
     (range_seamCoreInclusion_union_range_seamChart N endpoint chart hdisj s a)
@@ -227,10 +227,10 @@ def seamDiffeomorphOfLocalMaps
     (h : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ Y)
     (hcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (seamCoreInclusion N endpoint chart hdisj s a))
-    (hseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
+    (hseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (h ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hhseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
+    (hhseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
     Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a)) Y ∞ :=
   (isLocalDiffeomorph_seamQuotient_of_comp_local_maps N endpoint chart hdisj s a
     hcore hseam h hhcore hhseam).diffeomorphOfBijective h.bijective
@@ -239,10 +239,10 @@ theorem seamDiffeomorphOfLocalMaps_apply
     (h : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ Y)
     (hcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (seamCoreInclusion N endpoint chart hdisj s a))
-    (hseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
+    (hseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a))
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (h ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hhseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a))
+    (hhseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a))
     (x : Quot (seamRel N endpoint chart hdisj s a)) :
     seamDiffeomorphOfLocalMaps N endpoint chart hdisj s a h hcore hseam hhcore hhseam x = h x := by
   rw [seamDiffeomorphOfLocalMaps]
@@ -254,12 +254,12 @@ theorem exists_smooth_seam_atlas_of_comp_local_maps [IsManifold (𝓡∂ 3) ∞ 
     (h : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ Y)
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (h ∘ seamCoreInclusion N endpoint chart hdisj s a))
-    (hhseam : IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
+    (hhseam : IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (h ∘ seamChart N endpoint chart hdisj s a)) :
     ∃ C : ChartedSpace (EuclideanHalfSpace 3) (Quot (seamRel N endpoint chart hdisj s a)),
       let _ := C
       IsManifold (𝓡∂ 3) ∞ (Quot (seamRel N endpoint chart hdisj s a)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
-        IsLocalDiffeomorph PairedBallSeam.IC (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
+        IsLocalDiffeomorph PairedBallSeam.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ D : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a)) Y ∞,
           ∀ x, D x = h x := by
   let C := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := EuclideanHalfSpace 3) h

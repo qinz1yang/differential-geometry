@@ -18,7 +18,7 @@ abbrev RetainedChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RetainedChart.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev RetainedChart.S2 := Metric.sphere (0 : RetainedChart.E3) 1
 abbrev RetainedChart.S3 := Metric.sphere (0 : RetainedChart.E4) 1
-abbrev RetainedChart.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev RetainedChart.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable (P : RetainedChart.S3) (a : RetainedChart.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ RetainedChart.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -38,16 +38,16 @@ theorem sphereSelfAttachmentCoreMap_injective : Injective (sphereSelfAttachmentC
 def sphereSelfAttachmentCoreToSphereProduct :
     sphereDoublePuncturedInteriorImage P D hI → sphereTwoTimesCircleLift.Carrier := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  let F : Diffeomorph RetainedChart.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+  let F : Diffeomorph RetainedChart.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
   exact fun x => sphereTwoTimesCircleModelCopy.equiv (F (sphereSelfAttachmentCoreMap P a D hI x))
 
 theorem sphereSelfAttachmentCoreToSphereProduct_isLocalDiffeomorph
-    (hJ : ContMDiff RetainedChart.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff RetainedChart.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
+    (hJ : ContMDiff RetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff RetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget) := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  let F : Diffeomorph RetainedChart.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+  let F : Diffeomorph RetainedChart.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
   exact DifferentialGeometry.isLocalDiffeomorph_comp sphereTwoTimesCircleModelCopy.equiv.isLocalDiffeomorph
     (DifferentialGeometry.isLocalDiffeomorph_comp F.isLocalDiffeomorph
@@ -56,14 +56,14 @@ theorem sphereSelfAttachmentCoreToSphereProduct_isLocalDiffeomorph
 theorem sphereSelfAttachmentCoreToSphereProduct_injective :
     Injective (sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget) := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  let F : Diffeomorph RetainedChart.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+  let F : Diffeomorph RetainedChart.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
   exact sphereTwoTimesCircleModelCopy.equiv.injective.comp
     (F.injective.comp (sphereSelfAttachmentCoreMap_injective P a D hI))
 
 theorem exists_ballChart_sphereProduct_of_retained_chart
-    (hJ : ContMDiff RetainedChart.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff RetainedChart.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (hJ : ContMDiff RetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff RetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
     (c : BallChart 3 (𝓡 3) RetainedChart.S3)
     (havoid : ∀ x ∈ Metric.closedBall (0 : RetainedChart.E3) 2,
       c.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪

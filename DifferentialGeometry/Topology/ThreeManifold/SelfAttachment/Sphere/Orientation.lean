@@ -49,7 +49,7 @@ abbrev Orientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Orientation.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Orientation.S2 := Metric.sphere (0 : Orientation.E3) 1
 abbrev Orientation.S3 := Metric.sphere (0 : Orientation.E4) 1
-abbrev Orientation.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev Orientation.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable (P : Orientation.S3) (a : Orientation.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Orientation.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -66,14 +66,14 @@ theorem connectedSpace_sphereDoublePuncturedInteriorImage :
   exact (sphereDoublePuncturedInteriorDiffeomorph P D hI).toHomeomorph.connectedSpace_iff.mp inferInstance
 
 theorem exists_sphereSelfAttachment_orientation_extending_core
-    (hJ : ContMDiff Orientation.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff Orientation.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (hJ : ContMDiff Orientation.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff Orientation.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
     (o : SmoothOrientation (𝓡 3) Orientation.S3) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
     let _ := sphereSelfAttachment_isManifold P a D hI h0 h1 J hJtarget
-    let hc : IsLocalDiffeomorph (𝓡 3) Orientation.IC ∞ (sphereSelfAttachmentCoreMap P a D hI) :=
+    let hc : IsLocalDiffeomorph (𝓡 3) Orientation.CollarModel ∞ (sphereSelfAttachmentCoreMap P a D hI) :=
       sphereSelfAttachmentCoreMap_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi
-    ∃ O : SmoothOrientation Orientation.IC (SphereSelfAttachment P a),
+    ∃ O : SmoothOrientation Orientation.CollarModel (SphereSelfAttachment P a),
       ∀ x : sphereDoublePuncturedInteriorImage P D hI,
         tangentOrientationEquiv
           (hc.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv (o.val x.val) =
@@ -81,41 +81,41 @@ theorem exists_sphereSelfAttachment_orientation_extending_core
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   let _ := sphereSelfAttachment_isManifold P a D hI h0 h1 J hJtarget
   let _ := connectedSpace_sphereDoublePuncturedInteriorImage P D hI
-  let F : Diffeomorph Orientation.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+  let F : Diffeomorph Orientation.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
-  let OF := pullbackSmoothOrientation Orientation.IC ((𝓡 2).prod (𝓡 1)) F F.contMDiff
+  let OF := pullbackSmoothOrientation Orientation.CollarModel ((𝓡 2).prod (𝓡 1)) F F.contMDiff
     (fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective) sphereTwoTimesCircleSmoothOrientation
-  let hc : IsLocalDiffeomorph (𝓡 3) Orientation.IC ∞ (sphereSelfAttachmentCoreMap P a D hI) :=
+  let hc : IsLocalDiffeomorph (𝓡 3) Orientation.CollarModel ∞ (sphereSelfAttachmentCoreMap P a D hI) :=
     sphereSelfAttachmentCoreMap_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi
-  let hbij : ∀ x, Bijective (mfderiv (𝓡 3) Orientation.IC (sphereSelfAttachmentCoreMap P a D hI) x) := by
+  let hbij : ∀ x, Bijective (mfderiv (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) x) := by
     intro x
     exact (hc.mfderivToContinuousLinearEquiv (by simp) x).bijective
-  let Oc := pullbackSmoothOrientation (𝓡 3) Orientation.IC (sphereSelfAttachmentCoreMap P a D hI)
+  let Oc := pullbackSmoothOrientation (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI)
     hc.contMDiff hbij OF
   let oU := restrictSmoothOrientation (𝓡 3) (sphereDoublePuncturedInteriorImage P D hI) o
   have heq (x : sphereDoublePuncturedInteriorImage P D hI) :
-      (differentialEquivOfBijective (𝓡 3) Orientation.IC (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv =
+      (differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv =
         (hc.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
-    change differentialEquivOfBijective (𝓡 3) Orientation.IC (sphereSelfAttachmentCoreMap P a D hI) hbij x v =
+    change differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x v =
       (hc.mfderivToContinuousLinearEquiv (by simp) x) v
-    exact (differentialEquivOfBijective_apply (𝓡 3) Orientation.IC
+    exact (differentialEquivOfBijective_apply (𝓡 3) Orientation.CollarModel
       (sphereSelfAttachmentCoreMap P a D hI) hbij x v).trans rfl
   obtain ⟨x₀⟩ : Nonempty (sphereDoublePuncturedInteriorImage P D hI) := inferInstance
   rcases smoothOrientation_eq_or_eq_neg (𝓡 3) Oc oU x₀ with hpos | hneg
   · refine ⟨OF, ?_⟩
     intro x
-    have h := pullbackSmoothOrientation_eq_iff (𝓡 3) Orientation.IC
+    have h := pullbackSmoothOrientation_eq_iff (𝓡 3) Orientation.CollarModel
       (sphereSelfAttachmentCoreMap P a D hI) hc.contMDiff hbij OF oU x |>.mp (hpos x)
     rw [heq] at h
     exact h
-  · refine ⟨negSmoothOrientation Orientation.IC OF, ?_⟩
+  · refine ⟨negSmoothOrientation Orientation.CollarModel OF, ?_⟩
     intro x
-    have h := pullbackSmoothOrientation_pushforward (𝓡 3) Orientation.IC
+    have h := pullbackSmoothOrientation_pushforward (𝓡 3) Orientation.CollarModel
       (sphereSelfAttachmentCoreMap P a D hI) hc.contMDiff hbij OF x
     change tangentOrientationEquiv
-      (differentialEquivOfBijective (𝓡 3) Orientation.IC (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv
+      (differentialEquivOfBijective (𝓡 3) Orientation.CollarModel (sphereSelfAttachmentCoreMap P a D hI) hbij x).toLinearEquiv
       (Oc.val x) = OF.val (sphereSelfAttachmentCoreMap P a D hI x) at h
     rw [heq, hneg x] at h
     have he := tangentOrientationEquiv_neg

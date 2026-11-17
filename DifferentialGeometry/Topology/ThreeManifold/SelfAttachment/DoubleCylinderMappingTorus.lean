@@ -196,7 +196,7 @@ def mappingTorusHomeomorph : Space f ≃ₜ SphereMappingTorus f where
   continuous_toFun := continuous_toMappingTorus f
   continuous_invFun := continuous_fromMappingTorus f
 
-abbrev DoubleCylinderMappingTorus.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev DoubleCylinderMappingTorus.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 def lowerSeam (p : sphereMappingTorusSeamDomain) : Space f :=
   if ht : 0 ≤ p.val.2 then
@@ -238,7 +238,7 @@ theorem toMappingTorus_upperSeam (p : sphereMappingTorusSeamDomain) :
     exact Prod.ext rfl (Subtype.ext (by dsimp [middleSeam]; ring))
   · rfl
 
-private def axialAffine (c : ℝ) : Diffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC (SphereTwo × ℝ) (SphereTwo × ℝ) ∞ where
+private def axialAffine (c : ℝ) : Diffeomorph DoubleCylinderMappingTorus.CollarModel DoubleCylinderMappingTorus.CollarModel (SphereTwo × ℝ) (SphereTwo × ℝ) ∞ where
   toFun p := (p.1, (c + p.2) / 2)
   invFun p := (p.1, 2 * p.2 - c)
   left_inv p := by refine Prod.ext rfl ?_; dsimp; ring
@@ -250,14 +250,14 @@ theorem lowerSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
     let _ := sphereMappingTorusChartedSpace D.flatten
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
       (mappingTorusHomeomorph D.target)
-    IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (lowerSeam D.target) := by
+    IsLocalDiffeomorph DoubleCylinderMappingTorus.CollarModel DoubleCylinderMappingTorus.CollarModel ∞ (lowerSeam D.target) := by
   let _ := sphereMappingTorusChartedSpace D.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
     (mappingTorusHomeomorph D.target)
   have hloc := DifferentialGeometry.isLocalDiffeomorph_restrict_open sphereMappingTorusSeamDomain
     ((axialAffine 0).isLocalDiffeomorph.isLocalDiffeomorphOn sphereMappingTorusSeamDomain)
   have hseam := sphereMappingTorusSeam_isLocalDiffeomorph D
-  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (halfSeam : sphereMappingTorusSeamDomain → sphereMappingTorusSeamDomain) := by
+  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.CollarModel DoubleCylinderMappingTorus.CollarModel ∞ (halfSeam : sphereMappingTorusSeamDomain → sphereMappingTorusSeamDomain) := by
     intro p
     have hx := hloc p
     have hmem : ∀ q : sphereMappingTorusSeamDomain, (axialAffine 0) q.val ∈ sphereMappingTorusSeamDomain := by
@@ -275,10 +275,10 @@ theorem lowerSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
     exact h
   have h := DifferentialGeometry.isLocalDiffeomorph_comp
     (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-      (I := DoubleCylinderMappingTorus.IC) (n := ∞) (mappingTorusHomeomorph D.target)).symm.isLocalDiffeomorph
+      (I := DoubleCylinderMappingTorus.CollarModel) (n := ∞) (mappingTorusHomeomorph D.target)).symm.isLocalDiffeomorph
     (DifferentialGeometry.isLocalDiffeomorph_comp hseam hh)
   have heq : (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-      (I := DoubleCylinderMappingTorus.IC) (n := ∞) (mappingTorusHomeomorph D.target)).symm ∘
+      (I := DoubleCylinderMappingTorus.CollarModel) (n := ∞) (mappingTorusHomeomorph D.target)).symm ∘
       (sphereMappingTorusSeam D.target ∘ halfSeam) = lowerSeam D.target := by
     funext p
     apply (mappingTorusHomeomorph D.target).injective
@@ -289,12 +289,12 @@ theorem lowerSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
   exact h
 
 theorem upperSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
-    (hD : ContMDiff DoubleCylinderMappingTorus.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
-    (hDi : ContMDiff DoubleCylinderMappingTorus.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
+    (hD : ContMDiff DoubleCylinderMappingTorus.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => D.isotopy p.2 p.1))
+    (hDi : ContMDiff DoubleCylinderMappingTorus.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (D.isotopy p.2).symm p.1)) :
     let _ := sphereMappingTorusChartedSpace D.flatten
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
       (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (mappingTorusHomeomorph D.target)
-    IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (upperSeam D.target) := by
+    IsLocalDiffeomorph DoubleCylinderMappingTorus.CollarModel DoubleCylinderMappingTorus.CollarModel ∞ (upperSeam D.target) := by
   let _ := sphereMappingTorusChartedSpace D.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (mappingTorusHomeomorph D.target)
@@ -302,7 +302,7 @@ theorem upperSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
     ((axialAffine 1).isLocalDiffeomorph.isLocalDiffeomorphOn sphereMappingTorusSeamDomain)
   have hseam := sphereMappingTorusInterior_isLocalDiffeomorph D.flatten
     (D.contMDiff_flatten_apply hD) (D.contMDiff_flatten_symm_apply hDi)
-  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (middleSeam : sphereMappingTorusSeamDomain → sphereMappingTorusInteriorDomain) := by
+  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.CollarModel DoubleCylinderMappingTorus.CollarModel ∞ (middleSeam : sphereMappingTorusSeamDomain → sphereMappingTorusInteriorDomain) := by
     intro p
     have hx := hloc p
     have hmem : ∀ q : sphereMappingTorusSeamDomain, (axialAffine 1) q.val ∈ sphereMappingTorusInteriorDomain := by
@@ -318,10 +318,10 @@ theorem upperSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
     exact h
   have h := DifferentialGeometry.isLocalDiffeomorph_comp
     (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-      (I := DoubleCylinderMappingTorus.IC) (n := ∞) (mappingTorusHomeomorph D.target)).symm.isLocalDiffeomorph
+      (I := DoubleCylinderMappingTorus.CollarModel) (n := ∞) (mappingTorusHomeomorph D.target)).symm.isLocalDiffeomorph
     (DifferentialGeometry.isLocalDiffeomorph_comp hseam hh)
   have heq : (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-      (I := DoubleCylinderMappingTorus.IC) (n := ∞) (mappingTorusHomeomorph D.target)).symm ∘
+      (I := DoubleCylinderMappingTorus.CollarModel) (n := ∞) (mappingTorusHomeomorph D.target)).symm ∘
       (sphereMappingTorusInterior D.target ∘ middleSeam) = upperSeam D.target := by
     funext p
     apply (mappingTorusHomeomorph D.target).injective

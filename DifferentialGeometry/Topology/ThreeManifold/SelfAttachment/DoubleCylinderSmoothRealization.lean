@@ -15,22 +15,22 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.DoubleCylinder
 
-abbrev DoubleCylinderSmoothRealization.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev DoubleCylinderSmoothRealization.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-def slabMap (c : PartialDiffeomorph DoubleCylinderSmoothRealization.IC I (SphereTwo × ℝ) M ∞) (p : Cylinder) : M :=
+def slabMap (c : PartialDiffeomorph DoubleCylinderSmoothRealization.CollarModel I (SphereTwo × ℝ) M ∞) (p : Cylinder) : M :=
   c (p.1,p.2.val)
 
-theorem continuous_slabMap (c : PartialDiffeomorph DoubleCylinderSmoothRealization.IC I (SphereTwo × ℝ) M ∞)
+theorem continuous_slabMap (c : PartialDiffeomorph DoubleCylinderSmoothRealization.CollarModel I (SphereTwo × ℝ) M ∞)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source) : Continuous (slabMap c) :=
   continuousOn_univ.mp (c.contMDiffOn_toFun.continuousOn.comp
     (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
     (fun p _ => hc ⟨mem_univ _,p.2.property⟩))
 
-theorem slabMap_injective (c : PartialDiffeomorph DoubleCylinderSmoothRealization.IC I (SphereTwo × ℝ) M ∞)
+theorem slabMap_injective (c : PartialDiffeomorph DoubleCylinderSmoothRealization.CollarModel I (SphereTwo × ℝ) M ∞)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source) : Injective (slabMap c) := by
   intro p q h
   have heq := c.injOn (hc ⟨mem_univ _,p.2.property⟩) (hc ⟨mem_univ _,q.2.property⟩) h
@@ -38,7 +38,7 @@ theorem slabMap_injective (c : PartialDiffeomorph DoubleCylinderSmoothRealizatio
   · exact congrArg (fun x : SphereTwo × ℝ => x.1) heq
   · exact Subtype.ext (congrArg (fun x : SphereTwo × ℝ => x.2) heq)
 
-theorem range_slabMap (c : PartialDiffeomorph DoubleCylinderSmoothRealization.IC I (SphereTwo × ℝ) M ∞) :
+theorem range_slabMap (c : PartialDiffeomorph DoubleCylinderSmoothRealization.CollarModel I (SphereTwo × ℝ) M ∞) :
     range (slabMap c) = c '' (univ ×ˢ Icc (0 : ℝ) 1) := by
   ext y
   constructor
@@ -113,9 +113,9 @@ private theorem interior_zero_seam_cover
 
 theorem isLocalDiffeomorph_ambient_of_collar_equations
     (J : SphereMappingTorusIsotopy)
-    (hJ : ContMDiff DoubleCylinderSmoothRealization.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff DoubleCylinderSmoothRealization.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (a c : PartialDiffeomorph DoubleCylinderSmoothRealization.IC I (SphereTwo × ℝ) M ∞)
+    (hJ : ContMDiff DoubleCylinderSmoothRealization.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff DoubleCylinderSmoothRealization.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (a c : PartialDiffeomorph DoubleCylinderSmoothRealization.CollarModel I (SphereTwo × ℝ) M ∞)
     (ha : univ ×ˢ Icc (0 : ℝ) 1 ⊆ a.source)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source)
     (hlo : ∀ z : SphereTwo, (a : SphereTwo × ℝ → M) =ᶠ[𝓝 (z,0)] (fun q => c (q.1,-q.2)))
@@ -126,30 +126,30 @@ theorem isLocalDiffeomorph_ambient_of_collar_equations
     let _ := sphereMappingTorusChartedSpace J.flatten
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
       (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (mappingTorusHomeomorph J.target)
-    IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ H₀ := by
+    IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ H₀ := by
   let _ := sphereMappingTorusChartedSpace J.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (mappingTorusHomeomorph J.target)
-  have hci : IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ (H₀ ∘ interiorCore J.target) := by
-    have hh : IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ (fun p : Interior => c p.val) :=
+  have hci : IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ (H₀ ∘ interiorCore J.target) := by
+    have hh : IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ (fun p : Interior => c p.val) :=
       DifferentialGeometry.isLocalDiffeomorph_restrict_open Interior (fun p =>
         c.isLocalDiffeomorphAt _ _ ∞ (hc ⟨mem_univ _,p.property.2.1.le,p.property.2.2.le⟩))
     have heq : H₀ ∘ interiorCore J.target = (fun p : Interior => c p.val) := by
       funext p
       exact hcore _
     exact heq ▸ hh
-  have hai : IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ (H₀ ∘ interiorBand J.target) := by
-    have hh : IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ (fun p : Interior => a p.val) :=
+  have hai : IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ (H₀ ∘ interiorBand J.target) := by
+    have hh : IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ (fun p : Interior => a p.val) :=
       DifferentialGeometry.isLocalDiffeomorph_restrict_open Interior (fun p =>
         a.isLocalDiffeomorphAt _ _ ∞ (ha ⟨mem_univ _,p.property.2.1.le,p.property.2.2.le⟩))
     have heq : H₀ ∘ interiorBand J.target = (fun p : Interior => a p.val) := by
       funext p
       exact hband _
     exact heq ▸ hh
-  have hls (z : SphereTwo) : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (H₀ ∘ lowerSeam J.target)
+  have hls (z : SphereTwo) : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.CollarModel I ∞ (H₀ ∘ lowerSeam J.target)
       (⟨(z,0),mem_univ _,by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
     let p₀ : Topology.sphereMappingTorusSeamDomain := ⟨(z,0),mem_univ _,by norm_num⟩
-    have hlocal : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (fun p : Topology.sphereMappingTorusSeamDomain => c p.val) p₀ :=
+    have hlocal : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.CollarModel I ∞ (fun p : Topology.sphereMappingTorusSeamDomain => c p.val) p₀ :=
       (DifferentialGeometry.isLocalDiffeomorph_subtype_val Topology.sphereMappingTorusSeamDomain p₀).comp I M
         (c.isLocalDiffeomorphAt _ _ ∞ (hc ⟨mem_univ _,by constructor <;> norm_num⟩))
     have ht : Tendsto (fun p : Topology.sphereMappingTorusSeamDomain => (p.val.1,-p.val.2)) (𝓝 p₀) (𝓝 (z,0)) := by
@@ -166,16 +166,16 @@ theorem isLocalDiffeomorph_ambient_of_collar_equations
       change a (p.val.1,-p.val.2) = c p.val
       change a (p.val.1,-p.val.2) = c (p.val.1,- -p.val.2) at hp
       simpa only [neg_neg,Prod.mk.eta] using hp
-  have hus (z : SphereTwo) : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (H₀ ∘ upperSeam J.target)
+  have hus (z : SphereTwo) : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.CollarModel I ∞ (H₀ ∘ upperSeam J.target)
       (⟨(z,0),mem_univ _,by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
     let p₀ : Topology.sphereMappingTorusSeamDomain := ⟨(z,0),mem_univ _,by norm_num⟩
-    let T : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderSmoothRealization.IC,DoubleCylinderSmoothRealization.IC⟯ (SphereTwo × ℝ) :=
+    let T : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderSmoothRealization.CollarModel,DoubleCylinderSmoothRealization.CollarModel⟯ (SphereTwo × ℝ) :=
       Diffeomorph.fiberwiseAffine (fun _ => (1:ℝ)) (fun _ => (1:ℝ))
         contMDiff_const contMDiff_const (fun _ => one_ne_zero)
     have hT (q : SphereTwo × ℝ) : T q = (q.1,1+q.2) := by
       change (q.1,1+1*q.2) = _
       rw [one_mul]
-    have hlocT := (DifferentialGeometry.isLocalDiffeomorph_subtype_val Topology.sphereMappingTorusSeamDomain p₀).comp DoubleCylinderSmoothRealization.IC (SphereTwo × ℝ)
+    have hlocT := (DifferentialGeometry.isLocalDiffeomorph_subtype_val Topology.sphereMappingTorusSeamDomain p₀).comp DoubleCylinderSmoothRealization.CollarModel (SphereTwo × ℝ)
       (T.isLocalDiffeomorph p₀.val)
     have hmem : T p₀.val ∈ c.source := by
       rw [hT]
@@ -199,7 +199,7 @@ theorem isLocalDiffeomorph_ambient_of_collar_equations
       rw [J.target.symm_apply_apply] at hp
       exact hp.trans (congrArg c (by congr 1; ring))
     · exact hcore _
-  change IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ H₀
+  change IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ H₀
   intro q
   rcases interior_zero_seam_cover J.target q with ⟨p,rfl⟩ | ⟨p,rfl⟩ | ⟨z,rfl⟩ | ⟨z,rfl⟩
   · exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp (hci p) (interiorCore_isLocalDiffeomorph J hJ hJi p)
@@ -210,9 +210,9 @@ theorem isLocalDiffeomorph_ambient_of_collar_equations
 theorem exists_mappingTorus_diffeomorph_of_double_slab
     [T2Space M]
     (J : SphereMappingTorusIsotopy)
-    (hJ : ContMDiff DoubleCylinderSmoothRealization.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff DoubleCylinderSmoothRealization.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (a c : PartialDiffeomorph DoubleCylinderSmoothRealization.IC I (SphereTwo × ℝ) M ∞)
+    (hJ : ContMDiff DoubleCylinderSmoothRealization.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff DoubleCylinderSmoothRealization.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (a c : PartialDiffeomorph DoubleCylinderSmoothRealization.CollarModel I (SphereTwo × ℝ) M ∞)
     (ha : univ ×ˢ Icc (0 : ℝ) 1 ⊆ a.source)
     (hc : univ ×ˢ Icc (0 : ℝ) 1 ⊆ c.source)
     (hzero : ∀ z : SphereTwo, a (z,0) = c (z,0))
@@ -220,13 +220,13 @@ theorem exists_mappingTorus_diffeomorph_of_double_slab
     (hmeet : a '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ c '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
       c '' (univ ×ˢ ({0} : Set ℝ)) ∪ c '' (univ ×ˢ ({1} : Set ℝ)))
     (hcover : a '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ c '' (univ ×ˢ Icc (0 : ℝ) 1) = univ) :
-    ∃ G : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderSmoothRealization.IC,DoubleCylinderSmoothRealization.IC⟯ (SphereTwo × ℝ),
+    ∃ G : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderSmoothRealization.CollarModel,DoubleCylinderSmoothRealization.CollarModel⟯ (SphereTwo × ℝ),
       G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 ∧
       (∀ z : SphereTwo, G (z,0) = (z,0)) ∧ (∀ z : SphereTwo, G (z,1) = (z,1)) ∧
       (∀ z : SphereTwo, (fun q => a (G q)) =ᶠ[𝓝 (z,0)] (fun q => c (q.1,-q.2))) ∧
       (∀ z : SphereTwo, (fun q => a (G q)) =ᶠ[𝓝 (z,1)] (fun q => c (J.target.symm q.1,2-q.2))) ∧
       let _ := sphereMappingTorusChartedSpace J.flatten
-      ∃ D : M ≃ₘ⟮I,DoubleCylinderSmoothRealization.IC⟯ SphereMappingTorus J.target,
+      ∃ D : M ≃ₘ⟮I,DoubleCylinderSmoothRealization.CollarModel⟯ SphereMappingTorus J.target,
         (∀ p : Cylinder, D (a (G (p.1,p.2.val))) = bandToMappingTorus J.target p) ∧
         ∀ p : Cylinder, D (c (p.1,p.2.val)) = coreToMappingTorus J.target p := by
   obtain ⟨G,hGb,hG0,hG1,hGlo,hGhi⟩ :=
@@ -271,14 +271,14 @@ theorem exists_mappingTorus_diffeomorph_of_double_slab
   let _ := sphereMappingTorusChartedSpace J.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (mappingTorusHomeomorph J.target)
-  have hloc : IsLocalDiffeomorph DoubleCylinderSmoothRealization.IC I ∞ H₀ := isLocalDiffeomorph_ambient_of_collar_equations
+  have hloc : IsLocalDiffeomorph DoubleCylinderSmoothRealization.CollarModel I ∞ H₀ := isLocalDiffeomorph_ambient_of_collar_equations
     J hJ hJi a' c ha' hc hGlo hGhi H₀ (fun _ => rfl) (fun _ => rfl)
-  let A : Space J.target ≃ₘ⟮DoubleCylinderSmoothRealization.IC,I⟯ M := hloc.diffeomorphOfBijective H₀.bijective
+  let A : Space J.target ≃ₘ⟮DoubleCylinderSmoothRealization.CollarModel,I⟯ M := hloc.diffeomorphOfBijective H₀.bijective
   let B := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := DoubleCylinderSmoothRealization.IC) (n := ∞) (mappingTorusHomeomorph J.target)
+    (I := DoubleCylinderSmoothRealization.CollarModel) (n := ∞) (mappingTorusHomeomorph J.target)
   let D := A.symm.trans B
   refine ⟨G,hGb,hG0,hG1,hGlo,hGhi,?_⟩
-  change ∃ D : M ≃ₘ⟮I,DoubleCylinderSmoothRealization.IC⟯ SphereMappingTorus J.target, _
+  change ∃ D : M ≃ₘ⟮I,DoubleCylinderSmoothRealization.CollarModel⟯ SphereMappingTorus J.target, _
   refine ⟨D,?_,?_⟩
   · intro p
     change B (A.symm (a (G (p.1,p.2.val)))) = bandToMappingTorus J.target p

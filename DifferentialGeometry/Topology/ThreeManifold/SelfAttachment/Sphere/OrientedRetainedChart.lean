@@ -19,14 +19,14 @@ abbrev OrientedRetainedChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev OrientedRetainedChart.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev OrientedRetainedChart.S2 := Metric.sphere (0 : OrientedRetainedChart.E3) 1
 abbrev OrientedRetainedChart.S3 := Metric.sphere (0 : OrientedRetainedChart.E4) 1
-abbrev OrientedRetainedChart.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev OrientedRetainedChart.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable (P : OrientedRetainedChart.S3) (a : OrientedRetainedChart.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ OrientedRetainedChart.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
-  (hJ : ContMDiff OrientedRetainedChart.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-  (hJi : ContMDiff OrientedRetainedChart.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+  (hJ : ContMDiff OrientedRetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+  (hJi : ContMDiff OrientedRetainedChart.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
 
 theorem exists_sphereProduct_orientation_correction :
     ∃ r : sphereTwoTimesCircleLift.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereTwoTimesCircleLift.Carrier,

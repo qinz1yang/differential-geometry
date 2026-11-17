@@ -43,7 +43,7 @@ abbrev Interior.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Interior.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev Interior.S2 := Metric.sphere (0 : Interior.E3) 1
 abbrev Interior.S3 := Metric.sphere (0 : Interior.E4) 1
-abbrev Interior.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev Interior.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable (P : Interior.S3) (a : Interior.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Interior.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -62,10 +62,10 @@ def sphereSelfAttachmentBandInterior (p : DoubleCylinder.Interior) : SphereSelfA
     (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
 
 theorem sphereSelfAttachmentCoreInterior_isLocalDiffeomorph
-    (hJ : ContMDiff Interior.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff Interior.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
+    (hJ : ContMDiff Interior.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff Interior.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorph Interior.IC Interior.IC ∞ (sphereSelfAttachmentCoreInterior P a D hI) := by
+    IsLocalDiffeomorph Interior.CollarModel Interior.CollarModel ∞ (sphereSelfAttachmentCoreInterior P a D hI) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
@@ -73,7 +73,7 @@ theorem sphereSelfAttachmentCoreInterior_isLocalDiffeomorph
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   have hbase := DoubleCylinder.interiorCore_isLocalDiffeomorph J' hJ hJi
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := Interior.IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
+    (I := Interior.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq : (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
       DoubleCylinder.interiorCore (sphereSelfAttachmentMonodromy a) =
@@ -81,15 +81,15 @@ theorem sphereSelfAttachmentCoreInterior_isLocalDiffeomorph
     funext p
     exact sphereSelfAttachmentReparametrizedHomeomorph_core P a D hI h0 h1
       (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
-  change IsLocalDiffeomorph Interior.IC Interior.IC ∞ ((sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
+  change IsLocalDiffeomorph Interior.CollarModel Interior.CollarModel ∞ ((sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
     DoubleCylinder.interiorCore (sphereSelfAttachmentMonodromy a)) at hcomp
   rwa [heq] at hcomp
 
 theorem sphereSelfAttachmentBandInterior_isLocalDiffeomorph
-    (hJ : ContMDiff Interior.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff Interior.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
+    (hJ : ContMDiff Interior.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff Interior.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorph Interior.IC Interior.IC ∞ (sphereSelfAttachmentBandInterior P a) := by
+    IsLocalDiffeomorph Interior.CollarModel Interior.CollarModel ∞ (sphereSelfAttachmentBandInterior P a) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
@@ -97,7 +97,7 @@ theorem sphereSelfAttachmentBandInterior_isLocalDiffeomorph
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   have hbase := DoubleCylinder.interiorBand_isLocalDiffeomorph J' hJ hJi
   have hH := (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := Interior.IC) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
+    (I := Interior.CollarModel) (n := ∞) (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1).symm).symm.isLocalDiffeomorph
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq : (sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
       DoubleCylinder.interiorBand (sphereSelfAttachmentMonodromy a) =
@@ -105,11 +105,11 @@ theorem sphereSelfAttachmentBandInterior_isLocalDiffeomorph
     funext p
     exact sphereSelfAttachmentReparametrizedHomeomorph_band P a D hI h0 h1
       (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
-  change IsLocalDiffeomorph Interior.IC Interior.IC ∞ ((sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
+  change IsLocalDiffeomorph Interior.CollarModel Interior.CollarModel ∞ ((sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1) ∘
     DoubleCylinder.interiorBand (sphereSelfAttachmentMonodromy a)) at hcomp
   rwa [heq] at hcomp
 
-private def cylinderReparametrization : Diffeomorph Interior.IC Interior.IC (Interior.S2 × ℝ) (Interior.S2 × ℝ) ∞ where
+private def cylinderReparametrization : Diffeomorph Interior.CollarModel Interior.CollarModel (Interior.S2 × ℝ) (Interior.S2 × ℝ) ∞ where
   toFun p := (-p.1, D p.2)
   invFun p := (-p.1, D.symm p.2)
   left_inv p := Prod.ext (neg_neg p.1) (D.symm_apply_apply p.2)
@@ -126,7 +126,7 @@ def sphereDoublePuncturedInterior (p : DoubleCylinder.Interior) : Interior.S3 :=
     (p.val.1, unitIntervalRestriction D hI ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)).val
 
 theorem sphereDoublePuncturedInterior_isLocalDiffeomorph :
-    IsLocalDiffeomorph Interior.IC (𝓡 3) ∞ (sphereDoublePuncturedInterior P D hI) := by
+    IsLocalDiffeomorph Interior.CollarModel (𝓡 3) ∞ (sphereDoublePuncturedInterior P D hI) := by
   have hres := DifferentialGeometry.isLocalDiffeomorph_restrict_open DoubleCylinder.Interior
     ((cylinderReparametrization D).isLocalDiffeomorph.isLocalDiffeomorphOn DoubleCylinder.Interior)
   intro p
@@ -151,8 +151,8 @@ def sphereDoublePuncturedInteriorImage : TopologicalSpace.Opens Interior.S3 :=
     (sphereDoublePuncturedInterior_isLocalDiffeomorph P D hI).isOpenMap.isOpen_range⟩
 
 def sphereDoublePuncturedInteriorDiffeomorph :
-    Diffeomorph Interior.IC (𝓡 3) DoubleCylinder.Interior (sphereDoublePuncturedInteriorImage P D hI) ∞ := by
-  have hloc : IsLocalDiffeomorph Interior.IC (𝓡 3) ∞
+    Diffeomorph Interior.CollarModel (𝓡 3) DoubleCylinder.Interior (sphereDoublePuncturedInteriorImage P D hI) ∞ := by
+  have hloc : IsLocalDiffeomorph Interior.CollarModel (𝓡 3) ∞
       (fun p : DoubleCylinder.Interior =>
         (⟨sphereDoublePuncturedInterior P D hI p, ⟨p, rfl⟩⟩ : sphereDoublePuncturedInteriorImage P D hI)) := by
     intro p
@@ -167,7 +167,7 @@ def sphereDoublePuncturedInteriorDiffeomorph :
 
 theorem sphereDoublePuncturedInteriorDiffeomorph_apply (p : DoubleCylinder.Interior) :
     (sphereDoublePuncturedInteriorDiffeomorph P D hI p).val = sphereDoublePuncturedInterior P D hI p := by
-  have hloc : IsLocalDiffeomorph Interior.IC (𝓡 3) ∞
+  have hloc : IsLocalDiffeomorph Interior.CollarModel (𝓡 3) ∞
       (fun p : DoubleCylinder.Interior =>
         (⟨sphereDoublePuncturedInterior P D hI p, ⟨p, rfl⟩⟩ : sphereDoublePuncturedInteriorImage P D hI)) := by
     intro p
@@ -189,10 +189,10 @@ def sphereSelfAttachmentCoreMap (p : sphereDoublePuncturedInteriorImage P D hI) 
   sphereSelfAttachmentCoreInterior P a D hI ((sphereDoublePuncturedInteriorDiffeomorph P D hI).symm p)
 
 theorem sphereSelfAttachmentCoreMap_isLocalDiffeomorph
-    (hJ : ContMDiff Interior.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff Interior.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
+    (hJ : ContMDiff Interior.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff Interior.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorph (𝓡 3) Interior.IC ∞ (sphereSelfAttachmentCoreMap P a D hI) := by
+    IsLocalDiffeomorph (𝓡 3) Interior.CollarModel ∞ (sphereSelfAttachmentCoreMap P a D hI) := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
   exact DifferentialGeometry.isLocalDiffeomorph_comp
     (sphereSelfAttachmentCoreInterior_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi)
