@@ -117,7 +117,7 @@ theorem det_fderiv_cornerInf_ne_zero (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt
   rw [hfun] at hdet
   simp only [I_re, one_im, one_re, I_im, mul_zero, mul_one, zero_sub] at hdet
   intro h0
-  simp only [ContinuousLinearMap.det] at h0
+  simp only [ContinuousLinearMap.det] at h0 hdet
   rw [h0, zero_mul] at hdet
   have := two_lt_outerProfile σ.constK_pos hK (by linarith [P.Y₁_nonneg, P.Y_lt]) hY₂
     (Y₁ := P.Y₁) hz.1
