@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.En
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.QuadraticTerms
 public import DifferentialGeometry.Geometry.Curvature.Estimates
 public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
-public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 import all DifferentialGeometry.Geometry.Curvature.RicciAction
 
 @[expose] public section

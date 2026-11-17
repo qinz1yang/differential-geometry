@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Remainder
 public import DifferentialGeometry.Analysis.Multilinear.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
-public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 import all DifferentialGeometry.Geometry.Curvature.RicciAction
 
 @[expose] public section

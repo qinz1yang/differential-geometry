@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
-public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
 public import DifferentialGeometry.Geometry.TensorField.Estimates

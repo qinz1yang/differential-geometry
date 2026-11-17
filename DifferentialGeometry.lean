@@ -21131,6 +21131,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Continuou
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product

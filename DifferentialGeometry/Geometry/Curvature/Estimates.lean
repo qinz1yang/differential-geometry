@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 public import DifferentialGeometry.Geometry.Curvature.RicciAction
 public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
-public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 
 @[expose] public section
