@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudRank
+public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
@@ -146,7 +147,7 @@ theorem firstCloud_localization
         ρ j * e' := by
     rw [← hcutp]
     exact lt_of_le_of_lt hblk ((mul_lt_mul_of_pos_right he'R hrj).trans_eq (mul_comm _ _))
-  rw [dist_block_scale hrj, one_smul] at hblk'
+  rw [WithLp.prod_dist_smul hrj, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (P.circle.cutoff j q • cgpCircleCoord P.toLocalChartFamily j hi q,
       P.circle.cutoff j q))
       (WithLp.toLp 2 (cgpCircleCoord P.toLocalChartFamily j hi p, (1 : ℝ))) < e' :=

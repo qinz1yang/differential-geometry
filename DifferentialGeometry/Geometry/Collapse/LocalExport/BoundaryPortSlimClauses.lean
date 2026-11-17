@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
+public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 
 @[expose] public section
@@ -149,7 +150,7 @@ theorem slim_localization_of_projection_close (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx) 
     ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val))
     ((actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val)) (.inr (.inl j))
   rw [S.slimBlock_stageTwo j q, S.slimBlock_stageTwo j p, hcp, ← dist_eq_norm,
-    dist_block_scale hrj, one_smul] at hblk
+    WithLp.prod_dist_smul hrj, one_smul] at hblk
   have hd1 : dist (WithLp.toLp 2 (S.family.slim.cutoff j.1 q • planeAxis (S.slimEta j.1 q),
       S.family.slim.cutoff j.1 q)) (WithLp.toLp 2 (planeAxis (S.slimEta j.1 p), (1 : ℝ))) <
         1 / 100 := by

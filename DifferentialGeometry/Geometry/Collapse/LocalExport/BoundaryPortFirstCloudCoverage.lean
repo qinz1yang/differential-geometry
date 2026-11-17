@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
@@ -120,7 +121,7 @@ theorem localizes_of_dist_globalBlockMap_le
         ρ j * e' := by
     rw [← hcutp]
     exact lt_of_le_of_lt hblk ((mul_lt_mul_of_pos_right he'R hrj).trans_eq (mul_comm _ _))
-  rw [dist_block_scale hrj, one_smul] at hblk'
+  rw [WithLp.prod_dist_smul hrj, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (P.circle.cutoff j q • circleCoord P j hi q,
       P.circle.cutoff j q))
       (WithLp.toLp 2 (circleCoord P j hi p, (1 : ℝ))) < e' :=

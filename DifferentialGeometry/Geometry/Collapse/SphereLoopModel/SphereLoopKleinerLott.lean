@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.ToIntervalMod
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopRechart
+public import DifferentialGeometry.Geometry.Metric.L2Product
 
 @[expose] public section
 
@@ -116,20 +117,6 @@ theorem distR_loop (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) (x y : LoopC ℓ) :
   rw [loopMetric3_edist]
   rfl
 
-theorem inv_mul_cancel_left_of_pos {R : ℝ} (hR : 0 < R) (r : ℝ) : R⁻¹ * (R * r) = r := by
-  field_simp
-
-theorem prod_dist_sq_real {Z : Type} [MetricSpace Z] (a b : WithLp 2 (ℝ × Z)) :
-    dist a b ^ 2 = (a.fst - b.fst) ^ 2 + dist a.snd b.snd ^ 2 := by
-  rw [WithLp.prod_dist_sq_eq_add_sq, Real.dist_eq, sq_abs]
-
-theorem abs_fst_le_dist {Z : Type} [MetricSpace Z] (a b : WithLp 2 (ℝ × Z)) :
-    |a.fst - b.fst| ≤ dist a b := by
-  have h := prod_dist_sq_real a b
-  have h2 : |a.fst - b.fst| ^ 2 ≤ dist a b ^ 2 := by
-    rw [sq_abs, h]
-    nlinarith [sq_nonneg (dist a.snd b.snd)]
-  exact (sq_le_sq₀ (abs_nonneg _) dist_nonneg).1 h2
 
 theorem nonempty_kleinerLottApprox_loop (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hℓ : 4 * R / δ ≤ ℓ.1) {Z : Type} [mZ : MetricSpace Z] (φ : Z ≃ S2)
@@ -203,11 +190,12 @@ theorem nonempty_kleinerLottApprox_loop (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R
       (W ((loopDiffeo ℓ).symm x'))
     have hdx : dist x x' = R⁻¹ * loopDist ℓ.1 ℓ.2 ((loopDiffeo ℓ).symm x)
         ((loopDiffeo ℓ).symm x') := distR_loop ℓ hR x x'
-    have hF := prod_dist_sq_real (Z := Z)
+    have hF := WithLp.prod_dist_sq_eq_add_sq
       (WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo ℓ).symm x)).2,
         φ.symm (W ((loopDiffeo ℓ).symm x)).1))
       (WithLp.toLp 2 (R⁻¹ * (W ((loopDiffeo ℓ).symm x')).2,
         φ.symm (W ((loopDiffeo ℓ).symm x')).1))
+    rw [Real.dist_eq, sq_abs] at hF
     have hZ : dist (φ.symm (W ((loopDiffeo ℓ).symm x)).1)
         (φ.symm (W ((loopDiffeo ℓ).symm x')).1) =
         R⁻¹ * sphereDist (W ((loopDiffeo ℓ).symm x)).1
@@ -232,11 +220,11 @@ theorem nonempty_kleinerLottApprox_loop (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R
   · let mR : MetricSpace (LoopC ℓ) := (loop ℓ).rescale R⁻¹ (inv_pos.mpr hR)
     intro y hy
     have hq : dist y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1)) < δ⁻¹ - δ := hy
-    have hsq := prod_dist_sq_real y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1))
-    simp only [WithLp.toLp_fst, WithLp.toLp_snd, sub_zero] at hsq
+    have hsq := WithLp.prod_dist_sq_eq_add_sq y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1))
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd, sub_zero, Real.dist_eq, sq_abs] at hsq
     have hrabs : |y.fst| ≤ dist y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1)) := by
-      have := abs_fst_le_dist y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1))
-      simpa only [WithLp.toLp_fst, sub_zero] using this
+      have := WithLp.dist_fst_le y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1))
+      simpa only [WithLp.toLp_fst, Real.dist_eq, sub_zero] using this
     set dq := dist y (WithLp.toLp 2 ((0 : ℝ), φ.symm p0.1)) with hdq
     have hdq0 : 0 ≤ dq := dist_nonneg
     have hRr : R * |y.fst| < ℓ.1 / 4 := by
@@ -261,7 +249,7 @@ theorem nonempty_kleinerLottApprox_loop (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R
         WithLp 2 (ℝ × Z)) = y := by
       rw [Diffeomorph.symm_apply_apply, hWx]
       change WithLp.toLp 2 (R⁻¹ * (R * y.fst), φ.symm (φ y.snd)) = y
-      rw [inv_mul_cancel_left_of_pos hR, Equiv.symm_apply_apply]
+      rw [inv_mul_cancel_left₀ hR.ne', Equiv.symm_apply_apply]
       rfl
     have hcyl : dist xt (p0.1, 0) = R * dq := by
       have h1 := cyl_sq_dist xt (p0.1, 0)
@@ -283,7 +271,7 @@ theorem nonempty_kleinerLottApprox_loop (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R
       have h5 : R⁻¹ * loopDist ℓ.1 ℓ.2 (loopCoverS ℓ.1 a xt) p0 ≤ dq := by
         calc R⁻¹ * loopDist ℓ.1 ℓ.2 (loopCoverS ℓ.1 a xt) p0 ≤ R⁻¹ * (R * dq) :=
             mul_le_mul_of_nonneg_left h4 (inv_nonneg.mpr hR.le)
-          _ = dq := inv_mul_cancel_left_of_pos hR dq
+          _ = dq := inv_mul_cancel_left₀ hR.ne' dq
       linarith only [h5, hq, hδ]
     refine le_trans (Metric.infDist_le_dist_of_mem
       (Set.mem_image_of_mem _ hball)) ?_

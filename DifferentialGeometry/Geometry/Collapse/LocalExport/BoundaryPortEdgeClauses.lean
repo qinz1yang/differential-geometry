@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeMarkers
+public import DifferentialGeometry.Geometry.Metric.L2Product
 
 @[expose] public section
 
@@ -174,7 +175,7 @@ theorem edge_localization (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 1
     ((actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val))
     ((actualSlots S).stageProj 1 (S.boundaryOriginalMap p.val)) (.inr (.inr (.inl j)))
   rw [S.edgeBlock_stageOne j q, S.edgeBlock_stageOne j p, hcp, ← dist_eq_norm,
-    dist_block_scale hrj, one_smul] at hblk
+    WithLp.prod_dist_smul hrj, one_smul] at hblk
   obtain ⟨hcq, hηq⟩ :=
     edge_localization_coordinates_BPE hΔ1 hrj hR hη (hblk.trans hpq)
   have hdq := S.edge_dist_lt_of_cutoff_ne_zero hΔ j hcq

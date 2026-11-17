@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 
@@ -108,7 +109,7 @@ theorem slim_marker_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toF
     rw [← hcutp]
     exact lt_of_le_of_lt (hblk.trans hpq)
       ((mul_lt_mul_of_pos_right he'R hri).trans_eq (mul_comm _ _))
-  rw [dist_block_scale hri, one_smul] at hblk'
+  rw [WithLp.prod_dist_smul hri, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (L.slim.cutoff i.1 q • planeAxis ((L.slim.centre i.1 hi).coord q),
       L.slim.cutoff i.1 q)) (WithLp.toLp 2 (planeAxis ((L.slim.centre i.1 hi).coord p), (1 : ℝ))) <
         e' := lt_of_mul_lt_mul_left hblk' hri.le

@@ -828,6 +828,7 @@ public import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
 public import DifferentialGeometry.Analysis.Calculus.ScaleProduct
 public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 public import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
+public import DifferentialGeometry.Analysis.Calculus.Scaling
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Equiv
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Logarithm
@@ -25272,6 +25273,7 @@ public import DifferentialGeometry.Topology.MetricSpace.GeodesicLipschitz
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
 public import DifferentialGeometry.Topology.MetricSpace.GermSegment
+public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff
 public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
 public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorffCompactness
 public import DifferentialGeometry.Topology.MetricSpace.GromovProduct

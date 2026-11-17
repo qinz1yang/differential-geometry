@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
+public import DifferentialGeometry.Geometry.Metric.L2Product
 
 @[expose] public section
 
@@ -24,22 +25,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 section Generic
 
-theorem dist_block_scale {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}
-    (hR : 0 < R) (a b : E) (s t : ℝ) :
-    dist (WithLp.toLp 2 ((R * s) • a, R * s)) (WithLp.toLp 2 ((R * t) • b, R * t)) =
-      R * dist (WithLp.toLp 2 (s • a, s)) (WithLp.toLp 2 (t • b, t)) := by
-  have h : ∀ (u : ℝ) (c : E),
-      WithLp.toLp 2 ((R * u) • c, R * u) = R • WithLp.toLp 2 (u • c, u) := by
-    intro u c
-    rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul]
-  rw [h, h, dist_smul₀, Real.norm_eq_abs, abs_of_pos hR]
 
 theorem fv_of_block_dist {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R ℓ ζ : ℝ}
     (hR : 0 < R) (hℓ : 1 ≤ ℓ) {u v : E} (hu : ‖u‖ ≤ 7 * ℓ)
     (hd : dist (WithLp.toLp 2 ((R * ζ) • v, R * ζ)) (WithLp.toLp 2 ((R * 1) • u, R * 1)) <
       R / 50) :
     49 / 50 < ζ ∧ ‖v‖ < 351 / 49 * ℓ := by
-  rw [dist_block_scale hR, one_smul] at hd
+  rw [WithLp.prod_dist_smul hR, one_smul] at hd
   have hd' : dist (WithLp.toLp 2 (ζ • v, ζ)) (WithLp.toLp 2 (u, (1 : ℝ))) < 1 / 50 :=
     lt_of_mul_lt_mul_left (by linarith) hR.le
   exact norm_coordinate_lt_of_block_near_full_marker hℓ hu hd'

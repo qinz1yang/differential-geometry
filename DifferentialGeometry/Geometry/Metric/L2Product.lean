@@ -25,6 +25,16 @@ theorem prod_dist_sq_eq_add_sq (a b : WithLp 2 (E × Y)) :
     norm_num [Real.sqrt_eq_rpow, Real.rpow_two]
   rw [h, Real.sq_sqrt (by positivity)]
 
+theorem prod_dist_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}
+    (hR : 0 < R) (a b : E) (s t : ℝ) :
+    dist (toLp 2 ((R * s) • a, R * s)) (toLp 2 ((R * t) • b, R * t)) =
+      R * dist (toLp 2 (s • a, s)) (toLp 2 (t • b, t)) := by
+  have h : ∀ (u : ℝ) (c : E),
+      toLp 2 ((R * u) • c, R * u) = R • toLp 2 (u • c, u) := by
+    intro u c
+    rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul]
+  rw [h, h, dist_smul₀, Real.norm_eq_abs, abs_of_pos hR]
+
 theorem isometry_prodMk_left (u : E) : Isometry (fun y : Y => toLp 2 (u, y)) := by
   apply Isometry.of_dist_eq
   intro a b

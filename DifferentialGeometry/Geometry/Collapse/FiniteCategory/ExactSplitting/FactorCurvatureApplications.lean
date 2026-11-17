@@ -26,26 +26,6 @@ noncomputable section
 open Bundle Set Filter WithLp Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis
-
-theorem coefficientSectional_transition_linear {V E : Type*} [NormedAddCommGroup V]
-    [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (L : V ≃L[ℝ] E) {W : Set E} (hW : IsOpen W)
-    {c : E → E →L[ℝ] E →L[ℝ] ℝ} (hc : ContDiffOn ℝ 2 c W)
-    (hcsymm : ∀ z ∈ W, ∀ u v : E, c z u v = c z v u) (hcco : ∀ z ∈ W, IsCoercive (c z))
-    {x : V} (hx : L x ∈ W) (v u : V) :
-    coefficientSectional (fun y => (c (L y)).bilinearComp (L : V →L[ℝ] E) (L : V →L[ℝ] E)) x v u =
-      coefficientSectional c (L x) (L v) (L u) := by
-  have hd : ∀ y : V, fderiv ℝ (L : V → E) y = (L : V →L[ℝ] E) := fun y => L.fderiv
-  have hL : ⇑(L : V →L[ℝ] E) = (L : V → E) := rfl
-  simpa only [hd, hL] using coefficientSectional_transition_cross (U := (L : V → E) ⁻¹' W)
-    (b := fun y => (c (L y)).bilinearComp (L : V →L[ℝ] E) (L : V →L[ℝ] E)) (Φ := (L : V → E))
-    (hW.preimage L.continuous) hW hc hcsymm hcco L.contDiff.contDiffOn (fun _ hy => hy)
-    (fun y _ => by rw [hd y]; exact ⟨L, rfl⟩)
-    (fun y _ a a' => by rw [hd y]; rfl) hx v u
-
-end DifferentialGeometry.Analysis
-
 namespace DifferentialGeometry.Geometry.ExactSplitting
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup

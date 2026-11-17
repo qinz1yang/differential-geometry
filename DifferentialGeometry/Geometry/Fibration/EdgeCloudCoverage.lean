@@ -1,8 +1,12 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Analysis.Calculus.Scaling
+public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
+public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section
@@ -20,97 +24,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-section Trimming
-
-variable {H : Type*} [PseudoMetricSpace H]
-
-theorem hausdorffEDist_ball_le_of_closedBall {S A : Set H} {x : H} (hxS : x ∈ S)
-    (hxA : x ∈ A) {R : ℝ} {E : ℝ≥0∞}
-    (hE : ∀ r, 0 < r → r < R →
-      hausdorffEDist (S ∩ closedBall x r) (A ∩ closedBall x r) ≤ E) :
-    hausdorffEDist (S ∩ ball x R) (A ∩ ball x R) ≤ E := by
-  have key : ∀ {U W : Set H}, x ∈ W →
-      (∀ r, 0 < r → r < R → hausdorffEDist (U ∩ closedBall x r) (W ∩ closedBall x r) ≤ E) →
-      ∀ y ∈ U ∩ ball x R, infEDist y (W ∩ ball x R) ≤ E := by
-    intro U W hxW hUW y hy
-    have hyR : dist y x < R := mem_ball.mp hy.2
-    rcases (dist_nonneg (x := y) (y := x)).eq_or_lt with h0 | hpos
-    · have hx : x ∈ W ∩ ball x R := ⟨hxW, mem_ball_self (by linarith)⟩
-      refine (infEDist_le_edist_of_mem hx).trans ?_
-      rw [edist_dist, ← h0, ENNReal.ofReal_zero]
-      exact zero_le
-    · have hsub : W ∩ closedBall x (dist y x) ⊆ W ∩ ball x R :=
-        inter_subset_inter_right _ (closedBall_subset_ball hyR)
-      have hyU : y ∈ U ∩ closedBall x (dist y x) := ⟨hy.1, mem_closedBall.mpr le_rfl⟩
-      exact (infEDist_anti hsub).trans
-        ((infEDist_le_hausdorffEDist_of_mem hyU).trans (hUW _ hpos hyR))
-  refine hausdorffEDist_le_of_infEDist (key hxA hE) (key hxS fun r hr hrR => ?_)
-  rw [hausdorffEDist_comm]
-  exact hE r hr hrR
-
-theorem hausdorffEDist_le_ofReal {S A : Set H} {x : H} (hxS : x ∈ S) (hxA : x ∈ A)
-    {R c : ℝ} (hS : S ⊆ closedBall x R) (hA : A ⊆ closedBall x R) (hc : hausdorffDist S A ≤ c) :
-    hausdorffEDist S A ≤ ENNReal.ofReal c := by
-  have hne : hausdorffEDist S A ≠ ⊤ :=
-    hausdorffEDist_ne_top_of_nonempty_of_bounded ⟨x, hxS⟩ ⟨x, hxA⟩
-      (isBounded_closedBall.subset hS) (isBounded_closedBall.subset hA)
-  rw [← ENNReal.ofReal_toReal hne]
-  exact ENNReal.ofReal_le_ofReal hc
-
-end Trimming
-
-section Plane
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
-  [NormedSpace ℝ F]
-
-theorem image_tangent_eq_mk' (T : E →L[ℝ] F) (x : F) :
-    (fun v => x + T v) '' (univ : Set E) =
-      (AffineSubspace.mk' x (LinearMap.range (T : E →ₗ[ℝ] F)) : Set F) := by
-  ext y
-  simp only [mem_image, mem_univ, true_and, SetLike.mem_coe, AffineSubspace.mem_mk',
-    vsub_eq_sub, LinearMap.mem_range, ContinuousLinearMap.coe_coe]
-  constructor
-  · rintro ⟨v, rfl⟩
-    exact ⟨v, by abel⟩
-  · rintro ⟨v, hv⟩
-    exact ⟨v, by rw [hv]; abel⟩
-
-end Plane
-
-section Physical
-
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem contDiff_physGraph {Φ : ℝ → F} {n : WithTop ℕ∞} (hΦ : ContDiff ℝ n Φ) (ρ : ℝ) :
-    ContDiff ℝ n (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) :=
-  (hΦ.comp (contDiff_const_smul ρ⁻¹)).const_smul ρ
-
-theorem fderiv_physGraph {Φ : ℝ → F} {ρ a : ℝ} (hρ : ρ ≠ 0) (hΦ : DifferentiableAt ℝ Φ a) :
-    fderiv ℝ (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) (ρ * a) = fderiv ℝ Φ a := by
-  have ha : ρ⁻¹ • (ρ * a) = a := by
-    rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hρ, one_mul]
-  have hin : HasFDerivAt (fun u : ℝ => ρ⁻¹ • u) (ρ⁻¹ • ContinuousLinearMap.id ℝ ℝ) (ρ * a) :=
-    (hasFDerivAt_id (ρ * a)).const_smul ρ⁻¹
-  have hΦ' : HasFDerivAt Φ (fderiv ℝ Φ a) (ρ⁻¹ • (ρ * a)) := by
-    rw [ha]
-    exact hΦ.hasFDerivAt
-  have hcomp := (hΦ'.comp (ρ * a) hin).const_smul ρ
-  refine (HasFDerivAt.fderiv (f := fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) hcomp).trans ?_
-  ext
-  simp only [smul_apply, ContinuousLinearMap.coe_comp, comp_apply,
-    ContinuousLinearMap.coe_id', id_eq, map_smul, smul_smul, mul_inv_cancel₀ hρ, one_smul]
-
-theorem norm_iteratedFDeriv_physGraph {Φ : ℝ → F} {ρ : ℝ} (hρ : 0 < ρ)
-    (hΦ : ContDiff ℝ 2 Φ) (u : ℝ) :
-    ‖iteratedFDeriv ℝ 2 (fun u : ℝ => ρ • Φ (ρ⁻¹ • u)) u‖ =
-      ρ⁻¹ * ‖iteratedFDeriv ℝ 2 Φ (ρ⁻¹ • u)‖ := by
-  have hin : ContDiff ℝ 2 (fun u : ℝ => Φ (ρ⁻¹ • u)) := hΦ.comp (contDiff_const_smul ρ⁻¹)
-  rw [iteratedFDeriv_const_smul_apply' hin.contDiffAt, iteratedFDeriv_comp_const_smul ρ⁻¹ hΦ]
-  simp only [norm_smul, Real.norm_eq_abs, abs_of_pos hρ, abs_pow, abs_inv]
-  field_simp
-
-end Physical
 
 section OwnCoordinate
 
@@ -180,7 +93,7 @@ theorem localization (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset) {p q 
     rw [← hcutp]
     exact lt_of_le_of_lt (hblk.trans hpq)
       ((mul_lt_mul_of_pos_right he'R hrj).trans_eq (mul_comm _ _))
-  rw [dist_block_scale hrj, one_smul] at hblk'
+  rw [WithLp.prod_dist_smul hrj, one_smul] at hblk'
   have hd : dist (WithLp.toLp 2 (L.edge.cutoff j.1 q • planeAxis (L.edge.coord j.1 q),
       L.edge.cutoff j.1 q)) (WithLp.toLp 2 (planeAxis (L.edge.coord j.1 p), (1 : ℝ))) < e' :=
     lt_of_mul_lt_mul_left hblk' hrj.le
@@ -255,9 +168,9 @@ theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
     (norm_blockAxisCoord_le _) hPΦ (cgpProjMap L Z (cgpEdgeProjectionTags L Z) '' edgeCloudSet L 8)
     (cgpProjMap L Z (cgpEdgeProjectionTags L Z) p) ⟨p, hp8, rfl⟩ hr (div_nonneg hCd hrj.le)
     (mul_nonneg hrj.le heg)
-    (fun u _ => (contDiff_physGraph hsm (ρ j.1)).contDiffAt)
+    (fun u _ => (contDiff_smul_comp_inv_smul hsm (ρ j.1)).contDiffAt)
     (fun u _ => by
-      rw [norm_iteratedFDeriv_physGraph hrj hsm u, div_eq_inv_mul]
+      rw [norm_iteratedFDeriv_smul_comp_inv_smul hrj hsm u, div_eq_inv_mul]
       exact mul_le_mul_of_nonneg_left (hD2 _) (inv_nonneg.mpr hrj.le))
     (fun y hy => by
       obtain ⟨⟨q, hq8, rfl⟩, hyr⟩ := hy
@@ -302,8 +215,8 @@ theorem closed_test (hΔ : 1 ≤ Δ) (j : L.edge.finite_centres.toFinset)
       have htq8 : cgpHeight L q ≤ 8 * Δ := by linarith
       refine ⟨q, ⟨hq100, hqη, htq8⟩, ?_, ⟨q, ⟨j, hq100, hqη, htq8⟩, rfl⟩⟩
       rw [hqu, ← mul_assoc, mul_inv_cancel₀ hrj.ne', one_mul])
-  rw [hPx, fderiv_physGraph hrj.ne' (hsm.differentiable (by norm_num) _),
-    image_tangent_eq_mk'] at hHD
+  rw [hPx, fderiv_smul_comp_inv_smul hrj.ne' (hsm.differentiable (by norm_num) _),
+    AffineSubspace.image_add_range_eq_affineSubspace] at hHD
   refine hausdorffEDist_le_ofReal ?_ ?_ inter_subset_right inter_subset_right hHD
   · exact ⟨⟨p, hp8, rfl⟩, mem_closedBall_self hr.le⟩
   · exact ⟨AffineSubspace.self_mem_mk' _ _, mem_closedBall_self hr.le⟩

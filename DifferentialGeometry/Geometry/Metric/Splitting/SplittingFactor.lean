@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Splitting.FirstCoordinate
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameRegularity
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldTangent
@@ -211,5 +212,59 @@ theorem inducedMetric_inner
       (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
         (Subtype.val : {x : M // (e x).fst = 0} → M) z w) :=
   (exists_inducedMetric g hr hnorm e).choose_spec
+
+section Carrier
+
+local notation "IZ" => 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ V HS}
+  {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
+
+omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
+theorem contMDiff_val_comp_carrier
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (φ : S → {x : M // (e x).fst = 0})
+    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ) :
+    ContMDiff IS I 1 (Subtype.val ∘ φ) := by
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) + 2 := le_add_left (by norm_num)
+  exact ((contMDiff_splittingFactor_val g hr hnorm e).of_le h1).comp hφ
+
+omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
+theorem continuous_splittingFrame_carrier
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (φ : S → {x : M // (e x).fst = 0})
+    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ) (a : F) :
+    Continuous (fun s => (⟨(Subtype.val ∘ φ) s, splittingFrame g e (φ s).val a⟩ :
+      TangentBundle I M)) :=
+  (contMDiff_splittingFrame_apply g hr hnorm e).continuous.comp
+    (continuous_const.prodMk (contMDiff_val_comp_carrier g hr hnorm e φ hφ).continuous)
+
+omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
+theorem mfderiv_val_comp_carrier
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (φ : S → {x : M // (e x).fst = 0})
+    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ) (s : S)
+    (v : TangentSpace IS s) :
+    letI := splittingFactorChartedSpace g hr hnorm e
+    mfderiv IS I (Subtype.val ∘ φ) s v =
+      mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s) (mfderiv IS IZ φ s v) := by
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  have hval := contMDiff_splittingFactor_val g hr hnorm e
+  have h := mfderiv_comp s (hval.mdifferentiableAt (by simp) (x := φ s))
+    (hφ.mdifferentiableAt one_ne_zero (x := s))
+  exact congrArg (fun A => A v) h
+
+end Carrier
 
 end DifferentialGeometry.Geometry.ExactSplitting
