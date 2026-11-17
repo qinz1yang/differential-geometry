@@ -23,6 +23,7 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 

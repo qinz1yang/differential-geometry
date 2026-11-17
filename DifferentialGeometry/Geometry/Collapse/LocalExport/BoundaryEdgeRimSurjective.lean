@@ -19,6 +19,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 

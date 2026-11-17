@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionDomination
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseMap
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionDomination
 public import DifferentialGeometry.Geometry.Measure.ProductLevel
 public import DifferentialGeometry.Geometry.Metric.WeakLength
 public import DifferentialGeometry.Topology.SigmaCompactOpen

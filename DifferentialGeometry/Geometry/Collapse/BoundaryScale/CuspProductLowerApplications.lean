@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 
 @[expose] public section
 
@@ -34,7 +34,7 @@ theorem CuspEmbedding.frozen_le_pathELength_comp {W : CompactCarrier.{u}}
   let : RiemannianBundle (fun x : W.Carrier => TangentSpace W.model x) := ⟨g.toRiemannianMetric⟩
   let : RiemannianBundle (fun x : CuspHalfSpace => TangentSpace halfCollarModel x) :=
     ⟨e.cusp.metric.toRiemannianMetric⟩
-  have hP := HyperbolicCusp.frozen_le_pathELength e.cusp hc hslab
+  have hP := HyperbolicCusp.pathELength_lower_bound e.cusp hc hslab
   have hopen : IsOpen cuspDomain := by
     change IsOpen ((fun q : CuspHalfSpace => q.2.val 0) ⁻¹' Iio cuspDepth)
     apply isOpen_Iio.preimage

@@ -33,7 +33,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
-open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum

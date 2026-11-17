@@ -14,7 +14,7 @@ open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 section Manifold
 
@@ -102,4 +102,4 @@ theorem abs_mvfderiv_le_of_lipschitz_riemannianEDistOf [RegularSpace M]
 
 end Manifold
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

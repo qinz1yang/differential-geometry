@@ -1,10 +1,11 @@
 module
 
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 @[expose] public section

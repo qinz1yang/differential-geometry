@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 

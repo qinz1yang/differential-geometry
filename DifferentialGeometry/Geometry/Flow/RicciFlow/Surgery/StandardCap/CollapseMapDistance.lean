@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 

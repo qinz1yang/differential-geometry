@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzEnvelope
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.CompactSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryCompactSmoothing
 
 @[expose] public section
 
@@ -12,6 +12,7 @@ noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse

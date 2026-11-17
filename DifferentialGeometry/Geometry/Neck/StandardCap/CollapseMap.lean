@@ -48,14 +48,15 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Coordinates DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.Geometry.Coordinates
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev CollapseMap.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CollapseMap.S2 := Metric.sphere (0 : CollapseMap.E3) 1
@@ -381,4 +382,4 @@ theorem locallyLipschitz_collapseMap {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A < 
   (locallyLipschitz_iff_local_riemannianEDistOf_le g (Geometry.Neck.insertedMetric hA hAB hη g)
     (collapseMap hA hAB)).mpr (collapseMap_local_intrinsic_bound hA hAB g _)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

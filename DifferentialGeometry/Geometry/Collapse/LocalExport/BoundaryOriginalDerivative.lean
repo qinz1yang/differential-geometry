@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LipschitzDerivativeBound
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLipschitzDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
@@ -18,6 +18,7 @@ open scoped ContDiff Manifold Topology ENNReal
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Analysis DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 

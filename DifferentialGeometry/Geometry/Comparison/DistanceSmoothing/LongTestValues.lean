@@ -20,8 +20,9 @@ open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Collapse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -158,4 +159,4 @@ theorem norm_coordinate_value_sub_le_of_long_tests_riemannian (g : SmoothRiemann
     _ ≤ K * dist p x := hkernel
     _ ≤ R * K := hbound
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

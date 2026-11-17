@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Filter DifferentialGeometry
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -231,4 +231,4 @@ theorem exists_contMDiff_edist_lipschitz_approx [T2Space M] [CompactSpace M]
       _ = ENNReal.ofReal (K + η) * riemannianEDistOf g x y := by
           rw [hDeq, ENNReal.ofReal_mul (by positivity)]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

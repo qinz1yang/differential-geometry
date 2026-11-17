@@ -197,6 +197,18 @@ theorem curvatureRadius_scaleMetric
     _ ≤ ENNReal.ofReal (Real.sqrt c) * curvatureRadius g p :=
       mul_le_mul' le_rfl hback
 
+theorem physical_curvatureRadius_eq_of_normalized
+    (g : SmoothRiemannianMetric I M) (t : ℝ) (ht : 0 < t) (p : M) (r : ℝ)
+    (hradius : curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht) g) p = ENNReal.ofReal r) :
+    curvatureRadius g p = ENNReal.ofReal (Real.sqrt t * r) := by
+  have hundo : scaleMetric t ht (scaleMetric t⁻¹ (inv_pos.mpr ht) g) = g := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro x v w
+    simp only [scaleMetric_inner, ← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul]
+  have h := curvatureRadius_scaleMetric (scaleMetric t⁻¹ (inv_pos.mpr ht) g) t ht p
+  rw [hundo, hradius, ← ENNReal.ofReal_mul (Real.sqrt_nonneg t)] at h
+  exact h
+
 end DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Riemannian

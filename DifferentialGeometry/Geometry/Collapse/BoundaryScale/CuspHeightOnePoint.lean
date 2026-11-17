@@ -1,7 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 public import DifferentialGeometry.Geometry.Metric.BasicBounds
 

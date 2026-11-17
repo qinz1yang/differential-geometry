@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
 
@@ -15,9 +16,9 @@ open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
-theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y κ : ℝ} (hX : 0 ≤ X)
+private theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y κ : ℝ} (hX : 0 ≤ X)
     (hY : 0 ≤ Y) (hκ : 0 ≤ κ) (hB : ∀ t, 0 ≤ B t)
     (hXA : ENNReal.ofReal X ≤ ∫⁻ t in s, ENNReal.ofReal |A t|)
     (hYB : ENNReal.ofReal Y ≤ ∫⁻ t in s, ENNReal.ofReal (B t)) :
@@ -25,20 +26,9 @@ theorem ofReal_sqrt_le_lintegral {s : Set ℝ} {A B : ℝ → ℝ} {X Y κ : ℝ
       ∫⁻ t in s, ENNReal.ofReal (Real.sqrt (A t ^ 2 + κ * B t ^ 2)) := by
   exact ENNReal.ofReal_sqrt_add_mul_sq_le_lintegral volume hX hY hκ hB hXA hYB
 
-theorem hasDerivAt_val_zero_of_hasMFDerivAt {f : ℝ → EuclideanHalfSpace 1} {t : ℝ}
-    {f' : TangentSpace 𝓘(ℝ, ℝ) t →L[ℝ] TangentSpace (𝓡∂ 1) (f t)}
-    (hf : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) f t f') :
-    HasDerivAt (fun s => (f s).val 0)
-      ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) (f' 1)) t := by
-  obtain ⟨-, hd⟩ := hf
-  simp only [writtenInExtChartAt, mfld_simps] at hd
-  have h1 := ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).hasFDerivAt
-    (x := (f t).val)).comp t (hasFDerivWithinAt_univ.mp hd)
-  exact h1.hasDerivAt
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → CuspHalfSpace}
+theorem HyperbolicCusp.pathELength_lower_bound (Hc : HyperbolicCusp) {c : ℝ → CuspHalfSpace}
     (hc : ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c (Icc 0 1)) {z₀ a : ℝ}
     (hslab : ∀ r ∈ Icc (0 : ℝ) 1, |(c r).2.val 0 - z₀| ≤ a) :
     letI : RiemannianBundle (fun x : CuspHalfSpace => TangentSpace halfCollarModel x) :=
@@ -126,4 +116,4 @@ theorem HyperbolicCusp.frozen_le_pathELength (Hc : HyperbolicCusp) {c : ℝ → 
     _ ≤ ∫⁻ t in Ioo (0 : ℝ) 1, ‖mfderiv 𝓘(ℝ, ℝ) halfCollarModel c t 1‖ₑ :=
         setLIntegral_mono' measurableSet_Ioo hpt
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Hyperbolic

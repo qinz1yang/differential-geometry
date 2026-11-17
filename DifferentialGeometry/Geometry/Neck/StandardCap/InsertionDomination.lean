@@ -14,8 +14,9 @@ noncomputable section
 open Set Bundle TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev InsertionDomination.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionDomination.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -93,4 +94,4 @@ theorem insertedMetric_inner_le_of_metricDerivNorm_le {A B δ : ℝ}
   change (1 - δ) * (roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).inner q.val v v ≤ _ at hb
   exact (mul_le_mul_of_nonneg_right (sub_le_sub_left hs 1) hnn).trans hb
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

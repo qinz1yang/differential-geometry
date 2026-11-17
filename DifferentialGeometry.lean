@@ -641,6 +641,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannChartBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannianAbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.WeightedBlendBounds
 public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.AddConst
@@ -6370,7 +6371,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEqu
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspPerturbationApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
@@ -6474,7 +6474,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.CompactBounds
 public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusNormBound
-public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBallsApplications
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
@@ -6504,8 +6503,6 @@ public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsCurvature
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
 public import DifferentialGeometry.Geometry.Collapse.DihedralZeroSublevelSelectedSmoothCore
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.CompactSmoothing
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LipschitzDerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Applications
@@ -6560,7 +6557,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
-public import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
 public import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeightApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfilesApplications
@@ -7362,7 +7358,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallAp
 public import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollaries
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
-public import DifferentialGeometry.Geometry.Collapse.LongTestValuesRiemannian
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
@@ -8334,6 +8329,8 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixLimit
 public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryCompactSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLipschitzDerivative
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLocalApproximation
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDistanceDini
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
@@ -8346,6 +8343,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.Lipschi
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalApproximation
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LongTestValues
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
@@ -17728,7 +17726,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistanceNormalized
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CompactWindowClassification
@@ -17774,7 +17771,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTipCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionDomination
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionOuterCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
@@ -18895,6 +18891,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.SliceLift
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspHalfBallRatio
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspSlice
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
@@ -21909,6 +21906,8 @@ public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
 public import DifferentialGeometry.Geometry.Neck.SphericalRegionFilling
 public import DifferentialGeometry.Geometry.Neck.Stability
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseMap
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionDomination
 public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
