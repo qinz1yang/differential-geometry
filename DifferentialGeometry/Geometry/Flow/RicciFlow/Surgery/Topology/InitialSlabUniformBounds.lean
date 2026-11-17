@@ -24,7 +24,7 @@ theorem exists_uniform_initial_curvature_bound (P : OrientedThreeStage.{u}) (g :
       ∀ t, 0 ≤ t → t < s → t ≤ η → ∀ x : P.Carrier,
         G.flow.scalar t x ≤ K ∧ G.riemannNorm t x ≤ K := by
   obtain ⟨η, K, hη, -, hK⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_uniform_short_time_curvature_bound P g
+    DifferentialGeometry.RicciFlow.exists_uniform_short_time_curvature_bound P g
   refine ⟨η, K, hη, ?_⟩
   intro s G hG t ht0 hts htη x
   have h := hK G hG t ⟨ht0, htη⟩ hts x

@@ -80,7 +80,7 @@ theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (incomingMetric_restrict_eq_localPull)
 
-theorem exists_backwardSurvivorIncomingFootprint_final_interior_endpoint
+theorem exists_backwardSurvivorIncomingFootprint_interior_endpoint_at_last_stage
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s)
     (K : Set G.terminalRegularOpen)

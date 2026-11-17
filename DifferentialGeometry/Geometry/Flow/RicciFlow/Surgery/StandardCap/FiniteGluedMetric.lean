@@ -24,7 +24,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev GluedE3 := EuclideanSpace ℝ (Fin 3)
-abbrev GluedIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev GluedCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -32,7 +32,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph GluedIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph GluedCylinderModel I ∞ (f i))
 local notation "GluedQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))

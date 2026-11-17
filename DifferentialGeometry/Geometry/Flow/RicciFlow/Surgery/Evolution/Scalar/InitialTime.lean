@@ -37,7 +37,7 @@ theorem scalar_evolution_rhs_continuousOn :
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ClosedSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u
 
@@ -66,4 +66,4 @@ theorem scalar_hasDerivWithinAt_Ici
   exact (DifferentialGeometry.Analysis.Calculus.SmoothExtension.hasDerivWithinAt_Icc_of_hasDerivAt_Ioo
     hf hj hd ⟨ht.1,ht.2.le⟩).mono_of_mem_nhdsWithin (Icc_mem_nhdsGE_of_mem ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

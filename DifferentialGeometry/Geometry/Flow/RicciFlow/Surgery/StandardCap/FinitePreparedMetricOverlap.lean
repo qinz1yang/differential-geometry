@@ -22,7 +22,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev PreparedOverlapE3 := EuclideanSpace ℝ (Fin 3)
-abbrev PreparedOverlapIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev OverlapCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -31,7 +31,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph PreparedOverlapIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph OverlapCylinderModel I ∞ (f i))
 local notation "PreparedOverlapQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))

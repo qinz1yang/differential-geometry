@@ -50,7 +50,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
 abbrev FixedFiniteInsertion.UniformE3 := EuclideanSpace ℝ (Fin 3)
-abbrev FixedFiniteInsertion.UniformIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev FixedFiniteInsertion.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 local instance FixedFiniteInsertion.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace FixedFiniteInsertion.UniformE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInsertionQuotientFixedFiniteInsertion {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -61,7 +61,7 @@ theorem FixedFiniteInsertion.actualNeck_local
     [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {δ : ℝ} {k : ℕ}
-    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph FixedFiniteInsertion.UniformIC I ∞ (neckAmbientMap U d) := by
+    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph FixedFiniteInsertion.CylinderModel I ∞ (neckAmbientMap U d) := by
   apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_neckAmbientMap U d) _ (by simpa using (Fact.out : Module.finrank ℝ E = 3).symm)
   intro x
@@ -78,7 +78,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FixedFiniteInsertion.UniformIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FixedFiniteInsertion.CylinderModel I ∞ (f i))
 variable (R : Set (ConnectedComponents (cutCore f))) (c : ℝ) (hc : 4 ≤ c)
 local notation "OriginalQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)

@@ -186,7 +186,7 @@ private theorem static_center_eq_parent_neck_chart
       (R.static b).neck.center = (R.neck b.val.1).chart
         ⟨((R.neck b.val.1).sphereMark,
           (if b.val.2 then (1 : ℝ) else -1)), h⟩ :=
-  DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.static_neck_center_eq_parent_neck_chart
+  DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.static_neck_center_eq_parent_neck_chart
     R b
 
 private theorem translated_record_static_centers_and_scales

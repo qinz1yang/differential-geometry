@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev AgreementE3 := EuclideanSpace ℝ (Fin 3)
-abbrev AgreementIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev AgreementCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 def controlledInclusion {A B r : ℝ} (hA : 0 < A) (hAB : 2 * A < B) (hstatic : r ≤ B) :
     positiveCuttingCylinder r → openCylinder B :=
   Opens.inclusion (le_trans (positiveCuttingCylinder_subset_insertion hA hstatic)
@@ -36,7 +36,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph AgreementIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph AgreementCylinderModel I ∞ (f i))
 local notation "AgreementQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -64,15 +64,15 @@ private theorem positive_inner
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace AgreementE3 AgreementQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ AgreementQ := finiteCapQuotient_isManifold hdim transitionEnd_pos hδ f hf hdisj hs
-    ∀ (p : positiveCuttingCylinder r) (a c : TangentSpace AgreementIC p),
+    ∀ (p : positiveCuttingCylinder r) (a c : TangentSpace AgreementCylinderModel p),
       (finiteOldMetric I hdim transitionEnd_pos hδ f hf hdisj hs U g R hRet).inner
         (finiteRetainedPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs R b hb r hfit p)
-        (mfderiv AgreementIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p a)
-        (mfderiv AgreementIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p c) =
+        (mfderiv AgreementCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p a)
+        (mfderiv AgreementCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p c) =
       (finiteCapWitnessMetric I hdim hδ f hf hdisj hs d w b r hfit hstatic).inner
         (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit p)
-        (mfderiv AgreementIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p a)
-        (mfderiv AgreementIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p c) := by
+        (mfderiv AgreementCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p a)
+        (mfderiv AgreementCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) p c) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace AgreementE3 AgreementQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ AgreementQ := finiteCapQuotient_isManifold hdim transitionEnd_pos hδ f hf hdisj hs
@@ -83,38 +83,38 @@ private theorem positive_inner
   let G := finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet
   let C := d.oriented.controlledMap
   let rho := controlledInclusion hA w.properties.cut_fit hstatic
-  have ha : ContMDiff AgreementIC (𝓡 3) ∞ alpha :=
+  have ha : ContMDiff AgreementCylinderModel (𝓡 3) ∞ alpha :=
     contMDiff_finiteRetainedPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs R b hb r hfit
   have hG : ContMDiff (𝓡 3) I ∞ G :=
     contMDiff_finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj I hdim hs U R hRet
-  have hC : ContMDiff AgreementIC I ∞ C := d.oriented.controlledMap_smooth
-  have hrho : ContMDiff AgreementIC AgreementIC ∞ rho := contMDiff_inclusion
+  have hC : ContMDiff AgreementCylinderModel I ∞ C := d.oriented.controlledMap_smooth
+  have hrho : ContMDiff AgreementCylinderModel AgreementCylinderModel ∞ rho := contMDiff_inclusion
     (le_trans (positiveCuttingCylinder_subset_insertion hA hstatic) (insertionCylinder_le_original w.properties.cut_fit))
   have he : G ∘ alpha = C ∘ rho := by
     funext p
     apply Subtype.ext
     exact (finiteRetainedPositiveMap_original_point I hdim transitionEnd_pos hδ f hf hdisj hs R b hb r hfit U hRet p).trans (hmap p).symm
-  have hab : mfderiv AgreementIC (𝓡 3) alpha p = mfderiv AgreementIC (𝓡 3) beta p :=
+  have hab : mfderiv AgreementCylinderModel (𝓡 3) alpha p = mfderiv AgreementCylinderModel (𝓡 3) beta p :=
     finiteRetainedPositiveMap_mfderiv I hdim transitionEnd_pos hδ f hf hdisj hs R b hb r hfit p
   have hl := mfderiv_comp p (hG.mdifferentiable (by simp) (alpha p)) (ha.mdifferentiable (by simp) p)
-  have hr : mfderiv AgreementIC I (C ∘ rho) p = mfderiv AgreementIC I C (rho p) := by
+  have hr : mfderiv AgreementCylinderModel I (C ∘ rho) p = mfderiv AgreementCylinderModel I C (rho p) := by
     rw [mfderiv_comp p (hC.mdifferentiable (by simp) (rho p)) (hrho.mdifferentiable (by simp) p)]
     dsimp only [rho, controlledInclusion]
     rw [mfderiv_opens_incl]
     rfl
-  have hd : (mfderiv (𝓡 3) I G (alpha p)).comp (mfderiv AgreementIC (𝓡 3) beta p) =
-      mfderiv AgreementIC I C (rho p) := by
+  have hd : (mfderiv (𝓡 3) I G (alpha p)).comp (mfderiv AgreementCylinderModel (𝓡 3) beta p) =
+      mfderiv AgreementCylinderModel I C (rho p) := by
     have h := hl.symm.trans ((mfderiv_congr he).trans hr)
     rw [hab] at h
     exact h
   have hva := congrArg (fun D => D a) hd
   have hvc := congrArg (fun D => D c) hd
   have ht := finiteOldMetric_inner I hdim transitionEnd_pos hδ f hf hdisj hs U g R hRet
-    (alpha p) (mfderiv AgreementIC (𝓡 3) beta p a) (mfderiv AgreementIC (𝓡 3) beta p c)
+    (alpha p) (mfderiv AgreementCylinderModel (𝓡 3) beta p a) (mfderiv AgreementCylinderModel (𝓡 3) beta p c)
   refine ht.trans ?_
   change g.inner (G (alpha p))
-    (mfderiv (𝓡 3) I G (alpha p) (mfderiv AgreementIC (𝓡 3) beta p a))
-    (mfderiv (𝓡 3) I G (alpha p) (mfderiv AgreementIC (𝓡 3) beta p c)) = _
+    (mfderiv (𝓡 3) I G (alpha p) (mfderiv AgreementCylinderModel (𝓡 3) beta p a))
+    (mfderiv (𝓡 3) I G (alpha p) (mfderiv AgreementCylinderModel (𝓡 3) beta p c)) = _
   have hp : G (alpha p) = C (rho p) := congrFun he p
   dsimp only [TangentSpace] at hva hvc ⊢
   erw [hva, hvc, hp]

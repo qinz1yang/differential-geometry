@@ -30,7 +30,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev WitnessE3 := EuclideanSpace ℝ (Fin 3)
-abbrev WitnessIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev WitnessCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 local instance staticChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace WitnessE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance staticIsManifold {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -44,7 +44,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph WitnessIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph WitnessCylinderModel I ∞ (f i))
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable [Fact (Module.finrank ℝ F = 3)] [TopologicalSpace K] {J : ModelWithCorners ℝ F K} [J.Boundaryless]
 variable [TopologicalSpace N] [ChartedSpace K N] [T2Space N] [IsManifold J ∞ N]

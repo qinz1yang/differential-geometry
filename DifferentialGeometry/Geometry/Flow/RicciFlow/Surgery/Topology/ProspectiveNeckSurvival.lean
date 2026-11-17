@@ -807,7 +807,7 @@ private theorem exists_actual_interior_source_reset
           ∀ t, HEq (J.flow.base.metric t) (H.stageMetric j.castSucc t)) := by
   by_cases hlt : H.time last < τ
   · obtain ⟨J,Lτ,Ψ,hΨ,hmetric,hregular,hterminal,hinj,hmap,hpull⟩ :=
-      H.exists_backwardSurvivorIncomingFootprint_final_interior_endpoint first last hle G K ⟨hlt,hτ.2⟩
+      H.exists_backwardSurvivorIncomingFootprint_interior_endpoint_at_last_stage first last hle G K ⟨hlt,hτ.2⟩
     refine ⟨last,hle,le_rfl,J,Lτ,Ψ,hΨ,?_,hregular,?_,hinj,?_,?_,Or.inl ⟨rfl,hτ.2,fun t => heq_of_eq (hmetric t)⟩⟩
     · rw [hmetric]
       exact hinit

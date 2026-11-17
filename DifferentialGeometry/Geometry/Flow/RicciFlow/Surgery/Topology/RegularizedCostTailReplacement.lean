@@ -30,7 +30,7 @@ theorem exists_uniform_stage_zero_curvature_bound (P : OrientedThreeStage.{u}) (
         ∀ τ, 0 ≤ τ → τ < e → τ ≤ η → ∀ x : (H.stage 0).Carrier,
           normSq0S (G.flow.base.metric τ) x 4 (G.flow.base.rm04 τ x) ≤ K ^ 2 := by
   obtain ⟨η, K, hη, -, hK⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_uniform_short_time_curvature_bound P g
+    DifferentialGeometry.RicciFlow.exists_uniform_short_time_curvature_bound P g
   refine ⟨η, max K 0, hη, le_max_right _ _, ?_⟩
   intro H A e G hG τ hτ0 hτe hτη x
   let F := G.pullback A.map

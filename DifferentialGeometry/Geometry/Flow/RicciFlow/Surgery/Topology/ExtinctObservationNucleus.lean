@@ -26,7 +26,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.exists_isEmpty_stage_iff_final (H : ObservedHistory.{u}) :
+theorem ObservedHistory.exists_isEmpty_stage_iff_isEmpty_last_stage (H : ObservedHistory.{u}) :
     (∃ j : Fin (H.eventCount + 1), IsEmpty (H.stage j).Carrier) ↔
       IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
   refine ⟨?_, fun h => ⟨Fin.last H.eventCount, h⟩⟩

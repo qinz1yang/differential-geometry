@@ -35,7 +35,7 @@ theorem ClosedSlab.scalar_derivWithin_Ici_eq
     derivWithin (fun r => G.flow.scalar r x) (Ici t) t =
       laplacianAt (flowG G.flow) t (G.flow.scalar t) x +
         2 * normSq0S (G.flow.base.metric t) x 2 (G.flow.ricci t x) :=
-  (DifferentialGeometry.PDE.RicciFlow.scalar_hasDerivWithinAt_Ici G ht x).derivWithin
+  (DifferentialGeometry.RicciFlow.scalar_hasDerivWithinAt_Ici G ht x).derivWithin
     (uniqueDiffWithinAt_Ici t)
 
 theorem ClosedSlab.scalar_derivWithin_Ici_continuousOn
@@ -45,7 +45,7 @@ theorem ClosedSlab.scalar_derivWithin_Ici_continuousOn
   apply (G.scalar_evolution_rhs_continuousOn.mono
     (prod_mono (Icc_subset_Icc le_rfl hc.le) Subset.rfl)).congr
   intro p hp
-  exact (DifferentialGeometry.PDE.RicciFlow.scalar_hasDerivWithinAt_Ici G
+  exact (DifferentialGeometry.RicciFlow.scalar_hasDerivWithinAt_Ici G
     ⟨hp.1.1, hp.1.2.trans_lt hc⟩ p.2).derivWithin (uniqueDiffWithinAt_Ici p.1)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

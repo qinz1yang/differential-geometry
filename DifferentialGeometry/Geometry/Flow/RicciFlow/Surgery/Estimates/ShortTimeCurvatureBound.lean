@@ -14,7 +14,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -59,4 +59,4 @@ theorem exists_uniform_short_time_curvature_bound
   have hK : 0 ≤ c * B + B := by positivity
   exact ⟨hN.trans (le_add_of_nonneg_left (mul_nonneg hc hB)), hS.trans (le_add_of_nonneg_right hB)⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

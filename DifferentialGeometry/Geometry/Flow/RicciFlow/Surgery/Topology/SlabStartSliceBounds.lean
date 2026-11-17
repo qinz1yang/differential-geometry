@@ -120,7 +120,7 @@ theorem abs_derivWithin_Ici_scalar_le_curvature_jets_at_start (y : P.Carrier) :
   let Gc : P.ClosedSlab a c :=
     OrientedThreeStage.ClosedSlab.ofClosedOpen P G.lt G.flow G.equation
       G.smoothUpTo.jointContMDiffOn hac hcs
-  have hEq := (DifferentialGeometry.PDE.RicciFlow.scalar_hasDerivWithinAt_Ici Gc
+  have hEq := (DifferentialGeometry.RicciFlow.scalar_hasDerivWithinAt_Ici Gc
     ⟨le_rfl, hac⟩ y).derivWithin (uniqueDiffWithinAt_Ici a)
   change derivWithin (fun v => G.flow.scalar v y) (Ici a) a =
       laplacianAt (flowG G.flow) a (G.flow.scalar a) y +

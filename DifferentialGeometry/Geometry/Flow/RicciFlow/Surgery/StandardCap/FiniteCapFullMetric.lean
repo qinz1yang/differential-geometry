@@ -31,7 +31,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev FullMetricE3 := EuclideanSpace ℝ (Fin 3)
-abbrev FullMetricIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev FullMetricCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 private theorem pullbackCross_inverse_inner {P S : Type*}
     [TopologicalSpace P] [ChartedSpace FullMetricE3 P] [IsManifold (𝓡 3) ∞ P] [T2Space P]
@@ -69,7 +69,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FullMetricIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FullMetricCylinderModel I ∞ (f i))
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable [Fact (Module.finrank ℝ F = 3)] [TopologicalSpace K] {J : ModelWithCorners ℝ F K} [J.Boundaryless]
 variable [TopologicalSpace N] [ChartedSpace K N] [T2Space N] [IsManifold J ∞ N]

@@ -37,7 +37,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev TensorE3 := EuclideanSpace ℝ (Fin 3)
-abbrev TensorIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev TensorCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 private local instance instChartedSpaceFiniteCapPositiveTensor {B : ℝ} {hB : 0 < B} : ChartedSpace TensorE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance instIsManifoldFiniteCapPositiveTensor {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -58,7 +58,7 @@ variable (hdim : Module.finrank ℝ E = 3) (hδ : ∀ i, 0 < precision i)
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph TensorIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph TensorCylinderModel I ∞ (f i))
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable [Fact (Module.finrank ℝ F = 3)] [TopologicalSpace K] {J : ModelWithCorners ℝ F K} [J.Boundaryless]
 variable [TopologicalSpace N] [ChartedSpace K N] [T2Space N] [IsManifold J ∞ N]
@@ -94,18 +94,18 @@ theorem finiteCapPositiveMap_toStatic (q : positiveCuttingCylinder r) :
 theorem finiteCapWitnessMetric_positive_inner :
     let : ChartedSpace TensorE3 TensorQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ TensorQ := finiteCapQuotient_isManifold hdim transitionEnd_pos hδ f hf hdisj hs
-    ∀ (q : positiveCuttingCylinder r) (v z : TangentSpace TensorIC q),
+    ∀ (q : positiveCuttingCylinder r) (v z : TangentSpace TensorCylinderModel q),
       (finiteCapWitnessMetric I hdim hδ f hf hdisj hs d w b r hfit hstatic).inner
         (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit q)
-        (mfderiv TensorIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) q v)
-        (mfderiv TensorIC (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) q z) =
+        (mfderiv TensorCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) q v)
+        (mfderiv TensorCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit) q z) =
       g.inner (d.oriented.controlledMap
         (Opens.inclusion (insertionCylinder_le_original w.properties.cut_fit)
           (Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic) q)))
-        (mfderiv TensorIC J d.oriented.controlledMap
+        (mfderiv TensorCylinderModel J d.oriented.controlledMap
           (Opens.inclusion (insertionCylinder_le_original w.properties.cut_fit)
             (Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic) q)) v)
-        (mfderiv TensorIC J d.oriented.controlledMap
+        (mfderiv TensorCylinderModel J d.oriented.controlledMap
           (Opens.inclusion (insertionCylinder_le_original w.properties.cut_fit)
             (Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic) q)) z) := by
   let : ChartedSpace TensorE3 TensorQ := finiteCapChartedSpace I hdim transitionEnd_pos hδ f hf hdisj
@@ -114,28 +114,28 @@ theorem finiteCapWitnessMetric_positive_inner :
   let F := finiteCapInsertionMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit (inv_pos.mpr d.precision_pos) hstatic
   let C := insertionQuotientCollarMap hA w.properties.cut_fit (inv_pos.mpr d.precision_pos)
   let i := Opens.inclusion (positiveCuttingCylinder_subset_insertion hA hstatic)
-  have hb : ContMDiff TensorIC (𝓡 3) ∞ beta := contMDiff_finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit
+  have hb : ContMDiff TensorCylinderModel (𝓡 3) ∞ beta := contMDiff_finiteCapPositiveMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit
   have hF : ContMDiff (𝓡 3) (𝓡 3) ∞ F := contMDiff_finiteCapInsertionMap I hdim transitionEnd_pos hδ f hf hdisj hs b r hfit (inv_pos.mpr d.precision_pos) hstatic
-  have hC : ContMDiff TensorIC (𝓡 3) ∞ C := contMDiff_insertionQuotientCollarMap hA w.properties.cut_fit (inv_pos.mpr d.precision_pos)
-  have hi : ContMDiff TensorIC TensorIC ∞ i := contMDiff_inclusion (positiveCuttingCylinder_subset_insertion hA hstatic)
+  have hC : ContMDiff TensorCylinderModel (𝓡 3) ∞ C := contMDiff_insertionQuotientCollarMap hA w.properties.cut_fit (inv_pos.mpr d.precision_pos)
+  have hi : ContMDiff TensorCylinderModel TensorCylinderModel ∞ i := contMDiff_inclusion (positiveCuttingCylinder_subset_insertion hA hstatic)
   have he : F ∘ beta = C ∘ i := funext (finiteCapPositiveMap_toStatic I hdim hδ f hf hdisj hs d w b r hfit hstatic)
   dsimp only
   intro q v z
-  have hd : (mfderiv (𝓡 3) (𝓡 3) F (beta q)).comp (mfderiv TensorIC (𝓡 3) beta q) =
-      mfderiv TensorIC (𝓡 3) C (i q) := by
+  have hd : (mfderiv (𝓡 3) (𝓡 3) F (beta q)).comp (mfderiv TensorCylinderModel (𝓡 3) beta q) =
+      mfderiv TensorCylinderModel (𝓡 3) C (i q) := by
     have hl := mfderiv_comp q (hF.mdifferentiable (by simp) (beta q)) (hb.mdifferentiable (by simp) q)
-    have hr : mfderiv TensorIC (𝓡 3) (C ∘ i) q = mfderiv TensorIC (𝓡 3) C (i q) := by
+    have hr : mfderiv TensorCylinderModel (𝓡 3) (C ∘ i) q = mfderiv TensorCylinderModel (𝓡 3) C (i q) := by
       rw [mfderiv_comp q (hC.mdifferentiable (by simp) (i q)) (hi.mdifferentiable (by simp) q), mfderiv_opens_incl]
       rfl
     exact hl.symm.trans ((mfderiv_congr he).trans hr)
   have hv := congrArg (fun D => D v) hd
   have hz := congrArg (fun D => D z) hd
   have ht := finiteCapWitnessMetric_inner I hdim hδ f hf hdisj hs d w b r hfit hstatic
-    (beta q) (mfderiv TensorIC (𝓡 3) beta q v) (mfderiv TensorIC (𝓡 3) beta q z)
+    (beta q) (mfderiv TensorCylinderModel (𝓡 3) beta q v) (mfderiv TensorCylinderModel (𝓡 3) beta q z)
   refine ht.trans ?_
   change w.data.outMetric.inner (F (beta q))
-    (mfderiv (𝓡 3) (𝓡 3) F (beta q) (mfderiv TensorIC (𝓡 3) beta q v))
-    (mfderiv (𝓡 3) (𝓡 3) F (beta q) (mfderiv TensorIC (𝓡 3) beta q z)) = _
+    (mfderiv (𝓡 3) (𝓡 3) F (beta q) (mfderiv TensorCylinderModel (𝓡 3) beta q v))
+    (mfderiv (𝓡 3) (𝓡 3) F (beta q) (mfderiv TensorCylinderModel (𝓡 3) beta q z)) = _
   have hpoint : F (beta q) = C (i q) := congrFun he q
   dsimp only [TangentSpace] at hv hz ⊢
   erw [hv, hz, hpoint]
