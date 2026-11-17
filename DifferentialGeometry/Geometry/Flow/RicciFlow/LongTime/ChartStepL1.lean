@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
+public import DifferentialGeometry.Topology.MetricSpace.Thickening
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
 public import DifferentialGeometry.Geometry.Coordinates.ChartContinuity
@@ -52,11 +53,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-theorem mem_thickening_of_dist_le {K : Set E3} {a b c' : ℝ} {y z : E3} (hy : y ∈ thickening a K)
-    (hz : dist z y ≤ b) (h : a + b ≤ c') : z ∈ thickening c' K := by
-  obtain ⟨w, hw, hyw⟩ := mem_thickening_iff.1 hy
-  exact mem_thickening_iff.2 ⟨w, hw, (dist_triangle z y w).trans_lt (by linarith)⟩
 
 theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {W W' : Set H.Carrier} (hW : IsOpen W) (hW' : IsOpen W') (hWW : W' ⊆ W)
@@ -116,7 +112,7 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       (extChartAt (𝓡 3) c).source ∧ y + u y ∈ cthickening τ₀ Kc ∧ ‖u y‖ ≤ θ₀ := by
     intro y hy
     obtain ⟨h1, h2⟩ := hu0 y (hthK _ (by linarith) hy)
-    refine ⟨h1, hthK (6 * τ) le_rfl (mem_thickening_of_dist_le hy (b := τ) ?_ (by linarith)),
+    refine ⟨h1, hthK (6 * τ) le_rfl (DifferentialGeometry.Topology.mem_thickening_of_dist_le hy (b := τ) ?_ (by linarith)),
       h2.le.trans (min_le_left _ _)⟩
     rw [dist_eq_norm, add_sub_cancel_left]
     exact (h2.trans_le (min_le_right _ _)).le.trans (by linarith)
@@ -125,7 +121,7 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     (hthK _ (by linarith)) hV5
   have hJ4 : ∀ j : ℕ, j ≤ k + 1 → ∀ y ∈ thickening (4 * τ) Kc,
       ‖iteratedFDeriv ℝ j u y‖ < ε₁ := fun j hj y hy =>
-    hjet j hj y fun z hz => mem_thickening_of_dist_le hy (mem_closedBall.1 hz) (by linarith)
+    hjet j hj y fun z hz => DifferentialGeometry.Topology.mem_thickening_of_dist_le hy (mem_closedBall.1 hz) (by linarith)
   have huC : ContDiffOn ℝ ∞ u (thickening (5 * τ) Kc) :=
     displacement_contDiffOn c hW hΨW (fun y hy => hKzW (hthK _ (by linarith) hy))
       (fun y hy => (hV5 y hy).1)
@@ -141,7 +137,7 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       Ψ (Function.invFunOn Ψ U ((extChartAt (𝓡 3) c).symm x)) = (extChartAt (𝓡 3) c).symm x := by
     intro x hx
     have hball : ∀ y ∈ closedBall x τ, y ∈ thickening (4 * τ) Kc := fun y hy =>
-      mem_thickening_of_dist_le hx (mem_closedBall.1 hy) (by linarith)
+      DifferentialGeometry.Topology.mem_thickening_of_dist_le hx (mem_closedBall.1 hy) (by linarith)
     obtain ⟨y, hy, hyx⟩ := exists_preimage_of_small hτ (fun y hy => (hD4 y (hball y hy)).1)
       (fun y hy => (hD4 y (hball y hy)).2)
       (((hu0 x (hthK _ (by linarith) hx)).2.trans_le (min_le_right _ _)).le)
@@ -174,9 +170,9 @@ theorem chart_step (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       ∀ j : ℕ, j ≤ k → ‖iteratedFDeriv ℝ j (fun z => Φ z - z) x₀‖ < ε := by
     intro x₀ hx₀
     have hV : ball x₀ (2 * τ) ⊆ thickening (4 * τ) Kc := fun z hz =>
-      mem_thickening_of_dist_le hx₀ (mem_ball.1 hz).le (by linarith)
+      DifferentialGeometry.Topology.mem_thickening_of_dist_le hx₀ (mem_ball.1 hz).le (by linarith)
     have hWs : ball x₀ τ ⊆ thickening (3 * τ) Kc := fun z hz =>
-      mem_thickening_of_dist_le hx₀ (mem_ball.1 hz).le (by linarith)
+      DifferentialGeometry.Topology.mem_thickening_of_dist_le hx₀ (mem_ball.1 hz).le (by linarith)
     have hA := approximatesLinearOn_of_fderiv (convex_ball x₀ (2 * τ))
       (fun y hy => (hD4 y (hV hy)).1) (fun y hy => (hD4 y (hV hy)).2)
     have hmaps : ∀ x ∈ ball x₀ τ, Φ x ∈ ball x₀ (2 * τ) ∧ Φ x + u (Φ x) = x := by

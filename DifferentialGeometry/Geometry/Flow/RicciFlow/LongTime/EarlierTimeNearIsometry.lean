@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
+public import DifferentialGeometry.Analysis.Asymptotics.ENNRealComparison
 
 @[expose] public section
 
@@ -16,12 +17,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
-
-theorem mul_lt_ofReal {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < ENNReal.ofReal δ) :
-    ENNReal.ofReal c * d < ENNReal.ofReal (c * δ) := by
-  rw [ENNReal.ofReal_mul hc.le, mul_comm (ENNReal.ofReal c) d,
-    mul_comm (ENNReal.ofReal c) (ENNReal.ofReal δ)]
-  exact ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top hd
 
 theorem near_isometry_at_earlier_time_of_drift {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (Hold : FiniteVolumeHyperbolicModel.{u}) (K : ℕ) (start : ℝ) (hstart : 0 < start)

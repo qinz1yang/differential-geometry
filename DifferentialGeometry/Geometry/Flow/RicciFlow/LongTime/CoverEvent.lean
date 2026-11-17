@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
+public import DifferentialGeometry.Topology.Filter.FiniteIntersection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
@@ -45,22 +46,6 @@ theorem cast_eq_of_sliceCast {P : OrientedThreeStage.{u}} {g : P.Metric}
   subst hst
   unfold sliceCast at h
   simpa using h
-
-theorem exists_frequent_index {n : ℕ} (Pr : Fin n → ℝ → Prop)
-    (hmono : ∀ i δ δ', δ ≤ δ' → Pr i δ → Pr i δ')
-    (h : ∀ δ : ℝ, 0 < δ → ∃ i, Pr i δ) : ∃ i, ∀ δ : ℝ, 0 < δ → Pr i δ := by
-  by_contra hcon
-  push Not at hcon
-  choose δ hδ hP using hcon
-  have hsum0 : 0 ≤ ∑ i, (δ i)⁻¹ := Finset.sum_nonneg fun i _ => (inv_pos.mpr (hδ i)).le
-  have hmle : ∀ i, (1 + ∑ i, (δ i)⁻¹)⁻¹ ≤ δ i := fun i => by
-    have h1 : (δ i)⁻¹ ≤ 1 + ∑ i, (δ i)⁻¹ := by
-      have := Finset.single_le_sum (f := fun i => (δ i)⁻¹)
-        (fun j _ => (inv_pos.mpr (hδ j)).le) (Finset.mem_univ i)
-      linarith
-    simpa using inv_anti₀ (inv_pos.mpr (hδ i)) h1
-  obtain ⟨i, hi⟩ := h ((1 + ∑ i, (δ i)⁻¹)⁻¹) (inv_pos.mpr (by linarith))
-  exact hP i (hmono i _ (δ i) (hmle i) hi)
 
 theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K count : ℕ)
@@ -151,7 +136,7 @@ theorem cover_event_of_lim {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨i, hi, x, ⟨y, hy, rfl⟩, hx⟩ := hcov s (hT₀a.trans hs1.le) _ ρ hρ hc' hv''
     exact ⟨i, s.time, hi, (postStage_eq_sliceStage s).trans hst, hs1,
       by rw [hs]; linarith, y, hy, cast_eq_of_sliceCast F s hst _ q hx⟩
-  obtain ⟨i, hi⟩ := exists_frequent_index (fun i δ => ∃ (t : ℝ) (ht : start i ≤ t)
+  obtain ⟨i, hi⟩ := DifferentialGeometry.Topology.exists_frequent_index (fun i δ => ∃ (t : ℝ) (ht : start i ≤ t)
       (hQt : postStage F.observation t = Q), a < t ∧ t ≤ a + δ ∧
         ∃ y ∈ riemannianBallOf (model i).metric (model i).basepoint N,
           cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hQt) (map i t ht y) = q)

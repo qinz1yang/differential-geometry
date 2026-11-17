@@ -1,13 +1,17 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Manifold Set
-open scoped Topology Manifold ContDiff ENNReal NNReal
+open Manifold Set MeasureTheory
+open scoped Topology Manifold ContDiff ENNReal NNReal Bundle
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
@@ -44,4 +48,35 @@ theorem lipschitzOnWith_of_subinterval_lengths
   · exact hordered a ha b hb hab
   · simpa only [dist_comm] using hordered b hb a ha hba
 
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+theorem riemannianEDistOf_le_of_within_speed_le
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
+    (g : SmoothRiemannianMetric I Q) (gamma : ℝ → Q)
+    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Icc (0 : ℝ) 1))
+    (V : ℝ)
+    (hV : ∀ t ∈ Icc (0 : ℝ) 1, Real.sqrt (g.inner (gamma t)
+      (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)
+      (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)) ≤ V) :
+    riemannianEDistOf g (gamma 0) (gamma 1) ≤ ENNReal.ofReal V := by
+  let : Bundle.RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
+  have hp := Manifold.riemannianEDist_le_pathELength (I := I) hgamma rfl rfl zero_le_one
+  change riemannianEDistOf g (gamma 0) (gamma 1) ≤ pathELength I gamma 0 1 at hp
+  apply hp.trans
+  calc
+    pathELength I gamma 0 1 = ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal
+        (Real.sqrt (g.inner (gamma t)
+          (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)
+          (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1))) := by
+      rw [pathELength_eq_lintegral_mfderivWithin_Icc]
+      apply lintegral_congr
+      intro t
+      rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+      congr 2
+    _ ≤ ∫⁻ _t in Icc (0 : ℝ) 1, ENNReal.ofReal V :=
+      setLIntegral_mono' measurableSet_Icc (fun t ht => ENNReal.ofReal_le_ofReal (hV t ht))
+    _ = ENNReal.ofReal V := by
+      rw [setLIntegral_const, Real.volume_Icc]
+      simp
 end DifferentialGeometry.Geometry

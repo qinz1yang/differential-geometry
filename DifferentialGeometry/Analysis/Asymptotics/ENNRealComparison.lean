@@ -73,4 +73,11 @@ theorem tendsto_ennreal_of_eventually_multiplicative_comparison
   exact (ENNReal.tendsto_ofReal hreal).congr'
     (hbfinite.mono fun i hi => ENNReal.ofReal_toReal hi)
 
+
+theorem mul_lt_ofReal {c δ : ℝ} (hc : 0 < c) {d : ℝ≥0∞} (hd : d < ENNReal.ofReal δ) :
+    ENNReal.ofReal c * d < ENNReal.ofReal (c * δ) := by
+  rw [ENNReal.ofReal_mul hc.le, mul_comm (ENNReal.ofReal c) d,
+    mul_comm (ENNReal.ofReal c) (ENNReal.ofReal δ)]
+  exact ENNReal.mul_lt_mul_left (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top hd
+
 end DifferentialGeometry

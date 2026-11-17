@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
+public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Geometry.MinimalSurface.Approximation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
@@ -132,36 +133,6 @@ theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
     rw [hd, hscale]
     exact (mul_le_mul_of_nonneg_left hb (norm_nonneg v)).trans_eq (mul_comm _ _)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianEDistOf_le_within_speed_bound
-    (g : SmoothRiemannianMetric I Q) (gamma : ℝ → Q)
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Icc (0 : ℝ) 1))
-    (V : ℝ)
-    (hV : ∀ t ∈ Icc (0 : ℝ) 1, Real.sqrt (g.inner (gamma t)
-      (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)
-      (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)) ≤ V) :
-    riemannianEDistOf g (gamma 0) (gamma 1) ≤ ENNReal.ofReal V := by
-  let : RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
-  have hp := Manifold.riemannianEDist_le_pathELength (I := I) hgamma rfl rfl zero_le_one
-  change riemannianEDistOf g (gamma 0) (gamma 1) ≤ pathELength I gamma 0 1 at hp
-  apply hp.trans
-  calc
-    pathELength I gamma 0 1 = ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal
-        (Real.sqrt (g.inner (gamma t)
-          (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)
-          (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1))) := by
-      rw [pathELength_eq_lintegral_mfderivWithin_Icc]
-      apply lintegral_congr
-      intro t
-      rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-      congr 2
-    _ ≤ ∫⁻ _t in Icc (0 : ℝ) 1, ENNReal.ofReal V :=
-      setLIntegral_mono' measurableSet_Icc (fun t ht => ENNReal.ofReal_le_ofReal (hV t ht))
-    _ = ENNReal.ofReal V := by
-      rw [setLIntegral_const, Real.volume_Icc]
-      simp
-
 omit [IsManifold I ∞ Q] in
 private theorem smooth_disk_segment_mfderiv
     (u : SmoothDisk (I := I) (Q := Q)) (z w : Disk)
@@ -225,7 +196,7 @@ theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     exact (congrArg (fun v : TangentSpace I (gamma t) =>
       Real.sqrt (g.inner (gamma t) v v)) heq).trans_le
         (hbound (line t) (hmaps ht) ((w : ℂ) - (z : ℂ)))
-  have hp := riemannianEDistOf_le_within_speed_bound g gamma hgamma (V * ‖(w : ℂ) - (z : ℂ)‖) hs
+  have hp := DifferentialGeometry.Geometry.riemannianEDistOf_le_of_within_speed_le g gamma hgamma (V * ‖(w : ℂ) - (z : ℂ)‖) hs
   rw [hgamma0, hgamma1, ENNReal.ofReal_mul hV] at hp
   have he : edist z w = ENNReal.ofReal ‖(w : ℂ) - (z : ℂ)‖ := by
     rw [edist_dist]

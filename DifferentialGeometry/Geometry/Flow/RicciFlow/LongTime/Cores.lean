@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
+public import DifferentialGeometry.Analysis.FiniteSum.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchMono
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
@@ -23,14 +24,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-
-theorem sum_le_half {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
-    (hf : ∀ i, f i ≤ e / (2 * ((n : ℝ) + 1))) : ∑ i, f i ≤ e / 2 := by
-  calc ∑ i, f i ≤ ∑ _i : Fin n, e / (2 * ((n : ℝ) + 1)) := Finset.sum_le_sum fun i _ => hf i
-    _ = (n : ℝ) * (e / (2 * ((n : ℝ) + 1))) := by simp
-    _ ≤ e / 2 := by
-      rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith
 
 theorem le_sum_abs {n : ℕ} (f : Fin n → ℝ) (i : Fin n) : f i ≤ ∑ j, |f j| :=
   (le_abs_self _).trans
@@ -107,7 +100,7 @@ theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metri
   have hApos : ∀ t, s₀ ≤ t → 0 < A t := fun t ht => (hβpos t ht).trans_le (hβle t ht)
   have hAw0 : ∀ t, s₀ ≤ t → A t ≤ w0 := fun t ht => by
     rw [hA]
-    have h1 := sum_le_half (fun i => α i t) hw0 fun i => (hTw i t ((hTwle i).trans ht)).le
+    have h1 := DifferentialGeometry.Analysis.sum_le_half (fun i => α i t) hw0 fun i => (hTw i t ((hTwle i).trans ht)).le
     linarith [hTb t (hTble.trans ht)]
   have hinv : ∀ i t, s₀ ≤ t → (A t)⁻¹ ≤ (α i t)⁻¹ := fun i t ht =>
     inv_anti₀ (hαpos i t ht) (hαle i t ht)
@@ -139,7 +132,7 @@ theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metri
     refine ⟨|Tβ| + ∑ j, |Te j|, fun t ht => ?_⟩
     have hs : 0 ≤ ∑ j, |Te j| := Finset.sum_nonneg fun j _ => abs_nonneg _
     rw [hA]
-    have h1 := sum_le_half (fun i => α i t) hε fun i =>
+    have h1 := DifferentialGeometry.Analysis.sum_le_half (fun i => α i t) hε fun i =>
       (hTe i t (by linarith [le_sum_abs Te i, abs_nonneg Tβ])).le
     linarith [hTβ t (by linarith [le_abs_self Tβ])]
   refine ⟨{

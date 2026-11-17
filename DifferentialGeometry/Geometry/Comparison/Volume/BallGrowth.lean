@@ -75,6 +75,24 @@ theorem noncompact_of_positive_ball_volume_lower [NeZero (Module.finrank ℝ E)]
     exact (hvolume r hr).trans (measure_mono (subset_univ _))
   exact (measure_lt_top mu univ).not_ge htop
 
+
+theorem le_ballVolume_of_div_le_ratio (g : SmoothRiemannianMetric I M) (x : M)
+    {v : ℝ≥0∞} {r : ℝ} (hr : 0 < r)
+    (h : v / DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) ≤ DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g x r) :
+    v * ENNReal.ofReal (r ^ Module.finrank ℝ E) ≤
+      riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g x r) := by
+  set n := Module.finrank ℝ E
+  set om := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n
+  have hom0 : om ≠ 0 := (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_pos n).ne'
+  have homt : om ≠ ⊤ := DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_ne_top n
+  have hr0 : ENNReal.ofReal (r ^ n) ≠ 0 := (ENNReal.ofReal_pos.mpr (pow_pos hr n)).ne'
+  have hd0 : om * ENNReal.ofReal (r ^ n) ≠ 0 := mul_ne_zero hom0 hr0
+  have hdt : om * ENNReal.ofReal (r ^ n) ≠ ⊤ := ENNReal.mul_ne_top homt ENNReal.ofReal_ne_top
+  unfold DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio at h
+  have h2 := (ENNReal.le_div_iff_mul_le (Or.inl hd0) (Or.inl hdt)).mp h
+  calc v * ENNReal.ofReal (r ^ n) = v / om * (om * ENNReal.ofReal (r ^ n)) := by
+        rw [← mul_assoc, ENNReal.div_mul_cancel hom0 homt]
+    _ ≤ _ := h2
 end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

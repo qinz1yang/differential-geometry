@@ -1798,6 +1798,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.MeasurableCoeffici
 public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+public import DifferentialGeometry.Analysis.FiniteSum.Basic
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
 public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
@@ -23199,6 +23200,7 @@ public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 public import DifferentialGeometry.Topology.Fibration.Slice
 public import DifferentialGeometry.Topology.Filter.AtTop
+public import DifferentialGeometry.Topology.Filter.FiniteIntersection
 public import DifferentialGeometry.Topology.Filter.FiniteTail
 public import DifferentialGeometry.Topology.FiniteAtlasIndexOnCompact
 public import DifferentialGeometry.Topology.FiniteReverseChain
