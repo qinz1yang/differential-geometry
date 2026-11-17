@@ -1,9 +1,11 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
 
 @[expose] public section
 
@@ -11,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Function
+open Set Filter Function Manifold
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
@@ -90,5 +92,163 @@ theorem mfderiv_ne_zero_of_comp_fst {φ : EuclideanSpace ℝ (Fin k) × F → M}
   exact hv (h2.symm.trans h1)
 
 end Rank
+
+section General
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem surjective_mfderiv_of_eq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f f' : M → F} (h : f = f') {x : M}
+    (hs : Function.Surjective (mfderiv I 𝓘(ℝ, F) f' x)) :
+    Function.Surjective (mfderiv I 𝓘(ℝ, F) f x) := by
+  subst h
+  exact hs
+
+theorem clm_comp_mfderiv_ne_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : M → F} (L : F →L[ℝ] ℝ) {p : M}
+    (hf : MDifferentiableAt I 𝓘(ℝ, F) f p)
+    (h : mfderiv I 𝓘(ℝ, ℝ) (L ∘ f) p ≠ 0) :
+    L.comp (mfderiv I 𝓘(ℝ, F) f p) ≠ 0 := by
+  have h1 := mfderiv_comp p L.mdifferentiableAt hf
+  rw [L.mfderiv_eq] at h1
+  intro h0
+  apply h
+  rw [h1]
+  exact h0
+
+theorem fderiv_ne_zero_of_comp_fst {EF HF F : Type*} [NormedAddCommGroup EF]
+    [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
+    [TopologicalSpace F] [ChartedSpace HF F]
+    {k : ℕ} {φ : EuclideanSpace ℝ (Fin k) × F → M} {G : M → ℝ}
+    {h : EuclideanSpace ℝ (Fin k) → ℝ} {x₀ : EuclideanSpace ℝ (Fin k) × F}
+    (hφ : MDifferentiableAt ((𝓡 k).prod IF) I φ x₀)
+    (hφs : Function.Surjective (mfderiv ((𝓡 k).prod IF) I φ x₀))
+    (hG : MDifferentiableAt I 𝓘(ℝ, ℝ) G (φ x₀))
+    (hG0 : mfderiv I 𝓘(ℝ, ℝ) G (φ x₀) ≠ 0)
+    (hcomp : ∀ x, G (φ x) = h x.1) : fderiv ℝ h x₀.1 ≠ 0 := by
+  exact (fderiv_ne_zero_iff_of_surjective_comp_fst (I := IF) (J := I)
+    (X := F) (M := M) (k := k) hφ hφs hG hcomp).1 hG0
+
+theorem surjective_mfderiv_congr_eventually {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f')
+    (hs : Function.Surjective (mfderiv I 𝓘(ℝ, F) f' x)) :
+    Function.Surjective (mfderiv I 𝓘(ℝ, F) f x) := by
+  rw [h.mfderiv_eq]
+  exact hs
+
+theorem mvfderiv_comp_real {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {U : M → ℝ} {x : M} (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x) {G : ℝ → V}
+    (hG : DifferentiableAt ℝ G (U x)) (w : TangentSpace I x) :
+    mvfderiv I (fun y => G (U y)) x w = fderiv ℝ G (U x) (mvfderiv I U x w) := by
+  have h := hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt
+  change mfderiv I 𝓘(ℝ, V) (G ∘ U) x w =
+    fderiv ℝ G (U x) (mfderiv I 𝓘(ℝ, ℝ) U x w)
+  rw [h.mfderiv]
+  rfl
+
+end General
+
+section Slice
+
+variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+  [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
+  [TopologicalSpace M] [ChartedSpace HM M]
+  {EF HF F : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
+  [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
+
+theorem mfderiv_comp_vertical
+    {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
+    {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
+    (hzero : ∀ z, Fd (φ (0, z)) = c) (b : EF) :
+    mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
+      (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (0, b)) = 0 := by
+  have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
+  have hι : MDifferentiableAt IF ((𝓡 1).prod IF)
+      (fun z : F => ((0 : EuclideanSpace ℝ (Fin 1)), z)) z₀ :=
+    mdifferentiableAt_const.prodMk mdifferentiableAt_id
+  have hcomp := mfderiv_comp z₀ ((hA (0, z₀)).mdifferentiableAt (by simp)) hι
+  have hconst : ((Fd ∘ φ) ∘ fun z : F => ((0 : EuclideanSpace ℝ (Fin 1)), z)) =
+      fun _ => c := funext hzero
+  have hder := mfderiv_prodMk (I := IF) (I' := 𝓡 1) (I'' := IF)
+    (f := fun _ : F => (0 : EuclideanSpace ℝ (Fin 1))) (g := id) (x := z₀)
+    mdifferentiableAt_const mdifferentiableAt_id
+  rw [hconst] at hcomp
+  have h2 := congrArg (fun L => L b) hcomp
+  have hmk : mfderiv IF ((𝓡 1).prod IF) (Prod.mk (0 : EuclideanSpace ℝ (Fin 1))) z₀ =
+      (mfderiv IF (𝓡 1) (fun _ : F => (0 : EuclideanSpace ℝ (Fin 1))) z₀).prod
+        (mfderiv IF IF id z₀) := hder
+  rw [mfderiv_const, mfderiv_id] at hmk
+  simp only [mfderiv_const, hmk] at h2
+  exact h2.symm
+
+theorem mfderiv_comp_horizontal
+    {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
+    {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} (a : EuclideanSpace ℝ (Fin 1)) :
+    DifferentiableAt ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 ∧
+    fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 a =
+      mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
+        (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, 0)) := by
+  have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
+  have hι : MDifferentiableAt (𝓡 1) ((𝓡 1).prod IF)
+      (fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 :=
+    mdifferentiableAt_id.prodMk mdifferentiableAt_const
+  have hAd : MDifferentiableAt ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ)
+      ((0 : EuclideanSpace ℝ (Fin 1)), z₀) :=
+    (hA (0, z₀)).mdifferentiableAt (by simp)
+  have hg : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ)
+      ((Fd ∘ φ) ∘ fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 := hAd.comp 0 hι
+  refine ⟨hg.differentiableAt, ?_⟩
+  have hcomp := mfderiv_comp (0 : EuclideanSpace ℝ (Fin 1)) hAd hι
+  have hder := mfderiv_prodMk (I := 𝓡 1) (I' := 𝓡 1) (I'' := IF)
+    (f := id) (g := fun _ : EuclideanSpace ℝ (Fin 1) => z₀) (x := (0 : EuclideanSpace ℝ (Fin 1)))
+    mdifferentiableAt_id mdifferentiableAt_const
+  have hmk : mfderiv (𝓡 1) ((𝓡 1).prod IF) (fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 =
+      (mfderiv (𝓡 1) (𝓡 1) id 0).prod
+        (mfderiv (𝓡 1) IF (fun _ : EuclideanSpace ℝ (Fin 1) => z₀) 0) := hder
+  rw [mfderiv_const, mfderiv_id] at hmk
+  have h2 := congrArg (fun L => L a) hcomp
+  simp only [hmk] at h2
+  have h3 : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) ((Fd ∘ φ) ∘ fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 a =
+      fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 a := by
+    rw [mfderiv_eq_fderiv]
+    rfl
+  exact h3.symm.trans h2
+
+end Slice
+
+section Kernel
+
+variable {E H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H'} {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
+  {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+theorem ker_mfderiv_comp_eq_of_left_inverse {f : M → F} {Θ : F → G}
+    {lam : G → F} {p : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f p)
+    (hΘ : DifferentiableAt ℝ Θ (f p)) (hlam : DifferentiableAt ℝ lam (Θ (f p)))
+    (hleft : (fun y => lam (Θ (f y))) =ᶠ[𝓝 p] f) :
+    LinearMap.ker (mfderiv I 𝓘(ℝ, G) (Θ ∘ f) p).toLinearMap =
+      LinearMap.ker (mfderiv I 𝓘(ℝ, F) f p).toLinearMap := by
+  have h1 : mfderiv I 𝓘(ℝ, G) (Θ ∘ f) p =
+      (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, G) Θ (f p)).comp (mfderiv I 𝓘(ℝ, F) f p) :=
+    mfderiv_comp p hΘ.mdifferentiableAt hf
+  have h2 : mfderiv I 𝓘(ℝ, F) (lam ∘ (Θ ∘ f)) p =
+      (mfderiv 𝓘(ℝ, G) 𝓘(ℝ, F) lam (Θ (f p))).comp (mfderiv I 𝓘(ℝ, G) (Θ ∘ f) p) :=
+    mfderiv_comp p hlam.mdifferentiableAt (hΘ.mdifferentiableAt.comp p hf)
+  have h3 : mfderiv I 𝓘(ℝ, F) (lam ∘ (Θ ∘ f)) p = mfderiv I 𝓘(ℝ, F) f p :=
+    hleft.mfderiv_eq
+  ext v
+  simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
+  constructor
+  · intro h
+    have h4 := congrArg (fun T => T v) (h2.symm.trans h3)
+    simp only [ContinuousLinearMap.comp_apply] at h4
+    exact h4.symm.trans (by rw [h, map_zero]; rfl)
+  · intro h
+    rw [h1, ContinuousLinearMap.comp_apply, h, map_zero]
+
+end Kernel
 
 end DifferentialGeometry.Analysis

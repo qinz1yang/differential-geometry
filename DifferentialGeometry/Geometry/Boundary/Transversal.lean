@@ -1,6 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+public import DifferentialGeometry.Topology.Manifold.Embedding
+public import DifferentialGeometry.Topology.Maps.SaturatedFaces
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -8,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Function
+open Set Filter Function Manifold
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
@@ -66,5 +70,84 @@ theorem mfderiv_pos_of_boundary_min {m : ℕ} {M : Type*}
     0 < (show ℝ from mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) z y v) :=
   mfderiv_pos_of_boundary_min_of_range hy
     (range_modelWithCornersEuclideanHalfSpace (m + 1)) hz hmin hzero hne hv
+
+
+theorem exists_isOpen_slice_isolated
+    {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+    [FiniteDimensional ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
+    [TopologicalSpace M] [ChartedSpace HM M]
+    [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
+    [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
+    {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
+    (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF)
+    {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
+    (hzero : ∀ z, Fd (φ (0, z)) = c) (hreg : mfderiv IM 𝓘(ℝ, ℝ) Fd (φ (0, z₀)) ≠ 0) :
+    ∃ O : Set ℝ, IsOpen O ∧ (0 : ℝ) ∈ O ∧
+      ∀ s ∈ O, Fd (φ (s • EuclideanSpace.single (0 : Fin 1) (1 : ℝ), z₀)) = c → s = 0 := by
+  set e₁ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single (0 : Fin 1) (1 : ℝ) with he₁
+  have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
+  obtain ⟨hgd, hgeq⟩ :=
+    DifferentialGeometry.Analysis.mfderiv_comp_horizontal hφ hFd (z₀ := z₀) e₁
+  have hu : HasDerivAt (fun s : ℝ => Fd (φ (s • e₁, z₀)))
+      (fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁) 0 := by
+    have h1 : HasDerivAt (fun s : ℝ => s • e₁) e₁ 0 := by
+      simpa using (hasDerivAt_id (0 : ℝ)).smul_const e₁
+    have h2 : HasFDerivAt (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀)))
+        (fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0)
+        ((fun s : ℝ => s • e₁) 0) := by
+      simpa using hgd.hasFDerivAt
+    exact h2.comp_hasDerivAt (0 : ℝ) h1
+  have hne : fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁ ≠ 0 := by
+    intro h0
+    apply hreg
+    have hsurj :=
+      DifferentialGeometry.Topology.Manifold.mfderiv_surjective_of_isSmoothEmbedding
+        hφ hdim (0, z₀)
+    have hhor : ∀ a : EuclideanSpace ℝ (Fin 1),
+        mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
+          (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, 0)) =
+          0 := fun a => by
+      rw [← (DifferentialGeometry.Analysis.mfderiv_comp_horizontal hφ hFd (z₀ := z₀) a).2]
+      have ha : a = a 0 • e₁ := by
+        ext i
+        have hi : i = 0 := Subsingleton.elim _ _
+        subst hi
+        simp [he₁]
+      rw [ha, map_smul, h0, smul_zero]
+      rfl
+    have hall : mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀) = 0 := by
+      refine ContinuousLinearMap.ext fun v => ?_
+      obtain ⟨a, b⟩ : EuclideanSpace ℝ (Fin 1) × EF := v
+      have hsplit : (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
+          from (a, b)) = (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
+            from (a, 0)) + (show TangentSpace ((𝓡 1).prod IF)
+              ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (0, b)) :=
+        Prod.ext (add_zero a).symm (zero_add b).symm
+      change mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
+        (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, b)) = 0
+      rw [hsplit, map_add, hhor a,
+        DifferentialGeometry.Analysis.mfderiv_comp_vertical hφ hFd hzero b, add_zero]
+    refine ContinuousLinearMap.ext fun w => ?_
+    obtain ⟨v, rfl⟩ := hsurj w
+    have hcomp := mfderiv_comp ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
+      ((hFd (φ (0, z₀))).mdifferentiableAt (by simp))
+      ((hφ.contMDiff (0, z₀)).mdifferentiableAt (by simp))
+    have h3 := congrArg (fun L => L v) hcomp
+    rw [hall] at h3
+    exact h3.symm
+  obtain ⟨O, hO, hOs⟩ :=
+    DifferentialGeometry.Topology.exists_isOpen_inter_preimage_eq_singleton_of_hasDerivAt hu hne
+  refine ⟨O, hO, ?_, fun s hs hs0 => ?_⟩
+  · have h0 : (0 : ℝ) ∈ ({0} : Set ℝ) := rfl
+    rw [← hOs] at h0
+    exact h0.1
+  · have h0 : (fun s : ℝ => Fd (φ (s • e₁, z₀))) 0 = c := by
+      simp only [zero_smul]
+      exact hzero z₀
+    have hmem : s ∈ O ∩ (fun s : ℝ => Fd (φ (s • e₁, z₀))) ⁻¹'
+        {(fun s : ℝ => Fd (φ (s • e₁, z₀))) 0} :=
+      ⟨hs, by rw [mem_preimage, mem_singleton_iff, h0]; exact hs0⟩
+    rw [hOs] at hmem
+    exact hmem
 
 end DifferentialGeometry.Geometry.Boundary

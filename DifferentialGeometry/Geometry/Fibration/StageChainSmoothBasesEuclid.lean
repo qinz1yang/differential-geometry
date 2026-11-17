@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
 
 @[expose] public section
 
@@ -17,33 +18,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {H E E' : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] {ι : Type*}
-
-theorem linearChart_iso (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H)
-    (r : ℝ) (e : E ≃ₗᵢ[ℝ] E') (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
-    (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
-    (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y) :
-    (∀ i, ContDiffOn ℝ ∞ (φ i ∘ e.symm) (ball 0 r)) ∧
-      (∀ i, ∀ b ∈ ball (0 : E') r, (φ i ∘ e.symm) b ∈ W ∩ O i ∧
-        (e.toContinuousLinearEquiv.toContinuousLinearMap.comp (κ i)) ((φ i ∘ e.symm) b) = b) ∧
-      (∀ i, ∀ y ∈ W ∩ O i,
-        (e.toContinuousLinearEquiv.toContinuousLinearMap.comp (κ i)) y ∈ ball (0 : E') r ∧
-        (φ i ∘ e.symm) ((e.toContinuousLinearEquiv.toContinuousLinearMap.comp (κ i)) y) = y) := by
-  have hb : ∀ b : E', b ∈ ball (0 : E') r → e.symm b ∈ ball (0 : E) r := fun b hb => by
-    rw [mem_ball_zero_iff] at hb ⊢
-    rwa [LinearIsometryEquiv.norm_map]
-  refine ⟨fun i => (hφs i).comp e.symm.contDiff.contDiffOn fun b h => hb b h, fun i b hb' => ?_,
-    fun i y hy => ?_⟩
-  · obtain ⟨h1, h2⟩ := hφ i (e.symm b) (hb b hb')
-    refine ⟨h1, ?_⟩
-    change e (κ i (φ i (e.symm b))) = b
-    rw [h2, LinearIsometryEquiv.apply_symm_apply]
-  · obtain ⟨h1, h2⟩ := hκ i y hy
-    refine ⟨?_, ?_⟩
-    · change e (κ i y) ∈ ball (0 : E') r
-      rw [mem_ball_zero_iff, LinearIsometryEquiv.norm_map, ← mem_ball_zero_iff]
-      exact h1
-    · change φ i (e.symm (e (κ i y))) = y
-      rw [LinearIsometryEquiv.symm_apply_apply, h2]
 
 end DifferentialGeometry.Topology.Manifold
 

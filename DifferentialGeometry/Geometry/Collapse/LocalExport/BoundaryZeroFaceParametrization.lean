@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelFaceStandard
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDerivativeBounds
 public import DifferentialGeometry.Topology.Embedding.CrossModelPartial
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.PartialDiffeomorphEmbedding
 import all Mathlib.Geometry.Manifold.Immersion
 
 @[expose] public section
@@ -27,20 +28,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 universe u
 
-theorem isImmersion_carrier_partialDiffeomorph_comp {W : CompactCarrier.{u}}
-    {EQ HQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
-    {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q]
-    [IsManifold IQ ∞ Q] (s₀ : EQ) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range IQ ↔ v ∈ range IQ)
-    {N₀ : Type*} [TopologicalSpace N₀] [ChartedSpace E3 N₀]
-    (Θ : PartialDiffeomorph (𝓡 3) W.model N₀ W.Carrier ∞) {f : Q → N₀}
-    (hf : IsImmersion IQ (𝓡 3) ∞ f) (hsrc : ∀ y, f y ∈ Θ.source) :
-    IsImmersion IQ W.model ∞ (Θ ∘ f) := by
-  cases W with
-  | mk k M o =>
-    cases k
-    · exact hf.partialDiffeomorph_comp Θ hsrc
-    · exact hf.partialDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I Θ hsrc
-
 theorem not_compactSpace_pieceInterior_top {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] (x₀ : W.pieceInterior ⊤) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) : ¬ CompactSpace (W.pieceInterior ⊤) := by
@@ -60,16 +47,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-theorem isSmoothEmbedding_val_comp {EQ HQ : Type*} [NormedAddCommGroup EQ]
-    [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} {Q : Type*}
-    [TopologicalSpace Q] [ChartedSpace HQ Q] [IsManifold IQ ∞ Q] (s₀ : EQ) (hs₀ : s₀ ≠ 0)
-    (hs₀I : ∀ v, v + s₀ ∈ range IQ ↔ v ∈ range IQ) {f : Q → W.pieceInterior ⊤}
-    (hf : IsSmoothEmbedding IQ (𝓡 3) ∞ f) :
-    IsSmoothEmbedding IQ W.model ∞ (Subtype.val ∘ f) :=
-  ⟨isImmersion_carrier_partialDiffeomorph_comp s₀ hs₀ hs₀I (interiorInclusion W)
-      hf.isImmersion (fun _ => trivial),
-    Topology.IsEmbedding.subtypeVal.comp hf.isEmbedding⟩
 
 namespace BoundaryStageChainWithBounds
 
@@ -106,7 +83,7 @@ theorem face_param (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
       have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h
       simp at h1
     refine Or.inl ⟨Ψ ∘ (Subtype.val ∘ e₀), ?_, ?_⟩
-    · exact (isSmoothEmbedding_val_comp _ hs
+    · exact (CompactCarrier.isSmoothEmbedding_subtype_val_comp _ hs
         (fun _ => modelWithCornersSelf_shift_range _) he₀).diffeomorph_comp Ψ
     · rw [range_comp, range_comp, hr₀]
   · have hs : ((EuclideanSpace.single 0 1, 0) :
@@ -121,7 +98,7 @@ theorem face_param (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
       rw [ModelWithCorners.range_prod]
       simp
     refine Or.inr ⟨Ψ ∘ (Subtype.val ∘ e₀), ?_, ?_⟩
-    · exact (isSmoothEmbedding_val_comp _ hs hsI he₀).diffeomorph_comp Ψ
+    · exact (CompactCarrier.isSmoothEmbedding_subtype_val_comp _ hs hsI he₀).diffeomorph_comp Ψ
     · rw [range_comp, range_comp, hr₀]
 
 end BoundaryStageChainWithBounds

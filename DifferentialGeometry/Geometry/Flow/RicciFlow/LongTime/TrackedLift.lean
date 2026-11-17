@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
 
 @[expose] public section
@@ -43,7 +44,7 @@ private theorem exists_lift_on_open_of_smoothEmbedding (H : FiniteVolumeHyperbol
       filter_upwards [V.isOpen.mem_nhds hp] with x hx
       obtain ⟨y, hy⟩ := hA x hx
       exact ⟨y, hy⟩
-    exact (DifferentialGeometry.Geometry.Collapse.contMDiffAt_invFun_comp hσ hJp hev).contMDiffWithinAt
+    exact (Manifold.IsSmoothEmbedding.contMDiffAt_invFun_comp hσ hJp hev).contMDiffWithinAt
   · intro p hp
     obtain ⟨y, hy⟩ := hA p hp
     exact Function.invFun_eq (show J p ∈ Set.range σ from ⟨y, hy⟩)

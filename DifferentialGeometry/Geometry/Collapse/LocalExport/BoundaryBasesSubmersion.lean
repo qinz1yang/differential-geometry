@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -33,14 +34,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-omit [ConnectedSpace W.Carrier] in
-theorem surjective_mfderiv_congr_BBP {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f f' : W.Carrier → F} (h : f = f') {x : W.Carrier}
-    (hs : Function.Surjective (mfderiv W.model 𝓘(ℝ, F) f' x)) :
-    Function.Surjective (mfderiv W.model 𝓘(ℝ, F) f x) := by
-  subst h
-  exact hs
 
 namespace BoundaryStageChainWithBounds
 
@@ -95,7 +88,7 @@ theorem submersion_circle (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hη : ‖S.circleEta j.1 q‖ < 6) :
     Surjective (mfderiv W.model 𝓘(ℝ, ℝ²)
       (fun p => S.circleKappa j (C.toChain.stageMap 0 p)) q.val) := by
-  exact surjective_mfderiv_congr_BBP (C.circle_kappa_eq j)
+  exact surjective_mfderiv_of_eq (C.circle_kappa_eq j)
     (C.stage_submersion_circle hβ2 hγ j hq hη)
 
 theorem submersion_edge (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
@@ -105,7 +98,7 @@ theorem submersion_edge (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
     (hη : |S.edgeEta j.1 q| < 6 * Δ) (hh : S.edgeHeightRaw q < 6 * Δ) :
     Surjective (mfderiv W.model 𝓘(ℝ, ℝ)
       (fun p => S.edgeKappa j (C.toChain.stageMap 1 p)) q.val) := by
-  exact surjective_mfderiv_congr_BBP (C.edge_kappa_eq j)
+  exact surjective_mfderiv_of_eq (C.edge_kappa_eq j)
     (C.stage_submersion_edge hσ hb' j hq hη hh)
 
 end BoundaryStageChainWithBounds

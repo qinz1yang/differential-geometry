@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -45,18 +46,6 @@ theorem cuspBaseCLM_apply (b : κ) (y : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
     cuspBaseCLM b y =
       (augmentedBoundaryCoord b y).1 - 40 * (augmentedBoundaryCoord b y).2 :=
   rfl
-
-theorem clm_comp_mfderiv_ne_zero {EM HM M F : Type*} [NormedAddCommGroup EM]
-    [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
-    [ChartedSpace HM M] [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} (L : F →L[ℝ] ℝ)
-    {p : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f p) (h : mfderiv I 𝓘(ℝ, ℝ) (L ∘ f) p ≠ 0) :
-    L.comp (mfderiv I 𝓘(ℝ, F) f p) ≠ 0 := by
-  have h1 := mfderiv_comp p L.mdifferentiableAt hf
-  rw [L.mfderiv_eq] at h1
-  intro h0
-  apply h
-  rw [h1]
-  exact h0
 
 end Generic
 
@@ -120,7 +109,7 @@ theorem cuspBase_differential_ne_zero {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 /
       40 * chainBoundaryV C.toChain.E i q) p ≠ 0 :=
     hspec.defining_differential_ne_zero i p hp
   rw [← C.cuspBase_comp_stageMap st i] at hne
-  exact clm_comp_mfderiv_ne_zero (cuspBaseCLM i)
+  exact DifferentialGeometry.Analysis.clm_comp_mfderiv_ne_zero (cuspBaseCLM i)
     ((C.contMDiff_stageMap st).mdifferentiableAt (by simp)) hne
 
 theorem cuspBase_ratio_near {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
@@ -69,20 +70,11 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-theorem mvfderiv_comp_real {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {U : M → ℝ} {x : M} (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x) {G : ℝ → F}
-    (hG : DifferentiableAt ℝ G (U x)) (w : TangentSpace I x) :
-    mvfderiv I (fun y => G (U y)) x w = fderiv ℝ G (U x) (mvfderiv I U x w) := by
-  have h := hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt
-  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
-  change mfderiv I 𝓘(ℝ, F) (G ∘ U) x w = _
-  rw [h.mfderiv]
-  rfl
-
 theorem mvfderiv_const_mul {U : M → ℝ} {x : M} (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x)
     (s : ℝ) (w : TangentSpace I x) :
     mvfderiv I (fun y => s * U y) x w = s * mvfderiv I U x w := by
-  rw [mvfderiv_comp_real hU (G := fun t => s * t) (differentiableAt_id.const_mul s)]
+  rw [DifferentialGeometry.Analysis.mvfderiv_comp_real hU (G := fun t => s * t)
+    (differentiableAt_id.const_mul s)]
   have hD : HasFDerivAt (fun t : ℝ => s * t) (s • ContinuousLinearMap.id ℝ ℝ) (U x) :=
     (hasFDerivAt_id (U x)).const_smul s
   rw [hD.fderiv, smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]

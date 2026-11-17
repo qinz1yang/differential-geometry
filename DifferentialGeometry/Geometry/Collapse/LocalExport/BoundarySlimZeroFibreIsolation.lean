@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+public import DifferentialGeometry.Topology.Manifold.Embedding
+public import DifferentialGeometry.Geometry.Boundary.Transversal
 
 @[expose] public section
 
@@ -24,151 +27,6 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {EF HF F : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
   [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
-
-theorem mfderiv_surjective_of_isSmoothEmbedding
-    {φ : EuclideanSpace ℝ (Fin 1) × F → M}
-    (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
-    (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF) (q : EuclideanSpace ℝ (Fin 1) × F) :
-    Surjective (mfderiv ((𝓡 1).prod IF) IM φ q) := by
-  have hinj : Injective (mfderiv ((𝓡 1).prod IF) IM φ q) :=
-    hφ.isImmersion.mfderiv_injective (by simp) q
-  have : FiniteDimensional ℝ (TangentSpace ((𝓡 1).prod IF) q) :=
-    inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 1) × EF))
-  have : FiniteDimensional ℝ (TangentSpace IM (φ q)) := inferInstanceAs (FiniteDimensional ℝ EM)
-  have hfin : Module.finrank ℝ (TangentSpace ((𝓡 1).prod IF) q) =
-      Module.finrank ℝ (TangentSpace IM (φ q)) := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EF) = Module.finrank ℝ EM
-    rw [Module.finrank_prod, finrank_euclideanSpace_fin, hdim]
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
-    (f := (mfderiv ((𝓡 1).prod IF) IM φ q).toLinearMap)).mp hinj
-
-omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EF] in
-theorem mfderiv_comp_vertical
-    {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
-    {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
-    (hzero : ∀ z, Fd (φ (0, z)) = c) (b : EF) :
-    mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
-      (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (0, b)) = 0 := by
-  have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
-  have hι : MDifferentiableAt IF ((𝓡 1).prod IF)
-      (fun z : F => ((0 : EuclideanSpace ℝ (Fin 1)), z)) z₀ :=
-    mdifferentiableAt_const.prodMk mdifferentiableAt_id
-  have hcomp := mfderiv_comp z₀ ((hA (0, z₀)).mdifferentiableAt (by simp)) hι
-  have hconst : ((Fd ∘ φ) ∘ fun z : F => ((0 : EuclideanSpace ℝ (Fin 1)), z)) =
-      fun _ => c := funext hzero
-  have hder := mfderiv_prodMk (I := IF) (I' := 𝓡 1) (I'' := IF)
-    (f := fun _ : F => (0 : EuclideanSpace ℝ (Fin 1))) (g := id) (x := z₀)
-    mdifferentiableAt_const mdifferentiableAt_id
-  rw [hconst] at hcomp
-  have h2 := congrArg (fun L => L b) hcomp
-  have hmk : mfderiv IF ((𝓡 1).prod IF) (Prod.mk (0 : EuclideanSpace ℝ (Fin 1))) z₀ =
-      (mfderiv IF (𝓡 1) (fun _ : F => (0 : EuclideanSpace ℝ (Fin 1))) z₀).prod
-        (mfderiv IF IF id z₀) := hder
-  rw [mfderiv_const, mfderiv_id] at hmk
-  simp only [mfderiv_const, hmk] at h2
-  exact h2.symm
-
-omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EF] in
-theorem mfderiv_comp_horizontal
-    {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
-    {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} (a : EuclideanSpace ℝ (Fin 1)) :
-    DifferentiableAt ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 ∧
-    fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 a =
-      mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
-        (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, 0)) := by
-  have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
-  have hι : MDifferentiableAt (𝓡 1) ((𝓡 1).prod IF)
-      (fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 :=
-    mdifferentiableAt_id.prodMk mdifferentiableAt_const
-  have hAd : MDifferentiableAt ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ)
-      ((0 : EuclideanSpace ℝ (Fin 1)), z₀) :=
-    (hA (0, z₀)).mdifferentiableAt (by simp)
-  have hg : MDifferentiableAt (𝓡 1) 𝓘(ℝ, ℝ)
-      ((Fd ∘ φ) ∘ fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 := hAd.comp 0 hι
-  refine ⟨hg.differentiableAt, ?_⟩
-  have hcomp := mfderiv_comp (0 : EuclideanSpace ℝ (Fin 1)) hAd hι
-  have hder := mfderiv_prodMk (I := 𝓡 1) (I' := 𝓡 1) (I'' := IF)
-    (f := id) (g := fun _ : EuclideanSpace ℝ (Fin 1) => z₀) (x := (0 : EuclideanSpace ℝ (Fin 1)))
-    mdifferentiableAt_id mdifferentiableAt_const
-  have hmk : mfderiv (𝓡 1) ((𝓡 1).prod IF) (fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 =
-      (mfderiv (𝓡 1) (𝓡 1) id 0).prod
-        (mfderiv (𝓡 1) IF (fun _ : EuclideanSpace ℝ (Fin 1) => z₀) 0) := hder
-  rw [mfderiv_const, mfderiv_id] at hmk
-  have h2 := congrArg (fun L => L a) hcomp
-  simp only [hmk] at h2
-  have h3 : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) ((Fd ∘ φ) ∘ fun t : EuclideanSpace ℝ (Fin 1) => (t, z₀)) 0 a =
-      fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 a := by
-    rw [mfderiv_eq_fderiv]
-    rfl
-  exact h3.symm.trans h2
-
-theorem exists_isOpen_slice_isolated
-    {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
-    (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF)
-    {Fd : M → ℝ} (hFd : ContMDiff IM 𝓘(ℝ, ℝ) ∞ Fd) {z₀ : F} {c : ℝ}
-    (hzero : ∀ z, Fd (φ (0, z)) = c) (hreg : mfderiv IM 𝓘(ℝ, ℝ) Fd (φ (0, z₀)) ≠ 0) :
-    ∃ O : Set ℝ, IsOpen O ∧ (0 : ℝ) ∈ O ∧
-      ∀ s ∈ O, Fd (φ (s • EuclideanSpace.single (0 : Fin 1) (1 : ℝ), z₀)) = c → s = 0 := by
-  set e₁ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single (0 : Fin 1) (1 : ℝ) with he₁
-  have hA : ContMDiff ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) ∞ (Fd ∘ φ) := hFd.comp hφ.contMDiff
-  obtain ⟨hgd, hgeq⟩ := mfderiv_comp_horizontal hφ hFd (z₀ := z₀) e₁
-  have hu : HasDerivAt (fun s : ℝ => Fd (φ (s • e₁, z₀)))
-      (fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁) 0 := by
-    have h1 : HasDerivAt (fun s : ℝ => s • e₁) e₁ 0 := by
-      simpa using (hasDerivAt_id (0 : ℝ)).smul_const e₁
-    have h2 : HasFDerivAt (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀)))
-        (fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0)
-        ((fun s : ℝ => s • e₁) 0) := by
-      simpa using hgd.hasFDerivAt
-    exact h2.comp_hasDerivAt (0 : ℝ) h1
-  have hne : fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁ ≠ 0 := by
-    intro h0
-    apply hreg
-    have hsurj := mfderiv_surjective_of_isSmoothEmbedding hφ hdim (0, z₀)
-    have hhor : ∀ a : EuclideanSpace ℝ (Fin 1),
-        mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
-          (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, 0)) =
-          0 := fun a => by
-      rw [← (mfderiv_comp_horizontal hφ hFd (z₀ := z₀) a).2]
-      have ha : a = a 0 • e₁ := by
-        ext i
-        have hi : i = 0 := Subsingleton.elim _ _
-        subst hi
-        simp [he₁]
-      rw [ha, map_smul, h0, smul_zero]
-      rfl
-    have hall : mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀) = 0 := by
-      refine ContinuousLinearMap.ext fun v => ?_
-      obtain ⟨a, b⟩ : EuclideanSpace ℝ (Fin 1) × EF := v
-      have hsplit : (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
-          from (a, b)) = (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
-            from (a, 0)) + (show TangentSpace ((𝓡 1).prod IF)
-              ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (0, b)) :=
-        Prod.ext (add_zero a).symm (zero_add b).symm
-      change mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
-        (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, b)) = 0
-      rw [hsplit, map_add, hhor a, mfderiv_comp_vertical hφ hFd hzero b, add_zero]
-    refine ContinuousLinearMap.ext fun w => ?_
-    obtain ⟨v, rfl⟩ := hsurj w
-    have hcomp := mfderiv_comp ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
-      ((hFd (φ (0, z₀))).mdifferentiableAt (by simp))
-      ((hφ.contMDiff (0, z₀)).mdifferentiableAt (by simp))
-    have h3 := congrArg (fun L => L v) hcomp
-    rw [hall] at h3
-    exact h3.symm
-  obtain ⟨O, hO, hOs⟩ := exists_isOpen_inter_preimage_eq_singleton_of_hasDerivAt hu hne
-  refine ⟨O, hO, ?_, fun s hs hs0 => ?_⟩
-  · have h0 : (0 : ℝ) ∈ ({0} : Set ℝ) := rfl
-    rw [← hOs] at h0
-    exact h0.1
-  · have h0 : (fun s : ℝ => Fd (φ (s • e₁, z₀))) 0 = c := by
-      simp only [zero_smul]
-      exact hzero z₀
-    have hmem : s ∈ O ∩ (fun s : ℝ => Fd (φ (s • e₁, z₀))) ⁻¹'
-        {(fun s : ℝ => Fd (φ (s • e₁, z₀))) 0} :=
-      ⟨hs, by rw [mem_preimage, mem_singleton_iff, h0]; exact hs0⟩
-    rw [hOs] at hmem
-    exact hmem
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
@@ -194,7 +52,7 @@ theorem exists_isOpen_inter_image_zero_eq_singleton
   have hreg' : mfderiv IM 𝓘(ℝ, ℝ) Fd (φ (0, z₀)) ≠ 0 := by
     rw [show φ ((0 : EuclideanSpace ℝ (Fin 1)), z₀) = p from hp]
     exact hreg
-  obtain ⟨Os, hOs, h0Os, hOsE⟩ := exists_isOpen_slice_isolated hφ hdim hFd hzero hreg'
+  obtain ⟨Os, hOs, h0Os, hOsE⟩ := DifferentialGeometry.Geometry.Boundary.exists_isOpen_slice_isolated hφ hdim hFd hzero hreg'
   set O₁ : Set (EuclideanSpace ℝ (Fin 1)) := (fun t => t 0) ⁻¹' Os with hO₁def
   have hO₁ : IsOpen O₁ := hOs.preimage (EuclideanSpace.proj (0 : Fin 1)).continuous
   have h0O₁ : (0 : EuclideanSpace ℝ (Fin 1)) ∈ O₁ := h0Os

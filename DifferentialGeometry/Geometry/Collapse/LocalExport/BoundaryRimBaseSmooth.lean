@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.Embedding
 
 @[expose] public section
 
@@ -35,39 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-theorem contMDiffAt_invFun_comp {𝕜 : Type*} [RCLike 𝕜] {EM EY EZ : Type*}
-    [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] [NormedAddCommGroup EY] [NormedSpace 𝕜 EY]
-    [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ] {HM HY HZ : Type*} [TopologicalSpace HM]
-    [TopologicalSpace HY] [TopologicalSpace HZ] {I : ModelWithCorners 𝕜 EM HM}
-    {J : ModelWithCorners 𝕜 EY HY} {J' : ModelWithCorners 𝕜 EZ HZ} {M Y Z : Type*}
-    [TopologicalSpace M] [ChartedSpace HM M] [TopologicalSpace Y] [ChartedSpace HY Y]
-    [TopologicalSpace Z] [ChartedSpace HZ Z] [Nonempty Y] {σ : Y → Z}
-    (hσ : IsSmoothEmbedding J J' ∞ σ) {f : M → Z} {x₀ : M} (hf : ContMDiffAt I J' ∞ f x₀)
-    (hev : ∀ᶠ x in 𝓝 x₀, f x ∈ range σ) :
-    ContMDiffAt I J ∞ (fun x => Function.invFun σ (f x)) x₀ := by
-  have heq : (σ ∘ fun x => Function.invFun σ (f x)) =ᶠ[𝓝 x₀] f := by
-    filter_upwards [hev] with x hx
-    exact Function.invFun_eq hx
-  have hcont : ContinuousAt (fun x => Function.invFun σ (f x)) x₀ := by
-    rw [hσ.isEmbedding.isInducing.continuousAt_iff]
-    exact hf.continuousAt.congr_of_eventuallyEq heq
-  exact (ContMDiffAt.iff_comp_isImmersionAt (hσ.isImmersion.isImmersionAt _)).2
-    ⟨hcont, hf.congr_of_eventuallyEq heq⟩
-
-theorem isSmoothEmbedding_of_fderiv_inj {E F : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F] {σ : E → F} (hs : ContDiff ℝ ∞ σ) (he : IsEmbedding σ)
-    (hi : ∀ x, Injective (fderiv ℝ σ x)) : IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ σ :=
-  ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp)
-    hs.contMDiff (fun x => by
-      have : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) σ x =
-          (NormedSpace.fromTangentSpace (σ x)).symm.toContinuousLinearMap ∘L
-            (fderiv ℝ σ x) ∘L (NormedSpace.fromTangentSpace x).toContinuousLinearMap :=
-        mfderiv_eq_fderiv
-      rw [this]
-      exact (NormedSpace.fromTangentSpace (σ x)).symm.injective.comp
-        ((hi x).comp (NormedSpace.fromTangentSpace x).injective)), he⟩
 
 section RimSmooth
 
@@ -198,7 +167,7 @@ theorem rimBase_contMDiffOn (geom : BoundaryGeometricExportsSourceBufferedFive C
   let coord : P.cut.edgeBaseOpen → EuclideanSpace ℝ (Fin 1) :=
     fun c' => Function.invFun σ (ιV c')
   have hκ : ContMDiffAt (𝓡 1) (𝓡 1) ∞ coord c₀ :=
-    contMDiffAt_invFun_comp hσemb hιV.contMDiffAt hN
+    Manifold.IsSmoothEmbedding.contMDiffAt_invFun_comp hσemb hιV.contMDiffAt hN
   have hĜ : ContMDiffAt (𝓡 1) 𝓘(ℝ, BoundaryAmbient S.IntTag
       (Fin S.boundaryCollar.cusp.count)) ∞
       (fun c' => secMap (coord c')) c₀ :=
@@ -211,7 +180,7 @@ theorem rimBase_contMDiffOn (geom : BoundaryGeometricExportsSourceBufferedFive C
   let liftMap : P.cut.edgeBaseOpen → P.circle.Base :=
     fun c' => Function.invFun P.ιcircle (secMap (coord c'))
   have hR : ContMDiffAt (𝓡 1) (𝓡 2) ∞ liftMap c₀ :=
-    contMDiffAt_invFun_comp hιc hĜ hev2
+    Manifold.IsSmoothEmbedding.contMDiffAt_invFun_comp hιc hĜ hev2
   have hagree : ∀ᶠ c' in 𝓝[rimSet] c₀,
       liftMap c' = (rimBase c').1 := by
     filter_upwards [self_mem_nhdsWithin, hN.filter_mono nhdsWithin_le_nhds]

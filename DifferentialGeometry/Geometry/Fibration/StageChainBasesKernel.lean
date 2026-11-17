@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesFibres
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -20,33 +21,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem ker_mfderiv_comp_eq_of_left_inverse {E H' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace H' M] {F G : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] {f : M → F} {Θ : F → G}
-    {lam : G → F} {p : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f p)
-    (hΘ : DifferentiableAt ℝ Θ (f p)) (hlam : DifferentiableAt ℝ lam (Θ (f p)))
-    (hleft : (fun y => lam (Θ (f y))) =ᶠ[𝓝 p] f) :
-    LinearMap.ker (mfderiv I 𝓘(ℝ, G) (Θ ∘ f) p).toLinearMap =
-      LinearMap.ker (mfderiv I 𝓘(ℝ, F) f p).toLinearMap := by
-  have h1 : mfderiv I 𝓘(ℝ, G) (Θ ∘ f) p =
-      (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, G) Θ (f p)).comp (mfderiv I 𝓘(ℝ, F) f p) :=
-    mfderiv_comp p hΘ.mdifferentiableAt hf
-  have h2 : mfderiv I 𝓘(ℝ, F) (lam ∘ (Θ ∘ f)) p =
-      (mfderiv 𝓘(ℝ, G) 𝓘(ℝ, F) lam (Θ (f p))).comp (mfderiv I 𝓘(ℝ, G) (Θ ∘ f) p) :=
-    mfderiv_comp p hlam.mdifferentiableAt (hΘ.mdifferentiableAt.comp p hf)
-  have h3 : mfderiv I 𝓘(ℝ, F) (lam ∘ (Θ ∘ f)) p = mfderiv I 𝓘(ℝ, F) f p :=
-    hleft.mfderiv_eq
-  ext v
-  simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
-  constructor
-  · intro h
-    have h4 := congrArg (fun T => T v) (h2.symm.trans h3)
-    simp only [ContinuousLinearMap.comp_apply] at h4
-    exact h4.symm.trans (by rw [h, map_zero]; rfl)
-  · intro h
-    rw [h1, ContinuousLinearMap.comp_apply, h, map_zero]
 
 theorem ker_mfderiv_of_patch {E H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*} [TopologicalSpace M]
@@ -69,7 +43,7 @@ theorem ker_mfderiv_of_patch {E H' : Type*} [NormedAddCommGroup E] [NormedSpace 
     (hφ.contDiffAt (isOpen_ball.mem_nhds hb)).differentiableAt (by decide)
   have hmark : ∀ᶠ q in 𝓝 p, f q ∈ markedCondition u vm R ℓ :=
     hfc.continuousAt.eventually_mem ((isOpen_markedCondition u vm R ℓ).mem_nhds hp.2)
-  exact ker_mfderiv_comp_eq_of_left_inverse hfd hΘ
+  exact DifferentialGeometry.Analysis.ker_mfderiv_comp_eq_of_left_inverse hfd hΘ
     (hφd.comp _ κ.differentiableAt)
     ((hZ.and hmark).mono fun q hq =>
       (congrArg φ (hκ (f q))).trans (hinv.1 ⟨hq.1, hq.2⟩))

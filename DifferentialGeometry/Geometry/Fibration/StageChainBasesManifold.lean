@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+public import DifferentialGeometry.Topology.Manifold.LinearChartAtlas
+public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
 
 @[expose] public section
 
@@ -20,14 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem surjective_mfderiv_congr_eventually {E H' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace H' M] {F : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f')
-    (hs : Surjective (mfderiv I 𝓘(ℝ, F) f' x)) : Surjective (mfderiv I 𝓘(ℝ, F) f x) := by
-  rw [h.mfderiv_eq]
-  exact hs
 
 theorem surjective_mfderiv_of_immersion {E H' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
@@ -72,34 +67,6 @@ theorem surjective_mfderiv_of_immersion {E H' : Type*} [NormedAddCommGroup E]
   rw [← heq] at ht
   obtain ⟨v, hv⟩ := ht
   exact ⟨v, hψi hv⟩
-
-theorem linearChartedSpace_chartAt_apply {H E : Type*} [NormedAddCommGroup H]
-    [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*} (W : Set H)
-    (κ : ι → H →L[ℝ] E) (φ : ι → E → H) (O : ι → Set H) (r : ℝ) (hO : ∀ i, IsOpen (O i))
-    (hφs : ∀ i, ContDiffOn ℝ ∞ (φ i) (ball 0 r))
-    (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
-    (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
-    (hcov : W ⊆ ⋃ i, O i) :
-    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
-    ∀ y : W, ∃ k : H →L[ℝ] E, ∀ z : W, chartAt E y z = k z.1 :=
-  fun y => ⟨κ (continuousLinearChartIndex W O hcov y), fun _ => rfl⟩
-
-theorem contMDiffAt_of_val {E H' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace H' M] {H E₁ : Type*} [NormedAddCommGroup H]
-    [NormedSpace ℝ H] [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] {W : Set H}
-    [ChartedSpace E₁ W] (hchart : ∀ y : W, ∃ k : H →L[ℝ] E₁, ∀ z : W, chartAt E₁ y z = k z.1)
-    {F : M → W} {x : M} (hc : ContinuousAt F x)
-    (hv : ContMDiffAt I 𝓘(ℝ, H) ∞ (fun q => (F q : H)) x) :
-    ContMDiffAt I 𝓘(ℝ, E₁) ∞ F x := by
-  rw [contMDiffAt_iff_target]
-  refine ⟨hc, ?_⟩
-  obtain ⟨k, hk⟩ := hchart (F x)
-  have h : (extChartAt 𝓘(ℝ, E₁) (F x)) ∘ F = fun q => k (F q).1 := by
-    funext q
-    simp [extChartAt, hk]
-  rw [h]
-  exact k.contMDiff.contMDiffAt.comp x hv
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -153,7 +120,7 @@ theorem submersion_manifold_circle (B : StageBases C R) (y₀ : ↥(C.finalBase 
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (B.finalCorestrict 0 y₀) p) := by
   intro _
   have hF : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (B.finalCorestrict 0 y₀) p :=
-    contMDiffAt_of_val (linearChartedSpace_chartAt_apply _ _ _ _ _ _ _ _ _ _)
+    DifferentialGeometry.Topology.Manifold.contMDiffAt_of_linear_charts (fun y => ⟨_, fun z => linearChartedSpace_chartAt_apply _ _ _ _ _ _ _ _ _ _ y z⟩)
       (B.finalCorestrict_cont 0 y₀ hp).1 (B.finalCorestrict_cont 0 y₀ hp).2
   refine ⟨hF, ?_⟩
   have hp' : ∃ j : P.toLocalChartFamily.circle.finite_centres.toFinset,
@@ -164,7 +131,7 @@ theorem submersion_manifold_circle (B : StageBases C R) (y₀ : ↥(C.finalBase 
   refine surjective_mfderiv_of_immersion (B.finalCorestrict 0 y₀)
     (Subtype.val : ↥(C.finalBase 0) → _) ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
     (hF.mdifferentiableAt (by simp)) ((hval _).mdifferentiableAt (by simp)) (hinj _) rfl ?_
-  refine surjective_mfderiv_congr_eventually ?_ hsub
+  refine DifferentialGeometry.Analysis.surjective_mfderiv_congr_eventually ?_ hsub
   filter_upwards [B.finalCorestrict_eventuallyEq 0 y₀ hp] with q hq
   change ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j)
     (B.finalCorestrict 0 y₀ q).1 = _
@@ -177,7 +144,7 @@ theorem submersion_manifold_edge (B : StageBases C R) (y₀ : ↥(C.finalBase 1)
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (B.finalCorestrict 1 y₀) p) := by
   intro _
   have hF : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (B.finalCorestrict 1 y₀) p :=
-    contMDiffAt_of_val (linearChartedSpace_chartAt_apply _ _ _ _ _ _ _ _ _ _)
+    DifferentialGeometry.Topology.Manifold.contMDiffAt_of_linear_charts (fun y => ⟨_, fun z => linearChartedSpace_chartAt_apply _ _ _ _ _ _ _ _ _ _ y z⟩)
       (B.finalCorestrict_cont 1 y₀ hp).1 (B.finalCorestrict_cont 1 y₀ hp).2
   refine ⟨hF, ?_⟩
   have hp' : ∃ j : P.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
@@ -189,7 +156,7 @@ theorem submersion_manifold_edge (B : StageBases C R) (y₀ : ↥(C.finalBase 1)
     (Subtype.val : ↥(C.finalBase 1) → _)
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (hF.mdifferentiableAt (by simp)) ((hval _).mdifferentiableAt (by simp)) (hinj _) rfl ?_
-  refine surjective_mfderiv_congr_eventually ?_ hsub
+  refine DifferentialGeometry.Analysis.surjective_mfderiv_congr_eventually ?_ hsub
   filter_upwards [B.finalCorestrict_eventuallyEq 1 y₀ hp] with q hq
   change ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (B.finalCorestrict 1 y₀ q).1 = _
@@ -202,7 +169,7 @@ theorem submersion_manifold_slim (B : StageBases C R) (y₀ : ↥(C.finalBase 2)
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (B.finalCorestrict 2 y₀) p) := by
   intro _
   have hF : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (B.finalCorestrict 2 y₀) p :=
-    contMDiffAt_of_val (linearChartedSpace_chartAt_apply _ _ _ _ _ _ _ _ _ _)
+    DifferentialGeometry.Topology.Manifold.contMDiffAt_of_linear_charts (fun y => ⟨_, fun z => linearChartedSpace_chartAt_apply _ _ _ _ _ _ _ _ _ _ y z⟩)
       (B.finalCorestrict_cont 2 y₀ hp).1 (B.finalCorestrict_cont 2 y₀ hp).2
   refine ⟨hF, ?_⟩
   have hp' : ∃ j : P.slim.finite_centres.toFinset, p ∈ ball j.1 (1000000 * Δ * ρ j.1) ∧
@@ -215,7 +182,7 @@ theorem submersion_manifold_slim (B : StageBases C R) (y₀ : ↥(C.finalBase 2)
     (Subtype.val : ↥(C.finalBase 2) → _)
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
     (hF.mdifferentiableAt (by simp)) ((hval _).mdifferentiableAt (by simp)) (hinj _) rfl ?_
-  refine surjective_mfderiv_congr_eventually ?_ hsub
+  refine DifferentialGeometry.Analysis.surjective_mfderiv_congr_eventually ?_ hsub
   filter_upwards [B.finalCorestrict_eventuallyEq 2 y₀ hp] with q hq
   change ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
     (B.finalCorestrict 2 y₀ q).1 = _

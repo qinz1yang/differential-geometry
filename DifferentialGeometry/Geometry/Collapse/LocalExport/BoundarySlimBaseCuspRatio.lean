@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 
 @[expose] public section
 
@@ -28,25 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-section Rank
-
-variable {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
-  [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
-  [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF}
-  [TopologicalSpace F] [ChartedSpace HF F] {k : ℕ}
-
-theorem fderiv_ne_zero_of_comp_fst {φ : EuclideanSpace ℝ (Fin k) × F → M} {G : M → ℝ}
-    {h : EuclideanSpace ℝ (Fin k) → ℝ} {x₀ : EuclideanSpace ℝ (Fin k) × F}
-    (hφ : MDifferentiableAt ((𝓡 k).prod IF) IM φ x₀)
-    (hφs : Surjective (mfderiv ((𝓡 k).prod IF) IM φ x₀))
-    (hG : MDifferentiableAt IM 𝓘(ℝ, ℝ) G (φ x₀)) (hG0 : mfderiv IM 𝓘(ℝ, ℝ) G (φ x₀) ≠ 0)
-    (hcomp : ∀ x, G (φ x) = h x.1) : fderiv ℝ h x₀.1 ≠ 0 := by
-  exact (fderiv_ne_zero_iff_of_surjective_comp_fst
-    (E := EF) (H := HF) (X := F) (E' := EM) (H' := HM) (M := M) (I := IF) (J := IM) (k := k)
-    (φ := φ) (G := G) (h := h) (x₀ := x₀) hφ hφs hG hcomp).1 hG0
-
-end Rank
 
 section Generic
 
@@ -152,7 +134,7 @@ theorem cuspRatio_baseChart_of_chart {EF HF F : Type*} [NormedAddCommGroup EF]
     (bijective_mfderiv_of_isImmersionAt ((𝓡 1).prod IF) W.model φ x₀
       (hφ.isImmersion.isImmersionAt x₀) hdim).2
   rw [← hx₀] at hGd hG0
-  have hne := fderiv_ne_zero_of_comp_fst hφd hφs hGd hG0 hcomp
+  have hne := DifferentialGeometry.Analysis.fderiv_ne_zero_of_comp_fst hφd hφs hGd hG0 hcomp
   rw [hx₀1] at hne
   exact ⟨σ, h0, hσs, hσe, hσd, ⟨O, hO, hr⟩, hne⟩
 

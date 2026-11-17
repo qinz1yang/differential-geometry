@@ -137,6 +137,24 @@ theorem surjective_mfderiv_of_chart (W : Set H) (κ : ι → H →L[ℝ] E) (φ 
   obtain ⟨u, hu⟩ := hsur (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c (F x) t)
   exact ⟨u, hbij.1 hu⟩
 
+
+theorem contMDiffAt_of_linear_charts {E H' : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace H' M] {H E₁ : Type*} [NormedAddCommGroup H]
+    [NormedSpace ℝ H] [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] {W : Set H}
+    [ChartedSpace E₁ W] (hchart : ∀ y : W, ∃ k : H →L[ℝ] E₁, ∀ z : W, chartAt E₁ y z = k z.1)
+    {F : M → W} {x : M} (hc : ContinuousAt F x)
+    (hv : ContMDiffAt I 𝓘(ℝ, H) ∞ (fun q => (F q : H)) x) :
+    ContMDiffAt I 𝓘(ℝ, E₁) ∞ F x := by
+  rw [contMDiffAt_iff_target]
+  refine ⟨hc, ?_⟩
+  obtain ⟨k, hk⟩ := hchart (F x)
+  have h : (extChartAt 𝓘(ℝ, E₁) (F x)) ∘ F = fun q => k (F q).1 := by
+    funext q
+    simp [extChartAt, hk]
+  rw [h]
+  exact k.contMDiff.contMDiffAt.comp x hv
+
 end Maps
 
 end DifferentialGeometry.Topology.Manifold

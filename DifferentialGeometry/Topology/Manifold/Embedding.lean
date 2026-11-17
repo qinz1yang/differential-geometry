@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.Embedding.Factor
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -9,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold TopologicalSpace
+open Set Function Manifold TopologicalSpace Topology
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
@@ -73,5 +75,43 @@ theorem isSmoothEmbedding_comp_invFunOn
       IsSmoothEmbedding.id
   exact (IsSmoothEmbedding.comp (g := Subtype.val ∘ (id : U' → U')) (f := F') hvalemb
     hF'emb hn :)
+
+
+theorem isSmoothEmbedding_of_fderiv_inj {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] {σ : E → F} (hs : ContDiff ℝ ∞ σ) (he : IsEmbedding σ)
+    (hi : ∀ x, Injective (fderiv ℝ σ x)) : IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ σ :=
+  ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp)
+    hs.contMDiff (fun x => by
+      have : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) σ x =
+          (NormedSpace.fromTangentSpace (σ x)).symm.toContinuousLinearMap ∘L
+            (fderiv ℝ σ x) ∘L (NormedSpace.fromTangentSpace x).toContinuousLinearMap :=
+        mfderiv_eq_fderiv
+      rw [this]
+      exact (NormedSpace.fromTangentSpace (σ x)).symm.injective.comp
+        ((hi x).comp (NormedSpace.fromTangentSpace x).injective)), he⟩
+
+theorem mfderiv_surjective_of_isSmoothEmbedding
+    {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+    [FiniteDimensional ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
+    [TopologicalSpace M] [ChartedSpace HM M]
+    [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
+    [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
+    {φ : EuclideanSpace ℝ (Fin 1) × F → M}
+    (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
+    (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF) (q : EuclideanSpace ℝ (Fin 1) × F) :
+    Surjective (mfderiv ((𝓡 1).prod IF) IM φ q) := by
+  have hinj : Injective (mfderiv ((𝓡 1).prod IF) IM φ q) :=
+    hφ.isImmersion.mfderiv_injective (by simp) q
+  have : FiniteDimensional ℝ (TangentSpace ((𝓡 1).prod IF) q) :=
+    inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 1) × EF))
+  have : FiniteDimensional ℝ (TangentSpace IM (φ q)) := inferInstanceAs (FiniteDimensional ℝ EM)
+  have hfin : Module.finrank ℝ (TangentSpace ((𝓡 1).prod IF) q) =
+      Module.finrank ℝ (TangentSpace IM (φ q)) := by
+    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EF) = Module.finrank ℝ EM
+    rw [Module.finrank_prod, finrank_euclideanSpace_fin, hdim]
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
+    (f := (mfderiv ((𝓡 1).prod IF) IM φ q).toLinearMap)).mp hinj
+
 
 end DifferentialGeometry.Topology.Manifold
