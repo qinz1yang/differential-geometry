@@ -26,7 +26,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-private theorem one_le_of_sq_le {S : ℝ} (n : ℕ) (h : ((n : ℝ) + 1) * ((n : ℝ) + 1) ≤ S) : 1 ≤ S := by
+theorem one_le_of_sq_le {S : ℝ} (n : ℕ) (h : ((n : ℝ) + 1) * ((n : ℝ) + 1) ≤ S) : 1 ≤ S := by
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 

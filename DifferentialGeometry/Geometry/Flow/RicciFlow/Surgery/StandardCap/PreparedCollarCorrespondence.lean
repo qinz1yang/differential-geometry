@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w
 private abbrev PreparedIC := (𝓡 2).prod 𝓘(ℝ)
 
-private theorem positiveCuttingCylinder_subset_controlled {B r : ℝ} (hfit : r ≤ B) :
+theorem positiveCuttingCylinder_subset_controlled {B r : ℝ} (hfit : r ≤ B) :
     positiveCuttingCylinder r ≤ openCylinder B := by
   intro q hq
   change 0 < q.2 ∧ q.2 < r at hq
