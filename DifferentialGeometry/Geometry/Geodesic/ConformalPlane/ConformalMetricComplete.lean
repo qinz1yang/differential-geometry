@@ -23,7 +23,7 @@ theorem riemannianMetricComplete_conformal {ρt : ℂ → ℝ} (hρt : ∀ z, 0 
     RiemannianMetricComplete (I := 𝓘(ℝ, ℂ))
       (conformalEuclideanMetric (fun z => Real.log (ρt z)) hf) := by
   have hE : RiemannianMetricComplete (I := 𝓘(ℝ, ℂ)) (standardEuclideanMetric ℂ) := by
-    rw [show standardEuclideanMetric ℂ = euclideanMetric ℂ from rfl]
+    rw [show standardEuclideanMetric ℂ = DifferentialGeometry.euclideanMetric (E := ℂ) from rfl]
     exact euclideanMetric_complete (E := ℂ)
   have hl : ∀ (z : ℂ) (v : TangentSpace 𝓘(ℝ, ℂ) z),
       δ ^ 2 * (standardEuclideanMetric ℂ).inner z v v ≤

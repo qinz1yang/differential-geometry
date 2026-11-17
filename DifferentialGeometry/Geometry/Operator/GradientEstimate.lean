@@ -4,6 +4,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
 
@@ -17,15 +18,6 @@ open DifferentialGeometry.Analysis.Calculus
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Operator
-
-private theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau := by
-  have h1 : HasDerivAt (fun sigma : ℝ => Real.sqrt (f sigma))
-      (1 / (2 * Real.sqrt (f tau)) * fp) tau :=
-    (Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hf
-  exact h1.inv (ne_of_gt (Real.sqrt_pos.2 hpos))
 
 private theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :

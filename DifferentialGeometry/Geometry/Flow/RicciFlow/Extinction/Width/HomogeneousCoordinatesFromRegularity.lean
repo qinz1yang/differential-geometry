@@ -86,8 +86,10 @@ def homogeneousCoordinatesOfHomogeneouslyRegularMetric
 
 theorem nonempty_homogeneousCoordinates_of_euclideanMetric :
     Nonempty (HomogeneousCoordinates (I := 𝓘(ℝ, plateauCoordinateSpace))
-      (Q := plateauCoordinateSpace) (euclideanMetric plateauCoordinateSpace) 3) :=
-  ⟨homogeneousCoordinatesOfHomogeneouslyRegularMetric (euclideanMetric plateauCoordinateSpace)
+      (Q := plateauCoordinateSpace)
+      (DifferentialGeometry.euclideanMetric (E := plateauCoordinateSpace)) 3) :=
+  ⟨homogeneousCoordinatesOfHomogeneouslyRegularMetric
+    (DifferentialGeometry.euclideanMetric (E := plateauCoordinateSpace))
     homogeneouslyRegularMetric_euclideanMetric⟩
 
 end DifferentialGeometry.Geometry

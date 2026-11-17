@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskAreaMetricFirstVariation
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 public import DifferentialGeometry.Geometry.Metric.ParameterPullbackFamily
@@ -110,13 +111,13 @@ theorem exists_metricFamilySmoothOn_parameterPullback :
       (Φ : ℝ → ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ),
       MetricFamilySmoothOn (RealTimeInterval.openInterval (-1) 1 0 (by norm_num))
         (fun t => Diffeomorph.pullbackMetric (G t) (Φ t)) := by
-  refine ⟨fun _ => DifferentialGeometry.Geometry.euclideanMetric ℂ,
+  refine ⟨fun _ => DifferentialGeometry.euclideanMetric (E := ℂ),
     fun _ => Diffeomorph.refl 𝓘(ℝ, ℂ) ℂ ∞, ?_⟩
   let D' := RealTimeInterval.openInterval (-1) 1 0 (by norm_num)
   have hG : MetricFamilySmoothOn (I := 𝓘(ℝ, ℂ)) (M := ℂ) D'
-      (fun _ => DifferentialGeometry.Geometry.euclideanMetric ℂ) :=
+      (fun _ => DifferentialGeometry.euclideanMetric (E := ℂ)) :=
     DifferentialGeometry.Geometry.Curvature.metricFamilySmoothOn_stationary
-      (DifferentialGeometry.Geometry.euclideanMetric ℂ) D'
+      (DifferentialGeometry.euclideanMetric (E := ℂ)) D'
   have hΦ : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ) ∞
       (fun p : ℝ × ℂ => (Diffeomorph.refl 𝓘(ℝ, ℂ) ℂ ∞) p.2) (Set.univ ×ˢ Set.univ) :=
     contMDiffOn_snd

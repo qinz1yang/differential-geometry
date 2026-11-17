@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 
@@ -17,15 +18,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Comparison
-
-private theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
-    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
-    HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau := by
-  have h1 : HasDerivAt (fun sigma : ℝ => Real.sqrt (f sigma))
-      (1 / (2 * Real.sqrt (f tau)) * fp) tau :=
-    (Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hf
-  exact h1.inv (ne_of_gt (Real.sqrt_pos.2 hpos))
 
 private theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :

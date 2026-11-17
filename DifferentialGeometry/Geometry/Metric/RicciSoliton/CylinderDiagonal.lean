@@ -54,7 +54,8 @@ private theorem cylinder_reference_zero_eq_shrinker :
       (y, s) (v, a) (w, b) = _
   erw [cylinderMetric_inner, roundThreeCylinderShrinkerMetric, SmoothRiemannianMetric.prod_inner,
     roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric, scaleMetric_inner,
-    scaleMetric_inner, roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2), euclideanMetric_inner]
+    scaleMetric_inner, roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2),
+    DifferentialGeometry.euclideanMetric_inner]
   norm_num
   change a * b = b * a
   exact mul_comm a b

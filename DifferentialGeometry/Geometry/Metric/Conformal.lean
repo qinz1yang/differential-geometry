@@ -34,13 +34,4 @@ def conformalMetric (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (v w : TangentSpace I x) :
     (conformalMetric g f hf).inner x v w = Real.exp (2 * f x) * g.inner x v w := rfl
 
-def euclideanMetric (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] :
-    SmoothRiemannianMetric 𝓘(ℝ, V) V :=
-  { riemannianMetricVectorSpace V with
-    contMDiff := (riemannianMetricVectorSpace V).contMDiff.of_le le_top }
-
-@[simp] theorem euclideanMetric_inner (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (x v w : V) :
-    (euclideanMetric V).inner x v w = inner ℝ v w := rfl
-
 end DifferentialGeometry.Geometry

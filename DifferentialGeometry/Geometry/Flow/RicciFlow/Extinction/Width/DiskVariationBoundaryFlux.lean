@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
 public import DifferentialGeometry.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
@@ -51,30 +52,42 @@ theorem inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
     W T ν a (by rw [← hg ν T]; exact hνT) hνnorm
 
 theorem inner_le_sqrt_inner_sub_smul_self_attained :
-    (euclideanMetric ℂ).inner (0 : ℂ) ((10 : ℂ) + Complex.I) (1 : ℂ) ≤
-      Real.sqrt ((euclideanMetric ℂ).inner (0 : ℂ)
+    (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ((10 : ℂ) + Complex.I) (1 : ℂ) ≤
+      Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ)
         (((10 : ℂ) + Complex.I) - (1 : ℝ) • Complex.I)
         (((10 : ℂ) + Complex.I) - (1 : ℝ) • Complex.I)) :=
   inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
-    (euclideanMetric ℂ) (0 : ℂ) ((10 : ℂ) + Complex.I) Complex.I (1 : ℂ) (1 : ℝ)
-    (by simp) (by simp)
+    (DifferentialGeometry.euclideanMetric (E := ℂ)) (0 : ℂ) ((10 : ℂ) + Complex.I)
+    Complex.I (1 : ℂ) (1 : ℝ)
+    (by change inner ℝ (1 : ℂ) Complex.I = 0; simp)
+    (by change inner ℝ (1 : ℂ) (1 : ℂ) = 1; simp)
 
 theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_eq_zero :
     ¬ (∀ (W T ν : ℂ) (a : ℝ),
-      (euclideanMetric ℂ).inner (0 : ℂ) ν ν = 1 →
-      (euclideanMetric ℂ).inner (0 : ℂ) W ν ≤
-        Real.sqrt ((euclideanMetric ℂ).inner (0 : ℂ) (W - a • T) (W - a • T))) := by
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ν ν = 1 →
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) W ν ≤
+        Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ)
+          (W - a • T) (W - a • T))) := by
   intro h
-  have h1 := h ((10 : ℂ) + Complex.I) (1 : ℂ) (1 : ℂ) (10 : ℝ) (by simp)
+  have h1 := h ((10 : ℂ) + Complex.I) (1 : ℂ) (1 : ℂ) (10 : ℝ)
+    (by change inner ℝ (1 : ℂ) (1 : ℂ) = 1; simp)
+  change inner ℝ ((10 : ℂ) + Complex.I) (1 : ℂ) ≤
+    Real.sqrt (inner ℝ (((10 : ℂ) + Complex.I) - (10 : ℝ) • (1 : ℂ))
+      (((10 : ℂ) + Complex.I) - (10 : ℝ) • (1 : ℂ))) at h1
   simp at h1
 
 theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
     ¬ (∀ (W T ν : ℂ) (a : ℝ),
-      (euclideanMetric ℂ).inner (0 : ℂ) ν T = 0 →
-      (euclideanMetric ℂ).inner (0 : ℂ) W ν ≤
-        Real.sqrt ((euclideanMetric ℂ).inner (0 : ℂ) (W - a • T) (W - a • T))) := by
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ν T = 0 →
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) W ν ≤
+        Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ)
+          (W - a • T) (W - a • T))) := by
   intro h
-  have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ) (by simp)
+  have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ)
+    (by change inner ℝ (2 * Complex.I) (1 : ℂ) = 0; simp)
+  change inner ℝ Complex.I (2 * Complex.I) ≤
+    Real.sqrt (inner ℝ (Complex.I - (0 : ℝ) • (1 : ℂ))
+      (Complex.I - (0 : ℝ) • (1 : ℂ))) at h1
   simp at h1
 
 end DifferentialGeometry.Geometry

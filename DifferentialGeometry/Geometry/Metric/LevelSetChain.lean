@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 public import DifferentialGeometry.Geometry.Metric.GradientPropagation
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
@@ -73,14 +74,6 @@ private theorem hasDerivAt_comp_mfderiv_scalar
           (mfderiv 𝓘(ℝ, ℝ) I gamma t (realTangentOne t)))) t := by
   exact hasDerivAt_comp_mfderiv_along I f gamma t
     (hf.mdifferentiableAt (by simp)) (hgamma.mdifferentiableAt (by simp))
-
-private theorem hasDerivAt_inv_sqrt {F : ℝ → ℝ} {fp tau : ℝ} (hF : HasDerivAt F fp tau) (hpos : 0 < F tau) :
-    HasDerivAt (fun sigma : ℝ => (Real.sqrt (F sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (F tau)) * fp) / Real.sqrt (F tau) ^ 2) tau := by
-  have h1 : HasDerivAt (fun sigma : ℝ => Real.sqrt (F sigma))
-      (1 / (2 * Real.sqrt (F tau)) * fp) tau :=
-    (Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hF
-  exact h1.inv (ne_of_gt (Real.sqrt_pos.2 hpos))
 
 private theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :

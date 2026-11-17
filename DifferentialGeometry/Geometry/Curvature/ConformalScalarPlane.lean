@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormal
 public import DifferentialGeometry.Geometry.Operator.Restriction
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Euclidean
-public import DifferentialGeometry.Geometry.Metric.Conformal
+public import DifferentialGeometry.Geometry.Metric.Euclidean
 
 @[expose] public section
 
@@ -28,7 +28,8 @@ theorem trace_complex (L : ℂ →L[ℝ] ℂ) :
   simp [Matrix.trace, Fin.sum_univ_two, LinearMap.toMatrix_apply]
 
 theorem laplacian_euclidean_complex {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
-    laplacian (leviCivitaConnection (euclideanMetric ℂ)) (euclideanMetric ℂ) F z =
+    laplacian (leviCivitaConnection (DifferentialGeometry.euclideanMetric (E := ℂ)))
+        (DifferentialGeometry.euclideanMetric (E := ℂ)) F z =
       Laplacian.laplacian F z := by
   exact laplacian_euclideanMetric hF
 
@@ -36,13 +37,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 theorem metricScalarAt_euclideanMetric_complex (z : ℂ) :
-    metricScalarAt (euclideanMetric ℂ) z = 0 := by
-  have h : euclideanMetric ℂ = DifferentialGeometry.euclideanMetric (E := ℂ) := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    rfl
-  rw [h]
-  exact euclideanMetric_scalarCurvature z
+    metricScalarAt (DifferentialGeometry.euclideanMetric (E := ℂ)) z = 0 :=
+  euclideanMetric_scalarCurvature z
 
 theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M}
     (N : TopologicalSpace.Opens ℂ)
@@ -62,7 +58,8 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
     contMDiffAt_subtype_iff.mpr
       ((contMDiffOn_iff_contDiffOn.mpr hFC).contMDiffAt (N.isOpen.mem_nhds p.2))
   let u : C^∞⟮𝓘(ℝ, ℂ), N; 𝓘(ℝ, ℝ), ℝ⟯ := ⟨fun p : N => F p, hFmd⟩
-  let g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N := (euclideanMetric ℂ).restrictOpen N
+  let g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N :=
+    (DifferentialGeometry.euclideanMetric (E := ℂ)).restrictOpen N
   have hmetric : g.pullback (fun p : N => U p) hUN hiN =
       DifferentialGeometry.conformalMetric g₀ u := by
     apply SmoothRiemannianMetric.ext_inner
@@ -77,13 +74,13 @@ theorem scalarCurv_pullback_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M
   have hF2 : ContDiffAt ℝ 2 F q := (hFC.contDiffAt (N.isOpen.mem_nhds q.2)).of_le
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
   have hlap : laplacian (leviCivitaConnection g₀) g₀ (fun y : N => F y) q = Laplacian.laplacian F q := by
-    rw [laplacian_restrictOpen_of_contMDiffAt (euclideanMetric ℂ) N (f := F) (x := q)
-      (contMDiffAt_iff_contDiffAt.mpr hF2)]
+    rw [laplacian_restrictOpen_of_contMDiffAt (DifferentialGeometry.euclideanMetric (E := ℂ)) N
+      (f := F) (x := q) (contMDiffAt_iff_contDiffAt.mpr hF2)]
     exact laplacian_euclidean_complex hF2
   have hflat : scalarCurv g₀ q = 0 := by
     rw [← metricScalar_eq_scal]
     rw [DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
-      (euclideanMetric ℂ) N q]
+      (DifferentialGeometry.euclideanMetric (E := ℂ)) N q]
     exact metricScalarAt_euclideanMetric_complex q
   have hlog : ContDiffAt ℝ 2 (fun p => Real.log (lam p)) q :=
     ((hlamC.log (fun z hz => (hlamP z hz).ne')).contDiffAt (N.isOpen.mem_nhds q.2)).of_le

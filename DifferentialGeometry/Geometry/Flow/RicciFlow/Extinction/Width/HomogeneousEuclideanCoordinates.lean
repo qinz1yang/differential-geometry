@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
-public import DifferentialGeometry.Geometry.Metric.Conformal
+public import DifferentialGeometry.Geometry.Metric.Euclidean
 
 @[expose] public section
 
@@ -71,19 +71,21 @@ private lemma mfderiv_translate_apply {n : ℕ} (p y : EuclideanSpace ℝ (Fin n
 
 private lemma translateCubeChart_pullMetric {n : ℕ} (p y v w : EuclideanSpace ℝ (Fin n)) :
     (translateCubeChart n p).pullMetric
-        (euclideanMetric (EuclideanSpace ℝ (Fin n))) y v w = inner ℝ v w := by
+        (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))) y v w =
+      inner ℝ v w := by
   have h1 := mfderiv_translate_apply p y v
   have h2 := mfderiv_translate_apply p y w
-  change (euclideanMetric (EuclideanSpace ℝ (Fin n))).inner (y + p)
+  change (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))).inner (y + p)
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         (fun z : EuclideanSpace ℝ (Fin n) => z + p) y v)
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         (fun z : EuclideanSpace ℝ (Fin n) => z + p) y w) = inner ℝ v w
   rw [h1, h2]
-  exact euclideanMetric_inner (EuclideanSpace ℝ (Fin n)) (y + p) v w
+  exact DifferentialGeometry.euclideanMetric_inner (E := EuclideanSpace ℝ (Fin n)) (y + p) v w
 
 noncomputable def euclideanHomogeneousCoordinates (n : ℕ) :
-    HomogeneousCoordinates (euclideanMetric (EuclideanSpace ℝ (Fin n))) n where
+    HomogeneousCoordinates
+      (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))) n where
   atPoint p := translateCubeChart n p
   centered p := translateCubeChart_centered n p
   lowerBound := 1
@@ -99,7 +101,7 @@ noncomputable def euclideanHomogeneousCoordinates (n : ℕ) :
     refine ⟨1, zero_le_one, fun p y _ i j => ?_⟩
     have hfun : (fun x : EuclideanSpace ℝ (Fin n) =>
         (translateCubeChart n p).pullMetric
-          (euclideanMetric (EuclideanSpace ℝ (Fin n))) x
+          (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))) x
           (EuclideanSpace.single i 1) (EuclideanSpace.single j 1))
         = fun _ => inner ℝ (EuclideanSpace.single i (1 : ℝ))
             (EuclideanSpace.single j (1 : ℝ)) := by
@@ -116,11 +118,13 @@ noncomputable def euclideanHomogeneousCoordinates (n : ℕ) :
       simp
 
 theorem nonempty_homogeneousCoordinates_euclideanMetric (n : ℕ) :
-    Nonempty (HomogeneousCoordinates (euclideanMetric (EuclideanSpace ℝ (Fin n))) n) :=
+    Nonempty (HomogeneousCoordinates
+      (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))) n) :=
   ⟨euclideanHomogeneousCoordinates n⟩
 
 theorem homogeneouslyRegularMetric_euclideanMetric :
-    HomogeneouslyRegularMetric (euclideanMetric (EuclideanSpace ℝ (Fin 3))) :=
+    HomogeneouslyRegularMetric
+      (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) :=
   homogeneouslyRegularMetric_of_homogeneousCoordinates _
     (euclideanHomogeneousCoordinates 3)
 
