@@ -1,5 +1,6 @@
 module
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Metric.Family.RiemannTensorTimeDerivative
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation

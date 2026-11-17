@@ -20403,6 +20403,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Family.Retraction
+public import DifferentialGeometry.Geometry.Metric.Family.RiemannTensorTimeDerivative
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 public import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
