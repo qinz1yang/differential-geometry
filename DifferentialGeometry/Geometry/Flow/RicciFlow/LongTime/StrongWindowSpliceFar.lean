@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceTwoFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

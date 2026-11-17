@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRecenteringFields
+public import DifferentialGeometry.Geometry.Neck.NeckRecenteringFields
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section

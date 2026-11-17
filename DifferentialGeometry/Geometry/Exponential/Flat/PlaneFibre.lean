@@ -16,7 +16,7 @@ noncomputable section
 open Set Module Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "A1" => AddCircle (1 : ℝ)
@@ -213,4 +213,4 @@ theorem exists_torusFibre_of_primitiveDeckCoordinate
     rw [hfq]
     exact (hrel _ _).mpr ⟨γ, hy⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+end DifferentialGeometry.Geometry.FlatSurface

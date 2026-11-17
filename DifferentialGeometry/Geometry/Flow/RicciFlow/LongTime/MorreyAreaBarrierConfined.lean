@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierDegree
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 @[expose] public section

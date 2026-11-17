@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RSupplyLower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 
 @[expose] public section
 

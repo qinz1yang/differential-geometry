@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCurvatureBounds
+public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowGeometry
 public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
-public import DifferentialGeometry.Geometry.Thurston.CyclicCovector
+public import DifferentialGeometry.Geometry.Exponential.Flat.CyclicCovector
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveCharacter
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal

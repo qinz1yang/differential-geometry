@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBa
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNonconstant
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 @[expose] public section

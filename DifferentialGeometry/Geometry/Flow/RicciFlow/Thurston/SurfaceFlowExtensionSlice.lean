@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
+public import DifferentialGeometry.Geometry.Metric.Product.CircleSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowExtensionProduct
 
 @[expose] public section

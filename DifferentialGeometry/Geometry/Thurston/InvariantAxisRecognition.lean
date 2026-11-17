@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.InvariantAxisCoordinate
-public import DifferentialGeometry.Geometry.Thurston.PlaneFibre
+public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneFibre
 public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Tactic

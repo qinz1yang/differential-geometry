@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapBoundaryChord
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAnnulusControlPort
+public import DifferentialGeometry.Geometry.Neck.NeckAnnulusControlPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 public import DifferentialGeometry.Topology.MetricSpace.BallPasting
 import all Mathlib.Algebra.Group.Action.Pi

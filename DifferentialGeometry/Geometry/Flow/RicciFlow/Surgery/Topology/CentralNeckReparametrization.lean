@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRotationCutCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.NeckRotationCutCore
 
 @[expose] public section
 

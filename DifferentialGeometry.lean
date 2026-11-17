@@ -10711,6 +10711,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckLattice
 public import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicOrders
 public import DifferentialGeometry.Geometry.Exponential.Flat.CrystallographicTrace
+public import DifferentialGeometry.Geometry.Exponential.Flat.CyclicCovector
 public import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
 public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodCorrection
 public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourTorsion
@@ -10766,6 +10767,7 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTra
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalOrderThree
 public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalTraceEnds
 public import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneFibre
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
 public import DifferentialGeometry.Geometry.Exponential.Flat.PrimitiveScrewPeriods
 public import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
@@ -17786,7 +17788,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.W
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCommonFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCrossing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowDiscarding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowFlowComparison
@@ -18259,15 +18260,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Midd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPull
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPullCompact
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAnnulusControlPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckC1Alignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRebaseStability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRecenteringFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRotationCutCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTimeJetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeIndexBridge
@@ -18386,7 +18383,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Stan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckTubeEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCurvatureJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapQuotientIdentification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapQuotientReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessReparametrization
@@ -20669,6 +20665,7 @@ public import DifferentialGeometry.Geometry.Metric.PositiveDefiniteFamily
 public import DifferentialGeometry.Geometry.Metric.Product
 public import DifferentialGeometry.Geometry.Metric.Product.ChartBounds
 public import DifferentialGeometry.Geometry.Metric.Product.Circle
+public import DifferentialGeometry.Geometry.Metric.Product.CircleSlice
 public import DifferentialGeometry.Geometry.Metric.Product.Completeness
 public import DifferentialGeometry.Geometry.Metric.Product.DiameterConnector
 public import DifferentialGeometry.Geometry.Metric.Product.Isometry
@@ -20957,6 +20954,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnect
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalInvolutions
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SphericalMetric
 public import DifferentialGeometry.Geometry.Metric.Sphere.RadialReflection
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Area
@@ -21694,12 +21692,15 @@ public import DifferentialGeometry.Geometry.Neck.LocalMetricComparison
 public import DifferentialGeometry.Geometry.Neck.MetricComparisonSingleton
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Neck.Naturality
+public import DifferentialGeometry.Geometry.Neck.NeckAnnulusControlPort
 public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
+public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Neck.NeckBoundaryChord
 public import DifferentialGeometry.Geometry.Neck.NeckBufferSigmaCompact
 public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.NeckRecenter
+public import DifferentialGeometry.Geometry.Neck.NeckRecenteringFields
 public import DifferentialGeometry.Geometry.Neck.NormalizedConvergence
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
@@ -21831,6 +21832,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
 public import DifferentialGeometry.Geometry.Neck.Stability
+public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
@@ -21839,6 +21841,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCapVolumeMargin
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 public import DifferentialGeometry.Geometry.Neck.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCapDistance
 public import DifferentialGeometry.Geometry.Neck.TipCurvature
 public import DifferentialGeometry.Geometry.Neck.Transport
 public import DifferentialGeometry.Geometry.Neck.UnboundedComponent
@@ -21920,6 +21923,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.ChartInvariance
 public import DifferentialGeometry.Geometry.Operator.Hessian.Collar
 public import DifferentialGeometry.Geometry.Operator.Hessian.Energy
 public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Linearity
 public import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
 public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
@@ -22143,10 +22147,8 @@ public import DifferentialGeometry.Geometry.TensorField.Tensoriality
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import DifferentialGeometry.Geometry.Thurston.CentralDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-public import DifferentialGeometry.Geometry.Thurston.CyclicCovector
 public import DifferentialGeometry.Geometry.Thurston.CyclicFibre
 public import DifferentialGeometry.Geometry.Thurston.CyclicRaw
-public import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
 public import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRaw
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
@@ -22180,7 +22182,6 @@ public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
 public import DifferentialGeometry.Geometry.Thurston.OrderSixDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.OrderThreeDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.PlaneDeck
-public import DifferentialGeometry.Geometry.Thurston.PlaneFibre
 public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
@@ -22207,7 +22208,6 @@ public import DifferentialGeometry.Geometry.Thurston.ScrewLift
 public import DifferentialGeometry.Geometry.Thurston.SixElementDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfIsometries
-public import DifferentialGeometry.Geometry.Thurston.SphericalInvolutions
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDevelopingMap
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
@@ -22224,8 +22224,6 @@ public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction
 public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReductionApplications
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowExtensionSlice
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianLinearity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
@@ -31202,6 +31200,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Sele
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.NeckRotationCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.PoincareStandardDiscardReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

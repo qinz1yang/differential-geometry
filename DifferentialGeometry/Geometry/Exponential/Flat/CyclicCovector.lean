@@ -84,7 +84,7 @@ end DifferentialGeometry.Geometry.FlatSurface
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -108,4 +108,4 @@ theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
     Geometry.FlatSurface.exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
   exact ⟨ell, F, hel, hF, hFs, hFd, hFe⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FlatTorus
+end DifferentialGeometry.Geometry.FlatSurface

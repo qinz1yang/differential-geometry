@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
-public import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
+public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 public import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
