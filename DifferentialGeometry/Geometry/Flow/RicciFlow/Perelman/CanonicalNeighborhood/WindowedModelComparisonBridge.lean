@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientCanonicalNeighborhood
 public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 @[expose] public section
 
@@ -157,7 +158,7 @@ def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (
         constructor <;> nlinarith
       close := by
         intro a b hab s hs y hy
-        exact Geometry.Neck.tensor02CovDerivNormWith_zero_le heps.le (g s) a y }
+        exact DifferentialGeometry.CheegerGromovCompactness.tensor02CovDerivNormWith_nonneg heps.le (g s) a y }
   exact MetricComparisonOn.toModelComparison (C := C)
     (hext := { pullback_eq_source := by
                  intro s y hy v

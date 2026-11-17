@@ -3,6 +3,11 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -217,3 +222,93 @@ theorem riemannianVolumeMeasure_ball_eq_of_localPullMetric
   rw [Metric.image_riemannianBallOf_localPullMetric g f hf hinj p hr hrR hcpt]
 
 end DifferentialGeometry.Geometry.Measure
+
+namespace DifferentialGeometry.Geometry.Measure
+
+open _root_.Set
+open scoped _root_.Manifold ContDiff _root_.Topology
+open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeModel M} {h : SmoothRiemannianMetric ThreeModel N}
+
+private def isoSource (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞) : TopologicalSpace.Opens N :=
+  ⟨e.source, e.open_source⟩
+
+omit [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeModel ∞ N] [T2Space N]
+  [SigmaCompactSpace N] in
+private theorem isLocalDiffeomorph_isoSource (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞) :
+    IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun p : isoSource e => e p) := fun p =>
+  IsLocalDiffeomorphAt.comp (K := ThreeModel) (P := M) (isLocalDiffeomorph_subtype_val (isoSource e) p)
+    (e.isLocalDiffeomorphAt ThreeModel ThreeModel ∞ p.2)
+
+omit [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeModel ∞ N] [T2Space N]
+  [SigmaCompactSpace N] in
+private theorem mfderiv_isoSource (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞) (p : isoSource e)
+    (v : TangentSpace ThreeModel p) :
+    mfderiv ThreeModel ThreeModel (fun q : isoSource e => e q) p v = mfderiv ThreeModel ThreeModel e p v := by
+  have he : MDifferentiableAt ThreeModel ThreeModel e (p : N) := e.mdifferentiableAt (by decide) p.2
+  have hv : MDifferentiableAt ThreeModel ThreeModel (Subtype.val : isoSource e → N) p :=
+    (isLocalDiffeomorph_subtype_val (isoSource e)).mdifferentiable (by decide) p
+  have hc : mfderiv ThreeModel ThreeModel (fun q : isoSource e => e q) p =
+      (mfderiv ThreeModel ThreeModel e p).comp (mfderiv ThreeModel ThreeModel (Subtype.val : isoSource e → N) p) :=
+    mfderiv_comp p he hv
+  rw [hc, ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
+
+omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
+private theorem localPull_isoSource_eq (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
+      g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w) :
+    localPullMetric h (Subtype.val : isoSource e → N) (isLocalDiffeomorph_subtype_val _) =
+      localPullMetric g (fun q : isoSource e => e q) (isLocalDiffeomorph_isoSource e) := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro p v w
+  rw [localPullMetric_inner, localPullMetric_inner, mfderiv_isoSource, mfderiv_isoSource,
+    mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
+  exact (hiso p p.2 v w).symm
+
+omit [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeModel ∞ N] [T2Space N]
+  [SigmaCompactSpace N] in
+private theorem injective_isoSource (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞) :
+    Function.Injective (fun q : isoSource e => e q) := fun p q hpq =>
+  Subtype.ext (by
+    have h := congrArg e.invFun hpq
+    rwa [e.left_inv' p.2, e.left_inv' q.2] at h)
+
+theorem riemannianVolumeMeasure_image_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
+      g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
+    {A : Set N} (hA : A ⊆ e.source) (hAc : IsClosed A) :
+    riemannianVolumeMeasure ThreeModel M g (e '' A) = riemannianVolumeMeasure ThreeModel N h A := by
+  let S := isoSource e
+  have : SigmaCompactSpace S := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel S.isOpen)
+  let _ : MeasurableSpace S := borel S
+  have : BorelSpace S := ⟨rfl⟩
+  let B : Set S := Subtype.val ⁻¹' A
+  have hB : MeasurableSet B := (hAc.preimage continuous_subtype_val).measurableSet
+  have h1 := riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+    (localPullMetric h (Subtype.val : S → N) (isLocalDiffeomorph_subtype_val S)) h
+    (Subtype.val : S → N) (isLocalDiffeomorph_subtype_val S) Subtype.val_injective
+    (fun p v w => localPullMetric_inner h _ _ p v w) hB
+  have h2 := riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+    (localPullMetric g (fun q : S => e q) (isLocalDiffeomorph_isoSource e)) g
+    (fun q : S => e q) (isLocalDiffeomorph_isoSource e) (injective_isoSource e)
+    (fun p v w => localPullMetric_inner g _ _ p v w) hB
+  rw [localPull_isoSource_eq e hiso] at h1
+  have hvalB : Subtype.val '' B = A := by
+    ext y
+    constructor
+    · rintro ⟨q, hq, rfl⟩
+      exact hq
+    · intro hy
+      exact ⟨⟨y, hA hy⟩, hy, rfl⟩
+  have heB : (fun q : S => e q) '' B = e '' A := by
+    rw [← hvalB, image_image]
+  rw [← heB, ← h2, h1, hvalB]
+
+end DifferentialGeometry.Geometry.Measure
+

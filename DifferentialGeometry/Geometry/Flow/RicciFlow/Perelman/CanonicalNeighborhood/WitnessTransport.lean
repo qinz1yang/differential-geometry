@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricConstant
 
 @[expose] public section
 
@@ -122,24 +123,6 @@ theorem openPullbackMetric_inner
         (mfderiv I I (F : N → M) (y : N) v)
         (mfderiv I I (F : N → M) (y : N) w) := by
   exact PartialDiffeomorph.pullbackMetricOn_inner F U hU g y v w
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
-  [BoundarylessManifold I N] in
-theorem metricCovDeriv_self_eq_zero (g : SmoothRiemannianMetric I N) (a : ℕ) :
-    metricCovDeriv (I := I) g g (a + 1) = 0 := by
-  rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov, iterCov_metric_zero,
-    Tensor0SField.domDomCongr_zero]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
-  [BoundarylessManifold I N] in
-theorem tensor02CovDeriv_sub_metricTensorField
-    (g : SmoothRiemannianMetric I N)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2) (a : ℕ) :
-    tensor02CovDeriv (I := I) (A - Tensor0SBundle.metricTensorField (I := I) g) g (a + 1) =
-      tensor02CovDeriv (I := I) A g (a + 1) := by
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_sub,
-    ← metricCovDeriv_eq_covDerivOfField, metricCovDeriv_self_eq_zero, sub_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in

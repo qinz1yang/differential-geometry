@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureModelBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
@@ -29,58 +31,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.tensor02CovDerivNormWith_zero_le {eps : ℝ} (heps : 0 ≤ eps)
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (a : ℕ) (x : M) :
-    tensor02CovDerivNormWith (I := Topology.Manifold.ThreeSpaceModel) a
-      (0 : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2) g g x ≤ eps := by
-  have hnz : ∀ (s : ℕ) (y : M),
-      Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) g y s
-        (0 : Tensor0SSpace (𝕜 := ℝ) (E := ThreeSpace) (H := ThreeSpace)
-          (I := Topology.Manifold.ThreeSpaceModel) (M := M) s y)) = 0 := by
-    intro s y
-    have hz : Tensor0SBundle.inner0S (I := Topology.Manifold.ThreeSpaceModel) g y s
-        (0 : Tensor0SSpace (𝕜 := ℝ) (E := ThreeSpace) (H := ThreeSpace)
-          (I := Topology.Manifold.ThreeSpaceModel) (M := M) s y) 0 = 0 := by
-      change (Tensor0SBundle.tensor0SMetricData (I := Topology.Manifold.ThreeSpaceModel) g y s).flat 0 0 = 0
-      rw [(Tensor0SBundle.tensor0SMetricData (I := Topology.Manifold.ThreeSpaceModel) g y s).flat.map_zero]
-      exact LinearMap.zero_apply _
-    rw [Tensor0SBundle.normSq0S_eq_inner, hz, Real.sqrt_zero]
-  have hfield : tensor02CovDeriv (I := Topology.Manifold.ThreeSpaceModel)
-      (0 : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2) g a = 0 := by
-    rw [tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
-  have hzd : tensor02CovDeriv (I := Topology.Manifold.ThreeSpaceModel)
-      (0 : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2) g a x = 0 := by
-    rw [hfield]
-    simp
-  change Real.sqrt (Tensor0SBundle.normSq0S (I := Topology.Manifold.ThreeSpaceModel) g x (a + 2)
-    (tensor02CovDeriv (I := Topology.Manifold.ThreeSpaceModel)
-      (0 : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2) g a x)) ≤ eps
-  rw [hzd, hnz]
-  exact heps
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.preservesTangentOrientationAt_refl (o : TangentOrientationSection M) (y : M)
-    (hf : Function.Bijective (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel
-      (PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M : M → M) y)) :
-    PreservesTangentOrientationAt o o (PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M : M → M) y hf := by
-  unfold PreservesTangentOrientationAt
-  have hd : mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M : M → M) y =
-      ContinuousLinearMap.id ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) := mfderiv_id
-  have he : LinearEquiv.ofBijective
-      (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M : M → M) y).toLinearMap hf =
-      LinearEquiv.refl ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) := by
-    ext v
-    change mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) M : M → M) y v = v
-    rw [hd]
-    rfl
-  have hm := congrArg (fun e : TangentSpace Topology.Manifold.ThreeSpaceModel y ≃ₗ[ℝ] TangentSpace Topology.Manifold.ThreeSpaceModel y =>
-    Orientation.map (Fin 3) e (o.orientation y)) he
-  have hr := congrArg (fun e : Orientation ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) (Fin 3) ≃
-    Orientation ℝ (TangentSpace Topology.Manifold.ThreeSpaceModel y) (Fin 3) => e (o.orientation y))
-    (Orientation.map_refl (R := ℝ) (M := TangentSpace Topology.Manifold.ThreeSpaceModel y) (Fin 3))
-  exact hm.trans hr
 
 theorem scalar_zero_base_eq_one (P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hbase : PointedFlowScalarAtBase P 1) :

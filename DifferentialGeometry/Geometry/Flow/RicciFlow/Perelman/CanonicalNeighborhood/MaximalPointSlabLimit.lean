@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientCanonicalNeighborhood
 public import DifferentialGeometry.Topology.Exhaustion.Constant
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
 
 @[expose] public section
 
@@ -45,17 +46,6 @@ omit [I.Boundaryless] in
     (F.atTimeSlice (I := I) t).source k = F.source k :=
   rfl
 
-omit [I.Boundaryless] in
-theorem eventually_subset_source_of_metricSourceConvergesOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
-    {F : PointedRiemannianConvergenceMaps (I := I) X L phi}
-    {Dm : ∀ k : ℕ, MetricSourceData (I := I) F k} {K : Set L.M} {p : ℕ}
-    (h : metricSourceConvergesOn (I := I) F Dm K p) :
-    ∀ᶠ k : ℕ in Filter.atTop, K ⊆ F.source k := by
-  obtain ⟨k0, hk0⟩ := h 1 zero_lt_one
-  exact Filter.eventually_atTop.2 ⟨k0, fun k hk => (hk0 k hk).1⟩
-
 end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -80,61 +70,6 @@ section Capture
 
 variable {X : PointedRiemannianSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)}
 variable {Lp : PointedRiemannianManifold.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)} {phi : ℕ → ℕ}
-
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricSourceCapture_of_metricComparisonOn
-    (F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) X Lp phi)
-    (hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) Lp.metric)
-    (h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Lp.M) (hzero : h 0 = Lp.metric)
-    (g : ∀ i : ℕ, ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel (X.obj (phi i)).M)
-    (gzero : ∀ i : ℕ, g i 0 = (X.obj (phi i)).metric)
-    (hcmp : ∀ K : Set Lp.M, IsCompact K → ∀ A : ℝ, 0 < A →
-      ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
-        K ⊆ (F.partialDiffeomorph i).source ∧
-        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn h (g i) (F.partialDiffeomorph i) K
-          (Set.Icc (-A) 0) order eta)) :
-    MetricSourceCapture F := by
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  intro r hr
-  set R : ℝ := 2 * r + 1 with hRdef
-  have hR : 0 < R := by rw [hRdef]; positivity
-  have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-  have hK : IsCompact (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (h 0) Lp.basepoint R) := by
-    rw [hzero]
-    exact RiemannianMetricComplete.closedEBall_isCompact (I := Topology.Manifold.ThreeSpaceModel) hcomplete Lp.basepoint R
-  have hev := hcmp (riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (h 0) Lp.basepoint R) hK 1
-    (by norm_num) 0 (1 / 2) (by norm_num)
-  filter_upwards [hev] with i hi
-  obtain ⟨hsrc, ⟨C⟩⟩ := hi
-  have hlower : ∀ y ∈ riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) (h 0) Lp.basepoint R,
-      ∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        (h 0).inner y v v ≤ Real.sqrt 2 ^ 2 *
-          (g i 0).inner (F.partialDiffeomorph i y)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v)
-            (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v) := by
-    intro y hy v
-    have hh := (C.equivalence 0 ⟨by norm_num, le_rfl⟩ y hy v).1
-    rw [C.pullback_eq 0 y hy (fun _ => v)] at hh
-    have hh' : (1 - 1 / 2) * (h 0).inner y v v ≤
-        (g i 0).inner (F.partialDiffeomorph i y)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v)
-          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.partialDiffeomorph i) y v) := hh
-    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-    linarith
-  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
-    (F.partialDiffeomorph i) Lp.basepoint hR hsqrt hK hsrc hlower
-  have hr' : r ≤ R / Real.sqrt 2 := by
-    rw [le_div_iff₀ hsqrt, hRdef]
-    have h2 : Real.sqrt 2 ≤ 2 := by
-      rw [Real.sqrt_le_left (by norm_num)]
-      norm_num
-    nlinarith [hr.le, h2]
-  intro y hy
-  have hy' : y ∈ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (g i 0)
-      (F.partialDiffeomorph i Lp.basepoint) (R / Real.sqrt 2) := by
-    rw [gzero i, F.basepoint_map i]
-    exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
-  obtain ⟨z, hz, hzy⟩ := hcap hy'
-  exact ⟨z, hsrc hz, hzy⟩
 
 end Capture
 
@@ -178,7 +113,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.orientedConvergence
       (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ((PartialDiffeomorph.refl (I := Topology.Manifold.ThreeSpaceModel) P.M) : P.M → P.M) y)
     rw [hd]
     exact Function.bijective_id
-  · exact Geometry.Neck.preservesTangentOrientationAt_refl o y _
+  · exact DifferentialGeometry.RicciFlow.Surgery.Topology.preservesTangentOrientationAt_refl o y _
 
 theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))

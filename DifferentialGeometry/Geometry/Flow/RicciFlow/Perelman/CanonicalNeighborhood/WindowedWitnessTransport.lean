@@ -63,18 +63,6 @@ variable {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N
   {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {K : Set N} {J : Set ℝ}
   {order : ℕ} {eps : ℝ}
 
-omit [T2Space M] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel N)] in
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.jet_zero_eq
-    (C : Geometry.Metric.Comparison.MetricComparisonOn h g F K J order eps) (s : ℝ) :
-    C.jet 0 s = C.pullback s - metricTensorField (h s) := by
-  refine DFunLike.ext _ _ (fun y => ?_)
-  have hy : (C.pullback s - metricTensorField (h s)) y =
-      C.pullback s y - metricTensorField (h s) y := by
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
-  rw [hy]
-  exact tensor0SSpace_ext 2 y (fun v => by
-    rw [C.jet_zero, Tensor0SSpace.sub_apply, metricTensorField_apply])
-
 omit [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel N)] in
 theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricUniformEquivalentOn
     (C : Geometry.Metric.Comparison.MetricComparisonOn h g F K J order eps)

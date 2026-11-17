@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergenc
 public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Surface
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.PullbackScale
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
 public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
@@ -332,25 +334,6 @@ theorem tracelessHess_eq_zero_of_limit (hdim : Module.finrank ℝ E = 2)
   intro x
   exact (normSq0S_eq_zero_iff (I := I) kInf x 2 _).1 (congrFun heq x)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
-theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ)
-    (hc : 0 < c) (ψ : M ≃ₘ⟮I, I⟯ M)
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (q : ℕ) (x : M) :
-    tensor02CovDerivNormWith q (Metric.Convergence.pullbackTensor02FieldCross ψ A)
-        (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
-        (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) x =
-      (Real.sqrt c)⁻¹ ^ (q + 2) *
-        Real.sqrt (normSq0S g (ψ x) (2 + q) (iterCov g 2 A q (ψ x))) := by
-  classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross,
-    tensor02CovDerivNormWith_scaleMetric g g c c hc hc A q (ψ x)]
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g (ψ x)
-  rw [tensor02CovDerivNormWith_eq_iterCov (I := I) A g q basis
-    (Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
-
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
 theorem sqrt_pow_eq {a : ℝ} (ha : 0 ≤ a) (n : ℕ) : Real.sqrt a ^ n = Real.sqrt (a ^ n) := by
@@ -468,23 +451,6 @@ theorem gauge_tracelessHess_normSq_le
   have h1 : τ ^ 2 * Nsq ≤ max C 0 * τ ^ γ :=
     hd.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hτγ)
   nlinarith only [h1, hτγ]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M]
-  [ConnectedSpace M] in
-theorem metricDerivNorm_le_covNorm_add (q : ℕ) (A B h : SmoothRiemannianMetric I M) (x : M) :
-    metricDerivNorm (I := I) q A B h x ≤
-      metricCovDerivNorm (I := I) q A h x + metricCovDerivNorm (I := I) q B h x := by
-  simp only [metricCovDerivNorm, metricDerivNorm, metricDiffCovDerivAt]
-  have htri := DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le (I := I) h x (q + 2)
-    (metricCovDeriv (I := I) A h q x) ((-1 : ℝ) • metricCovDeriv (I := I) B h q x)
-  have hneg := DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_smul (I := I) h x (q + 2)
-    (-1 : ℝ) (metricCovDeriv (I := I) B h q x)
-  rw [hneg, abs_neg, abs_one, one_mul] at htri
-  have heq : metricCovDeriv (I := I) A h q x + (-1 : ℝ) • metricCovDeriv (I := I) B h q x =
-      metricCovDeriv (I := I) A h q x - metricCovDeriv (I := I) B h q x := by
-    rw [neg_one_smul, ← sub_eq_add_neg]
-  rw [heq] at htri
-  exact htri
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 private theorem tendsto_iSup_metricDerivNorm_of_le [Nonempty M] (k : ℕ → SmoothRiemannianMetric I M)

@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.Manifold.ULift
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
@@ -102,3 +105,132 @@ inductive _root_.DifferentialGeometry.Geometry.Neck.PositiveComponent (U : Set M
       (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open _root_.Set
+open scoped Manifold ContDiff _root_.Topology
+open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open _root_.DifferentialGeometry.Topology
+open _root_.DifferentialGeometry.Topology.Manifold
+
+attribute [local instance] uliftChartedSpace
+
+universe u v
+
+private def projectivePresentationULift {Z : Type v} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+    [IsManifold ThreeSpaceModel ∞ Z] (pr : ProjectivePresentation Z) :
+    ProjectivePresentation (ULift.{u} Z) where
+  quotient a := ULift.up (pr.quotient a)
+  smooth := (uliftDiffeomorph ThreeSpaceModel Z : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ULift.{u} Z).contMDiff.comp pr.smooth
+  onto y := by
+    obtain ⟨a, ha⟩ := pr.onto y.down
+    exact ⟨a, ULift.ext ha⟩
+  fibers a b := by
+    rw [ULift.up_inj]
+    exact pr.fibers a b
+  local_diffeo a := by
+    have : IsManifold ThreeSpaceModel ∞ (ULift.{u} Z) := isManifold_ulift ThreeSpaceModel Z
+    let Ψ : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ULift.{u} Z := uliftDiffeomorph ThreeSpaceModel Z
+    have hΨ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Ψ := Ψ.isLocalDiffeomorph
+    have hU : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel Ψ (pr.quotient a) :=
+      Ψ.contMDiff.mdifferentiableAt (by decide)
+    have hq : MDifferentiableAt (𝓡 3) ThreeSpaceModel pr.quotient a := pr.smooth.mdifferentiableAt (by decide)
+    have hc := mfderiv_comp a hU hq
+    change Function.Bijective (mfderiv (𝓡 3) ThreeSpaceModel (Ψ ∘ pr.quotient) a)
+    rw [hc, ContinuousLinearMap.coe_comp]
+    refine Function.Bijective.comp ?_ (pr.local_diffeo a)
+    rw [← hΨ.mfderivToContinuousLinearEquiv_coe (by decide)]
+    exact (hΨ.mfderivToContinuousLinearEquiv (by decide) (pr.quotient a)).bijective
+
+private theorem partialDiffeomorph_trans_target_local {P Q R : Type*}
+    [TopologicalSpace P] [ChartedSpace ThreeSpace P]
+    [TopologicalSpace Q] [ChartedSpace ThreeSpace Q]
+    [TopologicalSpace R] [ChartedSpace ThreeSpace R]
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Q ∞)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q R ∞) :
+    (F.trans e).target = e '' (e.source ∩ F.target) := by
+  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+    PartialEquiv.trans_target'']
+  rfl
+
+private theorem partialDiffeomorph_image_trans_local {P Q R : Type*}
+    [TopologicalSpace P] [ChartedSpace ThreeSpace P]
+    [TopologicalSpace Q] [ChartedSpace ThreeSpace Q]
+    [TopologicalSpace R] [ChartedSpace ThreeSpace R]
+    (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P Q ∞)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Q R ∞) (s : Set P) :
+    (F.trans e) '' s = e '' (F '' s) := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨F x, ⟨x, hx, rfl⟩, rfl⟩
+  · rintro ⟨z, ⟨x, hx, rfl⟩, rfl⟩
+    exact ⟨x, hx, rfl⟩
+
+theorem positiveComponent_transport_of_partialDiffeomorph_lift {P : Type v}
+    {M : Type (max u v)}
+    [TopologicalSpace P] [ChartedSpace ThreeSpace P]
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    {U : Set P} (c : PositiveComponent (M := P) U)
+    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞) (he : U ⊆ e.source) :
+    Nonempty (PositiveComponent (M := M) (e '' U)) := by
+  cases c with
+  | sphere F hsrc htgt =>
+    rw [← htgt]
+    refine ⟨Geometry.Neck.PositiveComponent.sphere (PartialDiffeomorph.trans F e) ?_ ?_⟩
+    · rw [PartialDiffeomorph.trans_source, hsrc, univ_inter]
+      exact Set.eq_univ_of_forall fun z =>
+        he (htgt ▸ PartialEquiv.map_source F.toPartialEquiv (hsrc.symm ▸ Set.mem_univ z))
+    · rw [partialDiffeomorph_trans_target_local, htgt]
+      exact congrArg (fun s => ↑e.toPartialEquiv '' s) (Set.inter_eq_self_of_subset_right he)
+  | projective Z pr F hsrc htgt =>
+    have : IsManifold ThreeSpaceModel ∞ (ULift.{u} Z) := isManifold_ulift ThreeSpaceModel Z
+    let Φ : ULift.{u} Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ Z := (uliftDiffeomorph ThreeSpaceModel Z).symm
+    have hG : (F.trans e).source = univ := by
+      rw [PartialDiffeomorph.trans_source, hsrc, univ_inter]
+      exact Set.eq_univ_of_forall fun z =>
+        he (htgt ▸ PartialEquiv.map_source F.toPartialEquiv (hsrc.symm ▸ Set.mem_univ z))
+    refine ⟨Geometry.Neck.PositiveComponent.projective (ULift.{u} Z)
+      (projectivePresentationULift pr)
+      (Φ.toPartialDiffeomorph.trans (F.trans e)) ?_ ?_⟩
+    · rw [PartialDiffeomorph.trans_source, hG]
+      exact inter_univ _
+    · have ht : (Φ.toPartialDiffeomorph).target = univ := rfl
+      rw [partialDiffeomorph_trans_target_local, hG, univ_inter, ht,
+        partialDiffeomorph_image_trans_local, ← hsrc, F.toPartialEquiv.image_source_eq_target, htgt]
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+open _root_.Set
+open scoped Manifold ContDiff _root_.Topology
+open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open _root_.DifferentialGeometry.Topology.Manifold
+open _root_.DifferentialGeometry.Tensor0SBundle
+
+universe u
+
+variable {M N : Type u}
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
+  [T2Space N] [SigmaCompactSpace N]
+  {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
+  {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
+  {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {J : Set ℝ}
+  {order : ℕ} {eps : ℝ}
+
+theorem MetricComparisonOn.jet_zero_eq
+    (C : MetricComparisonOn h g F K J order eps) (s : ℝ) :
+    C.jet 0 s = C.pullback s - metricTensorField (h s) := by
+  refine DFunLike.ext _ _ (fun y => ?_)
+  have hy : (C.pullback s - metricTensorField (h s)) y =
+      C.pullback s y - metricTensorField (h s) y := by
+    simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
+  rw [hy]
+  exact tensor0SSpace_ext 2 y (fun v => by
+    rw [C.jet_zero, Tensor0SSpace.sub_apply, metricTensorField_apply])
+
+end DifferentialGeometry.Geometry.Metric.Comparison
+

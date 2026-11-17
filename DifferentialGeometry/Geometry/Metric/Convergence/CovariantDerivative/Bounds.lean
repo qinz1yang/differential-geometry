@@ -18,6 +18,10 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedCompon
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 @[expose] public section
 
@@ -2772,6 +2776,79 @@ theorem metricInvBasisId
       IsLocalFrameOn.toBasisAt_coe, hinv_id] using (hinv x i j).1
   · simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric,
       IsLocalFrameOn.toBasisAt_coe, hinv_id] using (hinv x i j).2
+
+
+omit [SigmaCompactSpace M] in
+private theorem tensor02CovDeriv_eq_covDerivOfField_local
+    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
+    (gRef : SmoothRiemannianMetric I M) :
+    ∀ a : ℕ,
+      tensor02CovDeriv (I := I) A gRef a =
+        CheegerGromovCompactness.covDerivOfField (I := I) gRef A a := by
+  intro a
+  induction a with
+  | zero => rfl
+  | succ a ih =>
+      change metricCovDerivStep (I := I) gRef a
+          (tensor02CovDeriv (I := I) A gRef a) =
+        CheegerGromovCompactness.covDerivOfField (I := I) gRef A (a + 1)
+      rw [ih, CheegerGromovCompactness.covDerivOfField_succ]
+
+
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+
+theorem tensor02CovDerivNormWith_nonneg {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    {eps : ℝ} (heps : 0 ≤ eps)
+    (g : SmoothRiemannianMetric ThreeModel M) (a : ℕ) (x : M) :
+    tensor02CovDerivNormWith (I := ThreeModel) a
+      (0 : Tensor0SBundle.Tensor0SField (I := ThreeModel) (M := M) (n := ∞) 2) g g x ≤ eps := by
+  have hnz : ∀ (s : ℕ) (y : M),
+      Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeModel) g y s
+        (0 : Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := ThreeSpace) (H := ThreeSpace)
+          (I := ThreeModel) (M := M) s y)) = 0 := by
+    intro s y
+    have hz : Tensor0SBundle.inner0S (I := ThreeModel) g y s
+        (0 : Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := ThreeSpace) (H := ThreeSpace)
+          (I := ThreeModel) (M := M) s y) 0 = 0 := by
+      change (Tensor0SBundle.tensor0SMetricData (I := ThreeModel) g y s).flat 0 0 = 0
+      rw [(Tensor0SBundle.tensor0SMetricData (I := ThreeModel) g y s).flat.map_zero]
+      exact LinearMap.zero_apply _
+    rw [Tensor0SBundle.normSq0S_eq_inner, hz, Real.sqrt_zero]
+  have hfield : tensor02CovDeriv (I := ThreeModel)
+      (0 : Tensor0SBundle.Tensor0SField (I := ThreeModel) (M := M) (n := ∞) 2) g a = 0 := by
+    rw [tensor02CovDeriv_eq_covDerivOfField_local, CheegerGromovCompactness.covDerivOfField_zero_tensor]
+  have hzd : tensor02CovDeriv (I := ThreeModel)
+      (0 : Tensor0SBundle.Tensor0SField (I := ThreeModel) (M := M) (n := ∞) 2) g a x = 0 := by
+    rw [hfield]
+    simp
+  change Real.sqrt (Tensor0SBundle.normSq0S (I := ThreeModel) g x (a + 2)
+    (tensor02CovDeriv (I := ThreeModel)
+      (0 : Tensor0SBundle.Tensor0SField (I := ThreeModel) (M := M) (n := ∞) 2) g a x)) ≤ eps
+  rw [hzd, hnz]
+  exact heps
+
+theorem metricDerivNorm_le_covNorm_add {E : Type uE} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    (q : ℕ) (A B h : SmoothRiemannianMetric I M) (x : M) :
+    metricDerivNorm (I := I) q A B h x ≤
+      metricCovDerivNorm (I := I) q A h x + metricCovDerivNorm (I := I) q B h x := by
+  simp only [metricCovDerivNorm, metricDerivNorm, metricDiffCovDerivAt]
+  have htri := DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le (I := I) h x (q + 2)
+    (metricCovDeriv (I := I) A h q x) ((-1 : ℝ) • metricCovDeriv (I := I) B h q x)
+  have hneg := DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_smul (I := I) h x (q + 2)
+    (-1 : ℝ) (metricCovDeriv (I := I) B h q x)
+  rw [hneg, abs_neg, abs_one, one_mul] at htri
+  have heq : metricCovDeriv (I := I) A h q x + (-1 : ℝ) • metricCovDeriv (I := I) B h q x =
+      metricCovDeriv (I := I) A h q x - metricCovDeriv (I := I) B h q x := by
+    rw [neg_one_smul, ← sub_eq_add_neg]
+  rw [heq] at htri
+  exact htri
 
 end FixedDomain
 

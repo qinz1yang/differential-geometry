@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowShiftConvergence
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
@@ -278,21 +279,6 @@ section StrictWitness
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-
-theorem nonempty_euclidean_tangentOrientation :
-    Nonempty (TangentOrientationSection ThreeSpace) := by
-  let e := (finCongr (by simp : Module.finrank ℝ ThreeSpace = 3)).symm
-  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace
-    (Orientation.reindex ℝ ThreeSpace e
-      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
-  obtain ⟨O, _⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-      (𝓡 3) o
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
-  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) ThreeSpace 3 :=
-    cast (congrArg (fun n =>
-      DifferentialGeometry.ManifoldOrientation (𝓡 3) ThreeSpace n) hdim) O
-  exact ⟨{ orientation := O₃.orientation, locally_constant := O₃.locally_constant }⟩
 
 private theorem isPreconnected_standardCapWindow (D : ℝ) :
     IsPreconnected (standardCapWindow D : Set ThreeSpace) := by

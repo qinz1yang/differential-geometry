@@ -20049,6 +20049,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.JointRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.LocalExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricConstant
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricCovDerivNormRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Monotonicity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
@@ -20069,6 +20070,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Product
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.PullbackScale
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Recurrence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
@@ -20081,6 +20083,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CurvatureDerivativeLimitBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.JetConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciLowerBound
@@ -22831,6 +22834,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
 public import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 public import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
 public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+public import DifferentialGeometry.Topology.Diffeomorph.Partial
 public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 public import DifferentialGeometry.Topology.Diffeomorph.Product
 public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapCollar
@@ -31592,12 +31596,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid
