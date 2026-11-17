@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+public import DifferentialGeometry.Geometry.Metric.Pullback.Isometry
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.ScalarDerivative
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -38,43 +40,6 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
-omit [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem exists_isometric_inverse_of_injective (g : SmoothRiemannianMetric ThreeSpaceModel M)
-    {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f) (w : N) :
-    ∃ e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞, e.source = range f ∧ (∀ y, e (f y) = y) ∧
-      ∀ z ∈ e.source, ∀ v u : TangentSpace ThreeSpaceModel z,
-        (localPullMetric g f hf).inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z u) =
-          g.inner z v u := by
-  obtain ⟨d, hs, ht, hd⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨w, trivial⟩ hinj.injOn
-  have hd' : (d : N → M) = f := hd
-  have hsrc : ∀ y : N, y ∈ d.source := fun y => by
-    rw [hs]
-    exact mem_univ y
-  refine ⟨d.symm, ?_, fun y => ?_, ?_⟩
-  · change d.toPartialEquiv.target = range f
-    rw [ht, image_univ]
-  · have h := d.left_inv' (hsrc y)
-    rw [← hd']
-    exact h
-  intro z hz v u
-  have hz' : z ∈ d.target := hz
-  have hloc : (⇑d ∘ ⇑d.symm) =ᶠ[𝓝 z] id :=
-    Filter.eventuallyEq_of_mem (d.open_target.mem_nhds hz') fun q hq => d.right_inv' hq
-  have hcomp := mfderiv_comp z (d.mdifferentiableAt (by decide) (hsrc (d.symm z)))
-    (d.symm.mdifferentiableAt (by decide) hz)
-  rw [hloc.mfderiv_eq, mfderiv_id] at hcomp
-  have hinv : ∀ a : TangentSpace ThreeSpaceModel z,
-      mfderiv ThreeSpaceModel ThreeSpaceModel d (d.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel d.symm z a) = a := fun a =>
-    (DFunLike.congr_fun hcomp a).symm
-  have hval : d (d.symm z) = z := d.right_inv' hz'
-  rw [localPullMetric_inner]
-  rw [← hd'] at hf ⊢
-  rw [hinv v, hinv u]
-  generalize d (d.symm z) = q at hval ⊢
-  subst hval
-  rfl
-
 def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {eps C1 C2 : ℝ} {f : N → M} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
     {w : N} (W : SpatialCanonicalWitness g eps C1 C2 (f w)) {R : ℝ} (hR : 2 * W.radius < R)
@@ -85,8 +50,8 @@ def SpatialCanonicalWitness.localPullOfInjective {g : SmoothRiemannianMetric Thr
     (hcap : ∀ c d, W.alternative = SpatialCanonicalAlternative.cap c d →
       ∀ i, ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, (c.chain.necks i).map z ∈ range f) :
     SpatialCanonicalWitness (localPullMetric g f hf) eps C1 C2 w :=
-  let e := Classical.choose (exists_isometric_inverse_of_injective g hf hinj w)
-  have hspec := Classical.choose_spec (exists_isometric_inverse_of_injective g hf hinj w)
+  let e := Classical.choose (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
+  have hspec := Classical.choose_spec (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
   hspec.2.1 w ▸ W.pushforward e hspec.2.2 hR hcpt (hspec.1 ▸ hsrc)
     (fun n hn z hz => hspec.1 ▸ hneck n hn z hz)
     (fun c d hc i z hz => hspec.1 ▸ hcap c d hc i z hz)
@@ -105,8 +70,8 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
     (Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
-  have hspec := Classical.choose_spec (exists_isometric_inverse_of_injective g hf hinj w)
-  set e := Classical.choose (exists_isometric_inverse_of_injective g hf hinj w)
+  have hspec := Classical.choose_spec (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
+  set e := Classical.choose (DifferentialGeometry.Geometry.exists_isometric_inverse_of_injective g hf hinj w)
   have hsrc' : riemannianClosedBallOf g (f w) R ⊆ e.source := by rw [hspec.1]; exact hsrc
   exact SpatialCanonicalWitness.capTubeHasNeckChart_cast _
     (hW.pushforward e hspec.2.2 hR hcpt hsrc' _ _
@@ -129,75 +94,6 @@ theorem exists_spatialCanonicalWitness_scaleMetric_localPullMetric
       W'.capTubeHasNeckChart alpha :=
   ⟨((Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).scaleMetric c hc),
     (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective hf hinj hW hR hcpt hsrc hneck hcap hchart).scaleMetric c hc⟩
-
-omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem abs_derivWithin_parabolic_le_of_abs_derivWithin_le {φ : ℝ → ℝ} {t Q C s : ℝ}
-    (hQ : 0 < Q) (hC : 0 ≤ C)
-    (hb : |derivWithin φ (Iic (t + s / Q)) (t + s / Q)| ≤ C * φ (t + s / Q) ^ 2) :
-    |derivWithin (fun s' => Q⁻¹ * φ (t + s' / Q)) (Iic s) s| ≤
-      C * (Q⁻¹ * φ (t + s / Q)) ^ 2 := by
-  have htime : HasDerivAt (fun s' : ℝ => t + s' / Q) Q⁻¹ s := by
-    have hh : HasDerivAt (fun s' : ℝ => s' / Q) (1 / Q) s := (hasDerivAt_id s).div_const Q
-    rw [one_div] at hh
-    exact hh.const_add t
-  have hmaps : MapsTo (fun s' : ℝ => t + s' / Q) (Iic s) (Iic (t + s / Q)) := by
-    intro s' hs'
-    have : s' / Q ≤ s / Q := div_le_div_of_nonneg_right hs' hQ.le
-    change t + s' / Q ≤ t + s / Q
-    linarith
-  by_cases hd : DifferentiableWithinAt ℝ φ (Iic (t + s / Q)) (t + s / Q)
-  · have hcomp : HasDerivWithinAt (fun s' : ℝ => φ (t + s' / Q))
-        (derivWithin φ (Iic (t + s / Q)) (t + s / Q) * Q⁻¹) (Iic s) s :=
-      hd.hasDerivWithinAt.comp_of_eq s htime.hasDerivWithinAt hmaps rfl
-    rw [((hcomp.const_mul Q⁻¹).derivWithin (uniqueDiffWithinAt_Iic s))]
-    have hQi : 0 < Q⁻¹ := inv_pos.mpr hQ
-    rw [abs_mul, abs_mul, abs_of_pos hQi]
-    calc Q⁻¹ * (|derivWithin φ (Iic (t + s / Q)) (t + s / Q)| * Q⁻¹)
-        ≤ Q⁻¹ * (C * φ (t + s / Q) ^ 2 * Q⁻¹) := by gcongr
-      _ = C * (Q⁻¹ * φ (t + s / Q)) ^ 2 := by ring
-  · have hnd : ¬ DifferentiableWithinAt ℝ (fun s' => Q⁻¹ * φ (t + s' / Q)) (Iic s) s := by
-      intro hg
-      apply hd
-      have hback : HasDerivAt (fun v : ℝ => (v - t) * Q) Q (t + s / Q) := by
-        simpa using ((hasDerivAt_id (t + s / Q)).sub_const t).mul_const Q
-      have hmaps' : MapsTo (fun v : ℝ => (v - t) * Q) (Iic (t + s / Q)) (Iic s) := by
-        intro v hv
-        have hv' : v - t ≤ s / Q := by change v ≤ t + s / Q at hv; linarith
-        change (v - t) * Q ≤ s
-        calc (v - t) * Q ≤ s / Q * Q := mul_le_mul_of_nonneg_right hv' hQ.le
-          _ = s := div_mul_cancel₀ s hQ.ne'
-      have hpt : (t + s / Q - t) * Q = s := by field_simp; ring
-      have hg' : DifferentiableWithinAt ℝ (fun s' => Q⁻¹ * φ (t + s' / Q)) (Iic s)
-          ((t + s / Q - t) * Q) := by rw [hpt]; exact hg
-      have h1 : DifferentiableWithinAt ℝ
-          (fun v => Q * (Q⁻¹ * φ (t + (v - t) * Q / Q))) (Iic (t + s / Q)) (t + s / Q) :=
-        (hg'.comp (t + s / Q) hback.differentiableAt.differentiableWithinAt hmaps').const_mul Q
-      have key : ∀ v, Q * (Q⁻¹ * φ (t + (v - t) * Q / Q)) = φ v := fun v => by
-        rw [mul_div_cancel_right₀ _ hQ.ne', add_sub_cancel, ← mul_assoc, mul_inv_cancel₀ hQ.ne',
-          one_mul]
-      exact h1.congr (fun v _ => (key v).symm) (key _).symm
-    rw [derivWithin_zero_of_not_differentiableWithinAt hnd, abs_zero]
-    positivity
-
-omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {f : N → M}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) {Q t s C : ℝ} (hQ : 0 < Q) (hC : 0 ≤ C)
-    (heq : ∀ᶠ s' in 𝓝[Iic s] s, h s' = scaleMetric Q hQ (localPullMetric (G (t + s' / Q)) f hf))
-    (hs : h s = scaleMetric Q hQ (localPullMetric (G (t + s / Q)) f hf)) (z : N)
-    (hb : |derivWithin (fun v => metricScalarAt (G v) (f z)) (Iic (t + s / Q)) (t + s / Q)| ≤
-      C * metricScalarAt (G (t + s / Q)) (f z) ^ 2) :
-    |derivWithin (fun s' => metricScalarAt (h s') z) (Iic s) s| ≤
-      C * metricScalarAt (h s) z ^ 2 := by
-  have hval (s' : ℝ) (he : h s' = scaleMetric Q hQ (localPullMetric (G (t + s' / Q)) f hf)) :
-      metricScalarAt (h s') z = Q⁻¹ * metricScalarAt (G (t + s' / Q)) (f z) := by
-    rw [he, metricScalarAt_scaleMetric, metricScalarAt_localPull]
-  have hderiv : derivWithin (fun s' => metricScalarAt (h s') z) (Iic s) s =
-      derivWithin (fun s' => Q⁻¹ * metricScalarAt (G (t + s' / Q)) (f z)) (Iic s) s :=
-    Filter.EventuallyEq.derivWithin_eq (heq.mono fun s' hs' => hval s' hs') (hval s hs)
-  rw [hderiv, hval s hs]
-  exact abs_derivWithin_parabolic_le_of_abs_derivWithin_le
-    (φ := fun v => metricScalarAt (G v) (f z)) hQ hC hb
 
 end DifferentialGeometry.Geometry.Neck
 
@@ -285,7 +181,7 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps (H : ObservedHistory.{u})
     have h1 : R * qD < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hRz, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqD.trans_lt h1
-  exact Geometry.Neck.abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
+  exact DifferentialGeometry.Geometry.Curvature.abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
     (hstage v hvt' hreg' (f j z) hqz)
 
 end ObservedHistory

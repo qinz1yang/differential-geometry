@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1EndCoord
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+public import DifferentialGeometry.Analysis.Normed.LinearMap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -151,7 +153,7 @@ theorem isLocalDiffeomorphAt_handleProfile_master
   rw [hD.fderiv]
   exact (Prod.map_bijective (f := ⇑(fderiv ℝ (handleDiskMap A P) q.1))
     (g := ⇑((1 : ℝ →L[ℝ] ℝ).smulRight c))).mpr
-      ⟨bijective_fderiv_handleDiskMap A hP hPpos hPmono hq, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.bijective_smulRight_one hc0⟩
+      ⟨bijective_fderiv_handleDiskMap A hP hPpos hPmono hq, ContinuousLinearMap.bijective_smulRight_one hc0⟩
 
 theorem isLocalDiffeomorphAt_rimForm_master {W : CompactCarrier.{u}}
     (χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) W.model (Circle × (ℝ × ℝ)) W.Carrier ∞)

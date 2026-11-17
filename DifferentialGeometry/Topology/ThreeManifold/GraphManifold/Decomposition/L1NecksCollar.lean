@@ -4,6 +4,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
 public import DifferentialGeometry.Topology.Uniform.Tube
+public import DifferentialGeometry.Analysis.Normed.LinearMap
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.NormalDerivative
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -246,74 +249,6 @@ theorem contDiff_endCoord (b : Bool) : ContDiff ℝ ∞ (endCoord b) := by
     rw [h]
     exact contDiff_const.sub contDiff_id
 
-theorem bijective_smulRight_one {c : ℝ} (hc : c ≠ 0) :
-    Bijective ((1 : ℝ →L[ℝ] ℝ).smulRight c) := by
-  refine ⟨fun v w hvw => ?_, fun w => ⟨w / c, ?_⟩⟩
-  · have h1 : v * c = w * c := by simpa using hvw
-    exact mul_right_cancel₀ hc h1
-  · have h2 : w / c * c = w := div_mul_cancel₀ w hc
-    simpa using h2
-
-theorem norm_lt_one_of_inner_fderiv_pos
-    {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
-    {z : EuclideanSpace ℝ (Fin 2)} {η : ℝ}
-    (hd : ∀ s ∈ Ioo (-η) η, DifferentiableAt ℝ G (z, s))
-    (hpos : ∀ s ∈ Ioo (-η) η, 0 < inner ℝ (G (z, s)) (fderiv ℝ G (z, s) (0, 1)))
-    (h0 : ‖G (z, 0)‖ = 1) {s : ℝ} (hs : s ∈ Ioo (-η) 0) : ‖G (z, s)‖ < 1 := by
-  have hη : 0 < η := by linarith [hs.1, hs.2]
-  have hder : ∀ x ∈ Ioo (-η) η, HasDerivAt (fun s : ℝ => ‖G (z, s)‖ ^ 2)
-      (2 * inner ℝ (G (z, x)) (fderiv ℝ G (z, x) (0, 1))) x := by
-    intro x hx
-    have h1 : HasFDerivAt (fun s : ℝ => ‖G (z, s)‖ ^ 2)
-        (2 • (innerSL ℝ (G (z, x))).comp ((fderiv ℝ G (z, x)).comp
-          (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin 2)) ℝ))) x :=
-      ((hd x hx).hasFDerivAt.comp x (hasFDerivAt_prodMk_right z x)).norm_sq
-    have h2 := h1.hasDerivAt
-    have h3 : (2 • (innerSL ℝ (G (z, x))).comp ((fderiv ℝ G (z, x)).comp
-        (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin 2)) ℝ))) (1 : ℝ) =
-        2 * inner ℝ (G (z, x)) (fderiv ℝ G (z, x) (0, 1)) := by
-      change (2 : ℕ) • inner ℝ (G (z, x)) (fderiv ℝ G (z, x) (0, 1)) = _
-      rw [two_nsmul]
-      ring
-    rwa [h3] at h2
-  have hmono : StrictMonoOn (fun s : ℝ => ‖G (z, s)‖ ^ 2) (Ioo (-η) η) := by
-    apply strictMonoOn_of_deriv_pos (convex_Ioo (-η) η)
-    · exact fun x hx => (hder x hx).continuousAt.continuousWithinAt
-    · intro x hx
-      rw [interior_Ioo] at hx
-      rw [(hder x hx).deriv]
-      exact mul_pos two_pos (hpos x hx)
-  have hlt := hmono ⟨hs.1, by linarith [hs.2]⟩ ⟨by linarith, hη⟩ hs.2
-  simp only [h0, one_pow] at hlt
-  have := norm_nonneg (G (z, s))
-  nlinarith
-
-theorem exists_slab_subset {K : Set (EuclideanSpace ℝ (Fin 2))} (hK : IsCompact K)
-    {V : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hV : IsOpen V)
-    (hKV : ∀ z ∈ K, (z, (0 : ℝ)) ∈ V) :
-    ∃ η : ℝ, 0 < η ∧ ∀ z ∈ K, ∀ s : ℝ, |s| < η → (z, s) ∈ V := by
-  simpa only [Real.norm_eq_abs] using
-    IsCompact.exists_slab_subset (E := EuclideanSpace ℝ (Fin 2)) (F := ℝ) hK hV hKV
-
-theorem isOpen_bijective_inner_pos
-    {G : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 3)}
-    {D : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hD : IsOpen D) (hG : ContDiffOn ℝ ∞ G D) :
-    IsOpen {q | q ∈ D ∧ fderiv ℝ G q ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ]
-      EuclideanSpace ℝ (Fin 3)) → (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) ∧
-        0 < inner ℝ (G q) (fderiv ℝ G q (0, 1))} := by
-  have hF : ContinuousOn (fun q => (G q, fderiv ℝ G q)) D :=
-    hG.continuousOn.prodMk (hG.continuousOn_fderiv_of_isOpen hD (by simp))
-  have hT1 : IsOpen {x : EuclideanSpace ℝ (Fin 3) × ((EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
-      EuclideanSpace ℝ (Fin 3)) | x.2 ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ]
-        EuclideanSpace ℝ (Fin 3)) → (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
-          EuclideanSpace ℝ (Fin 3))} :=
-    ContinuousLinearEquiv.isOpen.preimage continuous_snd
-  have hT2 : IsOpen {x : EuclideanSpace ℝ (Fin 3) × ((EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
-      EuclideanSpace ℝ (Fin 3)) | 0 < inner ℝ x.1 (x.2 (0, 1))} :=
-    isOpen_lt continuous_const
-      (continuous_fst.inner (continuous_snd.clm_apply continuous_const))
-  exact hF.isOpen_inter_preimage hD (hT1.inter hT2)
-
 theorem mem_range_coe_of_bijective {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
     EuclideanSpace ℝ (Fin 3)} (h : Bijective L) :
     L ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) →
@@ -527,7 +462,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     change χ (κ (z, 0)) ∈ Bh.target
     rw [hrim (z, 0) hz.1 hz.2 le_rfl hη₁, hT0]
     exact hBt ⟨_, rfl⟩
-  obtain ⟨ηΨ, hηΨ, hηΨU⟩ := exists_slab_subset hKΨ hUΨ hKΨU
+  obtain ⟨ηΨ, hηΨ, hηΨU⟩ := IsCompact.exists_slab_subset hKΨ hUΨ hKΨU
   set η₃ : ℝ := min η₁ ηΨ with hη₃def
   have hη₃ : 0 < η₃ := lt_min hη₁ hηΨ
   let G := collarBlend Γ Ψ
@@ -582,7 +517,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       mul_ne_zero (by cases b <;> norm_num) (hσd 0 ⟨le_rfl, by linarith only [ha]⟩).ne'
     exact (hGtb _ (hDMR z hz)).comp ((Prod.map_bijective).mpr
       ⟨bijective_fderiv_handleDiskMap A hP hPpos hPmono (hz.trans (by norm_num)),
-        bijective_smulRight_one hc⟩)
+        ContinuousLinearMap.bijective_smulRight_one hc⟩)
   have hGd0 : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ < 61 / 64 →
       fderiv ℝ G (z, 0) = fderiv ℝ Γ (z, 0) := by
     intro z hz
@@ -648,12 +583,12 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     fderiv ℝ G q ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ]
       EuclideanSpace ℝ (Fin 3)) → (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) ∧
         0 < inner ℝ (G q) (fderiv ℝ G q (0, 1))}
-  have hV : IsOpen V := isOpen_bijective_inner_pos hD hGs
+  have hV : IsOpen V := DifferentialGeometry.Analysis.isOpen_setOf_bijective_fderiv_inner_pos hD hGs
   have hKV : ∀ z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (15 / 16), (z, (0 : ℝ)) ∈ V := by
     intro z hz
     have hz' : ‖z‖ < 61 / 64 := lt_of_le_of_lt (mem_closedBall_zero_iff.mp hz) (by norm_num)
     exact ⟨⟨hz', by simpa using hη₃⟩, mem_range_coe_of_bijective (hGb0 z hz'), hinner0 z hz'⟩
-  obtain ⟨η, hη, hηV⟩ := exists_slab_subset (isCompact_closedBall _ _) hV hKV
+  obtain ⟨η, hη, hηV⟩ := IsCompact.exists_slab_subset (isCompact_closedBall _ _) hV hKV
   have hCV : ∀ q ∈ collarDomain η, q ∈ V := by
     intro q hq
     exact hηV q.1 (mem_closedBall_zero_iff.mpr hq.1.le) q.2 hq.2
@@ -662,7 +597,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     have hz : ‖q.1‖ < 61 / 64 := lt_of_lt_of_le hq.1 (by norm_num)
     have hmem : ∀ s ∈ Ioo (-η) η, (q.1, s) ∈ V := fun s hs' =>
       hηV q.1 (mem_closedBall_zero_iff.mpr hq.1.le) s (abs_lt.mpr hs')
-    exact norm_lt_one_of_inner_fderiv_pos
+    exact DifferentialGeometry.Analysis.norm_lt_one_of_inner_fderiv_pos
       (fun s hs' => (hGs.contDiffAt (hD.mem_nhds (hmem s hs').1)).differentiableAt (by simp))
       (fun s hs' => (hmem s hs').2.2) (hsph q.1 hz) ⟨(abs_lt.mp hq.2).1, hs⟩
   refine ⟨η, hη, G, hGs.mono (fun q hq => (hCV q hq).1), ?_,

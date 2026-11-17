@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeStatic
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 
@@ -129,20 +130,6 @@ open OrientedThreeStage.IncomingSlab
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-theorem adapter_age_nominal_small {μ r δ ρ δ' ρ' : ℝ} (hμ : 0 < μ) (h : r < δ ^ 2 * ρ)
-    (hd : δ' = δ) (hn : ρ' = ρ / Real.sqrt μ) : r / Real.sqrt μ < δ' ^ 2 * ρ' := by
-  rw [hd, hn, mul_div_assoc']
-  exact div_lt_div_of_pos_right h (Real.sqrt_pos.mpr hμ)
-
-theorem adapter_age_nominal_time {μ r T : ℝ} (hμ : 0 < μ) (h : r ^ 2 ≤ T) :
-    (r / Real.sqrt μ) ^ 2 ≤ T / μ := by
-  rw [div_pow, Real.sq_sqrt hμ.le]
-  exact div_le_div_of_nonneg_right h hμ.le
-
-theorem adapter_age_scale_eq {μ n r n' : ℝ} (hμ : 0 < μ) (hn' : n' = μ * n)
-    (h : n = (r ^ 2)⁻¹) : n' = ((r / Real.sqrt μ) ^ 2)⁻¹ := by
-  rw [hn', h, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv]
-
 private theorem protected_le_P6M {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' = μ * S)
     (hp : ρ' = ρ / Real.sqrt μ) (h : S' ≤ (ρ' ^ 2)⁻¹) : S ≤ (ρ ^ 2)⁻¹ := by
   rw [h1, hp, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv] at h
@@ -152,11 +139,6 @@ private theorem le_protected_P6M {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' 
     (hp : ρ' = ρ / Real.sqrt μ) (h : S ≤ (ρ ^ 2)⁻¹) : S' ≤ (ρ' ^ 2)⁻¹ := by
   rw [h1, hp, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_left h hμ.le
-
-theorem adapter_age_abs_div_rescale {μ s n s' n' C : ℝ} (hμ : 0 < μ) (hs : s' = μ * s)
-    (hn : n' = μ * n) (h : |s / n - 1| ≤ C) : |s' / n' - 1| ≤ C := by
-  rw [hs, hn, mul_div_mul_left _ _ hμ.ne']
-  exact h
 
 private theorem div_le_iff_mul_P6M {μ L Y : ℝ} (hμ : 0 < μ) : L / μ ≤ Y ↔ L ≤ μ * Y := by
   rw [div_le_iff₀ hμ, mul_comm]
@@ -173,16 +155,16 @@ def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
   singular := (H.event i).incoming.rescale_preserves_unbounded_curvature μ hμ R.singular
   nominalRadius h := R.nominalRadius h / Real.sqrt μ
   nominal_pos h := div_pos (R.nominal_pos h) (Real.sqrt_pos.mpr hμ)
-  nominal_small h := adapter_age_nominal_small hμ (R.nominal_small h)
+  nominal_small h := DifferentialGeometry.Geometry.adapter_age_nominal_small hμ (R.nominal_small h)
     (p.rescale_eval μ hμ (H.time i.succ)).1 (p.rescale_eval μ hμ (H.time i.succ)).2.1
-  nominal_time h := adapter_age_nominal_time hμ (R.nominal_time h)
+  nominal_time h := DifferentialGeometry.Geometry.adapter_age_nominal_time hμ (R.nominal_time h)
   delta := R.delta
   delta_pos := R.delta_pos
   delta_le α := (R.delta_le α).trans_eq (p.rescale_eval μ hμ (H.time i.succ)).1.symm
   order := R.order
   order_lower := R.order_lower
   neck α := (H.event i).terminal.rescaleNeck (R.neck α) μ hμ
-  scale_eq α := adapter_age_scale_eq hμ
+  scale_eq α := DifferentialGeometry.Geometry.adapter_age_scale_eq hμ
     ((H.event i).terminal.rescaleNeck_scale (R.neck α) μ hμ) (R.scale_eq α)
   buffer_disjoint := fun α β hαβ => Set.disjoint_left.mpr (by
     rintro _ ⟨x, rfl⟩ ⟨y, hy⟩
@@ -219,7 +201,7 @@ def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
   recenter_mark b := ((R.static b).rescale_sphereMark μ hμ).trans ((R.recenter_mark b).trans
     ((H.event i).terminal.rescaleNeck_sphereMark (R.neck b.1.1) μ hμ).symm)
   recenter_delta b := ((R.static b).rescale_delta μ hμ).trans (R.recenter_delta b)
-  recenter_scale_comparison b := adapter_age_abs_div_rescale hμ ((R.static b).rescale_scale μ hμ)
+  recenter_scale_comparison b := DifferentialGeometry.Geometry.adapter_age_abs_div_rescale hμ ((R.static b).rescale_scale μ hμ)
     ((H.event i).terminal.rescaleNeck_scale (R.neck b.1.1) μ hμ)
     (R.recenter_scale_comparison b)
   recenter_chart b x hx := by

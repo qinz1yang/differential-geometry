@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChartApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksMaster
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -29,28 +30,6 @@ local instance diskCharts_ASML1e3R : ChartedSpace (EuclideanHalfSpace 2) (Closed
 
 local instance diskSmooth_ASML1e3R : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-theorem isLocalDiffeomorphAt_neckHeight {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
-    (hgd : ∀ y, 0 < deriv g y) (q : EuclideanSpace ℝ (Fin 2) × ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
-      (Prod.map (id : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
-        (fun τ : ℝ => g (8 * τ))) q := by
-  have hF : ContDiff ℝ ∞ (fun τ : ℝ => g (8 * τ)) := hg.comp (contDiff_const.mul contDiff_id)
-  have hc : ContDiff ℝ ∞ (Prod.map (id : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
-      (fun τ : ℝ => g (8 * τ))) := contDiff_id.prodMap hF
-  apply isLocalDiffeomorphAt_of_contDiffOn_of_bijective isOpen_univ (mem_univ q) hc.contDiffOn
-  have hd1 : HasDerivAt (fun τ : ℝ => g (8 * τ)) (deriv g (8 * q.2) * 8) q.2 := by
-    have hd : HasDerivAt g (deriv g (8 * q.2)) (8 * q.2) :=
-      ((hg.differentiable (by simp)) _).hasDerivAt
-    have hlin : HasDerivAt (fun τ : ℝ => 8 * τ) 8 q.2 := by
-      simpa using (hasDerivAt_id q.2).const_mul 8
-    exact hd.comp q.2 hlin
-  have hD := (hasFDerivAt_id q.1).prodMap q hd1.hasFDerivAt
-  rw [hD.fderiv]
-  have hne : deriv g (8 * q.2) * 8 ≠ 0 := by
-    have := hgd (8 * q.2)
-    positivity
-  exact (Prod.map_bijective).mpr ⟨Function.bijective_id, bijective_smulRight_one hne⟩
 
 theorem BallHandleCycle.norm_eq_one_of_mem_endDisk {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) (k : Fin C.len) (b : Bool)
@@ -179,7 +158,7 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
   have hLDn : IsLocalDiffeomorphOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞ (M ∘ κ)
       (neckDomain (9 / 64)) := by
     intro q
-    exact (isLocalDiffeomorphAt_neckHeight hg hgd q).comp W.model W.Carrier
+    exact (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_prodMap_snd_comp hg hgd q).comp W.model W.Carrier
       (hLD ⟨κ q, hκmem q q.2⟩)
   have hinjn : InjOn (M ∘ κ) (neckDomain (9 / 64)) := by
     intro q hq q' hq' h

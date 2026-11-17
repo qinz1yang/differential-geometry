@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Normed.LinearMap
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
@@ -21,17 +22,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {ε : ℝ}
-
-theorem isLocalDiffeomorphOn_of_injective_fderiv' {E F : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F] (hEF : Module.finrank ℝ E = Module.finrank ℝ F) {f : E → F}
-    {S : Set E} (hS : IsOpen S) (hf : ContDiffOn ℝ ∞ f S)
-    (hd : ∀ x ∈ S, Injective (fderiv ℝ f x)) :
-    IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f S := by
-  apply hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hS (by simp)
-  intro x hx
-  rw [mfderiv_eq_fderiv]
-  exact ContinuousLinearMap.isInvertible_of_injective_of_finrank_eq hEF (hd x hx)
 
 theorem modelSphere_injOn_slab {len : ℕ} (hlen : 0 < len) (a : ℝ) :
     InjOn (cliffordParametrization.{u} len) (modelSlab len a) := by
@@ -164,7 +154,7 @@ theorem isLocalDiffeomorphAt_ballSphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {le
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) ∞ (ballSphere.{u} len ε c) x := by
   have hloc : IsLocalDiffeomorphOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ModelSpace) ∞
       (ballMap ε c) univ :=
-    isLocalDiffeomorphOn_of_injective_fderiv' (by simp) isOpen_univ
+    DifferentialGeometry.Analysis.isLocalDiffeomorphOn_of_injective_fderiv (by simp) isOpen_univ
       (contDiff_ballMap hε hε' c).contDiffOn (fun x _ => injective_fderiv_ballMap hε hε' c x)
   exact (hloc ⟨x, mem_univ x⟩).comp (𝓡 3) SphereCarrier.{u} (isLocalDiffeomorphAt_modelSphere hlen
     (ballMap_mem_modelSlab hε hε' hlen c (mem_ball_zero_iff.mp hx)))

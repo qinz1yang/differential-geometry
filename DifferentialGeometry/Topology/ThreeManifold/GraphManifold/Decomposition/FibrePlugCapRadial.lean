@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCapNormal
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 
 @[expose] public section
 
@@ -96,25 +97,11 @@ theorem boundedPlugRadialMap_smooth (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ �
     filter_upwards [isOpen_ne.mem_nhds hx] with y hy
     exact ite_eq_right hy
 
-theorem boundedPlugRadialMap_symm_germ (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
-    (hg : (D : ℝ → ℝ) =ᶠ[𝓝 0] id) :
-    (D.symm : ℝ → ℝ) =ᶠ[𝓝 0] id := by
-  have h0 : D 0 = 0 := hg.self_of_nhds
-  have hi0 : D.symm 0 = 0 := by
-    apply D.injective
-    change D (D.symm 0) = D 0
-    rw [D.apply_symm_apply, h0]
-  have ht : Tendsto D.symm (𝓝 0) (𝓝 0) := by
-    simpa only [hi0] using D.symm.continuous.tendsto 0
-  filter_upwards [hg.comp_tendsto ht] with y hy
-  change D (D.symm y) = D.symm y at hy
-  simpa only [D.apply_symm_apply, id_eq] using hy.symm
-
 def boundedPlugRadialDiffeomorph (D : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ)
     (hm : StrictMono D) (hg : (D : ℝ → ℝ) =ᶠ[𝓝 0] id) :
     EuclideanSpace ℝ (Fin 3) ≃ₘ⟮𝓡 3, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3) := by
   have h0 : D 0 = 0 := hg.self_of_nhds
-  have hig := boundedPlugRadialMap_symm_germ D hg
+  have hig := DifferentialGeometry.Analysis.Diffeomorph.symm_eq_id_of_germ_id D hg
   have him : StrictMono D.symm := by
     intro a b hab
     apply hm.lt_iff_lt.mp

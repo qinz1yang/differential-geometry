@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 
 namespace ContinuousLinearMap
 
+open Function
+
 variable {K E F : Type*} [NontriviallyNormedField K]
   [NormedAddCommGroup E] [NormedSpace K E]
   [NormedAddCommGroup F] [NormedSpace K F]
@@ -47,5 +49,14 @@ theorem isInvertible_of_injective
     [NormedAddCommGroup E] [NormedSpace K E] [FiniteDimensional K E]
     {A : E →L[K] E} (hA : Function.Injective A) : A.IsInvertible :=
   isInvertible_of_injective_of_finrank_eq rfl hA
+
+
+theorem bijective_smulRight_one {c : ℝ} (hc : c ≠ 0) :
+    Bijective ((1 : ℝ →L[ℝ] ℝ).smulRight c) := by
+  refine ⟨fun v w hvw => ?_, fun w => ⟨w / c, ?_⟩⟩
+  · have h1 : v * c = w * c := by simpa using hvw
+    exact mul_right_cancel₀ hc h1
+  · have h2 : w / c * c = w := div_mul_cancel₀ w hc
+    simpa using h2
 
 end ContinuousLinearMap

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
 @[expose] public section
 
@@ -69,17 +71,6 @@ theorem mfderiv_edgeCylinder_model {z₀ : S} {h : S → ℝ} {Δ : ℝ}
   rw [hv.mfderiv]
   rfl
 
-theorem mfderiv_pair_apply {y : N} {g k : N → ℝ}
-    (hg : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) g y) (hk : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) k y)
-    (Z : TangentSpace 𝓘(ℝ, E3) y) :
-    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) (fun z => ((g z, k z) : ℝ × ℝ)) y Z =
-      (mvfderiv 𝓘(ℝ, E3) g y Z, mvfderiv 𝓘(ℝ, E3) k y Z) := by
-  have hd : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) (fun z => ((g z, k z) : ℝ × ℝ)) y
-      ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) g y).prod (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) k y)) :=
-    ⟨hg.hasMFDerivAt.1.prodMk hk.hasMFDerivAt.1, hg.hasMFDerivAt.2.prodMk hk.hasMFDerivAt.2⟩
-  rw [hd.mfderiv]
-  rfl
-
 theorem edgeCylinder_row_of_covector_bound [IsManifold 𝓘(ℝ, E3) ∞ N] {z₀ : S} {h : S → ℝ} {Δ : ℝ}
     {r : WithTop ℕ∞}
     (hr : r ≠ 0) (Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N r) (j : N → X)
@@ -104,8 +95,22 @@ theorem edgeCylinder_row_of_covector_bound [IsManifold 𝓘(ℝ, E3) ∞ N] {z�
   · rw [mfderiv_edgeCylinder_model x hhx]
   · have hpair : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
         (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) := hfj.prodMk_space hHj
+    have hpair_deriv : ∀ Z : TangentSpace 𝓘(ℝ, E3) (Θ x),
+        mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) Z =
+          (mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x) Z,
+            mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x) Z) := by
+      intro Z
+      have hd : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x)
+          ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (j y)) (Θ x)).prod
+            (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => H (j y)) (Θ x))) :=
+        ⟨hfj.hasMFDerivAt.1.prodMk hHj.hasMFDerivAt.1,
+          hfj.hasMFDerivAt.2.prodMk hHj.hasMFDerivAt.2⟩
+      rw [hd.mfderiv]
+      rfl
     rw [mfderiv_edgeCylinder_comp hr Θ (F := fun y => ((f (j y), H (j y)) : ℝ × ℝ)) x hpair,
-      mfderiv_pair_apply hfj hHj]
+      hpair_deriv]
     have h := h3 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
     rw [hVV, Real.sqrt_one, mul_one] at h
     exact h
@@ -172,8 +177,22 @@ theorem edgeCylinder_vectors_of_covector_bounds [IsManifold 𝓘(ℝ, E3) ∞ N]
         mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x)
           (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) v)) := by
     intro v
+    have hpair_deriv : ∀ Z : TangentSpace 𝓘(ℝ, E3) (Θ x),
+        mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x) Z =
+          (mvfderiv 𝓘(ℝ, E3) (fun y => f (j y)) (Θ x) Z,
+            mvfderiv 𝓘(ℝ, E3) (fun y => H (j y)) (Θ x) Z) := by
+      intro Z
+      have hd : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ)
+          (fun y => ((f (j y), H (j y)) : ℝ × ℝ)) (Θ x)
+          ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f (j y)) (Θ x)).prod
+            (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => H (j y)) (Θ x))) :=
+        ⟨hfj.hasMFDerivAt.1.prodMk hHj.hasMFDerivAt.1,
+          hfj.hasMFDerivAt.2.prodMk hHj.hasMFDerivAt.2⟩
+      rw [hd.mfderiv]
+      rfl
     rw [mfderiv_edgeCylinder_comp hr Θ (F := fun y => ((f (j y), H (j y)) : ℝ × ℝ)) x hpair,
-      mfderiv_pair_apply hfj hHj]
+      hpair_deriv]
   have hsY : Real.sqrt (G.inner (Θ x)
       (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
       (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))) ≤ 1 := by

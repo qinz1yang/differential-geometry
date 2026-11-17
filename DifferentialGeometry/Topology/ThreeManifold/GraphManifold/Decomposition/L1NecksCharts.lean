@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfiles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -31,53 +32,6 @@ local instance diskSmoothNeckCoordinates : IsManifold (𝓡∂ 2) ∞ (ClosedCel
 local instance diskChartsSuccNeckCoordinates :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-theorem isLocalDiffeomorphAt_of_contDiffOn_of_bijective {E F : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f : E → F} {U : Set E} (hU : IsOpen U) {x : E} (hx : x ∈ U)
-    (hf : ContDiffOn ℝ ∞ f U) (hbij : Bijective (fderiv ℝ f x)) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f x := by
-  apply DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
-    hU hx (contMDiffOn_iff_contDiffOn.mpr hf)
-  rw [mfderiv_eq_fderiv]
-  exact ⟨((LinearEquiv.ofBijective (fderiv ℝ f x).toLinearMap hbij).toContinuousLinearEquiv),
-    rfl⟩
-
-theorem isLocalDiffeomorphAt_of_bijective_of_isInteriorPoint {E E' H M : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E' H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    {f : E → M} {U : Set E} (hU : IsOpen U) {x : E} (hx : x ∈ U)
-    (hf : ContMDiffOn 𝓘(ℝ, E) I ∞ f U) (hbij : Bijective (mfderiv 𝓘(ℝ, E) I f x))
-    (hint : I.IsInteriorPoint (f x)) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, E) I ∞ f x := by
-  let c := DifferentialGeometry.Manifold.interiorChart I ∞ (f x)
-  have hfx : f x ∈ c.source :=
-    (DifferentialGeometry.Manifold.mem_interiorChart_source_iff I ∞ (f x)).mpr hint
-  set V : Set E := U ∩ f ⁻¹' c.source with hV
-  have hVo : IsOpen V := hf.continuousOn.isOpen_inter_preimage hU c.open_source
-  have hxV : x ∈ V := ⟨hx, hfx⟩
-  have hg : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ (c ∘ f) V :=
-    c.contMDiffOn_toFun.comp (hf.mono inter_subset_left) (fun y hy => hy.2)
-  have hcd : MDifferentiableAt I 𝓘(ℝ, E') c (f x) :=
-    (c.isLocalDiffeomorphAt I 𝓘(ℝ, E') ∞ hfx).mdifferentiableAt (by simp)
-  have hfd : MDifferentiableAt 𝓘(ℝ, E) I f x :=
-    (hf.contMDiffAt (hU.mem_nhds hx)).mdifferentiableAt (by simp)
-  have hinv : (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E') (c ∘ f) x).IsInvertible := by
-    rw [mfderiv_comp x hcd hfd]
-    have hc : Bijective (mfderiv I 𝓘(ℝ, E') c (f x)) :=
-      ((c.isLocalDiffeomorphAt I 𝓘(ℝ, E') ∞ hfx).mfderivToContinuousLinearEquiv (by simp)).bijective
-    exact ⟨(LinearEquiv.ofBijective ((mfderiv I 𝓘(ℝ, E') c (f x)).comp
-      (mfderiv 𝓘(ℝ, E) I f x)).toLinearMap (hc.comp hbij)).toContinuousLinearEquiv, rfl⟩
-  have hgl : IsLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ (c ∘ f) x :=
-    DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
-      hVo hxV hg hinv
-  have hcs : IsLocalDiffeomorphAt 𝓘(ℝ, E') I ∞ c.symm ((c ∘ f) x) :=
-    c.symm.isLocalDiffeomorphAt 𝓘(ℝ, E') I ∞ (c.map_source hfx)
-  have hcomp := hgl.comp I M hcs
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
-  filter_upwards [hVo.mem_nhds hxV] with y hy
-  exact (c.left_inv hy.2).symm
 
 def planePolar : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ)
     ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) (EuclideanSpace ℝ (Fin 2) × ℝ) (Circle × (ℝ × ℝ)) ∞ where
@@ -130,42 +84,11 @@ theorem planePolar_apply (q : EuclideanSpace ℝ (Fin 2) × ℝ) :
 theorem planePolar_source : planePolar.source = {q | q.1 ≠ 0} :=
   rfl
 
-theorem isLocalDiffeomorphAt_rimRadial {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
-    (hfd : ∀ x, 0 < deriv f x) (p : ℝ × ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
-      (Prod.map (fun r : ℝ => f (8 * (r - 1))) id) p := by
-  have hF : ContDiff ℝ ∞ (fun r : ℝ => f (8 * (r - 1))) :=
-    hf.comp (contDiff_const.mul (contDiff_id.sub contDiff_const))
-  have hc : ContDiff ℝ ∞ (Prod.map (fun r : ℝ => f (8 * (r - 1))) (id : ℝ → ℝ)) :=
-    hF.prodMap contDiff_id
-  apply isLocalDiffeomorphAt_of_contDiffOn_of_bijective isOpen_univ (mem_univ p) hc.contDiffOn
-  have hd1 : HasDerivAt (fun r : ℝ => f (8 * (r - 1))) (deriv f (8 * (p.1 - 1)) * 8) p.1 := by
-    have hd : HasDerivAt f (deriv f (8 * (p.1 - 1))) (8 * (p.1 - 1)) :=
-      ((hf.differentiable (by simp)) _).hasDerivAt
-    have hlin : HasDerivAt (fun r : ℝ => 8 * (r - 1)) 8 p.1 := by
-      simpa using ((hasDerivAt_id p.1).sub_const 1).const_mul 8
-    exact hd.comp p.1 hlin
-  have hD := hd1.hasFDerivAt.prodMap p (hasFDerivAt_id p.2)
-  rw [hD.fderiv]
-  have hne : deriv f (8 * (p.1 - 1)) * 8 ≠ 0 := by
-    have := hfd (8 * (p.1 - 1))
-    positivity
-  refine (Prod.map_bijective (f := ⇑((1 : ℝ →L[ℝ] ℝ).smulRight (deriv f (8 * (p.1 - 1)) * 8)))
-    (g := ⇑(ContinuousLinearMap.id ℝ ℝ))).mpr ⟨⟨fun v w hvw => ?_, fun w => ?_⟩,
-      Function.bijective_id⟩
-  · have h1 : v * (deriv f (8 * (p.1 - 1)) * 8) = w * (deriv f (8 * (p.1 - 1)) * 8) := by
-      simpa using hvw
-    exact mul_right_cancel₀ hne h1
-  · refine ⟨w / (deriv f (8 * (p.1 - 1)) * 8), ?_⟩
-    have h2 : w / (deriv f (8 * (p.1 - 1)) * 8) * (deriv f (8 * (p.1 - 1)) * 8) = w :=
-      div_mul_cancel₀ w hne
-    simpa using h2
-
 theorem isLocalDiffeomorphAt_rimCoord {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
     (hfd : ∀ x, 0 < deriv f x) (p : Circle × (ℝ × ℝ)) :
     IsLocalDiffeomorphAt ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ∞
       (Prod.map id (Prod.map (fun r : ℝ => f (8 * (r - 1))) id)) p :=
   ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph p.1).prodMap
-    (isLocalDiffeomorphAt_rimRadial hf hfd p.2)
+    (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_prodMap_of_pos_deriv hf hfd p.2)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

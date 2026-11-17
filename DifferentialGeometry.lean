@@ -261,6 +261,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DirectionalContraction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DivergenceProduct
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointSpatialDerivative
@@ -480,6 +481,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseSetup
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalLinearization
@@ -10410,6 +10412,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalI
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalScalarGradient
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.ScalarDerivative
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.TracefreeRicciPullback
 public import DifferentialGeometry.Geometry.Curvature.NeckChartLeastRicci
@@ -20743,6 +20746,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Flow
 public import DifferentialGeometry.Geometry.Metric.Pullback.Gram
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Geometry.Metric.Pullback.ImmersionDistance
+public import DifferentialGeometry.Geometry.Metric.Pullback.Isometry
 public import DifferentialGeometry.Geometry.Metric.Pullback.IsometryLimit
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition

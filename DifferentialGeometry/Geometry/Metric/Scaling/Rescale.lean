@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section
@@ -160,3 +161,26 @@ theorem rescale_inv_ball (m : MetricSpace M) {c : ℝ} (hc : 0 < c) (p : M) (R :
   rw [inv_mul_lt_iff₀ hc, mul_comm]
 
 end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry
+
+theorem adapter_age_abs_div_rescale {μ s n s' n' C : ℝ} (hμ : 0 < μ) (hs : s' = μ * s)
+    (hn : n' = μ * n) (h : |s / n - 1| ≤ C) : |s' / n' - 1| ≤ C := by
+  rw [hs, hn, mul_div_mul_left _ _ hμ.ne']
+  exact h
+
+theorem adapter_age_nominal_small {μ r δ ρ δ' ρ' : ℝ} (hμ : 0 < μ) (h : r < δ ^ 2 * ρ)
+    (hd : δ' = δ) (hn : ρ' = ρ / Real.sqrt μ) : r / Real.sqrt μ < δ' ^ 2 * ρ' := by
+  rw [hd, hn, mul_div_assoc']
+  exact div_lt_div_of_pos_right h (Real.sqrt_pos.mpr hμ)
+
+theorem adapter_age_nominal_time {μ r T : ℝ} (hμ : 0 < μ) (h : r ^ 2 ≤ T) :
+    (r / Real.sqrt μ) ^ 2 ≤ T / μ := by
+  rw [div_pow, Real.sq_sqrt hμ.le]
+  exact div_le_div_of_nonneg_right h hμ.le
+
+theorem adapter_age_scale_eq {μ n r n' : ℝ} (hμ : 0 < μ) (hn' : n' = μ * n)
+    (h : n = (r ^ 2)⁻¹) : n' = ((r / Real.sqrt μ) ^ 2)⁻¹ := by
+  rw [hn', h, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv]
+
+end DifferentialGeometry.Geometry
