@@ -44,10 +44,10 @@ theorem tensorHs_coeff_eq_of_weak_laplacian
       -Parabolic.TensorSpectral.TensorEigenIdx.lambda i * u.coeff i := by
   have h := hweak
     (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eigenvectorSmooth g 0 0 i)
-  rw [DifferentialGeometry.Analysis.HeatEquation.tensorEigen00_rawLap_eq,
+  rw [DifferentialGeometry.Analysis.HeatEquation.rawTensorConnLap_scalarEigenvector_eq,
     real_inner_smul_left] at h
   rw [DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2_apply,
-    DifferentialGeometry.Analysis.HeatEquation.eigenvectorSmooth00_eq_basis,
+    DifferentialGeometry.Analysis.HeatEquation.eigenvectorSmooth_scalar_eq_basis,
     ← DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorL2Coeff_eq_inner,
     ← DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorL2Coeff_eq_inner,
     DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorHsToL2_tensorL2Coeff,

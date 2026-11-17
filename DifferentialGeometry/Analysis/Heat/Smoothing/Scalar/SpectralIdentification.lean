@@ -152,11 +152,11 @@ theorem tensorL2Inner_zero_zero_eq_integral_scalar0_mul
   filter_upwards with x
   exact tensorInnerPointwise_smooth_zero_zero (I := I) (M := M) g S T x
 
-abbrev TensorEigenIdx00 (g : SmoothRiemannianMetric I M) :=
+abbrev ScalarTensorEigenIdx (g : SmoothRiemannianMetric I M) :=
   Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 0
 
-theorem eigenvectorSmooth00_eq_basis
-    (g : SmoothRiemannianMetric I M) (j : TensorEigenIdx00 g) :
+theorem eigenvectorSmooth_scalar_eq_basis
+    (g : SmoothRiemannianMetric I M) (j : ScalarTensorEigenIdx g) :
     (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g) =
       tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) j := by
@@ -170,9 +170,9 @@ theorem eigenvectorSmooth00_eq_basis
       (tensorResolventHilbertEigenbasisSigma_apply (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) j).symm
 
-theorem tensorL2Coeff_eigenvectorSmooth00
-    (g : SmoothRiemannianMetric I M) [DecidableEq (TensorEigenIdx00 g)]
-    (i j : TensorEigenIdx00 g) :
+theorem tensorL2Coeff_eigenvectorSmooth_scalar
+    (g : SmoothRiemannianMetric I M) [DecidableEq (ScalarTensorEigenIdx g)]
+    (i j : ScalarTensorEigenIdx g) :
     tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
         ((eigenvectorSmooth g 0 0 j : TensorL2 0 0 g)) i =
@@ -202,8 +202,8 @@ theorem tensorL2Coeff_eigenvectorSmooth00
     rw [ite_eq_right hne]
     exact Orthonormal.inner_eq_zero b.orthonormal hji
 
-theorem tensorEigen00_rawLap_eq
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) :
+theorem rawTensorConnLap_scalarEigenvector_eq
+    (g : SmoothRiemannianMetric I M) (i : ScalarTensorEigenIdx g) :
     SmoothCcTensor.toL2 (rawTensorConnLapSmooth g 0 0 (eigenvectorSmooth g 0 0 i)) =
       (- TensorEigenIdx.lambda (I := I) (M := M) i) •
         SmoothCcTensor.toL2 (eigenvectorSmooth g 0 0 i) := by
@@ -221,8 +221,8 @@ theorem tensorEigen00_rawLap_eq
   rw [tensorL2Coeff_smul (I := I) (M := M) hc
     (- TensorEigenIdx.lambda (I := I) (M := M) i)
     (SmoothCcTensor.toL2 (eigenvectorSmooth g 0 0 i)) j]
-  let _ : DecidableEq (TensorEigenIdx00 g) := Classical.decEq _
-  have hcoeff := tensorL2Coeff_eigenvectorSmooth00 (I := I) (M := M) g j i
+  let _ : DecidableEq (ScalarTensorEigenIdx g) := Classical.decEq _
+  have hcoeff := tensorL2Coeff_eigenvectorSmooth_scalar (I := I) (M := M) g j i
   rw [← SmoothCcTensor.toL2_apply] at hcoeff
   rw [hcoeff]
   by_cases hji : j = i
@@ -313,8 +313,8 @@ theorem scalar0_rawLap_eq_scalarLap
   rw [Tensor0SField.toScalarField_fromScalarField]
   rfl
 
-theorem scalarEigen00_laplacian_eq
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) (x : M) :
+theorem laplacian_scalarEigenvector_eq
+    (g : SmoothRiemannianMetric I M) (i : ScalarTensorEigenIdx g) (x : M) :
     laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
           (eigenvectorSmooth g 0 0 i).toSection) x =
@@ -330,7 +330,7 @@ theorem scalarEigen00_laplacian_eq
       ((- TensorEigenIdx.lambda (I := I) (M := M) i) • eigenvectorSmooth g 0 0 i)
       (by
         rw [map_smul]
-        exact tensorEigen00_rawLap_eq (I := I) (M := M) g i)
+        exact rawTensorConnLap_scalarEigenvector_eq (I := I) (M := M) g i)
   calc
     TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
         (rawTensorConnLapSmooth g 0 0 (eigenvectorSmooth g 0 0 i)).toSection x

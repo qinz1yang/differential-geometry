@@ -69,7 +69,7 @@ theorem integral_heatKernel_mul_eq_scalarHeatFlow (g : SmoothRiemannianMetric I 
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   have hu₀ : Integrable u₀ (riemannianVolumeMeasure (I := I) (M := M) g) :=
     (Lp.memLp u₀).integrable (by norm_num)
-  have hcoeff (i : TensorEigenIdx00 g) :
+  have hcoeff (i : ScalarTensorEigenIdx g) :
       tensorL2Coeff (tensorResolventL2_isCompactOperator g 0 0)
         ((tensor00ScalarL2Equiv g).symm u₀) i =
         ∫ y, (scalarEigenFunction g i).toFun y * u₀ y
@@ -77,7 +77,7 @@ theorem integral_heatKernel_mul_eq_scalarHeatFlow (g : SmoothRiemannianMetric I 
     calc
       _ = ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
           (tensor00ScalarL2Equiv g).symm u₀⟫_ℝ := by
-        rw [tensorL2Coeff_eq_inner, ← eigenvectorSmooth00_eq_basis]
+        rw [tensorL2Coeff_eq_inner, ← eigenvectorSmooth_scalar_eq_basis]
       _ = ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ := by
         rw [scalarEigenFunctionLp_eq_tensorBasis]
         simpa using ((tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
@@ -130,7 +130,7 @@ theorem integral_heatKernel_mul_ae_eq_heatSemigroup (g : SmoothRiemannianMetric 
     _ = heatSemigroup g t u₀ x := by rw [heq]
 
 theorem integral_heatKernel_mul_scalarEigenFunction (g : SmoothRiemannianMetric I M)
-    {t : Real} (ht : 0 < t) (x : M) (i : TensorEigenIdx00 g) :
+    {t : Real} (ht : 0 < t) (x : M) (i : ScalarTensorEigenIdx g) :
     (∫ y, heatKernel g t x y * (scalarEigenFunction g i).toFun y
       ∂riemannianVolumeMeasure (I := I) (M := M) g) =
       Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * t) * (scalarEigenFunction g i).toFun x := by
@@ -138,15 +138,15 @@ theorem integral_heatKernel_mul_scalarEigenFunction (g : SmoothRiemannianMetric 
   have hi := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
     (scalarEigenFunction g i).smooth.continuous
     (HasCompactSupport.of_compactSpace (scalarEigenFunction g i).toFun)
-  have hinner (j : TensorEigenIdx00 g) :
+  have hinner (j : ScalarTensorEigenIdx g) :
       (∫ y, (scalarEigenFunction g j).toFun y * (scalarEigenFunction g i).toFun y
         ∂riemannianVolumeMeasure (I := I) (M := M) g) = if j = i then 1 else 0 := by
     rw [← smoothToLp_inner_eq_integral_mul]
     change ⟪scalarEigenFunctionLp g j, scalarEigenFunctionLp g i⟫_ℝ = _
     rw [scalarEigenFunctionLp_eq_tensorBasis, scalarEigenFunctionLp_eq_tensorBasis,
       (tensor00ScalarL2Equiv g).inner_map_map]
-    rw [eigenvectorSmooth00_eq_basis, ← tensorL2Coeff_eq_inner]
-    exact tensorL2Coeff_eigenvectorSmooth00 g j i
+    rw [eigenvectorSmooth_scalar_eq_basis, ← tensorL2Coeff_eq_inner]
+    exact tensorL2Coeff_eigenvectorSmooth_scalar g j i
   rw [integral_heatKernel_mul g ht hi x]
   simp_rw [hinner]
   simp
@@ -162,7 +162,7 @@ theorem heatKernel_convolution (g : SmoothRiemannianMetric I M)
   have hi := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
     hcont (HasCompactSupport.of_compactSpace _)
   rw [integral_heatKernel_mul g ht hi x]
-  change _ = ∑' i : TensorEigenIdx00 g,
+  change _ = ∑' i : ScalarTensorEigenIdx g,
     Real.exp (-Parabolic.TensorSpectral.TensorEigenIdx.lambda i * (t + s)) * (scalarEigenFunction g i).toFun x *
       (scalarEigenFunction g i).toFun y
   apply tsum_congr

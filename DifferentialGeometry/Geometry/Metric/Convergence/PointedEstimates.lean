@@ -79,55 +79,55 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedPELimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedPELimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedPELimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedPELimitC1 : IsManifold I 1 L.M :=
+local instance pointedEstimatesLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedEstimatesLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedEstimatesLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedEstimatesLimitC1 : IsManifold I 1 L.M :=
   IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-local instance pointedPELimitT2 : T2Space L.M := L.t2
-local instance pointedPELimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+local instance pointedEstimatesLimitT2 : T2Space L.M := L.t2
+local instance pointedEstimatesLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-local instance pointedPESequenceTermTopology (k : ℕ) :
+local instance pointedEstimatesSequenceTermTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedPESequenceTermCharted (k : ℕ) :
+local instance pointedEstimatesSequenceTermCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedPESequenceTermSmooth (k : ℕ) :
+local instance pointedEstimatesSequenceTermSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedPESequenceTermC1 (k : ℕ) :
+local instance pointedEstimatesSequenceTermC1 (k : ℕ) :
     IsManifold I 1 (X.obj k).M :=
   IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-local instance pointedPESequenceTermT2 (k : ℕ) :
+local instance pointedEstimatesSequenceTermT2 (k : ℕ) :
     T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedPESequenceTermSigma (k : ℕ) :
+local instance pointedEstimatesSequenceTermSigma (k : ℕ) :
     SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
 
-local instance pointedPESourceTopology (k : ℕ) :
+local instance pointedEstimatesSourceTopology (k : ℕ) :
     TopologicalSpace (MetricSourceDomain (I := I) Φ k) := metricSourceDomainTopology Φ k
-local instance pointedPESourceCharted (k : ℕ) :
+local instance pointedEstimatesSourceCharted (k : ℕ) :
     ChartedSpace H (MetricSourceDomain (I := I) Φ k) := metricSourceDomainChartedSpace Φ k
-local instance pointedPESourceSmooth (k : ℕ) :
+local instance pointedEstimatesSourceSmooth (k : ℕ) :
     IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := metric_source_domain_smooth Φ k
-local instance pointedPESourceC1 (k : ℕ) :
+local instance pointedEstimatesSourceC1 (k : ℕ) :
     IsManifold I 1 (MetricSourceDomain (I := I) Φ k) :=
   IsManifold.of_le (I := I) (M := MetricSourceDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedPESourceT2 (k : ℕ) :
+local instance pointedEstimatesSourceT2 (k : ℕ) :
     T2Space (MetricSourceDomain (I := I) Φ k) := metric_source_domain_t2 Φ k
-local instance pointedPESourceSigma (k : ℕ) :
+local instance pointedEstimatesSourceSigma (k : ℕ) :
     SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) :=
   metric_source_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Φ k)
 
-local instance pointedPETargetTopology (k : ℕ) :
+local instance pointedEstimatesTargetTopology (k : ℕ) :
     TopologicalSpace (MetricTargetDomain (I := I) Φ k) := metricTargetDomainTopology Φ k
-local instance pointedPETargetCharted (k : ℕ) :
+local instance pointedEstimatesTargetCharted (k : ℕ) :
     ChartedSpace H (MetricTargetDomain (I := I) Φ k) := metricTargetDomainChartedSpace Φ k
-local instance pointedPETargetSmooth (k : ℕ) :
+local instance pointedEstimatesTargetSmooth (k : ℕ) :
     IsManifold I ∞ (MetricTargetDomain (I := I) Φ k) := metric_target_domain_smooth Φ k
-local instance pointedPETargetC1 (k : ℕ) :
+local instance pointedEstimatesTargetC1 (k : ℕ) :
     IsManifold I 1 (MetricTargetDomain (I := I) Φ k) :=
   IsManifold.of_le (I := I) (M := MetricTargetDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedPETargetT2 (k : ℕ) :
+local instance pointedEstimatesTargetT2 (k : ℕ) :
     T2Space (MetricTargetDomain (I := I) Φ k) := metric_target_domain_t2 Φ k
-local instance pointedPETargetSigma (k : ℕ) :
+local instance pointedEstimatesTargetSigma (k : ℕ) :
     SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
   metric_target_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Φ k)
 

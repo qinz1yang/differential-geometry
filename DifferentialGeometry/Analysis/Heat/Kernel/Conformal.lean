@@ -45,7 +45,7 @@ theorem integral_divergence_mul_heatKernel_diagonal_eq_zero_of_conformal
     (HasCompactSupport.of_compactSpace (divergenceG g X))
   rw [integral_mul_heatKernel_diagonal g ht hdiv]
   calc
-    _ = ∑' _i : TensorEigenIdx00 g, (0 : Real) := by
+    _ = ∑' _i : ScalarTensorEigenIdx g, (0 : Real) := by
       apply tsum_congr
       intro i
       have h := integral_divergence_mul_sq_eq_zero_of_conformal_of_eigenfunction hn g

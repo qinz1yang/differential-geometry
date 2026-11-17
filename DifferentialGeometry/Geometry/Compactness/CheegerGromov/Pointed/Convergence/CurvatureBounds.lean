@@ -60,19 +60,19 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance curvS18LimitTopology : TopologicalSpace L.M := L.topology
+local instance limitTopology : TopologicalSpace L.M := L.topology
 private local instance curvS18LimitCharted : ChartedSpace H L.M := L.charted
 private local instance curvS18LimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance curvS18LimitT2 : T2Space L.M := L.t2
 private local instance curvS18LimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-local instance curvS18ApproxTopology (k : ℕ) :
+local instance approxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance curvS18ApproxCharted (k : ℕ) :
+local instance approxCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance curvS18ApproxSmooth (k : ℕ) :
+local instance approxSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance curvS18ApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
+local instance approxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 private local instance curvS18ApproxSigma (k : ℕ) :
     SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
 

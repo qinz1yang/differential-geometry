@@ -15,7 +15,7 @@ namespace DifferentialGeometry.MetricGeometry
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace E] [CompleteSpace V]
 
-theorem hausdorffDist_actual_graph_tangent_closedBall_le
+theorem hausdorffDist_graph_tangent_closedBall_le_fst
     (h : E → V) (X : Set (WithLp 2 (E × V))) (x : WithLp 2 (E × V)) (hx : x ∈ X)
     {R B e : ℝ} (hR : 0 < R) (hB : 0 ≤ B) (he : 0 ≤ e)
     (hreg : ∀ u ∈ closedBall x.fst R, ContDiffAt ℝ 2 (fun z => WithLp.toLp 2 (z, h z)) u)

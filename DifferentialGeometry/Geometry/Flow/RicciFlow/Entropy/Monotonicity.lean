@@ -25,7 +25,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -42,7 +42,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
-local instance Monotonicity.instMeasurableSpaceBridge : MeasurableSpace M := borel M
+local instance Monotonicity.instMeasurableSpace : MeasurableSpace M := borel M
 private local instance instBorelSpaceBridge : BorelSpace M := ⟨rfl⟩
 theorem entropyValue_eq_wFunctional [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {tau : ℝ} (htau : 0 < tau) (w : EntropyTest g)
@@ -463,6 +463,6 @@ theorem muSmooth_monotone_of_ricci_flow [NeZero (Module.finrank ℝ E)] [I.Bound
       · exact hsl2 ⟨by linarith [hx2, ht2in.1], by linarith [hx.2, ht2in.2]⟩
   exact exists_muSmooth_step_chain (I := I) (M := M) S hS ha₀a hsub
     ⟨le_rfl, hle⟩ ⟨hle, le_rfl⟩ hle htau
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy
 
 end
