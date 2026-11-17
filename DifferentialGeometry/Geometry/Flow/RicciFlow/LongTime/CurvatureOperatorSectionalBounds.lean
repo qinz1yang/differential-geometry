@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
 
 @[expose] public section
@@ -23,39 +25,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-section Generic
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem sectional_of_curvatureOperatorLowerBound (g : SmoothRiemannianMetric I M) (q : M)
-    {K : ℝ} (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K) :
-    SectionalBoundedBelowAt g q (-K) := by
-  intro v w
-  have h := hRm 1 (fun _ => 1) (fun _ => v) (fun _ => w)
-  simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
-    Fin.sum_univ_one, one_mul, metricAlgebraicCurvatureTensorAt_coe] at h
-  simp only [metricRm04StandardAt]
-  rw [g.symm q w v] at h
-  linarith
-
-end Generic
-
-section Three
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-
-theorem sectionalBoundedBelowAt_mono (g : SmoothRiemannianMetric ThreeModel M) (x : M)
-    {K K' : ℝ} (h : SectionalBoundedBelowAt g x K) (hK : K' ≤ K) :
-    SectionalBoundedBelowAt g x K' := by
-  intro v w
-  have h1 := h v w
-  have cs := metric_inner_sq_le g x v w
-  linarith [mul_le_mul_of_nonneg_right hK (sub_nonneg.mpr cs)]
-
-end Three
 
 section Slice
 
@@ -132,7 +101,7 @@ theorem sectional_almost_nonneg_on_ball (Hp : DifferentialGeometry.RicciFlow.Lon
   have hmono : Phi (metricScalarAt (s n).metric w) ≤
       Phi (C' * metricScalarAt (s n).metric (y n)) :=
     hPhi.mono ((hn w hw).trans (mul_le_mul_of_nonneg_right hCC' hRyp.le))
-  exact sectionalBoundedBelowAt_mono _ _
+  exact SectionalBoundedBelowAt.mono
     (sectional_of_curvatureOperatorLowerBound _ _ (hpin (s n) w)) (by linarith)
 
 end Slice

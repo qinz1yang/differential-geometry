@@ -27,34 +27,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_iff_eigenvalue_lower_bound (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (c : ℝ)
-    (U : Set M) :
-    SecLower g c U ↔ ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel) g y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y) :=
-  secLower_iff_le_leastCurvatureOperatorEigenvalueAt g (by simp [ThreeSpace]) c U
-
-omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_iff_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (U : Set M) :
-    SecLower (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) c U ↔
-      ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y
-        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-          (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y) :=
-  secLower_iff_le_leastCurvatureOperatorEigenvalueAt (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g)
-    (by simp [ThreeSpace]) c U
-
-omit [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_of_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {U : Set M}
-    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
-        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y)) :
-    SecLower g (c * a) U :=
-  (secLower_scaleMetric_iff ha g U).mp ((secLower_iff_scaled_eigenvalue_lower_bound ha g U).mpr h)
-
-omit [SigmaCompactSpace M] in
 theorem canonicalAlternative_transport_positive_of_scaled_eigenvalue_lower_bound
     {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
     {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
@@ -80,15 +52,6 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric_roun
     Set.univ).mpr (by
       rw [inv_mul_cancel₀ ha.ne']
       exact Neck.secLower_roundMetricSphereThree)
-
-theorem _root_.DifferentialGeometry.Geometry.Curvature.one_le_leastCurvatureOperatorEigenvalueAt_roundMetricSphereThree :
-    ∀ y : Sphere 3, 1 ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
-      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) y
-      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := Sphere 3)
-        (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) y) :=
-  fun y => (secLower_iff_eigenvalue_lower_bound
-      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) 1 Set.univ).mp
-    Neck.secLower_roundMetricSphereThree y (Set.mem_univ y)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

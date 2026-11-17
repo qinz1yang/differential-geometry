@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDepthReach
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
@@ -308,7 +309,7 @@ theorem exists_traced_regions_of_seed_and_uniform_contracts {P : OrientedThreeSt
             ((sliceTowerHistory s).activeStage_mono hvt)) (τ' / 2 * r),
         SectionalBoundedBelowAt ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage v) v) q
           (-((τ' / 2 * r) ^ 2)⁻¹) :=
-    fun v hav hvt q hq => sectionalBoundedBelowAt_mono _ _
+    fun v hav hvt q hq => SectionalBoundedBelowAt.mono
       (hsecF v hav hvt q (riemannianBallOf_mono _ _ hσr hq)) hinv
   have hvol0 : ENNReal.ofReal (((1 - ε) * euclideanUnitBallVolume 3) * (τ' / 2 * r) ^ 3) ≤
       ballVolume ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) x (τ' / 2 * r) :=

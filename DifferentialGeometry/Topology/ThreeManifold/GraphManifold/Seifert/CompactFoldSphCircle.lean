@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 
 @[expose] public section
 
@@ -13,65 +14,11 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem norm_sphMoeb_eq_sqrt (b w : ℂ) : ‖sphMoeb b w‖ =
-    Real.sqrt ((‖b‖ ^ 2 + ‖w‖ ^ 2 - 2 * (conj b * w).re) /
-      (1 + ‖b‖ ^ 2 * ‖w‖ ^ 2 + 2 * (conj b * w).re)) := by
-  rw [sphMoeb, norm_div, ← sq_norm_sub_eq_sph, ← sq_norm_one_add_eq_sph, ← div_pow,
-    Real.sqrt_sq (div_nonneg (norm_nonneg _) (norm_nonneg _))]
 
 theorem norm_mul_exp_I_sph (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = ‖ζ‖ := by
   rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
-theorem re_conj_mul_rot_sph (b ζ : ℂ) (t : ℝ) : (conj b * (ζ * exp ((t : ℂ) * I))).re =
-    (conj b * ζ).re * Real.cos t - (conj b * ζ).im * Real.sin t := by
-  rw [← mul_assoc, mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
 
-theorem hasDerivAt_norm_sphMoeb_rot {b ζ : ℂ} (h1 : 1 + conj b * ζ ≠ 0)
-    (h0 : sphMoeb b ζ ≠ 0) :
-    HasDerivAt (fun t : ℝ => ‖sphMoeb b (ζ * exp ((t : ℂ) * I))‖)
-      ((conj b * ζ).im * (1 + ‖ζ‖ ^ 2) * (1 + ‖b‖ ^ 2) /
-        (‖1 + conj b * ζ‖ ^ 4 * ‖sphMoeb b ζ‖)) 0 := by
-  set X := (conj b * ζ).re with hX
-  set Y := (conj b * ζ).im with hY
-  set A := ‖b‖ ^ 2 + ‖ζ‖ ^ 2 with hA
-  set B := 1 + ‖b‖ ^ 2 * ‖ζ‖ ^ 2 with hB
-  have hc := HypFold.hasDerivAt_re_conj_mul_circle b ζ
-  have e : (fun t : ℝ => ‖sphMoeb b (ζ * exp ((t : ℂ) * I))‖) = fun t : ℝ =>
-      Real.sqrt ((A - 2 * (conj b * (ζ * exp ((t : ℂ) * I))).re) /
-        (B + 2 * (conj b * (ζ * exp ((t : ℂ) * I))).re)) := by
-    funext t
-    rw [norm_sphMoeb_eq_sqrt, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
-  have hD : B + 2 * X = ‖1 + conj b * ζ‖ ^ 2 := by rw [sq_norm_one_add_eq_sph]
-  have hN : A - 2 * X = ‖ζ - b‖ ^ 2 := by rw [sq_norm_sub_eq_sph]
-  have hDpos : 0 < ‖1 + conj b * ζ‖ := norm_pos_iff.2 h1
-  have hr : ‖sphMoeb b ζ‖ = ‖ζ - b‖ / ‖1 + conj b * ζ‖ := by rw [sphMoeb, norm_div]
-  have hpos : 0 < ‖sphMoeb b ζ‖ := norm_pos_iff.2 h0
-  have hζb : 0 < ‖ζ - b‖ := by
-    rw [hr] at hpos
-    exact (div_pos_iff_of_pos_right hDpos).1 hpos
-  have h0' : (A - 2 * (conj b * (ζ * exp (((0 : ℝ) : ℂ) * I))).re) /
-      (B + 2 * (conj b * (ζ * exp (((0 : ℝ) : ℂ) * I))).re) ≠ 0 := by
-    simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-    rw [← hX, hD, hN]
-    positivity
-  have hden : B + 2 * (conj b * (ζ * exp (((0 : ℝ) : ℂ) * I))).re ≠ 0 := by
-    simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-    rw [← hX, hD]
-    positivity
-  rw [e]
-  refine (((hasDerivAt_const (0 : ℝ) A).sub (hc.const_mul 2)).div
-    ((hasDerivAt_const (0 : ℝ) B).add (hc.const_mul 2)) hden |>.sqrt h0').congr_deriv ?_
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.div_apply, ofReal_zero, zero_mul, Complex.exp_zero,
-    mul_one]
-  rw [← hX, ← hY, hD, hN]
-  have hsq : Real.sqrt (‖ζ - b‖ ^ 2 / ‖1 + conj b * ζ‖ ^ 2) = ‖ζ - b‖ / ‖1 + conj b * ζ‖ := by
-    rw [← div_pow, Real.sqrt_sq (by positivity)]
-  rw [hsq, hr]
-  have hAB : A + B = (1 + ‖ζ‖ ^ 2) * (1 + ‖b‖ ^ 2) := by rw [hA, hB]; ring
-  have hND : (A - 2 * X) + (B + 2 * X) = A + B := by ring
-  rw [hD, hN] at hND
-  field_simp
-  linear_combination (2 * Y) * (hND.trans hAB)
 
 def sphCirc (a z : ℂ) (t : ℝ) : ℂ := sphMoebInv a (sphMoeb a z * exp ((t : ℂ) * I))
 
@@ -94,10 +41,6 @@ theorem hasDerivAt_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
   field_simp
   ring
 
-theorem one_sub_conj_mul_sphMoeb_ne {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
-    1 - conj a * sphMoeb a z ≠ 0 := by
-  rw [one_sub_conj_mul_sphMoeb h]
-  exact div_ne_zero (one_add_conj_mul_self_ne_sph a) h
 
 theorem hasDerivAt_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     HasDerivAt (sphCirc a z)
@@ -106,7 +49,7 @@ theorem hasDerivAt_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
   have hm : HasDerivAt (sphMoebInv a) ((1 + conj a * a) / (1 - conj a * sphMoeb a z) ^ 2)
       (sphMoeb a z * exp (((0 : ℝ) : ℂ) * I)) := by
     simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-    exact hasDerivAt_sphMoebInv (one_sub_conj_mul_sphMoeb_ne h)
+    exact hasDerivAt_sphMoebInv (Complex.one_sub_conj_mul_sphMoeb_ne h)
   exact hm.comp (0 : ℝ) hr
 
 theorem continuousAt_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
@@ -125,7 +68,7 @@ theorem eventually_sphMoeb_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     fun_prop
   have h0 : (fun t : ℝ => 1 - conj a * (sphMoeb a z * exp ((t : ℂ) * I))) 0 ≠ 0 := by
     simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-    exact one_sub_conj_mul_sphMoeb_ne h
+    exact Complex.one_sub_conj_mul_sphMoeb_ne h
   filter_upwards [hc.eventually_ne h0] with t ht
   exact sphMoeb_sphMoebInv ht
 
@@ -161,7 +104,7 @@ theorem hasDerivAt_norm_sphMoeb_sphCirc {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0
   have h0' : sphMoeb (sphMoeb a b) (sphMoeb a z) ≠ 0 := by
     rw [← norm_ne_zero_iff, hn, norm_ne_zero_iff]
     exact h0
-  have hd := hasDerivAt_norm_sphMoeb_rot hD h0'
+  have hd := Complex.hasDerivAt_norm_sphMoeb_rot hD h0'
   rw [hn] at hd
   refine hd.congr_of_eventuallyEq ?_
   filter_upwards [eventually_sphMoeb_sphCirc h1, eventually_ne_sphCirc h1 h1,

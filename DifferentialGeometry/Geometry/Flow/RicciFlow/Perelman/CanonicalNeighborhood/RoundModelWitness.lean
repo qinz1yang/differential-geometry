@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelCoveringBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundSpaceFormWitness
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarProfile
 
 @[expose] public section
@@ -42,7 +43,7 @@ private theorem secLower_zero_of_shrinkingSphericalSpaceFormFlow
   rw [zero_mul, hvec, ← metricRm04StandardAt_apply, hm,
     DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
   apply mul_nonneg ha.le
-  have hcs := metric_inner_sq_le Dq.gQuot (e y)
+  have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq Dq.gQuot (e y)
     (mfderiv Topology.Manifold.ThreeSpaceModel (𝓡 3) e y v) (mfderiv Topology.Manifold.ThreeSpaceModel (𝓡 3) e y w)
   nlinarith only [hcs]
 

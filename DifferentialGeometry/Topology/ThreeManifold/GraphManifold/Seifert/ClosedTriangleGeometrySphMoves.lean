@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatMoves
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLifts
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -180,16 +181,6 @@ end ScrewZero
 
 section ScrewInner
 
-theorem exp_screw_pow {p : ℕ} (hp : 0 < p) :
-    exp (((-2 * Real.pi / p : ℝ) : ℂ) * I) ^ p = 1 := by
-  rw [← exp_nat_mul]
-  have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
-  have : (p : ℂ) * (((-2 * Real.pi / p : ℝ) : ℂ) * I) = (-1 : ℤ) * (2 * Real.pi * I) := by
-    push_cast
-    field_simp [hp0]
-  rw [this]
-  exact exp_int_mul_two_pi_mul_I (-1)
-
 theorem tubeOne_screwChart {x : ModelCoordinates}
     (hx : 1 + conj K.σ.vertexOne * planeOf x ≠ 0)
     (hy : 1 - conj K.σ.vertexOne * planeOf (screwDiffeomorph (-2 * Real.pi / K.σ.p₁)
@@ -203,7 +194,7 @@ theorem tubeOne_screwChart {x : ModelCoordinates}
   have hd := disc_screwChart hx hy hx'
   unfold betaHatOne CompactShape.sphApexOne
   rw [rotOne_eq_of_sph K.hσ, rotOne_eq_of_sph K.hσ, hd, mul_pow, mul_pow, mul_pow,
-    exp_screw_pow K.p₁_pos, one_mul]
+    DifferentialGeometry.Analysis.exp_neg_two_pi_div_nat_pow K.p₁_pos, one_mul]
 
 theorem tubeTwo_screwChart {x : ModelCoordinates}
     (hx : 1 + conj K.σ.vertexTwo * planeOf x ≠ 0)
@@ -218,7 +209,7 @@ theorem tubeTwo_screwChart {x : ModelCoordinates}
   have hd := disc_screwChart hx hy hx'
   unfold betaHatTwo CompactShape.sphApexTwo
   rw [rotTwo_eq_of_sph K.hσ, rotTwo_eq_of_sph K.hσ, hd, mul_pow, mul_pow, mul_pow,
-    exp_screw_pow K.p₂_pos, one_mul]
+    DifferentialGeometry.Analysis.exp_neg_two_pi_div_nat_pow K.p₂_pos, one_mul]
 
 end ScrewInner
 

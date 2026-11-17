@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RadialOperator
 public import DifferentialGeometry.Geometry.Curvature.Curvature
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
+public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 
 @[expose] public section
 
@@ -11,8 +14,10 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow.StandardCap
-open scoped Manifold InnerProductSpace
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Neck
 abbrev CurvatureOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -37,3 +42,78 @@ theorem metric_curvatureOperator_nonnegative (x : DifferentialGeometry.Geometry.
       (deriv_deriv_warpingFunction_nonpos (norm_nonneg x)) hslope
 
 end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Riemannian
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem sectional_of_curvatureOperatorLowerBound (g : SmoothRiemannianMetric I M) (q : M)
+    {K : ℝ} (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K) :
+    SectionalBoundedBelowAt g q (-K) := by
+  intro v w
+  have h := hRm 1 (fun _ => 1) (fun _ => v) (fun _ => w)
+  simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
+    Fin.sum_univ_one, one_mul, metricAlgebraicCurvatureTensorAt_coe] at h
+  simp only [metricRm04StandardAt]
+  rw [g.symm q w v] at h
+  linarith
+
+end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+universe u
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+omit [SigmaCompactSpace M] in
+theorem secLower_iff_eigenvalue_lower_bound (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (c : ℝ)
+    (U : Set M) :
+    SecLower g c U ↔ ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel) g y
+      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M) g y) :=
+  secLower_iff_le_leastCurvatureOperatorEigenvalueAt g (by simp [ThreeSpace]) c U
+
+omit [SigmaCompactSpace M] in
+theorem secLower_iff_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (U : Set M) :
+    SecLower (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) c U ↔
+      ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
+        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y
+        (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+          (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y) :=
+  secLower_iff_le_leastCurvatureOperatorEigenvalueAt (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g)
+    (by simp [ThreeSpace]) c U
+
+omit [SigmaCompactSpace M] in
+theorem secLower_of_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) {U : Set M}
+    (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
+      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y
+      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+        (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha g) y)) :
+    SecLower g (c * a) U :=
+  (secLower_scaleMetric_iff ha g U).mp ((secLower_iff_scaled_eigenvalue_lower_bound ha g U).mpr h)
+
+
+theorem one_le_leastCurvatureOperatorEigenvalueAt_roundMetricSphereThree :
+    ∀ y : Sphere 3, 1 ≤ leastCurvatureOperatorEigenvalueAt (I := Topology.Manifold.ThreeSpaceModel)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) y
+      (metricAlgebraicCurvatureTensorAt (I := Topology.Manifold.ThreeSpaceModel) (M := Sphere 3)
+        (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) y) := by
+  have hsec : SecLower (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) 1 Set.univ := by
+    intro x _ v w
+    have harg : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
+      funext i
+      fin_cases i <;> rfl
+    rw [harg, ← metricRm04StandardAt_apply,
+      roundMetric_sec_value (E := EuclideanSpace ℝ (Fin 4)) (n := 3) x v w]
+    linarith
+  intro y
+  exact (secLower_iff_eigenvalue_lower_bound
+    (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) 1 Set.univ).mp hsec y (Set.mem_univ y)
+
+end DifferentialGeometry.Geometry.Curvature

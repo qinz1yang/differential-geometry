@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 
 @[expose] public section
@@ -13,15 +14,6 @@ open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem hasDerivAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
-    HasDerivAt (sphMoeb a) ((1 + conj a * a) / (1 + conj a * z) ^ 2) z := by
-  have h1 : HasDerivAt (fun u : ℂ => u - a) 1 z := (hasDerivAt_id z).sub_const a
-  have h2 : HasDerivAt (fun u : ℂ => 1 + conj a * u) (conj a) z := by
-    simpa using ((hasDerivAt_id z).const_mul (conj a)).const_add 1
-  refine (h1.div h2 h).congr_deriv ?_
-  field_simp
-  ring
 
 namespace CompactShape
 
@@ -42,13 +34,13 @@ theorem hasDerivAt_rotOne_sph {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
   have e : σ.rotOne = fun w => -exp (-((σ.θ₃ : ℂ) * I)) * sphMoeb σ.vertexOne w :=
     funext (rotOne_eq_mul_sph hs)
   rw [e]
-  exact (hasDerivAt_sphMoeb h).const_mul _
+  exact (Complex.hasDerivAt_sphMoeb h).const_mul _
 
 theorem hasDerivAt_rotTwo_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I) *
       ((1 + conj σ.vertexTwo * σ.vertexTwo) / (1 + conj σ.vertexTwo * z) ^ 2)) z := by
   rw [rotTwo_eq_fun_sph hs]
-  exact (hasDerivAt_sphMoeb (by rwa [conj_vertexTwo_sph])).const_mul _
+  exact (Complex.hasDerivAt_sphMoeb (by rwa [conj_vertexTwo_sph])).const_mul _
 
 theorem contDiffAt_sphApexOne {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.sphApexOne z :=

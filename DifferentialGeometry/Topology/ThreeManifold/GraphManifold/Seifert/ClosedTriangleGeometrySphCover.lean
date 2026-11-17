@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSectors
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -54,12 +55,6 @@ theorem mem_wedge_of_real {w : ℂ} {a : ℝ} (ha : 0 < a) (hw : w ≠ 0) (hre :
     (him : w.im = 0) : w ∈ wedgeSet a :=
   ⟨hw, by rw [arg_eq_zero_iff.mpr ⟨hre, him⟩, abs_zero]; exact ha⟩
 
-theorem re_exp_neg_mul (θ : ℝ) (w : ℂ) :
-    (exp (-((θ : ℂ) * I)) * w).re = Real.cos θ * w.re + Real.sin θ * w.im := by
-  rw [CompactShape.exp_neg_ofReal_mul_I_sph, mul_re, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im,
-    Real.cos_neg, Real.sin_neg]
-  ring
-
 theorem eq_zero_of_walls {z : ℂ} (h0 : K.σ.wallSide 0 z = 0) (h1 : K.σ.wallSide 1 z = 0) :
     z = 0 := by
   rw [K.σ.wallSide_one_eq] at h1
@@ -68,7 +63,6 @@ theorem eq_zero_of_walls {z : ℂ} (h0 : K.σ.wallSide 0 z = 0) (h1 : K.σ.wallS
   have hr : z.re = 0 := (mul_eq_zero.mp h1).resolve_left K.σ.sin_θ₃_pos.ne'
   exact Complex.ext (by rw [hr, zero_re]) (by rw [h0, zero_im])
 
-theorem pos_of_ne {x : ℝ} (h : 0 ≤ x) (hne : x ≠ 0) : 0 < x := lt_of_le_of_ne h (Ne.symm hne)
 
 theorem mem_discOne_vertexOne : K.σ.vertexOne ∈ discOneR K (radOne K) := by
   refine ⟨Complex.ne_zero_of_re_pos
@@ -93,9 +87,9 @@ theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSid
     (h0 : z ≠ 0) (h2 : z ≠ K.σ.vertexTwo) : goodZero K z := by
   have hre := re_pos_of_triangle K hz
   have hw1 : 0 < K.σ.wallSide 1 z :=
-    pos_of_ne (hz.2 1) fun e => h0 (eq_zero_of_walls K hw e)
+    lt_of_le_of_ne (hz.2 1) (Ne.symm fun e => h0 (eq_zero_of_walls K hw e))
   have hw2 : 0 < K.σ.wallSide 2 z :=
-    pos_of_ne (hz.2 2) fun e => h2 (K.σ.eq_vertexTwo_of_wallZero hz hw e)
+    lt_of_le_of_ne (hz.2 2) (Ne.symm fun e => h2 (K.σ.eq_vertexTwo_of_wallZero hz hw e))
   have hμ := sphMu_pos K
   refine ⟨hw1, hw2, hre.1, hre.2, (K.D.re_f_wallZero ⟨hz, hw⟩ h0 h2).2, ?_, Or.inr ?_,
     Or.inr ?_⟩
@@ -104,7 +98,7 @@ theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSid
   · have hne := rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2
     refine mem_wedge_of_real (half_pos K.σ.θ₂_pos)
       (mul_ne_zero (Complex.exp_ne_zero _) hne) ?_ ?_
-    · rw [re_exp_neg_mul]
+    · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₂_nonneg (CompactShape.re_rotTwo_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₂_pos.le (CompactShape.sector_two_sph K.hσ hz).1)
     · rw [CompactShape.im_exp_neg_mul_eq]
@@ -119,9 +113,9 @@ theorem goodOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) : goodOne K z := by
   have hre := re_pos_of_triangle K hz
   have hw0 : 0 < K.σ.wallSide 0 z :=
-    pos_of_ne (hz.2 0) fun e => h0 (eq_zero_of_walls K e hw)
+    lt_of_le_of_ne (hz.2 0) (Ne.symm fun e => h0 (eq_zero_of_walls K e hw))
   have hw2 : 0 < K.σ.wallSide 2 z :=
-    pos_of_ne (hz.2 2) fun e => h1 (K.σ.eq_vertexOne_of_wallOne hz hw e)
+    lt_of_le_of_ne (hz.2 2) (Ne.symm fun e => h1 (K.σ.eq_vertexOne_of_wallOne hz hw e))
   refine ⟨hw0, hw2, hre.1, hre.2, (K.D.re_f_wallOne ⟨hz, hw⟩ h0 h1).1, Or.inr ?_, Or.inr ?_⟩
   · refine mem_wedge_of_real (half_pos K.σ.θ₁_pos)
       (rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1) (CompactShape.re_rotOne_nonneg_sph K.hσ hz) ?_
@@ -131,7 +125,7 @@ theorem goodOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     exact (mul_eq_zero.mp e.symm).resolve_right hp.ne'
   · refine mem_wedge_of_real (half_pos K.σ.θ₃_pos)
       (mul_ne_zero (Complex.exp_ne_zero _) h0) ?_ ?_
-    · rw [re_exp_neg_mul]
+    · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₃_nonneg (CompactShape.re_nonneg_of_mem_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₃_pos.le (CompactShape.im_nonneg_of_mem_sph K.hσ hz))
     · rw [CompactShape.im_exp_neg_mul_eq]
@@ -148,9 +142,9 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     (h0 : z ≠ 0) (h1 : z ≠ K.σ.vertexOne) (h2 : z ≠ K.σ.vertexTwo) : goodTwo K z := by
   have hre := re_pos_of_triangle K hz
   have hw0 : 0 < K.σ.wallSide 0 z :=
-    pos_of_ne (hz.2 0) fun e => h2 (K.σ.eq_vertexTwo_of_wallZero hz e hw)
+    lt_of_le_of_ne (hz.2 0) (Ne.symm fun e => h2 (K.σ.eq_vertexTwo_of_wallZero hz e hw))
   have hw1 : 0 < K.σ.wallSide 1 z :=
-    pos_of_ne (hz.2 1) fun e => h1 (K.σ.eq_vertexOne_of_wallOne hz e hw)
+    lt_of_le_of_ne (hz.2 1) (Ne.symm fun e => h1 (K.σ.eq_vertexOne_of_wallOne hz e hw))
   have hf := K.D.re_f_wallTwo ⟨hz, hw⟩ h1 h2
   have hfi := K.D.im_f_of_wall ⟨hz, hw⟩ h0
   have him := im_rotTwo_eq_zero K hz hw
@@ -165,7 +159,7 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     exact lt_trans (sub_pos.mp h8) (by norm_num)
   · refine mem_wedge_of_real (half_pos K.σ.θ₁_pos)
       (mul_ne_zero (Complex.exp_ne_zero _) (rotOne_ne_zero K (Complex.ne_zero_of_re_pos hre.1) h1)) ?_ ?_
-    · rw [re_exp_neg_mul]
+    · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₁_nonneg (CompactShape.re_rotOne_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₁_pos.le (CompactShape.sector_one_sph K.hσ hz).1)
     · rw [CompactShape.im_exp_neg_mul_eq]

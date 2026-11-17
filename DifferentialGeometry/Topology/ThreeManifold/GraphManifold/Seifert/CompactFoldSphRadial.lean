@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
 @[expose] public section
@@ -154,23 +155,6 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
 def sphRayDir (a z : ℂ) : ℂ :=
   (1 + conj a * a) / (1 - conj a * sphMoeb a z) ^ 2 * sphMoeb a z
 
-theorem hasDerivAt_sphMoeb_line {a z N : ℂ} (h : 1 + conj a * z ≠ 0) :
-    HasDerivAt (fun t : ℝ => sphMoeb a (z + t * N)) ((1 + conj a * a) / (1 + conj a * z) ^ 2 * N)
-      0 := by
-  have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * N) N 0 := by
-    simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const N).const_add z
-  have h1 : HasDerivAt (fun u : ℂ => u - a) 1 z := (hasDerivAt_id z).sub_const a
-  have h2 : HasDerivAt (fun u : ℂ => 1 + conj a * u) (conj a) z := by
-    simpa using ((hasDerivAt_id z).const_mul (conj a)).const_add 1
-  have hm : HasDerivAt (sphMoeb a) ((1 + conj a * a) / (1 + conj a * z) ^ 2) z := by
-    refine (h1.div h2 h).congr_deriv ?_
-    field_simp
-    ring
-  have hm' : HasDerivAt (sphMoeb a) ((1 + conj a * a) / (1 + conj a * z) ^ 2)
-      (z + ((0 : ℝ) : ℂ) * N) := by
-    simpa using hm
-  exact hm'.comp (0 : ℝ) hl
-
 theorem sphRayDir_mul {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     (1 + conj a * a) / (1 + conj a * z) ^ 2 * sphRayDir a z = sphMoeb a z := by
   have ha := one_add_conj_mul_self_ne_sph a
@@ -180,7 +164,7 @@ theorem sphRayDir_mul {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
 theorem hasDerivAt_norm_sphMoeb_ray {a z : ℂ} (h : 1 + conj a * z ≠ 0)
     (h0 : sphMoeb a z ≠ 0) :
     HasDerivAt (fun t : ℝ => ‖sphMoeb a (z + t * sphRayDir a z)‖) ‖sphMoeb a z‖ 0 := by
-  have hd := hasDerivAt_sphMoeb_line (N := sphRayDir a z) h
+  have hd := Complex.hasDerivAt_sphMoeb_line (N := sphRayDir a z) h
   rw [sphRayDir_mul h] at hd
   have hn := hasDerivAt_normSq_curve_sph hd
   simp only [ofReal_zero, zero_mul, add_zero] at hn
