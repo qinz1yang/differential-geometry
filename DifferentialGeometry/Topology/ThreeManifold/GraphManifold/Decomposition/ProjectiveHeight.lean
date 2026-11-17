@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalProjection
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -38,26 +40,9 @@ theorem isLocalDiffeomorph_rp3Cover : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ r
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-theorem antipodal_orbit_cases (x y : sphere (0 : E4) 1)
-    (h : SphericalSpaceFormGroup.antipodal.projection x =
-      SphericalSpaceFormGroup.antipodal.projection y) :
-    (y : E4) = x ∨ (y : E4) = -x := by
-  obtain ⟨γ, hγ⟩ := (SphericalSpaceFormGroup.antipodal.projection_eq_iff x y).1 h
-  have hv := congrArg (fun z : sphere (0 : E4) 1 => (z : E4)) hγ
-  simp only [Geometry.sphereDiffeo_coe] at hv
-  rcases γ.2 with h1 | h1
-  · left
-    rw [← hv, h1]
-    rfl
-  · right
-    rw [← hv]
-    have h2 : γ.val = LinearIsometryEquiv.neg ℝ := h1
-    rw [h2]
-    rfl
-
 def rp3Height2Orbit : SphericalSpaceFormGroup.antipodal.Orbit → ℝ :=
   Quotient.lift (fun p : sphere (0 : E4) 1 => sphereHeight₀ p ^ 2) (fun a b hab => by
-    rcases antipodal_orbit_cases a b (Quotient.sound hab) with h | h
+    rcases DifferentialGeometry.Topology.eq_or_eq_neg_of_antipodal_projection_eq a b (Quotient.sound hab) with h | h
     · simp only [sphereHeight₀, h]
     · simp only [sphereHeight₀, h, inner_neg_left, neg_sq])
 
@@ -143,11 +128,6 @@ theorem isClosed_rp3Set : IsClosed rp3Set :=
 
 instance rp3Set_compact : CompactSpace rp3Set :=
   isCompact_iff_compactSpace.mp isClosed_rp3Set.isCompact
-
-instance rp3Y_secondCountable :
-    SecondCountableTopology projectiveThreeSpaceLift.{0}.Carrier :=
-  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3))
-    projectiveThreeSpaceLift.{0}.Carrier
 
 def rp3Band : Set sphereW.Carrier := {x | |sphereHeight x| ≤ 4 / 5}
 

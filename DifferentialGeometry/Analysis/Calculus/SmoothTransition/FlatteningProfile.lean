@@ -82,4 +82,11 @@ theorem exists_smoothFlatteningProfile :
     have hy' : y ≤ 1 / 2 := hy.2
     nlinarith
 
+
+theorem exists_smoothTransition_eq {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
+    ∃ t ∈ Icc (0 : ℝ) 1, Real.smoothTransition t = τ := by
+  have h := intermediate_value_Icc (zero_le_one' ℝ) Real.smoothTransition.continuous.continuousOn
+  rw [Real.smoothTransition.zero, Real.smoothTransition.one] at h
+  exact h hτ
+
 end DifferentialGeometry.Analysis

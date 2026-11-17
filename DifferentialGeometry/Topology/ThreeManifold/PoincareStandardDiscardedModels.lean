@@ -17,6 +17,11 @@ universe u
 def projectiveThreeSpaceLift : ConnectedClosedOrientedManifold.{u} 3 :=
   ConnectedClosedOrientedManifold.ulift.{0, u} SphericalSpaceFormGroup.antipodal.manifold
 
+instance rp3Y_secondCountable :
+    SecondCountableTopology projectiveThreeSpaceLift.{0}.Carrier :=
+  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3))
+    projectiveThreeSpaceLift.{0}.Carrier
+
 theorem isStandardFactor_projectiveThreeSpaceLift :
     isStandardFactor projectiveThreeSpaceLift.{u} :=
   Or.inl ⟨SphericalSpaceFormGroup.antipodal,

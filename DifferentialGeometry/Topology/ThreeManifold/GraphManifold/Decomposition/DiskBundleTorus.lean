@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTor
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Geometry.Manifold.Flow.AdditiveAction
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 @[expose] public section
 
@@ -51,20 +53,6 @@ theorem circleTurnAngle_exp (t : ℝ) : circleTurnAngle (Circle.exp (2 * Real.pi
   have h := AddCircle.coe_equivIco_mk_apply (p := (1 : ℝ)) t
   rw [div_one, mul_one] at h
   exact h
-
-theorem liftFlow_zero {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
-    (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (q : M) : Φ 0 q = q :=
-  (Φ 0).injective (by
-    change Φ 0 (Φ 0 q) = Φ 0 q
-    rw [← hΦadd, add_zero])
-
-theorem liftFlow_neg_apply {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
-    (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) : Φ (-t) (Φ t q) = q := by
-  rw [← hΦadd, neg_add_cancel, liftFlow_zero hΦadd]
-
-theorem liftFlow_apply_neg {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
-    (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) : Φ t (Φ (-t) q) = q := by
-  rw [← hΦadd, add_neg_cancel, liftFlow_zero hΦadd]
 
 theorem liftFlow_turn_seam {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
     (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) {fibre : ClosedCell 2 → M}
@@ -132,7 +120,7 @@ theorem liftFlowTurnInv_turnMap {M : Type*} [TopologicalSpace M]
   rw [hpz]
   change (K (circleTurnAngle z)).symm (invFun fibre (Φ (-(2 * Real.pi * circleTurnAngle z))
     (Φ (2 * Real.pi * circleTurnAngle z) (fibre (K (circleTurnAngle z) x))))) = x
-  rw [liftFlow_neg_apply hΦadd, Function.leftInverse_invFun hinj, Diffeomorph.symm_apply_apply]
+  rw [Diffeomorph.flow_neg_apply hΦadd, Function.leftInverse_invFun hinj, Diffeomorph.symm_apply_apply]
 
 theorem liftFlowTurnMap_turnInv {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
@@ -150,7 +138,7 @@ theorem liftFlowTurnMap_turnInv {M : Type*} [TopologicalSpace M]
       _ = 1 := by rw [← Circle.exp_add, neg_add_cancel, Circle.exp_zero]
   change Φ (2 * Real.pi * circleTurnAngle (p q)) (fibre (K (circleTurnAngle (p q))
     ((K (circleTurnAngle (p q))).symm (invFun fibre (Φ (-(2 * Real.pi * circleTurnAngle (p q))) q))))) = q
-  rw [Diffeomorph.apply_symm_apply, Function.invFun_eq hmem, liftFlow_apply_neg hΦadd]
+  rw [Diffeomorph.apply_symm_apply, Function.invFun_eq hmem, DifferentialGeometry.Geometry.Manifold.flow_apply_neg hΦadd]
 
 theorem contMDiff_liftFlowTurnMap {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
@@ -289,7 +277,7 @@ theorem contMDiff_liftFlowTurnInv {M : Type*} [TopologicalSpace M]
     have hgy : fibre (g q) = Φ (-(2 * Real.pi * σ q)) q := Function.invFun_eq hqo
     have hseam := hhi (σ q + 1) (g q) (by linarith [hqi.1, min_le_left ε 1])
     have hfK : fibre (K (σ q + 1) (g q)) = Φ (-(2 * Real.pi * (σ q + 1))) q := by
-      rw [← liftFlow_neg_apply hΦadd (2 * Real.pi) (fibre (K (σ q + 1) (g q))), hseam, hgy,
+      rw [← Diffeomorph.flow_neg_apply hΦadd (2 * Real.pi) (fibre (K (σ q + 1) (g q))), hseam, hgy,
         ← hΦadd]
       congr 2
       ring

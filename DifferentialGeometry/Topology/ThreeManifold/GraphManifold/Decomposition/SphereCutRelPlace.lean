@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallRelocation
+public import DifferentialGeometry.Topology.Manifold.Isotopy.BallChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceBox
 public import DifferentialGeometry.Topology.MetricSpace.CompactBall
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
@@ -147,11 +148,11 @@ theorem exists_solidPlacement {H M : Type*} [TopologicalSpace H] {I : ModelWithC
     ⟨tubeBox φ x₀, (tubeBox φ).map_source hx₀M,
       hφI (tubeBox_target_subset φ ((tubeBox φ).map_source hx₀M))⟩
   obtain ⟨ΨS, -, -, ⟨KS, hKS, hKSI, hKSfix⟩, hΛ⟩ :=
-    exists_interiorIsotopy_image_subset_of_ballChart (scaleTwoChart v) (scaleTwoChart_source hv)
+    DifferentialGeometry.Topology.Manifold.exists_interiorIsotopy_image_subset_of_ballChart (scaleTwoChart v) (scaleTwoChart_source hv)
       (fun y hy => hvI (scaleTwoChart_target hy)) solidBox.open_target hbS
   rw [scaleTwoChart_image] at hΛ
   obtain ⟨ΨM, -, -, ⟨KM, hKM, hKMI, hKMfix⟩, hΨ⟩ :=
-    exists_interiorIsotopy_image_subset_of_ballChart (scaleTwoChart c) (scaleTwoChart_source hc)
+    DifferentialGeometry.Topology.Manifold.exists_interiorIsotopy_image_subset_of_ballChart (scaleTwoChart c) (scaleTwoChart_source hc)
       (fun y hy => hcI (scaleTwoChart_target hy)) (tubeBox φ).open_target hbM
   rw [scaleTwoChart_image] at hΨ
   let p₀ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞ :=

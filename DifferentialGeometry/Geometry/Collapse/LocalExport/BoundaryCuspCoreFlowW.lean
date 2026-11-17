@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlow
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition.FlatteningProfile
 
 @[expose] public section
 
@@ -54,12 +55,6 @@ theorem extendInterior_eq_self {f : W.pieceInterior ⊤ → W.pieceInterior ⊤}
       extendInterior_apply_val, hid ⟨y, hW⟩ fun h => hy ⟨_, h, rfl⟩]
   · exact extendInterior_of_notMem f hW
 
-variable (W) in
-theorem contMDiff_id_toInterior :
-    ContMDiff W.model (𝓡 3) ∞ (id : W.pieceInterior ⊤ → W.pieceInterior ⊤) :=
-  DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞
-    (M := W.pieceInterior ⊤)
-
 theorem contMDiff_extendInterior {f : W.pieceInterior ⊤ → W.pieceInterior ⊤}
     (hf : ContMDiff (𝓡 3) (𝓡 3) ∞ f) {K' : Set (W.pieceInterior ⊤)} (hK' : IsCompact K')
     (hid : ∀ x, x ∉ K' → f x = x) :
@@ -73,7 +68,7 @@ theorem contMDiff_extendInterior {f : W.pieceInterior ⊤ → W.pieceInterior �
       funext z
       exact extendInterior_apply_val f z
     rw [hfun]
-    exact (((contMDiff_val_interior W).comp hf).comp (contMDiff_id_toInterior W)) x
+    exact (((contMDiff_val_interior W).comp hf).comp (DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤))) x
   · have hcl : IsClosed ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) '' K') :=
       (hK'.image continuous_subtype_val).isClosed
     apply contMDiffAt_id.congr_of_eventuallyEq
@@ -127,7 +122,7 @@ theorem contMDiff_extendInterior_family {f : ℝ → W.pieceInterior ⊤ → W.p
     have hh : ContMDiff (𝓘(ℝ, ℝ).prod W.model) (𝓘(ℝ, ℝ).prod (𝓡 3)) ∞
         (fun z : U => ((z.1.1, k z) : ℝ × W.pieceInterior ⊤)) :=
       (contMDiff_fst.comp contMDiff_subtype_val).prodMk
-        ((contMDiff_id_toInterior W).comp hk')
+        ((DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤)).comp hk')
     have hfun : (fun z : U => extendInterior W (f z.1.1) z.1.2) =
         (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ∘
           (fun p : ℝ × W.pieceInterior ⊤ => f p.1 p.2) ∘
@@ -163,12 +158,6 @@ theorem mem_interior_of_mem_collarBand {x : W.Carrier} (hx : x ∈ P.collarBand 
     cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le
   exact mem_pieceInterior_of_isInteriorPoint
     (isInteriorPoint_of_height_pos (P.cusp.collar b) hpd (by linarith [hp.1]))
-
-theorem exists_smoothTransition_eq {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
-    ∃ t ∈ Icc (0 : ℝ) 1, Real.smoothTransition t = τ := by
-  have h := intermediate_value_Icc (zero_le_one' ℝ) Real.smoothTransition.continuous.continuousOn
-  rw [Real.smoothTransition.zero, Real.smoothTransition.one] at h
-  exact h hτ
 
 theorem cuspCore_relative_flow (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))

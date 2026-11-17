@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCircleFlow
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
 
@@ -28,7 +28,7 @@ local instance diskSmoothEdgeTorus : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :
 theorem exists_solidTorus_of_edgeCirclePiece {W : CompactCarrier.{u}} (P : EdgeCirclePiece W) :
     Nonempty (solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, 𝓡∂ 3⟯
       P.piece.Piece) := by
-  obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := exists_circleLiftFlow_of_boundary_submersion P.proj
+  obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := DifferentialGeometry.Topology.Manifold.exists_circleLiftFlow_of_boundary_submersion P.proj
     P.proj_smooth P.proj_submersion P.boundary_submersion
   let o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2 :=
     DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation

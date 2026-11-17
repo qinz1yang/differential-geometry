@@ -19270,6 +19270,7 @@ public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
 public import DifferentialGeometry.Geometry.Manifold.BundleRadialCollar
 public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
+public import DifferentialGeometry.Geometry.Manifold.Flow.AdditiveAction
 public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
@@ -24141,6 +24142,7 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
 public import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
 public import DifferentialGeometry.Topology.Manifold.Boundary.SublevelDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Boundary.Superlevel
+public import DifferentialGeometry.Topology.Manifold.BoundaryCircleFlow
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.AttachmentAtlas
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.AttachmentHomeomorph
@@ -24566,6 +24568,8 @@ public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Para
 public import DifferentialGeometry.Topology.Manifold.Involution.LocalLift
 public import DifferentialGeometry.Topology.Manifold.Involution.QuotientManifold
 public import DifferentialGeometry.Topology.Manifold.Involution.QuotientProjection
+public import DifferentialGeometry.Topology.Manifold.Isotopy.BallChart
+public import DifferentialGeometry.Topology.Manifold.Isotopy.BallTranslation
 public import DifferentialGeometry.Topology.Manifold.Isotopy.Extension
 public import DifferentialGeometry.Topology.Manifold.Isotopy.FibreStability
 public import DifferentialGeometry.Topology.Manifold.Isotopy.GraphMap
@@ -29262,6 +29266,7 @@ public import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDi
 public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
 public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDiskExamples
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalProjection
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalQuotientBall
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalSphereBall
 public import DifferentialGeometry.Topology.ThreeManifold.BallCapTrim
@@ -31121,6 +31126,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorus
 public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
 public import DifferentialGeometry.Topology.ThreeManifold.SphereSeparation
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleClassification
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleCohomology
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology

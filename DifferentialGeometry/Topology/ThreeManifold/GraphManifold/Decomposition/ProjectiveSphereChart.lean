@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ProjectiveHeight
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalProjection
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ theorem rp3Cover_injOn (x x' : sphereW.Carrier) (hx : 0 < sphereHeight x)
     (hx' : 0 < sphereHeight x') (h : rp3Cover x = rp3Cover x') : x = x' := by
   have h1 : SphericalSpaceFormGroup.antipodal.projection x.down =
       SphericalSpaceFormGroup.antipodal.projection x'.down := congrArg ULift.down h
-  rcases antipodal_orbit_cases x.down x'.down h1 with h2 | h2
+  rcases DifferentialGeometry.Topology.eq_or_eq_neg_of_antipodal_projection_eq x.down x'.down h1 with h2 | h2
   · exact ULift.ext (Subtype.ext h2.symm)
   · exfalso
     have h3 : sphereHeight x' = -sphereHeight x := by
@@ -34,21 +35,9 @@ theorem rp3Cover_injOn (x x' : sphereW.Carrier) (hx : 0 < sphereHeight x)
       rw [h2, inner_neg_left]
     linarith
 
-theorem antipodal_projection_neg (p : sphere (0 : E4) 1) :
-    SphericalSpaceFormGroup.antipodal.projection (-p) =
-      SphericalSpaceFormGroup.antipodal.projection p := by
-  have hmem : LinearIsometryEquiv.neg ℝ ∈ SphericalSpaceFormGroup.antipodal.group :=
-    Or.inr rfl
-  symm
-  refine (SphericalSpaceFormGroup.antipodal.projection_eq_iff _ _).2
-    ⟨⟨LinearIsometryEquiv.neg ℝ, hmem⟩, ?_⟩
-  refine Subtype.ext ?_
-  rw [Geometry.sphereDiffeo_coe]
-  exact rfl
-
 theorem rp3Cover_neg (x : sphereW.Carrier) :
     rp3Cover (ULift.up (-spherePoint x)) = rp3Cover x :=
-  congrArg ULift.up (antipodal_projection_neg (spherePoint x))
+  congrArg ULift.up (DifferentialGeometry.Topology.antipodal_projection_neg (spherePoint x))
 
 theorem sphereHeight_neg (x : sphereW.Carrier) :
     sphereHeight (ULift.up (-spherePoint x) : sphereW.Carrier) = -sphereHeight x := by

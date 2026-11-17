@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleLiftFieldApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCircleFlow
 
 @[expose] public section
 
@@ -38,7 +38,7 @@ theorem exists_circleLiftFlow_of_edgeCirclePiece {W : CompactCarrier.{u}}
       (∀ q, P.proj (Φ (2 * Real.pi) q) = P.proj q) ∧
       ∀ x, Φ (2 * Real.pi) (P.fibre x) ∈ range P.fibre := by
   obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ :=
-    @exists_circleLiftFlow_of_boundary_submersion P.piece.Piece _ P.piece.charts P.piece.manifold
+    @DifferentialGeometry.Topology.Manifold.exists_circleLiftFlow_of_boundary_submersion P.piece.Piece _ P.piece.charts P.piece.manifold
       P.piece.compact P.piece.hausdorff P.proj P.proj_smooth P.proj_submersion P.boundary_submersion
   have hper : ∀ q, P.proj (Φ (2 * Real.pi) q) = P.proj q := by
     intro q

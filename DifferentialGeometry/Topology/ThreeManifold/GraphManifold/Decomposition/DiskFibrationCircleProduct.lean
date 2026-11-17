@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCircleFlow
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
@@ -279,7 +280,7 @@ theorem contMDiff_liftFlowTurnInv_of_comp_isSmoothEmbedding {M : Type*} [Topolog
     have hgy : fibre (g q) = Φ (-(2 * Real.pi * σ q)) q := Function.invFun_eq hqo
     have hseam := hhi (σ q + 1) (g q) (by linarith [hqi.1, min_le_left ε 1])
     have hfK : fibre (K (σ q + 1) (g q)) = Φ (-(2 * Real.pi * (σ q + 1))) q := by
-      rw [← liftFlow_neg_apply hΦadd (2 * Real.pi) (fibre (K (σ q + 1) (g q))), hseam, hgy,
+      rw [← Diffeomorph.flow_neg_apply hΦadd (2 * Real.pi) (fibre (K (σ q + 1) (g q))), hseam, hgy,
         ← hΦadd]
       congr 2
       ring
@@ -320,7 +321,7 @@ theorem diskCircle_cut_returnMap {M : Type u} [TopologicalSpace M]
         (∀ x, fibre (μ x) = Φ (2 * Real.pi) (fibre x)) ∧
         μ.preservesOrientation DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation
           DifferentialGeometry.Topology.Manifold.closedDiskPositiveOrientation := by
-  obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := exists_circleLiftFlow_of_boundary_submersion p hp hsub hbd
+  obtain ⟨Φ, hΦ, hΦ0, hΦadd, hΦp⟩ := DifferentialGeometry.Topology.Manifold.exists_circleLiftFlow_of_boundary_submersion p hp hsub hbd
   have hinj : Injective fibre := hφ.isEmbedding.injective.of_comp
   obtain ⟨μ, hμ⟩ := exists_monodromy ι hι hΦ hΦadd hΦp hfibre_sm hinj hφ hrange
   exact ⟨Φ, hΦ, hΦadd, hΦp, μ, hμ, monodromy_preservesOrientation oM hp hΦ hΦ0 hΦadd hΦp

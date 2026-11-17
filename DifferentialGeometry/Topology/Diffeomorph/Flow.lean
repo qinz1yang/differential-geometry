@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Geometry.Manifold.Flow.AdditiveAction
 
 @[expose] public section
 
@@ -174,5 +175,13 @@ theorem exists_pos_compactSupportFlow_height
       (show (0 : ℝ) ∈ Set.Ioo (-δ) δ from ⟨by linarith, hδ⟩)
       (by rw [hzero]; exact (add_zero (g x)).symm)
   exact heq ht
+
+
+theorem flow_neg_apply {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanHalfSpace 3) M]
+    {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
+    (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) :
+    Φ (-t) (Φ t q) = q := by
+  rw [← hΦadd, neg_add_cancel, DifferentialGeometry.Geometry.Manifold.flow_zero hΦadd]
 
 end Diffeomorph
