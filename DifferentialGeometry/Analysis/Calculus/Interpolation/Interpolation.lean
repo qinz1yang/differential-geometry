@@ -43,7 +43,7 @@ theorem taylor {f f' f'' : ℝ → E} {a b M2 : ℝ}
     (left_mem_uIcc) (right_mem_uIcc)
   simpa [pow_two, mul_assoc] using this
 
-theorem landau_1d_aux {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
+theorem landau_inequality_aux {f f' f'' : ℝ → E} {a b M0 M2 : ℝ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
     (h0 : ∀ x ∈ Icc a b, ‖f x‖ ≤ M0) (h2 : ∀ x ∈ Icc a b, ‖f'' x‖ ≤ M2)
@@ -118,7 +118,7 @@ theorem landau_opt {D M0 M2 ℓ : ℝ} (hℓ : 0 < ℓ) (hM0 : 0 ≤ M0) (hM2 : 
       rw [e] at this
       linarith
 
-theorem landau_1d {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
+theorem landau_inequality {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
     (hf' : ∀ x ∈ Icc a b, HasDerivWithinAt f' (f'' x) (Icc a b) x)
     (h0 : ∀ x ∈ Icc a b, ‖f x‖ ≤ M0) (h2 : ∀ x ∈ Icc a b, ‖f'' x‖ ≤ M2) :
@@ -127,7 +127,7 @@ theorem landau_1d {f f' f'' : ℝ → E} {a b M0 M2 : ℝ} (hab : a < b)
   have ha : a ∈ Icc a b := ⟨le_rfl, hab.le⟩
   exact landau_opt (sub_pos.2 hab) ((norm_nonneg _).trans (h0 a ha))
     ((norm_nonneg _).trans (h2 a ha))
-    (fun h hh hh2 => landau_1d_aux hf hf' h0 h2 hx hh hh2)
+    (fun h hh hh2 => landau_inequality_aux hf hf' h0 h2 hx hh hh2)
 
 end OneD
 

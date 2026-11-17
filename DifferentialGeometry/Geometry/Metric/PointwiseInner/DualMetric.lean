@@ -363,7 +363,7 @@ lemma separableFormAt_update_smul
   rw [h_inner_smul]
   ring
 
-noncomputable def lowerAllUpperIndicesML
+noncomputable def lowerAllUpperIndicesMultilinearMap
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) :
     MultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ := by
@@ -414,18 +414,18 @@ noncomputable def lowerAllUpperIndicesML
 private lemma lowerAllUpperIndicesML_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    lowerAllUpperIndicesML (I := I) (M := M) g r s x T v =
+    lowerAllUpperIndicesMultilinearMap (I := I) (M := M) g r s x T v =
       T (separableFormAt (I := I) (M := M) g x r
           (fun i : Fin r => v (Fin.castAdd s i)))
         (fun j : Fin s => v (Fin.natAdd r j)) := by
   classical
-  unfold lowerAllUpperIndicesML
+  unfold lowerAllUpperIndicesMultilinearMap
   rfl
 
-lemma lowerAllUpperIndicesML_norm_bound
+lemma lowerAllUpperIndicesMultilinearMap_norm_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    ‖lowerAllUpperIndicesML (I := I) (M := M) g r s x T v‖
+    ‖lowerAllUpperIndicesMultilinearMap (I := I) (M := M) g r s x T v‖
       ≤ (‖T‖ * ∏ _i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖) *
         ∏ j : Fin (r + s), ‖v j‖ := by
   classical
@@ -476,49 +476,49 @@ lemma lowerAllUpperIndicesML_norm_bound
     _ = (‖T‖ * ∏ i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖) *
           ∏ j : Fin (r + s), ‖v j‖ := by rw [← hsplit]
 
-noncomputable def lowerAllUpperIndicesCMLM
+noncomputable def lowerAllUpperIndicesContinuousMultilinearMap
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) :
     ContinuousMultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ :=
-  (lowerAllUpperIndicesML (I := I) (M := M) g r s x T).mkContinuous
+  (lowerAllUpperIndicesMultilinearMap (I := I) (M := M) g r s x T).mkContinuous
     (‖T‖ * ∏ _i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖)
-    (lowerAllUpperIndicesML_norm_bound (I := I) (M := M) g r s x T)
+    (lowerAllUpperIndicesMultilinearMap_norm_bound (I := I) (M := M) g r s x T)
 
 @[simp]
 private lemma lowerAllUpperIndicesCMLM_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T v =
+    lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T v =
       T (separableFormAt (I := I) (M := M) g x r
           (fun i : Fin r => v (Fin.castAdd s i)))
         (fun j : Fin s => v (Fin.natAdd r j)) := by
-  unfold lowerAllUpperIndicesCMLM
-  change (lowerAllUpperIndicesML (I := I) (M := M) g r s x T) v = _
+  unfold lowerAllUpperIndicesContinuousMultilinearMap
+  change (lowerAllUpperIndicesMultilinearMap (I := I) (M := M) g r s x T) v = _
   rw [lowerAllUpperIndicesML_apply]
 
-lemma lowerAllUpperIndicesCMLM_zero
+lemma lowerAllUpperIndicesContinuousMultilinearMap_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
-    lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x 0 = 0 := by
+    lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x 0 = 0 := by
   refine ContinuousMultilinearMap.ext ?_
   intro v
   rw [lowerAllUpperIndicesCMLM_apply, zero_apply]
   rfl
 
-lemma lowerAllUpperIndicesCMLM_add
+lemma lowerAllUpperIndicesContinuousMultilinearMap_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T₁ T₂ : TensorRSModel r s ℝ E) :
-    lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x (T₁ + T₂) =
-      lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T₁ +
-        lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T₂ := by
+    lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x (T₁ + T₂) =
+      lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T₁ +
+        lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T₂ := by
   refine ContinuousMultilinearMap.ext ?_
   intro v
   simp [add_apply]
 
-lemma lowerAllUpperIndicesCMLM_smul
+lemma lowerAllUpperIndicesContinuousMultilinearMap_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (c : ℝ) (T : TensorRSModel r s ℝ E) :
-    lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x (c • T) =
-      c • lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T := by
+    lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x (c • T) =
+      c • lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T := by
   refine ContinuousMultilinearMap.ext ?_
   intro v
   simp [smul_apply, smul_apply]
@@ -527,29 +527,29 @@ noncomputable def lowerAllUpperIndicesAddHom
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
     (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) →+
       ContinuousMultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ where
-  toFun := fun T => lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T
-  map_zero' := lowerAllUpperIndicesCMLM_zero
+  toFun := fun T => lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T
+  map_zero' := lowerAllUpperIndicesContinuousMultilinearMap_zero
     (I := I) (M := M) g r s x
   map_add' := fun T₁ T₂ =>
-    lowerAllUpperIndicesCMLM_add (I := I) (M := M) g r s x T₁ T₂
+    lowerAllUpperIndicesContinuousMultilinearMap_add (I := I) (M := M) g r s x T₁ T₂
 
-lemma lowerAllUpperIndicesCMLM_norm_bound
+lemma lowerAllUpperIndicesContinuousMultilinearMap_norm_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) :
-    ‖lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T‖
+    ‖lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T‖
       ≤ (∏ _i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖) * ‖T‖ := by
   refine ContinuousMultilinearMap.opNorm_le_bound ?_ ?_
   · exact mul_nonneg (Finset.prod_nonneg
       (fun _ _ => norm_nonneg _)) (norm_nonneg _)
   · intro v
-    have h := lowerAllUpperIndicesML_norm_bound
+    have h := lowerAllUpperIndicesMultilinearMap_norm_bound
       (I := I) (M := M) g r s x T v
     have heval :
-        ‖lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T v‖ =
-          ‖lowerAllUpperIndicesML (I := I) (M := M) g r s x T v‖ := by
+        ‖lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T v‖ =
+          ‖lowerAllUpperIndicesMultilinearMap (I := I) (M := M) g r s x T v‖ := by
       rw [lowerAllUpperIndicesCMLM_apply, lowerAllUpperIndicesML_apply]
     rw [heval]
-    calc ‖lowerAllUpperIndicesML (I := I) (M := M) g r s x T v‖
+    calc ‖lowerAllUpperIndicesMultilinearMap (I := I) (M := M) g r s x T v‖
         ≤ (‖T‖ * ∏ _i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖) *
             ∏ j : Fin (r + s), ‖v j‖ := h
       _ = (∏ _i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖) * ‖T‖ *
@@ -559,13 +559,13 @@ noncomputable def lowerAllUpperIndices
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
     (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) →L[ℝ]
       ContinuousMultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ where
-  toFun := fun T => lowerAllUpperIndicesCMLM (I := I) (M := M) g r s x T
-  map_add' := lowerAllUpperIndicesCMLM_add (I := I) (M := M) g r s x
-  map_smul' := lowerAllUpperIndicesCMLM_smul (I := I) (M := M) g r s x
+  toFun := fun T => lowerAllUpperIndicesContinuousMultilinearMap (I := I) (M := M) g r s x T
+  map_add' := lowerAllUpperIndicesContinuousMultilinearMap_add (I := I) (M := M) g r s x
+  map_smul' := lowerAllUpperIndicesContinuousMultilinearMap_smul (I := I) (M := M) g r s x
   cont := AddMonoidHomClass.continuous_of_bound
     (lowerAllUpperIndicesAddHom (I := I) (M := M) g r s x)
     (∏ i : Fin r, ‖modelInnerAt (I := I) (M := M) g x‖) (fun T =>
-      (lowerAllUpperIndicesCMLM_norm_bound
+      (lowerAllUpperIndicesContinuousMultilinearMap_norm_bound
         (I := I) (M := M) g r s x T).trans_eq (by ring))
 
 @[simp]

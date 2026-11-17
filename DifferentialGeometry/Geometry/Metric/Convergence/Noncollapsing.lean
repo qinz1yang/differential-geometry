@@ -74,55 +74,55 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedNCNLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedNCNLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedNCNLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedNCNLimitC1 : IsManifold I 1 L.M :=
+local instance pointedNoncollapsingLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedNoncollapsingLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedNoncollapsingLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedNoncollapsingLimitC1 : IsManifold I 1 L.M :=
   IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-local instance pointedNCNLimitT2 : T2Space L.M := L.t2
-local instance pointedNCNLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+local instance pointedNoncollapsingLimitT2 : T2Space L.M := L.t2
+local instance pointedNoncollapsingLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-local instance pointedNCNSequenceTermTopology (k : ℕ) :
+local instance pointedNoncollapsingSequenceTermTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedNCNSequenceTermCharted (k : ℕ) :
+local instance pointedNoncollapsingSequenceTermCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedNCNSequenceTermSmooth (k : ℕ) :
+local instance pointedNoncollapsingSequenceTermSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedNCNSequenceTermC1 (k : ℕ) :
+local instance pointedNoncollapsingSequenceTermC1 (k : ℕ) :
     IsManifold I 1 (X.obj k).M :=
   IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-local instance pointedNCNSequenceTermT2 (k : ℕ) :
+local instance pointedNoncollapsingSequenceTermT2 (k : ℕ) :
     T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedNCNSequenceTermSigma (k : ℕ) :
+local instance pointedNoncollapsingSequenceTermSigma (k : ℕ) :
     SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
 
-local instance pointedNCNSourceTopology (k : ℕ) :
+local instance pointedNoncollapsingSourceTopology (k : ℕ) :
     TopologicalSpace (MetricSourceDomain (I := I) Φ k) := metricSourceDomainTopology Φ k
-local instance pointedNCNSourceCharted (k : ℕ) :
+local instance pointedNoncollapsingSourceCharted (k : ℕ) :
     ChartedSpace H (MetricSourceDomain (I := I) Φ k) := metricSourceDomainChartedSpace Φ k
-local instance pointedNCNSourceSmooth (k : ℕ) :
+local instance pointedNoncollapsingSourceSmooth (k : ℕ) :
     IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := metric_source_domain_smooth Φ k
-local instance pointedNCNSourceC1 (k : ℕ) :
+local instance pointedNoncollapsingSourceC1 (k : ℕ) :
     IsManifold I 1 (MetricSourceDomain (I := I) Φ k) :=
   IsManifold.of_le (I := I) (M := MetricSourceDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedNCNSourceT2 (k : ℕ) :
+local instance pointedNoncollapsingSourceT2 (k : ℕ) :
     T2Space (MetricSourceDomain (I := I) Φ k) := metric_source_domain_t2 Φ k
-local instance pointedNCNSourceSigma (k : ℕ) :
+local instance pointedNoncollapsingSourceSigma (k : ℕ) :
     SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) :=
   metric_source_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Φ k)
 
-local instance pointedNCNTargetTopology (k : ℕ) :
+local instance pointedNoncollapsingTargetTopology (k : ℕ) :
     TopologicalSpace (MetricTargetDomain (I := I) Φ k) := metricTargetDomainTopology Φ k
-local instance pointedNCNTargetCharted (k : ℕ) :
+local instance pointedNoncollapsingTargetCharted (k : ℕ) :
     ChartedSpace H (MetricTargetDomain (I := I) Φ k) := metricTargetDomainChartedSpace Φ k
-local instance pointedNCNTargetSmooth (k : ℕ) :
+local instance pointedNoncollapsingTargetSmooth (k : ℕ) :
     IsManifold I ∞ (MetricTargetDomain (I := I) Φ k) := metric_target_domain_smooth Φ k
-local instance pointedNCNTargetC1 (k : ℕ) :
+local instance pointedNoncollapsingTargetC1 (k : ℕ) :
     IsManifold I 1 (MetricTargetDomain (I := I) Φ k) :=
   IsManifold.of_le (I := I) (M := MetricTargetDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedNCNTargetT2 (k : ℕ) :
+local instance pointedNoncollapsingTargetT2 (k : ℕ) :
     T2Space (MetricTargetDomain (I := I) Φ k) := metric_target_domain_t2 Φ k
-local instance pointedNCNTargetSigma (k : ℕ) :
+local instance pointedNoncollapsingTargetSigma (k : ℕ) :
     SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
   metric_target_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Φ k)
 

@@ -56,7 +56,7 @@ theorem metricTrace_input_vec2_eq_vec4 {x : M}
   funext a
   fin_cases a <;> rfl
 
-def freezeHead03Slots
+def freezeFirstThreeSlots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -65,11 +65,11 @@ def freezeHead03Slots
   | ⟨1, _⟩ => coordinateFrameAt (I := I) x₀ (σ 0)
   | ⟨2, _⟩ => coordinateFrameAt (I := I) x₀ (σ 1)
 
-theorem freezeHead03Slots_vec3
+theorem freezeFirstThreeSlots_vec3
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y) =
+    (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y) =
       vec3 (I := I) (Y y)
         (coordinateFrameAt (I := I) x₀ (σ 0) y)
         (coordinateFrameAt (I := I) x₀ (σ 1) y) := by
@@ -97,10 +97,10 @@ noncomputable def freezeHeadFieldOfRankThree
   have hcoeff :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          A y (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y))
+          A y (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y))
         x₀ := by
     let v : Fin 3 -> (y : M) -> TangentSpace I y :=
-      fun q y => freezeHead03Slots (I := I) x₀ σ Y q y
+      fun q y => freezeFirstThreeSlots (I := I) x₀ σ Y q y
     have hv : ∀ q : Fin 3,
         ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
           (fun y : M =>
@@ -132,13 +132,13 @@ noncomputable def freezeHeadFieldOfRankThree
         (TangentSpace I : M -> Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y)
+    A y (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y)
   change (tensor0SSpaceFiberContinuousLinearEquiv
       (I := I) (M := M) 2 y (F y)).compContinuousLinearMap
       (fun _ : Fin 2 =>
         (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 3 => freezeHead03Slots (I := I) x₀ σ Y q y)
+    A y (fun q : Fin 3 => freezeFirstThreeSlots (I := I) x₀ σ Y q y)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change F y (fun a : Fin 2 =>
       (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y
@@ -187,7 +187,7 @@ noncomputable def freezeHeadFieldOfRankThree
             (coordinateFrameAt (I := I) x₀ (σ 1) y)))
   rw [continuousMultilinearCurryLeftEquiv_apply]
   rw [metricTrace_finCons_vec2_eq_vec3]
-  rw [freezeHead03Slots_vec3]
+  rw [freezeFirstThreeSlots_vec3]
   rfl
 
 @[simp] theorem freezeHeadFieldOfRankThree_apply
@@ -201,7 +201,7 @@ noncomputable def freezeHeadFieldOfRankThree
   unfold freezeHeadFieldOfRankThree
   rfl
 
-def freezeTail04Slots
+def freezeLastFourSlots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -211,11 +211,11 @@ def freezeTail04Slots
   | ⟨2, _⟩ => fun y => Y y
   | ⟨3, _⟩ => fun y => Z y
 
-theorem freezeTail04Slots_vec4
+theorem freezeLastFourSlots_vec4
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y) =
+    (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y) =
       vec4 (I := I)
         (coordinateFrameAt (I := I) x₀ (σ 0) y)
         (coordinateFrameAt (I := I) x₀ (σ 1) y)
@@ -245,10 +245,10 @@ noncomputable def freezeTailFieldOfRankFour
   have hcoeff :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          A y (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y))
+          A y (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y))
         x₀ := by
     let v : Fin 4 -> (y : M) -> TangentSpace I y :=
-      fun q y => freezeTail04Slots (I := I) x₀ σ Y Z q y
+      fun q y => freezeLastFourSlots (I := I) x₀ σ Y Z q y
     have hv : ∀ q : Fin 4,
         ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
           (fun y : M =>
@@ -281,13 +281,13 @@ noncomputable def freezeTailFieldOfRankFour
         (TangentSpace I : M -> Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y)
   change (tensor0SSpaceFiberContinuousLinearEquiv
       (I := I) (M := M) 2 y (F y)).compContinuousLinearMap
       (fun _ : Fin 2 =>
         (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeTail04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeLastFourSlots (I := I) x₀ σ Y Z q y)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change F y (fun a : Fin 2 =>
       (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y
@@ -326,7 +326,7 @@ noncomputable def freezeTailFieldOfRankFour
   rw [hslot]
   rw [freezeFirstTwo0S_apply]
   rw [metricTrace_input_vec2_eq_vec4]
-  rw [freezeTail04Slots_vec4]
+  rw [freezeLastFourSlots_vec4]
 
 @[simp] theorem freezeTailFieldOfRankFour_apply
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -339,7 +339,7 @@ noncomputable def freezeTailFieldOfRankFour
   unfold freezeTailFieldOfRankFour
   rfl
 
-def freezeMiddle04Slots
+def freezeMiddleFourSlots
     (x₀ : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
@@ -349,11 +349,11 @@ def freezeMiddle04Slots
   | ⟨2, _⟩ => fun y => Z y
   | ⟨3, _⟩ => coordinateFrameAt (I := I) x₀ (σ 1)
 
-theorem freezeMiddle04Slots_vec4
+theorem freezeMiddleFourSlots_vec4
     (x₀ y : M) (σ : Fin 2 -> CoordinateIdx (𝕜 := Real) E)
     (Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _)) :
-    (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y) =
+    (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y) =
       vec4 (I := I)
         (coordinateFrameAt (I := I) x₀ (σ 0) y)
         (Y y) (Z y)
@@ -384,10 +384,10 @@ noncomputable def freezeMiddleFieldOfRankFour
   have hcoeff :
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M =>
-          A y (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y))
+          A y (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y))
         x₀ := by
     let v : Fin 4 -> (y : M) -> TangentSpace I y :=
-      fun q y => freezeMiddle04Slots (I := I) x₀ σ Y Z q y
+      fun q y => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y
     have hv : ∀ q : Fin 4,
         ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
           (fun y : M =>
@@ -420,13 +420,13 @@ noncomputable def freezeMiddleFieldOfRankFour
         (TangentSpace I : M -> Type _)) x₀
       ⟨y, F y⟩).2)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y)
   change (tensor0SSpaceFiberContinuousLinearEquiv
       (I := I) (M := M) 2 y (F y)).compContinuousLinearMap
       (fun _ : Fin 2 =>
         (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y)
       (fun a : Fin 2 => b (σ a)) =
-    A y (fun q : Fin 4 => freezeMiddle04Slots (I := I) x₀ σ Y Z q y)
+    A y (fun q : Fin 4 => freezeMiddleFourSlots (I := I) x₀ σ Y Z q y)
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   change F y (fun a : Fin 2 =>
       (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real y
@@ -466,7 +466,7 @@ noncomputable def freezeMiddleFieldOfRankFour
   rw [freezeFirstTwo0S_apply]
   rw [Tensor0SSpace.domDomCongr_apply]
   rw [metricTrace_input_vec2_eq_vec4]
-  rw [freezeMiddle04Slots_vec4]
+  rw [freezeMiddleFourSlots_vec4]
   congr 1
   funext q
   fin_cases q <;> simp [covariantFourTracePerm, DifferentialGeometry.Geometry.Curvature.vec4]

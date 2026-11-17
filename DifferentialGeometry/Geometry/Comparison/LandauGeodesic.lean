@@ -110,7 +110,7 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
       exact (B (γ t)).map_update_zero _ a
     rw [Finset.sum_eq_zero (fun a _ => hz a), add_zero, hXt t] at h
     exact h.hasDerivWithinAt
-  have key := landau_1d (E := ℝ) hℓ hf hf' (M0 := α) (M2 := β)
+  have key := landau_inequality (E := ℝ) hℓ hf hf' (M0 := α) (M2 := β)
     (fun t ht => by simpa [Real.norm_eq_abs] using h0 t ht)
     (fun t ht => by simpa [Real.norm_eq_abs] using h2 t ht) 0 ⟨le_rfl, hℓ.le⟩
   simpa [Real.norm_eq_abs] using key

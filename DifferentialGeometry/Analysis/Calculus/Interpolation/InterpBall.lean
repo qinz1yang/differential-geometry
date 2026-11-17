@@ -86,7 +86,7 @@ theorem landau_step {f : E → F} {U : Set E} (hU : IsOpen U) {n : ℕ}
           = ‖iteratedFDeriv ℝ (n + 2) f (x + s • v)‖ * (‖v‖ * ‖v‖) := by ring
         _ ≤ M2 * 1 := mul_le_mul a1 a2 (mul_nonneg (norm_nonneg v) (norm_nonneg v)) hM2
         _ = M2 := mul_one _
-    have := landau_1d (a := -r) (b := r) (by linarith) hφ hφ' (fun s hs => h0 _ (hd s hs)) h2'
+    have := landau_inequality (a := -r) (b := r) (by linarith) hφ hφ' (fun s hs => h0 _ (hd s hs)) h2'
       0 ⟨by linarith, hr.le⟩
     have e : r - -r = 2 * r := by ring
     rw [e] at this
