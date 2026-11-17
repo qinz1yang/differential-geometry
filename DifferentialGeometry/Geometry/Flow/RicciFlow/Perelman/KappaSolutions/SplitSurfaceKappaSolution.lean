@@ -102,8 +102,8 @@ theorem splitSurface_noncollapsed_all_scales {kappa : ℝ}
       metricRm04_apply, SolutionOn.family] using hRm z hz
   have ht : (time : ℝ) ≤ 0 := by simpa using time.property
   have hvolume := Geometry.Comparison.Volume.noncollapsed_factor_of_product
-    (F.S.family.metric (time : ℝ)) hdim (G.S.family.metric (time : ℝ))
-    Phi (hproduct (time : ℝ) ht) kappa hF.kappa_pos.le hbase
+    (F.S.family.metric (time : ℝ)) kappa (G.S.family.metric (time : ℝ))
+    Phi (hproduct (time : ℝ) ht) hbase
     B.center B.radius B.radius_pos hsurface
   change ENNReal.ofReal (kappa / 2) * ENNReal.ofReal B.radius ^
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) ≤

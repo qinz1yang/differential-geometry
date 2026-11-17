@@ -56,7 +56,16 @@ theorem hvol_of_traced_seed (H : ℕ → ObservedHistory.{u})
   set j : ℕ := ⌈3 * max r r₀⌉₊ with hj
   set g := (H n).stageMetric ((H n).activeStage (t n)) (t n) with hg
   refine hall ((H n).stageAt (t n)).Carrier (scaleMetric (lam n) (hlam n) g) (y n)
-    (seed_volume_scaleMetric g (hlam n) (y n) hr₀ hw hs) ?_
+    (by
+      have hfr : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+      have hsq : Real.sqrt (lam n) ≠ 0 := (Real.sqrt_pos.mpr (hlam n)).ne'
+      have key := (Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff g (lam n) (hlam n) (y n)
+        (r₀ / Real.sqrt (lam n)) (ENNReal.ofReal w)).mpr (by
+          rw [hfr, ← ENNReal.ofReal_pow (div_nonneg hr₀.le (Real.sqrt_nonneg _)),
+            ← ENNReal.ofReal_mul hw.le]
+          exact hs)
+      rw [mul_div_cancel₀ r₀ hsq, hfr, ← ENNReal.ofReal_pow hr₀.le, ← ENNReal.ofReal_mul hw.le] at key
+      exact key) ?_
   intro x hx
   have hl : 0 < lam n := hlam n
   have hsq : Real.sqrt (lam n) ≠ 0 := (Real.sqrt_pos.mpr hl).ne'

@@ -193,7 +193,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
     exact (hDb _).comp (hcapUb x)
   have hcapval : ∀ x, (cap' x : X.Q.Carrier) = X.capping.cap J x := fun _ => rfl
   have hbdf : ∀ q, (𝓡∂ 3).IsBoundaryPoint q ↔ f q ∈ c '' Metric.sphere 0 1 := fun _ =>
-    isBoundaryPoint_iff_mem_image_sphere c hf hc1 hrange
+    isBoundaryPoint_iff_mem_image_sphere hf hc1 hrange
   have hLcap : ∀ q, L.map q ∈ range (X.capping.cap J) ↔ (𝓡∂ 3).IsBoundaryPoint q := fun _ =>
     X.liftPiece_mem_range_cap_iff j hside hbd
   have hcapcore : ∀ x, X.capping.cap J x ∈ range L.map → ‖x.val‖ = 1 := by
@@ -216,7 +216,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
     have hfq : f q ∈ range f := ⟨q, rfl⟩
     rw [hrange] at hfq
     exact hfq ⟨w, mem_ball_zero_iff.mpr (lt_of_not_ge hlt), hqw.symm⟩
-  obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_comp_inv c hf hc1 hrange g hg hgi hgb
+  obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_comp_inv c hc1 hf hrange g hg hgi hgb
   obtain ⟨F₀, hF₀, hF₀i, hF₀b, hF₀q⟩ := PartialDiffeomorph.exists_shellLift c hf hc hrange g hg hgi hgb
   obtain ⟨G₀, hG₀s, hG₀eq⟩ := exists_ballChart_of_closedCell_bijective cap' hcap' hcap'i hcap'b
   have hF₀r : ∀ p, ‖PartialDiffeomorph.shellRadial p‖ ≤ 2 := fun p => (PartialDiffeomorph.norm_shellRadial_le p).trans (by norm_num)
