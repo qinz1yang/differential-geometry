@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedVolumeScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -163,7 +166,7 @@ theorem exists_metric_model_at_lipschitz_modified_scale (hdim : Module.finrank �
   obtain ⟨w₀, hw₀, htail⟩ := exists_metric_model_tail (I := I) hdim hσ hσ1 hΛ
   refine ⟨w₀, hw₀, fun w hw hww hwc X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [htail w hw hww hwc X g hmetric α hα hstand,
-    eventually_exists_lipschitz_modifiedScale hdim g hmetric hα hstand hΛ hw hwc]
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_exists_lipschitz_modifiedScale hdim g hmetric hα hstand hΛ hw hwc]
     with i hmodel hscale
   obtain ⟨ρ, hlip, hbounds⟩ := hscale
   refine ⟨ρ, hlip.weaken (Real.toNNReal_le_toNNReal (by linarith)), fun p => ?_⟩

@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Topology.Manifold.ClosedOriented
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -76,7 +79,7 @@ theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
   obtain ⟨hr, -, hbefore⟩ := firstVolumeScale_spec g hdim p hw hwc
   have hvol := ballVolume_firstVolumeScale g hdim p hw hwc
   refine ⟨hfin, hR, hr,
-    ballVolume_div_cube_le_of_le_curvatureRadius (R := (curvatureRadius g p).toReal) g hg hdim p hR
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ballVolume_div_cube_le_of_le_curvatureRadius (R := (curvatureRadius g p).toReal) g hg hdim p hR
       hRp,
     fun hlt => (lt_div_iff₀ (pow_pos hR 3)).mpr (hbefore _ hR hlt), fun hle => ?_,
     fun hle hle2 => ?_⟩
@@ -87,10 +90,10 @@ theorem curvatureScale_ballVolume_bounds (g : SmoothRiemannianMetric I M)
     have hRp' : ENNReal.ofReal (2 * ((curvatureRadius g p).toReal / 2)) ≤ curvatureRadius g p := by
       rw [htwo]
       exact hRp
-    have h := ballVolume_twice_scale_le_of_le_curvatureRadius (w := w) (r := firstVolumeScale g p w)
+    have h := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_twice_scale_le_of_le_curvatureRadius (w := w) (r := firstVolumeScale g p w)
       (ρ := (curvatureRadius g p).toReal / 2) g hg hdim p hw hr (half_pos hR) hle' hvol hRp'
     rwa [htwo] at h
-  · exact (ballVolume_scale_lower_of_le_curvatureRadius (w := w) (u := firstVolumeScale g p w)
+  · exact (DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_scale_lower_of_le_curvatureRadius (w := w) (u := firstVolumeScale g p w)
       (ρ := (curvatureRadius g p).toReal) g hg hdim p hw hr hR hle2 hvol
       ((ENNReal.ofReal_le_ofReal hle).trans hRp)).2
 
@@ -122,7 +125,7 @@ theorem volumeCollapsedAtCurvatureScale_of_firstVolumeScale_le (g : SmoothRieman
   have hRp' : ENNReal.ofReal (2 * (R / 2)) ≤ curvatureRadius g p := by
     rw [htwo]
     exact hRp.ge
-  have h := ballVolume_twice_scale_le_of_le_curvatureRadius (w := w) (r := firstVolumeScale g p w)
+  have h := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_twice_scale_le_of_le_curvatureRadius (w := w) (r := firstVolumeScale g p w)
     (ρ := R / 2) g hg hdim p hw (firstVolumeScale_spec g hdim p hw hwc).1 (half_pos hR) hle'
     (ballVolume_firstVolumeScale g hdim p hw hwc) hRp'
   rw [htwo, div_le_iff₀ (pow_pos hR 3)] at h

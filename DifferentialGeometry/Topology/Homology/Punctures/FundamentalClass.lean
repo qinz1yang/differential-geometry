@@ -2,11 +2,19 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Bockstein
 public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+public import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
+public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
+public import DifferentialGeometry.Topology.Homology.Punctures.Euclidean
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+public import DifferentialGeometry.Topology.Manifold.Background
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 
 @[expose] public section
 
 open CategoryTheory Limits
-open scoped ContinuousMap
+open scoped ContinuousMap Manifold ContDiff
 
 noncomputable section
 
@@ -120,6 +128,63 @@ theorem isZero_singularHomology_compl_singleton_integerCoefficients (hn : 2 ≤ 
   (acyclic_compl_singleton_integerCoefficients hn e c).1 (n - 1) (by omega)
 
 end charted
+
+section LocalizationCriteria
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M]
+
+omit [IsManifold ThreeModel ∞ M] in
+theorem localizationBijective_iff_surjective_and_subsingleton_punctured
+    (x : M) :
+    Function.Bijective (absoluteToRelative M ({x}ᶜ) 3) ↔
+      Function.Surjective (absoluteToRelative M ({x}ᶜ) 3) ∧
+        Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) :=
+  ⟨fun h => ⟨h.2,
+      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
+        x).mpr h.1⟩,
+    fun h => ⟨
+      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
+        x).mp h.2, h.1⟩⟩
+
+theorem localizationInjective_connected_of_noncompactThreeManifoldTopHomologyVanishing
+    [T2Space M] [ConnectedSpace M]
+    (h : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :
+    Function.Injective (fun w : IntegralHomology M 3 =>
+      fun x : M => absoluteToRelative M ({x}ᶜ) 3 w) := by
+  let x₀ : M := Classical.arbitrary M
+  have hsub :=
+    ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+      h x₀
+  intro w w' hww
+  exact absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ hsub (congrFun hww x₀)
+
+theorem localizationInjective_of_subsingleton_topHomology {M : Type u} [TopologicalSpace M]
+    (h : Subsingleton (IntegralHomology M 3)) :
+    Function.Injective (fun w : IntegralHomology M 3 =>
+      fun x : M => absoluteToRelative M ({x}ᶜ) 3 w) :=
+  fun w w' _ => h.allEq w w'
+
+theorem not_forall_surjective_absoluteToRelative_of_manifold_t2 :
+    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      [IsManifold ThreeModel ∞ M] [T2Space M] (x : M),
+      Function.Surjective (absoluteToRelative M ({x}ᶜ) 3)) :=
+  fun h => not_surjective_absoluteToRelative_threeSpace_compl_origin (h ThreeSpace 0)
+
+theorem not_forall_injective_absoluteToRelative_compl_singleton_of_compactSpace :
+    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] (x₀ : M),
+      Function.Injective (absoluteToRelative M ({x₀}ᶜ) 3)) := by
+  intro h
+  exact ThreeManifold.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion
+    sphereThreeNorth
+    ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
+      (M := SphereThree ⊕ SphereThree) (Sum.inl sphereThreeNorth)).mpr
+      (h (SphereThree ⊕ SphereThree) (Sum.inl sphereThreeNorth)))
+
+end LocalizationCriteria
 
 end DifferentialGeometry.Topology.SingularPair
 

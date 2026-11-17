@@ -28,18 +28,6 @@ def ClosedConnectedFundamentalClassLocalizationBijective : Prop :=
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
-omit [IsManifold ThreeModel ∞ M] in
-theorem localizationBijective_iff_surjective_and_subsingleton_punctured (x : M) :
-    Function.Bijective (absoluteToRelative M ({x}ᶜ) 3) ↔
-      Function.Surjective (absoluteToRelative M ({x}ᶜ) 3) ∧
-        Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) :=
-  ⟨fun h => ⟨h.2,
-      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x).mpr h.1⟩,
-    fun h => ⟨
-      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x).mp h.2, h.1⟩⟩
-
 theorem closedConnectedFundamentalClassLocalizationBijective_of_surjective_of_noncompactVanishing
     (hsurj : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
@@ -147,13 +135,6 @@ theorem not_exists_injective_absoluteToRelative_compl_singleton_sum_sphereThree 
   · exact not_injective_absoluteToRelative_compl_singleton_sum_inl a hx
   · exact not_injective_absoluteToRelative_compl_singleton_sum_inr b hx
 
-theorem not_forall_injective_absoluteToRelative_compl_singleton_of_compactSpace :
-    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] (x₀ : M),
-      Function.Injective (absoluteToRelative M ({x₀}ᶜ) 3)) :=
-  fun h => not_injective_absoluteToRelative_compl_singleton_sum_inl sphereThreeNorth
-    (h (SphereThree ⊕ SphereThree) (Sum.inl sphereThreeNorth))
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
@@ -162,7 +143,6 @@ run_cmd do
   let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
   let decls : List String :=
     ["ClosedConnectedFundamentalClassLocalizationBijective",
-      "localizationBijective_iff_surjective_and_subsingleton_punctured",
       "closedConnectedFundamentalClassLocalizationBijective_of_surjective_of_noncompactVanishing",
       "closedConnectedFundamentalClassLocalizationBijective_of_connectingInput",
       "exists_unique_fundamentalClass_of_localizationBijective",
@@ -172,8 +152,7 @@ run_cmd do
       "not_subsingleton_integralHomology_three_compl_singleton_sum_inr",
       "not_injective_absoluteToRelative_compl_singleton_sum_inl",
       "not_injective_absoluteToRelative_compl_singleton_sum_inr",
-      "not_exists_injective_absoluteToRelative_compl_singleton_sum_sphereThree",
-      "not_forall_injective_absoluteToRelative_compl_singleton_of_compactSpace"]
+      "not_exists_injective_absoluteToRelative_compl_singleton_sum_sphereThree"]
   for s in decls do
     let n := ns.str s
     let axs ← Lean.collectAxioms n

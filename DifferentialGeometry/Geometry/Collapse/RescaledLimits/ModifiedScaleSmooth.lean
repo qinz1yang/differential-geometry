@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LipschitzSmoothing
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedVolumeScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -56,7 +58,7 @@ theorem eventually_exists_smooth_modifiedScale (hdim : Module.finrank ℝ E = 3)
       LipschitzWith (Real.toNNReal Λ) ρ ∧ ∀ p : X i, 0 < ρ p ∧
         firstVolumeScale (g i) p w / 2 < ρ p ∧
         ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) := by
-  filter_upwards [eventually_exists_lipschitz_modifiedScale hdim g hmetric hα hstand hΛ hw hwc]
+  filter_upwards [DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_exists_lipschitz_modifiedScale hdim g hmetric hα hstand hΛ hw hwc]
     with i hi
   obtain ⟨f, hf, hbounds⟩ := hi
   rcases isEmpty_or_nonempty (X i) with hX | hX

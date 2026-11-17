@@ -9276,6 +9276,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelRiccati
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedVolumeScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartJets
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartSmoothness
@@ -9316,9 +9317,11 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.RelativeBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
+public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import DifferentialGeometry.Geometry.Comparison.Volume.RicciBoundedFiniteScaleCover
 public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
 public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
+public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledVolumeLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Continuity
@@ -19317,6 +19320,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
 public import DifferentialGeometry.Geometry.Measure.BallComparison
 public import DifferentialGeometry.Geometry.Measure.BallMetricLocality
 public import DifferentialGeometry.Geometry.Measure.BallVolume
+public import DifferentialGeometry.Geometry.Measure.BallVolumeFiniteness
 public import DifferentialGeometry.Geometry.Measure.Chart.GramOperator
 public import DifferentialGeometry.Geometry.Measure.Chart.Parametrization
 public import DifferentialGeometry.Geometry.Measure.ChartNull

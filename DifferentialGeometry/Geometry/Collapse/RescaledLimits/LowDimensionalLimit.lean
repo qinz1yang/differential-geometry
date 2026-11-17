@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LimitVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -64,40 +64,6 @@ theorem connectedSpace_of_aligned_metric (g : SmoothRiemannianMetric I M)
     exact ENNReal.ofReal_ne_top hinf
   infer_instance
 
-theorem ballVolume_rescaled_two_le_of_buffer [CompleteSpace M] (hdim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M)
-    {w r ρ L : ℝ} (hw : 0 < w) (hr : 0 < r) (hρ : 0 < ρ) (hrρ : r ≤ 2 * ρ) (hL : 2 ≤ L)
-    (hvol : ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
-    (hsec : ∀ y ∈ riemannianBallOf g p (L * ρ), SectionalBoundedBelowAt g y (-((L * ρ) ^ 2)⁻¹)) :
-    ballVolume (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g) p 2 ≤
-      ENNReal.ofReal (8 * (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w) := by
-  have : ConnectedSpace M := connectedSpace_of_aligned_metric g hmetric p
-  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
-  have hg : RiemannianMetricComplete (I := I) g :=
-    (riemannianMetricComplete_iff_completeSpace hmetric).mpr inferInstance
-  have h2L : 2 * ρ ≤ L * ρ := mul_le_mul_of_nonneg_right hL hρ.le
-  have hsec2 : ∀ y ∈ riemannianBallOf g p (2 * ρ),
-      SectionalBoundedBelowAt g y (-((2 * ρ) ^ 2)⁻¹) := by
-    intro y hy
-    have hy' : y ∈ riemannianBallOf g p (L * ρ) :=
-      lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal h2L)
-    refine (hsec y hy').mono (neg_le_neg ?_)
-    exact inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) h2L 2)
-  have hupper := ballVolume_rescaled_two_le_of_attained g hg hdim p hw hr hρ hrρ hvol hsec2
-  have hscale : scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g =
-      scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g := by
-    simp only [inv_pow]
-  rw [hscale] at hupper
-  let : MetricSpace M := m.rescale ρ⁻¹ (inv_pos.mpr hρ)
-  have : CompleteSpace M :=
-    (m.rescale_completeSpace_iff ρ⁻¹ (inv_pos.mpr hρ)).mpr inferInstance
-  have hfin := ballVolume_lt_top_of_completeSpace
-    (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g)
-    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) g hmetric hρ) p 2
-  have hC := integral_sinh_sq_nonneg
-  exact (ENNReal.le_ofReal_iff_toReal_le hfin.ne (by positivity)).mpr hupper
-
 end Single
 
 section Sequence
@@ -132,7 +98,7 @@ theorem exists_rescaled_pointed_limit_dimH_le_two (hdim : Module.finrank ℝ E =
   let := m
   refine ⟨Y, m, q, φ, hφ, hcomplete, hproper, hconv, ?_, hcomp, hseg⟩
   by_contra hfail
-  obtain ⟨v, hv, hlower⟩ := eventually_rescaled_ballVolume_lower_of_dimH_gt_two
+  obtain ⟨v, hv, hlower⟩ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_rescaled_ballVolume_lower_of_dimH_gt_two
     (X := fun i => X (φ i)) (mX := fun i => mX (φ i)) hdim (fun i => g (φ i))
     (fun i => hmetric (φ i)) (fun i => p (φ i)) (fun i => hρ (φ i))
     (hL.comp hφ.tendsto_atTop) (fun i => hsec (φ i)) hconv (lt_of_not_ge hfail)
@@ -144,7 +110,7 @@ theorem exists_rescaled_pointed_limit_dimH_le_two (hdim : Module.finrank ℝ E =
         (8 * (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2))
     exact hlim.eventually (gt_mem_nhds hv)
   obtain ⟨i, hi, hiL, hismall⟩ := (hlower.and (hφL.and hsmall)).exists
-  have hup := ballVolume_rescaled_two_le_of_buffer (m := mX (φ i)) hdim (g (φ i))
+  have hup := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_rescaled_two_le_of_buffer (m := mX (φ i)) hdim (g (φ i))
     (hmetric (φ i)) (p (φ i)) (hw (φ i)) (hr (φ i)) (hρ (φ i)) (hrρ (φ i)) hiL (hvol (φ i))
     (hsec (φ i))
   have hC := integral_sinh_sq_nonneg

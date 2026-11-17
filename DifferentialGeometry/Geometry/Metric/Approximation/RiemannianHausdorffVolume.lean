@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
+public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
@@ -574,5 +576,75 @@ theorem collapse_ballVolume_lower_of_normalizedHausdorffMeasure_lower
   exact ENNReal.div_le_of_le_mul' h
 
 end Ball
+
+section RiemannianAlignedMeasure
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.MetricGeometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+
+theorem normalizedHausdorffMeasure_eq_riemannianVolumeMeasure_of_riemannian
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
+    letI : MeasurableSpace M := borel M
+    haveI : BorelSpace M := ⟨rfl⟩
+    (normalizedHausdorffMeasure (Module.finrank ℝ E) : Measure M) =
+      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g := by
+  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  have : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
+  have : IsRiemannianManifold I M := by
+    constructor
+    intro a b
+    change edist a b = riemannianEDistOf g a b
+    rw [edist_dist, hmetric]
+  exact normalizedHausdorffMeasure_eq_riemannianVolumeMeasure g
+    (isMetricNorm_of_riemannianBundle g)
+
+theorem normalizedHausdorffMeasure_rescale_eq_riemannianVolumeMeasure
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+    {ρ : ℝ} (hρ : 0 < ρ) :
+    letI := m.rescale ρ⁻¹ (inv_pos.mpr hρ)
+    letI : MeasurableSpace M := borel M
+    haveI : BorelSpace M := ⟨rfl⟩
+    (normalizedHausdorffMeasure (Module.finrank ℝ E) : Measure M) =
+      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M
+        (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g) :=
+  normalizedHausdorffMeasure_eq_riemannianVolumeMeasure_of_riemannian (m := m.rescale ρ⁻¹ _) _
+    (riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) g hmetric hρ)
+
+theorem normalizedHausdorffMeasure_rescale_ball_eq_ballVolume
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+    (hdim : Module.finrank ℝ E = 3) {ρ : ℝ} (hρ : 0 < ρ) (x : M) (r : ℝ) :
+    letI := m.rescale ρ⁻¹ (inv_pos.mpr hρ)
+    letI : MeasurableSpace M := borel M
+    haveI : BorelSpace M := ⟨rfl⟩
+    normalizedHausdorffMeasure 3 (Metric.ball x r) =
+      ballVolume (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g) x r := by
+  let : MetricSpace M := m.rescale ρ⁻¹ (inv_pos.mpr hρ)
+  let : MeasurableSpace M := borel M
+  have : BorelSpace M := ⟨rfl⟩
+  have h := normalizedHausdorffMeasure_rescale_eq_riemannianVolumeMeasure (m := m) g hmetric hρ
+  rw [hdim] at h
+  have hball : riemannianBallOf (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g) x r =
+      Metric.ball x r := by
+    ext y
+    change riemannianEDistOf _ x y < ENNReal.ofReal r ↔ _
+    rw [riemannianEDistOf_scaleMetric_inv_sq_eq_rescale (m := m) g hmetric hρ, Metric.mem_ball,
+      dist_comm]
+    exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg
+  rw [ballVolume, hball]
+  exact congrArg (fun μ : Measure M => μ (Metric.ball x r)) h
+
+end RiemannianAlignedMeasure
 
 end DifferentialGeometry.Geometry.Metric

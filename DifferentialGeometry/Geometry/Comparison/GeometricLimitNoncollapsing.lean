@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 public import DifferentialGeometry.Topology.MetricSpace.NoncollapsedHausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.StrainerVolumeEstimate
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -82,7 +83,7 @@ theorem dimH_gt_two_of_riemannian_noncollapse (hdim : Module.finrank ℝ E = 3)
     intro x hx r hr hr1
     have : ConnectedSpace (X i) := connectedSpace_of_aligned_metric (g i) (hmetric i) (p i)
     have hg := (riemannianMetricComplete_iff_completeSpace (hmetric i)).mpr inferInstance
-    have hb := ballVolume_le_modelVolume_of_sectional_three (g i) hg hdim x
+    have hb := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_le_modelVolume_of_sectional_lower_on_ball (g i) hg hdim x
       (κ := 1) zero_le_one hr (fun y hy => hi y (by
         rw [hball] at hy
         have := dist_triangle y x (p i)

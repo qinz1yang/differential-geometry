@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
 
 @[expose] public section
 
@@ -13,6 +14,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.SingularPair
 
 universe u
 
@@ -72,26 +74,6 @@ theorem localizationInjective_of_forall_exists_injective
   fun M _ _ _ _ _ w w' hww =>
     injective_localization_of_exists_injective_at (M := M) (h M) w w' fun x => congrFun hww x
 
-theorem localizationInjective_connected_of_noncompactThreeManifoldTopHomologyVanishing
-    (h : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u})
-    (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [T2Space M] [ConnectedSpace M] :
-    Function.Injective (fun w : IntegralHomology M 3 =>
-      fun x : M => absoluteToRelative M ({x}ᶜ) 3 w) := by
-  let x₀ : M := Classical.arbitrary M
-  have hsub :=
-    ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
-      h x₀
-  exact fun w w' hww => injective_localization_of_exists_injective_at
-    ⟨x₀, absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ hsub⟩
-    w w' fun x => congrFun hww x
-
-theorem localizationInjective_of_subsingleton_topHomology {M : Type u} [TopologicalSpace M]
-    (h : Subsingleton (IntegralHomology M 3)) :
-    Function.Injective (fun w : IntegralHomology M 3 =>
-      fun x : M => absoluteToRelative M ({x}ᶜ) 3 w) :=
-  fun w w' _ => h.allEq w w'
-
 theorem localizationInjective_sphereThree :
     Function.Injective (fun w : IntegralHomology SphereThree 3 =>
       fun x : SphereThree => absoluteToRelative SphereThree ({x}ᶜ) 3 w) :=
@@ -103,7 +85,7 @@ theorem localizationInjective_sphereThree :
 theorem localizationInjective_threeSpace :
     Function.Injective (fun w : IntegralHomology ThreeSpace 3 =>
       fun x : ThreeSpace => absoluteToRelative ThreeSpace ({x}ᶜ) 3 w) :=
-  localizationInjective_of_subsingleton_topHomology ThreeManifold.subsingleton_integralHomology_three_threeSpace
+  DifferentialGeometry.Topology.SingularPair.localizationInjective_of_subsingleton_topHomology ThreeManifold.subsingleton_integralHomology_three_threeSpace
 
 theorem existsFundamentalClassAt_sphereThree (o : TangentOrientationSection SphereThree) :
     ThreeManifold.existsFundamentalClassAt o sphereThreeNorth :=
@@ -127,12 +109,6 @@ theorem not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGene
     exact one_ne_zero (hbij.1 h1)
   exact hne ((hz 0).symm.trans (by rw [hz0, map_zero]))
 
-theorem not_forall_surjective_absoluteToRelative_of_manifold_t2 :
-    ¬ (∀ (M : Type) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeModel ∞ M] [T2Space M] (x : M),
-      Function.Surjective (absoluteToRelative M ({x}ᶜ) 3)) :=
-  fun h => not_surjective_absoluteToRelative_threeSpace_compl_origin (h ThreeSpace 0)
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Lean in
@@ -146,13 +122,10 @@ run_cmd do
       "realizationInput_connected_of_connectingInput",
       "realizationInput_connected_of_connectingVanishing_of_localClassTransport",
       "localizationInjective_of_forall_exists_injective",
-      "localizationInjective_connected_of_noncompactThreeManifoldTopHomologyVanishing",
-      "localizationInjective_of_subsingleton_topHomology",
       "localizationInjective_sphereThree",
       "localizationInjective_threeSpace",
       "existsFundamentalClassAt_sphereThree",
-      "not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGenerator",
-      "not_forall_surjective_absoluteToRelative_of_manifold_t2"]
+      "not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGenerator"]
   for s in decls do
     let n := ns.str s
     let axs ← Lean.collectAxioms n

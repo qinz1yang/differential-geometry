@@ -1,0 +1,112 @@
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set
+open scoped ContDiff ENNReal Manifold Topology
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+section Instances
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Collapse
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+
+omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
+private theorem sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux
+    (g : SmoothRiemannianMetric I M) {p : M} {r : ℝ} (hr : 0 < r)
+    (hR : ENNReal.ofReal r ≤ curvatureRadius g p) :
+    ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
+  rcases hR.lt_or_eq with hlt | heq
+  · exact fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hq
+  · have hfin : curvatureRadius g p ≠ ⊤ := heq ▸ ENNReal.ofReal_ne_top
+    have hreal : (curvatureRadius g p).toReal = r := by
+      rw [← heq, ENNReal.toReal_ofReal hr.le]
+    simpa only [hreal] using sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin
+
+omit [I.Boundaryless] [ConnectedSpace M] in
+private theorem inducedPackage_elim (g : SmoothRiemannianMetric I M)
+    (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) {P : Prop}
+    (h : ∀ [NeZero (Module.finrank ℝ E)] [PseudoEMetricSpace M]
+      [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+      [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [CompleteSpace M],
+      IsMetricNorm (I := I) g → P) : P := by
+  have : T3Space M := by
+    let := Manifold.metrizableSpace I M
+    infer_instance
+  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  let := inducedEMetricSpace g
+  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  have : IsRiemannianManifold I M := inferInstance
+  have : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)
+  have : CompleteSpace M := riemannianMetricComplete_iff_inducedEMetricSpace.mp hg
+  exact h (isMetricNorm_of_smoothRiemannianMetric g)
+
+theorem ballVolume_cross_endpoint_of_sectional_three (g : SmoothRiemannianMetric I M)
+    (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
+    {κ s R : ℝ} (hκ : 0 ≤ κ) (hs : 0 < s) (hsR : s ≤ R)
+    (hsec : ∀ q ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g q (-κ)) :
+    DifferentialGeometry.Geometry.Collapse.ballVolume g p R * ENNReal.ofReal (modelVolume (-κ) 3 s) ≤
+      ENNReal.ofReal (modelVolume (-κ) 3 R) * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
+  refine inducedPackage_elim g hg hdim fun hEnorm => ?_
+  rw [collapseBallVolume_eq_comparison g hEnorm, collapseBallVolume_eq_comparison g hEnorm]
+  exact localBishopGromov_cross_endpoint_sectional_three g hEnorm hdim p hκ hs hsR hsec
+
+theorem ballVolume_div_cube_le_of_le_curvatureRadius (g : SmoothRiemannianMetric I M)
+    (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
+    {R : ℝ} (hR : 0 < R) (hRp : ENNReal.ofReal R ≤ curvatureRadius g p) :
+    (DifferentialGeometry.Geometry.Collapse.ballVolume g p R).toReal / R ^ 3 ≤ 4 * Real.pi * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
+  have hupper : DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ ENNReal.ofReal (modelVolume (-(R ^ 2)⁻¹) 3 R) := by
+    refine inducedPackage_elim g hg hdim fun hEnorm => ?_
+    rw [collapseBallVolume_eq_comparison g hEnorm]
+    exact localBishopGromov_upper_sectional_three g hEnorm hdim p
+      (inv_nonneg.mpr (sq_nonneg R)) hR
+      (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux g hR hRp)
+  have hvol : euclideanUnitBallVolume 3 = 4 * Real.pi / 3 := by
+    rw [← euclidean_volume_unitBall 3 (by norm_num), EuclideanSpace.volume_ball_fin_three]
+    simp only [ENNReal.ofReal_one, one_pow, one_mul]
+    rw [ENNReal.toReal_ofReal (by positivity)]
+    ring
+  rw [sectionalThree_model_at_inverse_radius hR,
+    sectionalThree_model_hyperbolic_integral, hvol] at hupper
+  have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hupper
+  rw [ENNReal.toReal_ofReal (by
+    have := sectionalThree_hyperbolic_integral_pos
+    positivity)] at hreal
+  rw [div_le_iff₀ (pow_pos hR 3)]
+  linarith only [hreal]
+
+theorem ballVolume_rescaled_two_le_of_attained (g : SmoothRiemannianMetric I M)
+    (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
+    {w r ρ : ℝ} (hw : 0 < w) (hr : 0 < r) (hρ : 0 < ρ) (hrρ : r ≤ 2 * ρ)
+    (hvol : DifferentialGeometry.Geometry.Collapse.ballVolume g p r = ENNReal.ofReal (w * r ^ 3))
+    (hsec : ∀ q ∈ riemannianBallOf g p (2 * ρ),
+      SectionalBoundedBelowAt g q (-((2 * ρ) ^ 2)⁻¹)) :
+    (DifferentialGeometry.Geometry.Collapse.ballVolume (scaleMetric (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g) p 2).toReal ≤
+      8 * (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w :=
+  inducedPackage_elim g hg hdim fun hEnorm =>
+    sectionalThree_scaled_volume_upper_at_modified_scale g hEnorm hdim p hw hr hρ hrρ hvol hsec
+
+end Instances
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
