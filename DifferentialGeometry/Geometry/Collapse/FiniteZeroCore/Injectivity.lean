@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
+
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelEmbedding
@@ -88,55 +90,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
   {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
-
-theorem discCore_val_mfderiv_injective
-    (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) {m : ℕ}
-    (hd : Module.finrank ℝ (EB × F) = m + 1) (T : ℝ) (hT : 0 < T)
-    (x : {x : N // ‖(D.symm x).2‖ ≤ T}) :
-    let := discCoreChartedSpace D hd T hT
-    Injective (mfderiv (morseModelWithCornersHalfSpace m) IN
-      (Subtype.val : {x : N // ‖(D.symm x).2‖ ≤ T} → N) x) := by
-  let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
-  let := closedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
-  let := closedDiscBundle_isManifold (IB := IB) (V := V) hd T hT
-  let := normClosedDiscBundle_isManifold (IB := IB) (V := V) hd T hT
-  let := discCoreChartedSpace D hd T hT
-  have hf : ContMDiff ((IB.prod 𝓘(ℝ, F)).transContinuousLinearEquiv (bundleRadiusBoundaryEquiv hd))
-      𝓘(ℝ, ℝ) ∞ (fiberRadiusSquared (F := F) (V := V)) :=
-    (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
-      contMDiff_fiberRadiusSquared
-  have hr : ∀ z : TotalSpace F V, fiberRadiusSquared z = T ^ 2 →
-      mfderiv ((IB.prod 𝓘(ℝ, F)).transContinuousLinearEquiv (bundleRadiusBoundaryEquiv hd))
-        𝓘(ℝ, ℝ) (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 := by
-    intro z hz hzero
-    apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) hT z hz
-    exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
-      (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
-  have hemb := Manifold.RegularLevel.isSmoothEmbedding_sublevel_val
-    (J := IB.prod 𝓘(ℝ, F)) (e := bundleRadiusBoundaryEquiv hd) hf hr
-  let Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m)
-      {x : N // ‖(D.symm x).2‖ ≤ T}
-      {z : TotalSpace F V // fiberRadiusSquared z ≤ T ^ 2} ∞ :=
-    (discCoreDiffeomorph D hd T hT).symm.trans
-      (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-        (I := morseModelWithCornersHalfSpace m) (n := ∞)
-        (normClosedDiscSublevelHomeomorph (F := F) (V := V) T hT))
-  have hfun : (Subtype.val : {x : N // ‖(D.symm x).2‖ ≤ T} → N) =
-      D ∘ ((Subtype.val : {z : TotalSpace F V // fiberRadiusSquared z ≤ T ^ 2} → TotalSpace F V) ∘
-        Φ) := by
-    funext y
-    have hΦy : (Φ y).val = D.symm y.val := rfl
-    simp only [Function.comp_apply, hΦy, D.apply_symm_apply]
-  rw [hfun]
-  have h1 : Injective (mfderiv (morseModelWithCornersHalfSpace m) (IB.prod 𝓘(ℝ, F))
-      ((Subtype.val : {z : TotalSpace F V // fiberRadiusSquared z ≤ T ^ 2} → TotalSpace F V) ∘
-        Φ) x) :=
-    mfderiv_comp_injective (Φ.contMDiff.mdifferentiableAt (by simp))
-      (hemb.contMDiff.mdifferentiableAt (by simp)) (diffeomorph_mfderiv_injective Φ x)
-      (hemb.isImmersion.mfderiv_injective (by simp) _)
-  exact mfderiv_comp_injective
-    ((hemb.contMDiff.comp Φ.contMDiff).mdifferentiableAt (by simp))
-    (D.contMDiff.mdifferentiableAt (by simp)) h1 (diffeomorph_mfderiv_injective D _)
 
 end DiscCore
 

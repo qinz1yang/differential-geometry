@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
+
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.ParamDiffeomorphism
@@ -55,21 +57,6 @@ variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimens
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
 
-theorem regularLevel_diffeomorph_of_param (f : M → ℝ) (c : ℝ)
-    (hf : ContMDiff I3 𝓘(ℝ, ℝ) ∞ f)
-    (hreg : ∀ x, f x = c → Surjective (mfderiv I3 𝓘(ℝ, ℝ) f x)) {e : S → M}
-    (he : IsSmoothEmbedding IS I3 ∞ e) (hr : range e = {x | f x = c})
-    (hdim : Module.finrank ℝ ES = Module.finrank ℝ (Fin (Module.finrank ℝ E3 -
-      Module.finrank ℝ ℝ) → ℝ)) :
-    let := regularFiberChartedSpace f c hf hreg
-    ∃ Θ : Diffeomorph IS 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) S
-        {x : M // f x = c} ∞, ∀ s, (Θ s).val = e s := by
-  let := regularFiberChartedSpace f c hf hreg
-  have hdim' : Module.finrank ℝ ES = Module.finrank ℝ E3 - Module.finrank ℝ ℝ := by
-    simpa only [Module.finrank_fin_fun] using hdim
-  exact DifferentialGeometry.Manifold.RegularLevel.regular_level_diffeomorph_of_embedding
-    (I := I3) (IS := IS) f c hf hreg he hr hdim'
-
 end Regular
 
 section Level
@@ -83,19 +70,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [IsContMDiffRiemannianBundle IB ∞ F V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
-
-theorem image_frontier_discCore
-    (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) Nc ∞) {T₀ : ℝ} (hT₀ : 0 < T₀)
-    (Ψ : PartialDiffeomorph I3 I3 M Nc ∞) {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source)
-    (hΨA : Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀}) :
-    Ψ '' frontier A = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
-  have hu : Continuous fun y : Nc => ‖(D.symm y).2‖ :=
-    continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
-  have hcl : IsClosed (Ψ '' A) := by
-    rw [hΨA]
-    exact isClosed_le hu continuous_const
-  rw [Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl, hΨA]
-  exact Operator.frontier_discCore_eq D.toHomeomorph hu hT₀
 
 end Level
 

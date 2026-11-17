@@ -160,6 +160,22 @@ theorem inducedMetricSpace_riemannian [T3Space M] [ConnectedSpace M]
   ⟨inducedMetricSpace_isRiemannianManifold g, isMetricNorm_of_smoothRiemannianMetric g,
     Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)⟩
 
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
+
+theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
+    [IsManifold I3 ∞ Y] (g : SmoothRiemannianMetric I3 Y)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
+    letI : RiemannianBundle (fun x : Y => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
+    IsRiemannianManifold I3 Y := by
+  let instRB_LFR49FIN : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
+    ⟨g.toRiemannianMetric⟩
+  constructor
+  intro a b
+  change edist a b = riemannianEDistOf g a b
+  rw [edist_dist, hmetric]
+
 end DifferentialGeometry
 
 end

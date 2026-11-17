@@ -63,4 +63,34 @@ theorem exists_finite_cone_package {N : Type u} [MetricSpace N] [ProperSpace N] 
     exists_cone_at_infinity_package_of_fourPointComparison_zero hcomp hseg q
   exact ⟨C, mC, o, hH, hp, hc, hcompC, hK⟩
 
+section ConeLimit
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+
+theorem exists_finite_cone_package_of_limit {K : ℕ} (hK : 3 ≤ K)
+    {N : Type u} [MetricSpace N] [ProperSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
+    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) ((K - 1 : ℕ) : ℕ∞ω) E
+      (TangentSpace 𝓘(ℝ, E) : N → Type _))
+    (hRiem : letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E) x) :=
+        ⟨G.toRiemannianMetric⟩
+      IsRiemannianManifold 𝓘(ℝ, E) N)
+    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E) x), 0 ≤ G.sectionalCurvature x v w) (q : N) :
+    ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+      ProperSpace C ∧ CompleteSpace C ∧ fourPointComparison 0 (univ : Set C) ∧
+      ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+        Nonempty (@KleinerLottApprox N C ((inferInstance : MetricSpace N).rescale R⁻¹
+          (inv_pos.mpr hR)) mC q o τ) := by
+  let hRB : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
+  have hRM : IsRiemannianManifold 𝓘(ℝ, E) N := hRiem
+  have hGnorm : ∀ (z : N) (u : TangentSpace 𝓘(ℝ, E) z),
+      ‖u‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner z u u)) := by
+    intro z u
+    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+    rfl
+  have hn : (2 : ℕ∞ω) ≤ ((K - 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ K - 1 by omega)
+  exact exists_finite_cone_package G hn hGnorm hsec q
+
+end ConeLimit
+
 end DifferentialGeometry.MetricGeometry

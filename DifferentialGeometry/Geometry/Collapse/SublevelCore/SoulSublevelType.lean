@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
+
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
@@ -76,75 +78,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
 
-theorem exists_closedDisc_diffeomorph_sublevel {m : ℕ}
-    (hd : Module.finrank ℝ (EB × F) = m + 1)
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (eM : E ≃L[ℝ] MorseModel (m + 1))
-    (Ψ : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) M ∞)
-    (hdisc : {z : TotalSpace F V | ‖z.2‖ ≤ 1} ⊆ Ψ.source)
-    {f : M → ℝ} {a : ℝ}
-    (hf : ContMDiff (I.transContinuousLinearEquiv eM) 𝓘(ℝ, ℝ) ∞ f)
-    (hr : ∀ x, f x = a → mfderiv (I.transContinuousLinearEquiv eM) 𝓘(ℝ, ℝ) f x ≠ 0)
-    (himg : (Ψ : TotalSpace F V → M) '' {z | ‖z.2‖ ≤ 1} = {x | f x ≤ a}) :
-    let _ := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos
-    let _ := sublevelChartedSpace (I.transContinuousLinearEquiv eM) hf hr
-    ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (morseModelWithCornersHalfSpace m)
-      {z : TotalSpace F V // ‖z.2‖ ≤ 1} {x : M // f x ≤ a} ∞, ∀ z, (Φ z : M) = Ψ z := by
-  let J := bundleRadiusBoundaryModel (IB := IB) hd
-  let I' := I.transContinuousLinearEquiv eM
-  have hf₁ : ContMDiff J 𝓘(ℝ, ℝ) ∞ (fiberRadiusSquared (F := F) (V := V)) :=
-    (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
-      contMDiff_fiberRadiusSquared
-  have hr₁ : ∀ z : TotalSpace F V, fiberRadiusSquared z = 1 ^ 2 →
-      mfderiv J 𝓘(ℝ, ℝ) (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 := by
-    intro z hz hzero
-    apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) one_pos z hz
-    exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
-      (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
-  have hrad : ∀ z : TotalSpace F V, fiberRadiusSquared z ≤ 1 ^ 2 ↔ ‖z.2‖ ≤ 1 := by
-    intro z
-    rw [fiberRadiusSquared, real_inner_self_eq_norm_sq]
-    exact sq_le_sq₀ (norm_nonneg _) zero_le_one
-  have hS₂ : {y | f y ≤ a} ⊆ Ψ.target := by
-    rw [← himg]
-    rintro y ⟨z, hz, rfl⟩
-    exact Ψ.map_source (hdisc hz)
-  have hψ : ContMDiffOn J I' ∞ Ψ Ψ.source :=
-    (bundleRadiusBoundaryEquiv hd).contMDiffOn_transContinuousLinearEquiv_left.mpr
-      (eM.contMDiffOn_transContinuousLinearEquiv_right.mpr Ψ.contMDiffOn)
-  have hφ : ContMDiffOn I' J ∞ Ψ.symm Ψ.target :=
-    eM.contMDiffOn_transContinuousLinearEquiv_left.mpr
-      ((bundleRadiusBoundaryEquiv hd).contMDiffOn_transContinuousLinearEquiv_right.mpr
-        Ψ.symm.contMDiffOn)
-  have hψS : ∀ z : TotalSpace F V, fiberRadiusSquared z ≤ 1 ^ 2 → f (Ψ z) ≤ a := by
-    intro z hz
-    have h : Ψ z ∈ (Ψ : TotalSpace F V → M) '' {z | ‖z.2‖ ≤ 1} := ⟨z, (hrad z).1 hz, rfl⟩
-    rw [himg] at h
-    exact h
-  have hφS : ∀ y, f y ≤ a → fiberRadiusSquared (Ψ.symm y) ≤ 1 ^ 2 := by
-    intro y hy
-    have h : y ∈ (Ψ : TotalSpace F V → M) '' {z | ‖z.2‖ ≤ 1} := by rw [himg]; exact hy
-    obtain ⟨z, hz, rfl⟩ := h
-    rw [Ψ.symm_apply_apply (hdisc hz)]
-    exact (hrad z).2 hz
-  obtain ⟨Φ₀, hΦ₀⟩ := exists_sublevel_diffeomorph_of_contMDiffOn J I' hf₁ hr₁ hf hr
-    Ψ.open_source Ψ.open_target (fun z hz => hdisc ((hrad z).1 hz)) hS₂ hψ hφ hψS hφS
-    (fun z hz => Ψ.symm_apply_apply (hdisc ((hrad z).1 hz)))
-    (fun y hy => Ψ.apply_symm_apply (hS₂ hy))
-  let _ := closedDiscBundleChartedSpace (IB := IB) (V := V) hd 1 one_pos
-  have := closedDiscBundle_isManifold (IB := IB) (V := V) hd 1 one_pos
-  let _ := sublevelChartedSpace I' hf hr
-  let h := normClosedDiscSublevelHomeomorph (F := F) (V := V) 1 one_pos
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
-    (H := MorseHalfSpace m) h
-  let D := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
-    (I := morseModelWithCornersHalfSpace m) (n := ∞) h
-  refine ⟨D.trans Φ₀, fun z => ?_⟩
-  change (Φ₀ (h z) : M) = Ψ z
-  exact hΦ₀ (h z)
-
 end Disc
 
 section Soul
@@ -171,23 +104,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V]
-
-omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
-  [ContMDiffVectorBundle ∞ F V IB] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem isClosed_image_closedUnitDisc {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
-    (j : PartialDiffeomorph I I N M ∞)
-    (eN : PartialDiffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F V) N ∞)
-    (hdisc : {z : TotalSpace F V | ‖z.2‖ ≤ 1} ⊆ eN.source)
-    (hDN : (eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1} ⊆ j.source) :
-    IsClosed ((j : N → M) '' ((eN : TotalSpace F V → N) '' {z | ‖z.2‖ ≤ 1})) := by
-  obtain ⟨gB, hgB, heq⟩ := (inferInstance : IsContMDiffRiemannianBundle IB ∞ F V).exists_contMDiff
-  have : IsContinuousRiemannianBundle F V := ⟨gB, hgB.continuous, heq⟩
-  have hc : IsCompact {z : TotalSpace F V | ‖z.2‖ ≤ 1} := isCompact_closedDiscBundle 1
-  have hc' := hc.image_of_continuousOn (eN.contMDiffOn.continuousOn.mono hdisc)
-  exact (hc'.image_of_continuousOn (j.contMDiffOn.continuousOn.mono hDN)).isClosed
 
 omit [FiniteDimensional ℝ EB] [IB.Boundaryless] [IsManifold IB ∞ B]
   [ContMDiffVectorBundle ∞ F V IB] in

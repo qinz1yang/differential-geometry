@@ -19293,6 +19293,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
 public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
 public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseDisk
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLipschitz
 public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
 public import DifferentialGeometry.Geometry.Measure.Area.GeodesicStrip
 public import DifferentialGeometry.Geometry.Measure.Area.GeodesicStripArea
@@ -19694,6 +19695,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsome
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+public import DifferentialGeometry.Geometry.Metric.Approximation.ThinHalfPlaneRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.ThinProductSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 public import DifferentialGeometry.Geometry.Metric.Approximation.TwoFullProductLimits
@@ -31372,6 +31374,7 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreEmbedding
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreInterior
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph

@@ -150,10 +150,14 @@ theorem StageChainWithPlanes.defining_global
     simp only [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_fin_fun,
       Module.finrank_self]
   exact ⟨hH, hreg, hsub, hlev,
-    fun f hfe hr => regularLevel_diffeomorph_of_param _ (2 / 5) hH hreg hfe
-      (hr.trans hlev.symm) hd2,
-    fun f hfe hr => regularLevel_diffeomorph_of_param _ (2 / 5) hH hreg hfe
-      (hr.trans hlev.symm) hdt⟩
+    fun f hfe hr =>
+      DifferentialGeometry.Manifold.RegularLevel.regular_level_diffeomorph_of_embedding
+        (I := I3) _ (2 / 5) hH hreg hfe (hr.trans hlev.symm)
+        (hd2.trans (by simp only [Module.finrank_fin_fun])),
+    fun f hfe hr =>
+      DifferentialGeometry.Manifold.RegularLevel.regular_level_diffeomorph_of_embedding
+        (I := I3) _ (2 / 5) hH hreg hfe (hr.trans hlev.symm)
+        (hdt.trans (by simp only [Module.finrank_fin_fun]))⟩
 
 theorem face_defining
     {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e

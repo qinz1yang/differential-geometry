@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
 public import DifferentialGeometry.Geometry.Metric.Approximation.IsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
@@ -70,18 +72,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
-
-theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
-    [IsManifold I3 ∞ Y] (g : SmoothRiemannianMetric I3 Y)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
-    letI : RiemannianBundle (fun x : Y => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
-    IsRiemannianManifold I3 Y := by
-  let instRB_LFR49FIN : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
-    ⟨g.toRiemannianMetric⟩
-  constructor
-  intro a b
-  change edist a b = riemannianEDistOf g a b
-  rw [edist_dist, hmetric]
 
 theorem finite_model_ball_type_all_scales
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
