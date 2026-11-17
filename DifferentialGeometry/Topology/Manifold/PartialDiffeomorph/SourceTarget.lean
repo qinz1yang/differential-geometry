@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -57,5 +58,42 @@ theorem image_inter_of_subset_source (Φ : PartialDiffeomorph I J M N ∞) {s t 
   Set.image_inter_on fun _x hx _y hy hxy =>
     injOn_of_subset_source Φ (Set.union_subset hs ht)
       (Or.inr hx) (Or.inl hy) hxy
+
+section PullbackTransition
+
+variable {X : Type*} [TopologicalSpace X] {ι : Type*} {n : ℕ} [NeZero n]
+
+theorem coe_mem_target_of_coe_comp_eq
+    (I : ModelWithCorners ℝ E H)
+    (c : ι → OpenPartialHomeomorph X (EuclideanHalfSpace n))
+    (a : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      M (EuclideanSpace ℝ (Fin n)) ∞)
+    (f : X → M)
+    (hsource : ∀ i x, x ∈ (c i).source → f x ∈ (a i).source)
+    (hforward : ∀ i x, x ∈ (c i).source → (c i x).val = a i (f x))
+    (i : ι) (y : EuclideanHalfSpace n) (hy : y ∈ (c i).target) :
+    y.val ∈ (a i).target := by
+  have hx := (c i).map_target hy
+  have he := hforward i ((c i).symm y) hx
+  rw [(c i).right_inv hy] at he
+  exact he ▸ (a i).map_source (hsource i ((c i).symm y) hx)
+
+theorem apply_symm_of_coe_comp_eq
+    (I : ModelWithCorners ℝ E H)
+    (c : ι → OpenPartialHomeomorph X (EuclideanHalfSpace n))
+    (a : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      M (EuclideanSpace ℝ (Fin n)) ∞)
+    (f : X → M)
+    (hsource : ∀ i x, x ∈ (c i).source → f x ∈ (a i).source)
+    (hforward : ∀ i x, x ∈ (c i).source → (c i x).val = a i (f x))
+    (i : ι) (y : EuclideanHalfSpace n) (hy : y ∈ (c i).target) :
+    f ((c i).symm y) = (a i).symm y.val := by
+  have hx := (c i).map_target hy
+  have he := hforward i ((c i).symm y) hx
+  rw [(c i).right_inv hy] at he
+  exact ((congrArg (a i).symm he).trans
+    ((a i).left_inv (hsource i ((c i).symm y) hx))).symm
+
+end PullbackTransition
 
 end PartialDiffeomorph

@@ -148,33 +148,6 @@ theorem alongPullback_isBoundaryPoint_iff (x : X) :
   rw [ModelWithCorners.isBoundaryPoint_iff, frontier_range_modelWithCornersEuclideanHalfSpace]
   exact eq_comm
 
-theorem alongPullback_target_of_forward
-    (a : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-      M (EuclideanSpace ℝ (Fin n)) ∞)
-    (f : X → M)
-    (hsource : ∀ i x, x ∈ (c i).source → f x ∈ (a i).source)
-    (hforward : ∀ i x, x ∈ (c i).source → (c i x).val = a i (f x))
-    (i : ι) (y : EuclideanHalfSpace n) (hy : y ∈ (c i).target) :
-    y.val ∈ (a i).target := by
-  have hx := (c i).map_target hy
-  have he := hforward i ((c i).symm y) hx
-  rw [(c i).right_inv hy] at he
-  exact he ▸ (a i).map_source (hsource i ((c i).symm y) hx)
-
-theorem alongPullback_back_of_forward
-    (a : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-      M (EuclideanSpace ℝ (Fin n)) ∞)
-    (f : X → M)
-    (hsource : ∀ i x, x ∈ (c i).source → f x ∈ (a i).source)
-    (hforward : ∀ i x, x ∈ (c i).source → (c i x).val = a i (f x))
-    (i : ι) (y : EuclideanHalfSpace n) (hy : y ∈ (c i).target) :
-    f ((c i).symm y) = (a i).symm y.val := by
-  have hx := (c i).map_target hy
-  have he := hforward i ((c i).symm y) hx
-  rw [(c i).right_inv hy] at he
-  exact ((congrArg (a i).symm he).trans
-    ((a i).left_inv (hsource i ((c i).symm y) hx))).symm
-
 universe u
 
 theorem exists_along_seam_chart {W : CompactCarrier.{u}}

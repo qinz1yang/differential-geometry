@@ -17,15 +17,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem curvatureRadius_cusp_lt_three (Hc : HyperbolicCusp) (p : CuspHalfSpace)
-    (v w : TangentSpace halfCollarModel p)
-    (hgram : 0 < Hc.metric.inner p v v * Hc.metric.inner p w w - Hc.metric.inner p v w ^ 2) :
-    curvatureRadius Hc.metric p < 3 := by
-  apply curvatureRadius_lt_three_of_negative_plane Hc.metric p v w hgram
-  rw [cusp_constant_sectional_curvature_of_fields Hc.torusMetric Hc.torus_flat Hc.metric
-    Hc.metric_formula p v w]
-  linarith only [hgram]
-
 section Carrier
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)

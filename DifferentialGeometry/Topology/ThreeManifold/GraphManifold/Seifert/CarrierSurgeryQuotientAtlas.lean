@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Attachment.PartialHomeomorphTransition
 public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCoordinates
@@ -125,7 +126,7 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
   · rcases hi with hi | i
     · rcases j with hj | j
       · rcases hj with hj | j
-        · exact contMDiffOn_surgerySelfTransition _
+        · exact contMDiffOn_openPartialHomeomorph_trans_symm_self _
         · have h := contMDiffOn_trans_lift
             (Diffeomorph.refl C.model C.Carrier ∞)
             (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
@@ -151,22 +152,22 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
           simpa [surgeryPatch] using h
         · by_cases hij : i = j
           · subst j
-            exact contMDiffOn_surgerySelfTransition _
+            exact contMDiffOn_openPartialHomeomorph_trans_symm_self _
           · exact contMDiffOn_trans_lift
               (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
               (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
               (P.surgerySignedSeam hd i) (P.surgerySignedSeam hd j)
-              (contMDiffOn_surgeryDisjointTransition _ _
+              (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
                 (P.surgerySignedSeam_disjoint hd hij))
-              (contMDiffOn_surgeryDisjointTransition _ _
+              (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
                 (P.surgerySignedSeam_disjoint hd (Ne.symm hij)))
       · exact contMDiffOn_trans_lift
           (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (P.surgerySignedSeam hd i) (P.surgeryExternalCollar E he j)
-          (contMDiffOn_surgeryDisjointTransition _ _
+          (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
             (P.surgeryExternalCollar_seam_disjoint E he hd j i).symm)
-          (contMDiffOn_surgeryDisjointTransition _ _
+          (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
             (P.surgeryExternalCollar_seam_disjoint E he hd j i))
   · rcases j with hj | j
     · rcases hj with hj | j
@@ -181,20 +182,20 @@ theorem surgeryPatch_compatible (P : TorusPairing C) (D : C.Components) {n : ℕ
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
           (P.surgeryExternalCollar E he i) (P.surgerySignedSeam hd j)
-          (contMDiffOn_surgeryDisjointTransition _ _
+          (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
             (P.surgeryExternalCollar_seam_disjoint E he hd i j))
-          (contMDiffOn_surgeryDisjointTransition _ _
+          (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
             (P.surgeryExternalCollar_seam_disjoint E he hd i j).symm)
     · by_cases hij : i = j
       · subst j
-        exact contMDiffOn_surgerySelfTransition _
+        exact contMDiffOn_openPartialHomeomorph_trans_symm_self _
       · exact contMDiffOn_trans_lift
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (uliftDiffeomorph.{0, u} halfCollarModel (Torus × EuclideanHalfSpace 1)).symm
           (P.surgeryExternalCollar E he i) (P.surgeryExternalCollar E he j)
-          (contMDiffOn_surgeryDisjointTransition _ _
+          (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
             (P.surgeryExternalCollar_targets_disjoint E he hij))
-          (contMDiffOn_surgeryDisjointTransition _ _
+          (contMDiffOn_openPartialHomeomorph_trans_symm_of_disjoint _ _
             (P.surgeryExternalCollar_targets_disjoint E he (Ne.symm hij)))
 
 theorem surgeryPatch_cover (P : TorusPairing C) (D : C.Components) {n : ℕ}

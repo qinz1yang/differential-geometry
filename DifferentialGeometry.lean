@@ -8450,6 +8450,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.LocalHingeAp
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.LocalRiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingArmConvergence
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirectionsSingleton
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSegments
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSegmentsApplications
@@ -19323,6 +19324,7 @@ public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.SmoothDependence
+public import DifferentialGeometry.Geometry.Manifold.Isotopy
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Affine
@@ -22457,6 +22459,7 @@ public import DifferentialGeometry.Topology.Attachment.Homeomorph
 public import DifferentialGeometry.Topology.Attachment.MappingCylinder
 public import DifferentialGeometry.Topology.Attachment.MappingCylinderGluing
 public import DifferentialGeometry.Topology.Attachment.NeckRealization
+public import DifferentialGeometry.Topology.Attachment.PartialHomeomorphTransition
 public import DifferentialGeometry.Topology.Attachment.QuotientIteration
 public import DifferentialGeometry.Topology.Attachment.RadialCap
 public import DifferentialGeometry.Topology.Attachment.Reparametrization
@@ -24205,6 +24208,7 @@ public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates
 public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.BallChart.UnitBall
 public import DifferentialGeometry.Topology.Manifold.BallChartAffine
 public import DifferentialGeometry.Topology.Manifold.BallChartCenterAlignment
 public import DifferentialGeometry.Topology.Manifold.BallChartGluing
@@ -31153,6 +31157,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PrimeCovering
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeCoveringDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleCovering
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.NonpositiveIrreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Rank

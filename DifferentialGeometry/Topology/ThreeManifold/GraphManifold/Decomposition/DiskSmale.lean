@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Geometry.Manifold.Isotopy
+public import DifferentialGeometry.Topology.Manifold.BallChart.UnitBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
@@ -45,19 +47,6 @@ theorem isotopyFlatten_zero {α : Type*} (J : ℝ → α) : isotopyFlatten J 0 =
 theorem isotopyFlatten_one {α : Type*} (J : ℝ → α) : isotopyFlatten J 1 = J 1 :=
   isotopyFlatten_of_ge J (by norm_num)
 
-theorem contMDiff_isotopyFlatten {E H X F G Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G] {I' : ModelWithCorners ℝ F G}
-    [TopologicalSpace Y] [ChartedSpace G Y] {G₀ : X × ℝ → Y}
-    (hG : ContMDiff (I.prod 𝓘(ℝ, ℝ)) I' ∞ G₀) :
-    ContMDiff (I.prod 𝓘(ℝ, ℝ)) I' ∞
-      (fun p : X × ℝ => G₀ (p.1, Real.smoothTransition (3 * p.2 - 1))) := by
-  have hτ : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (fun p : X × ℝ => Real.smoothTransition (3 * p.2 - 1)) :=
-    (Real.smoothTransition.contDiff (n := ⊤)).contMDiff.comp
-      ((contMDiff_const.mul contMDiff_snd).sub contMDiff_const)
-  exact hG.comp (contMDiff_fst.prodMk hτ)
-
 theorem mem_diskRim_iff {x : ClosedCell 2} : x ∈ diskRim ↔ ‖x.val‖ = 1 := by
   have h := congrArg (x ∈ ·) (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1)
   exact Iff.of_eq h
@@ -68,18 +57,14 @@ theorem norm_lt_one_of_notMem_diskRim {x : ClosedCell 2} (hx : x ∉ diskRim) : 
 theorem notMem_diskRim_of_norm_lt_one {x : ClosedCell 2} (hx : ‖x.val‖ < 1) : x ∉ diskRim :=
   fun h => (ne_of_lt hx) (mem_diskRim_iff.mp h)
 
-theorem norm_univUnitBall_lt_one (w : EuclideanSpace ℝ (Fin 2)) :
-    ‖OpenPartialHomeomorph.univUnitBall w‖ < 1 :=
-  mem_ball_zero_iff.mp (OpenPartialHomeomorph.univUnitBall.map_source (mem_univ w))
-
 def closedDiskPlanarChart : OpenPartialHomeomorph (ClosedCell 2) ℂ where
   toFun x := Complex.orthonormalBasisOneI.repr.symm (OpenPartialHomeomorph.univUnitBall.symm x.val)
   invFun z := ⟨OpenPartialHomeomorph.univUnitBall (Complex.orthonormalBasisOneI.repr z),
-    (norm_univUnitBall_lt_one _).le⟩
+    (DifferentialGeometry.Topology.Manifold.norm_univUnitBall_lt_one _).le⟩
   source := {x | ‖x.val‖ < 1}
   target := univ
   map_source' _ _ := mem_univ _
-  map_target' z _ := norm_univUnitBall_lt_one (Complex.orthonormalBasisOneI.repr z)
+  map_target' z _ := DifferentialGeometry.Topology.Manifold.norm_univUnitBall_lt_one (Complex.orthonormalBasisOneI.repr z)
   left_inv' x hx := by
     apply Subtype.ext
     change OpenPartialHomeomorph.univUnitBall (Complex.orthonormalBasisOneI.repr
@@ -162,7 +147,7 @@ theorem exists_diskIsotopy_rel_boundary
   have hHi' : ContMDiff ((𝓡∂ 2).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) ∞
       (fun p : ClosedCell 2 × ℝ => (H p.2).symm p.1) :=
     hHi.comp (contMDiff_snd.prodMk contMDiff_fst)
-  refine ⟨isotopyFlatten H, contMDiff_isotopyFlatten hH', contMDiff_isotopyFlatten hHi', ?_, ?_,
+  refine ⟨isotopyFlatten H, DifferentialGeometry.Geometry.Manifold.contMDiff_isotopyFlatten hH', DifferentialGeometry.Geometry.Manifold.contMDiff_isotopyFlatten hHi', ?_, ?_,
     ?_, 1 / 3, by norm_num, ?_, ?_⟩
   · intro x
     rw [isotopyFlatten_zero, hH0]

@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
@@ -361,9 +362,9 @@ theorem restrictAlong_isManifold
   let d := T.alongChartData S K hK hext
   exact alongPullback_isManifold W.model d.chart (fun q => ⟨q, d.mem q⟩)
     d.ambient (T.restrictAlongMap S K hK) d.source d.forward
-    (alongPullback_target_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.coe_mem_target_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
-    (alongPullback_back_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.apply_symm_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
 
 theorem contMDiff_restrictAlongMap
@@ -374,9 +375,9 @@ theorem contMDiff_restrictAlongMap
   let d := T.alongChartData S K hK hext
   exact alongPullback_contMDiff W.model d.chart (fun q => ⟨q, d.mem q⟩)
     d.ambient (T.restrictAlongMap S K hK) d.source d.forward
-    (alongPullback_target_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.coe_mem_target_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
-    (alongPullback_back_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.apply_symm_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
 
 theorem mfderiv_restrictAlongMap_bijective
@@ -389,9 +390,9 @@ theorem mfderiv_restrictAlongMap_bijective
   let d := T.alongChartData S K hK hext
   exact alongPullback_mfderiv_bijective W.model d.chart (fun x => ⟨x, d.mem x⟩)
     d.ambient (T.restrictAlongMap S K hK) d.source d.forward
-    (alongPullback_target_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.coe_mem_target_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
-    (alongPullback_back_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.apply_symm_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward) q
 
 theorem contMDiffOn_restrictAlong_of_comp

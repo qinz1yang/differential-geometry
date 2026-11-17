@@ -86,4 +86,34 @@ theorem image_connectedComponentIn_of_isEmbedding {X Y : Type*} [TopologicalSpac
     rintro ⟨w, hw, hwx⟩
     exact hx (he.injective hwx ▸ hw)
 
+
+theorem range_eq_connectedComponentIn {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
+    [ConnectedSpace X] [TopologicalSpace Y] [T2Space Y] {f : X → Y} (hf : Continuous f)
+    {S : Set Y} {y₀ : Y} (hy₀ : y₀ ∈ range f) (hS : range f ⊆ S)
+    (hopen : ∀ x, ∃ O, IsOpen O ∧ f x ∈ O ∧ O ∩ S ⊆ range f) :
+    range f = connectedComponentIn S y₀ := by
+  refine subset_antisymm ((isConnected_range hf).isPreconnected.subset_connectedComponentIn hy₀ hS)
+    ?_
+  choose O hO hxO hOS using hopen
+  set W := ⋃ x, O x with hW
+  have hWo : IsOpen W := isOpen_iUnion hO
+  have hcl : IsClosed (range f) := (isCompact_range hf).isClosed
+  have hR := (isPreconnected_connectedComponentIn (F := S) (x := y₀))
+  rcases isPreconnected_iff_subset_of_disjoint.mp hR W (range f)ᶜ hWo hcl.isOpen_compl
+    (fun y hy => by
+      by_cases hy : y ∈ range f
+      · obtain ⟨x, rfl⟩ := hy
+        exact Or.inl (mem_iUnion.mpr ⟨x, hxO x⟩)
+      · exact Or.inr hy)
+    (by
+      ext y
+      simp only [mem_inter_iff, mem_empty_iff_false, iff_false, not_and]
+      intro hyR hyW hyc
+      obtain ⟨x, hx⟩ := mem_iUnion.mp hyW
+      exact hyc (hOS x ⟨hx, connectedComponentIn_subset S y₀ hyR⟩)) with h | h
+  · intro y hy
+    obtain ⟨x, hx⟩ := mem_iUnion.mp (h hy)
+    exact hOS x ⟨hx, connectedComponentIn_subset S y₀ hy⟩
+  · exact absurd hy₀ (h (mem_connectedComponentIn (hS hy₀)))
+
 end DifferentialGeometry.Topology

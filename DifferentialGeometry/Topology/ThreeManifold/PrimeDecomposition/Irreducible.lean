@@ -1,8 +1,10 @@
 module
 
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
@@ -149,6 +151,13 @@ def SphereBoundsBall {X : Type*} [TopologicalSpace X]
   ∃ G : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) X ∞,
     closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ G.source ∧
       G '' sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 = range e
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+theorem sphereBoundsBall_euclidean (e : sphere (0 : E3) 1 → E3)
+    (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) : SphereBoundsBall e := by
+  obtain ⟨Φ, hΦ⟩ := ThreeManifold.smooth_schoenflies_three e he
+  exact ⟨Φ.toPartialDiffeomorph, subset_univ _, hΦ⟩
 
 protected def IsIrreducible (M : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   ∀ e : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M.Carrier,

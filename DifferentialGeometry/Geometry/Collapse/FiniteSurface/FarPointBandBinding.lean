@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirectionsSingleton
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
@@ -60,16 +61,6 @@ theorem exists_farPoint_unit_speed_segment
   rw [g.geodesicFlow_zero hr1] at h3
   exact h3
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M] in
-theorem expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    {z₀ x : M} {u : TangentSpace I x} (hu : u ∈ g.finiteMinimizingDirectionsTo {z₀} x) :
-    g.inner x u u = 1 ∧ g.expMap (⟨x, dist z₀ x • (u : E)⟩ : TangentBundle I M) = z₀ := by
-  obtain ⟨hu1, hend⟩ := hu
-  rw [infDist_singleton, dist_comm] at hend
-  exact ⟨hu1, hend⟩
-
 theorem inner_neg_lt_of_farPoint_band
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,8 +83,8 @@ theorem inner_neg_lt_of_farPoint_band
     rw [this]; norm_num
   obtain ⟨w, hw, -, hwx⟩ := Bundle.ContMDiffRiemannianMetric.exists_unit_segment_expMap g hr hnorm x x'
   rw [dist_comm] at hwx
-  obtain ⟨hv1, hvz⟩ := expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv
-  obtain ⟨hv'1, hv'z⟩ := expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv'
+  obtain ⟨hv1, hvz⟩ := Bundle.ContMDiffRiemannianMetric.expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv
+  obtain ⟨hv'1, hv'z⟩ := Bundle.ContMDiffRiemannianMetric.expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv'
   exact inner_neg_lt_of_farPoint_comparison g (one_le_two.trans hr) hnorm hsec hδ hδ' hq0 hqnn hdist hx'
     hx₁ hx₂ hv1 hv'1 hw hvz hv'z hwx
 
@@ -119,8 +110,8 @@ theorem sqrt_inner_sub_lt_of_farPoint_band
     rw [this]; norm_num
   obtain ⟨w, hw, -, hwx⟩ := Bundle.ContMDiffRiemannianMetric.exists_unit_segment_expMap g hr hnorm x x'
   rw [dist_comm] at hwx
-  obtain ⟨hv1, hvz⟩ := expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv
-  obtain ⟨hv'1, hv'z⟩ := expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv'
+  obtain ⟨hv1, hvz⟩ := Bundle.ContMDiffRiemannianMetric.expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv
+  obtain ⟨hv'1, hv'z⟩ := Bundle.ContMDiffRiemannianMetric.expMap_eq_of_mem_finiteMinimizingDirectionsTo_singleton g hv'
   exact sqrt_inner_sub_lt_of_farPoint_comparison g (one_le_two.trans hr) hnorm hsec hδ hδ' hq0 hqnn
     hdist hx' hx₁ hx₂ hv1 hv'1 hw hvz hv'z hwx
 
