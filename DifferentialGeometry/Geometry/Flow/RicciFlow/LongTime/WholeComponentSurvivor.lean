@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
+public import DifferentialGeometry.Topology.ThreeManifold.PartialDiffeomorphConnected
 
 @[expose] public section
 
@@ -17,15 +18,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem image_connectedComponent_of_subset_source {M N : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [CompactSpace M] [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [T2Space N] (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞) {x : M}
-    (h : connectedComponent x ⊆ e.source) :
-    (e : M → N) '' connectedComponent x = connectedComponent (e x) := by
-  have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
-  exact OpenPartialHomeomorph.image_connectedComponent e.toOpenPartialHomeomorph
-    isClosed_connectedComponent.isCompact h
 
 namespace MetricCutCapEvent
 
@@ -50,7 +42,7 @@ theorem wholeComponent_survivor (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
   have hΩ : connectedComponent p ⊆ E.incoming.terminalRegularOpen :=
     hcomp.trans (interior_subset.trans E.image_old_subset_terminalRegularOpen)
   refine ⟨J, hJ, hsub, ?_, hiso, fun k δ hδ => ?_⟩
-  · rw [image_connectedComponent_of_subset_source J hsub, hJ]
+  · rw [DifferentialGeometry.PartialDiffeomorph.image_connectedComponent_of_subset_source J hsub, hJ]
   · let U : Opens P.Carrier := ⟨connectedComponent p, isOpen_connectedComponent⟩
     exact E.eventually_comparison_of_terminal J U
       isClosed_connectedComponent.isCompact subset_rfl hsub hΩ

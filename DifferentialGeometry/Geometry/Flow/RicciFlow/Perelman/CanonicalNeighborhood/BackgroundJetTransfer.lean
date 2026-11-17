@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
+public import DifferentialGeometry.Geometry.Metric.Comparison.JetRegularity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
+public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -91,26 +93,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 private local instance _root_.DifferentialGeometry.Geometry.Metric.Comparison.dischargeMidC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
-
-omit [T2Space P] [SigmaCompactSpace P] in
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.jet_zero_eq_metric_difference {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {U : Set N} {times : Set ℝ} {order : ℕ} {alpha : ℝ}
-    (Phi : N ≃ₘ⟮J, Topology.Manifold.ThreeSpaceModel⟯ P)
-    (c₁ : MetricComparisonOn h k (Phi : N → P) U times order alpha) (s : ℝ) :
-    ∀ x ∈ U,
-      (metricTensorField (I := J)
-          (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
-        - metricTensorField (I := J) (h s)) x = c₁.jet 0 s x := by
-  intro x hx
-  refine Tensor0SBundle.tensor0SSpace_ext (I := J) 2 x (fun v => ?_)
-  have hpull := c₁.pullback_eq s x hx v
-  have hjet := c₁.jet_zero s x v
-  have hcross : (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi).inner x
-      (v 0) (v 1) = (k s).inner (Phi x) (mfderiv J Topology.Manifold.ThreeSpaceModel Phi x (v 0)) (mfderiv J Topology.Manifold.ThreeSpaceModel Phi x (v 1)) :=
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (k s) Phi x (v 0) (v 1)
-  simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SBundle.Tensor0SSpace.sub_apply,
-    Tensor0SBundle.metricTensorField_apply]
-  rw [hjet, hpull, hcross]
 
 def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose
     {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : P → M}
@@ -258,7 +240,7 @@ def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
             (Set.Icc (-1 : ℝ) 0) s) :
     StrongNeck S (2 * alpha) x t := by
   have ha : (0 : ℝ) < alpha := nk.eps_pos
-  have hsub := neck_window_subset (alpha := alpha) ha
+  have hsub := neck_window_subset_of_le (alpha := alpha) (beta := alpha) ha le_rfl
   have horder2 : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈alpha⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ ha (by linarith))
   have hUopen : IsOpen (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) :=
@@ -292,7 +274,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons
     (hVsource : V ⊆ Fmap.source) :
     SpatialNeck g (2 * alpha) x := by
   have ha : (0 : ℝ) < alpha := nk.eps_pos
-  have hsub := neck_window_subset (alpha := alpha) ha
+  have hsub := neck_window_subset_of_le (alpha := alpha) (beta := alpha) ha le_rfl
   have horder2 : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈alpha⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ ha (by linarith))
   have hUopen : IsOpen (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) :=

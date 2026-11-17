@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
+public import DifferentialGeometry.Topology.Maps.BijOn
 
 @[expose] public section
 
@@ -22,14 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem bijOn_invOn_of_chart {H E : Type*} (κ : H → E) (ψ : E → H) (A : Set H) (B : Set E)
-    (hin : ∀ b ∈ B, ψ b ∈ A ∧ κ (ψ b) = b) (hout : ∀ y ∈ A, κ y ∈ B ∧ ψ (κ y) = y) :
-    BijOn κ A B ∧ InvOn ψ κ A B ∧ MapsTo ψ B A := by
-  refine ⟨⟨fun y hy => (hout y hy).1, fun y₁ h₁ y₂ h₂ h => ?_, fun b hb =>
-    ⟨ψ b, (hin b hb).1, (hin b hb).2⟩⟩, ⟨fun y hy => (hout y hy).2, fun b hb => (hin b hb).2⟩,
-    fun b hb => (hin b hb).1⟩
-  rw [← (hout y₁ h₁).2, ← (hout y₂ h₂).2, h]
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -124,7 +117,7 @@ theorem edgeBase_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero i))
         (gafEdgeMarker P.toLocalChartFamily P.zero i) (ρ i.1) Δ) := by
   obtain ⟨ψ, hψ, hin, hout⟩ := C.toChain.finalBase_edge_chart C.rough i
-  obtain ⟨hbij, hinv, hmaps⟩ := bijOn_invOn_of_chart _ ψ _ _ hin hout
+  obtain ⟨hbij, hinv, hmaps⟩ := DifferentialGeometry.Topology.bijOn_invOn_of_chart _ ψ _ _ hin hout
   refine ⟨fun w hw => ?_, hbij, ψ, hψ, hinv, hmaps⟩
   rw [C.edgeBase_marker i w hw, smul_apply]
 
@@ -169,7 +162,7 @@ theorem slimBase_chart (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i))
         (gafSlimMarker P.toLocalChartFamily P.zero i) (ρ i.1) (10 ^ 5 * Δ)) := by
   obtain ⟨ψ, hψ, hin, hout⟩ := C.toChain.finalBase_slim_chart C.rough i
-  obtain ⟨hbij, hinv, hmaps⟩ := bijOn_invOn_of_chart _ ψ _ _ hin hout
+  obtain ⟨hbij, hinv, hmaps⟩ := DifferentialGeometry.Topology.bijOn_invOn_of_chart _ ψ _ _ hin hout
   refine ⟨fun w hw => ?_, hbij, ψ, hψ, hinv, hmaps⟩
   rw [C.slimBase_marker i w hw, smul_apply]
 

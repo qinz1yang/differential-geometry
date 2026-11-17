@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
+public import DifferentialGeometry.Geometry.Neck.AxialReflection
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 
 @[expose] public section
@@ -88,23 +89,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_
     0 < fderiv ℝ (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) z.2 1 :=
   CylinderCoOriented.axial_fderiv_symm_pos (cylinderAxialShift_cooriented c) (by trivial)
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialReflection_fiberPreserving :
-    CylinderFiberPreserving cylinderAxialReflection := by
-  intro y a
-  rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialReflection_symm_fiberPreserving :
-    CylinderFiberPreserving cylinderAxialReflection.symm := by
-  intro y a
-  rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.not_cylinderCoOriented_cylinderAxialReflection (z : Cylinder) :
-    ¬ CylinderCoOriented cylinderAxialReflection := by
-  intro h
-  have hpos := h.2.2 z (by trivial)
-  rw [cylinderAxialReflection_axial_fderiv z] at hpos
-  norm_num at hpos
-
 end CylinderCoOrientationModels
 
 universe u
@@ -114,33 +98,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {eps t : ℝ} {x : M}
 
 section TransitionReduction
-
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.mem_target_of_mem_trans_target
-    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞) (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞)
-    {z : Cylinder} (hz : z ∈ Φ.source)
-    (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
-  rw [PartialDiffeomorph.trans_target] at hzt
-  have h2 : Φ.symm (Φ z) ∈ ψ.target := hzt.2
-  have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
-  rwa [h3] at h2
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞}
-    {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} (h : Ψ = ψ.trans Φ) {z : Cylinder}
-    (hz : z ∈ Φ.source) :
-    fderiv ℝ (fun a : ℝ => (Ψ.symm (Φ (z.1, a))).2) z.2 1 =
-      fderiv ℝ (fun a : ℝ => (ψ.symm (z.1, a)).2) z.2 1 := by
-  have hev : (fun a : ℝ => (Ψ.symm (Φ (z.1, a))).2) =ᶠ[𝓝 z.2]
-      fun a : ℝ => (ψ.symm (z.1, a)).2 := by
-    refine Filter.eventually_of_mem (U := {a : ℝ | (z.1, a) ∈ Φ.source}) ?_ ?_
-    · refine (Φ.open_source.preimage ?_).mem_nhds ?_
-      · exact Continuous.prodMk_right z.1
-      · simpa using hz
-    · intro a ha
-      rw [h]
-      exact congrArg Prod.snd (PartialDiffeomorph.trans_symm_apply ψ Φ ha)
-  rw [hev.fderiv_eq]
 
 end TransitionReduction
 
@@ -169,7 +126,7 @@ theorem CoOrientedNeckChain.transition_axial_fderiv_pos {V : Set M}
   have hzψ : z ∈ (c.reparam i j hij).target :=
     PartialDiffeomorph.mem_target_of_mem_trans_target (c.necks i).map (c.reparam i j hij) hz
       (by rw [← hmap]; exact hzt)
-  rw [PartialDiffeomorph.trans_symm_axial_fderiv hmap hz]
+  rw [partialDiffeomorph_trans_symm_axial_fderiv hmap hz]
   exact CylinderCoOriented.axial_fderiv_symm_pos (c.reparam_cooriented i j hij) hzψ
 
 omit [T2Space M] [SigmaCompactSpace M] in

@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderCoOrientationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
+public import DifferentialGeometry.Geometry.Neck.AxialReflection
+public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 
 @[expose] public section
 
@@ -140,7 +142,7 @@ theorem StrongNeck.transition_axial_fderiv_eq_one_of_map_eq {nk₀ nk₁ : Stron
   have h' : nk₁.map = Geometry.Neck.cylinderIdentity.trans nk₀.map := by
     rw [Geometry.Neck.cylinderIdentity_trans]
     exact h
-  rw [Geometry.Neck.PartialDiffeomorph.trans_symm_axial_fderiv (Φ := nk₀.map) (Ψ := nk₁.map) h' hz]
+  rw [Geometry.Neck.partialDiffeomorph_trans_symm_axial_fderiv (Φ := nk₀.map) (Ψ := nk₁.map) h' hz]
   have hfun : (fun a : ℝ => (Geometry.Neck.cylinderIdentity.symm (z.1, a)).2) = fun a : ℝ => a := by
     funext a
     rfl

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckContractReduction
+public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 
 @[expose] public section
 

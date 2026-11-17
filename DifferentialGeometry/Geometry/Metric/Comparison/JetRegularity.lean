@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section
@@ -32,6 +33,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set
 open scoped Manifold ContDiff
 
+section JetContDiffOn
+
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [FiniteDimensional ℝ E'] [CompleteSpace E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
@@ -55,5 +58,45 @@ theorem MetricComparisonOn.jet_contDiffOn
     (fun b r => C.jet b r y v) hzero
   intro b s hs
   exact ((hjet b s hs).derivWithin (hJ s hs)).symm
+
+end JetContDiffOn
+
+section JetZeroEqMetricDifference
+
+universe u
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  [FiniteDimensional ℝ E'] [CompleteSpace E']
+  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+  [T2Space N] [SigmaCompactSpace N]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
+  [IsManifold ThreeSpaceModel ∞ P]
+  [T2Space P] [SigmaCompactSpace P]
+
+omit [T2Space P] [SigmaCompactSpace P] in
+theorem jet_zero_eq_metric_difference
+    {h : ℝ → SmoothRiemannianMetric J N}
+    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+    {U : Set N} {times : Set ℝ} {order : ℕ} {alpha : ℝ}
+    (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P)
+    (c₁ : MetricComparisonOn h k (Phi : N → P) U times order alpha) (s : ℝ) :
+    ∀ x ∈ U,
+      (Tensor0SBundle.metricTensorField (I := J)
+          (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
+        - Tensor0SBundle.metricTensorField (I := J) (h s)) x = c₁.jet 0 s x := by
+  intro x hx
+  refine Tensor0SBundle.tensor0SSpace_ext (I := J) 2 x (fun v => ?_)
+  have hpull := c₁.pullback_eq s x hx v
+  have hjet := c₁.jet_zero s x v
+  have hcross : (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi).inner x
+      (v 0) (v 1) = (k s).inner (Phi x) (mfderiv J ThreeSpaceModel Phi x (v 0))
+        (mfderiv J ThreeSpaceModel Phi x (v 1)) :=
+    DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner (k s) Phi x (v 0) (v 1)
+  simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SBundle.Tensor0SSpace.sub_apply,
+    Tensor0SBundle.metricTensorField_apply]
+  rw [hjet, hpull, hcross]
+
+end JetZeroEqMetricDifference
 
 end DifferentialGeometry.Geometry.Metric.Comparison

@@ -1,9 +1,13 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSections
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
 public import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
+public import DifferentialGeometry.Topology.Maps.BijOn
+public import DifferentialGeometry.Topology.Maps.Injective
+public import DifferentialGeometry.Topology.ProperMap.CompactSupport
 
 @[expose] public section
 
@@ -48,26 +52,6 @@ theorem mapsTo_markedPatch {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
 end Patch
 
 section Uniqueness
-
-theorem injOn_zeroSet_inter_ball_of_graph {H E : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (Z : Set H) (L : Submodule ℝ H) (π : H →L[ℝ] E)
-    (hπ : ‖π‖ ≤ 1) {m a R₀ ρ : ℝ} (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m) (g : L → Lᗮ)
-    (hg : ∀ t ∈ ball (0 : L) R₀, DifferentiableAt ℝ g t)
-    (hDg : ∀ t ∈ ball (0 : L) R₀, ‖fderiv ℝ g t‖ ≤ a) (x : H)
-    (hZ : Z ∩ ball x ρ = {z | ∃ t ∈ ball (0 : L) R₀, z = x + orthogonalCoordinateSum L (t, g t)} ∩
-      ball x ρ) :
-    InjOn π (Z ∩ ball x ρ) := by
-  have hinj := injOn_retained_coordinate_graph L π hπ hm hma (fun s : L => ((g s : Lᗮ) : H))
-    (fun t ht => Lᗮ.subtypeL.differentiableAt.comp t (hg t ht))
-    (fun t ht => (norm_fderiv_coe_le L g (hg t ht)).trans (hDg t ht)) x
-  intro w₁ h₁ w₂ h₂ heq
-  rw [hZ] at h₁ h₂
-  obtain ⟨⟨t₁, ht₁, rfl⟩, -⟩ := h₁
-  obtain ⟨⟨t₂, ht₂, rfl⟩, -⟩ := h₂
-  have h := hinj ht₁ ht₂ (by
-    simp only [← orthogonalGraph_apply]
-    exact heq)
-  rw [h]
 
 theorem sn_proximity {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {Φ : E → H} {C : Set E} (hC : Convex ℝ C) {Ω e δ R : ℝ} (hR : 0 < R)
     (hΦ : ∀ b ∈ C, DifferentiableAt ℝ Φ b) (hDΦ : ∀ b ∈ C, ‖fderiv ℝ Φ b‖ ≤ Ω)
@@ -121,14 +105,6 @@ theorem sn_lt_quarter_radius {H E : Type*} [NormedAddCommGroup H] [NormedSpace �
   calc (2 * e + (1 + Ω) * (25 / 12 * ε * S)) * R = (2 * e + 25 / 12 * (1 + Ω) * ε * S) * R := by
         ring
     _ < S * R / 100 := h1
-
-theorem injOn_of_local_injOn {H α : Type*} [PseudoMetricSpace H] (V Z : Set H) (hVZ : V ⊆ Z) (κ : H → α)
-    (hloc : ∀ w ∈ V, ∃ x : H, ∃ ρ : ℝ, InjOn κ (Z ∩ ball x ρ) ∧
-      ∀ w' ∈ V, κ w' = κ w → w' ∈ ball x ρ) :
-    InjOn κ V := by
-  intro w₁ h₁ w₂ h₂ heq
-  obtain ⟨x, ρ, hinj, hball⟩ := hloc w₁ h₁
-  exact hinj ⟨hVZ h₁, hball w₁ h₁ rfl⟩ ⟨hVZ h₂, hball w₂ h₂ heq.symm⟩ heq
 
 end Uniqueness
 
@@ -196,92 +172,7 @@ theorem markedPatch_exists {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
     nlinarith
   · rw [smul_apply, hub, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
 
-theorem bijOn_and_exhaustion {H M α : Type*} (V : Set H) (κ : H → α) (D : Set α) (f : M → H)
-    (B6 : Set M) (hinj : InjOn κ V) (hmaps : MapsTo κ V D)
-    (hex : ∀ a ∈ D, ∃ p ∈ B6, f p ∈ V ∧ κ (f p) = a) :
-    BijOn κ V D ∧ ∀ w ∈ V, ∃ p ∈ B6, f p = w := by
-  refine ⟨⟨hmaps, hinj, fun a ha => ?_⟩, fun w hw => ?_⟩
-  · obtain ⟨p, -, hpV, hpa⟩ := hex a ha
-    exact ⟨f p, hpV, hpa⟩
-  · obtain ⟨p, hp, hpV, hpa⟩ := hex (κ w) (hmaps hw)
-    exact ⟨p, hp, hinj hpV hw hpa⟩
-
 end Existence
-
-section Chart
-
-theorem exists_local_section_of_graph {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (Z : Set H) (L : Submodule ℝ H) (π : H →L[ℝ] E)
-    (hπ : ‖π‖ ≤ 1) {m a R₀ ρ R : ℝ} (hR : 0 < R) (hm : ∀ v ∈ L, m * ‖v‖ ≤ ‖π v‖) (hma : a < m)
-    (hdim : Module.finrank ℝ L = Module.finrank ℝ E) (g : L → Lᗮ)
-    (hg : ContDiffOn ℝ ∞ g (ball 0 R₀)) (hDg : ∀ t ∈ ball (0 : L) R₀, ‖fderiv ℝ g t‖ ≤ a)
-    (x : H)
-    (hZ : Z ∩ ball x ρ = {z | ∃ t ∈ ball (0 : L) R₀, z = x + orthogonalCoordinateSum L (t, g t)} ∩
-      ball x ρ)
-    {w : H} (hw : w ∈ Z ∩ ball x ρ) :
-    ∃ U : Set E, IsOpen U ∧ (R⁻¹ • π) w ∈ U ∧ ∃ γ : E → H, ContDiffOn ℝ ∞ γ U ∧
-      (∀ b ∈ U, γ b ∈ Z ∧ (R⁻¹ • π) (γ b) = b) ∧ γ ((R⁻¹ • π) w) = w := by
-  obtain ⟨-, -, hopen, σ, hinv, hσ⟩ := orthogonal_graph L π hπ hm hma hdim g hg hDg x
-  set G : L → H := fun t => x + orthogonalCoordinateSum L (t, g t) with hGdef
-  set P : Set E := (fun t : L => π (x + orthogonalCoordinateSum L (t, g t))) '' ball 0 R₀ with hP
-  have hG : ContDiffOn ℝ ∞ G (ball 0 R₀) :=
-    contDiffOn_const.add ((orthogonalCoordinateSum L).contDiff.comp_contDiffOn
-      (contDiffOn_id.prodMk hg))
-  have hσmaps : MapsTo σ P (ball 0 R₀) := by
-    rintro y ⟨t, ht, rfl⟩
-    rw [hinv.1 ht]
-    exact ht
-  have hGσ : ContDiffOn ℝ ∞ (fun y => G (σ y)) P := hG.comp hσ hσmaps
-  have hopen' : IsOpen (P ∩ (fun y => G (σ y)) ⁻¹' ball x ρ) :=
-    hGσ.continuousOn.isOpen_inter_preimage hopen isOpen_ball
-  set U : Set E := (fun b : E => R • b) ⁻¹' (P ∩ (fun y => G (σ y)) ⁻¹' ball x ρ) with hU
-  have hUo : IsOpen U := hopen'.preimage (continuous_const_smul R)
-  have hRR (b : H) : R • (R⁻¹ • π) b = π b := by
-    rw [smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
-  have hw' := hw
-  rw [hZ] at hw'
-  obtain ⟨⟨t₀, ht₀, hwt⟩, -⟩ := hw'
-  have hσw : σ (π w) = t₀ := by
-    rw [hwt]
-    exact hinv.1 ht₀
-  refine ⟨U, hUo, ?_, fun b => G (σ (R • b)), ?_, fun b hb => ?_, ?_⟩
-  · change R • (R⁻¹ • π) w ∈ P ∩ (fun y => G (σ y)) ⁻¹' ball x ρ
-    rw [hRR]
-    refine ⟨⟨t₀, ht₀, hwt ▸ rfl⟩, ?_⟩
-    change G (σ (π w)) ∈ ball x ρ
-    rw [hσw]
-    change x + orthogonalCoordinateSum L (t₀, g t₀) ∈ ball x ρ
-    rw [← hwt]
-    exact hw.2
-  · exact hGσ.comp (contDiff_const_smul R).contDiffOn (fun b hb => hb.1)
-  · have hbP : R • b ∈ P := hb.1
-    have hball : G (σ (R • b)) ∈ ball x ρ := hb.2
-    have hZmem : G (σ (R • b)) ∈ Z ∩ ball x ρ := by
-      rw [hZ]
-      exact ⟨⟨σ (R • b), hσmaps hbP, rfl⟩, hball⟩
-    refine ⟨hZmem.1, ?_⟩
-    rw [smul_apply]
-    change R⁻¹ • π (x + orthogonalCoordinateSum L (σ (R • b), g (σ (R • b)))) = b
-    have h2 : π (x + orthogonalCoordinateSum L (σ (R • b), g (σ (R • b)))) = R • b := hinv.2 hbP
-    rw [h2, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
-  · change G (σ (R • (R⁻¹ • π) w)) = w
-    rw [hRR, hσw, hwt]
-
-theorem isCompact_inter_preimage {H E : Type*} [TopologicalSpace H] [TopologicalSpace E]
-    (V : Set H) (κ : H → E) (D : Set E) (φ : E → H)
-    (hφ : ContinuousOn φ D) (hinv : InvOn φ κ V D) (hmaps : MapsTo φ D V) {K : Set E}
-    (hKD : K ⊆ D) (hK : IsCompact K) : IsCompact (V ∩ κ ⁻¹' K) := by
-  have heq : V ∩ κ ⁻¹' K = φ '' K := by
-    ext w
-    constructor
-    · rintro ⟨hw, hwK⟩
-      exact ⟨κ w, hwK, hinv.1 hw⟩
-    · rintro ⟨b, hb, rfl⟩
-      exact ⟨hmaps (hKD hb), by rw [mem_preimage, hinv.2 (hKD hb)]; exact hb⟩
-  rw [heq]
-  exact hK.image_of_continuousOn (hφ.mono hKD)
-
-end Chart
 
 section Assembly
 
@@ -308,7 +199,7 @@ theorem marked_patch_chart {H E : Type*} [NormedAddCommGroup H] [InnerProductSpa
   have hmapsV := mapsTo_markedPatch Z u v ℓ hR
   have hVZ : V ⊆ Z := fun w hw => hw.1
   have hinj : InjOn (R⁻¹ • u) V := by
-    refine injOn_of_local_injOn V Z hVZ _ fun w hw => ?_
+    refine DifferentialGeometry.Topology.injOn_of_local_injOn V Z hVZ _ fun w hw => ?_
     obtain ⟨x, ρ, R₀, m, s, L, g, hm, hsm, -, hg, hDg, hZ, hball⟩ := hgraph _ (hmapsV hw)
     refine ⟨x, ρ, ?_, fun w' hw' h => hball w' hw' h⟩
     have hu' := injOn_zeroSet_inter_ball_of_graph Z L u hu hm hsm g
@@ -318,7 +209,7 @@ theorem marked_patch_chart {H E : Type*} [NormedAddCommGroup H] [InnerProductSpa
     have h := congrArg (fun z => R • z) h12
     simpa only [smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
       using h
-  obtain ⟨hbij, hexh⟩ := bijOn_and_exhaustion V (R⁻¹ • u) _ f B6 hinj hmapsV hex
+  obtain ⟨hbij, hexh⟩ := DifferentialGeometry.Topology.bijOn_and_exhaustion V (R⁻¹ • u) _ f B6 hinj hmapsV hex
   have hloc : ∀ w ∈ Z ∩ markedCondition u v R ℓ, ∃ U : Set E, IsOpen U ∧ (R⁻¹ • u) w ∈ U ∧
       ∃ γ : E → H, ContDiffOn ℝ ∞ γ U ∧ (∀ b ∈ U, γ b ∈ Z ∧ (R⁻¹ • u) (γ b) = b) ∧
         γ ((R⁻¹ • u) w) = w := by
@@ -332,7 +223,7 @@ theorem marked_patch_chart {H E : Type*} [NormedAddCommGroup H] [InnerProductSpa
     (isOpen_markedCondition u v R ℓ) (R⁻¹ • u) _ isOpen_ball hbij hloc
   rw [← markedPatch_eq_inter] at hinvφ hmapsφ hbij
   refine ⟨hbij, hexh, φ, hφ, hinvφ, hmapsφ, fun K hKD hK => ?_⟩
-  exact isCompact_inter_preimage V _ _ φ hφ.continuousOn hinvφ hmapsφ hKD hK
+  exact DifferentialGeometry.Topology.isCompact_inter_preimage V _ _ φ hφ.continuousOn hinvφ hmapsφ hKD hK
 
 theorem existence_all {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} (Z : Set H) (u : H →L[ℝ] E) (hu : ‖u‖ ≤ 1)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
 public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import all Mathlib.Algebra.Group.Basic
@@ -141,42 +142,12 @@ def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPu
 
 end Composition
 
-section PartialTrans
-
-variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-  {H₁ : Type*} [TopologicalSpace H₁] {I₁ : ModelWithCorners ℝ E₁ H₁}
-  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-  {H₂ : Type*} [TopologicalSpace H₂] {I₂ : ModelWithCorners ℝ E₂ H₂}
-  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
-  {H₃ : Type*} [TopologicalSpace H₃] {I₃ : ModelWithCorners ℝ E₃ H₃}
-  {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
-  {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
-  {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
-
-@[simp]
-theorem _root_.DifferentialGeometry.Geometry.Neck.coe_partialDiffeomorphTransMixed
-    (Φ : PartialDiffeomorph I₁ I₂ A B ∞) (Ψ : PartialDiffeomorph I₂ I₃ B C ∞) :
-    (partialDiffeomorphTransMixed Φ Ψ : A → C) = fun y => Ψ (Φ y) := rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.source_partialDiffeomorphTransMixed
-    (Φ : PartialDiffeomorph I₁ I₂ A B ∞) (Ψ : PartialDiffeomorph I₂ I₃ B C ∞) :
-    (partialDiffeomorphTransMixed Φ Ψ).source = Φ.source ∩ (Φ : A → B) ⁻¹' Ψ.source := rfl
-
-end PartialTrans
-
 section NeckTransport
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-
-omit [SigmaCompactSpace M] [SigmaCompactSpace P] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.neck_window_subset {alpha : ℝ} (halpha : 0 < alpha) :
-    (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) ⊆
-      Set.univ ×ˢ Set.Ioo (-alpha⁻¹) alpha⁻¹ := by
-  have hinv : (2 * alpha)⁻¹ ≤ alpha⁻¹ := inv_anti₀ halpha (by linarith)
-  exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (by linarith) hinv)
 
 def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) Dm}
     {p : P} {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D} {x : M} {t : ℝ}
@@ -210,12 +181,12 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := Topology
     rw [nk.center_eq, hbase]
   domain := by
     intro y hy
-    refine Set.mem_inter (nk.domain (neck_window_subset nk.eps_pos hy)) ?_
+    refine Set.mem_inter (nk.domain (neck_window_subset_of_le (alpha := alpha) (beta := alpha) nk.eps_pos le_rfl hy)) ?_
     exact hVsource (hcore y hy)
   time_domain := htime
   comparison := by
     have ha : (0 : ℝ) < alpha := nk.eps_pos
-    have hsub := neck_window_subset (alpha := alpha) ha
+    have hsub := neck_window_subset_of_le (alpha := alpha) (beta := alpha) ha le_rfl
     have horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈alpha⁻¹⌉₊ :=
       Nat.ceil_mono (inv_anti₀ ha (by linarith))
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
@@ -255,11 +226,11 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transport {gm : Smooth
     rw [nk.center_eq, hbase]
   domain := by
     intro y hy
-    refine Set.mem_inter (nk.domain (neck_window_subset nk.eps_pos hy)) ?_
+    refine Set.mem_inter (nk.domain (neck_window_subset_of_le (alpha := alpha) (beta := alpha) nk.eps_pos le_rfl hy)) ?_
     exact hVsource (hcore y hy)
   comparison := by
     have ha : (0 : ℝ) < alpha := nk.eps_pos
-    have hsub := neck_window_subset (alpha := alpha) ha
+    have hsub := neck_window_subset_of_le (alpha := alpha) (beta := alpha) ha le_rfl
     have horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈alpha⁻¹⌉₊ :=
       Nat.ceil_mono (inv_anti₀ ha (by linarith))
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,

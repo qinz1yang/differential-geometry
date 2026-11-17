@@ -24,3 +24,21 @@ theorem IsProperMap.of_eventuallyEq_cocompact {X Y : Type*}
       exact hKeq hx
     obtain ⟨x, _, hx⟩ := hf.ultrafilter_le_nhds_of_tendsto (hy.congr' heqU)
     exact ⟨x, hx⟩
+
+namespace DifferentialGeometry.Topology
+
+theorem isCompact_inter_preimage {H E : Type*} [TopologicalSpace H] [TopologicalSpace E]
+    (V : Set H) (κ : H → E) (D : Set E) (φ : E → H)
+    (hφ : ContinuousOn φ D) (hinv : InvOn φ κ V D) (hmaps : MapsTo φ D V) {K : Set E}
+    (hKD : K ⊆ D) (hK : IsCompact K) : IsCompact (V ∩ κ ⁻¹' K) := by
+  have heq : V ∩ κ ⁻¹' K = φ '' K := by
+    ext w
+    constructor
+    · rintro ⟨hw, hwK⟩
+      exact ⟨κ w, hwK, hinv.1 hw⟩
+    · rintro ⟨b, hb, rfl⟩
+      exact ⟨hmaps (hKD hb), by rw [mem_preimage, hinv.2 (hKD hb)]; exact hb⟩
+  rw [heq]
+  exact hK.image_of_continuousOn (hφ.mono hKD)
+
+end DifferentialGeometry.Topology

@@ -20064,6 +20064,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Varyin
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Metric.Convergence.NormalChartRealization
 public import DifferentialGeometry.Geometry.Metric.Convergence.OpenCover
+public import DifferentialGeometry.Geometry.Metric.Convergence.PartialDiffeomorphTransMixed
 public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Path
 public import DifferentialGeometry.Geometry.Metric.Convergence.PointedAtlasRealization
@@ -25019,6 +25020,7 @@ public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
 public import DifferentialGeometry.Topology.Manifold.ZeroDimensionalProduct
 public import DifferentialGeometry.Topology.MappingTorus.Basic
 public import DifferentialGeometry.Topology.MappingTorus.DoubleSlab
+public import DifferentialGeometry.Topology.Maps.BijOn
 public import DifferentialGeometry.Topology.Maps.ClosedMap
 public import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
 public import DifferentialGeometry.Topology.Maps.CoincidentGerms
@@ -25031,6 +25033,7 @@ public import DifferentialGeometry.Topology.Maps.FibreSaturation
 public import DifferentialGeometry.Topology.Maps.FiniteFiber
 public import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
 public import DifferentialGeometry.Topology.Maps.Frontier
+public import DifferentialGeometry.Topology.Maps.Injective
 public import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
 public import DifferentialGeometry.Topology.Maps.LocallyInjective
 public import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
@@ -30814,6 +30817,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientDiff
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeamFibers
+public import DifferentialGeometry.Topology.ThreeManifold.PartialDiffeomorphConnected
 public import DifferentialGeometry.Topology.ThreeManifold.PartialGraphRealization
 public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
 public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationBlockCount

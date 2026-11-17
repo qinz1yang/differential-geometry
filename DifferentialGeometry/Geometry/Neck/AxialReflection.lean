@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.GeneralMetricComparison
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
+public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Metric.Comparison.Naturality
@@ -82,6 +83,39 @@ theorem CylinderReference.inner_axialReflection (h : CylinderReference) {s : ℝ
   rw [h.inner_eq s hs (cylinderAxialReflection y) _ _, h.inner_eq s hs y v w]
   simp only [cylinderAxialReflection_apply, cylinderAxialReflectionTangent, neg_mul_neg]
   ac_rfl
+
+theorem cylinderAxialReflection_fiberPreserving :
+    CylinderFiberPreserving cylinderAxialReflection := by
+  intro y a
+  rfl
+
+theorem cylinderAxialReflection_symm_fiberPreserving :
+    CylinderFiberPreserving cylinderAxialReflection.symm := by
+  intro y a
+  rfl
+
+theorem not_cylinderCoOriented_cylinderAxialReflection (z : Cylinder) :
+    ¬ CylinderCoOriented cylinderAxialReflection := by
+  intro h
+  have hpos := h.2.2 z (by trivial)
+  rw [cylinderAxialReflection_axial_fderiv z] at hpos
+  norm_num at hpos
+
+theorem not_cylinderCoOriented_of_eventuallyEq_axialReflection
+    {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} {y : Cylinder}
+    (hy : y ∈ Ψ.source)
+    (h : ∀ᶠ a in 𝓝 y.2, Ψ (y.1, a) = cylinderAxialReflection (y.1, a)) :
+    ¬ CylinderCoOriented Ψ := by
+  intro hco
+  have hpos := hco.2.2 y hy
+  have hev : (fun a : ℝ => (Ψ (y.1, a)).2) =ᶠ[𝓝 y.2] fun a : ℝ => -a := by
+    refine Filter.eventually_of_mem h fun a ha => ?_
+    have ha' : Ψ (y.1, a) = cylinderAxialReflection (y.1, a) := ha
+    simp only [ha', cylinderAxialReflection_apply]
+  rw [hev.fderiv_eq] at hpos
+  have hval : (fderiv ℝ (fun a : ℝ => -a) y.2) 1 = -1 := by simp
+  rw [hval] at hpos
+  norm_num at hpos
 
 end CylinderReparametrization
 
