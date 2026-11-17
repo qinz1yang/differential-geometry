@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
+public import DifferentialGeometry.Geometry.Metric.BasicBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
@@ -410,7 +411,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     exact (hs₀Ω p hp.2).2.2
   have hGzm : ∀ p : CuspHalfSpace, p.2.val 0 ≤ s₀ → m ≤ Gz (e.toFun p) := fun p hp =>
     hmin ⟨p, ⟨p.2.2, hp⟩, rfl⟩
-  obtain ⟨Cv, hCv⟩ := exists_sqrt_inner_le_of_contMDiff g hV
+  obtain ⟨Cv, hCv⟩ := SmoothRiemannianMetric.exists_sqrt_inner_le_of_compact g hV
   have hCv0 : 0 ≤ Cv := (Real.sqrt_nonneg _).trans (hCv (e.toFun (t₀, halfZero)))
   obtain ⟨Cρ, hCρ⟩ := isCompact_univ.exists_bound_of_continuousOn hρ.continuous.continuousOn
   have hρle : ∀ y, ρ y ≤ Cρ := fun y =>

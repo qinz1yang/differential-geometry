@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivatives
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -36,45 +37,6 @@ open DifferentialGeometry.MetricGeometry
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
-
-section Pointwise
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
-
-theorem abs_mvfderiv_quotient_add_inner_le (g : SmoothRiemannianMetric I M') {F η : M' → ℝ}
-    {y : M'} {v : TangentSpace I y} {ε lam : ℝ}
-    (hF : Real.sqrt (g.inner y (gradFun g F y + v) (gradFun g F y + v)) < ε)
-    (hq : Real.sqrt (g.inner y (gradFun g η y - gradFun g F y) (gradFun g η y - gradFun g F y)) ≤
-      lam)
-    (w : TangentSpace I y) :
-    |mvfderiv I η y w + g.inner y v w| ≤ (ε + lam) * Real.sqrt (g.inner y w w) := by
-  have hd : mvfderiv I η y w = g.inner y (gradFun g η y) w :=
-    (DifferentialGeometry.Geometry.Operator.inner_gradFun g η y w).symm
-  have hsplit : mvfderiv I η y w + g.inner y v w =
-      g.inner y (gradFun g η y - gradFun g F y) w + g.inner y (gradFun g F y + v) w := by
-    rw [hd]
-    simp
-    ring
-  rw [hsplit]
-  have h1 := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g y
-    (gradFun g η y - gradFun g F y) w
-  have h2 := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g y
-    (gradFun g F y + v) w
-  have hw : 0 ≤ Real.sqrt (g.inner y w w) := Real.sqrt_nonneg _
-  have h1' : Real.sqrt (g.inner y (gradFun g η y - gradFun g F y)
-      (gradFun g η y - gradFun g F y)) * Real.sqrt (g.inner y w w) ≤
-      lam * Real.sqrt (g.inner y w w) := mul_le_mul_of_nonneg_right hq hw
-  have h2' : Real.sqrt (g.inner y (gradFun g F y + v) (gradFun g F y + v)) *
-      Real.sqrt (g.inner y w w) ≤ ε * Real.sqrt (g.inner y w w) :=
-    mul_le_mul_of_nonneg_right hF.le hw
-  calc |g.inner y (gradFun g η y - gradFun g F y) w + g.inner y (gradFun g F y + v) w|
-      ≤ |g.inner y (gradFun g η y - gradFun g F y) w| + |g.inner y (gradFun g F y + v) w| :=
-        abs_add_le _ _
-    _ ≤ (ε + lam) * Real.sqrt (g.inner y w w) := by linarith
-
-end Pointwise
 
 section Row
 
@@ -239,7 +201,7 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le [∀ i, CompleteS
     filter_upwards [hcore] with i hci
     intro x ht hr1 hr2 v hv w
     have hC := hci x ht hr1 hr2
-    exact abs_mvfderiv_quotient_add_inner_le (g i) (hFgrad i _ hC v hv) (hquot i _ hC) w
+    exact abs_mvfderiv_add_inner_le_of_gradFun_close (g i) (hFgrad i _ hC v hv) (hquot i _ hC) w
   have hεS : 0 ≤ ε + 100 * Δ * Λ := by
     have : 0 ≤ 100 * Δ * (Λ : ℝ) := by positivity
     linarith

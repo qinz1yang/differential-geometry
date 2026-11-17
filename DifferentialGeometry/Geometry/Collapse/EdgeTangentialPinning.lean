@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannia
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
+public import DifferentialGeometry.Geometry.Metric.BasicBounds
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 
 @[expose] public section
 
@@ -32,77 +34,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] in
-theorem abs_inner_sub_inner_le_of_inner_ge (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) {y : M} {U W : TangentSpace I y} {c : ℝ}
-    (hU : g.inner y U U = 1) (hW : g.inner y W W = 1) (hc : 1 - c ≤ g.inner y U W)
-    (X : TangentSpace I y) :
-    |g.inner y U X - g.inner y W X| ≤ Real.sqrt (2 * c) * Real.sqrt (g.inner y X X) := by
-  have hnorm (Z : TangentSpace I y) : ‖Z‖ = Real.sqrt (g.inner y Z Z) := by
-    rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq]
-  have hsq : ‖U - W‖ ^ 2 ≤ 2 * c := by
-    rw [norm_sub_sq_real, hnorm, hnorm, hU, hW, Real.sqrt_one, hEnorm.inner_eq]
-    linarith
-  have hUW : ‖U - W‖ ≤ Real.sqrt (2 * c) := Real.le_sqrt_of_sq_le hsq
-  have hdiff : g.inner y U X - g.inner y W X = inner ℝ (U - W) X := by
-    rw [inner_sub_left, hEnorm.inner_eq, hEnorm.inner_eq]
-  rw [hdiff, ← hnorm]
-  exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right hUW (norm_nonneg X))
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] in
-theorem abs_mvfderiv_le_mul_sqrt_of_unit (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) {f : M → ℝ} {y : M} {h : ℝ}
-    (hunit : ∀ w : TangentSpace I y, g.inner y w w = 1 → |mvfderiv (I := I) f y w| ≤ h)
-    (X : TangentSpace I y) :
-    |mvfderiv (I := I) f y X| ≤ h * Real.sqrt (g.inner y X X) := by
-  have hnorm (Z : TangentSpace I y) : ‖Z‖ = Real.sqrt (g.inner y Z Z) := by
-    rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq]
-  rw [← hnorm]
-  rcases eq_or_ne X 0 with rfl | hX
-  · simp
-  have hpos : 0 < ‖X‖ := norm_pos_iff.mpr hX
-  set w : TangentSpace I y := ‖X‖⁻¹ • X with hw
-  have hwn : ‖w‖ = 1 := by
-    rw [hw, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hpos.ne']
-  have hwg : g.inner y w w = 1 := by
-    rw [← hEnorm.inner_eq, real_inner_self_eq_norm_sq, hwn, one_pow]
-  have hXw : X = ‖X‖ • w := by
-    rw [hw, smul_smul, mul_inv_cancel₀ hpos.ne', one_smul]
-  have h1 := hunit w hwg
-  rw [hXw, map_smul, smul_eq_mul, abs_mul, abs_of_pos hpos, norm_smul, norm_norm, hwn,
-    mul_one]
-  exact mul_le_mul_of_nonneg_left h1 hpos.le |>.trans (by rw [mul_comm])
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] in
-theorem abs_scaled_mvfderiv_sub_inner_le (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) {f : M → ℝ}
-    {y : M} {v : TangentSpace I y} {q ι : ℝ} (hq : 0 ≤ q) (hv : g.inner y v v = 1)
-    (hpin : ∀ X : TangentSpace I y,
-      |mvfderiv (I := I) f y X - g.inner y v X| ≤ ι * Real.sqrt (g.inner y X X))
-    (X : TangentSpace I y) :
-    |q * mvfderiv (I := I) f y X - g.inner y v X| ≤
-      (q * ι + |q - 1|) * Real.sqrt (g.inner y X X) := by
-  have hnorm (Z : TangentSpace I y) : ‖Z‖ = Real.sqrt (g.inner y Z Z) := by
-    rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq]
-  have h1 := hpin X
-  have h2 : |g.inner y v X| ≤ Real.sqrt (g.inner y X X) := by
-    have h := abs_real_inner_le_norm v X
-    rwa [hEnorm.inner_eq, hnorm, hnorm, hv, Real.sqrt_one, one_mul] at h
-  have he : q * mvfderiv (I := I) f y X - g.inner y v X =
-      q * (mvfderiv (I := I) f y X - g.inner y v X) + (q - 1) * g.inner y v X := by ring
-  rw [he]
-  calc |q * (mvfderiv (I := I) f y X - g.inner y v X) + (q - 1) * g.inner y v X|
-      ≤ |q * (mvfderiv (I := I) f y X - g.inner y v X)| + |(q - 1) * g.inner y v X| :=
-        abs_add_le _ _
-    _ ≤ q * (ι * Real.sqrt (g.inner y X X)) + |q - 1| * Real.sqrt (g.inner y X X) := by
-        rw [abs_mul, abs_mul, abs_of_nonneg hq]
-        exact add_le_add (mul_le_mul_of_nonneg_left h1 hq)
-          (mul_le_mul_of_nonneg_left h2 (abs_nonneg _))
-    _ = (q * ι + |q - 1|) * Real.sqrt (g.inner y X X) := by ring
 
 private theorem sqrt_le_third {A ι : ℝ} (hι : 0 < ι) (hA : A ≤ ι ^ 2 / 9) :
     Real.sqrt A ≤ ι / 3 := by
@@ -236,7 +167,7 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
         rwa [Real.dist_eq, Real.coe_toNNReal _ (by linarith only [hσ])] at h) w hw
   have hR := abs_sub_le_of_direction_saturation g hEnorm (α := σ) (ε := σ + eb)
     (by linarith only [hσ, heb0]) (by linarith only [hσ, heb0])
-    (abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
+    (DifferentialGeometry.Geometry.Operator.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
   have h4 : (4 * b)⁻¹ = b⁻¹ / 4 := by rw [mul_inv]; ring
   obtain ⟨α', hα'⟩ := exists_recentered_product_approx α y (δ := 4 * b)
     (by linarith only [hb]) (by linarith only [hbone])
@@ -278,8 +209,8 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
   have hUw : 1 - (eb + τ) ≤ g.inner y wP U := by
     rw [g.symm]
     linarith only [htUl.1, hslope]
-  have h2 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hwP hU hUw X
-  have h3 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hU hv hUv X
+  have h2 := DifferentialGeometry.Geometry.Metric.abs_inner_sub_inner_le_of_inner_ge g hEnorm hwP hU hUw X
+  have h3 := DifferentialGeometry.Geometry.Metric.abs_inner_sub_inner_le_of_inner_ge g hEnorm hU hv hUv X
   have hε₁ : σ + eb ≤ η₀ / 2 := by linarith only [hσ₀, hebη]
   have hk1 : Real.sqrt (4 * (σ + eb) + (σ + eb) ^ 2) ≤ ι / 3 := by
     apply sqrt_le_third hι

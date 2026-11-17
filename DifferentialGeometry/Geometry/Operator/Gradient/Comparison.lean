@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
@@ -56,5 +58,99 @@ theorem gradientFun_sq_le_of_metric_le
       rw [← pow_two]
       exact h1
     exact le_of_mul_le_mul_right h2 hpos
+
+theorem abs_mvfderiv_add_inner_le_of_gradFun_close (g : SmoothRiemannianMetric I M) {F η : M → ℝ}
+    {y : M} {v : TangentSpace I y} {ε lam : ℝ}
+    (hF : Real.sqrt (g.inner y (gradFun g F y + v) (gradFun g F y + v)) < ε)
+    (hq : Real.sqrt (g.inner y (gradFun g η y - gradFun g F y) (gradFun g η y - gradFun g F y)) ≤
+      lam)
+    (w : TangentSpace I y) :
+    |mvfderiv I η y w + g.inner y v w| ≤ (ε + lam) * Real.sqrt (g.inner y w w) := by
+  have hd : mvfderiv I η y w = g.inner y (gradFun g η y) w :=
+    (inner_gradFun g η y w).symm
+  have hsplit : mvfderiv I η y w + g.inner y v w =
+      g.inner y (gradFun g η y - gradFun g F y) w + g.inner y (gradFun g F y + v) w := by
+    rw [hd]
+    simp
+    ring
+  rw [hsplit]
+  have h1 := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g y
+    (gradFun g η y - gradFun g F y) w
+  have h2 := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g y
+    (gradFun g F y + v) w
+  have hw : 0 ≤ Real.sqrt (g.inner y w w) := Real.sqrt_nonneg _
+  have h1' : Real.sqrt (g.inner y (gradFun g η y - gradFun g F y)
+      (gradFun g η y - gradFun g F y)) * Real.sqrt (g.inner y w w) ≤
+      lam * Real.sqrt (g.inner y w w) := mul_le_mul_of_nonneg_right hq hw
+  have h2' : Real.sqrt (g.inner y (gradFun g F y + v) (gradFun g F y + v)) *
+      Real.sqrt (g.inner y w w) ≤ ε * Real.sqrt (g.inner y w w) :=
+    mul_le_mul_of_nonneg_right hF.le hw
+  calc |g.inner y (gradFun g η y - gradFun g F y) w + g.inner y (gradFun g F y + v) w|
+      ≤ |g.inner y (gradFun g η y - gradFun g F y) w| + |g.inner y (gradFun g F y + v) w| :=
+        abs_add_le _ _
+    _ ≤ (ε + lam) * Real.sqrt (g.inner y w w) := by linarith
+
+section MetricNorm
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+omit [FiniteDimensional ℝ E] in
+theorem abs_mvfderiv_le_mul_sqrt_of_unit {M' : Type*} [MetricSpace M'] [ChartedSpace H M']
+    [IsManifold I ∞ M'] [RiemannianBundle (fun x : M' => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M')
+    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) g)
+    {f : M' → ℝ} {y : M'} {h : ℝ}
+    (hunit : ∀ w : TangentSpace I y, g.inner y w w = 1 → |mvfderiv (I := I) f y w| ≤ h)
+    (X : TangentSpace I y) :
+    |mvfderiv (I := I) f y X| ≤ h * Real.sqrt (g.inner y X X) := by
+  have hnorm (Z : TangentSpace I y) : ‖Z‖ = Real.sqrt (g.inner y Z Z) := by
+    rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq]
+  rw [← hnorm]
+  rcases eq_or_ne X 0 with rfl | hX
+  · simp
+  have hpos : 0 < ‖X‖ := norm_pos_iff.mpr hX
+  set w : TangentSpace I y := ‖X‖⁻¹ • X with hw
+  have hwn : ‖w‖ = 1 := by
+    rw [hw, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hpos.ne']
+  have hwg : g.inner y w w = 1 := by
+    rw [← hEnorm.inner_eq, real_inner_self_eq_norm_sq, hwn, one_pow]
+  have hXw : X = ‖X‖ • w := by
+    rw [hw, smul_smul, mul_inv_cancel₀ hpos.ne', one_smul]
+  have h1 := hunit w hwg
+  rw [hXw, map_smul, smul_eq_mul, abs_mul, abs_of_pos hpos, norm_smul, norm_norm, hwn,
+    mul_one]
+  exact mul_le_mul_of_nonneg_left h1 hpos.le |>.trans (by rw [mul_comm])
+
+omit [FiniteDimensional ℝ E] in
+theorem abs_scaled_mvfderiv_sub_inner_le {M' : Type*} [MetricSpace M'] [ChartedSpace H M']
+    [IsManifold I ∞ M'] [RiemannianBundle (fun x : M' => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M')
+    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) g)
+    {f : M' → ℝ} {y : M'} {v : TangentSpace I y} {q ι : ℝ} (hq : 0 ≤ q) (hv : g.inner y v v = 1)
+    (hpin : ∀ X : TangentSpace I y,
+      |mvfderiv (I := I) f y X - g.inner y v X| ≤ ι * Real.sqrt (g.inner y X X))
+    (X : TangentSpace I y) :
+    |q * mvfderiv (I := I) f y X - g.inner y v X| ≤
+      (q * ι + |q - 1|) * Real.sqrt (g.inner y X X) := by
+  have hnorm (Z : TangentSpace I y) : ‖Z‖ = Real.sqrt (g.inner y Z Z) := by
+    rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq]
+  have h1 := hpin X
+  have h2 : |g.inner y v X| ≤ Real.sqrt (g.inner y X X) := by
+    have h := abs_real_inner_le_norm v X
+    rwa [hEnorm.inner_eq, hnorm, hnorm, hv, Real.sqrt_one, one_mul] at h
+  have he : q * mvfderiv (I := I) f y X - g.inner y v X =
+      q * (mvfderiv (I := I) f y X - g.inner y v X) + (q - 1) * g.inner y v X := by ring
+  rw [he]
+  calc |q * (mvfderiv (I := I) f y X - g.inner y v X) + (q - 1) * g.inner y v X|
+      ≤ |q * (mvfderiv (I := I) f y X - g.inner y v X)| + |(q - 1) * g.inner y v X| :=
+        abs_add_le _ _
+    _ ≤ q * (ι * Real.sqrt (g.inner y X X)) + |q - 1| * Real.sqrt (g.inner y X X) := by
+        rw [abs_mul, abs_mul, abs_of_nonneg hq]
+        exact add_le_add (mul_le_mul_of_nonneg_left h1 hq)
+          (mul_le_mul_of_nonneg_left h2 (abs_nonneg _))
+    _ = (q * ι + |q - 1|) * Real.sqrt (g.inner y X X) := by ring
+
+end MetricNorm
 
 end DifferentialGeometry.Geometry.Operator

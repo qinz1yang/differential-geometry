@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLo
 public import DifferentialGeometry.Analysis.Calculus.DiniComparison
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Order.ENNRealLiminf
+public import DifferentialGeometry.Topology.Order.SubtypeIntervals
 
 @[expose] public section
 
@@ -21,19 +23,6 @@ open scoped Topology ENNReal Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem Ici_eq_Icc_union_Ioi {e H : ℝ} (heb : e ≤ H) : Ici e = Icc e H ∪ Ioi H := by
-  ext y
-  constructor
-  · intro hy
-    rcases lt_or_ge y H with h | h
-    · exact Or.inl ⟨hy, h.le⟩
-    · rcases eq_or_lt_of_le h with heq | hlt
-      · exact Or.inl ⟨hy, heq.ge⟩
-      · exact Or.inr hlt
-  · rintro (⟨h1, _⟩ | h2)
-    · exact h1
-    · exact heb.trans h2.le
 
 def horizonClamp (H t : ℝ) : ℝ := max 0 (min t H)
 
@@ -90,24 +79,6 @@ theorem continuousAt_horizonExtend {H : ℝ} (hH : 0 ≤ H) {f : Icc (0 : ℝ) H
     exact hf
   exact hf'.comp (continuousAt_horizonClamp_subtype hH t)
 
-theorem image_subtype_val_Ici_Icc {H e : ℝ} (he : e ∈ Icc (0 : ℝ) H) :
-    (Subtype.val : Icc (0 : ℝ) H → ℝ) '' Ici (⟨e, he⟩ : Icc (0 : ℝ) H) = Icc e H := by
-  ext y
-  constructor
-  · rintro ⟨z, hz, hyz⟩
-    rw [← hyz]
-    exact ⟨hz, z.2.2⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨⟨y, he.1.trans h1, h2⟩, h1, rfl⟩
-
-theorem map_subtype_val_Ici {H e : ℝ} (he : e ∈ Icc (0 : ℝ) H) :
-    map (Subtype.val : Icc (0 : ℝ) H → ℝ) (𝓝[Ici (⟨e, he⟩ : Icc (0 : ℝ) H)] ⟨e, he⟩) =
-      𝓝[Icc e H] e := by
-  rw [nhdsWithin_subtype, map_comap, image_subtype_val_Ici_Icc he]
-  refine inf_eq_left.mpr (le_trans inf_le_right (principal_mono.mpr ?_))
-  rintro y ⟨h1, h2⟩
-  exact ⟨⟨y, he.1.trans h1, h2⟩, rfl⟩
-
 theorem continuousWithinAt_horizonExtend_Ici {H : ℝ} (hH : 0 ≤ H) {f : Icc (0 : ℝ) H → ℝ}
     {e : ℝ} (he : e ∈ Ico (0 : ℝ) H)
     (hr : ContinuousWithinAt f (Ici (⟨e, ⟨he.1, he.2.le⟩⟩ : Icc (0 : ℝ) H))
@@ -120,66 +91,19 @@ theorem continuousWithinAt_horizonExtend_Ici {H : ℝ} (hH : 0 ≤ H) {f : Icc (
     exact hr
   have hIcc : Tendsto (horizonExtend H hH f) (𝓝[Icc e H] e)
       (𝓝 (horizonExtend H hH f e)) := by
-    rw [← map_subtype_val_Ici heIcc, tendsto_map'_iff]
+    rw [← DifferentialGeometry.Topology.map_subtype_val_Ici heIcc, tendsto_map'_iff]
     have hfun : (horizonExtend H hH f) ∘ (Subtype.val : Icc (0 : ℝ) H → ℝ) = f :=
       funext fun y => horizonExtend_apply hH f y.2
     rw [hfun, horizonExtend_apply hH f heIcc]
     exact hr'
   have hunion : 𝓝[Icc e H] e = 𝓝[Ici e] e := by
-    rw [Ici_eq_Icc_union_Ioi he.2.le, nhdsWithin_union]
+    rw [← Set.Icc_union_Ioi_eq_Ici he.2.le, nhdsWithin_union]
     have hbot : 𝓝[Ioi H] e = ⊥ := by
       rw [nhdsWithin_restrict (Ioi H) (t := Iio H) he.2 isOpen_Iio]
       simp [Set.Ioi_inter_Iio]
     rw [hbot, sup_bot_eq]
   rw [ContinuousWithinAt, ← hunion]
   exact hIcc
-
-theorem image_subtype_val_Iio_Ico {H e : ℝ} (he : e ∈ Ioc (0 : ℝ) H) :
-    (Subtype.val : Icc (0 : ℝ) H → ℝ) '' Iio (⟨e, ⟨he.1.le, he.2⟩⟩ : Icc (0 : ℝ) H) =
-      Ico 0 e := by
-  ext y
-  constructor
-  · rintro ⟨z, hz, hyz⟩
-    rw [← hyz]
-    exact ⟨z.2.1, hz⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨⟨y, h1, h2.le.trans he.2⟩, h2, rfl⟩
-
-theorem map_subtype_val_Iio {H e : ℝ} (he : e ∈ Ioc (0 : ℝ) H) :
-    map (Subtype.val : Icc (0 : ℝ) H → ℝ)
-        (𝓝[Iio (⟨e, ⟨he.1.le, he.2⟩⟩ : Icc (0 : ℝ) H)]
-          (⟨e, ⟨he.1.le, he.2⟩⟩ : Icc (0 : ℝ) H)) = 𝓝[Iio e] e := by
-  have hset : Ico (0 : ℝ) e ∩ Ioi (0 : ℝ) = Iio e ∩ Ioi (0 : ℝ) := by
-    ext y
-    simp only [mem_inter_iff, mem_Ico, mem_Iio, mem_Ioi]
-    constructor
-    · rintro ⟨⟨_, h2⟩, h3⟩
-      exact ⟨h2, h3⟩
-    · rintro ⟨h2, h3⟩
-      exact ⟨⟨h3.le, h2⟩, h3⟩
-  have hIco : 𝓝[Ico 0 e] e = 𝓝[Iio e] e :=
-    nhdsWithin_eq_nhdsWithin (t := Ico 0 e) (u := Iio e) he.1 isOpen_Ioi hset
-  rw [nhdsWithin_subtype, map_comap, image_subtype_val_Iio_Ico he]
-  have hle : 𝓝[Ico 0 e] e ≤ 𝓟 (range (Subtype.val : Icc (0 : ℝ) H → ℝ)) :=
-    le_trans inf_le_right (principal_mono.mpr (by
-      rintro y ⟨h1, h2⟩
-      exact ⟨⟨y, h1, h2.le.trans he.2⟩, rfl⟩))
-  rw [inf_eq_left.mpr hle, hIco]
-
-theorem liminf_coe_ennreal {α : Type*} {l : Filter α} [l.NeBot] {u : α → ℝ≥0∞} :
-    ((l.liminf u : ℝ≥0∞) : EReal) = l.liminf (fun a => ((u a : ℝ≥0∞) : EReal)) :=
-  Monotone.map_liminf_of_continuousAt EReal.coe_ennreal_strictMono.monotone u
-    continuous_coe_ennreal_ereal.continuousAt
-    (⟨⊤, fun _ _ => le_top⟩ : l.IsCoboundedUnder (fun x1 x2 : ℝ≥0∞ => x1 ≥ x2) u)
-    (⟨⊥, Eventually.of_forall fun x => (bot_le : (⊥ : ℝ≥0∞) ≤ x)⟩ :
-      l.IsBoundedUnder (fun x1 x2 : ℝ≥0∞ => x1 ≥ x2) u)
-
-theorem liminf_coe_ofReal_toEReal {α : Type*} {l : Filter α} {w : α → ℝ}
-    (hw : ∀ a, 0 ≤ w a) :
-    l.liminf (fun a => ((ENNReal.ofReal (w a) : ℝ≥0∞) : EReal)) =
-      l.liminf (fun a => (w a : EReal)) :=
-  Filter.liminf_congr (Eventually.of_forall fun a => by
-    rw [EReal.coe_ennreal_ofReal, max_eq_left (hw a)])
 
 theorem horizonExtend_eventJump_ereal {H : ℝ} (hH : 0 ≤ H) {f : Icc (0 : ℝ) H → ℝ}
     (hf0 : ∀ t, 0 ≤ f t) {e : ℝ} (he : e ∈ Ioc (0 : ℝ) H)
@@ -193,7 +117,7 @@ theorem horizonExtend_eventJump_ereal {H : ℝ} (hH : 0 ≤ H) {f : Icc (0 : ℝ
   have hve : ∀ t : Icc (0 : ℝ) H, v t.1 = f t := fun t => horizonExtend_apply hH f t.2
   have hmap : map (Subtype.val : Icc (0 : ℝ) H → ℝ)
       (𝓝[<] (⟨e, ⟨he.1.le, he.2⟩⟩ : Icc (0 : ℝ) H)) = 𝓝[<] e :=
-    map_subtype_val_Iio he
+    DifferentialGeometry.Topology.map_subtype_val_Iio he
   have hlim : liminf (fun s : ℝ => ENNReal.ofReal (v s)) (𝓝[<] e) =
       liminf (fun t : Icc (0 : ℝ) H => ENNReal.ofReal (f t))
         (𝓝[<] (⟨e, ⟨he.1.le, he.2⟩⟩ : Icc (0 : ℝ) H)) := by
@@ -207,8 +131,8 @@ theorem horizonExtend_eventJump_ereal {H : ℝ} (hH : 0 ≤ H) {f : Icc (0 : ℝ
     rw [hve ⟨e, ⟨he.1.le, he.2⟩⟩, hlim]
     exact hbase
   have hmono := EReal.coe_ennreal_strictMono.monotone hbase'
-  rw [liminf_coe_ennreal] at hmono
-  rw [liminf_coe_ofReal_toEReal (w := v) hv0] at hmono
+  rw [DifferentialGeometry.Topology.liminf_coe_ennreal] at hmono
+  rw [DifferentialGeometry.Topology.liminf_coe_ofReal_toEReal (w := v) hv0] at hmono
   rw [EReal.coe_ennreal_ofReal, max_eq_left (hv0 e)] at hmono
   exact hmono
 

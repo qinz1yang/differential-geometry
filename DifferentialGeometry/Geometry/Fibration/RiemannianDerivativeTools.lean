@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
@@ -62,7 +63,7 @@ theorem abs_mvfderiv_le_of_lipschitzOn_riem (g : SmoothRiemannianMetric I M)
   have hunit : ∀ w : TangentSpace I x, g.inner x w w = 1 → |mvfderiv (I := I) f x w| ≤ L :=
     fun w hw => DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn g hEnorm
       hU hx hf hlip w hw
-  exact abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit v
+  exact DifferentialGeometry.Geometry.Operator.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit v
 
 theorem norm_mvfderiv_le_of_lipschitzOn_riem {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] (g : SmoothRiemannianMetric I M)

@@ -55,9 +55,4 @@ theorem surfaceFactor_diam_le [ProperSpace N] [ConnectedSpace N] [CompactSpace W
   have hD0 : 0 ≤ D := (dist_self z ▸ hdiam z z)
   exact ⟨⟨z⟩, isCompact_univ, Metric.diam_le_of_forall_dist_le hD0 fun a _ b _ => hdiam a b⟩
 
-omit [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] in
-theorem surfaceFactor_isometric_residual (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
-    Nonempty (W ≃ᵢ {x : N // (e x).fst = 0}) :=
-  ⟨splittingFactorEquiv e⟩
-
 end DifferentialGeometry.Geometry.Collapse

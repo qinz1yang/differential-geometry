@@ -3,6 +3,13 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.MarkedTupleGrid
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.ProductBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Interpolation.GagliardoNirenbergTwoAnchor
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
+import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 
 @[expose] public section
 
@@ -1050,5 +1057,224 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
   ring
 
 end DifferentialGeometry.Integral.Connection
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.TensorMetric
+  (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
+    riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Integral.Measure
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+omit [I.Boundaryless] in
+theorem pureTrace_antidiagonalTupleGridWindow_le (g₀ : SmoothRiemannianMetric I M)
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (s : ℕ) :
+    ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
+      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
+        (_htie : ∀ (y : M) (v w : TangentSpace I y),
+          g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
+        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
+        (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (i : ℕ) (x : M),
+        riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + i) x
+            ((iteratedCovGrad (I := I) g₀ (s + 2) s i
+              (pureTrace (I := I) (M := M) g₀ g₁ s)).toSection x) ≤
+          C i * Combinatorics.antidiagonalTupleGridWindow
+            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
+  classical
+  obtain ⟨Cb, hCb_nn, hCb⟩ :=
+    exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
+      (I := I) (M := M) g₀ hδ₀
+  choose SΦ hSΦ_nn hSΦ using
+    (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀
+      (s + 2) (s + i)
+      (iteratedCovGrad (I := I) g₀ (s + 2) s i (cometricDoubleTraceField (I := I) g₀ s)))
+  set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
+  have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
+  set KW : ℕ → ℝ := fun q => fr ^ (s + 1) * Cb q with hKW_def
+  have hKW_nn : ∀ q, 0 ≤ KW q := fun q =>
+    mul_nonneg (pow_nonneg hfr_nn (s + 1)) (hCb_nn q)
+  refine ⟨fun i => 2 * SΦ i + 2 * operatorFieldCompositionGridConstant (E := E) 0 0 SΦ KW i,
+    fun i => by
+      have h1 := hSΦ_nn i
+      have h2 := operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hSΦ_nn hKW_nn i
+      linarith, ?_⟩
+  intro g₁ P htie δ hδ_le hδ0 hδ i x
+  have hbnn := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
+  have hone : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
+      (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
+    Combinatorics.one_le_antidiagonalTupleGridWindow _ hbnn (by omega)
+  have hΦw : ∀ (i' : ℕ) (y : M),
+      riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + i') y
+          ((iteratedCovGrad (I := I) g₀ (s + 2) s i'
+            (cometricDoubleTraceField (I := I) g₀ s)).toSection y) ≤
+        SΦ i' * Combinatorics.antidiagonalTupleGridWindow
+          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (i' + 0 + 1) := by
+    intro i' y
+    have hy : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
+        (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (i' + 0 + 1) :=
+      Combinatorics.one_le_antidiagonalTupleGridWindow _
+        (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y) (by omega)
+    exact le_trans (hSΦ i' y) (le_mul_of_one_le_right (hSΦ_nn i') hy)
+  have hWw : ∀ (q : ℕ) (y : M),
+      riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) ((s + 2) + q) y
+          ((iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) q
+            (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
+              (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection y) ≤
+        KW q * Combinatorics.antidiagonalTupleGridWindow
+          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1) := by
+    intro q y
+    have h1 := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) g₀ (s + 1)
+      (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) q y
+    have h2 := hCb g₁ P htie hδ_le hδ0 hδ q y
+    have hgrideq : (∑ n ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n q,
+          ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) y
+            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection y)) =
+        Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q := rfl
+    rw [hgrideq] at h2
+    have hgw : Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q ≤
+        Combinatorics.antidiagonalTupleGridWindow
+          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1) :=
+      Combinatorics.antidiagonalTupleGrid_le_window _
+        (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y) (by omega)
+    calc riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) ((s + 2) + q) y
+            ((iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) q
+              (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
+                (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection y)
+        ≤ fr ^ (s + 1) * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + q) y
+            ((iteratedCovGrad (I := I) g₀ 1 1 q
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
+                (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection y) := h1
+      _ ≤ fr ^ (s + 1) * (Cb q * Combinatorics.compositionGrid
+            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q) :=
+          mul_le_mul_of_nonneg_left h2 (pow_nonneg hfr_nn (s + 1))
+      _ ≤ fr ^ (s + 1) * (Cb q * Combinatorics.antidiagonalTupleGridWindow
+            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hgw (hCb_nn q))
+            (pow_nonneg hfr_nn (s + 1))
+      _ = KW q * Combinatorics.antidiagonalTupleGridWindow
+            (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1) := by rw [hKW_def]; ring
+  have hB := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ (p := s + 2) (a := s + 2) (b := s) 0 0
+    (cometricDoubleTraceField (I := I) g₀ s)
+    (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
+      (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) P hSΦ_nn hKW_nn hΦw hWw i x
+  rw [pureTrace_split (I := I) (M := M) g₀ g₁ s, iteratedCovGrad_add]
+  rw [show ((iteratedCovGrad (I := I) g₀ (s + 2) s i
+        (ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
+          (cometricDoubleTraceField (I := I) g₀ s)
+          (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
+            (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) +
+      iteratedCovGrad (I := I) g₀ (s + 2) s i
+        (cometricDoubleTraceField (I := I) g₀ s)).toSection x) =
+      (iteratedCovGrad (I := I) g₀ (s + 2) s i
+          (ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
+            (cometricDoubleTraceField (I := I) g₀ s)
+            (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
+              (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x +
+        (iteratedCovGrad (I := I) g₀ (s + 2) s i
+          (cometricDoubleTraceField (I := I) g₀ s)).toSection x
+      from by rw [SmoothCcTensor.toSection_add]; rfl]
+  refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ (s + 2) (s + i) x _ _) ?_
+  have hidx : i + 0 + 0 + 1 = i + 1 := by omega
+  rw [hidx] at hB
+  have hA := hSΦ i x
+  have hAw : SΦ i ≤ SΦ i * Combinatorics.antidiagonalTupleGridWindow
+      (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
+    le_mul_of_one_le_right (hSΦ_nn i) hone
+  refine (add_le_add
+    (mul_le_mul_of_nonneg_left hB (by norm_num : (0 : ℝ) ≤ 2))
+    (mul_le_mul_of_nonneg_left (hA.trans hAw) (by norm_num : (0 : ℝ) ≤ 2))).trans (le_of_eq ?_)
+  ring
+
+omit [I.Boundaryless] in
+theorem pairMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
+    ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
+      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
+        (_htie : ∀ (y : M) (v w : TangentSpace I y),
+          g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
+        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
+        (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ),
+        HasMarkedGridWindow (I := I) (M := M) g₀ P (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁) 0 K := by
+  classical
+  obtain ⟨C2, hC2_nn, h2⟩ := pureTrace_antidiagonalTupleGridWindow_le (I := I) (M := M) g₀ hδ₀ 2
+  obtain ⟨C4, hC4_nn, h4⟩ := pureTrace_antidiagonalTupleGridWindow_le (I := I) (M := M) g₀ hδ₀ 4
+  refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 C2 C4,
+    fun i => operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hC2_nn hC4_nn i, ?_⟩
+  intro g₁ P htie δ hδ_le hδ0 hδ
+  have hP2 : HasMarkedGridWindow (I := I) (M := M) g₀ P
+      (pureTrace (I := I) (M := M) g₀ g₁ 2) 0 C2 :=
+    hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun i x => h2 g₁ P htie hδ_le hδ0 hδ i x)
+  have hP4 : HasMarkedGridWindow (I := I) (M := M) g₀ P
+      (pureTrace (I := I) (M := M) g₀ g₁ 4) 0 C4 :=
+    hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun i x => h4 g₁ P htie hδ_le hδ0 hδ i x)
+  have hpair : cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁ =
+      ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
+        (pureTrace (I := I) (M := M) g₀ g₁ 2)
+        (pureTrace (I := I) (M := M) g₀ g₁ 4) := by
+    unfold cometricDoublePairTraceCoefficient
+    rfl
+  refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P hpair ?_
+  exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _
+    hC2_nn hC4_nn hP2 hP4
+
+omit [I.Boundaryless] in
+theorem curvMark (g₀ : SmoothRiemannianMetric I M) :
+    ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
+      ∀ (P : SmoothCcTensor g₀ 0 2),
+        (∀ x : M, covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x 0 ≤ 1) →
+        HasMarkedGridWindow (I := I) (M := M) g₀ P (riemannCurvatureCoefficientField (I := I) (M := M) g₀ P) 0 K := by
+  classical
+  choose S1 hS1_nn hS1 using
+    (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 2 (4 + i)
+      (iteratedCovGrad (I := I) g₀ 2 4 i (riemannLoweredContractionA (I := I) (M := M) g₀)))
+  choose S2 hS2_nn hS2 using
+    (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 2 (4 + i)
+      (iteratedCovGrad (I := I) g₀ 2 4 i (riemannLoweredContractionB (I := I) (M := M) g₀)))
+  set F1 : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 S1 (fun _ => 1) with hF1_def
+  set F2 : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 S2 (fun _ => 1) with hF2_def
+  have hF1_nn : ∀ i, 0 ≤ F1 i := fun i =>
+    operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hS1_nn (fun _ => zero_le_one) i
+  have hF2_nn : ∀ i, 0 ≤ F2 i := fun i =>
+    operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hS2_nn (fun _ => zero_le_one) i
+  refine ⟨fun i => 2 * F1 i + 2 * F2 i, fun i => by
+    have := hF1_nn i; have := hF2_nn i; linarith, ?_⟩
+  intro P hP0
+  have hPw : HasMarkedGridWindow (I := I) (M := M) g₀ P P 0 (fun _ => 1) :=
+    hasMarkedGridWindow_base (I := I) (M := M) g₀ P hP0
+  have hW1 : HasMarkedGridWindow (I := I) (M := M) g₀ P (riemannLoweredContractionA (I := I) (M := M) g₀) 0 S1 :=
+    hasMarkedGridWindow_of_pointwise_bound (I := I) (M := M) g₀ P _ hS1_nn (fun i x => hS1 i x)
+  have hW2 : HasMarkedGridWindow (I := I) (M := M) g₀ P (riemannLoweredContractionB (I := I) (M := M) g₀) 0 S2 :=
+    hasMarkedGridWindow_of_pointwise_bound (I := I) (M := M) g₀ P _ hS2_nn (fun i x => hS2 i x)
+  have h1 := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P (riemannLoweredContractionA (I := I) (M := M) g₀) P
+    hS1_nn (fun _ => zero_le_one) hW1 hPw
+  have h2 := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P (riemannLoweredContractionB (I := I) (M := M) g₀) P
+    hS2_nn (fun _ => zero_le_one) hW2 hPw
+  have hcurv : riemannCurvatureCoefficientField (I := I) (M := M) g₀ P =
+      ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4
+          (riemannLoweredContractionA (I := I) (M := M) g₀) P +
+        ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4
+          (riemannLoweredContractionB (I := I) (M := M) g₀) P := by
+    unfold riemannCurvatureCoefficientField
+    rfl
+  refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P hcurv ?_
+  rw [hF1_def, hF2_def]
+  exact hasMarkedGridWindow_add (I := I) (M := M) g₀ P h1 h2
+
+end DifferentialGeometry.Analysis.Sobolev
 
 end

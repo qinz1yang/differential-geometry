@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
+public import DifferentialGeometry.Geometry.Metric.BasicBounds
 
 @[expose] public section
 
@@ -22,33 +23,11 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {δ : ℝ} {X : Set W.Carrier}
 
-theorem metric_gram_pos_of_sub_smul_ne_zero {E H : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
-    (x : M) {u w : TangentSpace I x} (hu : u ≠ 0) (hw : ∀ t : ℝ, w - t • u ≠ 0) :
-    0 < g.inner x u u * g.inner x w w - g.inner x u w ^ 2 := by
-  have ha : 0 < g.inner x u u := g.pos x u hu
-  set t : ℝ := g.inner x u w / g.inner x u u with ht
-  have hy : 0 < g.inner x (w - t • u) (w - t • u) := g.pos x _ (hw t)
-  have hsymm : g.inner x w u = g.inner x u w := g.symm x w u
-  have hexp : g.inner x (w - t • u) (w - t • u) =
-      g.inner x w w - 2 * t * g.inner x u w + t ^ 2 * g.inner x u u := by
-    simp only [map_sub, map_smul, FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply,
-      Pi.smul_apply, smul_eq_mul, hsymm]
-    ring
-  have hkey : g.inner x u u * g.inner x (w - t • u) (w - t • u) =
-      g.inner x u u * g.inner x w w - g.inner x u w ^ 2 := by
-    rw [hexp, ht]
-    field_simp
-    ring
-  rw [← hkey]
-  exact mul_pos ha hy
-
 theorem exists_carrier_gram_pos (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (x : W.Carrier) :
     ∃ v w : TangentSpace W.model x, 0 < g.inner x v v * g.inner x w w - g.inner x v w ^ 2 := by
   refine ⟨(EuclideanSpace.single 0 1 : TangentSpace W.model x), EuclideanSpace.single 1 1,
-    metric_gram_pos_of_sub_smul_ne_zero g x ?_ fun t h => ?_⟩
+    Geometry.Metric.gram_pos_of_sub_smul_ne_zero g x ?_ fun t h => ?_⟩
   · intro h
     change (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 3)) = 0 at h
     have h0 := congrArg (fun z : EuclideanSpace ℝ (Fin 3) => z 0) h

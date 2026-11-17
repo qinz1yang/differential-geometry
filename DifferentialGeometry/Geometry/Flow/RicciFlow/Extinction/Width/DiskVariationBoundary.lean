@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 @[expose] public section
 
@@ -53,14 +54,6 @@ private theorem diskMapPartial_smul (U : ℂ → Q) (z : ℂ) (w : ℂ) (a : ℝ
   exact map_smul (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) a w
 
 omit [FiniteDimensional ℝ E] in
-theorem inner_smul_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
-    (v : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) :
-    g.inner p (a • v) (a • v) = a ^ 2 * g.inner p v v := by
-  rw [map_smul (g.inner p), smul_apply, smul_eq_mul,
-    map_smul (g.inner p v), smul_eq_mul]
-  ring
-
-omit [FiniteDimensional ℝ E] in
 theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U) (x : ℝ)
@@ -92,7 +85,8 @@ theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
       (2 * Real.pi : ℝ) • diskMapPartial (M := Q) U z (Complex.I * (z : ℂ)) :=
     diskMapPartial_smul (E := E) U z _ _
   rw [hpoint, hd ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ))), hsmul,
-    inner_smul_sq g (U z) (diskMapPartial (M := Q) U z (Complex.I * (z : ℂ))) (2 * Real.pi),
+    SmoothRiemannianMetric.metric_inner_smul_self g (U z) (2 * Real.pi)
+      (diskMapPartial (M := Q) U z (Complex.I * (z : ℂ))),
     hinner, hz]
   rw [Real.sqrt_mul (by positivity : (0 : ℝ) ≤ (2 * Real.pi) ^ 2),
     Real.sqrt_sq (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -102,7 +103,7 @@ theorem exists_shared_edge_smoothing_normalized_quotient_pinning (g : SmoothRiem
   intro gR hnR x hx v hv w
   have hgrad := hc.2.2.2.2.2.2.1
   have hquot := hc.2.2.2.2.2.2.2.1
-  have h := abs_mvfderiv_quotient_add_inner_le gR (hgrad x hx v hv) (hquot x hx) w
+  have h := abs_mvfderiv_add_inner_le_of_gradFun_close gR (hgrad x hx v hv) (hquot x hx) w
   rwa [hηf] at h
 
 end DifferentialGeometry.Geometry.Collapse

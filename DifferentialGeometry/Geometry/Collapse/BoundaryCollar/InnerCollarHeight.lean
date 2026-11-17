@@ -89,23 +89,4 @@ theorem CuspEmbedding.exists_collar_subset (e : CuspEmbedding W g K δ X) {O : S
   have hthis := hsub (mem_image_of_mem _ hmemc)
   simpa only [hpEq] using hthis
 
-theorem exists_sqrt_inner_le_of_contMDiff {E H M : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] (g : SmoothRiemannianMetric I M)
-    {V : (y : M) → TangentSpace I y}
-    (hV : ContMDiff I I.tangent ∞ (fun y => (⟨y, V y⟩ : TangentBundle I M))) :
-    ∃ C : ℝ, ∀ y, Real.sqrt (g.inner y (V y) (V y)) ≤ C := by
-  have happ : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun m : M => (⟨m, g.inner m (V m) (V m)⟩ : TotalSpace ℝ (Bundle.Trivial M ℝ))) :=
-    ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id) g.contMDiff hV hV
-  have hc : Continuous fun m : M => g.inner m (V m) (V m) := by
-    refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hpx := happ x
-    rw [Bundle.contMDiffAt_totalSpace] at hpx
-    exact hpx.2.continuousAt
-  obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn
-    (Real.continuous_sqrt.comp hc).continuousOn
-  exact ⟨C, fun y => (le_abs_self _).trans ((Real.norm_eq_abs _).symm.trans_le
-    (hC y (mem_univ y)))⟩
-
 end DifferentialGeometry.Geometry.Collapse

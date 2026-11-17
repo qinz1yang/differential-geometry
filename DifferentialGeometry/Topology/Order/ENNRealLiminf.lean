@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Instances.EReal.Lemmas
 
 @[expose] public section
 
@@ -32,3 +33,22 @@ theorem le_liminf_of_eventually_le_mul {α : Type*} {l : Filter α} [l.NeBot]
     _ = liminf v l := one_mul _
 
 end ENNReal
+
+namespace DifferentialGeometry.Topology
+
+theorem liminf_coe_ennreal {α : Type*} {l : Filter α} [l.NeBot] {u : α → ℝ≥0∞} :
+    ((l.liminf u : ℝ≥0∞) : EReal) = l.liminf (fun a => ((u a : ℝ≥0∞) : EReal)) :=
+  Monotone.map_liminf_of_continuousAt EReal.coe_ennreal_strictMono.monotone u
+    continuous_coe_ennreal_ereal.continuousAt
+    (⟨⊤, fun _ _ => le_top⟩ : l.IsCoboundedUnder (fun x1 x2 : ℝ≥0∞ => x1 ≥ x2) u)
+    (⟨⊥, Eventually.of_forall fun x => (bot_le : (⊥ : ℝ≥0∞) ≤ x)⟩ :
+      l.IsBoundedUnder (fun x1 x2 : ℝ≥0∞ => x1 ≥ x2) u)
+
+theorem liminf_coe_ofReal_toEReal {α : Type*} {l : Filter α} {w : α → ℝ}
+    (hw : ∀ a, 0 ≤ w a) :
+    l.liminf (fun a => ((ENNReal.ofReal (w a) : ℝ≥0∞) : EReal)) =
+      l.liminf (fun a => (w a : EReal)) :=
+  Filter.liminf_congr (Eventually.of_forall fun a => by
+    rw [EReal.coe_ennreal_ofReal, max_eq_left (hw a)])
+
+end DifferentialGeometry.Topology

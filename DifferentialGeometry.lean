@@ -4580,6 +4580,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.L2E
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.LieCorrectionJets
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Marked
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.PalatiniMarked
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.ProductBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
@@ -19700,6 +19701,7 @@ public import DifferentialGeometry.Geometry.Metric.BallComparison
 public import DifferentialGeometry.Geometry.Metric.BallConnected
 public import DifferentialGeometry.Geometry.Metric.BallVolumeTransfer
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.BasicBounds
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.BilinearTrace
 public import DifferentialGeometry.Geometry.Metric.Bilipschitz
@@ -20463,6 +20465,7 @@ public import DifferentialGeometry.Geometry.Metric.Klein.Defs
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
+public import DifferentialGeometry.Geometry.Metric.L2ProductSlice
 public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
 public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphCoverage
@@ -21087,6 +21090,7 @@ public import DifferentialGeometry.Geometry.Metric.UniformExponential
 public import DifferentialGeometry.Geometry.Metric.UniformFiberInjectivity
 public import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
 public import DifferentialGeometry.Geometry.Metric.UnitTangent.Compactness
+public import DifferentialGeometry.Geometry.Metric.UnitTangent.Projection
 public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
 public import DifferentialGeometry.Geometry.Metric.UnitTangentPair
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Basepoint
@@ -25663,6 +25667,7 @@ public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insert
 public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.SemicontinuousEnvelope
 public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
 public import DifferentialGeometry.Topology.Order.StepFunction
+public import DifferentialGeometry.Topology.Order.SubtypeIntervals
 public import DifferentialGeometry.Topology.OrderedCollar
 public import DifferentialGeometry.Topology.OrderedSeparatingCollars
 public import DifferentialGeometry.Topology.PartialHomeomorph.CompactNeighborhood

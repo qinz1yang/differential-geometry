@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
 public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -62,7 +63,7 @@ private theorem abs_mvfderiv_le_of_lipschitzWith_aux (g : SmoothRiemannianMetric
       isOpen_univ (mem_univ z) hfz (fun y _ y' _ => by
         have h := hf.dist_le_mul y y'
         rwa [Real.coe_toNNReal _ hL, Real.dist_eq] at h) w hw
-  exact DifferentialGeometry.Geometry.Collapse.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit X
+  exact DifferentialGeometry.Geometry.Operator.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit X
 
 end Bundle
 

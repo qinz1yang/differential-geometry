@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
 public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoStability
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 
 @[expose] public section
 
