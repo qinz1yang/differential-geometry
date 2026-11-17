@@ -25,7 +25,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
 
 end DecompositionCertificate
 
-theorem exists_graph_threshold_disj_of_rimProduct_bindings_fc42 (K : ℕ) (A : ℝ → ℝ)
+theorem exists_volume_threshold_rawGraphPresentation_or_geometricStructure_of_bindings (K : ℕ) (A : ℝ → ℝ)
     (closedBinding : ∃ D : ClosedEarlyData, ∃ T : ClosedThresholds D,
       ∀ (R : ClosedRegister D T) (n : ℕ), max 2 R.later.tail ≤ n →
         ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]

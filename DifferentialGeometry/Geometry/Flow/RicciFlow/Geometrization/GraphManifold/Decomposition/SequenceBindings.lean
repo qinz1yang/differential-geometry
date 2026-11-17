@@ -57,7 +57,7 @@ theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_of_rawGraph_
       ⟨wc, hwc, hwcl, finite_scales_disj_of_raw_or_aux_nonneg hDI⟩)
     (boundary_graph_threshold_of_sequence_binding_rimProduct K A hδ hbs consumer)
 
-theorem exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42 (K : ℕ) (A : ℝ → ℝ)
+theorem exists_volume_threshold_rawGraphPresentation_or_geometricStructure_of_sequence_bindings (K : ℕ) (A : ℝ → ℝ)
     (closedSeq : ∀ (W : ℕ → CompactCarrier.{u}) [∀ m, ConnectedSpace (W m).Carrier]
       (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier),
       (∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧

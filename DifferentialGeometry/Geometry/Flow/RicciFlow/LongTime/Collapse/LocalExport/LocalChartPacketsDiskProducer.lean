@@ -440,7 +440,7 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
       lipschitz := (hFc j hj).2.1
       test := (hFc j hj).2.2 }⟩, fun j hj => (hec j hj).2.2⟩
 
-theorem eventually_nonempty_localChartPacketsD
+theorem eventually_nonempty_localChartAtlasWithEdgeDisk
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

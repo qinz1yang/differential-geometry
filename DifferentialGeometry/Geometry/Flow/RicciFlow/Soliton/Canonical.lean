@@ -1158,7 +1158,7 @@ theorem selfSimilarRicciFlow_slice_gradientRicciSoliton
         gradFun_contMDiff_total (I := I) (g t) F.contMDiff⟩) :
     gradientRicciSoliton (I := I) (g t) F (-deriv c t / c t) := by
   intro x v w
-  have hs := DifferentialGeometry.PDE.RicciFlow.Evolution.selfSimilarRicciFlow_slice_equation
+  have hs := DifferentialGeometry.RicciFlow.Evolution.selfSimilarRicciFlow_slice_equation
     (I := I) J hJopen gbar g c hcSmooth hc Phi V hPhiDeriv hPhiJoint
       hself hRicciFlow ht x v w
   rw [hV, lieDerivMetric_gradFun] at hs

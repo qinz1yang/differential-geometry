@@ -23,7 +23,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓡 3
 
-theorem eventually_nonempty_localChartPacketsR_smallSources
+theorem eventually_nonempty_localChartAtlasWithResidual_smallModel
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧

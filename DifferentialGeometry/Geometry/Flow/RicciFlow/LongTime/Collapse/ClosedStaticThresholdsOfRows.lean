@@ -59,7 +59,7 @@ theorem closed_static_thresholds_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean)) := by
   obtain ⟨δStar, hδ, hseq⟩ := hbseq
   refine ⟨closed_collapse_graph_or_nonnegative_of_rows K hK A hA hrows, ?_,
-    exists_graph_threshold_disj_of_rimProduct_sequence_bindings_fc42 K A
+    exists_volume_threshold_rawGraphPresentation_or_geometricStructure_of_sequence_bindings K A
       (eventually_closed_decomposition_certificate_of_rows K hK A hA hrows) ⟨δStar, hδ, hseq⟩⟩
   exact boundary_graph_threshold_of_sequence_binding_rimProduct K A hδ hseq
     exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct

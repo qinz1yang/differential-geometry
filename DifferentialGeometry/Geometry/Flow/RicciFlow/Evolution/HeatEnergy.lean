@@ -133,7 +133,7 @@ theorem hasDerivAt_integral_normGradSqFun_of_finrank_eq_two
       (-2 * ∫ x, ut x * laplacian (I := I)
           (leviCivitaConnection (I := I) (S.family.metric t)) (S.family.metric t) (u t) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) (S.family.metric t))) t := by
-  have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_integral_normGradSqFun_of_ricciFlow
+  have hgen := DifferentialGeometry.RicciFlow.hasDerivAt_integral_normGradSqFun_of_ricciFlow
     S hS ht hu hut htime
   refine hgen.congr_deriv ?_
   have hslice (s : ℝ) (hs : s ∈ D.regular) :

@@ -336,7 +336,7 @@ theorem event_time_sequence_exclusion_of_center_estimate {P : OrientedThreeStage
     hgood' hwin2 hwin3 hroom' hradii'
     (fun k => ⟨i (φ k), (hlt k).1, (hlt k).2.trans_eq (hi (φ k))⟩) hR'r
 
-theorem hcenE_of_hseedFP_hcen {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem center_estimate_eventTime {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {C1f C2f m : ℝ} {kk : ℕ}
     (hseedFP : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),

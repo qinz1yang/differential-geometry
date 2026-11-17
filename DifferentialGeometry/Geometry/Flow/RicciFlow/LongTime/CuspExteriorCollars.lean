@@ -138,7 +138,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime.PersistentCuspExterior
 
 universe u
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CI := torusModel.prod 𝓘(ℝ, ℝ)
+abbrev ModelWithCorners := torusModel.prod 𝓘(ℝ, ℝ)
 
 private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
@@ -149,7 +149,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M
 
 omit [IsManifold (𝓡 3) ∞ M] in
 theorem finite_outward_band
-    (e : ι → PartialDiffeomorph CI (𝓡 3) (Torus × ℝ) M ∞)
+    (e : ι → PartialDiffeomorph ModelWithCorners (𝓡 3) (Torus × ℝ) M ∞)
     {L : Set M} (hregular : closure (interior L) = L)
     (hfront : frontier L = ⋃ i, range (fun s : Torus => e i (s, 0)))
     (hdisjoint : Pairwise (fun i j => Disjoint

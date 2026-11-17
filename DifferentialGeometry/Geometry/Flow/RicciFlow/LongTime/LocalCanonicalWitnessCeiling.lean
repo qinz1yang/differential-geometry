@@ -37,7 +37,7 @@ theorem hlocH_dom_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBir
   have hm := max_le_max hc (le_refl (9 : ℝ))
   have hs := Real.sqrt_le_sqrt hc
   refine ⟨le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ),
-    le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.mul1200k_fineC_le.{u} Γ)⟩
+    le_trans ?_ (DifferentialGeometry.RicciFlow.LongTime.p6FineC_mul_le_secondClosedTermCeiling.{u} Γ)⟩
   · linarith
   · linarith
 

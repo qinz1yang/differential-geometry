@@ -31,7 +31,7 @@ private theorem abs_metric_deriv_le_riemannNorm
       18 * (H.event j).incoming.riemannNorm t x *
         ((H.event j).incoming.flow.base.metric t).inner x v v := by
   let S := (H.event j).incoming.flow
-  have h := DifferentialGeometry.PDE.RicciFlow.abs_deriv_metric_inner_le_riemannNorm
+  have h := DifferentialGeometry.RicciFlow.abs_deriv_metric_inner_le_riemannNorm
     S (H.event j).incoming.equation ht x v
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
   unfold OrientedThreeStage.IncomingSlab.riemannNorm

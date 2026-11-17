@@ -105,7 +105,7 @@ theorem window_hmetric_right_D {τ₀ : ℝ} (hτ : τ₀ ∈ J)
       mul_le_mul_of_nonneg_left a (Real.exp_pos _).le
     _ = _ := by ring
 
-theorem inner_congr_point_SG {X : OrientedThreeStage.{u}} (m : X.Metric) {a b : X.Carrier}
+theorem inner_congr_point {X : OrientedThreeStage.{u}} (m : X.Metric) {a b : X.Carrier}
     (h : a = b) (v : TangentSpace ThreeModel a) :
     m.inner a v v = m.inner b v v := by
   subst h
@@ -172,7 +172,7 @@ theorem window_transport_quad
           (mfderiv (𝓡 3) (𝓡 3) (windowEmbed T N Fs Ls hFL J hJh hst s hs) x u)) =
       windowQuad T N Fs Ls hFL J hJh hst t ht (Φ s t x) (mfderiv (𝓡 3) (𝓡 3) (Φ s t) x u) := by
   rw [window_transport_mfderiv T N Fs Ls hFL J hJh hst Φ hsm s t hs ht w₀ x u]
-  exact inner_congr_point_SG (postMetric T t)
+  exact inner_congr_point (postMetric T t)
     (windowTransport_apply T N Fs Ls hFL J hJh hst Φ s t hs ht w₀ x) _
 
 theorem window_mfderiv_surj (s : ℝ) (hs : s ∈ J)

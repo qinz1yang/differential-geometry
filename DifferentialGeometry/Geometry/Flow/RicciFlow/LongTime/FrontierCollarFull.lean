@@ -221,7 +221,7 @@ theorem enhanced_surgery_full_existence_iff {P : OrientedThreeStage.{u}} {g : P.
   ⟨a12EnhancedConclusion_of_full, fun ⟨δ, F, ha, hd, hE⟩ =>
     ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced hE⟩⟩
 
-theorem enhanced_surgery_full_existence_of_chain_without_RFCa {pBase : CutoffParameters}
+theorem enhancedSurgeryFullExistence_of_preparedSpatialChain {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})

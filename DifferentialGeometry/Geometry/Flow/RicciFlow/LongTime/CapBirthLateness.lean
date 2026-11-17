@@ -27,17 +27,17 @@ private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier 
   borel P.Carrier
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
 
-def stageVolume_P6EV {P : OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
+def stageVolume {P : OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
   riemannianVolumeMeasure ThreeModel P.Carrier g univ
 
 private theorem stageVolume_ne_top_P6EV {P : OrientedThreeStage.{u}} (g : P.Metric) :
-    stageVolume_P6EV g ≠ (⊤ : ℝ≥0∞) := by
+    stageVolume g ≠ (⊤ : ℝ≥0∞) := by
   let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   exact measure_ne_top _ univ
 
 private theorem stageVolume_heq_P6EV {P Q : OrientedThreeStage.{u}} (h : P = Q)
     {g : P.Metric} {k : Q.Metric} (hk : HEq g k) :
-    stageVolume_P6EV g = stageVolume_P6EV k := by
+    stageVolume g = stageVolume k := by
   cases h
   cases hk
   rfl
@@ -49,7 +49,7 @@ theorem exists_static_scale_volume_lower (q : CutoffParameters)
         (R : GeometricCutoffRecord H i q) (b : (H.event i).RetainedBoundaryIndex),
       (R.static b).hasCanonicalWindow →
       κ * (r / Real.sqrt (R.static b).neck.scale) ^ 3 ≤
-        (stageVolume_P6EV (H.initialMetric i.succ)).toReal := by
+        (stageVolume (H.initialMetric i.succ)).toReal := by
   obtain ⟨κ, hκ, hvol⟩ :=
     StandardCap.exists_uniform_scaled_window_ball_volume_lower (0 : ℝ)
   let r : ℝ := min (1 / 2) (q.modelRadius / 2)
@@ -91,10 +91,10 @@ theorem exists_static_scale_volume_lower (q : CutoffParameters)
 
 private theorem finite_stage_volumes_P6EV (T : ℕ → ObservedHistory.{u}) (N : ℕ) :
     ∃ V : ℝ, 0 < V ∧ ∀ n, n ≤ N → ∀ j : Fin ((T n).eventCount + 1),
-      (stageVolume_P6EV ((T n).initialMetric j)).toReal ≤ V := by
+      (stageVolume ((T n).initialMetric j)).toReal ≤ V := by
   classical
   let v (n : Fin (N + 1)) (j : Fin ((T n).eventCount + 1)) : ℝ :=
-    (stageVolume_P6EV ((T n).initialMetric j)).toReal
+    (stageVolume ((T n).initialMetric j)).toReal
   let w (n : Fin (N + 1)) : ℝ := ∑ j, v n j
   have hw (n : Fin (N + 1)) : 0 ≤ w n :=
     Finset.sum_nonneg (fun _ _ => ENNReal.toReal_nonneg)
@@ -114,7 +114,7 @@ theorem exists_early_output_volume_bound {P : OrientedThreeStage.{u}} {g : P.Met
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (B : ℝ) :
     ∃ V : ℝ, 0 < V ∧ ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).time i.succ ≤ B →
-      (stageVolume_P6EV ((F.tower.history n).initialMetric i.succ)).toReal ≤ V := by
+      (stageVolume ((F.tower.history n).initialMetric i.succ)).toReal ≤ V := by
   let N : ℕ := Nat.ceil (max 0 B) + 1
   have hBN : B ≤ (N : ℝ) := by
     have h := Nat.le_ceil (max 0 B)
@@ -150,11 +150,11 @@ theorem exists_early_output_volume_bound {P : OrientedThreeStage.{u}} {g : P.Met
   change (H.restrict a).SamePresentation (T.history N) at hp
   let j' : Fin ((T.history N).eventCount + 1) :=
     Fin.cast (congrArg (· + 1) hp.count_eq) j
-  have hv : stageVolume_P6EV (H.initialMetric i.succ) =
-      stageVolume_P6EV ((T.history N).initialMetric j') := by
+  have hv : stageVolume (H.initialMetric i.succ) =
+      stageVolume ((T.history N).initialMetric j') := by
     exact (stageVolume_heq_P6EV hstage hmetric).symm.trans
       (stageVolume_heq_P6EV (hp.stage_eq j) (hp.initialMetric_heq j))
-  change (stageVolume_P6EV (H.initialMetric i.succ)).toReal ≤ V
+  change (stageVolume (H.initialMetric i.succ)).toReal ≤ V
   rw [hv]
   exact hbound N le_rfl j'
 

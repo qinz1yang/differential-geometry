@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.RicciFlow
 
@@ -45,4 +45,4 @@ theorem abs_deriv_metric_inner_le_riemannNorm
       mul_le_mul_of_nonneg_left hric (by norm_num)
     _ = _ := by ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Evolution
+namespace DifferentialGeometry.RicciFlow.Evolution
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -120,4 +120,4 @@ theorem selfSimilarRicciFlow_slice_equation
     _ = (-(deriv c t) / (2 * c t)) * (g t).inner x v w := by
       rw [hmetricValue]
 
-end DifferentialGeometry.PDE.RicciFlow.Evolution
+end DifferentialGeometry.RicciFlow.Evolution

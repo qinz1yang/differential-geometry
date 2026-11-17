@@ -13,7 +13,7 @@ open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -170,4 +170,4 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
       congr 1
       exact hteq.symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

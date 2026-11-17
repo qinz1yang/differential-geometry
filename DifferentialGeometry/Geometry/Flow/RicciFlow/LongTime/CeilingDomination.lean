@@ -148,18 +148,18 @@ theorem cap_collar_constant_le_first_ceiling (Γ : ClosedBirthConstants) :
     capCollarCs.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ :=
   (capCollar_le_fineC.{u} _).trans (fineC_le Γ)
 
-theorem mul1200k_fineC_le (Γ : ClosedBirthConstants) :
+theorem p6FineC_mul_le_secondClosedTermCeiling (Γ : ClosedBirthConstants) :
     1200000 * p6FineC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   le_trans (smallEtaCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ) (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)
 
 theorem thousand_mul_fineCX_le (Γ : ClosedBirthConstants) :
     1000 * (1200 * p6FineC.{u} Γ.epsilon) ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
-  have h := mul1200k_fineC_le.{u} Γ
+  have h := p6FineC_mul_le_secondClosedTermCeiling.{u} Γ
   linarith
 
 theorem fineConstant_le_secondCeiling (Γ : ClosedBirthConstants) :
     p6FineC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
-  have h := mul1200k_fineC_le.{u} Γ
+  have h := p6FineC_mul_le_secondClosedTermCeiling.{u} Γ
   have h1 := one_le_fineC.{u} Γ.epsilon
   linarith
 
