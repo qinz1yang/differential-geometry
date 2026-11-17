@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTupl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutDisjoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 public import DifferentialGeometry.Analysis.ODE.CrossingComparison
 public import DifferentialGeometry.Topology.Order.LeftLimit
 
@@ -357,12 +358,6 @@ theorem jump_of_eventually
     _ = c * A.pairEDist (hat := hat) B w haw hwt +
           ENNReal.ofReal (Λ * ((w : ℝ) - v)) := by rw [hτw, hw]
 
-theorem activeStage_eq_succ_of_time (e : Fin H.eventCount) (w : Icc (0 : ℝ) H.horizon)
-    (hw : (w : ℝ) = H.time e.succ) : H.activeStage w = e.succ := by
-  have hweq : w = ⟨H.time e.succ, H.time_nonneg _, H.time_le_horizon_at _⟩ := Subtype.ext hw
-  rw [hweq]
-  exact H.activeStage_at_time e.succ
-
 theorem pairEDist_window_of_largeCap_count
     {params : CutoffParameters}
     (records : ∀ e : Fin H.eventCount, GeometricCutoffRecord H e params)
@@ -440,7 +435,7 @@ theorem pairEDist_window_of_largeCap_count
       H.activeStage a ≤ e.castSucc ∧ e.succ ≤ H.activeStage t := by
     intro e v w hav hwt hw hv
     refine ⟨hv ▸ H.activeStage_mono hav, ?_⟩
-    rw [← activeStage_eq_succ_of_time e w hw]
+    rw [← H.activeStage_eq_succ_of_time e w hw]
     exact H.activeStage_mono hwt
   refine pairEDist_le_pow_mul_of_crossings A B hΛ hC
     ({e : Fin H.eventCount | ∃ (hf : H.activeStage a ≤ e.castSucc)
