@@ -40,7 +40,7 @@ theorem exists_oriented_closed_realization (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   have hder := (Classical.choose_spec hseq).2.1
   have htend : Tendsto (fun m : ℕ => (m : ℝ) + 2) atTop atTop :=
     tendsto_atTop_add_const_right _ 2 tendsto_natCast_atTop_atTop
-  have hP := eventually_nonempty_chartPackets_withZeroSublevelTypes K hK (boundaryDerivativeConstant A K)
+  have hP := eventually_nonempty_localChartFamilyWithZeroSublevelTypes K hK (boundaryDerivativeConstant A K)
     (fun C v _ hv _ => boundaryDerivativeConstant_pos hA C v hv)
   obtain ⟨a₂, ha₂, hP⟩ := hP
   let C1 : ℝ → Prop := fun γ =>

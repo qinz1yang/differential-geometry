@@ -200,7 +200,7 @@ variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 variable {P : OrientedThreeStage.{u}} {g₀ : P.Metric}
 
-local instance measV_O7 : MeasurableSpace V := borel V
+local instance measurableSpaceV : MeasurableSpace V := borel V
 private local instance borelV_O7 : BorelSpace V := ⟨rfl⟩
 
 theorem scalar_lower_limit (g : ℝ → SmoothRiemannianMetric ThreeModel V)

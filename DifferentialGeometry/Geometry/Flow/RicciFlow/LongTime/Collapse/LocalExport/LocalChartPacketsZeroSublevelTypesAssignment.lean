@@ -62,7 +62,7 @@ theorem exists_localChartFamilyParameters_with_zero_sublevel_types (K : ℕ) (hK
           ∀ c (hc : c ∈ F.zero.centres), ∃ t ∈ Icc P.T V, ∃ ht : 0 < t,
             (F.zero.zero c hc).radius = t * ρ c ∧
               radialConeWitnessAt (g i) K P.εr P.e δ c (ρ c) t (hρpos c) ht := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_chartPackets_withZeroSublevelTypes K hK A hA
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamilyWithZeroSublevelTypes K hK A hA
   obtain ⟨p1, rfl, rfl, h1γ, h⟩ := c14_stage_circ t ha₂ (Rq.γ_pos t) h
   obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := exists_collar_parameter_refinement p1
     (fun g => min (Rq.βc g.toLocalChartFamilyCircleParameters) (c14β₂Value Rq g / 3))

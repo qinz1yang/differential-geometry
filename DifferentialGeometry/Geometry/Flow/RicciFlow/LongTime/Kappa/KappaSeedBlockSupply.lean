@@ -126,7 +126,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_end {P : OrientedThreeStage.
   exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
-def UREBlockNodeData (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv : ℝ≥0)
+def UniformRegularBlockNodeBounds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv : ℝ≥0)
     (H : ObservedHistory.{u}) (parameters : CutoffParameters)
     (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters)
     (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier) (r A : ℝ)
@@ -176,7 +176,7 @@ theorem seedRegularBlock_of_uniform_regular_block {P : OrientedThreeStage.{u}} {
         ∀ ϱ₀ : ℝ, nr t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g Cderiv H params (records n) t x r A a
+          UniformRegularBlockNodeBounds P g Cderiv H params (records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho) :
     SeedRegularBlock F δ α nr
       (weightedMinLengthConst (fun A => cutoffBarrierConst (max A 1)))
@@ -233,7 +233,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes {P : OrientedThreeStag
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
+          UniformRegularBlockNodeBounds P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s)
     (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))

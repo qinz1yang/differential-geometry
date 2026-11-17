@@ -111,7 +111,7 @@ theorem eventually_exists_localChartFamily_with_edge_derivative_comparison_on_cl
                 |ρ j / ρ i₀ * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x w -
                   a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i₀) x w| < θ := by
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_chartPackets_withZeroSublevelTypes K hK A hA
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamilyWithZeroSublevelTypes K hK A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

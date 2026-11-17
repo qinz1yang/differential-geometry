@@ -50,10 +50,10 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 
 abbrev CylinderReferenceCopy.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CylinderReferenceCopy.C := Metric.sphere (0 : CylinderReferenceCopy.E3) 1 × ℝ
-abbrev CylinderReferenceCopy.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CylinderReferenceCopy.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
-def cylinderReferenceCopy : DifferentialGeometry.Geometry.Topology.StandardModelCopy CylinderReferenceCopy.IC CylinderReferenceCopy.C CylinderReferenceCopy.E3 :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := CylinderReferenceCopy.IC) (M := CylinderReferenceCopy.C)
+def cylinderReferenceCopy : DifferentialGeometry.Geometry.Topology.StandardModelCopy CylinderReferenceCopy.CylinderModel CylinderReferenceCopy.C CylinderReferenceCopy.E3 :=
+  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := CylinderReferenceCopy.CylinderModel) (M := CylinderReferenceCopy.C)
     (ContinuousLinearEquiv.ofFinrankEq (by simp))
 
 def cylinderReferenceMetric : SmoothRiemannianMetric (𝓡 3) cylinderReferenceCopy.Q :=
@@ -65,8 +65,8 @@ theorem cylinderReferenceMetric_inner (q : cylinderReferenceCopy.Q)
     cylinderReferenceMetric.inner q v w =
       (roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2)).inner
         (cylinderReferenceCopy.equiv.symm q)
-        (mfderiv (𝓡 3) CylinderReferenceCopy.IC cylinderReferenceCopy.equiv.symm q v)
-        (mfderiv (𝓡 3) CylinderReferenceCopy.IC cylinderReferenceCopy.equiv.symm q w) :=
+        (mfderiv (𝓡 3) CylinderReferenceCopy.CylinderModel cylinderReferenceCopy.equiv.symm q v)
+        (mfderiv (𝓡 3) CylinderReferenceCopy.CylinderModel cylinderReferenceCopy.equiv.symm q w) :=
   Diffeomorph.pullbackMetricCross_inner _ _ q v w
 
 theorem pullback_cylinderReferenceMetric :

@@ -40,7 +40,7 @@ theorem location_of_forward_dist {P : OrientedThreeStage.{u}} (g : P.Metric)
   change riemannianEDistOf g p yf < ENNReal.ofReal (2 * ρ)
   rwa [two_mul, ENNReal.ofReal_add hρ.le hρ.le]
 
-theorem location_of_forward_dist20 {P : OrientedThreeStage.{u}} (g : P.Metric)
+theorem mem_riemannianBallOf_two_mul_of_edist_le_of_theta_le_sixtieth {P : OrientedThreeStage.{u}} (g : P.Metric)
     {p q yf : P.Carrier} {ρ θ' K τ : ℝ} (hρ : 0 < ρ) (hθ' : 0 < θ') (hθ60 : θ' ≤ 1 / 60)
     (hτK : 9 * K * τ ≤ 1) (hq : q ∈ riemannianBallOf g p ρ)
     (hyf : riemannianEDistOf g q yf ≤

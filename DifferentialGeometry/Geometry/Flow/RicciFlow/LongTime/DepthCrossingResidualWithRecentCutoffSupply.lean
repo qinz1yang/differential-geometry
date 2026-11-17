@@ -351,7 +351,7 @@ def depthCrossingResidualAtHorizonWithNeckCeilingAndRecentCutoffSupply
 
 theorem depth_crossing_residual_at_horizon_with_recent_cutoff_supply_of_depth_crossing_residual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : HgwResJFD F q ε C1 C2 Ctime T₀ Qt a₀) :
+    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : depthCrossingResidual F q ε C1 C2 Ctime T₀ Qt a₀) :
     depthCrossingResidualAtHorizonWithRecentCutoffSupply F q ε C1 C2 Ctime T₀ Qt a₀ :=
   ⟨h.1, fun _records _hrcs _hTr A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin'

@@ -30,7 +30,7 @@ namespace ObservedHistory
 
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
-def HgwResJFD
+def depthCrossingResidual
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -715,7 +715,7 @@ theorem depthCrossingResidualAtHorizon_of_driverResidualOnTerminalSlab {P : Orie
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : terminalSlabDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ Qt a₀) :
-    HgwResJFD F q ε C1 C2 Ctime T₀ Qt a₀ := by
+    depthCrossingResidual F q ε C1 C2 Ctime T₀ Qt a₀ := by
   rcases h with ⟨hdriver, hcross⟩
   have hb := forall_subseq_depthExtendable_of_driverResidualOnTerminalSlab (P := P) (g := g) (F := F) (q := q)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
@@ -750,7 +750,7 @@ theorem depthCrossingResidualAtHorizon_of_driverResidual {P : OrientedThreeStage
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
     (h : uniformDriverResidualAndFourfoldDepthCrossingWithRescaledSeedTime F q ε C1 C2 Ctime T₀ Qt a₀) :
-    HgwResJFD F q ε C1 C2 Ctime T₀ Qt a₀ := by
+    depthCrossingResidual F q ε C1 C2 Ctime T₀ Qt a₀ := by
   rcases h with ⟨hdriver, hcross⟩
   have hb := exists_subseq_forall_depthExtendable_of_driverResidual (P := P) (g := g) (F := F) (q := q)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)

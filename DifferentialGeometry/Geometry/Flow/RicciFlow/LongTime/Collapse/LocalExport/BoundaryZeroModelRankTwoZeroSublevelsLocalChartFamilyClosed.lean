@@ -80,7 +80,7 @@ theorem eventually_nonempty_zeroModelRankTwoZeroSublevelsLocalChartFamily_closed
         Nonempty (BoundaryLocalChartFamilyWithZeroSublevelTypes (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' univ univ univ univ (hor i)) := by
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_chartPackets_withZeroSublevelTypes K hK A hA
+  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamilyWithZeroSublevelTypes K hK A hA
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

@@ -602,7 +602,7 @@ end Perelman
 
 end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Analysis
 
@@ -626,4 +626,4 @@ theorem rescalePinchingFunction_antitone {Φ : ℝ → ℝ} (hΦ : AdmissiblePin
     rw [e1, e2]
     exact mul_le_mul_of_nonneg_left hq hv.le
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

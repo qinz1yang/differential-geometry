@@ -190,7 +190,7 @@ theorem no_prescribedCuspMeridianTop_of_comparison_and_eventTransport {δ : ℝ 
       hB t (hTs.trans ht) (hT₂.trans ht) hE
     obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, -, -, -, hweak, hloc⟩ :=
       hHC T hT₀' t ht
-    exact morreyAreaS_barrier_of_confined_morrey_HC_deg H M.exterior.region T γ ht
+    exact exists_morreyAreaS_barrier_of_confined_morrey_disk H M.exterior.region T γ ht
       (zero_le_one.trans (hT1.trans ht)) hrest.1 hrest.2.1 hrest.2.2.1 hrest.2.2.2.1 hrest.2.2.2.2.1
       hrest.2.2.2.2.2.2.1 hrest.2.2.2.2.2.2.2.1
       (fun t' ht' hT' => hrest.2.2.2.2.2.2.2.2.1 t' ht' (hTs.trans hT'))

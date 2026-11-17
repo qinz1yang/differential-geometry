@@ -324,7 +324,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_nodes_scaled {P : OrientedTh
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
+          UniformRegularBlockNodeBounds P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
     (hδ : ∀ s, 0 ≤ s → N.params.delta s ≤ δ s)
     (hact : ∀ n i b, CanonicalInsertion ((N.records n i).static b))

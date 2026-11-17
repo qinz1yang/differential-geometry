@@ -194,7 +194,7 @@ theorem nonempty_kappa_noncollapsing_data_of_nodes_and_barrier {P : OrientedThre
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
+          UniformRegularBlockNodeBounds P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
     (hK3 : SurgeryActionBarrier F δ α N.params.neckRadius Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) A ≤ Λ A)
@@ -292,7 +292,7 @@ theorem nonempty_kappa_noncollapsing_data_of_nodes_scaled_and_barrier {P : Orien
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g Cderiv H N.params (N.records n) t x r A a
+          UniformRegularBlockNodeBounds P g Cderiv H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho)
     (hK3 : SurgeryActionBarrier F δ α N.params.neckRadius Λ)
     (hΛ : ∀ A, 0 < A → weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) A ≤ Λ A)

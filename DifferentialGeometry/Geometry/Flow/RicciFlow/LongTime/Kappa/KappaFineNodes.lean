@@ -196,7 +196,7 @@ theorem ureNodeData_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g N.Ctime H N.params (N.records n) t x r A a
+          UniformRegularBlockNodeBounds P g N.Ctime H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho := by
   intro A hA n R H t p r hr hguard hsmall _ x _ ϱ₀ hϱ₀ hball a ha
   have hev' := hev n
@@ -327,7 +327,7 @@ theorem nodes_of_retention {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ ϱ₀ : ℝ, N.params.neckRadius t / 100 ≤ ϱ₀ → H.isParabolicallyRmControlledBall t x ϱ₀ →
         ∀ a : Icc (0 : ℝ) H.horizon, (a : ℝ) = (t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2 →
         ∃ nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ,
-          UREBlockNodeData P g N.Ctime H N.params (N.records n) t x r A a
+          UniformRegularBlockNodeBounds P g N.Ctime H N.params (N.records n) t x r A a
             nodeA nodeE nodeR nodeQ nodeRho) :=
   ⟨surgeryActionBarrier_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomK3,
     eventNodeData_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomE,

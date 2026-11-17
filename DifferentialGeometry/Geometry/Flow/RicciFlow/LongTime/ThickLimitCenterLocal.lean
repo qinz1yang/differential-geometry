@@ -28,7 +28,7 @@ section Realization
 variable {W : Type*} [TopologicalSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeModel ∞ W] [T2Space W] [SigmaCompactSpace W]
 
-local instance measW_O7 : MeasurableSpace W := borel W
+local instance measurableSpaceW : MeasurableSpace W := borel W
 private local instance borelW_O7 : BorelSpace W := ⟨rfl⟩
 
 theorem deficit_ge_of_pullback {X : OrientedThreeStage.{u}} (m : X.Metric) {c T t : ℝ}

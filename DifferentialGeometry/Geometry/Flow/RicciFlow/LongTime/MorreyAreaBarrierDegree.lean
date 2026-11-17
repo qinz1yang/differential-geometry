@@ -187,7 +187,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
-theorem morreyAreaS_barrier_of_confined_morrey_HC_deg
+theorem exists_morreyAreaS_barrier_of_confined_morrey_disk
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage F.observation t).Carrier)
@@ -362,7 +362,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_of_deg
         (∀ s ∈ V ∩ Ici T, morreyAreaS F.observation W T γ s ≤ B s) ∧
         d < 3 * morreyAreaS F.observation W T γ t₀ / (4 * (t₀ + H.scalarShift)) - Real.pi := by
   intro U δ hδ hU G ι γU q hγγ hsm hMor hrange hloc hbdry
-  exact morreyAreaS_barrier_of_confined_morrey_HC_deg H W T γ ht₀ ht0 hI ht₀I hG hD hG₀ hΦ hΦ₀
+  exact exists_morreyAreaS_barrier_of_confined_morrey_disk H W T γ ht₀ ht0 hI ht₀I hG hD hG₀ hΦ hΦ₀
     hι hder a ha ρ hρ hW γU q hγγ hsm hMor hrange hloc
     (fun v Q φ hv hext hφ hm _ htr => hbdry v Q φ hv hext hφ hm htr)
 
