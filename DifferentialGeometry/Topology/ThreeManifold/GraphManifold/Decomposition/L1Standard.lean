@@ -17,14 +17,11 @@ universe u v
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1Std : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballCharts
 
-local instance ballSmooth_ASML1Std : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballSmooth
 
-local instance diskCharts_ASML1Std : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
 
 def planeOfCircle (θ : Circle) : EuclideanSpace ℝ (Fin 2) :=
   Complex.orthonormalBasisOneI.repr (θ : ℂ)

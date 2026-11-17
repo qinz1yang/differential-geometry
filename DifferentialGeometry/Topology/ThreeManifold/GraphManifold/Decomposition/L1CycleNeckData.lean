@@ -46,17 +46,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1b3D : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
 
-local instance diskSmooth_ASML1b3D : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskSmooth
 
-local instance ballCharts_ASML1b3D : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballCharts
 
-local instance ballSmooth_ASML1b3D : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballSmooth
 
 def ballRim (len : ℕ) (j : Fin len) (b : Bool) : Fin len :=
   cond b ((finRotate len).symm j) j

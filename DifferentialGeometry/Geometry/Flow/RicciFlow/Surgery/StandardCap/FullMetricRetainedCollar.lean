@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBoundaryCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreCollarDifferential
@@ -39,13 +40,10 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev RetTensorGE3 := EuclideanSpace ℝ (Fin 3)
-abbrev RetTensorGIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace RetTensorGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-abbrev RetTensorIH := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
-abbrev RetTensorIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev RetTensorS2 := Metric.sphere (0 : RetTensorGE3) 1
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -54,7 +52,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph RetTensorGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph CylinderModel I ∞ (f i))
 local notation "RetTensorGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -77,7 +75,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 
 theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace RetTensorIH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace RetTensorGE3 RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -85,11 +83,11 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
     let Ψ := retainedCoreDomainMap f R U hRet
     ∀ (q : RetTensorS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹)
-      (v z : TangentSpace RetTensorIR (κ q)),
-      gRet.inner (Φ (κ q)) (mfderiv RetTensorIR (𝓡 3) Φ (κ q) v) (mfderiv RetTensorIR (𝓡 3) Φ (κ q) z) =
-        g.inner (Ψ (κ q)) (mfderiv RetTensorIR I Ψ (κ q) v) (mfderiv RetTensorIR I Ψ (κ q) z) := by
+      (v z : TangentSpace ProductHalfSpaceBoundary.IR (κ q)),
+      gRet.inner (Φ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) z) =
+        g.inner (Ψ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace RetTensorIH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
   let : ChartedSpace RetTensorGE3 RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let hB := (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
@@ -98,36 +96,36 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
   let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
   let Ψ := retainedCoreDomainMap f R U hRet
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  have hκ : ContMDiff RetTensorIR RetTensorIR ∞ κ := finiteRetainedCollarCoreMap_contMDiff I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
-  have hΦ : ContMDiff RetTensorIR (𝓡 3) ∞ Φ := (finiteRetainedCoreInclusion_isSmoothEmbedding I Fact.out transitionEnd_pos hδ f hf hdisj hs R).contMDiff
-  have hΨ : ContMDiff RetTensorIR I ∞ Ψ := (retainedCoreDomainMap_isSmoothEmbedding I Fact.out hδ f hf hdisj hs R U hRet).contMDiff
+  have hκ : ContMDiff ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR ∞ κ := finiteRetainedCollarCoreMap_contMDiff I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
+  have hΦ : ContMDiff ProductHalfSpaceBoundary.IR (𝓡 3) ∞ Φ := (finiteRetainedCoreInclusion_isSmoothEmbedding I Fact.out transitionEnd_pos hδ f hf hdisj hs R).contMDiff
+  have hΨ : ContMDiff ProductHalfSpaceBoundary.IR I ∞ Ψ := (retainedCoreDomainMap_isSmoothEmbedding I Fact.out hδ f hf hdisj hs R U hRet).contMDiff
   change ∀ (q : RetTensorS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹)
-    (v z : TangentSpace RetTensorIR (κ q)),
-    gRet.inner (Φ (κ q)) (mfderiv RetTensorIR (𝓡 3) Φ (κ q) v) (mfderiv RetTensorIR (𝓡 3) Φ (κ q) z) =
-      g.inner (Ψ (κ q)) (mfderiv RetTensorIR I Ψ (κ q) v) (mfderiv RetTensorIR I Ψ (κ q) z)
+    (v z : TangentSpace ProductHalfSpaceBoundary.IR (κ q)),
+    gRet.inner (Φ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) z) =
+      g.inner (Ψ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) z)
   intro q v z
-  have hb : Surjective (mfderiv RetTensorIR RetTensorIR κ q) :=
+  have hb : Surjective (mfderiv ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR κ q) :=
     (finiteRetainedCollarCoreMap_mfderiv_bijective I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB
       (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le q).2
   obtain ⟨v₀, hv⟩ := hb v
   obtain ⟨z₀, hz⟩ := hb z
-  have hΦd (u : TangentSpace RetTensorIR q) :
-      mfderiv RetTensorIR (𝓡 3) (Φ ∘ κ) q u =
-        mfderiv RetTensorIR (𝓡 3) Φ (κ q) (mfderiv RetTensorIR RetTensorIR κ q u) :=
+  have hΦd (u : TangentSpace ProductHalfSpaceBoundary.IR q) :
+      mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) (Φ ∘ κ) q u =
+        mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) (mfderiv ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR κ q u) :=
     congrArg (fun A : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) →L[ℝ] RetTensorGE3 => A u)
       (mfderiv_comp q (hΦ.mdifferentiableAt (by simp)) (hκ.mdifferentiableAt (by simp)))
-  have hΨd (u : TangentSpace RetTensorIR q) :
-      mfderiv RetTensorIR I (Ψ ∘ κ) q u =
-        mfderiv RetTensorIR I Ψ (κ q) (mfderiv RetTensorIR RetTensorIR κ q u) :=
+  have hΨd (u : TangentSpace ProductHalfSpaceBoundary.IR q) :
+      mfderiv ProductHalfSpaceBoundary.IR I (Ψ ∘ κ) q u =
+        mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) (mfderiv ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR κ q u) :=
     congrArg (fun A : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) →L[ℝ] E => A u)
       (mfderiv_comp q (hΨ.mdifferentiableAt (by simp)) (hκ.mdifferentiableAt (by simp)))
   have h :
       gRet.inner (Φ (κ q))
-        (mfderiv RetTensorIR (𝓡 3) (Φ ∘ κ) q v₀)
-        (mfderiv RetTensorIR (𝓡 3) (Φ ∘ κ) q z₀) =
+        (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) (Φ ∘ κ) q v₀)
+        (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) (Φ ∘ κ) q z₀) =
       g.inner (Ψ (κ q))
-        (mfderiv RetTensorIR I (Ψ ∘ κ) q v₀)
-        (mfderiv RetTensorIR I (Ψ ∘ κ) q z₀) :=
+        (mfderiv ProductHalfSpaceBoundary.IR I (Ψ ∘ κ) q v₀)
+        (mfderiv ProductHalfSpaceBoundary.IR I (Ψ ∘ κ) q z₀) :=
     finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b q v₀ z₀
   simpa only [hΦd, hΨd, hv, hz] using h
 end DifferentialGeometry.RicciFlow.StandardCap

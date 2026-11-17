@@ -16,21 +16,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Analytic
 
-section Tail
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
-
-def gaussTailF3B1 (ρ : ℝ) : ℝ := gaussTail (E := E) ρ
-
-theorem gaussTailF3B1_nonneg (ρ : ℝ) : 0 ≤ gaussTailF3B1 (E := E) ρ :=
-  gaussTail_nonneg (E := E) ρ
-
-theorem tendsto_gaussTailF3B1 : Tendsto (gaussTailF3B1 (E := E)) atTop (𝓝 0) :=
-  tendsto_gaussTail (E := E)
-
-end Tail
-
 section Approx
 
 variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -49,9 +34,9 @@ theorem tendstoUniformly_gaussMollify {h : E → G} (hc : Continuous h)
   obtain ⟨B, hB⟩ := hs.exists_bound_of_continuous hc
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   have hunif := hs.uniformContinuous_of_continuous hc
-  obtain ⟨ρ, hρpos, hρ⟩ : ∃ ρ : ℝ, 0 < ρ ∧ gaussTailF3B1 (E := E) ρ < ε / (4 * (B + 1)) := by
-    have h1 : ∀ᶠ ρ : ℝ in atTop, gaussTailF3B1 (E := E) ρ < ε / (4 * (B + 1)) :=
-      (tendsto_gaussTailF3B1 (E := E)).eventually (gt_mem_nhds (by positivity))
+  obtain ⟨ρ, hρpos, hρ⟩ : ∃ ρ : ℝ, 0 < ρ ∧ gaussTail (E := E) ρ < ε / (4 * (B + 1)) := by
+    have h1 : ∀ᶠ ρ : ℝ in atTop, gaussTail (E := E) ρ < ε / (4 * (B + 1)) :=
+      (tendsto_gaussTail (E := E)).eventually (gt_mem_nhds (by positivity))
     exact ((eventually_gt_atTop (0 : ℝ)).and h1).exists
   obtain ⟨η, hη, hηh⟩ := Metric.uniformContinuous_iff.1 hunif (ε / 4) (by positivity)
   filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < η / ρ by positivity)] with δ hδ x
@@ -78,7 +63,7 @@ theorem tendstoUniformly_gaussMollify {h : E → G} (hc : Continuous h)
     integrable_gaussProfile.indicator (measurableSet_lt measurable_const measurable_norm)
   have hbint : Integrable b :=
     (integrable_gaussProfile.mul_const _).add (hind.const_mul _)
-  have hbval : ∫ w, b w = ε / 4 + 2 * B * gaussTailF3B1 (E := E) ρ := by
+  have hbval : ∫ w, b w = ε / 4 + 2 * B * gaussTail (E := E) ρ := by
     rw [hb, integral_add (integrable_gaussProfile.mul_const _) (hind.const_mul _),
       integral_mul_const, integral_gaussProfile, integral_const_mul]
     rw [one_mul]
@@ -104,14 +89,14 @@ theorem tendstoUniformly_gaussMollify {h : E → G} (hc : Continuous h)
       have := hηh hd
       rw [dist_eq_norm] at this
       nlinarith [mul_le_mul_of_nonneg_left this.le hφ]
-  have hbound : ‖gaussMollify δ h x - h x‖ ≤ ε / 4 + 2 * B * gaussTailF3B1 (E := E) ρ := by
+  have hbound : ‖gaussMollify δ h x - h x‖ ≤ ε / 4 + 2 * B * gaussTail (E := E) ρ := by
     rw [hdiff, ← hbval]
     exact norm_integral_le_of_norm_le hbint (Eventually.of_forall hle)
-  have htail : 2 * B * gaussTailF3B1 (E := E) ρ < ε / 2 := by
+  have htail : 2 * B * gaussTail (E := E) ρ < ε / 2 := by
     have h4 : 0 < 4 * (B + 1) := by positivity
-    have : gaussTailF3B1 (E := E) ρ * (4 * (B + 1)) < ε := by
+    have : gaussTail (E := E) ρ * (4 * (B + 1)) < ε := by
       rwa [lt_div_iff₀ h4] at hρ
-    nlinarith [gaussTailF3B1_nonneg (E := E) ρ]
+    nlinarith [gaussTail_nonneg (E := E) ρ]
   rw [dist_comm, dist_eq_norm]
   linarith
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricModels
@@ -46,7 +47,6 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev FullMetricConclusions.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev FullMetricConclusions.IC := (𝓡 2).prod 𝓘(ℝ)
 local instance instChartedSpaceInsertionQuotientFullMetricConclusions {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricConclusions.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
@@ -62,7 +62,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph FullMetricConclusions.IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph CylinderModel I ∞ (f i))
 local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -84,8 +84,6 @@ variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
 
 abbrev FullMetricConclusions.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev FullMetricConclusions.IR := (𝓡 2).prod (𝓡∂ 1)
-abbrev IH := ModelProd FullMetricConclusions.E2 (EuclideanHalfSpace 1)
 
 private theorem oldCurvature :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -207,22 +205,22 @@ private theorem globalScalarFloor {C : ℕ → ℝ}
 
 def FullMetricConclusions (C : ℕ → ℝ) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace FullMetricConclusions.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     SmoothRiemannianMetric (𝓡 3) Ret → Prop :=
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace FullMetricConclusions.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     fun gRet =>
       (let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
     let Ψ := retainedCoreDomainMap f R U hRet
-    ∀ (p : retainedCore f R) (v z : TangentSpace FullMetricConclusions.IR p),
-      gRet.inner (Φ p) (mfderiv FullMetricConclusions.IR (𝓡 3) Φ p v) (mfderiv FullMetricConclusions.IR (𝓡 3) Φ p z) =
-        g.inner (Ψ p) (mfderiv FullMetricConclusions.IR I Ψ p v) (mfderiv FullMetricConclusions.IR I Ψ p z)) ∧
+    ∀ (p : retainedCore f R) (v z : TangentSpace ProductHalfSpaceBoundary.IR p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p z)) ∧
       (∀ (a : ℝ), 0 < a →
       (∀ p : U, (metricScalarAt g p, 2 * leastCurvatureOperatorEigenvalueAt g p (metricAlgebraicCurvatureTensorAt g p)) ∈ fixedHamiltonIveyRegion a) →
       ∀ q : Ret, (metricScalarAt gRet q,
@@ -265,14 +263,14 @@ def FullMetricConclusions (C : ℕ → ℝ) :
 theorem fullMetricConclusions {C : ℕ → ℝ}
     (hw : ∀ b : B, StaticInsertionAdditionalProperties C (w b)) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace FullMetricConclusions.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     FullMetricConclusions I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ d w C
       (finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
   let : ChartedSpace FullMetricConclusions.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj

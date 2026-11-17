@@ -37,15 +37,13 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a T : ℝ}
 abbrev Ha (a : ℝ) := TensorHs (I := I) (M := M) g r s a
-abbrev ET (a T : ℝ) :=
-  MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T
 noncomputable def massForce
     (B : ℝ → Ha (I := I) (M := M) (g := g) (r := r) (s := s) a →L[ℝ]
       Ha (I := I) (M := M) (g := g) (r := r) (s := s) a)
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
-    (u : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
+    (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
     timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T :=
   f + timeOp B hB C hC
     (timeH1.timeDeriv
@@ -59,8 +57,8 @@ noncomputable def massDuhamel
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
-    (u : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
-    ET (I := I) (M := M) (g := g) (r := r) (s := s) a T :=
+    (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
+    MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T :=
   maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀
     (massForce B hB C hC f u)
 
@@ -71,7 +69,7 @@ theorem massForce_sub
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
-    (u v : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
+    (u v : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
     massForce B hB C hC f u - massForce B hB C hC f v =
       timeOp B hB C hC
         (timeH1.timeDeriv
@@ -86,7 +84,7 @@ theorem massForce_bound
     (hB : AEStronglyMeasurable B (timeMeasure T))
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
-    (u v : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
+    (u v : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
     ‖massForce B hB C hC f u - massForce B hB C hC f v‖ ≤
       (C : ℝ) * ‖u - v‖ := by
   rw [massForce_sub]
@@ -117,7 +115,7 @@ theorem massDuhamel_diff
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
-    (u v : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
+    (u v : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T) :
     ‖massDuhamel hT B hB C hC u₀ f u -
         massDuhamel hT B hB C hC u₀ f v‖ ≤
       (2 * (C : ℝ)) * ‖u - v‖ := by
@@ -164,7 +162,7 @@ theorem exists_unique_massDuhamel_fixedPoint
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
     (hsmall : 2 * (C : ℝ) < 1) :
-    ∃! u : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T,
+    ∃! u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T,
       massDuhamel hT B hB C hC u₀ f u = u := by
   let Φ := massDuhamel hT B hB C hC u₀ f
   have hcontr : ContractingWith (2 * C) Φ :=
@@ -183,7 +181,7 @@ theorem massDuhamel_trace
     (C : ℝ≥0) (hC : ∀ᵐ t ∂timeMeasure T, ‖B t‖ ≤ (C : ℝ))
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (f : timeL2 (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T)
-    (u : ET (I := I) (M := M) (g := g) (r := r) (s := s) a T)
+    (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T)
     (hu : massDuhamel hT B hB C hC u₀ f u = u) :
     timeH1.trace0
         (Ha (I := I) (M := M) (g := g) (r := r) (s := s) a) T u =
