@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Co
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Bounds
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 @[expose] public section
 
 set_option autoImplicit false

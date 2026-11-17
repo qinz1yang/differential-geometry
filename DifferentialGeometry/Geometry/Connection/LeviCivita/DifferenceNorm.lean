@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
 @[expose] public section
 
@@ -115,6 +116,21 @@ theorem connectionDifferenceLowAt_self (g : SmoothRiemannianMetric I M) (x : M) 
   rw [connectionDifferenceLowAt_apply, covDiff_self]
   change g.inner x 0 (v 2) = 0
   rw [map_zero (g.inner x), zero_apply]
+
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem connectionDifferenceLow_eq_lower (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+    connectionDifferenceLowAt (I := I) g₁ g₂ x =
+      lowerBilin (I := I) (metricTensorField (I := I) g₁ x)
+        (CovariantDerivative.difference (metricCov (I := I) g₁)
+          (metricCov (I := I) g₂) x) := by
+  refine tensor0SSpace_ext (𝕜 := Real) 3 x fun v => ?_
+  change Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x) v =
+    Tensor0SSpace.eval
+      (lowerBilin (I := I) (metricTensorField (I := I) g₁ x)
+        (CovariantDerivative.difference (metricCov (I := I) g₁)
+          (metricCov (I := I) g₂) x)) v
+  rw [connectionDifferenceLowAt_apply, lowerBilin_apply, metricTensorField_eval]
+  simp
 
 def connectionDifferenceSq (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) : Real :=
   normSq0S (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x)

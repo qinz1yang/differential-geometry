@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
@@ -146,113 +147,6 @@ end
 section Frame
 
 variable {Idx : Type*} [Fintype Idx] {u : Set M} {x : M}
-
-omit [Fintype Idx] [SigmaCompactSpace M] [T2Space M] in
-theorem connectionDifferenceVec_hasDerivAt [Finite Idx]
-    (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (frame : Idx -> (y : M) -> TangentSpace I y)
-    (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u) (hx : x ∈ u) {t : Real}
-    (Adot : (y : M) →
-      TangentSpace I y →L[Real] TangentSpace I y →L[Real] TangentSpace I y)
-    (hΓ : ∀ i j k : Idx,
-      HasDerivAt
-        (fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-              (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-              (metricCov (I := I) (g₂ r)) frame hframe x i j k)
-        (hframe.coeff k x ((Adot x (frame j x)) (frame i x))) t)
-    (X Y : TangentSpace I x) :
-    HasDerivAt
-      (fun r : Real =>
-        CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-          (metricCov (I := I) (g₂ r)) x Y X)
-      ((Adot x Y) X) t := by
-  classical
-  let _ : Fintype Idx := Fintype.ofFinite Idx
-  set b : Module.Basis Idx Real (TangentSpace I x) := hframe.toBasisAt hx with hbdef
-  have hbcoe : ∀ i : Idx, b i = frame i x := fun i =>
-    IsLocalFrameOn.toBasisAt_coe hframe hx i
-  have hcoeff : ∀ (k : Idx) (w : TangentSpace I x),
-      hframe.coeff k x w = b.repr w k := by
-    intro k w
-    simp [IsLocalFrameOn.coeff, hx, hbdef, Module.Basis.coord_apply]
-  have hfr : ∀ j : Idx, MDifferentiableAt I I.tangent (T% (frame j)) x := fun j =>
-    (hframe.contMDiffAt hu hx j).mdifferentiableAt (by simp)
-  have hbasis : ∀ i j k : Idx,
-      HasDerivAt
-        (fun r : Real =>
-          b.repr (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j) (b i)) k)
-        (b.repr ((Adot x (b j)) (b i)) k) t := by
-    intro i j k
-    have hdiff : ∀ r : Real,
-        CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j) (b i) =
-          (metricCov (I := I) (g₁ r) (frame j) x) (frame i x) -
-            (metricCov (I := I) (g₂ r) (frame j) x) (frame i x) := by
-      intro r
-      have h := IsCovariantDerivativeOn.difference_apply
-        (metricCov (I := I) (g₁ r)).isCovariantDerivativeOnUniv
-        (metricCov (I := I) (g₂ r)).isCovariantDerivativeOnUniv
-        (x := x) (Set.mem_univ x) (σ := fun y => frame j y) (hfr j)
-      have h' : CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-          (metricCov (I := I) (g₂ r)) x (frame j x) =
-            metricCov (I := I) (g₁ r) (frame j) x -
-              metricCov (I := I) (g₂ r) (frame j) x := by
-        simpa [CovariantDerivative.difference] using h
-      rw [hbcoe j, hbcoe i, h']
-      rfl
-    have hfun : (fun r : Real =>
-        b.repr (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-          (metricCov (I := I) (g₂ r)) x (b j) (b i)) k) =
-        fun r : Real =>
-          DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-              (metricCov (I := I) (g₁ r)) frame hframe x i j k -
-            DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-              (metricCov (I := I) (g₂ r)) frame hframe x i j k := by
-      funext r
-      rw [hdiff r, ← hcoeff k]
-      simp only [DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame_eval]
-      exact map_sub (hframe.coeff k x) _ _
-    have hval : b.repr ((Adot x (b j)) (b i)) k =
-        hframe.coeff k x ((Adot x (frame j x)) (frame i x)) := by
-      rw [hcoeff k, hbcoe i, hbcoe j]
-    rw [hfun, hval]
-    exact hΓ i j k
-  have hvec : ∀ i j : Idx,
-      HasDerivAt
-        (fun r : Real =>
-          CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j) (b i))
-        ((Adot x (b j)) (b i)) t :=
-    fun i j => by
-      simpa only [Module.Basis.sum_repr] using
-        Geometry.Metric.Family.hasDerivAt_of_basis_repr_hasDerivAt
-          (I := I) b
-          (fun r => CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j) (b i))
-          (fun k => b.repr ((Adot x (b j)) (b i)) k) (hbasis i j)
-  have hexp : ∀ r : Real,
-      CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-          (metricCov (I := I) (g₂ r)) x Y X =
-        ∑ j, ∑ i, (b.repr Y j * b.repr X i) •
-          (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j)) (b i) := fun r =>
-    bilin_expand (I := I) _ b X Y
-  have htgt : ((Adot x Y) X) =
-      ∑ j, ∑ i, (b.repr Y j * b.repr X i) • (Adot x (b j)) (b i) :=
-    bilin_expand (I := I) (Adot x) b X Y
-  rw [htgt]
-  have hstep : HasDerivAt
-      (fun r : Real =>
-        ∑ j, ∑ i, (b.repr Y j * b.repr X i) •
-          (CovariantDerivative.difference (metricCov (I := I) (g₁ r))
-            (metricCov (I := I) (g₂ r)) x (b j)) (b i))
-      (∑ j, ∑ i, (b.repr Y j * b.repr X i) • (Adot x (b j)) (b i)) t :=
-    HasDerivAt.fun_sum fun j _ =>
-      HasDerivAt.fun_sum fun i _ => (hvec i j).const_smul _
-  simpa only [← hexp] using hstep
 
 omit [Fintype Idx] [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceLow_hasDerivAt_frame [Finite Idx]

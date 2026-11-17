@@ -4,6 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Al
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Bounds
 
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.TensorField.Estimates
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
+public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalBasis
 @[expose] public section
 
 set_option autoImplicit false
@@ -242,19 +246,6 @@ theorem metricDiffSwap_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
 
 variable [NeZero (Module.finrank Real E)]
 
-omit [SigmaCompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
-theorem roughLapSq_le (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s)
-    (x : M) :
-    normSq0S (I := I) g x s (roughLap0SField (I := I) g T x) ≤
-      (Module.finrank Real E : Real) ^ (s + 2) *
-        normSq0S (I := I) g x (s + 2)
-          (metricNabla0S (I := I) g (metricNabla0S (I := I) g T) x) := by
-  simpa only [roughLap0SField_apply, roughLap0STensor] using
-    (traceNormSq_le (I := I) (s := s) g x
-      (metricNabla0S (I := I) g (metricNabla0S (I := I) g T) x))
-
 private def lowerTriPerm : Equiv.Perm (Fin 6) :=
   Equiv.ofBijective ![2, 3, 4, 0, 1, 5] (by decide)
 
@@ -342,7 +333,7 @@ theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
         Tensor0SSpace.eval Q (fun a : Fin 2 => if a = 0 then basis k else u 3) at hQ
     rw [hQ]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [basis_repr_eq_inner_of_orthonormal (I := I) g basis hON]
+    rw [DifferentialGeometry.Geometry.Metric.basis_repr_eq_inner_of_orthonormal (I := I) g basis hON]
     simp [lowerTri_apply]
   rw [htrace]
   have htr := traceNormSq_le (I := I) (s := 4) g x V
@@ -357,20 +348,19 @@ theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
   rw [hcongr, hprod] at htr
   simpa [P, mul_comm] using htr
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-theorem lowerTriDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
-    {x : M}
-    (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
-      TangentSpace I x) :
-    normSq0S (I := I) g₁ x 4
-        (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) ≤
-      (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g₁ x 4
-            (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) *
-          metricDiffSq (I := I) g₁ g₂ x) := by
-  simpa only [metricDiffSq_def, mul_comm] using
-    (lowerTriSq_le (I := I) g₁ (metricDiffAt (I := I) g₁ g₂ x) A)
+
+omit [SigmaCompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
+theorem roughLapSq_le (g : SmoothRiemannianMetric I M) {s : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (x : M) :
+    normSq0S (I := I) g x s (roughLap0SField (I := I) g T x) ≤
+      (Module.finrank Real E : Real) ^ (s + 2) *
+        normSq0S (I := I) g x (s + 2)
+          (metricNabla0S (I := I) g (metricNabla0S (I := I) g T) x) := by
+  simpa only [roughLap0SField_apply, roughLap0STensor] using
+    (traceNormSq_le (I := I) (s := s) g x
+      (metricNabla0S (I := I) g (metricNabla0S (I := I) g T) x))
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
@@ -403,7 +393,7 @@ theorem lowerTriSwapSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
   have hsymm := metric_equiv_symm (I := I) g₁ g₂ x hC hequiv
   have hcmp := normSq0S_upper_le_of_equiv (I := I) g₂ g₁ x 4 hC hsymm
     (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A)
-  have hraw := lowerTriDiffSq_le (I := I) g₂ g₁ A
+  have hraw := DifferentialGeometry.Geometry.normSq_lowerTri_metricDiff_le (I := I) g₂ g₁ A
   have hswap := metricDiffSwap_le (I := I) g₁ g₂ x hC hequiv
   have hA0 : 0 ≤ normSq0S (I := I) g₂ x 4
       (lowerTri (I := I) (metricTensorField (I := I) g₂ x) A) :=
@@ -465,7 +455,7 @@ theorem ownRmDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
     have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
       funext i
       fin_cases i <;> rfl
-    have hmix := rm04mix_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)
+    have hmix := DifferentialGeometry.Geometry.Curvature.riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)
     change Tensor0SSpace.eval P
       (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) = _ at hmix
     have hmetric := metricRm04At_inner (I := I) g₂ x (v 0) (v 1) (v 2) (v 3)
@@ -498,7 +488,7 @@ theorem ownRmDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
   have hadd := normSq0S_add_le (I := I) g₁ x 4
     (rmDiffLowAt (I := I) g₁ g₂ x)
     (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A)
-  have hlow := lowerTriDiffSq_le (I := I) g₁ g₂ A
+  have hlow := DifferentialGeometry.Geometry.normSq_lowerTri_metricDiff_le (I := I) g₁ g₂ A
   have hP' :
       normSq0S (I := I) g₁ x 4
           (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) ≤ BP := by
@@ -511,7 +501,7 @@ theorem ownRmDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
       have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
         funext i
         fin_cases i <;> rfl
-      have hmix := rm04mix_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)
+      have hmix := DifferentialGeometry.Geometry.Curvature.riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)
       change Tensor0SSpace.eval P
         (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) = _ at hmix
       rw [hv, lowerTri_apply, hmix]
@@ -563,62 +553,6 @@ theorem ownRmDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
           2 * (Module.finrank Real E : Real) ^ 6 * BP *
             metricDiffSq (I := I) g₁ g₂ x := by ring
 
-omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
-theorem traceProdSq_le (g : SmoothRiemannianMetric I M) {a b r : ℕ}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) a)
-    (B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) b)
-    (σ : Fin (a + b) ≃ Fin (r + 2)) (x : M) :
-    normSq0S (I := I) g x r
-        (metricTraceFirstTwoField (I := I) (M := M) (s := r) g
-          (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
-            (E := TangentSpace I) (∞ : WithTop ℕ∞) σ
-            (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
-              (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
-              (s := a) (q := b) A B)) x) ≤
-      (Module.finrank Real E : Real) ^ (r + 2) *
-        (normSq0S (I := I) g x a (A x) * normSq0S (I := I) g x b (B x)) := by
-  classical
-  obtain ⟨basis, hON⟩ := rem_onFrame (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  let W : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) (r + 2) :=
-    MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
-      (E := TangentSpace I) (∞ : WithTop ℕ∞) σ
-      (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
-        (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
-        (s := a) (q := b) A B)
-  rw [show metricTraceFirstTwoField (I := I) (M := M) (s := r) g W x =
-      metricTraceFirstTwo0STensor (I := I) g (W x) from rfl]
-  have htr := traceNormSq_le (I := I) (s := r) g x (W x)
-  have hcongr :
-      normSq0S (I := I) g x (r + 2) (W x) =
-        normSq0S (I := I) g x (a + b)
-          (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
-            (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
-            (s := a) (q := b) A B x) := by
-    change normSq0S (I := I) g x (r + 2)
-        (ContinuousMultilinearMap.domDomCongr σ
-          (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
-            (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
-            (s := a) (q := b) A B x)) = _
-    exact normSq0S_domDomCongr (I := I) g x basis hinv σ
-      (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
-        (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
-        (s := a) (q := b) A B x)
-  have hprod :
-      normSq0S (I := I) g x (a + b)
-          (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
-            (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
-            (s := a) (q := b) A B x) =
-        normSq0S (I := I) g x a (A x) * normSq0S (I := I) g x b (B x) :=
-    normSq0S_product (I := I) g x basis hinv A B
-  rw [hcongr, hprod] at htr
-  exact htr
-
 end LowerTriBound
 
 section GapRemainder
@@ -657,7 +591,7 @@ theorem uhlSpeed_low
         (basisAt x i)) (basisAt x j)) (basisAt x k)) (basisAt x l) = _
   rw [hv]
   unfold uhlRaisedDeriv
-  rw [inner_raiseAt]
+  rw [DifferentialGeometry.TensorMetric.inner_raiseAt]
 
 omit [SigmaCompactSpace M] in
 theorem gapDot_uhl

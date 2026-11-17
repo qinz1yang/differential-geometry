@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 
 @[expose] public section
 
@@ -74,6 +76,49 @@ theorem raiseAt_lower (g : SmoothRiemannianMetric I M) (x : M)
       = ∑ p : Idx, basis.repr V p • basis p :=
         Finset.sum_congr rfl fun p _ => by rw [hcoord p]
     _ = V := basis.sum_repr V
+
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+private theorem metField0 (g : SmoothRiemannianMetric I M) (x : M)
+    (u Z : TangentSpace I x) :
+    metricTensorField (I := I) g x (fun a : Fin 2 => if a = 0 then u else Z) =
+      g.inner x u Z := by
+  rw [metricTensorField_apply]; simp
+
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem inner_raiseAt (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x)) (a : Idx -> Real) (m : Idx) :
+    g.inner x (raiseAt (I := I) g x basis a) (basis m) = a m := by
+  classical
+  have hinv : MetricInverseInBasis (I := I) (M := M) g x basis
+      (basisInvMetric (I := I) g x basis) := basisInvMetric_isInverse (I := I) g x basis
+  have hrepr : ∀ p : Idx,
+      basis.repr (raiseAt (I := I) g x basis a) p =
+        ∑ l : Idx, basisInvMetric (I := I) g x basis p l * a l := by
+    intro p
+    rw [raiseAt_eq]
+    simp [Finsupp.single_apply]
+  rw [← metField0 (I := I) g x (raiseAt (I := I) g x basis a) (basis m),
+    tensor02_expand (I := I) (metricTensorField (I := I) g x) basis
+      (raiseAt (I := I) g x basis a) (basis m)]
+  have hstep : ∀ p : Idx,
+      basis.repr (raiseAt (I := I) g x basis a) p *
+          metricTensorField (I := I) g x
+            (fun c : Fin 2 => if c = 0 then basis p else basis m) =
+        ∑ l : Idx, basisInvMetric (I := I) g x basis l p * a l *
+          g.inner x (basis p) (basis m) := by
+    intro p
+    rw [metField0, hrepr p, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [basisInvMetric_symm (I := I) g x basis p l]
+  rw [Finset.sum_congr rfl fun p (_ : p ∈ Finset.univ) => hstep p, Finset.sum_comm]
+  have hrow : ∀ l : Idx,
+      (∑ p : Idx, basisInvMetric (I := I) g x basis l p * a l * g.inner x (basis p) (basis m)) =
+        a l * (if l = m then (1 : Real) else 0) := by
+    intro l
+    rw [← (hinv l m).1, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun p _ => by ring
+  rw [Finset.sum_congr rfl fun l (_ : l ∈ Finset.univ) => hrow l]
+  simp
 
 end Raise
 

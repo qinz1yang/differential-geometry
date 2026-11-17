@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Da
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.SpeedBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.TensorField.Estimates
 @[expose] public section
 
 set_option autoImplicit false
@@ -351,7 +354,7 @@ theorem lowerTri_riemannOp_eq_riemannCurvature04At
     _ = CovariantDerivative.riemannCurvature04At (I := I) g₁
         (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x
           (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) :=
-      (rm04mix_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)).symm
+      (DifferentialGeometry.Geometry.Curvature.riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem forwardUniquenessIsSolution (g : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -1322,8 +1325,8 @@ private lemma forwardUniqueness_rem_flux_factor (n Background d : Real) :
       4 * n ^ 3 * Background * d := by
   ring
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun p : Real × M => chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
@@ -1635,7 +1638,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     let Hg : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
       lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x) V₂
     have hGsplit : G = (2 : Real) • Rg - Hg := rfl
-    have hRg0 := lowerTriSq_le (I := I) (g₁ t)
+    have hRg0 := DifferentialGeometry.RicciFlow.lowerTriSq_le (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
       (riemannOp (metricCov (I := I) (g₂ t)) x)
     rw [lowerTri_riemannOp_eq_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x] at hRg0
@@ -1981,7 +1984,7 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
   let hframe := chartFrame_isFrame I x
   have hu : IsOpen (trivializationAt E (TangentSpace I) x).baseSet :=
     (trivializationAt E (TangentSpace I) x).open_baseSet
-  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := chartFrame_mem I x
+  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
   let Ric₁ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₁ t))

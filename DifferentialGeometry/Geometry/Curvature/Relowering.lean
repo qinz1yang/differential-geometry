@@ -3,6 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 public import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 
 @[expose] public section
 
@@ -12,6 +17,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.TensorMetric (reLower reLower_apply sharpFlat inner_sharpFlat)
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Tensor
@@ -146,3 +152,98 @@ theorem exists_iterCov_metricRm04_relowering_bound_on_opens (k : ℕ) :
 end Euclidean
 
 end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+variable [BoundarylessManifold I M] [I.Boundaryless]
+
+omit [I.Boundaryless] in
+private theorem mixLow_eq_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
+    (X Y Z W : TangentSpace I x) :
+    metricRm04At (I := I) g₂ x
+        (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z
+          (sharpFlat (I := I) g₁ g₂ x W)) =
+      g₁.inner x
+        (DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g₂) x X Y Z)
+        W := by
+  set V : TangentSpace I x :=
+    DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g₂) x X Y Z with hV
+  set S : TangentSpace I x := sharpFlat (I := I) g₁ g₂ x W with hSdef
+  have hflat : tangentFlatEquiv (I := I) g₂ x S = tangentFlatEquiv (I := I) g₁ x W := by
+    rw [hSdef]
+    change tangentFlatEquiv (I := I) g₂ x
+      ((tangentFlatEquiv (I := I) g₂ x).symm
+        ((tangentFlatEquiv (I := I) g₁ x) W)) = _
+    exact (tangentFlatEquiv (I := I) g₂ x).apply_symm_apply _
+  calc metricRm04At (I := I) g₂ x
+        (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z S)
+      = g₂.inner x V S := metricRm04At_inner (I := I) g₂ x X Y Z S
+    _ = g₂.inner x S V := g₂.symm x V S
+    _ = tangentFlatEquiv (I := I) g₂ x S V :=
+        (tangentFlatEquiv_apply (I := I) g₂ x S V).symm
+    _ = tangentFlatEquiv (I := I) g₁ x W V := by rw [hflat]
+    _ = g₁.inner x W V := tangentFlatEquiv_apply (I := I) g₁ x W V
+    _ = g₁.inner x V W := g₁.symm x W V
+
+omit [I.Boundaryless] in
+theorem eval_reLower_metricRm04At (g₁ g₂ : SmoothRiemannianMetric I M)
+    (Rm2 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) 4)
+    (x : M) (hRm : Rm2 x = metricRm04At (I := I) g₂ x)
+    (X Y Z W : TangentSpace I x) :
+    Tensor0SSpace.eval (reLower (I := I) g₁ g₂ Rm2 x)
+        (vec4 (I := I) X Y Z W) =
+      g₁.inner x (riemannOp (metricCov (I := I) g₂) x X Y Z) W := by
+  classical
+  have hlast : (vec4 (I := I) X Y Z W) (Fin.last 3) = W := by
+    simp [vec4]
+  have hupd : Function.update (vec4 (I := I) X Y Z W) (Fin.last 3)
+      (sharpFlat (I := I) g₁ g₂ x W) =
+      vec4 (I := I) X Y Z (sharpFlat (I := I) g₁ g₂ x W) := by
+    funext i
+    fin_cases i <;> simp [vec4, Function.update]
+  rw [reLower_apply (I := I) g₁ g₂ Rm2 x, hlast, hupd, hRm]
+  exact mixLow_eq_rm04 (I := I) g₁ g₂ x X Y Z W
+
+omit [I.Boundaryless] in
+theorem reLower_riemannCurvature04At (g₁ g₂ : SmoothRiemannianMetric I M)
+    (P : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) 4) (x : M)
+    (hP : P x = CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
+      (metricCov_smooth (I := I) g₂) x) :
+    reLower (I := I) g₂ g₁ P x = metricRm04At (I := I) g₂ x := by
+  classical
+  refine ContinuousMultilinearMap.ext fun tail => ?_
+  change Tensor0SSpace.eval (reLower (I := I) g₂ g₁ P x) tail =
+    Tensor0SSpace.eval (metricRm04At (I := I) g₂ x) tail
+  have hl3 : (Fin.last 3 : Fin 4) = (3 : Fin 4) := rfl
+  have hupd : Function.update tail (Fin.last 3)
+      (sharpFlat (I := I) g₂ g₁ x (tail (Fin.last 3))) =
+      vec4 (I := I) (tail 0) (tail 1) (tail 2)
+        (sharpFlat (I := I) g₂ g₁ x (tail (Fin.last 3))) := by
+    funext i
+    fin_cases i <;> simp [vec4, Function.update]
+  have htail : tail = vec4 (I := I) (tail 0) (tail 1) (tail 2) (tail (Fin.last 3)) := by
+    funext i
+    fin_cases i <;> simp [vec4, hl3]
+  rw [reLower_apply (I := I) g₂ g₁ P x tail, hP, hupd]
+  have hmix := riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (tail 0) (tail 1) (tail 2)
+    (sharpFlat (I := I) g₂ g₁ x (tail (Fin.last 3)))
+  change Tensor0SSpace.eval
+      (CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
+        (metricCov_smooth (I := I) g₂) x)
+      (vec4 (I := I) (tail 0) (tail 1) (tail 2)
+        (sharpFlat (I := I) g₂ g₁ x (tail (Fin.last 3)))) = _ at hmix
+  rw [hmix, inner_sharpFlat]
+  conv_rhs => rw [htail]
+  have hmetric := metricRm04At_inner (I := I) g₂ x (tail 0) (tail 1) (tail 2)
+    (tail (Fin.last 3))
+  change Tensor0SSpace.eval (metricRm04At (I := I) g₂ x)
+      (vec4 (I := I) (tail 0) (tail 1) (tail 2) (tail (Fin.last 3))) = _ at hmetric
+  rw [hmetric]
+
+end DifferentialGeometry.Geometry

@@ -46,12 +46,6 @@ theorem chartFrame_isFrame (x₀ : M) :
   (trivializationAt E (TangentSpace I) x₀).isLocalFrameOn_localFrame_baseSet I 1
     (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
 
-variable (I) in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem chartFrame_mem (x₀ : M) :
-    x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
-  FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x₀
-
 end ChartFrame
 
 section Speeds
@@ -91,7 +85,7 @@ theorem connSpeed_hasDerivAt (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     HasDerivAt (fun r : Real => connectionDifferenceLowAt (I := I) (g₁ r) (g₂ r) x v)
       (connSpeed (I := I) g₁ g₂ Avec t x v) t :=
   connectionDifferenceLow_hasDerivAt_frame (I := I) g₁ g₂ (chartFrame I x) (chartFrame_isFrame I x)
-    (trivializationAt E (TangentSpace I) x).open_baseSet (chartFrame_mem I x) (Avec t)
+    (trivializationAt E (TangentSpace I) x).open_baseSet (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) (Avec t)
     hPDE₁ hgamma v
 
 omit [NeZero (Module.finrank ℝ E)] in

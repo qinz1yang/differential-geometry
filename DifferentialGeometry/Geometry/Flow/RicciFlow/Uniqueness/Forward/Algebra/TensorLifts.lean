@@ -38,47 +38,6 @@ section Quad
 
 variable {Idx : Type*} [Fintype Idx] {u : Set M} {x : M}
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem tri_expand {ι : Type*} [Fintype ι]
-    (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
-      TangentSpace I x)
-    (b : Module.Basis ι Real (TangentSpace I x)) (X Y Z : TangentSpace I x) :
-    ((A X) Y) Z =
-      ∑ i, ∑ j, ∑ k, (b.repr X i * b.repr Y j * b.repr Z k) • ((A (b i)) (b j)) (b k) := by
-  classical
-  have hX : (∑ i, b.repr X i • b i) = X := b.sum_repr X
-  have hY : (∑ j, b.repr Y j • b j) = Y := b.sum_repr Y
-  have hZ : (∑ k, b.repr Z k • b k) = Z := b.sum_repr Z
-  let : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let : AddMonoidHomClass (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
-      (TangentSpace I x) (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-    (SemilinearMapClass.distribMulActionSemiHomClass
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)).toAddMonoidHomClass
-  have step1 : ((A X) Y) Z = ∑ i, b.repr X i • (((A (b i)) Y) Z) := by
-    conv_lhs => rw [← hX]
-    simp only [map_sum, map_smul, sum_apply,
-      smul_apply]
-  have step2 : ∀ i : ι, ((A (b i)) Y) Z = ∑ j, b.repr Y j • (((A (b i)) (b j)) Z) := by
-    intro i
-    conv_lhs => rw [← hY]
-    simp only [map_sum, map_smul, sum_apply,
-      smul_apply]
-  have step3 : ∀ i j : ι, ((A (b i)) (b j)) Z =
-      ∑ k, b.repr Z k • (((A (b i)) (b j)) (b k)) := by
-    intro i j
-    conv_lhs => rw [← hZ]
-    simp only [map_sum, map_smul]
-  rw [step1]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [step2 i, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [step3 i j, Finset.smul_sum, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [smul_smul, smul_smul]
-
 def quadOfComp (b : Module.Basis Idx Real (TangentSpace I x))
     (c : Idx -> Idx -> Idx -> Idx -> Real) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
@@ -310,7 +269,7 @@ def christoffelDiffSpeed
       Fin (Module.finrank Real E) -> Fin (Module.finrank Real E) -> Real)
     (t : Real) (x : M) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x :=
-  bilinOfComp (I := I) ((chartFrame_isFrame I x).toBasisAt (chartFrame_mem I x))
+  bilinOfComp (I := I) ((chartFrame_isFrame I x).toBasisAt (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x))
     (fun i j k =>
       christoffelEvolutionRHSInFrame (M := M) (gInv₁ x) (nablaRic₁ x) t x i j k -
         christoffelEvolutionRHSInFrame (M := M) (gInv₂ x) (nablaRic₂ x) t x i j k)
@@ -349,13 +308,13 @@ theorem gamma_of_fields
             (chartFrame I x j x)) (chartFrame I x i x)) =
         christoffelEvolutionRHSInFrame (M := M) (gInv₁ x) (nablaRic₁ x) t x i j k -
           christoffelEvolutionRHSInFrame (M := M) (gInv₂ x) (nablaRic₂ x) t x i j k :=
-    coeff_bilinOfComp (I := I) (chartFrame I x) (chartFrame_isFrame I x) (chartFrame_mem I x) _
+    coeff_bilinOfComp (I := I) (chartFrame I x) (chartFrame_isFrame I x) (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) _
       i j k
   rw [hval]
   have hdiff := christoffelEvolutionDiffInFrameOn (I := I) (D := D)
     (solutionOfMetric (I := I) (D := D) g₁) (solutionOfMetric (I := I) (D := D) g₂)
     (gInv₁ x) (gInv₂ x) (chartFrame I x) (chartFrame_isFrame I x)
-    (nablaRic₁ x) (nablaRic₂ x) (hΓ₁ x) (hΓ₂ x) ⟨t, hreg ht⟩ x (chartFrame_mem I x) i j k
+    (nablaRic₁ x) (nablaRic₂ x) (hΓ₁ x) (hΓ₂ x) ⟨t, hreg ht⟩ x (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) i j k
   exact hdiff.hasDerivAt hnhds
 
 variable (I) in
@@ -452,7 +411,7 @@ theorem gamma_of_gram [FiniteDimensional ℝ E] (g₁ g₂ : Real -> SmoothRiema
             (chartNablaRic (I := I) g₁ x) t x i j k -
           christoffelEvolutionRHSInFrame (M := M) (chartFrameInv (I := I) g₂ x)
             (chartNablaRic (I := I) g₂ x) t x i j k :=
-    coeff_bilinOfComp (I := I) (chartFrame I x) (chartFrame_isFrame I x) (chartFrame_mem I x) _
+    coeff_bilinOfComp (I := I) (chartFrame I x) (chartFrame_isFrame I x) (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) _
       i j k
   rw [hval]
   have hdiff := christoffelEvolutionDiffInFrameOn (I := I)
@@ -464,7 +423,7 @@ theorem gamma_of_gram [FiniteDimensional ℝ E] (g₁ g₂ : Real -> SmoothRiema
     (chartNablaRic (I := I) g₁ x) (chartNablaRic (I := I) g₂ x)
     (chrEvo_of_gram (I := I) g₁ hab hjoint₁ hpde₁ x ha hb)
     (chrEvo_of_gram (I := I) g₂ hab hjoint₂ hpde₂ x ha hb)
-    ⟨t, ⟨htt₀, ht.2⟩⟩ x (chartFrame_mem I x) i j k
+    ⟨t, ⟨htt₀, ht.2⟩⟩ x (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x) i j k
   exact hdiff.hasDerivAt
     (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.regular_mem_nhds _
       (⟨htt₀, ht.2⟩ : t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen

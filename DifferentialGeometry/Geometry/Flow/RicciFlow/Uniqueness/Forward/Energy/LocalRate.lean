@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 @[expose] public section
 
 noncomputable section
@@ -68,7 +69,7 @@ theorem forward_uniqueness_connection_speed_norm_sq_le
   let hframe := chartFrame_isFrame I x
   have hu : IsOpen (trivializationAt E (TangentSpace I) x).baseSet :=
     (trivializationAt E (TangentSpace I) x).open_baseSet
-  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := chartFrame_mem I x
+  have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
   let Ric₁ : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
     CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₁ t))

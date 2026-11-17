@@ -9,6 +9,15 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
+public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
 @[expose] public section
 
@@ -17,6 +26,9 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.TensorMetric (reLower reLowerPair)
+open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
@@ -79,5 +91,128 @@ theorem riemannCurvature04At_eq_sum_metricRm04At
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       rw [MetricInverseInBasis.symmetric (I := I) g₂ x basis gInv hinv j i,
         g₂.symm x R (basis i), mul_assoc]
+
+
+variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
+
+omit [SigmaCompactSpace M] in
+theorem riemannCurvature04At_eq_inner (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
+    (X Y Z W : TangentSpace I x) :
+    CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
+        (metricCov_smooth (I := I) g₂) x (vec4 (I := I) X Y Z W) =
+      g₁.inner x (riemannOp (metricCov (I := I) g₂) x X Y Z) W := by
+  have h := CovariantDerivative.riemannCurvature04At_apply_const
+    (I := I) g₁ (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) X Y Z W
+  rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
+    (I := I) (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x X Y Z] at h
+  rw [h]
+  exact g₁.symm x W _
+
+section LapComm
+
+variable {s : ℕ}
+
+private def lapCommFlux (g : SmoothRiemannianMetric I M)
+    (L : ∀ k : ℕ, Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k ->
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k)
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (s + 1) :=
+  metricNabla0S (I := I) g (L s T) - L (s + 1) (metricNabla0S (I := I) g T)
+
+private def lapCommRem (g : SmoothRiemannianMetric I M)
+    (L : ∀ k : ℕ, Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k ->
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k)
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s :=
+  covDiv0SField (I := I) g (L (s + 1) (metricNabla0S (I := I) g T)) -
+    L s (covDiv0SField (I := I) g (metricNabla0S (I := I) g T))
+
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+private theorem lapComm_eq_div_flux (g : SmoothRiemannianMetric I M)
+    (L : ∀ k : ℕ, Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k ->
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k)
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    roughLap0SField (I := I) g (L s T) - L s (roughLap0SField (I := I) g T) =
+      covDiv0SField (I := I) g (lapCommFlux (I := I) g L T) +
+        lapCommRem (I := I) g L T := by
+  rw [lapCommFlux, covDiv0SField_sub, lapCommRem, roughLap0SField, roughLap0SField]
+  abel
+
+private def reLowerOp (g₁ g₂ : SmoothRiemannianMetric I M) :
+    ∀ k : ℕ, Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k ->
+      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        (n := (∞ : WithTop ℕ∞)) k
+  | 0 => id
+  | (_ + 1) => fun T => reLower (I := I) g₁ g₂ T
+
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+private theorem reLowerOp_succ (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (k + 1)) :
+    reLowerOp (I := I) g₁ g₂ (k + 1) T = reLower (I := I) g₁ g₂ T := rfl
+
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+private theorem lapCommFlux_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (k + 1)) :
+    lapCommFlux (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T =
+      reLowerPair (I := I) g₂ T
+        (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁)) := by
+  rw [lapCommFlux, reLowerOp_succ, reLowerOp_succ, nabla_reLower]
+  abel
+
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+private theorem lapComm_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (k + 1)) :
+    roughLap0SField (I := I) g₂ (reLower (I := I) g₁ g₂ T) -
+        reLower (I := I) g₁ g₂ (roughLap0SField (I := I) g₂ T) =
+      covDiv0SField (I := I) g₂
+          (reLowerPair (I := I) g₂ T
+            (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) +
+        lapCommRem (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T := by
+  have h := lapComm_eq_div_flux (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T
+  rw [lapCommFlux_reLower (I := I) g₁ g₂ T] at h
+  simpa [reLowerOp_succ] using h
+
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+private theorem lapCommRem_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (k + 1)) :
+    lapCommRem (I := I) g₂ (reLowerOp (I := I) g₁ g₂) T =
+      metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂
+        (reLowerPair (I := I) g₂ (metricNabla0S (I := I) g₂ T)
+          (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) := by
+  rw [lapCommRem, reLowerOp_succ, reLowerOp_succ, covDiv0SField, covDiv0SField,
+    nabla_reLower, metricTraceFirstTwoField_add, trace_reLower]
+  abel
+
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+theorem lapComm_reLower_eq (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (k + 1)) :
+    roughLap0SField (I := I) g₂ (reLower (I := I) g₁ g₂ T) -
+        reLower (I := I) g₁ g₂ (roughLap0SField (I := I) g₂ T) =
+      covDiv0SField (I := I) g₂
+          (reLowerPair (I := I) g₂ T
+            (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) +
+        metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂
+          (reLowerPair (I := I) g₂ (metricNabla0S (I := I) g₂ T)
+            (metricNabla0S (I := I) g₂ (metricTensorField (I := I) g₁))) := by
+  rw [lapComm_reLower (I := I) g₁ g₂ T, lapCommRem_reLower (I := I) g₁ g₂ T]
+
+end LapComm
 
 end DifferentialGeometry.Geometry.Curvature

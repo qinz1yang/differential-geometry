@@ -2692,6 +2692,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trilinear
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.TwoForm
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+public import DifferentialGeometry.Analysis.Multilinear.Basic
 public import DifferentialGeometry.Analysis.Multilinear.BilinearForm
 public import DifferentialGeometry.Analysis.Multilinear.Composition
 public import DifferentialGeometry.Analysis.Multilinear.Contraction.Curvature
@@ -9497,6 +9498,7 @@ public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Iterate
 public import DifferentialGeometry.Geometry.Connection.Curvature.Bianchi
 public import DifferentialGeometry.Geometry.Connection.Curvature.ConcurrentField
 public import DifferentialGeometry.Geometry.Connection.Cylinder
+public import DifferentialGeometry.Geometry.Connection.Difference
 public import DifferentialGeometry.Geometry.Connection.DifferenceJets
 public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
 public import DifferentialGeometry.Geometry.Connection.DualConnection
@@ -21053,6 +21055,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPai
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotSubstitutionBound
 public import DifferentialGeometry.Geometry.Metric.TensorInner.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Naturality
+public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalBasis
 public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalTrace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.QuadraticComparison
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.ContinuousRiemannianMetric
@@ -21952,6 +21955,7 @@ public import DifferentialGeometry.Geometry.Operator.RicciCurvatureLinearization
 public import DifferentialGeometry.Geometry.Operator.RicciDeTurck
 public import DifferentialGeometry.Geometry.Operator.RicciEndomorphismDerivative
 public import DifferentialGeometry.Geometry.Operator.RicciLinearization
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
@@ -22054,6 +22058,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.PolynomialPerturbation
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.TensorField.Derivative
+public import DifferentialGeometry.Geometry.TensorField.Estimates
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
 public import DifferentialGeometry.Geometry.TensorField.Field
