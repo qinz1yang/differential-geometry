@@ -78,22 +78,6 @@ private theorem loopLength_pullbackMetricCross
   exact ENNReal.ofReal_eq_ofReal_iff (loopLength_nonneg _ _) (loopLength_nonneg _ _) |>.mp
     (h₁.trans h₂.symm)
 
-private theorem riemannianDiskArea_pullbackMetricCross
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
-    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (u : Disk → A) :
-    riemannianDiskArea (Diffeomorph.pullbackMetricCross g Ψ) u =
-      riemannianDiskArea g (fun z => Ψ (u z)) := by
-  rw [riemannianDiskArea, riemannianDiskArea]
-  refine integral_congr_ae ?_
-  filter_upwards [ae_disk_interior] with z hz
-  rw [riemannianAreaDensity_pullbackMetricCross g Ψ]
-  refine riemannianAreaDensity_congr g ?_
-  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
-  simp only [Geometry.diskExtension, Function.comp_apply]
-
 private theorem diskArea_pullbackDiffeo
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
