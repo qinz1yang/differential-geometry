@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryRelation
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
@@ -599,7 +600,7 @@ theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : planeOf x ∈ 
       conj (planeOf ((𝒦).screwTwo.symm y)) ∈ mainSet (𝒦).D := fun hy => by
     rw [FlatDatum.screwTwo_symm, FlatDatum.rotTwoInv, planeOf_ofPlane, Complex.conj_conj]
     exact hmain (refl_mem_patchTwo _ hy)
-  refine ⟨(𝒦).screwTwo.symm, FoldRel.isometry_symm (𝒦).metric_screwTwo, rfl, _, hU, hp,
+  refine ⟨(𝒦).screwTwo.symm, DifferentialGeometry.Diffeomorph.pullbackMetric_symm_eq (g := (𝒦).m.coneProfile.metric) (γ := (𝒦).screwTwo) (𝒦).metric_screwTwo, rfl, _, hU, hp,
     fun y hy => main_subset_flatBase _ (hmain hy),
     fun y hy => conjMain_subset_flatBase _ (hconj hy), fun y hy => ?_⟩
   rw [flatMap_of_conjMain C hc h3 h0 D (hconj hy), flatMap_of_main C hc h3 h0 D (hmain hy),

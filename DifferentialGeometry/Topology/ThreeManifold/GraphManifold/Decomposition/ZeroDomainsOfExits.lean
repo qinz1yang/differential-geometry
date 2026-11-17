@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 
 @[expose] public section
 
@@ -24,12 +25,6 @@ section Regular
 variable {X : Type v} [TopologicalSpace X] [ChartedSpace E3 X]
   {EN' HN' : Type*} [NormedAddCommGroup EN'] [NormedSpace ℝ EN'] [TopologicalSpace HN']
   {I' : ModelWithCorners ℝ EN' HN'} {N' : Type*} [TopologicalSpace N'] [ChartedSpace HN' N']
-
-theorem mfderiv_comp_symm_ne_zero_gen (e : X ≃ₘ⟮𝓡 3, I'⟯ N') {f : X → ℝ}
-    (hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ f) {y : N'}
-    (hy : mfderiv (𝓡 3) 𝓘(ℝ, ℝ) f (e.symm y) ≠ 0) :
-    mfderiv I' 𝓘(ℝ, ℝ) (f ∘ e.symm) y ≠ 0 :=
-  _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e (hf.mdifferentiableAt (by simp)) hy
 
 end Regular
 
@@ -84,7 +79,7 @@ def zeroDomainsOfExits {W : CompactCarrier.{u}} {ι : Type} [Fintype ι]
     exact BoundarylessManifold.isInteriorPoint
   ratio_smooth j := (hFs _).comp e.symm.contMDiff
   ratio_regular j y hy :=
-    mfderiv_comp_symm_ne_zero_gen e (hFs _) (hFr _ _ hy)
+    _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e ((hFs _).mdifferentiableAt (by simp)) (hFr _ _ hy)
   zero_subset_near j y hy := ⟨e.symm y, hzn _ hy, e.apply_symm_apply y⟩
   boundary_eq j := by
     refine ((Q (finEquivOfFintype ι j)).pieceBoundary_piece (Ψ (finEquivOfFintype ι j)) e).trans ?_

@@ -26,14 +26,6 @@ def εSel.{v} : ClosedBirthConstants → ClosedBirthConstants → ℝ :=
 theorem εSel_pos.{v} : ∀ Γ Γf, 0 < εSel.{v} Γ Γf :=
   fun _ _ => (Classical.choose_spec (backwardDistance_le_add_one_of_cutoffSlot.{v})).1
 
-theorem exists_common_eps {m : ℕ} (e : Fin (m + 1) → ℝ) (he : ∀ i, 0 < e i) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ i, ε ≤ e i := by
-  refine ⟨Finset.univ.inf' Finset.univ_nonempty e, ?_,
-    fun i => Finset.inf'_le _ (Finset.mem_univ i)⟩
-  obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty e
-  rw [hi]
-  exact he i
-
 theorem timeDerivativeSupply_of_chainDiagonal {pB : CutoffParameters} {Γf : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : DifferentialGeometry.RicciFlow.LongTime.BlockTower pB Γf P g Cdist cMax Dstar εReserve)
@@ -52,10 +44,6 @@ theorem selT₀_mono (Θ : ℕ → ℝ) : Monotone (selT₀ Θ) :=
 
 theorem le_selT₀ (Θ : ℕ → ℝ) (n : ℕ) : Θ n ≤ selT₀ Θ n :=
   le_partialSups Θ n
-
-theorem theta_max {Θ₁ Θ₂ T₀ : ℕ → ℝ} (h : ∀ n, max (Θ₁ n) (Θ₂ n) ≤ T₀ n) :
-    (∀ n, Θ₁ n ≤ T₀ n) ∧ (∀ n, Θ₂ n ≤ T₀ n) :=
-  ⟨fun n => (le_max_left _ _).trans (h n), fun n => (le_max_right _ _).trans (h n)⟩
 
 theorem common_T₀ (Θ₁ Θ₂ Θ₃ Θ₄ : ℕ → ℝ) :
     let T₀ := selT₀ (fun n => max (max (Θ₁ n) (Θ₂ n)) (max (Θ₃ n) (Θ₄ n)))
@@ -76,7 +64,8 @@ theorem lateDelta_of_theta (q : CutoffParameters) (hδq : Tendsto q.delta atTop 
       (fun n => hCb Ctime₀ n) n) ≤ T₀ n) :
     (∀ n, Θ₀ n ≤ T₀ n) ∧ ∀ (n : ℕ) (t : ℝ), T₀ n ≤ t →
       q.recenterConstant * q.delta t ≤ 1 / 2 ∧ 2 * q.delta t ^ 2 ≤ Cb Ctime₀ n := by
-  obtain ⟨h1, h2⟩ := theta_max hT
+  have h1 : ∀ n, Θ₀ n ≤ T₀ n := fun n => (max_le_iff.mp (hT n)).1
+  have h2 := fun n => (max_le_iff.mp (hT n)).2
   exact ⟨h1, fun n t ht => lateDelta_of_thr q hδq (fun n => hCb Ctime₀ n)
     ((h2 n).trans ht)⟩
 
@@ -108,36 +97,5 @@ theorem theta0_cgSel (Ctime : ℝ≥0) :
 
 theorem q_le_cg_mul {Q R Cg : ℝ} (hQ : Q ≤ R) (hR : 0 ≤ R) (hCg : 1 ≤ Cg) : Q ≤ Cg * R := by
   nlinarith
-
-theorem exists_refine {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop) {φ : ℕ → ℕ}
-    (hφ : StrictMono φ) (Θ : ℕ → ℝ) :
-    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n, Θ n ≤ Tno (φ (ψ n)) := by
-  have h' : Tendsto (Tno ∘ φ) atTop atTop := h.comp hφ.tendsto_atTop
-  have hev : ∀ n, ∀ᶠ k in atTop, Θ n ≤ (Tno ∘ φ) k := fun n => h'.eventually_ge_atTop (Θ n)
-  obtain ⟨ψ, hψ, hψΘ⟩ := Filter.extraction_forall_of_eventually hev
-  exact ⟨ψ, hψ, hψΘ⟩
-
-theorem index_mono_transfer (Pr : ℕ → ℕ → Prop)
-    (hPr : ∀ m n k, n ≤ m → Pr m k → Pr n k) {φ ψ : ℕ → ℕ} (hφ : ∀ m, Pr m (φ m))
-    (hψ : StrictMono ψ) : ∀ n, Pr n (φ (ψ n)) :=
-  fun n => hPr (ψ n) n _ (hψ.id_le n) (hφ (ψ n))
-
-theorem exists_common_subseq {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop)
-    (Pr : ℕ → ℕ → Prop) (hPr : ∀ m n k, n ≤ m → Pr m k → Pr n k)
-    (hA4 : ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m, Pr m (φ m)) (Θ : ℕ → ℝ) :
-    ∃ χ : ℕ → ℕ, StrictMono χ ∧ (∀ n, Pr n (χ n)) ∧ ∀ n, Θ n ≤ Tno (χ n) := by
-  obtain ⟨φ, hφ, hPφ⟩ := hA4
-  obtain ⟨ψ, hψ, hΘ⟩ := exists_refine h hφ Θ
-  exact ⟨φ ∘ ψ, hφ.comp hψ, fun n => index_mono_transfer Pr hPr hPφ hψ n, hΘ⟩
-
-theorem natCast_add_one_le_comp_of_strictMono {T : ℕ → ℝ} (hT : ∀ k : ℕ, (k : ℝ) + 1 ≤ T k) {χ : ℕ → ℕ}
-    (hχ : StrictMono χ) : ∀ k : ℕ, (k : ℝ) + 1 ≤ T (χ k) := by
-  intro k
-  have : (k : ℝ) ≤ (χ k : ℝ) := by exact_mod_cast hχ.id_le k
-  linarith [hT (χ k)]
-
-theorem eventually_comp_of_strictMono {Q : ℕ → Prop} (hQ : ∀ᶠ k in atTop, Q k) {χ : ℕ → ℕ}
-    (hχ : StrictMono χ) : ∀ᶠ n in atTop, Q (χ n) :=
-  hχ.tendsto_atTop.eventually hQ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.FoldDescent
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.FoldDescent
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -144,23 +145,9 @@ protected theorem refl (hN : IsOpen N) {y : X} (hy : y ∈ N) : FoldRel g N F y 
   ⟨Diffeomorph.refl I X ∞, Diffeomorph.pullbackMetric_refl g, rfl, N, hN, hy, subset_rfl,
     fun _ hz => hz, fun _ _ => rfl⟩
 
-theorem isometry_symm {γ : X ≃ₘ⟮I, I⟯ X} (hγ : Diffeomorph.pullbackMetric g γ = g) :
-    Diffeomorph.pullbackMetric g γ.symm = g := by
-  conv_lhs => rw [← hγ]
-  rw [Diffeomorph.pullbackMetric_trans]
-  have h : γ.symm.trans γ = Diffeomorph.refl I X ∞ := by
-    ext x
-    exact γ.apply_symm_apply x
-  rw [h, Diffeomorph.pullbackMetric_refl]
-
-theorem isometry_trans {γ γ' : X ≃ₘ⟮I, I⟯ X} (hγ : Diffeomorph.pullbackMetric g γ = g)
-    (hγ' : Diffeomorph.pullbackMetric g γ' = g) :
-    Diffeomorph.pullbackMetric g (γ.trans γ') = g := by
-  rw [← Diffeomorph.pullbackMetric_trans, hγ', hγ]
-
 protected theorem symm {y y' : X} (h : FoldRel g N F y y') : FoldRel g N F y' y := by
   obtain ⟨γ, hγ, hyy, U, hU, hyU, hUN, hmaps, hF⟩ := h
-  refine ⟨γ.symm, isometry_symm hγ, ?_, γ.symm ⁻¹' U, hU.preimage γ.symm.continuous, ?_, ?_, ?_,
+  refine ⟨γ.symm, DifferentialGeometry.Diffeomorph.pullbackMetric_symm_eq (g := g) (γ := γ) hγ, ?_, γ.symm ⁻¹' U, hU.preimage γ.symm.continuous, ?_, ?_, ?_,
     ?_⟩
   · rw [← hyy, Diffeomorph.symm_apply_apply]
   · change γ.symm y' ∈ U
@@ -180,7 +167,7 @@ protected theorem trans {y y' y'' : X} (h : FoldRel g N F y y') (h' : FoldRel g 
     FoldRel g N F y y'' := by
   obtain ⟨γ, hγ, hyy, U, hU, hyU, hUN, hmaps, hF⟩ := h
   obtain ⟨γ', hγ', hyy', U', hU', hyU', hUN', hmaps', hF'⟩ := h'
-  refine ⟨γ.trans γ', isometry_trans hγ hγ', ?_, U ∩ γ ⁻¹' U',
+  refine ⟨γ.trans γ', DifferentialGeometry.Diffeomorph.pullbackMetric_trans_eq_of_isometry (g := g) (γ := γ) (γ' := γ') hγ hγ', ?_, U ∩ γ ⁻¹' U',
     hU.inter (hU'.preimage γ.continuous), ⟨hyU, ?_⟩, fun z hz => hUN hz.1, ?_, ?_⟩
   · change γ' (γ y) = y''
     rw [hyy, hyy']

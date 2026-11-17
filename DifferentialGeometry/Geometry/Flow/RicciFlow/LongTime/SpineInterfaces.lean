@@ -66,16 +66,6 @@ theorem seed_guard_late_or_native_of_chainDiagonal
 
 end Antitone
 
-theorem guard_or_native_of_tendsto {nr : ℝ → ℝ} {t r : ℕ → ℝ}
-    (htop : Tendsto t atTop atTop) :
-    (∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ n, nr (t (φ n)) ≤ r (φ n)) ∧
-      Tendsto (fun n => t (φ n)) atTop atTop) ∨
-      ∀ᶠ n in atTop, r n < nr (t n) := by
-  by_cases hfreq : ∃ᶠ n in atTop, nr (t n) ≤ r n
-  · obtain ⟨φ, hφ, hguard⟩ := extraction_of_frequently_atTop hfreq
-    exact Or.inl ⟨φ, hφ, hguard, htop.comp hφ.tendsto_atTop⟩
-  · exact Or.inr (by simpa only [not_frequently, not_le] using hfreq)
-
 section Hsec
 
 

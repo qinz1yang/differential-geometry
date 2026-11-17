@@ -3817,6 +3817,8 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Residua
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.RicciContraction
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.SharpGradientKoszul
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.BackgroundDifferenceTame
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.TameEnvelope
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Formula
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrder
@@ -20697,6 +20699,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossDifferential
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossSymmetry
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.CurveNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
@@ -31450,16 +31453,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.BackgroundDifferenceTame
-public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.TameEnvelope
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclid

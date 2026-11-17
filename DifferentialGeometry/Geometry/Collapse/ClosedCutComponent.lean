@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossSymmetry
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import all Mathlib.Algebra.Module.Defs
@@ -50,14 +51,6 @@ theorem sectionalBoundedBelowAt_pullbackMetricCross
     DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner,
     DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
   exact hK _ _
-
-omit [CompleteSpace F] in
-theorem pullbackMetricCross_symm_pullbackMetricCross
-    (h : SmoothRiemannianMetric I X) (Φ : X ≃ₘ⟮I, J⟯ Y) :
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross
-        (DifferentialGeometry.Diffeomorph.pullbackMetricCross h Φ.symm) Φ = h := by
-  rw [DifferentialGeometry.Diffeomorph.pullbackMetricCross_trans, Diffeomorph.self_trans_symm,
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross_refl]
 
 end Transport
 
@@ -165,7 +158,7 @@ theorem exists_sectionalBoundedBelow_isInducedCutMetric_of_closed_cut_component
   refine ⟨DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm,
     DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec, ?_⟩
   intro x v w
-  have hback := pullbackMetricCross_symm_pullbackMetricCross h e
+  have hback := DifferentialGeometry.Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm h e
   calc h.inner x v w
       = (DifferentialGeometry.Diffeomorph.pullbackMetricCross
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm) e).inner x v w := by
@@ -201,7 +194,7 @@ theorem sectionalBoundedBelow_of_isInducedCutMetric_of_closed
     exact hind x v w
   have hg : g = DifferentialGeometry.Diffeomorph.pullbackMetricCross h e.symm := by
     rw [hh]
-    exact (pullbackMetricCross_symm_pullbackMetricCross g e.symm).symm
+    exact (DifferentialGeometry.Diffeomorph.pullbackMetricCross_pullbackMetricCross_symm g e.symm).symm
   rw [hg]
   exact DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec
 

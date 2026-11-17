@@ -435,7 +435,7 @@ theorem foldRel_screwTwoInv_patchTwo {x : ModelCoordinates} (hp : hb x ∈ patch
       conj (hb ((𝒦).screwTwo.symm y)) ∈ mainSet (𝒦).D := fun hy => by
     rw [HypDatum.hb_screwTwo_symm, Complex.conj_conj]
     exact hmain (refl_mem_patchTwo (𝒦).hσ hy)
-  refine ⟨(𝒦).screwTwo.symm, FoldRel.isometry_symm (𝒦).metric_screwTwo, rfl, _, hU, hp,
+  refine ⟨(𝒦).screwTwo.symm, DifferentialGeometry.Diffeomorph.pullbackMetric_symm_eq (g := (𝒦).m.coneProfile.metric) (γ := (𝒦).screwTwo) (𝒦).metric_screwTwo, rfl, _, hU, hp,
     fun y hy => main_subset_hypBase _ (hmain hy),
     fun y hy => conjMain_subset_hypBase _ (hconj hy), fun y hy => ?_⟩
   rw [hypMap_of_conjMain C hc h3 hχ D (hconj hy), hypMap_of_main C hc h3 hχ D (hmain hy),

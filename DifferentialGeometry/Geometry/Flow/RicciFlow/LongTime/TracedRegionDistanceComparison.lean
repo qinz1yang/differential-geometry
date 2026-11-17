@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -34,21 +35,11 @@ theorem strictMono_shiftSub {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
   change φ (a + N) - N < φ (b + N) - N
   omega
 
-theorem map_eq_map_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
-    map φ atTop = map (fun m => m + N) (map (fun m => φ (m + N) - N) atTop) := by
-  rw [Filter.map_map]
-  have hfun : ((fun m => m + N) ∘ fun m => φ (m + N) - N) = φ ∘ fun m => m + N := by
-    funext m
-    have h1 : m + N ≤ φ (m + N) := hφ.id_le (m + N)
-    change φ (m + N) - N + N = φ (m + N)
-    omega
-  rw [hfun, ← Filter.map_map, Filter.map_add_atTop_eq_nat]
-
 theorem eventually_map_of_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) {P Q : ℕ → Prop}
     (h : (∀ᶠ m in map (fun m => φ (m + N) - N) atTop, P (m + N)) →
       ∀ᶠ m in map (fun m => φ (m + N) - N) atTop, Q (m + N))
     (hP : ∀ᶠ n in map φ atTop, P n) : ∀ᶠ n in map φ atTop, Q n := by
-  rw [map_eq_map_shift hφ N] at hP ⊢
+  rw [DifferentialGeometry.Analysis.Order.map_eq_map_shift hφ N] at hP ⊢
   exact Filter.eventually_map.2 (h (Filter.eventually_map.1 hP))
 
 end Reindex

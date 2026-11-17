@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
 
 @[expose] public section
 
@@ -40,5 +41,38 @@ theorem mfderiv_comp_symm (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X)
     rw [mfderiv_zero_of_not_mdifferentiableAt hd, mfderiv_zero_of_not_mdifferentiableAt hf]
     simp only [zero_apply, map_zero]
     rfl
+
+
+theorem contMDiff_comp_symm (ψ : M ≃ₘ⟮I, J⟯ N) {f : M → ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) : ContMDiff J 𝓘(ℝ, ℝ) ∞ (f ∘ ψ.symm) :=
+  hf.comp ψ.symm.contMDiff
+
+theorem joint_symm_smooth
+    (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
+    (hlocal : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod I)
+      (𝓘(ℝ, ℝ).prod I) ∞
+      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))) :
+    ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2) := by
+  have hlocalOn : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
+      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))
+      (Set.univ ×ˢ (Set.univ : Set M)) := by
+    simpa only [Set.univ_prod_univ] using hlocal.isLocalDiffeomorphOn Set.univ
+  intro q
+  have hOn := DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
+    (Φ := Ψ_fam) (U := Set.univ) hlocalOn q ⟨Set.mem_univ _, Set.mem_univ _⟩
+  exact hOn.contMDiffAt (by simpa only [Set.univ_prod_univ] using Filter.univ_mem)
+
+theorem joint_symm_smoothOn
+    (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (T : ℝ)
+    (hlocal : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I)
+      (𝓘(ℝ, ℝ).prod I) ∞
+      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))
+      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2)
+      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
+  exact DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
+    (Φ := Ψ_fam) (U := Set.Ioo (0 : ℝ) T) hlocal
 
 end Diffeomorph

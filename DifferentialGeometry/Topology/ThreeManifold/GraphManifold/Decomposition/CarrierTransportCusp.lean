@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportPorts
 
 @[expose] public section
@@ -18,13 +19,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
-
-theorem mfderiv_comp_symm_ne_zero_at (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    {f : W₀.Carrier → ℝ} {z : W₁.Carrier}
-    (hf : MDifferentiableAt W₀.model 𝓘(ℝ, ℝ) f (e.symm z))
-    (hz : mfderiv W₀.model 𝓘(ℝ, ℝ) f (e.symm z) ≠ 0) :
-    mfderiv W₁.model 𝓘(ℝ, ℝ) (f ∘ e.symm) z ≠ 0 :=
-  _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e hf hz
 
 theorem image_setOf (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (N : Set W₀.Carrier) (f : W₀.Carrier → ℝ) (Q : ℝ → Prop) :
@@ -52,7 +46,11 @@ def CuspCores.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
     rw [E.transport74_target, PieceEmbedding.range_mapCarrier]
     exact image_mono (C.collar_owned b)
   collar_closure_off b := by
-    rw [E.transport74_target, ← image_closure e]
+    rw [E.transport74_target]
+    have hc : closure (e '' (E.collar b).target) = e '' closure (E.collar b).target := by
+      simpa only [Diffeomorph.coe_toHomeomorph] using
+        (e.toHomeomorph.image_closure (E.collar b).target).symm
+    rw [hc]
     change Disjoint (e '' closure (E.collar b).target)
       (range (e ∘ fun t => (C.piece b).map (C.product b (t, iccEnd true))))
     rw [range_comp]
@@ -80,7 +78,7 @@ def CuspCores.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
     have hd : MDifferentiableAt W₀.model 𝓘(ℝ, ℝ) (C.cuspFn b) y :=
       ((C.fn_smooth b y hy).contMDiffAt ((C.near b).isOpen.mem_nhds hy)).mdifferentiableAt
         (by simp)
-    refine mfderiv_comp_symm_ne_zero_at e ?_ ?_
+    refine _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e ?_ ?_
     · rw [e.symm_apply_apply]
       exact hd
     · rw [e.symm_apply_apply]

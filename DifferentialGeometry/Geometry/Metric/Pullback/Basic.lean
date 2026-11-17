@@ -8,6 +8,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 @[expose] public section
 
@@ -239,6 +240,34 @@ theorem Diffeomorph.pullbackMetric_trans
   rw [hcomp]
   rfl
 
+theorem Diffeomorph.pullbackMetric_pullbackMetric_symm
+    [T2Space M]
+    (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M) :
+    Diffeomorph.pullbackMetric
+        (Diffeomorph.pullbackMetric g Φ) Φ.symm = g := by
+  rw [Diffeomorph.pullbackMetric_trans, Φ.symm_trans_self,
+    Diffeomorph.pullbackMetric_refl]
+
+theorem Diffeomorph.pullbackMetric_symm_eq
+    [T2Space M]
+    (g : SmoothRiemannianMetric I M) (γ : M ≃ₘ⟮I, I⟯ M)
+    (hγ : Diffeomorph.pullbackMetric g γ = g) :
+    Diffeomorph.pullbackMetric g γ.symm = g := by
+  conv_lhs => rw [← hγ]
+  rw [Diffeomorph.pullbackMetric_trans]
+  have h : γ.symm.trans γ = Diffeomorph.refl I M ∞ := by
+    ext x
+    exact γ.apply_symm_apply x
+  rw [h, Diffeomorph.pullbackMetric_refl]
+
+theorem Diffeomorph.pullbackMetric_trans_eq_of_isometry
+    [T2Space M]
+    (g : SmoothRiemannianMetric I M) (γ γ' : M ≃ₘ⟮I, I⟯ M)
+    (hγ : Diffeomorph.pullbackMetric g γ = g)
+    (hγ' : Diffeomorph.pullbackMetric g γ' = g) :
+    Diffeomorph.pullbackMetric g (γ.trans γ') = g := by
+  rw [← Diffeomorph.pullbackMetric_trans, hγ', hγ]
+
 theorem Diffeomorph.pullbackInner_contMDiff
     [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
@@ -292,5 +321,30 @@ theorem bilinear_comp_self_contMDiff :
     have hcomp := hflipDiff.comp_contMDiff h3
     simpa [ContinuousLinearMap.coe_flipₗᵢ, Function.comp_def] using hcomp
   exact h4
+
+
+section RestrictIsometry
+
+variable {E₂ : Type*} [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [FiniteDimensional ℝ E₂]
+variable {H₂ : Type*} [TopologicalSpace H₂] {I₂ : ModelWithCorners ℝ E₂ H₂}
+variable {F₂ : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℝ F₂] [FiniteDimensional ℝ F₂]
+variable {G₂ : Type*} [TopologicalSpace G₂] {J₂ : ModelWithCorners ℝ F₂ G₂}
+variable {N₂ : Type*} [TopologicalSpace N₂] [ChartedSpace H₂ N₂] [IsManifold I₂ ∞ N₂] [T2Space N₂]
+variable {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace G₂ M₂] [IsManifold J₂ ∞ M₂] [T2Space M₂]
+
+omit [FiniteDimensional ℝ E₂] [FiniteDimensional ℝ F₂] [T2Space N₂] [T2Space M₂] in
+theorem Geometry.Metric.restrict_isometry (g₁ : SmoothRiemannianMetric I₂ N₂)
+    (h₁ : SmoothRiemannianMetric J₂ M₂) (Φ : PartialDiffeomorph I₂ J₂ N₂ M₂ ∞) {S : Set N₂}
+    (hS : IsOpen S)
+    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I₂ x,
+      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I₂ J₂ Φ x v) (mfderiv I₂ J₂ Φ x w)) :
+    ∀ x ∈ (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS).source,
+      ∀ v w : TangentSpace I₂ x,
+        g₁.inner x v w = h₁.inner (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS x)
+          (mfderiv I₂ J₂ (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS) x v)
+          (mfderiv I₂ J₂ (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS) x w) :=
+  fun x hx v w => hiso x hx.2 v w
+
+end RestrictIsometry
 
 end DifferentialGeometry

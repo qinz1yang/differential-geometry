@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 import all Mathlib.Algebra.Group.Basic
@@ -62,19 +63,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
-theorem restrict_isometric (g₁ : SmoothRiemannianMetric I N)
-    (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
-    (hS : IsOpen S)
-    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
-      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w)) :
-    ∀ x ∈ (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS).source,
-      ∀ v w : TangentSpace I x,
-        g₁.inner x v w = h₁.inner (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS x)
-          (mfderiv I J (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS) x v)
-          (mfderiv I J (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS) x w) :=
-  fun x hx v w => hiso x hx.2 v w
-
 theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen (g₁ : SmoothRiemannianMetric I N)
     (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
     (hS : IsOpen S) (hSs : S ⊆ Φ.source)
@@ -84,7 +72,7 @@ theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen (g₁ : SmoothRiemannianM
     SectionalBoundedBelowAt g₁ x κ ↔ SectionalBoundedBelowAt h₁ (Φ x) κ :=
   sectionalBoundedBelowAt_iff_of_isometricOn g₁ h₁
     (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS)
-    (restrict_isometric g₁ h₁ Φ hS hiso) ⟨hSs hx, hx⟩
+    (DifferentialGeometry.Geometry.Metric.restrict_isometry g₁ h₁ Φ hS hiso) ⟨hSs hx, hx⟩
 
 omit [FiniteDimensional ℝ F] in
 theorem image_riemannianBallOf_of_isometricOnOpen [CompactSpace N]
@@ -121,7 +109,7 @@ theorem ballVolume_of_isometricOnOpen [CompactSpace N] [J.Boundaryless]
     ballVolume h₁ (Φ p) r = ballVolume g₁ p r :=
   ballVolume_eq_of_isometricOn g₁ h₁
     (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS)
-    (restrict_isometric g₁ h₁ Φ hS hiso) (fun _ hz => ⟨hSs (hball hz), hball hz⟩)
+    (DifferentialGeometry.Geometry.Metric.restrict_isometry g₁ h₁ Φ hS hiso) (fun _ hz => ⟨hSs (hball hz), hball hz⟩)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space N] [T2Space M] in
 theorem scaleMetric_isometric (g₁ : SmoothRiemannianMetric I N)

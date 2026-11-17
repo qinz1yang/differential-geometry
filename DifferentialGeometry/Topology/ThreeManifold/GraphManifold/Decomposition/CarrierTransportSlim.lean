@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportCusp
+public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 
 @[expose] public section
 
@@ -78,7 +79,7 @@ def SlimPieces.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
         (S.endFn ⟨slimEndOfMap e S.model x.1, x.2⟩) z :=
       ((S.endFn_smooth _ z hz).contMDiffAt ((S.endNear _).isOpen.mem_nhds hz)).mdifferentiableAt
         (by simp)
-    refine mfderiv_comp_symm_ne_zero_at e ?_ ?_
+    refine _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e ?_ ?_
     · rw [e.symm_apply_apply]
       exact hd
     · rw [e.symm_apply_apply]

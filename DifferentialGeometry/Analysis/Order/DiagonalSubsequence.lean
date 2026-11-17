@@ -1,11 +1,17 @@
 module
 
 public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
 namespace DifferentialGeometry.Analysis.Order
+
+open Filter
 
 private theorem exists_lt_apply_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (m : ℕ) :
     ∃ j : ℕ, m < f j := by
@@ -106,5 +112,57 @@ theorem exists_strictMono_forall
   obtain ⟨φ, hφ, htail⟩ := exists_strictMono_forall_shift P (fun n φ ψ hP hψ => hsub n φ ψ hψ hP) hstep
   refine ⟨φ, hφ, fun n => ?_⟩
   exact hextend n φ n (by simpa only [Nat.add_comm] using htail n)
+
+
+theorem exists_refine {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop) {φ : ℕ → ℕ}
+    (hφ : StrictMono φ) (Θ : ℕ → ℝ) :
+    ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n, Θ n ≤ Tno (φ (ψ n)) := by
+  have h' : Tendsto (Tno ∘ φ) atTop atTop := h.comp hφ.tendsto_atTop
+  have hev : ∀ n, ∀ᶠ k in atTop, Θ n ≤ (Tno ∘ φ) k := fun n => h'.eventually_ge_atTop (Θ n)
+  obtain ⟨ψ, hψ, hψΘ⟩ := Filter.extraction_forall_of_eventually hev
+  exact ⟨ψ, hψ, hψΘ⟩
+
+theorem index_mono_transfer (Pr : ℕ → ℕ → Prop)
+    (hPr : ∀ m n k, n ≤ m → Pr m k → Pr n k) {φ ψ : ℕ → ℕ} (hφ : ∀ m, Pr m (φ m))
+    (hψ : StrictMono ψ) : ∀ n, Pr n (φ (ψ n)) :=
+  fun n => hPr (ψ n) n _ (hψ.id_le n) (hφ (ψ n))
+
+theorem exists_common_subseq {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop)
+    (Pr : ℕ → ℕ → Prop) (hPr : ∀ m n k, n ≤ m → Pr m k → Pr n k)
+    (hA4 : ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m, Pr m (φ m)) (Θ : ℕ → ℝ) :
+    ∃ χ : ℕ → ℕ, StrictMono χ ∧ (∀ n, Pr n (χ n)) ∧ ∀ n, Θ n ≤ Tno (χ n) := by
+  obtain ⟨φ, hφ, hPφ⟩ := hA4
+  obtain ⟨ψ, hψ, hΘ⟩ := exists_refine h hφ Θ
+  exact ⟨φ ∘ ψ, hφ.comp hψ, fun n => index_mono_transfer Pr hPr hPφ hψ n, hΘ⟩
+
+theorem natCast_add_one_le_comp_of_strictMono {T : ℕ → ℝ} (hT : ∀ k : ℕ, (k : ℝ) + 1 ≤ T k) {χ : ℕ → ℕ}
+    (hχ : StrictMono χ) : ∀ k : ℕ, (k : ℝ) + 1 ≤ T (χ k) := by
+  intro k
+  have : (k : ℝ) ≤ (χ k : ℝ) := by exact_mod_cast hχ.id_le k
+  linarith [hT (χ k)]
+
+theorem eventually_comp_of_strictMono {Q : ℕ → Prop} (hQ : ∀ᶠ k in atTop, Q k) {χ : ℕ → ℕ}
+    (hχ : StrictMono χ) : ∀ᶠ n in atTop, Q (χ n) :=
+  hχ.tendsto_atTop.eventually hQ
+
+theorem guard_or_native_of_tendsto {nr : ℝ → ℝ} {t r : ℕ → ℝ}
+    (htop : Tendsto t atTop atTop) :
+    (∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ n, nr (t (φ n)) ≤ r (φ n)) ∧
+      Tendsto (fun n => t (φ n)) atTop atTop) ∨
+      ∀ᶠ n in atTop, r n < nr (t n) := by
+  by_cases hfreq : ∃ᶠ n in atTop, nr (t n) ≤ r n
+  · obtain ⟨φ, hφ, hguard⟩ := extraction_of_frequently_atTop hfreq
+    exact Or.inl ⟨φ, hφ, hguard, htop.comp hφ.tendsto_atTop⟩
+  · exact Or.inr (by simpa only [not_frequently, not_le] using hfreq)
+
+theorem map_eq_map_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
+    map φ atTop = map (fun m => m + N) (map (fun m => φ (m + N) - N) atTop) := by
+  rw [Filter.map_map]
+  have hfun : ((fun m => m + N) ∘ fun m => φ (m + N) - N) = φ ∘ fun m => m + N := by
+    funext m
+    have h1 : m + N ≤ φ (m + N) := hφ.id_le (m + N)
+    change φ (m + N) - N + N = φ (m + N)
+    exact Nat.sub_add_cancel (le_trans (Nat.le_add_left N m) h1)
+  rw [hfun, ← Filter.map_map, Filter.map_add_atTop_eq_nat]
 
 end DifferentialGeometry.Analysis.Order

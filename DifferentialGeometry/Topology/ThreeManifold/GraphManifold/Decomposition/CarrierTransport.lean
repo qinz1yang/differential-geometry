@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
+public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
 public import DifferentialGeometry.Topology.RelativeInterior
 
@@ -100,9 +101,6 @@ theorem image_interior (A : Set N) : e '' interior A = interior (e '' A) :=
 theorem image_frontier (A : Set N) : e '' frontier A = frontier (e '' A) :=
   e.toHomeomorph.image_frontier A
 
-theorem image_closure (A : Set N) : e '' closure A = closure (e '' A) :=
-  e.toHomeomorph.image_closure A
-
 theorem relInt_image (A S : Set N) :
     Topology.relInterior (e '' A) (e '' S) = e '' Topology.relInterior A S := by
   ext y
@@ -144,16 +142,6 @@ theorem image_interior_carrier :
     e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) :=
   e.image_interior (by simp)
 
-theorem contMDiff_comp_symm {f : W₀.Carrier → ℝ}
-    (hf : ContMDiff W₀.model 𝓘(ℝ, ℝ) ∞ f) : ContMDiff W₁.model 𝓘(ℝ, ℝ) ∞ (f ∘ e.symm) :=
-  hf.comp e.symm.contMDiff
-
-theorem mfderiv_comp_symm_ne_zero {f : W₀.Carrier → ℝ}
-    (hf : ContMDiff W₀.model 𝓘(ℝ, ℝ) ∞ f) {y : W₁.Carrier}
-    (hy : mfderiv W₀.model 𝓘(ℝ, ℝ) f (e.symm y) ≠ 0) :
-    mfderiv W₁.model 𝓘(ℝ, ℝ) (f ∘ e.symm) y ≠ 0 :=
-  _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e (hf.mdifferentiableAt (by simp)) hy
-
 end Primitive2
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -176,9 +164,9 @@ def ZeroDomains.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ 
   near_interior i := by
     rw [← image_interior_carrier e]
     exact image_mono (Z.near_interior i)
-  ratio_smooth i := contMDiff_comp_symm e (Z.ratio_smooth i)
+  ratio_smooth i := Diffeomorph.contMDiff_comp_symm e (Z.ratio_smooth i)
   ratio_regular i y hy :=
-    mfderiv_comp_symm_ne_zero e (Z.ratio_smooth i) (Z.ratio_regular i (e.symm y) hy)
+    _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e ((Z.ratio_smooth i).mdifferentiableAt (by simp)) (Z.ratio_regular i (e.symm y) hy)
   zero_subset_near i y hy := ⟨e.symm y, Z.zero_subset_near i hy, e.apply_symm_apply y⟩
   boundary_eq i := by
     rw [PieceEmbedding.pieceBoundary_mapCarrier, Z.boundary_eq i]

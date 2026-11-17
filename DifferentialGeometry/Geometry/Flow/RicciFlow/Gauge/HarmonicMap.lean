@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 public import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 
 @[expose] public section
@@ -66,10 +67,11 @@ theorem harmonic_map_flow_inverse_metric_has_deTurck_derivative
   refine ricci_pullback (I := I) g_RF g_bg T (fun s => (Ψ_fam s).symm)
     hRF_deriv ?_ hsymm_joint hgram_RF
   intro x t ht
-  refine symm_gauge_velocity (I := I) Ψ_fam W T ?_ hjoint hsymm_joint t ht x
-  intro y t ht
-  simpa only [W] using
-    harmonic_map_flow_has_negative_deTurck_velocity (I := I) g_RF g_bg T Ψ_fam hHMF y t ht
+  exact DifferentialGeometry.Analysis.ODE.inverseFamily_hasMFDerivWithinAt
+    (I := I) (Φ := Ψ_fam) (W := W) (fun y t ht => by
+      simpa only [W] using
+        harmonic_map_flow_has_negative_deTurck_velocity (I := I) g_RF g_bg T Ψ_fam hHMF y t ht)
+    hjoint hsymm_joint x t ht
 
 end DifferentialGeometry.RicciFlow.Pullback
 

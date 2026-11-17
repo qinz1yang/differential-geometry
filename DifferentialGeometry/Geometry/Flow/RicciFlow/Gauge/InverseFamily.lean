@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Conjugating
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
 @[expose] public section
 
@@ -26,84 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-theorem Diffeomorph.pbMetric_symm
-    (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M) :
-    Diffeomorph.pullbackMetric
-        (Diffeomorph.pullbackMetric g Φ) Φ.symm = g := by
-  rw [Diffeomorph.pullbackMetric_trans, Φ.symm_trans_self,
-    Diffeomorph.pullbackMetric_refl]
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M]
-  [SigmaCompactSpace M]
-  [T2Space M]
-  [BoundarylessManifold I M] in
-theorem joint_symm_smooth
-    (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hlocal : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod I)
-      (𝓘(ℝ, ℝ).prod I) ∞
-      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))) :
-    ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2) := by
-  have hlocalOn : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))
-      (Set.univ ×ˢ (Set.univ : Set M)) := by
-    simpa only [Set.univ_prod_univ] using hlocal.isLocalDiffeomorphOn Set.univ
-  intro q
-  have hOn := DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
-    (Φ := Ψ_fam) (U := Set.univ) hlocalOn q ⟨Set.mem_univ _, Set.mem_univ _⟩
-  exact hOn.contMDiffAt (by simpa only [Set.univ_prod_univ] using Filter.univ_mem)
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M]
-  [SigmaCompactSpace M]
-  [T2Space M]
-  [BoundarylessManifold I M] in
-theorem joint_symm_smoothOn
-    (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (T : ℝ)
-    (hlocal : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I)
-      (𝓘(ℝ, ℝ).prod I) ∞
-      (fun q : ℝ × M => (q.1, (Ψ_fam q.1 : M → M) q.2))
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-  exact DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
-    (Φ := Ψ_fam) (U := Set.Ioo (0 : ℝ) T) hlocal
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [SigmaCompactSpace M]
-  [T2Space M]
-  [BoundarylessManifold I M] in
-theorem symm_gauge_velocity
-    (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (W : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (T : ℝ)
-    (hΨode : ∀ y : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
-        (fun s : ℝ => (Ψ_fam s : M → M) y) (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight
-          (-(W t ((Ψ_fam t : M → M) y)))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Ψ_fam q.1 : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (hsymm_joint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => ((Ψ_fam q.1).symm : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) :
-    HasMFDerivWithinAt 𝓘(ℝ, ℝ) I
-      (fun s : ℝ => ((Ψ_fam s).symm : M → M) x)
-      (Set.Ici (0 : ℝ)) t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight
-        (Diffeomorph.pushforward (Ψ_fam t).symm (W t)
-          (((Ψ_fam t).symm : M → M) x))) := by
-  exact DifferentialGeometry.Analysis.ODE.inverseFamily_hasMFDerivWithinAt
-    (I := I) hΨode hjoint hsymm_joint x t ht
 
 section Gauge
 
