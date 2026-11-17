@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
-public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 

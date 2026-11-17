@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleIsotopy
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleIsotopy
 
 @[expose] public section
 
@@ -10,6 +10,7 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry Manifold
+open DifferentialGeometry.Topology.Manifold.AddCircle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold

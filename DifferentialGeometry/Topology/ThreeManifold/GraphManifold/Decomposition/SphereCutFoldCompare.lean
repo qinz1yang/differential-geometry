@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFoldFactor
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumSphereCollarRegularity
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.CollarRegularity
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

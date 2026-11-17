@@ -13,7 +13,7 @@ open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+namespace DifferentialGeometry.Topology.ThreeManifold.RadialBand
 
 theorem radial_height_regular (p : SphereCarrier.{0})
     (hp : -1 < cliffordHeight p ∧ cliffordHeight p < 1) :
@@ -122,4 +122,4 @@ theorem bandDefiner_zero_iff {a b : ℝ} {p : SphereCarrier.{0}} :
     bandDefiner a b p = 0 ↔ cliffordHeight p = a ∨ cliffordHeight p = b := by
   simp only [bandDefiner, mul_eq_zero, sub_eq_zero]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
+end DifferentialGeometry.Topology.ThreeManifold.RadialBand

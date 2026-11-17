@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.FamilyRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 @[expose] public section

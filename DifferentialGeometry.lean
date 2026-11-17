@@ -9670,6 +9670,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoT
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantControl
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.LineSplit
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.Naturality
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
@@ -10299,6 +10300,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalar
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.CovariantScalarDerivative
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.EntropyPoisson
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciHessianLaplacian
@@ -20094,6 +20096,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Pairwise
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.PullbackParameter
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.RateComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
@@ -22004,7 +22007,9 @@ public import DifferentialGeometry.Geometry.Operator.RicciLinearization
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.CovariantStep
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.FamilyRegularity
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.SurfaceCommutator
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceAlgebra
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
@@ -22027,6 +22032,7 @@ public import DifferentialGeometry.Geometry.Operator.TensorQuadraticForm
 public import DifferentialGeometry.Geometry.Operator.TensorSlotCurryLeibniz
 public import DifferentialGeometry.Geometry.Operator.TimeLaplacian
 public import DifferentialGeometry.Geometry.Operator.TracelessHessian
+public import DifferentialGeometry.Geometry.Operator.TracelessHessianField
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
@@ -22224,12 +22230,7 @@ public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction
 public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReductionApplications
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianRegularity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
 public import DifferentialGeometry.Geometry.Torus.DehnFilling
@@ -22301,6 +22302,7 @@ public import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
 public import DifferentialGeometry.Topology.Attachment.AdjunctionSpace
 public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluingUniverseLift
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.Attachment.CellExtension
 public import DifferentialGeometry.Topology.Attachment.ChartMap
@@ -24011,6 +24013,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLif
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleIsotopy
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphCircleNeg
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
@@ -29243,6 +29246,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.ThreeManifold.CollaredSphereGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.EdgeBaseOfWholeDisks
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.InteriorEmbeddingLift
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.PartialDiffeomorphEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Sum
@@ -29271,6 +29275,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceInd
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceAttachment
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceReduction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.CollarRegularity
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumChoiceIndependence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
@@ -29470,7 +29475,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernelApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingSeamCoordinates
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingUniverseLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
@@ -29506,7 +29510,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportRowsCrossKindApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportSlim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportTubes
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CellOneCoordinate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateFaces
@@ -29524,7 +29527,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibrationUniverseLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurface
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurfaceApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleRegionCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleTubeRelativeInterior
@@ -29543,7 +29545,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationRowsLinks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumFixedFold
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConnectedSumSphereCollarRegularity
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerFacesAtFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerFacesOnOpen
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
@@ -29591,7 +29592,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DoubleBoundaryFoldGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DoubleBoundaryTorusCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseOfWholeDisks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
@@ -29871,7 +29871,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCusp
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCuspFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusEdge
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusHeight
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusInterior
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusSlim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusSlimCores
@@ -29922,7 +29921,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereTwoHandle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.TorusSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientationApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckCompression
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NestedBoundarySphereTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NewEndFrontier
@@ -31090,6 +31088,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Clifford
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordHeightRegularity
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedBoundaryOrientation

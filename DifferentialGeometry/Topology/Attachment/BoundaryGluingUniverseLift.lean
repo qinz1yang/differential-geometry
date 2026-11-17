@@ -9,11 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set DifferentialGeometry.Topology
+open Set DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+namespace DifferentialGeometry.Topology.Attachment
 
 variable {X : Type} [topX : TopologicalSpace X] {n : ℕ}
 
@@ -79,4 +79,4 @@ theorem quotientDown_mk (G : BoundaryGluing X (Fin n)) (x : X) :
     quotientDown.{u} G (Quotient.mk (boundaryGluing G).setoid (ULift.up x)) =
       Quotient.mk G.setoid x := rfl
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+end DifferentialGeometry.Topology.Attachment

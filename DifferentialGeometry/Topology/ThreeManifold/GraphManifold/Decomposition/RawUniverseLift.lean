@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingUniverseLift
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluingUniverseLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibrationUniverseLift
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
@@ -30,6 +30,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Attachment
 open scoped Manifold ContDiff Topology
 
 universe u

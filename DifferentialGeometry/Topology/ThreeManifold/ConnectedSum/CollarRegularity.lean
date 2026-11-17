@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 abbrev Sphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
@@ -173,4 +173,4 @@ theorem connectedSumFoldCollar_isLocalDiffeomorph :
     · exact foldCollar_local_right M N Q c d a fL fR hsR p hneg
     · exact foldCollar_local_left M N Q c d a fL fR hsL p hpos
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold

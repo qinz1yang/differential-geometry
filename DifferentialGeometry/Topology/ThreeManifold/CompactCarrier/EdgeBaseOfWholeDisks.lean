@@ -13,7 +13,7 @@ open Set Function Filter Manifold
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -55,4 +55,4 @@ theorem edgeBundle_cbase_of_wholeDisks (W : CompactCarrier.{u}) {Base : Type*}
       let ⟨φ, hφ, hr⟩ := hfib c
       ⟨φ, hφ.isEmbedding.continuous, hr⟩) hface hcpt hdesc
 
-end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+end DifferentialGeometry.Topology.ThreeManifold

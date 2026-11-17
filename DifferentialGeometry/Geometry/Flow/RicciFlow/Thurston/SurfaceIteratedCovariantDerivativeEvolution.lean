@@ -1,10 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Commutator
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.SurfaceCommutator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowCovariantTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowHessianTimeDerivative
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantEvolution
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantControl
 
 @[expose] public section
 

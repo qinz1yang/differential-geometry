@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianCommutator
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.SurfaceCommutator
 public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus

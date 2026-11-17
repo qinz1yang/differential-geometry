@@ -16,6 +16,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
+open DifferentialGeometry.Topology.ThreeManifold.RadialBand
+
 def cuspToSlim : cuspSet ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ slimSet :=
   cuspProduct.symm.trans slimProduct
 

@@ -91,6 +91,12 @@ def cellOneIccDiffeo : ClosedCell 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : �
   contMDiff_toFun := contMDiff_cellOneToIcc
   contMDiff_invFun := contMDiff_iccToCellOne
 
+theorem cellOneIccDiffeo_symm_contMDiff :
+    ⇑cellOneIccDiffeo = cellOneToIcc ∧
+      ⇑cellOneIccDiffeo.symm = iccToCellOne ∧
+      ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ cellOneIccDiffeo.symm :=
+  ⟨rfl, rfl, contMDiff_iccToCellOne⟩
+
 def cellAffine (x : EuclideanSpace ℝ (Fin 1)) : ℝ := (x 0 + 1) / 2
 
 theorem contDiff_cellAffine : ContDiff ℝ ∞ cellAffine :=

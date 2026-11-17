@@ -62,7 +62,7 @@ open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Topology Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+namespace DifferentialGeometry.Topology.Manifold.AddCircle
 
 def circleLiftHomotopy (F : ℝ → ℝ) (s t : ℝ) : ℝ :=
   F t + Real.smoothTransition (3 * s - 1) * (t - F t)
@@ -317,7 +317,7 @@ theorem not_preservesOrientation_of_neg_lift (o : ManifoldOrientation (𝓡 1) C
   have hfz₀ : f z₀ = z₀ := by
     have h := congrArg C hψfix
     simpa only [ψ, Diffeomorph.apply_symm_apply] using h
-  have hdetf := (preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o z₀ hfz₀).mp hf
+  have hdetf := (ThreeManifold.GraphManifold.preservesOrientation_iff_det_mfderiv_pos_of_apply_eq o z₀ hfz₀).mp hf
   have hmdψ : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ψ (t₀ : AddCircle (1 : ℝ)) :=
     ((C.symm.contMDiff.comp (f.contMDiff.comp C.contMDiff)).mdifferentiableAt (by simp))
   have hmdC : ∀ w, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) C w :=
@@ -424,4 +424,4 @@ theorem exists_circleIsotopy_of_preservesOrientation (o : ManifoldOrientation (�
       rw [circleLiftHomotopy_of_ge F (by linarith)]
     rw [circleIsotopyFamily_apply, hΨ, Diffeomorph.apply_symm_apply]
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+end DifferentialGeometry.Topology.Manifold.AddCircle
