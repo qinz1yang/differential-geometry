@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
+public import DifferentialGeometry.Geometry.Curvature.Estimates
 
 @[expose] public section
 
@@ -117,56 +118,6 @@ theorem timeShift_curvature_bound
 
 end CompleteBoundedCurvatureSolutionOn
 
-omit [SigmaCompactSpace M] [NoncompactSpace M] in
-theorem metric_ricci_bound_of_curvature_bound
-    (g : SmoothRiemannianMetric I M) (K : Real)
-    (hRm : ∀ x : M,
-      normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) ≤ K) :
-    ∃ C : Real, C = (Module.finrank Real E : Real) ^ 2 * Real.sqrt K ∧
-      0 ≤ C ∧ ∀ (x : M) (v : TangentSpace I x),
-      |metricRicciAt (I := I) g x (vec2 (I := I) v v)| ≤ C * g.inner x v v := by
-  classical
-  let C : Real := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K
-  have hC_nonneg : 0 ≤ C :=
-    mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
-  refine ⟨C, rfl, hC_nonneg, fun x v => ?_⟩
-  have hric := abs_ricciTensor_le_finrank_sq_mul_sqrt_normSq
-    (I := I) (M := M) (g := g) (x := x) v v
-  have hvv : 0 ≤ g.inner x v v :=
-    DifferentialGeometry.metric_inner_self_nonneg g x v
-  have hsqrt : Real.sqrt (normSq0S (I := I) g x 4
-      (metricRm04At (I := I) g x)) ≤ Real.sqrt K := Real.sqrt_le_sqrt (hRm x)
-  calc
-    |metricRicciAt (I := I) g x (vec2 (I := I) v v)| ≤
-        (Module.finrank Real E : Real) ^ 2 *
-          Real.sqrt (normSq0S (I := I) g x 4
-            (metricRm04At (I := I) g x)) *
-            Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x v v) := hric
-    _ = (Module.finrank Real E : Real) ^ 2 *
-          Real.sqrt (normSq0S (I := I) g x 4
-            (metricRm04At (I := I) g x)) *
-            (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x v v)) := by ring
-    _ = (Module.finrank Real E : Real) ^ 2 *
-          Real.sqrt (normSq0S (I := I) g x 4
-            (metricRm04At (I := I) g x)) * g.inner x v v := by
-      rw [Real.mul_self_sqrt hvv]
-    _ ≤ (Module.finrank Real E : Real) ^ 2 * Real.sqrt K * g.inner x v v := by
-      apply mul_le_mul_of_nonneg_right _ hvv
-      exact mul_le_mul_of_nonneg_left hsqrt (sq_nonneg _)
-    _ = C * g.inner x v v := rfl
-
-omit [SigmaCompactSpace M] [NoncompactSpace M] in
-theorem ricci_bound_of_curvature_bound
-    [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) (K : Real)
-    (hRm : ∀ x : M,
-      normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) ≤ K) :
-    ∃ C : Real, 0 ≤ C ∧ ∀ (x : M) (v : TangentSpace I x),
-      |ricciTensor (I := I) g x v v| ≤ C * g.inner x v v := by
-  obtain ⟨C, -, hC, hbound⟩ := metric_ricci_bound_of_curvature_bound (I := I) g K hRm
-  refine ⟨C, hC, fun x v => ?_⟩
-  simpa only [metricRicciAt_apply_eq_ricciTensor (I := I) g x v v] using hbound x v
-
 omit [NoncompactSpace M] in
 theorem CompleteBoundedCurvatureSolutionOn.exists_slice_ricci_bound
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -176,7 +127,7 @@ theorem CompleteBoundedCurvatureSolutionOn.exists_slice_ricci_bound
       |metricRicciAt (I := I) (S.solution.base.metric t) x
           (vec2 (I := I) v v)| ≤ C * (S.solution.base.metric t).inner x v v := by
   obtain ⟨K, -, hRm⟩ := S.curvatureBound t ht
-  obtain ⟨C, -, hC, hbound⟩ := metric_ricci_bound_of_curvature_bound (I := I)
+  obtain ⟨C, -, hC, hbound⟩ := DifferentialGeometry.Geometry.metric_ricci_bound_of_curvature_bound (I := I)
     (S.solution.base.metric t) K hRm
   exact ⟨C, hC, hbound⟩
 
@@ -196,7 +147,7 @@ theorem CompleteBoundedCurvatureSolutionOn.exists_slab_ricci_bound
   have hC : 0 ≤ C := mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
   refine ⟨C, hC, ?_⟩
   intro t ht x v
-  obtain ⟨C', hC'eq, -, hric⟩ := metric_ricci_bound_of_curvature_bound
+  obtain ⟨C', hC'eq, -, hric⟩ := DifferentialGeometry.Geometry.metric_ricci_bound_of_curvature_bound
     (I := I) (S.solution.base.metric t) B (hbound t ht)
   have hCeq : C' = C := by
     rw [hC'eq]

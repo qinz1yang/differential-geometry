@@ -68,7 +68,7 @@ private theorem chartReading_of_mem_Ioo {a b t₀ x₀ : ℝ}
     W ∩ (Ioo a b ×ˢ univ), ?_, ?_, ?_, ?_⟩
   · exact hWopen.inter (isOpen_Ioo.prod isOpen_univ)
   · exact ⟨hWmem, ht₀, trivial⟩
-  · exact contDiffOn_chartReading_of_contMDiffOn (I := I)
+  · exact DifferentialGeometry.Geometry.contDiffOn_chartReading_of_contMDiffOn (I := I)
       (hF.mono fun p hp => ⟨⟨hp.2.1.1.le, hp.2.1.2.le⟩, trivial⟩) (fun p hp => hWsub hp.1)
   · intro p hp _
     exact ⟨hWsub hp.1, rfl⟩
@@ -109,7 +109,7 @@ private theorem chartReading_of_leftEndpoint {a b x₀ : ℝ} {γ : ℝ → Cont
   have hR : ContDiffOn ℝ ∞
       (fun p : ℝ × ℝ => extChartAt I α (γ p.1 (p.2 : Surgery.Topology.Circle)))
       (Icc a (a + T) ×ˢ K) :=
-    contDiffOn_chartReading_of_contMDiffOn (I := I)
+    DifferentialGeometry.Geometry.contDiffOn_chartReading_of_contMDiffOn (I := I)
       (hF.mono fun p hp => ⟨⟨hp.1.1, by linarith [hp.1.2, hTb]⟩, trivial⟩)
       (fun p hp => hsrcK p.1 hp.1 p.2 hp.2)
   have hsh : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => (a + p.1, p.2)) (Icc 0 T ×ˢ K) :=
@@ -182,7 +182,7 @@ private theorem chartReading_of_rightEndpoint {a b x₀ : ℝ} {γ : ℝ → Con
   have hR : ContDiffOn ℝ ∞
       (fun p : ℝ × ℝ => extChartAt I α (γ p.1 (p.2 : Surgery.Topology.Circle)))
       (Icc (b - T) b ×ˢ K) :=
-    contDiffOn_chartReading_of_contMDiffOn (I := I)
+    DifferentialGeometry.Geometry.contDiffOn_chartReading_of_contMDiffOn (I := I)
       (hF.mono fun p hp => ⟨⟨by linarith [hp.1.1, hTa], hp.1.2⟩, trivial⟩)
       (fun p hp => hsrcK p.1 hp.1 p.2 hp.2)
   have hsh : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => (b - p.1, p.2)) (Icc 0 T ×ˢ K) :=

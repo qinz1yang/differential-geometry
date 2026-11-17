@@ -182,7 +182,7 @@ private theorem hasMFDerivWithinAt_trace_of_chartReading {a b t₀ x₀ t y : �
     obtain ⟨hsI, hsW⟩ := hs
     rw [← hyz]
     exact (hag (s, y) hsW hsI).1
-  have hb := hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading (I := I) htT hsrc hF
+  have hb := DifferentialGeometry.Geometry.hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading (I := I) htT hsrc hF
   have hL1 : (((fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y)).comp
       ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] ℝ))) (1 : ℝ)) =
       fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y) (1, 0) := by
@@ -267,8 +267,8 @@ theorem loopFamilyVelocityExtensionLocalAt_of_chartReading {a b t₀ x₀ : ℝ}
   have hXs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M))
       {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ U'} :=
-    contMDiffOn_lift_trivFromE_reading (I := I) α
-      (fun t w => fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (r (t, w)) (1, 0)) U' hgl
+    contMDiffOn_trivFromE_comp (I := I) (α := α) (W := U')
+      (g := fun t w => fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (r (t, w)) (1, 0)) hgl
   have hO₁o : IsOpen {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧
       (q.1, extChartAt I α q.2) ∈ U'} := by
     have hext : ContinuousOn (fun q : ℝ × M => extChartAt I α q.2)

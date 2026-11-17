@@ -10,6 +10,10 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
 @[expose] public section
 
@@ -19,7 +23,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
@@ -96,6 +100,138 @@ theorem rmDiffSq_def (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
       normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x) := rfl
 
 end Norms
+
+section CurvatureDifferenceBound
+
+variable [I.Boundaryless]
+
+omit [SigmaCompactSpace M] in
+theorem riemannCurvature04DiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
+    {BP : Real}
+    (hP : normSq0S (I := I) g₁ x 4
+      (CovariantDerivative.riemannCurvature04At (I := I) g₁
+        (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x) ≤ BP) :
+    normSq0S (I := I) g₁ x 4
+        (metricRm04At (I := I) g₁ x - metricRm04At (I := I) g₂ x) ≤
+      2 * rmDiffSq (I := I) g₁ g₂ x +
+        2 * (Module.finrank Real E : Real) ^ 6 * BP *
+          metricDiffSq (I := I) g₁ g₂ x := by
+  let A : TangentSpace I x →L[Real] TangentSpace I x →L[Real]
+      TangentSpace I x →L[Real] TangentSpace I x :=
+    riemannOp (metricCov (I := I) g₂) x
+  let P : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+    CovariantDerivative.riemannCurvature04At (I := I) g₁
+      (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x
+  have hgap :
+      lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A =
+        P - metricRm04At (I := I) g₂ x := by
+    refine ContinuousMultilinearMap.ext fun v => ?_
+    change Tensor0SSpace.eval
+        (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) v =
+      Tensor0SSpace.eval (P - metricRm04At (I := I) g₂ x) v
+    have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
+      funext i
+      fin_cases i <;> rfl
+    have hmix := DifferentialGeometry.Geometry.Curvature.riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)
+    change Tensor0SSpace.eval P
+      (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) = _ at hmix
+    have hmetric := metricRm04At_inner (I := I) g₂ x (v 0) (v 1) (v 2) (v 3)
+    change Tensor0SSpace.eval (metricRm04At (I := I) g₂ x)
+      (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) = _ at hmetric
+    rw [hv, lowerTri_apply, Tensor0SSpace.eval_sub, hmix, hmetric]
+    have hmetricDiff := metricDiffAt_apply (I := I) g₁ g₂ x
+      (fun a : Fin 2 => if a = 0 then ((A (v 0)) (v 1)) (v 2) else v 3)
+    change Tensor0SSpace.eval (metricDiffAt (I := I) g₁ g₂ x) _ = _ at hmetricDiff
+    exact hmetricDiff
+  have hsplit :
+      metricRm04At (I := I) g₁ x - metricRm04At (I := I) g₂ x =
+        rmDiffLowAt (I := I) g₁ g₂ x +
+          lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A := by
+    refine ContinuousMultilinearMap.ext fun v => ?_
+    change Tensor0SSpace.eval
+        (metricRm04At (I := I) g₁ x - metricRm04At (I := I) g₂ x) v =
+      Tensor0SSpace.eval
+        (rmDiffLowAt (I := I) g₁ g₂ x +
+          lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) v
+    have hdiff := rmDiffLowAt_apply (I := I) g₁ g₂ x v
+    change Tensor0SSpace.eval (rmDiffLowAt (I := I) g₁ g₂ x) v =
+      Tensor0SSpace.eval (metricRm04At (I := I) g₁ x) v -
+        Tensor0SSpace.eval P v at hdiff
+    rw [Tensor0SSpace.eval_sub, Tensor0SSpace.eval_add, hdiff]
+    have hg := congrArg (fun T => Tensor0SSpace.eval T v) hgap
+    simp only [Tensor0SSpace.eval_sub] at hg
+    rw [hg]
+    ring
+  have hadd := normSq0S_add_le (I := I) g₁ x 4
+    (rmDiffLowAt (I := I) g₁ g₂ x)
+    (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A)
+  have hlow := DifferentialGeometry.Tensor0SBundle.normSq0S_lowerTri_le (I := I) g₁
+    (metricDiffAt (I := I) g₁ g₂ x) A
+  have hP' :
+      normSq0S (I := I) g₁ x 4
+          (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) ≤ BP := by
+    have heq :
+        lowerTri (I := I) (metricTensorField (I := I) g₁ x) A = P := by
+      refine ContinuousMultilinearMap.ext fun v => ?_
+      change Tensor0SSpace.eval
+          (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) v =
+        Tensor0SSpace.eval P v
+      have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
+        funext i
+        fin_cases i <;> rfl
+      have hmix := DifferentialGeometry.Geometry.Curvature.riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)
+      change Tensor0SSpace.eval P
+        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) = _ at hmix
+      rw [hv, lowerTri_apply, hmix]
+      have hmetric := metricTensorField_apply (I := I) g₁ x
+        (fun a : Fin 2 => if a = 0 then ((A (v 0)) (v 1)) (v 2) else v 3)
+      change Tensor0SSpace.eval (metricTensorField (I := I) g₁ x) _ = _ at hmetric
+      exact hmetric
+    rw [heq]
+    exact hP
+  have hmetric0 : 0 ≤ metricDiffSq (I := I) g₁ g₂ x := by
+    rw [metricDiffSq_def]
+    exact normSq0S_nonneg (I := I) g₁ x 2 _
+  have hprod :
+      normSq0S (I := I) g₁ x 2 (metricDiffAt (I := I) g₁ g₂ x) *
+          normSq0S (I := I) g₁ x 4
+            (lowerTri (I := I) (metricTensorField (I := I) g₁ x) A) ≤
+        metricDiffSq (I := I) g₁ g₂ x * BP := by
+    rw [metricDiffSq_def]
+    exact mul_le_mul_of_nonneg_left hP' (normSq0S_nonneg (I := I) g₁ x 2 _)
+  have hlow' :
+      normSq0S (I := I) g₁ x 4
+          (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) ≤
+        (Module.finrank Real E : Real) ^ 6 *
+          (metricDiffSq (I := I) g₁ g₂ x * BP) := by
+    refine hlow.trans ?_
+    exact mul_le_mul_of_nonneg_left hprod (by positivity)
+  rw [hsplit]
+  calc
+    normSq0S (I := I) g₁ x 4
+        (rmDiffLowAt (I := I) g₁ g₂ x +
+          lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A)
+        ≤ 2 * normSq0S (I := I) g₁ x 4 (rmDiffLowAt (I := I) g₁ g₂ x) +
+          2 * normSq0S (I := I) g₁ x 4
+            (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) := hadd
+    _ ≤ 2 * rmDiffSq (I := I) g₁ g₂ x +
+          2 * ((Module.finrank Real E : Real) ^ 6 *
+            (BP * metricDiffSq (I := I) g₁ g₂ x)) := by
+      rw [rmDiffSq_def]
+      have hscaled :
+          2 * normSq0S (I := I) g₁ x 4
+              (lowerTri (I := I) (metricDiffAt (I := I) g₁ g₂ x) A) ≤
+            2 * ((Module.finrank Real E : Real) ^ 6 *
+              (BP * metricDiffSq (I := I) g₁ g₂ x)) := by
+        refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+        refine hlow'.trans ?_
+        rw [mul_comm BP (metricDiffSq (I := I) g₁ g₂ x)]
+      linarith
+    _ = 2 * rmDiffSq (I := I) g₁ g₂ x +
+          2 * (Module.finrank Real E : Real) ^ 6 * BP *
+            metricDiffSq (I := I) g₁ g₂ x := by ring
+
+end CurvatureDifferenceBound
 
 end DifferentialGeometry.Geometry.Curvature
 

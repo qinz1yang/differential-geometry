@@ -10334,6 +10334,7 @@ public import DifferentialGeometry.Geometry.Curvature.EinsteinRigidity
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingSectional
+public import DifferentialGeometry.Geometry.Curvature.Estimates
 public import DifferentialGeometry.Geometry.Curvature.EuclideanQuadratic
 public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
@@ -19264,6 +19265,7 @@ public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.SmoothDependence
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
@@ -21991,6 +21993,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 public import DifferentialGeometry.Geometry.Operator.Laplacian.OneDimensional
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Trace

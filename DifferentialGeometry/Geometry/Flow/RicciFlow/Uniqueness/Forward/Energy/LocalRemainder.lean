@@ -2,6 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.ReloweringDivergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.ReloweringFlux
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 
 @[expose] public section
 
@@ -137,7 +142,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
     have hTf2 :
         normSq0S (I := I) (g₁ t) x 4 (forwardUniquenessTf (I := I) g₂ t x) ≤ BR2 := by
       simpa only [forwardUniquenessTf_apply, metricRm04At] using hBR2
-    have hown0 := ownRmDiffSq_le (I := I) (g₁ t) (g₂ t) x (hBP)
+    have hown0 := riemannCurvature04DiffSq_le (I := I) (g₁ t) (g₂ t) x (hBP)
     have hown :
         normSq0S (I := I) (g₁ t) x 4
             (forwardUniquenessTf (I := I) g₁ t x - forwardUniquenessTf (I := I) g₂ t x) ≤
@@ -337,7 +342,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
     let Hg : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
       lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x) V₂
     have hGsplit : G = (2 : Real) • Rg - Hg := rfl
-    have hRg0 := lowerTriSq_le (I := I) (g₁ t)
+    have hRg0 := DifferentialGeometry.Tensor0SBundle.normSq0S_lowerTri_le (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
       (riemannOp (metricCov (I := I) (g₂ t)) x)
     rw [lowerTri_riemannOp_eq_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x] at hRg0
@@ -454,7 +459,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
         lowerTri (I := I) (metricTensorField (I := I) (g₂ t) x) V₂ =
           uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
       simpa only [V₂] using forwardUniquenessSpeed_low (I := I) g₂ t x
-    have hswap := lowerTriSwapSq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
+    have hswap := DifferentialGeometry.TensorMetric.lowerTri_metricDiff_swap_sq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
       (hEquiv)
     rw [hVlow] at hswap
     have hSpeedMetric :
@@ -650,7 +655,7 @@ theorem forward_uniqueness_remainder_norm_sq_le
           BP2 := by
       rw [hPfield]
       exact hBP2
-    have hLap0 := roughLapSq_le (I := I) (s := 4) (g₁ t) P x
+    have hLap0 := normSq0S_roughLap0SField_le (I := I) (s := 4) (g₁ t) P x
     have hLap :
         normSq0S (I := I) (g₁ t) x 4
             (roughLap0SField (I := I) (g₁ t) P x) ≤

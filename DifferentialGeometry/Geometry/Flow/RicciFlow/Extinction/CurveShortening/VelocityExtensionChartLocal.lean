@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
 public import DifferentialGeometry.Geometry.Coordinates.ChartReading
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 
 @[expose] public section
 
@@ -18,89 +19,9 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 open Surgery.Topology
 open DifferentialGeometry.Geometry.Connection
 
-variable {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
-
-theorem continuousLinearMap_eq_smulRight_one (f : ℝ →L[ℝ] T) :
-    f = (1 : ℝ →L[ℝ] ℝ).smulRight (f 1) := by
-  ext
-  simp
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-theorem hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
-    {c : ℝ → M} {α : M} {s : Set ℝ} {t : ℝ}
-    (ht : t ∈ s) (hsrc : ∀ r ∈ s, c r ∈ (chartAt H α).source)
-    {L : ℝ →L[ℝ] E}
-    (h : HasFDerivWithinAt (fun r => extChartAt I α (c r)) L s t) :
-    HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) :=
-  DifferentialGeometry.Geometry.hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
-    (I := I) ht hsrc h
-
-omit [FiniteDimensional ℝ E] in
-theorem hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt
-    {c : ℝ → M} {α : M} {s : Set ℝ} {t : ℝ}
-    (ht : t ∈ s) (hsrc : ∀ r ∈ s, c r ∈ (chartAt H α).source)
-    {v : TangentSpace I (c t)}
-    (h : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t ((1 : ℝ →L[ℝ] ℝ).smulRight v)) :
-    HasFDerivWithinAt (fun r => extChartAt I α (c r))
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivToE (I := I) α (c t) v)) s t := by
-  let L : ℝ →L[ℝ] E := (1 : ℝ →L[ℝ] ℝ).smulRight (trivToE (I := I) α (c t) v)
-  have hbase : c t ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [TangentBundle.trivializationAt_baseSet]
-    exact hsrc t ht
-  have h' : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) := by
-    have hL : L 1 = trivToE (I := I) α (c t) v := by
-      simp [L, ContinuousLinearMap.smulRight_apply]
-    rw [hL, (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hbase v]
-    exact h
-  simpa [L] using
-    (DifferentialGeometry.Geometry.hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
-      (I := I) ht hsrc).mpr h'
-
-omit [FiniteDimensional ℝ E] in
-theorem contMDiffOn_lift_trivFromE_reading (α : M) (g : ℝ → E → E) (W : Set (ℝ × E))
-    (hg : ContDiffOn ℝ ∞ (Function.uncurry g) W) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M =>
-        (TotalSpace.mk' E q.2 ((trivFromE (I := I) α q.2) (g q.1 (extChartAt I α q.2))) :
-          TangentBundle I M))
-      {q : ℝ × M | q.2 ∈ (chartAt H α).source ∧ (q.1, extChartAt I α q.2) ∈ W} :=
-  contMDiffOn_trivFromE_comp (I := I) (α := α) (W := W) (g := g) hg
-
-omit [FiniteDimensional ℝ E] in
-theorem fderiv_chartReading_eq (c : ℝ → M) (α : M) (t : ℝ)
-    (hct : c t ∈ (chartAt H α).source)
-    (hsrc : ∀ᶠ r in 𝓝 t, c r ∈ (chartAt H α).source)
-    (hd : MDifferentiableAt 𝓘(ℝ, ℝ) I c t) :
-    fderiv ℝ (fun r => extChartAt I α (c r)) t 1 =
-      trivToE (I := I) α (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1) := by
-  have hkey : mfderiv 𝓘(ℝ, ℝ) I c t =
-      (1 : ℝ →L[ℝ] ℝ).smulRight (mfderiv 𝓘(ℝ, ℝ) I c t 1) := by
-    exact continuousLinearMap_eq_smulRight_one
-      (mfderiv 𝓘(ℝ, ℝ) I c t : ℝ →L[ℝ] TangentSpace I (c t))
-  have hs_nhds : c ⁻¹' (chartAt H α).source ∈ 𝓝 t := hsrc
-  have hts : t ∈ c ⁻¹' (chartAt H α).source := hct
-  have hwit : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c (c ⁻¹' (chartAt H α).source) t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (mfderiv 𝓘(ℝ, ℝ) I c t 1)) := by
-    have h1 : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c univ t (mfderiv 𝓘(ℝ, ℝ) I c t) :=
-      hasMFDerivWithinAt_univ.mpr hd.hasMFDerivAt
-    have h2 : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c (c ⁻¹' (chartAt H α).source) t
-        (mfderiv 𝓘(ℝ, ℝ) I c t) :=
-      HasMFDerivWithinAt.mono h1 (subset_univ _)
-    rwa [hkey] at h2
-  have hb := hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt (I := I) hts
-    (fun r hr => hr) hwit
-  have hAt : HasFDerivAt (fun r => extChartAt I α (c r))
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (trivToE (I := I) α (c t)
-        (mfderiv 𝓘(ℝ, ℝ) I c t 1))) t :=
-    hb.hasFDerivAt hs_nhds
-  rw [hAt.fderiv]
-  simp [ContinuousLinearMap.smulRight_apply]
 
 omit [FiniteDimensional ℝ E] in
 theorem injective_fderiv_chartGraph
@@ -153,7 +74,7 @@ theorem injective_fderiv_chartGraph
       trivToE (I := I) (γ t₀ (x₀ : Surgery.Topology.Circle))
         (γ t₀ (x₀ : Surgery.Topology.Circle)) ((curveOfLoopFamily γ).X x₀ t₀) := by
     rw [heq.fderiv_eq]
-    exact fderiv_chartReading_eq (I := I)
+    exact DifferentialGeometry.Geometry.fderiv_chartReading_eq (I := I)
       (c := fun y : ℝ => γ t₀ (y : Surgery.Topology.Circle))
       (γ t₀ (x₀ : Surgery.Topology.Circle)) x₀ (mem_chart_source H _) hsrc hd
   have hbase : γ t₀ (x₀ : Surgery.Topology.Circle) ∈
@@ -171,15 +92,5 @@ theorem injective_fderiv_chartGraph
   exact (DifferentialGeometry.Analysis.injective_fderiv_prod_mk_fst (g :=
     fun p : ℝ × ℝ => gE p.1 p.2)
     (hsm_at.differentiableAt (by simp))).mpr hne
-
-omit [FiniteDimensional ℝ E] in
-theorem contDiffOn_chartReading_of_contMDiffOn {F : ℝ × ℝ → M} {U : Set (ℝ × ℝ)}
-    {α : M} (hF : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ F U)
-    (hsrc : ∀ p ∈ U, F p ∈ (chartAt H α).source) :
-    ContDiffOn ℝ ∞ (fun p => extChartAt I α (F p)) U := by
-  rw [← contMDiffOn_iff_contDiffOn]
-  intro p hp
-  exact (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α) (F p) (hsrc p hp)).comp p
-    (hF p hp) fun q hq => hsrc q hq
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

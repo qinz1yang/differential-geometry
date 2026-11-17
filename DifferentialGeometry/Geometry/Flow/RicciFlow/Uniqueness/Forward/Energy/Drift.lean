@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RicciAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Remainder
+public import DifferentialGeometry.Analysis.Multilinear.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 import all DifferentialGeometry.Geometry.Curvature.RicciAction
 
 @[expose] public section
@@ -32,100 +35,6 @@ section Core
 
 variable {x : M}
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem drift02_add_left
-    (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (u₁ u₂ Z : TangentSpace I x) :
-    q (fun a : Fin 2 => if a = 0 then u₁ + u₂ else Z) =
-      q (fun a : Fin 2 => if a = 0 then u₁ else Z) +
-        q (fun a : Fin 2 => if a = 0 then u₂ else Z) := by
-  classical
-  set m : Fin 2 → TangentSpace I x := fun a => if a = 0 then u₁ else Z with hm
-  have hupd : ∀ u : TangentSpace I x,
-      Function.update m 0 u = (fun a : Fin 2 => if a = 0 then u else Z) := by
-    intro u
-    funext a
-    fin_cases a <;> simp [hm]
-  calc
-    q (fun a : Fin 2 => if a = 0 then u₁ + u₂ else Z) =
-        q (Function.update m 0 (u₁ + u₂)) := by rw [hupd]
-    _ = q (Function.update m 0 u₁) + q (Function.update m 0 u₂) :=
-      q.map_update_add m 0 u₁ u₂
-    _ = q (fun a : Fin 2 => if a = 0 then u₁ else Z) +
-        q (fun a : Fin 2 => if a = 0 then u₂ else Z) := by rw [hupd, hupd]
-
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem drift02_sub_left
-    (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (u₁ u₂ Z : TangentSpace I x) :
-    q (fun a : Fin 2 => if a = 0 then u₁ - u₂ else Z) =
-      q (fun a : Fin 2 => if a = 0 then u₁ else Z) -
-        q (fun a : Fin 2 => if a = 0 then u₂ else Z) := by
-  have h := drift02_add_left (I := I) q (u₁ - u₂) u₂ Z
-  rw [sub_add_cancel] at h
-  exact eq_sub_of_add_eq h.symm
-
-omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-theorem lowerTri_split
-    (q₁ q₂ : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (A₁ A₂ : TangentSpace I x →L[Real] TangentSpace I x →L[Real]
-      TangentSpace I x →L[Real] TangentSpace I x) :
-    lowerTri (I := I) q₁ A₁ - lowerTri (I := I) q₂ A₂ =
-      lowerTri (I := I) (q₁ - q₂) A₁ + lowerTri (I := I) q₂ (A₁ - A₂) := by
-  refine tensor0SSpace_ext (𝕜 := Real) 4 x fun v => ?_
-  change Tensor0SSpace.eval (lowerTri (I := I) q₁ A₁ - lowerTri (I := I) q₂ A₂) v =
-    Tensor0SSpace.eval
-      (lowerTri (I := I) (q₁ - q₂) A₁ + lowerTri (I := I) q₂ (A₁ - A₂)) v
-  rw [Tensor0SSpace.eval_sub, Tensor0SSpace.eval_add,
-    lowerTri_apply, lowerTri_apply, lowerTri_apply, lowerTri_apply,
-    Tensor0SSpace.eval_sub]
-  have hA :
-      (((A₁ - A₂) (v 0)) (v 1)) (v 2) =
-        ((A₁ (v 0)) (v 1)) (v 2) - ((A₂ (v 0)) (v 1)) (v 2) := rfl
-  rw [hA]
-  have hsub := drift02_sub_left (I := I) q₂
-    (((A₁ (v 0)) (v 1)) (v 2)) (((A₂ (v 0)) (v 1)) (v 2)) (v 3)
-  change Tensor0SSpace.eval q₂
-      (fun a : Fin 2 => if a = 0 then
-        ((A₁ (v 0)) (v 1)) (v 2) - ((A₂ (v 0)) (v 1)) (v 2) else v 3) =
-    Tensor0SSpace.eval q₂
-        (fun a : Fin 2 => if a = 0 then ((A₁ (v 0)) (v 1)) (v 2) else v 3) -
-      Tensor0SSpace.eval q₂
-        (fun a : Fin 2 => if a = 0 then ((A₂ (v 0)) (v 1)) (v 2) else v 3) at hsub
-  rw [hsub]
-  ring
-
-omit [SigmaCompactSpace M] in
-theorem lowerRm_eq_rm04 (g : SmoothRiemannianMetric I M) (x : M) :
-    lowerTri (I := I) (metricTensorField (I := I) g x)
-        (riemannOp (metricCov (I := I) g) x) =
-      metricRm04At (I := I) g x := by
-  refine tensor0SSpace_ext (𝕜 := Real) 4 x fun v => ?_
-  change Tensor0SSpace.eval
-      (lowerTri (I := I) (metricTensorField (I := I) g x)
-        (riemannOp (metricCov (I := I) g) x)) v =
-    Tensor0SSpace.eval (metricRm04At (I := I) g x) v
-  have hv : vec4 (I := I) (v 0) (v 1) (v 2) (v 3) = v := by
-    funext a
-    fin_cases a <;> simp [vec4]
-  have hleft :
-      Tensor0SSpace.eval
-          (lowerTri (I := I) (metricTensorField (I := I) g x)
-            (riemannOp (metricCov (I := I) g) x)) v =
-        g.inner x ((((riemannOp (metricCov (I := I) g) x) (v 0)) (v 1)) (v 2)) (v 3) := by
-    rw [lowerTri_apply, metricTensorField_eval]
-    simp
-  calc
-    Tensor0SSpace.eval
-        (lowerTri (I := I) (metricTensorField (I := I) g x)
-          (riemannOp (metricCov (I := I) g) x)) v =
-        g.inner x ((((riemannOp (metricCov (I := I) g) x) (v 0)) (v 1)) (v 2)) (v 3) := hleft
-    _ = Tensor0SSpace.eval (metricRm04At (I := I) g x)
-        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) :=
-      (metricRm04At_inner (I := I) g x (v 0) (v 1) (v 2) (v 3)).symm
-    _ = Tensor0SSpace.eval (metricRm04At (I := I) g x) v :=
-      congrArg (Tensor0SSpace.eval (metricRm04At (I := I) g x)) hv
-
 omit [SigmaCompactSpace M] in
 theorem ricciDrift_sub (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     ricciDrift (I := I) g₁ x - ricciDrift (I := I) g₂ x =
@@ -136,7 +45,7 @@ theorem ricciDrift_sub (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
       driftSlots (I := I)
         (lowerTri (I := I) (metricRicciAt (I := I) g₂ x)
           (rmDiffVec (I := I) g₁ g₂ x)) := by
-  rw [ricciDrift, ricciDrift, driftSlots_sub, lowerTri_split, driftSlots_add]
+  rw [ricciDrift, ricciDrift, driftSlots_sub, DifferentialGeometry.Analysis.lowerTri_sub, driftSlots_add]
   rfl
 
 variable [NeZero (Module.finrank Real E)]
@@ -159,10 +68,10 @@ theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
   let V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
     lowerTri (I := I) (metricRicciAt (I := I) g₂ x)
       (rmDiffVec (I := I) g₁ g₂ x)
-  have hU0 := lowerTriSq_le (I := I) g₁
+  have hU0 := normSq0S_lowerTri_le (I := I) g₁
     (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x)
     (riemannOp (metricCov (I := I) g₁) x)
-  have hV0 := lowerTriSq_le (I := I) g₁
+  have hV0 := normSq0S_lowerTri_le (I := I) g₁
     (metricRicciAt (I := I) g₂ x)
     (rmDiffVec (I := I) g₁ g₂ x)
   have hU : normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) ≤
@@ -171,7 +80,7 @@ theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
             (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
           normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x)) := by
     refine (driftSlotsSq_le (I := I) g₁ U).trans ?_
-    rw [lowerRm_eq_rm04] at hU0
+    rw [lowerTri_riemannOp_self_eq_metricRm04At] at hU0
     simpa only [mul_assoc] using
       mul_le_mul_of_nonneg_left hU0 (by norm_num : (0 : Real) ≤ 16)
   have hV : normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) ≤

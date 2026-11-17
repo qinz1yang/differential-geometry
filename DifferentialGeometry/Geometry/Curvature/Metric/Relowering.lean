@@ -93,6 +93,79 @@ theorem riemannCurvature04At_eq_sum_metricRm04At
         g₂.symm x R (basis i), mul_assoc]
 
 
+section MovedLowering
+
+variable [T2Space M] [I.Boundaryless]
+
+theorem lowerTri_riemannOp_self_eq_metricRm04At (g : SmoothRiemannianMetric I M) (x : M) :
+    lowerTri (I := I) (metricTensorField (I := I) g x)
+        (riemannOp (metricCov (I := I) g) x) =
+      metricRm04At (I := I) g x := by
+  refine tensor0SSpace_ext (𝕜 := Real) 4 x fun v => ?_
+  change Tensor0SSpace.eval
+      (lowerTri (I := I) (metricTensorField (I := I) g x)
+        (riemannOp (metricCov (I := I) g) x)) v =
+    Tensor0SSpace.eval (metricRm04At (I := I) g x) v
+  have hv : vec4 (I := I) (v 0) (v 1) (v 2) (v 3) = v := by
+    funext a
+    fin_cases a <;> simp [vec4]
+  have hleft :
+      Tensor0SSpace.eval
+          (lowerTri (I := I) (metricTensorField (I := I) g x)
+            (riemannOp (metricCov (I := I) g) x)) v =
+        g.inner x ((((riemannOp (metricCov (I := I) g) x) (v 0)) (v 1)) (v 2)) (v 3) := by
+    rw [lowerTri_apply, metricTensorField_eval]
+    simp
+  calc
+    Tensor0SSpace.eval
+        (lowerTri (I := I) (metricTensorField (I := I) g x)
+          (riemannOp (metricCov (I := I) g) x)) v =
+        g.inner x ((((riemannOp (metricCov (I := I) g) x) (v 0)) (v 1)) (v 2)) (v 3) := hleft
+    _ = Tensor0SSpace.eval (metricRm04At (I := I) g x)
+        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) :=
+      (metricRm04At_inner (I := I) g x (v 0) (v 1) (v 2) (v 3)).symm
+    _ = Tensor0SSpace.eval (metricRm04At (I := I) g x) v :=
+      congrArg (Tensor0SSpace.eval (metricRm04At (I := I) g x)) hv
+
+theorem lowerTri_riemannOp_eq_riemannCurvature04At
+    (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+    lowerTri (I := I) (metricTensorField (I := I) g₁ x)
+        (riemannOp (metricCov (I := I) g₂) x) =
+      CovariantDerivative.riemannCurvature04At (I := I) g₁
+        (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x := by
+  refine ContinuousMultilinearMap.ext fun v => ?_
+  have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
+    funext i
+    fin_cases i <;> rfl
+  rw [hv]
+  calc
+    lowerTri (I := I) (metricTensorField (I := I) g₁ x)
+        (riemannOp (metricCov (I := I) g₂) x)
+        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) =
+      metricTensorField (I := I) g₁ x
+        (fun a : Fin 2 =>
+          if a = 0 then
+            riemannOp (metricCov (I := I) g₂) x (v 0) (v 1) (v 2)
+          else v 3) :=
+      lowerTri_apply (I := I) (metricTensorField (I := I) g₁ x)
+        (riemannOp (metricCov (I := I) g₂) x)
+        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3))
+    _ = g₁.inner x (riemannOp (metricCov (I := I) g₂) x (v 0) (v 1) (v 2))
+        (v 3) := by
+      rw [metricTensorField_apply]
+      simp
+    _ = CovariantDerivative.riemannCurvature04At (I := I) g₁
+        (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x
+          (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) := by
+      rw [CovariantDerivative.riemannCurvature04At_apply_const
+        (hcov := metricCov_smooth (I := I) g₂)]
+      rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
+        (I := I) (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x
+        (v 0) (v 1) (v 2)]
+      exact (g₁.symm x (v 3) _).symm
+
+end MovedLowering
+
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [SigmaCompactSpace M] in

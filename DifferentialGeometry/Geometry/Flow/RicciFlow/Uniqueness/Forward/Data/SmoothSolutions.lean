@@ -8,6 +8,10 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
 public import DifferentialGeometry.Geometry.TensorField.Estimates
 @[expose] public section
 
@@ -322,39 +326,6 @@ theorem forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (g₁ g₂ : Real �
           (coordBasisAt (I := I) x k) (coordBasisAt (I := I) x l)) = _
   rw [lowOfComp_eval, lowOfComp_eval]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] in
-theorem lowerTri_riemannOp_eq_riemannCurvature04At
-    (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    lowerTri (I := I) (metricTensorField (I := I) g₁ x)
-        (riemannOp (metricCov (I := I) g₂) x) =
-      CovariantDerivative.riemannCurvature04At (I := I) g₁
-        (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x := by
-  refine ContinuousMultilinearMap.ext fun v => ?_
-  have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
-    funext i
-    fin_cases i <;> rfl
-  rw [hv]
-  calc
-    lowerTri (I := I) (metricTensorField (I := I) g₁ x)
-        (riemannOp (metricCov (I := I) g₂) x)
-        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) =
-      metricTensorField (I := I) g₁ x
-        (fun a : Fin 2 =>
-          if a = 0 then
-            riemannOp (metricCov (I := I) g₂) x (v 0) (v 1) (v 2)
-          else v 3) :=
-      lowerTri_apply (I := I) (metricTensorField (I := I) g₁ x)
-        (riemannOp (metricCov (I := I) g₂) x)
-        (vec4 (I := I) (v 0) (v 1) (v 2) (v 3))
-    _ = g₁.inner x (riemannOp (metricCov (I := I) g₂) x (v 0) (v 1) (v 2))
-        (v 3) := by
-      rw [metricTensorField_apply]
-      simp
-    _ = CovariantDerivative.riemannCurvature04At (I := I) g₁
-        (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x
-          (vec4 (I := I) (v 0) (v 1) (v 2) (v 3)) :=
-      (DifferentialGeometry.Geometry.Curvature.riemannCurvature04At_eq_inner (I := I) g₁ g₂ x (v 0) (v 1) (v 2) (v 3)).symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem forwardUniquenessIsSolution (g : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -1438,7 +1409,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
     have hTf2 :
         normSq0S (I := I) (g₁ t) x 4 (forwardUniquenessTf (I := I) g₂ t x) ≤ BR2 := by
       simpa only [forwardUniquenessTf_apply, metricRm04At] using hBR2 t hIcc x
-    have hown0 := ownRmDiffSq_le (I := I) (g₁ t) (g₂ t) x (hBP t hIcc x)
+    have hown0 := riemannCurvature04DiffSq_le (I := I) (g₁ t) (g₂ t) x (hBP t hIcc x)
     have hown :
         normSq0S (I := I) (g₁ t) x 4
             (forwardUniquenessTf (I := I) g₁ t x - forwardUniquenessTf (I := I) g₂ t x) ≤
@@ -1638,7 +1609,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
     let Hg : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
       lowerTri (I := I) (metricDiffAt (I := I) (g₁ t) (g₂ t) x) V₂
     have hGsplit : G = (2 : Real) • Rg - Hg := rfl
-    have hRg0 := DifferentialGeometry.RicciFlow.lowerTriSq_le (I := I) (g₁ t)
+    have hRg0 := DifferentialGeometry.Tensor0SBundle.normSq0S_lowerTri_le (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
       (riemannOp (metricCov (I := I) (g₂ t)) x)
     rw [lowerTri_riemannOp_eq_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x] at hRg0
@@ -1755,7 +1726,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
         lowerTri (I := I) (metricTensorField (I := I) (g₂ t) x) V₂ =
           uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
       simpa only [V₂] using forwardUniquenessSpeed_low (I := I) g₂ t x
-    have hswap := lowerTriSwapSq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
+    have hswap := DifferentialGeometry.TensorMetric.lowerTri_metricDiff_swap_sq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
       (hEquiv t hIcc x)
     rw [hVlow] at hswap
     have hSpeedMetric :
@@ -1808,7 +1779,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
           BP2 := by
       rw [hPfield]
       exact hBP2 t hIcc x
-    have hLap0 := roughLapSq_le (I := I) (s := 4) (g₁ t) P x
+    have hLap0 := normSq0S_roughLap0SField_le (I := I) (s := 4) (g₁ t) P x
     have hLap :
         normSq0S (I := I) (g₁ t) x 4
             (roughLap0SField (I := I) (g₁ t) P x) ≤

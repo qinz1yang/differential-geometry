@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Drift
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.QuadraticTerms
+public import DifferentialGeometry.Geometry.Curvature.Estimates
+public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 import all DifferentialGeometry.Geometry.Curvature.RicciAction
 
 @[expose] public section
@@ -29,38 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 variable [NeZero (Module.finrank Real E)]
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem ricciDriftOwnSq_le (g : SmoothRiemannianMetric I M) (x : M) :
-    normSq0S (I := I) g x 4 (ricciDrift (I := I) g x) ≤
-      16 * (Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
-          normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
-  let L :=
-    lowerTri (I := I) (metricRicciAt (I := I) g x)
-      (riemannOp (metricCov (I := I) g) x)
-  have hL0 := lowerTriSq_le (I := I) g
-    (metricRicciAt (I := I) g x)
-    (riemannOp (metricCov (I := I) g) x)
-  rw [lowerRm_eq_rm04] at hL0
-  have hL :
-      normSq0S (I := I) g x 4 L ≤
-        (Module.finrank Real E : Real) ^ 6 *
-          (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
-            normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
-    simpa only [L] using hL0
-  have hslots := driftSlotsSq_le (I := I) g L
-  rw [ricciDrift]
-  change normSq0S (I := I) g x 4 (driftSlots (I := I) L) ≤ _
-  calc
-    normSq0S (I := I) g x 4 (driftSlots (I := I) L) ≤
-        16 * normSq0S (I := I) g x 4 L := hslots
-    _ ≤ 16 * ((Module.finrank Real E : Real) ^ 6 *
-        (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
-          normSq0S (I := I) g x 4 (metricRm04At (I := I) g x))) :=
-      mul_le_mul_of_nonneg_left hL (by norm_num)
-    _ = _ := by ring
 
 def uhlSpeed04 (g : SmoothRiemannianMetric I M)
     (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -127,7 +98,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
         (Module.finrank Real E : Real) ^ 6 *
           normSq0S (I := I) g x 6
             (metricNabla0S (I := I) g (metricNabla0S (I := I) g R) x) := by
-    simpa only [L] using roughLapSq_le (I := I) g R x
+    simpa only [L] using normSq0S_roughLap0SField_le (I := I) g R x
   have hQ :
       normSq0S (I := I) g x 4 Q ≤
         16 * (Module.finrank Real E : Real) ^ 14 *
@@ -138,11 +109,11 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
         16 * (Module.finrank Real E : Real) ^ 6 *
           (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x) *
             normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) := by
-    simpa only [D] using ricciDriftOwnSq_le (I := I) g x
-  have hC0 := lowerTriSq_le (I := I) g
+    simpa only [D] using DifferentialGeometry.Geometry.normSq_ricciDrift_le (I := I) g x
+  have hC0 := normSq0S_lowerTri_le (I := I) g
     (metricRicciAt (I := I) g x)
     (riemannOp (metricCov (I := I) g) x)
-  rw [lowerRm_eq_rm04] at hC0
+  rw [lowerTri_riemannOp_self_eq_metricRm04At] at hC0
   have hC :
       normSq0S (I := I) g x 4 C ≤
         (Module.finrank Real E : Real) ^ 6 *

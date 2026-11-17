@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 
 @[expose] public section
 
@@ -51,28 +52,6 @@ theorem hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading
   · exact (hcongr ht).symm
 
 omit [FiniteDimensional ℝ E] in
-private theorem hasFDerivWithinAt_of_hasMFDerivWithinAt_chartReading
-    {c : ℝ → M} {α : M} {s : Set ℝ} {t : ℝ}
-    (ht : t ∈ s) (hsrc : ∀ r ∈ s, c r ∈ (chartAt H α).source)
-    {v : TangentSpace I (c t)}
-    (h : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I c s t ((1 : ℝ →L[ℝ] ℝ).smulRight v)) :
-    HasFDerivWithinAt (fun r => extChartAt I α (c r))
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (Connection.trivToE (I := I) α (c t) v)) s t := by
-  have hψ : HasMFDerivAt I 𝓘(ℝ, E) (extChartAt I α) (c t)
-      (Connection.trivToE (I := I) α (c t)) := by
-    have h1 := (mdifferentiableAt_extChartAt (I := I) (hsrc t ht)).hasMFDerivAt
-    rwa [← TangentBundle.continuousLinearMapAt_trivializationAt (I := I) (hsrc t ht)] at h1
-  have hcomp := HasMFDerivWithinAt.comp t (hasMFDerivWithinAt_univ.mpr hψ) h
-    (fun _ _ => mem_univ _)
-  have hkey : (Connection.trivToE (I := I) α (c t)).comp
-      ((1 : ℝ →L[ℝ] ℝ).smulRight v) =
-      (1 : ℝ →L[ℝ] ℝ).smulRight (Connection.trivToE (I := I) α (c t) v) := by
-    ext
-    simp [ContinuousLinearMap.smulRight_apply]
-  rw [← hkey]
-  exact hcomp.hasFDerivWithinAt
-
-omit [FiniteDimensional ℝ E] in
 theorem hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
     {c : ℝ → M} {α : M} {s : Set ℝ} {t : ℝ} (ht : t ∈ s)
     (hsrc : ∀ r ∈ s, c r ∈ (chartAt H α).source) {L : ℝ →L[ℝ] E} :
@@ -83,7 +62,7 @@ theorem hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
   constructor
   · exact hasMFDerivWithinAt_of_hasFDerivWithinAt_chartReading ht hsrc
   · intro h
-    have hbase := hasFDerivWithinAt_of_hasMFDerivWithinAt_chartReading (I := I) ht hsrc h
+    have hbase := hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt (I := I) ht hsrc h
     have hL : L = (1 : ℝ →L[ℝ] ℝ).smulRight (L 1) := by
       apply ContinuousLinearMap.ext
       intro x
@@ -92,6 +71,15 @@ theorem hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
     rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) (hsrc t ht) (L 1)] at hbase
     exact hbase
 
+omit [FiniteDimensional ℝ E] in
+theorem contDiffOn_chartReading_of_contMDiffOn {F : ℝ × ℝ → M} {U : Set (ℝ × ℝ)}
+    {α : M} (hF : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I ∞ F U)
+    (hsrc : ∀ p ∈ U, F p ∈ (chartAt H α).source) :
+    ContDiffOn ℝ ∞ (fun p => extChartAt I α (F p)) U := by
+  rw [← contMDiffOn_iff_contDiffOn]
+  intro p hp
+  exact (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α) (F p) (hsrc p hp)).comp p
+    (hF p hp) fun q hq => hsrc q hq
 
 end Geometry
 end DifferentialGeometry
