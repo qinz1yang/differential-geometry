@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Geodesic.CompleteMetricMinimizingCurve
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreCurves
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderSphereLength
 
 @[expose] public section
@@ -116,3 +119,66 @@ theorem band_axial_length_lower (hsmall : epsilon ≤ spatialNeckControlEpsilon)
 end SpatialNeckWitness
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+omit [SigmaCompactSpace M] in
+theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M}
+    {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹) :
+    riemannianEDistOf g x (nk.map (nk.center, L)) ≠ ⊤ ∧
+      Real.sqrt (1 - eps) * L / Real.sqrt (metricScalarAt g x) ≤
+        metricDistance g x (nk.map (nk.center, L)) ∧
+      metricDistance g x (nk.map (nk.center, L)) ≤
+        Real.sqrt (1 + eps) * L / Real.sqrt (metricScalarAt g x) := by
+  have hi : 0 < eps⁻¹ := inv_pos.mpr nk.eps_pos
+  have h0 : (0 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ := ⟨by linarith, hi⟩
+  have hLm : L ∈ Ioo (-eps⁻¹) eps⁻¹ := ⟨by linarith, hLeps⟩
+  have hup := nk.edist_same_fiber_le nk.center h0 hLm
+  rw [nk.center_eq, zero_sub, abs_neg, abs_of_pos hL] at hup
+  have hfin : riemannianEDistOf g x (nk.map (nk.center, L)) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top hup
+  refine ⟨hfin, ?_, ENNReal.toReal_le_of_le_ofReal (by positivity) hup⟩
+  have hsQ : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr nk.Q_pos
+  have hm : 0 < Real.sqrt (1 - eps) := Real.sqrt_pos.mpr (by linarith [nk.eps_small])
+  by_contra hlt
+  rw [not_le] at hlt
+  have hd0 : 0 ≤ metricDistance g x (nk.map (nk.center, L)) := ENNReal.toReal_nonneg
+  set d := metricDistance g x (nk.map (nk.center, L)) with hd
+  set sQ := Real.sqrt (metricScalarAt g x)
+  set sm := Real.sqrt (1 - eps)
+  have hdsm : d * sQ < sm * L := by
+    have := (lt_div_iff₀ hsQ).mp hlt
+    linarith
+  set r := (d * sQ / sm + L) / 2 with hr
+  have hq : d * sQ / sm < L := by
+    rw [div_lt_iff₀ hm]
+    linarith
+  have hq0 : 0 ≤ d * sQ / sm := by positivity
+  have hrL : r < L := by linarith
+  have hr0 : 0 < r := by linarith
+  have hdr : d < r * sm / sQ := by
+    rw [lt_div_iff₀ hsQ]
+    have h1 : d * sQ / sm < r := by linarith
+    have h2 := (div_lt_iff₀ hm).mp h1
+    linarith
+  have hmem : nk.map (nk.center, L) ∈ riemannianBallOf g x (r * sm / sQ) := by
+    change riemannianEDistOf g x _ < ENNReal.ofReal _
+    rw [← ENNReal.ofReal_toReal hfin]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hdr
+  obtain ⟨⟨w, h⟩, ⟨-, hh⟩, heq⟩ := nk.ball_subset_image_slab hr0 (hrL.trans hLeps) hmem
+  have hsrc1 : ((w, h) : Cylinder) ∈ nk.map.source :=
+    nk.domain ⟨mem_univ _, by constructor <;> linarith [hh.1, hh.2]⟩
+  have hsrc2 : ((nk.center, L) : Cylinder) ∈ nk.map.source := nk.domain ⟨mem_univ _, hLm⟩
+  have hpair := (nk.map.left_inv' hsrc1).symm.trans
+    ((congrArg nk.map.symm heq).trans (nk.map.left_inv' hsrc2))
+  have hhL : h = L := congrArg Prod.snd hpair
+  linarith [hh.2]
+
+end DifferentialGeometry.Geometry.Neck

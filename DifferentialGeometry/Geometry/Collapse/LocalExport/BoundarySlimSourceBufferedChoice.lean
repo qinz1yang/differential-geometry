@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseAtlas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChartIntervals
 public import DifferentialGeometry.Topology.Connected.NoCompactClopen

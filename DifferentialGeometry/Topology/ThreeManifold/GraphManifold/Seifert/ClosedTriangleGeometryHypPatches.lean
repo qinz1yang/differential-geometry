@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypDiscs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
+public import DifferentialGeometry.Topology.MetricSpace.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -237,30 +238,6 @@ private theorem and_regroup_ten {p q r s t u v w x y : Prop} :
     exact ⟨hp, hq, hr, hs, ht, hu, hv, hw, hx, hy⟩
 
 section Continuity
-
-theorem isOpen_sep_of {V S : Set ℂ} (hV : IsOpen V) (hVB : V ⊆ Metric.ball 0 1)
-    (hS : IsOpen (Metric.ball 0 1 ∩ S)) : IsOpen (V ∩ S) := by
-  have e : V ∩ S = V ∩ (Metric.ball 0 1 ∩ S) := by
-    ext z
-    constructor
-    · rintro ⟨h1, h2⟩; exact ⟨h1, hVB h1, h2⟩
-    · rintro ⟨h1, -, h2⟩; exact ⟨h1, h2⟩
-  rw [e]
-  exact hV.inter hS
-
-theorem isOpen_ball_inter_inter {S T : Set ℂ} (hS : IsOpen (Metric.ball (0 : ℂ) 1 ∩ S))
-    (hT : IsOpen (Metric.ball (0 : ℂ) 1 ∩ T)) : IsOpen (Metric.ball (0 : ℂ) 1 ∩ (S ∩ T)) := by
-  have e : Metric.ball (0 : ℂ) 1 ∩ (S ∩ T) =
-      (Metric.ball (0 : ℂ) 1 ∩ S) ∩ (Metric.ball (0 : ℂ) 1 ∩ T) := by
-    ext z
-    constructor
-    · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h1, h3⟩
-    · rintro ⟨⟨h1, h2⟩, -, h3⟩; exact ⟨h1, h2, h3⟩
-  rw [e]
-  exact hS.inter hT
-
-theorem isOpen_ball_inter_of {S : Set ℂ} (hS : IsOpen S) : IsOpen (Metric.ball (0 : ℂ) 1 ∩ S) :=
-  Metric.isOpen_ball.inter hS
 
 theorem isOpen_preimage_f (i : Fin 3) {S : Set ℂ} (hS : IsOpen S) :
     IsOpen (D.V i ∩ {z | D.f z ∈ S}) := by

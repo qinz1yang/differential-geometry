@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleNesting
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayCompactness
+public import DifferentialGeometry.Geometry.Metric.Convergence.EndRayCompactBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedReindexing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarDistanceLimit
 public import DifferentialGeometry.Analysis.Pinching.Admissible
@@ -63,7 +63,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
   obtain ⟨epsStar, hepsStar, hlower⟩ := exists_scalar_mul_sq_distance_limit_lower_bound hmod
   exact ⟨epsStar, hepsStar, fun eps heps hsmall sigma hsigma Phi hPhi X ell hell y points beta
       hcompact hLip hpair f hf hhigh hcurv hscalar hdistance =>
-    Geometry.Neck.exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
+    DifferentialGeometry.Geometry.Metric.RiemannianLimit.exists_endRay_subseq_of_eventually_lipschitzOnWith hell beta hcompact hLip hpair f hf
       (fun phi hphi s hs w hw =>
         hlower eps heps hsmall sigma hsigma Phi hPhi (X.reindex phi hphi)
           (fun i => y (phi i) s) (fun i => points (phi i))

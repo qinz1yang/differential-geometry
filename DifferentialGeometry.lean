@@ -4798,6 +4798,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Hyper
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.LogCosineBound
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometry
 public import DifferentialGeometry.Analysis.Spectral.BlockAlgebra
 public import DifferentialGeometry.Analysis.Spectral.BlockEvolution
 public import DifferentialGeometry.Analysis.Spectral.BlockReaction
@@ -25254,6 +25255,7 @@ public import DifferentialGeometry.Topology.MetricSpace.Ball
 public import DifferentialGeometry.Topology.MetricSpace.BallPasting
 public import DifferentialGeometry.Topology.MetricSpace.BallPersistence
 public import DifferentialGeometry.Topology.MetricSpace.BallTube
+public import DifferentialGeometry.Topology.MetricSpace.Basic
 public import DifferentialGeometry.Topology.MetricSpace.BilipschitzBallPacking
 public import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
 public import DifferentialGeometry.Topology.MetricSpace.BoundaryNeighbourhood

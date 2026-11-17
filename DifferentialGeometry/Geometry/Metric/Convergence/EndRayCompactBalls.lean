@@ -2,13 +2,18 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BasepointDistance
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactSubradius
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Algebra.Order.Field
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
+public import DifferentialGeometry.Geometry.Geodesic.Completion
+public import DifferentialGeometry.Geometry.Metric.Segment
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle
-open scoped Manifold ContDiff Topology ENNReal Bundle
+open scoped Manifold ContDiff Topology ENNReal Bundle NNReal
 
 namespace DifferentialGeometry.Geometry.Metric.RiemannianLimit
 
@@ -139,5 +144,129 @@ theorem endRay_basepoint_distance_and_compact_ball
       riemannianEDistOf_triangle P.metric _ _ _
     _ ≤ ENNReal.ofReal (L-s) + ENNReal.ofReal r := by rw [hbDist]; exact add_le_add le_rfl hx
     _ = ENNReal.ofReal (L-s+r) := (ENNReal.ofReal_add hd.le hr).symm
+
+variable {W : Type*} [MetricSpace W]
+
+theorem exists_endRay_of_isometry_Ico {L : ℝ} (hL : 0 < L) {γ : ℝ → W}
+    (hγ : Isometry (fun s : Ico 0 L => γ s)) {f : W → ℝ} (hf : Continuous f)
+    (hdiv : Tendsto (f ∘ γ) (𝓝[<] L) atTop) :
+    ∃ (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
+      a.length = L ∧ (∀ s, a.point s = γ (L - s)) ∧
+      (∀ x : W, (x : UniformSpace.Completion W) ≠ E) := by
+  have hcomp : Isometry (fun s : Ico 0 L => (γ s : UniformSpace.Completion W)) :=
+    UniformSpace.Completion.coe_isometry.comp hγ
+  obtain ⟨E, ⟨hE, hdist⟩, _⟩ := Isometry.exists_endpoint_Ico (X := UniformSpace.Completion W) (γ := fun s => (γ s : UniformSpace.Completion W)) hL hcomp
+  have hmem {s : ℝ} (hs : s ∈ Ioc 0 L) : L - s ∈ Ico 0 L := by
+    constructor <;> linarith [hs.1, hs.2]
+  let a : Geometry.EndRay E :=
+    { length := L
+      length_pos := hL
+      point := fun s => γ (L - s)
+      radial := fun s hs => by simpa only [sub_sub_cancel] using hdist (L - s) (hmem hs)
+      minimizing := fun s hs t ht => by
+        have h := hγ.dist_eq ⟨L - s, hmem hs⟩ ⟨L - t, hmem ht⟩
+        simpa only [Subtype.dist_eq, Real.dist_eq, sub_sub_sub_cancel_left, abs_sub_comm] using h }
+  refine ⟨E, a, rfl, fun _ => rfl, ?_⟩
+  intro x
+  exact (UniformSpace.Completion.ne_coe_of_tendsto_atTop hE hdiv x hf.continuousAt).symm
+
+private theorem tendsto_atTop_of_one_le_mul_sub_sq {ell : ℝ} (hell : 0 < ell)
+    {f : ℝ → ℝ} (hf : ∀ s ∈ Ico 0 ell, 1 ≤ f s * (ell - s) ^ 2) :
+    Tendsto f (𝓝[<] ell) atTop := by
+  have hgap : Tendsto (fun s : ℝ => (ell - s) ^ 2) (𝓝[<] ell) (𝓝[>] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · simpa only [sub_self, zero_pow (by decide : 2 ≠ 0)] using
+        ((tendsto_const_nhds (x := ell)).sub
+          (show Tendsto (fun s : ℝ => s) (𝓝[<] ell) (𝓝 ell) from nhdsWithin_le_nhds)).pow 2
+    · filter_upwards [self_mem_nhdsWithin] with s hs
+      change 0 < (ell - s) ^ 2
+      exact sq_pos_of_pos (sub_pos.mpr hs)
+  apply tendsto_atTop_mono' _ _ hgap.inv_tendsto_nhdsGT_zero
+  filter_upwards [Ico_mem_nhdsLT hell] with s hs
+  change ((ell - s) ^ 2)⁻¹ ≤ f s
+  rw [← one_div]
+  exact (div_le_iff₀ (sq_pos_of_pos (sub_pos.mpr hs.2))).mpr (hf s hs)
+
+theorem exists_endRay_of_convergent_curves {ell : ℝ} (hell : 0 < ell)
+    (beta : ℕ → ℝ → W)
+    (hpoints : ∀ s ∈ Ico 0 ell, ∃ w : W, Tendsto (fun i => beta i s) atTop (𝓝 w))
+    (hpair : ∀ s ∈ Ico 0 ell, ∀ t ∈ Ico 0 ell,
+      Tendsto (fun i => dist (beta i s) (beta i t)) atTop (𝓝 |s - t|))
+    (f : W → ℝ) (hf : Continuous f)
+    (hlower : ∀ s ∈ Ico 0 ell, ∀ w : W,
+      Tendsto (fun i => beta i s) atTop (𝓝 w) → 1 ≤ f w * (ell - s) ^ 2) :
+    ∃ (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
+      a.length = ell ∧
+      (∀ s ∈ Ioc 0 ell, Tendsto (fun i => beta i (ell - s)) atTop (𝓝 (a.point s))) ∧
+      (∀ s ∈ Ioc 0 ell, 1 ≤ f (a.point s) * s ^ 2) ∧
+      (∀ x : W, (x : UniformSpace.Completion W) ≠ E) := by
+  classical
+  have hzero : (0 : ℝ) ∈ Ico 0 ell := ⟨le_rfl, hell⟩
+  let gamma (s : ℝ) : W := if hs : s ∈ Ico 0 ell then
+    (hpoints s hs).choose else (hpoints 0 hzero).choose
+  have hgamma (s : ℝ) (hs : s ∈ Ico 0 ell) :
+      Tendsto (fun i => beta i s) atTop (𝓝 (gamma s)) := by
+    simpa only [gamma, dite_eq_left hs] using (hpoints s hs).choose_spec
+  have hisom : Isometry (fun s : Ico 0 ell => gamma s) := by
+    apply Isometry.of_dist_eq
+    intro s t
+    exact tendsto_nhds_unique ((hgamma s s.property).dist (hgamma t t.property))
+      (hpair s s.property t t.property)
+  have hblow : Tendsto (f ∘ gamma) (𝓝[<] ell) atTop :=
+    tendsto_atTop_of_one_le_mul_sub_sq hell (fun s hs => hlower s hs (gamma s) (hgamma s hs))
+  obtain ⟨E, a, ha, hagamma, hmissing⟩ := exists_endRay_of_isometry_Ico hell hisom hf hblow
+  refine ⟨E, a, ha, ?_, ?_, hmissing⟩
+  · intro s hs
+    rw [hagamma]
+    exact hgamma (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
+  · intro s hs
+    rw [hagamma]
+    simpa only [sub_sub_cancel] using
+      hlower (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩
+        (gamma (ell - s)) (hgamma (ell - s) ⟨by linarith [hs.2], by linarith [hs.1]⟩)
+
+open scoped NNReal in
+theorem exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0 < ell)
+    (beta : ℕ → ℝ → W)
+    (hcompact : ∀ s ∈ Ico 0 ell, ∃ K : Set W, IsCompact K ∧
+      ∀ᶠ i in atTop, beta i s ∈ K)
+    (hLip : ∀ r ∈ Ioo 0 ell, ∃ L : ℝ≥0,
+      ∀ᶠ i in atTop, LipschitzOnWith L (beta i) (Icc 0 r))
+    (hpair : ∀ s ∈ Ico 0 ell, ∀ t ∈ Ico 0 ell,
+      Tendsto (fun i => dist (beta i s) (beta i t)) atTop (𝓝 |s - t|))
+    (f : W → ℝ) (hf : Continuous f)
+    (hlower : ∀ (phi : ℕ → ℕ), StrictMono phi → ∀ s ∈ Ico 0 ell, ∀ w : W,
+      Tendsto (fun i => beta (phi i) s) atTop (𝓝 w) →
+        1 ≤ f w * (ell - s) ^ 2) :
+    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
+      StrictMono phi ∧ a.length = ell ∧
+      (∀ r : ℝ, r < ell → TendstoUniformlyOn
+        (fun i (s : Ico 0 ell) => beta (phi i) s)
+        (fun s : Ico 0 ell => a.point (ell - s)) atTop {s | (s : ℝ) ≤ r}) ∧
+      (∀ s ∈ Ioc 0 ell, 1 ≤ f (a.point s) * s ^ 2) ∧
+      (∀ x : W, (x : UniformSpace.Completion W) ≠ E) := by
+  obtain ⟨phi, gamma, hphi, hconv⟩ :=
+    DifferentialGeometry.Analysis.exists_subseq_tendsto_uniformlyOn_Ico_of_eventually_lipschitzOnWith
+      hell beta hcompact hLip
+  have heval (s : Ico 0 ell) :
+      Tendsto (fun i => beta (phi i) s) atTop (𝓝 (gamma s)) :=
+    (hconv s s.property.2).tendsto_at (show (s : ℝ) ≤ s from le_rfl)
+  obtain ⟨E, a, ha, haconv, halower, hmissing⟩ :=
+    exists_endRay_of_convergent_curves hell (fun i => beta (phi i))
+      (fun s hs => ⟨gamma ⟨s, hs⟩, heval ⟨s, hs⟩⟩)
+      (fun s hs t ht => (hpair s hs t ht).comp hphi.tendsto_atTop)
+      f hf (hlower phi hphi)
+  have hgamma : (gamma : Ico 0 ell → W) =
+      fun s : Ico 0 ell => a.point (ell - s) := by
+    funext s
+    have hs : ell - (s : ℝ) ∈ Ioc 0 ell :=
+      ⟨sub_pos.mpr s.property.2, sub_le_self _ s.property.1⟩
+    apply tendsto_nhds_unique (heval s)
+    simpa only [sub_sub_cancel] using haconv (ell - s) hs
+  refine ⟨phi, E, a, hphi, ha, ?_, halower, hmissing⟩
+  intro r hr
+  rw [← hgamma]
+  exact hconv r hr
 
 end DifferentialGeometry.Geometry.Metric.RiemannianLimit

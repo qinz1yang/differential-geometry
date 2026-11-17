@@ -147,4 +147,17 @@ theorem exists_graphAtlas_of_immersions {Bs : Set H}
         obtain ⟨G, -, hGB⟩ := hrel j
         exact (hGB.symm ▸ hj : z ∈ G ∩ Bs).2 }⟩
 
+theorem exists_graphAtlas1_euclideanOne :
+    Nonempty (GraphAtlas1 (univ : Set (EuclideanSpace ℝ (Fin 1)))
+      (univ : Set (EuclideanSpace ℝ (Fin 1)))) := by
+  refine exists_graphAtlas_of_immersions fun y _ => ⟨fun x => x + y, univ, by simp, ?_, ?_, ?_,
+    isOpen_univ, ?_⟩
+  · exact contDiff_id.add contDiff_const
+  · exact (Homeomorph.addRight y).isEmbedding
+  · intro x
+    rw [fderiv_add_const, fderiv_fun_id]
+    exact injective_id
+  · rw [univ_inter]
+    exact (Equiv.addRight y).surjective.range_eq
+
 end DifferentialGeometry.Topology

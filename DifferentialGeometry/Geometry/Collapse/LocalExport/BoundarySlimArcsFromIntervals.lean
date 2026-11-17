@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
 public import DifferentialGeometry.Topology.Manifold.OneManifold.LineCompactOneDomain
 public import DifferentialGeometry.Topology.Maps.Open.RelativeRegularity
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
 @[expose] public section
 
@@ -35,42 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
-
-section ProductChart
-
-variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
-  [TopologicalSpace M] [ChartedSpace HM M] {IM : ModelWithCorners ℝ EM HM}
-  {EF HF F : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
-  [TopologicalSpace F] [ChartedSpace HF F] {IF : ModelWithCorners ℝ EF HF}
-  {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-
-theorem SmoothProductChartAt.exists_relOpen_subset_image {k : ℕ} {f : M → H} {X : Set M}
-    {B : Set H} {y : H} (h : SmoothProductChartAt IM IF (F := F) k f X B y) {U : Set M}
-    (hUX : U ⊆ X) (hU : IsOpen U) {p : M} (hpU : p ∈ U) (hpy : f p = y) :
-    ∃ O : Set H, IsOpen O ∧ y ∈ O ∧ O ∩ B ⊆ f '' U := by
-  obtain ⟨σ, φ, O, h0, -, hσ, -, hO, hrσ, hφ, hrφ, hf⟩ := h
-  have hpφ : p ∈ range φ := hrφ ▸ ⟨hUX hpU, 0, by rw [h0, hpy]⟩
-  obtain ⟨⟨x₀, z₀⟩, hx₀⟩ := hpφ
-  have hx0 : x₀ = 0 := hσ.injective (by rw [← hf x₀ z₀, hx₀, hpy, h0])
-  subst hx0
-  have hpre : IsOpen (φ ⁻¹' U) := hU.preimage hφ.isEmbedding.continuous
-  obtain ⟨N, Mz, hN, -, hN0, hz₀, hNM⟩ := isOpen_prod_iff.mp hpre 0 z₀ (by
-    change φ (0, z₀) ∈ U
-    rw [hx₀]
-    exact hpU)
-  obtain ⟨G, hG, hGN⟩ := hσ.isInducing.isOpen_iff.mp hN
-  refine ⟨G ∩ O, hG.inter hO, ⟨?_, ?_⟩, ?_⟩
-  · have : (0 : EuclideanSpace ℝ (Fin k)) ∈ σ ⁻¹' G := hGN ▸ hN0
-    rw [← h0]
-    exact this
-  · have : y ∈ B ∩ O := hrσ ▸ ⟨0, h0⟩
-    exact this.2
-  · rintro w ⟨⟨hwG, hwO⟩, hwB⟩
-    obtain ⟨x, hx⟩ : w ∈ range σ := hrσ ▸ ⟨hwB, hwO⟩
-    have hxN : x ∈ N := hGN ▸ (show σ x ∈ G by rw [hx]; exact hwG)
-    exact ⟨φ (x, z₀), hNM ⟨hxN, hz₀⟩, by rw [hf, hx]⟩
-
-end ProductChart
 
 namespace BoundarySlimChartIntervals
 

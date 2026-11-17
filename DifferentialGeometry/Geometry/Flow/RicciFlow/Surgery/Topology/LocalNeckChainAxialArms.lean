@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometry
 
 @[expose] public section
 
@@ -50,7 +53,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckC
     simp only [ell']
     rw [hstep k hk1 hk2]
     exact (nk k).metricDistance_center_axial_bounds hL hLeps
-  have hslice := Topology.ThreeManifold.metricDistance_ge_of_separating_slices hg c
+  have hslice := Geometry.Neck.metricDistance_ge_of_separating_slices hg c
     (fun k => (nk k).map '' (univ ×ˢ ({0} : Set ℝ))) e (i := i) (m := n) hin he
     (fun k _ _ => ⟨((nk k).center, 0), ⟨mem_univ _, mem_singleton 0⟩, (nk k).center_eq⟩)
     (fun k _ _ y hy => (nk k).central_sphere_subset_closedBall hy)
@@ -128,7 +131,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_local
     unfold Geometry.Metric.metricDistance
     rw [DifferentialGeometry.riemannianEDistOf_comm]
   rw [hcomm] at hlow
-  exact Topology.ThreeManifold.exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c nk (i₀ := m) (m := 2 * m)
+  exact Geometry.Neck.exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c nk (i₀ := m) (m := 2 * m)
     (by omega) hstep (fun k hk => (hscalar k hk).1) hsep (by linarith) (by linarith)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
@@ -175,7 +178,7 @@ theorem exists_strongNeck_threshold_of_localNeckChain
   · obtain ⟨arms, ell, hell, hlen, hang⟩ :=
       (nk m).exists_axial_minimizingArms hcomplete hD hsmall
     refine hthr P a s G (c m) t hts hQ hwin hpinch hnc arms ell hell hlen
-      ((pi_div_two_le_arccos_of_nonpos ?_).trans hang)
+      ((Real.pi_div_two_le_arccos_of_nonpos ?_).trans hang)
     apply div_nonpos_of_nonpos_of_nonneg <;> norm_num
   · have hLD : 3 * (100 : ℝ) ≤ D := by
       rw [inv_inv] at hlarge
@@ -189,7 +192,7 @@ theorem exists_strongNeck_threshold_of_localNeckChain
       exists_minimizingArms_of_localNeckChain hcomplete (by norm_num : (0 : ℝ) < 100)
         (by norm_num : (100 : ℝ) < ((3000 : ℝ)⁻¹)⁻¹) hLD c nk hstep hscalar hsep hlong
     refine hthr P a s G (c m) t hts hQ hwin hpinch hnc arms ell hell hlen
-      ((pi_div_two_le_arccos_of_nonpos ?_).trans hang)
+      ((Real.pi_div_two_le_arccos_of_nonpos ?_).trans hang)
     have hpos : 0 < Real.sqrt (1 - (3000 : ℝ)⁻¹) * 100 := by positivity
     have hle : 14 / (Real.sqrt (1 - (3000 : ℝ)⁻¹) * 100) ≤ 2 / 9 := by
       rw [div_le_div_iff₀ hpos (by norm_num)]
