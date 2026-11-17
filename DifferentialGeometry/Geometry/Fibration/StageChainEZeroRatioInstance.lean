@@ -40,7 +40,7 @@ theorem global_ratio_dihedralTiny (Kj : ℕ) :
           (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).toLocalChartFamily
           (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero k C.toChain.E := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
-    exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
+    exists_stageChainWithAdjustmentBound_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
   have hp : dihedralTinyBase ∈ scaledSplittingStratum dihedralTinyRho dihedralTinyRho_pos (dihedralTinyRowBeta β₂) 0 :=
     dihedralTiny_mem_stratum_zero (dihedralTinyRowBeta_le h) dihedralTinyBase
   have hcov := (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum hp

@@ -266,7 +266,7 @@ theorem genuineThirdCurvFieldFib_eq_pureR_add_covDeriv
     rw [add_apply]
   rw [hsplit_val, Tensor0SSpace.toModel_add, add_apply, smul_add]
 
-def genuinePureRDirLMSummand
+def genuinePureRiemannDirectionLinearMap
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     TangentSpace I x →ₗ[ℝ] TensorRSSpace 0 s I x where
@@ -288,7 +288,7 @@ noncomputable def genuinePureRDirCLMSummand
     TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (genuinePureRDirLMSummand (I := I) (M := M) g s S x i)
+  LinearMap.toContinuousLinearMap (genuinePureRiemannDirectionLinearMap (I := I) (M := M) g s S x i)
 
 noncomputable def genuineCurvatureOnlyDirectionalCLM
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
@@ -306,7 +306,7 @@ private lemma genuinePureRDirCLM_apply_extend
   rw [genuineCurvatureOnlyDirectionalCLM, sum_apply,
     genuineCurvTraceFixedFrameCurvatureOnly]
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [genuinePureRDirCLMSummand, LinearMap.coe_toContinuousLinearMap', genuinePureRDirLMSummand,
+  rw [genuinePureRDirCLMSummand, LinearMap.coe_toContinuousLinearMap', genuinePureRiemannDirectionLinearMap,
     LinearMap.coe_mk, AddHom.coe_mk]
   have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (smoothOrthoFrame (I := I) g x i)) :=
     smoothOrthoFrame_smooth (I := I) g x i

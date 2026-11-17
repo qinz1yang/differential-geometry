@@ -28,7 +28,7 @@ theorem slab_ricci_inner_jointCont {P : OrientedThreeStage.{u}} {D : RealTimeInt
       ricciTensor (S.base.metric q.1.1) q.2.proj q.2.2 q.2.2) ∧
     Continuous (fun q : {r : ℝ // r ∈ J} × TangentBundle ThreeModel P.Carrier =>
       (S.base.metric q.1.1).inner q.2.proj q.2.2 q.2.2) :=
-  DifferentialGeometry.PDE.RicciFlow.continuous_ricci_inner_of_smooth_metricFamily
+  DifferentialGeometry.RicciFlow.continuous_ricci_inner_of_smooth_metricFamily
     (I := ThreeModel) (M := P.Carrier) S hS hJ
 
 theorem ricci_jointly_continuous (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1))

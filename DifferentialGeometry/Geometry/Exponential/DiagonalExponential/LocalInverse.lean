@@ -469,7 +469,7 @@ lemma chartedDiagExp_cdaOne
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-def diagExpIFT
+def chartedDiagExpOpenPartialHomeomorph
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -485,18 +485,18 @@ def diagExpIFT
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private lemma diagExpIFT_coe
+private lemma chartedDiagExpOpenPartialHomeomorph_coe
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) :
-    ⇑(diagExpIFT (I := I) g hEnorm p) = chartedDiagExp (I := I) g hEnorm p := rfl
+    ⇑(chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p) = chartedDiagExp (I := I) g hEnorm p := rfl
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private lemma exists_diagExpIFT_symm_contDiffOn
+private lemma exists_chartedDiagExpOpenPartialHomeomorph_symm_contDiffOn
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -505,10 +505,10 @@ private lemma exists_diagExpIFT_symm_contDiffOn
     (p : M) :
     ∃ V : Set (E × E), IsOpen V ∧
       chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p) ∈ V ∧
-      ContDiffOn ℝ ∞ (diagExpIFT (I := I) g hEnorm p).symm V ∧
+      ContDiffOn ℝ ∞ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm V ∧
       ∀ y ∈ V,
-        y ∈ (diagExpIFT (I := I) g hEnorm p).target ∧
-        (diagExpIFT (I := I) g hEnorm p).symm y ∈
+        y ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).target ∧
+        (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm y ∈
           (extChartAt I.tangent
             (⟨p, (0 : E)⟩ : TangentBundle I M)).target := by
   classical
@@ -535,7 +535,7 @@ private lemma exists_diagExpIFT_symm_contDiffOn
         e = fderiv ℝ (chartedDiagExp (I := I) g hEnorm p) x :=
     hfd_cont.preimage_mem_nhds hinv_nhds
   have hsrc : diagExpZeroPt (I := I) p ∈
-      (diagExpIFT (I := I) g hEnorm p).source :=
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
       (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero
@@ -547,60 +547,60 @@ private lemma exists_diagExpIFT_symm_contDiffOn
         (mem_extChartAt_source (I := I.tangent)
           (⟨p, (0 : E)⟩ : TangentBundle I M))
   have hgood : ∀ᶠ x in 𝓝 (diagExpZeroPt (I := I) p),
-      x ∈ U ∧ x ∈ (diagExpIFT (I := I) g hEnorm p).source ∧
+      x ∈ U ∧ x ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source ∧
       x ∈ (extChartAt I.tangent
         (⟨p, (0 : E)⟩ : TangentBundle I M)).target ∧
       ∃ e : (E × E) ≃L[ℝ] (E × E),
         e = fderiv ℝ (chartedDiagExp (I := I) g hEnorm p) x := by
     filter_upwards [hU_open.mem_nhds hcU,
-      (diagExpIFT (I := I) g hEnorm p).open_source.mem_nhds hsrc,
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).open_source.mem_nhds hsrc,
       extChartAt_target_mem_nhds' (I := I.tangent) hinner_target,
       hinv_ev] with x hxU hxsrc hxtarget hxe
     exact ⟨hxU, hxsrc, hxtarget, hxe⟩
   obtain ⟨W, hW, hW_open, hcW⟩ := _root_.mem_nhds_iff.mp hgood
   set V : Set (E × E) :=
-    (diagExpIFT (I := I) g hEnorm p).target ∩
-      (diagExpIFT (I := I) g hEnorm p).symm ⁻¹' W with hV_def
+    (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).target ∩
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm ⁻¹' W with hV_def
   have hV_open : IsOpen V := by
     rw [hV_def]
-    exact (diagExpIFT (I := I) g hEnorm p).isOpen_inter_preimage_symm hW_open
+    exact (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).isOpen_inter_preimage_symm hW_open
   have hcenter_target : chartedDiagExp (I := I) g hEnorm p
         (diagExpZeroPt (I := I) p) ∈
-      (diagExpIFT (I := I) g hEnorm p).target := by
-    have h := (diagExpIFT (I := I) g hEnorm p).map_source hsrc
-    rwa [diagExpIFT_coe (I := I) g hEnorm p] at h
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).target := by
+    have h := (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).map_source hsrc
+    rwa [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p] at h
   have hcenterV : chartedDiagExp (I := I) g hEnorm p
       (diagExpZeroPt (I := I) p) ∈ V := by
     rw [hV_def]
     refine ⟨hcenter_target, ?_⟩
-    have hleft := (diagExpIFT (I := I) g hEnorm p).left_inv hsrc
-    rw [diagExpIFT_coe (I := I) g hEnorm p] at hleft
-    change (diagExpIFT (I := I) g hEnorm p).symm
+    have hleft := (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).left_inv hsrc
+    rw [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p] at hleft
+    change (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
       (chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p)) ∈ W
     rw [hleft]
     exact hcW
-  have hsymm : ContDiffOn ℝ ∞ (diagExpIFT (I := I) g hEnorm p).symm V := by
+  have hsymm : ContDiffOn ℝ ∞ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm V := by
     intro y hy
     have hxgood := hW hy.2
     obtain ⟨hxU, _hxsrc, _hxtarget, e, he⟩ := hxgood
     have hforward : ContDiffAt ℝ ∞ (chartedDiagExp (I := I) g hEnorm p)
-        ((diagExpIFT (I := I) g hEnorm p).symm y) :=
+        ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm y) :=
       hfU.contDiffAt (hU_open.mem_nhds hxU)
     have hderiv : HasFDerivAt (chartedDiagExp (I := I) g hEnorm p)
         (e : (E × E) →L[ℝ] (E × E))
-        ((diagExpIFT (I := I) g hEnorm p).symm y) := by
+        ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm y) := by
       rw [he]
       exact (hforward.differentiableAt (by simp)).hasFDerivAt
-    have hderiv_ift : HasFDerivAt (diagExpIFT (I := I) g hEnorm p)
+    have hderiv_ift : HasFDerivAt (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)
         (e : (E × E) →L[ℝ] (E × E))
-        ((diagExpIFT (I := I) g hEnorm p).symm y) := by
-      rw [diagExpIFT_coe (I := I) g hEnorm p]
+        ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm y) := by
+      rw [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
       exact hderiv
-    have hforward_ift : ContDiffAt ℝ ∞ (diagExpIFT (I := I) g hEnorm p)
-        ((diagExpIFT (I := I) g hEnorm p).symm y) := by
-      rw [diagExpIFT_coe (I := I) g hEnorm p]
+    have hforward_ift : ContDiffAt ℝ ∞ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)
+        ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm y) := by
+      rw [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
       exact hforward
-    exact ((diagExpIFT (I := I) g hEnorm p).contDiffAt_symm
+    exact ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).contDiffAt_symm
       hy.1 hderiv_ift hforward_ift).contDiffWithinAt
   refine ⟨V, hV_open, hcenterV, hsymm, ?_⟩
   intro y hy
@@ -645,7 +645,7 @@ def diagExpInv
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) : M × M → TangentBundle I M :=
   fun y => (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
-    ((diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) y))
+    ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) y))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -657,15 +657,15 @@ theorem diagExpInv_center
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     diagExpInv (I := I) g hEnorm p (p, p) = (⟨p, (0 : E)⟩ : TangentBundle I M) := by
-  have hsrc : diagExpZeroPt (I := I) p ∈ (diagExpIFT (I := I) g hEnorm p).source :=
+  have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
       (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero
   change (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
-      ((diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p)))
+      ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p)))
       = (⟨p, (0 : E)⟩ : TangentBundle I M)
-  rw [outer_center (I := I) g hEnorm p, ← diagExpIFT_coe (I := I) g hEnorm p,
-    (diagExpIFT (I := I) g hEnorm p).left_inv hsrc, inner_symm_zeroPt (I := I) p]
+  rw [outer_center (I := I) g hEnorm p, ← chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p,
+    (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).left_inv hsrc, inner_symm_zeroPt (I := I) p]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -677,14 +677,14 @@ theorem diagExpInv_contMDiffAt
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ContMDiffAt (I.prod I) I.tangent 1 (diagExpInv (I := I) g hEnorm p) (p, p) := by
-  have hsrc : diagExpZeroPt (I := I) p ∈ (diagExpIFT (I := I) g hEnorm p).source :=
+  have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
       (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero
-  have hsymm_eq : (diagExpIFT (I := I) g hEnorm p).symm =
+  have hsymm_eq : (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm =
       (chartedDiagExp_cdaOne (I := I) g hEnorm p).localInverse
         (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero := rfl
-  have hsymm_cd : ContDiffAt ℝ 1 (diagExpIFT (I := I) g hEnorm p).symm
+  have hsymm_cd : ContDiffAt ℝ 1 (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
       (chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p)) := by
     rw [hsymm_eq]
     exact (chartedDiagExp_cdaOne (I := I) g hEnorm p).to_localInverse
@@ -693,16 +693,16 @@ theorem diagExpInv_contMDiffAt
       (extChartAt (I.prod I) (p, p)) (p, p) :=
     contMDiffAt_extChartAt (I := I.prod I) (x := (p, p)) (n := 1)
   have h_mid : ContMDiffAt 𝓘(ℝ, E × E) 𝓘(ℝ, E × E) 1
-      (diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p)) := by
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p)) := by
     rw [outer_center (I := I) g hEnorm p]
     exact contMDiffAt_iff_contDiffAt.mpr hsymm_cd
-  have hpt : (diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))
+  have hpt : (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))
       = diagExpZeroPt (I := I) p := by
-    rw [outer_center (I := I) g hEnorm p, ← diagExpIFT_coe (I := I) g hEnorm p]
-    exact (diagExpIFT (I := I) g hEnorm p).left_inv hsrc
+    rw [outer_center (I := I) g hEnorm p, ← chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
+    exact (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).left_inv hsrc
   have h_inner : ContMDiffAt 𝓘(ℝ, E × E) I.tangent 1
       (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
-      ((diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))) := by
+      ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))) := by
     rw [hpt]
     have hb : range (I.tangent) = (univ : Set (E × E)) :=
       ModelWithCorners.Boundaryless.range_eq_univ
@@ -723,10 +723,10 @@ theorem diagExpInv_contMDiffAt_order
     (p : M) (n : ℕ) (hn : 1 ≤ n) :
     ContMDiffAt (I.prod I) I.tangent (n : ℕ∞) (diagExpInv (I := I) g hEnorm p) (p, p) := by
   have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
-  have hsymm_eq : (diagExpIFT (I := I) g hEnorm p).symm =
+  have hsymm_eq : (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm =
       (chartedDiagExp_contDiffAt (I := I) g hEnorm p n).localInverse
         (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) hn0 := rfl
-  have hsymm_cd : ContDiffAt ℝ (n : ℕ∞) (diagExpIFT (I := I) g hEnorm p).symm
+  have hsymm_cd : ContDiffAt ℝ (n : ℕ∞) (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
       (chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p)) := by
     rw [hsymm_eq]
     exact (chartedDiagExp_contDiffAt (I := I) g hEnorm p n).to_localInverse
@@ -735,20 +735,20 @@ theorem diagExpInv_contMDiffAt_order
       (extChartAt (I.prod I) (p, p)) (p, p) :=
     contMDiffAt_extChartAt (I := I.prod I) (x := (p, p)) (n := (n : ℕ∞))
   have h_mid : ContMDiffAt 𝓘(ℝ, E × E) 𝓘(ℝ, E × E) (n : ℕ∞)
-      (diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p)) := by
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p)) := by
     rw [outer_center (I := I) g hEnorm p]
     exact contMDiffAt_iff_contDiffAt.mpr hsymm_cd
-  have hpt : (diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))
+  have hpt : (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))
       = diagExpZeroPt (I := I) p := by
-    have hsrc : diagExpZeroPt (I := I) p ∈ (diagExpIFT (I := I) g hEnorm p).source :=
+    have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
       ContDiffAt.mem_toOpenPartialHomeomorph_source
         (chartedDiagExp_cdaOne (I := I) g hEnorm p)
         (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero
-    rw [outer_center (I := I) g hEnorm p, ← diagExpIFT_coe (I := I) g hEnorm p]
-    exact (diagExpIFT (I := I) g hEnorm p).left_inv hsrc
+    rw [outer_center (I := I) g hEnorm p, ← chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
+    exact (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).left_inv hsrc
   have h_inner : ContMDiffAt 𝓘(ℝ, E × E) I.tangent (n : ℕ∞)
       (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
-      ((diagExpIFT (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))) := by
+      ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm (extChartAt (I.prod I) (p, p) (p, p))) := by
     rw [hpt]
     have hb : range (I.tangent) = (univ : Set (E × E)) :=
       ModelWithCorners.Boundaryless.range_eq_univ
@@ -769,15 +769,15 @@ theorem diagExp_diagExpInv
     (p : M) :
     ∀ᶠ y in nhds (p, p),
       diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y) = y := by
-  have hsrc : diagExpZeroPt (I := I) p ∈ (diagExpIFT (I := I) g hEnorm p).source :=
+  have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
       (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero
   have htarget : chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p)
-      ∈ (diagExpIFT (I := I) g hEnorm p).target := by
-    have h := (diagExpIFT (I := I) g hEnorm p).map_source hsrc
-    rwa [diagExpIFT_coe (I := I) g hEnorm p] at h
-  have hev_ri := (diagExpIFT (I := I) g hEnorm p).eventually_right_inverse htarget
+      ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).target := by
+    have h := (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).map_source hsrc
+    rwa [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p] at h
+  have hev_ri := (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).eventually_right_inverse htarget
   have htend : Filter.Tendsto (extChartAt (I.prod I) (p, p)) (nhds (p, p))
       (nhds (chartedDiagExp (I := I) g hEnorm p (diagExpZeroPt (I := I) p))) := by
     rw [← outer_center (I := I) g hEnorm p]
@@ -803,13 +803,13 @@ theorem diagExp_diagExpInv
     rw [hfx]
     exact extChartAt_source_mem_nhds (I := I.prod I) (p, p)
   filter_upwards [hev1, hev_y, hev_d] with y hy1 hy2 hy3
-  have e1 : (diagExpIFT (I := I) g hEnorm p) ((diagExpIFT (I := I) g hEnorm p).symm
+  have e1 : (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p) ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
       (extChartAt (I.prod I) (p, p) y)) =
-      chartedDiagExp (I := I) g hEnorm p ((diagExpIFT (I := I) g hEnorm p).symm
+      chartedDiagExp (I := I) g hEnorm p ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
         (extChartAt (I.prod I) (p, p) y)) :=
-    congrFun (diagExpIFT_coe (I := I) g hEnorm p) _
+    congrFun (chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p) _
   rw [e1] at hy1
-  have e2 : chartedDiagExp (I := I) g hEnorm p ((diagExpIFT (I := I) g hEnorm p).symm
+  have e2 : chartedDiagExp (I := I) g hEnorm p ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
       (extChartAt (I.prod I) (p, p) y)) =
       extChartAt (I.prod I) (diagExp (I := I) g hEnorm (⟨p, (0 : E)⟩ : TangentBundle I M))
         (diagExp (I := I) g hEnorm (diagExpInv (I := I) g hEnorm p y)) := rfl
@@ -827,11 +827,11 @@ theorem diagExpInv_diagExp
     (p : M) :
     ∀ᶠ u in nhds (⟨p, (0 : E)⟩ : TangentBundle I M),
       diagExpInv (I := I) g hEnorm p (diagExp (I := I) g hEnorm u) = u := by
-  have hsrc : diagExpZeroPt (I := I) p ∈ (diagExpIFT (I := I) g hEnorm p).source :=
+  have hsrc : diagExpZeroPt (I := I) p ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
       (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl) one_ne_zero
-  have hev_li := (diagExpIFT (I := I) g hEnorm p).eventually_left_inverse hsrc
+  have hev_li := (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).eventually_left_inverse hsrc
   have htend : Filter.Tendsto
       (extChartAt I.tangent (⟨p, (0 : E)⟩ : TangentBundle I M))
       (nhds (⟨p, (0 : E)⟩ : TangentBundle I M))
@@ -854,17 +854,17 @@ theorem diagExpInv_diagExp
     (extChartAt I.tangent
       (⟨p, (0 : E)⟩ : TangentBundle I M)).left_inv hu_source
   have hforward :
-      (diagExpIFT (I := I) g hEnorm p)
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)
           (extChartAt I.tangent
             (⟨p, (0 : E)⟩ : TangentBundle I M) u) =
         extChartAt (I.prod I) (p, p) (diagExp (I := I) g hEnorm u) := by
-    rw [diagExpIFT_coe (I := I) g hEnorm p]
+    rw [chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
     simp only [chartedDiagExp, Function.comp_apply]
     rw [hinner, diagExp_zero_eq (I := I) g hEnorm p]
   rw [hforward] at hu
   change (extChartAt I.tangent
       (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
-        ((diagExpIFT (I := I) g hEnorm p).symm
+        ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
           (extChartAt (I.prod I) (p, p) (diagExp (I := I) g hEnorm u))) = u
   rw [hu, hinner]
 
@@ -955,7 +955,7 @@ theorem exists_diagonalInverse_smooth_domain
           (diagExpInv (I := I) g hEnorm p y).snd = y.2 := by
   classical
   obtain ⟨V, hV_open, hcenterV, hsymmV, hVprop⟩ :=
-    exists_diagExpIFT_symm_contDiffOn (I := I) g hEnorm p
+    exists_chartedDiagExpOpenPartialHomeomorph_symm_contDiffOn (I := I) g hEnorm p
   have hcenter_coord : extChartAt (I.prod I) (p, p) (p, p) ∈ V := by
     rw [outer_center (I := I) g hEnorm p]
     exact hcenterV
@@ -984,11 +984,11 @@ theorem exists_diagonalInverse_smooth_domain
     have houter : ContMDiffAt (I.prod I) 𝓘(ℝ, E × E) ∞
         (extChartAt (I.prod I) (p, p)) y :=
       contMDiffAt_extChartAt' (I := I.prod I) (n := ∞) hy_chsrc
-    have hmid_cd : ContDiffAt ℝ ∞ (diagExpIFT (I := I) g hEnorm p).symm
+    have hmid_cd : ContDiffAt ℝ ∞ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
         (extChartAt (I.prod I) (p, p) y) :=
       hsymmV.contDiffAt (hV_open.mem_nhds hyV)
     have hmid : ContMDiffAt 𝓘(ℝ, E × E) 𝓘(ℝ, E × E) ∞
-        (diagExpIFT (I := I) g hEnorm p).symm
+        (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
         (extChartAt (I.prod I) (p, p) y) :=
       contMDiffAt_iff_contDiffAt.mpr hmid_cd
     have hinner_target :=
@@ -996,7 +996,7 @@ theorem exists_diagonalInverse_smooth_domain
     have hinner : ContMDiffAt 𝓘(ℝ, E × E) I.tangent ∞
         (extChartAt I.tangent
           (⟨p, (0 : E)⟩ : TangentBundle I M)).symm
-        ((diagExpIFT (I := I) g hEnorm p).symm
+        ((chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).symm
           (extChartAt (I.prod I) (p, p) y)) := by
       have hwithin := contMDiffWithinAt_extChartAt_symm_target
         (I := I.tangent) (n := ∞)
@@ -1042,7 +1042,7 @@ private def diagExpHome
       open_target := isOpen_extChartAt_target _
       continuousOn_toFun := continuousOn_extChartAt _
       continuousOn_invFun := continuousOn_extChartAt_symm _ }
-  (cO.trans (diagExpIFT (I := I) g hEnorm p)).trans dO.symm
+  (cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)).trans dO.symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1098,7 +1098,7 @@ theorem exists_standardDiagonalInverseBranch
     change y ∈ (F.symm.restrOpen U hUopen).source at hy
     exact hy.2
   have hzeroIFT : diagExpZeroPt (I := I) p ∈
-      (diagExpIFT (I := I) g hEnorm p).source :=
+      (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source :=
     ContDiffAt.mem_toOpenPartialHomeomorph_source
       (chartedDiagExp_cdaOne (I := I) g hEnorm p)
       (diagExp_hasFDerivAt_zero_linearEquiv (I := I) g hEnorm p 1 le_rfl)
@@ -1107,28 +1107,28 @@ theorem exists_standardDiagonalInverseBranch
   have hu0c : u0 ∈ cO.source :=
     mem_extChartAt_source (I := I.tangent) u0
   have hc0 : cO u0 = diagExpZeroPt (I := I) p := rfl
-  have hu0mid : u0 ∈ (cO.trans (diagExpIFT (I := I) g hEnorm p)).source := by
+  have hu0mid : u0 ∈ (cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)).source := by
     rw [OpenPartialHomeomorph.trans_source]
     refine ⟨hu0c, ?_⟩
-    change cO u0 ∈ (diagExpIFT (I := I) g hEnorm p).source
+    change cO u0 ∈ (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p).source
     rw [hc0]
     exact hzeroIFT
-  have hmid0 : (cO.trans (diagExpIFT (I := I) g hEnorm p)) u0 = dO (p, p) := by
+  have hmid0 : (cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)) u0 = dO (p, p) := by
     rw [OpenPartialHomeomorph.trans_apply, hc0,
-      diagExpIFT_coe (I := I) g hEnorm p]
+      chartedDiagExpOpenPartialHomeomorph_coe (I := I) g hEnorm p]
     exact (outer_center (I := I) g hEnorm p).symm
   have hmidTarget :
-      (cO.trans (diagExpIFT (I := I) g hEnorm p)) u0 ∈ dO.symm.source := by
-    change (cO.trans (diagExpIFT (I := I) g hEnorm p)) u0 ∈ dO.target
+      (cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)) u0 ∈ dO.symm.source := by
+    change (cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)) u0 ∈ dO.target
     rw [hmid0]
     exact dO.map_source (mem_extChartAt_source (I := I.prod I) (p, p))
   have hu0F : u0 ∈ F.source := by
     change u0 ∈
-      ((cO.trans (diagExpIFT (I := I) g hEnorm p)).trans dO.symm).source
+      ((cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)).trans dO.symm).source
     rw [OpenPartialHomeomorph.trans_source]
     exact ⟨hu0mid, hmidTarget⟩
   have hF0 : F u0 = (p, p) := by
-    change dO.symm ((cO.trans (diagExpIFT (I := I) g hEnorm p)) u0) = (p, p)
+    change dO.symm ((cO.trans (chartedDiagExpOpenPartialHomeomorph (I := I) g hEnorm p)) u0) = (p, p)
     rw [hmid0]
     exact dO.left_inv (mem_extChartAt_source (I := I.prod I) (p, p))
   have hpF : (p, p) ∈ F.target := by

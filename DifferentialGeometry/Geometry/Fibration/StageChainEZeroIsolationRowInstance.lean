@@ -37,7 +37,7 @@ theorem exists_dihedralTiny_zero_block_isolation (Kj : ℕ) :
             ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.zero i.1
               ((Set.Finite.mem_toFinset _).mp i.2)).radius := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
-    exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
+    exists_stageChainWithAdjustmentBound_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
   obtain ⟨hδ, hrow⟩ := C.toStageChainWithPlanes.zeroBlock_isolation_row
   obtain ⟨i, hi, -⟩ := Set.mem_iUnion₂.mp
     ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum

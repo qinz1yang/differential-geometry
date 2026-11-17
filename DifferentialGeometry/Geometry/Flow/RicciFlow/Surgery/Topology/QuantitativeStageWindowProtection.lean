@@ -34,7 +34,7 @@ theorem exists_uniform_stage_window_protection (K : ℝ) :
           IsCompact (riemannianClosedBallOf
             (H.stageMetric (H.activeStage t) s) p (2 * r)) := by
   obtain ⟨τ, hτ, hτbound⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_uniform_backward_ball_capture K
+    DifferentialGeometry.RicciFlow.exists_uniform_backward_ball_capture K
   refine ⟨τ, hτ, ?_⟩
   intro H t p r hr hage hRm s hs
   let k := H.activeStage t

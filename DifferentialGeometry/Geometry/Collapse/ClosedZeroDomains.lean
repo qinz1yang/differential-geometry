@@ -68,7 +68,7 @@ theorem exists_zeroExitData_dihedralTiny (Kj : ℕ) :
         (∀ k, ∀ z ∈ N k, F k z = ((C.toChain.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (C.toChain.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
-    exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
+    exists_stageChainWithAdjustmentBound_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
   obtain ⟨k, hk, -⟩ := Set.mem_iUnion₂.mp
     ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum
       (dihedralTiny_mem_stratum_zero (dihedralTinyRowBeta_le h) dihedralTinyBase))

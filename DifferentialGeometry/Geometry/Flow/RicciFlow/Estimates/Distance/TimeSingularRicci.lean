@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open scoped ENNReal Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 private theorem upperRightDiniLE_of_hasDerivAt {f : ℝ → ℝ} {x d : ℝ} (h : HasDerivAt f d x) :
     UpperRightDiniLE f x d := by
@@ -156,4 +156,4 @@ theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
   rw [show T - (T - v0) = v0 by ring, show T - 1 = v1 by rw [hT]; ring] at key
   exact key
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

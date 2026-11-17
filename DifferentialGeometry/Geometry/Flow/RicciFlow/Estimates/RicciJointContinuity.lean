@@ -12,7 +12,7 @@ open Bundle Set Filter Manifold DifferentialGeometry DifferentialGeometry.RicciF
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe u uE uH
 
@@ -49,4 +49,4 @@ theorem continuous_ricci_inner_of_smooth_metricFamily
   · exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn (I := I) (M := M)
       (D := D) (K := J) _ hS.smoothMetric hJ
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

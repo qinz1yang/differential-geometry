@@ -60,7 +60,7 @@ theorem KLim.metric_inner_time_difference_le
       ‖F.S.ricciAt q x (vec2 v v)‖ ≤
         ((C / 2) * Real.exp (C * (-a))) * (F.S.base.metric 0).inner x v v :=
     hK.ricci_energy_bound_on_backward_slab ⟨hq.1.le, hq.2.le⟩ x hC v le_rfl
-  have h := DifferentialGeometry.PDE.RicciFlow.Estimates.abs_metric_inner_time_sub_le_of_ricci_bound
+  have h := DifferentialGeometry.RicciFlow.Estimates.abs_metric_inner_time_sub_le_of_ricci_bound
     F.S F.isSolution hslab hreg x v hRic hs ht
   convert h using 1
   ring

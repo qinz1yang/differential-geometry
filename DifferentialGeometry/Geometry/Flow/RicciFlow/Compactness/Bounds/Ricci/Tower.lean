@@ -94,18 +94,18 @@ def MovingShiBoundOn
 
 
 
-noncomputable def ricCL
+noncomputable def ricciRecurrenceConstant
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
   Geometry.Metric.Convergence.inverseContractionAffineRecurrenceConstant (velInvC d Bmax) (3 / 2) (velKg N Cg) c
 
 noncomputable def ricDBound
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
-  ricCL d N Bmax Cg c * (1 + velKg N Cg)
+  ricciRecurrenceConstant d N Bmax Cg c * (1 + velKg N Cg)
 
 noncomputable def ricCompC
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real) : Real × Real :=
   aNConst 2 N (ricDBound d N Bmax Cg)
-    (ricCL d N Bmax Cg (N - 1)) (velShiC N Bmax KShi)
+    (ricciRecurrenceConstant d N Bmax Cg (N - 1)) (velShiC N Bmax KShi)
 
 
 structure RicTowerCoeffs where
@@ -130,15 +130,15 @@ private theorem ricShiC_nonneg
   unfold velShiC
   positivity
 
-private theorem ricCL_nonneg
+private theorem ricciRecurrenceConstant_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
-    0 ≤ ricCL d N Bmax Cg c :=
+    0 ≤ ricciRecurrenceConstant d N Bmax Cg c :=
   Geometry.Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
 
 private theorem ricDBound_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
     0 ≤ ricDBound d N Bmax Cg c := by
-  exact mul_nonneg (ricCL_nonneg d N Bmax Cg c)
+  exact mul_nonneg (ricciRecurrenceConstant_nonneg d N Bmax Cg c)
     (by linarith [ricKg_nonneg N Cg])
 
 private theorem ricCompC_fst_nonneg
@@ -146,7 +146,7 @@ private theorem ricCompC_fst_nonneg
     (hBmax1 : 1 ≤ Bmax) (hKShi0 : 0 ≤ KShi) :
     0 ≤ (ricCompC d N Bmax Cg KShi).1 :=
   aNConst_fst_nonneg (fun c => ricDBound_nonneg d N Bmax Cg c)
-    (ricCL_nonneg d N Bmax Cg (N - 1))
+    (ricciRecurrenceConstant_nonneg d N Bmax Cg (N - 1))
     (ricShiC_nonneg hBmax1 hKShi0)
 
 private theorem ricCompC_snd_nonneg
@@ -154,7 +154,7 @@ private theorem ricCompC_snd_nonneg
     (hBmax1 : 1 ≤ Bmax) (hKShi0 : 0 ≤ KShi) :
     0 ≤ (ricCompC d N Bmax Cg KShi).2 :=
   aNConst_snd_nonneg (fun c => ricDBound_nonneg d N Bmax Cg c)
-    (ricCL_nonneg d N Bmax Cg (N - 1))
+    (ricciRecurrenceConstant_nonneg d N Bmax Cg (N - 1))
     (ricShiC_nonneg hBmax1 hKShi0)
 
 theorem ricCoeffs_nonneg
@@ -248,7 +248,7 @@ private theorem perDomain_bound
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     (velInvC (Module.finrank Real E) Bmax) (velKg N Cg) c
   have hCL0 := fun c : ℕ =>
-    ricCL_nonneg (Module.finrank Real E) N Bmax Cg c
+    ricciRecurrenceConstant_nonneg (Module.finrank Real E) N Bmax Cg c
   have haN := aN_component_bound (r₀ := 2) (rg := 2) (I := I) hwopen
     (fun a y' => e₀.localFrame basisE a y')
     (fun y' => christoffelSymbolInFrame
@@ -262,7 +262,7 @@ private theorem perDomain_bound
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     N hN (ricDBound (Module.finrank Real E) N Bmax Cg)
     (fun c => ricDBound_nonneg (Module.finrank Real E) N Bmax Cg c)
-    (ricCL (Module.finrank Real E) N Bmax Cg (N - 1))
+    (ricciRecurrenceConstant (Module.finrank Real E) N Bmax Cg (N - 1))
     (velShiC N Bmax KShi) hKShiC0
   intro g hequivW hmcd hShiPt x hx
   have hchrGw : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
@@ -356,7 +356,7 @@ private theorem perDomain_bound
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
           (fun a y' => e₀.localFrame basisE a y')) (c + 1) z) := compL2_nonneg _
-    rw [ricDBound, ricCL]
+    rw [ricDBound, ricciRecurrenceConstant]
     exact h.trans
       (mul_le_mul_of_nonneg_left (by nlinarith [hg]) (hCL0 c))
   have hDtop : ∀ z ∈ w,
@@ -375,7 +375,7 @@ private theorem perDomain_bound
             (leviCivitaConnection (I := I) gRef)
             (fun a y'' => e₀.localFrame basisE a y'')
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) (N - 1) z) ≤
-      ricCL (Module.finrank Real E) N Bmax Cg (N - 1) *
+      ricciRecurrenceConstant (Module.finrank Real E) N Bmax Cg (N - 1) *
         (1 + compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
@@ -388,7 +388,7 @@ private theorem perDomain_bound
     have h := hCLb (N - 1) g hchrGw hgsmW (Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE)
       hinvW hGinvW (fun z' hz' j h1 h2 => hgB z' hz' j h1 h2) z hz
     rw [show N - 1 + 1 = N from by omega] at h
-    simpa only [ricCL] using h
+    simpa only [ricciRecurrenceConstant] using h
   have hShiComp : ∀ z ∈ w, ∀ s : ℕ, s ≤ N →
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')

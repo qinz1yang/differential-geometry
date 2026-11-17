@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 theorem exists_uniform_backward_ball_capture (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧
@@ -139,4 +139,4 @@ theorem exists_uniform_backward_ball_capture (K : ℝ) :
   refine ⟨hstay.trans hsource, ?_⟩
   exact hcpt.of_isClosed_subset (hclosed s (2 * r)) hstay
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

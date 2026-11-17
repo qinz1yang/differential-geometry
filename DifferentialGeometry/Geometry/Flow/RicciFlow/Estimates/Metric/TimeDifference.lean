@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Estimates
+namespace DifferentialGeometry.RicciFlow.Estimates
 
 open _root_.Bundle Set
 open DifferentialGeometry.RicciFlow
@@ -62,4 +62,4 @@ theorem abs_metric_inner_time_sub_le_of_ricci_bound
   · exact hordered s hs t ht hst
   · simpa only [abs_sub_comm] using hordered t ht s hs hts
 
-end DifferentialGeometry.PDE.RicciFlow.Estimates
+end DifferentialGeometry.RicciFlow.Estimates

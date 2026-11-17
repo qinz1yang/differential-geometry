@@ -62,7 +62,7 @@ local instance FrozenOperator.tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-def pureRFrozenDirLMSummand
+def pureRiemannFrozenDirectionLinearMap
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (x : M)
@@ -85,7 +85,7 @@ noncomputable def pureRFrozenDirCLMSummand
     TangentSpace I x →L[ℝ] TensorRSSpace 0 m I x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (pureRFrozenDirLMSummand (I := I) (M := M) g m B W x i)
+  LinearMap.toContinuousLinearMap (pureRiemannFrozenDirectionLinearMap (I := I) (M := M) g m B W x i)
 
 noncomputable def pureRFrozenDirCLM
     (g : SmoothRiemannianMetric I M) (m : ℕ)
@@ -108,7 +108,7 @@ lemma pureRFrozenDirCLM_apply
   classical
   rw [pureRFrozenDirCLM, sum_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [pureRFrozenDirCLMSummand, LinearMap.coe_toContinuousLinearMap', pureRFrozenDirLMSummand,
+  rw [pureRFrozenDirCLMSummand, LinearMap.coe_toContinuousLinearMap', pureRiemannFrozenDirectionLinearMap,
     LinearMap.coe_mk, AddHom.coe_mk]
 
 noncomputable def pureRFrozenEndoFib

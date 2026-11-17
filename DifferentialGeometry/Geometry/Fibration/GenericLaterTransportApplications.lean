@@ -52,7 +52,7 @@ theorem injOn_im_markedPatch_imaginaryAxis (R ℓ : ℝ) :
   have him : z₁.im = z₂.im := h
   exact Complex.ext (hre₁.trans hre₂.symm) him
 
-theorem im_kills_realAxis_BPRE : ∀ q ∈ realAxis, Complex.imCLM q = 0 := fun _ hq =>
+theorem imCLM_eq_zero_of_mem_realAxis : ∀ q ∈ realAxis, Complex.imCLM q = 0 := fun _ hq =>
   im_eq_zero_of_mem_realAxis hq
 
 theorem adjustmentMap_injOn_and_fiber_eq_imaginaryAxis :
@@ -72,7 +72,7 @@ theorem adjustmentMap_injOn_and_fiber_eq_imaginaryAxis :
   obtain ⟨-, h2, -, h4, -⟩ := stage_two (⊤ : Submodule ℝ ℂ) realAxis le_top
     (P₃ := fun _ => 0) (ψ₃ := fun _ => 1) (fun _ => realAxis.zero_mem) hψ id univ imaginaryAxis
     (fun _ : Unit => Complex.imCLM) (fun _ : Unit => Complex.imCLM) (fun _ => 1) (fun _ => 1)
-    (fun _ => im_kills_realAxis_BPRE) (fun _ => im_kills_realAxis_BPRE)
+    (fun _ => imCLM_eq_zero_of_mem_realAxis) (fun _ => imCLM_eq_zero_of_mem_realAxis)
     (fun _ => injOn_im_markedPatch_imaginaryAxis 1 1)
   exact ⟨h2, h4⟩
 
@@ -86,7 +86,7 @@ theorem adjustmentMap_comp_injOn_and_im_eq_imaginaryAxis :
     (P₂ := fun _ => 0) (P₃ := fun _ => 0) (fun _ => realAxis.zero_mem)
     (fun _ => (⊥ : Submodule ℝ ℂ).zero_mem) (fun _ => 1) (fun _ => 1) id univ imaginaryAxis
     (fun _ : Unit => Complex.imCLM) (fun _ : Unit => Complex.imCLM) (fun _ => 1) (fun _ => 1)
-    (fun _ => im_kills_realAxis_BPRE) (fun _ => im_kills_realAxis_BPRE)
+    (fun _ => imCLM_eq_zero_of_mem_realAxis) (fun _ => imCLM_eq_zero_of_mem_realAxis)
     (fun _ => injOn_im_markedPatch_imaginaryAxis 1 1)
   exact ⟨h1, fun p => h4 () p⟩
 

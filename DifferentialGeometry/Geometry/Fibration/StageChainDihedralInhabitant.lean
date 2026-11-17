@@ -24,7 +24,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] dihedralTinyMetricSpace
 
-theorem exists_gaf02ChainEJA_row_dihedralTiny (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
+theorem exists_stageChainWithAdjustmentBound_dihedralTiny (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : StageChainWithAdjustmentBound (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h) Kj Ξ Γ S eg c cw cadj),
       0 < β₂ ∧ 0 < γc ∧ 0 < σs ∧ 0 < ζ ∧ C.x₀ = dihedralTinyBase := by
@@ -94,7 +94,7 @@ theorem exists_dihedralTiny_chainWithFineErrorAndScaleBound (Kj : ℕ) :
       0 < β₂ ∧ 0 < σs ∧ 0 < ζ ∧ C.x₀ = dihedralTinyBase ∧ c 2 < 1 / 100000 ∧
         ∀ j, S j ≤ Ξ j / 10000 := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, -, hσs, hζ, hx⟩ :=
-    exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
+    exists_stageChainWithAdjustmentBound_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hσs, hζ, hx, C.c_lt_adj, C.sigma_le_and_c_two_lt_min.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

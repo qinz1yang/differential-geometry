@@ -42,7 +42,7 @@ theorem rm04LowersRm13At_convention
         (vec3 X Y Z) :=
   h X Y Z W
 
-theorem ricciFromRm13At_rm04_first_trace_convention
+theorem ricciCompAt_ricciFromRm13At_eq_sum_invMetric_mul_rm04CompAt
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
