@@ -148,16 +148,6 @@ theorem exists_hnc_of_records :
     (by simp only [sub_add_cancel, le_refl]) w hw
   simpa only [sub_add_cancel] using h
 
-theorem lt_scale_of_age_dichotomy {θ₀ M si se ai ae : ℝ} (hθ₀ : 0 < θ₀) (hsi : 0 < si)
-    (hse : 0 < se) (haei : ae ≤ ai) (hai : ai ≤ θ₀ * si⁻¹) (hMi : M < si)
-    (hMe : ae ≤ θ₀ * se⁻¹ → M < se) : M < se := by
-  have hai' : ai ≤ θ₀ / si := by
-    rwa [div_eq_mul_inv]
-  have hMe' : ae ≤ θ₀ / se → M < se := by
-    rw [div_eq_mul_inv]
-    exact hMe
-  exact DifferentialGeometry.lt_of_le_inv_mul_dichotomy hθ₀ hsi hse haei hai' hMi hMe'
-
 theorem ObservedHistory.capCeiling_of_firstExit_sep
     {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2') {K : ℕ → RetainedCoreHistory.{u}}
@@ -362,7 +352,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep
     have hej := hact_j e he4
     have hse : 0 < ((rec' e he).static b').neck.scale := ((rec' e he).static b').neck.scale_pos
     have hM : 2 * (2 * (Qb * R n)) < ((rec' e he).static b').neck.scale :=
-      lt_scale_of_age_dichotomy hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
+      DifferentialGeometry.lt_of_le_inv_mul_dichotomy hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
         (hsep4 n i hi b hl hage) (hsep4 n e (hi.trans he) b' hej)
     have hRQ : R n ≤ Qb * R n := le_mul_of_one_le_left (hR n).le hQb1
     have h6 : 2 * (3 / r ^ 2) < ((rec' e he).static b').neck.scale := by

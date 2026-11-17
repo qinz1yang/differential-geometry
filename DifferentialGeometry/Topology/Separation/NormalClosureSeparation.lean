@@ -91,4 +91,25 @@ theorem isPreconnected_range_closedBall {V X : Type*} [NormedAddCommGroup V]
   have : PreconnectedSpace {x : V // ‖x‖ ≤ 1} := Subtype.preconnectedSpace hball
   exact isPreconnected_range hφ
 
+theorem exists_mem_diff_of_isPreconnected_image {M X : Type*} [TopologicalSpace M] [TopologicalSpace X]
+    [T2Space X] (f : M → X) {B C : Set M} (hBC : B ⊆ C) (hC : IsCompact C)
+    (hfC : ContinuousOn f C) (hA : IsOpen (f '' B)) {N : Set X} (hN : IsPreconnected N)
+    {x0 : X} (hx0 : x0 ∈ N) (hx0A : x0 ∉ f '' B) (hNA : (N ∩ f '' B).Nonempty) :
+    ∃ q ∈ C, q ∉ B ∧ f q ∈ N := by
+  by_contra hcon
+  push Not at hcon
+  have hcl : IsClosed (f '' C) := (hC.image_of_continuousOn hfC).isClosed
+  have hsub : N ⊆ f '' B ∪ (f '' C)ᶜ := by
+    intro p hp
+    by_cases hpc : p ∈ f '' C
+    · obtain ⟨q, hq, rfl⟩ := hpc
+      by_cases hqB : q ∈ B
+      · exact Or.inl ⟨q, hqB, rfl⟩
+      · exact absurd hp (hcon q hq hqB)
+    · exact Or.inr hpc
+  have hx0v : x0 ∈ (f '' C)ᶜ := (hsub hx0).resolve_left hx0A
+  obtain ⟨p, -, hpA, hpv⟩ := hN _ _ hA hcl.isOpen_compl hsub hNA ⟨x0, hx0, hx0v⟩
+  obtain ⟨q, hq, rfl⟩ := hpA
+  exact hpv ⟨q, hBC hq, rfl⟩
+
 end DifferentialGeometry.Topology

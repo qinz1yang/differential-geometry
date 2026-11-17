@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
+public import DifferentialGeometry.Geometry.Exponential.TransferField
 
 @[expose] public section
 
@@ -21,35 +22,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-section Generic
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem ckClose_of_eq_id_off (A : CkAtlas I M) {D2 : Set M} (hD2 : IsClosed D2)
-    {k : ℕ} {δ : ℝ} (hδ : 0 < δ) {Φ : M → M} (hΦ : ∀ y, y ∉ D2 → Φ y = y)
-    (h : CkCloseInAtlas A D2 k δ Φ) (D : Set M) : CkCloseInAtlas A D k δ Φ := by
-  intro i x hx hxD
-  by_cases hxD2 : (extChartAt I (A.ctr i)).symm x ∈ D2
-  · exact h i x hx hxD2
-  have htgt : x ∈ (extChartAt I (A.ctr i)).target := A.closedBall_sub i hx
-  have hsrc : (extChartAt I (A.ctr i)).symm x ∈ (extChartAt I (A.ctr i)).source :=
-    (extChartAt I (A.ctr i)).map_target htgt
-  refine ⟨by rw [hΦ _ hxD2]; exact hsrc, fun j _ => ?_⟩
-  have hev : chartDisplacement (I := I) (A.ctr i) Φ =ᶠ[𝓝 x] fun _ => (0 : E) := by
-    have h1 : ∀ᶠ y in 𝓝 x, y ∈ (extChartAt I (A.ctr i)).target :=
-      (isOpen_extChartAt_target (A.ctr i)).mem_nhds htgt
-    have h2 : ∀ᶠ y in 𝓝 x, (extChartAt I (A.ctr i)).symm y ∉ D2 :=
-      (continuousAt_extChartAt_symm'' htgt).preimage_mem_nhds
-        (hD2.isOpen_compl.mem_nhds hxD2)
-    filter_upwards [h1, h2] with y hy1 hy2
-    simp only [chartDisplacement, hΦ _ hy2, (extChartAt I (A.ctr i)).right_inv hy1, sub_self]
-  rw [(hev.iteratedFDeriv ℝ j).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
-  exact hδ
-
-end Generic
 
 theorem step_isotopy (H : FiniteVolumeHyperbolicModel.{u})
     (hchart : ∀ (A : CkAtlas (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
@@ -104,7 +76,7 @@ theorem step_isotopy (H : FiniteVolumeHyperbolicModel.{u})
     · exact hBD' (hCB (hmapC μ p hpC))
     · rw [hsupp μ p hpC]; exact hBD' hp
   have hjets' : ∀ t ∈ Icc (0 : ℝ) 1, CkCloseInAtlas A univ (k + 1) ε₀ (W t) :=
-    fun t ht => ckClose_of_eq_id_off A hD2 hε₀ (hWid t ht) (hjets t ht) univ
+    fun t ht => DifferentialGeometry.Geometry.Riemannian.Exponential.ckCloseInAtlas_of_eq_id_off A hD2 hε₀ (hWid t ht) (hjets t ht) univ
   have hW' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ (univ : Set H.Carrier), Ψ 0 t x = W t x :=
     fun t ht x _ => hW t ht x
   refine ⟨hE, fun μ => ⟨hE.comp (contMDiff_const.prodMk contMDiff_id), hbij μ⟩, h0,

@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryComp
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
 
 @[expose] public section
 
@@ -134,6 +135,18 @@ theorem exists_subseq_tendsto_diskTrace_of_normalized_energy_bound
   have hlim' := ((continuous_postcomp γ).tendsto τ).comp hlim
   change Tendsto (fun n => γ.comp (σ (φ n))) atTop (𝓝 (γ.comp τ)) at hlim'
   simpa only [htrace] using hlim'
+
+namespace DiskWeakJordanTrace
+
+theorem boundary_eq_zero_of_trace {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
+    {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
+    (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0) (θ : loopCircle) : ρ (γ θ) = 0 := by
+  obtain ⟨σ, hσ, hσtr⟩ := htr
+  obtain ⟨θ₀, rfl⟩ := hσ.surjective θ
+  have h := congrArg (fun γ' : freeLoop M => ρ (γ' θ₀)) hσtr
+  exact h ▸ hbd θ₀
+
+end DiskWeakJordanTrace
 
 end DifferentialGeometry.Geometry
 

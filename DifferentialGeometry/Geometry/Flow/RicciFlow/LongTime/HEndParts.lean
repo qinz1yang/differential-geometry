@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
+public import DifferentialGeometry.Analysis.Asymptotics.Envelope
 
 @[expose] public section
 
@@ -39,37 +40,6 @@ theorem good_mono {P : OrientedThreeStage.{u}} {g : P.Metric}
     riemannianBallOf_mono _ _ (by linarith)
   exact ⟨U, hball.trans hU, hs, he, fun k hk' p hp =>
     lt_of_lt_of_le (hk k (hk'.trans (Nat.ceil_mono hinv)) p (hball hp)) h12⟩
-
-theorem exists_envelope (τ : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ j, 0 < a j) (ha1 : ∀ j, a j ≤ 1)
-    (ha0 : Filter.Tendsto a Filter.atTop (nhds 0)) :
-    ∃ b : ℝ → ℝ, (∀ t, 0 ≤ b t) ∧ Filter.Tendsto b Filter.atTop (nhds 0) ∧
-      ∀ j, a j ≤ b (τ j) := by
-  have hbdd : ∀ t : ℝ, BddAbove (a '' {j | t ≤ τ j}) := fun t =>
-    ⟨1, by rintro x ⟨j, -, rfl⟩; exact ha1 j⟩
-  refine ⟨fun t => sSup (a '' {j | t ≤ τ j}), fun t => ?_, ?_, fun j => ?_⟩
-  · exact Real.sSup_nonneg (by rintro x ⟨j, -, rfl⟩; exact (ha j).le)
-  · refine Metric.tendsto_atTop.2 fun ε hε => ?_
-    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ha0 (ε / 2) (by linarith)
-    refine ⟨∑ j ∈ Finset.range N, |τ j| + 1, fun t ht => ?_⟩
-    have hle : sSup (a '' {j | t ≤ τ j}) ≤ ε / 2 := by
-      refine Real.sSup_le ?_ (by linarith)
-      rintro x ⟨j, hj, rfl⟩
-      have hjN : N ≤ j := by
-        by_contra hlt
-        have hmem : j ∈ Finset.range N := Finset.mem_range.2 (not_le.1 hlt)
-        have h1 : |τ j| ≤ ∑ i ∈ Finset.range N, |τ i| :=
-          Finset.single_le_sum (fun i _ => abs_nonneg (τ i)) hmem
-        have h2 := le_abs_self (τ j)
-        have h3 : t ≤ τ j := hj
-        linarith
-      have := hN j hjN
-      rw [Real.dist_eq, sub_zero, abs_of_pos (ha j)] at this
-      linarith
-    have hnn : 0 ≤ sSup (a '' {j | t ≤ τ j}) :=
-      Real.sSup_nonneg (by rintro x ⟨j, -, rfl⟩; exact (ha j).le)
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
-    linarith
-  · exact le_csSup (hbdd _) ⟨j, (le_rfl : τ j ≤ τ j), rfl⟩
 
 theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
@@ -188,7 +158,7 @@ theorem hEnd_S_of_parts {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact (div_le_one (by positivity)).2 this
   have haa0 : Filter.Tendsto aa Filter.atTop (nhds 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat.comp hnj
-  obtain ⟨b, hb, hb0, hab⟩ := exists_envelope (fun j => (S.slices j).time)
+  obtain ⟨b, hb, hb0, hab⟩ := DifferentialGeometry.Analysis.exists_envelope (fun j => (S.slices j).time)
     aa haa haa1 haa0
   refine ⟨fun t => max (βw t) (b t), fun t => lt_max_of_lt_left (hβw t), ?_, ⟨J 0, fun i hi => ?_⟩,
     fun ε R k hε hR => ?_⟩

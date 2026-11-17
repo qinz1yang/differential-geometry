@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
+public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 
 @[expose] public section
 
@@ -17,27 +18,6 @@ open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem exists_frontier_preimage {M X : Type*} [TopologicalSpace M] [TopologicalSpace X]
-    [T2Space X] (f : M → X) {B C : Set M} (hBC : B ⊆ C) (hC : IsCompact C)
-    (hfC : ContinuousOn f C) (hA : IsOpen (f '' B)) {N : Set X} (hN : IsPreconnected N)
-    {x0 : X} (hx0 : x0 ∈ N) (hx0A : x0 ∉ f '' B) (hNA : (N ∩ f '' B).Nonempty) :
-    ∃ q ∈ C, q ∉ B ∧ f q ∈ N := by
-  by_contra hcon
-  push Not at hcon
-  have hcl : IsClosed (f '' C) := (hC.image_of_continuousOn hfC).isClosed
-  have hsub : N ⊆ f '' B ∪ (f '' C)ᶜ := by
-    intro p hp
-    by_cases hpc : p ∈ f '' C
-    · obtain ⟨q, hq, rfl⟩ := hpc
-      by_cases hqB : q ∈ B
-      · exact Or.inl ⟨q, hqB, rfl⟩
-      · exact absurd hp (hcon q hq hqB)
-    · exact Or.inr hpc
-  have hx0v : x0 ∈ (f '' C)ᶜ := (hsub hx0).resolve_left hx0A
-  obtain ⟨p, -, hpA, hpv⟩ := hN _ _ hA hcl.isOpen_compl hsub hNA ⟨x0, hx0, hx0v⟩
-  obtain ⟨q, hq, rfl⟩ := hpA
-  exact hpv ⟨q, hBC hq, rfl⟩
 
 theorem isOpen_image_slice {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -190,7 +170,7 @@ theorem disjoint_fixed_radius {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨x, hx, rfl⟩ := hz
   have hzA : map i t hi x ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ :=
     ⟨x, hinv i t hi hx, rfl⟩
-  obtain ⟨q, hqC, hqB, hqN⟩ := exists_frontier_preimage (map i t hi) hBC
+  obtain ⟨q, hqC, hqB, hqN⟩ := DifferentialGeometry.Topology.exists_mem_diff_of_isPreconnected_image (map i t hi) hBC
     (isCompact_riemannianClosedBallOf (model i).complete _ _)
     ((hsm i t hi).continuousOn.mono hCU) hAopen hNconn ⟨H.basepoint, hbase, rfl⟩ hx0
     ⟨_, hzN, hzA⟩

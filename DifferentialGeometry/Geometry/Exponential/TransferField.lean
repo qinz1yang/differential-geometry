@@ -33,6 +33,28 @@ def CkCloseInAtlas (A : CkAtlas I M) (D : Set M) (k : ℕ) (δ : ℝ) (Φ : M �
       Φ ((extChartAt I (A.ctr i)).symm x) ∈ (extChartAt I (A.ctr i)).source ∧
       ∀ j ≤ k, ‖iteratedFDeriv ℝ j (chartDisplacement (I := I) (A.ctr i) Φ) x‖ < δ
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem ckCloseInAtlas_of_eq_id_off (A : CkAtlas I M) {D2 : Set M} (hD2 : IsClosed D2)
+    {k : ℕ} {δ : ℝ} (hδ : 0 < δ) {Φ : M → M} (hΦ : ∀ y, y ∉ D2 → Φ y = y)
+    (h : CkCloseInAtlas A D2 k δ Φ) (D : Set M) : CkCloseInAtlas A D k δ Φ := by
+  intro i x hx hxD
+  by_cases hxD2 : (extChartAt I (A.ctr i)).symm x ∈ D2
+  · exact h i x hx hxD2
+  have htgt : x ∈ (extChartAt I (A.ctr i)).target := A.closedBall_sub i hx
+  have hsrc : (extChartAt I (A.ctr i)).symm x ∈ (extChartAt I (A.ctr i)).source :=
+    (extChartAt I (A.ctr i)).map_target htgt
+  refine ⟨by rw [hΦ _ hxD2]; exact hsrc, fun j _ => ?_⟩
+  have hev : chartDisplacement (I := I) (A.ctr i) Φ =ᶠ[𝓝 x] fun _ => (0 : E) := by
+    have h1 : ∀ᶠ y in 𝓝 x, y ∈ (extChartAt I (A.ctr i)).target :=
+      (isOpen_extChartAt_target (A.ctr i)).mem_nhds htgt
+    have h2 : ∀ᶠ y in 𝓝 x, (extChartAt I (A.ctr i)).symm y ∉ D2 :=
+      (continuousAt_extChartAt_symm'' htgt).preimage_mem_nhds
+        (hD2.isOpen_compl.mem_nhds hxD2)
+    filter_upwards [h1, h2] with y hy1 hy2
+    simp only [chartDisplacement, hΦ _ hy2, (extChartAt I (A.ctr i)).right_inv hy1, sub_self]
+  rw [(hev.iteratedFDeriv ℝ j).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+  exact hδ
+
 omit [FiniteDimensional ℝ E] in
 theorem chartDisplacement_contDiffAt (c : M) {Φ : M → M} {O : Set M}
     (hO : IsOpen O) (hΦ : ContMDiffOn I I ∞ Φ O) {x : E}

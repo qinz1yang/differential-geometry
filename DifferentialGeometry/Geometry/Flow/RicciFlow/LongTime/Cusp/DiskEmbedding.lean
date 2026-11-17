@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ theorem interior_disjoint_trace_of_negative {M : Type*} [TopologicalSpace M] (ρ
     ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, q z ≠ γ θ := by
   intro z hz θ h
   have h1 : ρ (q z) < 0 := hneg z hz
-  rw [h, boundary_zero_of_weak_trace ρ htr hbd θ] at h1
+  rw [h, DifferentialGeometry.Geometry.DiskWeakJordanTrace.boundary_eq_zero_of_trace ρ htr hbd θ] at h1
   exact lt_irrefl 0 h1
 
 theorem diskEmbedding_of_no_transverse_self_intersection

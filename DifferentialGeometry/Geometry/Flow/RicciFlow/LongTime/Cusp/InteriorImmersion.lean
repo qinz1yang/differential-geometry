@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 
 @[expose] public section
 
@@ -54,14 +55,6 @@ theorem hessian_clauses_of_hcvx
     simp
   · exact ((hcvx x h0.le h1).2 v hv).le
 
-theorem boundary_zero_of_weak_trace {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
-    {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
-    (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0) (θ : loopCircle) : ρ (γ θ) = 0 := by
-  obtain ⟨σ, hσ, hσtr⟩ := htr
-  obtain ⟨θ₀, rfl⟩ := hσ.surjective θ
-  have h := congrArg (fun γ' : freeLoop M => ρ (γ' θ₀)) hσtr
-  exact h ▸ hbd θ₀
-
 theorem interior_immersion_of_strictly_convex_barrier
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
@@ -92,7 +85,7 @@ theorem interior_immersion_of_strictly_convex_barrier
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   obtain ⟨hbase, hcontact⟩ := hessian_clauses_of_hcvx t a ha ρ hcvx
   have hγzero : ∀ θ : loopCircle, ρ (γU θ : (postStage F.observation t).Carrier) = 0 :=
-    fun θ => boundary_zero_of_weak_trace
+    fun θ => DifferentialGeometry.Geometry.DiskWeakJordanTrace.boundary_eq_zero_of_trace
       (fun x : U => ρ (x : (postStage F.observation t).Carrier)) hMor.trace hbd θ
   have key := interior_immersion_of_completed_profile hd3 (postMetric F.observation t) a ha ρ hρ
     hbase hcontact

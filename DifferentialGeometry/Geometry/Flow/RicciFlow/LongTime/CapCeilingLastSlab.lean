@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
+public import DifferentialGeometry.Analysis.Calculus.OrderInequalities
 
 @[expose] public section
 
@@ -346,7 +347,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
     have hej : e.succ ≤ Fin.last (K n).eventCount := Fin.le_last _
     have hse : 0 < ((rec' e he).static b').neck.scale := ((rec' e he).static b').neck.scale_pos
     have hM : 2 * (2 * (Qb * R n)) < ((rec' e he).static b').neck.scale :=
-      lt_scale_of_age_dichotomy hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
+      DifferentialGeometry.lt_of_le_inv_mul_dichotomy hθ₀ hsc hse (sub_le_sub_left hae.le (t n)) hage
         (hsep4 n i hi b hl hage) (hsep4 n e (hi.trans he) b' hej)
     have hRQ : R n ≤ Qb * R n := le_mul_of_one_le_left (hR n).le hQb1
     have h6 : 2 * (3 / r ^ 2) < ((rec' e he).static b').neck.scale := by

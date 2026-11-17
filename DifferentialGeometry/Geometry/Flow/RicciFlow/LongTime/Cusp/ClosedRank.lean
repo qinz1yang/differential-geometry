@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 
 @[expose] public section
 
@@ -53,7 +54,7 @@ theorem closedDisk_immersion_of_strictly_convex_barrier
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   obtain ⟨hbase, hcontact⟩ := hessian_clauses_of_hcvx t a ha ρ hcvx
   have hγzero : ∀ θ : loopCircle, ρ (γU θ : (postStage F.observation t).Carrier) = 0 :=
-    fun θ => boundary_zero_of_weak_trace
+    fun θ => DifferentialGeometry.Geometry.DiskWeakJordanTrace.boundary_eq_zero_of_trace
       (fun x : U => ρ (x : (postStage F.observation t).Carrier)) hMor.trace hbd θ
   have key := closed_disk_immersion_of_completed_profile hd3 (postMetric F.observation t) a ha ρ hρ
     hbase hcontact

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
 
 @[expose] public section
 
@@ -64,7 +65,7 @@ theorem exists_trim_collar_of_convex_profile
   obtain ⟨⟨Q, hQ⟩, hall⟩ := closedDisk_immersion_of_strictly_convex_barrier t a ha ρ hρ hcvx γU q hsm hMor hbd
   obtain ⟨hQι, hrank⟩ := hall Q hQ
   have hγzero : ∀ θ : loopCircle, ρ (γU θ : (postStage F.observation t).Carrier) = 0 :=
-    fun θ => boundary_zero_of_weak_trace
+    fun θ => DifferentialGeometry.Geometry.DiskWeakJordanTrace.boundary_eq_zero_of_trace
       (fun x : U => ρ (x : (postStage F.observation t).Carrier)) hMor.trace hbd θ
   have hsep : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, q z ≠ γU θ := by
     intro z hz θ hqz

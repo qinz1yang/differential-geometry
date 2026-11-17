@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
+public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.Basic
 
 @[expose] public section
 
@@ -12,24 +13,6 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.RicciFlow Differ
 open scoped ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem vol_le_of_normalized {V₁ V₀ a t T c : ℝ} (hc : 0 < c) (ha : 0 ≤ a) (hat : a ≤ t)
-    (htT : t ≤ T) (hV₀ : 0 ≤ V₀) (hV₁ : 0 ≤ V₁)
-    (h : V₁ / (t + c) ^ (3 / 2 : ℝ) ≤ V₀ / (a + c) ^ (3 / 2 : ℝ)) :
-    V₁ ≤ V₀ * ((T + c) ^ (3 / 2 : ℝ) / c ^ (3 / 2 : ℝ)) := by
-  have htp : 0 < (t + c) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos (by linarith) _
-  have hap : 0 < (a + c) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos (by linarith) _
-  have hcp : 0 < c ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos hc _
-  rw [div_le_div_iff₀ htp hap] at h
-  have h1 : c ^ (3 / 2 : ℝ) ≤ (a + c) ^ (3 / 2 : ℝ) :=
-    Real.rpow_le_rpow hc.le (by linarith) (by norm_num)
-  have h2 : (t + c) ^ (3 / 2 : ℝ) ≤ (T + c) ^ (3 / 2 : ℝ) :=
-    Real.rpow_le_rpow (by linarith) (by linarith) (by norm_num)
-  rw [mul_div_assoc', le_div_iff₀ hcp]
-  have : V₁ * (a + c) ^ (3 / 2 : ℝ) ≤ V₀ * (t + c) ^ (3 / 2 : ℝ) := h
-  have hV1 : V₁ * c ^ (3 / 2 : ℝ) ≤ V₁ * (a + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h1 hV₁
-  have hV2 : V₀ * (t + c) ^ (3 / 2 : ℝ) ≤ V₀ * (T + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h2 hV₀
-  linarith
 
 theorem flowVolume_le_of_anti {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) {c a t T : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
@@ -43,7 +26,7 @@ theorem flowVolume_le_of_anti {P : OrientedThreeStage.{u}} {D : RealTimeInterval
   simp only [Real.rpow_neg hp1.le, Real.rpow_neg hp2.le] at h
   have hd : flowVolume S t / (t + c) ^ (3 / 2 : ℝ) ≤ flowVolume S a / (a + c) ^ (3 / 2 : ℝ) := by
     simpa [div_eq_mul_inv] using h
-  exact vol_le_of_normalized hc ha hat htT ENNReal.toReal_nonneg ENNReal.toReal_nonneg hd
+  exact DifferentialGeometry.Analysis.vol_le_of_normalized hc ha hat htT ENNReal.toReal_nonneg ENNReal.toReal_nonneg hd
 
 theorem history_slice_bound (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
     (hlt : H.time (Fin.last H.eventCount) < H.horizon)

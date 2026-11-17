@@ -13,6 +13,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
 public import DifferentialGeometry.Analysis.Asymptotics.ENNRealComparison
+public import DifferentialGeometry.Analysis.Asymptotics.Envelope
 public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Analysis.Asymptotics.EventuallyBounds
 public import DifferentialGeometry.Analysis.Asymptotics.EventuallyDominates
@@ -3128,6 +3129,7 @@ public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Analysis.Order.ENatSummation
 public import DifferentialGeometry.Analysis.Order.EventualBound
 public import DifferentialGeometry.Analysis.Order.Existence
+public import DifferentialGeometry.Analysis.Order.FiniteBounds
 public import DifferentialGeometry.Analysis.Order.FiniteDescent
 public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Analysis.Order.FirstExit
@@ -4787,6 +4789,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.CosBounds
 public import DifferentialGeometry.Analysis.SpecialFunctions.ExponentialBlocks
 public import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
 public import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
+public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.Basic
 public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
 public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.ZPow
 public import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.Basic
@@ -25811,6 +25814,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.Order.IntervalContinuation
 public import DifferentialGeometry.Topology.Order.IntervalCover
 public import DifferentialGeometry.Topology.Order.IntervalDistance
+public import DifferentialGeometry.Topology.Order.IntervalInduction
 public import DifferentialGeometry.Topology.Order.IntervalPush
 public import DifferentialGeometry.Topology.Order.IntervalSubgroupMonotonicity
 public import DifferentialGeometry.Topology.Order.IntervalWindow
