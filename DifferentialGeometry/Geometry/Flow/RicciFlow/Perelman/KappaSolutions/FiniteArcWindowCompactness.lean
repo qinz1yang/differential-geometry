@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteArcAncientLimit
+public import DifferentialGeometry.Analysis.TimeInterval
 
 @[expose] public section
 
@@ -91,35 +92,10 @@ theorem not_ancient_carrier_subset_openInterval {α b : Real}
   have hlow : α < α - 1 := (h hmem).1
   linarith
 
-theorem ne_openInterval_of_carrier_subset_Iic {D : RealTimeInterval}
-    (hD : D.carrier ⊆ Set.Iic 0) {α b : Real} (h0 : (0 : Real) ∈ Set.Ioo α b) :
-    D ≠ RealTimeInterval.openInterval α b 0 h0 := by
-  intro h
-  have hcarrier : (RealTimeInterval.openInterval α b 0 h0).carrier = D.carrier :=
-    (congrArg RealTimeInterval.carrier h).symm
-  refine not_openInterval_carrier_subset_ancient h0 ?_
-  rw [hcarrier]
-  exact hD
-
 theorem ne_openInterval_of_arcInterval (A : Real) (hA : 0 < A) {α b : Real}
     (h0 : (0 : Real) ∈ Set.Ioo α b) :
     arcInterval A ≠ RealTimeInterval.openInterval α b 0 h0 :=
-  ne_openInterval_of_carrier_subset_Iic (arcInterval_carrier_subset_Iic A hA) h0
-
-theorem carrier_subset_iInter_arcHorizon_subset_arcHorizon {T : Nat → Real}
-    {D : RealTimeInterval} (h : D.carrier ⊆ ⋂ m : Nat, Set.Icc (-(T m)) 0) (n : Nat) :
-    D.carrier ⊆ Set.Icc (-(T n)) 0 :=
-  h.trans (Set.iInter_subset _ n)
-
-theorem not_Icc_subset_carrier_of_carrier_subset_iInter_arcHorizon {T : Nat → Real}
-    {D : RealTimeInterval} (h : D.carrier ⊆ ⋂ m : Nat, Set.Icc (-(T m)) 0) {A : Real}
-    (hApos : 0 < A) (hA : T 0 < A) : ¬ (Set.Icc (-A) 0 ⊆ D.carrier) := by
-  intro hsub
-  have h0 : Set.Icc (-A) 0 ⊆ Set.Icc (-(T 0)) 0 :=
-    hsub.trans (carrier_subset_iInter_arcHorizon_subset_arcHorizon h 0)
-  have hmem : (-A) ∈ Set.Icc (-A) 0 := ⟨le_rfl, by linarith⟩
-  have := (h0 hmem).1
-  linarith
+  RealTimeInterval.ne_openInterval_of_carrier_subset_Iic (arcInterval_carrier_subset_Iic A hA) h0
 
 theorem eventually_arcInterval_carrier_subset_of_tendsto (T : Nat → Real)
     (hT : Tendsto T atTop atTop) (A : Real) (hA : 0 < A) :
@@ -141,20 +117,6 @@ theorem iUnion_arcWindow_carrier :
     refine Set.mem_iUnion.mpr ⟨m, ?_⟩
     rw [arcInterval_carrier (by positivity : (0 : Real) < (m : Real) + 1)]
     exact ⟨by linarith [hm], ht0⟩
-
-theorem iInter_arcHorizon_of_const (c : Real) :
-    (⋂ _n : Nat, Set.Icc (-c) 0) = Set.Icc (-c) 0 := by
-  ext t
-  simp
-
-theorem exists_nondegenerate_carrier_subset_iInter_arcHorizon_of_const (c : Real) (hc : 0 < c) :
-    ∃ D : RealTimeInterval, D.regular.Nonempty ∧
-      D.carrier ⊆ ⋂ _n : Nat, Set.Icc (-c) 0 :=
-  ⟨arcInterval c,
-    ⟨-c / 2, by
-      rw [arcInterval_regular hc]
-      exact ⟨by linarith, by linarith⟩⟩,
-    by rw [iInter_arcHorizon_of_const c, arcInterval_carrier hc]⟩
 
 structure FiniteArcFlowSeq (I : ModelWithCorners Real E H) where
   horizon : Nat → Real

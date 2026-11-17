@@ -723,6 +723,109 @@ def univ (t₀ : Real) : RealTimeInterval where
     intro t ht
     simp
 
+theorem icc_subset_carrier_closedOpen {a b : Real} (hb : (0 : Real) < b) (hab : a < b) :
+    Set.Icc (0 : Real) a ⊆ (closedOpen 0 b hb).carrier :=
+  fun _ hs => ⟨hs.1, lt_of_le_of_lt hs.2 hab⟩
+
+theorem exists_interval_Iic_subset_regular :
+    ∃ D' : RealTimeInterval, Set.Iic (0 : Real) ⊆ D'.regular :=
+  ⟨infiniteOpen 1 0 one_pos, fun t ht => by
+    change t < 1
+    exact lt_of_le_of_lt ht one_pos⟩
+
+theorem infiniteOpen_terminal_slab_regular (b : ℝ) (hb : 0 < b) :
+    (0 : ℝ) ∈ (infiniteOpen b 0 hb).regular ∧
+      ∀ {tau₂ : ℝ}, 0 < tau₂ →
+        Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ (infiniteOpen b 0 hb).regular := by
+  refine ⟨hb, ?_⟩
+  intro tau₂ htau₂ t ht
+  exact ht.2.trans hb
+
+theorem terminalTime_not_mem_regular
+    (D : RealTimeInterval)
+    (hcarrier : D.carrier = Set.Iic 0) :
+    (0 : ℝ) ∉ D.regular := by
+  intro h0
+  obtain ⟨eps, heps, hball⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds h0)
+  have hpos : (0 : ℝ) < eps / 2 := by linarith
+  have hdist : dist (eps / 2) (0 : ℝ) < eps := by
+    rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
+    linarith
+  have hreg : eps / 2 ∈ D.regular := hball hdist
+  have hmem : eps / 2 ∈ D.carrier := D.regular_subset hreg
+  rw [hcarrier] at hmem
+  exact absurd (Set.mem_Iic.mp hmem) (not_le.mpr hpos)
+
+theorem ancientTimeInterval_slab_not_regular_of_carrier
+    (D : RealTimeInterval) {tau : ℝ}
+    (hcarrier : D.carrier = Set.Iic 0) (htau : 0 < tau) :
+    ¬ (Set.Icc (0 - tau) 0 ⊆ D.regular) := by
+  intro hslab
+  exact terminalTime_not_mem_regular D hcarrier (hslab ⟨by linarith, le_rfl⟩)
+
+theorem carrier_subset_iInter_arcHorizon_subset_arcHorizon {T : Nat → Real}
+    {D : RealTimeInterval} (h : D.carrier ⊆ ⋂ m : Nat, Set.Icc (-(T m)) 0) (n : Nat) :
+    D.carrier ⊆ Set.Icc (-(T n)) 0 :=
+  h.trans (Set.iInter_subset _ n)
+
+theorem iInter_arcHorizon_of_const (c : Real) :
+    (⋂ _n : Nat, Set.Icc (-c) 0) = Set.Icc (-c) 0 := by
+  ext t
+  simp
+
+theorem exists_nondegenerate_carrier_subset_iInter_arcHorizon_of_const (c : Real) (hc : 0 < c) :
+    ∃ D : RealTimeInterval, D.regular.Nonempty ∧
+      D.carrier ⊆ ⋂ _n : Nat, Set.Icc (-c) 0 :=
+  ⟨closed (-c) 0 (by linarith),
+    ⟨-c / 2, by
+      simp only [closed]
+      exact ⟨by linarith, by linarith⟩⟩,
+    by
+      simp only [iInter_arcHorizon_of_const, closed]
+      rfl⟩
+
+theorem ne_openInterval_of_carrier_subset_Iic {D : RealTimeInterval}
+    (hD : D.carrier ⊆ Set.Iic 0) {α b : Real} (h0 : (0 : Real) ∈ Set.Ioo α b) :
+    D ≠ openInterval α b 0 h0 := by
+  intro h
+  have hb : 0 < b := h0.2
+  have hmem : b / 2 ∈ (openInterval α b 0 h0).carrier :=
+    ⟨by linarith [h0.1], by linarith⟩
+  have hmemD : b / 2 ∈ D.carrier := by
+    rw [← h] at hmem
+    exact hmem
+  exact (not_le.mpr (by linarith : (0 : ℝ) < b / 2)) (hD hmemD)
+
+theorem not_Icc_subset_carrier_of_carrier_subset_iInter_arcHorizon {T : Nat → Real}
+    {D : RealTimeInterval} (h : D.carrier ⊆ ⋂ m : Nat, Set.Icc (-(T m)) 0) {A : Real}
+    (hApos : 0 < A) (hA : T 0 < A) : ¬ (Set.Icc (-A) 0 ⊆ D.carrier) := by
+  intro hsub
+  have h0 : Set.Icc (-A) 0 ⊆ Set.Icc (-(T 0)) 0 :=
+    hsub.trans (carrier_subset_iInter_arcHorizon_subset_arcHorizon h 0)
+  have hmem : (-A) ∈ Set.Icc (-A) 0 := ⟨le_rfl, by linarith⟩
+  have := (h0 hmem).1
+  linarith
+
+theorem closedOpen_carrier_inter_Iic_leftEndpoint {T : ℝ} (hT : 0 < T) :
+    (closedOpen 0 T hT).carrier ∩ Set.Iic 0 = {0} := by
+  ext s
+  simp only [Set.mem_inter_iff, Set.mem_Iic, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨hcar, hle⟩
+    exact le_antisymm hle hcar.1
+  · rintro rfl
+    exact ⟨⟨le_rfl, hT⟩, le_rfl⟩
+
+theorem closedOpen_carrier_inter_Iic_ssubset {T t : ℝ} (hT : 0 < T)
+    (ht : t ∈ Set.Ioo 0 T) :
+    (closedOpen 0 T hT).carrier ∩ Set.Iic t ⊂
+      (closedOpen 0 T hT).carrier := by
+  refine ⟨Set.inter_subset_left, fun hsub => ?_⟩
+  have hmid : (t + T) / 2 ∈ (closedOpen 0 T hT).carrier :=
+    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hgt : t < (t + T) / 2 := by linarith [ht.2]
+  exact absurd (Set.mem_of_mem_inter_right (hsub hmid)) (not_le.mpr hgt)
+
 end RealTimeInterval
 
 end DifferentialGeometry.Geometry.Curvature

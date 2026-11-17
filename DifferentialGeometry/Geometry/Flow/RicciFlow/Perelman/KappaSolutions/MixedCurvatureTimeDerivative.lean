@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativesJetBridge
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Analysis.TimeInterval
 import all Mathlib.Algebra.MonoidAlgebra.Defs
 
 @[expose] public section
@@ -249,17 +250,6 @@ theorem mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular
     exact D.regular_subset (hsub ⟨hu.1.le,
       hu.2.trans ((Set.mem_of_mem_inter_right hs).2.trans htIoo.2.le)⟩)
 
-omit [SigmaCompactSpace M] in
-theorem closedOpen_carrier_inter_Iic_leftEndpoint {T : ℝ} (hT : 0 < T) :
-    (RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0 = {0} := by
-  ext s
-  simp only [Set.mem_inter_iff, Set.mem_Iic, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨hcar, hle⟩
-    exact le_antisymm hle hcar.1
-  · rintro rfl
-    exact ⟨⟨le_rfl, hT⟩, le_rfl⟩
-
 private theorem not_uniqueDiffWithinAt_singleton_zero :
     ¬ UniqueDiffWithinAt ℝ ({0} : Set ℝ) 0 := by
   intro h
@@ -288,7 +278,7 @@ private theorem not_uniqueDiffWithinAt_singleton_zero :
 
 theorem derivWithin_closedOpen_inter_Iic_leftEndpoint (f : ℝ → ℝ) {T : ℝ} (hT : 0 < T) :
     derivWithin f ((RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 = 0 := by
-  rw [closedOpen_carrier_inter_Iic_leftEndpoint hT]
+  rw [RealTimeInterval.closedOpen_carrier_inter_Iic_leftEndpoint hT]
   exact derivWithin_zero_of_not_uniqueDiffWithinAt not_uniqueDiffWithinAt_singleton_zero
 
 theorem derivWithin_id_closedOpen_leftEndpoint (T : ℝ) (hT : 0 < T) :
@@ -298,17 +288,6 @@ theorem derivWithin_id_closedOpen_leftEndpoint (T : ℝ) (hT : 0 < T) :
   refine ⟨derivWithin_closedOpen_inter_Iic_leftEndpoint (fun s : ℝ => s) hT, ?_⟩
   exact ((hasDerivAt_id (0 : ℝ)).hasDerivWithinAt).derivWithin
     (uniqueDiffOn_Ico (0 : ℝ) T 0 ⟨le_rfl, hT⟩)
-
-omit [SigmaCompactSpace M] in
-theorem closedOpen_carrier_inter_Iic_ssubset {T t : ℝ} (hT : 0 < T)
-    (ht : t ∈ Set.Ioo 0 T) :
-    (RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic t ⊂
-      (RealTimeInterval.closedOpen 0 T hT).carrier := by
-  refine ⟨Set.inter_subset_left, fun hsub => ?_⟩
-  have hmid : (t + T) / 2 ∈ (RealTimeInterval.closedOpen 0 T hT).carrier :=
-    ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have hgt : t < (t + T) / 2 := by linarith [ht.2]
-  exact absurd (Set.mem_of_mem_inter_right (hsub hmid)) (not_le.mpr hgt)
 
 theorem derivWithin_abs_Icc_inter_Iic_ne_derivWithin_abs_Icc :
     derivWithin (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1 ∩ Set.Iic 0) 0 ≠

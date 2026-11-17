@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SourceBallCapture
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
@@ -70,5 +72,46 @@ theorem exists_subsequence_preserves_tangentOrientation
       locally_constant := (o (f i)).locally_constant }
   obtain ⟨σ, hσ, O, hO⟩ := hmain 3 (by simp [ThreeSpace]) oN
   exact ⟨σ, hσ, ⟨O.orientation, O.locally_constant⟩, hO⟩
+
+theorem exists_oriented_subsequence_with_canonical_domains
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
+    (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
+    (C : MetricConvergenceData F)
+    (hC : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData F k)
+    (hcapture : MetricSourceCapture F)
+    (hcompact : ∀ i, IsCompact (closure (F.partialDiffeomorph i).source))
+    (hconn : ∀ i, IsConnected (F.partialDiffeomorph i).source)
+    (hnested : ∀ i,
+      closure (F.partialDiffeomorph i).source ⊆ (F.partialDiffeomorph (i + 1)).source)
+    (o : ∀ i, TangentOrientationSection (X.obj i).M) :
+    ∃ σ : ℕ → ℕ, ∃ hσ : StrictMono σ, ∃ O : TangentOrientationSection P.M,
+      StrictMono (f ∘ σ) ∧
+      (∀ k, (C.compSubseq σ hσ).domain k =
+        CanonicalMetricCompactness.canonicalSourceData (F.compSubseq σ hσ) k) ∧
+      MetricSourceCapture (F.compSubseq σ hσ) ∧
+      (∀ i, IsCompact (closure ((F.compSubseq σ hσ).partialDiffeomorph i).source)) ∧
+      (∀ i, IsConnected ((F.compSubseq σ hσ).partialDiffeomorph i).source) ∧
+      (∀ i, closure ((F.compSubseq σ hσ).partialDiffeomorph i).source ⊆
+        ((F.compSubseq σ hσ).partialDiffeomorph (i + 1)).source) ∧
+      ∀ i y, y ∈ ((F.compSubseq σ hσ).partialDiffeomorph i).source →
+        ∃ hg : Function.Bijective
+            (mfderiv ThreeModel ThreeModel ((F.compSubseq σ hσ).partialDiffeomorph i) y),
+          PreservesTangentOrientationAt O (o ((f ∘ σ) i))
+            ((F.compSubseq σ hσ).partialDiffeomorph i) y hg := by
+  obtain ⟨σ, hσ, O, hO⟩ :=
+    exists_subsequence_preserves_tangentOrientation F
+      (fun i => (hconn i).isPreconnected) o
+  refine ⟨σ, hσ, O, hf.comp hσ, ?_, ?_, fun i => hcompact (σ i),
+    fun i => hconn (σ i), ?_, hO⟩
+  · intro k
+    change MetricSourceData.compSubseq σ hσ k (C.domain (σ k)) = _
+    rw [hC (σ k)]
+    rfl
+  · intro r hr
+    exact hσ.tendsto_atTop.eventually (hcapture r hr)
+  · intro i
+    exact (hnested (σ i)).trans
+      (F.source_exhausts.subset_of_le (hσ (Nat.lt_succ_self i)))
 
 end DifferentialGeometry.Topology.Manifold

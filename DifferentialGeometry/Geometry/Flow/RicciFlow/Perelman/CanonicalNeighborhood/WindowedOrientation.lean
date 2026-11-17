@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Exhaustion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalOrientation
+public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelConvergence
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 
@@ -72,7 +73,7 @@ theorem WindowedModelWitness.orientable_limit_of_orientable_sources
   obtain ⟨sigma, hsigma, G, _, _, hconn⟩ :=
     PointedRiemannianConvergenceMaps.exists_subsequence_of_eventually_contains_compacts
       (X := X) (P := L.atTime 0) (f := phi) Psi hbasePsi hsource
-  obtain ⟨_, _, O, _⟩ := exists_subsequence_preserves_tangentOrientation G
+  obtain ⟨_, _, O, _⟩ := DifferentialGeometry.Topology.Manifold.exists_subsequence_preserves_tangentOrientation G
     (fun i => (hconn i).isPreconnected) o
   exact ⟨O⟩
 

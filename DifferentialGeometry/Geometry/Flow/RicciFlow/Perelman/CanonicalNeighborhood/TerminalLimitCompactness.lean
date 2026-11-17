@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitFrontierInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitInjectivityTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalOrientation
+public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StaircaseCompactnessReduction
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
@@ -77,7 +78,7 @@ theorem NormalizedSequence.exists_oriented_metric_compact_limit
   have hcapture := metricSourceCapture_of_metricConvergenceData P.convergence.metrics
     hreference P.limit_complete
   obtain ⟨σ, hσ, o, _, hcanonical', hcapture', hprecompact', hsourceConnected', hnested',
-      horientation⟩ := exists_oriented_subsequence_with_canonical_domains
+      horientation⟩ := DifferentialGeometry.Topology.Manifold.exists_oriented_subsequence_with_canonical_domains
     P.strictMono P.maps P.convergence.metrics hcanonical hcapture hprecompact
     hsourceConnected hnested X.orientation
   let Q := P.compSubseq σ hσ

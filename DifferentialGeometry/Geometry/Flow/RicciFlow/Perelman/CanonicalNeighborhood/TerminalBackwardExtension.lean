@@ -234,12 +234,6 @@ def FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := Topology.M
     (FlowSequence.ofPointedFlowSeq Y).atTime t = Y.atTime t :=
   rfl
 
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.ancient_carrier_window {a : ℝ} : Set.Icc a 0 ⊆ ancientTimeInterval.carrier :=
-  fun _ ht => ht.2
-
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.ancient_regular_window {a : ℝ} : Set.Ioo a 0 ⊆ ancientTimeInterval.regular :=
-  fun _ ht => ht.2
-
 def TerminalSlabBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {Y : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit Y)
     (depthBound : ℝ) : Prop :=
@@ -321,16 +315,5 @@ theorem first_backward_slab_of_terminal_limit_slab_inputs {kappa sigma : ℝ} {P
   refine ⟨epsStar, hpos, fun eps heps hle X L => ?_⟩
   obtain ⟨depthBound, hdepth, hb, _hd0, han⟩ := hI eps heps hle X L
   exact first_backward_slab_of_terminal L hdepth hb han
-
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.isCompact_closure_source_of_subset_closedBall
-    {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
-    (hcomplete : MetricComplete P)
-    (hbounded : ∀ i, ∃ R : ℝ,
-      (F.partialDiffeomorph i).source ⊆
-        riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) P.metric P.basepoint R) :
-    ∀ i, IsCompact (closure (F.partialDiffeomorph i).source) := by
-  exact _root_.DifferentialGeometry.Topology.isCompact_closure_source_of_subset_closedBall
-    (I := Topology.Manifold.ThreeSpaceModel) F hcomplete hbounded
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

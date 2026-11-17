@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalOrientation
+public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
@@ -81,7 +82,7 @@ theorem exists_noncompact_terminalLimit_of_not_boundedAtDistance
   have hcapture := metricSourceCapture_of_metricConvergenceData P.convergence.metrics
     (fun i => by rw [hcanonical i]; rfl) P.limit_complete
   obtain ⟨s, hs, o, _, hcanonical', hcapture', hcompact', hsourceconn', hnested', horientation⟩ :=
-    exists_oriented_subsequence_with_canonical_domains P.strictMono P.maps P.convergence.metrics
+    DifferentialGeometry.Topology.Manifold.exists_oriented_subsequence_with_canonical_domains P.strictMono P.maps P.convergence.metrics
       hcanonical hcapture hcompact hsourceconn hnested Y.orientation
   let Q := P.compSubseq s hs
   obtain ⟨kappa', hkappa', hnc⟩ := hnc

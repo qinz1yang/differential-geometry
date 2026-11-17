@@ -39,16 +39,6 @@ local instance ancientReducedVolumeT2 : T2Space F.M := F.t2
 local instance ancientReducedVolumeTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
 local instance ancientReducedVolumeSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-theorem not_Icc_subset_ancientTimeInterval_regular
-    {T : ℝ} (hT : T ∉ ancientTimeInterval.regular) {tau : ℝ} (htau : 0 ≤ tau) :
-    ¬ (Set.Icc (T - tau) T ⊆ ancientTimeInterval.regular) := by
-  intro hsub
-  exact hT (hsub ⟨by linarith, le_rfl⟩)
-
-theorem not_ancientTimeInterval_zero_mem_regular :
-    (0 : ℝ) ∉ ancientTimeInterval.regular := by
-  simp only [ancientTimeInterval_regular, Set.mem_Iio, lt_self_iff_false, not_false_eq_true]
-
 omit [I.Boundaryless] in
 private theorem exists_rmNormSq_le_of_isAncientKappaSolution
     {kappa C : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -155,49 +145,6 @@ theorem ancient_reducedVolume_antitone_of_exists_terminal_extension
   obtain ⟨D', S', hcover, hbase, hS'⟩ := hext
   exact ancient_reducedVolume_antitone_of_terminal_extension F hF p D' hcover S' hbase hS'
 
-theorem exists_interval_Iic_subset_regular :
-    ∃ D' : RealTimeInterval, Set.Iic (0 : ℝ) ⊆ D'.regular :=
-  ⟨RealTimeInterval.infiniteOpen 1 0 one_pos, fun t ht => by
-    change t < 1
-    exact lt_of_le_of_lt ht one_pos⟩
-
-section GaussianDensity
-
-theorem euclidean_gaussian_density_integral
-    (n : ℕ) (tau : ℝ) (htau : 0 < tau) :
-    ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) =
-      (4 * Real.pi * tau) ^ ((n : ℝ) / 2) := by
-  have hb : 0 < 1 / (4 * tau) := by positivity
-  calc
-    ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) =
-        ∫ x : EuclideanSpace ℝ (Fin n),
-          Real.exp (-(1 / (4 * tau)) * ‖x‖ ^ 2) := by
-      refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      ring_nf
-    _ = (Real.pi / (1 / (4 * tau))) ^
-        (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) / 2 : ℝ) :=
-      GaussianFourier.integral_rexp_neg_mul_sq_norm hb
-    _ = (4 * Real.pi * tau) ^ ((n : ℝ) / 2) := by
-      simp
-      field_simp
-
-theorem euclidean_gaussian_reducedDensity_integral_eq_one
-    (n : ℕ) (tau : ℝ) (htau : 0 < tau) (p : EuclideanSpace ℝ (Fin n)) :
-    (4 * Real.pi * tau) ^ (-(n : ℝ) / 2) *
-        ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x - p‖ ^ 2) / (4 * tau)) = 1 := by
-  have htrans :
-      ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x - p‖ ^ 2) / (4 * tau)) =
-        ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) := by
-    rw [← MeasureTheory.integral_add_left_eq_self
-      (fun x : EuclideanSpace ℝ (Fin n) => Real.exp (-(‖x‖ ^ 2) / (4 * tau))) (-p)]
-    refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [neg_add_eq_sub]
-  rw [htrans, euclidean_gaussian_density_integral n tau htau,
-    ← Real.rpow_add (by positivity : (0 : ℝ) < 4 * Real.pi * tau)]
-  rw [show -(n : ℝ) / 2 + (n : ℝ) / 2 = 0 by ring]
-  exact Real.rpow_zero _
-
-end GaussianDensity
 
 end TerminalExtension
 

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
@@ -186,5 +187,43 @@ theorem exists_collapsedVolumeTail_small (a : ℝ) :
     mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1))
   obtain ⟨theta, htheta, htheta1, htail⟩ := (hpos.and (hlt.and hsmall)).exists
   exact ⟨theta, htheta, htheta1.le, htail⟩
+
+section GaussianDensity
+
+theorem euclidean_gaussian_density_integral
+    (n : ℕ) (tau : ℝ) (htau : 0 < tau) :
+    ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) =
+      (4 * Real.pi * tau) ^ ((n : ℝ) / 2) := by
+  have hb : 0 < 1 / (4 * tau) := by positivity
+  calc
+    ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) =
+        ∫ x : EuclideanSpace ℝ (Fin n),
+          Real.exp (-(1 / (4 * tau)) * ‖x‖ ^ 2) := by
+      refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+      ring_nf
+    _ = (Real.pi / (1 / (4 * tau))) ^
+        (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) / 2 : ℝ) :=
+      GaussianFourier.integral_rexp_neg_mul_sq_norm hb
+    _ = (4 * Real.pi * tau) ^ ((n : ℝ) / 2) := by
+      simp
+      field_simp
+
+theorem euclidean_gaussian_reducedDensity_integral_eq_one
+    (n : ℕ) (tau : ℝ) (htau : 0 < tau) (p : EuclideanSpace ℝ (Fin n)) :
+    (4 * Real.pi * tau) ^ (-(n : ℝ) / 2) *
+        ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x - p‖ ^ 2) / (4 * tau)) = 1 := by
+  have htrans :
+      ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x - p‖ ^ 2) / (4 * tau)) =
+        ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) := by
+    rw [← MeasureTheory.integral_add_left_eq_self
+      (fun x : EuclideanSpace ℝ (Fin n) => Real.exp (-(‖x‖ ^ 2) / (4 * tau))) (-p)]
+    refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
+    simp only [neg_add_eq_sub]
+  rw [htrans, euclidean_gaussian_density_integral n tau htau,
+    ← Real.rpow_add (by positivity : (0 : ℝ) < 4 * Real.pi * tau)]
+  rw [show -(n : ℝ) / 2 + (n : ℝ) / 2 = 0 by ring]
+  exact Real.rpow_zero _
+
+end GaussianDensity
 
 end DifferentialGeometry.Analysis.Integration

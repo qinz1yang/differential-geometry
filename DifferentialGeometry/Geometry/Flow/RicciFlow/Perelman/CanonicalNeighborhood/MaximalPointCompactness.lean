@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ExpandingIntervals
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointMetricLimit
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalOrientation
+public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientConvergenceSubsequence
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
@@ -226,7 +228,7 @@ theorem maximal_point_slab_compactness_at_past_maximum
   have hGconn : ∀ i, IsPreconnected (G.partialDiffeomorph i).source :=
     fun i => (hsourceconn (co.φ i)).2
   obtain ⟨k, hk, ori, hor⟩ :=
-    exists_subsequence_preserves_tangentOrientation G hGconn (fun _ => o)
+    DifferentialGeometry.Topology.Manifold.exists_subsequence_preserves_tangentOrientation G hGconn (fun _ => o)
   let H := subsequenceMaps G k hk
   have hconvH : ConvergesOn H (flowOn ancientTimeInterval co.gInf) :=
     convergesOn_subsequence hconv hk

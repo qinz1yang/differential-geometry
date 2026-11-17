@@ -115,15 +115,6 @@ theorem ancient_reducedVolume_antitone_of_exists_terminal_slab_extension
   obtain ⟨D', S', hzero, hslab, hbase, hS'⟩ := hext
   exact ancient_reducedVolume_antitone_of_terminal_slab_extension F hF p D' hzero hslab S' hbase hS'
 
-omit [I.Boundaryless] in
-theorem infiniteOpen_terminal_slab_regular (b : ℝ) (hb : 0 < b) :
-    (0 : ℝ) ∈ (RealTimeInterval.infiniteOpen b 0 hb).regular ∧
-      ∀ {tau₂ : ℝ}, 0 < tau₂ →
-        Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ (RealTimeInterval.infiniteOpen b 0 hb).regular := by
-  refine ⟨hb, ?_⟩
-  intro tau₂ htau₂ t ht
-  exact ht.2.trans hb
-
 theorem ancient_reducedVolume_antitone_of_metric_eq_const
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)

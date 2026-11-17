@@ -85,6 +85,22 @@ def ancientTimeInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterv
 @[simp] theorem ancientTimeInterval_regular :
     ancientTimeInterval.regular = Set.Iio 0 := rfl
 
+theorem ancient_carrier_window {a : ℝ} : Set.Icc a 0 ⊆ ancientTimeInterval.carrier :=
+  fun _ ht => ht.2
+
+theorem ancient_regular_window {a : ℝ} : Set.Ioo a 0 ⊆ ancientTimeInterval.regular :=
+  fun _ ht => ht.2
+
+theorem not_Icc_subset_ancientTimeInterval_regular
+    {T : ℝ} (hT : T ∉ ancientTimeInterval.regular) {tau : ℝ} (htau : 0 ≤ tau) :
+    ¬ (Set.Icc (T - tau) T ⊆ ancientTimeInterval.regular) := by
+  intro hsub
+  exact hT (hsub ⟨by linarith, le_rfl⟩)
+
+theorem not_ancientTimeInterval_zero_mem_regular :
+    (0 : ℝ) ∉ ancientTimeInterval.regular := by
+  simp only [ancientTimeInterval_regular, Set.mem_Iio, lt_self_iff_false, not_false_eq_true]
+
 section ModelComparison
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]

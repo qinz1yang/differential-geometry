@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BadPointSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 public import DifferentialGeometry.Analysis.Pinching.Admissible
@@ -168,10 +169,6 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-theorem icc_subset_carrier_closedOpen {a b : Real} (hb : (0 : Real) < b) (hab : a < b) :
-    Set.Icc (0 : Real) a ⊆ (RealTimeInterval.closedOpen 0 b hb).carrier :=
-  fun _ hs => ⟨hs.1, lt_of_le_of_lt hs.2 hab⟩
-
 theorem eventually_selected_window_subset_carrier
     {Mi : ℕ → Type u} [∀ i, TopologicalSpace (Mi i)] [∀ i, ChartedSpace H (Mi i)]
     [∀ i, IsManifold I ∞ (Mi i)] [∀ i, IsManifold I 1 (Mi i)]
@@ -195,7 +192,7 @@ theorem eventually_selected_window_subset_carrier
   have htT : t i ≤ Tsel i := (hi.window_subset (Set.right_mem_Icc.2 hwin)).2
   exact window_subset_carrier_of_two_mul_scalar_le (I := I) (S := S i) (T := Tsel i)
     (depth := depth i) (Q := (S i).scalar (t i) (x i)) (t := t i) heps hQi hi.depth_ratio
-    hi.time_ge htT (icc_subset_carrier_closedOpen (hT i) (hTsel i)) hs hR
+    hi.time_ge htT (RealTimeInterval.icc_subset_carrier_closedOpen (hT i) (hTsel i)) hs hR
 
 end Admissibility
 

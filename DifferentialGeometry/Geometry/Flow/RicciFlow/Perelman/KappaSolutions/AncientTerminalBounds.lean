@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -60,32 +61,10 @@ local instance ancientBoundsT2 : T2Space F.M := F.t2
 private local instance ancientBoundsTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
 private local instance ancientBoundsSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-theorem terminalTime_not_mem_regular
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (hcarrier : D.carrier = Set.Iic 0) :
-    (0 : ℝ) ∉ D.regular := by
-  intro h0
-  obtain ⟨eps, heps, hball⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds h0)
-  have hpos : (0 : ℝ) < eps / 2 := by linarith
-  have hdist : dist (eps / 2) (0 : ℝ) < eps := by
-    rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
-    linarith
-  have hreg : eps / 2 ∈ D.regular := hball hdist
-  have hmem : eps / 2 ∈ D.carrier := D.regular_subset hreg
-  rw [hcarrier] at hmem
-  exact absurd (Set.mem_Iic.mp hmem) (not_le.mpr hpos)
-
 theorem ancientTimeInterval_slab_not_regular {tau : ℝ} (htau : 0 < tau) :
     ¬ (Set.Icc (0 - tau) 0 ⊆ ancientTimeInterval.regular) := by
   intro hslab
-  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.not_ancientTimeInterval_zero_mem_regular (hslab ⟨by linarith, le_rfl⟩)
-
-theorem ancientTimeInterval_slab_not_regular_of_carrier
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) {tau : ℝ}
-    (hcarrier : D.carrier = Set.Iic 0) (htau : 0 < tau) :
-    ¬ (Set.Icc (0 - tau) 0 ⊆ D.regular) := by
-  intro hslab
-  exact terminalTime_not_mem_regular D hcarrier (hslab ⟨by linarith, le_rfl⟩)
+  exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.not_ancientTimeInterval_zero_mem_regular (hslab ⟨by linarith, le_rfl⟩)
 
 omit [I.Boundaryless] in
 theorem ancientKappa_rmNormLeScalar_finrank {kappa : ℝ}

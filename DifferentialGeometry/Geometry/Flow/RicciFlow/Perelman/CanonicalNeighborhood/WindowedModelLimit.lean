@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Exhaustion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalOrientation
+public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedModelConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaFixedCompactness
@@ -135,7 +136,7 @@ theorem WindowedModelWitness.exists_blowup_limit
       exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
     obtain ⟨z, hz, hzy⟩ := hcap hy'
     exact ⟨z, hsrc hz, hzy⟩
-  obtain ⟨tau, htau, O, hO⟩ := exists_subsequence_preserves_tangentOrientation G
+  obtain ⟨tau, htau, O, hO⟩ := DifferentialGeometry.Topology.Manifold.exists_subsequence_preserves_tangentOrientation G
     (fun i => (hGconn i).isPreconnected) (fun _ => o)
   let rho := (phi ∘ sigma) ∘ tau
   have hrho : StrictMono rho := (hphi.comp hsigma).comp htau
