@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleCutFactsFromBundles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRegions
+public import DifferentialGeometry.Topology.Compactness.Opens
 
 @[expose] public section
 
@@ -68,7 +69,7 @@ theorem circleC1_compact : IsCompact circleC1 := by
 
 theorem circleCbase_compact (Z : ZeroDomains Wc) :
     IsCompact (Subtype.val ⁻¹' (cutChoice Z).C₁ : Set (cutChoice Z).circleBaseOpen) :=
-  isCompact_preimage_top circleC1_compact
+  DifferentialGeometry.Topology.isCompact_preimage_top circleC1_compact
 
 theorem circleRegion_eq (Z : ZeroDomains Wc) :
     (cutChoice Z).circleRegion =

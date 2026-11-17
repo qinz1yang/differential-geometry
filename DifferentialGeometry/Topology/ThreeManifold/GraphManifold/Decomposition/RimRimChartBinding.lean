@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartKit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
 @[expose] public section
 
@@ -619,8 +620,8 @@ theorem PreparedGraphManifoldRows.exists_handleRimCharts (Pr : PreparedGraphMani
     hFlP, hFlB, hC, hCinj, hCimm, hCP, hCU, hHmC⟩ := hrest
   have _ : Nonempty (W.pieceInterior (edgeSlab Pr.rows.edge V hV)) :=
     ⟨Hm (⟨0, by simp⟩, iccEnd false)⟩
-  obtain ⟨ι, hιs, hιv⟩ := exists_pieceInterior_partialDiffeomorph
-    (edgeSlab Pr.rows.edge V hV)
+  obtain ⟨ι, hιs, hιv⟩ := DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_pieceInterior
+    W.model (W.pieceInterior (edgeSlab Pr.rows.edge V hV))
   have hj : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model ∞
       (edgeSlabIncl Pr.rows.edge V hV) :=
     (contMDiff_inclusion (pieceInterior_edgeSlab_le Pr.rows.edge V hV)).comp

@@ -112,14 +112,6 @@ theorem chartPush_eq_self (η : ℝ) {y : Y} (hy : y ∉ c '' Metric.closedBall 
     chartPush c η y = y :=
   DifferentialGeometry.Topology.Manifold.chartPush_eq_self (n := 2) η hy
 
-theorem isOpen_chart_image_ball (hc : Metric.closedBall 0 2 ⊆ c.source) :
-    IsOpen (c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 2) :=
-  DifferentialGeometry.Topology.Manifold.isOpen_partialDiffeomorph_image_ball hc
-
-theorem isClosed_chart_image_closedBall [T2Space Y] (hc : Metric.closedBall 0 2 ⊆ c.source)
-    {r : ℝ} (hr : r ≤ 2) : IsClosed (c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) r) :=
-  DifferentialGeometry.Topology.Manifold.isClosed_partialDiffeomorph_image_closedBall hc hr
-
 theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
     (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
     (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {y : Y}

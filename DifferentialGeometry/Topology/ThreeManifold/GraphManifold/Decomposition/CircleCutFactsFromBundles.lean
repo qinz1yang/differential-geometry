@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCutFactsFromBundles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleTrivialization
 public import DifferentialGeometry.Topology.FiberBundle.Proper
+public import DifferentialGeometry.Topology.Compactness.Opens
 
 @[expose] public section
 
@@ -79,7 +80,7 @@ def circleCutFacts_ofBundles
       simp only [mem_ofPred_eq]
       exact (Subtype.val_injective.mem_set_image).symm
     exact Eq.mpr (congrArg IsCompact (by exact hset)) h
-  cbase_compact := isCompact_preimage_top R.cbase_compact
+  cbase_compact := DifferentialGeometry.Topology.isCompact_preimage_top R.cbase_compact
   saturation := hsat
 
 end CircleFacts

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
 @[expose] public section
 
@@ -30,7 +31,8 @@ theorem Rows.exists_cornerScale_safe (Rw : Rows W E)
     exact Rw.labelledTubes.rimBase_mem e
   have hc0 : Rw.labelledTubes.chart e (Rw.junctions.rimBase e.1) = 0 :=
     Rw.labelledTubes.chart_center e
-  exact exists_cornerScale (Rw.labelledTubes.chart e) hsrc hc0 (safe.cornerBase e).isOpen
+  exact DifferentialGeometry.Topology.Manifold.exists_cornerScale
+    (Rw.labelledTubes.chart e) hsrc hc0 (safe.cornerBase e).isOpen
     (safe.rimBase_mem e) zero_lt_three
 
 theorem Rows.exists_scaledCornerChart (Rw : Rows W E)

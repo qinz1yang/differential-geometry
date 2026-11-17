@@ -600,6 +600,264 @@ theorem not_mem_interior_range_of_isBoundaryPoint
 
 end BoundaryRange
 
+section HalfSpaceEntering
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+
+theorem halfSpace_entering [CompleteSpace E] {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f : E → F}
+    {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {O : Set E} {x₀ : E} (hO : IsOpen O) (hx₀O : x₀ ∈ O)
+    (hx₀ : ℓ x₀ = 0) (hf : ∀ x ∈ O, 0 ≤ ℓ x → HasFDerivWithinAt f (f' x) ({x | 0 ≤ ℓ x} ∩ O) x)
+    (hf' : ContinuousWithinAt f' ({x | 0 ≤ ℓ x} ∩ O) x₀) (hA : f' x₀ = A) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ y in 𝓝 (f x₀), ε * ‖y - f x₀‖ < ℓ (A.symm (y - f x₀)) →
+      ∃ x ∈ O, 0 < ℓ x ∧ f x = y := by
+  set S : Set E := {x | 0 ≤ ℓ x} with hS
+  have hSc : Convex ℝ S := convex_halfSpace_ge (ℓ : E →ₗ[ℝ] ℝ).isLinear 0
+  have hn0 : n ≠ 0 := by
+    rintro rfl
+    simp at hn
+  set N : ℝ := ‖(A.symm : F →L[ℝ] E)‖ with hN
+  have hNpos : 0 < N := by
+    refine norm_pos_iff.mpr fun h => hn0 ?_
+    have := congrArg (fun L : F →L[ℝ] E => L (A n)) h
+    simpa using this
+  have hl0 : 0 ≤ ‖ℓ‖ := norm_nonneg _
+  set L : ℝ := 1 + ‖ℓ‖ * ‖n‖ with hL
+  have hL1 : 1 ≤ L := le_add_of_nonneg_right (mul_nonneg (norm_nonneg ℓ) (norm_nonneg n))
+  have hLpos : 0 < L := zero_lt_one.trans_le hL1
+  set c : ℝ := min (N⁻¹ / 2) (ε / (2 * ‖ℓ‖ * N ^ 2 + 1)) with hc
+  have hcpos : 0 < c := lt_min (by positivity) (by positivity)
+  have hcN : c ≤ N⁻¹ / 2 := min_le_left _ _
+  have hNc : N * c ≤ 1 / 2 := by
+    have h := mul_le_mul_of_nonneg_left hcN hNpos.le
+    rwa [mul_div_assoc', mul_inv_cancel₀ hNpos.ne'] at h
+  have hcε : 2 * ‖ℓ‖ * N ^ 2 * c ≤ ε := by
+    have h1 : c ≤ ε / (2 * ‖ℓ‖ * N ^ 2 + 1) := min_le_right _ _
+    have h2 : c * (2 * ‖ℓ‖ * N ^ 2 + 1) ≤ ε := by
+      rwa [le_div_iff₀ (by positivity)] at h1
+    calc 2 * ‖ℓ‖ * N ^ 2 * c ≤ (2 * ‖ℓ‖ * N ^ 2 + 1) * c :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hcpos.le
+      _ = c * (2 * ‖ℓ‖ * N ^ 2 + 1) := mul_comm _ _
+      _ ≤ ε := h2
+  set ε' : ℝ := c / L with hε'
+  have hε'pos : 0 < ε' := div_pos hcpos hLpos
+  obtain ⟨r₀, hr₀, hr₀O⟩ := Metric.isOpen_iff.mp hO x₀ hx₀O
+  obtain ⟨r₁, hr₁, hr₁d⟩ := Metric.continuousWithinAt_iff.mp hf' ε' hε'pos
+  set r' : ℝ := min r₀ r₁ with hr'
+  have hr'pos : 0 < r' := lt_min hr₀ hr₁
+  have hballO : ball x₀ r' ⊆ O := (_root_.Metric.ball_subset_ball (min_le_left _ _)).trans hr₀O
+  have hmv : ∀ x ∈ S ∩ ball x₀ r', ∀ y ∈ S ∩ ball x₀ r',
+      ‖f y - f x - (A : E →L[ℝ] F) (y - x)‖ ≤ ε' * ‖y - x‖ := by
+    intro x hx y hy
+    refine Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le' (f' := f') (φ := (A : E →L[ℝ] F))
+      (fun z hz => (hf z (hballO hz.2) hz.1).mono
+        (fun w hw => ⟨hw.1, hballO hw.2⟩)) (fun z hz => ?_)
+      (hSc.inter (convex_ball x₀ r')) hx hy
+    rw [← hA, ← dist_eq_norm]
+    exact (hr₁d ⟨hz.1, hballO hz.2⟩ (lt_of_lt_of_le (mem_ball.mp hz.2) (min_le_right _ _))).le
+  let π : E → E := fun x => x - min (ℓ x) 0 • n
+  have hπℓ : ∀ x, ℓ (π x) = max (ℓ x) 0 := by
+    intro x
+    simp only [π, map_sub, map_smul, hn, smul_eq_mul, mul_one]
+    rcases le_total (ℓ x) 0 with h | h
+    · rw [min_eq_left h, max_eq_right h, sub_self]
+    · rw [min_eq_right h, max_eq_left h, sub_zero]
+  have hπS : ∀ x, π x ∈ S := fun x => by
+    change 0 ≤ ℓ (π x)
+    rw [hπℓ]
+    exact le_max_right _ _
+  have hπlip : ∀ x y, ‖π x - π y‖ ≤ L * ‖x - y‖ := by
+    intro x y
+    have hmin : |min (ℓ x) 0 - min (ℓ y) 0| ≤ ‖ℓ‖ * ‖x - y‖ := by
+      refine (abs_min_sub_min_le_max _ _ _ _).trans ?_
+      rw [sub_self, abs_zero, max_eq_left (abs_nonneg _), ← map_sub]
+      exact (Real.norm_eq_abs _).symm.le.trans (ℓ.le_opNorm _)
+    have heq : π x - π y = (x - y) - (min (ℓ x) 0 - min (ℓ y) 0) • n := by
+      simp only [π, sub_smul]
+      abel
+    rw [heq]
+    calc ‖(x - y) - (min (ℓ x) 0 - min (ℓ y) 0) • n‖
+        ≤ ‖x - y‖ + |min (ℓ x) 0 - min (ℓ y) 0| * ‖n‖ := by
+          refine (norm_sub_le _ _).trans ?_
+          rw [norm_smul, Real.norm_eq_abs]
+      _ ≤ ‖x - y‖ + ‖ℓ‖ * ‖x - y‖ * ‖n‖ :=
+          add_le_add le_rfl (mul_le_mul_of_nonneg_right hmin (norm_nonneg n))
+      _ = L * ‖x - y‖ := by rw [hL]; ring
+  have hπx₀ : π x₀ = x₀ := by
+    simp only [π, hx₀, min_self, zero_smul, sub_zero]
+  set r : ℝ := r' / L with hr
+  have hrpos : 0 < r := div_pos hr'pos hLpos
+  have hπball : ∀ x ∈ ball x₀ r, π x ∈ ball x₀ r' := by
+    intro x hx
+    rw [mem_ball, dist_eq_norm, ← hπx₀]
+    calc ‖π x - π x₀‖ ≤ L * ‖x - x₀‖ := hπlip x x₀
+      _ < L * r := mul_lt_mul_of_pos_left (by
+          rw [← dist_eq_norm]
+          exact mem_ball.mp hx) hLpos
+      _ = r' := by rw [hr, mul_comm, div_mul_cancel₀ _ hLpos.ne']
+  have hrr' : r ≤ r' := by
+    rw [hr, div_le_iff₀ hLpos]
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hL1 hr'pos.le
+  let G : E → F := fun x => f (π x) + min (ℓ x) 0 • (A : E →L[ℝ] F) n
+  have hGx₀ : G x₀ = f x₀ := by
+    simp only [G, hπx₀, hx₀, min_self, zero_smul, add_zero]
+  have happrox : ApproximatesLinearOn G (A : E →L[ℝ] F) (ball x₀ r) ⟨c, hcpos.le⟩ := by
+    intro x hx y hy
+    have hAxy : (A : E →L[ℝ] F) (x - y) = (A : E →L[ℝ] F) (π x - π y) +
+        (min (ℓ x) 0 - min (ℓ y) 0) • (A : E →L[ℝ] F) n := by
+      rw [← map_smul, ← map_add]
+      congr 1
+      simp only [π, sub_smul]
+      abel
+    have hkey : G x - G y - (A : E →L[ℝ] F) (x - y) =
+        f (π x) - f (π y) - (A : E →L[ℝ] F) (π x - π y) := by
+      rw [hAxy]
+      simp only [G, sub_smul]
+      abel
+    rw [hkey]
+    change _ ≤ c * ‖x - y‖
+    calc ‖f (π x) - f (π y) - (A : E →L[ℝ] F) (π x - π y)‖ ≤ ε' * ‖π x - π y‖ :=
+          hmv _ ⟨hπS y, hπball y hy⟩ _ ⟨hπS x, hπball x hx⟩
+      _ ≤ ε' * (L * ‖x - y‖) :=
+          mul_le_mul_of_nonneg_left (hπlip x y) hε'pos.le
+      _ = c * ‖x - y‖ := by
+          rw [← mul_assoc, hε', div_mul_cancel₀ _ hLpos.ne']
+  set ρ : ℝ := r / 2 with hρ
+  have hρpos : 0 < ρ := div_pos hrpos zero_lt_two
+  have hsub : closedBall x₀ ρ ⊆ ball x₀ r :=
+    closedBall_subset_ball (by linarith only [hρ, hrpos])
+  have hsurj := happrox.surjOn_closedBall_of_nonlinearRightInverse A.toNonlinearRightInverse
+    hρpos.le hsub
+  change SurjOn G (closedBall x₀ ρ) (closedBall (G x₀) ((N⁻¹ - c) * ρ)) at hsurj
+  rw [hGx₀] at hsurj
+  have hκ : 0 < (N⁻¹ - c) * ρ := by
+    have hgap : 0 < N⁻¹ - c := by linarith only [hcN, inv_pos.mpr hNpos]
+    exact mul_pos hgap hρpos
+  filter_upwards [ball_mem_nhds (f x₀) hκ] with y hyb hcone
+  obtain ⟨x, hx, hGx⟩ := hsurj (ball_subset_closedBall hyb)
+  have hxr : x ∈ ball x₀ r := hsub hx
+  have hxO : x ∈ O := hballO (_root_.Metric.ball_subset_ball hrr' hxr)
+  have hx₀r : x₀ ∈ ball x₀ r := mem_ball_self hrpos
+  have hd : ‖(y - f x₀) - (A : E →L[ℝ] F) (x - x₀)‖ ≤ c * ‖x - x₀‖ := by
+    have h := happrox x hxr x₀ hx₀r
+    rw [hGx, hGx₀] at h
+    exact h
+  obtain ⟨-, hest⟩ := halfSpace_cone_estimate (ℓ := ℓ) hcpos.le hNc hd
+  have hlow := (abs_le.mp hest).2
+  have hcd : 2 * ‖ℓ‖ * N ^ 2 * c * ‖y - f x₀‖ ≤ ε * ‖y - f x₀‖ :=
+    mul_le_mul_of_nonneg_right hcε (norm_nonneg _)
+  have hℓx : 0 < ℓ x := by
+    have : 0 < ℓ (x - x₀) := by linarith only [hcone, hlow, hcd]
+    rwa [map_sub, hx₀, sub_zero] at this
+  refine ⟨x, hxO, hℓx, ?_⟩
+  rw [← hGx]
+  simp only [G, π, min_eq_right hℓx.le, zero_smul, sub_zero, add_zero]
+
+theorem not_pos_pos_of_entering {y₀ : F} {SA SB : Set F} {κA κB : F →L[ℝ] ℝ}
+    (hA : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κA (y - y₀) → y ∈ SA)
+    (hB : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κB (y - y₀) → y ∈ SB)
+    (hAB : Disjoint SA SB) {w : F} (hwA : 0 < κA w) : κB w ≤ 0 := by
+  by_contra hwB
+  push Not at hwB
+  have hw0 : w ≠ 0 := by
+    rintro rfl
+    simp at hwA
+  have hwn : 0 < ‖w‖ := norm_pos_iff.mpr hw0
+  have hpath : Tendsto (fun t : ℝ => y₀ + t • w) (𝓝[>] 0) (𝓝 y₀) := by
+    have hc : Continuous (fun t : ℝ => y₀ + t • w) := by fun_prop
+    have h0 := hc.tendsto 0
+    simp only [zero_smul, add_zero] at h0
+    exact h0.mono_left nhdsWithin_le_nhds
+  have hεA : 0 < κA w / (2 * ‖w‖) := by positivity
+  have hεB : 0 < κB w / (2 * ‖w‖) := by positivity
+  obtain ⟨t, ⟨htA, htB⟩, ht⟩ := (((hpath.eventually (hA _ hεA)).and
+    (hpath.eventually (hB _ hεB))).and self_mem_nhdsWithin).exists
+  have ht0 : 0 < t := ht
+  have hsub : y₀ + t • w - y₀ = t • w := by abel
+  have hnorm : ‖t • w‖ = t * ‖w‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht0]
+  rw [hsub, hnorm, map_smul, smul_eq_mul] at htA htB
+  have hkA : κA w / (2 * ‖w‖) * (t * ‖w‖) < t * κA w := by
+    field_simp
+    nlinarith
+  have hkB : κB w / (2 * ‖w‖) * (t * ‖w‖) < t * κB w := by
+    field_simp
+    nlinarith
+  exact Set.disjoint_left.mp hAB (htA hkA) (htB hkB)
+
+private theorem exists_neg_mul_of_not_pos_pos {κA κB : F →L[ℝ] ℝ} (hκB : κB ≠ 0) (hA0 : κA ≠ 0)
+    (h : ∀ w, 0 < κA w → κB w ≤ 0) : ∃ c : ℝ, 0 < c ∧ ∀ w, κB w = -(c * κA w) := by
+  obtain ⟨v, hv⟩ : ∃ v, κA v ≠ 0 := by
+    by_contra hc
+    apply hA0
+    ext v
+    by_contra hv
+    exact hc ⟨v, by simpa using hv⟩
+  set w₀ : F := (κA v)⁻¹ • v with hw₀
+  have hw₀1 : κA w₀ = 1 := by simp [w₀, hv]
+  have hker : ∀ w', κA w' = 0 → κB w' = 0 := by
+    intro w' hw'
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hneg | hpos
+    · set t : ℝ := (|κB w₀| + 1) / (-κB w')
+      have ht : 0 < t := div_pos (by positivity) (by linarith)
+      have h1 : 0 < κA (w₀ - t • w') := by simp [hw₀1, hw']
+      have h2 := h _ h1
+      have h3 : κB (w₀ - t • w') = κB w₀ + (|κB w₀| + 1) := by
+        simp only [map_sub, map_smul, smul_eq_mul, t]
+        field_simp
+        ring
+      rw [h3] at h2
+      linarith [neg_abs_le (κB w₀)]
+    · set t : ℝ := (|κB w₀| + 1) / κB w'
+      have ht : 0 < t := div_pos (by positivity) hpos
+      have h1 : 0 < κA (w₀ + t • w') := by simp [hw₀1, hw']
+      have h2 := h _ h1
+      have h3 : κB (w₀ + t • w') = κB w₀ + (|κB w₀| + 1) := by
+        simp only [map_add, map_smul, smul_eq_mul, t]
+        field_simp
+      rw [h3] at h2
+      linarith [neg_abs_le (κB w₀)]
+  have hform : ∀ w, κB w = κA w * κB w₀ := by
+    intro w
+    have h0 : κA (w - κA w • w₀) = 0 := by simp [hw₀1]
+    have h1 := hker _ h0
+    simp only [map_sub, map_smul, smul_eq_mul] at h1
+    linarith
+  have hle : κB w₀ ≤ 0 := h w₀ (by rw [hw₀1]; exact one_pos)
+  have hne : κB w₀ ≠ 0 := by
+    intro h0
+    apply hκB
+    ext w
+    simp [hform w, h0]
+  refine ⟨-κB w₀, by
+    rcases lt_or_eq_of_le hle with hl | he
+    · linarith
+    · exact absurd he hne, fun w => ?_⟩
+  rw [hform w]
+  ring
+
+theorem false_of_entering_entering_frequently {y₀ : F} {SA SB SC : Set F}
+    {κA κB : F →L[ℝ] ℝ} (hκA : κA ≠ 0) (hκB : κB ≠ 0)
+    (hA : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κA (y - y₀) → y ∈ SA)
+    (hB : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κB (y - y₀) → y ∈ SB)
+    (hC : ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < |κA (y - y₀)| ∧ y ∈ SC)
+    (hAB : Disjoint SA SB) (hAC : Disjoint SA SC) (hBC : Disjoint SB SC) : False := by
+  obtain ⟨c, hc, hBA⟩ := exists_neg_mul_of_not_pos_pos hκB hκA
+    (fun w hw => not_pos_pos_of_entering hA hB hAB hw)
+  obtain ⟨ε, hε, hfr⟩ := hC
+  obtain ⟨y, ⟨hyC1, hyC2⟩, hyA, hyB⟩ :=
+    (hfr.and_eventually ((hA ε hε).and (hB (c * ε) (by positivity)))).exists
+  rcases le_or_gt 0 (κA (y - y₀)) with hpos | hneg
+  · rw [abs_of_nonneg hpos] at hyC1
+    exact Set.disjoint_left.mp hAC (hyA hyC1) hyC2
+  · rw [abs_of_neg hneg] at hyC1
+    have : c * ε * ‖y - y₀‖ < κB (y - y₀) := by
+      rw [hBA]
+      nlinarith
+    exact Set.disjoint_left.mp hBC (hyB this) hyC2
+
+end HalfSpaceEntering
+
 
 section BallComplementBoundary
 

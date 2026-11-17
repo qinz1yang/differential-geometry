@@ -82,42 +82,27 @@ theorem MetricSmoothUpTo.rescale {g : ℝ → P.Metric} {J J' : Set ℝ}
     change μ⁻¹ * A (μ * s, x) i j = _
     rw [hEq (μ * s) ⟨hs.1, hJ hs.2⟩ x hx i j, scaleMetric_inner]
 
-theorem preimage_Ico_scale (a b μ : ℝ) (hμ : 0 < μ) :
-    Ico (a / μ) (b / μ) = {t | μ * t ∈ Ico a b} := by
-  ext t
-  simp only [mem_Ico, mem_ofPred_eq, div_le_iff₀ hμ, lt_div_iff₀ hμ, mul_comm t μ]
-
-theorem preimage_Ioo_scale (a b μ : ℝ) (hμ : 0 < μ) :
-    Ioo (a / μ) (b / μ) = {t | μ * t ∈ Ioo a b} := by
-  ext t
-  simp only [mem_Ioo, mem_ofPred_eq, div_lt_iff₀ hμ, lt_div_iff₀ hμ, mul_comm t μ]
-
-theorem preimage_Icc_scale (a b μ : ℝ) (hμ : 0 < μ) :
-    Icc (a / μ) (b / μ) = {t | μ * t ∈ Icc a b} := by
-  ext t
-  simp only [mem_Icc, mem_ofPred_eq, div_le_iff₀ hμ, le_div_iff₀ hμ, mul_comm t μ]
-
 def IncomingSlab.rescale {a b : ℝ} (G : P.IncomingSlab a b) (μ : ℝ) (hμ : 0 < μ) :
     P.IncomingSlab (a / μ) (b / μ) where
   lt := div_lt_div_of_pos_right G.lt hμ
   flow := scaledFlow G.flow μ hμ _
   equation := scaledFlow_equation G.equation μ hμ
-    (preimage_Ico_scale a b μ hμ) (preimage_Ioo_scale a b μ hμ)
+    (Set.preimage_const_mul_Ico₀ a b hμ).symm (Set.preimage_const_mul_Ioo₀ a b hμ).symm
   smoothUpTo := by
     simpa only [scaledFlow_metric_eq] using G.smoothUpTo.rescale μ hμ
       (show MapsTo (fun t => μ * t) (Ico (a / μ) (b / μ)) (Ico a b) from
-        fun t ht => by rwa [preimage_Ico_scale a b μ hμ] at ht)
+        fun t ht => by rwa [← Set.preimage_const_mul_Ico₀ a b hμ] at ht)
 
 def ClosedSlab.rescale {a b : ℝ} (G : P.ClosedSlab a b) (μ : ℝ) (hμ : 0 < μ) :
     P.ClosedSlab (a / μ) (b / μ) where
   lt := div_lt_div_of_pos_right G.lt hμ
   flow := scaledFlow G.flow μ hμ _
   equation := scaledFlow_equation G.equation μ hμ
-    (preimage_Icc_scale a b μ hμ) (preimage_Ioo_scale a b μ hμ)
+    (Set.preimage_const_mul_Icc₀ a b hμ).symm (Set.preimage_const_mul_Ioo₀ a b hμ).symm
   smoothUpTo := by
     simpa only [scaledFlow_metric_eq] using G.smoothUpTo.rescale μ hμ
       (show MapsTo (fun t => μ * t) (Icc (a / μ) (b / μ)) (Icc a b) from
-        fun t ht => by rwa [preimage_Icc_scale a b μ hμ] at ht)
+        fun t ht => by rwa [← Set.preimage_const_mul_Icc₀ a b hμ] at ht)
 
 @[simp] theorem IncomingSlab.rescale_metric {a b : ℝ} (G : P.IncomingSlab a b)
     (μ : ℝ) (hμ : 0 < μ) (t : ℝ) :
@@ -154,7 +139,7 @@ theorem IncomingSlab.rescale_terminalRegularRegion {a b : ℝ} (G : P.IncomingSl
   constructor
   · rintro ⟨U, hU, hx, d, hd, K, hK, hbound⟩
     have hd' : μ * d ∈ Ico a b := by
-      rwa [preimage_Ico_scale a b μ hμ] at hd
+      rwa [← Set.preimage_const_mul_Ico₀ a b hμ] at hd
     refine ⟨U, hU, hx, μ * d, hd', K / μ, div_nonneg hK hμ.le, ?_⟩
     intro y hy t ht
     have ht' : t / μ ∈ Ico d (b / μ) := by
@@ -172,7 +157,7 @@ theorem IncomingSlab.rescale_terminalRegularRegion {a b : ℝ} (G : P.IncomingSl
     intro y hy t ht
     rw [rescale_riemannNorm]
     have ht' : μ * t ∈ Ico d b := by
-      rwa [preimage_Ico_scale d b μ hμ] at ht
+      rwa [← Set.preimage_const_mul_Ico₀ d b hμ] at ht
     exact mul_le_mul_of_nonneg_left (hbound y hy (μ * t) ht') hμ.le
 
 theorem IncomingSlab.rescale_terminalRegularOpen {a b : ℝ} (G : P.IncomingSlab a b)
@@ -204,7 +189,7 @@ theorem IncomingSlab.TerminalLimitMetric.rescale_converges {a b : ℝ}
     (div_lt_div_iff_of_pos_right hμ).mpr hd.2⟩, ?_⟩
   intro t ht x hx
   have ht' : μ * t ∈ Ioo d b := by
-    rwa [preimage_Ioo_scale d b μ hμ] at ht
+    rwa [← Set.preimage_const_mul_Ioo₀ d b hμ] at ht
   rw [IncomingSlab.rescale_metric, restrictOpen_scaleMetric,
     DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_scale_all, inv_inv]
   exact (mul_lt_mul_of_pos_left (hbound (μ * t) ht' x hx) hw).trans_eq

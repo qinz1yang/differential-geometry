@@ -161,4 +161,38 @@ theorem continuous_partialDiffeomorphChartRadius [T2Space Y]
         rw [ite_eq_right hin']
     exact continuousAt_const.congr_of_eventuallyEq hev
 
+section CornerScale
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem exists_cornerScale (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ) M (ℝ × ℝ) ∞) {c : M}
+    (hc : c ∈ κ.source) (hc0 : κ c = 0) {O : Set M} (hO : IsOpen O) (hcO : c ∈ O) {r : ℝ}
+    (hr : 0 < r) :
+    ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ → ∀ v : ℝ × ℝ, |v.1| ≤ r → |v.2| ≤ r →
+      l • v ∈ κ.target ∧ κ.toPartialEquiv.symm (l • v) ∈ O := by
+  have h0 : (0 : ℝ × ℝ) ∈ κ.target := hc0 ▸ κ.map_source hc
+  have hsymm0 : κ.toPartialEquiv.symm 0 = c := by
+    rw [← hc0]
+    exact κ.toPartialEquiv.left_inv hc
+  have hnhds : κ.target ∩ κ.toPartialEquiv.symm ⁻¹' O ∈ 𝓝 (0 : ℝ × ℝ) := by
+    refine Filter.inter_mem (κ.open_target.mem_nhds h0) ?_
+    have hca : ContinuousAt κ.toPartialEquiv.symm 0 :=
+      (κ.symm.contMDiffOn.continuousOn).continuousAt (κ.open_target.mem_nhds h0)
+    exact hca.preimage_mem_nhds (hO.mem_nhds (hsymm0 ▸ hcO))
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hnhds
+  refine ⟨ε / (2 * r), div_pos hε (by positivity), fun l hl hll v hv1 hv2 => ?_⟩
+  have hnorm : ‖l • v‖ < ε := by
+    rw [norm_smul, Real.norm_of_nonneg hl.le]
+    have hv : ‖v‖ ≤ r := by
+      rw [Prod.norm_def]
+      exact max_le (by rw [Real.norm_eq_abs]; exact hv1) (by rw [Real.norm_eq_abs]; exact hv2)
+    calc l * ‖v‖ ≤ ε / (2 * r) * r := mul_le_mul hll hv (norm_nonneg _) (by positivity)
+      _ = ε / 2 := by field_simp
+      _ < ε := half_lt_self hε
+  have hmem := hball (mem_ball_zero_iff.mpr hnorm)
+  exact ⟨hmem.1, hmem.2⟩
+
+end CornerScale
+
 end DifferentialGeometry.Topology.Manifold

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
+public import DifferentialGeometry.Topology.Manifold.BallComplement
 
 @[expose] public section
 
@@ -17,115 +18,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-section Abstract
-
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem not_pos_pos_of_entering {y₀ : F} {SA SB : Set F} {κA κB : F →L[ℝ] ℝ}
-    (hA : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κA (y - y₀) → y ∈ SA)
-    (hB : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κB (y - y₀) → y ∈ SB)
-    (hAB : Disjoint SA SB) {w : F} (hwA : 0 < κA w) : κB w ≤ 0 := by
-  by_contra hwB
-  push Not at hwB
-  have hw0 : w ≠ 0 := by
-    rintro rfl
-    simp at hwA
-  have hwn : 0 < ‖w‖ := norm_pos_iff.mpr hw0
-  have hpath : Tendsto (fun t : ℝ => y₀ + t • w) (𝓝[>] 0) (𝓝 y₀) := by
-    have hc : Continuous (fun t : ℝ => y₀ + t • w) := by fun_prop
-    have h0 := hc.tendsto 0
-    simp only [zero_smul, add_zero] at h0
-    exact h0.mono_left nhdsWithin_le_nhds
-  have hεA : 0 < κA w / (2 * ‖w‖) := by positivity
-  have hεB : 0 < κB w / (2 * ‖w‖) := by positivity
-  obtain ⟨t, ⟨htA, htB⟩, ht⟩ := (((hpath.eventually (hA _ hεA)).and
-    (hpath.eventually (hB _ hεB))).and self_mem_nhdsWithin).exists
-  have ht0 : 0 < t := ht
-  have hsub : y₀ + t • w - y₀ = t • w := by abel
-  have hnorm : ‖t • w‖ = t * ‖w‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht0]
-  rw [hsub, hnorm, map_smul, smul_eq_mul] at htA htB
-  have hkA : κA w / (2 * ‖w‖) * (t * ‖w‖) < t * κA w := by
-    field_simp
-    nlinarith
-  have hkB : κB w / (2 * ‖w‖) * (t * ‖w‖) < t * κB w := by
-    field_simp
-    nlinarith
-  exact Set.disjoint_left.mp hAB (htA hkA) (htB hkB)
-
-theorem exists_neg_mul_of_not_pos_pos {κA κB : F →L[ℝ] ℝ} (hκB : κB ≠ 0) (hA0 : κA ≠ 0)
-    (h : ∀ w, 0 < κA w → κB w ≤ 0) : ∃ c : ℝ, 0 < c ∧ ∀ w, κB w = -(c * κA w) := by
-  obtain ⟨v, hv⟩ : ∃ v, κA v ≠ 0 := by
-    by_contra hc
-    apply hA0
-    ext v
-    by_contra hv
-    exact hc ⟨v, by simpa using hv⟩
-  set w₀ : F := (κA v)⁻¹ • v with hw₀
-  have hw₀1 : κA w₀ = 1 := by simp [w₀, hv]
-  have hker : ∀ w', κA w' = 0 → κB w' = 0 := by
-    intro w' hw'
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with hneg | hpos
-    · set t : ℝ := (|κB w₀| + 1) / (-κB w')
-      have ht : 0 < t := div_pos (by positivity) (by linarith)
-      have h1 : 0 < κA (w₀ - t • w') := by simp [hw₀1, hw']
-      have h2 := h _ h1
-      have h3 : κB (w₀ - t • w') = κB w₀ + (|κB w₀| + 1) := by
-        simp only [map_sub, map_smul, smul_eq_mul, t]
-        field_simp
-        ring
-      rw [h3] at h2
-      linarith [neg_abs_le (κB w₀)]
-    · set t : ℝ := (|κB w₀| + 1) / κB w'
-      have ht : 0 < t := div_pos (by positivity) hpos
-      have h1 : 0 < κA (w₀ + t • w') := by simp [hw₀1, hw']
-      have h2 := h _ h1
-      have h3 : κB (w₀ + t • w') = κB w₀ + (|κB w₀| + 1) := by
-        simp only [map_add, map_smul, smul_eq_mul, t]
-        field_simp
-      rw [h3] at h2
-      linarith [neg_abs_le (κB w₀)]
-  have hform : ∀ w, κB w = κA w * κB w₀ := by
-    intro w
-    have h0 : κA (w - κA w • w₀) = 0 := by simp [hw₀1]
-    have h1 := hker _ h0
-    simp only [map_sub, map_smul, smul_eq_mul] at h1
-    linarith
-  have hle : κB w₀ ≤ 0 := h w₀ (by rw [hw₀1]; exact one_pos)
-  have hne : κB w₀ ≠ 0 := by
-    intro h0
-    apply hκB
-    ext w
-    simp [hform w, h0]
-  refine ⟨-κB w₀, by
-    rcases lt_or_eq_of_le hle with hl | he
-    · linarith
-    · exact absurd he hne, fun w => ?_⟩
-  rw [hform w]
-  ring
-
-theorem false_of_entering_entering_frequently {y₀ : F} {SA SB SC : Set F}
-    {κA κB : F →L[ℝ] ℝ} (hκA : κA ≠ 0) (hκB : κB ≠ 0)
-    (hA : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κA (y - y₀) → y ∈ SA)
-    (hB : ∀ ε : ℝ, 0 < ε → ∀ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < κB (y - y₀) → y ∈ SB)
-    (hC : ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ y in 𝓝 y₀, ε * ‖y - y₀‖ < |κA (y - y₀)| ∧ y ∈ SC)
-    (hAB : Disjoint SA SB) (hAC : Disjoint SA SC) (hBC : Disjoint SB SC) : False := by
-  obtain ⟨c, hc, hBA⟩ := exists_neg_mul_of_not_pos_pos hκB hκA
-    (fun w hw => not_pos_pos_of_entering hA hB hAB hw)
-  obtain ⟨ε, hε, hfr⟩ := hC
-  obtain ⟨y, ⟨hyC1, hyC2⟩, hyA, hyB⟩ :=
-    (hfr.and_eventually ((hA ε hε).and (hB (c * ε) (by positivity)))).exists
-  rcases le_or_gt 0 (κA (y - y₀)) with hpos | hneg
-  · rw [abs_of_nonneg hpos] at hyC1
-    exact Set.disjoint_left.mp hAC (hyA hyC1) hyC2
-  · rw [abs_of_neg hneg] at hyC1
-    have : c * ε * ‖y - y₀‖ < κB (y - y₀) := by
-      rw [hBA]
-      nlinarith
-    exact Set.disjoint_left.mp hBC (hyB this) hyC2
-
-end Abstract
 
 section Germ
 
@@ -197,11 +89,11 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
   set g := writtenInExtChartAt I W.model q F with hg
   set x₀ := φ q with hx₀
   set y₀ := ψ (F q) with hy₀
-  obtain ⟨A, hA⟩ := exists_continuousLinearEquiv_mfderiv hbij q
+  obtain ⟨A, hA⟩ := DifferentialGeometry.Topology.Manifold.exists_continuousLinearEquiv_mfderiv hbij q
   have hd : HasFDerivWithinAt g (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) (range I) x₀ := by
     rw [hA]
-    exact hasFDerivWithinAt_writtenInExtChartAt hF q
-  have hgx₀ : g x₀ = y₀ := writtenInExtChartAt_self q
+    exact DifferentialGeometry.Topology.Manifold.hasFDerivWithinAt_writtenInExtChartAt hF q
+  have hgx₀ : g x₀ = y₀ := DifferentialGeometry.Topology.Manifold.writtenInExtChartAt_self q
   have hx₀I : x₀ ∈ range I := extChartAt_target_subset_range q (mem_extChartAt_target q)
   obtain ⟨v₀, hv₀⟩ : ∃ v₀, μ (A v₀) ≠ 0 := by
     obtain ⟨w, hw⟩ : ∃ w, μ w ≠ 0 := by
@@ -299,7 +191,8 @@ theorem false_of_two_entering_and_piece (hdim : Module.finrank ℝ E = 3)
     (hBF : Disjoint (interior B) (interior (range F))) : False := by
   obtain ⟨κA, hκA, hA⟩ := hA
   obtain ⟨κB, hκB, hB⟩ := hB
-  exact false_of_entering_entering_frequently (SA := (extChartAt W.model (F q)).symm ⁻¹' interior A)
+  exact DifferentialGeometry.Topology.Manifold.false_of_entering_entering_frequently
+    (SA := (extChartAt W.model (F q)).symm ⁻¹' interior A)
     (SB := (extChartAt W.model (F q)).symm ⁻¹' interior B)
     (SC := (extChartAt W.model (F q)).symm ⁻¹' interior (range F)) hκA hκB hA hB
     (exists_frequently_mem_interior_range hdim hF hbij q hκA)

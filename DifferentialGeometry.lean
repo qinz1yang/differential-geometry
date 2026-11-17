@@ -2714,6 +2714,7 @@ public import DifferentialGeometry.Analysis.Normed.ActiveWeightedBounds
 public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
 public import DifferentialGeometry.Analysis.Normed.ClosedBall
 public import DifferentialGeometry.Analysis.Normed.Euclidean
+public import DifferentialGeometry.Analysis.Normed.EuclideanSpace
 public import DifferentialGeometry.Analysis.Normed.FiniteBlock
 public import DifferentialGeometry.Analysis.Normed.FiniteSum
 public import DifferentialGeometry.Analysis.Normed.Homogeneous
@@ -22376,6 +22377,7 @@ public import DifferentialGeometry.Topology.Compactness.LocallyUniformBound
 public import DifferentialGeometry.Topology.Compactness.MapLimits
 public import DifferentialGeometry.Topology.Compactness.Nonvanishing
 public import DifferentialGeometry.Topology.Compactness.OpenCoverImages
+public import DifferentialGeometry.Topology.Compactness.Opens
 public import DifferentialGeometry.Topology.Compactness.OpensProductChartBand
 public import DifferentialGeometry.Topology.Compactness.PeriodicImage
 public import DifferentialGeometry.Topology.Compactness.Perturbation
@@ -23982,6 +23984,7 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
 public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
 public import DifferentialGeometry.Topology.Manifold.Boundary.GeometricMorseBoundary
 public import DifferentialGeometry.Topology.Manifold.Boundary.GeometricProjectiveObstruction
+public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
 public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
 public import DifferentialGeometry.Topology.Manifold.Boundary.Map
 public import DifferentialGeometry.Topology.Manifold.Boundary.MorseProjectiveObstruction

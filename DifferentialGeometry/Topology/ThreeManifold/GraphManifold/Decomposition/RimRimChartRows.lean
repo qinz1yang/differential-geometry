@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
 @[expose] public section
 
@@ -20,17 +21,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
-
-theorem exists_pieceInterior_partialDiffeomorph (O : TopologicalSpace.Opens W.Carrier)
-    [Nonempty (W.pieceInterior O)] :
-    let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior O)
-    ∃ ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.model (W.pieceInterior O)
-        W.Carrier ∞, ι.source = univ ∧ ∀ y, ι y = (y : W.Carrier) := by
-  intro _
-  obtain ⟨ι, hι, hval⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_pieceInterior W.model
-      (M := W.Carrier) (U := W.pieceInterior O)
-  exact ⟨ι, hι, hval⟩
 
 theorem PreparedGraphManifoldRows.exists_cornerChartScale (Pr : PreparedGraphManifoldRows W E)
     (safe : SafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :
@@ -100,7 +90,8 @@ theorem PreparedGraphManifoldRows.exists_cornerChartScale (Pr : PreparedGraphMan
   have hcO : Pr.rows.junctions.rimBase e.1 ∈ O := by
     refine ⟨⟨safe.rimBase_mem e, hVc0⟩, hbase0, mem_iInter.mpr fun f => ⟨hbase0, fun h1 h2 => ?_⟩⟩
     exact hneg f h1 h2
-  obtain ⟨l₀, hl₀, hscale⟩ := exists_cornerScale κ₀ hsrc hc0 hOo hcO (by norm_num : (0 : ℝ) < 3)
+  obtain ⟨l₀, hl₀, hscale⟩ := DifferentialGeometry.Topology.Manifold.exists_cornerScale
+    κ₀ hsrc hc0 hOo hcO (by norm_num : (0 : ℝ) < 3)
   refine ⟨l₀, hl₀, fun lam hlam hll => ?_⟩
   have hbox : ∀ v ∈ rimBox 3, lam • v ∈ κ₀.target :=
     fun v hv => (hscale lam hlam hll v hv.1.le hv.2.le).1

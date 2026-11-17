@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -21,10 +22,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
-instance plugInteriorBoundaryless (W : CompactCarrier.{u}) :
-    BoundarylessManifold W.model W.interior where
-  isInteriorPoint' x := W.model.isInteriorPoint_iff_isInteriorPoint_val.mpr x.property
-
 def boundedSplitInterior (W : CompactCarrier.{u}) : Type u := W.interior
 
 instance plugInteriorTopology (W : CompactCarrier.{u}) :
@@ -32,14 +29,20 @@ instance plugInteriorTopology (W : CompactCarrier.{u}) :
 
 instance boundedSplitInteriorCharts (W : CompactCarrier.{u}) :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) (boundedSplitInterior W) :=
+  let _ : BoundarylessManifold W.model W.interior :=
+    DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior W.model ∞ (by simp)
   DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.interior)
 
 instance boundedSplitInteriorSmooth (W : CompactCarrier.{u}) :
     IsManifold (𝓡 3) ∞ (boundedSplitInterior W) :=
+  let _ : BoundarylessManifold W.model W.interior :=
+    DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior W.model ∞ (by simp)
   DifferentialGeometry.Manifold.interiorIsManifold W.model ∞ (M := W.interior)
 
 private def plugInteriorIdentity (W : CompactCarrier.{u}) :
     W.interior ≃ₘ⟮W.model, 𝓡 3⟯ boundedSplitInterior W :=
+  let _ : BoundarylessManifold W.model W.interior :=
+    DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior W.model ∞ (by simp)
   DifferentialGeometry.Manifold.interiorAtlasDiffeomorph W.model ∞ (M := W.interior)
 
 def boundedSplitInteriorVal (W : CompactCarrier.{u}) : boundedSplitInterior W → W.Carrier :=

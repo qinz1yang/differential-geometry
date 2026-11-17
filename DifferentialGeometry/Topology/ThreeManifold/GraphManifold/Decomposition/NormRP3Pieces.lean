@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormPushShell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.PuncturedShellLift
 import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -166,7 +167,8 @@ theorem isLocalDiffeomorphAt_transfer (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 
     {y : Y.Carrier} (hy : y ∉ c '' Metric.closedBall 0 1) :
     IsLocalDiffeomorphAt (𝓡 3) W.model ∞ (P.transfer f) y := by
   have hU : IsOpen (c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)ᶜ :=
-    (isClosed_chart_image_closedBall hc (by norm_num)).isOpen_compl
+    (DifferentialGeometry.Topology.Manifold.isClosed_partialDiffeomorph_image_closedBall hc
+      (by norm_num)).isOpen_compl
   have hcomp : P.transfer f ∘ f = P.map := funext (transfer_apply hf)
   have hat : ∀ y ∈ (c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)ᶜ,
       ∃ q, f q = y ∧ (𝓡∂ 3).IsInteriorPoint q := by
