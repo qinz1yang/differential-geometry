@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartBandEstimates
+public import DifferentialGeometry.Geometry.Neck.ChartHeight
 
 @[expose] public section
 
@@ -74,7 +75,7 @@ theorem IncomingBackwardNeck.slice_band_estimates (B : IncomingBackwardNeck H i 
   have ha : H.time i.succ - r ^ 2 < H.time i.succ := sub_lt_self _ hr2
   have hslab := B.metric_on_slab i le_rfl ha v ⟨by linarith, hv0⟩ (by rw [hsv]; exact hs1'')
     (by rw [hsv]; exact hs2)
-  refine chart_band_estimates (B.stageChart_smooth i le_rfl ha) h20 (B.sliceMetric s)
+  refine DifferentialGeometry.Geometry.Neck.chart_band_estimates (B.stageChart_smooth i le_rfl ha) h20 (B.sliceMetric s)
     (B.metric v) ?_ (a := 3 / 5) (C := 2) ?_ ?_
   · intro x V W
     change _ = (scaleMetric _ _ _).inner _ _ _

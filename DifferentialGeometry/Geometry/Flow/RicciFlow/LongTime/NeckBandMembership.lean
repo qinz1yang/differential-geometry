@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
+public import DifferentialGeometry.Geometry.Neck.ChartHeight
 public import DifferentialGeometry.Geometry.Metric.ChartDistance.HeightBand
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
@@ -73,7 +74,7 @@ theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
     rw [H.event_initial nx, H.event_output e₁]
     rfl
   let gm := scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr hr2) (H.event e₁).outputMetric
-  have hband := chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
+  have hband := DifferentialGeometry.Geometry.Neck.chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
     (a := 3 / 5) (C := 2) (T := Icc (-(G₂.delta α)⁻¹) (G₂.delta α)⁻¹) (by
       intro z V W
       change _ = (scaleMetric _ _ _).inner _ _ _

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparisonRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerWidthExtinction
 public import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
+public import DifferentialGeometry.Analysis.ODE.DiniComparison
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 
@@ -17,41 +18,6 @@ noncomputable section
 open Set Filter
 open Bundle Manifold
 open scoped Topology Manifold ContDiff
-
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
-
-theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t)
-    (hWt : 0 ≤ W t) (h : UpperRightDiniSlopeBound W c t) :
-    UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c))) := by
-  obtain ⟨m, hm, hbound⟩ := h
-  exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound
-    hc ht (Filter.EventuallyEq.refl (𝓝[>] t) W) rfl hWt hm hbound
-
-theorem upperRightDiniSlopeBound_linearWeight {H : ℝ} {c t : ℝ} (hc : 0 < c)
-    (hcpi : 2 * Real.pi ≤ c) (ht : t ∈ Icc (0 : ℝ) H) :
-    UpperRightDiniSlopeBound (fun s : ℝ => c * (H - s)) c t :=
-  DifferentialGeometry.Analysis.Calculus.upperRightDiniSlopeBound_linear hc hcpi ht
-
-theorem scalarComparisonHypotheses_of_slopeBound {c H : ℝ} {E : Set ℝ} {W : ℝ → ℝ}
-    (hc : 0 < c) (hH : 0 < H) (hfinite : E.Finite) (hsub : E ⊆ Ioc 0 H)
-    (hnonneg : ∀ t ∈ Icc 0 H, 0 ≤ W t)
-    (hcont : ∀ t ∈ Icc 0 H, t ∉ E → ContinuousWithinAt W (Icc 0 H) t)
-    (hrcont : ∀ t ∈ Ico 0 H, ContinuousWithinAt W (Ici t) t)
-    (hjump : ∀ e ∈ E, (W e : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] e))
-    (hslope : ∀ t ∈ Ico 0 H, t ∉ E → UpperRightDiniSlopeBound W c t) :
-    ScalarComparisonHypotheses c H E W where
-  c_pos := hc
-  horizon_pos := hH
-  finite_events := hfinite
-  events_subset := hsub
-  nonneg := hnonneg
-  continuous := hcont
-  right_continuous := hrcont
-  incoming_jump := hjump
-  dini := fun t ht htE =>
-    upperRightDiniLE_of_slopeBound hc ht.1 (hnonneg t ⟨ht.1, ht.2.le⟩) (hslope t ht htE)
-
-end DifferentialGeometry.RicciFlow.Extinction.Families
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -121,7 +87,7 @@ theorem ObservationTower.uniformRecordsAbove_of_uniformSlopeBoundsAbove
   rw [T.uniformRecordsAbove_iff_uniformScalarComparisonsAbove]
   intro b hb hlt terminal
   obtain ⟨W, hnonneg, hcont, hrcont, hjump, hslope, hinit⟩ := h b hb hlt terminal
-  refine ⟨W, scalarComparisonHypotheses_of_slopeBound hc (by simpa using hb)
+  refine ⟨W, DifferentialGeometry.Analysis.ODE.scalarComparisonHypotheses_of_slopeBound hc (by simpa using hb)
     (ObservedHistory.eventTimes_finite (T.observe b hb.le))
     (ObservedHistory.eventTimes_subset_Ioc (T.observe b hb.le))
     hnonneg hcont hrcont hjump hslope, hinit⟩
@@ -137,7 +103,7 @@ theorem observedComparisonRecord_nonempty_of_slopeBound {H : ObservedHistory.{u}
     (hinit : W 0 ≤ A) :
     Nonempty (ObservedComparisonRecord H c A) :=
   ⟨{ value := W
-     hypotheses := scalarComparisonHypotheses_of_slopeBound hc hH
+     hypotheses := DifferentialGeometry.Analysis.ODE.scalarComparisonHypotheses_of_slopeBound hc hH
        (ObservedHistory.eventTimes_finite H) (ObservedHistory.eventTimes_subset_Ioc H)
        hnonneg hcont hrcont hjump hslope
      initial_le := hinit }⟩

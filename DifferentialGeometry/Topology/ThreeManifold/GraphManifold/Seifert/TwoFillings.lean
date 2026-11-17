@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeamSurface
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.NeWord
+public import DifferentialGeometry.Topology.Algebra.Group.Product
+public import DifferentialGeometry.Topology.Algebra.Group.ZMod
 
 @[expose] public section
 
@@ -14,30 +17,6 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section Words
-variable {ι : Type*} {M : ι → Type*} [∀ i, Monoid (M i)]
-
-theorem neWord_prod_ne_one {i j : ι} (w : Monoid.CoprodI.NeWord M i j) : w.prod ≠ 1 := by
-  classical
-  intro h
-  have hw : w.toWord = Monoid.CoprodI.Word.empty := by
-    rw [← Monoid.CoprodI.Word.equiv.apply_symm_apply w.toWord]
-    change Monoid.CoprodI.Word.equiv w.prod = _
-    rw [h]
-    change (1 : Monoid.CoprodI M) • (Monoid.CoprodI.Word.empty : Monoid.CoprodI.Word M) = _
-    exact one_smul _ _
-  exact w.toList_ne_nil (congrArg Monoid.CoprodI.Word.toList hw)
-
-end Words
-
-theorem monoidHom_prod_ext {M N P : Type*} [MulOneClass M] [MulOneClass N] [Monoid P]
-    {f g : M × N →* P} (h1 : f.comp (MonoidHom.inl M N) = g.comp (MonoidHom.inl M N))
-    (h2 : f.comp (MonoidHom.inr M N) = g.comp (MonoidHom.inr M N)) : f = g := by
-  refine MonoidHom.ext fun x => ?_
-  have hx : x = MonoidHom.inl M N x.1 * MonoidHom.inr M N x.2 := by simp
-  rw [hx, map_mul, map_mul]
-  exact congrArg₂ (· * ·) (DFunLike.congr_fun h1 x.1) (DFunLike.congr_fun h2 x.2)
 
 abbrev twoConeFactor (p₁ p₂ : ℕ) : Bool → Type
   | false => Multiplicative (ZMod p₁)
@@ -54,15 +33,11 @@ def coneX (p₁ p₂ : ℕ) : TwoConeGroup p₁ p₂ :=
 def coneY (p₁ p₂ : ℕ) : TwoConeGroup p₁ p₂ :=
   Monoid.CoprodI.of (i := true) (ofAdd 1 : Multiplicative (ZMod p₂))
 
-theorem ofAdd_one_ne_one {p : ℕ} (hp : 2 ≤ p) : (ofAdd 1 : Multiplicative (ZMod p)) ≠ 1 := by
-  have : Fact (1 < p) := ⟨hp⟩
-  simp
-
 def coneWord {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) :
     ℕ → Monoid.CoprodI.NeWord (twoConeFactor p₁ p₂) false true
   | 0 => .append (.singleton (i := false) (ofAdd 1 : Multiplicative (ZMod p₁))
-      (ofAdd_one_ne_one hp₁)) (by decide)
-      (.singleton (i := true) (ofAdd 1 : Multiplicative (ZMod p₂)) (ofAdd_one_ne_one hp₂))
+      (DifferentialGeometry.Algebra.Group.ofAdd_one_ne_one hp₁)) (by decide)
+      (.singleton (i := true) (ofAdd 1 : Multiplicative (ZMod p₂)) (DifferentialGeometry.Algebra.Group.ofAdd_one_ne_one hp₂))
   | n + 1 => .append (coneWord hp₁ hp₂ n) (by decide) (coneWord hp₁ hp₂ 0)
 
 theorem coneWord_prod {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) (n : ℕ) :
@@ -83,10 +58,10 @@ theorem coneX_mul_coneY_zpow_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (h
   rcases Int.eq_nat_or_neg (m - m') with ⟨n, hn | hn⟩ <;> rw [hn] at h1
   · obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := Nat.exists_eq_add_one.2 (by omega)
     rw [zpow_natCast, ← coneWord_prod hp₁ hp₂] at h1
-    exact neWord_prod_ne_one _ h1
+    exact Monoid.CoprodI.NeWord.prod_ne_one _ h1
   · obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := Nat.exists_eq_add_one.2 (by omega)
     rw [zpow_neg, zpow_natCast, inv_eq_one, ← coneWord_prod hp₁ hp₂] at h1
-    exact neWord_prod_ne_one _ h1
+    exact Monoid.CoprodI.NeWord.prod_ne_one _ h1
 
 theorem coneX_zpow_self (p₁ p₂ : ℕ) : coneX p₁ p₂ ^ (p₁ : ℤ) = 1 := by
   rw [coneX, ← map_zpow, ← ofAdd_zsmul]
@@ -164,7 +139,7 @@ theorem onceFilledDetect_comp (p₁ p₂ : ℕ) (q₁ q₂ r₂ s₂ : ℤ) (i :
   cases i with
   | false => rfl
   | true =>
-    refine monoidHom_prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
+    refine MonoidHom.prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
     · refine Prod.ext (toAdd.injective ?_) ?_
       · simp [onceFilledDetect, secondFillingEdge, pantsDetect_apply, toAdd_seamLinearForm]
         ring
@@ -190,7 +165,7 @@ theorem twoFillingDetect_comp (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ :
   cases i with
   | false => rfl
   | true =>
-    refine monoidHom_prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
+    refine MonoidHom.prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
     · refine Prod.ext (toAdd.injective ?_) ?_
       · simp [twoFillingDetect, firstFillingEdge, onceFilledAbelian, onceFilledDetect,
           pantsDetect_apply, toAdd_seamLinearForm]

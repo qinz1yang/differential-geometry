@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
+public import DifferentialGeometry.Geometry.Neck.ChartHeight
 
 @[expose] public section
 
@@ -64,7 +65,7 @@ theorem exists_scale_match :
   have hslab := B.metric_on_slab nx hnx hn v ⟨by linarith, hv0⟩ hstart hend
   let gs := (H.event nx).incoming.flow.base.metric (H.time e₁.succ)
   let gm := scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr hr2) gs
-  have hband := chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
+  have hband := DifferentialGeometry.Geometry.Neck.chart_band_estimates_wide (B.stageChart_smooth nx hnx hn) gm (B.metric v)
     (a := 3 / 5) (C := 2) (T := Icc (-(G₂.delta α)⁻¹) (G₂.delta α)⁻¹) (by
       intro z V W
       change _ = (scaleMetric _ _ _).inner _ _ _

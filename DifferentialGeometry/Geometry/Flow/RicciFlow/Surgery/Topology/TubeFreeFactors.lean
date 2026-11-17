@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapGroups
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 public import DifferentialGeometry.Topology.VanKampen.FreeFactors.FiniteCollarFreeFactors
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

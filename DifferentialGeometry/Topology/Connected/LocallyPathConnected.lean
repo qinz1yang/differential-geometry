@@ -4,11 +4,14 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Homotopy.Path
 public import Mathlib.Topology.UniformSpace.Compact
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
 @[expose] public section
 
 open Set Topology
 open scoped Uniformity
+
+universe u
 
 theorem LocallyPathConnectedSpace.exists_uniform_path_diameter {α : Type*} [UniformSpace α]
     [CompactSpace α] [LocallyPathConnectedSpace α] {U : Set (α × α)} (hU : U ∈ 𝓤 α) :
@@ -41,3 +44,16 @@ theorem not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial {X : Ty
   obtain ⟨x, y, hxy⟩ := exists_pair_ne X
   have hsub : Subsingleton X := subsingleton_of_preconnected_totallyDisconnected
   exact hxy (hsub.elim x y)
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology in
+theorem pathConnectedSpace_componentCarrier_of_locallyPathConnected {Y : Type u}
+    [TopologicalSpace Y] [LocallyPathConnectedSpace Y] (c : ConnectedComponents Y) :
+    PathConnectedSpace (ComponentCarrier c) := by
+  obtain ⟨x₀, rfl⟩ := ConnectedComponents.surjective_coe c
+  have hset : ({y : Y | ConnectedComponents.mk y = ConnectedComponents.mk x₀} : Set Y) =
+      connectedComponent x₀ := by
+    ext y
+    exact ConnectedComponents.coe_eq_coe'
+  change PathConnectedSpace ↥({y : Y | ConnectedComponents.mk y = ConnectedComponents.mk x₀})
+  rw [hset, ← pathComponent_eq_connectedComponent x₀]
+  exact isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_pathComponent (x := x₀))

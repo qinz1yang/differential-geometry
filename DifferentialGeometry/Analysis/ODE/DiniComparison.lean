@@ -6,6 +6,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Analysis.ODE.ScalarComparison
+public import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
 
 @[expose] public section
 
@@ -15,6 +18,8 @@ noncomputable section
 
 open Set MeasureTheory Filter
 open scoped Topology
+
+open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis.ODE
 
@@ -557,5 +562,31 @@ theorem integral_comparison_of_uniform_limit
   have hvE' : v ∉ E := fun h => hvE (Finset.mem_insert_of_mem h)
   obtain ⟨δ, hδpos, hδ⟩ := hE v hva hvE' ε hε
   exact ⟨δ, hδpos, fun h hh hvt => hδ h hh (hvt.trans htb)⟩
+
+theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c) (ht : 0 ≤ t)
+    (hWt : 0 ≤ W t) (h : UpperRightDiniSlopeBound W c t) :
+    UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c))) := by
+  obtain ⟨m, hm, hbound⟩ := h
+  exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound
+    hc ht (Filter.EventuallyEq.refl (𝓝[>] t) W) rfl hWt hm hbound
+
+theorem scalarComparisonHypotheses_of_slopeBound {c H : ℝ} {E : Set ℝ} {W : ℝ → ℝ}
+    (hc : 0 < c) (hH : 0 < H) (hfinite : E.Finite) (hsub : E ⊆ Ioc 0 H)
+    (hnonneg : ∀ t ∈ Icc 0 H, 0 ≤ W t)
+    (hcont : ∀ t ∈ Icc 0 H, t ∉ E → ContinuousWithinAt W (Icc 0 H) t)
+    (hrcont : ∀ t ∈ Ico 0 H, ContinuousWithinAt W (Ici t) t)
+    (hjump : ∀ e ∈ E, (W e : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] e))
+    (hslope : ∀ t ∈ Ico 0 H, t ∉ E → UpperRightDiniSlopeBound W c t) :
+    ScalarComparisonHypotheses c H E W where
+  c_pos := hc
+  horizon_pos := hH
+  finite_events := hfinite
+  events_subset := hsub
+  nonneg := hnonneg
+  continuous := hcont
+  right_continuous := hrcont
+  incoming_jump := hjump
+  dini := fun t ht htE =>
+    upperRightDiniLE_of_slopeBound hc ht.1 (hnonneg t ⟨ht.1, ht.2.le⟩) (hslope t ht htE)
 
 end DifferentialGeometry.Analysis.ODE

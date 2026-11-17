@@ -22377,6 +22377,7 @@ public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.GraphOfGro
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.InheritedFreeFactor
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.NeWord
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.PushoutI
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProductAssociativity
 public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
@@ -22390,11 +22391,13 @@ public import DifferentialGeometry.Topology.Algebra.Group.LinearRelations
 public import DifferentialGeometry.Topology.Algebra.Group.Nilpotent
 public import DifferentialGeometry.Topology.Algebra.Group.NilpotentCenter
 public import DifferentialGeometry.Topology.Algebra.Group.PoincareStandard
+public import DifferentialGeometry.Topology.Algebra.Group.Product
 public import DifferentialGeometry.Topology.Algebra.Group.SphericalTriangleGroup
 public import DifferentialGeometry.Topology.Algebra.Group.TorusIntersection
 public import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
 public import DifferentialGeometry.Topology.Algebra.Group.TwoElementFreeProduct
 public import DifferentialGeometry.Topology.Algebra.Group.VirtualCyclic
+public import DifferentialGeometry.Topology.Algebra.Group.ZMod
 public import DifferentialGeometry.Topology.Algebra.Matrix.SL2Trace
 public import DifferentialGeometry.Topology.Algebra.Matrix.TriangleRepresentation
 public import DifferentialGeometry.Topology.Algebra.Module.AffineLimit

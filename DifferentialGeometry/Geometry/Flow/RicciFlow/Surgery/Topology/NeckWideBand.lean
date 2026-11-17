@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSliceBandEstimates
+public import DifferentialGeometry.Geometry.Neck.ChartHeight
 
 @[expose] public section
 
@@ -18,77 +19,6 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-section Chart
-
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M]
-
-omit [IsManifold ThreeModel ∞ M] in
-theorem closure_height_set_chart {δ : ℝ} {c : neckBuffer δ → M}
-    (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c) {T : Set ℝ}
-    (hT : ∀ z ∈ T, |z| ≤ δ⁻¹) :
-    closure {p : M | p ∈ Set.range c ∧ Neck.chartHeight c p ∈ T} ⊆ Set.range c := by
-  have hK : IsCompact (c '' {y : neckBuffer δ | |y.1.2| ≤ δ⁻¹}) :=
-    (isCompact_neckHeightLe δ δ⁻¹ le_rfl).image hc.contMDiff.continuous
-  have hsub : {p : M | p ∈ Set.range c ∧ Neck.chartHeight c p ∈ T} ⊆
-      c '' {y : neckBuffer δ | |y.1.2| ≤ δ⁻¹} := by
-    rintro _ ⟨⟨y, rfl⟩, hy⟩
-    rw [Neck.chartHeight_chart hc.isEmbedding.injective] at hy
-    exact ⟨y, hT _ hy, rfl⟩
-  exact (closure_minimal hsub hK.isClosed).trans (Set.image_subset_range _ _)
-
-theorem chart_band_estimates_wide {δ : ℝ} {c : neckBuffer δ → M}
-    (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
-    (gm : SmoothRiemannianMetric ThreeModel M)
-    (ĝ : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ))
-    (hĝ : ∀ x V W, ĝ.inner x V W = gm.inner (c x)
-      (mfderiv NeckCylinderModel ThreeModel c x V) (mfderiv NeckCylinderModel ThreeModel c x W))
-    {a C : ℝ} {T : Set ℝ}
-    (hR : ∀ x : neckBuffer δ, x.1.2 ∈ T → a ≤ metricScalarAt ĝ x)
-    (hdz : ∀ x : neckBuffer δ, x.1.2 ∈ T → ∀ w : TangentSpace NeckCylinderModel x,
-      (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x w) ^ 2 ≤
-        C * ĝ.inner x w w) :
-    (∀ p ∈ Set.range c, Neck.chartHeight c p ∈ T → a ≤ metricScalarAt gm p) ∧
-    (∀ p ∈ Set.range c, Neck.chartHeight c p ∈ T → ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) p w) ^ 2 ≤
-        C * gm.inner p w w) := by
-  have hlocal := Neck.isLocalDiffeomorph_of_embedding hc
-  have hEq : ĝ = localPullMetric gm c hlocal := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro y V W
-    rw [localPullMetric_inner, hĝ]
-  refine ⟨?_, ?_⟩
-  · rintro _ ⟨x, rfl⟩ hz
-    rw [Neck.chartHeight_chart hc.isEmbedding.injective] at hz
-    have := hR x hz
-    rwa [hEq, metricScalarAt_localPull] at this
-  · rintro _ ⟨x, rfl⟩ hz w
-    rw [Neck.chartHeight_chart hc.isEmbedding.injective] at hz
-    obtain ⟨v, hv⟩ := (hlocal.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).surjective w
-    have hv' : mfderiv NeckCylinderModel ThreeModel c x v = w := by
-      rw [← hv]
-      exact (hlocal.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x ▸ rfl)
-    have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) (c x) :=
-      (((Neck.contMDiffOn_chartHeight hc) _ ⟨x, rfl⟩).contMDiffAt
-        ((Neck.isOpen_range_chart_of_embedding hc).mem_nhds ⟨x, rfl⟩)).mdifferentiableAt
-        (by simp)
-    have hC : MDifferentiableAt NeckCylinderModel ThreeModel c x :=
-      hc.contMDiff.mdifferentiableAt (by simp)
-    have hcomp : Neck.chartHeight c ∘ c = fun y : neckBuffer δ => y.1.2 :=
-      funext (Neck.chartHeight_chart hc.isEmbedding.injective)
-    have hchain := mfderiv_comp x hZ hC
-    rw [hcomp] at hchain
-    have hdz' : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) (c x) w) =
-        (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x v) := by
-      rw [hchain]
-      change _ = (mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) (c x))
-        (mfderiv NeckCylinderModel ThreeModel c x v)
-      rw [hv']
-    rw [hdz', ← hv', ← hĝ]
-    exact hdz x hz v
-
-end Chart
 
 section Slice
 
@@ -133,10 +63,10 @@ theorem IncomingBackwardNeck.slice_band_estimates_wide
     (by rw [hsv]; exact hs2)
   have hemb := B.stageChart_smooth i le_rfl ha
   refine ⟨Neck.isOpen_range_chart_of_embedding hemb, Neck.contMDiffOn_chartHeight hemb,
-    fun T hT => ⟨closure_height_set_chart hemb hT, ?_⟩⟩
+    fun T hT => ⟨DifferentialGeometry.Geometry.Neck.closure_height_set_chart hemb hT, ?_⟩⟩
   have hclosed : ∀ x : neckBuffer δ, x.1.2 ∈ T → x ∈ neckClosedTest δ := fun x hx =>
     abs_le.mp (hT _ hx)
-  exact chart_band_estimates_wide hemb (B.sliceMetric s) (B.metric v)
+  exact DifferentialGeometry.Geometry.Neck.chart_band_estimates_wide hemb (B.sliceMetric s) (B.metric v)
     (fun x V W => by
       change _ = (scaleMetric _ _ _).inner _ _ _
       rw [scaleMetric_inner, hslab x V W, hsv])

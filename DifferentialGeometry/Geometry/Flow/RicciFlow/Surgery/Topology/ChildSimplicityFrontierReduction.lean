@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RfsTopologyFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
 public import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCover
+public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 
 @[expose] public section
 
@@ -16,18 +17,6 @@ open scoped ContinuousMap
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
-
-theorem pathConnectedSpace_componentCarrier_of_locallyPathConnected {Y : Type u}
-    [TopologicalSpace Y] [LocallyPathConnectedSpace Y] (c : ConnectedComponents Y) :
-    PathConnectedSpace (ComponentCarrier c) := by
-  obtain ⟨x₀, rfl⟩ := ConnectedComponents.surjective_coe c
-  have hset : ({y : Y | ConnectedComponents.mk y = ConnectedComponents.mk x₀} : Set Y) =
-      connectedComponent x₀ := by
-    ext y
-    exact ConnectedComponents.coe_eq_coe'
-  change PathConnectedSpace ↥({y : Y | ConnectedComponents.mk y = ConnectedComponents.mk x₀})
-  rw [hset, ← pathComponent_eq_connectedComponent x₀]
-  exact isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_pathComponent (x := x₀))
 
 namespace SmoothCutCapTransition
 
