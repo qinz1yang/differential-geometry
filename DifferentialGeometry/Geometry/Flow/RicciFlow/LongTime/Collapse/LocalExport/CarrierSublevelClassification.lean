@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
 
 @[expose] public section
 
@@ -121,7 +122,7 @@ theorem sublevel_types_of_carrier
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨oV⟩ := nonempty_smoothOrientation_of_ball_chart oM Ψb hΨb D
+    obtain ⟨oV⟩ := DifferentialGeometry.Topology.Manifold.nonempty_smoothOrientation_of_ball_chart oM Ψb hΨb D
     obtain ⟨Φ, hΦ⟩ := hLFR54.2.1 hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
   · right; right; right
@@ -131,7 +132,7 @@ theorem sublevel_types_of_carrier
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨oN⟩ := nonempty_smoothOrientation_of_ball_chart oM Ψb hΨb D
+    obtain ⟨oN⟩ := DifferentialGeometry.Topology.Manifold.nonempty_smoothOrientation_of_ball_chart oM Ψb hΨb D
     rcases hLFR54.2.2.1 hd oN hnB kB hkB D hend T₀ hT₀ with ⟨cb, f, hf1, hf2, hf3⟩ | ⟨Φ, hΦ⟩
     · left
       exact ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,

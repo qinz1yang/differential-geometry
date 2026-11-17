@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransferApplications
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Topology.FiberBundle.Separation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
@@ -24,11 +25,6 @@ section Fallback
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   {P : Type*} [TopologicalSpace P] [ChartedSpace E P] [IsManifold 𝓘(ℝ, E) ∞ P]
-
-theorem exists_partialDiffeomorph_mem_source_apply_eq (x : M) (y : P) :
-    ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M P ∞, x ∈ Φ.source ∧ Φ x = y :=
-  DifferentialGeometry.Manifold.PartialDiffeomorph.exists_source_apply_eq_of_linearEquiv
-    (ContinuousLinearEquiv.refl ℝ E) x y
 
 end Fallback
 

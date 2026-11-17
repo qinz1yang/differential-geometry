@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.BallConnected
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
@@ -14,12 +17,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set Metric
+open Bundle Filter Manifold Set Metric WithLp
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.ExactSplitting
 
 namespace DifferentialGeometry.Geometry
 
@@ -108,5 +112,38 @@ theorem exists_unit_lt_mvfderiv_of_rank_one (g : SmoothRiemannianMetric I M)
           linarith
       _ ≤ ((α.toFun x').fst - (α.toFun x).fst) / dist x x' := by gcongr
   linarith [(abs_lt.mp h).1]
+
+section Splitting
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+  [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
+  [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
+
+theorem mvfderiv_splitting_fst_vertical
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
+    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {ℓ : ℝ} (hℓ : 0 < ℓ) (V : ∀ x : N, TangentSpace I x)
+    (hVdir : ∀ x, G.finiteMinimizingDirectionsTo
+      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x = {V x}) (x : N) :
+    mvfderiv I (fun y => (Φ y).fst) x (V x) = 1 := by
+  obtain ⟨w, hw1, hdw, hline⟩ := exists_unit_line_expMap_forall G hr hnorm Φ x
+    (u := (1 : ℝ)) (by simp)
+  have hmem : (w : TangentSpace I x) ∈ G.finiteMinimizingDirectionsTo
+      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
+    refine ⟨hw1, ?_⟩
+    rw [infDist_singleton, DifferentialGeometry.Geometry.Collapse.dist_splitting_shift Φ x hℓ.le]
+    erw [hline ℓ hℓ.le]
+    rw [smul_eq_mul, mul_one]
+    exact mem_singleton _
+  rw [hVdir x] at hmem
+  have hwV : (w : TangentSpace I x) = V x := hmem
+  rw [← hwV]
+  exact hdw
+
+end Splitting
 
 end DifferentialGeometry.Geometry

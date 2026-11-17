@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
 
 @[expose] public section
 
@@ -147,7 +148,7 @@ theorem zero_sublevel_types_of_carrier
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨oV⟩ := nonempty_smoothOrientation_of_ball_chart oM
+    obtain ⟨oV⟩ := DifferentialGeometry.Topology.Manifold.nonempty_smoothOrientation_of_ball_chart oM
       ((Z.zero c hc).modelChart 1 h1) hballT D
     obtain ⟨Φ, hΦ⟩ :=
       (ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.1
@@ -160,7 +161,7 @@ theorem zero_sublevel_types_of_carrier
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨oN⟩ := nonempty_smoothOrientation_of_ball_chart oM
+    obtain ⟨oN⟩ := DifferentialGeometry.Topology.Manifold.nonempty_smoothOrientation_of_ball_chart oM
       ((Z.zero c hc).modelChart 1 h1) hballT D
     rcases (ZeroModel.finite_zero_model_classification.{0, 0, 0, 0, 0, 0, 0, 0, 0}).2.2.1
         hd oN hnB kB hkB D (Z.one_end c hc) T₀ hT₀ with

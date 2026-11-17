@@ -37,20 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-theorem exists_soul_strict_outward_tube_of_finrank_three [NoncompactSpace M]
-    (hdim3 : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (hsec : ∀ x : M, metricRm04At (I := I) g x ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M)) (p : M) :
-    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsTotallyConvex g S ∧ relBoundary I S = ∅ ∧
-      maxSliceDim I S ≤ 2 ∧
-      ∀ q : M, q ∉ S → ∃ v : TangentSpace I q, g.inner q v v = 1 ∧
-        ∀ u : TangentSpace I q, g.inner q u u = 1 →
-          intrinsicGeodesic g hEnorm q u (infDist q S) ∈ S → g.inner q v u < 0 := by
-  obtain ⟨S, hconv, hB, hSne, hScomp, -, hdim, hstrict, -⟩ :=
-    exists_soul_strict_outward_tube g hEnorm hsec p
-  exact ⟨S, hSne, hScomp, hconv, hB, by omega, hstrict⟩
-
 theorem exists_soul_normalFlow_calibrated [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ x : M, metricRm04At (I := I) g x ∈

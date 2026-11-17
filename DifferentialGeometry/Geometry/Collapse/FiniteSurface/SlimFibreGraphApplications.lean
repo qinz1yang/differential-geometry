@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraph
+public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -52,7 +53,7 @@ theorem strictMonoOn_comp_splitting_line
     StrictMonoOn (fun s => f (Φ.symm (toLp 2 (s, w₀)))) (Icc (-b) b) := by
   have hder : ∀ s ∈ Icc (-b) b, HasDerivAt (fun s => f (Φ.symm (toLp 2 (s, w₀))))
       (mvfderiv I f (Φ.symm (toLp 2 (s, w₀))) (V (Φ.symm (toLp 2 (s, w₀))))) s :=
-    fun s hs => hasDerivAt_comp_splitting_line G hr hnorm Φ hℓ V hVdir w₀ s (hf s hs)
+    fun s hs => DifferentialGeometry.Geometry.hasDerivAt_comp_splitting_line G hr hnorm Φ hℓ V hVdir w₀ s (hf s hs)
   apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
   · exact fun s hs => (hder s hs).continuousAt.continuousWithinAt
   · intro s hs

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingDerivative
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -48,28 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
-
-theorem mvfderiv_splitting_fst_vertical
-    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {ℓ : ℝ} (hℓ : 0 < ℓ) (V : ∀ x : N, TangentSpace I x)
-    (hVdir : ∀ x, G.finiteMinimizingDirectionsTo
-      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x = {V x}) (x : N) :
-    mvfderiv I (fun y => (Φ y).fst) x (V x) = 1 := by
-  obtain ⟨w, hw1, hdw, hline⟩ := exists_unit_line_expMap_forall G hr hnorm Φ x
-    (u := (1 : ℝ)) (by simp)
-  have hmem : (w : TangentSpace I x) ∈ G.finiteMinimizingDirectionsTo
-      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x := by
-    refine ⟨hw1, ?_⟩
-    rw [infDist_singleton, dist_splitting_shift Φ x hℓ.le]
-    erw [hline ℓ hℓ.le]
-    rw [smul_eq_mul, mul_one]
-    exact mem_singleton _
-  rw [hVdir x] at hmem
-  have hwV : (w : TangentSpace I x) = V x := hmem
-  rw [← hwV]
-  exact hdw
 
 end Vertical
 
@@ -212,7 +191,7 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
   have hval : ∀ᶠ i in atTop, ∀ x ∈ Cyl,
       dist ((Φ x).fst) (((α i).toFun (j i x)).fst) < Δ / 100 :=
     Metric.tendstoUniformlyOn_iff.mp (hU Cyl hCyl) (Δ / 100) (by positivity)
-  refine ⟨V, hVdir, mvfderiv_splitting_fst_vertical G hr hGnorm Φ hℓ V hVdir, ?_⟩
+  refine ⟨V, hVdir, DifferentialGeometry.Geometry.mvfderiv_splitting_fst_vertical G hr hGnorm Φ hℓ V hVdir, ?_⟩
   filter_upwards [hball, hstep2, hval,
     hcover (92 / 100 * L) (93 / 100 * L) (by positivity) (by linarith only [hL])] with
     i hbi hst hvi hcov

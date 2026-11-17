@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
@@ -42,5 +43,14 @@ theorem dist_withLp_prod_fst_add_self {W : Type*} [PseudoMetricSpace W] (l : ℝ
 theorem isometry_withLp_prod_fst_add {W : Type*} [PseudoMetricSpace W] (l : ℝ) :
     Isometry (fun p : WithLp 2 (ℝ × W) => WithLp.toLp 2 (p.fst + l, p.snd)) :=
   Isometry.of_dist_eq fun p q => dist_withLp_prod_fst_add l p q
+
+theorem norm_toLp_le_abs_add_abs (x y : ℝ) :
+    ‖(WithLp.toLp 2 ![x, y] : EuclideanSpace ℝ (Fin 2))‖ ≤ |x| + |y| := by
+  rw [EuclideanSpace.norm_eq, Fin.sum_univ_two]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]
+  have h : x ^ 2 + y ^ 2 ≤ (|x| + |y|) ^ 2 := by
+    nlinarith [abs_nonneg x, abs_nonneg y, sq_abs x, sq_abs y]
+  calc Real.sqrt (x ^ 2 + y ^ 2) ≤ Real.sqrt ((|x| + |y|) ^ 2) := Real.sqrt_le_sqrt h
+    _ = |x| + |y| := Real.sqrt_sq (by positivity)
 
 end DifferentialGeometry.Metric

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
+public import DifferentialGeometry.Topology.Manifold.Orientation.PartialDiffeomorphism
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.FiniteZeroModelClassification
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -153,7 +154,7 @@ theorem selected_sublevel_types_withCarrier
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨oV⟩ := nonempty_smoothOrientation_of_ball_chart (oX i)
+    obtain ⟨oV⟩ := DifferentialGeometry.Topology.Manifold.nonempty_smoothOrientation_of_ball_chart (oX i)
       ((Z.zero c hc).modelChart 1 h1) hballT D
     obtain ⟨Φ, hΦ⟩ := hLFR54.2.1 hF2 oV D T₀ hT₀
     exact ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hΨs, hΨi', Φ, hΦ⟩
@@ -164,7 +165,7 @@ theorem selected_sublevel_types_withCarrier
       rw [hΨi]
       ext y
       simp only [mem_ofPred_eq, hu]
-    obtain ⟨oN⟩ := nonempty_smoothOrientation_of_ball_chart (oX i)
+    obtain ⟨oN⟩ := DifferentialGeometry.Topology.Manifold.nonempty_smoothOrientation_of_ball_chart (oX i)
       ((Z.zero c hc).modelChart 1 h1) hballT D
     have instP_LPA02 : ProperSpace (N (Z.zero c hc).model) := hpN
     rcases hLFR54.2.2.1 hd oN hnB kB hkB D (Z.one_end c hc) T₀ hT₀ with
