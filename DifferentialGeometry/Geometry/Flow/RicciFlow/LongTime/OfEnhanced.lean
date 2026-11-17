@@ -30,11 +30,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ckErr_eq_hyperbolic_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ) (p : H.Carrier) :
-    Geometry.Hyperbolic.ckErr H g' c f k p = Geometry.Hyperbolic.ckErr H g' c f k p := rfl
-
 theorem exists_global_diffeomorph_of_smoothEmbedding_ckErr :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
