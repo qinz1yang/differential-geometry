@@ -486,6 +486,20 @@ theorem metricDerivNorm_le_covNorm_add (q : ℕ) (A B h : SmoothRiemannianMetric
   rw [heq] at htri
   exact htri
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
+private theorem tendsto_iSup_metricDerivNorm_of_le [Nonempty M] (k : ℕ → SmoothRiemannianMetric I M)
+    (kInf h : SmoothRiemannianMetric I M) (q : ℕ) (B : ℝ) {a : ℕ → ℝ}
+    (ha : Tendsto a atTop (𝓝 0)) (hup : ∀ j x, metricDerivNorm q (k j) kInf h x ≤ B * a j) :
+    Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0) := by
+  have hsup : ∀ j, (⨆ x, metricDerivNorm q (k j) kInf h x) ≤ B * a j :=
+    fun j => ciSup_le fun x => hup j x
+  have hlo0 : ∀ j, 0 ≤ ⨆ x, metricDerivNorm q (k j) kInf h x := fun j =>
+    (Real.sqrt_nonneg _).trans (le_ciSup ((isCompact_range
+      (metricDerivNorm_cont (I := I) q (k j) kInf h)).bddAbove) (Classical.arbitrary M))
+  have hlim := ha.const_mul B
+  rw [mul_zero] at hlim
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim hlo0 hsup
+
 theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) (hTeq : T = flowExtinctionTime S)
@@ -545,21 +559,14 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
   set B := max (max B0 B1) B2 with hB
   have hbddk : ∀ j x, ∀ q ≤ 2, metricCovDerivNorm q (k j) h x ≤ B := by
     intro j x q hq
-    interval_cases q
+    rcases (show q = 0 ∨ q = 1 ∨ q = 2 by omega) with rfl | rfl | rfl
     · exact ((hB0.2 (tj j) (htjmem j) x)).trans ((le_max_left _ _).trans (le_max_left _ _))
     · exact ((hB1.2 (tj j) (htjmem j) x)).trans ((le_max_right _ _).trans (le_max_left _ _))
     · exact ((hB2.2 (tj j) (htjmem j) x)).trans (le_max_right _ _)
   obtain ⟨Br, βr, hβr, hBr⟩ := hrate 2
-  have hconv : ∀ q ≤ 2, Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0) := by
-    intro q hq
-    have hup : ∀ j, (⨆ x, metricDerivNorm q (k j) kInf h x) ≤ Br * (Tst - tj j) ^ βr :=
-      fun j => ciSup_le fun x => hBr (tj j) (htjmem j) q hq x
-    have hlo0 : ∀ j, 0 ≤ ⨆ x, metricDerivNorm q (k j) kInf h x := fun j =>
-      (Real.sqrt_nonneg _).trans (le_ciSup ((isCompact_range
-        (metricDerivNorm_cont (I := I) q (k j) kInf h)).bddAbove) (Classical.arbitrary M))
-    have hlim := (hτlim βr hβr).const_mul Br
-    rw [mul_zero] at hlim
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim hlo0 hup
+  have hconv : ∀ q ≤ 2, Tendsto (fun j => ⨆ x, metricDerivNorm q (k j) kInf h x) atTop (𝓝 0) :=
+    fun q hq => tendsto_iSup_metricDerivNorm_of_le k kInf h q Br (hτlim βr hβr)
+      fun j x => hBr (tj j) (htjmem j) q hq x
   have hpois : ∀ j, (∫ x, fb j x ∂riemannianVolumeMeasure I M (k j)) = 0 ∧
       ∀ x, ΔG (k j) (fb j) x = metricScalarAt (k j) x - 2 := fun j =>
     gauge_potential_poisson S (f (tj j)) (ψ (tj j)) (htjlt j)
