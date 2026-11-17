@@ -44,38 +44,6 @@ def IsHamiltonNormalizedPotential (g : SmoothRiemannianMetric I M) (f : M → �
   ∀ x : M, metricScalarAt g x +
     g.inner x (gradientFun g f x) (gradientFun g f x) = f x
 
-theorem normalizedShrinkerMass_add_const
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) (c : ℝ) :
-    normalizedShrinkerMass g (fun x => f x + c) =
-      ENNReal.ofReal (Real.exp (-c)) * normalizedShrinkerMass g f := by
-  unfold normalizedShrinkerMass
-  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  apply lintegral_congr
-  intro x
-  rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
-  congr 2
-  ring
-
-theorem normalizedShrinkerMass_eq_const_mul_lintegral
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) :
-    normalizedShrinkerMass (I := I) (M := M) g f =
-      ENNReal.ofReal ((4 * Real.pi) ^ (-(Module.finrank ℝ E : ℝ) / 2)) *
-        ∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  unfold normalizedShrinkerMass
-  have hrpow : (4 * Real.pi) ^ (-(Module.finrank ℝ E : ℝ) / 2) =
-      Real.exp (-((Module.finrank ℝ E : ℝ) / 2 * Real.log (4 * Real.pi))) := by
-    rw [Real.rpow_def_of_pos (by positivity : (0 : ℝ) < 4 * Real.pi)]
-    congr 1
-    ring_nf
-  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  apply lintegral_congr
-  intro x
-  rw [← ENNReal.ofReal_mul (Real.rpow_nonneg (by positivity : (0:ℝ) ≤ 4 * Real.pi) _)]
-  congr 1
-  rw [hrpow, ← Real.exp_add]
-  congr 1
-  ring_nf
-
 theorem normalizedShrinkerMass_scaleMetric_inv_eq_lintegral_perelmanDensity
     (g : SmoothRiemannianMetric I M) {tau : ℝ} (htau : 0 < tau) (f : M → ℝ) :
     normalizedShrinkerMass (scaleMetric tau⁻¹ (inv_pos.mpr htau) g) f =

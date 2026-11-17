@@ -124,79 +124,7 @@ theorem exists_backward_slice_asymptotic_shrinker_of_blowdownInput
 
 end BackwardSliceBlowdown
 
-section ModelWitness
 
-local notation "RoundSphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-theorem exists_nonflat_connected_gradientShrinker_model :
-    ∃ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓡 2),
-      MetricComplete (I := 𝓡 2) L ∧
-      (let _ : TopologicalSpace L.M := L.topology
-       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) L.M := L.charted
-       let _ : IsManifold (𝓡 2) ∞ L.M := L.smooth
-       let _ : T2Space L.M := L.t2
-       ConnectedSpace L.M ∧
-       (∃ x : L.M, metricScalarAt (I := 𝓡 2) L.metric x ≠ 0) ∧
-       ∃ f : C^∞⟮𝓡 2, L.M; ℝ⟯, gradientRicciSoliton (I := 𝓡 2) L.metric f 1) := by
-  let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-  let x₀ : RoundSphereTwo :=
-    ⟨PiLp.single 2 (0 : Fin 3) (1 : ℝ), by
-      rw [mem_sphere_zero_iff_norm, PiLp.norm_single, norm_one]⟩
-  let L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓡 2) :=
-    { M := RoundSphereTwo
-      basepoint := x₀
-      metric := roundTwoSphereShrinkerMetric }
-  refine ⟨L, ?_, ?_⟩
-  · exact (roundSphereShrinkerMetric_complete (A := EuclideanSpace ℝ (Fin 3)) (n := 2)
-      (by decide)).complete
-  · refine ⟨?_, ?_, ?_⟩
-    · have hdim : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-        rw [← Module.finrank_eq_rank]
-        norm_num
-      exact isConnected_iff_connectedSpace.mp (isConnected_sphere hdim 0 zero_le_one)
-    · exact ⟨x₀, by
-        rw [roundTwoSphereShrinkerMetric_scalarCurvature]
-        norm_num⟩
-    · exact ⟨roundTwoSphereShrinkerPotential,
-        (normalizedGradientRicciSoliton_roundTwoSphere).2.1⟩
-
-theorem exists_flat_gradientShrinker_model :
-    ∃ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)),
-      MetricComplete (I := 𝓘(ℝ, ℝ)) L ∧
-      (let _ : TopologicalSpace L.M := L.topology
-       let _ : ChartedSpace ℝ L.M := L.charted
-       let _ : IsManifold (𝓘(ℝ, ℝ)) ∞ L.M := L.smooth
-       let _ : T2Space L.M := L.t2
-       ConnectedSpace L.M ∧
-       (∀ x : L.M, metricScalarAt (I := 𝓘(ℝ, ℝ)) L.metric x = 0) ∧
-       ∃ f : C^∞⟮𝓘(ℝ, ℝ), L.M; ℝ⟯, gradientRicciSoliton (I := 𝓘(ℝ, ℝ)) L.metric f 1) := by
-  let L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)) :=
-    { M := ℝ
-      basepoint := 0
-      metric := euclideanMetric (E := ℝ) }
-  refine ⟨L, ?_, ?_⟩
-  · exact (euclideanMetric_complete (E := ℝ)).complete
-  · refine ⟨?_, ?_, ?_⟩
-    · infer_instance
-    · intro x
-      exact euclideanMetric_scalarCurvature (E := ℝ) x
-    · exact ⟨gaussianPotential (E := ℝ), gradientRicciSoliton_gaussian (E := ℝ)⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem not_forall_complete_pointed_gradientShrinker_nonflat :
-    ¬ (∀ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)),
-        MetricComplete (I := 𝓘(ℝ, ℝ)) L →
-        (let _ : TopologicalSpace L.M := L.topology
-         let _ : ChartedSpace ℝ L.M := L.charted
-         let _ : IsManifold (𝓘(ℝ, ℝ)) ∞ L.M := L.smooth
-         let _ : T2Space L.M := L.t2
-         ∃ x : L.M, metricScalarAt (I := 𝓘(ℝ, ℝ)) L.metric x ≠ 0)) := by
-  intro h
-  obtain ⟨L, hcomplete, _hconnected, hflat, _hsoliton⟩ := exists_flat_gradientShrinker_model
-  obtain ⟨x, hx⟩ := h L hcomplete
-  exact hx (hflat x)
-
-end ModelWitness
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

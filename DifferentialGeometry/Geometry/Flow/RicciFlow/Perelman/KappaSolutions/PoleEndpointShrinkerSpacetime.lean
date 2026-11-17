@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointParabolicComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalExistence
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMassRigidity
 
 @[expose] public section
 

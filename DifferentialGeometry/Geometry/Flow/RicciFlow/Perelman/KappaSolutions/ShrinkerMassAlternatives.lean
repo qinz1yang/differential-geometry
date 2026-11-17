@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+public import DifferentialGeometry.Analysis.Integration.Measure.ExponentialTail
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section

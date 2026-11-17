@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
 @[expose] public section
 
@@ -15,12 +18,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold
+open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor.Coordinates
@@ -707,5 +712,117 @@ theorem isGaussianGradientRicciSoliton_scalarCurvature_eq_zero
     metricScalarAt (I := I) g x = 0 := by
   apply metricScalarAt_eq_zero_of_ricciTensor_eq_zero
   exact isGaussianGradientRicciSoliton_ricciTensor_eq_zero hGaussian x
+
+
+theorem exists_nonflat_connected_gradientShrinker_model :
+    ∃ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓡 2),
+      MetricComplete (I := 𝓡 2) L ∧
+      (let _ : TopologicalSpace L.M := L.topology
+       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) L.M := L.charted
+       let _ : IsManifold (𝓡 2) ∞ L.M := L.smooth
+       let _ : T2Space L.M := L.t2
+       ConnectedSpace L.M ∧
+       (∃ x : L.M, metricScalarAt (I := 𝓡 2) L.metric x ≠ 0) ∧
+       ∃ f : C^∞⟮𝓡 2, L.M; ℝ⟯, gradientRicciSoliton (I := 𝓡 2) L.metric f 1) := by
+  let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+  let x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
+    ⟨PiLp.single 2 (0 : Fin 3) (1 : ℝ), by
+      rw [mem_sphere_zero_iff_norm, PiLp.norm_single, norm_one]⟩
+  let L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓡 2) :=
+    { M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+      basepoint := x₀
+      metric := roundTwoSphereShrinkerMetric }
+  refine ⟨L, ?_, ?_⟩
+  · exact (roundSphereShrinkerMetric_complete (A := EuclideanSpace ℝ (Fin 3)) (n := 2)
+      (by decide)).complete
+  · refine ⟨?_, ?_, ?_⟩
+    · have hdim : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+        rw [← Module.finrank_eq_rank]
+        norm_num
+      exact isConnected_iff_connectedSpace.mp (isConnected_sphere hdim 0 zero_le_one)
+    · exact ⟨x₀, by
+        rw [roundTwoSphereShrinkerMetric_scalarCurvature]
+        norm_num⟩
+    · exact ⟨roundTwoSphereShrinkerPotential,
+        (normalizedGradientRicciSoliton_roundTwoSphere).2.1⟩
+
+theorem exists_flat_gradientShrinker_model :
+    ∃ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)),
+      MetricComplete (I := 𝓘(ℝ, ℝ)) L ∧
+      (let _ : TopologicalSpace L.M := L.topology
+       let _ : ChartedSpace ℝ L.M := L.charted
+       let _ : IsManifold (𝓘(ℝ, ℝ)) ∞ L.M := L.smooth
+       let _ : T2Space L.M := L.t2
+       ConnectedSpace L.M ∧
+       (∀ x : L.M, metricScalarAt (I := 𝓘(ℝ, ℝ)) L.metric x = 0) ∧
+       ∃ f : C^∞⟮𝓘(ℝ, ℝ), L.M; ℝ⟯, gradientRicciSoliton (I := 𝓘(ℝ, ℝ)) L.metric f 1) := by
+  let L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)) :=
+    { M := ℝ
+      basepoint := 0
+      metric := euclideanMetric (E := ℝ) }
+  refine ⟨L, ?_, ?_⟩
+  · exact (euclideanMetric_complete (E := ℝ)).complete
+  · refine ⟨?_, ?_, ?_⟩
+    · infer_instance
+    · intro x
+      exact euclideanMetric_scalarCurvature (E := ℝ) x
+    · exact ⟨gaussianPotential (E := ℝ), gradientRicciSoliton_gaussian (E := ℝ)⟩
+
+theorem not_forall_complete_pointed_gradientShrinker_nonflat :
+    ¬ (∀ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)),
+        MetricComplete (I := 𝓘(ℝ, ℝ)) L →
+        (let _ : TopologicalSpace L.M := L.topology
+         let _ : ChartedSpace ℝ L.M := L.charted
+         let _ : IsManifold (𝓘(ℝ, ℝ)) ∞ L.M := L.smooth
+         let _ : T2Space L.M := L.t2
+         ∃ x : L.M, metricScalarAt (I := 𝓘(ℝ, ℝ)) L.metric x ≠ 0)) := by
+  intro h
+  obtain ⟨L, hcomplete, _hconnected, hflat, _hsoliton⟩ := exists_flat_gradientShrinker_model
+  obtain ⟨x, hx⟩ := h L hcomplete
+  exact hx (hflat x)
+
+theorem riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq :
+    riemannianVolumeMeasure (I := 𝓡 2)
+      (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      roundTwoSphereShrinkerMetric Set.univ = ENNReal.ofReal (8 * Real.pi) := by
+  rw [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
+    volume_scaleMetric (I := 𝓡 2)
+      (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      (roundSphereShrinkerRadius 2 ^ 2)
+      (sq_pos_of_pos (roundSphereShrinkerRadius_pos (by decide : 2 ≤ 2)))
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
+    finrank_euclideanSpace_fin, Measure.smul_apply, smul_eq_mul,
+    riemannianVolumeMeasure_roundMetric_sphere_univ_eq,
+    show Real.sqrt (roundSphereShrinkerRadius 2 ^ 2) = Real.sqrt 2 by
+      rw [roundSphereShrinkerRadius_two]
+      exact Real.sqrt_sq (Real.sqrt_nonneg 2),
+    ← ENNReal.ofReal_pow (Real.sqrt_nonneg 2) 2, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+  rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
+  congr 1
+  ring_nf
+
+theorem roundTwoSphereShrinkerMetric_not_flat :
+    ¬ ∀ x (v w z u : TangentSpace (𝓡 2) x),
+      metricRm04StandardAt (I := 𝓡 2)
+        (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+        roundTwoSphereShrinkerMetric x v w z u = 0 := by
+  intro hflat
+  have :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
+  have : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    ConnectedSpace.toNonempty
+  let x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := Classical.arbitrary _
+  obtain ⟨v, w, hvw⟩ :=
+    exists_linearIndependent_pair_of_finrank_eq_two (I := 𝓡 2) finrank_euclideanSpace_fin x
+  have hden := sectionalCurvatureDenominator_pos_of_linearIndependent
+    roundTwoSphereShrinkerMetric x v w hvw
+  have h := metricRm04StandardAt_sectional_eq_of_finrank_eq_two
+    roundTwoSphereShrinkerMetric finrank_euclideanSpace_fin x v w
+  rw [hflat x v w w v, roundTwoSphereShrinkerMetric_scalarCurvature x] at h
+  have hz : sectionalCurvatureDenominator (I := 𝓡 2) roundTwoSphereShrinkerMetric x v w = 0 := by
+    linarith
+  exact hden.ne' hz
 
 end DifferentialGeometry.Geometry

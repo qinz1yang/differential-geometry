@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.FlowToBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarPositivity
 
@@ -59,18 +60,6 @@ theorem flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two [ConnectedSpace M]
     have hpos : 0 < metricScalarAt (I := I) g x₀ := lt_of_le_of_ne (by linarith) (Ne.symm hx₀)
     exact Or.inr (exists_scalar_pos_of_sectional_nonneg_of_scalar_pos_dim_two hdim g hg hpos)
 
-omit [BoundarylessManifold I M] in
-theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two [Nonempty M]
-    (hdim : Module.finrank ℝ E = 2) (h : SmoothRiemannianMetric I M)
-    (hpos : ∀ x, 0 < metricScalarAt (I := I) h x) :
-    ∃ κ : ℝ, 0 < κ ∧ SectionalBoundedBelow h κ := by
-  obtain ⟨xm, -, hxm⟩ := isCompact_univ.exists_isMinOn univ_nonempty
-    (metricScalar_smooth (I := I) h).continuous.continuousOn
-  refine ⟨metricScalarAt (I := I) h xm / 2, half_pos (hpos xm), ?_⟩
-  refine (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).2 fun x => ?_
-  have hx : metricScalarAt (I := I) h xm ≤ metricScalarAt (I := I) h x := hxm (mem_univ x)
-  linarith
-
 theorem flat_or_exists_sectional_pos_of_sectional_nonneg_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) :
@@ -79,6 +68,6 @@ theorem flat_or_exists_sectional_pos_of_sectional_nonneg_dim_two [ConnectedSpace
   rcases flat_or_exists_scalar_pos_of_sectional_nonneg_dim_two hdim g hg with hflat | ⟨h, hpos⟩
   · exact Or.inl hflat
   · have : Nonempty M := ConnectedSpace.toNonempty
-    exact Or.inr ⟨h, exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two hdim h hpos⟩
+    exact Or.inr ⟨h, DifferentialGeometry.Geometry.exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two hdim h hpos⟩
 
 end DifferentialGeometry.RicciFlow

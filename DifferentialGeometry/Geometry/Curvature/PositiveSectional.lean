@@ -5,6 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
 
 @[expose] public section
 
@@ -116,6 +117,27 @@ theorem riemann_contraction_pos_of_orthonormal
 end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian
+
+open DifferentialGeometry.Geometry.Riemannian in
+theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [CompleteSpace E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [CompactSpace M] [T2Space M] [BoundarylessManifold I M] [Nonempty M]
+    (hdim : Module.finrank ℝ E = 2) (h : SmoothRiemannianMetric I M)
+    (hpos : ∀ x, 0 < metricScalarAt (I := I) h x) :
+    ∃ κ : ℝ, 0 < κ ∧ SectionalBoundedBelow h κ := by
+  obtain ⟨xm, -, hxm⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty
+    (metricScalar_smooth (I := I) h).continuous.continuousOn
+  refine ⟨metricScalarAt (I := I) h xm / 2, half_pos (hpos xm), ?_⟩
+  refine (sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).2 fun x => ?_
+  have hx : metricScalarAt (I := I) h xm ≤ metricScalarAt (I := I) h x :=
+    hxm (Set.mem_univ x)
+  linarith
 
 @[reducible]
 alias HasPositiveSectionalCurvature := DifferentialGeometry.Geometry.hasPositiveSectionalCurvature

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Measure.ProductFubini
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 public import DifferentialGeometry.Geometry.Measure.Product
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Analysis.Integration.Measure.ExponentialTail
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 import all Mathlib.Algebra.Group.Basic
@@ -118,45 +120,6 @@ theorem normalizedShrinkerMass_prod_real
       (B := fun t => ENNReal.ofReal (Real.exp (-φ t)))
       (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hf.neg))
       (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hφ.neg))]
-
-theorem riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq :
-    riemannianVolumeMeasure (I := 𝓡 2) (M := S2) roundTwoSphereShrinkerMetric Set.univ =
-      ENNReal.ofReal (8 * Real.pi) := by
-  rw [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
-    volume_scaleMetric (I := 𝓡 2) (M := S2)
-      (roundSphereShrinkerRadius 2 ^ 2)
-      (sq_pos_of_pos (roundSphereShrinkerRadius_pos (by decide : 2 ≤ 2)))
-      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
-    finrank_euclideanSpace_fin, Measure.smul_apply, smul_eq_mul,
-    riemannianVolumeMeasure_roundMetric_sphere_univ_eq,
-    show Real.sqrt (roundSphereShrinkerRadius 2 ^ 2) = Real.sqrt 2 by
-      rw [roundSphereShrinkerRadius_two]
-      exact Real.sqrt_sq (Real.sqrt_nonneg 2),
-    ← ENNReal.ofReal_pow (Real.sqrt_nonneg 2) 2, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
-  rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
-  congr 1
-  ring_nf
-
-theorem lintegral_exp_neg_sq_div_four :
-    ∫⁻ t : ℝ, ENNReal.ofReal (Real.exp (-(t ^ 2 / 4))) ∂(volume : Measure ℝ) =
-      ENNReal.ofReal (2 * Real.sqrt Real.pi) := by
-  rw [← ofReal_integral_eq_lintegral_ofReal
-    (f := fun t : ℝ => Real.exp (-(t ^ 2 / 4)))]
-  · rw [show (∫ t : ℝ, Real.exp (-(t ^ 2 / 4))) = 2 * Real.sqrt Real.pi by
-      rw [show (∫ t : ℝ, Real.exp (-(t ^ 2 / 4))) =
-          ∫ t : ℝ, Real.exp (-(1 / 4) * t ^ 2) by
-        apply integral_congr_ae
-        filter_upwards with t
-        rw [show -(t ^ 2 / 4) = -(1 / 4) * t ^ 2 by ring]]
-      rw [integral_gaussian]
-      rw [show Real.pi / (1 / 4) = 4 * Real.pi by ring]
-      rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
-      rw [show Real.sqrt 4 = 2 by
-        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq_eq_abs]
-        norm_num]]
-  · exact (integrable_exp_neg_mul_sq (b := 1 / 4) (by norm_num)).congr
-      (Filter.Eventually.of_forall (fun t => congrArg Real.exp (by ring)))
-  · exact Filter.Eventually.of_forall (fun t => Real.exp_nonneg _)
 
 private theorem encard_realProjectivePlaneQuotientMap_fiber (y : RealProjectivePlane) :
     {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞) := by
