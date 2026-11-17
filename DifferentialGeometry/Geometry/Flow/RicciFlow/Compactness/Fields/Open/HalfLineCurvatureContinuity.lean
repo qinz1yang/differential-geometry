@@ -1,4 +1,5 @@
 module
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineCurvature
 
@@ -28,89 +29,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-theorem chartRiemannTensor_eq_sum_metricRm04At_mul_chartInvGramMatrix
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (a b c m : Fin (Module.finrank Real E)) {x : M}
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    chartRiemannTensor (I := I) g α c a b m (extChartAt I α x) =
-      ∑ d : Fin (Module.finrank Real E),
-        chartInvGramMatrix (I := I) g α x m d *
-          metricRm04At (I := I) g x
-            (fun k : Fin 4 =>
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
-                (![a, b, c, d] k) x) := by
-  classical
-  have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  have hterm : ∀ d : Fin (Module.finrank Real E),
-      metricRm04At (I := I) g x
-          (fun k : Fin 4 =>
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
-              (![a, b, c, d] k) x) =
-        ∑ l : Fin (Module.finrank Real E),
-          chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l := by
-    intro d
-    have h := coord_eq (I := I) g α ![a, b, c, d] hx
-    simpa only [Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val_three, Matrix.empty_eq] using h
-  have hGram : ∀ l : Fin (Module.finrank Real E),
-      (∑ d : Fin (Module.finrank Real E),
-          chartInvGramMatrix (I := I) g α x m d *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) =
-        if l = m then 1 else 0 := by
-    intro l
-    have hmul := congrFun (congrFun
-      (chartInvGramMatrix_mul_chartGramMatrix (I := I) g α hbase) m) l
-    rw [Matrix.mul_apply, Matrix.one_apply] at hmul
-    simpa only [eq_comm] using hmul
-  calc chartRiemannTensor (I := I) g α c a b m (extChartAt I α x)
-      = ∑ l : Fin (Module.finrank Real E),
-          chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-            (if l = m then 1 else 0) := by
-        rw [Finset.sum_eq_single m]
-        · simp
-        · intro l _ hl
-          simp only [hl, ite_false, mul_zero]
-        · intro hm
-          exact absurd (Finset.mem_univ m) hm
-    _ = ∑ l : Fin (Module.finrank Real E),
-          chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-            (∑ d : Fin (Module.finrank Real E),
-              chartInvGramMatrix (I := I) g α x m d *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) := by
-        refine Finset.sum_congr rfl fun l _ => ?_
-        rw [hGram l]
-    _ = ∑ l : Fin (Module.finrank Real E),
-          ∑ d : Fin (Module.finrank Real E),
-            chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-              (chartInvGramMatrix (I := I) g α x m d *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) := by
-        refine Finset.sum_congr rfl fun l _ => ?_
-        rw [Finset.mul_sum]
-    _ = ∑ d : Fin (Module.finrank Real E),
-          ∑ l : Fin (Module.finrank Real E),
-            chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-              (chartInvGramMatrix (I := I) g α x m d *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) :=
-        Finset.sum_comm
-    _ = ∑ d : Fin (Module.finrank Real E),
-          chartInvGramMatrix (I := I) g α x m d *
-            (∑ l : Fin (Module.finrank Real E),
-              chartRiemannTensor (I := I) g α c a b l (extChartAt I α x) *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x d l) := by
-        refine Finset.sum_congr rfl fun d _ => ?_
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun l _ => by ring
-    _ = ∑ d : Fin (Module.finrank Real E),
-          chartInvGramMatrix (I := I) g α x m d *
-            metricRm04At (I := I) g x
-              (fun k : Fin 4 =>
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
-                  (![a, b, c, d] k) x) := by
-        refine Finset.sum_congr rfl fun d _ => ?_
-        rw [hterm d]
 
 end Curvature
 end Geometry

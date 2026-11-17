@@ -1,4 +1,10 @@
 module
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Commute
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelVariation
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Diagonal
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
@@ -24,95 +30,7 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem hasDerivWithinAt_fderiv_slice_fst_comm
-    (F : ℝ × ℝ → E) (x t : ℝ) {J : Set ℝ}
-    (huniqJ : UniqueDiffOn ℝ J) (htJ : t ∈ J) (hcl : t ∈ closure (interior J))
-    (hF : ∀ᶠ z in 𝓝[univ ×ˢ J] (x, t), ContDiffWithinAt ℝ 2 F (univ ×ˢ J) z) :
-    HasDerivWithinAt (fun s => fderiv ℝ (fun u => F (u, s)) x 1)
-      (fderiv ℝ (fun u => fderivWithin ℝ (fun s => F (u, s)) J t 1) x 1) J t := by
-  classical
-  set S : Set (ℝ × ℝ) := univ ×ˢ J with hS
-  have hSuniq : UniqueDiffOn ℝ S := by
-    rw [hS]; exact UniqueDiffOn.prod uniqueDiffOn_univ huniqJ
-  have hxS : (x, t) ∈ S := by rw [hS]; exact ⟨mem_univ x, htJ⟩
-  have hmem : ∀ u v : ℝ, v ∈ J → (u, v) ∈ S := fun u v hv => by
-    rw [hS]; exact ⟨mem_univ u, hv⟩
-  have hSdef : S = univ ×ˢ J := hS
-  have htendR : Filter.Tendsto (fun v : ℝ => ((x, v) : ℝ × ℝ)) (𝓝[J] t)
-      (𝓝[univ ×ˢ J] ((x, t) : ℝ × ℝ)) := by
-    rw [tendsto_nhdsWithin_iff]
-    refine ⟨?_, ?_⟩
-    · exact ((hasFDerivAt_prodMk_right (𝕜 := ℝ) x t).continuousAt.tendsto).mono_left
-        nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with v hv
-      exact hmem x v hv
-  have hFt : ContDiffWithinAt ℝ 2 F S (x, t) := by
-    rw [hSdef]; exact hF.self_of_nhdsWithin hxS
-  have hDd : DifferentiableWithinAt ℝ (fderivWithin ℝ F S) S (x, t) :=
-    (hFt.fderivWithin_right hSuniq (m := 1) (by norm_num) hxS).differentiableWithinAt
-      (by norm_num)
-  set D : (ℝ × ℝ) →L[ℝ] ((ℝ × ℝ) →L[ℝ] E) :=
-    fderivWithin ℝ (fderivWithin ℝ F S) S (x, t) with hD
-  set ev₁ : ((ℝ × ℝ) →L[ℝ] E) →L[ℝ] E :=
-    ContinuousLinearMap.apply ℝ E ((1 : ℝ), (0 : ℝ)) with hev₁
-  have hev₁_apply : ∀ L : (ℝ × ℝ) →L[ℝ] E, ev₁ L = L (1, 0) := by
-    intro L; simp [hev₁]
-  have hP : HasFDerivWithinAt (fun z : ℝ × ℝ => fderivWithin ℝ F S z (1, 0))
-      (ev₁.comp D) S (x, t) :=
-    HasFDerivAt.comp_hasFDerivWithinAt (x := (x, t))
-      (ContinuousLinearMap.hasFDerivAt ev₁) hDd.hasFDerivWithinAt
-  have hι : HasFDerivWithinAt (fun v : ℝ => (x, v)) (ContinuousLinearMap.inr ℝ ℝ ℝ) J t :=
-    (hasFDerivAt_prodMk_right x t).hasFDerivWithinAt
-  have hmap : MapsTo (fun v : ℝ => (x, v)) J S := fun v hv => hmem x v hv
-  have hcomp := HasFDerivWithinAt.comp (x := t) hP hι hmap
-  have hmain : HasDerivWithinAt (fun v : ℝ => fderivWithin ℝ F S (x, v) (1, 0))
-      (D (0, 1) (1, 0)) J t := by
-    have h2 := congrArg (fun L : ℝ →L[ℝ] E => L 1) (hcomp.fderivWithin (huniqJ t htJ))
-    have h3 : ((ev₁ ∘SL D) ∘SL ContinuousLinearMap.inr ℝ ℝ ℝ) 1 = D (0, 1) (1, 0) := by
-      simp only [hev₁_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
-    exact hcomp.hasDerivWithinAt.congr_deriv h3
-  have hPid : (fun v : ℝ => fderiv ℝ (fun u => F (u, v)) x 1)
-      =ᶠ[𝓝[J] t] (fun v : ℝ => fderivWithin ℝ F S (x, v) (1, 0)) := by
-    filter_upwards [self_mem_nhdsWithin, htendR.eventually hF] with v hv hcv
-    have hd : DifferentiableWithinAt ℝ F S (x, v) := hcv.differentiableWithinAt (by norm_num)
-    have hι' : HasFDerivWithinAt (fun u : ℝ => (u, v)) (ContinuousLinearMap.inl ℝ ℝ ℝ) univ x :=
-      (hasFDerivAt_prodMk_left x v).hasFDerivWithinAt
-    have hmap' : MapsTo (fun u : ℝ => (u, v)) univ S := fun u _ => hmem u v hv
-    have hcomp' := HasFDerivWithinAt.comp (x := x) hd.hasFDerivWithinAt hι' hmap'
-    have h1 : fderivWithin ℝ (fun u : ℝ => F (u, v)) univ x
-        = (fderivWithin ℝ F S (x, v)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ) :=
-      hcomp'.fderivWithin uniqueDiffWithinAt_univ
-    rw [fderivWithin_univ] at h1
-    have h2 := congrArg (fun L : ℝ →L[ℝ] E => L 1) h1
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply] at h2
-    simpa using h2
-  have hx_eq : fderiv ℝ (fun u => F (u, t)) x 1 = fderivWithin ℝ F S (x, t) (1, 0) :=
-    hPid.self_of_nhdsWithin htJ
-  have hfin : HasDerivWithinAt (fun s => fderiv ℝ (fun u => F (u, s)) x 1)
-      (D (0, 1) (1, 0)) J t := hmain.congr_of_eventuallyEq hPid hx_eq
-  refine hfin.congr_deriv ?_
-  rw [← hfin.derivWithin (huniqJ t htJ),
-    DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
-      F x t huniqJ htJ hcl hF, fderiv_apply_one_eq_deriv]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem hasDerivWithinAt_comp_pair_tendsto
-    {Θ : ℝ × E → ℝ} {L : (ℝ × E) →L[ℝ] ℝ} {y : ℝ → E} {y' : E}
-    {J : Set ℝ} {S : Set E} {t : ℝ}
-    (hΘ : HasFDerivWithinAt Θ L (J ×ˢ S) (t, y t))
-    (hy : HasDerivWithinAt y y' J t) (hS : S ∈ 𝓝 (y t)) :
-    HasDerivWithinAt (fun r => Θ (r, y r)) (L (1, 0) + L (0, y')) J t := by
-  have htend : Filter.Tendsto (fun r : ℝ => (r, y r)) (𝓝[J] t) (𝓝[J ×ˢ S] (t, y t)) := by
-    rw [nhdsWithin_prod_eq, nhdsWithin_eq_nhds.mpr hS]
-    exact Filter.tendsto_id.prodMk hy.continuousWithinAt
-  have hφ : HasFDerivWithinAt (fun r : ℝ => (r, y r))
-      (ContinuousLinearMap.toSpanSingleton ℝ (((1 : ℝ), y') : ℝ × E)) J t :=
-    ((hasDerivWithinAt_id t J).prodMk hy).hasFDerivWithinAt
-  have hcomp := hΘ.comp_of_tendsto t hφ htend
-  refine hcomp.hasDerivWithinAt.congr_deriv ?_
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply_one]
-  rw [show (((1 : ℝ), y') : ℝ × E) = ((1 : ℝ), (0 : E)) + ((0 : ℝ), y') by simp, map_add]
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -446,23 +364,6 @@ theorem connectionVariation_tensor {D : RealTimeInterval} {a b : ℝ}
     exact derivWithin_fun_const_smul r
       (hasDerivWithinAt_spatialConnection B t ht p A V).differentiableWithinAt
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-theorem chartGramOnE_sum_eq_inner
-    (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) {t : ℝ}
-    (hγ : γ t ∈ (trivializationAt E (TangentSpace I) α).baseSet) (A B : E) :
-    (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
-          chartCoord (E := E) i A * chartCoord (E := E) j B) =
-      g.inner (γ t)
-        ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ t) A)
-        ((trivializationAt E (TangentSpace I) α).symmL ℝ (γ t) B) := by
-  classical
-  rw [inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g α A B]
-  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-  have hsrc : γ t ∈ (extChartAt I α).source := by
-    rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source (I := I)]
-    rwa [TangentBundle.trivializationAt_baseSet] at hγ
-  rw [chartGramOnE_def, chartCurve_def, (extChartAt I α).left_inv hsrc]
 
 omit [SigmaCompactSpace M] in
 lemma chartGramOnE_metricFamily_differentiableAt
@@ -546,32 +447,6 @@ lemma chartGramOnE_metricFamily_differentiableAt
     exact hjoint.congr_of_eventuallyEq heq.symm
   exact hcd.differentiableAt (by simp)
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H] [I.Boundaryless] in
-lemma hasDerivWithinAt_diag {F : ℝ × ℝ → ℝ} {F' : (ℝ × ℝ) →L[ℝ] ℝ}
-    {a b : ℝ} {J : Set ℝ} {t : ℝ}
-    (hF : HasFDerivWithinAt F F' (J ×ˢ J) (t, t))
-    (ha : HasDerivWithinAt (fun s => F (s, t)) a J t)
-    (hb : HasDerivWithinAt (fun s => F (t, s)) b J t)
-    (ht : t ∈ J) (huniq : UniqueDiffWithinAt ℝ J t) :
-    HasDerivWithinAt (fun s => F (s, s)) (a + b) J t := by
-  have hφ1 : HasDerivWithinAt (fun s : ℝ => (s, t)) ((1, 0) : ℝ × ℝ) J t :=
-    ((hasDerivAt_id t).prodMk (hasDerivAt_const t t)).hasDerivWithinAt
-  have h1 : HasDerivWithinAt (fun s => F (s, t)) (F' (1, 0)) J t :=
-    hF.comp_hasDerivWithinAt (f := fun s : ℝ => (s, t)) (x := t) hφ1 (fun s hs => ⟨hs, ht⟩)
-  have he1 : F' (1, 0) = a := (h1.derivWithin huniq).symm.trans (ha.derivWithin huniq)
-  have hφ2 : HasDerivWithinAt (fun s : ℝ => (t, s)) ((0, 1) : ℝ × ℝ) J t :=
-    ((hasDerivAt_const t t).prodMk (hasDerivAt_id t)).hasDerivWithinAt
-  have h2 : HasDerivWithinAt (fun s => F (t, s)) (F' (0, 1)) J t :=
-    hF.comp_hasDerivWithinAt (f := fun s : ℝ => (t, s)) (x := t) hφ2 (fun s hs => ⟨ht, hs⟩)
-  have he2 : F' (0, 1) = b := (h2.derivWithin huniq).symm.trans (hb.derivWithin huniq)
-  have hφ : HasDerivWithinAt (fun s : ℝ => (s, s)) ((1, 1) : ℝ × ℝ) J t :=
-    ((hasDerivAt_id t).prodMk (hasDerivAt_id t)).hasDerivWithinAt
-  have hd : HasDerivWithinAt (fun s => F (s, s)) (F' (1, 1)) J t :=
-    hF.comp_hasDerivWithinAt (f := fun s : ℝ => (s, s)) (x := t) hφ (fun s hs => ⟨hs, hs⟩)
-  refine hd.congr_deriv ?_
-  calc F' (1, 1) = F' ((1, 0) + (0, 1)) := by norm_num
-    _ = F' (1, 0) + F' (0, 1) := map_add F' (1, 0) (0, 1)
-    _ = a + b := by rw [he1, he2]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem Dt_eq_symmL_chart (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -586,65 +461,7 @@ theorem Dt_eq_symmL_chart (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I
                 (fun r => V x r) t)
               (chartCurve (I := I) (c.lift x t) (fun r => c.lift x r) t)) := rfl
 
-omit [CompleteSpace E] [TopologicalSpace H] [I.Boundaryless] in
-theorem chartCoord_comp_differentiableWithinAt
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {X : F → E} {J : Set F} {t : F}
-    (i : Fin (Module.finrank ℝ E)) (hX : DifferentiableWithinAt ℝ X J t) :
-    DifferentiableWithinAt ℝ (fun s => chartCoord (E := E) i (X s)) J t := by
-  set L : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) with hLdef
-  have hLapply : ∀ v : E, L v = chartCoord (E := E) i v := by
-    intro v
-    rw [hLdef]
-    simp only [LinearMap.coe_toContinuousLinearMap']
-    rfl
-  have h3 : DifferentiableWithinAt ℝ (fun s => L (X s)) J t :=
-    L.differentiableAt.comp_differentiableWithinAt (x := t) (f := X) hX
-  exact h3.congr_of_eventuallyEq (Filter.Eventually.of_forall (fun s => hLapply (X s)))
-    (hLapply (X t))
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-theorem chartRepAtBase_differentiableWithinAt
-    {γ : ℝ → M} {V : ∀ r, TangentSpace I (γ r)} {J : Set ℝ} {t : ℝ}
-    (hV : ContMDiffWithinAt 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun s : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (γ s) (V s) : TangentBundle I M)) J t) :
-    DifferentiableWithinAt ℝ (chartRepAtBase (I := I) (γ t) γ V) J t := by
-  classical
-  let β : M := γ t
-  let e := trivializationAt E (TangentSpace I) β
-  have hpair := Bundle.contMDiffWithinAt_totalSpace.mp hV
-  have hmem : γ t ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)
-  have hpre : γ ⁻¹' (trivializationAt E (TangentSpace I) (γ t)).baseSet ∈ 𝓝[J] t :=
-    hpair.1.continuousWithinAt.preimage_mem_nhdsWithin
-      ((trivializationAt E (TangentSpace I) (γ t)).open_baseSet.mem_nhds hmem)
-  have heq : (fun s : ℝ =>
-        ((trivializationAt E (TangentSpace I) (γ t))
-          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s) :
-            TangentBundle I M)).2)
-      =ᶠ[𝓝[J] t] chartRepAtBase (I := I) (γ t) γ V := by
-    filter_upwards [hpre] with s hs
-    rw [chartRepAtBase_apply]
-    simp only [TotalSpace.mk']
-    rw [(trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt_apply (R := ℝ)]
-    rw [(trivializationAt E (TangentSpace I) (γ t)).coe_linearMapAt_of_mem hs]
-  have hcd : ContDiffWithinAt ℝ ∞ (fun s : ℝ =>
-        ((trivializationAt E (TangentSpace I) (γ t))
-          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s) :
-            TangentBundle I M)).2) J t :=
-    contMDiffWithinAt_iff_contDiffWithinAt.mp hpair.2
-  have hdiff : DifferentiableWithinAt ℝ (fun s : ℝ =>
-        ((trivializationAt E (TangentSpace I) (γ t))
-          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s) :
-            TangentBundle I M)).2) J t :=
-    hcd.differentiableWithinAt (by norm_num)
-  refine hdiff.congr_of_eventuallyEq heq.symm ?_
-  rw [chartRepAtBase_apply]
-  simp only [TotalSpace.mk']
-  rw [(trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt_apply (R := ℝ)]
-  rw [(trivializationAt E (TangentSpace I) (γ t)).coe_linearMapAt_of_mem hmem]
 
 omit [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_moving_inner {D : RealTimeInterval} {a b s u : ℝ}
@@ -809,7 +626,7 @@ theorem hasDerivWithinAt_moving_inner {D : RealTimeInterval} {a b s u : ℝ}
         (fun y _ => mem_univ _)).differentiableWithinAt
     exact (hG.mul (chartCoord_comp_differentiableWithinAt i hVpair)).mul
       (chartCoord_comp_differentiableWithinAt j hWpair)
-  have hdiag := hasDerivWithinAt_diag (F := Q) (F' := fderivWithin ℝ Q (J ×ˢ J) (t, t))
+  have hdiag := DifferentialGeometry.Analysis.hasDerivWithinAt_diag (F := Q) (F' := fderivWithin ℝ Q (J ×ˢ J) (t, t))
     hQdiff.hasFDerivWithinAt h1st h2nd htJ huniq
   have hEq : (fun r : ℝ => (B.family.metric r).inner (γ r) (Vx r) (Wx r)) =ᶠ[𝓝[J] t]
       (fun r : ℝ => Q (r, r)) := by
@@ -992,107 +809,7 @@ theorem hasDerivWithinAt_chartChristoffel_metricFamily_comp
   rw [hval] at hcomp'
   exact hcomp'
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H] hBoundary in
-theorem hasDerivAt_derivWithin_slice
-    (F : ℝ × ℝ → E) (x t : ℝ) {J : Set ℝ}
-    (huniqJ : UniqueDiffOn ℝ J) (htJ : t ∈ J) (hcl : t ∈ closure (interior J))
-    (hF : ∀ᶠ z in 𝓝[univ ×ˢ J] (x, t), ContDiffWithinAt ℝ 2 F (univ ×ˢ J) z) :
-    HasDerivAt (fun u : ℝ => derivWithin (fun v : ℝ => F (u, v)) J t)
-      (derivWithin (fun v : ℝ => deriv (fun u : ℝ => F (u, v)) x) J t) x := by
-  set S : Set (ℝ × ℝ) := univ ×ˢ J with hS
-  have hSuniq : UniqueDiffOn ℝ S := by
-    rw [hS]; exact UniqueDiffOn.prod uniqueDiffOn_univ huniqJ
-  have hxS : (x, t) ∈ S := by rw [hS]; exact ⟨mem_univ x, htJ⟩
-  have hclS : (x, t) ∈ closure (interior S) := by
-    rw [hS, interior_prod_eq, closure_prod_eq]
-    exact ⟨by simp, hcl⟩
-  have hmem : ∀ u v : ℝ, v ∈ J → (u, v) ∈ S := fun u v hv => by
-    rw [hS]; exact ⟨mem_univ u, hv⟩
-  have hFt : ContDiffWithinAt ℝ 2 F S (x, t) := by
-    rw [hS] at hF ⊢
-    exact hF.self_of_nhdsWithin hxS
-  have hsymm : IsSymmSndFDerivWithinAt ℝ F S (x, t) :=
-    ContDiffWithinAt.isSymmSndFDerivWithinAt hFt
-      (by rw [minSmoothness_of_isRCLikeNormedField]) hSuniq hclS hxS
-  have hDd : DifferentiableWithinAt ℝ (fderivWithin ℝ F S) S (x, t) :=
-    (hFt.fderivWithin_right hSuniq (m := 1) (by norm_num) hxS).differentiableWithinAt
-      (by norm_num)
-  set D : (ℝ × ℝ) →L[ℝ] ((ℝ × ℝ) →L[ℝ] E) :=
-    fderivWithin ℝ (fderivWithin ℝ F S) S (x, t) with hD
-  have hsym : D (1, 0) (0, 1) = D (0, 1) (1, 0) := by
-    rw [hD]; exact hsymm (1, 0) (0, 1)
-  set ev₂ : ((ℝ × ℝ) →L[ℝ] E) →L[ℝ] E :=
-    ContinuousLinearMap.apply ℝ E ((0 : ℝ), (1 : ℝ)) with hev₂
-  have hev₂_apply : ∀ L : (ℝ × ℝ) →L[ℝ] E, ev₂ L = L (0, 1) := by
-    intro L; simp [hev₂]
-  have hQ : HasFDerivWithinAt (fun z : ℝ × ℝ => fderivWithin ℝ F S z (0, 1))
-      (ev₂.comp D) S (x, t) :=
-    HasFDerivAt.comp_hasFDerivWithinAt (x := (x, t))
-      (ContinuousLinearMap.hasFDerivAt ev₂) hDd.hasFDerivWithinAt
-  have hι : HasFDerivWithinAt (fun u : ℝ => (u, t)) (ContinuousLinearMap.inl ℝ ℝ ℝ) univ x :=
-    (hasFDerivAt_prodMk_left x t).hasFDerivWithinAt
-  have hmap : MapsTo (fun u : ℝ => (u, t)) univ S := fun u _ => hmem u t htJ
-  have hcomp := HasFDerivWithinAt.comp (x := x) hQ hι hmap
-  have h1 : fderivWithin ℝ (fun u : ℝ => fderivWithin ℝ F S (u, t) (0, 1)) univ x
-      = (ev₂.comp D).comp (ContinuousLinearMap.inl ℝ ℝ ℝ) :=
-    hcomp.fderivWithin uniqueDiffWithinAt_univ
-  have hQderiv : HasDerivAt (fun u : ℝ => fderivWithin ℝ F S (u, t) (0, 1)) (D (1, 0) (0, 1)) x := by
-    have h := hcomp.hasDerivWithinAt
-    have hval : ((ev₂.comp D).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) (1 : ℝ) = D (1, 0) (0, 1) := by
-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
-      exact hev₂_apply (D (1, 0))
-    rw [hval] at h
-    exact h.hasDerivAt Filter.univ_mem
-  have htendL : Filter.Tendsto (fun u : ℝ => ((u, t) : ℝ × ℝ)) (𝓝 x)
-      (𝓝[univ ×ˢ J] ((x, t) : ℝ × ℝ)) := by
-    rw [tendsto_nhdsWithin_iff]
-    refine ⟨?_, ?_⟩
-    · exact (hasFDerivAt_prodMk_left (𝕜 := ℝ) x t).continuousAt.tendsto
-    · filter_upwards with u
-      exact ⟨mem_univ u, htJ⟩
-  have hQid : ∀ᶠ u in 𝓝 x, fderivWithin ℝ F S (u, t) (0, 1)
-      = fderivWithin ℝ (fun v => F (u, v)) J t 1 := by
-    filter_upwards [htendL.eventually hF] with u hcu
-    have hdu : DifferentiableWithinAt ℝ F (univ ×ˢ J) (u, t) :=
-      hcu.differentiableWithinAt (by norm_num)
-    have hd : DifferentiableWithinAt ℝ F S (u, t) := by rwa [hS]
-    have hι2 : HasFDerivWithinAt (fun v : ℝ => (u, v)) (ContinuousLinearMap.inr ℝ ℝ ℝ) J t :=
-      (hasFDerivAt_prodMk_right u t).hasFDerivWithinAt
-    have hmap2 : MapsTo (fun v : ℝ => (u, v)) J S := fun v hv => by
-      rw [hS]; exact ⟨mem_univ u, hv⟩
-    have hcomp2 := HasFDerivWithinAt.comp (x := t) hd.hasFDerivWithinAt hι2 hmap2
-    have h1' : fderivWithin ℝ (fun v : ℝ => F (u, v)) J t
-        = (fderivWithin ℝ F S (u, t)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ) :=
-      hcomp2.fderivWithin (huniqJ t htJ)
-    have h2' := congrArg (fun L : ℝ →L[ℝ] E => L 1) h1'
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] at h2'
-    exact h2'.symm
-  have hQid2 : (fun u : ℝ => derivWithin (fun v : ℝ => F (u, v)) J t)
-      =ᶠ[𝓝 x] (fun u : ℝ => fderivWithin ℝ F S (u, t) (0, 1)) := by
-    filter_upwards [hQid] with u hu
-    rw [derivWithin, hu]
-  have hmain := hQderiv.congr_of_eventuallyEq (hQid2)
-  have hcl := DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
-    F x t huniqJ htJ hcl (by rw [← hS]; exact hF)
-  have hderiv_eq : deriv (fun u : ℝ => fderivWithin ℝ (fun v : ℝ => F (u, v)) J t 1) x
-      = D (1, 0) (0, 1) := (Filter.EventuallyEq.deriv_eq hQid).symm.trans hQderiv.deriv
-  have hval2 : derivWithin (fun v : ℝ => deriv (fun u : ℝ => F (u, v)) x) J t = D (1, 0) (0, 1) :=
-    hcl.trans hderiv_eq
-  rwa [hval2]
 
-omit [CompleteSpace E] [TopologicalSpace H] hBoundary in
-theorem hasDerivWithinAt_chartCoord_comp {P : ℝ → E} {P' : E} {J : Set ℝ} {t : ℝ}
-    (hP : HasDerivWithinAt P P' J t) (i : Fin (Module.finrank ℝ E)) :
-    HasDerivWithinAt (fun r => chartCoord (E := E) i (P r)) (chartCoord (E := E) i P') J t := by
-  set L : E →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) with hLdef
-  have hLapply : ∀ v : E, L v = chartCoord (E := E) i v := by
-    intro v
-    rw [hLdef]
-    simp only [LinearMap.coe_toContinuousLinearMap']
-    rfl
-  have h := L.hasFDerivAt.comp_hasDerivWithinAt t hP
-  simpa only [Function.comp_def, hLapply] using h
 
 omit [SigmaCompactSpace M] hBoundary in
 theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily
@@ -1561,148 +1278,6 @@ theorem Field.space_slice_contMDiffWithinAt (c : CurveMap M) (J : Set ℝ) (V : 
     fun z _ => ⟨mem_univ z, ht⟩
   exact hV (x, t) hmem |>.comp x hz hto
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily_joint
-    (g : ℝ → SmoothRiemannianMetric I M) (β : M) (P Q y : ℝ → E) (P' Q' y' : E)
-    {J : Set ℝ} {t : ℝ}
-    (huniqJ : UniqueDiffOn ℝ J) (htJ : t ∈ J) (hcl : t ∈ closure (interior J))
-    (hy₀ : y t ∈ interior (extChartAt I β).target)
-    (hP : HasDerivWithinAt P P' J t) (hQ : HasDerivWithinAt Q Q' J t)
-    (hy : HasDerivWithinAt y y' J t)
-    (hjoint : ∀ i j k, ContDiffWithinAt ℝ 2
-        (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2)
-        (J ×ˢ interior (extChartAt I β).target) (t, y t)) :
-    HasDerivWithinAt (fun r => chartChristoffelContraction (I := I) (g r) β (P r) (Q r) (y r))
-      (chartChristoffelContraction (I := I) (g t) β P' (Q t) (y t)
-       + chartChristoffelContraction (I := I) (g t) β (P t) Q' (y t)
-       + fderiv ℝ (chartChristoffelContraction (I := I) (g t) β (P t) (Q t)) (y t) y'
-       + (∑ k : Fin (Module.finrank ℝ E),
-            (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              (derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t)
-                * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) J t := by
-  classical
-  have _ := hcl
-  have huniqJt : UniqueDiffWithinAt ℝ J t := huniqJ t htJ
-  have hy₀' : y t ∈ interior (extChartAt I β).target := hy₀
-  have hS : interior (extChartAt I β).target ∈ 𝓝 (y t) :=
-    isOpen_interior.mem_nhds hy₀'
-  have hterm : ∀ i j k : Fin (Module.finrank ℝ E),
-      HasDerivWithinAt
-        (fun r => chartChristoffel (I := I) (g r) β i j k (y r))
-        (derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-          + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y') J t := by
-    intro i j k
-    set L : (ℝ × E) →L[ℝ] ℝ := fderivWithin ℝ
-      (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2)
-      (J ×ˢ interior (extChartAt I β).target) (t, y t) with hLdef
-    have hΘ : HasFDerivWithinAt
-        (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2) L
-        (J ×ˢ interior (extChartAt I β).target) (t, y t) :=
-      (hjoint i j k).differentiableWithinAt (by norm_num) |>.hasFDerivWithinAt
-    have hchain := hasDerivWithinAt_comp_pair_tendsto (E := E) (S := interior (extChartAt I β).target)
-      hΘ hy hS
-    have hslice1 : HasDerivWithinAt
-        (fun r : ℝ => chartChristoffel (I := I) (g r) β i j k (y t)) (L (1, 0)) J t := by
-      have hφ : HasDerivWithinAt (fun r : ℝ => (r, y t)) (((1 : ℝ), (0 : E))) J t :=
-        (hasDerivWithinAt_id t J).prodMk ((hasDerivAt_const t (y t)).hasDerivWithinAt)
-      exact hΘ.comp_hasDerivWithinAt t hφ (fun s hs => Set.mk_mem_prod hs hy₀')
-    have hL10 : L (1, 0) =
-        derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t :=
-      (hslice1.derivWithin huniqJt).symm
-    have hslice2 : HasFDerivWithinAt
-        (fun u : E => chartChristoffel (I := I) (g t) β i j k u)
-        (L.comp (ContinuousLinearMap.inr ℝ ℝ E)) (interior (extChartAt I β).target) (y t) := by
-      have hφ : HasFDerivWithinAt (fun u : E => (t, u))
-          (ContinuousLinearMap.inr ℝ ℝ E) (interior (extChartAt I β).target) (y t) :=
-        (hasFDerivAt_prodMk_right (𝕜 := ℝ) t (y t)).hasFDerivWithinAt
-      exact hΘ.comp (y t) hφ (fun u hu => ⟨htJ, hu⟩)
-    have hfd : fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) =
-        L.comp (ContinuousLinearMap.inr ℝ ℝ E) :=
-      ((hasFDerivWithinAt_of_mem_nhds hS).mp hslice2).fderiv
-    have hL0 : L (0, y') =
-        fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y' := by
-      rw [hfd, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
-    refine hchain.congr_deriv ?_
-    rw [hL10, hL0]
-  have hsumk : ∀ k : Fin (Module.finrank ℝ E),
-      HasDerivWithinAt
-        (fun r => (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) (g r) β i j k (y r) *
-              chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-          • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-        ((∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ((derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-              + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y')
-              * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
-                * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
-                * chartCoord (E := E) j Q'))
-          • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) J t := by
-    intro k
-    have hinner : HasDerivWithinAt
-        (fun r => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) (g r) β i j k (y r) *
-              chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ((derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-              + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y')
-              * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
-                * chartCoord (E := E) j (Q t)
-              + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
-                * chartCoord (E := E) j Q')) J t := by
-      refine HasDerivWithinAt.fun_sum (fun i _ => ?_)
-      refine HasDerivWithinAt.fun_sum (fun j _ => ?_)
-      refine ((hterm i j k).mul (hasDerivWithinAt_chartCoord_comp (E := E) hP i)).mul
-        (hasDerivWithinAt_chartCoord_comp (E := E) hQ j) |>.congr_deriv ?_
-      simp only [Pi.mul_apply]
-      ring
-    simpa only [Finset.sum_apply] using
-      hinner.smul_const (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-  have hsum : HasDerivWithinAt
-      (fun r => ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (g r) β i j k (y r) *
-                chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-      (∑ k : Fin (Module.finrank ℝ E),
-          (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              ((derivWithin (fun r => chartChristoffel (I := I) (g r) β i j k (y t)) J t
-                + fderiv ℝ (chartChristoffel (I := I) (g t) β i j k) (y t) y')
-                * chartCoord (E := E) i (P t) * chartCoord (E := E) j (Q t)
-                + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i P'
-                  * chartCoord (E := E) j (Q t)
-                + chartChristoffel (I := I) (g t) β i j k (y t) * chartCoord (E := E) i (P t)
-                  * chartCoord (E := E) j Q'))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) J t := by
-    refine HasDerivWithinAt.fun_sum (fun k _ => ?_)
-    exact hsumk k
-  have hfuneq : (fun r => chartChristoffelContraction (I := I) (g r) β (P r) (Q r) (y r))
-      = fun r => ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (g r) β i j k (y r) *
-                chartCoord (E := E) i (P r) * chartCoord (E := E) j (Q r))
-            • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
-    funext r
-    rw [chartChristoffelContraction_def]
-  rw [hfuneq]
-  refine hsum.congr_deriv ?_
-  rw [chartChristoffelContraction_def, chartChristoffelContraction_def,
-    DifferentialGeometry.Geometry.Curvature.chartChristoffelContraction_fderiv_apply
-      (I := I) (g t) β (y t) hy₀' (P t) (Q t) y']
-  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro k _
-  rw [← add_smul, ← add_smul, ← add_smul]
-  congr 1
-  simp only [← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
 
 omit [SigmaCompactSpace M] in
 theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
@@ -1788,11 +1363,11 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
       B.family.metric c V J β u t huniqJt hgood_u hγ_u hVtot_u
   have hA1 : HasDerivWithinAt (fun r : ℝ => deriv (fun y : ℝ => Z (y, r)) x)
       (deriv (fun u : ℝ => derivWithin (fun r : ℝ => Z (u, r)) J t) x) J t :=
-    hasDerivWithinAt_fderiv_slice_fst_comm (F := Z) (x := x) (t := t) (J := J)
+    DifferentialGeometry.Analysis.hasDerivWithinAt_fderiv_slice_fst_comm (F := Z) (x := x) (t := t) (J := J)
       huniqJ htJ hcl hZsmooth
   have hPc : HasDerivWithinAt (fun r : ℝ => deriv (fun y : ℝ => Φ (y, r)) x)
       (deriv (fun u : ℝ => derivWithin (fun r : ℝ => Φ (u, r)) J t) x) J t :=
-    hasDerivWithinAt_fderiv_slice_fst_comm (F := Φ) (x := x) (t := t) (J := J)
+    DifferentialGeometry.Analysis.hasDerivWithinAt_fderiv_slice_fst_comm (F := Φ) (x := x) (t := t) (J := J)
       huniqJ htJ hcl hΦsmooth
   have hQc : HasDerivWithinAt (fun r : ℝ => Z (x, r))
       (derivWithin (fun r : ℝ => Z (x, r)) J t) J t := by
@@ -1839,7 +1414,7 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
       (fun r : ℝ => chartChristoffelContraction (I := I) (B.family.metric r) β
         (deriv (fun y : ℝ => Φ (y, r)) x) (Z (x, r)) (Φ (x, r))) A2' J t := by
     rw [hA2'def]
-    exact hasDerivWithinAt_chartChristoffelContraction_metricFamily_joint
+    exact hasDerivWithinAt_chartChristoffelContraction
       B.family.metric β _ _ _ _ _ _ huniqJ htJ hcl hRint hPc hQc hRc hjoint
   have hA2d : derivWithin (fun r : ℝ => chartChristoffelContraction (I := I) (B.family.metric r) β
         (deriv (fun y : ℝ => Φ (y, r)) x) (Z (x, r)) (Φ (x, r))) J t = A2' :=
@@ -1891,11 +1466,11 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
   have hW2eq : W2 = fun u : ℝ => chartChristoffelContraction (I := I) (B.family.metric t) β
       (derivWithin (fun r : ℝ => Φ (u, r)) J t) (Z (u, t)) (Φ (u, t)) := rfl
   have hW1d : HasDerivAt W1 (deriv W1 x) x := by
-    have h := hasDerivAt_derivWithin_slice (F := Z) x t huniqJ htJ hcl hZsmooth
+    have h := DifferentialGeometry.Analysis.hasDerivAt_derivWithin_slice (F := Z) x t huniqJ htJ hcl hZsmooth
     exact h.congr_deriv (DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
       Z x t huniqJ htJ hcl hZsmooth)
   have hUcd : HasDerivAt Uc (deriv Uc x) x := by
-    have h := hasDerivAt_derivWithin_slice (F := Φ) x t huniqJ htJ hcl hΦsmooth
+    have h := DifferentialGeometry.Analysis.hasDerivAt_derivWithin_slice (F := Φ) x t huniqJ htJ hcl hΦsmooth
     exact h.congr_deriv (DifferentialGeometry.Geometry.Riemannian.Variation.mixed_partialFderivWithin_comm
       Φ x t huniqJ htJ hcl hΦsmooth)
   have hZmem : (x, t) ∈ (univ : Set ℝ) ×ˢ J := ⟨mem_univ x, htJ⟩
@@ -2241,97 +1816,7 @@ private theorem contDiffWithinAt_deriv_fst_strip {G : Type*} [NormedAddCommGroup
     exact hkey q hqF hq
   · exact hkey z hzat hz
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-theorem contDiffWithinAt_chartChristoffelOnE_comp
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
-    {J : Set ℝ} (hJreg : J ⊆ D.regular) (hJun : UniqueDiffOn ℝ J)
-    {β : M} {Φ : ℝ × ℝ → E} {z : ℝ × ℝ} (hz : z ∈ (univ : Set ℝ) ×ˢ J)
-    (hΦ : ContDiffWithinAt ℝ ∞ Φ ((univ : Set ℝ) ×ˢ J) z)
-    (hΦint : Φ z ∈ interior (extChartAt I β).target)
-    (i j k : Fin (Module.finrank ℝ E)) :
-    ContDiffWithinAt ℝ ∞
-      (fun q : ℝ × ℝ => chartChristoffel (I := I) (g q.2) β i j k (Φ q))
-      ((univ : Set ℝ) ×ˢ J) z := by
-  have hWc : ((univ : Set ℝ) ×ˢ J) ∈ 𝓝[((univ : Set ℝ) ×ˢ J)] z := self_mem_nhdsWithin
-  set Uset : Set (ℝ × ℝ) := ((univ : Set ℝ) ×ˢ J) ∩ Φ ⁻¹' interior (extChartAt I β).target
-    with hUset
-  have hcw : ContinuousWithinAt Φ ((univ : Set ℝ) ×ˢ J) z := hΦ.continuousWithinAt
-  have hV : Φ ⁻¹' (interior (extChartAt I β).target : Set E) ∈ 𝓝[((univ : Set ℝ) ×ˢ J)] z :=
-    hcw.preimage_mem_nhdsWithin (isOpen_interior.mem_nhds hΦint)
-  have hcont : ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2)
-      (J ×ˢ interior (extChartAt I β).target) (z.2, Φ z) :=
-    (MetricFamilySmoothOn.chartChristoffelOnE_contDiffOn (I := I) (D := D)
-      (g_fam := g) hG hJreg hJun β i j k).contDiffWithinAt ⟨hz.2, hΦint⟩
-  have hψ : ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => (q.2, Φ q)) Uset z :=
-    (contDiffWithinAt_snd (𝕜 := ℝ) (s := Uset) (p := z) :
-      ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => q.2) Uset z).prodMk
-      (hΦ.mono (t := Uset) (by rw [hUset]; exact Set.inter_subset_left))
-  have hmaps : MapsTo (fun q : ℝ × ℝ => (q.2, Φ q)) Uset
-      (J ×ˢ interior (extChartAt I β).target) :=
-    fun q hq => ⟨hq.1.2, hq.2⟩
-  have hcomp := hcont.comp z hψ hmaps
-  refine hcomp.mono_of_mem_nhdsWithin ?_
-  rw [hUset]
-  simpa only [Set.inter_comm] using Filter.inter_mem hV hWc
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-theorem contDiffWithinAt_chartChristoffelContraction
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
-    {J : Set ℝ} (hJreg : J ⊆ D.regular) (hJun : UniqueDiffOn ℝ J)
-    {β : M} {P Q Φ : ℝ × ℝ → E} {z : ℝ × ℝ} (hz : z ∈ (univ : Set ℝ) ×ˢ J)
-    (hP : ContDiffWithinAt ℝ ∞ P ((univ : Set ℝ) ×ˢ J) z)
-    (hQ : ContDiffWithinAt ℝ ∞ Q ((univ : Set ℝ) ×ˢ J) z)
-    (hΦ : ContDiffWithinAt ℝ ∞ Φ ((univ : Set ℝ) ×ˢ J) z)
-    (hΦint : Φ z ∈ interior (extChartAt I β).target) :
-    ContDiffWithinAt ℝ ∞
-      (fun q : ℝ × ℝ => chartChristoffelContraction (I := I) (g q.2) β (P q) (Q q) (Φ q))
-      ((univ : Set ℝ) ×ˢ J) z := by
-  have hsum : ContDiffWithinAt ℝ ∞
-      (fun q : ℝ × ℝ => ∑ k : Fin (Module.finrank ℝ E),
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) (g q.2) β i j k (Φ q) *
-            chartCoord (E := E) i (P q) * chartCoord (E := E) j (Q q)) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-      ((univ : Set ℝ) ×ˢ J) z := by
-    refine ContDiffWithinAt.sum (s := Finset.univ) (fun k _ => ?_)
-    refine ContDiffWithinAt.smul_const ?_ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
-    refine ContDiffWithinAt.sum (s := Finset.univ) (fun i _ => ?_)
-    refine ContDiffWithinAt.sum (s := Finset.univ) (fun j _ => ?_)
-    have hPi : ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => chartCoord (E := E) i (P q))
-        ((univ : Set ℝ) ×ˢ J) z := by
-      have h1 : ContDiffWithinAt ℝ ∞
-          (fun q : ℝ × ℝ =>
-            DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E i (P q))
-          ((univ : Set ℝ) ×ˢ J) z :=
-        hP.continuousLinearMap_comp
-          (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E i)
-      refine h1.congr (fun q _ => ?_) ?_
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
-          chartCoord_def, Module.Basis.equivFun_apply]
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
-          chartCoord_def, Module.Basis.equivFun_apply]
-    have hQj : ContDiffWithinAt ℝ ∞ (fun q : ℝ × ℝ => chartCoord (E := E) j (Q q))
-        ((univ : Set ℝ) ×ˢ J) z := by
-      have h1 : ContDiffWithinAt ℝ ∞
-          (fun q : ℝ × ℝ =>
-            DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j (Q q))
-          ((univ : Set ℝ) ×ˢ J) z :=
-        hQ.continuousLinearMap_comp
-          (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j)
-      refine h1.congr (fun q _ => ?_) ?_
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
-          chartCoord_def, Module.Basis.equivFun_apply]
-      · simp only [DifferentialGeometry.Tensor.Coordinates.chartCoordCLM_apply,
-          chartCoord_def, Module.Basis.equivFun_apply]
-    exact (((contDiffWithinAt_chartChristoffelOnE_comp (I := I) (D := D) (g := g) hG
-      hJreg hJun hz hΦ hΦint i j k).mul
-        hPi).mul hQj)
-  refine hsum.congr (fun q _ => ?_) ?_
-  · exact (chartChristoffelContraction_def (I := I) (g q.2) β (P q) (Q q) (Φ q)).symm
-  · exact (chartChristoffelContraction_def (I := I) (g z.2) β (P z) (Q z) (Φ z)).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem chartRep_Dx_contDiffWithinAt {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}

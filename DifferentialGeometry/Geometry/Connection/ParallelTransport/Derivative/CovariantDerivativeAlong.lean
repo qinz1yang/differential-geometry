@@ -1301,3 +1301,58 @@ theorem sectionAlongCurve_mdifferentiableAt_totalSpace
     ℝ hs (Z s)).symm
 
 end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+open Set Filter Manifold Bundle
+open scoped _root_.Topology Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [FiniteDimensional ℝ E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [SigmaCompactSpace M] [T2Space M]
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+theorem chartRepAtBase_differentiableWithinAt
+    {γ : ℝ → M} {V : ∀ r, TangentSpace I (γ r)} {J : Set ℝ} {t : ℝ}
+    (hV : ContMDiffWithinAt 𝓘(ℝ, ℝ) I.tangent ∞
+      (fun s : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
+        (γ s) (V s) : TangentBundle I M)) J t) :
+    DifferentiableWithinAt ℝ (chartRepAtBase (I := I) (γ t) γ V) J t := by
+  classical
+  let β : M := γ t
+  let e := trivializationAt E (TangentSpace I) β
+  have hpair := Bundle.contMDiffWithinAt_totalSpace.mp hV
+  have hmem : γ t ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
+    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t)
+  have hpre : γ ⁻¹' (trivializationAt E (TangentSpace I) (γ t)).baseSet ∈ 𝓝[J] t :=
+    hpair.1.continuousWithinAt.preimage_mem_nhdsWithin
+      ((trivializationAt E (TangentSpace I) (γ t)).open_baseSet.mem_nhds hmem)
+  have heq : (fun s : ℝ =>
+        ((trivializationAt E (TangentSpace I) (γ t))
+          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s) :
+            TangentBundle I M)).2)
+      =ᶠ[𝓝[J] t] chartRepAtBase (I := I) (γ t) γ V := by
+    filter_upwards [hpre] with s hs
+    rw [chartRepAtBase_apply]
+    simp only [TotalSpace.mk']
+    rw [(trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt_apply (R := ℝ)]
+    rw [(trivializationAt E (TangentSpace I) (γ t)).coe_linearMapAt_of_mem hs]
+  have hcd : ContDiffWithinAt ℝ ∞ (fun s : ℝ =>
+        ((trivializationAt E (TangentSpace I) (γ t))
+          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s) :
+            TangentBundle I M)).2) J t :=
+    contMDiffWithinAt_iff_contDiffWithinAt.mp hpair.2
+  have hdiff : DifferentiableWithinAt ℝ (fun s : ℝ =>
+        ((trivializationAt E (TangentSpace I) (γ t))
+          (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ s) (V s) :
+            TangentBundle I M)).2) J t :=
+    hcd.differentiableWithinAt (by norm_num)
+  refine hdiff.congr_of_eventuallyEq heq.symm ?_
+  rw [chartRepAtBase_apply]
+  simp only [TotalSpace.mk']
+  rw [(trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt_apply (R := ℝ)]
+  rw [(trivializationAt E (TangentSpace I) (γ t)).coe_linearMapAt_of_mem hmem]
+
+end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

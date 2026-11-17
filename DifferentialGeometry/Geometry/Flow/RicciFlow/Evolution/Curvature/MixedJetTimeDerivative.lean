@@ -1,4 +1,6 @@
 module
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Intrinsic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
@@ -20,28 +22,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-
-section Helper
-
-variable {E1 : Type*} [NormedAddCommGroup E1] [NormedSpace ℝ E1]
-  {H1 : Type*} [TopologicalSpace H1] {I1 : ModelWithCorners ℝ E1 H1}
-  {M1 : Type*} [TopologicalSpace M1] [ChartedSpace H1 M1] [IsManifold I1 ∞ M1]
-
-theorem christoffel_coeff_eq_basis_repr
-    {Idx : Type*} {frame : Idx → (y : M1) → TangentSpace I1 y} {u : Set M1}
-    (hframe : IsLocalFrameOn I1 E1 (1 : WithTop ℕ∞) frame u)
-    (basisOf : (p : M1) → Module.Basis Idx ℝ (TangentSpace I1 p))
-    {x : M1} (hbasis : ∀ᶠ p in 𝓝 x, ∀ a, basisOf p a = frame a p)
-    (hx : x ∈ u) (w : TangentSpace I1 x) (p : Idx) :
-    hframe.coeff p x w = (basisOf x).repr w p := by
-  have hb : hframe.toBasisAt hx = basisOf x := by
-    ext k
-    rw [IsLocalFrameOn.toBasisAt_coe]
-    exact (hbasis.self_of_nhds k).symm
-  rw [IsLocalFrameOn.coeff_apply_of_mem hframe hx (fun _ : M1 => w) p]
-  rw [hb]
-
-end Helper
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
@@ -149,48 +129,7 @@ def curvatureExpressionPoly {n : ℕ} : {s : ℕ} → (A : CurvatureExpression s
         MvPolynomial.X (Sum.inl (i, j)) *
           curvatureExpressionPoly A N h (Fin.cons i (Fin.cons j slots))
 
-omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem component0S_tensor0SFieldProduct {s q : ℕ}
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s)
-    (B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) q)
-    {n : ℕ} {x : M} (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (slots : Fin (s + q) → Fin n) :
-    component0S (I := I) basis (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) slots =
-      component0S (I := I) basis (A x) (fun a => slots (Fin.castAdd q a)) *
-        component0S (I := I) basis (B x) (fun a => slots (Fin.natAdd s a)) := by
-  rw [component0S_apply, tensor0SField_product_apply]
-  simp only [Function.comp_def]
-  rw [← component0S_apply (I := I) (A := A x) basis (fun a => slots (Fin.castAdd q a)),
-    ← component0S_apply (I := I) (A := B x) basis (fun a => slots (Fin.natAdd s a))]
 
-omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem component0S_metricTraceFirstTwoField {s : ℕ}
-    (g : SmoothRiemannianMetric I M) {n : ℕ} {x : M}
-    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) (s + 2))
-    (slots : Fin s → Fin n) :
-    component0S (I := I) basis (metricTraceFirstTwoField (I := I) (M := M) g A x) slots =
-      ∑ i : Fin n, ∑ j : Fin n,
-        basisInvMetric (I := I) g x basis i j *
-          component0S (I := I) basis (A x) (Fin.cons i (Fin.cons j slots)) := by
-  rw [component0S_apply, metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply]
-  rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
-    (basisInvMetric (I := I) g x basis) (basisInvMetric_isInverse (I := I) g x basis) _
-    (fun q => basis (slots q))]
-  simp only [metricTrace0S2InBasis]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  have harg : metricTraceInput (I := I) (basis i) (basis j) (fun q => basis (slots q))
-      = (fun a : Fin (s + 2) =>
-          basis ((Fin.cons i (Fin.cons j slots) : Fin (s + 2) → Fin n) a)) := by
-    funext a
-    cases a using Fin.cases with
-    | zero => rfl
-    | succ a =>
-        cases a using Fin.cases with
-        | zero => rfl
-        | succ a => rfl
-  rw [harg, ← component0S_apply]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem component0S_curvatureExpressionPoly {D : RealTimeInterval}

@@ -1,4 +1,5 @@
 module
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
@@ -1008,90 +1009,7 @@ theorem coordGammaEvolution
       (M := M)
       (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀)))
 
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem coordGammaForm
-    [I.Boundaryless]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (x₀ : M) (s : Real) {x : M}
-    (hx : x ∈ coordinateFrameSet (I := I) x₀)
-    (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame
-        (S.family.connection s) (coordinateFrameAt (I := I) x₀)
-        (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k =
-      DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS
-        (I := I) (S.family.metric s) x₀ i j k (extChartAt I x₀ x) := by
-  simpa [SolutionOn.family, SolutionFamily.connection] using
-    (DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS_eq_christoffel_of_mem
-      (I := I) (g := S.family.metric s) x₀ hx i j k).symm
 
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem coordGammaMdiff
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (x₀ : M) (s : Real) (x : M)
-    (hx : x ∈ coordinateFrameSet (I := I) x₀)
-    (i j k : CoordinateIdx (𝕜 := Real) E) :
-    MDifferentiableAt I 𝓘(Real, Real)
-      (fun y : M =>
-        christoffelSymbolInFrame
-          (S.family.connection s) (coordinateFrameAt (I := I) x₀)
-          (coordinateFrameAt_isLocalFrame_one (I := I) x₀) y i j k) x := by
-  let e := coordinateTrivializationAt (I := I) x₀
-  let b := Module.finBasis Real E
-  have hcont :
-      ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun y : M =>
-          e.localFrameCoeff I b k y
-            ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-                (I := I) (S.family.metric s) (e.localFrame b j) y)
-              (e.localFrame b i y))) x := by
-    simpa [e, b] using
-      DifferentialGeometry.Geometry.Connection.lc_christoffel_contMDiffAt
-        (I := I) (e := coordinateTrivializationAt (I := I) x₀)
-        (b := Module.finBasis Real E) (g := S.family.metric s)
-        (x := x) hx i j k
-  have hmdiff := hcont.mdifferentiableAt (by simp)
-  have heq :
-      (fun y : M =>
-        christoffelSymbolInFrame
-          (S.family.connection s) (coordinateFrameAt (I := I) x₀)
-          (coordinateFrameAt_isLocalFrame_one (I := I) x₀) y i j k)
-        =ᶠ[nhds x]
-      fun y : M =>
-        e.localFrameCoeff I b k y
-          ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-              (I := I) (S.family.metric s) (e.localFrame b j) y)
-            (e.localFrame b i y)) := by
-    filter_upwards [(coordinateFrameSet_open (I := I) x₀).mem_nhds hx] with y hy
-    have hye : y ∈ e.baseSet := by
-      simpa [e, coordinateFrameSet, coordinateTrivializationAt] using hy
-    have hye' : y ∈ (coordinateTrivializationAt (I := I) x₀).baseSet := by
-      simpa [e] using hye
-    let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x₀
-    have hbasis :
-        hframe.toBasisAt hy =
-          e.basisAt b hye := by
-      ext r
-      rw [IsLocalFrameOn.toBasisAt_coe]
-      simpa [hframe, e, b, coordinateFrameAt] using
-        (Bundle.Trivialization.localFrame_apply_of_mem_baseSet e b
-          (i := r) hye)
-    simp only [christoffelSymbolInFrame, coordinateFrameAt,
-      SolutionOn.family, SolutionFamily.connection, e, b]
-    let V : (z : M) -> TangentSpace I z :=
-      fun z =>
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
-            (I := I) (S.family.metric s) (e.localFrame b j) z)
-          (e.localFrame b i z)
-    change
-      hframe.coeff k y (V y) =
-        e.localFrameCoeff I b k y (V y)
-    rw [hframe.coeff_apply_of_mem hy V k]
-    rw [Bundle.Trivialization.localFrameCoeff_apply_of_mem_baseSet
-      (I := I) e b hye V k]
-    rw [hbasis]
-  exact hmdiff.congr_of_eventuallyEq heq.symm
 
 omit [SigmaCompactSpace M] in
 theorem coordGammaRhsMd
@@ -1292,7 +1210,7 @@ theorem coordGammaSmoothInf
         IsOpen {p : Real × M | p.2 ∈ coordinateFrameSet (I := I) x₀} :=
       (coordinateFrameSet_open (I := I) x₀).preimage continuous_snd
     filter_upwards [hopen.mem_nhds hx] with p hp
-    exact coordGammaForm (I := I) S x₀ p.1 hp i j k
+    exact DifferentialGeometry.Geometry.Connection.coord_gamma_form (I := I) S x₀ p.1 hp i j k
   exact hmodel.congr_of_eventuallyEq heq
 
 omit [SigmaCompactSpace M] in
@@ -1350,7 +1268,7 @@ theorem coordGammaMix
   · intro t ht x hx
     exact coordGammaSmoothAt (I := I) S hS x₀ ⟨t, ht⟩ x hx i j k
   · intro s _hs x hx
-    exact coordGammaMdiff (I := I) S x₀ s x hx i j k
+    exact DifferentialGeometry.Geometry.Connection.coord_gamma_mdiff (I := I) S x₀ s x hx i j k
   · intro t _ht x hx
     exact coordGammaRhsMd (I := I) S x₀ t x hx i j k
   · intro t ht x hx

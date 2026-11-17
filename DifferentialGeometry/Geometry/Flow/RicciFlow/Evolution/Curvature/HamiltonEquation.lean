@@ -1,4 +1,5 @@
 module
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
@@ -544,47 +545,6 @@ private theorem varTensor_eq_ham
     DifferentialGeometry.Geometry.Curvature.metricRicciAt,
     DifferentialGeometry.Geometry.Curvature.metricCov] using hstatic
 
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
-theorem rm04Deriv_of_coord
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (x₀ : M)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-    (V : (Fin 4 → CoordinateIdx (𝕜 := Real) E) → Real)
-    (hD : ∀ m, HasDerivWithinAt
-      (fun s : Real ↦ S.base.rm04 s x₀
-        (fun q ↦ coordinateFrameAt (I := I) x₀ (m q) x₀))
-      (V m) D.carrier (t : Real))
-    (v : Fin 4 → TangentSpace I x₀) :
-    HasDerivWithinAt
-      (fun s : Real ↦ S.base.rm04 s x₀ v)
-      (∑ m : Fin 4 → CoordinateIdx (𝕜 := Real) E,
-        V m * ∏ q : Fin 4,
-          (coordinateFrameAtToBasis (I := I) x₀).coord (m q) (v q))
-      D.carrier (t : Real) := by
-  classical
-  have hexp :
-      (fun s : Real ↦ S.base.rm04 s x₀ v) =
-        fun s : Real ↦
-          ∑ m : Fin 4 → CoordinateIdx (𝕜 := Real) E,
-            S.base.rm04 s x₀
-                (fun q ↦ coordinateFrameAt (I := I) x₀ (m q) x₀) *
-              ∏ q : Fin 4,
-                (coordinateFrameAtToBasis (I := I) x₀).coord (m q) (v q) := by
-    funext s
-    rw [tensor0S_apply_eq_sum
-      (I := I) (coordinateFrameAtToBasis (I := I) x₀) (S.base.rm04 s x₀) v]
-    refine Finset.sum_congr rfl fun m _ ↦ ?_
-    rw [component0S_apply]
-    congr 2
-    funext q
-    exact coordinateFrameAt_toBasis_apply (I := I) x₀ (m q)
-  rw [hexp]
-  refine HasDerivWithinAt.fun_sum ?_
-  intro m _
-  exact (hD m).mul_const _
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -733,7 +693,7 @@ private theorem rm04Var_of_solution
     have h := hraw.congr_deriv
       (hderiv.trans (rm04Var_eq_tensor (I := I) S x₀ (t : Real) m))
     simpa only [solutionCurvatureComponents_apply] using h
-  have htransport := rm04Deriv_of_coord (I := I) S x₀ t
+  have htransport := DifferentialGeometry.Geometry.Curvature.hasDerivWithinAt_rm04_of_coordinate_derivatives (I := I) S x₀ t
     (fun m ↦ varTensor (I := I) (S.base.metric (t : Real))
       (solutionNabla2Ric (I := I) S (t : Real) x₀)
       (S.base.ricciAt (t : Real) x₀) (S.base.rm04 (t : Real) x₀)

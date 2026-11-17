@@ -731,7 +731,9 @@ public import DifferentialGeometry.Analysis.Calculus.ParametricIntervalIntegral
 public import DifferentialGeometry.Analysis.Calculus.ParametricLipschitz
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Commute
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
