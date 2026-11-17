@@ -26,7 +26,6 @@ universe u
 private theorem sectional_lower_on_ball_at_curvature_scale
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric (𝓡 3) M) (p : M) {R : ℝ}
     (hR : 0 < R) (hscale : ENNReal.ofReal R ≤ curvatureRadius g p)
     {y : M} (hy : y ∈ riemannianBallOf g p R) :
