@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
@@ -150,18 +151,11 @@ theorem edgeSublevelProfile_le_two {q : ℝ} (hq : q ≤ 2) : edgeSublevelProfil
   (monotone_edgeSublevelProfile hq).trans edgeSublevelProfile_two.le
 
 theorem edgeSublevelProfile_le_iff {q s : ℝ} (hs : 2 ≤ s) : edgeSublevelProfile q ≤ s ↔ q ≤ s := by
-  rcases le_total 2 q with hq | hq
-  · rw [edgeSublevelProfile_eq_self hq]
-  · exact ⟨fun _ => hq.trans hs, fun _ => (edgeSublevelProfile_le_two hq).trans hs⟩
-
-theorem edgeSublevelProfile_eq_iff {q s : ℝ} (hs : 2 < s) : edgeSublevelProfile q = s ↔ q = s := by
-  rcases le_total 2 q with hq | hq
-  · rw [edgeSublevelProfile_eq_self hq]
-  · constructor
-    · intro h
-      linarith [edgeSublevelProfile_le_two hq]
-    · intro h
-      linarith
+  have h := Set.ext_iff.mp
+    (sublevel_comp_of_monotone (Z := ℝ) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
+      (fun t ht => edgeSublevelProfile_le_two ht)
+      (fun t ht => edgeSublevelProfile_eq_self ht) (fun q => q) hs) q
+  simpa only [Set.mem_ofPred_eq] using h
 
 theorem edgeSublevelProfile_eventuallyEq_self {q : ℝ} (hq : 2 < q) :
     edgeSublevelProfile =ᶠ[nhds q] id := by
@@ -182,12 +176,20 @@ theorem exists_edgeSublevelProfile :
 def edgeModelCore {Z : Type*} (F : Z → ℝ) : Z → ℝ := fun x => edgeSublevelProfile (F x)
 
 theorem edgeModelCore_le_iff {Z : Type*} {F : Z → ℝ} {s : ℝ} (hs : 2 ≤ s) {x : Z} :
-    edgeModelCore F x ≤ s ↔ F x ≤ s :=
-  edgeSublevelProfile_le_iff hs
+    edgeModelCore F x ≤ s ↔ F x ≤ s := by
+  have h := Set.ext_iff.mp
+    (sublevel_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
+      (fun t ht => edgeSublevelProfile_le_two ht)
+      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
+  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
 
 theorem edgeModelCore_eq_iff {Z : Type*} {F : Z → ℝ} {s : ℝ} (hs : 2 < s) {x : Z} :
-    edgeModelCore F x = s ↔ F x = s :=
-  edgeSublevelProfile_eq_iff hs
+    edgeModelCore F x = s ↔ F x = s := by
+  have h := Set.ext_iff.mp
+    (level_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
+      (fun t ht => edgeSublevelProfile_le_two ht)
+      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
+  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
 
 theorem edgeModelCore_eventuallyEq_zero {Z : Type*} [TopologicalSpace Z] {F : Z → ℝ}
     (hF : Continuous F) {x : Z} (hx : F x < 1) :
