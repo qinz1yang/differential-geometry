@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
 public import Mathlib.Algebra.Order.PUnit
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -97,10 +98,6 @@ variable {H : Type*} [TopologicalSpace H] {M : Type u} [TopologicalSpace M] [Cha
 abbrev levelRechart : MorseModel 2 ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (EuclideanSpace.equiv (Fin 2) ℝ).symm
 
-theorem finrank_one_add_euclidean_two :
-    1 + Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = Module.finrank ℝ (MorseModel 3) := by
-  simp [MorseModel]
-
 theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = 0 → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (hK : IsCompact {x | f x = 0})
@@ -190,7 +187,7 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
     exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj⟩
   let σ : Fin 1 ⊕ Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2))) ≃
       Fin (Module.finrank ℝ (MorseModel 3)) :=
-    finSumFinEquiv.trans (finCongr finrank_one_add_euclidean_two)
+    finSumFinEquiv.trans (finCongr (by rw [DifferentialGeometry.Topology.Morse.finrank_morseModel_three]; simp))
   let oS : SmoothOrientation (𝓡 2) {x : M // f x = 0} :=
     ambientSplitSmoothOrientation I (𝓡 2) (Module.Basis.singleton (Fin 1) ℝ) σ ι
       (hι.of_le (by norm_num)) ν hν hbij oM

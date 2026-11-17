@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.Boundary
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
@@ -20,41 +22,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section HalfCollar
-
-theorem halfCollar_isBoundaryPoint_halfZero (t : Torus) :
-    halfCollarModel.IsBoundaryPoint (t, halfZero) := by
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint]
-  intro h
-  change (t, halfZero) ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) at h
-  rw [ModelWithCorners.interior_prod] at h
-  have hh := h.2
-  change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint halfZero at hh
-  rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace] at hh
-  change (0 : ℝ) < 0 at hh
-  exact lt_irrefl _ hh
-
-theorem contMDiffOn_halfPoint_max {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    {u : M → ℝ} {s : Set M} (hu : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ u s) (hpos : ∀ x ∈ s, 0 ≤ u x) :
-    ContMDiffOn I (𝓡∂ 1) ∞ (fun x => halfSpacePoint (max (u x) 0) (le_max_right _ _)) s := by
-  have hcu : ContinuousOn u s := hu.continuousOn
-  intro x hx
-  rw [contMDiffWithinAt_iff_target]
-  refine ⟨?_, ?_⟩
-  · have hind : Topology.IsInducing
-        (Subtype.val : EuclideanHalfSpace 1 → EuclideanSpace ℝ (Fin 1)) :=
-      Topology.IsInducing.subtypeVal
-    exact hind.continuousWithinAt_iff.mpr (((PiLp.continuous_toLp 2 _).comp_continuousOn
-      (continuousOn_pi.mpr fun _ => (continuous_id.max continuous_const).comp_continuousOn hcu)) x hx)
-  · have hlin : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞
-        (fun r : ℝ => (WithLp.toLp 2 (fun _ : Fin 1 => r) : EuclideanSpace ℝ (Fin 1))) :=
-      ((EuclideanSpace.equiv (Fin 1) ℝ).symm.toContinuousLinearMap.contDiff.comp
-        (contDiff_pi.mpr fun _ => contDiff_id)).contMDiff
-    refine ((hlin.comp_contMDiffOn hu) x hx).congr (fun y hy => ?_) ?_
-    · change (WithLp.toLp 2 (fun _ : Fin 1 => max (u y) 0) : EuclideanSpace ℝ (Fin 1)) = _
-      simp only [Function.comp_apply, max_eq_left (hpos y hy)]
-    · change (WithLp.toLp 2 (fun _ : Fin 1 => max (u x) 0) : EuclideanSpace ℝ (Fin 1)) = _
-      simp only [Function.comp_apply, max_eq_left (hpos x hx)]
 
 theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : TorusSeam W)
     (P : PieceEmbedding W) (b : Bool)
@@ -113,7 +80,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
     C.contMDiffOn_invFun.comp P.smooth.contMDiffOn (fun q hq => hq)
   have hΨ'sm : ContMDiffOn (𝓡∂ 3) halfCollarModel ∞ Ψ' A :=
     (contMDiff_fst.comp_contMDiffOn hΨsm).prodMk
-      (contMDiffOn_halfPoint_max (hσsm.contMDiff.comp_contMDiffOn
+      (DifferentialGeometry.Topology.contMDiffOn_halfPoint_max (hσsm.contMDiff.comp_contMDiffOn
         (contMDiff_snd.comp_contMDiffOn hΨsm)) (fun q hq => (hΨA q hq).2.1))
   let τ : Torus × EuclideanHalfSpace 1 → Torus × ℝ := fun p => (p.1, σ (p.2.val 0))
   have hτsm : ContMDiff halfCollarModel signedCollarModel ∞ τ := by
@@ -217,7 +184,7 @@ theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : To
       change (0 : ℝ) < 1
       norm_num
     exact ((L.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hmem).isBoundaryPoint_iff (by simp)).mp
-      (halfCollar_isBoundaryPoint_halfZero t)
+      (DifferentialGeometry.Topology.Manifold.halfCollar_isBoundaryPoint_halfZero t)
   · change P.map (L0 (t, halfSpacePoint s hs)) = _
     rw [hL0 _ hs1]
     rfl

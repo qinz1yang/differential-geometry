@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionMeet
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -180,7 +181,7 @@ theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : P
     change (0 : ℝ) < 1
     norm_num
   exact ((L.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hmem).isBoundaryPoint_iff (by simp)).mp
-    (halfCollar_isBoundaryPoint_halfZero t)
+    (DifferentialGeometry.Topology.Manifold.halfCollar_isBoundaryPoint_halfZero t)
 
 namespace CircleRegion
 

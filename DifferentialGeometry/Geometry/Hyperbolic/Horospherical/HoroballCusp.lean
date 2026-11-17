@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballWarp
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Topology.Manifold.Boundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 
 @[expose] public section
@@ -32,7 +33,7 @@ theorem depthDeriv_apply (z : E3) :
 
 theorem contMDiffOn_depthPt :
     ContMDiffOn 𝓘(ℝ, E3) (𝓡∂ 1) ∞ depthPt {y : E3 | 0 < y 2} :=
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiffOn_halfPoint_max (u := fun y : E3 => y 2)
+  DifferentialGeometry.Topology.contMDiffOn_halfPoint_max (u := fun y : E3 => y 2)
     ((EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).contDiff.contMDiff.contMDiffOn)
     (fun _ hy => hy.le)
 

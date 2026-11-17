@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.SourceTangent
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 
 @[expose] public section
 
@@ -15,6 +17,7 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry Set Manifold
+open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
@@ -58,6 +61,53 @@ namespace Topology
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+
+theorem not_mem_relInt_of_exists {Y : Type*} [TopologicalSpace Y] {M₂ Ed : Set Y} {x : Y}
+    (h : ∀ O : Set Y, IsOpen O → x ∈ O → ∃ p ∈ O, p ∈ M₂ ∧ p ∉ Ed) :
+    x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) := by
+  intro hx
+  obtain ⟨-, O, hO, hxO, hOE⟩ := (mem_image_interior_preimage_val_iff).mp hx
+  obtain ⟨p, hpO, hpM, hpE⟩ := h O hO hxO
+  exact hpE (hOE ⟨hpO, hpM⟩)
+
+theorem isClosed_relative_removal {M : Type*} [TopologicalSpace M] {M₁ : Set M} (S : Set M)
+    (hM₁ : IsClosed M₁) :
+    IsClosed (M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁)) := by
+  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
+  intro x hx
+  by_cases hxM : x ∈ M₁
+  · have hrel : x ∈ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁) := by
+      by_contra h
+      exact hx ⟨hxM, h⟩
+    obtain ⟨-, O, hO, hxO, hOA⟩ :=
+      DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hrel
+    exact ⟨O, fun y hyO hy => hy.2
+      (DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mpr
+        ⟨hy.1, O, hO, hyO, hOA⟩), hO, hxO⟩
+  · exact ⟨M₁ᶜ, fun y hy hy2 => hy hy2.1, hM₁.isOpen_compl, hxM⟩
+
+theorem contMDiffOn_halfPoint_max {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {u : M → ℝ} {s : Set M} (hu : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ u s) (hpos : ∀ x ∈ s, 0 ≤ u x) :
+    ContMDiffOn I (𝓡∂ 1) ∞ (fun x => halfSpacePoint (max (u x) 0) (le_max_right _ _)) s := by
+  have hcu : ContinuousOn u s := hu.continuousOn
+  intro x hx
+  rw [contMDiffWithinAt_iff_target]
+  refine ⟨?_, ?_⟩
+  · have hind : Topology.IsInducing
+        (Subtype.val : EuclideanHalfSpace 1 → EuclideanSpace ℝ (Fin 1)) :=
+      Topology.IsInducing.subtypeVal
+    exact hind.continuousWithinAt_iff.mpr (((PiLp.continuous_toLp 2 _).comp_continuousOn
+      (continuousOn_pi.mpr fun _ => (continuous_id.max continuous_const).comp_continuousOn hcu)) x hx)
+  · have hlin : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞
+        (fun r : ℝ => (WithLp.toLp 2 (fun _ : Fin 1 => r) : EuclideanSpace ℝ (Fin 1))) :=
+      ((EuclideanSpace.equiv (Fin 1) ℝ).symm.toContinuousLinearMap.contDiff.comp
+        (contDiff_pi.mpr fun _ => contDiff_id)).contMDiff
+    refine ((hlin.comp_contMDiffOn hu) x hx).congr (fun y hy => ?_) ?_
+    · change (WithLp.toLp 2 (fun _ : Fin 1 => max (u y) 0) : EuclideanSpace ℝ (Fin 1)) = _
+      simp only [Function.comp_apply, max_eq_left (hpos y hy)]
+    · change (WithLp.toLp 2 (fun _ : Fin 1 => max (u x) 0) : EuclideanSpace ℝ (Fin 1)) = _
+      simp only [Function.comp_apply, max_eq_left (hpos x hx)]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem isSmoothEmbeddedLoop_diskBoundary_of_isEmbedding

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRestriction
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -564,6 +565,6 @@ theorem fibreRestrictionRadialCollar_zero (t : Torus) :
     norm_num
   exact ((Γ.isLocalDiffeomorphAt halfCollarModel
     (F.fibreRestrictionCarrier B' b hinj hsm hbij).model ∞ hp).isBoundaryPoint_iff
-      (by simp)).mp (halfCollar_isBoundaryPoint_halfZero t)
+      (by simp)).mp (DifferentialGeometry.Topology.Manifold.halfCollar_isBoundaryPoint_halfZero t)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

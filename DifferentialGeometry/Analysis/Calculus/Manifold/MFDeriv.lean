@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
@@ -18,7 +20,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open Bundle Manifold Set Filter Topology
+open Bundle Manifold Set Filter Topology Function
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
@@ -113,5 +115,94 @@ theorem mfderiv_interiorAtlas_of_mdifferentiableAt (I : ModelWithCorners ℝ E H
   rfl
 
 end InteriorAtlas
+
+
+section General
+
+theorem mfderiv_coe_eq_of_coe_eq {x y : ℝ} (h : (x : AddCircle (1 : ℝ)) = y) :
+    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) x =
+      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) y := by
+  have heq : (fun t : ℝ => ((t + (y - x) : ℝ) : AddCircle (1 : ℝ))) =
+      fun t : ℝ => (t : AddCircle (1 : ℝ)) := by
+    funext t
+    simp only [AddCircle.coe_add, AddCircle.coe_sub, ← h, sub_self, add_zero]
+  have hder : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => t + (y - x)) x =
+      ContinuousLinearMap.id ℝ ℝ := by
+    rw [mfderiv_eq_fderiv]
+    exact (hasFDerivAt_id x |>.add_const (y - x)).fderiv
+  have hh := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := 𝓘(ℝ, ℝ))
+    (f := fun t : ℝ => t + (y - x))
+    (g := fun t : ℝ => (t : AddCircle (1 : ℝ))) x
+    (AddCircle.contMDiff_coe.mdifferentiableAt (by decide))
+    ((contDiff_id.add contDiff_const :
+      ContDiff ℝ ∞ (fun t : ℝ => t + (y - x))).contMDiff.mdifferentiableAt (by decide))
+  change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => ((t + (y - x) : ℝ) : AddCircle (1 : ℝ))) x =
+    _ at hh
+  rw [heq] at hh
+  have hcomp' : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) x =
+      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (x + (y - x)) := by
+    rw [hder] at hh
+    apply ContinuousLinearMap.coeFn_injective
+    funext z
+    exact congrFun (congrArg DFunLike.coe hh) z
+  rw [show x + (y - x) = y by ring] at hcomp'
+  exact hcomp'
+
+theorem mfderiv_chart_coords_regular {N : Type*} [TopologicalSpace N]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) N]
+    (κ : PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) N (ℝ × ℝ) ∞) {c : N} (hc : c ∈ κ.source) :
+    mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).1) c ≠ 0 ∧
+      mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).2) c ≠ 0 ∧
+      Surjective fun w : TangentSpace (𝓡 2) c =>
+        (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).1) c w,
+          mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).2) c w) := by
+  have hκd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c :=
+    ((κ.contMDiffOn_toFun c hc).contMDiffAt (κ.open_source.mem_nhds hc)).mdifferentiableAt
+      (by simp)
+  obtain ⟨D, hD⟩ := (κ.isLocalDiffeomorphAt _ _ _ hc).isInvertible_mfderiv (by simp)
+  have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c) := by
+    rw [← hD]
+    exact D.surjective
+  have h1 : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).1) c
+      ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c)) :=
+    (ContinuousLinearMap.fst ℝ ℝ ℝ).hasMFDerivAt.comp c hκd.hasMFDerivAt
+  have h2 : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).2) c
+      ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c)) :=
+    (ContinuousLinearMap.snd ℝ ℝ ℝ).hasMFDerivAt.comp c hκd.hasMFDerivAt
+  rw [h1.mfderiv, h2.mfderiv]
+  refine ⟨fun h => ?_, fun h => ?_, fun r => ?_⟩
+  · obtain ⟨w, hw⟩ := hsurj (1, 0)
+    have := DFunLike.congr_fun h w
+    change (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).1 = 0 at this
+    rw [hw] at this
+    exact one_ne_zero this
+  · obtain ⟨w, hw⟩ := hsurj (0, 1)
+    have := DFunLike.congr_fun h w
+    change (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).2 = 0 at this
+    rw [hw] at this
+    exact one_ne_zero this
+  · obtain ⟨w, hw⟩ := hsurj r
+    refine ⟨w, ?_⟩
+    change ((mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).1, (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).2) = r
+    rw [hw]
+    rfl
+
+theorem bijective_mfderiv_of_injective {E F H G M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace G]
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    {f : M → N} {x : M} (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (h : Injective (mfderiv I J f x)) :
+    Bijective (mfderiv I J f x) := by
+  have hfin : Module.finrank ℝ (TangentSpace I x) =
+      Module.finrank ℝ (TangentSpace J (f x)) := by
+    change Module.finrank ℝ E = Module.finrank ℝ F
+    exact hdim
+  refine ⟨h, ?_⟩
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp h
+
+end General
 
 end DifferentialGeometry.Analysis

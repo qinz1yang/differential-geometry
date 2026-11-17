@@ -22386,6 +22386,7 @@ public import DifferentialGeometry.Topology.Attachment.TwoEndedCylinder.ClosedCo
 public import DifferentialGeometry.Topology.Attachment.Union
 public import DifferentialGeometry.Topology.Ball.Frontier
 public import DifferentialGeometry.Topology.Ball.Preservation
+public import DifferentialGeometry.Topology.Basic.ClosedMap
 public import DifferentialGeometry.Topology.Bicollar.Components
 public import DifferentialGeometry.Topology.BicollarLocalSide
 public import DifferentialGeometry.Topology.BicollarNeighborhood
@@ -22413,6 +22414,7 @@ public import DifferentialGeometry.Topology.Circle.GermExtension
 public import DifferentialGeometry.Topology.Circle.IntegerLevelArc
 public import DifferentialGeometry.Topology.Circle.Lift
 public import DifferentialGeometry.Topology.Circle.Logarithm
+public import DifferentialGeometry.Topology.Circle.OrientationReversing
 public import DifferentialGeometry.Topology.Circle.RegularValue
 public import DifferentialGeometry.Topology.ClopenSubtypeFrontier
 public import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
@@ -25184,6 +25186,7 @@ public import DifferentialGeometry.Topology.Manifold.SurfaceTriangulationSmoothi
 public import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
 public import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
 public import DifferentialGeometry.Topology.Manifold.ToroidalShell
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 public import DifferentialGeometry.Topology.Manifold.TransverseDerivative
 public import DifferentialGeometry.Topology.Manifold.TransverseFlow
@@ -29308,6 +29311,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
 public import DifferentialGeometry.Topology.ThreeManifold.ChartLocalOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ChartSimplexBlend
 public import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFibre
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.ThreeManifold.CollaredSphereGluing

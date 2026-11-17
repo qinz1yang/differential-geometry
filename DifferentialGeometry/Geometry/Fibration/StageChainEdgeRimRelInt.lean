@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
 public import DifferentialGeometry.Topology.Maps.OpenMap
+public import DifferentialGeometry.Topology.Manifold.Boundary
 
 @[expose] public section
 
@@ -28,14 +29,6 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem not_mem_relInt_of_exists {Y : Type*} [TopologicalSpace Y] {M₂ Ed : Set Y} {x : Y}
-    (h : ∀ O : Set Y, IsOpen O → x ∈ O → ∃ p ∈ O, p ∈ M₂ ∧ p ∉ Ed) :
-    x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) := by
-  intro hx
-  obtain ⟨-, O, hO, hxO, hOE⟩ := (mem_image_interior_preimage_val_iff).mp hx
-  obtain ⟨p, hpO, hpM, hpE⟩ := h O hO hxO
-  exact hpE (hOE ⟨hpO, hpM⟩)
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

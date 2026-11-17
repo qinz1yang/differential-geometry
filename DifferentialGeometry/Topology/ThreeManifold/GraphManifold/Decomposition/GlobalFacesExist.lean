@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesKernel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 
 @[expose] public section
 
@@ -19,45 +20,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem chart_coords_regular {N : Type*} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) N]
-    (κ : PartialDiffeomorph (𝓡 2) 𝓘(ℝ, ℝ × ℝ) N (ℝ × ℝ) ∞) {c : N} (hc : c ∈ κ.source) :
-    mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).1) c ≠ 0 ∧
-      mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).2) c ≠ 0 ∧
-      Surjective fun w : TangentSpace (𝓡 2) c =>
-        (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).1) c w,
-          mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).2) c w) := by
-  have hκd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c :=
-    ((κ.contMDiffOn_toFun c hc).contMDiffAt (κ.open_source.mem_nhds hc)).mdifferentiableAt
-      (by simp)
-  obtain ⟨D, hD⟩ := (κ.isLocalDiffeomorphAt _ _ _ hc).isInvertible_mfderiv (by simp)
-  have hsurj : Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c) := by
-    rw [← hD]
-    exact D.surjective
-  have h1 : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).1) c
-      ((ContinuousLinearMap.fst ℝ ℝ ℝ).comp (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c)) :=
-    (ContinuousLinearMap.fst ℝ ℝ ℝ).hasMFDerivAt.comp c hκd.hasMFDerivAt
-  have h2 : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun x => (κ x).2) c
-      ((ContinuousLinearMap.snd ℝ ℝ ℝ).comp (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c)) :=
-    (ContinuousLinearMap.snd ℝ ℝ ℝ).hasMFDerivAt.comp c hκd.hasMFDerivAt
-  rw [h1.mfderiv, h2.mfderiv]
-  refine ⟨fun h => ?_, fun h => ?_, fun r => ?_⟩
-  · obtain ⟨w, hw⟩ := hsurj (1, 0)
-    have := DFunLike.congr_fun h w
-    change (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).1 = 0 at this
-    rw [hw] at this
-    exact one_ne_zero this
-  · obtain ⟨w, hw⟩ := hsurj (0, 1)
-    have := DFunLike.congr_fun h w
-    change (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).2 = 0 at this
-    rw [hw] at this
-    exact one_ne_zero this
-  · obtain ⟨w, hw⟩ := hsurj r
-    refine ⟨w, ?_⟩
-    change ((mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).1, (mfderiv (𝓡 2) 𝓘(ℝ, ℝ × ℝ) κ c w).2) = r
-    rw [hw]
-    rfl
-
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem exists_globalFaceFunctions (Rw : Rows W E) :
@@ -72,7 +34,7 @@ theorem exists_globalFaceFunctions (Rw : Rows W E) :
   have hsrc : ∀ e, ∀ c ∈ V e, c ∈ (Rw.labelledTubes.chart e).source := fun e c hc => by
     rw [Rw.labelledTubes.chart_source]
     exact hVb e hc
-  have hreg := fun e c (hc : c ∈ V e) => chart_coords_regular (Rw.labelledTubes.chart e)
+  have hreg := fun e c (hc : c ∈ V e) => DifferentialGeometry.Analysis.mfderiv_chart_coords_regular (Rw.labelledTubes.chart e)
     (hsrc e c hc)
   have hcen := Rw.labelledTubes.chart_center
   obtain ⟨base, fn, hKb, hsm, hzr, hbase, hface, hdepth, hind, hdouble, hcan⟩ :=

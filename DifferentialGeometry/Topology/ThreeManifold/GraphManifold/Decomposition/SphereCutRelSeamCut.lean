@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutRaw
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterNonsep
@@ -27,7 +28,7 @@ theorem isBoundaryPoint_halfCollarZero {E' H' N : Type*} [NormedAddCommGroup E']
     (hs : ℓ.source = halfCollarSource) (t : Torus) : J.IsBoundaryPoint (ℓ (t, halfZero)) := by
   have hmem : (t, halfZero) ∈ ℓ.source := hs ▸ zero_mem_halfCollarSource t
   exact ((ℓ.isLocalDiffeomorphAt halfCollarModel J ∞ hmem).isBoundaryPoint_iff (by simp)).mp
-    (halfCollar_isBoundaryPoint_halfZero t)
+    (DifferentialGeometry.Topology.Manifold.halfCollar_isBoundaryPoint_halfZero t)
 
 theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : ℕ}
     (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)

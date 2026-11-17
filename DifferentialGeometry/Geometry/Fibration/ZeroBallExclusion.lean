@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusionsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.Manifold.Boundary
 
 @[expose] public section
 
@@ -27,22 +28,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-
-theorem isClosed_relative_removal {M : Type*} [TopologicalSpace M] {M₁ : Set M} (S : Set M)
-    (hM₁ : IsClosed M₁) :
-    IsClosed (M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁)) := by
-  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
-  intro x hx
-  by_cases hxM : x ∈ M₁
-  · have hrel : x ∈ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁) := by
-      by_contra h
-      exact hx ⟨hxM, h⟩
-    obtain ⟨-, O, hO, hxO, hOA⟩ :=
-      DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mp hrel
-    exact ⟨O, fun y hyO hy => hy.2
-      (DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mpr
-        ⟨hy.1, O, hO, hyO, hOA⟩), hO, hxO⟩
-  · exact ⟨M₁ᶜ, fun y hy hy2 => hy hy2.1, hM₁.isOpen_compl, hxM⟩
 
 theorem StageChainWithPlanes.zero_far_of_mem
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
@@ -90,7 +75,7 @@ theorem StageChainWithPlanes.relative_removal_zero_far
   have hM₁c : IsClosed M₁ := by
     rw [hM₁]
     exact isOpen_interior.isClosed_compl
-  refine ⟨by rw [hM₂]; exact isClosed_relative_removal Sl hM₁c, fun q hq => ?_⟩
+  refine ⟨by rw [hM₂]; exact DifferentialGeometry.Topology.isClosed_relative_removal Sl hM₁c, fun q hq => ?_⟩
   have hq1 : q ∈ M₁ := by
     rw [hM₂] at hq
     exact hq.1

@@ -117,6 +117,8 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.Circle.OrientationReversing
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFibre
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -240,55 +242,6 @@ end Pullback
 
 section Fibre
 
-theorem exists_addCircle_fibre_embedding {S : Type u} [TopologicalSpace S]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S] [CompactSpace S]
-    [T2Space S] (p : S → Circle) (hp : ContMDiff (𝓡 2) (𝓡 1) ∞ p)
-    (hsub : ∀ x, Surjective (mfderiv (𝓡 2) (𝓡 1) p x)) (hconn : IsConnected (p ⁻¹' {1})) :
-    ∃ f : AddCircle (1 : ℝ) → S, IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 2) ∞ f ∧ range f = p ⁻¹' {1} := by
-  let _ := DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace p 1 hp
-    (fun x _ => hsub x)
-  have hman := DifferentialGeometry.Topology.Manifold.regularFiberIsManifold p 1 hp
-    (fun x _ => hsub x)
-  obtain ⟨c⟩ :=
-    DifferentialGeometry.Topology.Manifold.OneManifold.nonempty_circle_diffeomorph_regularFiber
-      p 1 hp (fun x _ => hsub x) (by simp)
-      (isClosed_singleton.preimage hp.continuous).isCompact hconn
-  let dC := AddCircle.diffeomorphCircle
-  let f : AddCircle (1 : ℝ) → S := fun t => (c (dC t)).val
-  have hval := DifferentialGeometry.Topology.Manifold.contMDiff_regularFiberInclusion p 1 hp
-    (fun x _ => hsub x)
-  have hf : ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ f := (hval.comp c.contMDiff).comp dC.contMDiff
-  have hinj : ∀ t, Injective (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) f t) := by
-    intro t
-    have h1 := DifferentialGeometry.Topology.Manifold.mfderiv_regularFiberInclusion_injective
-      p 1 hp (fun x _ => hsub x) (c (dC t))
-    have hc1 : mfderiv 𝓘(ℝ, ℝ) (𝓡 2) f t =
-        (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) -
-            Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))) → ℝ) (𝓡 2) Subtype.val (c (dC t))).comp
-          ((mfderiv (𝓡 1) 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) -
-            Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))) → ℝ) c (dC t)).comp
-            (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) dC t)) := by
-      have hcd := mfderiv_comp t ((c.contMDiff.mdifferentiable (by simp)) (dC t))
-        ((dC.contMDiff.mdifferentiable (by simp)) t)
-      have hvc := mfderiv_comp t ((hval.mdifferentiable (by simp)) (c (dC t)))
-        (((c.contMDiff.comp dC.contMDiff).mdifferentiable (by simp)) t)
-      rw [← hcd]
-      exact hvc
-    rw [hc1, ContinuousLinearMap.coe_comp, ContinuousLinearMap.coe_comp]
-    exact h1.comp ((c.mfderivToContinuousLinearEquiv (by simp) (dC t)).injective.comp
-      (dC.mfderivToContinuousLinearEquiv (by simp) t).injective)
-  refine ⟨f, ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv (by simp)
-    hf hinj, Topology.IsEmbedding.subtypeVal.comp (c.toHomeomorph.isEmbedding.comp
-      dC.toHomeomorph.isEmbedding)⟩, ?_⟩
-  ext x
-  constructor
-  · rintro ⟨t, rfl⟩
-    exact (c (dC t)).2
-  · intro hx
-    refine ⟨dC.symm (c.symm ⟨x, hx⟩), ?_⟩
-    change (c (dC (dC.symm (c.symm ⟨x, hx⟩)))).val = x
-    rw [dC.apply_symm_apply, c.apply_symm_apply]
-
 end Fibre
 
 section CircleOrientation
@@ -321,98 +274,6 @@ end CircleOrientation
 
 section Monodromy
 
-theorem mfderiv_coe_eq_of_coe_eq {x y : ℝ} (h : (x : AddCircle (1 : ℝ)) = y) :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) x =
-      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) y := by
-  have heq : (fun t : ℝ => ((t + (y - x) : ℝ) : AddCircle (1 : ℝ))) =
-      fun t : ℝ => (t : AddCircle (1 : ℝ)) := by
-    funext t
-    simp only [AddCircle.coe_add, AddCircle.coe_sub, ← h, sub_self, add_zero]
-  have hder : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => t + (y - x)) x =
-      ContinuousLinearMap.id ℝ ℝ := by
-    rw [mfderiv_eq_fderiv]
-    exact (hasFDerivAt_id x |>.add_const (y - x)).fderiv
-  have hh := mfderiv_comp (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (I'' := 𝓘(ℝ, ℝ))
-    (f := fun t : ℝ => t + (y - x))
-    (g := fun t : ℝ => (t : AddCircle (1 : ℝ))) x
-    (AddCircle.contMDiff_coe.mdifferentiableAt (by decide))
-    ((contDiff_id.add contDiff_const :
-      ContDiff ℝ ∞ (fun t : ℝ => t + (y - x))).contMDiff.mdifferentiableAt (by decide))
-  change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => ((t + (y - x) : ℝ) : AddCircle (1 : ℝ))) x =
-    _ at hh
-  rw [heq] at hh
-  have hcomp' : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) x =
-      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (x + (y - x)) := by
-    rw [hder] at hh
-    apply ContinuousLinearMap.coeFn_injective
-    funext z
-    exact congrFun (congrArg DFunLike.coe hh) z
-  rw [show x + (y - x) = y by ring] at hcomp'
-  exact hcomp'
-
-theorem exists_fixed_mfderiv_neg (φ : AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ AddCircle (1 : ℝ))
-    (F : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ) (hF1 : ∀ t, F (t + 1) = F t + 1)
-    (hneg : ∀ t : ℝ, φ (t : AddCircle (1 : ℝ)) = -(F t : AddCircle (1 : ℝ))) :
-    ∃ t₀ : ℝ, φ (t₀ : AddCircle (1 : ℝ)) = t₀ ∧
-      ∀ v, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ (t₀ : AddCircle (1 : ℝ)) v = (-deriv F t₀) • v := by
-  have hFn : ∀ (n : ℕ) (t : ℝ), F (t + n) = F t + n := by
-    intro n
-    induction n with
-    | zero => intro t; simp
-    | succ k ih =>
-      intro t
-      rw [Nat.cast_succ, ← add_assoc, hF1, ih]
-      ring
-  have hFc : Continuous F := F.continuous
-  let G : ℝ → ℝ := fun t => F t + t
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, |F 0| ≤ N := ⟨⌈|F 0|⌉₊, Nat.le_ceil _⟩
-  have hGN : 0 ≤ G N := by
-    have := hFn N 0
-    simp only [zero_add] at this
-    simp only [G, this]
-    have := neg_abs_le (F 0)
-    linarith
-  have hGmN : G (-N) ≤ 0 := by
-    have h := hFn N (-N)
-    simp only [neg_add_cancel] at h
-    simp only [G]
-    have := le_abs_self (F 0)
-    linarith
-  obtain ⟨t₀, -, ht₀⟩ := intermediate_value_Icc (show (-N : ℝ) ≤ N by
-      have : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-      linarith) ((hFc.add continuous_id).continuousOn) ⟨hGmN, hGN⟩
-  have hfix : φ (t₀ : AddCircle (1 : ℝ)) = t₀ := by
-    rw [hneg, ← AddCircle.coe_neg]
-    congr 1
-    change F t₀ + t₀ = 0 at ht₀
-    linarith
-  refine ⟨t₀, hfix, ?_⟩
-  have hcomp : (φ ∘ fun t : ℝ => (t : AddCircle (1 : ℝ))) =
-      (fun t : ℝ => (t : AddCircle (1 : ℝ))) ∘ fun t => -F t := by
-    funext t
-    simp only [Function.comp_apply, hneg, AddCircle.coe_neg]
-  have hdF : HasFDerivAt (fun t => -F t)
-      (-(ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (deriv F t₀))) t₀ :=
-    ((F.contMDiff.contDiff.differentiable (by simp) t₀).hasDerivAt.hasFDerivAt).neg
-  have hcoe := mfderiv_coe_eq_of_coe_eq (x := -F t₀) (y := t₀) (by
-    rw [AddCircle.coe_neg, ← hneg, hfix])
-  let D := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) t₀
-  have hL := mfderiv_comp (I' := 𝓘(ℝ, ℝ)) t₀ ((φ.contMDiff.mdifferentiable (by simp)) _)
-    ((AddCircle.contMDiff_coe.mdifferentiable (by simp)) t₀)
-  have hR := mfderiv_comp (I' := 𝓘(ℝ, ℝ)) t₀
-    ((AddCircle.contMDiff_coe.mdifferentiable (by simp)) (-F t₀))
-    (hdF.differentiableAt.mdifferentiableAt)
-  rw [hcomp, hR, hcoe, hdF.hasMFDerivAt.mfderiv] at hL
-  intro v
-  obtain ⟨u, rfl⟩ := (AddCircle.bijective_mfderiv_coe t₀).2 v
-  have hu := congrArg (fun L => L u) hL
-  change D (-((show ℝ from u) * deriv F t₀)) =
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ (t₀ : AddCircle (1 : ℝ)) (D u) at hu
-  change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ (t₀ : AddCircle (1 : ℝ)) (D u) = (-deriv F t₀) • D u
-  rw [← hu, show -((show ℝ from u) * deriv F t₀) = (-deriv F t₀) • (show ℝ from u) by
-    rw [smul_eq_mul]; ring]
-  exact D.map_smul (-deriv F t₀) u
-
 end Monodromy
 
 section Exclusion
@@ -426,7 +287,7 @@ theorem false_of_neg_monodromy_lift {S : Type u} [TopologicalSpace S]
     (hper : ∀ z s, Ψ (z, s + 1) = Ψ (φ z, s))
     (F : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ) (hF1 : ∀ t, F (t + 1) = F t + 1) (hF' : ∀ t, 0 < deriv F t)
     (hneg : ∀ t : ℝ, φ (t : AddCircle (1 : ℝ)) = -(F t : AddCircle (1 : ℝ))) : False := by
-  obtain ⟨t₀, hfix, hdφ⟩ := exists_fixed_mfderiv_neg φ F hF1 hneg
+  obtain ⟨t₀, hfix, hdφ⟩ := exists_fixed_point_mfderiv_neg φ F hF1 hneg
   let oA := addCircleOrientation
   have hrev : φ.preservesOrientation oA oA.opposite := by
     rcases Diffeomorph.preservesOrientation_or_preservesOrientation_opposite_of_preconnected_source

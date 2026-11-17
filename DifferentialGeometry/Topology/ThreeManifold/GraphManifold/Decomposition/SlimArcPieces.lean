@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusIntervalPiece
@@ -87,15 +88,6 @@ section Torus
 
 variable {W : CompactCarrier.{0}} {X : Type*} [TopologicalSpace X] [ChartedSpace E3 X]
 
-theorem torusArc_bijective_mfderiv {m : Torus × Icc (0 : ℝ) 1 → X}
-    (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z))
-    (z : Torus × Icc (0 : ℝ) 1) :
-    Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z) :=
-  ⟨hmi z, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by
-    change Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
-      EuclideanSpace ℝ (Fin 1)) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
-    simp)).mp (hmi z)⟩
-
 theorem torusArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     {m : Torus × Icc (0 : ℝ) 1 → X}
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
@@ -106,7 +98,12 @@ theorem torusArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (Decomposition.mfderiv_diffeo_bijective e (m z)).comp (torusArc_bijective_mfderiv hmi z)
+  exact (Decomposition.mfderiv_diffeo_bijective e (m z)).comp
+    (DifferentialGeometry.Analysis.bijective_mfderiv_of_injective
+      (f := m) (x := z) (I := torusModel.prod (𝓡∂ 1)) (J := (𝓡 3)) (by
+        change Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
+          EuclideanSpace ℝ (Fin 1)) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
+        simp) (hmi z))
 
 def torusArcPiece (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
     (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
