@@ -25,20 +25,6 @@ section Abstract
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem ball_subset_of_edist (g : SmoothRiemannianMetric ThreeModel M) {x y : M} {a r R : ℝ}
-    (ha : 0 ≤ a) (hr : 0 ≤ r) (hxy : riemannianEDistOf g x y ≤ ENNReal.ofReal a) (hR : r + a ≤ R) :
-    riemannianBallOf g y r ⊆ riemannianBallOf g x R := by
-  intro z hz
-  change riemannianEDistOf g y z < ENNReal.ofReal r at hz
-  change riemannianEDistOf g x z < ENNReal.ofReal R
-  calc riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ < ENNReal.ofReal a + ENNReal.ofReal r :=
-        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hxy) hxy hz
-    _ = ENNReal.ofReal (a + r) := (ENNReal.ofReal_add ha hr).symm
-    _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal (by linarith)
-
 end Abstract
 
 section Slice

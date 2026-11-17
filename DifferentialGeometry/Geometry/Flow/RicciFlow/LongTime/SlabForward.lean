@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 public import DifferentialGeometry.Geometry.Metric.PathApproximation
+public import DifferentialGeometry.Geometry.Metric.Distance.Path
 
 @[expose] public section
 
@@ -22,14 +23,6 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_clipped_path (P : OrientedThreeStage.{u}) (g : P.Metric)
-    {x y : P.Carrier} {r : ℝ≥0∞} (h : riemannianEDistOf g x y < r) :
-    ∃ γ : ℝ → P.Carrier, γ 0 = x ∧ γ 1 = y ∧
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ ∧
-      (∀ s, γ s = γ (projIcc (0 : ℝ) 1 zero_le_one s)) ∧
-      metricPathELength g γ 0 1 < r := by
-  exact DifferentialGeometry.exists_clipped_path_of_edist_lt (I := ThreeModel) g h
-
 theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
     (hcont : ContinuousOn f (Icc a b)) (hLR : L < R) (hinit : f a < R)
     (hboost : ∀ v ∈ Icc a b, (∀ w ∈ Ico a v, f w < R) → f v ≤ L) :
@@ -50,14 +43,6 @@ theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : �
     exact (not_le_of_gt hw.2) (hmin ⟨⟨hw.1, hw.2.le.trans ht.1.2⟩, le_of_not_gt hbad⟩)
   exact (not_le_of_gt hLR) (ht.2.trans (hboost t ht.1 hbefore))
 
-theorem path_mem_ball {P : OrientedThreeStage.{u}} (g : P.Metric) {γ : ℝ → P.Carrier}
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) {R : ℝ}
-    (hshort : metricPathELength g γ 0 1 < ENNReal.ofReal R) {z : ℝ} (hz : z ∈ Icc (0 : ℝ) 1) :
-    γ z ∈ riemannianBallOf g (γ 0) R := by
-  have hd := edistOf_le_metricPathELength g hz.1
-    (hγ.contMDiffOn.mono (Icc_subset_Icc le_rfl hz.2))
-  exact (hd.trans (metricPathELength_mono _ γ le_rfl hz.2)).trans_lt hshort
-
 theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
     (hroom : Real.exp (9 * Kb * (s - a)) * ℓ < R)
@@ -74,7 +59,7 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
   let f : ℝ → ℝ≥0∞ := fun t => metricPathELength (G.flow.base.metric t) γ 0 1
   have hmem : ∀ t, f t < ENNReal.ofReal R → ∀ z ∈ Icc (0 : ℝ) 1,
       γ z ∈ riemannianBallOf (G.flow.base.metric t) (γ 0) R :=
-    fun t hshort z hz => path_mem_ball (G.flow.base.metric t) hγ hshort hz
+    fun t hshort z hz => path_mem_riemannianBallOf (G.flow.base.metric t) hγ hshort hz
   intro t ht
   have hcarr : ∀ b ∈ Ico a s, Icc a b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun b hb x hx => ⟨hx.1, hx.2.trans_lt hb.2⟩
@@ -158,9 +143,9 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
   have key : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, ∀ t ∈ Ico a s,
       Real.sqrt (normSq0S (G.flow.base.metric t) y 4 (G.flow.base.rm04 t y)) ≤ Kb := by
     intro y hy t ht
-    obtain ⟨γ, h0, h1, hγ, -, hlen⟩ := exists_clipped_path P (G.flow.base.metric a) hy
+    obtain ⟨γ, h0, h1, hγ, -, hlen⟩ := exists_clipped_path (G.flow.base.metric a) hy
     have hbound := slab_path_length G hK hρ0 hρroom hγ (by rw [h0]; exact hRm) hlen.le t ht
-    have hmem := path_mem_ball (G.flow.base.metric t) hγ (z := 1) (R := R)
+    have hmem := path_mem_riemannianBallOf (G.flow.base.metric t) hγ (z := 1) (R := R)
       (hbound.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hρroom))
       ⟨zero_le_one, le_rfl⟩
     rw [h0, h1] at hmem
@@ -169,10 +154,10 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
     fun y hy => mem_terminalRegularRegion_of_bound G
       (Geometry.Metric.isOpen_riemannianBallOf (G.flow.base.metric a) u ρ) hy ⟨le_rfl, G.lt⟩
       (fun y' hy' t ht => key y' hy' t ht)
-  obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path P (G.flow.base.metric a) hw
+  obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path (G.flow.base.metric a) hw
   have hγU : ∀ z, γ z ∈ riemannianBallOf (G.flow.base.metric a) u ρ := by
     intro z
-    have hmem := path_mem_ball (G.flow.base.metric a) hγ
+    have hmem := path_mem_riemannianBallOf (G.flow.base.metric a) hγ
       (hlen.trans_le (ENNReal.ofReal_le_ofReal hℓρ.le))
       (projIcc (0 : ℝ) 1 zero_le_one z).2
     rw [hclip z, ← h0]

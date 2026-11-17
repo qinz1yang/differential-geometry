@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedPositive
 
@@ -455,7 +457,7 @@ theorem exists_local_backward_limit_at_terminal_slab_end_of_trace_chains_local
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b) := by
     intro m
-    exact local_ball_property_of_edist_le (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
+    exact DifferentialGeometry.local_ball_property_of_scaled_edist_le (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
       (fun z b => ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b))
@@ -768,7 +770,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_of_trace_chains_local
     exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨φ, -, hφnear⟩ := exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
+  obtain ⟨φ, -, hφnear⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hrhoP : 0 ≤ rhoP :=
     (ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le (hradial Pl.basepoint))).le

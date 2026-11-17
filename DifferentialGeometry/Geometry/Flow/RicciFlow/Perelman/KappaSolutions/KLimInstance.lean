@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalDerivativeBound
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
+public import DifferentialGeometry.Geometry.Metric.Distance.EuclideanBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 
 @[expose] public section
@@ -67,34 +69,10 @@ theorem euclideanFlatFlow_nonnegativeCurvatureOperator (t : ℝ) :
     DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   simp only [Tensor0SSpace.zero_apply, mul_zero, Finset.sum_const_zero, le_refl]
 
-theorem riemannianEDistOf_euclideanMetric (x y : ThreeSpace) :
-    riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) x y = edist x y := by
-  have hmetric : euclideanMetric (E := ThreeSpace) =
-      DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace := rfl
-  rw [hmetric]
-  exact DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
-
-theorem riemannianBallOf_euclideanMetric (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
-    riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) c r = Metric.ball c r := by
-  ext x
-  simp only [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball]
-  rw [riemannianEDistOf_euclideanMetric, edist_dist]
-  rw [ENNReal.ofReal_lt_ofReal_iff hr, dist_comm]
-
-theorem euclideanUnitBallVolume_three :
-    DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 = ENNReal.ofReal (4 * Real.pi / 3) := by
-  simp only [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume, EuclideanSpace.volume_ball_fin_three,
-    _root_.ENNReal.ofReal_one, one_pow, one_mul, mul_comm Real.pi 4]
-
-theorem euclideanUnitBallVolume_three_ge_one_half :
-    ENNReal.ofReal (1 / 2) ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
-  rw [euclideanUnitBallVolume_three]
-  exact ENNReal.ofReal_le_ofReal (by nlinarith [Real.pi_gt_three])
-
 theorem flatUnitBallVolume_three :
     (MeasureTheory.volume : MeasureTheory.Measure ThreeSpace) (Metric.ball (0 : ThreeSpace) 1)
       = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
-  rw [euclideanUnitBallVolume_three]
+  rw [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_three]
   have h := InnerProductSpace.volume_ball_of_dim_odd (E := ThreeSpace) (k := 1)
     (by simp) (0 : ThreeSpace) 1
   rw [h]

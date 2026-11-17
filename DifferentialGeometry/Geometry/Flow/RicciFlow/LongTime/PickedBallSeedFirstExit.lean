@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
+public import DifferentialGeometry.Geometry.Metric.Distance.BallContainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappa
 

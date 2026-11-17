@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
 public import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
@@ -29,91 +31,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
-theorem local_ball_property_of_edist_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) (x y : M)
-    {Q D σ : ℝ} (hQ : 0 < Q) (hD : 0 ≤ D) (P : M → ℝ → Prop)
-    (hnear : riemannianEDistOf (scaleMetric Q hQ g) x y ≤ ENNReal.ofReal D)
-    (hloc : ∀ z : M, riemannianEDistOf g x z < ENNReal.ofReal σ → ∀ b : ℝ, 0 < b → b ≤ σ →
-      P z b) :
-    ∀ z : M, riemannianEDistOf g y z < ENNReal.ofReal (σ - D / Real.sqrt Q) →
-      ∀ b : ℝ, 0 < b → b ≤ σ - D / Real.sqrt Q → P z b := by
-  let _ : PseudoEMetricSpace M :=
-    PseudoEMetricSpace.ofEDist (riemannianEDistOf g)
-      (riemannianEDistOf_self g) (riemannianEDistOf_comm g) (riemannianEDistOf_triangle g)
-  have hsq : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have hDQ : 0 ≤ D / Real.sqrt Q := div_nonneg hD hsq.le
-  have hxy : edist x y ≤ ENNReal.ofReal (D / Real.sqrt Q) := by
-    change riemannianEDistOf g x y ≤ ENNReal.ofReal (D / Real.sqrt Q)
-    rw [DifferentialGeometry.edistOf_scale] at hnear
-    have hmul : ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf g x y ≤
-        ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal (D / Real.sqrt Q) := by
-      rw [← ENNReal.ofReal_mul hsq.le, mul_div_cancel₀ _ hsq.ne']
-      exact hnear
-    exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hsq).ne'
-      ENNReal.ofReal_ne_top).mp hmul
-  have hloc' : ∀ z : M, edist x z < ENNReal.ofReal σ →
-      ∀ b : ℝ, 0 < b → b ≤ σ → P z b := by
-    intro z hz b hb hbσ
-    exact hloc z (by exact hz) b hb hbσ
-  exact DifferentialGeometry.local_ball_property_of_edist_le hDQ hxy hloc'
-
-theorem exists_strictMono_edist_map_le {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X Pl f) (M : MetricConvergenceData F)
-    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    {rho : ℝ} (hradial : ∀ z : Pl.M, riemannianEDistOf Pl.metric Pl.basepoint z < ENNReal.ofReal rho)
-    (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
-      IsCompact (riemannianClosedBallOf Pl.metric Pl.basepoint R))
-    (w : ℕ → Pl.M) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ m k : ℕ, φ m ≤ k →
-      riemannianEDistOf (X.obj (f k)).metric (X.obj (f k)).basepoint
-        (F.partialDiffeomorph k (w m)) ≤ ENNReal.ofReal (2 * rho) := by
-  have hN : ∀ m, ∃ N : ℕ, ∀ k, N ≤ k →
-      riemannianEDistOf (X.obj (f k)).metric (X.obj (f k)).basepoint
-        (F.partialDiffeomorph k (w m)) ≤ ENNReal.ofReal (2 * rho) := by
-    intro m
-    have hd := hradial (w m)
-    have hfin : riemannianEDistOf Pl.metric Pl.basepoint (w m) ≠ ⊤ := ne_top_of_lt hd
-    have hrho : 0 < rho := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hd)
-    set d := (riemannianEDistOf Pl.metric Pl.basepoint (w m)).toReal with hdef
-    have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
-    have hdlt : d < rho := by
-      have := (ENNReal.toReal_lt_toReal hfin ENNReal.ofReal_ne_top).mpr hd
-      rwa [ENNReal.toReal_ofReal hrho.le] at this
-    set R := (d + rho) / 2 with hR
-    have hRpos : 0 < R := by rw [hR]; linarith only [hd0, hrho]
-    have hRrho : R < rho := by rw [hR]; linarith only [hdlt]
-    have hdR : d < R := by rw [hR]; linarith only [hdlt]
-    have hK := hcompact R hRpos.le hRrho
-    have hconv : metricSourceConvergesOn F (CanonicalMetricCompactness.canonicalSourceData F)
-        (riemannianClosedBallOf Pl.metric Pl.basepoint R) 0 := by
-      have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
-      rw [← heq]
-      exact M.converges _ hK 0
-    obtain ⟨N, hN⟩ := eventually_atTop.mp
-      (pointed_metric_eventually_quadratic_bounds hK hconv (three_pos : (0 : ℝ) < 3))
-    refine ⟨N, fun k hk => ?_⟩
-    obtain ⟨hsrc, hb⟩ := hN k hk
-    have hy : riemannianEDistOf Pl.metric Pl.basepoint (w m) < ENNReal.ofReal R := by
-      rw [← ENNReal.ofReal_toReal hfin]
-      exact (ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hdR
-    have hmain := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
-      Pl.metric (X.obj (f k)).metric (F.partialDiffeomorph k) Pl.basepoint (w m) hRpos
-      (zero_lt_two : (0 : ℝ) < 2) hsrc (fun z hz v => by
-        have h := (hb z hz v).2
-        change (X.obj (f k)).metric.inner (F.partialDiffeomorph k z)
-          (mfderiv ThreeModel ThreeModel (F.partialDiffeomorph k) z v)
-          (mfderiv ThreeModel ThreeModel (F.partialDiffeomorph k) z v) ≤ (1 + 3) * _ at h
-        norm_num
-        linarith) hy
-    rw [F.basepoint_map k] at hmain
-    refine hmain.trans ?_
-    rw [← ENNReal.ofReal_toReal hfin, ← ENNReal.ofReal_mul (by norm_num)]
-    exact ENNReal.ofReal_le_ofReal (by nlinarith)
-  choose N hN using hN
-  obtain ⟨φ, hφ, hφN⟩ := exists_strictMono_ge N
-  exact ⟨φ, hφ, fun m k hk => hN m k ((hφN m).trans hk)⟩
 
 private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
@@ -297,7 +214,7 @@ theorem exists_local_backward_limit_of_local_volume_test
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b) := by
     intro m
-    exact local_ball_property_of_edist_le (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
+    exact DifferentialGeometry.local_ball_property_of_scaled_edist_le (L (f (k m))).metric (x (f (k m))) (y m) (hQpos _) hD
       (fun z b => ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
           riemannianVolumeMeasure ThreeModel (G (f (k m))).terminalRegularOpen
             (L (f (k m))).metric (riemannianBallOf (L (f (k m))).metric z b))
@@ -509,7 +426,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_local
     exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hradlt hraddelta
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
-  obtain ⟨φ, hφ, hφnear⟩ := exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
+  obtain ⟨φ, hφ, hφnear⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_edist_map_le F M hcanonical hradial hcompactP
     (fun m => (xW' m : Pl.M))
   have hcan' (n : ℕ) : (M.compSubseq φ hφ).domain n =
       CanonicalMetricCompactness.canonicalSourceData (F.compSubseq φ hφ) n := by

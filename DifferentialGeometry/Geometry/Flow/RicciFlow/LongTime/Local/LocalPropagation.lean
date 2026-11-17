@@ -21,43 +21,6 @@ open Bundle DifferentialGeometry.Tensor0SBundle
 open Filter
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
-section PathP6L
-
-open MeasureTheory
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_path_lintegral_speed_lt_and_edist_lt_of_mem_closedBall
-    (g : SmoothRiemannianMetric I M) {z y : M} {r eta : Real}
-    (hr : 0 ≤ r) (heta : 0 < eta)
-    (hy : y ∈ riemannianClosedBallOf (I := I) g z r) :
-    ∃ gamma : Real → M, ContMDiff 𝓘(Real, Real) I 1 gamma ∧ gamma 0 = z ∧ gamma 1 = y ∧
-      (∫⁻ tau in Set.Icc (0 : Real) 1, ENNReal.ofReal (Real.sqrt
-        (g.inner (gamma tau) (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))
-          (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))))) <
-        ENNReal.ofReal (r + eta) ∧
-      ∀ tau ∈ Set.Icc (0 : Real) 1,
-        riemannianEDistOf (I := I) g z (gamma tau) < ENNReal.ofReal (r + eta) := by
-  obtain ⟨gamma, hsm, h0, h1, hlen, hdist⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_path_pathELength_lt_and_edist_lt_of_mem_closedBall
-      (I := I) g hr heta hy
-  refine ⟨gamma, hsm, h0, h1, ?_, hdist⟩
-  have hIcc : (∫⁻ tau in Set.Icc (0 : Real) 1, ENNReal.ofReal (Real.sqrt
-      (g.inner (gamma tau) (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))
-        (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))))) =
-      metricPathELength g gamma 0 1 := by
-    rw [metricPathELength_eq]
-    exact setLIntegral_congr Ioo_ae_eq_Icc.symm
-  rw [hIcc]
-  exact hlen
-
-end PathP6L
-
 section ScalarBoundP6L
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

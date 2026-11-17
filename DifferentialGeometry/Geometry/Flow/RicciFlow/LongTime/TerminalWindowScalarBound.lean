@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.EMetricSpace.BallChain
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Topology.EMetricSpace.ChainBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
@@ -26,38 +27,6 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem mem_of_edist_le_of_lt {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y w v : M) {a b r : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ r) (hU : ∀ x ∈ riemannianBallOf g y r, x ∈ U)
-    (hw : riemannianEDistOf g y w ≤ ENNReal.ofReal a)
-    (hv : riemannianEDistOf g w v < ENNReal.ofReal b) : v ∈ U := by
-  apply hU
-  change riemannianEDistOf g y v < ENNReal.ofReal r
-  calc riemannianEDistOf g y v ≤ riemannianEDistOf g y w + riemannianEDistOf g w v :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ < ENNReal.ofReal a + ENNReal.ofReal b :=
-        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hw) hw hv
-    _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
-    _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
-
-theorem edist_chain_le {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
-    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf g (p k) r₀) :
-    ∀ k ≤ N, riemannianEDistOf g (p 0) (p k) ≤ ENNReal.ofReal (k * r₀) := by
-  let : PseudoEMetricSpace M :=
-    PseudoEMetricSpace.ofEDist (riemannianEDistOf g)
-      (fun x => riemannianEDistOf_self g x)
-      (fun x y => riemannianEDistOf_comm g x y)
-      (fun x y z => riemannianEDistOf_triangle g x y z)
-  change ∀ k ≤ N, edist (p 0) (p k) ≤ ENNReal.ofReal (k * r₀)
-  change ∀ k < N, edist (p k) (p (k + 1)) < ENNReal.ofReal r₀ at hchain
-  intro k hk
-  rw [ENNReal.ofReal_mul' hr₀, ENNReal.ofReal_natCast]
-  exact DifferentialGeometry.Topology.edist_le_nat_mul_of_chain p
-    (fun j hj => (hchain j hj).le) k hk
-
 theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : Set M) (y : M) {A R m c Rad : ℝ}
@@ -71,7 +40,7 @@ theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
     Real.sqrt_le_sqrt (by linarith only [hR, hRm])
   have hb : c / Real.sqrt (2 * m) ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR hs
   have hc' : c / Real.sqrt R ≤ (1 / 20) / Real.sqrt R := div_le_div_of_nonneg_right hc hsR.le
-  refine mem_of_edist_le_of_lt g U y w v (a := A / Real.sqrt R)
+  refine mem_of_riemannianEDist_le_of_lt g U y w v (a := A / Real.sqrt R)
     (b := 2 * (2 * (c / Real.sqrt (2 * m)))) (div_nonneg hA.le (Real.sqrt_nonneg R))
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2)
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (div_nonneg hc0.le (Real.sqrt_nonneg _)))) ?_ hUy hw.le hv
@@ -100,7 +69,7 @@ theorem chain_ball_subset {M : Type*} [TopologicalSpace M]
     Real.sqrt_le_sqrt (by linarith only [hR, hRm])
   have hm : 0 < Real.sqrt (2 * m) := hsR.trans_le hs
   have hr₀ : 0 < c / (2 * Real.sqrt (2 * m)) := div_pos hc0 (mul_pos two_pos hm)
-  have hd := edist_chain_le g pc hr₀.le hchain k hk.le
+  have hd := riemannianEDistOf_le_nat_mul g pc hr₀.le hchain k hk.le
   rw [hpc0] at hd
   have hkN : (k : ℝ) * (c / (2 * Real.sqrt (2 * m))) ≤
       (Nc : ℝ) * (c / (2 * Real.sqrt (2 * m))) :=
@@ -110,7 +79,7 @@ theorem chain_ball_subset {M : Type*} [TopologicalSpace M]
       linarith only [hsR, hs]
     calc _ ≤ c / Real.sqrt R := div_le_div_of_nonneg_left hc0.le hsR h2
       _ ≤ _ := div_le_div_of_nonneg_right hc hsR.le
-  refine mem_of_edist_le_of_lt g U y (pc k) w (a := (k : ℝ) * (c / (2 * Real.sqrt (2 * m))))
+  refine mem_of_riemannianEDist_le_of_lt g U y (pc k) w (a := (k : ℝ) * (c / (2 * Real.sqrt (2 * m))))
     (b := c / (2 * Real.sqrt (2 * m))) (mul_nonneg (Nat.cast_nonneg k) hr₀.le) hr₀.le ?_ hUy hd hw
   have hsum : 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) ≤ Rad / Real.sqrt R := by
     rw [show 2 * (A / Real.sqrt R) + 3 * ((1 / 20) / Real.sqrt R) =
@@ -139,7 +108,7 @@ theorem scaled_ball_subset_of_base_ball {P : OrientedThreeStage.{u}} {a s : ℝ}
     rwa [A.riemannianEDistOf_endpointTerminalLimitMetric] at h
   have hle : Rtp / Real.sqrt Q ≤ Rtp / Real.sqrt R :=
     div_le_div_of_nonneg_left hRtp hsR (Real.sqrt_le_sqrt hRQ)
-  refine mem_of_edist_le_of_lt _ U y x.val w.val (a := Ar / Real.sqrt R)
+  refine mem_of_riemannianEDist_le_of_lt _ U y x.val w.val (a := Ar / Real.sqrt R)
     (b := Rtp / Real.sqrt Q) (div_nonneg hAr (Real.sqrt_nonneg R))
       (div_nonneg hRtp (Real.sqrt_nonneg Q)) ?_ hUy hxy.le hw'
   have hsum : Ar / Real.sqrt R + Rtp / Real.sqrt R ≤ Rad / Real.sqrt R := by

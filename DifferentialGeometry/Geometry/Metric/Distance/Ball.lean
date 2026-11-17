@@ -3,6 +3,8 @@ module
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.Connected.PathConnected
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Topology.EMetricSpace.ChainBall
+public import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
 
 @[expose] public section
 
@@ -216,5 +218,113 @@ theorem subset_ball_of_scaled_tip_distance_bounds
       nlinarith
 
 end Geometry.Metric
+
+
+theorem riemannianEDistOf_lt_of_add_le
+    (g : SmoothRiemannianMetric I M) {O c z : M} {ρU R : ℝ}
+    (hz : riemannianEDistOf (I := I) g c z < ENNReal.ofReal ρU)
+    (hc : riemannianEDistOf (I := I) g O c + ENNReal.ofReal ρU ≤ ENNReal.ofReal R) :
+    riemannianEDistOf (I := I) g O z < ENNReal.ofReal R := by
+  have hfin : riemannianEDistOf (I := I) g O c ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_self_add.trans hc)
+  calc
+    riemannianEDistOf (I := I) g O z ≤
+        riemannianEDistOf (I := I) g O c + riemannianEDistOf (I := I) g c z :=
+      riemannianEDistOf_triangle (I := I) g O c z
+    _ < riemannianEDistOf (I := I) g O c + ENNReal.ofReal ρU := ENNReal.add_lt_add_left hfin hz
+    _ ≤ ENNReal.ofReal R := hc
+
+theorem not_mem_riemannianBallOf_of_nonpos
+    (g : SmoothRiemannianMetric I M) (x w : M) {r : ℝ} (hr : r ≤ 0) :
+    w ∉ riemannianBallOf (I := I) g x r := by
+  intro hw
+  have hw' : riemannianEDistOf (I := I) g x w < ENNReal.ofReal r := hw
+  rw [ENNReal.ofReal_of_nonpos hr] at hw'
+  exact ENNReal.not_lt_zero hw'
+
+theorem riemannianBallOf_subset_of_center
+    (g : SmoothRiemannianMetric I M) {O c : M} {ρU R : ℝ}
+    (hc : riemannianEDistOf (I := I) g O c + ENNReal.ofReal ρU ≤ ENNReal.ofReal R) :
+    riemannianBallOf (I := I) g c ρU ⊆ riemannianBallOf (I := I) g O R :=
+  fun _ hz => riemannianEDistOf_lt_of_add_le g hz hc
+
+theorem mem_of_riemannianEDist_le_of_lt
+    (g : SmoothRiemannianMetric I M) (U : Set M) (y w v : M) {a b r : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ r)
+    (hU : ∀ x ∈ riemannianBallOf (I := I) g y r, x ∈ U)
+    (hw : riemannianEDistOf (I := I) g y w ≤ ENNReal.ofReal a)
+    (hv : riemannianEDistOf (I := I) g w v < ENNReal.ofReal b) : v ∈ U := by
+  apply hU
+  change riemannianEDistOf (I := I) g y v < ENNReal.ofReal r
+  calc riemannianEDistOf (I := I) g y v ≤
+        riemannianEDistOf (I := I) g y w + riemannianEDistOf (I := I) g w v :=
+        riemannianEDistOf_triangle (I := I) g y w v
+    _ < ENNReal.ofReal a + ENNReal.ofReal b :=
+        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hw) hw hv
+    _ = ENNReal.ofReal (a + b) := (ENNReal.ofReal_add ha hb).symm
+    _ ≤ ENNReal.ofReal r := ENNReal.ofReal_le_ofReal hab
+
+theorem ball_subset_of_riemannianBallOf
+    (g : SmoothRiemannianMetric I M) {x y : M} {a r R : ℝ}
+    (ha : 0 ≤ a) (hr : 0 ≤ r) (hxy : riemannianEDistOf (I := I) g x y ≤ ENNReal.ofReal a)
+    (hR : r + a ≤ R) :
+    riemannianBallOf (I := I) g y r ⊆ riemannianBallOf (I := I) g x R := by
+  intro z hz
+  change riemannianEDistOf (I := I) g y z < ENNReal.ofReal r at hz
+  change riemannianEDistOf (I := I) g x z < ENNReal.ofReal R
+  calc riemannianEDistOf (I := I) g x z ≤
+        riemannianEDistOf (I := I) g x y + riemannianEDistOf (I := I) g y z :=
+        riemannianEDistOf_triangle (I := I) g x y z
+    _ < ENNReal.ofReal a + ENNReal.ofReal r :=
+        ENNReal.add_lt_add_of_le_of_lt (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hxy) hxy hz
+    _ = ENNReal.ofReal (a + r) := (ENNReal.ofReal_add ha hr).symm
+    _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal (by linarith)
+
+theorem riemannianEDistOf_le_nat_mul
+    (g : SmoothRiemannianMetric I M) (p : ℕ → M) {r₀ : ℝ} (hr₀ : 0 ≤ r₀) {N : ℕ}
+    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf (I := I) g (p k) r₀) :
+    ∀ k ≤ N, riemannianEDistOf (I := I) g (p 0) (p k) ≤ ENNReal.ofReal (k * r₀) := by
+  let : PseudoEMetricSpace M :=
+    PseudoEMetricSpace.ofEDist (riemannianEDistOf (I := I) g)
+      (fun x => riemannianEDistOf_self (I := I) g x)
+      (fun x y => riemannianEDistOf_comm (I := I) g x y)
+      (fun x y z => riemannianEDistOf_triangle (I := I) g x y z)
+  change ∀ k ≤ N, edist (p 0) (p k) ≤ ENNReal.ofReal (k * r₀)
+  change ∀ k < N, edist (p k) (p (k + 1)) < ENNReal.ofReal r₀ at hchain
+  intro k hk
+  rw [ENNReal.ofReal_mul' hr₀, ENNReal.ofReal_natCast]
+  exact DifferentialGeometry.Topology.edist_le_nat_mul_of_chain p
+    (fun j hj => (hchain j hj).le) k hk
+
+theorem local_ball_property_of_scaled_edist_le
+    (g : SmoothRiemannianMetric I M) (x y : M)
+    {Q D σ : ℝ} (hQ : 0 < Q) (hD : 0 ≤ D) (P : M → ℝ → Prop)
+    (hnear : riemannianEDistOf (I := I) (scaleMetric (I := I) Q hQ g) x y ≤
+      ENNReal.ofReal D)
+    (hloc : ∀ z : M, riemannianEDistOf (I := I) g x z < ENNReal.ofReal σ → ∀ b : ℝ,
+      0 < b → b ≤ σ → P z b) :
+    ∀ z : M, riemannianEDistOf (I := I) g y z < ENNReal.ofReal (σ - D / Real.sqrt Q) →
+      ∀ b : ℝ, 0 < b → b ≤ σ - D / Real.sqrt Q → P z b := by
+  let _ : PseudoEMetricSpace M :=
+    PseudoEMetricSpace.ofEDist (riemannianEDistOf (I := I) g)
+      (fun x => riemannianEDistOf_self (I := I) g x)
+      (fun x y => riemannianEDistOf_comm (I := I) g x y)
+      (fun x y z => riemannianEDistOf_triangle (I := I) g x y z)
+  have hsq : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hDQ : 0 ≤ D / Real.sqrt Q := div_nonneg hD hsq.le
+  have hxy : edist x y ≤ ENNReal.ofReal (D / Real.sqrt Q) := by
+    change riemannianEDistOf (I := I) g x y ≤ ENNReal.ofReal (D / Real.sqrt Q)
+    rw [DifferentialGeometry.edistOf_scale] at hnear
+    have hmul : ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (I := I) g x y ≤
+        ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal (D / Real.sqrt Q) := by
+      rw [← ENNReal.ofReal_mul hsq.le, mul_div_cancel₀ _ hsq.ne']
+      exact hnear
+    exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hsq).ne'
+      ENNReal.ofReal_ne_top).mp hmul
+  have hloc' : ∀ z : M, edist x z < ENNReal.ofReal σ →
+      ∀ b : ℝ, 0 < b → b ≤ σ → P z b := by
+    intro z hz b hb hbσ
+    exact hloc z (by exact hz) b hb hbσ
+  exact DifferentialGeometry.local_ball_property_of_edist_le hDQ hxy hloc'
 
 end DifferentialGeometry

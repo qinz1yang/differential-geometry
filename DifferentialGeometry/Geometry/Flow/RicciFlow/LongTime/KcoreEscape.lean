@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrderDoubled
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 @[expose] public section
 
@@ -20,15 +21,6 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
-
-theorem not_mem_riemannianBallOf_of_nonpos {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g' : SmoothRiemannianMetric ThreeModel M) (x w : M) {r : ℝ}
-    (hr : r ≤ 0) : w ∉ riemannianBallOf (I := ThreeModel) g' x r := by
-  intro hw
-  have hw' : riemannianEDistOf (I := ThreeModel) g' x w < ENNReal.ofReal r := hw
-  rw [ENNReal.ofReal_of_nonpos hr] at hw'
-  exact ENNReal.not_lt_zero hw'
 
 theorem hcore_of_noEscape (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (capPt : ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop)

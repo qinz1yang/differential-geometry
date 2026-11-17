@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
+public import DifferentialGeometry.Geometry.Metric.Distance.Path
 
 @[expose] public section
 
@@ -19,45 +20,6 @@ open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem ray_of_isometry {X : Type u} [PseudoEMetricSpace X] (dX : X → X → ℝ≥0∞)
-    (hd : ∀ a b, edist a b = dX a b) {ρ : ℝ} (hρ : 0 < ρ) (g : C(Ico (0 : ℝ) ρ, X))
-    (hg : Isometry g) (Rf : X → ℝ)
-    (hblow : Tendsto (fun t => Rf (g t)) (comap (Subtype.val : Ico (0 : ℝ) ρ → ℝ) (𝓝 ρ)) atTop)
-    (Nk : X → Prop)
-    (hnk : ∀ᶠ t in comap (Subtype.val : Ico (0 : ℝ) ρ → ℝ) (𝓝 ρ), Nk (g t)) :
-    ∃ γ : ℝ → X, (∀ t : Ico (0 : ℝ) ρ, γ t = g t) ∧ γ 0 = g ⟨0, le_rfl, hρ⟩ ∧
-      (∀ t₁ ∈ Ico (0 : ℝ) ρ, ∀ t₂ ∈ Ico (0 : ℝ) ρ,
-        dX (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) ∧
-      Tendsto (fun t => Rf (γ t)) (𝓝[<] ρ) atTop ∧
-      ∃ t₀ : ℝ, 0 ≤ t₀ ∧ t₀ < ρ ∧ ∀ t ∈ Ico t₀ ρ, Nk (γ t) := by
-  classical
-  let γ : ℝ → X := fun t => if h : t ∈ Ico (0 : ℝ) ρ then g ⟨t, h⟩ else g ⟨0, le_rfl, hρ⟩
-  have hγ : ∀ t : Ico (0 : ℝ) ρ, γ t = g t := fun t => by
-    simp only [γ, Subtype.coe_prop, ↓reduceDIte, Subtype.coe_eta]
-  refine ⟨γ, hγ, hγ ⟨0, le_rfl, hρ⟩, ?_, ?_, ?_⟩
-  · intro t₁ h₁ t₂ h₂
-    have e₁ : γ t₁ = g ⟨t₁, h₁⟩ := hγ ⟨t₁, h₁⟩
-    have e₂ : γ t₂ = g ⟨t₂, h₂⟩ := hγ ⟨t₂, h₂⟩
-    rw [e₁, e₂, ← hd, hg.edist_eq, edist_dist, Subtype.dist_eq, Real.dist_eq]
-  · have hle : 𝓝[<] ρ ≤ map (Subtype.val : Ico (0 : ℝ) ρ → ℝ) (comap Subtype.val (𝓝 ρ)) := by
-      rw [subtype_coe_map_comap]
-      exact le_inf nhdsWithin_le_nhds (le_principal_iff.mpr (Ico_mem_nhdsLT hρ))
-    refine Tendsto.mono_left ?_ hle
-    rw [tendsto_map'_iff]
-    exact hblow.congr fun t => by simp only [Function.comp_apply, hγ]
-  · obtain ⟨U, hU, hUs⟩ := mem_comap.mp hnk
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hU
-    refine ⟨max 0 (ρ - ε / 2), le_max_left _ _, max_lt hρ (by linarith), ?_⟩
-    intro t ht
-    have ht0 : t ∈ Ico (0 : ℝ) ρ := ⟨(le_max_left _ _).trans ht.1, ht.2⟩
-    have htU : t ∈ U := hball (by
-      rw [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]
-      constructor <;> linarith [le_max_right 0 (ρ - ε / 2), ht.1, ht.2])
-    have hN := hUs (show (⟨t, ht0⟩ : Ico (0 : ℝ) ρ) ∈ Subtype.val ⁻¹' U from htU)
-    have e : γ t = g ⟨t, ht0⟩ := hγ ⟨t, ht0⟩
-    rw [e]
-    exact hN
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

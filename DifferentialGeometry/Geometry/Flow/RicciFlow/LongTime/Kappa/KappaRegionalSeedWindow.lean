@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowScale
 
 @[expose] public section
@@ -98,7 +99,7 @@ theorem regionalKappa_of_seedWindow_center {P : OrientedThreeStage.{u}} {g : P.M
     change (τ : ℝ) ≤ (t n : ℝ)
     linarith
   have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
-  have hx := edist_lt_of_center
+  have hx := DifferentialGeometry.riemannianEDistOf_lt_of_add_le
     ((F.tower.history (ind n)).toHistory.stageMetric
       ((F.tower.history (ind n)).toHistory.activeStage τ) τ)
     (hUc τ haτ hτv hs1 hs2 z hz zz _ hzz hcc)

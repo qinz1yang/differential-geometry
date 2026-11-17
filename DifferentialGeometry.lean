@@ -9314,6 +9314,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRowApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterControl
@@ -20297,6 +20298,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Metric.Distance.Approximation
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.BallBuffer
+public import DifferentialGeometry.Geometry.Metric.Distance.BallContainment
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
@@ -20312,6 +20314,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
 public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 public import DifferentialGeometry.Geometry.Metric.Distance.Differential
 public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
+public import DifferentialGeometry.Geometry.Metric.Distance.EuclideanBall
 public import DifferentialGeometry.Geometry.Metric.Distance.ExponentialWeight
 public import DifferentialGeometry.Geometry.Metric.Distance.FiniteDifferential
 public import DifferentialGeometry.Geometry.Metric.Distance.FiniteProductDifferential
