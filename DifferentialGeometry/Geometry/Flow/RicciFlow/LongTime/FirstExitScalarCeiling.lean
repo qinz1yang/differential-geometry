@@ -124,17 +124,6 @@ theorem scalar_le_before_firstExit_of_smallParabolicCurvature {eps C1' C2' : ℝ
     (hcan n) (hDm n) ((hacc n).trans hεn) (hm n)
     (fun e he b hlt => hsc e he b (lt_of_le_of_lt haS hlt)) hx (hfin n) hmarg v hwv hvσ
 
-theorem two_max_le_sep {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1 ≤ x) :
-    2 * max (3 / r ^ 2) (2 * (Qb * x)) ≤ (2 * (3 / r ^ 2) + 4 * Qb) * x := by
-  have ha : 0 < 3 / r ^ 2 := by positivity
-  have h1 : 0 ≤ 3 / r ^ 2 * (x - 1) := mul_nonneg ha.le (by linarith)
-  have h2 : 0 ≤ Qb * x := mul_nonneg hQb (by linarith)
-  rcases le_total (3 / r ^ 2) (2 * (Qb * x)) with h | h
-  · rw [max_eq_right h]
-    nlinarith
-  · rw [max_eq_left h]
-    nlinarith
-
 theorem hscale_ev_of_sep {r Qb : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb)
     (Hs : ℕ → ObservedHistory.{u}) (aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop) (qX : ℕ → CutoffParameters) (T₀X : ℕ → ℝ)

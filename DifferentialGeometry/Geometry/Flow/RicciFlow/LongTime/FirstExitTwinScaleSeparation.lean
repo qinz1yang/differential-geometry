@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
 
 @[expose] public section
 
@@ -203,14 +205,6 @@ theorem hceilQ_of_firstExit_sepT {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : 
     haT hsT has pT hsmall hclock seedTrace a₀ ha₀ hpin y R L hR hRlim hL hgood le_rfl hwin hRa q T₀
     hT₀ records hOld hcan hDm hacc hm hsepT hfin
 
-theorem two_max_le {a C x : ℝ} (ha : 0 ≤ a) (hC : 0 ≤ C) (hx : 1 ≤ x) :
-    2 * max a (C * x) ≤ (2 * a + 2 * C) * x := by
-  rcases le_total a (C * x) with h | h
-  · rw [max_eq_right h]
-    nlinarith
-  · rw [max_eq_left h]
-    nlinarith
-
 theorem hsepT_of_hsepX {r : ℝ} (hr : 0 < r)
     (Hs : ℕ → ObservedHistory.{u}) (ts aSeed : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (R : ℕ → ℝ)
     (hRlim : Tendsto R atTop atTop)
@@ -229,7 +223,7 @@ theorem hsepT_of_hsepX {r : ℝ} (hr : 0 < r)
     with n h1 h2 h3
   intro e he b hlt
   have ha : (0 : ℝ) ≤ 3 / r ^ 2 := by positivity
-  exact (two_max_le ha hC h3).trans_lt (h1 e he b (lt_of_le_of_lt h2 hlt))
+  exact (DifferentialGeometry.Analysis.two_max_le ha hC h3).trans_lt (h1 e he b (lt_of_le_of_lt h2 hlt))
 
 end ObservedHistory
 
@@ -409,7 +403,7 @@ theorem depthExtendable_of_lateHamiltonIvey
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
   obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.isTracedRegion_of_scalar_bound_and_no_capWindowPoint hphi recordsF hHI
     hend hGi hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hat hts hderG
-    (eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
+    (DifferentialGeometry.Analysis.eventually_one_le_of_tendsto hRlim (fun _ => rfl)) hnot hT₀
     (A := A) (T := Tg) (Q := Qb) hA hTg0 hQb1
   obtain ⟨ε₀, hε₀, hnc0⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
   obtain ⟨c, hc, hnum⟩ := crossSlab_numerics (C2' := C2') hC2 hQb1 hr

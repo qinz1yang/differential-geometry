@@ -4,6 +4,8 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
 public import DifferentialGeometry.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 @[expose] public section
 
@@ -18,14 +20,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold (𝓘(ℝ, E)) ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-theorem inner_sub_smul_eq_inner_of_inner_eq_zero
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
-    (W T ν : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) (hνT : g.inner p ν T = 0) :
-    g.inner p (W - a • T) ν = g.inner p W ν := by
-  rw [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, g.symm p T ν, hνT,
-    mul_zero, sub_zero]
 
 theorem inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
@@ -82,37 +76,6 @@ theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
   intro h
   have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ) (by simp)
   simp at h1
-
-theorem euclideanMetric_diskMapConformalCoefficient_id (z : ℂ) :
-    diskMapConformalCoefficient (euclideanMetric ℂ) id z = 1 := by
-  have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := RicciFlow.Extinction.Width.diskMapPartial_self z 1
-  rw [diskMapConformalCoefficient, h1]
-  change Inner.inner ℝ (1 : ℂ) (1 : ℂ) = 1
-  simp
-
-theorem euclideanMetric_diskMapConformalAt_id (z : ℂ) :
-    DiskMapConformalAt (euclideanMetric ℂ) id z := by
-  have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := RicciFlow.Extinction.Width.diskMapPartial_self z 1
-  have hI : diskMapPartial (E := ℂ) id z Complex.I = Complex.I :=
-    RicciFlow.Extinction.Width.diskMapPartial_self z Complex.I
-  constructor
-  · rw [h1, hI]
-    change Inner.inner ℝ (1 : ℂ) Complex.I = 0
-    simp
-  · rw [h1, hI]
-    change Inner.inner ℝ (1 : ℂ) (1 : ℂ) = Inner.inner ℝ Complex.I Complex.I
-    simp
-
-theorem euclideanMetric_inwardConormal_id_unit {z : ℂ} (hz : ‖z‖ = 1) :
-    (euclideanMetric ℂ).inner z (diskMapInwardConormal (euclideanMetric ℂ) id z)
-      (diskMapInwardConormal (euclideanMetric ℂ) id z) = 1 :=
-  (euclideanMetric_diskMapConformalAt_id z).inwardConormal_unit hz
-    (by rw [euclideanMetric_diskMapConformalCoefficient_id]; norm_num)
-
-theorem euclideanMetric_inwardConormal_id_orthogonal (z : ℂ) :
-    (euclideanMetric ℂ).inner z (diskMapPartial id z (Complex.I * z))
-      (diskMapInwardConormal (euclideanMetric ℂ) id z) = 0 :=
-  (euclideanMetric_diskMapConformalAt_id z).inwardConormal_orthogonal
 
 end DifferentialGeometry.Geometry
 

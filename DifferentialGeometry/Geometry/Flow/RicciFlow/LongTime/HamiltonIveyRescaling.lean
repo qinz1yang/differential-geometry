@@ -18,9 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem rescaled_hamilton_ivey_parameter_pos {a₀ c : ℝ} (ha₀ : 0 < a₀) (hc : 0 < c) : 0 < a₀ / c :=
-  div_pos ha₀ hc
-
 theorem RetainedCoreHistory.rescale_initial_hamilton_ivey (H : RetainedCoreHistory.{u}) {c : ℝ}
     (hc : 0 < c) (j : Fin (H.eventCount + 1)) {a₀ : ℝ} (ha₀ : 0 < a₀)
     (hHI : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric j) a₀ x ∧
@@ -45,17 +42,6 @@ def records_raise {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ : ℝ} 
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H i p) :
     ∀ i : Fin H.eventCount, max T₀ T₁ ≤ H.time i.succ → GeometricCutoffRecord H i p :=
   fun i h => records i ((le_max_left T₀ T₁).trans h)
-
-theorem le_max_threshold (T₀ T₁ : ℝ) : T₁ ≤ max T₀ T₁ := le_max_right T₀ T₁
-
-theorem eventually_threshold_le {T₁ B : ℝ} (hT₁ : T₁ < 1)
-    {σ R T₀ : ℕ → ℝ} (hσ : ∀ k, 1 ≤ σ k) (hR : ∀ k : ℕ, (k : ℝ) + 1 ≤ R k)
-    (hT₀ : ∀ k, T₀ k ≤ σ k - B / R k) :
-    ∀ᶠ k in atTop, max (T₀ k) T₁ ≤ σ k - B / R k := by
-  have hRtop : Tendsto R atTop atTop :=
-    tendsto_atTop_mono hR (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  exact DifferentialGeometry.Analysis.eventually_max_le_sub_div_of_tendsto_atTop
-    (a := 1) hT₁ (Filter.Eventually.of_forall hσ) hRtop (Filter.Eventually.of_forall hT₀)
 
 theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
     ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
@@ -87,8 +73,8 @@ theorem hpinch_rescaled_late {T₁ : ℝ} (hT₁ : 0 < T₁) :
   exact hP (fun n => (H n).rescale (c n) (hc n))
     (fun n => (pF n).rescale (c n) (hc n))
     (fun n i => (recordsF n i).rescale (c n) (hc n))
-    (fun n => a₀ n / c n) T₀ (fun n => rescaled_hamilton_ivey_parameter_pos (ha₀ n) (hc n))
-    (fun n => (hT n).trans (le_add_of_nonneg_left (rescaled_hamilton_ivey_parameter_pos (ha₀ n) (hc n)).le))
+    (fun n => a₀ n / c n) T₀ (fun n => div_pos (ha₀ n) (hc n))
+    (fun n => (hT n).trans (le_add_of_nonneg_left (div_pos (ha₀ n) (hc n)).le))
     (fun n x => (H n).rescale_initial_hamilton_ivey (hc n) 0 (ha₀ n) (hHI n) x)
 
 theorem hpinch_rescaled_const {T₁ : ℝ} (hT₁ : 0 < T₁) :

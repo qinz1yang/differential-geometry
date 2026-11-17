@@ -398,6 +398,7 @@ public import DifferentialGeometry.Analysis.Calculus.ImplicitCurve
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 public import DifferentialGeometry.Analysis.Calculus.Inequalities
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
 public import DifferentialGeometry.Analysis.Calculus.Infimum
 public import DifferentialGeometry.Analysis.Calculus.InitialInterval
@@ -10302,6 +10303,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciTimeCorr
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiveSectional
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceClassification
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBallBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
@@ -10628,6 +10630,7 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Geometry.Euclidean.PlaneRotation
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
+public import DifferentialGeometry.Geometry.EuclideanDisk.DiskMaps
 public import DifferentialGeometry.Geometry.EuclideanDisk.FinitePunctures
 public import DifferentialGeometry.Geometry.Exponential.AreaFormula
 public import DifferentialGeometry.Geometry.Exponential.BranchCutoff

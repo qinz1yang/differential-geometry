@@ -22,6 +22,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def diskMapPartial (U : ℂ → M) (z v : ℂ) : TangentSpace 𝓘(ℝ, E) (U z) :=
   mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v
 
+theorem diskMapPartial_self (z v : ℂ) :
+    diskMapPartial id z v = v := by
+  rw [diskMapPartial]
+  have h : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) id z = ContinuousLinearMap.id ℝ ℂ :=
+    mfderiv_id
+  rw [h]
+  exact ContinuousLinearMap.id_apply v
+
 def DiskMapConformalAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (z : ℂ) : Prop :=
   g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z Complex.I) = 0 ∧

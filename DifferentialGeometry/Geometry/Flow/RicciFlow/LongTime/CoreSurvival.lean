@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTracedHamiltonIveyCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalCeiling
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -19,12 +20,6 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem eventually_one_le_of_tendsto {R S : ℕ → ℝ} (hRlim : Tendsto R atTop atTop)
-    (hRn : ∀ n, R n = S n) : ∀ᶠ n in atTop, 1 ≤ S n := by
-  filter_upwards [hRlim.eventually_ge_atTop 1] with n hn
-  rw [← hRn n]
-  exact hn
 
 namespace ObservedHistory
 
@@ -271,7 +266,7 @@ theorem hsurvive_no
   intro A T hA hT hstep
   have hev0 := hceil A T hA hT hstep
   have hR1 : ∀ᶠ n in atTop, 1 ≤ (G n).flow.scalar (t n) (y n) :=
-    eventually_one_le_of_tendsto hRlim hRn
+    DifferentialGeometry.Analysis.eventually_one_le_of_tendsto hRlim hRn
   subst hHs
   obtain rfl := eq_of_heq hts'
   obtain ⟨K₀, hK₀, hev⟩ :=

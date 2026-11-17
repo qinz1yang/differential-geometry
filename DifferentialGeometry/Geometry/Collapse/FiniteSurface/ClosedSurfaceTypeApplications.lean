@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveAppl
 public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
 public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
 @[expose] public section
 
@@ -29,19 +30,6 @@ local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) ∞ Z]
   [T2Space Z] [CompactSpace Z] [ConnectedSpace Z]
 
-theorem roundTwoSphere_sectionalCurvature_pos (x : S2) {v w : TangentSpace (𝓡 2) x}
-    (hvw : LinearIndependent ℝ ![v, w]) :
-    0 < (MetricSmoothing.SmoothRiemannianMetric.toMetric2 roundTwoSphereShrinkerMetric).sectionalCurvature x v w := by
-  rw [MetricSmoothing.sectionalCurvature_toMetric2,
-    Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth, sectionalCurvature_def,
-    sectionalCurvatureNumerator_eq_metricRm04StandardAt,
-    metricRm04StandardAt_sectional_eq_of_finrank_eq_two roundTwoSphereShrinkerMetric
-      finrank_euclideanSpace_fin x v w,
-    roundTwoSphereShrinkerMetric_scalarCurvature x]
-  have hden := sectionalCurvatureDenominator_pos_of_linearIndependent
-    roundTwoSphereShrinkerMetric x v w hvw
-  exact div_pos (mul_pos (by norm_num) hden) hden
-
 theorem not_nonempty_diffeomorph_torus_sphere :
     ¬ Nonempty (T2 ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), 𝓡 2⟯ S2) := by
   rintro ⟨Φ⟩
@@ -60,7 +48,7 @@ theorem not_nonempty_diffeomorph_torus_sphere :
       (fun y a b => (MetricSmoothing.sectionalCurvature_toMetric2 roundTwoSphereShrinkerMetric y a b).symm ▸
         MetricSmoothing.sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
           roundTwoSphereShrinkerMetric roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero y a b)
-  exact (roundTwoSphere_sectionalCurvature_pos x hvw).ne' (hflat x v w)
+  exact (DifferentialGeometry.Geometry.roundTwoSphereShrinkerMetric_sectionalCurvature_pos x hvw).ne' (hflat x v w)
 
 omit [IsManifold (𝓡 2) ∞ Z] [T2Space Z] [CompactSpace Z] [ConnectedSpace Z] in
 theorem finiteSurface_not_sphere_and_torus :

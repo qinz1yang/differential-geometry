@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 
 @[expose] public section
 
@@ -41,3 +42,13 @@ theorem sectionalCurvature_pos_of_metricScalarAt_pos_of_finrank_eq_two
   exact div_pos hscalar (by norm_num)
 
 end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry
+
+theorem sectionalCurvature_complex_eq_planeGaussianCurvature
+    (h : SmoothRiemannianMetric 𝓘(ℝ, ℂ) ℂ) (z : ℂ) :
+    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature (I := 𝓘(ℝ, ℂ)) h z (1 : ℂ) Complex.I = planeGaussianCurvature h z := by
+  erw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+  rfl
+
+end DifferentialGeometry.Geometry

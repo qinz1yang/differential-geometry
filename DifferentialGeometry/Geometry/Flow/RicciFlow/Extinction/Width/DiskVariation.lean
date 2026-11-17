@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Conformal.DiskRegularizer
 public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
 @[expose] public section
 
@@ -64,12 +66,6 @@ theorem diskLogPotential_eq_diskRegularizerPotential (kappa : ℂ → ℝ)
   rw [hker]
   ring
 
-theorem sectionalCurvature_complex_eq_planeGaussianCurvature
-    (h : SmoothRiemannianMetric 𝓘(ℝ, ℂ) ℂ) (z : ℂ) :
-    sectionalCurvature (I := 𝓘(ℝ, ℂ)) h z (1 : ℂ) Complex.I = planeGaussianCurvature h z := by
-  erw [sectionalCurvature_eq_metricRm04StandardAt_div]
-  rfl
-
 private theorem diskBoundaryCurve_lift_eq_circleMap (x : ℝ) :
     diskBoundaryCurve.lift x 0 = circleMap 0 1 (2 * Real.pi * x) := by
   have h := diskBoundary_angle (2 * Real.pi * x)
@@ -103,33 +99,25 @@ private theorem sqrt_exp_two_mul (a : ℝ) : Real.sqrt (Real.exp (2 * a)) = Real
     ring
   rw [h, Real.sqrt_sq (Real.exp_nonneg _)]
 
-theorem diskMapPartial_self (z v : ℂ) :
-    diskMapPartial id z v = v := by
-  rw [diskMapPartial]
-  have h : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) id z = ContinuousLinearMap.id ℝ ℂ :=
-    mfderiv_id
-  rw [h]
-  exact ContinuousLinearMap.id_apply v
-
 private theorem circleMap_conformalCoefficient (F : ℂ → ℝ) (hF : ContDiff ℝ ∞ F) (z : ℂ) :
     diskMapConformalCoefficient (conformalEuclideanMetric F hF) id z = Real.exp (2 * F z) := by
   have hcoeff : diskMapConformalCoefficient (conformalEuclideanMetric F hF) id z =
       (conformalEuclideanMetric F hF).inner z (1 : ℂ) (1 : ℂ) := by
     rw [diskMapConformalCoefficient]
-    congr 2 <;> exact diskMapPartial_self z _
+    congr 2 <;> exact DifferentialGeometry.Geometry.diskMapPartial_self z _
   rw [hcoeff, conformalEuclideanMetric_inner]
   simp
 
 private theorem circleMap_inwardConormal (F : ℂ → ℝ) (hF : ContDiff ℝ ∞ F) (z : ℂ) :
     diskMapInwardConormal (conformalEuclideanMetric F hF) id z = conformalCircleNormal F z := by
   rw [diskMapInwardConormal, conformalCircleNormal]
-  rw [diskMapPartial_self, circleMap_conformalCoefficient F hF z, sqrt_exp_two_mul, Real.exp_neg]
+  rw [DifferentialGeometry.Geometry.diskMapPartial_self, circleMap_conformalCoefficient F hF z, sqrt_exp_two_mul, Real.exp_neg]
   rfl
 
 private theorem circleMap_conformalAt (F : ℂ → ℝ) (hF : ContDiff ℝ ∞ F) (z : ℂ) :
     DiskMapConformalAt (conformalEuclideanMetric F hF) id z := by
-  have hpartial1 : diskMapPartial id z (1 : ℂ) = (1 : ℂ) := diskMapPartial_self z _
-  have hpartialI : diskMapPartial id z Complex.I = Complex.I := diskMapPartial_self z _
+  have hpartial1 : diskMapPartial id z (1 : ℂ) = (1 : ℂ) := DifferentialGeometry.Geometry.diskMapPartial_self z _
+  have hpartialI : diskMapPartial id z Complex.I = Complex.I := DifferentialGeometry.Geometry.diskMapPartial_self z _
   constructor
   · rw [hpartial1, hpartialI, conformalEuclideanMetric_inner]
     simp
@@ -251,7 +239,7 @@ theorem geodesic_boundary_regularizer (kappa : ℂ → ℝ)
   · intro z v w
     rw [conformalEuclideanMetric_inner]
   · intro z hz
-    rw [sectionalCurvature_complex_eq_planeGaussianCurvature,
+    rw [DifferentialGeometry.Geometry.sectionalCurvature_complex_eq_planeGaussianCurvature,
       ← tangentTwoJacobian_conformalPlane (f := F) hF z]
     exact hcurv z hz
   · intro x

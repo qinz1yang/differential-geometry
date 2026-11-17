@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
+public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 
 @[expose] public section
 
@@ -15,18 +17,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold (𝓘(ℝ, E)) ∞ M]
-
-theorem neg_inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
-    (W T ν : TangentSpace 𝓘(ℝ, E) p) (a : ℝ)
-    (hνT : g.inner p ν T = 0) (hνν : g.inner p ν ν = 1) :
-    -(g.inner p W ν) ≤ Real.sqrt (g.inner p (W - a • T) (W - a • T)) := by
-  have h := inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
-    g p (-W) T ν (-a) hνT hνν
-  have harg : (-W) - (-a) • T = -(W - a • T) := by
-    rw [neg_smul]
-    abel
-  simpa only [map_neg, neg_apply, harg, neg_neg] using h
 
 end DifferentialGeometry.Geometry
 
@@ -78,7 +68,7 @@ theorem SmoothDisk.boundaryCurvatureDensity_sub_boundaryFluxDensity_le
         g.symm (U (z : ℂ)) (diskMapInwardConormal g U (z : ℂ))
           ((2 * Real.pi : ℝ) • diskMapPartial U (z : ℂ) (Complex.I * (z : ℂ))),
         map_smul, smul_apply, smul_eq_mul, hO, mul_zero]
-    have hmain := neg_inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
+    have hmain := DifferentialGeometry.Geometry.neg_inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
       g (u.map z) (u.boundaryNormalVelocity g gamma sigma htrace V x) (u.boundaryTangent z)
       (u.inwardConormal g z)
       (g.inner (u.map z) (u.boundaryNormalVelocity g gamma sigma htrace V x)
@@ -116,13 +106,6 @@ theorem SmoothDisk.integral_boundaryCurvatureDensity_sub_boundaryFlux_le_areaErr
   exact intervalIntegral.integral_mono_on (by norm_num) (hintCurv.sub hintFlux) hintError
     (fun x hx => SmoothDisk.boundaryCurvatureDensity_sub_boundaryFluxDensity_le
       u g gamma sigma htrace hU V x (hconf x hx))
-
-theorem variation_le_of_curvatureFlux {B C D F Err S A Mv : ℝ}
-    (hMv : Mv = -2 * B - C) (hcurv : 2 * Real.pi ≤ B + D)
-    (hflux : -Err ≤ F - D) (hscal : S * A ≤ C) :
-    (1 / 2 : ℝ) * Mv - F ≤ -2 * Real.pi - S * A / 2 + Err := by
-  rw [hMv]
-  linarith
 
 theorem not_variation_le_of_curvatureFlux_of_reversed_flux :
     ¬ (∀ B C D F Err S A Mv : ℝ, Mv = -2 * B - C → 2 * Real.pi ≤ B + D →
@@ -164,7 +147,7 @@ theorem SmoothDisk.transportedAreaVariation_le
       u.boundaryFlux g V -
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g gamma sigma htrace x := by
     linarith
-  exact variation_le_of_curvatureFlux hMv hcurv hflux' hscal
+  exact DifferentialGeometry.Analysis.variation_le_of_curvatureFlux hMv hcurv hflux' hscal
 
 theorem exists_variation_le_of_curvatureFlux_tight :
     ∃ B C D F Err S A Mv : ℝ, Mv = -2 * B - C ∧ 2 * Real.pi ≤ B + D ∧

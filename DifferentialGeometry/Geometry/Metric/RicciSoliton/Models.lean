@@ -5,6 +5,9 @@ public import Mathlib.Analysis.Real.Sqrt
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
 
 @[expose] public section
 
@@ -386,6 +389,22 @@ theorem roundTwoSphereShrinkerMetric_scalarCurvature
   simpa [roundTwoSphereShrinkerMetric] using
     (roundSphereShrinkerMetric_scalarCurvature
       (A := EuclideanSpace Real (Fin 3)) (n := 2) (by decide) x)
+
+theorem roundTwoSphereShrinkerMetric_sectionalCurvature_pos
+    (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
+    {v w : TangentSpace (𝓡 2) x} (hvw : LinearIndependent ℝ ![v, w]) :
+    0 < (MetricSmoothing.SmoothRiemannianMetric.toMetric2
+      roundTwoSphereShrinkerMetric).sectionalCurvature x v w := by
+  rw [MetricSmoothing.sectionalCurvature_toMetric2,
+    Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
+    DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_def,
+    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
+    DifferentialGeometry.Geometry.Riemannian.metricRm04StandardAt_sectional_eq_of_finrank_eq_two
+      roundTwoSphereShrinkerMetric finrank_euclideanSpace_fin x v w,
+    roundTwoSphereShrinkerMetric_scalarCurvature x]
+  have hden := DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent
+    roundTwoSphereShrinkerMetric x v w hvw
+  exact div_pos (mul_pos (by norm_num) hden) hden
 
 theorem roundTwoSphere_hamiltonNormalized :
     hamiltonNormalized (I := 𝓡 2)

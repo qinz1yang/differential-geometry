@@ -7,13 +7,14 @@ public import Mathlib.LinearAlgebra.Multilinear.Basis
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Analysis.Real.Sqrt
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 
 @[expose] public section
 
 noncomputable section
 
 open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators Matrix
+open scoped Manifold Topology ContDiff BigOperators Matrix RealInnerProductSpace
 
 namespace DifferentialGeometry
 namespace TensorMetric
@@ -851,7 +852,72 @@ theorem abs_tensorInnerPointwise_le_mul
   rw [h2] at h1
   exact h1
 
+
 end TensorMetric
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+
+omit [Module.Finite ℝ E] in
+theorem inner_sub_smul_eq_inner_of_inner_eq_zero
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
+    (W T ν : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) (hνT : g.inner p ν T = 0) :
+    g.inner p (W - a • T) ν = g.inner p W ν := by
+  rw [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, g.symm p T ν, hνT,
+    mul_zero, sub_zero]
+
+private theorem inner_le_sqrt_inner_sub_smul_self_aux
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
+    (W T ν : TangentSpace 𝓘(ℝ, E) p) (a : ℝ)
+    (hνT : g.inner p ν T = 0) (hνν : g.inner p ν ν = 1) :
+    g.inner p W ν ≤
+      Real.sqrt (g.inner p (W - a • T) (W - a • T)) := by
+  let D := (DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p).metric
+  let _ : InnerProductSpace.Core ℝ (TangentSpace 𝓘(ℝ, E) p) := D.toCore
+  let _ : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) p) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace 𝓘(ℝ, E) p) _ _ _ D.toCore
+  let _ : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) p) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace 𝓘(ℝ, E) p) _ _ _ D.toCore.toCore
+  have hg : ∀ v w : TangentSpace 𝓘(ℝ, E) p, g.inner p v w = Inner.inner ℝ v w := by
+    intro v w
+    rw [← DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq
+      (DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p) v w]
+    change D.inner v w = Inner.inner ℝ v w
+    exact (DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
+  have hνnorm : ‖ν‖ = 1 := by
+    have hsq : ‖ν‖ ^ 2 = 1 := by
+      rw [← real_inner_self_eq_norm_sq, ← hg ν ν, hνν]
+    nlinarith [norm_nonneg ν]
+  have hsqrt : Real.sqrt (g.inner p (W - a • T) (W - a • T)) = ‖W - a • T‖ := by
+    rw [hg (W - a • T) (W - a • T), real_inner_self_eq_norm_sq,
+      Real.sqrt_sq (norm_nonneg (W - a • T))]
+  have hνT' : Inner.inner ℝ ν T = 0 := by
+    rw [← hg ν T]
+    exact hνT
+  rw [hsqrt, hg W ν]
+  calc
+    Inner.inner ℝ W ν = Inner.inner ℝ (W - a • T) ν := by
+      rw [inner_sub_left, inner_smul_left, real_inner_comm ν T, hνT']
+      simp
+    _ ≤ ‖W - a • T‖ * ‖ν‖ := real_inner_le_norm _ _
+    _ = ‖W - a • T‖ := by rw [hνnorm, mul_one]
+
+theorem neg_inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
+    (W T ν : TangentSpace 𝓘(ℝ, E) p) (a : ℝ)
+    (hνT : g.inner p ν T = 0) (hνν : g.inner p ν ν = 1) :
+    -(g.inner p W ν) ≤ Real.sqrt (g.inner p (W - a • T) (W - a • T)) := by
+  have h := inner_le_sqrt_inner_sub_smul_self_aux
+    g p (-W) T ν (-a) hνT hνν
+  have harg : (-W) - (-a) • T = -(W - a • T) := by
+    rw [neg_smul]
+    abel
+  simpa only [map_neg, neg_apply, harg, neg_neg] using h
+
+end DifferentialGeometry.Geometry
 
 end
