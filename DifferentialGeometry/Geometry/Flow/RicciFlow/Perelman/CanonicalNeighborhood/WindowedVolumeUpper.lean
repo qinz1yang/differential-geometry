@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
+public import DifferentialGeometry.Geometry.Neck.CompactDomainVolume
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints

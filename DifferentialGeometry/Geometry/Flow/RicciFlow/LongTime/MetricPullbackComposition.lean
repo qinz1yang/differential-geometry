@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 

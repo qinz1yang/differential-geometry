@@ -56,9 +56,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open Bundle _root_.Manifold Filter Set MeasureTheory
+open _root_.Bundle _root_.Manifold Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.CheegerGromovCompactness
@@ -211,7 +211,7 @@ theorem pointed_ball_volume_eq_of_eventually_eq
     riemannianVolumeMeasure (I := I) (M := L.M) L.metric
       (riemannianBallOf L.metric L.basepoint r) = V := by
   apply le_antisymm
-  · exact Geometry.Comparison.Volume.pointed_ball_volume_upper_of_eventually C hcanonical hcomplete hr V
+  · exact DifferentialGeometry.Geometry.Comparison.Volume.pointed_ball_volume_upper_of_eventually C hcanonical hcomplete hr V
       (hsource.mono fun _ h => h.le)
   · exact pointed_ball_volume_lower_of_eventually_at_radius C hcanonical hcomplete
       hsourceComplete hconnected hRic hr V (hsource.mono fun _ h => h.ge)
@@ -238,6 +238,6 @@ theorem tendsto_pointed_ball_volume_of_eventually_eq
     hsourceComplete hconnected hRic hr V hsource]
   exact tendsto_const_nhds.congr' (hsource.mono fun _ h => h.symm)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

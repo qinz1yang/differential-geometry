@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleCentres
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.CircleCentres
 
 @[expose] public section
 
@@ -28,13 +28,13 @@ variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (N : ℕ
 
 include hL0 hL1 in
 theorem torCentres_ncard_le (hR : 0 < R) (x : DifferentialGeometry.FlatTorus.Tor Λ) :
-    (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
+    (DifferentialGeometry.FlatTorus.torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
   have h := DifferentialGeometry.FlatTorus.TorusPeriods.ncard_le
-    (toFlatTorusPeriods Λ) hR N hL0 hL1 x
-  dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1 x
+  dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
     DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  rw [torCentres_eq_image Λ R N] at h
-  change (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 ^ 2 at h
+  rw [DifferentialGeometry.FlatTorus.torCentres_eq_image Λ R N] at h
+  change (DifferentialGeometry.FlatTorus.torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 ^ 2 at h
   simpa only [pow_two] using h
 
 end Count

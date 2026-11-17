@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow

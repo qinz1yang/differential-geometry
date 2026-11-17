@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.H0Defect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta

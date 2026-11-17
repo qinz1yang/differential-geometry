@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Normed.LinearMap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Geometry.Metric.Gluing

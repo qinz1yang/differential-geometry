@@ -161,7 +161,7 @@ private theorem seedAncientLimit_not_seed_unit_volume
     simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
       (hK i).nonnegativeCurvatureOperator 0 ht0 z n c u w
   have hHalf : seedTerminalUnitVolume L = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 := by
-    exact pointed_ball_volume_eq_of_eventually_eq C0 hc0 (hcomplete 0 ht0)
+    exact DifferentialGeometry.Geometry.Comparison.Volume.pointed_ball_volume_eq_of_eventually_eq C0 hc0 (hcomplete 0 ht0)
       hsourceComplete (fun i => (hK i).connected) hRic zero_lt_one
       (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2) (Eventually.of_forall fun k => hvolume (phi k))
   have hbad : DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 / 2 :=

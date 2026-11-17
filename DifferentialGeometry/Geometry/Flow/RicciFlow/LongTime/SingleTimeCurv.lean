@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompImmersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

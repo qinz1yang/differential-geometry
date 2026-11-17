@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainMetricCompleteness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyDiskProfileConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
 public import DifferentialGeometry.Topology.LoopSpace.OpenSubsetDiskExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ComponentDisk
@@ -123,7 +123,7 @@ theorem PrescribedCuspMeridianTop.profile_disk_confinement
     rw [hγpoint θ]
     exact hmem
   obtain ⟨hweak, hstrict, hgerms⟩ :=
-    IsMorreyDisk.profile_confinement ((postMetric F.observation t).restrictOpen U)
+    DifferentialGeometry.Geometry.IsMorreyDisk.profile_confinement ((postMetric F.observation t).restrictOpen U)
       a ha ρU hρU hρUa hbaseU hcontactU hqProfile hγ hboundary
   have hstrictRegion : {x : (postStage F.observation t).Carrier | ρ x < 0} ⊆
       interior (M.exterior.region t) := by

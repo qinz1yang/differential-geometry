@@ -113,8 +113,14 @@ def torFamilyE (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) :
   slim := torSlim Λ hR hβ2 hβ2s hL2 hLp hβ3
   edge := torEdge Λ hR hβ2 hβ2s hL2 hLp hβ3 hb hs hbs
   exhaustion := fun x => by
-    obtain ⟨j, hj, hd⟩ := torCentres_cover Λ N hL0 hL1 hR
-      (torCentres_pos Λ N hL0) (torL2_le_half Λ hR hβ2s hL2) x
+    have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_cover
+      (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1
+      (torL2_le_half Λ hR hβ2s hL2) x
+    dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods,
+      DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+      DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h
+    rw [DifferentialGeometry.FlatTorus.torCentres_eq_image Λ R N] at h
+    obtain ⟨j, hj, hd⟩ := h
     exact Or.inr (Or.inl ⟨j, hj, mem_ball.mpr (by linarith)⟩)
   circle_cutoff_eq := fun j _ => rfl
   slim_cutoff_eq := fun j hj => absurd hj (notMem_empty j)

@@ -89,21 +89,22 @@ theorem torL2_le_half : Λ.L 2 ≤ R / 2 := by
   linarith
 
 include hL0 hL1 in
-theorem torCentres_dist_ge (hR : 0 < R) {j j' : DifferentialGeometry.FlatTorus.Tor Λ} (hj : j ∈ torCentres Λ R N)
-    (hj' : j' ∈ torCentres Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
+theorem torCentres_dist_ge (hR : 0 < R) {j j' : DifferentialGeometry.FlatTorus.Tor Λ} (hj : j ∈ DifferentialGeometry.FlatTorus.torCentres Λ R N)
+    (hj' : j' ∈ DifferentialGeometry.FlatTorus.torCentres Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
   rcases hj with ⟨⟨a, b⟩, ⟨ha, hb⟩, hj⟩
   rcases hj' with ⟨⟨a', b'⟩, ⟨ha', hb'⟩, hj'⟩
   have hab : ¬ (a = a' ∧ b = b') := by
     rintro ⟨rfl, rfl⟩
     exact hne (hj.symm.trans hj')
   rw [← hj, ← hj']
-  exact torCentres_sep Λ N hL0 hL1 hR ha hb ha' hb' hab
+  exact DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep
+    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1 ha hb ha' hb' hab
 
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 in
 def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
     CircleFamily 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (fun _ => R) (fun _ => hR) β where
-  centres := torCentres Λ R N
-  finite_centres := torCentres_finite Λ N R
+  centres := DifferentialGeometry.FlatTorus.torCentres Λ R N
+  finite_centres := DifferentialGeometry.FlatTorus.torCentres_finite Λ N R
   centres_subset := by
     rw [torStratum_two_eq_univ Λ hR hβ2 (hβ2s.trans (by norm_num)) hβ3 hL2 hLp]
     exact subset_univ _
@@ -115,8 +116,14 @@ def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
     have h3 := dist_triangle_left j j' x
     linarith
   covers := fun p _ => by
-    obtain ⟨j, hj, hd⟩ := torCentres_cover Λ N hL0 hL1 hR
-      (torCentres_pos Λ N hL0) (torL2_le_half Λ hR hβ2s hL2) p
+    have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_cover
+      (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1
+      (torL2_le_half Λ hR hβ2s hL2) p
+    dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods,
+      DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+      DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h
+    rw [DifferentialGeometry.FlatTorus.torCentres_eq_image Λ R N] at h
+    obtain ⟨j, hj, hd⟩ := h
     exact ⟨j, hj, ball_subset_ball' (by linarith)⟩
   chart := fun j _ => torChart Λ hR hβ2 hβ2s hL2 hLp j
   chart_center := fun _ _ => rfl
@@ -140,16 +147,16 @@ def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
   tsupport_subset_ball := fun j _ => torCutoff_tsupport Λ hR hβ2 hβ2s hL2 hLp j
   multiplicity := fun x => by
     refine le_trans ?_ circle_multiplicity_const_ge
-    have hsub : torCentres Λ R N ∩
+    have hsub : DifferentialGeometry.FlatTorus.torCentres Λ R N ∩
         {j | x ∈ tsupport (torCutoff Λ hR hβ2 hβ2s hL2 hLp j)} ⊆
-        torCentres Λ R N ∩ {j | dist x j < 200 * R} := by
+        DifferentialGeometry.FlatTorus.torCentres Λ R N ∩ {j | dist x j < 200 * R} := by
       rintro j ⟨hj, hx⟩
       refine ⟨hj, ?_⟩
       have h := torCutoff_tsupport Λ hR hβ2 hβ2s hL2 hLp j hx
       rw [mem_ball] at h
       exact h
     have h1 := Set.ncard_le_ncard hsub
-      ((torCentres_finite Λ N R).subset Set.inter_subset_left)
+      ((DifferentialGeometry.FlatTorus.torCentres_finite Λ N R).subset Set.inter_subset_left)
     have h2 := h1.trans (torCentres_ncard_le Λ N hL0 hL1 hR x)
     exact_mod_cast h2
 

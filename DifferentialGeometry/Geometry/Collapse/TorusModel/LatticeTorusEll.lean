@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleCentres
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.CircleCentres
 
 @[expose] public section
 
@@ -25,13 +25,13 @@ attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 theorem exists_lift_of_dist_lt (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (x : E3) (q : DifferentialGeometry.FlatTorus.Tor Λ) {r : ℝ}
     (h : dist (DifferentialGeometry.FlatTorus.torPi Λ x) q < r) : ∃ y, DifferentialGeometry.FlatTorus.torPi Λ y = q ∧ ‖x - y‖ < r := by
-  have h' : (DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods Λ).dist ((DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods Λ).π x) q < r := by
-    dsimp only [DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist]
+  have h' : (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ).dist ((DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ).π x) q < r := by
+    dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist]
     exact h
   obtain ⟨y, hy, hyr⟩ :=
     DifferentialGeometry.FlatTorus.TorusPeriods.exists_lift_of_dist_lt
-      (T := DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods Λ) h'
-  exact ⟨y, by simpa only [DifferentialGeometry.Geometry.Collapse.toFlatTorusPeriods] using hy, hyr⟩
+      (T := DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) h'
+  exact ⟨y, by simpa only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods] using hy, hyr⟩
 
 def ellDom (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) : Set E3 :=
   {y | ‖FlatTorus.planeL (y - pt)‖ < FlatTorus.planePeriod Λ / 2}

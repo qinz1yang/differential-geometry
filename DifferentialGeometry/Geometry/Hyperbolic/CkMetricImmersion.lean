@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundl
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -75,4 +75,4 @@ theorem ckErr0_immersion (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     rw [map_sub, hvw, sub_self]
     simp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

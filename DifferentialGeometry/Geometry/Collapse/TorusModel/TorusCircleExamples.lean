@@ -70,14 +70,25 @@ theorem torC1_chart :
   rfl
 
 theorem torC1_cover (p : DifferentialGeometry.FlatTorus.Tor torPeriodsC1) :
-    ∃ j ∈ torCentres torPeriodsC1 1 80000000, dist p j ≤ 1 :=
-  torCentres_cover torPeriodsC1 80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million one_pos
-    (by norm_num) (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; norm_num) p
+    ∃ j ∈ DifferentialGeometry.FlatTorus.torCentres torPeriodsC1 1 80000000, dist p j ≤ 1 := by
+  have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_cover
+    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods torPeriodsC1) one_pos 80000000
+    torC1 torus_circle_periods_second_axis_eq_eighty_million
+    (by
+      dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods]
+      rw [torus_circle_periods_third_axis_eq_ten_millionth]
+      norm_num) p
+  dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods,
+    DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+    DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h
+  rwa [DifferentialGeometry.FlatTorus.torCentres_eq_image] at h
 
 theorem torC1_sep :
     1 ≤ dist (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0))
       (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 1 0)) :=
-  torCentres_sep torPeriodsC1 80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million one_pos
+  DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep
+    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods torPeriodsC1) one_pos 80000000
+    torC1 torus_circle_periods_second_axis_eq_eighty_million
     (a := 0) (b := 0) (a' := 1) (b' := 0)
     (by simp) (by simp) (by simp) (by simp) (by simp)
 

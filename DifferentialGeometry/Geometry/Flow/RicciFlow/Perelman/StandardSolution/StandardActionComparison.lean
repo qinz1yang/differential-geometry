@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Unweighted
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ParabolicScaling
+public import DifferentialGeometry.Geometry.Metric.ParabolicActionScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -325,7 +325,7 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
     (mul_pos hq (sub_pos.mpr hbs)) horizon hbeta hclose
     (by simpa only [zero_div, add_zero, hend] using halt)
   simp_rw [localPullMetric_scaleMetric] at hlarge
-  rw [unweighted_action_parabolic_rescaling (fun t => localPullMetric (g t) Ξ hΞ)
+  rw [DifferentialGeometry.Geometry.Metric.unweighted_action_parabolic_rescaling (fun t => localPullMetric (g t) Ξ hΞ)
     alpha b s q hq] at hlarge
   rw [unweighted_action_localPullback_of_contMDiffOn g Ξ hΞ alpha b s halpha] at hlarge
   exact hlarge

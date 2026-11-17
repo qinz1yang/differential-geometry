@@ -12,7 +12,7 @@ noncomputable section
 open Set Function _root_.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -45,8 +45,7 @@ theorem latticeVec_planarShift_two (Λ : DifferentialGeometry.FlatTorus.LatticeP
 
 section Net
 
-variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (N : ℕ)
-  (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (N : ℕ)
 
 def torCentres (R : ℝ) (N : ℕ) : Set (DifferentialGeometry.FlatTorus.Tor Λ) :=
   (fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
@@ -75,20 +74,12 @@ def toFlatTorusPeriods (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
   dist_le := by
     intro x y
     simpa only [DifferentialGeometry.FlatTorus.TorusPeriods.dist] using
-      FlatTorus.dist_torPi_le Λ x y
+      DifferentialGeometry.FlatTorus.dist_torPi_le Λ x y
   dist_ge := by
     intro x y r _ h
     refine DifferentialGeometry.FlatTorus.le_dist_of_ofReal_le Λ _ _ r (DifferentialGeometry.FlatTorus.le_edist_torPi Λ x y r ?_)
     intro n
     exact h n.toInts
-
-include hL0 hL1 in
-theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
-    DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R (a + N * k₀) (b + N * k₁)) =
-      DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R a b) := by
-  simpa only [toFlatTorusPeriods] using
-    DifferentialGeometry.FlatTorus.TorusPeriods.torPi_node_shift
-      (T := toFlatTorusPeriods Λ) hL0 hL1 a b k₀ k₁
 
 theorem torCentres_eq_image (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (R : ℝ) (N : ℕ) :
     DifferentialGeometry.FlatTorus.torPi Λ '' ((fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torNode R m.1 m.2) ''
@@ -99,29 +90,6 @@ theorem torCentres_eq_image (Λ : DifferentialGeometry.FlatTorus.LatticePeriods)
 theorem torCentres_finite (R : ℝ) : (torCentres Λ R N).Finite :=
   ((Set.finite_Ico _ _).prod (Set.finite_Ico _ _)).image _
 
-include hL0 hL1 in
-theorem torCentres_cover (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
-    (p : DifferentialGeometry.FlatTorus.Tor Λ) : ∃ j ∈ torCentres Λ R N, dist p j ≤ R := by
-  have hres : ∃ j ∈ torCentres Λ R N, dist p j ≤ R := by
-    have h := (DifferentialGeometry.FlatTorus.TorusPeriods.exists_separated_net
-      (toFlatTorusPeriods Λ) hR N hL0 hL1 hL2).2.1
-    dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
-      DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-    rw [torCentres_eq_image Λ R N] at h
-    obtain ⟨j, hj, hd⟩ := h p
-    exact ⟨j, hj, hd⟩
-  exact (fun _ : 0 < N => hres) hN
-
-include hL0 hL1 in
-theorem torCentres_sep (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) N)
-    (hb : b ∈ Ico (0 : ℤ) N) (ha' : a' ∈ Ico (0 : ℤ) N) (hb' : b' ∈ Ico (0 : ℤ) N)
-    (hne : ¬ (a = a' ∧ b = b')) :
-    R ≤ dist (DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R a b)) (DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R a' b')) := by
-  have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (toFlatTorusPeriods Λ)
-    hR N hL0 hL1 ha hb ha' hb' hne
-  dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  exact h
-
 end Net
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.FlatTorus
