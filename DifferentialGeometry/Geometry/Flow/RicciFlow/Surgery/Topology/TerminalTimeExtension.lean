@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -407,7 +408,7 @@ theorem TerminalLimitMetric.hasDerivWithinAt_chartGram_timeJet
       (iteratedDerivWithin (m + 1)
         (fun u => chartGramOnE (I := ThreeModel) (L.extendedMetric u) p i j y) (Icc b s) t)
       (Icc b s) t :=
-  Geometry.Neck.hasDerivWithinAt_iteratedDerivWithin_time
+  DifferentialGeometry.Analysis.hasDerivWithinAt_iteratedDerivWithin_time
     (uniqueDiffOn_Icc hbs) (isOpen_extChartAt_target p)
     (L.chartGram_contDiffOn_closed hab hbs p i j) m ht hy
 

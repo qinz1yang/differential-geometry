@@ -31,4 +31,13 @@ theorem riemannianBallOf_subset_connectedComponent (g : SmoothRiemannianMetric I
   exact IsPreconnected.subset_connectedComponent
     (DifferentialGeometry.isPathConnected_riemannianBallOf g x hρ).isConnected.isPreconnected hx hy
 
+
+theorem riemannianClosedBallOf_subset_connectedComponent (g : SmoothRiemannianMetric I M) (x : M) (R : ℝ) :
+    riemannianClosedBallOf g x R ⊆ connectedComponent x := by
+  intro y hy
+  refine riemannianBallOf_subset_connectedComponent g x (max R 0 + 1) ?_
+  change riemannianEDistOf g x y < ENNReal.ofReal (max R 0 + 1)
+  exact lt_of_le_of_lt (hy.trans (ENNReal.ofReal_le_ofReal (le_max_left R 0)))
+    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
+
 end DifferentialGeometry

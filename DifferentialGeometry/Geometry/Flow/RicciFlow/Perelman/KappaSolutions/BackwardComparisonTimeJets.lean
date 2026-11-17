@@ -166,7 +166,7 @@ theorem backwardMetricComparison_hasDerivWithinAt
     rw [C.jet_zero, C.pullback_eq t x (mem_univ x)]
     simp only [g, iteratedDerivWithin_zero, w]
   have heq : ∀ b t, t ∈ Icc (1 : ℝ) 3 → C.jet b t x v = g b t :=
-    derivWithin_tower_eq_of_genuine htimes
+    DifferentialGeometry.Analysis.derivWithin_tower_eq_of_hasDerivWithinAt htimes
     (fun b t => C.jet b t x v) g (fun b t ht => C.jet_succ b t ht x (mem_univ x) v) hg hzero
   have hd : HasDerivWithinAt (g q) (C.jet (q + 1) theta x v) (Icc (1 : ℝ) 3) theta :=
     (hg q theta htheta).congr_deriv (heq (q + 1) theta htheta).symm

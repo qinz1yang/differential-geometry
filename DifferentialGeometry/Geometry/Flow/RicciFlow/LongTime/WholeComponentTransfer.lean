@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
 public import DifferentialGeometry.Geometry.Metric.Distance.Component
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
@@ -27,29 +28,6 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space P] [SigmaCompactSpace P]
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-
-omit [T2Space P] [SigmaCompactSpace P] in
-theorem riemannianBallOf_subset_connectedComponent (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P)
-    (x : P) (ρ : ℝ) : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g x ρ ⊆ connectedComponent x := by
-  exact DifferentialGeometry.riemannianBallOf_subset_connectedComponent g x ρ
-
-omit [T2Space P] [SigmaCompactSpace P] in
-theorem riemannianClosedBallOf_subset_connectedComponent
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P) (x : P) (R : ℝ) :
-    riemannianClosedBallOf (I := Topology.Manifold.ThreeSpaceModel) g x R ⊆ connectedComponent x := by
-  intro y hy
-  refine riemannianBallOf_subset_connectedComponent g x (max R 0 + 1) ?_
-  change riemannianEDistOf (I := Topology.Manifold.ThreeSpaceModel) g x y < ENNReal.ofReal (max R 0 + 1)
-  exact lt_of_le_of_lt (hy.trans (ENNReal.ofReal_le_ofReal (le_max_left R 0)))
-    ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
-
-omit [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
-  [SigmaCompactSpace N] in
-theorem image_connectedComponent (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞) {x : P}
-    (hK : IsCompact (connectedComponent x)) (hsrc : connectedComponent x ⊆ F.source) :
-    (F : P → N) '' connectedComponent x = connectedComponent (F x) := by
-  have : LocallyConnectedSpace P := ChartedSpace.locallyConnectedSpace ThreeSpace P
-  exact OpenPartialHomeomorph.image_connectedComponent F.toOpenPartialHomeomorph hK hsrc
 
 theorem scalar_bounds_real {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤ C2)
     (hC2' : 1000 * C2 ≤ C2') (hθ : θ ≤ 1 / (2 * C2)) (hlo : C2⁻¹ * q ≤ a)
@@ -203,7 +181,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
   have hr'1 : (1 + δ) * W.radius ≤ r' := le_max_left _ _
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
-    exact image_connectedComponent F hcK hsrc
+    exact OpenPartialHomeomorph.image_connectedComponent F.toOpenPartialHomeomorph hcK hsrc
   have hin : riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'

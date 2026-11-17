@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 
 @[expose] public section
 
@@ -67,7 +68,7 @@ theorem backwardForwardErrorJet_hasDerivWithinAt
     (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
     HasDerivWithinAt (fun r => backwardForwardErrorJet epsilon c J q r x v)
       (backwardForwardErrorJet epsilon c J (q + 1) s x v) (Icc (-1 : ℝ) 0) s := by
-  have hmain := backwardForward_time_jet_derivative (fun b r => J b r x v) c
+  have hmain := DifferentialGeometry.Analysis.backwardForward_time_jet_derivative (fun b r => J b r x v) c
     (backwardForward_time_mapsTo hc) (fun b r hr => hJ b r hr x v) q s hs
   have herr := cylinderTimeErrorJet_hasDerivWithinAt epsilon c q s (Icc (-1 : ℝ) 0) x v
   simpa only [backwardForwardErrorJet, ContMDiffSection.coe_add, Pi.add_apply,

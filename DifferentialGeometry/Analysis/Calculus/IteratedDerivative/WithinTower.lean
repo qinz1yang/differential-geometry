@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 
 @[expose] public section
 
@@ -76,5 +77,50 @@ theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
       ((hsmooth k).contDiffAt (isOpen_Ioo.mem_nhds hsin)).differentiableAt (by simp)
     rw [hd.derivWithin (uniqueDiffOn_Icc (hab.trans hbc) s ⟨hsin.1.le, hs.2⟩),
       hd.derivWithin (uniqueDiffOn_Icc hbc s hs)]
+
+
+theorem hasDerivWithinAt_iteratedDerivWithin_time
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
+    (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
+    (hf : ContDiffOn ℝ ∞ f (J ×ˢ V)) (k : ℕ)
+    {t : ℝ} (ht : t ∈ J) {x : E} (hx : x ∈ V) :
+    HasDerivWithinAt (iteratedDerivWithin k (fun s => f (s, x)) J)
+      (iteratedDerivWithin (k + 1) (fun s => f (s, x)) J t) J t := by
+  have hk := DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time hJ hV hf k
+  have hd := (hk.differentiableOn (by simp) (t, x) ⟨ht, hx⟩).hasFDerivWithinAt
+  have hparam : HasDerivWithinAt (fun s : ℝ => (s, x)) (1, 0) J t :=
+    ((hasDerivAt_id t).prodMk (hasDerivAt_const t x)).hasDerivWithinAt
+  have hmaps : MapsTo (fun s : ℝ => (s, x)) J (J ×ˢ V) := fun _ hs => ⟨hs, hx⟩
+  have h := hd.comp_hasDerivWithinAt t hparam hmaps
+  have heq := DifferentialGeometry.Analysis.Calculus.derivWithin_time_eq_fderivWithin hJ hk ht hx
+  rw [iteratedDerivWithin_succ]
+  exact h.congr_deriv heq.symm
+
+theorem derivWithin_tower_eq_of_hasDerivWithinAt {times : Set ℝ} (htimes : UniqueDiffOn ℝ times)
+    (f g : ℕ → ℝ → ℝ)
+    (hf : ∀ q t, t ∈ times → f (q + 1) t = derivWithin (f q) times t)
+    (hg : ∀ q t, t ∈ times → HasDerivWithinAt (g q) (g (q + 1) t) times t)
+    (hzero : ∀ t ∈ times, f 0 t = g 0 t) :
+    ∀ q t, t ∈ times → f q t = g q t := by
+  exact derivWithin_tower_eq f g hf
+    (fun q t ht => ((hg q t ht).derivWithin (htimes t ht)).symm) hzero
+
+theorem backwardForward_time_jet_derivative
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (A : ℕ → ℝ → V) (a : ℝ) {forwardTimes backwardTimes : Set ℝ}
+    (hmap : MapsTo (fun s : ℝ => 1 - s / a) forwardTimes backwardTimes)
+    (hA : ∀ q t, t ∈ backwardTimes →
+      HasDerivWithinAt (A q) (A (q + 1) t) backwardTimes t)
+    (q : ℕ) (s : ℝ) (hs : s ∈ forwardTimes) :
+    HasDerivWithinAt (fun r => (a * (-a⁻¹) ^ q) • A q (1 - r / a))
+      ((a * (-a⁻¹) ^ (q + 1)) • A (q + 1) (1 - s / a)) forwardTimes s := by
+  have htime : HasDerivAt (fun r : ℝ => 1 - r / a) (-a⁻¹) s := by
+    simpa only [one_div, id_eq] using ((hasDerivAt_id s).div_const a).const_sub 1
+  have hd := ((hA q (1 - s / a) (hmap hs)).scomp s htime.hasDerivWithinAt hmap).const_smul
+    (a * (-a⁻¹) ^ q)
+  simpa only [Function.comp_def, Pi.smul_def, smul_smul, pow_succ, mul_assoc] using hd
+
 
 end DifferentialGeometry.Analysis

@@ -1,12 +1,16 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
 noncomputable section
 
-open scoped BigOperators RealInnerProductSpace
+open scoped BigOperators RealInnerProductSpace Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 namespace TensorMetric
@@ -110,4 +114,42 @@ theorem metricComparisonDifference_slot_le
         (mul_le_mul_of_nonneg_right hfactor hWnonneg)
 
 end TensorMetric
+
+namespace Geometry.Metric.Comparison
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold ThreeSpaceModel ∞ L]
+  [T2Space L] [SigmaCompactSpace L]
+  {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
+  [T2Space P] [SigmaCompactSpace P]
+
+omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
+theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L P ∞)
+    {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
+    (A : Tensor0SField (I := ThreeSpaceModel) (M := P) (n := ∞) 2) :
+    ∃ B : Tensor0SField (I := ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
+      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
+        B y v = A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel G y (v j)) := by
+  let U : TopologicalSpace.Opens L := ⟨G.source, G.open_source⟩
+  let V : TopologicalSpace.Opens P :=
+    ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
+  let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
+  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
+  obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
+  refine ⟨B, fun y hy v => ?_⟩
+  refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
+  refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
+  change A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
+  congr 1
+  funext j
+  exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
+
+end Geometry.Metric.Comparison
+
+
 end DifferentialGeometry

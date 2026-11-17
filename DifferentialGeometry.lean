@@ -8844,6 +8844,7 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPointApplic
 public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
 public import DifferentialGeometry.Geometry.Comparison.RiemannianSegmentComparison
 public import DifferentialGeometry.Geometry.Comparison.RoughLocalCompactness
+public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 public import DifferentialGeometry.Geometry.Comparison.ScalarLevel

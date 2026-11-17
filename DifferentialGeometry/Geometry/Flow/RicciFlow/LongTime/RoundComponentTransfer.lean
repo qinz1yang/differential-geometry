@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
@@ -41,27 +43,6 @@ variable {L : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifo
   [T2Space P] [SigmaCompactSpace P]
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L P ∞)
-    {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
-    (A : Tensor0SField (I := ThreeSpaceModel) (M := P) (n := ∞) 2) :
-    ∃ B : Tensor0SField (I := ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
-      ∀ v : Fin 2 → TangentSpace ThreeSpaceModel y,
-        B y v = A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel G y (v j)) := by
-  let U : TopologicalSpace.Opens L := ⟨G.source, G.open_source⟩
-  let V : TopologicalSpace.Opens P :=
-    ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
-  let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
-  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
-  obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
-  refine ⟨B, fun y hy v => ?_⟩
-  refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
-  refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
-  change A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
-  congr 1
-  funext j
-  exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
 def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {order' : ℕ} {eps : ℝ}
@@ -308,14 +289,14 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   set r' := max ((1 + δ) * W.radius) (Real.sqrt Q')⁻¹ with hr'def
   have himg : (F : P → N) '' W.domain.carrier = connectedComponent (F x) := by
     rw [whole]
-    exact Geometry.Neck.image_connectedComponent F hcK hsrc
+    exact OpenPartialHomeomorph.image_connectedComponent F.toOpenPartialHomeomorph hcK hsrc
   have hin : riemannianBallOf (I := ThreeSpaceModel) g' (F x) r' ⊆ (F : P → N) '' W.domain.carrier := by
     rw [himg]
     exact riemannianBallOf_subset_connectedComponent g' (F x) r'
   have hout : (F : P → N) '' W.domain.carrier ⊆ riemannianBallOf (I := ThreeSpaceModel) g' (F x) (2 * r') := by
     have hRb : 0 < 8 * W.radius := by positivity
     have hball : riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius) ⊆ connectedComponent x :=
-      Geometry.Neck.riemannianClosedBallOf_subset_connectedComponent g x _
+      DifferentialGeometry.riemannianClosedBallOf_subset_connectedComponent g x _
     have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) g x (8 * W.radius)) :=
       hcK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf g x _) hball
     have hsp : Real.sqrt (1 + δ) ≤ 1 + δ := by

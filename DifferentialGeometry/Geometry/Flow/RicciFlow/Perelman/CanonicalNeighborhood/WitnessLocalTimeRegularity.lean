@@ -84,7 +84,7 @@ private theorem local_time_tower_chart_contDiffOn_closed
       (chartBasisVecFiber (I := I) p (slots 1) x) = _
     rw [chartBasisVecFiber_open U p x hxchart,
       chartBasisVecFiber_open U p x hxchart]
-  have heq := derivWithin_tower_eq_of_genuine (uniqueDiffOn_Icc hcb)
+  have heq := DifferentialGeometry.Analysis.derivWithin_tower_eq_of_hasDerivWithinAt (uniqueDiffOn_Icc hcb)
     (fun k s => iteratedDerivWithin k
       (fun r => chartGramOnE (I := I) (T.base.metric r) p (slots 0) (slots 1) z) (Icc c b) s)
     (fun k s => A k s (x : M) v)

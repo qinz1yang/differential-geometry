@@ -145,7 +145,7 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
   let slots := fun j => mfderiv NeckCylinderModel ThreeModel N.chart z (w j)
   let F := fun q u => (Q * Q⁻¹ ^ q) * B q (parabolicTime t Q u) (N.chart z) slots -
     shrinkingCylinderTimeJet δ q u (show spatialNeckBuffer δ from z) w
-  apply derivWithin_tower_eq_of_genuine (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0))
+  apply DifferentialGeometry.Analysis.derivWithin_tower_eq_of_hasDerivWithinAt (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0))
     (fun q u => nk.comparison.jet q u z.1 w) F
     (fun q u hu => nk.comparison.jet_succ q u hu z.1 hdomain w) ?_ ?_ q v hv
   · intro b u hu

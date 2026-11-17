@@ -39,23 +39,6 @@ section Calculus
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem hasDerivWithinAt_iteratedDerivWithin_time
-    {f : ℝ × E → F} {J : Set ℝ} {V : Set E}
-    (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
-    (hf : ContDiffOn ℝ ∞ f (J ×ˢ V)) (k : ℕ)
-    {t : ℝ} (ht : t ∈ J) {x : E} (hx : x ∈ V) :
-    HasDerivWithinAt (iteratedDerivWithin k (fun s => f (s, x)) J)
-      (iteratedDerivWithin (k + 1) (fun s => f (s, x)) J t) J t := by
-  have hk := DifferentialGeometry.Analysis.Calculus.contDiffOn_iteratedDerivWithin_time hJ hV hf k
-  have hd := (hk.differentiableOn (by simp) (t, x) ⟨ht, hx⟩).hasFDerivWithinAt
-  have hparam : HasDerivWithinAt (fun s : ℝ => (s, x)) (1, 0) J t :=
-    ((hasDerivAt_id t).prodMk (hasDerivAt_const t x)).hasDerivWithinAt
-  have hmaps : MapsTo (fun s : ℝ => (s, x)) J (J ×ˢ V) := fun _ hs => ⟨hs, hx⟩
-  have h := hd.comp_hasDerivWithinAt t hparam hmaps
-  have heq := DifferentialGeometry.Analysis.Calculus.derivWithin_time_eq_fderivWithin hJ hk ht hx
-  rw [iteratedDerivWithin_succ]
-  exact h.congr_deriv heq.symm
-
 end Calculus
 
 end DifferentialGeometry.Geometry.Neck

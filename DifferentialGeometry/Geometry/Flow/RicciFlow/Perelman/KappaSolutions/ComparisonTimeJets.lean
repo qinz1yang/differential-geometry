@@ -44,15 +44,6 @@ open CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
-theorem derivWithin_tower_eq_of_genuine {times : Set ℝ} (htimes : UniqueDiffOn ℝ times)
-    (f g : ℕ → ℝ → ℝ)
-    (hf : ∀ q t, t ∈ times → f (q + 1) t = derivWithin (f q) times t)
-    (hg : ∀ q t, t ∈ times → HasDerivWithinAt (g q) (g (q + 1) t) times t)
-    (hzero : ∀ t ∈ times, f 0 t = g 0 t) :
-    ∀ q t, t ∈ times → f q t = g q t := by
-  exact DifferentialGeometry.Analysis.derivWithin_tower_eq f g hf
-    (fun q t ht => ((hg q t ht).derivWithin (htimes t ht)).symm) hzero
-
 universe u v uE uH
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -142,7 +133,7 @@ theorem metricComparison_hasDerivWithinAt
   have hzero (s : ℝ) (_hs : s ∈ Icc a b) : C.jet 0 s x v = g 0 s := by
     rw [C.jet_zero, C.pullback_eq s x hx]
     simp only [g, iteratedDerivWithin_zero, w]
-  have heq := derivWithin_tower_eq_of_genuine (uniqueDiffOn_Icc hab)
+  have heq := DifferentialGeometry.Analysis.derivWithin_tower_eq_of_hasDerivWithinAt (uniqueDiffOn_Icc hab)
     (fun r s => C.jet r s x v) g (fun r s hs => C.jet_succ r s hs x hx v) hg hzero
   have hd := (hg q t ht).congr_deriv (heq (q + 1) t ht).symm
   exact hd.congr_of_eventuallyEq
