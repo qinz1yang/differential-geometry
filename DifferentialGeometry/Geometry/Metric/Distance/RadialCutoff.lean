@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian
 
-open Set Filter Bundle
+open Set Filter _root_.Bundle
 open Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal ENNReal
 
@@ -145,7 +145,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

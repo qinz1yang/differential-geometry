@@ -169,7 +169,7 @@ theorem exists_parallel_frame_on_Icc
     rw [sub_add_cancel] at h
     exact h
 
-open Variation Bundle in
+open Variation _root_.Bundle in
 theorem exists_smooth_parallel_frame_on_Ioo
     (q : SmoothRiemannianMetric I M) (alpha : Real → M)
     (halpha : ContMDiff (modelWithCornersSelf Real Real) I ∞ alpha)

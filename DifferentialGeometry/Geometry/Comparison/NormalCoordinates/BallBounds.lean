@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace NormalCoordinates
 
-open Set Metric Bundle _root_.Manifold
+open Set Metric _root_.Bundle _root_.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff ENNReal

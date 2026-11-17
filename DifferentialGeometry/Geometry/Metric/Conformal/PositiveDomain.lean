@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Filter _root_.Manifold Set TopologicalSpace DifferentialGeometry
+open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Bundle _root_.Manifold ContDiff _root_.Topology
 

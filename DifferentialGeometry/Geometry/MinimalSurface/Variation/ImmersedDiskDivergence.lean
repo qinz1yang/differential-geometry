@@ -706,7 +706,7 @@ end DifferentialGeometry.Geometry.ImmersedDiskDivergence
 
 namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 
-open Set Filter Bundle _root_.Manifold DifferentialGeometry
+open Set Filter _root_.Bundle _root_.Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped _root_.Topology ContDiff _root_.Manifold
@@ -947,7 +947,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
 
-open Set Filter Bundle _root_.Manifold MeasureTheory DifferentialGeometry
+open Set Filter _root_.Bundle _root_.Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
 open scoped _root_.Topology ContDiff _root_.Manifold

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open MeasureTheory Set Bundle _root_.Manifold
+open MeasureTheory Set _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal
 
