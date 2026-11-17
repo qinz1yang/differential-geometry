@@ -153,4 +153,28 @@ theorem frontier_eq_inter_of_closure_sdiff_eq
   have hclosed : IsClosed A := hA ▸ isClosed_closure
   rw [hclosed.frontier_eq, interior_eq_compl_of_closure_sdiff_eq hcover hB, sdiff_compl]
 
+theorem subset_of_isPreconnected_of_subset_iUnion {X : Type*} [TopologicalSpace X] {ι : Type*}
+    [Finite ι] {F : ι → Set X} (hF : ∀ a, IsClosed (F a))
+    (hd : Pairwise fun a b => Disjoint (F a) (F b)) {K : Set X} (hK : IsPreconnected K)
+    (hKF : K ⊆ ⋃ a, F a) {a : ι} (ha : (K ∩ F a).Nonempty) : K ⊆ F a := by
+  have hV : IsClosed (⋃ b ∈ ({a}ᶜ : Set ι), F b) :=
+    (Set.toFinite _).isClosed_biUnion fun b _ => hF b
+  have hdis : ∀ x, x ∈ F a → x ∉ ⋃ b ∈ ({a}ᶜ : Set ι), F b := by
+    intro x hxa hxV
+    obtain ⟨b, hb, hxb⟩ := Set.mem_iUnion₂.mp hxV
+    exact (hd (Ne.symm (Set.mem_compl_singleton_iff.mp hb))).le_bot ⟨hxa, hxb⟩
+  have hcover : K ⊆ F a ∪ ⋃ b ∈ ({a}ᶜ : Set ι), F b := by
+    intro x hx
+    obtain ⟨b, hb⟩ := Set.mem_iUnion.mp (hKF hx)
+    by_cases hba : b = a
+    · exact Or.inl (hba ▸ hb)
+    · exact Or.inr (Set.mem_iUnion₂.mpr ⟨b, Set.mem_compl_singleton_iff.mpr hba, hb⟩)
+  have hempty : K ∩ (F a ∩ ⋃ b ∈ ({a}ᶜ : Set ι), F b) = ∅ :=
+    Set.eq_empty_iff_forall_notMem.mpr fun x hx => hdis x hx.2.1 hx.2.2
+  rcases (isPreconnected_iff_subset_of_disjoint_closed.mp hK) (F a) _ (hF a) hV hcover hempty
+    with h | h
+  · exact h
+  · obtain ⟨x, hxK, hxa⟩ := ha
+    exact (hdis x hxa (h hxK)).elim
+
 end DifferentialGeometry.Topology

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepFun
 public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
@@ -15,12 +16,6 @@ open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold Di
 open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-instance hasInvarianceOfDomain_signedCollar :
-    DifferentialGeometry.Topology.HasInvarianceOfDomain
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) :=
-  Topology.hasInvarianceOfDomain_of_continuousLinearEquiv_symm
-    (ContinuousLinearEquiv.ofFinrankEq (F := EuclideanSpace ℝ (Fin 3)) (by simp [Module.finrank_prod]))
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -108,10 +103,6 @@ theorem continuous_theta (k : Fin T.count) :
   · simp [boundaryBicollarCoordinate, hz]
   · simp [boundaryBicollarCoordinate, hz]
 
-theorem lift_height_pos {t : ℝ} (ht : 0 < t) : 0 < (halfSpaceOneLift t).val 0 := by
-  change 0 < max t 0
-  exact lt_max_of_lt_left ht
-
 theorem inclusion_collar_not_mem_range (k i : Fin T.count) {u : EuclideanHalfSpace 1}
     (hu1 : u.val 0 < 1) (hu0 : 0 < u.val 0) (x : Topology.Torus) :
     T.inclusion (T.boundary.collar k (x, u)) ∉ range (T.cuspMap i) := by
@@ -151,11 +142,11 @@ theorem injective_theta (k : Fin T.count) :
   · exfalso
     rw [theta_of_nonneg T k (by exact h0), theta_of_neg T k (by exact not_le.mp h0')] at h
     exact inclusion_collar_not_mem_range T k k (hsrc (not_le.mp h0') hz1')
-      (lift_height_pos (by linarith [not_le.mp h0'])) y1' ⟨_, h⟩
+      (halfSpaceOneLift_coord_pos (by linarith [not_le.mp h0'])) y1' ⟨_, h⟩
   · exfalso
     rw [theta_of_neg T k (by exact not_le.mp h0), theta_of_nonneg T k (by exact h0')] at h
     exact inclusion_collar_not_mem_range T k k (hsrc (not_le.mp h0) hz1)
-      (lift_height_pos (by linarith [not_le.mp h0])) y1 ⟨_, h.symm⟩
+      (halfSpaceOneLift_coord_pos (by linarith [not_le.mp h0])) y1 ⟨_, h.symm⟩
   · rw [theta_of_neg T k (by exact not_le.mp h0), theta_of_neg T k (by exact not_le.mp h0')] at h
     have hc := T.embedding.isEmbedding.injective h
     have hsa : (y1, halfSpaceOneLift (-y2)) ∈ (T.boundary.collar k).source := by
@@ -196,7 +187,7 @@ theorem exists_nhds_disjoint_boundary (k i : Fin T.count) (hik : i ≠ k) (x : T
       change T.cuspMap i q = boundaryBicollarCoordinate T k (y1, y2) at h
       rw [theta_of_neg T k (by exact not_le.mp h0)] at h
       exact inclusion_collar_not_mem_range T k i (hsrc (not_le.mp h0) hz1)
-        (lift_height_pos (by linarith [not_le.mp h0])) y1 ⟨q, h⟩
+        (halfSpaceOneLift_coord_pos (by linarith [not_le.mp h0])) y1 ⟨q, h⟩
 
 theorem inclusion_not_mem_range_of_interior (i : Fin T.count) {c : T.core.Carrier}
     (hc : T.core.model.IsInteriorPoint c) : T.inclusion c ∉ range (T.cuspMap i) := by

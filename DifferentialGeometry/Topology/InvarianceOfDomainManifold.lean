@@ -293,4 +293,9 @@ theorem isBoundaryPoint_iff_any_chart_real {E : Type*}
     I.IsBoundaryPoint x ↔ I (f x) ∈ frontier (range I) :=
   isBoundaryPoint_iff_any_chart I hf
 
+instance hasInvarianceOfDomain_prod_fin1_real :
+    HasInvarianceOfDomain ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) :=
+  hasInvarianceOfDomain_of_continuousLinearEquiv_symm
+    (ContinuousLinearEquiv.ofFinrankEq (F := EuclideanSpace ℝ (Fin 3)) (by simp [Module.finrank_prod]))
+
 end DifferentialGeometry.Topology

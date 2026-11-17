@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
@@ -175,11 +176,6 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
       have hi := P.surgerySideCollar_core_index hd (i := Sum.inl j) hxl hcore
       exact (Sum.inl_ne_inr hi).elim
 
-theorem le_zero_of_halfSpaceOneLift_eq_halfZero {s : ℝ} (hs : halfSpaceOneLift s = halfZero) : s ≤ 0 := by
-  have hcoord := congrArg (fun h : EuclideanHalfSpace 1 => h.1 0) hs
-  change max s 0 = 0 at hcoord
-  exact (le_max_left s 0).trans hcoord.le
-
 private theorem surgerySigned_left_source (P : TorusPairing C) (j : Fin P.count)
     (p : surgerySignedDomain) :
     (p.val.1, halfSpaceOneLift (-p.val.2)) ∈ (P.leftCollar j).source := by
@@ -218,13 +214,13 @@ theorem surgerySeamMap_injective (P : TorusPairing C)
       have hcross := P.surgery_quotientMap_cross_collar hd j
         ((P.left_source j) ▸ P.surgerySigned_left_source j p)
         ((P.right_source j) ▸ P.surgerySigned_right_source j q) hpq
-      exact (hq (le_zero_of_halfSpaceOneLift_eq_halfZero hcross.2.1)).elim
+      exact (hq (le_zero_of_halfSpaceOneLift_eq_zero (hcross.2.1.trans Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero.symm))).elim
   · by_cases hq : q.val.2 ≤ 0
     · simp only [surgerySeamMap, hp, hq, ↓reduceIte] at hpq
       have hcross := P.surgery_quotientMap_cross_collar hd j
         ((P.left_source j) ▸ P.surgerySigned_left_source j q)
         ((P.right_source j) ▸ P.surgerySigned_right_source j p) hpq.symm
-      exact (hp (le_zero_of_halfSpaceOneLift_eq_halfZero hcross.2.1)).elim
+      exact (hp (le_zero_of_halfSpaceOneLift_eq_zero (hcross.2.1.trans Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero.symm))).elim
     · simp only [surgerySeamMap, hp, hq, ↓reduceIte] at hpq
       have he := P.surgery_quotientMap_injOn_sideCollar hd (.inr j)
         ((P.rightCollar j).map_source' (P.surgerySigned_right_source j p))

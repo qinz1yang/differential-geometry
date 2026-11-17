@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevel
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -46,7 +47,7 @@ theorem levelSignedCollar_source {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) :
   change interiorLift (heightTranslate S p) ∈ (cuspChartOfTruncation T i).source
   rw [cuspChart_source]
   change 0 < (halfSpaceOneLift (p.2 + S)).val 0
-  exact lift_height_pos (by linarith)
+  exact halfSpaceOneLift_coord_pos (by linarith)
 
 theorem levelSignedCollar_zero {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) (x : Torus) :
     levelSignedCollar T S i (x, 0) = (truncationAtLevel T hS).cuspMap i (x, halfZero) := by

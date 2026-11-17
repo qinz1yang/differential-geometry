@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpac
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 @[expose] public section
 
@@ -124,14 +125,14 @@ theorem sphereCapSeamMap_injective (i : Fin B.sphereCount) :
         (sphereCapSeam_ball_source q) he
       have hzero : halfSpaceOneLift (-q.val.2) = halfZero :=
         (congrArg Prod.snd h.1).symm.trans h.2
-      exact (hq (neg_nonpos.mp (TorusPairing.le_zero_of_halfSpaceOneLift_eq_halfZero hzero))).elim
+      exact (hq (neg_nonpos.mp (le_zero_of_halfSpaceOneLift_eq_zero (hzero.trans Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero.symm)))).elim
   · by_cases hq : 0 ≤ q.val.2
     · simp only [sphereCapSeamMap, hp, hq, ↓reduceIte] at he
       have h := B.sphereCapSeam_cross i (B.sphereCapSeam_core_source i q)
         (sphereCapSeam_ball_source p) he.symm
       have hzero : halfSpaceOneLift (-p.val.2) = halfZero :=
         (congrArg Prod.snd h.1).symm.trans h.2
-      exact (hp (neg_nonpos.mp (TorusPairing.le_zero_of_halfSpaceOneLift_eq_halfZero hzero))).elim
+      exact (hp (neg_nonpos.mp (le_zero_of_halfSpaceOneLift_eq_zero (hzero.trans Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero.symm)))).elim
     · simp only [sphereCapSeamMap, hp, hq, ↓reduceIte] at he
       have h := sphereCapBallCollar.injOn (sphereCapSeam_ball_source p)
         (sphereCapSeam_ball_source q) (B.sphereCapBall_injective i he)

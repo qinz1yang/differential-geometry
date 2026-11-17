@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Shrinking
 public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Connected.ClosedCover
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Order.Interval
@@ -77,50 +79,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ}
 
-theorem preservesOrientation_of_preconnected_cover (Φ : M ≃ₘ⟮I, I⟯ M)
-    (o : ManifoldOrientation I M n)
-    (h : ∀ y, Φ =ᶠ[𝓝 y] id ∨ ∃ U : Set M, IsOpen U ∧ IsPreconnected U ∧ y ∈ U ∧
-      ∃ z ∈ U, Φ =ᶠ[𝓝 z] id) :
-    Φ.preservesOrientation o o := by
-  obtain ⟨O', hO'⟩ := exists_manifoldOrientation_diffeomorph_map Φ o
-  have hbase : ∀ z, Φ =ᶠ[𝓝 z] id → O'.orientation z = o.orientation z := by
-    intro z hz
-    have hz0 : Φ z = z := hz.self_of_nhds
-    have hzs : Φ.symm z = z := by
-      conv_lhs => rw [← hz0]
-      exact Φ.symm_apply_apply z
-    have heq : (Φ.mfderivToContinuousLinearEquiv (by simp) z).toLinearEquiv =
-        LinearEquiv.refl ℝ (TangentSpace I z) := by
-      ext v
-      change mfderiv I I (⇑Φ) z v = v
-      rw [Filter.EventuallyEq.mfderiv_eq hz, mfderiv_id]
-      rfl
-    rw [hO']
-    beta_reduce
-    rw [hzs, heq]
-    exact congrArg (fun q => q (o.orientation z))
-      (Orientation.map_refl (ι := Fin n) (R := ℝ) (M := TangentSpace I z))
-  have hprop : ∀ U : Set M, IsOpen U → IsPreconnected U → ∀ y ∈ U, ∀ z ∈ U,
-      O'.orientation z = o.orientation z → O'.orientation y = o.orientation y := by
-    intro U hU hUc y hy z hz hzo
-    let V : TopologicalSpace.Opens M := ⟨U, hU⟩
-    have : PreconnectedSpace V := Subtype.preconnectedSpace hUc
-    have hV := Diffeomorph.preservesOrientation_of_eq_at
-      (Diffeomorph.refl I V ∞) (O'.restrictOpen V) (o.restrictOpen V) ⟨z, hz⟩
-      ((Diffeomorph.preservesOrientation_refl (o := O'.restrictOpen V) ⟨z, hz⟩).trans hzo)
-    exact ((Diffeomorph.preservesOrientation_refl (o := O'.restrictOpen V) ⟨y, hy⟩).symm.trans
-      (hV ⟨y, hy⟩))
-  have hall : ∀ y, O'.orientation y = o.orientation y := fun y =>
-    (h y).elim (hbase y) fun ⟨U, hU, hUc, hy, z, hz, hzid⟩ =>
-      hprop U hU hUc y hy z hz (hbase z hzid)
-  intro x
-  have h1 : Orientation.map (Fin n) (Φ.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
-      (o.orientation x) = O'.orientation (Φ x) := by
-    rw [hO']
-    beta_reduce
-    rw [Φ.symm_apply_apply]
-  exact h1.trans (hall (Φ x))
-
 end Orientation
 
 section Scale
@@ -178,10 +136,6 @@ variable {δ : ℝ}
 theorem halfShrink_apply (hδ : 0 < δ) (p : X × EuclideanHalfSpace 1) :
     DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale (IX := IX) hδ p = (p.1, halfSpaceScale hδ p.2) := rfl
 
-theorem isOpen_collarSource : IsOpen {p : X × EuclideanHalfSpace 1 | p.2.1 0 < 1} :=
-  isOpen_lt (((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp
-    continuous_snd) continuous_const
-
 theorem halfSpaceScale_mem (hδ : 0 < δ) (hδ1 : δ ≤ 1) {s : EuclideanHalfSpace 1}
     (hs : s.1 0 < 1) : (halfSpaceScale hδ s).1 0 < 1 := by
   rw [halfSpaceScale_coord]
@@ -197,7 +151,7 @@ def shrinkHalfCollar (hδ : 0 < δ)
     (c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞) :
     PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
-    ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale hδ).toPartialDiffeomorph.trans c) {p | p.2.1 0 < 1} isOpen_collarSource
+    ((DifferentialGeometry.Topology.Manifold.BoundaryCollar.halfSpaceScale hδ).toPartialDiffeomorph.trans c) {p | p.2.1 0 < 1} isOpen_prod_halfSpaceOne_lt_one
 
 private theorem shrinkHalfCollar_apply_aux (hδ : 0 < δ)
     (c : PartialDiffeomorph (IX.prod (𝓡∂ 1)) J (X × EuclideanHalfSpace 1) N ∞)
@@ -348,10 +302,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {G : Type*} [TopologicalSpace G]
   {J : ModelWithCorners ℝ F G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
-
-theorem mdifferentiableAt_of_mem_source (c : PartialDiffeomorph I J M N ∞)
-    {x : M} (hx : x ∈ c.source) : MDifferentiableAt I J c x :=
-  (c.contMDiffOn.contMDiffAt (c.open_source.mem_nhds hx)).mdifferentiableAt (by simp)
 
 end Reversal
 
@@ -635,7 +585,7 @@ end BoundaryTori
 theorem TorusPairing.mdifferentiableAt_leftCollar {C : CompactCarrier.{u}} (P : TorusPairing C)
     (i : Fin P.count) (t : Torus) :
     MDifferentiableAt halfCollarModel C.model (P.leftCollar i) (t, halfZero) :=
-  mdifferentiableAt_of_mem_source (P.leftCollar i)
+  (P.leftCollar i).mdifferentiableAt (by simp)
     (by rw [P.left_source]; exact zero_mem_halfCollarSource t)
 
 theorem TorusPairing.mdifferentiableAt_matchedRight {C : CompactCarrier.{u}} (P : TorusPairing C)
@@ -646,7 +596,7 @@ theorem TorusPairing.mdifferentiableAt_matchedRight {C : CompactCarrier.{u}} (P 
     rw [P.right_source]
     exact zero_mem_halfCollarSource _
   exact MDifferentiableAt.comp (I' := halfCollarModel) (t, halfZero)
-    (mdifferentiableAt_of_mem_source (P.rightCollar i) hm)
+    ((P.rightCollar i).mdifferentiableAt (by simp) hm)
     (((P.matching i).contMDiff.prodMap contMDiff_id).mdifferentiableAt (by simp)
       (x := (t, halfZero)))
 
@@ -1455,30 +1405,6 @@ theorem exists_elementary_of_torus_products (kind : Fin T.components.count → �
     (fun i j p hp hlt => hΘ' i j p hp (lt_of_lt_of_le hlt (hεi i))), rfl, rfl⟩
 
 end TorusPresentation
-
-theorem subset_of_isPreconnected_of_subset_iUnion {X : Type*} [TopologicalSpace X] {ι : Type*}
-    [Finite ι] {F : ι → Set X} (hF : ∀ a, IsClosed (F a))
-    (hd : Pairwise fun a b => Disjoint (F a) (F b)) {K : Set X} (hK : IsPreconnected K)
-    (hKF : K ⊆ ⋃ a, F a) {a : ι} (ha : (K ∩ F a).Nonempty) : K ⊆ F a := by
-  have hV : IsClosed (⋃ b ∈ ({a}ᶜ : Set ι), F b) :=
-    (Set.toFinite _).isClosed_biUnion fun b _ => hF b
-  have hdis : ∀ x, x ∈ F a → x ∉ ⋃ b ∈ ({a}ᶜ : Set ι), F b := by
-    intro x hxa hxV
-    obtain ⟨b, hb, hxb⟩ := Set.mem_iUnion₂.mp hxV
-    exact (hd (Ne.symm (Set.mem_compl_singleton_iff.mp hb))).le_bot ⟨hxa, hxb⟩
-  have hcover : K ⊆ F a ∪ ⋃ b ∈ ({a}ᶜ : Set ι), F b := by
-    intro x hx
-    obtain ⟨b, hb⟩ := Set.mem_iUnion.mp (hKF hx)
-    by_cases hba : b = a
-    · exact Or.inl (hba ▸ hb)
-    · exact Or.inr (Set.mem_iUnion₂.mpr ⟨b, Set.mem_compl_singleton_iff.mpr hba, hb⟩)
-  have hempty : K ∩ (F a ∩ ⋃ b ∈ ({a}ᶜ : Set ι), F b) = ∅ :=
-    Set.eq_empty_iff_forall_notMem.mpr fun x hx => hdis x hx.2.1 hx.2.2
-  rcases (isPreconnected_iff_subset_of_disjoint_closed.mp hK) (F a) _ (hF a) hV hcover hempty
-    with h | h
-  · exact h
-  · obtain ⟨x, hxK, hxa⟩ := ha
-    exact (hdis x hxa (h hxK)).elim
 
 namespace TorusPresentation
 

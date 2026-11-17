@@ -345,6 +345,59 @@ theorem preservesOrientation_iff_eq_at [PreconnectedSpace N]
 end Diffeomorph
 
 
+namespace DifferentialGeometry.Topology.Manifold
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ}
+
+theorem preservesOrientation_of_preconnected_cover (Φ : M ≃ₘ⟮I, I⟯ M)
+    (o : ManifoldOrientation I M n)
+    (h : ∀ y, Φ =ᶠ[𝓝 y] id ∨ ∃ U : Set M, IsOpen U ∧ IsPreconnected U ∧ y ∈ U ∧
+      ∃ z ∈ U, Φ =ᶠ[𝓝 z] id) :
+    Φ.preservesOrientation o o := by
+  obtain ⟨O', hO'⟩ := exists_manifoldOrientation_diffeomorph_map Φ o
+  have hbase : ∀ z, Φ =ᶠ[𝓝 z] id → O'.orientation z = o.orientation z := by
+    intro z hz
+    have hz0 : Φ z = z := hz.self_of_nhds
+    have hzs : Φ.symm z = z := by
+      conv_lhs => rw [← hz0]
+      exact Φ.symm_apply_apply z
+    have heq : (Φ.mfderivToContinuousLinearEquiv (by simp) z).toLinearEquiv =
+        LinearEquiv.refl ℝ (TangentSpace I z) := by
+      ext v
+      change mfderiv I I (⇑Φ) z v = v
+      rw [Filter.EventuallyEq.mfderiv_eq hz, mfderiv_id]
+      rfl
+    rw [hO']
+    beta_reduce
+    rw [hzs, heq]
+    exact congrArg (fun q => q (o.orientation z))
+      (Orientation.map_refl (ι := Fin n) (R := ℝ) (M := TangentSpace I z))
+  have hprop : ∀ U : Set M, IsOpen U → IsPreconnected U → ∀ y ∈ U, ∀ z ∈ U,
+      O'.orientation z = o.orientation z → O'.orientation y = o.orientation y := by
+    intro U hU hUc y hy z hz hzo
+    let V : TopologicalSpace.Opens M := ⟨U, hU⟩
+    have : PreconnectedSpace V := Subtype.preconnectedSpace hUc
+    have hV := Diffeomorph.preservesOrientation_of_eq_at
+      (Diffeomorph.refl I V ∞) (O'.restrictOpen V) (o.restrictOpen V) ⟨z, hz⟩
+      ((Diffeomorph.preservesOrientation_refl (o := O'.restrictOpen V) ⟨z, hz⟩).trans hzo)
+    exact ((Diffeomorph.preservesOrientation_refl (o := O'.restrictOpen V) ⟨y, hy⟩).symm.trans
+      (hV ⟨y, hy⟩))
+  have hall : ∀ y, O'.orientation y = o.orientation y := fun y =>
+    (h y).elim (hbase y) fun ⟨U, hU, hUc, hy, z, hz, hzid⟩ =>
+      hprop U hU hUc y hy z hz (hbase z hzid)
+  intro x
+  have h1 : Orientation.map (Fin n) (Φ.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
+      (o.orientation x) = O'.orientation (Φ x) := by
+    rw [hO']
+    beta_reduce
+    rw [Φ.symm_apply_apply]
+  exact h1.trans (hall (Φ x))
+
+end DifferentialGeometry.Topology.Manifold
+
+
 namespace DifferentialGeometry.Manifold
 
 open DifferentialGeometry.Topology.Manifold

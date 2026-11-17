@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 
@@ -10,6 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Multiplicative
+open DifferentialGeometry.Topology.FundamentalGroup
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate unitInterval
 
@@ -76,10 +78,6 @@ end TopologicalGroup
 
 section TorusMaps
 
-theorem torusMapMatrix_eq_of_homotopy {f g : C(Torus, Torus)} (H : f.Homotopy g) :
-    torusMapMatrix f = torusMapMatrix g := by
-  rw [torusMapMatrix, torusMapMatrix, torusAut_eq_of_homotopy H]
-
 def mulRightHomotopy (b : Torus) : (mulRightMap b).Homotopy (ContinuousMap.id Torus) where
   toFun p := p.2 * (PathConnectedSpace.somePath b 1) p.1
   continuous_toFun := by fun_prop
@@ -107,34 +105,6 @@ theorem torusAut_mul_apply (F G : C(Torus, Torus)) (a : FundamentalGroup Torus t
     DifferentialGeometry.Topology.fundamentalGroup_map_comp]
   rw [fundamentalGroup_map_mul, map_mul]
   rfl
-
-theorem exists_toAdd_torusCoordinates (v : Fin 2 → ℤ) :
-    ∃ g, toAdd (torusCoordinates g) = v :=
-  ⟨torusCoordinates.symm (ofAdd v), by simp⟩
-
-theorem torusMapMatrix_mul (F G : C(Torus, Torus)) :
-    torusMapMatrix (F * G) = torusMapMatrix F + torusMapMatrix G := by
-  refine Matrix.ext_iff_mulVec.2 fun v => ?_
-  obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  rw [Matrix.add_mulVec, torusMapMatrix_mulVec, torusMapMatrix_mulVec, torusMapMatrix_mulVec,
-    torusAut_mul_apply, map_mul, toAdd_mul]
-
-theorem torusMapMatrix_const (c : Torus) : torusMapMatrix (ContinuousMap.const Torus c) = 0 := by
-  refine Matrix.ext_iff_mulVec.2 fun v => ?_
-  obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  rw [torusMapMatrix_mulVec, Matrix.zero_mulVec,
-    torusAut_eq _ (PathConnectedSpace.somePath torusBase c)]
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, DifferentialGeometry.Topology.fundamentalGroup_map_const, map_one,
-    toAdd_one]
-
-theorem torusMapMatrix_one : torusMapMatrix (1 : C(Torus, Torus)) = 0 :=
-  torusMapMatrix_const 1
-
-theorem torusMapMatrix_inv (F : C(Torus, Torus)) :
-    torusMapMatrix F⁻¹ = -torusMapMatrix F := by
-  have h := torusMapMatrix_mul F F⁻¹
-  rw [mul_inv_cancel, torusMapMatrix_one] at h
-  rw [eq_neg_iff_add_eq_zero, add_comm, ← h]
 
 theorem torusMapMatrix_zpow (F : C(Torus, Torus)) (n : ℤ) :
     torusMapMatrix (F ^ n) = n • torusMapMatrix F := by

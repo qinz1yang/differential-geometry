@@ -45,6 +45,22 @@ theorem halfSpaceOneLift_eq (t : ℝ) :
   change max t 0 = max 0 t
   exact max_comm _ _
 
+theorem halfSpaceOneLift_coord_pos {t : ℝ} (ht : 0 < t) : 0 < (halfSpaceOneLift t).1 0 := by
+  change 0 < max t 0
+  exact lt_max_of_lt_left ht
+
+theorem le_zero_of_halfSpaceOneLift_eq_zero {s : ℝ}
+    (hs : halfSpaceOneLift s = halfSpaceOneLift 0) : s ≤ 0 := by
+  have hcoord := congrArg (fun h : EuclideanHalfSpace 1 => h.1 0) hs
+  change max s 0 = max 0 0 at hcoord
+  rw [max_self] at hcoord
+  exact (le_max_left s 0).trans hcoord.le
+
+theorem isOpen_prod_halfSpaceOne_lt_one {X : Type*} [TopologicalSpace X] :
+    IsOpen {p : X × EuclideanHalfSpace 1 | p.2.1 0 < 1} :=
+  isOpen_lt (((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp
+    continuous_snd) continuous_const
+
 theorem contMDiffOn_halfSpaceOneLift :
     ContMDiffOn 𝓘(ℝ) (𝓡∂ 1) ∞ halfSpaceOneLift (Ici 0) := by
   let T := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)

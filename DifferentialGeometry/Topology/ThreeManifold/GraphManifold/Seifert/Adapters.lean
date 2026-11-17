@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Algebra.Group.TorusIntersection
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusBoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SolidTorusMeridian
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
@@ -15,6 +16,7 @@ set_option autoImplicit false
 noncomputable section
 open Multiplicative
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.FundamentalGroup
 open scoped Manifold ContDiff Matrix
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

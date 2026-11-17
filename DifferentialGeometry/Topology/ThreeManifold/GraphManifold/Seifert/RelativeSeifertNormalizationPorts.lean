@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.Connected.ClosedCover
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 @[expose] public section

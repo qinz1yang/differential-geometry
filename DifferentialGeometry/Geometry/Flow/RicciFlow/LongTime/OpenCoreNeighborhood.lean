@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
 
@@ -63,7 +64,7 @@ theorem endNeighborhood_subset (i : Fin T.count) :
       · apply (T.boundary.collar i).map_source
         rw [T.boundary.source_eq]
         exact hheight
-      · exact collar_interior T i hheight (lift_height_pos (by linarith))
+      · exact collar_interior T i hheight (halfSpaceOneLift_coord_pos (by linarith))
   · exact Or.inr (image_subset_range _ _ hp)
 
 theorem endNeighborhood_disjoint :
@@ -80,13 +81,6 @@ theorem endNeighborhood_disjoint :
   · rcases endNeighborhood_subset T j hj with ⟨y, hy, rfl⟩ | hj
     · exact inclusion_not_mem_range_of_interior T i hy.2 hi
     · exact Set.disjoint_left.mp (T.cusp_disjoint hij) hi hj
-
-theorem exists_small_bicollar {e : Torus → H.Carrier}
-    (d : SmoothTwoSidedCollar torusModel (𝓡 3) e)
-    {V : Set H.Carrier} (hV : IsOpen V) (heV : ∀ x, e x ∈ V) :
-    ∃ (r : ℝ) (hr : 0 < r) (hrd : r ≤ d.radius),
-      ((d.restrictRadius r hr hrd).neighborhood : Set H.Carrier) ⊆ V :=
-  SmoothTwoSidedCollar.exists_radius_restrictRadius_neighborhood_subset d hV heV
 
 theorem mem_openCoreImage_iff (p : H.Carrier) :
     p ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) ↔
@@ -128,7 +122,7 @@ theorem exists_core_cusp_bicollar (i : Fin T.count) :
     rw [h] at hq
     change d.radius / 2 ≤ 0 at hq
     linarith [d.radius_pos]
-  obtain ⟨r, hr, hrd, hsmall⟩ := exists_small_bicollar d
+  obtain ⟨r, hr, hrd, hsmall⟩ := SmoothTwoSidedCollar.exists_radius_restrictRadius_neighborhood_subset d
     ((endNeighborhood_open T i).inter htail.isOpen_compl) hzero
   let c := d.restrictRadius r hr hrd
   have hinside (p : Torus × symmetricOpenInterval c.radius) :

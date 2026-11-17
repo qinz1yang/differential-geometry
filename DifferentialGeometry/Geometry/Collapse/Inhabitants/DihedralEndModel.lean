@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
+public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientTautological
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
@@ -309,7 +310,7 @@ theorem dihedralEndMetric_one_end (ε : ℝ) (hε : 0 < ε) :
   let : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
   let modelProper : ProperSpace dihedralEndCarrier :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (dihedralEndMetric_complete ε hε)
-  exact ZeroModel.exactly_one_end_of_connected_unit_cover
+  exact DifferentialGeometry.Topology.VectorBundle.exactly_one_end_of_connected_unit_cover
     (F := ℝ) (V := EndFiber) (N := dihedralEndCarrier) dihedralEndUnitCover
     dihedralEndUnitCover_continuous
     dihedralEndUnitCover_norm dihedralEndUnitCover_surjective

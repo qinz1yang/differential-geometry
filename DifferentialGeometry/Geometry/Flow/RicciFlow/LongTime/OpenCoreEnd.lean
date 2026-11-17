@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreNeighborhood
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -35,7 +36,7 @@ theorem realCuspChart_mem_source {p : Torus × ℝ} (hp : 0 < p.2) :
   refine ⟨⟨trivial, hp⟩, ?_⟩
   change (p.1, halfSpaceOneLift p.2) ∈ (cuspChartOfTruncation T i).source
   rw [cuspChart_source]
-  exact lift_height_pos hp
+  exact halfSpaceOneLift_coord_pos hp
 
 section Extension
 
