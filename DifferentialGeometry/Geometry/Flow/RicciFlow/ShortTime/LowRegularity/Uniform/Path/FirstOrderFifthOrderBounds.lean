@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Ord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
 public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianPairing
 
 @[expose] public section
 
@@ -27,7 +28,8 @@ open DifferentialGeometry.Analysis.Spectral
   (operatorFieldApply ccTensorToHs ccTensorToHs_smul
     covsum_hs_three h3CovsumC h3CovsumC_nonneg norm_ccHs_eq_smoothHs
     exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
-    iteratedCovGrad_comp_norm oneMinusConnLapSmooth)
+    iteratedCovGrad_comp_norm oneMinusConnLapSmooth
+    oneMinusConnLapSmooth_pair_h5_h3)
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 
 variable
@@ -473,8 +475,8 @@ theorem low1_pair_h5_uniform
       _ = 2 * z * (C * q + D * P) := by ring
   have hsplit : 2 * z * (C * q + D * P) =
       2 * z * (C * q) + 2 * z * (D * P) := by ring
-  have hY1 := two_mul_le_eta_mul_sq_add_inv_mul_sq (η := e) (x := z) (y := C * q) he
-  have hY2 := two_mul_le_eta_mul_sq_add_inv_mul_sq (η := e) (x := z) (y := D * P) he
+  have hY1 := two_mul_le_add_mul_sq (a := z) (b := C * q) he
+  have hY2 := two_mul_le_add_mul_sq (a := z) (b := D * P) he
   have heinv : e⁻¹ = 2 * eta⁻¹ := by
     dsimp only [e]
     field_simp [ne_of_gt heta]
