@@ -251,7 +251,8 @@ theorem NormalizedSequence.pinching_error_eventually
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {L0 eta : ℝ} (heta : 0 < eta) :
     ∀ᶠ i in atTop, ∀ L ∈ Icc (1 : ℝ) L0,
       (Phi (4 * X.scale i * L) + Phi 0) / X.scale i < eta := by
-  obtain ⟨Q0, _, hQ0⟩ := exists_pinching_error_lt (L0 := L0) hPhi heta
+  obtain ⟨Q0, _, hQ0⟩ :=
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction.exists_Q0_div_lt (L0 := L0) hPhi heta
   filter_upwards [X.scale_tendsto.eventually (eventually_ge_atTop Q0)] with i hi
   exact hQ0 (X.scale i) hi
 

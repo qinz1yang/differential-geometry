@@ -2,6 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -43,6 +47,23 @@ theorem exists_sectionalBoundedBelow_of_diffeomorph
     (hg : SectionalBoundedBelow g K) :
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h K :=
   ⟨Diffeomorph.pullbackMetricCross g Φ, sectionalBoundedBelow_pullbackMetricCross g Φ hg⟩
+
+theorem sectionalBoundedBelowAt_localPull {M N : Type*} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
+    [TopologicalSpace N]
+    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace N]
+    [IsManifold DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.ThreeSpaceModel N)
+    (f : M → N)
+    (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel
+      DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ∞ f)
+    (x : M) (K : ℝ) (h : SectionalBoundedBelowAt g (f x) K) :
+    SectionalBoundedBelowAt (localPullMetric g f hf) x K := by
+  intro v w
+  rw [metricRm04StandardAt_localPullMetric]
+  simp only [localPullMetric_inner]
+  exact h _ _
 
 end DifferentialGeometry.Geometry.Riemannian
 

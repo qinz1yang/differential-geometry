@@ -19278,6 +19278,7 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.OpenSubtype
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
@@ -21699,6 +21700,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceCurvature
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
 public import DifferentialGeometry.Geometry.Neck.CylindricalChainAnnulus
 public import DifferentialGeometry.Geometry.Neck.CylindricalChainSimpleConnected

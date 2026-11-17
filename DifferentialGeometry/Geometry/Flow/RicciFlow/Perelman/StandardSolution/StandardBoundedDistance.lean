@@ -108,7 +108,7 @@ theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤
     q, hq, _, _⟩ := hrest
   have hdepth : 0 < B / 4 := div_pos hB (by norm_num)
   have hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction (fun _ : ℝ => 1) :=
-    admissiblePinchingFunction_const zero_lt_one
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction.const zero_lt_one
   apply hexclude eps heps hepsStar' (Real.sqrt 1250) (by positivity) (fun _ => 1)
     hPhi X (fun _ => B / 4) (fun _ => B) (B / 4) B hdepth hB
     (fun _ => le_rfl) (fun _ => le_rfl) ?_ ?_ hconnected orientation hcomplete hsource

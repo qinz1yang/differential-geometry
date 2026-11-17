@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.OpenConnection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 @[expose] public section
 
@@ -90,29 +92,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Q] [T2Space Q] in
-theorem mfderiv_subtypeVal (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : ℂ) :
-    (mfderiv 𝓘(ℝ, ℂ) I (Subtype.val ∘ F) z : ℂ →L[ℝ] E) =
-      (mfderiv 𝓘(ℝ, ℂ) I F z : ℂ →L[ℝ] E) := by
-  have hi : MDifferentiableAt 𝓘(ℝ, ℂ) I (Subtype.val ∘ F) z ↔
-      MDifferentiableAt 𝓘(ℝ, ℂ) I F z := by
-    simpa only [mdifferentiableWithinAt_univ] using
-      mdifferentiableWithinAt_subtypeVal_iff U F univ z
-  by_cases hF : MDifferentiableAt 𝓘(ℝ, ℂ) I F z
-  · have hd := mfderiv_comp z (hasMFDerivAt_subtype_val (I := I) U (F z)).mdifferentiableAt hF
-    rw [mfderiv_subtype_val] at hd
-    exact hd.trans (by ext v; rfl)
-  · rw [mfderiv_zero_of_not_mdifferentiableAt hF,
-      mfderiv_zero_of_not_mdifferentiableAt (fun h => hF (hi.mp h))]
-    rfl
-
 theorem tension_subtypeVal (g : SmoothRiemannianMetric I Q)
     (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : ℂ) (hF : ContinuousAt F z) :
     letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
     (diskLocalTension (g.restrictOpen U) F z : E) =
       (diskLocalTension g (Subtype.val ∘ F) z : E) := by
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  have hd := mfderiv_subtypeVal (I := I) U F
+  have hd := DifferentialGeometry.Topology.mfderiv_subtypeVal_comp (I := 𝓘(ℝ, ℂ)) (J := I) U F
   have heq (v : ℂ) :
       (covDerivAlong (g.restrictOpen U) (fun t : ℝ => F (z + t • v))
         (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 : E) =
@@ -142,7 +128,7 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
   have hext : diskExtension u.map = Subtype.val ∘ diskExtension v.map := by
     rw [show (u.map : Disk → Q) = (fun z => (v.map z : Q)) from funext hmap]
-    exact diskExtension_subtypeVal U v.map
+    exact DifferentialGeometry.Geometry.diskExtension_subtypeVal U v.map
   constructor
   · intro hv z F
     let S := F.domain ∩ F.map ⁻¹' (U : Set Q)

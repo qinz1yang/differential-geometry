@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePinching
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceCurvature
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -91,7 +93,8 @@ theorem strongNeck_scalar_sub_le (nk : StrongNeck S eps x t) {r : ℝ}
   have hrefBound (v : TangentSpace Geometry.Neck.CylinderModel y) :
       Real.sqrt (gRef.inner y (ricciSharp gRef y v) (ricciSharp gRef y v)) ≤
         (1 / 2) * Real.sqrt (gRef.inner y v v) := by
-    have hh := sqrt_inner_ricciSharp_cylinderReferenceMetric_le hr.2 (y : Cylinder) v
+    have hh := DifferentialGeometry.Geometry.Neck.sqrt_inner_ricciSharp_cylinderReferenceMetric_le
+      hr.2 (y : Cylinder) v
     rw [← hcyl] at hh
     change Real.sqrt ((nk.cylinder.metric r).inner (y : Cylinder) (ricciSharp gRef y v)
         (ricciSharp gRef y v)) ≤ (1 / 2) * Real.sqrt ((nk.cylinder.metric r).inner
@@ -154,17 +157,6 @@ theorem strongNeck_scalar_le (nk : StrongNeck S eps x t) {z : Cylinder}
   rwa [← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul, mul_comm] at this
 
 end NeckScalar
-
-theorem sectionalBoundedBelowAt_localPull {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold Manifold.ThreeSpaceModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Manifold.ThreeSpaceModel ∞ N] [T2Space N]
-    (g : SmoothRiemannianMetric Manifold.ThreeSpaceModel N) (f : M → N) (hf : IsLocalDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ∞ f)
-    (x : M) (K : ℝ) (h : SectionalBoundedBelowAt g (f x) K) :
-    SectionalBoundedBelowAt (localPullMetric g f hf) x K := by
-  intro v w
-  rw [metricRm04StandardAt_localPullMetric]
-  simp only [localPullMetric_inner]
-  exact h _ _
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
@@ -254,7 +246,8 @@ theorem C1_neck_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
       have := strongNeck_scalar_le nk hz hv'
       rw [hQ] at this
       exact this
-    exact (hpin s U a E S hbind v' hav (nk.map z)).mono (neg_eta_le hPhi hRx hscal)
+    exact (hpin s U a E S hbind v' hav (nk.map z)).mono
+      (DifferentialGeometry.Analysis.AdmissiblePinchingFunction.neg_mul_div_mul_le_neg hPhi hRx hscal)
 
 theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hStrong2 : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -404,7 +397,7 @@ theorem hC1 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile
     fun k => Phi ((1 + 2400 * Hp.epsilon) *
         metricScalarAt (s (f (k + N))).metric (φ (k + N) (γ t))) /
       metricScalarAt (s (f (k + N))).metric (φ (k + N) (γ t)),
-    (eta_of_pinching hPhi hΛ).comp hRtop,
+    (DifferentialGeometry.Analysis.AdmissiblePinchingFunction.tendsto_comp_mul_div_zero hPhi hΛ).comp hRtop,
     ⟨metricScalarAt gL (γ t), by linarith, hratioN⟩, fun k => ?_⟩
   have hRp : 0 < metricScalarAt (s (f (k + N))).metric (φ (k + N) (γ t)) :=
     lt_trans (by linarith [hpos k]) (hRpk k)

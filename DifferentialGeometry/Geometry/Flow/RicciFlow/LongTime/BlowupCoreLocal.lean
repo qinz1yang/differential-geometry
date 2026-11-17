@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCore
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallGrowth
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -233,7 +234,7 @@ theorem blowup_core_local
       hjets hcompat
   have hinstP : IsManifold ThreeModel 1 P.M := inferInstance
   have hPhi1 : DifferentialGeometry.Analysis.AdmissiblePinchingFunction (fun _ : ℝ => (1 : ℝ)) :=
-    Perelman.admissiblePinchingFunction_const one_pos
+    DifferentialGeometry.Analysis.AdmissiblePinchingFunction.const one_pos
   have hQ' : Tendsto (fun n => (ε n)⁻¹) atTop atTop :=
     tendsto_inv_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.mpr ⟨hεlim, Eventually.of_forall hε⟩)
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,

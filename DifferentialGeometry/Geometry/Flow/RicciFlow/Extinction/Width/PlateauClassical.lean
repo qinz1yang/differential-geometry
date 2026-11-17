@@ -4,6 +4,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDifferential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentHarmonic
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 public import DifferentialGeometry.Geometry.HarmonicMap.Closure
 public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 public import DifferentialGeometry.Geometry.Metric.UniformCharts
@@ -446,7 +447,7 @@ theorem plateau_component_disk_geometry
   · intro v
     exact Width.smoothDisk_subtypeVal_iff U v
   · intro v
-    exact Width.diskArea_subtypeVal g U v
+    exact DifferentialGeometry.Geometry.diskArea_subtypeVal g U v
   · intro v u hmap
     exact ⟨Width.differential_subtypeVal U v u hmap,
       Width.conformal_subtypeVal g U v u hmap, Width.harmonic_subtypeVal g U v u hmap⟩

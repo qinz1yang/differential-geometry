@@ -1,5 +1,5 @@
 module
-
+public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 @[expose] public section
@@ -49,6 +49,17 @@ theorem mfderiv_subtypeVal_comp
       mfderiv_zero_of_not_mdifferentiableAt
         (fun h => hf ((mdifferentiableAt_subtypeVal_comp_iff U f x).mp h))]
     rfl
+
+theorem mfderivWithin_subtypeVal_comp
+    (U : TopologicalSpace.Opens N) (u : ℂ → U) (s : Set ℂ) (z : ℂ)
+    (hu : MDifferentiableWithinAt 𝓘(ℝ, ℂ) J u s z)
+    (hs : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) s z) :
+    mfderivWithin 𝓘(ℝ, ℂ) J (Subtype.val ∘ u) s z =
+      mfderivWithin 𝓘(ℝ, ℂ) J u s z := by
+  have h := mfderiv_comp_mfderivWithin z
+    (DifferentialGeometry.hasMFDerivAt_subtype_val (I := J) U (u z)).mdifferentiableAt hu hs
+  rw [DifferentialGeometry.mfderiv_subtype_val] at h
+  exact h.trans (by ext v; rfl)
 
 theorem compactSpace_of_isCompact_isOpen_subset_target {A B : Type*}
     [TopologicalSpace A] [T2Space A] [ConnectedSpace A] [TopologicalSpace B]

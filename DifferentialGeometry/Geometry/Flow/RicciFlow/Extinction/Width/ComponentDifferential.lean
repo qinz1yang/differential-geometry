@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
 
 @[expose] public section
 
@@ -25,11 +27,12 @@ theorem differential_subtypeVal (U : TopologicalSpace.Opens Q)
     (v.differential z X : E) = (u.differential z X : E) := by
   have hext : diskExtension u.map = Subtype.val ∘ diskExtension v.map := by
     rw [show (u.map : Disk → Q) = (fun z => (v.map z : Q)) from funext hmap]
-    exact diskExtension_subtypeVal U v.map
+    exact DifferentialGeometry.Geometry.diskExtension_subtypeVal U v.map
   have hv : MDifferentiableWithinAt 𝓘(ℝ, ℂ) I (diskExtension v.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) :=
     (v.contMDiffOn_extension z z.2).mdifferentiableWithinAt (by simp)
-  have hd := mfderivWithin_subtypeVal U (diskExtension v.map)
+  have hd := DifferentialGeometry.Topology.mfderivWithin_subtypeVal_comp
+    (J := I) U (diskExtension v.map)
     (Metric.closedBall (0 : ℂ) 1) (z : ℂ) hv
     (disk_uniqueDiffWithinAt z).uniqueMDiffWithinAt
   change mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension v.map)

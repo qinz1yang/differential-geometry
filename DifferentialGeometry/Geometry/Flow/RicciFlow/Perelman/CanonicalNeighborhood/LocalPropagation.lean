@@ -340,38 +340,6 @@ theorem scalar_bounds_on_ball_of_threshold_gradient_bound
 
 end ThresholdGradient
 
-section LimitClause
-
-theorem exists_pinching_error_lt {Phi : Real → Real}
-    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {L0 eta : Real} (heta : 0 < eta) :
-    ∃ Q0 : Real, 0 < Q0 ∧ ∀ Q : Real, Q0 ≤ Q → ∀ L ∈ Set.Icc (1 : Real) L0,
-      (Phi (4 * Q * L) + Phi 0) / Q < eta := by
-  obtain ⟨Q0, hQ0pos, hQ0⟩ := DifferentialGeometry.Analysis.exists_forall_rescalePinchingFunction_le
-    (Phi := Phi) hPhi (eps := eta / 3) (B := 4 * L0) (by positivity)
-  refine ⟨Q0, hQ0pos, ?_⟩
-  intro Q hQ L hL
-  have hQpos : 0 < Q := lt_of_lt_of_le hQ0pos hQ
-  have hL1 : (1 : Real) ≤ L := hL.1
-  have hmem : 4 * L ∈ Set.Icc (0 : Real) (4 * L0) := ⟨by linarith, by linarith [hL.2]⟩
-  have hzero : (0 : Real) ∈ Set.Icc (0 : Real) (4 * L0) :=
-    ⟨le_rfl, by linarith [hL.2]⟩
-  have hA := hQ0 Q hQ (4 * L) hmem
-  have hB := hQ0 Q hQ 0 hzero
-  rw [DifferentialGeometry.Analysis.rescalePinchingFunction] at hA hB
-  have hAeq : Q * (4 * L) = 4 * Q * L := by ring
-  rw [hAeq] at hA
-  rw [mul_zero] at hB
-  rw [div_lt_iff₀ hQpos]
-  have hA' : Phi (4 * Q * L) ≤ eta / 3 * Q := by
-    rw [inv_mul_eq_div, div_le_iff₀ hQpos] at hA
-    linarith
-  have hB' : Phi 0 ≤ eta / 3 * Q := by
-    rw [inv_mul_eq_div, div_le_iff₀ hQpos] at hB
-    linarith
-  nlinarith [hA', hB', heta, hQpos]
-
-end LimitClause
-
 section Pinching
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

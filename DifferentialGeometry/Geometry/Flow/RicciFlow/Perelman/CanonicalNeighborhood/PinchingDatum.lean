@@ -28,79 +28,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 namespace Perelman
 
-theorem admissiblePinchingFunction_const {c : Real} (hc : 0 < c) :
-    AdmissiblePinchingFunction (fun _ => c) where
-  contDiff := contDiff_const
-  pos := fun _ => hc
-  mono := monotone_const
-  quotientAntitoneOn := by
-    intro a ha b hb hab
-    have ha' : (0 : Real) < a := ha
-    have hb' : (0 : Real) < b := hb
-    dsimp only
-    rw [div_le_div_iff₀ hb' ha']
-    nlinarith
-  quotientTendsto := tendsto_const_nhds.div_atTop tendsto_id
-
-theorem eventually_neg_le_div_of_admissiblePinchingFunction {Phi : Real → Real}
-    (hPhi : AdmissiblePinchingFunction Phi) {lam scal Q : Nat → Real} {C : Real}
-    (hQpos : ∀ᶠ i in atTop, 0 < Q i) (hQ : Tendsto Q atTop atTop)
-    (hpinch : ∀ᶠ i in atTop, -Phi (scal i) ≤ lam i)
-    (hbound : ∀ᶠ i in atTop, scal i ≤ C * Q i) {eps : Real} (heps : 0 < eps) :
-    ∀ᶠ i in atTop, -eps ≤ lam i / Q i := by
-  have hC : (0 : Real) < max C 1 := lt_of_lt_of_le zero_lt_one (le_max_right C 1)
-  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hPhi.quotientTendsto (eps / (2 * max C 1))
-    (by positivity)
-  have hbig : ∀ᶠ i in atTop, max N 1 * (Phi (max N 1) / eps) ≤ Q i :=
-    Filter.tendsto_atTop.mp hQ (max N 1 * (Phi (max N 1) / eps))
-  have hbig' : ∀ᶠ i in atTop, Phi (max N 1) / eps ≤ Q i := by
-    filter_upwards [hbig] with i hi
-    have h1 : (1 : Real) ≤ max N 1 := le_max_right N 1
-    have h2 : 0 ≤ Phi (max N 1) / eps := le_of_lt (div_pos (hPhi.pos _) heps)
-    nlinarith
-  filter_upwards [hQpos, hpinch, hbound, hbig'] with i hQi hpi hbi hbgi
-  have hkey : Phi (scal i) ≤ eps * Q i := by
-    rcases le_total (scal i) (max N 1) with hcase | hcase
-    · have h1 : Phi (scal i) ≤ Phi (max N 1) := hPhi.mono hcase
-      have h2 : Phi (max N 1) ≤ eps * Q i := by
-        rw [div_le_iff₀ heps] at hbgi
-        linarith
-      linarith
-    · have hNpos : (0 : Real) < max N 1 := lt_of_lt_of_le zero_lt_one (le_max_right N 1)
-      have hspos : (0 : Real) < scal i := lt_of_lt_of_le hNpos hcase
-      have hdist := hN (scal i) (le_trans (le_max_left N 1) hcase)
-      rw [Real.dist_eq, sub_zero] at hdist
-      have hquot : Phi (scal i) / scal i < eps / (2 * max C 1) := lt_of_abs_lt hdist
-      rw [div_lt_iff₀ hspos] at hquot
-      have hsC : scal i ≤ max C 1 * Q i := by
-        have h1 : C * Q i ≤ max C 1 * Q i :=
-          mul_le_mul_of_nonneg_right (le_max_left C 1) (le_of_lt hQi)
-        linarith
-      have hmul : eps / (2 * max C 1) * scal i ≤ eps / (2 * max C 1) * (max C 1 * Q i) :=
-        mul_le_mul_of_nonneg_left hsC (le_of_lt (by positivity))
-      have hsimp : eps / (2 * max C 1) * (max C 1 * Q i) = eps * Q i / 2 := by
-        field_simp
-      have hQinn : 0 ≤ eps * Q i := le_of_lt (mul_pos heps hQi)
-      rw [hsimp] at hmul
-      linarith
-  have hlow : -(eps * Q i) ≤ lam i := by linarith
-  rw [le_div_iff₀ hQi]
-  linarith
-
-theorem nonneg_of_tendsto_div_of_admissiblePinchingFunction {Phi : Real → Real}
-    (hPhi : AdmissiblePinchingFunction Phi) {lam scal Q : Nat → Real} {C L : Real}
-    (hQpos : ∀ᶠ i in atTop, 0 < Q i) (hQ : Tendsto Q atTop atTop)
-    (hpinch : ∀ᶠ i in atTop, -Phi (scal i) ≤ lam i)
-    (hbound : ∀ᶠ i in atTop, scal i ≤ C * Q i)
-    (hlam : Tendsto (fun i => lam i / Q i) atTop (nhds L)) :
-    0 ≤ L := by
-  by_contra hcon
-  have hneg : L < 0 := not_le.mp hcon
-  have heps : (0 : Real) < -L / 2 := by linarith
-  have hev := eventually_neg_le_div_of_admissiblePinchingFunction hPhi hQpos hQ hpinch hbound heps
-  have hle : -(-L / 2) ≤ L := ge_of_tendsto hlam hev
-  linarith
-
 def RescaledCurvatureTendsto (lam scal Q : Nat → Real) (lamLimit scalLimit : Real) : Prop :=
   Tendsto (fun i => lam i / Q i) atTop (nhds lamLimit) ∧
     Tendsto (fun i => scal i / Q i) atTop (nhds scalLimit)
@@ -120,7 +47,8 @@ theorem nonneg_of_rescaledCurvatureTendsto {Phi : Real → Real}
     filter_upwards [hQpos, hscal] with i hQi hi
     rw [div_le_iff₀ hQi] at hi
     linarith
-  exact nonneg_of_tendsto_div_of_admissiblePinchingFunction hPhi hQpos hQ hpinch hbound hconv.1
+  exact DifferentialGeometry.Analysis.AdmissiblePinchingFunction.nonneg_of_tendsto_div
+    hPhi hQpos hQ hpinch hbound hconv.1
 
 end Perelman
 
