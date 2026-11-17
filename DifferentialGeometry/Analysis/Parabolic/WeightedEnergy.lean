@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedFlux
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedLaplacian
 
 @[expose] public section
@@ -81,9 +82,9 @@ theorem cutoff_energy_deriv_le
     exact hx (by simp [hzero])
   have hiR := hi (hRcont)
   have hiE := hi (hρcont)
-  have hiL := hi ((inner0S_contMDiff (I := I) (M := M) g
+  have hiL := hi ((contMDiff_inner0S (I := I) (M := M) g
     (roughLap0SField (I := I) g S) S).continuous)
-  have hiV := hi ((inner0S_contMDiff (I := I) (M := M) g
+  have hiV := hi ((contMDiff_inner0S (I := I) (M := M) g
     (covDiv0SField (I := I) g U) S).continuous)
   have hiD := hi (normSq0S_cont (I := I) (M := M) g A)
   have hpoint (x : M) : χ x ^ 2 * R t x ≤

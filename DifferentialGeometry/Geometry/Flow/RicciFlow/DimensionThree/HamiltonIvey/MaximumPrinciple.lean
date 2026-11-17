@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInner
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
 
 @[expose] public section
 
@@ -3162,7 +3163,7 @@ private theorem fiber_region_heat_reaction_on
       simpa [uhlenbeckPullbackTensorAt] using hiso
     have hsm : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y)) x :=
-      (inner0S_contMDiff (I := I) (S.base.metric t) (S.base.rm04 t) η).contMDiffAt
+      (contMDiff_inner0S (I := I) (S.base.metric t) (S.base.rm04 t) η).contMDiffAt
     exact hsm.congr_of_eventuallyEq hlocal
   · intro ν t ht x hflat
     rcases hflat with ⟨η, nablaη, nabla2η, basis, hOrth, heqν, hη, h2η, hflat1, hflat2⟩
@@ -3243,7 +3244,7 @@ private theorem fiber_region_heat_reaction_on
         simpa [uhlenbeckPullbackTensorAt] using hiso
       have hsm : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
           (fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y)) x :=
-        (inner0S_contMDiff (I := I) (S.base.metric t) (S.base.rm04 t) η).contMDiffAt
+        (contMDiff_inner0S (I := I) (S.base.metric t) (S.base.rm04 t) η).contMDiffAt
       have hsm' : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
           (bundleInnerScalarization u ν t) x := hsm.congr_of_eventuallyEq hlocal
       have hlap0 : laplacian (I := I) ((flowG (I := I) S).connection t) ((flowG (I := I) S).metric t)

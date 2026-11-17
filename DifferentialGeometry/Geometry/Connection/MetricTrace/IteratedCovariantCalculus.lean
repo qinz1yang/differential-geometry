@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorP
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 @[expose] public section
 
@@ -71,14 +72,6 @@ theorem iterCov_zero_field (g : SmoothRiemannianMetric I M) {k : ℕ} :
     ∀ p : ℕ, iterCov g k (0 : TF k) p = 0
   | 0 => rfl
   | p + 1 => by rw [iterCov_succ, iterCov_zero_field g p, covStep_zero]
-
-omit [T2Space M] in
-theorem normSq0S_smul' (g : SmoothRiemannianMetric I M) (x : M) {s : ℕ} (c : ℝ)
-    (A : Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x) :
-    normSq0S g x s (c • A) = c ^ 2 * normSq0S g x s A := by
-  simp only [normSq0S_eq_inner]
-  rw [inner0S_smul_left, inner0S_smul_right]
-  ring
 
 theorem covStep_domDomCongr_frontExtend (g : SmoothRiemannianMetric I M) {s s' : ℕ}
     (e : Fin s ≃ Fin s') (Z : TF s) :
@@ -271,7 +264,7 @@ theorem smul {w m k : ℕ} {A : ℝ → TF k} (c : ℝ) (hA : IterCovCtl g ρ J 
   intro p
   obtain ⟨K, hK⟩ := hA p
   refine ⟨c ^ 2 * K, fun t ht x => ?_⟩
-  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, normSq0S_smul']
+  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, normSq0S_smul]
   calc ρ t ^ (w + p) * (c ^ 2 * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x))
       = c ^ 2 * (ρ t ^ (w + p) * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x)) := by
         ring
@@ -340,7 +333,7 @@ theorem timeSmul (hρ : ∀ t ∈ J, 0 ≤ ρ t) (hU0 : ∀ n t x, 0 ≤ U n t x
   have hK' : ρ t ^ (w + p) * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x) ≤
       max K 0 * U (m + p) t x := by
     exact (hK t ht x).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hU0 _ _ _))
-  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, normSq0S_smul',
+  rw [iterCov_const_smul, ContMDiffSection.coe_smul, Pi.smul_apply, normSq0S_smul,
     show w + 2 + p = (w + p) + 2 by omega, pow_add]
   calc ρ t ^ (w + p) * ρ t ^ 2 * (a t ^ 2 * normSq0S (g t) x (k + p) (iterCov (g t) k (A t) p x))
       = (a t * ρ t) ^ 2 * (ρ t ^ (w + p) *

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphWallTwo
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -359,7 +360,7 @@ theorem closing_wallTwo {z : ℂ} (hp : z ∈ L.patchTwo) :
             psiS (↑a) z - psiS (↑a) ((𝒦).σ.refl 2 z) -
               2 * arg (1 + (↑a) * (𝒦).σ.vertexOne)) by ring_nf, abs_neg]
       linarith [Real.pi_pos, hwin]
-    have h := DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.eq_of_angle_eq
+    have h := Real.Angle.eq_of_coe_angle_eq_of_abs_sub_lt_two_pi
       hang' hbound
     linarith
   have hex := two_mul_arg_one_add_vertexTwo_mul_vertexOne (𝒦).σ (𝒦).hσ

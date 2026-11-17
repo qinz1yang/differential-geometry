@@ -16,6 +16,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
 public import DifferentialGeometry.Geometry.TensorField.Derivative
 public import DifferentialGeometry.Geometry.Operator.Gradient.FamilyContinuity
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
 @[expose] public section
@@ -2056,7 +2057,7 @@ theorem inner0S_product_contMDiff
     funext y
     rw [tensor0SFieldProduct_apply (I := I)]
   rw [heq]
-  exact inner0S_contMDiff (I := I) g T (tensor0SFieldProduct ∞ A B)
+  exact contMDiff_inner0S (I := I) g T (tensor0SFieldProduct ∞ A B)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem inner0S_product_time_deriv_sub_laplacianAt_of_fixed_heats

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
 
@@ -32,16 +33,6 @@ theorem arg_eq_arctan_of_re_pos {z : ℂ} (h : 0 < z.re) : arg z = Real.arctan (
   have hb := abs_lt.mp (abs_arg_lt_of_re_pos h)
   rw [← tan_arg, Real.arctan_tan hb.1 hb.2]
 
-theorem eq_of_angle_eq {a b : ℝ} (h : (a : Real.Angle) = b) (hab : |a - b| < 2 * Real.pi) :
-    a = b := by
-  obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.mp h
-  rw [hk, abs_mul, abs_of_pos (by positivity : 0 < 2 * Real.pi)] at hab
-  have hk1 : |(k : ℝ)| < 1 := by
-    nlinarith only [hab, Real.pi_pos]
-  have hk0 : k = 0 := Int.abs_lt_one_iff.mp (by exact_mod_cast hk1)
-  rw [hk0, Int.cast_zero, mul_zero] at hk
-  linarith only [hk]
-
 theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (hY : 0 < Y.re)
     (hW : 0 < W.re) (hU : 0 < U.re) (h : X * Y = r * (W * U)) :
     arg X + arg Y = arg W + arg U := by
@@ -52,7 +43,7 @@ theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (h
   have h1 := arg_mul_coe_angle (Complex.ne_zero_of_re_pos hX) (Complex.ne_zero_of_re_pos hY)
   have h2 := arg_mul_coe_angle (Complex.ne_zero_of_re_pos hW) (Complex.ne_zero_of_re_pos hU)
   rw [h, arg_real_mul _ hr, h2] at h1
-  apply eq_of_angle_eq
+  apply Real.Angle.eq_of_coe_angle_eq_of_abs_sub_lt_two_pi
   · rw [Real.Angle.coe_add, Real.Angle.coe_add, h1]
   · rw [abs_lt]
     constructor <;> linarith only [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2]

@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceItera
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianEvolution
 public import DifferentialGeometry.Geometry.Metric.CovariantTimeNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -294,7 +295,7 @@ theorem surfaceFlow_towerU_step (hdim : Module.finrank ℝ E = 2)
   have hU0 : 0 ≤ U := towerCtl_nonneg S Tst Mf q t x
   have hCS : 2 * ρ * iE ≤ ρ ^ 2 * NE + N := by
     have h := two_inner0S_le g x (2 + q) (ρ • Err q t x) (Aq x)
-    rw [inner0S_smul_left, normSq0S_smul'] at h
+    rw [inner0S_smul_left, normSq0S_smul] at h
     simpa only [mul_assoc] using h
   exact surfaceFlow_towerU_step_estimate q ρ N N1 iE iL NE R U KE KR hρ hNn hUq hU0 hCS
     (hKE t htJ x) (hKR t htJ x)

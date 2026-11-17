@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.BilinearFormBounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 @[expose] public section
 
@@ -66,13 +67,6 @@ theorem two_inner0S_le_eps (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     ring
   rw [← hp2, ← hq2]
   linarith [hcs, hkey, hexp]
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem normSq0S_smul (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (c : Real) (A : Tensor0SSpace s I x) :
-    normSq0S (I := I) g x s (c • A) = c ^ 2 * normSq0S (I := I) g x s A := by
-  rw [normSq0S_eq_inner, inner0S_smul_left, inner0S_smul_right, ← normSq0S_eq_inner]
-  ring
 
 end Young
 

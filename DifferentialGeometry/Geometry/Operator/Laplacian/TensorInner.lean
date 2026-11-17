@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNo
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
 import all DifferentialGeometry.Geometry.Operator.Family.Basic
 
 @[expose] public section
@@ -145,77 +146,6 @@ theorem metricTrace0S2TensorInBasis_tensor0SProductNabla2
   ac_rfl
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem inner0S_contMDiff {s : ℕ}
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) :
-    ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun y : M => inner0S (I := I) g y s (A y) (B y)) := by
-  classical
-  intro x
-  set Idx : Type := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
-    with hIdx
-  set frame : Idx -> (y : M) -> TangentSpace I y :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x with hframe
-  set U : M -> Idx -> Idx -> Real :=
-    fun y i j =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-        (I := I) g x i j (extChartAt I x y) with hU
-  set cA : M -> (Fin s -> Idx) -> Real :=
-    fun y I0 => A y (fun a => frame (I0 a) y) with hcAdef
-  set cB : M -> (Fin s -> Idx) -> Real :=
-    fun y J0 => B y (fun a => frame (J0 a) y) with hcBdef
-  have hx : x ∈ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x
-  have hlocal :
-      (fun y : M => inner0S (I := I) g y s (A y) (B y)) =ᶠ[𝓝 x]
-        fun y : M => coordContract (U y) (cA y) (cB y) := by
-    filter_upwards
-      [(DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x).mem_nhds hx]
-      with y hy
-    rw [inner0S_eq_coord (I := I) g y s
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hy)
-      (U y) (DifferentialGeometry.Tensor.Coordinates.gInvBasisAt (I := I) g x hy)
-      (A y) (B y)]
-    rw [← coordContract_eq_coordInner0S (I := I) (U y) (A y) (B y)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtBasis (I := I) x hy)]
-    refine congrArg₂ (fun f h => coordContract (U y) f h) ?_ ?_
-    · funext I0
-      simp only [tensor0SComponent, cA, frame]
-      refine congrArg (fun w => A y w) ?_
-      funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
-    · funext J0
-      simp only [tensor0SComponent, cB, frame]
-      refine congrArg (fun w => B y w) ?_
-      funext a
-      rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
-  have hcontr : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun y : M => coordContract (U y) (cA y) (cB y)) x := by
-    unfold coordContract
-    refine ContMDiffAt.sum fun I0 _ => ContMDiffAt.sum fun J0 _ => ?_
-    have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-      change IsManifold I ∞ M
-      infer_instance
-    have hprodU : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun y : M => ∏ a : Fin s, U y (I0 a) (J0 a)) x := by
-      exact ContMDiffAt.prod fun a _ =>
-        DifferentialGeometry.Tensor.Coordinates.gInvComp_contMDiffAt (I := I) g x (I0 a) (J0 a)
-    have hcAat : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun y : M => cA y I0) x := by
-      simpa [cA, frame] using
-        DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
-          (𝕜 := Real) (I := I) (M := M) A x I0
-    have hcBat : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun y : M => cB y J0) x := by
-      simpa [cB, frame] using
-        DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
-          (𝕜 := Real) (I := I) (M := M) B x J0
-    exact (hprodU.mul hcAat).mul hcBat
-  exact hcontr.congr_of_eventuallyEq hlocal
-
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 private theorem inner0S_sum_smul_left {s : ℕ} {Idx : Type*} [Fintype Idx]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (x : M)
     (c : Idx -> Idx -> Real)
@@ -270,7 +200,7 @@ theorem hessianSec_inner0S_slots {s : ℕ}
     (x : M) (Y : TangentSpace I x) :
     hessianSec (I := I) cov hcov
         (fun y : M => inner0S (I := I) g y s (A y) (B y))
-        (inner0S_contMDiff g A B) x (vec2 (I := I) (X x) Y) =
+        (contMDiff_inner0S g A B) x (vec2 (I := I) (X x) Y) =
       inner0S (I := I) g x s
         (freezeFirstTwoArgs0S (I := I) (nabla2A x) (X x) Y) (B x) +
       inner0S (I := I) g x s
@@ -283,7 +213,7 @@ theorem hessianSec_inner0S_slots {s : ℕ}
         (freezeFirstTwoArgs0S (I := I) (nabla2B x) (X x) Y) := by
   classical
   let phi : M -> Real := fun y => inner0S (I := I) g y s (A y) (B y)
-  have hphi : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) phi := inner0S_contMDiff g A B
+  have hphi : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) phi := contMDiff_inner0S g A B
   let du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
     duSec (I := I) phi hphi
@@ -539,7 +469,7 @@ theorem laplacianAt_inner0S_eq_orthonormal
     simpa [cov, g] using G.metricCompatible t
   let phi : M -> Real := fun y => inner0S (I := I) g y s (A y) (B y)
   have hphi : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) phi :=
-    inner0S_contMDiff g A B
+    contMDiff_inner0S g A B
   have hlap : ScalarLaplacianRealizesTraceAt (I := I) cov g phi
       (hessianSec (I := I) cov hcov phi hphi x) :=
     scalarLap_smooth (I := I) (M := M) (cov := cov) hcov g hmc phi hphi
@@ -1234,7 +1164,7 @@ theorem laplacianAt_inner0S_eq_inner_roughLap_of_flat
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g := by
     simpa [cov, g] using (G.metricCompatible t)
   let phi : M -> Real := fun y => inner0S (I := I) g y s (A y) (B y)
-  have hphi : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) phi := inner0S_contMDiff g A B
+  have hphi : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) phi := contMDiff_inner0S g A B
   have hlap : ScalarLaplacianRealizesTraceAt (I := I) cov g phi
       (hessianSec (I := I) cov hcov phi hphi x) :=
     scalarLap_smooth (I := I) (M := M) (cov := cov) hcov g hmc phi hphi

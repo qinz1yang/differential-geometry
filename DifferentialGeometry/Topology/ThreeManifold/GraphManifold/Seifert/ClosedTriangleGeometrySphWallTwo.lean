@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 
 @[expose] public section
 
@@ -143,7 +144,7 @@ theorem psiS_sub_psiS_of_wall {a : ℝ} {b z : ℂ} (hz : 0 < (1 + a * z).re)
       ring_nf
       rw [abs_zero]
       positivity
-    have hreal := DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.eq_of_angle_eq
+    have hreal := Real.Angle.eq_of_coe_angle_eq_of_abs_sub_lt_two_pi
       hang' hbound
     rw [psiS, psiS, conj_ofReal]
     linarith
