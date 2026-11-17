@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.WindowPrecompactness
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
+public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
@@ -142,71 +144,6 @@ def HasMetricWindowSubsequence : Prop :=
     Nonempty
       (MetricWindowSubsequence (E := E) (H := H) (I := I) (M := M)
         K beta psiT p gSeq gRef)
-
-omit [Module.Finite ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-    [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-private lemma metricTensorField_eq_metricTensor0S
-    [Module.Finite ℝ E]
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.metricTensorField (I := I) g x =
-      metricTensor0S (I := I) g x := by
-  ext v
-  rw [Tensor0SBundle.metricTensorField_apply, metricTensor0S_apply]
-
-omit [Module.Finite ℝ E] in
-omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-theorem exists_uniform_zero_order_metric_covariant_derivative_bound
-    [Module.Finite ℝ E]
-    {K : Set M} {β ψ : Real}
-    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
-    {gRef : SmoothRiemannianMetric I M}
-    (B : Real -> Real)
-    (hequiv : MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
-    (Bmax : Real) (hBmax1 : 1 <= Bmax)
-    (hBmax : forall t, t ∈ Set.Icc β ψ -> B t <= Bmax) :
-    exists C : Real, forall i : Nat, forall t, t ∈ Set.Icc β ψ -> forall z, z ∈ K ->
-      metricCovDerivNorm (I := I) 0 (gSeq i t) gRef z <= C := by
-  classical
-  let n : Real := Fintype.card (Fin (Module.finrank Real E))
-  refine ⟨Real.sqrt (Bmax ^ 2) * Real.sqrt n, fun i t ht z hz => ?_⟩
-  have hEqBt := hequiv i t ht
-  have hEqMax : MetricUniformEquivalentOn (I := I) K gRef (gSeq i t) Bmax :=
-    metricUniformEquivalentOn_of_le (I := I) hEqBt (hBmax t ht)
-  have hsymm := metricUniformEquivalentOn_symm (I := I) hEqMax
-  have hcomp := sqrt_normSq0S_le_of_metric_equiv
-    (I := I) (g := gSeq i t) (h := gRef) z 2 hBmax1
-    (fun v => (hsymm.2 z hz v)) (metricTensor0S (I := I) (gSeq i t) z)
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (gSeq i t) z
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) (gSeq i t) z basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I z)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (gSeq i t) basis hON
-    intro a b
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' a b
-  have hself :
-      Tensor0SBundle.normSq0S (I := I) (gSeq i t) z 2
-          (metricTensor0S (I := I) (gSeq i t) z) = n := by
-    have hcard := normSq0S_metricTensor0S_eq_card (I := I) (gSeq i t) basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I z)))) hinv
-    have hfr : Module.finrank Real (TangentSpace I z) = Module.finrank Real E := rfl
-    rw [Fintype.card_fin, hfr] at hcard
-    simpa only [n, Fintype.card_fin] using hcard
-  have hcov :
-      metricCovDerivNorm (I := I) 0 (gSeq i t) gRef z =
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z 2
-          (metricTensor0S (I := I) (gSeq i t) z)) := by
-    simp only [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField]
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z 2
-        (Tensor0SBundle.metricTensorField (I := I) (gSeq i t) z)) =
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z 2
-        (metricTensor0S (I := I) (gSeq i t) z))
-    rw [metricTensorField_eq_metricTensor0S]
-  rw [hcov]
-  exact le_trans hcomp (by rw [hself])
 
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
@@ -381,25 +318,6 @@ theorem hgLipFinSolution
     exact le_trans (hspec.2 i s hs t ht x hx)
       (mul_le_mul_of_nonneg_right hchosen habs_nonneg)
 
-theorem denseIccSeq {beta psiT : Real} (hbeta : beta <= psiT) :
-    exists e : Nat -> Real,
-      (forall n : Nat, e n ∈ Set.Icc beta psiT) /\
-      forall t, t ∈ Set.Icc beta psiT -> forall delta : Real, 0 < delta ->
-        exists n : Nat, |t - e n| < delta := by
-  classical
-  let X := {t : Real // t ∈ Set.Icc beta psiT}
-  have hneX : Nonempty X := ⟨⟨beta, by exact ⟨le_rfl, hbeta⟩⟩⟩
-  let eX : Nat -> X := TopologicalSpace.denseSeq X
-  have hdenseX : DenseRange eX := TopologicalSpace.denseRange_denseSeq X
-  refine ⟨fun n => (eX n).1, ?_, ?_⟩
-  · intro n
-    exact (eX n).2
-  · intro t ht delta hdelta
-    let tx : X := ⟨t, ht⟩
-    obtain ⟨n, hn⟩ := hdenseX.exists_dist_lt tx hdelta
-    refine ⟨n, ?_⟩
-    simpa [tx, eX, X, Subtype.dist_eq, Real.dist_eq] using hn
-
 omit [Module.Finite ℝ E] in
 theorem metricWindowSubsequence_of_solution
     [Module.Finite ℝ E]
@@ -420,7 +338,7 @@ theorem metricWindowSubsequence_of_solution
     (hlow : SolutionSubsequenceMetricLowerBound (I := I) beta psiT gSeq gRef) :
     MetricWindowSubsequence (E := E) (H := H) (I := I) (M := M) K beta psiT p gSeq gRef := by
   classical
-  obtain ⟨e, he, hdense⟩ := denseIccSeq hbeta
+  obtain ⟨e, he, hdense⟩ := DifferentialGeometry.Topology.exists_dense_seq_Icc hbeta
   have h0 := hgLip0Solution (I := I) H0.subset_domain H0.metricEquivalenceBound H0.uniform_equivalence H0.Bmax0 H0.one_le_equivalenceBound
     H0.equivalence_le_bound H0.KShi0 H0.curvatureBound_nonneg H0.ricci_bound D S hS hmet hreg
   obtain ⟨L, hL, hgLip⟩ :=

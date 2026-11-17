@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Monotonicity
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import Mathlib.Algebra.Order.Floor.Semifield
 
@@ -167,25 +168,6 @@ def TerminalCorePresentationInput.monoParams {τ ε ε' : ℝ}
   one_le_lambda := hΛ'
   presentation := fun D hτ =>
     (P.presentation D hτ).map (fun Q => (Q.monoEpsilon hε).monoLambda hΛ)
-
-section MetricMonotonicity
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [CompleteSpace E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem metricDerivNormSupOn_mono {K : Set M} (hK : IsCompact K) {j k : ℕ} (hjk : j ≤ k)
-    (gk gInf gRef : SmoothRiemannianMetric I M) :
-    metricDerivNormSupOn (I := I) K j gk gInf gRef ≤
-      metricDerivNormSupOn (I := I) K k gk gInf gRef := by
-  refine metricDerivNormSupOn_le_of_forall (I := I) K j gk gInf gRef
-    (metricDerivNormSupOn (I := I) K k gk gInf gRef)
-    (metricDerivNormSupOn_nonneg K k gk gInf gRef) ?_
-  intro a ha x hx
-  exact derivNorm_le_sup (I := I) hK (ha.trans hjk) gk gInf gRef hx
-
-end MetricMonotonicity
 
 section NeckDatum
 

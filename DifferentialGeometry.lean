@@ -3140,6 +3140,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Comparison
 public import DifferentialGeometry.Analysis.Parabolic.ConditionStability
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
+public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Mass
 public import DifferentialGeometry.Analysis.Parabolic.ContinuousDependence
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorConjugate
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
@@ -20013,6 +20014,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.LocalExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricCovDerivNormRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Monotonicity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
@@ -20141,6 +20143,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.UniformChartBound
 public import DifferentialGeometry.Geometry.Metric.Convergence.UniformComparison
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Ancient
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.EventualBounds
 public import DifferentialGeometry.Geometry.Metric.ConvergenceBallCapture
@@ -25684,6 +25687,7 @@ public import DifferentialGeometry.Topology.Order.AntitoneSteps
 public import DifferentialGeometry.Topology.Order.Argmin
 public import DifferentialGeometry.Topology.Order.CompactSupportInterval
 public import DifferentialGeometry.Topology.Order.Crossing
+public import DifferentialGeometry.Topology.Order.Dense
 public import DifferentialGeometry.Topology.Order.DiagonalExtraction
 public import DifferentialGeometry.Topology.Order.DiscreteRange
 public import DifferentialGeometry.Topology.Order.DisjointGraphs

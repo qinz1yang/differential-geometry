@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Order.LeftRightNhds
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Order.Basic
@@ -182,5 +183,24 @@ theorem isOpen_setOf_pos_Icc_subset {U : Set ℝ} (hU : IsOpen U) :
   refine mem_nhds_iff.mpr ⟨Set.Ioo 0 omega, ?_, isOpen_Ioo, ⟨ht.1, htomega⟩⟩
   intro s hs
   exact ⟨hs.1, (Set.Icc_subset_Icc halpha.le hs.2.le).trans hsub⟩
+
+theorem exists_dense_seq_Icc {beta psiT : Real} (hbeta : beta <= psiT) :
+    exists e : Nat -> Real,
+      (forall n : Nat, e n ∈ Set.Icc beta psiT) /\
+      forall t, t ∈ Set.Icc beta psiT -> forall delta : Real, 0 < delta ->
+        exists n : Nat, |t - e n| < delta := by
+  classical
+  let X := {t : Real // t ∈ Set.Icc beta psiT}
+  have hneX : Nonempty X := ⟨⟨beta, by exact ⟨le_rfl, hbeta⟩⟩⟩
+  let eX : Nat -> X := TopologicalSpace.denseSeq X
+  have hdenseX : DenseRange eX := TopologicalSpace.denseRange_denseSeq X
+  refine ⟨fun n => (eX n).1, ?_, ?_⟩
+  · intro n
+    exact (eX n).2
+  · intro t ht delta hdelta
+    let tx : X := ⟨t, ht⟩
+    obtain ⟨n, hn⟩ := hdenseX.exists_dist_lt tx hdelta
+    refine ⟨n, ?_⟩
+    simpa [tx, eX, X, Subtype.dist_eq, Real.dist_eq] using hn
 
 end DifferentialGeometry.Topology

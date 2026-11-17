@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints
 
@@ -25,45 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [finiteE : FiniteDimensional Real E] [CompleteSpace E]
   [neZeroE : NeZero (Module.finrank Real E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
-
-section CongrLemmas
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem derivNorm_congr_left
-    [Module.Finite ℝ E]
-    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    (a : Nat) (g₁ g₂ gI gRef : SmoothRiemannianMetric I M) (x : M)
-    (h : Tensor0SBundle.metricTensorField (I := I) g₁
-      = Tensor0SBundle.metricTensorField (I := I) g₂) :
-    metricDerivNorm (I := I) a g₁ gI gRef x = metricDerivNorm (I := I) a g₂ gI gRef x := by
-  unfold metricDerivNorm metricDiffCovDerivAt
-  rw [metricCovDeriv_eq_covDerivOfField (I := I) g₁ gRef a,
-    metricCovDeriv_eq_covDerivOfField (I := I) g₂ gRef a, h]
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem supOn_congr_left
-    [Module.Finite ℝ E]
-    (K : Set M) (p : Nat) (g₁ g₂ gI gRef : SmoothRiemannianMetric I M)
-    (h : forall x, x ∈ K -> forall a : Nat, a <= p ->
-      metricDerivNorm (I := I) a g₁ gI gRef x = metricDerivNorm (I := I) a g₂ gI gRef x) :
-    metricDerivNormSupOn (I := I) K p g₁ gI gRef
-      = metricDerivNormSupOn (I := I) K p g₂ gI gRef := by
-  unfold metricDerivNormSupOn
-  congr 1
-  ext r
-  simp only [Set.mem_ofPred_eq]
-  constructor
-  · rintro ⟨a, ha, x, hx, rfl⟩
-    exact ⟨a, ha, x, hx, (h x hx a ha).symm⟩
-  · rintro ⟨a, ha, x, hx, rfl⟩
-    exact ⟨a, ha, x, hx, h x hx a ha⟩
-
-end CongrLemmas
 
 section ConvergenceField
 
@@ -281,7 +244,7 @@ noncomputable def flowMetricConvergenceData
   haveI : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace H P.M
   haveI : WeaklyLocallyCompactSpace P.M := inferInstance
   have hne : Nonempty P.M := ⟨P.basepoint⟩
-  have hd := denseIccSeq (beta := β) (psiT := ψ) hβψ
+  have hd := DifferentialGeometry.Topology.exists_dense_seq_Icc (beta := β) (psiT := ψ) hβψ
   have hAA := exists_metric_subsequence_tendsto_in_derivative_sup_norm_on_compacts_uniformly_on_time_interval (I := I) hne β ψ R
     (gSeqExt (I := I) Φ R bf hsrc htgt)
     hd.choose hd.choose_spec.1 hd.choose_spec.2

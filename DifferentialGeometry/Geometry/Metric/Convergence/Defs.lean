@@ -52,6 +52,35 @@ noncomputable def metricDerivNormSupOn
       exists x : M, x ∈ K ∧
         metricDerivNorm (I := I) a gk gInf gRef x = r}
 
+omit [FiniteDimensional Real E] [SigmaCompactSpace M] in
+theorem derivNorm_congr_left
+    [Module.Finite Real E]
+    [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
+    (a : Nat) (g₁ g₂ gI gRef : SmoothRiemannianMetric I M) (x : M)
+    (h : Tensor0SBundle.metricTensorField (I := I) g₁
+      = Tensor0SBundle.metricTensorField (I := I) g₂) :
+    metricDerivNorm (I := I) a g₁ gI gRef x = metricDerivNorm (I := I) a g₂ gI gRef x := by
+  unfold metricDerivNorm metricDiffCovDerivAt metricCovDeriv
+  rw [h]
+
+omit [FiniteDimensional Real E] [SigmaCompactSpace M] in
+theorem supOn_congr_left
+    [Module.Finite Real E]
+    (K : Set M) (p : Nat) (g₁ g₂ gI gRef : SmoothRiemannianMetric I M)
+    (h : forall x, x ∈ K -> forall a : Nat, a <= p ->
+      metricDerivNorm (I := I) a g₁ gI gRef x = metricDerivNorm (I := I) a g₂ gI gRef x) :
+    metricDerivNormSupOn (I := I) K p g₁ gI gRef
+      = metricDerivNormSupOn (I := I) K p g₂ gI gRef := by
+  unfold metricDerivNormSupOn
+  congr 1
+  ext r
+  simp only [Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨a, ha, x, hx, rfl⟩
+    exact ⟨a, ha, x, hx, (h x hx a ha).symm⟩
+  · rintro ⟨a, ha, x, hx, rfl⟩
+    exact ⟨a, ha, x, hx, h x hx a ha⟩
+
 def MetricCPConvergenceOn
     (K : Set M) (p : Nat)
     (gSeq : Nat -> SmoothRiemannianMetric I M)
@@ -81,6 +110,22 @@ structure MetricCInfConvergence
   gInf : SmoothRiemannianMetric I M
   gRef : SmoothRiemannianMetric I M
   converges : MetricCInfConvergenceOnCompacts (I := I) gSeq gInf gRef
+
+omit [SigmaCompactSpace M] in
+theorem metricDerivNorm_self_eq_zero
+    (g : SmoothRiemannianMetric I M) (a : Nat) (x : M) :
+    metricDerivNorm (I := I) a g g g x = 0 := by
+  rw [metricDerivNorm, metricDiffCovDerivAt, sub_self]
+  simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, Tensor0SBundle.MetricFiberData.inner]
+
+omit [SigmaCompactSpace M] in
+theorem metricDerivNormSupOn_self_le_zero
+    (K : Set M) (p : Nat) (g : SmoothRiemannianMetric I M) :
+    metricDerivNormSupOn (I := I) K p g g g ≤ 0 := by
+  rw [metricDerivNormSupOn]
+  exact Real.sSup_le (by
+    rintro r ⟨a, _ha, x, _hx, rfl⟩
+    rw [metricDerivNorm_self_eq_zero]) le_rfl
 
 end CheegerGromovCompactness
 end DifferentialGeometry

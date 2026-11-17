@@ -578,19 +578,6 @@ theorem metricMixedQWindow_of_evolution
     mul_le_mul_of_nonneg_left hlayer (by norm_num : (0 : Real) <= 2)
   simpa [hnorm, metricMixedQConstant] using hscaled
 
-omit [SigmaCompactSpace M] in
-theorem metricMixedZeroWindow_of_spatial
-    {K : Set M} {β ψ : Real}
-    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
-    {gRef : SmoothRiemannianMetric I M}
-    (a : Nat) (C : Real)
-    (h :
-      MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef a C) :
-    MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a 0 C := by
-  refine metricMixedWindow_of_pointwise (I := I) K β ψ gSeq gRef a 0 C ?_
-  intro i t ht x hx
-  simpa using h i t ht x hx
-
 noncomputable def metricMixedCumulativeConstant
     (D : Nat -> Nat -> Real) (p q : Nat) : Real :=
   (Finset.range (p + 1) ×ˢ Finset.range (q + 1)).sup' (by

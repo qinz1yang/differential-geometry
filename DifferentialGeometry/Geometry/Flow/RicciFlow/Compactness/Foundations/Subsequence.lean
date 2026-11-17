@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Topology.Exhaustion.Constant
@@ -379,22 +380,6 @@ end SourceSpacetimeConvergenceData
 namespace PointedCGHMaps
 
 end PointedCGHMaps
-
-theorem metricDerivNorm_self_eq_zero
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-    [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) (a : Nat) (x : M) :
-    metricDerivNorm (I := I) a g g g x = 0 := by
-  rw [metricDerivNorm, metricDiffCovDerivAt, sub_self]
-  simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, Tensor0SBundle.MetricFiberData.inner]
-
-theorem metricDerivNormSupOn_self_le_zero
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-    [IsManifold I ∞ M]
-    (K : Set M) (p : Nat) (g : SmoothRiemannianMetric I M) :
-    metricDerivNormSupOn (I := I) K p g g g ≤ 0 :=
-  metricDerivNormSupOn_le_of_forall (I := I) K p g g g 0 le_rfl
-    fun a _ x _ => by rw [metricDerivNorm_self_eq_zero]
 
 namespace PointedFlowData
 

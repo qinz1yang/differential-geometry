@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
 @[expose] public section
@@ -345,6 +347,19 @@ theorem metricMixedWindow_of_pointwise
   exact hpoint i t ht x hx
 
 omit [SigmaCompactSpace M] in
+theorem metricMixedZeroWindow_of_spatial
+    {K : Set M} {β ψ : Real}
+    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
+    {gRef : SmoothRiemannianMetric I M}
+    (a : Nat) (C : Real)
+    (h :
+      MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef a C) :
+    MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef a 0 C := by
+  refine metricMixedWindow_of_pointwise (I := I) K β ψ gSeq gRef a 0 C ?_
+  intro i t ht x hx
+  simpa using h i t ht x hx
+
+omit [SigmaCompactSpace M] in
 theorem metricMixedBoundsWindow_of_pointwise
     (K : Set M) (β ψ : Real)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
@@ -483,6 +498,69 @@ def metricFirstOrderConstant
     (2 *
       (3 * R * timeRadius +
         (3 / 2 : Real) * (Real.sqrt (Ca ^ 3) * M0)))
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Operator
+
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
+private lemma metricTensorField_eq_metricTensor0S
+    [Module.Finite Real E]
+    (g : SmoothRiemannianMetric I M) (x : M) :
+    Tensor0SBundle.metricTensorField (I := I) g x =
+      metricTensor0S (I := I) g x := by
+  ext v
+  rw [Tensor0SBundle.metricTensorField_apply, metricTensor0S_apply]
+
+omit [Module.Finite Real E] [SigmaCompactSpace M] in
+theorem exists_uniform_zero_order_metric_covariant_derivative_bound
+    [Module.Finite Real E] [IsManifold I 1 M]
+    {K : Set M} {β ψ : Real}
+    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
+    {gRef : SmoothRiemannianMetric I M}
+    (B : Real -> Real)
+    (hequiv : MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
+    (Bmax : Real) (hBmax1 : 1 <= Bmax)
+    (hBmax : forall t, t ∈ Set.Icc β ψ -> B t <= Bmax) :
+    exists C : Real, forall i : Nat, forall t, t ∈ Set.Icc β ψ -> forall z, z ∈ K ->
+      metricCovDerivNorm (I := I) 0 (gSeq i t) gRef z <= C := by
+  classical
+  let n : Real := Fintype.card (Fin (Module.finrank Real E))
+  refine ⟨Real.sqrt (Bmax ^ 2) * Real.sqrt n, fun i t ht z hz => ?_⟩
+  have hEqBt := hequiv i t ht
+  have hEqMax : MetricUniformEquivalentOn (I := I) K gRef (gSeq i t) Bmax :=
+    metricUniformEquivalentOn_of_le (I := I) hEqBt (hBmax t ht)
+  have hsymm := metricUniformEquivalentOn_symm (I := I) hEqMax
+  have hcomp := sqrt_normSq0S_le_of_metric_equiv
+    (I := I) (g := gSeq i t) (h := gRef) z 2 hBmax1
+    (fun v => (hsymm.2 z hz v)) (metricTensor0S (I := I) (gSeq i t) z)
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (gSeq i t) z
+  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) (gSeq i t) z basis
+      (Tensor0SBundle.identityInvMetric
+        (Idx := Fin (Module.finrank Real (TangentSpace I z)))) := by
+    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (gSeq i t) basis hON
+    intro a b
+    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' a b
+  have hself :
+      Tensor0SBundle.normSq0S (I := I) (gSeq i t) z 2
+          (metricTensor0S (I := I) (gSeq i t) z) = n := by
+    have hcard := normSq0S_metricTensor0S_eq_card (I := I) (gSeq i t) basis
+      (Tensor0SBundle.identityInvMetric
+        (Idx := Fin (Module.finrank Real (TangentSpace I z)))) hinv
+    have hfr : Module.finrank Real (TangentSpace I z) = Module.finrank Real E := rfl
+    rw [Fintype.card_fin, hfr] at hcard
+    simpa only [n, Fintype.card_fin] using hcard
+  have hcov :
+      metricCovDerivNorm (I := I) 0 (gSeq i t) gRef z =
+        Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z 2
+          (metricTensor0S (I := I) (gSeq i t) z)) := by
+    simp only [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField]
+    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z 2
+        (Tensor0SBundle.metricTensorField (I := I) (gSeq i t) z)) =
+      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z 2
+        (metricTensor0S (I := I) (gSeq i t) z))
+    rw [metricTensorField_eq_metricTensor0S]
+  rw [hcov]
+  exact le_trans hcomp (by rw [hself])
 
 end FixedDomain
 

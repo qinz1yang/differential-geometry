@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
@@ -309,6 +312,76 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     (mc.compSubseq φ hφ).limit = mc.limit := rfl
 
 end MetricCompactLimit
+
+section AncientWindow
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+variable [IsManifold I 1 M] [WeaklyLocallyCompactSpace M]
+
+omit [NeZero (Module.finrank Real E)] in
+theorem exists_ancient_window_subsequence
+    (hne : Nonempty M)
+    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I M)
+    (gRef : SmoothRiemannianMetric I M)
+    (hgLip : ∀ n : ℕ, ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∃ L : ℝ, 0 ≤ L ∧
+      ∀ (k : ℕ) (s : ℝ), s ∈ Set.Icc (-(n : ℝ)) 0 → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
+        ∀ a : ℕ, a ≤ p → ∀ x : M, x ∈ K →
+        metricDerivNorm (I := I) a (gSeq k s) (gSeq k t) gRef x ≤ L * |s - t|)
+    (hbdd : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ≤ 0 → ∀ q : ℕ,
+      ∀ K : Set M, IsCompact K → ∃ C : ℝ, ∀ k : ℕ, ∀ z : M, z ∈ K →
+        metricCovDerivNorm (I := I) q (gSeq (ρ k) t) gRef z ≤ C)
+    (hlow : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ≤ 0 → ∃ c : ℝ, 0 < c ∧
+      ∀ (k : ℕ) (x : M) (v : TangentSpace I x),
+        c * gRef.inner x v v ≤ (gSeq (ρ k) t).inner x v v) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n : ℕ,
+      ∃ gInf : ℝ → SmoothRiemannianMetric I M,
+        ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
+          ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
+            metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε := by
+  classical
+  refine DifferentialGeometry.Analysis.Order.exists_strictMono_forall
+    (fun n φ => ∃ gInf : ℝ → SmoothRiemannianMetric I M,
+      ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
+        ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
+          metricDerivNormSupOn (I := I) K p (gSeq (φ k) t) (gInf t) gRef < ε)
+    ?_ ?_ ?_
+  · intro n φ hφ
+    obtain ⟨e, he, hdense⟩ := DifferentialGeometry.Topology.exists_dense_seq_Icc (beta := -(n : ℝ)) (psiT := 0) (by linarith)
+    have hgLip' : ∀ K' : Set M, IsCompact K' → ∀ p : ℕ, ∃ L : ℝ, 0 ≤ L ∧
+        ∀ (k : ℕ) (s : ℝ), s ∈ Set.Icc (-(n : ℝ)) 0 → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
+          ∀ a : ℕ, a ≤ p → ∀ x : M, x ∈ K' →
+            metricDerivNorm (I := I) a (gSeq (φ k) s) (gSeq (φ k) t) gRef x ≤ L * |s - t| := by
+      intro K' hK' p
+      obtain ⟨L, hL, hLb⟩ := hgLip n K' hK' p
+      exact ⟨L, hL, fun k s hs t ht a ha x hx => hLb (φ k) s hs t ht a ha x hx⟩
+    have hbdd' : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
+        ∀ q : ℕ, ∀ K' : Set M, IsCompact K' → ∃ C : ℝ, ∀ k : ℕ, ∀ z : M, z ∈ K' →
+          metricCovDerivNorm (I := I) q (gSeq ((φ ∘ ρ) k) t) gRef z ≤ C :=
+      fun ρ hρ t ht q K' hK' => hbdd (φ ∘ ρ) (hφ.comp hρ) t ht.2 q K' hK'
+    have hlow' : ∀ (ρ : ℕ → ℕ), StrictMono ρ → ∀ t : ℝ, t ∈ Set.Icc (-(n : ℝ)) 0 →
+        ∃ c : ℝ, 0 < c ∧ ∀ (k : ℕ) (x : M) (v : TangentSpace I x),
+          c * gRef.inner x v v ≤ (gSeq ((φ ∘ ρ) k) t).inner x v v :=
+      fun ρ hρ t ht => hlow (φ ∘ ρ) (hφ.comp hρ) t ht.2
+    obtain ⟨ψ, hψ, gInf, hconv⟩ :=
+      exists_metric_subsequence_tendsto_in_derivative_sup_norm_on_compacts_uniformly_on_time_interval
+        (I := I) hne (-(n : ℝ)) 0 gRef (fun k => gSeq (φ k)) e he hdense hgLip' hbdd' hlow'
+    exact ⟨ψ, hψ, gInf, hconv⟩
+  · intro n φ ψ hψ hP
+    obtain ⟨gInf, hgInf⟩ := hP
+    refine ⟨gInf, fun K hK p ε hε => ?_⟩
+    obtain ⟨k0, hk0⟩ := hgInf K hK p ε hε
+    exact ⟨k0, fun k hk t ht => hk0 (ψ k) (le_trans hk (hψ.id_le k)) t ht⟩
+  · intro n φ m hP
+    obtain ⟨gInf, hgInf⟩ := hP
+    refine ⟨gInf, fun K hK p ε hε => ?_⟩
+    obtain ⟨k0, hk0⟩ := hgInf K hK p ε hε
+    refine ⟨k0 + m, fun k hk t ht => ?_⟩
+    have hmk : m ≤ k := by omega
+    have hval := hk0 (k - m) (by omega) t ht
+    simpa only [Nat.sub_add_cancel hmk] using hval
+
+end AncientWindow
 
 end CheegerGromovCompactness
 end DifferentialGeometry
