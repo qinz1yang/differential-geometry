@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Topology.Manifold.SmallTransport
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 
@@ -14,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory
+open DifferentialGeometry DifferentialGeometry.Manifold Set MeasureTheory DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff

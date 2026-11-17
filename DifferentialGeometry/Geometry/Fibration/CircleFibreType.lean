@@ -72,7 +72,7 @@ theorem nonempty_homeomorph_circleLevel_circle (P : LocalChartAtlas X g hmetric 
   let c := P.circle.chart i.1 hj
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)
   have hc : c.center = i.1 := hc0
-  have hz : a ∈ planeBallOpens 100 := mem_planeBallOpens_iff.mpr ha
+  have hz : a ∈ normedBallOpens (F := ℝ²) 100 := mem_normedBallOpens_iff.mpr ha
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
   have hmem : ∀ x : X, x ∈ @ball X mX.toPseudoMetricSpace i.1 (200 * ρ i.1) ↔
       x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by

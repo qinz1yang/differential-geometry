@@ -2,12 +2,13 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CompactBounds
 public import DifferentialGeometry.Analysis.Calculus.UniformInversePowerBounds
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u

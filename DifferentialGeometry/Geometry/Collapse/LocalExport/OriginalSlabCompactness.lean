@@ -31,9 +31,9 @@ theorem isCompact_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     IsCompact {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} := by
   set f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord
     c.contMDiffOn_coord.continuousOn 100
-  have hK : IsCompact {z : planeBallOpens 100 | ‖(z : ℝ²)‖ ≤ a} := by
+  have hK : IsCompact {z : normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a} := by
     rw [Subtype.isCompact_iff]
-    have himg : Subtype.val '' {z : planeBallOpens 100 | ‖(z : ℝ²)‖ ≤ a} = closedBall 0 a := by
+    have himg : Subtype.val '' {z : normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a} = closedBall 0 a := by
       ext w
       constructor
       · rintro ⟨z, hz, rfl⟩
@@ -41,10 +41,10 @@ theorem isCompact_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
         exact hz
       · intro hw
         rw [mem_closedBall, dist_zero_right] at hw
-        exact ⟨⟨w, mem_planeBallOpens_iff.mpr (hw.trans_lt ha)⟩, hw, rfl⟩
+        exact ⟨⟨w, mem_normedBallOpens_iff.mpr (hw.trans_lt ha)⟩, hw, rfl⟩
     rw [himg]
     exact isCompact_closedBall 0 a
-  have heq : Subtype.val '' (f ⁻¹' {z : planeBallOpens 100 | ‖(z : ℝ²)‖ ≤ a}) =
+  have heq : Subtype.val '' (f ⁻¹' {z : normedBallOpens (F := ℝ²) 100 | ‖(z : ℝ²)‖ ≤ a}) =
       {x | x ∈ ball c.center 200 ∧ ‖c.coord x‖ ≤ a} := by
     ext x
     constructor
@@ -73,7 +73,7 @@ theorem coord_image_closedSlab (c : CircleChart I M) {a : ℝ} (ha : a < 100) :
     exact hx.2
   · intro hw
     rw [mem_closedBall, dist_zero_right] at hw
-    obtain ⟨u, hu⟩ := c.surjective ⟨w, mem_planeBallOpens_iff.mpr (hw.trans_lt ha)⟩
+    obtain ⟨u, hu⟩ := c.surjective ⟨w, mem_normedBallOpens_iff.mpr (hw.trans_lt ha)⟩
     have hu' : c.coord u.1 = w := congrArg Subtype.val hu
     exact ⟨u.1, ⟨u.2.1, by rw [hu']; exact hw⟩, hu'⟩
 

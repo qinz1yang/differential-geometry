@@ -35,21 +35,21 @@ theorem CircleChart.exists_section (c : CircleChart I M) {R : ℝ} (hR : 0 < R)
       ∀ a, c.coord (sec a) = a ∧ sec a ∈ ball c.center 200 := by
   let _ := regularFiberChartedSpace
     (diskPreimageMap (ball c.center 200) isOpen_ball c.coord c.contMDiffOn_coord.continuousOn 100)
-    (⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩ : planeBallOpens 100)
+    (⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩ : normedBallOpens (F := ℝ²) 100)
     (contMDiff_diskPreimageMap isOpen_ball c.contMDiffOn_coord 100)
     (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball c.contMDiffOn_coord c.rank 100 x)
   obtain ⟨hy, Θ, hΘ, -⟩ := c.trivial R hR hRr
-  obtain ⟨x₀, hx₀⟩ := c.surjective ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
-  have hmem : ∀ a : ball (0 : ℝ²) R, (a : ℝ²) ∈ planeBallOpens 100 := fun a =>
-    mem_planeBallOpens_iff.mpr (by have := mem_ball_zero_iff.mp a.2; linarith)
-  let ι : ball (0 : ℝ²) R → planeBallInner 100 R := fun a =>
-    ⟨⟨a, hmem a⟩, mem_planeBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
+  obtain ⟨x₀, hx₀⟩ := c.surjective ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
+  have hmem : ∀ a : ball (0 : ℝ²) R, (a : ℝ²) ∈ normedBallOpens (F := ℝ²) 100 := fun a =>
+    mem_normedBallOpens_iff.mpr (by have := mem_ball_zero_iff.mp a.2; linarith)
+  let ι : ball (0 : ℝ²) R → normedBallInner (F := ℝ²) 100 R := fun a =>
+    ⟨⟨a, hmem a⟩, mem_normedBallInner_iff.mpr (mem_ball_zero_iff.mp a.2)⟩
   have hι : Continuous ι :=
     (continuous_subtype_val.subtype_mk _).subtype_mk _
   refine ⟨fun a => ((Θ (⟨x₀, hx₀⟩, ι a)).1 : M), ?_, fun a => ⟨?_, ?_⟩⟩
   · exact continuous_subtype_val.comp (continuous_subtype_val.comp
       (Θ.continuous.comp (continuous_const.prodMk hι)))
-  · exact congrArg (fun z : planeBallOpens 100 => (z : ℝ²)) (hΘ (⟨x₀, hx₀⟩, ι a))
+  · exact congrArg (fun z : normedBallOpens (F := ℝ²) 100 => (z : ℝ²)) (hΘ (⟨x₀, hx₀⟩, ι a))
   · exact ((Θ (⟨x₀, hx₀⟩, ι a)).1).2.1
 
 variable [SigmaCompactSpace M]

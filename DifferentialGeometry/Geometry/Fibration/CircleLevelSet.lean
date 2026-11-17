@@ -80,7 +80,7 @@ theorem isConnected_circleLevel (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ
   let c := P.circle.chart i.1 hj
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)
   have hc : c.center = i.1 := hc0
-  have hz : a ∈ planeBallOpens 100 := mem_planeBallOpens_iff.mpr ha
+  have hz : a ∈ normedBallOpens (F := ℝ²) 100 := mem_normedBallOpens_iff.mpr ha
   have hf := (c.fibres ⟨a, hz⟩).2
   have him := hf.image Subtype.val continuous_subtype_val.continuousOn
   convert him using 1

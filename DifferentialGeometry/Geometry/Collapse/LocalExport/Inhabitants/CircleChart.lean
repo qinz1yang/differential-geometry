@@ -62,14 +62,14 @@ abbrev circleModelDomain : TopologicalSpace.Opens CircleModel :=
     (Prod.fst : CircleModel → EuclideanSpace ℝ (Fin 2))
       circleModel_fst_smooth.continuous.continuousOn 100
 
-def circleModelProjection : circleModelDomain → planeBallOpens 100 :=
+def circleModelProjection : circleModelDomain → normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100 :=
   diskPreimageMap (ball (0, (1 : Circle)) 200) isOpen_ball Prod.fst
     circleModel_fst_smooth.continuous.continuousOn 100
 
-def circleModelProductHomeomorph : circleModelDomain ≃ₜ (planeBallOpens 100 × Circle) where
+def circleModelProductHomeomorph : circleModelDomain ≃ₜ (normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100 × Circle) where
   toFun x := (circleModelProjection x, x.val.2)
   invFun p := ⟨(p.1.val, p.2),
-    ⟨circleModel_mem_ball p.1.val p.2 (mem_planeBallOpens_iff.mp p.1.property),
+    ⟨circleModel_mem_ball p.1.val p.2 (mem_normedBallOpens_iff.mp p.1.property),
       p.1.property⟩⟩
   left_inv _x := rfl
   right_inv _p := rfl
@@ -85,7 +85,7 @@ theorem circleModelProjection_surjective : Surjective circleModelProjection := b
   intro z
   exact ⟨circleModelProductHomeomorph.symm (z, 1), rfl⟩
 
-theorem circleModelProjection_fibres (z : planeBallOpens 100) :
+theorem circleModelProjection_fibres (z : normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100) :
     IsCompact (circleModelProjection ⁻¹' {z}) ∧
       IsConnected (circleModelProjection ⁻¹' {z}) := by
   refine ⟨circleModelProjection_proper.isCompact_preimage isCompact_singleton, ?_⟩
@@ -151,7 +151,7 @@ theorem standardCircleChart_dimension :
 theorem standardCircleChart_fibre :
     let f := diskPreimageMap (ball standardCircleChart.center 200) isOpen_ball
       standardCircleChart.coord standardCircleChart.contMDiffOn_coord.continuousOn 100
-    let z : planeBallOpens 100 := ⟨0, by simp [planeBallOpens]⟩
+    let z : normedBallOpens (F := EuclideanSpace ℝ (Fin 2)) 100 := ⟨0, by simp [normedBallOpens]⟩
     let instFibre := DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace f z
       standardCircleChart.contMDiff_restrict
       (fun x _hx => standardCircleChart.surjective_mfderiv_restrict x)

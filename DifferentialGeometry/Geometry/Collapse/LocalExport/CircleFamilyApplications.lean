@@ -36,7 +36,7 @@ theorem nonempty_circle_diffeomorph (F : CircleFamily I X ρ hρ β)
     (hdim : Module.finrank ℝ E = 3) {j : X} (hj : j ∈ F.centres) :
     let c := F.chart j hj
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-    ∀ z : planeBallOpens 100,
+    ∀ z : normedBallOpens (F := ℝ²) 100,
       let f := diskPreimageMap (ball c.center 200) isOpen_ball c.coord
         c.contMDiffOn_coord.continuousOn 100
       letI := regularFiberChartedSpace f z

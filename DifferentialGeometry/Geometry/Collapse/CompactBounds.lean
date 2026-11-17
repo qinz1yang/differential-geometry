@@ -2,12 +2,13 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeGrowth
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Collapse MeasureTheory
+open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Collapse MeasureTheory DifferentialGeometry.Topology.ThreeManifold
 open scoped Bundle ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 

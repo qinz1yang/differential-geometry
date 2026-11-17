@@ -60,7 +60,7 @@ theorem isConnected_circleLevel_of_localCover
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
   have hc : c.center = j := hc0
-  have hz : a ∈ planeBallOpens 100 := mem_planeBallOpens_iff.mpr ha
+  have hz : a ∈ normedBallOpens (F := ℝ²) 100 := mem_normedBallOpens_iff.mpr ha
   have hf := (c.fibres ⟨a, hz⟩).2
   have him := hf.image Subtype.val continuous_subtype_val.continuousOn
   convert him using 1

@@ -37,7 +37,7 @@ theorem circleFiber_local_model_circle (g : SmoothRiemannianMetric I M) (hEnorm 
     (hrank : ∀ x ∈ ball p 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x))
     (hlip : LipschitzOnWith 2 η (ball p 200)) (hp : η p = 0)
     (h102 : ∀ x ∈ ball p 200, ‖η x‖ < 100 → x ∈ ball p 102)
-    (h2 : ∀ x ∈ ball p 200, η x = 0 → x ∈ ball p 2) (z : planeBallOpens 100) :
+    (h2 : ∀ x ∈ ball p 200, η x = 0 → x ∈ ball p 2) (z : normedBallOpens (F := ℝ²) 100) :
     let f := diskPreimageMap (ball p 200) isOpen_ball η hη.continuousOn 100
     letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
       (fun x _ ↦ surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)

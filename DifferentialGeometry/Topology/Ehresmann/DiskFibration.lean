@@ -63,7 +63,7 @@ theorem diskPreimageMap_coe (W : Set M) (hW : IsOpen W) (η : M → F) (hη : Co
   rfl
 
 omit [NormedSpace ℝ F] in
-theorem continuous_diskPreimageMap (W : Set M) (hW : IsOpen W) {η : M → F}
+theorem continuous_diskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → F}
     (hη : ContinuousOn η W) (r : ℝ) :
     Continuous (diskPreimageMap W hW η hη r) :=
   (hη.comp_continuous continuous_subtype_val (fun x => x.2.1)).subtype_mk _
@@ -73,7 +73,7 @@ theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η 
     (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
     (hencl : ∀ x ∈ W, ‖η x‖ < r → x ∈ K) : IsProperMap (diskPreimageMap W hW η hη r) := by
   rw [_root_.isProperMap_iff_isCompact_preimage]
-  refine ⟨continuous_diskPreimageMap W hW hη r, fun C hC => ?_⟩
+  refine ⟨continuous_diskPreimageMap hW hη r, fun C hC => ?_⟩
   set f := diskPreimageMap W hW η hη r
   have hC' : IsCompact (Subtype.val '' C : Set F) := hC.image continuous_subtype_val
   have himage : Subtype.val '' (f ⁻¹' C) = K ∩ η ⁻¹' (Subtype.val '' C) := by
@@ -160,7 +160,7 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
             change IsOpen (diskPreimageMap W hW η hη.continuousOn r ⁻¹'
               (planeBallInner r R : Set (planeBallOpens r)))
             exact (planeBallInner r R).isOpen.preimage
-              (continuous_diskPreimageMap W hW hη.continuousOn r)⟩
+              (continuous_diskPreimageMap hW hη.continuousOn r)⟩
         ∃ (hy : y₀ ∈ planeBallInner r R) (Θ : Diffeomorph
             (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
             ({x // f x = y₀} × planeBallInner r R) U ∞),
@@ -282,7 +282,7 @@ theorem planeDiskPreimageMap_coe (W : Set M) (hW : IsOpen W) (η : M → ℝ²) 
 theorem continuous_planeDiskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
     (hη : ContinuousOn η W) (r : ℝ) :
     Continuous (planeDiskPreimageMap W hW η hη r) :=
-  continuous_diskPreimageMap W hW hη r
+  continuous_diskPreimageMap hW hη r
 
 theorem isProperMap_planeDiskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ²}
     (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)

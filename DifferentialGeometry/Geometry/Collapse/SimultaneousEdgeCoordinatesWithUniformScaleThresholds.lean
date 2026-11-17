@@ -114,20 +114,20 @@ theorem eventually_simultaneous_local_cover_with_edge_coordinates_and_uniform_sc
                 (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
                 (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
                 ∀ R (hR : 0 < R) (hRr : R < 100),
-                  let y₀ : planeBallOpens 100 := ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
+                  let y₀ : normedBallOpens (F := ℝ²) 100 := ⟨0, zero_mem_normedBallOpens (hR.trans hRr)⟩
                   letI := regularFiberChartedSpace f y₀
                     (contMDiff_diskPreimageMap isOpen_ball hη 100)
                     (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
                   let U : TopologicalSpace.Opens
                       (diskPreimageOpens (ball p 200) isOpen_ball η hη.continuousOn 100) :=
-                    ⟨f ⁻¹' planeBallInner 100 R,
-                      (planeBallInner 100 R).isOpen.preimage
+                    ⟨f ⁻¹' normedBallInner (F := ℝ²) 100 R,
+                      (normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                         (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-                  ∃ (hy : y₀ ∈ planeBallInner 100 R) (Θ : Diffeomorph
+                  ∃ (hy : y₀ ∈ normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                       (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                      ({x // f x = y₀} × planeBallInner 100 R) U ∞),
+                      ({x // f x = y₀} × normedBallInner (F := ℝ²) 100 R) U ∞),
                     (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-              (Module.finrank ℝ E = 3 → ∀ z : planeBallOpens 100,
+              (Module.finrank ℝ E = 3 → ∀ z : normedBallOpens (F := ℝ²) 100,
                 let f := diskPreimageMap (ball p 200) isOpen_ball η hη.continuousOn 100
                 letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
                   (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
