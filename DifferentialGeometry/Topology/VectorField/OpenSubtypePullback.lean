@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+public import DifferentialGeometry.Topology.VectorField.Transport
 
 @[expose] public section
 
@@ -42,5 +43,30 @@ theorem mpullback_openSubtype (U : TopologicalSpace.Opens M) (hU : Nonempty U)
   change (ContinuousLinearEquiv.refl ℝ E).toContinuousLinearMap.inverse (V x.val) = V x.val
   rw [ContinuousLinearMap.inverse_equiv]
   rfl
+
+
+section Restriction
+
+variable [IsManifold I ∞ M]
+
+theorem contMDiffOn_restrict_tangentSection (U : TopologicalSpace.Opens M)
+    {V : (x : M) → TangentSpace I x} {O : Set M} (hO : IsOpen O)
+    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) O) :
+    ContMDiffOn I I.tangent ∞ (fun x : U => (⟨x, V x⟩ : TangentBundle I U))
+      (Subtype.val ⁻¹' O) := by
+  intro x hx
+  let f := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U ⟨x⟩
+  have hfx : f x = (x : M) := rfl
+  have hVx : ContMDiffAt I I.tangent ∞ (fun y => (⟨y, V y⟩ : TangentBundle I M)) (f x) := by
+    rw [hfx]
+    exact hV.contMDiffAt (hO.mem_nhds hx)
+  have h := DifferentialGeometry.VectorField.contMDiffAt_mpullback_partialDiffeomorph f
+    (by simp) (x := x) (by simp [f]) hVx
+  refine (h.congr_of_eventuallyEq ?_).contMDiffWithinAt
+  exact Filter.Eventually.of_forall fun y => congrArg
+    (fun v : TangentSpace I y => (⟨y, v⟩ : TangentBundle I U))
+    (DifferentialGeometry.Manifold.mpullback_openSubtype I U ⟨x⟩ V y).symm
+
+end Restriction
 
 end DifferentialGeometry.Manifold

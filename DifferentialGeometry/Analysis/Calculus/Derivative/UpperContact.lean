@@ -91,6 +91,76 @@ theorem limsup_right_slope_dist_le_of_upper_contact
   have hse : slope (fun u => ρ u (x u) (y u)) τ s < e := by linarith
   exact ((EReal.coe_lt_coe_iff.mpr hse).trans hez).le
 
+
+theorem right_slope_le_of_upper_contact
+    {F L : ℝ → ℝ} {t₀ variation : ℝ} {a b : ℝ} (ht₀ : t₀ ∈ Ico a b)
+    (hderiv : HasDerivWithinAt F variation (Icc a b) t₀)
+    (hle : ∀ t ∈ Icc a b, L t ≤ F t) (heq : L t₀ = F t₀) :
+    ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t₀ + h ≤ b →
+      (L (t₀ + h) - L t₀) / h ≤ variation + epsilon := by
+  intro epsilon hepsilon
+  let G : ℝ → ℝ := fun t => if t ≤ t₀ then F t₀ + variation * (t - t₀) else F t
+  have hFIoi : HasDerivWithinAt F variation (Ioi t₀) t₀ := by
+    refine hderiv.mono_of_mem_nhdsWithin (mem_of_superset (Ioo_mem_nhdsGT ht₀.2) ?_)
+    intro t ht
+    exact ⟨le_trans ht₀.1 ht.1.le, ht.2.le⟩
+  have hright : HasDerivWithinAt G variation (Ioi t₀) t₀ := by
+    refine hFIoi.congr ?_ ?_
+    · intro t ht
+      have ht' : ¬ t ≤ t₀ := not_le_of_gt (show t₀ < t from ht)
+      simp [G, ht']
+    · simp [G]
+  have hlin : HasDerivAt (fun t : ℝ => F t₀ + variation * (t - t₀)) variation t₀ := by
+    have h1 : HasDerivAt (fun t : ℝ => t - t₀) 1 t₀ :=
+      (hasDerivAt_id t₀).sub_const t₀
+    have h2 : HasDerivAt (fun t : ℝ => variation * (t - t₀)) (variation * 1) t₀ :=
+      h1.const_mul variation
+    have h3 : HasDerivAt (fun t : ℝ => F t₀ + variation * (t - t₀))
+        (0 + variation * 1) t₀ :=
+      (hasDerivAt_const (x := t₀) (c := F t₀)).add h2
+    simpa using h3
+  have hleft : HasDerivWithinAt G variation (Iic t₀) t₀ := by
+    refine hlin.hasDerivWithinAt.congr ?_ ?_
+    · intro t ht
+      have ht' : t ≤ t₀ := ht
+      simp [G, ht']
+    · simp [G]
+  have hG : HasDerivAt G variation t₀ := by
+    have h := hleft.union hright
+    simpa [Iic_union_Ioi] using h
+  have hleG : ∀ᶠ t in 𝓝[>] t₀, L t ≤ G t := by
+    filter_upwards [Ioo_mem_nhdsGT ht₀.2] with t ht
+    have hGt : G t = F t := by
+      have ht' : ¬ t ≤ t₀ := not_le_of_gt (show t₀ < t from ht.1)
+      simp [G, ht']
+    rw [hGt]
+    exact hle t ⟨le_trans ht₀.1 ht.1.le, ht.2.le⟩
+  have heqG : L t₀ = G t₀ := by
+    rw [heq]
+    simp [G]
+  have hlimsup :=
+    DifferentialGeometry.Analysis.limsup_right_slope_le_of_upper_contact hG hleG heqG
+  have hev : ∀ᶠ t in 𝓝[>] t₀,
+      (slope L t₀ t : EReal) < ((variation + epsilon / 2 : ℝ) : EReal) := by
+    refine (limsup_le_iff (x := (variation : EReal))).mp hlimsup
+      ((variation + epsilon / 2 : ℝ) : EReal) ?_
+    rw [EReal.coe_lt_coe_iff]
+    linarith
+  obtain ⟨delta, hdelta, hdelta'⟩ :=
+    Metric.eventually_nhds_iff.mp (eventually_nhdsWithin_iff.mp hev)
+  refine ⟨delta, hdelta, fun h hh hb => ?_⟩
+  have hdist : dist (t₀ + h) t₀ < delta := by
+    rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos hh.1]
+    exact hh.2
+  have hmem : t₀ + h ∈ Ioi t₀ := by simpa using hh.1
+  have hsl : slope L t₀ (t₀ + h) = (L (t₀ + h) - L t₀) / h := by
+    rw [slope_def_field, add_sub_cancel_left]
+  have hlt := hdelta' hdist hmem
+  rw [hsl] at hlt
+  have hreal : (L (t₀ + h) - L t₀) / h < variation + epsilon / 2 :=
+    EReal.coe_lt_coe_iff.mp hlt
+  linarith
+
 end DifferentialGeometry.Analysis
 
 end

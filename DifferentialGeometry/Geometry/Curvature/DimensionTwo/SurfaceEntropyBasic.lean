@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import Mathlib.Algebra.Order.Field.Pi
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -81,6 +82,34 @@ theorem surfaceArea_scaleMetric
   unfold surfaceArea
   rw [surfaceVolume_scaleMetric g hdim c hc, measureReal_ennreal_smul_apply,
     ENNReal.toReal_ofReal hc.le]
+
+
+section Pullback
+
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+  [T2Space N] [CompactSpace N] [I.Boundaryless]
+
+private local instance : MeasurableSpace N := borel N
+private local instance : BorelSpace N := ⟨rfl⟩
+private local instance : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
+
+omit [CompleteSpace E] in
+theorem integral_pullbackMetric_comp
+    (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) (f : N → ℝ) :
+    (∫ x, f (Phi x)
+      ∂(riemannianVolumeMeasure (I := I) (M := M) (Diffeomorph.pullbackMetric g Phi))) =
+      ∫ y, f y ∂(riemannianVolumeMeasure (I := I) (M := N) g) :=
+  (Geometry.Riemannian.VolumeComparison.measurePreserving_riemannianVolume_pullback g Phi).integral_comp
+    Phi.toHomeomorph.measurableEmbedding f
+
+omit [CompleteSpace E] in
+theorem surfaceArea_pullbackMetric
+    (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
+    surfaceArea (Diffeomorph.pullbackMetric g Phi) = surfaceArea g := by
+  have h := integral_pullbackMetric_comp g Phi (fun _ => (1 : ℝ))
+  simpa only [integral_const, smul_eq_mul, mul_one, surfaceArea] using h
+
+end Pullback
 
 end DifferentialGeometry.Geometry.Curvature
 

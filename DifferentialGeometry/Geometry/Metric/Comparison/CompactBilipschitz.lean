@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
@@ -20,7 +23,7 @@ noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff ENNReal
+open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
 
@@ -99,5 +102,37 @@ theorem exists_uniform_diam_volume_of_bilipschitz [CompactSpace M] [ConnectedSpa
   · exact riemannianEDistOf_le_of_inner_le_mul gRef g hΛ (fun z w => (hg z w).1) hd x y
   · exact ofReal_le_riemannianVolumeMeasure_univ_of_inner_le_mul gRef g hΛ
       (fun z w => (hg z w).2) hvol
+
+
+section Diffeomorph
+
+variable [CompactSpace M]
+
+omit [SigmaCompactSpace M] in
+theorem exists_riemannianEDistOf_diffeomorph_le
+    (g : SmoothRiemannianMetric I M) (Phi : M ≃ₘ⟮I, I⟯ M) :
+    ∃ L : ℝ≥0, ∀ x y : M,
+      riemannianEDistOf g (Phi x) (Phi y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y := by
+  obtain ⟨c, hc, hlow⟩ := DifferentialGeometry.metric_lower_on (I := I) (M := M)
+    (K := Set.univ) isCompact_univ g (Diffeomorph.pullbackMetricCross g Phi)
+  have hquad : ∀ x (v : TangentSpace I x),
+      g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v) ≤
+        c⁻¹ * g.inner x v v := by
+    intro x v
+    have h1 : c * g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v) ≤
+        g.inner x v v := by
+      have h := hlow x (Set.mem_univ x) v
+      rwa [Diffeomorph.pullbackMetricCross_inner] at h
+    calc g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v)
+        = c⁻¹ * (c * g.inner (Phi x) (mfderiv I I Phi x v) (mfderiv I I Phi x v)) := by
+          field_simp
+      _ ≤ c⁻¹ * g.inner x v v := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hc.le)
+  refine ⟨Real.toNNReal (Real.sqrt c⁻¹), fun x y => ?_⟩
+  have h := DifferentialGeometry.Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph g g Phi Phi.isLocalDiffeomorph
+    (inv_pos.mpr hc) hquad x y
+  rw [← ENNReal.ofNNReal_toNNReal (Real.sqrt c⁻¹)] at h
+  exact h
+
+end Diffeomorph
 
 end DifferentialGeometry

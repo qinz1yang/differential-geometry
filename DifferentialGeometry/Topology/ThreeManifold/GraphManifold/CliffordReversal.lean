@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.RingTheory.TotallySplit
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -238,13 +239,6 @@ theorem seamReflection_halfCollarHeight_zero (t : Torus) :
   change (t, -halfZero.val 0) = (t, halfZero.val 0)
   rw [show halfZero.val 0 = 0 from rfl, neg_zero]
 
-theorem mfderiv_cliffordSeam_congr (y₁ y₂ : Torus × ℝ) (h : y₁ = y₂)
-    (w : TangentSpace signedCollarModel y₁) :
-    mfderiv signedCollarModel (𝓡 3) cliffordSeam.{u} y₁ w =
-      mfderiv signedCollarModel (𝓡 3) cliffordSeam.{u} y₂ w := by
-  subst h
-  rfl
-
 theorem mfderiv_cliffordFold_leftCollar_apply (t : Torus)
     (v : TangentSpace halfCollarModel ((t, halfZero) : Torus × EuclideanHalfSpace 1)) :
     mfderiv (𝓡∂ 3) (𝓡 3) cliffordFold (cliffordLeftCollar.{u} (t, halfZero))
@@ -275,7 +269,8 @@ theorem mfderiv_cliffordFold_leftCollar_apply (t : Torus)
   rw [cliffordFold_cliffordLeftCollar] at e1
   exact ((e1.symm.trans e2).trans (congrArg (mfderiv signedCollarModel (𝓡 3) cliffordSeam
     (seamReflection (halfCollarHeight (t, halfZero)))) e3)).trans
-      (mfderiv_cliffordSeam_congr _ _ (seamReflection_halfCollarHeight_zero t) _)
+      (DFunLike.congr_fun (mfderiv_congr_point (f := cliffordSeam.{u})
+        (seamReflection_halfCollarHeight_zero t)) _)
 
 theorem mfderiv_cliffordFold_rightCollar_apply (t : Torus)
     (v : TangentSpace halfCollarModel ((t, halfZero) : Torus × EuclideanHalfSpace 1)) :

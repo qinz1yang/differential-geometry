@@ -1057,48 +1057,6 @@ def toRicciPinchingWeakMaximumPrincipleAssumptions
 
 end RicciPinchingFlowWeakMaximumPrincipleAssumptions
 
-theorem ricci_nonneg_weak_maximum_principle_of_hypotheses
-    {G : Real -> SmoothRiemannianMetric I M}
-    {Ric : TwoTensorFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
-    {N : TwoTensorReaction (I := I) (M := M)}
-    {nabla2Ric : TensorNabla2Family (I := I) (M := M)}
-    {nablaRic : TensorNabla1Family (I := I) (M := M)}
-    {T : Real}
-    (hreg : TensorWeakMaximumPrincipleRegularityOn (I := I) (M := M) G Ric X N T)
-    (hparabolic : TensorParabolicSupersolutionWithDriftOn
-      (I := I) (M := M) G Ric X N nabla2Ric nablaRic T)
-    (hnull : TensorNullEigenvectorCondition (I := I) (M := M) G N (Set.Icc 0 T))
-    (hinit : TwoTensorFamilyNonnegativeAtTime (I := I) (M := M) Ric 0) :
-    TwoTensorFamilyNonnegativeOn (I := I) (M := M) Ric (Set.Icc 0 T) := by
-  exact hamilton_tensor_weak_maximum_principle (I := I) (M := M) (G := G) (S := Ric)
-    (X := X) (N := N) (nabla2S := nabla2Ric) (nablaS := nablaRic)
-    hreg hparabolic hnull hinit
-
-theorem ricci_nonneg_weak_maximum_principle
-    [I.Boundaryless] [T2Space M]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    [ContMDiffVectorBundle (∞ : WithTop ℕ∞) E (TangentSpace I : M -> Type _) I]
-    {G : Real -> SmoothRiemannianMetric I M}
-    {Ric : TwoTensorFamily (I := I) (M := M)}
-    {RicSec : TwoTensorSecFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
-    {N : TwoTensorReaction (I := I) (M := M)}
-    {cov : Real -> CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {nablaRic : TensorNabla1SecFamily (I := I) (M := M)}
-    {nabla2Ric : TensorNabla2SecFamily (I := I) (M := M)}
-    {T : Real}
-    (hRic :
-      twoTensorSecToFamily (I := I) (M := M) RicSec = Ric)
-    (data : TensorWeakMaximumPrincipleAssumptions (I := I) (M := M)
-      G RicSec X N cov nablaRic nabla2Ric T) :
-    TwoTensorFamilyNonnegativeOn (I := I) (M := M) Ric (Set.Icc 0 T) := by
-  have hsec :
-      TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-        (twoTensorSecToFamily (I := I) (M := M) RicSec) (Set.Icc 0 T) :=
-    tensor_weak_maximum_principle (I := I) (M := M) data
-  simpa [hRic] using hsec
-
 theorem ricci_nonnegative_of_weak_maximum_principle_assumptions
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]

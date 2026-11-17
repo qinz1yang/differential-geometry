@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.PushedCollarMargin
 public import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.VectorField.Transport
 
 @[expose] public section
@@ -24,63 +25,6 @@ open DifferentialGeometry.Geometry.Operator
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Restriction
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
-
-theorem contMDiffOn_restrict_tangentSection (U : TopologicalSpace.Opens X)
-    {V : (x : X) → TangentSpace I x} {O : Set X} (hO : IsOpen O)
-    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I X)) O) :
-    ContMDiffOn I I.tangent ∞ (fun x : U => (⟨x, V x⟩ : TangentBundle I U))
-      (Subtype.val ⁻¹' O) := by
-  intro x hx
-  let f := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U ⟨x⟩
-  have hfx : f x = (x : X) := rfl
-  have hVx : ContMDiffAt I I.tangent ∞ (fun y => (⟨y, V y⟩ : TangentBundle I X)) (f x) := by
-    rw [hfx]
-    exact hV.contMDiffAt (hO.mem_nhds hx)
-  have h := DifferentialGeometry.VectorField.contMDiffAt_mpullback_partialDiffeomorph f
-    (by simp) (x := x) (by simp [f]) hVx
-  refine (h.congr_of_eventuallyEq ?_).contMDiffWithinAt
-  exact Filter.Eventually.of_forall fun y => congrArg
-    (fun v : TangentSpace I y => (⟨y, v⟩ : TangentBundle I U))
-    (DifferentialGeometry.Manifold.mpullback_openSubtype I U ⟨x⟩ V y).symm
-
-omit [IsManifold I ∞ X] in
-theorem restrict_local_defining_functions (U : TopologicalSpace.Opens X) {D : Set X}
-    (V : (x : X) → TangentSpace I x)
-    (hdef : ∀ q ∈ frontier D, ∃ L : Set X, IsOpen L ∧ q ∈ L ∧ ∃ f : X → ℝ,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ D ∩ L = {x | f x ≤ 0} ∩ L ∧
-        0 < mvfderiv (I := I) f q (V q)) :
-    ∀ q ∈ frontier (Subtype.val ⁻¹' D : Set U), ∃ L : Set U, IsOpen L ∧ q ∈ L ∧
-      ∃ f : U → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧
-        (Subtype.val ⁻¹' D : Set U) ∩ L = {x | f x ≤ 0} ∩ L ∧
-        0 < mvfderiv (I := I) f q (V q) := by
-  intro q hq
-  have hqN : (q : X) ∈ frontier D := continuous_subtype_val.frontier_preimage_subset D hq
-  obtain ⟨L, hL, hqL, f, hf, hDL, hpos⟩ := hdef q hqN
-  refine ⟨Subtype.val ⁻¹' L, hL.preimage continuous_subtype_val, hqL, f ∘ Subtype.val,
-    hf.comp contMDiff_subtype_val.contMDiffOn (fun x hx => hx), ?_, ?_⟩
-  · ext x
-    have h := congrArg (fun s : Set X => (x : X) ∈ s) hDL
-    simp only [mem_inter_iff, eq_iff_iff] at h
-    simp only [mem_inter_iff, mem_preimage, Function.comp_apply]
-    exact h
-  · have hfd : MDifferentiableAt I 𝓘(ℝ, ℝ) f (q : X) :=
-      (hf.contMDiffAt (hL.mem_nhds hqL)).mdifferentiableAt (by norm_num)
-    have hc := mfderiv_comp_apply q hfd
-      ((contMDiff_subtype_val (I := I) (U := U) (n := ∞)).mdifferentiableAt (by norm_num))
-      (V q)
-    have hval := DifferentialGeometry.mfderiv_subtype_val_apply (I := I) U q (V q)
-    have heq : mvfderiv (I := I) (f ∘ Subtype.val) q (V q) = mvfderiv (I := I) f q (V q) := by
-      change mfderiv I 𝓘(ℝ, ℝ) (f ∘ Subtype.val) q (V q) = mfderiv I 𝓘(ℝ, ℝ) f (q : X) (V q)
-      rw [hc, hval]
-    rw [heq]
-    exact hpos
-
-end Restriction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -155,7 +99,7 @@ theorem eventually_core_isotopy_of_collar_margin
   have hCaway : ∀ q ∈ C, (q : N) ≠ (n : N) := fun q hq => (hWnear hq).1.2
   let V' : (x : U) → TangentSpace I x := fun x => V x
   have hV' : ContMDiffOn I I.tangent ∞ (fun x : U => (⟨x, V' x⟩ : TangentBundle I U))
-      (Subtype.val ⁻¹' O) := contMDiffOn_restrict_tangentSection U hO hV
+      (Subtype.val ⁻¹' O) := DifferentialGeometry.Manifold.contMDiffOn_restrict_tangentSection I U hO hV
   have hV'C : ContinuousOn (fun x : U => (⟨x, V' x⟩ : TangentBundle I U)) C :=
     hV'.continuousOn.mono (fun x hx => (hWnear hx).2)
   have hmargin := eventually_pushed_field_collar_margin g hNorm U n hbuffer hSeq gSeq hSeqNorm
@@ -187,7 +131,7 @@ theorem eventually_core_isotopy_of_collar_margin
     hfrW (continuous_subtype_val.frontier_preimage_subset D hx)
   have hnU : n ∉ (Subtype.val ⁻¹' W : Set U) := fun h =>
     (hWnear (subset_closure h)).1.2 rfl
-  have hdefU := restrict_local_defining_functions U V hdef
+  have hdefU := DifferentialGeometry.restrict_local_defining_functions U V hdef
   filter_upwards [hmargin, hq10, hη] with i hm hq ⟨he, hclose, hlip, Wi, hWi, hCWi, hηWi, hgrad⟩
     ρ hρ
   have hsrc : riemannianClosedBallOf hInf n 10 ⊆ (j i).source := by
@@ -286,7 +230,7 @@ theorem exists_collar_constants_core_isotopy
       rw [Subtype.isCompact_iff,
         image_preimage_eq_of_subset (fun x hx => ⟨⟨x, hWU hx⟩, rfl⟩)]
       exact hWcpt
-    have hV' := contMDiffOn_restrict_tangentSection U hO hV
+    have hV' := DifferentialGeometry.Manifold.contMDiffOn_restrict_tangentSection I U hO hV
     have hm := eventually_pushed_field_collar_margin g hNorm U n hbuffer hSeq gSeq hSeqNorm
       j hj hmetric hconv hC (fun q hq => (hWsub hq).1.1) (fun q hq => (hWsub hq).1.2)
       (fun x : U => V x) (hV'.continuousOn.mono (fun x hx => (hWsub hx).2)) hα hB.le

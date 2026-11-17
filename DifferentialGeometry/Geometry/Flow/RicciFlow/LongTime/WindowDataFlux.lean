@@ -109,13 +109,6 @@ theorem velocity_sqrt_of_heq_curve (cores : PersistentHyperbolicCores F K) {a0 b
   rw [← Real.sqrt_mul hQ, Real.sqrt_lt' (cores.accuracy_pos t₀ hstart.le)]
   exact (lt_div_iff₀ hpos).mp h
 
-theorem lt_div_of_sqrt_mul_sqrt_lt {Q a t : ℝ} (hQ : 0 ≤ Q) (ht : 0 < t)
-    (h : Real.sqrt Q * Real.sqrt t < a) : Q < a ^ 2 / t := by
-  rw [← Real.sqrt_mul hQ] at h
-  have ha : 0 < a := lt_of_le_of_lt (Real.sqrt_nonneg _) h
-  rw [Real.sqrt_lt' ha] at h
-  exact (lt_div_iff₀ ht).mpr h
-
 end Velocity
 
 section Main

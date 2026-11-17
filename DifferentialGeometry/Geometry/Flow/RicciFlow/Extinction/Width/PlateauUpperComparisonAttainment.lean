@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
 public import DifferentialGeometry.Analysis.Order.Approximation
@@ -232,7 +233,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transported
       (fun t ht theta => hboundary t ht theta) t ht
   · exact transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetitor W t₀ ht₀
       gamma hgamma hctr u sigma htrace hmin Phi hid
-  · refine slope_le_add_of_derivWithin_of_upper_contact ht₀ hderiv ?_ ?_
+  · refine DifferentialGeometry.Analysis.right_slope_le_of_upper_contact ht₀ hderiv ?_ ?_
     · intro t ht
       exact loopFamilyLeastArea_transportedArea_le W t₀ gamma hgamma u sigma htrace Phi
         (fun t ht theta => hboundary t ht theta) t ht

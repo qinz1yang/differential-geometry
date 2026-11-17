@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonVariation
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
 @[expose] public section
 
@@ -100,7 +101,7 @@ theorem slope_le_add_of_upper_bound
       (L (t₀ + h) - L t₀) / h ≤ upper + epsilon := by
   intro epsilon hepsilon
   obtain ⟨delta, hdelta, hdelta'⟩ :=
-    slope_le_add_of_derivWithin_of_upper_contact ht₀ hderiv hle heq
+    DifferentialGeometry.Analysis.right_slope_le_of_upper_contact ht₀ hderiv hle heq
       (epsilon / 2) (by linarith)
   refine ⟨delta, hdelta, fun h hh hb => ?_⟩
   have h := hdelta' h hh hb

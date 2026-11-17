@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusGeodesic
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Geodesic
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Thurston.Descent
 
@@ -89,7 +90,7 @@ theorem torIntrinsic_line (xt v : E3) :
   have hΓ : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric 1 one_pos gR)
       (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (xt + t • v)) :=
     (isGeodesic_scaleMetric_iff 1 one_pos).mpr
-      (isGeodesic_torPi_line Λ (c := R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) xt v)
+      (DifferentialGeometry.FlatTorus.isGeodesic_torPi_line Λ (c := R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) xt v)
   have hcont : Continuous (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (xt + t • v)) :=
     (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).continuous.comp (by fun_prop)
   have h0 : DifferentialGeometry.FlatTorus.torPi Λ (xt + (0 : ℝ) • v) = DifferentialGeometry.FlatTorus.torPi Λ xt := by simp

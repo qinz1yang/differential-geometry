@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 @[expose] public section
 
@@ -89,6 +90,47 @@ theorem mfderiv_restrict_open (f : M → N) (U : TopologicalSpace.Opens M) (x : 
   · rw [mfderiv_zero_of_not_mdifferentiableAt hf,
       mfderiv_zero_of_not_mdifferentiableAt (mt mdifferentiableAt_subtype_iff.mp hf)]
     rfl
+
+
+section Restriction
+
+open Set
+
+variable [IsManifold I ∞ M]
+
+omit [IsManifold I ∞ M] in
+theorem restrict_local_defining_functions (U : TopologicalSpace.Opens M) {D : Set M}
+    (V : (x : M) → TangentSpace I x)
+    (hdef : ∀ q ∈ frontier D, ∃ L : Set M, IsOpen L ∧ q ∈ L ∧ ∃ f : M → ℝ,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ D ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (V q)) :
+    ∀ q ∈ frontier (Subtype.val ⁻¹' D : Set U), ∃ L : Set U, IsOpen L ∧ q ∈ L ∧
+      ∃ f : U → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧
+        (Subtype.val ⁻¹' D : Set U) ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (V q) := by
+  intro q hq
+  have hqN : (q : M) ∈ frontier D := continuous_subtype_val.frontier_preimage_subset D hq
+  obtain ⟨L, hL, hqL, f, hf, hDL, hpos⟩ := hdef q hqN
+  refine ⟨Subtype.val ⁻¹' L, hL.preimage continuous_subtype_val, hqL, f ∘ Subtype.val,
+    hf.comp contMDiff_subtype_val.contMDiffOn (fun x hx => hx), ?_, ?_⟩
+  · ext x
+    have h := congrArg (fun s : Set M => (x : M) ∈ s) hDL
+    simp only [mem_inter_iff, eq_iff_iff] at h
+    simp only [mem_inter_iff, mem_preimage, Function.comp_apply]
+    exact h
+  · have hfd : MDifferentiableAt I 𝓘(ℝ, ℝ) f (q : M) :=
+      (hf.contMDiffAt (hL.mem_nhds hqL)).mdifferentiableAt (by norm_num)
+    have hc := mfderiv_comp_apply q hfd
+      ((contMDiff_subtype_val (I := I) (U := U) (n := ∞)).mdifferentiableAt (by norm_num))
+      (V q)
+    have hval := DifferentialGeometry.mfderiv_subtype_val_apply (I := I) U q (V q)
+    have heq : mvfderiv (I := I) (f ∘ Subtype.val) q (V q) = mvfderiv (I := I) f q (V q) := by
+      change mfderiv I 𝓘(ℝ, ℝ) (f ∘ Subtype.val) q (V q) = mfderiv I 𝓘(ℝ, ℝ) f (q : M) (V q)
+      rw [hc, hval]
+    rw [heq]
+    exact hpos
+
+end Restriction
 
 end DifferentialGeometry
 

@@ -4759,6 +4759,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
 public import DifferentialGeometry.Analysis.SpecialFunctions.Hyperbolic.Asymptotics
 public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
 public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.ZPow
+public import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.Basic
 public import DifferentialGeometry.Analysis.SpecialFunctions.Sqrt.GramDeterminant
 public import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
 public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
@@ -10330,6 +10331,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBallBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyPullback
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropySoliton
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
@@ -20452,6 +20454,7 @@ public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
 public import DifferentialGeometry.Geometry.Metric.FirstVariation
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallVolume
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Geodesic
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
