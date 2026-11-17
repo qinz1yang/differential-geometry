@@ -39,7 +39,7 @@ def dihedralRowZ (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4) :
   dihedralChartFamilyWithZeroSublevelTypes (dihedralTinyRowBeta_le h) (by norm_num) (by norm_num)
     (by norm_num) le_rfl (by norm_num) (by norm_num) (by norm_num) le_rfl
 
-private theorem le_twelveHundred : (100 : ℝ) ≤ 1200 := by norm_num
+theorem le_twelveHundred : (100 : ℝ) ≤ 1200 := by norm_num
 
 def fdcLc (b : ℝ) : ℝ :=
   if hb : 0 < b ∧ b < 1 / 1000000 then
