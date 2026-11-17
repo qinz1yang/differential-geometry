@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGr
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 @[expose] public section
 
@@ -174,6 +175,18 @@ theorem torusAut_eq_of_torusMapMatrix_eq {f g : C(Torus, Torus)}
     (h : torusMapMatrix f = torusMapMatrix g) : torusAut f = torusAut g := by
   refine MonoidHom.ext fun a => torusCoordinates.injective (Multiplicative.toAdd.injective ?_)
   rw [← torusMapMatrix_mulVec, ← torusMapMatrix_mulVec, h]
+
+theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
+    (h : (torusMapMatrix f).det ≠ 0) : Function.Injective (torusAut f) := by
+  have hmul (g : FundamentalGroup Torus torusBase) :
+      (torusMapMatrix f).mulVec (Multiplicative.toAdd (torusCoordinates g)) =
+        Multiplicative.toAdd (torusCoordinates (torusAut f g)) := by
+    rw [torusMapMatrix, LinearMap.toMatrix'_mulVec]
+    simp [coordinateLinear]
+  intro a b hab
+  refine torusCoordinates.injective (Multiplicative.toAdd.injective
+    (Matrix.mulVec_injective_of_det_ne_zero h ?_))
+  rw [hmul, hmul, hab]
 
 theorem injective_map_of_det_ne_zero {f : C(Torus, Torus)}
     (h : (torusMapMatrix f).det ≠ 0) (x : Torus) :
