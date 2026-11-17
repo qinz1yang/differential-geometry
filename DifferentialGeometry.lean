@@ -21762,6 +21762,7 @@ public import DifferentialGeometry.Geometry.Neck.EndNeckCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 public import DifferentialGeometry.Geometry.Neck.ExpressionBounds
 public import DifferentialGeometry.Geometry.Neck.FiniteAlignment
+public import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.FiniteHornLimitPoint
 public import DifferentialGeometry.Geometry.Neck.FiniteSelection
@@ -21820,6 +21821,7 @@ public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 public import DifferentialGeometry.Geometry.Neck.ProductChart
 public import DifferentialGeometry.Geometry.Neck.ProfileEstimates
 public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
+public import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
 public import DifferentialGeometry.Geometry.Neck.Recentering
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Neck.RecenteringChart
@@ -21846,6 +21848,7 @@ public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 public import DifferentialGeometry.Geometry.Neck.ScaledPatch
 public import DifferentialGeometry.Geometry.Neck.Scaling
 public import DifferentialGeometry.Geometry.Neck.SectionCurvature
+public import DifferentialGeometry.Geometry.Neck.SelectedProperEnd
 public import DifferentialGeometry.Geometry.Neck.SeparatingChain
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainAnnulus
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
@@ -21853,12 +21856,15 @@ public import DifferentialGeometry.Geometry.Neck.SeparatingChainGeometry
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainGraphs
 public import DifferentialGeometry.Geometry.Neck.SignedCollarGraph
 public import DifferentialGeometry.Geometry.Neck.SingleChartRegularData
+public import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Neck.SpatialBandCoverage
 public import DifferentialGeometry.Geometry.Neck.SpatialBandEscape
 public import DifferentialGeometry.Geometry.Neck.SpatialBandReturn
 public import DifferentialGeometry.Geometry.Neck.SpatialBarrierCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
+public import DifferentialGeometry.Geometry.Neck.SpatialCapEnd
+public import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
 public import DifferentialGeometry.Geometry.Neck.SpatialCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCommonCenterGraph
 public import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar

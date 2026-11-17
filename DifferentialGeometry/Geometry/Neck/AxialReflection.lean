@@ -24,36 +24,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 section CylinderReparametrization
 
-def cylinderAxialReflection : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
-  toPartialEquiv :=
-    { toFun := fun y : Cylinder => (y.1, -y.2)
-      invFun := fun y : Cylinder => (y.1, -y.2)
-      source := Set.univ
-      target := Set.univ
-      map_source' := fun _ _ => trivial
-      map_target' := fun _ _ => trivial
-      left_inv' := fun _ _ => by simp
-      right_inv' := fun _ _ => by simp }
-  open_source := isOpen_univ
-  open_target := isOpen_univ
-  contMDiffOn_toFun := (contMDiff_fst.prodMk (contMDiff_snd.neg)).contMDiffOn
-  contMDiffOn_invFun := (contMDiff_fst.prodMk (contMDiff_snd.neg)).contMDiffOn
-
-@[simp]
-theorem cylinderAxialReflection_apply (y : Cylinder) :
-    cylinderAxialReflection y = (y.1, -y.2) := rfl
-
-theorem cylinderAxialReflection_symm_apply (y : Cylinder) :
-    cylinderAxialReflection.symm y = (y.1, -y.2) := rfl
-
-theorem cylinderAxialReflection_axial_fderiv (z : Cylinder) :
-    fderiv ℝ (fun a : ℝ => (cylinderAxialReflection (z.1, a)).2) z.2 1 = -1 := by
-  have h : (fun a : ℝ => (cylinderAxialReflection (z.1, a)).2) = fun a : ℝ => -a := by
-    funext a
-    rw [cylinderAxialReflection_apply]
-  rw [h]
-  simp
-
 theorem cylinderAxialReflection_trans_ne
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
@@ -83,23 +53,6 @@ theorem CylinderReference.inner_axialReflection (h : CylinderReference) {s : ℝ
   rw [h.inner_eq s hs (cylinderAxialReflection y) _ _, h.inner_eq s hs y v w]
   simp only [cylinderAxialReflection_apply, cylinderAxialReflectionTangent, neg_mul_neg]
   ac_rfl
-
-theorem cylinderAxialReflection_fiberPreserving :
-    CylinderFiberPreserving cylinderAxialReflection := by
-  intro y a
-  rfl
-
-theorem cylinderAxialReflection_symm_fiberPreserving :
-    CylinderFiberPreserving cylinderAxialReflection.symm := by
-  intro y a
-  rfl
-
-theorem not_cylinderCoOriented_cylinderAxialReflection (z : Cylinder) :
-    ¬ CylinderCoOriented cylinderAxialReflection := by
-  intro h
-  have hpos := h.2.2 z (by trivial)
-  rw [cylinderAxialReflection_axial_fderiv z] at hpos
-  norm_num at hpos
 
 theorem not_cylinderCoOriented_of_eventuallyEq_axialReflection
     {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} {y : Cylinder}

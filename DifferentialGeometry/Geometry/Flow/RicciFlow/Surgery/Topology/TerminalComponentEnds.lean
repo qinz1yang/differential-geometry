@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SmoothSavedEnd
+public import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
 
 @[expose] public section
 

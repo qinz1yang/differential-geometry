@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
@@ -41,8 +41,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_cap_filling
         range (fun z : Sphere 2 => nk.map (z, level)) ⊆ interior (W ∪ K)) := by
   have hlen : (4 : ℝ) < eps⁻¹ :=
     (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
-  obtain ⟨K, hcompact, hreg, hfrontK, hKin⟩ :=
-    cap.exists_compact_side_of_sphere_embedding (fun z : Sphere 2 => nk.map (z, level))
+  obtain ⟨K, _, hcompact, hreg, hfrontK, hKin⟩ :=
+    cap.exists_cap_core_side_of_sphere_embedding (fun z : Sphere 2 => nk.map (z, level))
       (nk.isSmoothEmbedding_level (hlevel.trans_lt hlen)) hinside
   let A : Cylinder ≃ₜ Cylinder :=
     { toFun := fun z => (z.1, level + z.2)
