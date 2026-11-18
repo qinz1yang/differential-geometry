@@ -143,7 +143,7 @@ theorem mvfderiv_stage_projection_apply (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X
         (fun y => blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) y t) x w := by
   have hF := (contMDiff_stage_projection L Z hΔ he x).mdifferentiableAt (by simp)
   rw [stage_projection_eq_block_map] at hF ⊢
-  exact mvfderiv_blockMap_apply_apply hF w t
+  exact DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply hF w t
 
 end Q3Map
 
@@ -166,7 +166,7 @@ theorem slim_graph_approx_tag_eq_zero (t : BlockTag Q Z) {x : X}
         (blockCoord Q Z) x t = 0 ∧
       mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius Q Z)
         (stageCutoff Q Z) (blockCoord Q Z) y t) x w = 0 := by
-  refine ⟨?_, mvfderiv_block_eq_zero_of_notMem_tsupport hx w⟩
+  refine ⟨?_, DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport hx w⟩
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
@@ -211,7 +211,7 @@ theorem slim_graph_approx_slim_tag (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres
     exact slim_block_eq hri hrj hy
   have hder' : |mvfderiv 𝓘(ℝ, E3) (fun y => ρ j.1 / ρ i.1 * (Q.slim.centre j.1 hj).coord y) x w -
       σ * dη| ≤ θ * ν := by
-    rw [mvfderiv_const_mul hηd]
+    rw [DifferentialGeometry.Geometry.Operator.mvfderiv_const_mul_apply _ _ hηd]
     exact hder
   exact norm_sub_le_of_affine_approximation sgpBlockEmbed
     ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
@@ -260,7 +260,7 @@ theorem slim_graph_approx_zero_tag (i : Q.slim.finite_centres.toFinset) (k : Z.f
     exact zero_block_eq hri hR
   have hder' : |mvfderiv 𝓘(ℝ, E3) (fun y => Zk.radius / ρ i.1 * Zk.radial y) x w - σ * dη| ≤
       θ * ν := by
-    rw [mvfderiv_const_mul hrad]
+    rw [DifferentialGeometry.Geometry.Operator.mvfderiv_const_mul_apply _ _ hrad]
     exact hder
   exact norm_sub_le_of_affine_approximation sgpBlockEmbed
     ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
@@ -352,7 +352,8 @@ private theorem own_tag_plateau_bounds_SGP4_BAUGP {F : Type*}
       (fun y : ℝ => (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a :=
     ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.differentiableAt).comp a
       (differentiableAt_id.prodMk (differentiableAt_const _))
-  have hd := fderiv_isometry_comp_apply ι hG d
+  have hd := ContinuousLinearMap.comp_fderiv_apply ι.toContinuousLinearMap hG d
+  simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
   rw [fderiv_ownScalar_apply, ← fderiv_sgpModelBlock_one_apply hℓ ha d] at hd
   rw [hW] at hv
   rw [hd]
@@ -470,7 +471,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
     intro t hx hm
     obtain ⟨h1, h2⟩ := slim_graph_approx_tag_eq_zero Q Z t hx w
     rw [hm]
-    exact tag_errors_zero h1 h2 rfl (fderiv_const_apply_eq_zero _ _ _)
+    exact tag_errors_zero h1 h2 rfl (by rw [fderiv_const_apply]; rfl)
       (mul_nonneg hκ (tag_weight_nonneg _ _ _ _))
       (mul_nonneg hκν (tag_weight_nonneg _ _ _ _))
   have hempty : ∀ t, stageCutoff Q Z t = (fun _ => 0) →
@@ -538,11 +539,12 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
           sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * y + c j.1)) := by
         funext y
         simp only [slimModelBlock, ite_eq_right hji, ite_eq_left hjl]
-      have hd := fderiv_isometry_comp_apply sgpBlockEmbed
+      have hd := ContinuousLinearMap.comp_fderiv_apply sgpBlockEmbed.toContinuousLinearMap
         (G := fun y => sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * y + c j.1))
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
+      simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
       rw [fderiv_affine_comp_apply_real (hWd _)] at hd
       rw [hmodel, hd]
       by_cases hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)
@@ -586,11 +588,12 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
             (zsgn k.1 * y + zc k.1)) := by
         funext y
         simp only [slimZeroModelBlock, ite_eq_left hm]
-      have hd := fderiv_isometry_comp_apply sgpBlockEmbed
+      have hd := ContinuousLinearMap.comp_fderiv_apply sgpBlockEmbed.toContinuousLinearMap
         (G := fun y => zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1) (zsgn k.1 * y + zc k.1))
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
+      simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
       rw [fderiv_affine_comp_apply_real (hWd _)] at hd
       rw [hmodel, hd]
       exact slim_graph_approx_zero_tag Q Z i k hs0 hrad hθ1 w hν hv hder (hdv _ (hzsgn k.1))

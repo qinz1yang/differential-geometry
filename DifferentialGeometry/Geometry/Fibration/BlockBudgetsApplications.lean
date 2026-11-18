@@ -122,7 +122,7 @@ theorem scale_tag_budget
     ‖mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap L Z y (cgpScaleTag L Z)) x v‖ ≤
       Λ * Real.sqrt (g.inner x v v) := by
   have : CompleteSpace X := complete_of_compact
-  exact norm_mvfderiv_scaleBlock_le_riemannian (W := ℝ²) g hmetric hΛ L.lipschitz_scale
+  exact DifferentialGeometry.Geometry.Metric.norm_mvfderiv_scaleBlock_le_of_lipschitz (W := ℝ²) g hmetric hΛ L.lipschitz_scale
     ((L.contMDiff_scale x).mdifferentiableAt (by simp)) (hρ x).le v
 
 theorem constant_radius_tag_budget

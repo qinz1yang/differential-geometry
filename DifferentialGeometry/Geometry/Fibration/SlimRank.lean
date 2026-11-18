@@ -53,7 +53,12 @@ theorem fderiv_sgpFullGraph_own (i : L.slim.finite_centres.toFinset)
   have hG : DifferentiableAt ℝ (fun y : ℝ => (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a :=
     ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.differentiableAt).comp a
       (differentiableAt_id.prodMk (differentiableAt_const _))
-  rw [hmodel, fderiv_isometry_comp_apply sgpBlockEmbed hG z, fderiv_ownScalar_apply]
+  rw [hmodel]
+  have hd : fderiv ℝ (fun y : ℝ => sgpBlockEmbed (WithLp.toLp 2 (y, (1 : ℝ)))) a z =
+      sgpBlockEmbed (fderiv ℝ (fun y : ℝ => WithLp.toLp 2 (y, (1 : ℝ))) a z) := by
+    simpa only [LinearIsometry.coe_toContinuousLinearMap] using
+      ContinuousLinearMap.comp_fderiv_apply sgpBlockEmbed.toContinuousLinearMap hG z
+  rw [hd, fderiv_ownScalar_apply]
 
 theorem model_reference (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1)

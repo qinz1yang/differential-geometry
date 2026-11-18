@@ -49,7 +49,7 @@ theorem block_eq_zero_of_notMem_tsupport
     globalBlockMap L Z x t = 0 ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y t) x w =
           0 := by
-  refine ⟨?_, fun w => mvfderiv_block_eq_zero_of_notMem_tsupport hx w⟩
+  refine ⟨?_, fun w => DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport hx w⟩
   change blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z) x t = 0
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl

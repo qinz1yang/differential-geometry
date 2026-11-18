@@ -112,11 +112,10 @@ theorem edge_graph_own_block
     (c := L.edgeB.coord j) (ψ := fun y => L.edgeB.cutoff j y - 1)
     (r := ρ j) (s := 1) (R := ρ j) hB hcd (hW₀ _) (hW₀ _) hψd (by rw [hζ1, sub_self]) hdψ w
   have hown : edgeModelComponent L Z j sgn c (.inr (.inr (.inl ⟨j, hjm⟩))) =
-      blockLift ∘ fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)) := by
+      fun y : ℝ => blockLift (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ)) := by
     simp only [edgeModelComponent, ite_true]
-    rfl
-  rw [hown, fderiv_clm_comp_apply blockLift (hW₀ _), hv, hd, inv_smul_smul₀ hri.ne',
-    inv_smul_smul₀ hri.ne', one_mul, one_mul]
+  rw [hown, ContinuousLinearMap.comp_fderiv_apply blockLift (hW₀ _), hv, hd,
+    inv_smul_smul₀ hri.ne', inv_smul_smul₀ hri.ne', one_mul, one_mul]
   exact ⟨rfl, rfl⟩
 
 theorem edge_graph_edge_block
@@ -412,7 +411,7 @@ theorem edge_graph_unlisted_block
     rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
     rfl
   have hder : mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y t) x w = 0 :=
-    mvfderiv_block_eq_zero_of_notMem_tsupport (R := blockRadius L Z) (η := blockCoord L Z)
+    DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport (R := blockRadius L Z) (η := blockCoord L Z)
         hx w
   rw [h0, hval, hder, smul_zero]
   refine ⟨by simp, ?_⟩

@@ -333,6 +333,24 @@ theorem own_block_fderiv (f : EuclideanSpace ℝ (Fin 2) → BlockSpace (fun _ :
 
 end OwnBlock
 
+section BlockMapClose
+
+variable {M W : Type*} [TopologicalSpace M] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+theorem norm_sub_lt_of_blockMap_close (η₀ : M → W) {r e A : ℝ} (hr : 0 < r)
+    (he : 0 < e) (he1 : e < 1) {p q : M} (hA : ‖η₀ p‖ ≤ A)
+    (hq : ‖blockMap (V := fun _ : Fin 1 => W) (fun _ _ => r) (fun _ _ => 1) (fun _ => η₀) q -
+      blockMap (V := fun _ : Fin 1 => W) (fun _ _ => r) (fun _ _ => 1) (fun _ => η₀) p‖ <
+        e * r) :
+    ‖η₀ q - η₀ p‖ < (1 + A) * e / (1 - e) := by
+  have h := marker_recovery_of_blockMap_dist (κ := Fin 1) (V := fun _ => W)
+    (R := fun _ _ => r) (ζ := fun _ _ => 1) (η := fun _ => η₀) (U := fun _ => univ) Finset.univ
+    (Finset.mem_univ 0) hr (fun _ => rfl) (subset_univ _) rfl hA he he1
+    (by rwa [blockRestrict_univ])
+  exact h.2.2
+
+end BlockMapClose
+
 end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Collapse

@@ -45,7 +45,7 @@ theorem global_scaleBlock_budget
     ‖mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y (scaleBlockTag L Z)) x v‖ ≤
       Λ * Real.sqrt (g.inner x v v) := by
   have : CompleteSpace X := ‹CompleteSpace X›
-  exact norm_mvfderiv_scaleBlock_le_riemannian (W := ℝ²) g hmetric hΛ L.lipschitz_scale
+  exact DifferentialGeometry.Geometry.Metric.norm_mvfderiv_scaleBlock_le_of_lipschitz (W := ℝ²) g hmetric hΛ L.lipschitz_scale
     ((L.contMDiff_scale x).mdifferentiableAt (by simp)) (hρ x).le v
 
 theorem global_remainingBlock_budget

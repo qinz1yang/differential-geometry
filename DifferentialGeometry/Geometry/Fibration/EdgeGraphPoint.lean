@@ -412,7 +412,7 @@ theorem edgeGraph_point
     rw [hfun]
     have hcompD : ∀ t, mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) x w t =
         mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y t) x w :=
-      fun t => mvfderiv_blockMap_apply_apply (R := cgpRadius P.toLocalChartFamily P.zero)
+      fun t => DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply (R := cgpRadius P.toLocalChartFamily P.zero)
         (ζ := cgpCutoff P.toLocalChartFamily P.zero) (η := cgpCoord P.toLocalChartFamily P.zero)
         hF w t
     have hΦD : ∀ t, fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero i sgn c)

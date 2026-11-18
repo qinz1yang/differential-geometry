@@ -434,7 +434,7 @@ theorem edge_model_comparison
     rw [hfun]
     have hcompD : ∀ t, mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x w t =
         mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero y t) x w :=
-      fun t => mvfderiv_blockMap_apply_apply (R := blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+      fun t => DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply (R := blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
         (ζ := blockCutoff P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (η := blockCoord P.toLocalChartFamilyWithEdgeFamilyOn
             P.zero)
         hF w t

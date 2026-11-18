@@ -2795,6 +2795,7 @@ public import DifferentialGeometry.Analysis.Normed.LinearMap
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Analysis.Normed.Lp.CoordinateCorrection
 public import DifferentialGeometry.Analysis.Normed.Lp.PiLpLipschitz
+public import DifferentialGeometry.Analysis.Normed.Lp.ProdLp
 public import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
 public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
 public import DifferentialGeometry.Analysis.Normed.Matrix.InverseConjugation
