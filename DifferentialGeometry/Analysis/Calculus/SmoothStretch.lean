@@ -116,6 +116,14 @@ theorem smoothStretch_le {t : ℝ} (ht0 : 0 ≤ t) (ht : t ≤ 1) :
 theorem smoothStretch_injOn : InjOn (smoothStretch a s₀ μ) (Ici 0) :=
   (strictMonoOn_smoothStretch ha haμ hs₀).injOn
 
+omit ha haμ hs₀ in
+theorem exists_smoothStretch_eq {h : ℝ} (h0 : 0 ≤ h) (h1 : h ≤ s₀ + μ) :
+    ∃ t ∈ Icc (0 : ℝ) 1, smoothStretch a s₀ μ t = h := by
+  have hivt := intermediate_value_Icc (zero_le_one' ℝ)
+    (continuous_smoothStretch a s₀ μ).continuousOn
+  rw [smoothStretch_zero, smoothStretch_one] at hivt
+  exact hivt ⟨h0, h1⟩
+
 theorem smoothStretch_image_Icc :
     smoothStretch a s₀ μ '' Icc 0 1 = Icc 0 (s₀ + μ) := by
   apply Set.Subset.antisymm

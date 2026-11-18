@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 @[expose] public section
 
@@ -137,5 +138,12 @@ theorem exists_endProfile_rim {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hδ1 
   refine ⟨(hτy y hy').1, ?_, lt_of_lt_of_le (hτy y hy').2.2.2 hδ1⟩
   have := hmono ⟨le_rfl, ha.le⟩ hy hy.1
   rwa [hτ0] at this
+
+theorem exists_sinEndProfile :
+    ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ → ∃ τ : ℝ → ℝ, ContDiff ℝ ∞ τ ∧ τ 0 = 0 ∧
+      (∀ y ∈ Ico 0 2, 0 < deriv τ y) ∧
+      ∀ y ∈ Icc 0 2, Real.sin (τ y) = l * y ∧ 0 ≤ τ y ∧ τ y < 1 :=
+  exists_endProfile_rim one_pos le_rfl Real.contDiff_sin.contDiffOn Real.sin_zero
+    (by rw [Real.deriv_sin, Real.cos_zero]; exact one_pos) two_pos
 
 end DifferentialGeometry.Analysis

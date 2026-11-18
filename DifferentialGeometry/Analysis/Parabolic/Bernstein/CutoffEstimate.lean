@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic.BernsteinTower
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
@@ -1413,8 +1413,6 @@ private theorem GfunCut_space_diff
     (((cut.space_diff (n := n) ht x).pow (i + 1)).mul
       (B.spatial_differentiable i t ht htpos x)).const_smul (c i))
 
-namespace BernsteinTower
-
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 omit [NeZero (Module.finrank Real E)] in
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.estimate_cutoff_at
@@ -2075,6 +2073,4 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.BernsteinTower.Tower.esti
   intro m
   exact BernsteinTower.Tower.estimate_cutoff_at (I := I) B cut m (hgrad.upTo m)
 
-end BernsteinTower
-
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic.BernsteinTower

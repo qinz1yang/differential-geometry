@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Estimate
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
@@ -27,7 +27,7 @@ namespace CheegerGromovCompactness
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 
-open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Analysis.Parabolic.BernsteinTower
 open scoped _root_.Manifold ContDiff BigOperators Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

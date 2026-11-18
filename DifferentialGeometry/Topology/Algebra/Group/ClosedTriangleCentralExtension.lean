@@ -11,7 +11,7 @@ noncomputable section
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+namespace DifferentialGeometry.Topology.Algebra.Group
 
 private theorem closedTriangleGenerators_map
     {G : Type u} {H : Type v} [Group G] [Group H]
@@ -49,7 +49,7 @@ theorem finite_closedTriangleCentralExtension
     have h := hπfill 0
     rw [hπzero, inv_pow, inv_eq_one] at h
     exact h
-  let f := Algebra.Group.sphericalTriangleHom (p 1) (p 2) (p 0) (π (x 1)) (π (x 2))
+  let f := sphericalTriangleHom (p 1) (p 2) (p 0) (π (x 1)) (π (x 2))
     (hπfill 1) (hπfill 2) hπyx
   have hsurj : Function.Surjective f := by
     have hle : Subgroup.closure (Set.range x ∪ {z}) ≤ f.range.comap π := by
@@ -58,12 +58,12 @@ theorem finite_closedTriangleCentralExtension
       rcases hg with hg | hg
       · obtain ⟨i, rfl⟩ := hg
         fin_cases i
-        · refine ⟨(Algebra.Group.sphericalTriangleY (p 1) (p 2) (p 0) *
-            Algebra.Group.sphericalTriangleX (p 1) (p 2) (p 0))⁻¹, ?_⟩
-          simp only [map_inv, map_mul, Algebra.Group.sphericalTriangleHom_X, Algebra.Group.sphericalTriangleHom_Y, f]
+        · refine ⟨(sphericalTriangleY (p 1) (p 2) (p 0) *
+            sphericalTriangleX (p 1) (p 2) (p 0))⁻¹, ?_⟩
+          simp only [map_inv, map_mul, sphericalTriangleHom_X, sphericalTriangleHom_Y, f]
           exact hπzero.symm
-        · exact ⟨Algebra.Group.sphericalTriangleX (p 1) (p 2) (p 0), Algebra.Group.sphericalTriangleHom_X _ _ _ _ _ _ _ _⟩
-        · exact ⟨Algebra.Group.sphericalTriangleY (p 1) (p 2) (p 0), Algebra.Group.sphericalTriangleHom_Y _ _ _ _ _ _ _ _⟩
+        · exact ⟨sphericalTriangleX (p 1) (p 2) (p 0), sphericalTriangleHom_X _ _ _ _ _ _ _ _⟩
+        · exact ⟨sphericalTriangleY (p 1) (p 2) (p 0), sphericalTriangleHom_Y _ _ _ _ _ _ _ _⟩
       · obtain rfl := hg
         exact ⟨1, (map_one f).trans hπz.symm⟩
     rw [hgen] at hle
@@ -73,8 +73,8 @@ theorem finite_closedTriangleCentralExtension
   have hchiQ : (1 : ℚ) < 1 / p 0 + 1 / p 1 + 1 / p 2 := by
     apply (Rat.cast_lt (K := ℝ)).mp
     simpa only [Rat.cast_one, Rat.cast_add, Rat.cast_div, Rat.cast_natCast] using hchi
-  have : Finite (Algebra.Group.SphericalTriangleGroup (p 1) (p 2) (p 0)) :=
-    Algebra.Group.finite_sphericalTriangleGroup (p 1) (p 2) (p 0) (hp 1) (hp 2) (hp 0) (by linarith)
+  have : Finite (SphericalTriangleGroup (p 1) (p 2) (p 0)) :=
+    finite_sphericalTriangleGroup (p 1) (p 2) (p 0) (hp 1) (hp 2) (hp 0) (by linarith)
   have : Finite (G ⧸ Subgroup.zpowers z) := Finite.of_surjective f hsurj
   let a : G →* Abelianization G := Abelianization.of
   have ha : Function.Surjective a := by
@@ -86,10 +86,10 @@ theorem finite_closedTriangleCentralExtension
   have haf : ∀ i, a (x i) ^ p i * a z ^ q i = 1 := by
     intro i
     simpa only [map_mul, map_pow, map_zpow, map_one] using congrArg a (hfill i)
-  have : Finite (Abelianization G) := Algebra.Group.finite_commutative_group_of_three_linear_relations (Abelianization G)
+  have : Finite (Abelianization G) := finite_commutative_group_of_three_linear_relations (Abelianization G)
     (fun i => a (x i)) (a z) p q (fun i => Nat.lt_of_lt_of_le (by decide) (hp i))
     (closedTriangleGenerators_map a ha x z hgen)
     hab haf heuler
-  exact Algebra.Group.finite_of_finite_zpowersQuotient_abelianization z hz
+  exact finite_of_finite_zpowersQuotient_abelianization z hz
 
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end DifferentialGeometry.Topology.Algebra.Group

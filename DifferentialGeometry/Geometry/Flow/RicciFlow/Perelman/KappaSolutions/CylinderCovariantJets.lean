@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderConnection
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric.Cylinder
 open scoped _root_.Manifold ContDiff
 
 theorem shrinkingCylinder_metricCovDerivStep_eq

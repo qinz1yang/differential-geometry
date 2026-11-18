@@ -98,7 +98,7 @@ theorem foldFactor_radialMap (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3))
       S.collar (ULift.up ⟨A z, by simp⟩, sideSign j * (a * s)) := by
   rw [foldFactor_apply, radialMap_val_of_isometry hβ z (1 + s) hr]
   have h := X.foldMap_smul j ha haμ ⟨A z, by simp⟩ (r := 1 + s) (by linarith) (by linarith)
-  rw [show 1 + s - 1 = s by ring, foldStretch_of_le a _ _ (by linarith)] at h
+  rw [show 1 + s - 1 = s by ring, Analysis.smoothStretch_of_le a _ _ (by linarith)] at h
   exact h
 
 include ha haμ hβ in

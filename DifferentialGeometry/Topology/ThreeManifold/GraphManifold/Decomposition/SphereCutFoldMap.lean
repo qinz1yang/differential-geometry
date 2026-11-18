@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFoldStretch
+public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Function Manifold Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -89,7 +89,7 @@ def foldLift (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : X.C.Carrier :=
   if x ∈ X.shellChart j '' foldShell then
     X.B.sphere (Fin.cast X.h2.symm j)
       (ULift.up (shellPolar ((X.shellChart j).symm x)).1,
-        halfSpaceOneLift (foldStretch a (X.shellBase j) (X.shellSlope j)
+        halfSpaceOneLift (smoothStretch a (X.shellBase j) (X.shellSlope j)
           ((shellPolar ((X.shellChart j).symm x)).2 - 1)))
   else X.coreInv x
 
@@ -99,7 +99,7 @@ theorem foldLift_smul (j : Fin 2) (a : ℝ) (z : Metric.sphere (0 : EuclideanSpa
     {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
     X.foldLift j a (X.shellChart j (r • (z : EuclideanSpace ℝ (Fin 3)))) =
       X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z,
-        halfSpaceOneLift (foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1))) := by
+        halfSpaceOneLift (smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1))) := by
   have hm : X.shellChart j (r • (z : EuclideanSpace ℝ (Fin 3))) ∈ X.shellChart j '' foldShell :=
     ⟨_, smul_mem_foldShell z hr hr2, rfl⟩
   unfold foldLift
@@ -262,14 +262,14 @@ variable (j : Fin 2) {a : ℝ} (ha : 0 < a) (haμ : a ≤ X.shellSlope j)
 
 include ha haμ in
 theorem foldStretch_bounds {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
-    0 ≤ foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) ∧
-      foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) ≤ X.shellBase j + X.shellSlope j :=
-  ⟨foldStretch_nonneg ha haμ (X.shellBase_pos j) (by linarith),
-    foldStretch_le ha haμ (X.shellBase_pos j) (by linarith) (by linarith)⟩
+    0 ≤ smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) ∧
+      smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) ≤ X.shellBase j + X.shellSlope j :=
+  ⟨smoothStretch_nonneg ha haμ (X.shellBase_pos j) (by linarith),
+    smoothStretch_le ha haμ (X.shellBase_pos j) (by linarith) (by linarith)⟩
 
 include ha haμ in
 theorem foldStretch_lt_one {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
-    foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) < 1 :=
+    smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) < 1 :=
   lt_of_le_of_lt (X.foldStretch_bounds j ha haμ hr hr2).2 (X.shellBase_add_slope_lt_one j)
 
 variable [ConnectedSpace W.Carrier] (DQ : X.Q.Components) (h2 : DQ.count = 2)
@@ -308,13 +308,13 @@ theorem foldLift_injOn :
     · apply hs'
       rw [← hx', hc]
       have hμ := X.shellSlope_pos j
-      have hr1' : 1 ≤ 1 + (foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) -
+      have hr1' : 1 ≤ 1 + (smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) -
           X.shellBase j) / X.shellSlope j := by
         have := div_nonneg (sub_nonneg.mpr hge) hμ.le
         linarith
-      have hr2' : 1 + (foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) -
+      have hr2' : 1 + (smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) -
           X.shellBase j) / X.shellSlope j ≤ 2 := by
-        have : (foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) - X.shellBase j) /
+        have : (smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) - X.shellBase j) /
             X.shellSlope j ≤ 1 := by
           rw [div_le_one hμ]
           linarith
@@ -339,7 +339,7 @@ theorem foldLift_injOn :
     simp only [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero] at hh
     rw [max_eq_left (X.foldStretch_bounds j ha haμ hr1 hr2).1,
       max_eq_left (X.foldStretch_bounds j ha haμ hr1' hr2').1] at hh
-    have hrr := foldStretch_injOn ha haμ (X.shellBase_pos j) (mem_Ici.mpr (by linarith))
+    have hrr := smoothStretch_injOn ha haμ (X.shellBase_pos j) (mem_Ici.mpr (by linarith))
       (mem_Ici.mpr (by linarith)) hh
     have hrr' : r = r' := by linarith
     rw [hz, hrr']
@@ -358,7 +358,7 @@ theorem exists_foldLift_eq {y : X.C.Carrier}
       0 ≤ h ∧ h ≤ X.shellBase j + X.shellSlope j ∧
         y = X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z, halfSpaceOneLift h)
   · obtain ⟨z, h, h0, h1, rfl⟩ := hc
-    obtain ⟨t, ⟨ht0, ht1⟩, hκ⟩ := exists_foldStretch_eq (a := a) h0 h1
+    obtain ⟨t, ⟨ht0, ht1⟩, hκ⟩ := exists_smoothStretch_eq (a := a) h0 h1
     have hr1 : 1 ≤ 1 + t := by linarith
     have hr2 : 1 + t ≤ 2 := by linarith
     have hmem := smul_mem_foldShell z hr1 hr2
@@ -413,11 +413,11 @@ theorem foldLift_eq_sphere_zero {x : X.Q.Carrier}
     have hh := congrArg (fun q : ClosureSphere.{u} × EuclideanHalfSpace 1 => q.2.val 0) he'
     simp only [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero] at hh
     rw [max_eq_left (X.foldStretch_bounds j ha haμ hr1 hr2).1] at hh
-    have h0 : foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1) =
-        foldStretch a (X.shellBase j) (X.shellSlope j) 0 := by
-      rw [foldStretch_zero]
+    have h0 : smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) =
+        smoothStretch a (X.shellBase j) (X.shellSlope j) 0 := by
+      rw [smoothStretch_zero]
       exact hh
-    have hr : r - 1 = 0 := foldStretch_injOn ha haμ (X.shellBase_pos j)
+    have hr : r - 1 = 0 := smoothStretch_injOn ha haμ (X.shellBase_pos j)
       (mem_Ici.mpr (by linarith)) (mem_Ici.mpr le_rfl) h0
     rw [show r = 1 by linarith, one_smul, ← hz]
   · rw [X.foldLift_of_notMem j a hs] at he
@@ -432,7 +432,7 @@ include ha haμ in
 theorem foldMap_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ} (hr : 1 ≤ r)
     (hr2 : r ≤ 2) :
     X.foldMap j a (X.shellChart j (r • (z : EuclideanSpace ℝ (Fin 3)))) =
-      S.collar (ULift.up z, sideSign j * foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1)) := by
+      S.collar (ULift.up z, sideSign j * smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1)) := by
   obtain ⟨h0, -⟩ := X.foldStretch_bounds j ha haμ hr hr2
   have h1 := X.foldStretch_lt_one j ha haμ hr hr2
   unfold foldMap
@@ -445,7 +445,7 @@ include ha haμ in
 theorem foldMap_unit (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     X.foldMap j a (X.shellChart j (z : EuclideanSpace ℝ (Fin 3))) = S.collar (ULift.up z, 0) := by
   have h := X.foldMap_smul j ha haμ z le_rfl one_le_two
-  rw [one_smul, sub_self, foldStretch_zero, mul_zero] at h
+  rw [one_smul, sub_self, smoothStretch_zero, mul_zero] at h
   exact h
 
 omit [ConnectedSpace W.Carrier] in
@@ -458,7 +458,7 @@ theorem foldMap_eq_coreFold {x : X.Q.Carrier}
       by_contra h
       exact hx ⟨_, by rw [mem_closedBall_zero_iff, norm_smul_sphere z (by linarith)]; linarith, rfl⟩
     unfold foldMap
-    rw [X.foldLift_smul j a z hr1 hr2, foldStretch_of_ge a _ _ (by linarith),
+    rw [X.foldLift_smul j a z hr1 hr2, smoothStretch_of_ge a _ _ (by linarith),
       X.shellChart_smul j z hr1 hr2, X.coreFold_core]
   · unfold foldMap
     rw [X.foldLift_of_notMem j a hs, X.fold_coreInv]
@@ -518,7 +518,7 @@ theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
     have hyB : y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2 :=
       Metric.ball_subset_closedBall hy
     let T : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ → ClosureSphere.{u} × ℝ :=
-      Prod.map ULift.up (fun r => sideSign j * foldStretch a (X.shellBase j) (X.shellSlope j) (r - 1))
+      Prod.map ULift.up (fun r => sideSign j * smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1))
     let Φ : X.Q.Carrier → W.Carrier := fun x' => S.collar (T (shellPolar ((X.shellChart j).symm x')))
     have hcy : X.shellChart j y ∈ (X.shellChart j).target :=
       (X.shellChart j).map_source (X.closedBall_subset_shellChart_source j hyB)
@@ -535,14 +535,14 @@ theorem isLocalDiffeomorphAt_foldMap {x : X.Q.Carrier}
       rw [hpol]
       exact ((uliftDiffeomorph (I := 𝓡 2)
         (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).isLocalDiffeomorph _).prodMap
-          (isLocalDiffeomorphAt_signedFoldStretch ha haμ (X.shellBase_pos j) (sideSign_ne_zero j)
+          (isLocalDiffeomorphAt_signedSmoothStretch ha haμ (X.shellBase_pos j) (sideSign_ne_zero j)
             hy1.le)
     have hsrc : T (shellPolar ((X.shellChart j).symm (X.shellChart j y))) ∈ S.collar.source := by
       rw [hpol, S.source_eq]
       refine ⟨mem_univ _, ?_⟩
       have hb := X.foldStretch_bounds j ha haμ hy1.le hy2.le
       have hl := X.foldStretch_lt_one j ha haμ hy1.le hy2.le
-      change sideSign j * foldStretch a (X.shellBase j) (X.shellSlope j) (‖y‖ - 1) ∈ Ioo (-1) 1
+      change sideSign j * smoothStretch a (X.shellBase j) (X.shellSlope j) (‖y‖ - 1) ∈ Ioo (-1) 1
       unfold sideSign
       split_ifs <;> constructor <;> linarith
     have h4 := S.collar.isLocalDiffeomorphAt sphereSignedCollarModel W.model ∞ hsrc

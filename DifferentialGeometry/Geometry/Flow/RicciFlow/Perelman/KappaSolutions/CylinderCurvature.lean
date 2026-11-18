@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderConnection
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderConnection
 
 @[expose] public section
 
@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
 open _root_.Bundle _root_.Manifold Set Filter
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Cylinder
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
