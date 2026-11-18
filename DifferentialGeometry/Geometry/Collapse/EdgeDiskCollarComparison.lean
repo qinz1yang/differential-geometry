@@ -10,6 +10,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Calculus.Threshold
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 

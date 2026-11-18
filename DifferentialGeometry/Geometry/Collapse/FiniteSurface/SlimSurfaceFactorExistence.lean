@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrie
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 
@@ -135,7 +136,7 @@ theorem nonempty_slimSurfaceFactor {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
   let Z := {x : P.N // (P.e x).fst = 0}
   let Ψ := splittingProductDiffeomorph P.G hk P.enorm P.e
   have hK2 : (((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2 = (K : ℕ∞ω) := by
-    rw [withTop_natCast_add_two, show K - 2 + 2 = K by omega]
+    rw [DifferentialGeometry.Analysis.withTop_natCast_add_two, show K - 2 + 2 = K by omega]
   have hK2' : ((K - 2 + 2 : ℕ) : ℕ∞ω) = (K : ℕ∞ω) := by rw [show K - 2 + 2 = K by omega]
   have hK0 : (K : ℕ∞ω) ≠ 0 := by exact_mod_cast (show K ≠ 0 by omega)
   replace hΨ := hΨ.of_le hK2.symm.le

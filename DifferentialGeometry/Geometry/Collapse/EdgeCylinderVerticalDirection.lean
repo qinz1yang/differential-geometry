@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 
@@ -64,7 +65,8 @@ theorem exists_edgeCylinderProductChart_vertical {N W S : Type} [MetricSpace N] 
   rcases surfaceFactor_of_exactSplitting_noncompact G hk hnorm hsec e with
     ⟨-, -, -, -, -, -, hΨ, hΨs, hpullΨ⟩
   set Ψ := splittingProductDiffeomorph G hk hnorm e with hΨdef
-  have hn : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) := withTop_natCast_add_two k
+  have hn : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) :=
+    DifferentialGeometry.Analysis.withTop_natCast_add_two k
   replace hΨ := hΨ.of_le hn.symm.le
   replace hΨs := hΨs.of_le hn.symm.le
   let Θ : Diffeomorph (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) (ℝ × S) N ((k + 2 : ℕ) : ℕ∞ω) :=

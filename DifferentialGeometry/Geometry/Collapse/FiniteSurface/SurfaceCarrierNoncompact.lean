@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 
 @[expose] public section
 
@@ -148,7 +150,7 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   let _ := splittingFactor_isManifold_one G hk hnorm e
   let Z := {x : N // (e x).fst = 0}
   let _ : IsManifold 𝓘(ℝ, P) ((k + 2 : ℕ) : ℕ∞ω) Z :=
-    withTop_natCast_add_two k ▸ splittingFactor_isManifold G hk hnorm e
+    DifferentialGeometry.Analysis.withTop_natCast_add_two k ▸ splittingFactor_isManifold G hk hnorm e
   let L := splittingSurfaceModelEquiv
   let ZE := LinearModelChange Z L
   let _ : IsManifold (𝓡 2) ((k + 2 : ℕ) : ℕ∞ω) ZE := LinearModelChange.isManifold L

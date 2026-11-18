@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingOrientation
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
 public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

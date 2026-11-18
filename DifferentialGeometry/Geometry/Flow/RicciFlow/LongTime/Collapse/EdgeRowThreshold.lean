@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LCo
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequence
 
 @[expose] public section

@@ -3206,6 +3206,7 @@ public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
 public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Analysis.Order.ENatSummation
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Analysis.Order.EventualBound
 public import DifferentialGeometry.Analysis.Order.Existence
 public import DifferentialGeometry.Analysis.Order.FiniteBounds
@@ -21088,6 +21089,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactorDist
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameLinear
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameRegularity
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingOrientation
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge

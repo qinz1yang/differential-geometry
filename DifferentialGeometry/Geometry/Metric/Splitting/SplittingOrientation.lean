@@ -1,0 +1,198 @@
+module
+
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
+public import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
+public import DifferentialGeometry.Topology.Manifold.LinearModelChange
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Set Filter WithLp Manifold Function Module
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.ExactSplitting
+
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+universe u
+
+variable {E H : Type*} {M : Type u} {F Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  [MetricSpace Y] [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
+
+local notation "P" => Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ
+local notation "IZ" => 𝓘(ℝ, P)
+
+variable {V HS S : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [TopologicalSpace HS] {IS : ModelWithCorners ℝ V HS} [TopologicalSpace S] [ChartedSpace HS S]
+  [IsManifold IS ∞ S] {ιF : Type*}
+
+private theorem splittingFactor_derivative_injective_and_range
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (z : {x : M // (e x).fst = 0}) :
+    letI := splittingFactorChartedSpace g hr hnorm e
+    Injective (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z) ∧
+      LinearMap.range
+          (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z).toLinearMap =
+        LinearMap.ker (mvfderiv I (fun y => (e y).fst) z.val).toLinearMap := by
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ : IsManifold I ((r : ℕ∞ω) + 2) M :=
+    IsManifold.of_le (by
+      rw [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe])
+  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) + 2 := le_add_left (by norm_num)
+  have hn : ((r : ℕ∞ω) + 2) ≠ 0 := ne_of_gt (zero_lt_one.trans_le h1)
+  have hinput := splitting_regularZero_input g hr hnorm e
+  exact ⟨RegularZero.injective_mfderiv_manifold_val hn (fun y : M => (e y).fst)
+      hinput.1 hinput.2 z,
+    RegularZero.range_mfderiv_manifold_val hn (fun y : M => (e y).fst) hinput.1 hinput.2 z⟩
+
+omit [FiniteDimensional ℝ E] [NeZero (finrank ℝ E)] in
+private theorem finrank_prod_eq_of_sum_equiv
+    (bF : Basis ιF ℝ F) (σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)) :
+    finrank ℝ (F × V) = finrank ℝ E := by
+  classical
+  let _ : Fintype ιF := by
+    let _ : Fintype (ιF ⊕ Fin (finrank ℝ V)) := Fintype.ofEquiv _ σ.symm
+    exact Fintype.ofInjective (Sum.inl : ιF → ιF ⊕ Fin (finrank ℝ V)) Sum.inl_injective
+  rw [Module.finrank_prod, Module.finrank_eq_card_basis bF]
+  simpa only [Fintype.card_sum, Fintype.card_fin] using Fintype.card_congr σ
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ V]
+  [NeZero (finrank ℝ E)] in
+private theorem splitFrame_eq_zero_of_projection
+    (X : F →L[ℝ] E) (D : V →L[ℝ] E) (dt : E →L[ℝ] F)
+    (hdtX : ∀ u, dt (X u) = u) (hdtD : ∀ v, dt (D v) = 0) (hinjD : Injective D)
+    (w : F × V) (hw : X w.1 + D w.2 = 0) : w = 0 := by
+  have hu : w.1 = 0 := by
+    have h := congrArg dt hw
+    rw [map_add, hdtX, hdtD, add_zero, map_zero] at h
+    exact h
+  have hv : w.2 = 0 := hinjD (by
+    rw [hu, map_zero, zero_add] at hw
+    exact hw.trans D.map_zero.symm)
+  exact Prod.ext hu hv
+
+omit [IsManifold IS ∞ S] in
+theorem bijective_splittingFrame_carrier
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (bF : Basis ιF ℝ F)
+    (σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)) (φ : S → {x : M // (e x).fst = 0})
+    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ)
+    (hinj : letI := splittingFactorChartedSpace g hr hnorm e;
+      ∀ s, Injective (mfderiv IS IZ φ s)) (s : S) :
+    Bijective (ambientSplitFrame I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s) := by
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  let _ := splittingFactor_isManifold_one g hr hnorm e
+  have hfin := finrank_prod_eq_of_sum_equiv bF σ
+  let dt : E →L[ℝ] F := mvfderiv I (fun y => (e y).fst) (φ s).val
+  let X : F →L[ℝ] E := splittingFrame g e (φ s).val
+  let D : V →L[ℝ] E := mfderiv IS I (Subtype.val ∘ φ) s
+  let Dι : P →L[ℝ] E :=
+    mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s)
+  let Dφ : V →L[ℝ] P := mfderiv IS IZ φ s
+  have hfacts := splittingFactor_derivative_injective_and_range g hr hnorm e (φ s)
+  have hinjι : Injective Dι := hfacts.1
+  have hdtX : ∀ u, dt (X u) = u := fun u =>
+    mvfderiv_splittingFrame g hr hnorm e (φ s).val u
+  have hD : ∀ v, D v = Dι (Dφ v) := fun v =>
+    mfderiv_val_comp_carrier g hr hnorm e φ hφ s v
+  have hrange' : LinearMap.range Dι.toLinearMap = LinearMap.ker dt.toLinearMap := hfacts.2
+  have hdtD : ∀ v, dt (D v) = 0 := by
+    intro v
+    have hmem : Dι (Dφ v) ∈ LinearMap.ker dt.toLinearMap :=
+      hrange' ▸ (show Dι (Dφ v) ∈ LinearMap.range Dι.toLinearMap from ⟨Dφ v, rfl⟩)
+    exact (congrArg dt (hD v)).trans hmem
+  have hinjD : Injective D := by
+    intro v w hvw
+    exact hinj s (hinjι ((hD v).symm.trans (hvw.trans (hD w))))
+  have hinj' : Injective (ambientSplitFrame I IS (Subtype.val ∘ φ)
+      (fun s => splittingFrame g e (φ s).val) s) := by
+    rw [injective_iff_map_eq_zero]
+    intro w hw
+    apply splitFrame_eq_zero_of_projection X D dt hdtX hdtD hinjD w
+    rw [ambientSplitFrame_apply] at hw
+    exact hw
+  exact ⟨hinj', (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj'⟩
+
+theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M] {k : ℕ}
+    (g : ContMDiffRiemannianMetric I (((k : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hk : 2 ≤ (k : ℕ∞))
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (L : P ≃L[ℝ] V) (bF : Basis ιF ℝ F)
+    (σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)) (oM : SmoothOrientation I M) :
+    letI := splittingFactorChartedSpace g hk hnorm e
+    letI := splittingFactor_isManifold_one g hk hnorm e
+    ∃ (S : Type u) (_ : MetricSpace S) (_ : ChartedSpace V S) (_ : IsManifold 𝓘(ℝ, V) ∞ S)
+      (φ : S ≃ₜ {x : M // (e x).fst = 0}),
+      ContMDiff 𝓘(ℝ, V) IZ ((k + 2 : ℕ) : ℕ∞ω) φ ∧
+      ContMDiff IZ 𝓘(ℝ, V) ((k + 2 : ℕ) : ℕ∞ω) φ.symm ∧
+      ∃ (hbij : ∀ s, Bijective (ambientSplitFrame I 𝓘(ℝ, V) (Subtype.val ∘ φ)
+          (fun s => splittingFrame g e (φ s).val) s))
+        (oS : SmoothOrientation 𝓘(ℝ, V) S),
+        ∀ (s : S) (b : Basis (Fin (finrank ℝ V)) ℝ V), b.orientation = oS.val s ↔
+          (splitFrameBasis bF b σ (ambientSplitFrameEquiv I 𝓘(ℝ, V) (Subtype.val ∘ φ)
+            (fun s => splittingFrame g e (φ s).val) hbij s).toLinearEquiv).orientation =
+            oM.val (φ s).val := by
+  let _ := splittingFactorChartedSpace g hk hnorm e
+  let _ := splittingFactor_isManifold_one g hk hnorm e
+  let Z := {x : M // (e x).fst = 0}
+  have hk2 : 2 ≤ k := ENat.natCast_le_natCast.mp hk
+  let _ : IsManifold IZ ((k + 2 : ℕ) : ℕ∞ω) Z :=
+    (by push_cast; rfl : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω)) ▸
+      splittingFactor_isManifold g hk hnorm e
+  let ZV := LinearModelChange Z L
+  let _ : IsManifold 𝓘(ℝ, V) ((k + 2 : ℕ) : ℕ∞ω) ZV := LinearModelChange.isManifold L
+  let φ₀ : Diffeomorph 𝓘(ℝ, V) IZ ZV Z ((k + 2 : ℕ) : ℕ∞ω) := LinearModelChange.diffeomorph L
+  let h' : ContMDiffRiemannianMetric IZ ((k + 1 : ℕ) : ℕ∞ω) P (TangentSpace IZ : Z → Type _) :=
+    { inducedMetric g hk hnorm e with
+      contMDiff :=
+        (by push_cast; rfl : (((k : ℕ∞) : ℕ∞ω) + 1) = ((k + 1 : ℕ) : ℕ∞ω)) ▸
+          (inducedMetric g hk hnorm e).contMDiff }
+  obtain ⟨hV, -⟩ := exists_finite_order_pullback_metric_of_diffeomorph (k + 1) (k + 2)
+    (k + 1) le_rfl le_rfl h' φ₀
+  let _ : LocallyCompactSpace ZV := ChartedSpace.locallyCompactSpace V ZV
+  let _ : TopologicalSpace.MetrizableSpace ZV :=
+    TopologicalSpace.metrizableSpace_of_t3_secondCountable ZV
+  let _ : MetricSpace ZV := TopologicalSpace.metrizableSpaceMetric ZV
+  obtain ⟨s, A, -, -, ⟨f, -, -⟩, -⟩ :=
+    exists_smoothCarrier_metric_of_secondCountable (E := V) (X := ZV) (K := k + 1)
+      (by omega) hV
+  let Φ : Diffeomorph 𝓘(ℝ, V) IZ (SmoothCarrier A) Z ((k + 2 : ℕ) : ℕ∞ω) := f.trans φ₀
+  have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by
+    rw [← (by push_cast; rfl : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω))]
+    exact le_add_left (by norm_num)
+  have hφ : ContMDiff 𝓘(ℝ, V) IZ 1 Φ.toHomeomorph := Φ.contMDiff.of_le h1
+  have hs0 : ((k + 2 : ℕ) : ℕ∞ω) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
+  have hinj : ∀ x, Injective (mfderiv 𝓘(ℝ, V) IZ Φ.toHomeomorph x) := fun x =>
+    (Φ.mfderivToContinuousLinearEquiv hs0 x).injective
+  refine ⟨(SmoothCarrier A : Type u), inferInstance, inferInstance, inferInstance, Φ.toHomeomorph,
+    Φ.contMDiff, Φ.symm.contMDiff, ?_, ?_, ?_⟩
+  · exact bijective_splittingFrame_carrier (IS := 𝓘(ℝ, V)) g hk hnorm e bF σ Φ.toHomeomorph hφ hinj
+  · exact ambientSplitSmoothOrientation I 𝓘(ℝ, V) bF σ (Subtype.val ∘ Φ.toHomeomorph)
+      (contMDiff_val_comp_carrier g hk hnorm e Φ.toHomeomorph hφ)
+      (fun s => splittingFrame g e (Φ.toHomeomorph s).val)
+      (continuous_splittingFrame_carrier g hk hnorm e Φ.toHomeomorph hφ)
+      (bijective_splittingFrame_carrier (IS := 𝓘(ℝ, V)) g hk hnorm e bF σ Φ.toHomeomorph hφ hinj) oM
+  · intro s b
+    exact ambientSplitSmoothOrientation_eq_iff _ _
+
+end DifferentialGeometry.Geometry.ExactSplitting

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ theorem surfaceFactor_edge_model_disks_of_finite_limit_noncompact {N W : Type u}
   have _ : IsRiemannianManifold (𝓡 2) S := hR
   let κ' : ContMDiffRiemannianMetric (𝓡 2) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E2
       (TangentSpace (𝓡 2) : S → Type _) :=
-    { κ with contMDiff := by rw [withTop_natCast_add_one]; exact κ.contMDiff }
+    { κ with contMDiff := by rw [DifferentialGeometry.Analysis.withTop_natCast_add_one]; exact κ.contMDiff }
   have hr : (3 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by exact_mod_cast (show 3 ≤ K - 2 by omega)
   obtain ⟨δ₀, hδ₀, hcore⟩ := finiteSurface_edge_model_core o κ' hr (fun x w => hnormS x w)
     (fun x v w => hsecS x v w) (ε := 1 / 200) (by norm_num) (by norm_num)

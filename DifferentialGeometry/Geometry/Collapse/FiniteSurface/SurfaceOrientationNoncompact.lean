@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingOrientation
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 

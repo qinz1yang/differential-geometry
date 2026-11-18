@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 
@@ -129,7 +130,7 @@ theorem surfaceFactor_smoothCarrier {N W : Type u} [MetricSpace N] [ChartedSpace
   let _ := splittingFactor_isManifold_one G hk hnorm e
   let Z := {x : N // (e x).fst = 0}
   let _ : IsManifold 𝓘(ℝ, P) ((k + 2 : ℕ) : ℕ∞ω) Z :=
-    withTop_natCast_add_two k ▸ splittingFactor_isManifold G hk hnorm e
+    DifferentialGeometry.Analysis.withTop_natCast_add_two k ▸ splittingFactor_isManifold G hk hnorm e
   have hk2 : 2 ≤ k := by exact_mod_cast hk
   obtain ⟨-, hcZ, hconnZ, -⟩ := surfaceFactor_of_exactSplitting G hk hnorm hsec hD e
   have hsecZ : ∀ (x : Z) (v w : TangentSpace 𝓘(ℝ, P) x),

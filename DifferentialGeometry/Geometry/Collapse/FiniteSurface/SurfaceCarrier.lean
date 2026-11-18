@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LinearModelChange
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 
@@ -34,14 +35,6 @@ theorem finrank_splittingSurfaceModel_eq :
 def splittingSurfaceModelEquiv : P ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ContinuousLinearEquiv.ofFinrankEq finrank_splittingSurfaceModel_eq
 
-theorem withTop_natCast_add_two (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 2) = ((k + 2 : ℕ) : ℕ∞ω) := by
-  push_cast
-  rfl
-
-theorem withTop_natCast_add_one (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 1) = ((k + 1 : ℕ) : ℕ∞ω) := by
-  push_cast
-  rfl
-
 universe u
 
 def inducedMetricNat {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
@@ -60,7 +53,7 @@ def inducedMetricNat {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
   letI := splittingFactorChartedSpace G hk hnorm e
   letI := splittingFactor_isManifold_one G hk hnorm e
   { inducedMetric G hk hnorm e with
-    contMDiff := withTop_natCast_add_one k ▸ (inducedMetric G hk hnorm e).contMDiff }
+    contMDiff := DifferentialGeometry.Analysis.withTop_natCast_add_one k ▸ (inducedMetric G hk hnorm e).contMDiff }
 
 theorem inducedMetricNat_inner {N W : Type u} [MetricSpace N] [ChartedSpace E3 N]
     [IsManifold 𝓘(ℝ, E3) ∞ N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]

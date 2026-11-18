@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFa
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 
@@ -76,7 +77,7 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source
     linarith
   have hsrc : ∀ x, C x ∈ P.j.source := fun x => P.cylinder_subset (hcyl x)
   have hn1 : (1 : ℕ∞ω) ≤ (((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2 := by
-    rw [withTop_natCast_add_two]
+    rw [DifferentialGeometry.Analysis.withTop_natCast_add_two]
     exact_mod_cast (show 1 ≤ K - 2 + 2 by omega)
   have hK1 : (1 : ℕ∞ω) ≤ (K : ℕ∞ω) := by exact_mod_cast (show 1 ≤ K by omega)
   have hs : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1 s :=

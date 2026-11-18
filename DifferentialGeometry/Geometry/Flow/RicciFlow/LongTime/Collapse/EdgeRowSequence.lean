@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirecti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 
 @[expose] public section

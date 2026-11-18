@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingOrientation
 
 @[expose] public section
 
@@ -80,7 +82,7 @@ theorem SlimSurfaceFactor.zeroCarrier_mfderiv_injective {P : SlimProductModel c 
   have h1K : (1 : ℕ∞ω) ≤ K := by exact_mod_cast (show 1 ≤ K by omega)
   have hval := (contMDiff_splittingFactor_val P.G hk P.enorm P.e).of_le
     (show (1 : ℕ∞ω) ≤ (((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2 by
-      rw [withTop_natCast_add_two]
+      rw [DifferentialGeometry.Analysis.withTop_natCast_add_two]
       exact_mod_cast (show 1 ≤ K - 2 + 2 by omega))
   have hi : ContMDiff 𝓘(ℝ, P2) (𝓡 2) 1
       (fun z : {x : P.N // (P.e x).fst = 0} => Q.ψ.symm (P.e z.val).snd) :=
