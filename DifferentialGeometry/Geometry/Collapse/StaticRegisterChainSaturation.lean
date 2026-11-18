@@ -69,7 +69,7 @@ theorem cut_M₃_eq_circleRegion (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
     refine (congrArg₂ (fun s t : Set W.Carrier => s \ Topology.relInterior s t)
       (S.cut_M₂_eq_image B hT hεr A zero)
       (S.cut_edgeSet_eq_image B hT hεr A zero hE)).trans ?_
-    rw [relInt_image M.ψ,
+    rw [DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ,
       ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
     rfl
   have hR : (S.closedStagesAt B hT hεr A zero).cut.circleRegion =

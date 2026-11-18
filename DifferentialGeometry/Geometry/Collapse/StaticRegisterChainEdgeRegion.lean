@@ -67,7 +67,7 @@ theorem cut_M₃_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     Topology.relInterior (S.closedStagesAt B hT hεr A zero).cut.M₂
       (S.closedStagesAt B hT hεr A zero).cut.edgeSet = _
   rw [S.cut_M₂_eq_image B hT hεr A zero, S.cut_edgeSet_eq_image B hT hεr A zero hE,
-    relInt_image M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
+    DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
   rfl
 
 private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74

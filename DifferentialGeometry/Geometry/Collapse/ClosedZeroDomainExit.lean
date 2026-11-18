@@ -62,7 +62,7 @@ def ClosedChainOrientedRowsSource.zeroDomainExit_of_exits {K : ℕ}
   · intro i
     refine (zeroDomainsOfExits (ι := S.ZeroCentreIndex) M.ψ M.boundary_empty Q Ψ S.zeroDomain N F
       hΨ hdisj hN hFs hreg hle hfr hzn).boundary_eq i |>.trans ?_
-    exact (preimage_symm M.ψ (F (finEquivOfFintype _ i)) {0}).trans
+    exact (M.ψ.image_eq_preimage_symm (F (finEquivOfFintype _ i) ⁻¹' {0})).symm.trans
       (congrArg (fun B => M.ψ '' B) (hfr (finEquivOfFintype _ i)))
   · intro i
     exact (image_mono (hin _)).trans

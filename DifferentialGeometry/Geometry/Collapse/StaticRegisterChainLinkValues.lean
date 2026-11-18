@@ -108,7 +108,7 @@ theorem ClosedCutChoice.edgeSet_W {K : ℕ} {T : ClosedStaticThresholds (earlyDa
   change M.ψ '' (D.M₂ ∩ S.chain.toStageChainWithPlanes.edgeRegion) = _
   rw [hX, image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
-    ← preimage_symm M.ψ (S.chain.toStageChainWithPlanes.cutQ 1)]
+    M.ψ.image_eq_preimage_symm (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.chain.toChain.finalBase 1 ∩ edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections))]
   congr 2
   have hset : {x : W.Carrier | S.edgeHeightW x ≤ R.edgeLevel} =
       {x : W.Carrier | (fun p =>
@@ -119,11 +119,11 @@ theorem ClosedCutChoice.edgeSet_W {K : ℕ} {T : ClosedStaticThresholds (earlyDa
     ext x
     simp only [Set.mem_ofPred_eq, S.edgeHeightW_eq x]
   rw [hset]
-  exact (preimage_symm M.ψ (fun p =>
+  exact M.ψ.image_eq_preimage_symm ((fun p =>
     EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
         S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero (S.chain.toChain.E p)) /
-      S.chain.toChain.scale p) (Iic R.edgeLevel)).symm
+      S.chain.toChain.scale p) ⁻¹' Iic R.edgeLevel)
 
 theorem closed_link_values {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}

@@ -87,47 +87,6 @@ theorem PieceEmbedding.pieceBoundary_mapCarrier (P : PieceEmbedding W₀) :
 
 end Primitive
 
-section Generic
-
-variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
-  [NormedAddCommGroup EN'] [NormedSpace ℝ EN'] [TopologicalSpace HN']
-  {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N N' : Type*}
-  [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N'] [ChartedSpace HN' N']
-  (e : N ≃ₘ⟮I, I'⟯ N')
-
-theorem relInt_image (A S : Set N) :
-    Topology.relInterior (e '' A) (e '' S) = e '' Topology.relInterior A S := by
-  ext y
-  change y ∈ Subtype.val '' interior (Subtype.val ⁻¹' (e '' S) : Set (e '' A)) ↔
-    y ∈ e '' (Subtype.val '' interior (Subtype.val ⁻¹' S : Set A))
-  rw [mem_image_interior_preimage_val_iff]
-  constructor
-  · rintro ⟨⟨x, hx, rfl⟩, O, hO, hxO, hOA⟩
-    refine ⟨x, mem_image_interior_preimage_val_iff.mpr ⟨hx, e ⁻¹' O, hO.preimage e.continuous,
-      hxO, fun z hz => ?_⟩, rfl⟩
-    obtain ⟨z', hz', hzz⟩ := hOA ⟨hz.1, z, hz.2, rfl⟩
-    rw [← e.injective hzz]
-    exact hz'
-  · rintro ⟨x, hx', rfl⟩
-    obtain ⟨hx, O, hO, hxO, hOA⟩ := mem_image_interior_preimage_val_iff.mp hx'
-    refine ⟨⟨x, hx, rfl⟩, e '' O, e.toHomeomorph.isOpenMap O hO, ⟨x, hxO, rfl⟩, ?_⟩
-    rintro _ ⟨⟨z, hzO, rfl⟩, w, hw, hwz⟩
-    rw [e.injective hwz] at hw
-    exact ⟨z, hOA ⟨hzO, hw⟩, rfl⟩
-
-theorem preimage_symm {Y : Type*} (f : N → Y) (T : Set Y) :
-    (f ∘ e.symm) ⁻¹' T = e '' (f ⁻¹' T) := by
-  ext y
-  constructor
-  · intro hy
-    exact ⟨e.symm y, hy, e.apply_symm_apply y⟩
-  · rintro ⟨x, hx, rfl⟩
-    change f (e.symm (e x)) ∈ T
-    rw [e.symm_apply_apply]
-    exact hx
-
-end Generic
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -155,10 +114,10 @@ def ZeroDomains.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ 
   zero_subset_near i y hy := ⟨e.symm y, Z.zero_subset_near i hy, e.apply_symm_apply y⟩
   boundary_eq i := by
     rw [PieceEmbedding.pieceBoundary_mapCarrier, Z.boundary_eq i]
-    exact (preimage_symm e (Z.ratio i) {0}).symm
+    exact e.image_eq_preimage_symm (Z.ratio i ⁻¹' {0})
   range_eq i := by
     rw [PieceEmbedding.range_mapCarrier, Z.range_eq i]
-    exact (preimage_symm e (Z.ratio i) (Iic 0)).symm
+    exact e.image_eq_preimage_symm (Z.ratio i ⁻¹' Iic 0)
   model i := match Z.model i with
     | .inl m => .inl m.ofMap
     | .inr ⟨⟨piece, hbe, Q, metric, nonneg, ident⟩, hC⟩ => .inr

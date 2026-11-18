@@ -95,7 +95,7 @@ theorem circle_region_subset (L : ClosedRowsLinkAtChoice S B D Rw)
       circleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas) := by
   obtain ⟨ι, -, -, -, -, -, -, hreg⟩ := L.circle
   exact hreg.subset.trans ((Set.image_mono hM3).trans
-    (preimage_symm M.ψ (S.chain.toStageChainWithPlanes.cutQ 0) _).symm.subset)
+    (M.ψ.image_eq_preimage_symm (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' _)).subset)
 
 end ClosedRowsLinkAtChoice
 

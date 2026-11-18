@@ -58,11 +58,11 @@ theorem ClosedCutChoice.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDa
       M.ψ '' D.edgeSource = (S.chain.toStageChainWithPlanes.cutQ 1 ∘ M.ψ.symm) ⁻¹' D.edgeBaseOpen ∧
       M.ψ '' D.circleSource =
         (S.chain.toStageChainWithPlanes.cutQ 0 ∘ M.ψ.symm) ⁻¹' D.circleBaseOpen := by
-  refine ⟨?_, ?_, fun j T => preimage_symm M.ψ _ T, ?_, ?_⟩
-  · rw [relInt_image, ← image_sdiff (f := M.ψ) M.ψ.injective]
+  refine ⟨?_, ?_, fun j T => (M.ψ.image_eq_preimage_symm (S.chain.toStageChainWithPlanes.cutQ j ⁻¹' T)).symm, ?_, ?_⟩
+  · rw [DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ, ← image_sdiff (f := M.ψ) M.ψ.injective]
     rfl
   · exact M.ψ.toHomeomorph.image_frontier D.slimSet
-  · exact (preimage_symm M.ψ _ D.edgeBaseOpen).symm
-  · exact (preimage_symm M.ψ _ D.circleBaseOpen).symm
+  · exact M.ψ.image_eq_preimage_symm (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' D.edgeBaseOpen)
+  · exact M.ψ.image_eq_preimage_symm (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' D.circleBaseOpen)
 
 end DifferentialGeometry.Geometry.Collapse

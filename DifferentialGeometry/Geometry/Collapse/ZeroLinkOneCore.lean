@@ -73,7 +73,7 @@ theorem zeroLink_oneCore (Q : SelectedSmoothCore.{0, 0} A)
       (fun _ _ _ => trivial) i
   · intro i
     refine (oneCoreZero Q e hW F hFs hFr hle hfr).boundary_eq i |>.trans ?_
-    exact (preimage_symm e F {0}).trans (congrArg (fun B => e '' B) hfr)
+    exact (e.image_eq_preimage_symm (F ⁻¹' {0})).symm.trans (congrArg (fun B => e '' B) hfr)
   · exact fun i => (e.toHomeomorph.image_interior A).subset
   · exact fun i => subset_rfl
 

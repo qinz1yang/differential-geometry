@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Constructions
+public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Sets.Opens
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
@@ -9,7 +10,7 @@ public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 set_option autoImplicit false
 
 open Set Filter
-open scoped Topology
+open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -21,6 +22,30 @@ theorem relInterior_subset {X : Type*} [TopologicalSpace X] (A S : Set X) :
   rintro _ ⟨x, hx, rfl⟩
   have hxS : x ∈ (Subtype.val : A → X) ⁻¹' S := interior_subset hx
   exact ⟨x.2, hxS⟩
+
+theorem relInterior_image_diffeomorph {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
+    [NormedSpace ℝ EN] [TopologicalSpace HN] [NormedAddCommGroup EN'] [NormedSpace ℝ EN']
+    [TopologicalSpace HN'] {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'}
+    {N N' : Type*} [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N']
+    [ChartedSpace HN' N'] (e : Diffeomorph I I' N N' ∞) (A S : Set N) :
+    relInterior (e '' A) (e '' S) = e '' relInterior A S := by
+  ext y
+  change y ∈ Subtype.val '' interior (Subtype.val ⁻¹' (e '' S) : Set (e '' A)) ↔
+    y ∈ e '' (Subtype.val '' interior (Subtype.val ⁻¹' S : Set A))
+  rw [mem_image_interior_preimage_val_iff]
+  constructor
+  · rintro ⟨⟨x, hx, rfl⟩, O, hO, hxO, hOA⟩
+    refine ⟨x, mem_image_interior_preimage_val_iff.mpr ⟨hx, e ⁻¹' O, hO.preimage e.continuous,
+      hxO, fun z hz => ?_⟩, rfl⟩
+    obtain ⟨z', hz', hzz⟩ := hOA ⟨hz.1, z, hz.2, rfl⟩
+    rw [← e.injective hzz]
+    exact hz'
+  · rintro ⟨x, hx', rfl⟩
+    obtain ⟨hx, O, hO, hxO, hOA⟩ := mem_image_interior_preimage_val_iff.mp hx'
+    refine ⟨⟨x, hx, rfl⟩, e '' O, e.toHomeomorph.isOpenMap O hO, ⟨x, hxO, rfl⟩, ?_⟩
+    rintro _ ⟨⟨z, hzO, rfl⟩, w, hw, hwz⟩
+    rw [e.injective hwz] at hw
+    exact ⟨z, hOA ⟨hzO, hw⟩, rfl⟩
 
 theorem mem_relInterior_of_isOpen {X : Type*} [TopologicalSpace X] {A S O : Set X}
     (hO : IsOpen O) (hOS : A ∩ O ⊆ S) {x : X} (hxA : x ∈ A) (hxO : x ∈ O) :

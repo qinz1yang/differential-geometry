@@ -84,11 +84,11 @@ def zeroDomainsOfExits {W : CompactCarrier.{u}} {ι : Type} [Fintype ι]
   boundary_eq j := by
     refine ((Q (finEquivOfFintype ι j)).pieceBoundary_piece (Ψ (finEquivOfFintype ι j)) e).trans ?_
     rw [hΨ, ← hfr]
-    exact (preimage_symm e (F (finEquivOfFintype ι j)) {0}).symm
+    exact e.image_eq_preimage_symm (F (finEquivOfFintype ι j) ⁻¹' {0})
   range_eq j := by
     refine ((Q (finEquivOfFintype ι j)).range_piece (Ψ (finEquivOfFintype ι j)) e).trans ?_
     rw [hΨ, ← hle]
-    exact (preimage_symm e (F (finEquivOfFintype ι j)) (Iic 0)).symm
+    exact e.image_eq_preimage_symm (F (finEquivOfFintype ι j) ⁻¹' Iic 0)
   model j := (Q (finEquivOfFintype ι j)).model (Ψ (finEquivOfFintype ι j)) e
 
 section Readback

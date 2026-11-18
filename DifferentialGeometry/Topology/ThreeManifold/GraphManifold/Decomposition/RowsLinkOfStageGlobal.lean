@@ -256,10 +256,10 @@ theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Car
         ψ.toEquiv.image_compl _]
   have h2 : D.M₂ = ψ '' M₂c := by
     change zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet = _
-    rw [h1, hS, hM₂, relInt_image ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
+    rw [h1, hS, hM₂, relInterior_image_diffeomorph ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
   have h3 : D.M₃ = ψ '' M₃c := by
     change D.M₂ \ Topology.relInterior D.M₂ D.edgeSet = _
-    rw [h2, hE, hM₃, relInt_image ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
+    rw [h2, hE, hM₃, relInterior_image_diffeomorph ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
   exact ⟨L.regionM1_eq.trans h1, L.regionM2_eq.trans h2, L.regionM3_eq.trans h3⟩
 
 end Regions

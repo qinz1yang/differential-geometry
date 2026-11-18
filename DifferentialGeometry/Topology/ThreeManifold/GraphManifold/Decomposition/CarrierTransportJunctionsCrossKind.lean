@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportEdgeCrossKind
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -120,7 +121,7 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       J.frontier_slimExcisedRegion_eq_residualBoundary, residualBoundary_mapCarrier]
   region_boundary := by
     rw [CircleBundle.mapCarrier_region, residualBoundary_mapCarrier,
-      EdgeBundle.mapCarrierCrossKind_horizontalDisks, relInt_image,
+      EdgeBundle.mapCarrierCrossKind_horizontalDisks, relInterior_image_diffeomorph e,
       ← image_inter (EquivLike.injective e), J.region_boundary,
       image_sdiff (EquivLike.injective e)]
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
@@ -129,7 +130,7 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       iUnion_newEnd_mapCarrier]
   shared_removed σ := by
     have h := J.shared_removed ⟨slimEndOfMap e S.model σ.1, σ.2⟩
-    rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInt_image,
+    rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInterior_image_diffeomorph e,
       endSet_mapCarrier_of]
     exact image_mono h
 

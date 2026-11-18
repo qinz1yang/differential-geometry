@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierCrossKind
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportFaces
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem edgeExcisedRegion_mapCarrierCrossKind (S : SlimPieces W₀ Z C)
     (P : EdgeBundle W₀) :
     edgeExcisedRegion (S.mapCarrier e) (P.mapCarrierCrossKind e) = e '' edgeExcisedRegion S P := by
   unfold edgeExcisedRegion
-  rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrierCrossKind_edgePiece, relInt_image,
+  rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrierCrossKind_edgePiece, relInterior_image_diffeomorph e,
     image_sdiff (EquivLike.injective e)]
 
 end Regions

@@ -81,7 +81,7 @@ theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases S) (zero : ZeroDom
   have hrel := S.zeroFrontier_slim_relInt B hT hεr (σ i) ⟨hz, hzs⟩
   change M.ψ z ∈ Topology.relInterior (zeroCuspComplement zero.rows M.cusp)
     (S.closedStagesAt B hT hεr A zero).cut.slimSet
-  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, relInt_image M.ψ]
+  rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, DifferentialGeometry.Topology.relInterior_image_diffeomorph M.ψ]
   exact ⟨z, hrel, rfl⟩
 
 end At

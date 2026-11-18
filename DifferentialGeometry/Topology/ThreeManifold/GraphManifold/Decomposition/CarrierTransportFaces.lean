@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportEdge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransportSlim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -156,14 +157,14 @@ theorem zeroCuspComplement_mapCarrier (Z : ZeroDomains W₀) (C : CuspCores W₀
 theorem slimExcisedRegion_mapCarrier (S : SlimPieces W₀ Z C) :
     slimExcisedRegion (S.mapCarrier e) = e '' slimExcisedRegion S := by
   unfold slimExcisedRegion
-  rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInt_image,
+  rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInterior_image_diffeomorph e,
     image_sdiff (EquivLike.injective e)]
 
 theorem edgeExcisedRegion_mapCarrier (hk : W₀.kind = W₁.kind) (S : SlimPieces W₀ Z C)
     (P : EdgeBundle W₀) :
     edgeExcisedRegion (S.mapCarrier e) (P.mapCarrier e hk) = e '' edgeExcisedRegion S P := by
   unfold edgeExcisedRegion
-  rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrier_edgePiece, relInt_image,
+  rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrier_edgePiece, relInterior_image_diffeomorph e,
     image_sdiff (EquivLike.injective e)]
 
 end Regions

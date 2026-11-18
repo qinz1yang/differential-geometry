@@ -102,7 +102,7 @@ theorem StageChainWithPlanes.zeroDomains_of_zero_exits
   · exact zeroDomainsOfExits_range φ hW Q Ψ _ N F hΨ hdisj hN hFs hreg hle hfr hzn j
   · refine ((zeroDomainsOfExits φ hW Q Ψ _ N F hΨ hdisj hN hFs hreg hle hfr
       hzn).boundary_eq j).trans ?_
-    exact (preimage_symm φ (F (finEquivOfFintype _ j)) {0}).trans
+    exact (φ.image_eq_preimage_symm (F (finEquivOfFintype _ j) ⁻¹' {0})).symm.trans
       (congrArg (fun A => φ '' A) (hzf (finEquivOfFintype _ j)))
   · change F (finEquivOfFintype _ j) (φ.symm (φ z)) = _
     rw [φ.symm_apply_apply]
