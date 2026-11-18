@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Geometry.Metric.Klein.Defs
+public import DifferentialGeometry.Geometry.Metric.Klein.Metric
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
 @[expose] public section
@@ -122,5 +123,43 @@ theorem exists_smul_norm_le_collapsed (P : Klein.KleinPeriods) (u v : E3) :
     rw [← sq_abs]
     exact pow_le_pow_left₀ (abs_nonneg _) hj 2
   linarith only [s0, s1, s2]
+
+attribute [local instance] Klein.kleinMetricSpace
+
+theorem le_dist_kleinPi_collapsed (P : Klein.KleinPeriods) (u v : E3) :
+    Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2) ≤
+      dist (Klein.kleinPi P u) (Klein.kleinPi P v) :=
+  le_dist_kleinPi P u v _ (Klein.collapsed_le_norm_sub_smul P u v)
+
+theorem dist_kleinPi_le_collapsed (P : Klein.KleinPeriods) (u v : E3) :
+    dist (Klein.kleinPi P u) (Klein.kleinPi P v) ≤ Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2 + (P.L / 2) ^ 2) := by
+  obtain ⟨g, hg⟩ := Klein.exists_smul_norm_le_collapsed P u v
+  exact (dist_kleinPi_le_smul P u v g).trans hg
+
+theorem abs_dist_kleinPi_sub_collapsed_le (P : Klein.KleinPeriods) (u v : E3) :
+    |dist (Klein.kleinPi P u) (Klein.kleinPi P v) - Real.sqrt (Real.periodicDist P.a (u 0 - v 0) ^ 2 +
+      (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2)| ≤ P.L / 2 := by
+  have hlo := le_dist_kleinPi_collapsed P u v
+  have hup := dist_kleinPi_le_collapsed P u v
+  have hL := half_pos P.L_pos
+  set A := Real.periodicDist P.a (u 0 - v 0) ^ 2 + (Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)) ^ 2
+  have hA : 0 ≤ A := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hsq : Real.sqrt (A + (P.L / 2) ^ 2) ≤ Real.sqrt A + P.L / 2 := by
+    rw [Real.sqrt_le_left (add_nonneg (Real.sqrt_nonneg A) hL.le)]
+    have hsqr : Real.sqrt A ^ 2 = A := Real.sq_sqrt hA
+    have hprod : (0 : ℝ) ≤ Real.sqrt A * (P.L / 2) := mul_nonneg (Real.sqrt_nonneg A) hL.le
+    nlinarith only [hsqr, hprod]
+  rw [abs_le]
+  constructor <;> linarith
+
+theorem abs_perDist_sub_le_dist (P : Klein.KleinPeriods) (u v : E3) :
+    |Real.periodicDist P.b (u 1) - Real.periodicDist P.b (v 1)| ≤ dist (Klein.kleinPi P u) (Klein.kleinPi P v) := by
+  refine le_trans ?_ (le_dist_kleinPi_collapsed P u v)
+  rw [← Real.sqrt_sq_eq_abs]
+  apply Real.sqrt_le_sqrt
+  have hp : (0 : ℝ) ≤ Real.periodicDist P.a (u 0 - v 0) ^ 2 := sq_nonneg _
+  linarith only [hp]
 
 end DifferentialGeometry.Klein

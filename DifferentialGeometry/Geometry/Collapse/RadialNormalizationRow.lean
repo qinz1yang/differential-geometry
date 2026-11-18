@@ -95,7 +95,7 @@ theorem exists_centered_buffered_radialFunction (g : SmoothRiemannianMetric I M)
   intro q hq1 hq2 lam hlam
   have hlampos : 0 < lam := by linarith
   have hball := riemannianBallOf_scaled_eq_ball g hEnorm q hlampos
-  have hbuffer := (ball_subset_buffer_of_shell hq1 hq2 hlam).trans hCO
+  have hbuffer := (ball_subset_shell_of_dist_bounds hq1 hq2 hlam).trans hCO
   have hsmooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun x => lam * (η x - η q))
       (riemannianBallOf (scaleMetric (lam ^ 2) (by nlinarith) g) q 1) := by
     rw [hball]

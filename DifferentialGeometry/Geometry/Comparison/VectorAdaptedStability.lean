@@ -186,25 +186,6 @@ theorem identity_rank_two_and_opNorm :
   · rw [one_mul, ContinuousLinearMap.id_apply, ← Real.norm_eq_abs]
     exact PiLp.norm_apply_le v 1
 
-theorem translate_identity_adapted_clauses (c : EuclideanSpace ℝ (Fin 2)) :
-    let J : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := fun y => y + c
-    (∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100, ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100,
-        dist (J y) (J z) ≤ (1 + 1 / 200) * dist y z) ∧
-      (∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100,
-        infDist (J y) (ball (J 0) 100) ≤ 100 * (1 / 200)) ∧
-      ∀ w ∈ ball (J 0) 100, infDist w (J '' ball (0 : EuclideanSpace ℝ (Fin 2)) 100) ≤
-        100 * (1 / 200) := by
-  intro J
-  refine vector_adapted_metric_clauses_of_perturbation (χ := fun y => y) rfl
-    (fun y _ z _ => by
-      have h : (1 : ℝ) * dist y z ≤ (1 + 1 / 200 / 4) * dist y z :=
-        mul_le_mul_of_nonneg_right (by norm_num) (dist_nonneg (x := y) (y := z))
-      rw [one_mul] at h
-      exact h)
-    (fun y hy => by rw [infDist_zero_of_mem hy]; norm_num)
-    (fun w hw => by rw [image_id', infDist_zero_of_mem hw]; norm_num)
-    (fun y _ z _ => by simp [J])
-
 end DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.MetricGeometry

@@ -317,16 +317,13 @@ theorem orientation_map_lensCutOrientation (x : LensCut p q hpq) :
     (lensFold p q hpq) (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
     (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation x
 
-theorem secondCountable_lensCarrier : SecondCountableTopology (LensCarrier p q hpq) :=
-  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _
-
 abbrev lensCutCarrier : CompactCarrier.{0} where
   kind := .withBoundary
   Carrier := LensCut p q hpq
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (LensCut p q hpq))
   smooth := (inferInstance : IsManifold (𝓡∂ 3) ∞ (LensCut p q hpq))
   secondCountable := by
-    have := secondCountable_lensCarrier p q hpq
+    have := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) (LensCarrier p q hpq)
     infer_instance
   orientation := lensCutOrientation p q hpq
 

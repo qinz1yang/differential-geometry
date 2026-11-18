@@ -28907,6 +28907,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.WedgeLift
 public import DifferentialGeometry.Topology.Planar.BigonFlow
 public import DifferentialGeometry.Topology.Planar.BigonGerm
+public import DifferentialGeometry.Topology.Planar.BigonJordan
 public import DifferentialGeometry.Topology.Planar.BigonPush
 public import DifferentialGeometry.Topology.Planar.BoxComplementDisc
 public import DifferentialGeometry.Topology.Planar.BranchSlitChart

@@ -579,20 +579,6 @@ theorem rmBaseDeriv_basis
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem ricNablaRealizes
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) (S.ricci t)
-      (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 (S.family.connection t) (S.ricci t)
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t))) :=
-  totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    2 (S.family.connection t) (S.ricci t) _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
 theorem knTermRealizes
     [IsManifold I 2 M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -619,7 +605,8 @@ theorem knTermRealizes
     (S.family.connection t) e _ _
     (nabla0S_product_realizes (I := I) (S.family.connection t)
       (S.ricci t) (metricTensorField (I := I) (S.family.metric t)) _ 0
-      (ricNablaRealizes (I := I) S t)
+      (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        2 (S.family.connection t) (S.ricci t) _)
       (zero_realizes_metric (I := I) (S.family.connection t)
         (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))
 
@@ -729,27 +716,6 @@ private theorem knFieldRealizes
           ((knTermRealizes (I := I) S t knE4).smul (-1 : Real)))) |>.add
       (((knScalRealizes (I := I) S t knMiddleSlotSwap).smul (1 / 2 : Real)).add
         ((knScalRealizes (I := I) S t knE2).smul (-(1 / 2) : Real)))⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem ric2NablaRealizes
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (2 + 1) (S.family.connection t)
-      (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        2 (S.family.connection t) (S.ricci t)
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
-      (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (2 + 1) (S.family.connection t)
-        (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (S.ricci t)
-          (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-            2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          (2 + 1) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _)) :=
-  totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (2 + 1) (S.family.connection t) _ _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -864,14 +830,16 @@ theorem knTerm2Realizes
         (S.family.connection t) (leibnizLeftEquiv 2 2) _ _
         (nabla0S_product_realizes (I := I) (S.family.connection t)
           _ (metricTensorField (I := I) (S.family.metric t)) _ 0
-          (ric2NablaRealizes (I := I) S t)
+          (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            (2 + 1) (S.family.connection t) _ _)
           (zero_realizes_metric (I := I) (S.family.connection t)
             (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))).add
       (totalNabla0SRealizes_domDomCongr (I := I)
         (S.family.connection t) (leibnizRightEquiv 2 2) _ _
         (nabla0S_product_realizes (I := I) (S.family.connection t)
           (S.ricci t) 0 _ 0
-          (ricNablaRealizes (I := I) S t)
+          (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+            2 (S.family.connection t) (S.ricci t) _)
           (zero_realizes_nabla (I := I) (2 + 1) (S.family.connection t)))))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

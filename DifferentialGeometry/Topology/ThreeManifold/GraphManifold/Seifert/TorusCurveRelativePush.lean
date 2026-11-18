@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
 public import DifferentialGeometry.Analysis.Calculus.Crossing.UpperArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
+public import DifferentialGeometry.Topology.Planar.BigonJordan
 public import DifferentialGeometry.Analysis.Combinatorics.FiniteSet
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Topology.Order.NhdsIoo
