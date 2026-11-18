@@ -262,7 +262,7 @@ theorem exists_forall_rescalePinchingFunction_le {Phi : Real → Real}
   rw [inv_mul_eq_div, div_le_iff₀ hQpos]
   linarith
 
-theorem AdmissiblePinchingFunction.exists_Q0_div_lt {Phi : Real → Real}
+theorem AdmissiblePinchingFunction.exists_pos_forall_add_div_lt {Phi : Real → Real}
     (hPhi : AdmissiblePinchingFunction Phi) {L0 eta : Real} (heta : 0 < eta) :
     ∃ Q0 : Real, 0 < Q0 ∧ ∀ Q : Real, Q0 ≤ Q → ∀ L ∈ Set.Icc (1 : Real) L0,
       (Phi (4 * Q * L) + Phi 0) / Q < eta := by

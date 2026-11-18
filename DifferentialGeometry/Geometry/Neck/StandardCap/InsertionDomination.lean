@@ -19,7 +19,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev InsertionDomination.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev InsertionDomination.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem exp_two_conformalFactor_le_one (z : ℝ) :
     Real.exp (2 * Geometry.Neck.StandardCap.conformalFactor z) ≤ 1 := by
@@ -39,13 +38,13 @@ theorem original_mem {A B : ℝ} (hAB : 2 * A < B)
 
 theorem insertedMetric_inner_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : Geometry.Neck.insertionCylinder A B) (v : TangentSpace InsertionDomination.IC q)
+    (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (q : Geometry.Neck.insertionCylinder A B) (v : TangentSpace DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel q)
     (hlower : η * (roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).inner q.val v v ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v) :
     (Geometry.Neck.insertedMetric hA hAB hη h).inner (Geometry.Neck.insertionMap hA hAB q)
-      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v)
-      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v) ≤
+      (mfderiv DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v)
+      (mfderiv DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v) ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v := by
   rw [Geometry.Neck.insertedMetric_interpolation]
   have hc : 0 ≤ Geometry.Neck.insertionCutoff A q.val.2 ∧ Geometry.Neck.insertionCutoff A q.val.2 ≤ 1 :=
@@ -66,7 +65,7 @@ theorem insertedMetric_inner_le_of_cylinder_lower {A B η : ℝ}
 
 theorem insertedMetric_inner_le_of_metricDerivNorm_le {A B δ : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hδ : 0 ≤ δ) (hδ1 : δ < 1)
-    (h : SmoothRiemannianMetric InsertionDomination.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (q : Geometry.Neck.insertionCylinder A B)
     (herr : metricDerivNorm 0 h
       ((roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).restrictOpen
@@ -74,12 +73,12 @@ theorem insertedMetric_inner_le_of_metricDerivNorm_le {A B δ : ℝ}
       ((roundCylinderMetric (E := InsertionDomination.E3) (n := 2)).restrictOpen
         (DifferentialGeometry.Geometry.Neck.openCylinder B))
       ⟨q.val, original_mem hAB q⟩ ≤ δ)
-    (v : TangentSpace InsertionDomination.IC q) :
+    (v : TangentSpace DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel q) :
     (Geometry.Neck.insertedMetric hA hAB
       (sub_pos.mpr ((Real.sqrt_lt hδ zero_le_one).mpr (by simpa using hδ1))) h).inner
       (Geometry.Neck.insertionMap hA hAB q)
-      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v)
-      (mfderiv InsertionDomination.IC (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v) ≤
+      (mfderiv DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v)
+      (mfderiv DifferentialGeometry.Geometry.Neck.InsertionMetric.CylinderModel (𝓡 3) (Geometry.Neck.insertionMap hA hAB) q v) ≤
       h.inner ⟨q.val, original_mem hAB q⟩ v v := by
   apply insertedMetric_inner_le_of_cylinder_lower
   have hb := (inner_bounds_of_metricDerivNorm_le

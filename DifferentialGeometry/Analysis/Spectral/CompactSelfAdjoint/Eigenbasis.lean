@@ -25,7 +25,7 @@ lemma eigenvalue_ne_zero_of_injective
     simpa [h0] using hv
   exact hvne (hinj (by simpa using hTv))
 
-noncomputable def eigenvectorSigmaONB
+noncomputable def eigenspaceOrthonormalBasis
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hinj : Function.Injective T)
     (μ : Module.End.Eigenvalues T.toLinearMap) :
     OrthonormalBasis
@@ -40,7 +40,7 @@ noncomputable def eigenvectorSigmaVec
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hinj : Function.Injective T)
     (i : Σ μ : Module.End.Eigenvalues T.toLinearMap,
       Fin (Module.finrank ℝ (Module.End.eigenspace T.toLinearMap μ.val))) : H :=
-  ((eigenvectorSigmaONB T hT hinj i.1 i.2 :
+  ((eigenspaceOrthonormalBasis T hT hinj i.1 i.2 :
     Module.End.eigenspace T.toLinearMap i.1.val) : H)
 
 theorem eigenvectorSigmaVec_orthonormal
@@ -53,8 +53,8 @@ theorem eigenvectorSigmaVec_orthonormal
       (fun μ => (Module.End.eigenspace T.toLinearMap μ.val).subtypeₗᵢ) :=
     hTsym.orthogonalFamily_eigenspaces'
   have heach : ∀ μ : Module.End.Eigenvalues T.toLinearMap,
-      Orthonormal ℝ (eigenvectorSigmaONB T hT hinj μ) :=
-    fun μ => (eigenvectorSigmaONB T hT hinj μ).orthonormal
+      Orthonormal ℝ (eigenspaceOrthonormalBasis T hT hinj μ) :=
+    fun μ => (eigenspaceOrthonormalBasis T hT hinj μ).orthonormal
   have hsig := hfamily.orthonormal_sigma_orthonormal heach
   convert hsig using 1
   funext i
@@ -68,7 +68,7 @@ private lemma span_eigenvectorSigmaVec_le_iSup_eigenspace
   rw [Submodule.span_le]
   rintro v ⟨i, rfl⟩
   exact Submodule.mem_iSup_of_mem i.1
-    (eigenvectorSigmaONB T hT hinj i.1 i.2).property
+    (eigenspaceOrthonormalBasis T hT hinj i.1 i.2).property
 
 private lemma eigenspace_le_span_eigenvectorSigmaVec
     (T : H →L[ℝ] H) (hT : IsCompactOperator T) (hinj : Function.Injective T)
@@ -76,7 +76,7 @@ private lemma eigenspace_le_span_eigenvectorSigmaVec
     Module.End.eigenspace T.toLinearMap μ.val ≤
       Submodule.span ℝ (Set.range (eigenvectorSigmaVec T hT hinj)) := by
   intro x hx
-  set b := eigenvectorSigmaONB T hT hinj μ
+  set b := eigenspaceOrthonormalBasis T hT hinj μ
   have hx_span : (⟨x, hx⟩ : Module.End.eigenspace T.toLinearMap μ.val) ∈
       Submodule.span ℝ (Set.range (b : _ → Module.End.eigenspace T.toLinearMap μ.val)) := by
     have hspan : Submodule.span ℝ (Set.range (b : _ →

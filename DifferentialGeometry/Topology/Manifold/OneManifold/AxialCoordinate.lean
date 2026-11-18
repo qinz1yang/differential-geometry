@@ -16,15 +16,12 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold.OneManifold
 
-local instance cellOneCharts_GRIM : ChartedSpace (EuclideanHalfSpace 1) (ClosedCell 1) :=
+local instance cellOneCharts' :
+    ChartedSpace (EuclideanHalfSpace (0 + 1)) (ClosedCell (0 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 0
 
 local instance cellOneSmooth : IsManifold (𝓡∂ 1) ∞ (ClosedCell 1) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 0
-
-local instance cellOneCharts' :
-    ChartedSpace (EuclideanHalfSpace (0 + 1)) (ClosedCell (0 + 1)) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 0
 
 local instance cellOneSmooth' : IsManifold (𝓡∂ (0 + 1)) ∞ (ClosedCell (0 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 0

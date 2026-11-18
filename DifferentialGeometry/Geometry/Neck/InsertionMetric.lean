@@ -61,7 +61,7 @@ open DifferentialGeometry.RicciFlow.StandardCap (transitionEnd transitionEnd_pos
 
 abbrev InsertionMetric.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionMetric.S2 := Metric.sphere (0 : InsertionMetric.E3) 1
-abbrev InsertionMetric.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev InsertionMetric.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 def insertionCylinder (A B : ℝ) : Opens (InsertionMetric.S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-2 * A) B}, isOpen_Ioo.preimage continuous_snd⟩
@@ -112,7 +112,7 @@ theorem insertionChart_inverse_mem (A B : ℝ) (x : insertionAnnulus A B) :
     exact x.property.2
 
 def insertionChart (A B : ℝ) :
-    insertionCylinder A B ≃ₘ⟮InsertionMetric.IC, 𝓡 3⟯ insertionAnnulus A B where
+    insertionCylinder A B ≃ₘ⟮InsertionMetric.CylinderModel, 𝓡 3⟯ insertionAnnulus A B where
   toFun q := ⟨Neck.StandardCap.conformalMap q.val, insertionChart_forward_mem A B q⟩
   invFun x := ⟨Neck.StandardCap.conformalChart.symm (Opens.inclusion (insertionAnnulus_le_punctured A B) x),
     insertionChart_inverse_mem A B x⟩
@@ -145,16 +145,16 @@ theorem image_conformalMap_insertionCylinder (A B : ℝ) :
     exact ⟨q.val, q.property, congrArg Subtype.val hq⟩
 
 theorem insertionChart_mfderiv (A B : ℝ) (q : insertionCylinder A B)
-    (v : TangentSpace InsertionMetric.IC q) :
-    mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q v =
-      mfderiv InsertionMetric.IC (𝓡 3) Neck.StandardCap.conformalMap q.val v := by
+    (v : TangentSpace InsertionMetric.CylinderModel q) :
+    mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q v =
+      mfderiv InsertionMetric.CylinderModel (𝓡 3) Neck.StandardCap.conformalMap q.val v := by
   have hleft := mfderiv_comp q
     ((contMDiff_subtype_val (I := 𝓡 3) (U := insertionAnnulus A B)).mdifferentiableAt
       (by decide : (∞ : ℕ∞ω) ≠ 0))
     ((insertionChart A B).contMDiff.mdifferentiableAt (by decide))
   have hright := mfderiv_comp q
     (Neck.StandardCap.conformalMap_smooth.mdifferentiableAt (by decide))
-    ((contMDiff_subtype_val (I := InsertionMetric.IC) (U := insertionCylinder A B)).mdifferentiableAt
+    ((contMDiff_subtype_val (I := InsertionMetric.CylinderModel) (U := insertionCylinder A B)).mdifferentiableAt
       (by decide : (∞ : ℕ∞ω) ≠ 0))
   have h := hleft.symm.trans hright
   rw [mfderiv_subtype_val, mfderiv_subtype_val] at h
@@ -202,18 +202,18 @@ theorem insertionCutoff_mem (A z : ℝ) : insertionCutoff A z ∈ Icc (0 : ℝ) 
   ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
 theorem smooth_cutoff_collar (A B : ℝ) :
-    ContMDiff InsertionMetric.IC 𝓘(ℝ) ∞ (fun q : insertionCylinder A B => insertionCutoff A q.val.2) :=
+    ContMDiff InsertionMetric.CylinderModel 𝓘(ℝ) ∞ (fun q : insertionCylinder A B => insertionCutoff A q.val.2) :=
   (contDiff_insertionCutoff A).contMDiff.comp
     (contMDiff_snd.comp (contMDiff_subtype_val (U := insertionCylinder A B)))
 
 theorem smooth_factor_collar (A B : ℝ) :
-    ContMDiff InsertionMetric.IC 𝓘(ℝ) ∞ (fun q : insertionCylinder A B => Neck.StandardCap.conformalFactor q.val.2) :=
+    ContMDiff InsertionMetric.CylinderModel 𝓘(ℝ) ∞ (fun q : insertionCylinder A B => Neck.StandardCap.conformalFactor q.val.2) :=
   Neck.StandardCap.contDiff_conformalFactor.contMDiff.comp
     (contMDiff_snd.comp (contMDiff_subtype_val (U := insertionCylinder A B)))
 
 def insertionCollarMetric {A B η : ℝ} (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
-    SmoothRiemannianMetric InsertionMetric.IC (insertionCylinder A B) :=
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    SmoothRiemannianMetric InsertionMetric.CylinderModel (insertionCylinder A B) :=
   conformalMetricOfContDiff
     ((h.restrictOpenOfSubset (insertionCylinder_le_original hAB)).convexComb
       (scaleMetric η hη ((roundCylinderMetric (E := InsertionMetric.E3) (n := 2)).restrictOpen (insertionCylinder A B)))
@@ -222,8 +222,8 @@ def insertionCollarMetric {A B η : ℝ} (hAB : 2 * A < B) (hη : 0 < η)
     (fun q => Neck.StandardCap.conformalFactor q.val.2) (smooth_factor_collar A B)
 
 private theorem insertionCollarMetric_inner {A B η : ℝ} (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : insertionCylinder A B) (v w : TangentSpace InsertionMetric.IC q) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (q : insertionCylinder A B) (v w : TangentSpace InsertionMetric.CylinderModel q) :
     (insertionCollarMetric hAB hη h).inner q v w =
       Real.exp (2 * Neck.StandardCap.conformalFactor q.val.2) *
         (insertionCutoff A q.val.2 *
@@ -236,14 +236,14 @@ private theorem insertionCollarMetric_inner {A B η : ℝ} (hAB : 2 * A < B) (h�
   simp only [smul_eq_mul, mul_assoc]
 
 def insertionAnnulusMetric {A B η : ℝ} (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     SmoothRiemannianMetric (𝓡 3) (insertionAnnulus A B) :=
   Diffeomorph.pullbackMetricCross (insertionCollarMetric hAB hη h) (insertionChart A B).symm
 
 private theorem insertionChart_inverse_deriv (A B : ℝ) (q : insertionCylinder A B)
-    (v : TangentSpace InsertionMetric.IC q) :
-    mfderiv (𝓡 3) InsertionMetric.IC (insertionChart A B).symm (insertionChart A B q)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q v) = v := by
+    (v : TangentSpace InsertionMetric.CylinderModel q) :
+    mfderiv (𝓡 3) InsertionMetric.CylinderModel (insertionChart A B).symm (insertionChart A B q)
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q v) = v := by
   have hchain := mfderiv_comp q
     ((insertionChart A B).symm.contMDiff.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
     ((insertionChart A B).contMDiff.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
@@ -253,16 +253,16 @@ private theorem insertionChart_inverse_deriv (A B : ℝ) (q : insertionCylinder 
   exact (congrArg (fun D => D v) hchain).symm
 
 private theorem insertionChart_deriv_surjective (A B : ℝ) (q : insertionCylinder A B) :
-    Function.Surjective (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q) := by
+    Function.Surjective (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q) := by
   exact ((insertionChart A B).mfderivToContinuousLinearEquiv (by decide) q).surjective
 
 private theorem insertionAnnulusMetric_chart_inner {A B η : ℝ}
     (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : insertionCylinder A B) (v w : TangentSpace InsertionMetric.IC q) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (q : insertionCylinder A B) (v w : TangentSpace InsertionMetric.CylinderModel q) :
     (insertionAnnulusMetric hAB hη h).inner (insertionChart A B q)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q v)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q w) =
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q v)
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q w) =
       (insertionCollarMetric hAB hη h).inner q v w := by
   rw [insertionAnnulusMetric, Diffeomorph.pullbackMetricCross_inner,
     insertionChart_inverse_deriv, insertionChart_inverse_deriv]
@@ -270,7 +270,7 @@ private theorem insertionAnnulusMetric_chart_inner {A B η : ℝ}
 
 private theorem insertionAnnulusMetric_inner_of_inner {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (x : insertionAnnulus A B) (hx : ‖(x : InsertionMetric.E3)‖ < conformalRadius (-7 * A / 4))
     (v w : TangentSpace (𝓡 3) x) :
     (insertionAnnulusMetric hAB hη h).inner x v w = η * Neck.StandardCap.metric.inner (x : InsertionMetric.E3) v w := by
@@ -284,8 +284,8 @@ private theorem insertionAnnulusMetric_inner_of_inner {A B η : ℝ}
   rw [Neck.StandardCap.conformalMap_norm] at hxq
   have hz : q.val.2 < -7 * A / 4 := strictMono_conformalRadius.lt_iff_lt.mp hxq
   have hcap : Neck.StandardCap.metric.inner (insertionChart A B q : InsertionMetric.E3)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q a)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q b) =
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q a)
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q b) =
       Real.exp (2 * Neck.StandardCap.conformalFactor q.val.2) *
         (roundCylinderMetric (E := InsertionMetric.E3) (n := 2)).inner q.val a b := by
     rw [insertionChart_apply, insertionChart_mfderiv, insertionChart_mfderiv,
@@ -309,7 +309,7 @@ def insertionInnerMetric (A : ℝ) {η : ℝ} (hη : 0 < η) :
 
 theorem insertionMetric_overlap {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (x : InsertionMetric.E3) (hi : x ∈ insertionInner A) (ha : x ∈ insertionAnnulus A B)
     (v w : TangentSpace (𝓡 3) x) :
     (insertionInnerMetric A hη).inner ⟨x, hi⟩ v w =
@@ -318,7 +318,7 @@ theorem insertionMetric_overlap {A B η : ℝ}
 
 def insertionUnionMetric {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     SmoothRiemannianMetric (𝓡 3) ↥(insertionInner A ⊔ insertionAnnulus A B) :=
   glueMetric (insertionInner A) (insertionAnnulus A B)
     (insertionInnerMetric A hη) (insertionAnnulusMetric hAB hη h)
@@ -326,7 +326,7 @@ def insertionUnionMetric {A B η : ℝ}
 
 def insertedMetric {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     SmoothRiemannianMetric (𝓡 3) (insertionBall B) :=
   (insertionUnionMetric hA hAB hη h).restrictOpenOfSubset
     (le_of_eq (insertionInner_sup_annulus hA hAB).symm)
@@ -341,7 +341,7 @@ theorem insertionMap_apply {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (insertionMap hA hAB q : InsertionMetric.E3) = Neck.StandardCap.conformalMap q.val := rfl
 
 theorem contMDiff_insertionMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) :
-    ContMDiff InsertionMetric.IC (𝓡 3) ∞ (insertionMap hA hAB) :=
+    ContMDiff InsertionMetric.CylinderModel (𝓡 3) ∞ (insertionMap hA hAB) :=
   (contMDiff_inclusion
     (le_trans le_sup_right (le_of_eq (insertionInner_sup_annulus hA hAB)))).comp
       (insertionChart A B).contMDiff
@@ -367,23 +367,23 @@ theorem range_insertionMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) :
     rw [(insertionChart A B).apply_symm_apply]
 
 private theorem insertionMap_mfderiv_chart {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (q : insertionCylinder A B) (v : TangentSpace InsertionMetric.IC q) :
-    mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q v =
-      mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q v := by
+    (q : insertionCylinder A B) (v : TangentSpace InsertionMetric.CylinderModel q) :
+    mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q v =
+      mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q v := by
   rw [insertionMap, mfderiv_comp q
     ((contMDiff_inclusion _).mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
     ((insertionChart A B).contMDiff.mdifferentiableAt (by decide)), mfderiv_opens_incl]
   rfl
 
 theorem insertionMap_mfderiv {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
-    (q : insertionCylinder A B) (v : TangentSpace InsertionMetric.IC q) :
-    mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q v =
-      mfderiv InsertionMetric.IC (𝓡 3) Neck.StandardCap.conformalMap q.val v :=
+    (q : insertionCylinder A B) (v : TangentSpace InsertionMetric.CylinderModel q) :
+    mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q v =
+      mfderiv InsertionMetric.CylinderModel (𝓡 3) Neck.StandardCap.conformalMap q.val v :=
   (insertionMap_mfderiv_chart hA hAB q v).trans (insertionChart_mfderiv A B q v)
 
 theorem insertionMap_mfderiv_injective {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (q : insertionCylinder A B) :
-    Function.Injective (mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q) := by
+    Function.Injective (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q) := by
   intro v w hvw
   apply ((insertionChart A B).mfderivToContinuousLinearEquiv (by decide) q).injective
   exact (insertionMap_mfderiv_chart hA hAB q v).symm.trans
@@ -391,7 +391,7 @@ theorem insertionMap_mfderiv_injective {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B
 
 theorem insertedMetric_inner_of_inner {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
     (x : insertionBall B) (hx : ‖(x : InsertionMetric.E3)‖ < conformalRadius (-7 * A / 4))
     (v w : TangentSpace (𝓡 3) x) :
     (insertedMetric hA hAB hη h).inner x v w = η * Neck.StandardCap.metric.inner (x : InsertionMetric.E3) v w := by
@@ -406,11 +406,11 @@ theorem insertedMetric_inner_of_inner {A B η : ℝ}
 
 theorem insertedMetric_interpolation {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : insertionCylinder A B) (v w : TangentSpace InsertionMetric.IC q) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (q : insertionCylinder A B) (v w : TangentSpace InsertionMetric.CylinderModel q) :
     (insertedMetric hA hAB hη h).inner (insertionMap hA hAB q)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q v)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q w) =
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q v)
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q w) =
       Real.exp (2 * Neck.StandardCap.conformalFactor q.val.2) *
         (insertionCutoff A q.val.2 *
           h.inner (Opens.inclusion (insertionCylinder_le_original hAB) q) v w +
@@ -421,18 +421,18 @@ theorem insertedMetric_interpolation {A B η : ℝ}
     (insertionInnerMetric A hη) (insertionAnnulusMetric hAB hη h)
     (insertionMetric_overlap hA hAB hη h)).inner
       (Opens.inclusion le_sup_right (insertionChart A B q))
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q v)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionChart A B) q w) = _
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q v)
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionChart A B) q w) = _
   rw [glueMetric_inner_right, insertionAnnulusMetric_chart_inner]
   exact insertionCollarMetric_inner hAB hη h q v w
 
 theorem insertedMetric_retained {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B))
-    (q : insertionCylinder A B) (hq : 0 ≤ q.val.2) (v w : TangentSpace InsertionMetric.IC q) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B))
+    (q : insertionCylinder A B) (hq : 0 ≤ q.val.2) (v w : TangentSpace InsertionMetric.CylinderModel q) :
     (insertedMetric hA hAB hη h).inner (insertionMap hA hAB q)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q v)
-      (mfderiv InsertionMetric.IC (𝓡 3) (insertionMap hA hAB) q w) =
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q v)
+      (mfderiv InsertionMetric.CylinderModel (𝓡 3) (insertionMap hA hAB) q w) =
       h.inner (Opens.inclusion (insertionCylinder_le_original hAB) q) v w := by
   rw [insertedMetric_interpolation, insertionCutoff_one hA (by linarith),
     Neck.StandardCap.conformalFactor_eq_zero_of_nonneg hq]
@@ -446,7 +446,7 @@ theorem zero_mem_insertionBall {B : ℝ} (hB : 0 ≤ B) : (0 : InsertionMetric.E
 
 theorem insertedMetric_smooth_at_tip {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionMetric.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
+    (h : SmoothRiemannianMetric InsertionMetric.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     ContMDiffAt (𝓡 3) ((𝓡 3).prod 𝓘(ℝ, InsertionMetric.E3 →L[ℝ] InsertionMetric.E3 →L[ℝ] ℝ)) ∞
       (fun x : insertionBall B => TotalSpace.mk' (InsertionMetric.E3 →L[ℝ] InsertionMetric.E3 →L[ℝ] ℝ)
         (E := fun y : insertionBall B => TangentSpace (𝓡 3) y →L[ℝ]
