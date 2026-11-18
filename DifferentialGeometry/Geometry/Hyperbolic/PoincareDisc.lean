@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 @[expose] public section
 
@@ -441,6 +443,17 @@ theorem cayley_fraction_chart_eq {r y a Np Nm : ℝ} (hr : r < 1) (h1 : r ^ 2 * 
   field_simp
   linear_combination (a * (1 + r ^ 2)) * h2
 
+theorem cayley_radial_inv {y₁ r : ℝ} (hy : 0 < y₁) (hr : r < 1) (hr0 : 0 ≤ r) :
+    (y₁ * (1 + r) / (1 - r) - y₁) / (y₁ * (1 + r) / (1 - r) + y₁) = r := by
+  have h1 : 1 - r ≠ 0 := by linarith
+  have h2 : y₁ * (1 + r) / (1 - r) + y₁ ≠ 0 := by
+    have : 0 < y₁ * (1 + r) / (1 - r) := by
+      apply div_pos (by nlinarith) (by linarith)
+    linarith
+  rw [div_eq_iff h2]
+  field_simp
+  ring
+
 theorem coneHeight_mul_normSq_add {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     coneHeight v z * (normSq (z - v) + normSq (z - conj v)) =
       2 * z.im * (coneHeight v z ^ 2 + v.im ^ 2) := by
@@ -467,6 +480,161 @@ theorem continuousOn_coneDisc {v : ℂ} (hv : 0 < v.im) :
 theorem continuousAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     ContinuousAt (coneDisc v) z :=
   (continuousOn_coneDisc hv).continuousAt ((isOpen_lt continuous_const continuous_im).mem_nhds hz)
+
+open scoped ContDiff
+
+theorem continuousAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) :
+    ContinuousAt cuspZeroHeight z := by
+  unfold cuspZeroHeight
+  simp only [normSq_apply]
+  exact ((continuous_re.mul continuous_re).add (continuous_im.mul continuous_im)).continuousAt.div
+    continuous_im.continuousAt hz.ne'
+
+theorem contDiffAt_real_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    ContDiffAt ℝ ∞ (coneDisc v) z := by
+  have h := sub_conj_ne_zero hv hz
+  exact ((contDiffAt_id.sub contDiffAt_const).div (contDiffAt_id.sub contDiffAt_const)
+    h).restrict_scalars ℝ
+
+theorem contDiffAt_coneHeight {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
+    ContDiffAt ℝ ∞ (coneHeight v) z := by
+  have hd : ContDiffAt ℝ ∞ (coneDisc v) z := contDiffAt_real_coneDisc hv hz
+  have hne : coneDisc v z ≠ 0 := div_ne_zero (sub_ne_zero.2 hzv) (sub_conj_ne_zero hv hz)
+  have h := hd.norm ℝ hne
+  have h1 : 1 - ‖coneDisc v z‖ ≠ 0 := (sub_pos.2 (norm_coneDisc_lt_one hv hz)).ne'
+  exact (contDiffAt_const.mul (contDiffAt_const.add h)).div (contDiffAt_const.sub h) h1
+
+theorem exists_hasDerivAt_coneHeight_horizontal_nonneg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
+    (hzv : z ≠ v) (hx : v.re ≤ z.re) :
+    ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => coneHeight v (z + t)) d 0 := by
+  have hderiv : HasDerivAt (fun t : ℝ => coneHeight v (z + t))
+      ((coneDisc v z).im * (-(4 * z.im * v.im) /
+        ((1 - ‖coneDisc v z‖) ^ 2 * ‖coneDisc v z‖ * normSq (z - conj v)))) 0 := by
+    set x := z.re
+    set y := z.im
+    let N : ℝ → ℝ := fun t => (x + t - v.re) ^ 2 + (y - v.im) ^ 2
+    let D : ℝ → ℝ := fun t => (x + t - v.re) ^ 2 + (y + v.im) ^ 2
+    have hN : ∀ t : ℝ, normSq (z + t - v) = N t := fun t => by
+      simp only [N, normSq_apply, sub_re, add_re, ofReal_re, sub_im, add_im, ofReal_im, add_zero, x,
+        y]
+      ring
+    have hD : ∀ t : ℝ, normSq (z + t - conj v) = D t := fun t => by
+      simp only [D, normSq_apply, sub_re, add_re, ofReal_re, conj_re, sub_im, add_im, ofReal_im,
+        conj_im, add_zero, x, y]
+      ring
+    have hDpos : ∀ t, 0 < D t := fun t => by
+      simp only [D]
+      have : 0 < y + v.im := by linarith
+      positivity
+    have hN0 : 0 < N 0 := by
+      have h := normSq_pos.2 (sub_ne_zero.2 hzv)
+      rw [← hN 0]
+      simpa using h
+    set r := ‖coneDisc v z‖ with hr
+    have hnorm (w : ℂ) :
+        ‖coneDisc v w‖ = Real.sqrt (normSq (w - v) / normSq (w - conj v)) := by
+      rw [← normSq_coneDisc, ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
+    have hrt : ∀ t : ℝ, ‖coneDisc v (z + t)‖ = Real.sqrt (N t / D t) := fun t => by
+      rw [hnorm (z + t), hN, hD]
+    have hr0 : r = Real.sqrt (N 0 / D 0) := by rw [hr, ← hrt 0]; simp
+    have hrpos : 0 < r := by rw [hr0]; exact Real.sqrt_pos.2 (div_pos hN0 (hDpos 0))
+    have hr1 : r < 1 := norm_coneDisc_lt_one hv hz
+    have hND : HasDerivAt (fun t => N t / D t)
+        (2 * (x - v.re) * (4 * y * v.im) / D 0 ^ 2) 0 := by
+      have h1 : HasDerivAt N (2 * (x - v.re)) 0 := by
+        have := ((hasDerivAt_id' (0 : ℝ)).const_add x |>.sub_const v.re).pow 2 |>.add_const
+          ((y - v.im) ^ 2)
+        convert this using 1
+        simp
+      have h2 : HasDerivAt D (2 * (x - v.re)) 0 := by
+        have := ((hasDerivAt_id' (0 : ℝ)).const_add x |>.sub_const v.re).pow 2 |>.add_const
+          ((y + v.im) ^ 2)
+        convert this using 1
+        simp
+      have := h1.div h2 (hDpos 0).ne'
+      refine this.congr_deriv ?_
+      simp only [N, D, add_zero]
+      field_simp
+      ring
+    have hsq : HasDerivAt (fun t => Real.sqrt (N t / D t))
+        (2 * (x - v.re) * (4 * y * v.im) / D 0 ^ 2 / (2 * r)) 0 := by
+      have := hND.sqrt (div_pos hN0 (hDpos 0)).ne'
+      rw [← hr0] at this
+      exact this
+    have hη : HasDerivAt (fun t : ℝ => v.im * (1 + Real.sqrt (N t / D t)) /
+        (1 - Real.sqrt (N t / D t)))
+        (v.im * 2 / (1 - r) ^ 2 * (2 * (x - v.re) * (4 * y * v.im) / D 0 ^ 2 / (2 * r))) 0 := by
+      have h1 := (hsq.const_add 1).const_mul v.im
+      have h2 := hsq.const_sub 1
+      have h1r : 1 - Real.sqrt (N 0 / D 0) ≠ 0 := by rw [← hr0]; linarith
+      have := h1.div h2 h1r
+      refine this.congr_deriv ?_
+      rw [← hr0]
+      field_simp
+      ring
+    have heq : (fun t : ℝ => coneHeight v (z + t)) =
+        fun t : ℝ => v.im * (1 + Real.sqrt (N t / D t)) / (1 - Real.sqrt (N t / D t)) := by
+      funext t
+      rw [coneHeight, hrt]
+    rw [heq]
+    refine hη.congr_deriv ?_
+    have hIm := im_coneDisc_mul v z
+    have hD0 : D 0 = normSq (z - conj v) := by rw [← hD 0]; simp
+    rw [← hD0] at hIm
+    rw [← hD0]
+    have hDp := hDpos 0
+    have : (coneDisc v z).im = 2 * v.im * (v.re - x) / D 0 := by
+      rw [eq_div_iff hDp.ne']
+      exact hIm
+    rw [this]
+    field_simp
+    ring
+  refine ⟨_, ?_, hderiv⟩
+  have hf := coneHeight_horizontal_deriv_factor_neg hv hz hzv
+  have hN := normSq_sub_conj_pos hv hz
+  have hI : (coneDisc v z).im ≤ 0 := by
+    have e := im_coneDisc_mul v z
+    by_contra hc
+    have : 0 < (coneDisc v z).im * normSq (z - conj v) := mul_pos (not_le.1 hc) hN
+    nlinarith
+  exact mul_nonneg_of_nonpos_of_nonpos hI hf.le
+
+theorem exists_hasDerivAt_coneHeight_horizontal_nonpos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im)
+    (hzv : z ≠ v) (hx : z.re ≤ v.re) :
+    ∃ d : ℝ, d ≤ 0 ∧ HasDerivAt (fun t : ℝ => coneHeight v (z + t)) d 0 := by
+  let z' : ℂ := 2 * (v.re : ℂ) - conj z
+  have hz' : 0 < z'.im := by
+    simpa [z'] using hz
+  have hzv' : z' ≠ v := by
+    intro h
+    have h0 : coneDisc v z' = 0 := by rw [h, coneDisc_self]
+    rw [show z' = 2 * (v.re : ℂ) - conj z from rfl, coneDisc_vertical] at h0
+    have hz0 : coneDisc v z = 0 := by simpa using h0
+    exact hzv (eq_of_coneDisc_eq_zero hv hz hz0)
+  have hx' : v.re ≤ z'.re := by
+    simp [z']
+    linarith
+  obtain ⟨d, hd, hderiv⟩ := exists_hasDerivAt_coneHeight_horizontal_nonneg hv hz' hzv' hx'
+  have hcone : ∀ w : ℂ, coneHeight v (2 * (v.re : ℂ) - conj w) = coneHeight v w := by
+    intro w
+    simp [coneHeight, coneDisc_vertical]
+  have hfun : (fun t : ℝ => coneHeight v (z' + (-t))) = fun t : ℝ => coneHeight v (z + t) := by
+    funext t
+    have harg : z' + (-t) = 2 * (v.re : ℂ) - conj (z + t) := by
+      simp [z', map_add]
+      ring
+    rw [harg]
+    exact hcone (z + t)
+  have hcomp : HasDerivAt (fun t : ℝ => coneHeight v (z' + (-t))) (-d) 0 := by
+    have hderiv' : HasDerivAt (fun t : ℝ => coneHeight v (z' + t)) d (-0) := by
+      simpa using hderiv
+    have h := hderiv'.comp 0 (hasDerivAt_neg' (x := 0))
+    convert h using 1
+    · ext t
+      simp
+    · ring
+  rw [hfun] at hcomp
+  exact ⟨-d, by linarith, hcomp⟩
 
 theorem exists_ball_coneDisc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ 𝓝 v) :
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖coneDisc v z‖ < r → z ∈ S := by

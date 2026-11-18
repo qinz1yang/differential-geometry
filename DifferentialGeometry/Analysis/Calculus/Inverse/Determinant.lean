@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
@@ -48,14 +49,21 @@ theorem det_fderiv_neg_conj {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt �
   change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ
     (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)) = -LinearMap.det (fderiv ℝ g z : ℂ →ₗ[ℝ] ℂ)
   rw [LinearMap.det_comp]
-  have hneg : LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
-    rw [Geometry.complex_linearMap_det]
-    simp
+  have hneg : LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 :=
+    Geometry.det_neg_conj_clm
   rw [hneg]
   ring
 
 theorem contDiffAt_neg_conj_comp {F : ℂ → ℂ} {z : ℂ} (h : ContDiffAt ℝ ∞ F z) :
     ContDiffAt ℝ ∞ (fun w => -conj (F w)) z :=
   (-(conjCLE : ℂ →L[ℝ] ℂ)).contDiff.contDiffAt.comp z h
+
+theorem eventually_det_fderiv_ne_zero {g : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D)
+    (hg : ContDiffOn ℝ ∞ g D) {z : ℂ} (hz : z ∈ D) (hdet : (fderiv ℝ g z).det ≠ 0) :
+    ∀ᶠ w in 𝓝 z, (fderiv ℝ g w).det ≠ 0 := by
+  have hc : ContinuousOn (fun w => (fderiv ℝ g w).det) D :=
+    ContinuousLinearMap.continuous_det.comp_continuousOn
+      (hg.continuousOn_fderiv_of_isOpen hD (by simp))
+  exact (hc.continuousAt (hD.mem_nhds hz)).eventually_ne hdet
 
 end DifferentialGeometry.Analysis

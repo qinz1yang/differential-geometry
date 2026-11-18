@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeBridges
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
@@ -32,11 +33,11 @@ theorem vertexOne_ne_of_domTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) : z ≠ σ.ver
 
 theorem contDiffAt_etaOne_of_domTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) :
     ContDiffAt ℝ ∞ σ.etaOne z :=
-  contDiffAt_coneHeight σ.vertexOne_im_pos hz.1 (σ.vertexOne_ne_of_domTwoC hz)
+  DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight σ.vertexOne_im_pos hz.1 (σ.vertexOne_ne_of_domTwoC hz)
 
 theorem contDiffAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hzv : z ≠ σ.vertexTwo) :
     ContDiffAt ℝ ∞ σ.etaTwoC z :=
-  contDiffAt_coneHeight (σ.vertexTwo_im_pos hθ) hz hzv
+  DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight (σ.vertexTwo_im_pos hθ) hz hzv
 
 theorem etaTwoC_pos (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) : 0 < σ.etaTwoC z :=
   Geometry.Hyperbolic.coneHeight_pos (σ.vertexTwo_im_pos hθ) hz

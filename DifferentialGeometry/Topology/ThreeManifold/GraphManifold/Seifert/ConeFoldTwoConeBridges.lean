@@ -399,8 +399,8 @@ theorem contDiffAt_bridgeTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domT
   have hzv1 : z ≠ σ.vertexOne := fun h => σ.discOne_ne_zero_of_domTwoC hz (by
     rw [h, discOne, coneDisc_self])
   have h2 : ContDiffAt ℝ ∞ σ.etaTwoC z :=
-    contDiffAt_coneHeight hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz)
-  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := contDiffAt_coneHeight hv1 hz.1 hzv1
+    DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz)
+  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv1 hz.1 hzv1
   exact contDiffAt_innerBridge σ.constK_pos h2 h1 (σ.contDiffAt_wallTwo hz.1)
     (σ.contDiffAt_cofTwoC hθ hz) (coneHeight_pos hv2 hz.1) (σ.etaOne_pos hz.1)
     (σ.cofTwoC_pos hθ hz)
@@ -433,7 +433,7 @@ theorem contDiffAt_bridgeZeroC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
       (((hn.add hre).mul ((contDiffAt_const.sub hn).pow 2)).mul
         (((contDiffAt_const.sub hre).pow 2).add (him.pow 2))) hden
   exact contDiffAt_outerBridge σ.constK_pos (Or.inl rfl) imCLM.contDiff.contDiffAt
-    (contDiffAt_coneHeight hv2 hz.1 hzv2) (him.neg : ContDiffAt ℝ ∞ σ.wallZeroC z) hq hz.1
+    (DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv2 hz.1 hzv2) (him.neg : ContDiffAt ℝ ∞ σ.wallZeroC z) hq hz.1
     (coneHeight_pos hv2 hz.1) (σ.cofZeroC_pos hθ hz)
 
 end ConeShape

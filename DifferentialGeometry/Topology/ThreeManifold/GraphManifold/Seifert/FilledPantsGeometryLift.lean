@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LogPointDeriv
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryIsometries
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
@@ -175,11 +177,6 @@ theorem isLocalDiffeomorphAt_of_plane {G : ModelCoordinates → ℂ × Circle}
   rw [hA]
   exact hGd.hasMFDerivAt
 
-theorem injective_of_det_ne_zero' {f : ℂ →L[ℝ] ℂ} (h : f.det ≠ 0) : Function.Injective f := by
-  have hu : IsUnit (f : ℂ →ₗ[ℝ] ℂ) :=
-    (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h)
-  exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu)
-
 theorem hasFDerivAt_eC_two (p : ModelCoordinates) :
     ∃ L : ModelCoordinates →L[ℝ] ℂ, HasFDerivAt (fun x : ModelCoordinates => (eC (x 2) : ℂ)) L p ∧
       ∀ v, L v = ((2 * Real.pi : ℝ) : ℂ) * I * (eC (p 2) : ℂ) * ((v 2 : ℝ) : ℂ) := by
@@ -273,7 +270,7 @@ theorem isLocalDiffeomorphAt_baseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle} {O
   obtain ⟨hv1, hv2⟩ := hv
   rw [ContinuousLinearMap.comp_apply] at hv1
   have hz0 : logPointDeriv p v = 0 :=
-    injective_of_det_ne_zero' hdet (hv1.trans (map_zero _).symm)
+    DifferentialGeometry.Geometry.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
   obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hz0
   have key : (eC (p 2) : ℂ) * fderiv ℝ (fun z => (Ψ z : ℂ)) (zOf p) (logPointDeriv p v) +
       (Ψ (zOf p) : ℂ) * Le v = 0 := hv2
@@ -291,10 +288,6 @@ theorem isLocalDiffeomorphAt_baseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle} {O
     exact (mul_eq_zero.mp this).resolve_left hne
   exact eq_zero_of_coords h0 h1' (by exact_mod_cast h2v)
 
-theorem contDiffAt_coneDisc' {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ (Hyperbolic.coneDisc v) z :=
-  (contDiffAt_coneDisc hv hz).restrict_scalars ℝ
-
 theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ : μ ≠ 0) (a : ℤ)
     {P : ℕ} (hP : P ≠ 0) {β : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O) (hOup : O ⊆ {z | 0 < z.im})
     (hβ : ContDiffOn ℝ ∞ β O) {p : ModelCoordinates} (hp : zOf p ∈ O) :
@@ -309,7 +302,7 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
   have ht : ContDiffOn ℝ ∞ (fun x : ModelCoordinates => x 2 + β (zOf x)) U :=
     hproj.contDiffOn.add (hβ.comp contDiff_zOf.contDiffOn hmaps)
   have hω : ContDiffOn ℝ ∞ (fun x => Hyperbolic.coneDisc v (zOf x)) U := fun x hx =>
-    ((contDiffAt_coneDisc' hv (hOup (hmaps hx))).comp x contDiff_zOf.contDiffAt).contDiffWithinAt
+    ((DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_real_coneDisc hv (hOup (hmaps hx))).comp x contDiff_zOf.contDiffAt).contDiffWithinAt
   have hcoe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun w : Circle => (w : ℂ)) := contMDiff_circle_coe
   have hGs : ContMDiffOn (𝓡 3) PlaneCircleModel ∞
       (fun x => (μ * Hyperbolic.coneDisc v (zOf x) * (eC (a * (x 2 + β (zOf x))) : ℂ),

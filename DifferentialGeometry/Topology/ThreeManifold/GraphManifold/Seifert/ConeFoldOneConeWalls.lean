@@ -98,7 +98,7 @@ theorem isOpen_wallSet (hθ : σ.θ₂ = 0) (i : Fin 3) : IsOpen (σ.wallSet i) 
         (continuous_abs.continuousAt.comp (σ.continuousAt_discAngle hd)).eventually_lt
           continuousAt_const hφ
       have hde := σ.isOpen_domOne.mem_nhds hd
-      have h0e := continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz0) h0
+      have h0e := continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz0) h0
       rcases h' with h1 | ⟨hs, hb⟩
       · filter_upwards [hup, hφe, hde, h0e,
           (σ.continuousAt_etaOne hz0).eventually_lt continuousAt_const h1] with w hw hwφ hwd hw0 hw1
@@ -116,7 +116,7 @@ theorem isOpen_wallSet (hθ : σ.θ₂ = 0) (i : Fin 3) : IsOpen (σ.wallSet i) 
       continuousAt_const hs
     have h0e : ∀ᶠ w in 𝓝 z, σ.foldH < Geometry.Hyperbolic.cuspZeroHeight w ∨ |horoX w + 1 / 2| < σ.foldA₀ + 1 / 2 := by
       rcases h0 with h | h
-      · filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz0) h]
+      · filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz0) h]
           with w hw
         exact Or.inl hw
       · filter_upwards [(continuous_abs.continuousAt.comp

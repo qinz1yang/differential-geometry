@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
@@ -293,7 +294,7 @@ theorem isOpen_domTwo : IsOpen σ.domTwo := by
 
 theorem contDiffAt_etaOne_of_domTwo {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ σ.etaOne z :=
-  contDiffAt_coneHeight σ.vertexOne_im_pos hz.1 (fun h => σ.discOne_ne_zero_of_domTwo hz (by
+  DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight σ.vertexOne_im_pos hz.1 (fun h => σ.discOne_ne_zero_of_domTwo hz (by
     rw [discOne, h, Geometry.Hyperbolic.coneDisc_self]))
 
 theorem contDiffAt_cofTwo {z : ℂ} (hz : z ∈ σ.domTwo) : ContDiffAt ℝ ∞ σ.cofTwo z := by

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
@@ -266,7 +267,7 @@ theorem etaTwo_eq_of_cone (hθ : 0 < σ.θ₂) : σ.etaTwo = σ.etaTwoC :=
 theorem contDiffAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hzv : z ≠ σ.vertexOne)
     (hzv2 : z ≠ σ.vertexTwo) : ContDiffAt ℝ ∞ σ.blendFn z := by
   have h0 := σ.contDiffAt_etaTwoC hθ hz hzv2
-  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
+  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
   have hne : σ.etaTwoC z + σ.etaOne z ≠ 0 :=
     (add_pos (σ.etaTwoC_pos hθ hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +

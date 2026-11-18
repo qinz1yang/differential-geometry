@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
@@ -126,7 +128,7 @@ theorem foldE_eventually_apex {p : ℕ} :
   have hBH := σ.foldB₁_lt_foldH h₁ h₂
   have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight σ.vertexOne :=
     σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hv (by linarith)
-  filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hv) h0,
+  filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hv) h0,
     (σ.continuousAt_etaOne hv).eventually_lt continuousAt_const h1] with w hw0 hw1
   simp only [foldE, not_lt.2 hw0.le, hw1, ↓reduceIte]
 
@@ -145,7 +147,7 @@ theorem foldE_good {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
     exact σ.det_fderiv_apexBefore_ne_zero (by omega) hw hwv
   · obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.foldE_local hθ h₁ hp hz hcore
     filter_upwards [hup, hD.mem_nhds hzD, hEg.eventuallyEq_nhds,
-      eventually_det_ne_zero hD hg hzD (hdet hzv)] with w hw hwD hwe hwdet
+      DifferentialGeometry.Analysis.eventually_det_fderiv_ne_zero hD hg hzD (hdet hzv)] with w hw hwD hwe hwdet
     refine ⟨hw, (hg.contDiffAt (hD.mem_nhds hwD)).congr_of_eventuallyEq hwe, fun _ => ?_⟩
     rw [hwe.fderiv_eq]
     exact hwdet

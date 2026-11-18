@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
 
@@ -95,17 +96,6 @@ theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : �
   have h2 := convex_comb_pos hτ0 hτ1 hpw hG'
   exact add_pos_of_nonneg_of_pos h1 h2
 
-theorem radial_identity {y₁ r : ℝ} (hy : 0 < y₁) (hr : r < 1) (hr0 : 0 ≤ r) :
-    (y₁ * (1 + r) / (1 - r) - y₁) / (y₁ * (1 + r) / (1 - r) + y₁) = r := by
-  have h1 : 1 - r ≠ 0 := by linarith
-  have h2 : y₁ * (1 + r) / (1 - r) + y₁ ≠ 0 := by
-    have : 0 < y₁ * (1 + r) / (1 - r) := by
-      apply div_pos (by nlinarith) (by linarith)
-    linarith
-  rw [div_eq_iff h2]
-  field_simp
-  ring
-
 theorem coneHeight_gt {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
     v.im < Geometry.Hyperbolic.coneHeight v z := by
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
@@ -197,7 +187,7 @@ theorem cornerCone_eq_apex {p : ℕ} (hp : 1 ≤ p) {a b φa φb : ℝ} (hab : a
   have hv := σ.vertexOne_im_pos
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
   have hϖ : (σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im) = ‖σ.discOne z‖ :=
-    radial_identity hv hr1 (norm_nonneg _)
+    Geometry.Hyperbolic.cayley_radial_inv hv hr1 (norm_nonneg _)
   rw [cornerCone, angleCone, coneRadial, coneStep_eq_zero hab hη, hϖ]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rcases hpos with h | h

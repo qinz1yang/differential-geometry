@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
@@ -89,7 +90,7 @@ theorem isLocalDiffeomorphAt_flatBaseLift {f : ℂ → ℂ} {Ψ : ℂ → Circle
   obtain ⟨hv1, hv2⟩ := hv
   rw [ContinuousLinearMap.comp_apply] at hv1
   have hz0 : planeOfL v = 0 :=
-    injective_of_det_ne_zero' hdet (hv1.trans (map_zero _).symm)
+    DifferentialGeometry.Geometry.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
   rw [planeOfL_apply] at hz0
   obtain ⟨h0, h1'⟩ := planeOf_eq_zero hz0
   have key : (eC (p 2 / ℓ) : ℂ) * fderiv ℝ (fun z => (Ψ z : ℂ)) (planeOf p) (planeOfL v) +

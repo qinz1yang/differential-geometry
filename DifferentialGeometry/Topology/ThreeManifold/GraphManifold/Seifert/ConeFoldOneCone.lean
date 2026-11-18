@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
 public import Mathlib.Analysis.InnerProductSpace.NormDet
@@ -16,11 +17,6 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem det_neg_conj_clm :
-    LinearMap.det ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = -1 := by
-  rw [Geometry.complex_linearMap_det]
-  simp
-
 theorem continuous_det_clm : Continuous fun L : ℂ →L[ℝ] ℂ => L.det := by
   have e : (fun L : ℂ →L[ℝ] ℂ => L.det) =
       fun L => (L 1).re * (L I).im - (L I).re * (L 1).im := by
@@ -31,13 +27,6 @@ theorem continuous_det_clm : Continuous fun L : ℂ →L[ℝ] ℂ => L.det := by
   have h1 : Continuous fun L : ℂ →L[ℝ] ℂ => L 1 := continuous_id.clm_apply continuous_const
   have h2 : Continuous fun L : ℂ →L[ℝ] ℂ => L I := continuous_id.clm_apply continuous_const
   fun_prop
-
-theorem eventually_det_ne_zero {g : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hg : ContDiffOn ℝ ∞ g D)
-    {z : ℂ} (hz : z ∈ D) (hdet : (fderiv ℝ g z).det ≠ 0) :
-    ∀ᶠ w in 𝓝 z, (fderiv ℝ g w).det ≠ 0 := by
-  have hc : ContinuousOn (fun w => (fderiv ℝ g w).det) D :=
-    continuous_det_clm.comp_continuousOn (hg.continuousOn_fderiv_of_isOpen hD (by simp))
-  exact (hc.continuousAt (hD.mem_nhds hz)).eventually_ne hdet
 
 namespace ConeShape
 
@@ -67,9 +56,6 @@ theorem continuousAt_sinhN {z : ℂ} (hz : 0 < z.im) : ContinuousAt σ.sinhN z :
   (continuousAt_const.mul σ.continuous_wallSide_two.continuousAt).div
     continuous_im.continuousAt hz.ne'
 
-theorem continuousAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : ContinuousAt Geometry.Hyperbolic.cuspZeroHeight z :=
-  (contDiffAt_cuspZeroHeight hz).continuousAt
-
 theorem continuousAt_discAngle {z : ℂ} (hz : z ∈ σ.domOne) :
     ContinuousAt (fun u => discAngle (σ.discOne u)) z :=
   (σ.contDiffAt_discAngle hz).continuousAt
@@ -79,7 +65,7 @@ theorem etaTwo_eq_of_cusp (hθ : σ.θ₂ = 0) : σ.etaTwo = Geometry.Hyperbolic
 
 theorem continuousAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.blendFn z := by
-  have h0 := continuousAt_cuspZeroHeight hz
+  have h0 := DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz
   have h1 := σ.continuousAt_etaOne hz
   have hne : Geometry.Hyperbolic.cuspZeroHeight z + σ.etaOne z ≠ 0 :=
     (add_pos (cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
@@ -95,7 +81,7 @@ theorem continuousAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
 theorem contDiffAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) (hzv : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ σ.blendFn z := by
   have h0 := contDiffAt_cuspZeroHeight hz
-  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
+  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
   have hne : Geometry.Hyperbolic.cuspZeroHeight z + σ.etaOne z ≠ 0 :=
     (add_pos (cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +
@@ -217,7 +203,7 @@ theorem foldE_local_zero {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   have hz2 := σ.mem_domTwo_of_mem_triangle hz hzv
   refine ⟨σ.cornerZero σ.foldA₀ σ.foldB₀, σ.domTwo, σ.isOpen_domTwo, hz2,
     fun w hw => (σ.contDiffAt_cornerZero hθ _ _ hw).contDiffWithinAt, ?_, fun _ => ?_⟩
-  · filter_upwards [(continuousAt_cuspZeroHeight hz.1).eventually_lt continuousAt_const h0]
+  · filter_upwards [(DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1).eventually_lt continuousAt_const h0]
       with w hw
     simp only [foldE, hw, ↓reduceIte]
   · exact σ.det_fderiv_cornerZero_ne_zero hθ σ.foldA₀_lt_foldB₀ hz2
@@ -237,7 +223,7 @@ theorem foldE_local_apex {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < z.im)
   refine ⟨σ.apexBefore p, {w | 0 < w.im}, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper, hz,
     fun w hw => (σ.contDiffAt_apexBefore p hw).contDiffWithinAt, ?_,
     fun hzv => σ.det_fderiv_apexBefore_ne_zero hp hz hzv⟩
-  filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz) h0,
+  filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz) h0,
     (σ.continuousAt_etaOne hz).eventually_lt continuousAt_const h1] with w hw0 hw1
   simp only [foldE, (not_lt.2 hw0.le), hw1, ↓reduceIte]
 
@@ -256,7 +242,7 @@ theorem foldE_local_cone {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.trian
   refine ⟨σ.cornerCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB, σ.domOne ∩ σ.domTwo,
     σ.isOpen_domOne.inter σ.isOpen_domTwo, ⟨hz1, hz2⟩,
     fun w hw => (σ.contDiffAt_cornerCone hθ p _ _ _ _ hw.1 hw.2).contDiffWithinAt, ?_, fun _ => ?_⟩
-  · filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz.1) h0,
+  · filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1) h0,
       (σ.continuousAt_etaOne hz.1).eventually_lt continuousAt_const h1,
       σ.isOpen_domOne.mem_nhds hz1] with w hw0 hw1 hwd
     by_cases hwa : σ.etaOne w < σ.foldA₁
@@ -368,7 +354,7 @@ theorem foldE_local_of_etaOne_eq_foldH_and_sinhN_lt_one_tenth {p : ℕ} (hp : 1 
     exact σ.cornerCone_eq_bridgeTwo hθ p hAB hφ hw2 hwb.le hwφ.le
   refine ⟨σ.bridgeTwo, σ.domTwo, σ.isOpen_domTwo, hz2,
     fun w hw => (σ.contDiffAt_bridgeTwo hw).contDiffWithinAt, ?_, fun _ => ?_⟩
-  · filter_upwards [hcc, continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz.1) h0,
+  · filter_upwards [hcc, continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1) h0,
       continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) hb,
       (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz.1)).eventually_lt
         continuousAt_const hs'] with w hcw hw0 hwb hwL
@@ -413,7 +399,7 @@ theorem foldE_local_of_etaOne_eq_foldH_and_seven_fiftieths_lt_sinhN {p : ℕ} (h
     exact σ.cornerCone_eq_bridgeOne p hAB hφ hw1 hwb.le hwφ.le
   refine ⟨σ.bridgeOne, σ.domOne, σ.isOpen_domOne, hz1,
     fun w hw => (σ.contDiffAt_bridgeOne hw).contDiffWithinAt, ?_, fun _ => ?_⟩
-  · filter_upwards [hcc, continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz.1) h0,
+  · filter_upwards [hcc, continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1) h0,
       continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) hb,
       continuousAt_const.eventually_lt
         (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz.1)) hs',
@@ -452,7 +438,7 @@ theorem foldE_local_lens {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
     exact σ.cornerZero_eq_bridgeTwo hθ σ.foldA₀_lt_foldB₀ hw hwX.le
   refine ⟨σ.bridgeTwo, σ.domTwo, σ.isOpen_domTwo, hz2,
     fun w hw => (σ.contDiffAt_bridgeTwo hw).contDiffWithinAt, ?_, fun _ => ?_⟩
-  · filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz.1) h0,
+  · filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1) h0,
       continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) h1,
       (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz.1)).eventually_lt
         continuousAt_const hL] with w hw0 hw1 hwL
@@ -477,7 +463,7 @@ theorem foldE_local_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   refine ⟨σ.cornerInfW σ.blendWeight σ.foldY₁ σ.foldY₂, σ.domOne, σ.isOpen_domOne, hz1,
     fun w hw => (σ.contDiffAt_cornerInfW _ _ hw (σ.contDiffAt_blendWeight hθ hw.1
       (σ.vertexOne_ne_of_domOne hw))).contDiffWithinAt, ?_, fun _ => ?_⟩
-  · filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hz.1) h0,
+  · filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1) h0,
       continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) h1,
       continuousAt_const.eventually_lt
         (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz.1)) hL] with w hw0 hw1 hwL

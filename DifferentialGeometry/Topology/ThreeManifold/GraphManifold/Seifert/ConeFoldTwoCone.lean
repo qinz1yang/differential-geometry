@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCornerInf
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 
 @[expose] public section
 
@@ -454,7 +455,7 @@ theorem foldE₂_good {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) {z : ℂ} (hz : 
     exact σ.det_fderiv_apexTwoBefore_ne_zero hθ (by omega) hw hwv
   obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.foldE₂_local hθ h₁ h₂ hp hq hz hcore
   filter_upwards [hup, hD.mem_nhds hzD, hEg.eventuallyEq_nhds,
-    eventually_det_ne_zero hD hg hzD (hdet hzv hzv2)] with w hw hwD hwe hwdet
+    DifferentialGeometry.Analysis.eventually_det_fderiv_ne_zero hD hg hzD (hdet hzv hzv2)] with w hw hwD hwe hwdet
   refine ⟨hw, (hg.contDiffAt (hD.mem_nhds hwD)).congr_of_eventuallyEq hwe, fun _ _ => ?_⟩
   rw [hwe.fderiv_eq]
   exact hwdet

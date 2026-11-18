@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
@@ -70,7 +71,7 @@ theorem differential_normalized (g : SmoothRiemannianMetric I M)
   have hsepxy : sep < dist x y := by linarith only [hsep, hℓ.1, hβ]
   have ht := htest x hrxx y hyfar hsepxy w hw hgeo
   have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
-  have hrow := abs_row_sub_div_le A hAn (mvfderiv I φc x w) (ψ.toFun x).fst (ψ.toFun y).fst
+  have hrow := DifferentialGeometry.Analysis.abs_row_sub_div_le A hAn (mvfderiv I φc x w) (ψ.toFun x).fst (ψ.toFun y).fst
     (dist x y)
   have htay' := htay x hx w hw (dist x y) hℓpos (by linarith only [hℓ.2, hβ])
   rw [hgeo] at htay'
@@ -90,7 +91,7 @@ theorem differential_normalized (g : SmoothRiemannianMetric I M)
       (Real.sqrt_nonneg _)))
     (fun u => by
       rw [hh]
-      exact (abs_row_apply_le A hAn _).trans ((hnc x hx u).trans
+      exact (DifferentialGeometry.Analysis.abs_row_apply_le A hAn _).trans ((hnc x hx u).trans
         (mul_le_mul_of_nonneg_right (by linarith only [hδN]) (Real.sqrt_nonneg _))))
     w hw hℓ1 hxy htay' (by rw [hh, hΔa]; exact le_of_lt (lt_of_le_of_lt hrow ht)) hΔ hAy.le
   exact ⟨θ', hθ', fun u => by rw [← hh]; exact hle u⟩

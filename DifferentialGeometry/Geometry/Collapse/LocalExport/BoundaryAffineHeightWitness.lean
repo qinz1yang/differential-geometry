@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
@@ -80,7 +81,7 @@ theorem exists_axis_witness {X Y : Type*} [MetricSpace X] [MetricSpace Y] {m : �
       simp
     have herr : |A ((ψ.toFun y).fst - T.fst) 0| < 2 * ε := by
       have h1 : |A ((ψ.toFun y).fst - T.fst) 0| ≤ ‖(ψ.toFun y).fst - T.fst‖ :=
-        abs_row_apply_le A ((_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA)) _
+        DifferentialGeometry.Analysis.abs_row_apply_le A ((_root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA)) _
       have h2 : ‖(ψ.toFun y).fst - T.fst‖ ≤ dist (ψ.toFun y) T := by
         rw [← dist_eq_norm]
         exact WithLp.dist_fst_le _ _

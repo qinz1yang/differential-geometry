@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldLayout
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 
@@ -373,7 +374,7 @@ theorem wallOne_eq_polar {z : ℂ} (hz : z ∈ σ.domOne) :
 
 theorem norm_discOne_eq {z : ℂ} (hz : 0 < z.im) :
     ‖σ.discOne z‖ = (σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im) :=
-  (radial_identity σ.vertexOne_im_pos (Geometry.Hyperbolic.norm_coneDisc_lt_one σ.vertexOne_im_pos hz)
+  (DifferentialGeometry.Geometry.Hyperbolic.cayley_radial_inv σ.vertexOne_im_pos (Geometry.Hyperbolic.norm_coneDisc_lt_one σ.vertexOne_im_pos hz)
     (norm_nonneg _)).symm
 
 theorem sinhRad_etaOne {z : ℂ} (hz : 0 < z.im) :
