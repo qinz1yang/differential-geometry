@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 
 @[expose] public section
 
