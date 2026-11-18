@@ -66,7 +66,7 @@ theorem disc_cores_and_normal_flow_coordinate [CompactSpace B] {m : ℕ}
   have hsq : (fun x : N => ‖(e.symm x).2‖ ^ 2) = fun x => fiberRadiusSquared (e.symm x) := by
     funext x
     rw [fiberRadiusSquared, real_inner_self_eq_norm_sq]
-  refine ⟨continuous_discCoreRadius_of_isContMDiffRiemannianBundle e,
+  refine ⟨continuous_discCoreRadius e,
     isProperMap_discCoreRadius e, contMDiffOn_discCoreRadius_off_zero e,
     hsq ▸ contMDiff_discCoreRadiusSquared e, isCompact_discCore e,
     fun T hT => ⟨discCore_inclusion_contMDiff e hd T hT, discCore_boundary_iff e hd T hT⟩,

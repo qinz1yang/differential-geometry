@@ -43,6 +43,21 @@ theorem mfderiv_comp_symm (ψ : M ≃ₘ⟮I, J⟯ N) (f : X → N) (x : X)
     simp only [zero_apply, map_zero]
     rfl
 
+theorem mfderiv_injective (ψ : M ≃ₘ⟮I, J⟯ N) (x : M) :
+    Function.Injective (mfderiv I J ψ x) := by
+  have h1 : MDifferentiableAt I J ψ x := ψ.contMDiff.mdifferentiableAt (by simp)
+  have h2 : MDifferentiableAt J I ψ.symm (ψ x) := ψ.symm.contMDiff.mdifferentiableAt (by simp)
+  have hid : mfderiv I I (ψ.symm ∘ ψ) x = mfderiv I I (@id M) x := by
+    congr 1
+    funext y
+    exact ψ.symm_apply_apply y
+  rw [mfderiv_comp x h2 h1, mfderiv_id] at hid
+  intro v w hvw
+  have := congrArg (mfderiv J I ψ.symm (ψ x)) hvw
+  have h3 := congrArg (fun L => L v) hid
+  have h4 := congrArg (fun L => L w) hid
+  simp only [ContinuousLinearMap.comp_apply] at h3 h4
+  exact h3.symm.trans (this.trans h4)
 
 theorem contMDiff_comp_symm (ψ : M ≃ₘ⟮I, J⟯ N) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) : ContMDiff J 𝓘(ℝ, ℝ) ∞ (f ∘ ψ.symm) :=

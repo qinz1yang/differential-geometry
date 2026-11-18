@@ -92,6 +92,14 @@ theorem is_immersion_at_of_comp_partial_diffeomorph_of_continuousAt
   rw [hinv, hright] at hw
   exact hw
 
+omit [IsManifold J ∞ P] in
+theorem mfderiv_comp_injective {f : M → P} {g : P → N} {x : M}
+    (hf : MDifferentiableAt I J f x) (hg : MDifferentiableAt J Z g (f x))
+    (hfi : Injective (mfderiv I J f x)) (hgi : Injective (mfderiv J Z g (f x))) :
+    Injective (mfderiv I Z (g ∘ f) x) := by
+  rw [mfderiv_comp x hg hf]
+  exact hgi.comp hfi
+
 section LocalDiffeo
 
 variable {EX HX X EY H Y Z : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX]

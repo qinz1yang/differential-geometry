@@ -5,6 +5,10 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelEmbedding
+public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
+public import DifferentialGeometry.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -31,41 +35,11 @@ local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
 section Generic
 
-variable {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
-  [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-  {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {I'' : ModelWithCorners ℝ E'' H''}
-  {X Y Z : Type*} [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H' Y]
-  [TopologicalSpace Z] [ChartedSpace H'' Z]
-
-theorem mfderiv_comp_injective {f : X → Y} {g : Y → Z} {x : X}
-    (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
-    (hfi : Injective (mfderiv I I' f x)) (hgi : Injective (mfderiv I' I'' g (f x))) :
-    Injective (mfderiv I I'' (g ∘ f) x) := by
-  rw [mfderiv_comp x hg hf]
-  exact hgi.comp hfi
-
-theorem diffeomorph_mfderiv_injective (Φ : X ≃ₘ⟮I, I'⟯ Y) (x : X) :
-    Injective (mfderiv I I' Φ x) := by
-  have h1 : MDifferentiableAt I I' Φ x := Φ.contMDiff.mdifferentiableAt (by simp)
-  have h2 : MDifferentiableAt I' I Φ.symm (Φ x) := Φ.symm.contMDiff.mdifferentiableAt (by simp)
-  have hid : mfderiv I I (Φ.symm ∘ Φ) x = mfderiv I I (@id X) x := by
-    congr 1
-    funext y
-    exact Φ.symm_apply_apply y
-  rw [mfderiv_comp x h2 h1, mfderiv_id] at hid
-  intro v w hvw
-  have := congrArg (mfderiv I' I Φ.symm (Φ x)) hvw
-  have h3 := congrArg (fun L => L v) hid
-  have h4 := congrArg (fun L => L w) hid
-  simp only [ContinuousLinearMap.comp_apply] at h3 h4
-  exact h3.symm.trans (this.trans h4)
-
-theorem mfderiv_injective_of_comp {f : X → Y} {g : Y → Z} {x : X}
-    (hf : MDifferentiableAt I I' f x) (hg : MDifferentiableAt I' I'' g (f x))
-    (h : Injective (mfderiv I I'' (g ∘ f) x)) : Injective (mfderiv I I' f x) := by
-  rw [mfderiv_comp x hg hf] at h
-  exact Injective.of_comp h
+variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
+  [NormedSpace ℝ E']
+  {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
+  {X Y : Type*} [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H' Y]
 
 theorem partialDiffeomorph_mfderiv_injective (φ : PartialDiffeomorph I I' X Y ∞) {x : X}
     (hx : x ∈ φ.source) : Injective (mfderiv I I' φ x) := by
@@ -93,45 +67,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 end DiscCore
 
-section Assembly
-
-variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
-  {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
-  {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T2Space M]
-  {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
-
-theorem exists_isSmoothEmbedding_frontier_of_level
-    (Ψ : PartialDiffeomorph I3 I3 M Nc ∞) {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source)
-    (hcl : IsClosed (Ψ '' A)) (j : S → Nc) (hj : ContMDiff IS I3 ∞ j) (hinj : Injective j)
-    (hdj : ∀ x, Injective (mfderiv IS I3 j x)) (hrange : range j = frontier (Ψ '' A)) :
-    ∃ e : S → M, IsSmoothEmbedding IS I3 ∞ e ∧ range e = frontier A := by
-  have hfr := Operator.partialDiffeomorph_image_frontier_of_subset_source Ψ hA hAs hcl
-  have hsub : range j ⊆ Ψ.symm.source := by
-    rw [hrange, PartialDiffeomorph.symm_source]
-    exact hcl.frontier_subset.trans (fun y ⟨x, hx, hxy⟩ => hxy ▸ Ψ.map_source (hAs hx))
-  have he : ContMDiff IS I3 ∞ (Ψ.symm ∘ j) := contMDiff_comp_partialDiffeomorph Ψ.symm hj hsub
-  have heinj : Injective (Ψ.symm ∘ j) := fun x y hxy =>
-    hinj (Ψ.symm.toOpenPartialHomeomorph.injOn (hsub (mem_range_self x)) (hsub (mem_range_self y))
-      hxy)
-  have hde : ∀ x, Injective (mfderiv IS I3 (Ψ.symm ∘ j) x) :=
-    injective_mfderiv_comp_partialDiffeomorph Ψ.symm hj hdj hsub
-  refine ⟨Ψ.symm ∘ j, ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-    (by simp) he hde, (he.continuous.isClosedEmbedding heinj).isEmbedding⟩, ?_⟩
-  rw [range_comp, hrange, ← hfr, image_image]
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    have h1 : (Ψ.symm.toPartialEquiv : Nc → M) (Ψ.toPartialEquiv x) = x :=
-      Ψ.left_inv (hAs (hA.frontier_subset hx))
-    beta_reduce
-    rw [h1]
-    exact hx
-  · intro hy
-    exact ⟨y, hy, Ψ.left_inv (hAs (hA.frontier_subset hy))⟩
-
-end Assembly
-
 section Ball
 
 theorem sphereTwo_val_mfderiv_injective (v : Metric.sphere (0 : E3) 1) :
@@ -154,7 +89,7 @@ theorem PointSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
   let := DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
   let := DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
   have hu : Continuous fun y : Nc => ‖(D.symm y).2‖ :=
-    continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
+    continuous_discCoreRadius D
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const
@@ -174,20 +109,22 @@ theorem PointSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     have h := congrArg Subtype.val hxy
     exact Subtype.ext h
   have hds : ∀ x, Injective (mfderiv (𝓡 2) (𝓡∂ 3) s x) := fun x =>
-    mfderiv_injective_of_comp (hs.mdifferentiableAt (by simp))
-      (hemb.contMDiff.mdifferentiableAt (by simp))
-      (by rw [hvs]; exact sphereTwo_val_mfderiv_injective x)
+    DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective
+      (hs.mdifferentiableAt (by simp)) (hemb.contMDiff.mdifferentiableAt (by simp))
+      Filter.EventuallyEq.rfl (by rw [hvs]; exact sphereTwo_val_mfderiv_injective x)
   let j : Metric.sphere (0 : E3) 1 → Nc := fun x => (Φ.symm (s x)).val
   have hval := discCore_inclusion_contMDiff D hd T₀ hT₀
   have hj : ContMDiff (𝓡 2) I3 ∞ j := hval.comp (Φ.symm.contMDiff.comp hs)
   have hjinj : Injective j := Subtype.val_injective.comp (Φ.symm.injective.comp hsinj)
   have hdj : ∀ x, Injective (mfderiv (𝓡 2) I3 j x) := fun x =>
-    mfderiv_comp_injective (f := fun x => Φ.symm (s x)) (g := Subtype.val)
+    DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+      (f := fun x => Φ.symm (s x)) (g := Subtype.val)
       ((Φ.symm.contMDiff.comp hs).mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp))
-      (mfderiv_comp_injective (hs.mdifferentiableAt (by simp))
+      (DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+        (hs.mdifferentiableAt (by simp))
         (Φ.symm.contMDiff.mdifferentiableAt (by simp)) (hds x)
-        (diffeomorph_mfderiv_injective Φ.symm _))
+        (Φ.symm.mfderiv_injective _))
       (discCore_val_mfderiv_injective D hd T₀ hT₀ _)
   have hrange : range j = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     ext y
@@ -203,8 +140,8 @@ theorem PointSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
       change (Φ.symm (s _)).val = y
       have : s ⟨(Φ ⟨y, hy'⟩).val, mem_sphere_zero_iff_norm.mpr hw⟩ = Φ ⟨y, hy'⟩ := rfl
       rw [this, Φ.symm_apply_apply]
-  exact exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs hcl j hj hjinj hdj
-    (hrange.trans hfr.symm)
+  exact DifferentialGeometry.Topology.Manifold.exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs
+    hcl j hj hjinj hdj (hrange.trans hfr.symm)
 
 end Ball
 
@@ -227,12 +164,14 @@ theorem collar_boundary_param {X : Type*} [TopologicalSpace X]
   refine ⟨κ.contMDiffOn.comp_contMDiff hι hmem, fun t t' h => congrArg Prod.fst
     (κ.toOpenPartialHomeomorph.injOn (hmem t) (hmem t') h), fun t => ?_⟩
   have hιi : Injective (mfderiv torusModel halfCollarModel (fun t : Torus => (t, halfZero)) t) := by
-    refine mfderiv_injective_of_comp (g := Prod.fst) (hι.mdifferentiableAt (by simp))
-      mdifferentiableAt_fst ?_
+    refine DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective
+      (g := Prod.fst) (hι.mdifferentiableAt (by simp)) mdifferentiableAt_fst
+      Filter.EventuallyEq.rfl ?_
     have hid : (Prod.fst ∘ fun t : Torus => (t, (halfZero : EuclideanHalfSpace 1))) = id := rfl
     rw [hid, mfderiv_id]
     exact fun v w h => h
-  exact mfderiv_comp_injective (f := fun t : Torus => (t, halfZero)) (g := κ)
+  exact DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+    (f := fun t : Torus => (t, halfZero)) (g := κ)
     (hι.mdifferentiableAt (by simp))
     ((κ.contMDiffOn_toFun.contMDiffAt (κ.open_source.mem_nhds (hmem t))).mdifferentiableAt
       (by simp)) hιi (partialDiffeomorph_mfderiv_injective κ (hmem t))
@@ -253,7 +192,7 @@ theorem CircleSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
   obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, Φ, hΦ⟩ := h
   let := discCoreChartedSpace D hd T₀ hT₀
   have hu : Continuous fun y : Nc => ‖(D.symm y).2‖ :=
-    continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
+    continuous_discCoreRadius D
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const
@@ -267,13 +206,14 @@ theorem CircleSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
   have hj : ContMDiff torusModel I3 ∞ j := hval.comp (Φ.contMDiff.comp hs)
   have hjinj : Injective j := Subtype.val_injective.comp (Φ.injective.comp hsinj)
   have hdj : ∀ t, Injective (mfderiv torusModel I3 j t) := fun t =>
-    mfderiv_comp_injective
+    DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
       (f := fun t => Φ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.solidTorusCollar.{0} (t, halfZero)))
       (g := Subtype.val) ((Φ.contMDiff.comp hs).mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp))
-      (mfderiv_comp_injective (hs.mdifferentiableAt (by simp))
+      (DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+        (hs.mdifferentiableAt (by simp))
         (Φ.contMDiff.mdifferentiableAt (by simp)) (hds t)
-        (diffeomorph_mfderiv_injective Φ _))
+        (Φ.mfderiv_injective _))
       (discCore_val_mfderiv_injective D hd T₀ hT₀ _)
   have hrange : range j = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
     ext y
@@ -288,8 +228,8 @@ theorem CircleSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
       refine ⟨t, ?_⟩
       change (Φ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.cliffordTorusPoint t)).val = y
       rw [ht, Φ.apply_symm_apply]
-  exact exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs hcl j hj hjinj hdj
-    (hrange.trans hfr.symm)
+  exact DifferentialGeometry.Topology.Manifold.exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs
+    hcl j hj hjinj hdj (hrange.trans hfr.symm)
 
 theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     (h : KleinSoulCoreSublevel Nc A) :
@@ -298,7 +238,7 @@ theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     Ψ, hAs, hΨA, Φ, hΦ⟩ := h
   let := discCoreChartedSpace D hd T₀ hT₀
   have hu : Continuous fun y : Nc => ‖(D.symm y).2‖ :=
-    continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
+    continuous_discCoreRadius D
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const
@@ -312,13 +252,14 @@ theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
   have hj : ContMDiff torusModel I3 ∞ j := hval.comp (Φ.symm.contMDiff.comp hs)
   have hjinj : Injective j := Subtype.val_injective.comp (Φ.symm.injective.comp hsinj)
   have hdj : ∀ t, Injective (mfderiv torusModel I3 j t) := fun t =>
-    mfderiv_comp_injective
+    DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
       (f := fun t => Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero)))
       (g := Subtype.val) ((Φ.symm.contMDiff.comp hs).mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp))
-      (mfderiv_comp_injective (hs.mdifferentiableAt (by simp))
+      (DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+        (hs.mdifferentiableAt (by simp))
         (Φ.symm.contMDiff.mdifferentiableAt (by simp)) (hds t)
-        (diffeomorph_mfderiv_injective Φ.symm _))
+        (Φ.symm.mfderiv_injective _))
       (discCore_val_mfderiv_injective D hd T₀ hT₀ _)
   have hbd : ∀ w : DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleSet.{0},
       DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusBundleFunction w.val = 0 ↔
@@ -337,8 +278,8 @@ theorem KleinSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
       refine ⟨t, ?_⟩
       change (Φ.symm (DifferentialGeometry.Topology.ThreeManifold.Seifert.mobiusExternalCollar.{0} (t, halfZero))).val = y
       rw [ht, Φ.symm_apply_apply]
-  exact exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs hcl j hj hjinj hdj
-    (hrange.trans hfr.symm)
+  exact DifferentialGeometry.Topology.Manifold.exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs
+    hcl j hj hjinj hdj (hrange.trans hfr.symm)
 
 end Tori
 
@@ -365,7 +306,7 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     Ψ, hAs, hΨA, cb, f, hf, hrange, hiff⟩ := h
   let := discCoreChartedSpace D hd T₀ hT₀
   have hu : Continuous fun y : Nc => ‖(D.symm y).2‖ :=
-    continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
+    continuous_discCoreRadius D
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const
@@ -381,7 +322,8 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
   have hc : ContMDiff (𝓡 2) (𝓡 3) ∞ c :=
     cb.chart.contMDiffOn.comp_contMDiff contMDiff_coe_sphere (fun x => hsph x.2)
   have hdc : ∀ x, Injective (mfderiv (𝓡 2) (𝓡 3) c x) := fun x =>
-    mfderiv_comp_injective (f := ((↑) : Metric.sphere (0 : E3) 1 → E3)) (g := cb.chart)
+    DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+      (f := ((↑) : Metric.sphere (0 : E3) 1 → E3)) (g := cb.chart)
       ((contMDiff_coe_sphere (m := ∞)).mdifferentiableAt (by simp))
       ((cb.chart.contMDiffOn_toFun.contMDiffAt
         (cb.chart.open_source.mem_nhds (hsph x.2))).mdifferentiableAt (by simp))
@@ -407,14 +349,17 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
     rw [hfg] at h1
     exact Subtype.ext (cb.chart.toOpenPartialHomeomorph.injOn (hsph x.2) (hsph y.2) h1)
   have hdg : ∀ x, Injective (mfderiv (𝓡 2) (morseModelWithCornersHalfSpace 2) g x) := fun x =>
-    mfderiv_injective_of_comp (f := g) (g := f) (x := x) (hg.mdifferentiableAt (by simp))
-      (hf.contMDiff.mdifferentiableAt (by simp)) (by rw [hfg]; exact hdc x)
+    DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective
+      (f := g) (g := f) (x := x) (hg.mdifferentiableAt (by simp))
+      (hf.contMDiff.mdifferentiableAt (by simp)) Filter.EventuallyEq.rfl
+      (by rw [hfg]; exact hdc x)
   let j : Metric.sphere (0 : E3) 1 → Nc := fun x => (g x).val
   have hval := discCore_inclusion_contMDiff D hd T₀ hT₀
   have hj : ContMDiff (𝓡 2) I3 ∞ j := hval.comp hg
   have hjinj : Injective j := Subtype.val_injective.comp hginj
   have hdj : ∀ x, Injective (mfderiv (𝓡 2) I3 j x) := fun x =>
-    mfderiv_comp_injective (f := g) (g := Subtype.val) (hg.mdifferentiableAt (by simp))
+    DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective
+      (f := g) (g := Subtype.val) (hg.mdifferentiableAt (by simp))
       (hval.mdifferentiableAt (by simp)) (hdg x)
       (discCore_val_mfderiv_injective D hd T₀ hT₀ _)
   have hrange' : range j = {y : Nc | ‖(D.symm y).2‖ = T₀} := by
@@ -434,8 +379,8 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
         rw [hfg]
         exact hxy
       exact congrArg Subtype.val (hf.isEmbedding.injective h1)
-  exact exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs hcl j hj hjinj hdj
-    (hrange'.trans hfr.symm)
+  exact DifferentialGeometry.Topology.Manifold.exists_isSmoothEmbedding_frontier_of_level Ψ hA hAs
+    hcl j hj hjinj hdj (hrange'.trans hfr.symm)
 
 end Projective
 

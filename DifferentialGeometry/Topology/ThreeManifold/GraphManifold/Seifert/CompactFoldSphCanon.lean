@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public section
@@ -14,15 +15,6 @@ open Complex Set
 open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem arctan_mem_sph {t : ℝ} (h0 : 0 < t) (h1 : t ≤ 1) :
-    0 < Real.arctan t ∧ Real.arctan t ≤ Real.pi / 4 := by
-  refine ⟨Real.arctan_pos.2 h0, ?_⟩
-  rcases lt_or_eq_of_le h1 with ht | rfl
-  · have h := Real.arctan_lt_add_of_lt_tan_add (x := 1) (y := 0) (z := t)
-      zero_lt_one le_rfl zero_le_one h1 (by intro _; simpa using ht)
-    simpa using h.le
-  · rw [Real.arctan_one]
 
 def sphPairNum (t : ℝ) (ζ : ℂ) : ℝ :=
   (1 + t * ζ.re) * ‖sphMoeb t ζ‖ + t - ζ.re
@@ -82,27 +74,6 @@ theorem pairQ_pos_sph {t : ℝ} {ζ : ℂ} (ht : 0 < t) (h1 : 0 < ‖ζ‖ + ζ.
   have hB : 0 ≤ (1 + t ^ 2) * (1 + 2 * t * ζ.re - t ^ 2) /
       (Complex.normSq (1 + t * ζ) * sphPairNum t ζ) := by positivity
   linarith
-
-theorem tan_oplus_aux_sph {x y t : ℝ} (hx0 : 0 < x) (hx : x < Real.pi / 4) (hy0 : 0 < y)
-    (hy : y < Real.pi / 4) (hxy : x + y = Real.arctan t) :
-    Real.tan x + Real.tan y = t * (1 - Real.tan x * Real.tan y) := by
-  have hpi := Real.pi_pos
-  have htx : Real.tan x < 1 := by
-    rw [← Real.tan_pi_div_four]
-    exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith) (by linarith) hx
-  have hty : Real.tan y < 1 := by
-    rw [← Real.tan_pi_div_four]
-    exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith) (by linarith) hy
-  have hx' := Real.tan_pos_of_pos_of_lt_pi_div_two hx0 (by linarith)
-  have hy' := Real.tan_pos_of_pos_of_lt_pi_div_two hy0 (by linarith)
-  have hlt : Real.tan x * Real.tan y < 1 := by nlinarith
-  have e : Real.arctan ((Real.tan x + Real.tan y) / (1 - Real.tan x * Real.tan y)) =
-      Real.arctan t := by
-    rw [← Real.arctan_add hlt, Real.arctan_tan (by linarith) (by linarith),
-      Real.arctan_tan (by linarith) (by linarith), hxy]
-  have e' := Real.arctan_injective e
-  rw [div_eq_iff (by linarith)] at e'
-  exact e'
 
 theorem sphMoeb_ofReal (t x : ℝ) : sphMoeb t x = (((x - t) / (1 + t * x) : ℝ) : ℂ) := by
   rw [sphMoeb, Complex.conj_ofReal]
@@ -311,9 +282,12 @@ theorem sphHalfRad_pos (j : Fin 3) : 0 < σ.sphHalfRad j := by
   fin_cases j <;> simp only [sphHalfRad] <;> linarith
 
 theorem sphHalfRad_lt (j : Fin 3) : σ.sphHalfRad j < Real.pi / 4 := by
-  obtain ⟨a1, a1'⟩ := arctan_mem_sph (tOneTwo_pos_sph hs) (tOneTwo_le_one_sph hs)
-  obtain ⟨a2, a2'⟩ := arctan_mem_sph (tOneThree_pos_sph hs) (tOneThree_le_one_sph hs)
-  obtain ⟨a3, a3'⟩ := arctan_mem_sph (tTwoThree_pos_sph hs) (tTwoThree_le_one_sph hs)
+  obtain ⟨a1, a1'⟩ := Real.arctan_mem_Ioc_pi_div_four (tOneTwo_pos_sph hs)
+    (tOneTwo_le_one_sph hs)
+  obtain ⟨a2, a2'⟩ := Real.arctan_mem_Ioc_pi_div_four (tOneThree_pos_sph hs)
+    (tOneThree_le_one_sph hs)
+  obtain ⟨a3, a3'⟩ := Real.arctan_mem_Ioc_pi_div_four (tTwoThree_pos_sph hs)
+    (tTwoThree_le_one_sph hs)
   fin_cases j <;> simp only [sphHalfRad] <;> linarith
 
 theorem sphTau_pos (j : Fin 3) : 0 < σ.sphTau j :=
@@ -327,18 +301,18 @@ theorem sphTau_lt_one (j : Fin 3) : σ.sphTau j < 1 := by
 
 theorem sphTau_oplus_onetwo :
     σ.sphTau 0 + σ.sphTau 1 = σ.sphTOneTwo * (1 - σ.sphTau 0 * σ.sphTau 1) :=
-  tan_oplus_aux_sph (sphHalfRad_pos hs 0) (sphHalfRad_lt hs 0) (sphHalfRad_pos hs 1)
-    (sphHalfRad_lt hs 1) (by simp only [sphHalfRad]; ring)
+  Real.tan_add_tan_of_add_eq_arctan (sphHalfRad_pos hs 0) (sphHalfRad_lt hs 0)
+    (sphHalfRad_pos hs 1) (sphHalfRad_lt hs 1) (by simp only [sphHalfRad]; ring)
 
 theorem sphTau_oplus_onethree :
     σ.sphTau 0 + σ.sphTau 2 = σ.sideTanOne * (1 - σ.sphTau 0 * σ.sphTau 2) :=
-  tan_oplus_aux_sph (sphHalfRad_pos hs 0) (sphHalfRad_lt hs 0) (sphHalfRad_pos hs 2)
-    (sphHalfRad_lt hs 2) (by simp only [sphHalfRad]; ring)
+  Real.tan_add_tan_of_add_eq_arctan (sphHalfRad_pos hs 0) (sphHalfRad_lt hs 0)
+    (sphHalfRad_pos hs 2) (sphHalfRad_lt hs 2) (by simp only [sphHalfRad]; ring)
 
 theorem sphTau_oplus_twothree :
     σ.sphTau 1 + σ.sphTau 2 = σ.sideTanTwo * (1 - σ.sphTau 1 * σ.sphTau 2) :=
-  tan_oplus_aux_sph (sphHalfRad_pos hs 1) (sphHalfRad_lt hs 1) (sphHalfRad_pos hs 2)
-    (sphHalfRad_lt hs 2) (by simp only [sphHalfRad]; ring)
+  Real.tan_add_tan_of_add_eq_arctan (sphHalfRad_pos hs 1) (sphHalfRad_lt hs 1)
+    (sphHalfRad_pos hs 2) (sphHalfRad_lt hs 2) (by simp only [sphHalfRad]; ring)
 
 theorem sphTau_mul_lt_one (i j : Fin 3) : σ.sphTau i * σ.sphTau j < 1 := by
   have := sphTau_pos hs i

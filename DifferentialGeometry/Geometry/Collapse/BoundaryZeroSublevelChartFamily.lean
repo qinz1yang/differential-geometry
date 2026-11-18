@@ -91,7 +91,7 @@ private theorem boundaryPacketsBFRZ_carrier_of_sublevel_types
   · exact Or.inl hu
   all_goals
     exact Or.inr (hcarrier Ψ hΨs ((congrArg IsClosed hΨi).mpr
-      (isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
+      (isClosed_le (DifferentialGeometry.Topology.VectorBundle.continuous_discCoreRadius D)
         continuous_const)))
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.zero_sublevel_carrier

@@ -75,7 +75,7 @@ theorem core_cases_frontier {Ns : Type} [TopologicalSpace Ns] [ChartedSpace E3 N
     rw [h1, h2]
     exact ⟨isClosed_univ, frontier_univ⟩
   all_goals
-    have hcont := continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
+    have hcont := continuous_discCoreRadius D
     have h1 : {y | u y ≤ T} = {y | ‖(D.symm y).2‖ ≤ T} := by simp only [hu]
     have h2 : {y | u y = T} = {y | ‖(D.symm y).2‖ = T} := by simp only [hu]
     rw [h1, h2]

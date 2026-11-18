@@ -111,7 +111,7 @@ theorem point_distance_core_isotopy_discCore
         ∃ e' : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F Vb) M ∞,
           (∀ z, e' z = (Hs 1).symm (e z)) ∧
           {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ ρ / c} := by
-  have hrad := continuous_discCoreRadius_of_isContMDiffRiemannianBundle e
+  have hrad := continuous_discCoreRadius e
   have hu : Continuous u := (continuous_const.mul hrad).congr fun x => (hue x).symm
   have hucpt : ∀ T, IsCompact {x | u x ≤ T} := by
     intro T

@@ -182,7 +182,7 @@ theorem exists_point_distance_discCore_at_every_scale
     calc R⁻¹ * @dist M m.toDist x p < R⁻¹ * (R / 2) :=
       mul_lt_mul_of_pos_left hd hRi
       _ = 1 / 2 := by field_simp
-  have hu : Continuous u := continuous_discCoreRadius_of_isContMDiffRiemannianBundle e
+  have hu : Continuous u := continuous_discCoreRadius e
   have hpositive : ∀ x, Tzero ≤ u x → 0 < mvfderiv (I := I) u x (R • V x) := by
     intro x hx
     rw [map_smul, hdu x (by dsimp [Tzero, u] at hx; linarith), smul_eq_mul, mul_one]

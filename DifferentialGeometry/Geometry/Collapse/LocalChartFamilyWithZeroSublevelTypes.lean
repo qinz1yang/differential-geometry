@@ -71,7 +71,8 @@ private theorem zero_sublevel_carrier_of_types_FAMZ
         hΨs, hΨi, -⟩
   · exact Or.inl hu
   all_goals
-    exact hcarrier Ψ hΨs (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D) hΨi
+    exact hcarrier Ψ hΨs (DifferentialGeometry.Topology.VectorBundle.continuous_discCoreRadius D)
+      hΨi
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

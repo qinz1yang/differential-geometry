@@ -49,20 +49,20 @@ theorem LocalChartFamilyWithZeroSublevelTypes.zero_face_model_boundary
   all_goals right
   · obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, hfA, -⟩ :=
       h.frontier_model_boundary hA
-    exact ⟨Ψ, _, T₀, hT₀, continuous_discCoreRadius_of_isContMDiffRiemannianBundle D, hAs, hΨA,
-      hfr ▸ hfA⟩
+    exact ⟨Ψ, _, T₀, hT₀, DifferentialGeometry.Topology.VectorBundle.continuous_discCoreRadius D,
+      hAs, hΨA, hfr ▸ hfA⟩
   · obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, hfA, -⟩ :=
       h.frontier_model_boundary hA
-    exact ⟨Ψ, _, T₀, hT₀, continuous_discCoreRadius_of_isContMDiffRiemannianBundle D, hAs, hΨA,
-      hfr ▸ hfA⟩
+    exact ⟨Ψ, _, T₀, hT₀, DifferentialGeometry.Topology.VectorBundle.continuous_discCoreRadius D,
+      hAs, hΨA, hfr ▸ hfA⟩
   · obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,
       hT₀, Ψ, hAs, hΨA, hfA, -⟩ := h.frontier_model_boundary hA
-    exact ⟨Ψ, _, T₀, hT₀, continuous_discCoreRadius_of_isContMDiffRiemannianBundle D, hAs, hΨA,
-      hfr ▸ hfA⟩
+    exact ⟨Ψ, _, T₀, hT₀, DifferentialGeometry.Topology.VectorBundle.continuous_discCoreRadius D,
+      hAs, hΨA, hfr ▸ hfA⟩
   · obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀,
       hT₀, Ψ, hAs, hΨA, hfA, -⟩ := h.frontier_model_boundary hA
-    exact ⟨Ψ, _, T₀, hT₀, continuous_discCoreRadius_of_isContMDiffRiemannianBundle D, hAs, hΨA,
-      hfr ▸ hfA⟩
+    exact ⟨Ψ, _, T₀, hT₀, DifferentialGeometry.Topology.VectorBundle.continuous_discCoreRadius D,
+      hAs, hΨA, hfr ▸ hfA⟩
 
 theorem StageChainWithPlanes.defining_global
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T

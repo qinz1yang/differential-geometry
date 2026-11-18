@@ -4,6 +4,8 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -33,6 +35,51 @@ theorem range_subset_interior_of_boundary_subset_interior {n : ℕ}
   · exact (hf.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv
       (hbij x).2 hx
   · exact h ⟨x, I.isBoundaryPoint_iff_not_isInteriorPoint x |>.mpr hx, rfl⟩
+
+section FrontierOfLevel
+
+variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
+  {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
+  {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ M] [T2Space M]
+  {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Nc]
+
+theorem exists_isSmoothEmbedding_frontier_of_level
+    (Ψ : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M Nc ∞)
+    {A : Set M} (hA : IsClosed A) (hAs : A ⊆ Ψ.source) (hcl : IsClosed (Ψ '' A)) (j : S → Nc)
+    (hj : ContMDiff IS 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ j) (hinj : Injective j)
+    (hdj : ∀ x, Injective (mfderiv IS 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) j x))
+    (hrange : range j = frontier (Ψ '' A)) :
+    ∃ e : S → M, IsSmoothEmbedding IS 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ e ∧
+      range e = frontier A := by
+  have hfr : Ψ '' frontier A = frontier (Ψ '' A) :=
+    Ψ.toOpenPartialHomeomorph.image_frontier_of_subset_source hAs hA hcl
+  have hsub : range j ⊆ Ψ.symm.source := by
+    rw [hrange, PartialDiffeomorph.symm_source]
+    exact hcl.frontier_subset.trans (fun y ⟨x, hx, hxy⟩ => hxy ▸ Ψ.map_source (hAs hx))
+  have he : ContMDiff IS 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (Ψ.symm ∘ j) :=
+    contMDiff_comp_partialDiffeomorph Ψ.symm hj hsub
+  have heinj : Injective (Ψ.symm ∘ j) := fun x y hxy =>
+    hinj (Ψ.symm.toOpenPartialHomeomorph.injOn (hsub (mem_range_self x)) (hsub (mem_range_self y))
+      hxy)
+  have hde : ∀ x, Injective (mfderiv IS 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (Ψ.symm ∘ j) x) :=
+    injective_mfderiv_comp_partialDiffeomorph Ψ.symm hj hdj hsub
+  refine ⟨Ψ.symm ∘ j, ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
+    (by simp) he hde, (he.continuous.isClosedEmbedding heinj).isEmbedding⟩, ?_⟩
+  rw [range_comp, hrange, ← hfr, image_image]
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    have h1 : (Ψ.symm.toPartialEquiv : Nc → M) (Ψ.toPartialEquiv x) = x :=
+      Ψ.left_inv (hAs (hA.frontier_subset hx))
+    beta_reduce
+    rw [h1]
+    exact hx
+  · intro hy
+    exact ⟨y, hy, Ψ.left_inv (hAs (hA.frontier_subset hy))⟩
+
+end FrontierOfLevel
 
 end DifferentialGeometry.Topology.Manifold
 

@@ -51,10 +51,8 @@ theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : Or
     (hφ.contMDiffAt (W.isOpen.mem_nhds hy)).mdifferentiableAt hinf
   have hψy : MDifferentiableAt (𝓡 3) (𝓡 3) ψ (φ y) :=
     (hψ (φ y)).mdifferentiableAt hinf
-  refine DifferentialGeometry.Geometry.Collapse.mfderiv_injective_of_comp (f := φ) (g := ψ) hφy hψy ?_
-  change Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun z => ψ (φ z)) y)
-  rw [hev.mfderiv_eq]
-  exact hinj y hy
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective hφy hψy
+    hev (hinj y hy)
 
 variable (K : ObservedHistory.{u}) (first last : Fin (K.eventCount + 1)) (ordered : first ≤ last)
   (a b : ℝ)

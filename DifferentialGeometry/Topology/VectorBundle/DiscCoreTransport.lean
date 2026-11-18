@@ -182,7 +182,7 @@ theorem contMDiffOn_discCoreRadius_off_zero :
 
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-private theorem continuous_discCoreRadius : Continuous (fun x : N => ‖(e.symm x).2‖) := by
+theorem continuous_discCoreRadius : Continuous (fun x : N => ‖(e.symm x).2‖) := by
   have h := (contMDiff_discCoreRadiusSquared e).continuous.sqrt
   simpa only [fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h
 

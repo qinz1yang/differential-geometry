@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Order.Ring.Interval
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 @[expose] public section
 
@@ -58,6 +59,36 @@ theorem abs_sub_lt_pi_div_two_of_cos_pos {φ θ : ℝ} (hφ : φ ∈ Set.Ioo (-R
     have : Real.cos (θ - φ) ≤ 0 :=
       Real.cos_nonpos_of_pi_div_two_le_of_le hle (by linarith [hφ.1])
     linarith
+
+theorem arctan_mem_Ioc_pi_div_four {t : ℝ} (h0 : 0 < t) (h1 : t ≤ 1) :
+    0 < Real.arctan t ∧ Real.arctan t ≤ Real.pi / 4 := by
+  refine ⟨Real.arctan_pos.2 h0, ?_⟩
+  rcases lt_or_eq_of_le h1 with ht | rfl
+  · have h := Real.arctan_lt_add_of_lt_tan_add (x := 1) (y := 0) (z := t)
+      zero_lt_one le_rfl zero_le_one h1 (by intro _; simpa using ht)
+    simpa using h.le
+  · rw [Real.arctan_one]
+
+theorem tan_add_tan_of_add_eq_arctan {x y t : ℝ} (hx0 : 0 < x) (hx : x < Real.pi / 4) (hy0 : 0 < y)
+    (hy : y < Real.pi / 4) (hxy : x + y = Real.arctan t) :
+    Real.tan x + Real.tan y = t * (1 - Real.tan x * Real.tan y) := by
+  have hpi := Real.pi_pos
+  have htx : Real.tan x < 1 := by
+    rw [← Real.tan_pi_div_four]
+    exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith) (by linarith) hx
+  have hty : Real.tan y < 1 := by
+    rw [← Real.tan_pi_div_four]
+    exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith) (by linarith) hy
+  have hx' := Real.tan_pos_of_pos_of_lt_pi_div_two hx0 (by linarith)
+  have hy' := Real.tan_pos_of_pos_of_lt_pi_div_two hy0 (by linarith)
+  have hlt : Real.tan x * Real.tan y < 1 := by nlinarith
+  have e : Real.arctan ((Real.tan x + Real.tan y) / (1 - Real.tan x * Real.tan y)) =
+      Real.arctan t := by
+    rw [← Real.arctan_add hlt, Real.arctan_tan (by linarith) (by linarith),
+      Real.arctan_tan (by linarith) (by linarith), hxy]
+  have e' := Real.arctan_injective e
+  rw [div_eq_iff (by linarith)] at e'
+  exact e'
 
 end Real
 

@@ -44,7 +44,7 @@ def frontierHomeomorphDiscLevel
     (hΨA : Ψ '' A = {y | ‖(D.symm y).2‖ ≤ T₀}) :
     frontier A ≃ₜ {y : Nc | ‖(D.symm y).2‖ = T₀} := by
   have hu : Continuous fun y : Nc => ‖(D.symm y).2‖ :=
-    continuous_discCoreRadius_of_isContMDiffRiemannianBundle D
+    continuous_discCoreRadius D
   have hcl : IsClosed (Ψ '' A) := by
     rw [hΨA]
     exact isClosed_le hu continuous_const

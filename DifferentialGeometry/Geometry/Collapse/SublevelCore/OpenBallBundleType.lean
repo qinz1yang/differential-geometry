@@ -87,7 +87,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
     ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I (IB.prod 𝓘(ℝ, F)) (M i) (TotalSpace F Vb) ∞,
         Ψ.source = Metric.ball (j i n) ρ ∧ Ψ.target = univ := by
-  have hrad := continuous_discCoreRadius_of_isContMDiffRiemannianBundle e
+  have hrad := continuous_discCoreRadius e
   have hu : Continuous u := (continuous_const.mul hrad).congr fun x => (hue x).symm
   have hucpt : ∀ T, IsCompact {x | u x ≤ T} := by
     intro T

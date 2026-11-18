@@ -45,9 +45,9 @@ theorem mfderiv_val_bijective_of_product
         (fun p => (D p : W.Carrier)) ∘ D.symm := by
       funext y
       simp
-    have h2 := mfderiv_comp_injective (f := D.symm)
+    have h2 := DifferentialGeometry.Geometry.Manifold.mfderiv_comp_injective (f := D.symm)
       (g := fun p => (D p : W.Carrier)) hDs
-      (by simpa using hE) (diffeomorph_mfderiv_injective D.symm q)
+      (by simpa using hE) (D.symm.mfderiv_injective q)
       (by simpa using hemb.isImmersion.mfderiv_injective (by simp) (D.symm q))
     rw [← hfun] at h2
     exact h2
