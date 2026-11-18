@@ -51,9 +51,10 @@ import all Mathlib.Topology.Order.IntermediateValue
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
@@ -89,9 +90,11 @@ theorem outwardCutCylinder_upper (Φ : PartialDiffeomorph ((𝓡 2).prod 𝓘(�
   rw [outwardCutCylinder_apply Φ]
   cases side <;> norm_num
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   (T : TubeSystem M)
@@ -174,12 +177,19 @@ private theorem outwardCutCylinder_upper_disjoint_closedBands :
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-universe u
 abbrev CylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 abbrev I3 := 𝓡 3
 abbrev Cylinder := Sphere 2 × ℝ
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
+
+universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] (T : TubeSystem M)
@@ -321,6 +331,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] (T : TubeSystem M)

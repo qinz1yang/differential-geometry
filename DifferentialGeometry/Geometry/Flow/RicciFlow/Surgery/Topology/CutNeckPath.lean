@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
 public import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.CutBandCylinder
 
 @[expose] public section
 
@@ -14,6 +14,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

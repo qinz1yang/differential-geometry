@@ -2,13 +2,13 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen
 public import DifferentialGeometry.Topology.Attachment.Defs
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
+import all DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
 import all DifferentialGeometry.Geometry.Measure.PullbackOpen
 import all DifferentialGeometry.Topology.Attachment.Defs
@@ -52,6 +52,7 @@ noncomputable section
 open Set TopologicalSpace MeasureTheory
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
+open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 

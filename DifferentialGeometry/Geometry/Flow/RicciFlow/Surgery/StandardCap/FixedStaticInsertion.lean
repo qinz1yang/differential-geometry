@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WideStaticRequests
@@ -55,6 +55,7 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap

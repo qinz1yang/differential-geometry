@@ -17,8 +17,9 @@ open Set Bundle Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev InsertionVolume.E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : MeasurableSpace InsertionVolume.E3 := borel InsertionVolume.E3
@@ -109,4 +110,4 @@ theorem exists_insertedMetric_scaled_cap_volume_bound (A : ℝ) (hA : 0 < A) :
   rw [hdim]
   exact mul_le_mul' le_rfl (hb B hAB hB η hη h hin)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

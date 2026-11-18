@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutBandCylinder
 
 @[expose] public section
 

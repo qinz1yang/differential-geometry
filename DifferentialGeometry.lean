@@ -17778,10 +17778,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTimeConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialTipCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionOuterCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalInitialFlowComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalInitialSpatialCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvature
@@ -18009,7 +18006,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapSide
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
@@ -21984,9 +21980,12 @@ public import DifferentialGeometry.Geometry.Neck.SphericalRegionFilling
 public import DifferentialGeometry.Geometry.Neck.Stability
 public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseMap
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionDomination
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionOuterCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
+public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Neck.StandardCap.MarkedWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
@@ -31324,6 +31323,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparam
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierStarCover
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDescendants
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutBandCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCoreComponentCount

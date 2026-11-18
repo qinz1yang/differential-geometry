@@ -17,8 +17,9 @@ open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev InsertionCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -60,4 +61,4 @@ theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A)
     field_simp
   exact hs.trans_eq he
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.StandardCap
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 abbrev InsertionOuterCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : InsertionOuterCurvature.E3) 1
@@ -204,4 +204,4 @@ theorem exists_insertedMetric_outer_curvature_gain :
           (metricAlgebraicCurvatureTensorAt h (Opens.inclusion (insertionCylinder_le_original hAB) q)) + t)
         hd).trans (add_zero _)).trans (congrArg (fun t : ℝ => 2 * t) hν.symm) |>.le⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
