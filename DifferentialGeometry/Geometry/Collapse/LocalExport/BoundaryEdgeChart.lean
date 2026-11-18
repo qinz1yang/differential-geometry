@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Boundary.InteriorDiskEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -85,7 +86,7 @@ theorem edge_submersion_interior (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * �
   obtain ⟨hd, hη5, ht5⟩ := hqY
   have hstage := C.contMDiff_stageMap 1
   have hfd := (((S.edgeKappa j).contDiff.comp_contMDiff hstage) q.val).mdifferentiableAt (by simp)
-  have h1 := surjective_mfderiv_clm_comp realToFin1 hfd
+  have h1 := surjective_mfderiv_clm_equiv_comp realToFin1 hfd
     (C.submersion_edge hσ hb j hd
       (by linarith only [hη5, hΔ]) (by linarith only [ht5, hΔ]))
   have hfd1 : MDifferentiableAt W.model 𝓘(ℝ, ℝ¹)
@@ -119,7 +120,7 @@ theorem edge_localInverse (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))
     (fun y => congrArg realToFin1 (edgeKappa_stageProj j y)) (by simp [gafStageDim])
     O hO (S.edge_plateau_mem_nhds j hq hη hh)
     (fun q' hq' => C.edge_plateau_cutoff j hq'.1 hq'.2.1 hq'.2.2)
-    (surjective_mfderiv_clm_comp realToFin1 hnd
+    (surjective_mfderiv_clm_equiv_comp realToFin1 hnd
       (C.stage_submersion_edge hσ hb j hq hη hh))
 
 include C in
@@ -193,7 +194,7 @@ theorem edge_rim_pair_interior (hc : c 2 < 1 / 100000)
   have hpd : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ × ℝ) (fun z : W.pieceInterior ⊤ =>
       (S.edgeRatio j (C.toChain.E z.val), C.toChain.heightRatio z.val)) q :=
     (hg.prodMk_space hTc).mdifferentiableAt (by simp)
-  have h := surjective_mfderiv_clm_comp L hpd hpair
+  have h := surjective_mfderiv_clm_equiv_comp L hpd hpair
   have hfun : (fun z : W.pieceInterior ⊤ =>
       L (S.edgeRatio j (C.toChain.E z.val), C.toChain.heightRatio z.val)) =
       fun z : W.pieceInterior ⊤ =>

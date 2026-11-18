@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -32,19 +33,6 @@ def realToFin1 : ℝ ≃L[ℝ] ℝ¹ :=
 
 instance connectedSpace_closureSphere : ConnectedSpace ClosureSphere.{0} :=
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
-
-theorem surjective_mfderiv_clm_comp {EM HM M F G : Type*} [NormedAddCommGroup EM]
-    [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
-    [ChartedSpace HM M] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] (L : F ≃L[ℝ] G) {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
-    (hs : Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
-    Surjective (mfderiv I 𝓘(ℝ, G) (fun y => L (f y)) x) := by
-  intro v
-  obtain ⟨w, hw⟩ := hs (L.symm v)
-  refine ⟨w, (mvfderiv_clm_comp_BDFB (L : F →L[ℝ] G) hf w).trans ?_⟩
-  change L (mfderiv I 𝓘(ℝ, F) f x w) = v
-  rw [hw]
-  exact L.apply_symm_apply (v : G)
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -100,7 +88,7 @@ theorem slim_localInverse
     (fun y => congrArg realToFin1 (slimKappa_stageProj j y)) (by simp [gafStageDim])
     O hO (S.slim_plateau_mem_nhds j hq hη)
     (fun q' hq' => C.slim_plateau_cutoff j hq'.1 hq'.2)
-    (surjective_mfderiv_clm_comp realToFin1 hnd (C.stage_submersion_slim j hq hη))
+    (surjective_mfderiv_clm_equiv_comp realToFin1 hnd (C.stage_submersion_slim j hq hη))
 
 include C in
 theorem slim_mem_Y_of_piece (j : S.SlimIdx) {p : W.Carrier}

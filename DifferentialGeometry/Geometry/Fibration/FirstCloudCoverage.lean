@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 
 @[expose] public section
 
@@ -28,18 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 section Generic
-
-theorem fderiv_left_inverse {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (Φ : E → F) (Pc : F →L[ℝ] E)
-    (hgraph : ∀ u, Pc (Φ u) = u) {a : E} (hΦ : DifferentiableAt ℝ Φ a) (z : E) :
-    Pc (fderiv ℝ Φ a z) = z := by
-  have h1 : HasFDerivAt (fun u => Pc (Φ u)) (Pc.comp (fderiv ℝ Φ a)) a :=
-    Pc.hasFDerivAt.comp a hΦ.hasFDerivAt
-  have h2 : (fun u => Pc (Φ u)) = id := funext hgraph
-  rw [h2] at h1
-  have h3 := h1.unique (hasFDerivAt_id a)
-  have h4 := congrArg (fun M : E →L[ℝ] E => M z) h3
-  simpa using h4
 
 theorem rank_block {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) (q : X) (c : ℝ)

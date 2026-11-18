@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
 public import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 @[expose] public section
 
@@ -103,45 +104,6 @@ theorem le_of_mem_tsupport {Y : Type*} [TopologicalSpace Y] {f : Y → ℝ} {u :
     by_contra hne
     exact absurd (hf y hne) (not_lt.mpr hy.le)
   exact (notMem_tsupport_iff_eventuallyEq.mpr h0) hx
-
-theorem mvfderiv_sum_apply {ι : Type*} (t : Finset ι) {f : ι → M → ℝ} {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) x) (v : TangentSpace I x) :
-    mvfderiv I (fun y => ∑ i ∈ t, f i y) x v = ∑ i ∈ t, mvfderiv I (f i) x v := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    rw [mvfderiv_const]
-    rfl
-  | insert i t hi IH =>
-    have hft : ∀ k ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f k) x :=
-      fun k hk => hf k (Finset.mem_insert_of_mem hk)
-    have hsum : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => ∑ k ∈ t, f k y) x := by
-      have h := MDifferentiableAt.sum (t := t) hft
-      convert h using 1
-      funext y
-      exact (Finset.sum_apply y t f).symm
-    simp only [Finset.sum_insert hi]
-    rw [mvfderiv_fun_add (hf i (Finset.mem_insert_self i t)) hsum, add_apply,
-      IH hft]
-
-theorem hasDerivAt_comp_div {f : ℝ → ℝ} (hf : Differentiable ℝ f) (c t : ℝ) :
-    HasDerivAt (fun s => f (s / c)) (deriv f (t / c) * (1 / c)) t :=
-  (hf (t / c)).hasDerivAt.comp t ((hasDerivAt_id' t).div_const c)
-
-theorem abs_mvfderiv_profile_div_le {f : ℝ → ℝ} (hf : Differentiable ℝ f) {P : ℝ}
-    (hP : ∀ s, |deriv f s| ≤ P) {c : ℝ} (hc : 0 < c) {u : M → ℝ} {x : M}
-    (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) (v : TangentSpace I x) :
-    MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f (u y / c)) x ∧
-      |mvfderiv I (fun y => f (u y / c)) x v| ≤ P / c * |mvfderiv I u x v| := by
-  have hd := hasDerivAt_comp_div hf c (u x)
-  refine ⟨hd.differentiableAt.comp_mdifferentiableAt hu, ?_⟩
-  rw [mvfderiv_comp_hasDerivAt hu hd v, abs_mul, abs_mul, abs_of_pos (one_div_pos.mpr hc)]
-  have hP0 : 0 ≤ P := (abs_nonneg _).trans (hP 0)
-  calc |deriv f (u x / c)| * (1 / c) * |mvfderiv I u x v| ≤ P * (1 / c) * |mvfderiv I u x v| :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hP _) (one_div_pos.mpr hc).le)
-          (abs_nonneg _)
-    _ = P / c * |mvfderiv I u x v| := by ring
 
 end Generic
 
@@ -602,7 +564,7 @@ theorem EdgeFamily.cutoff_deriv_budget {β : ℕ → ℝ}
   have hu : |mvfderiv 𝓘(ℝ, E3) u x v| ≤ (1 + σc) / ρ j * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
       (fun y _ z _ => F.coord_lipschitz (by linarith) hj y z) v
-  obtain ⟨hAd, hA⟩ := abs_mvfderiv_profile_div_le hfd hf hΔ hud v
+  obtain ⟨hAd, hA⟩ := abs_mvfderiv_comp_div_le hfd hf hΔ hud v
   have htc : Continuous fun y => t y / Δ :=
     (F.lipschitz_smoothing.continuous.div hρc fun y => (hρ y).ne').div_const Δ
   have hzero : F.cutoff j =ᶠ[𝓝 x] (fun _ => (0 : ℝ)) →
@@ -678,7 +640,7 @@ theorem EdgeFamily.cutoff_deriv_budget {β : ℕ → ℝ}
   have hx100 : x ∈ ball x (100 * ρ x) := mem_ball_self (by positivity)
   have ht : |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ x * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 htd htlip v
-  obtain ⟨hBd, hB⟩ := abs_mvfderiv_profile_div_le hgd hg hΔ htd v
+  obtain ⟨hBd, hB⟩ := abs_mvfderiv_comp_div_le hgd hg hΔ htd v
   rw [Connection.mvfderiv_mul_apply hAd hBd v]
   have hfx := (edgeProfiles_mem_Icc (u x / Δ)).1
   have hgx := (edgeProfiles_mem_Icc (t x / Δ)).2.1
@@ -828,8 +790,8 @@ theorem edgeMarker_block_budget
     (continuous_cgpEdgeSum L hΔ hmargin x).mdifferentiableAt (by simp)
   have hSv : mvfderiv 𝓘(ℝ, E3) (cgpEdgeSum L) x v =
       ∑ i : L.edge.finite_centres.toFinset, mvfderiv 𝓘(ℝ, E3) (L.edge.cutoff i) x v :=
-    mvfderiv_sum_apply Finset.univ (f := fun i : L.edge.finite_centres.toFinset =>
-      L.edge.cutoff i) (fun i _ => hcut_d i) v
+    mvfderiv_finset_sum_apply Finset.univ (fun i : L.edge.finite_centres.toFinset =>
+      L.edge.cutoff i) v (fun i _ => hcut_d i)
   have hterm : ∀ i : L.edge.finite_centres.toFinset,
       ρ x * |mvfderiv 𝓘(ℝ, E3) (L.edge.cutoff i) x v| ≤
         if x ∈ tsupport (L.edge.cutoff i) then (1 + 100 * Δ * Λ) * Kb * ν else 0 := by
@@ -870,7 +832,7 @@ theorem edgeMarker_block_budget
             (1 + 100 * Δ * Λ) * Kb * ν else 0) := Finset.sum_le_sum fun i _ => hterm i
       _ = n * ((1 + 100 * Δ * Λ) * Kb * ν) := by
           rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-  obtain ⟨hAd, hA⟩ := abs_mvfderiv_profile_div_le (cgpEdgeH_contDiff.differentiable (by simp))
+  obtain ⟨hAd, hA⟩ := abs_mvfderiv_comp_div_le (cgpEdgeH_contDiff.differentiable (by simp))
     hH hΔ htd v
   have hRd : HasDerivAt (cfsRamp edgeTransition (1 / 2) 1)
       (deriv (cfsRamp edgeTransition (1 / 2) 1) (cgpEdgeSum L x)) (cgpEdgeSum L x) :=

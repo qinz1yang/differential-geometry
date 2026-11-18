@@ -50,3 +50,12 @@ theorem row_orthogonal_graph_realAxis (w₀ : realAxisᗮ) (R : ℝ) (x : ℂ) :
   exact ⟨h1, h5⟩
 
 end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis
+
+theorem im_eq_zero_of_mem_realAxis {t : ℂ} (ht : t ∈ realAxis) : t.im = 0 := by
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp ht
+  rw [← hc]
+  simp
+
+end DifferentialGeometry.Analysis

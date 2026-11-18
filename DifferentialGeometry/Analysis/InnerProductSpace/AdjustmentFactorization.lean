@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 set_option autoImplicit false
 
 open Filter Set
-open scoped Topology
+open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
@@ -100,5 +100,26 @@ theorem starProjection_adjustmentMap_of_le {Q₂ : Submodule ℝ H} [Q₂.HasOrt
   rw [adjustmentMap_apply, adjustmentMap_apply, map_add, map_smul,
     (Submodule.starProjection_eq_self_iff).mpr hmem, hproj]
   rfl
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis
+
+theorem contDiffAt_adjustmentMap_starProjection {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (Q₂ Q₃ : Submodule ℝ H)
+    [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) (P : H → H)
+    {ψ : H → ℝ} (hψ : ∀ z, ψ (Q₂.starProjection z) = ψ z) {y : H}
+    (hy : ContDiffAt ℝ ∞ (adjustmentMap Q₃ P ψ) y) :
+    ContDiffAt ℝ ∞ (adjustmentMap Q₃ P ψ) (Q₂.starProjection y) := by
+  set n : H := y - Q₂.starProjection y with hn
+  have hnmem : n ∈ Q₂ᗮ := Q₂.sub_starProjection_mem_orthogonal y
+  have hfun : adjustmentMap Q₃ P ψ = fun z => adjustmentMap Q₃ P ψ (z + n) - n := by
+    funext z
+    rw [adjustmentMap_add_orthogonal Q₂ Q₃ h32 P hψ hnmem, add_sub_cancel_right]
+  have hpt : Q₂.starProjection y + n = y := by rw [hn]; abel
+  rw [hfun]
+  have hy' : ContDiffAt ℝ ∞ (adjustmentMap Q₃ P ψ) (Q₂.starProjection y + n) := by rwa [hpt]
+  exact (ContDiffAt.comp (f := fun z : H => z + n) (Q₂.starProjection y) hy'
+    (contDiffAt_id.add contDiffAt_const)).sub contDiffAt_const
 
 end DifferentialGeometry.Analysis

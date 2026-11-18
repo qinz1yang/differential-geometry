@@ -22,22 +22,6 @@ section Adjustment
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem contDiffAt_adjustmentMap_starProjection (Q₂ Q₃ : Submodule ℝ H)
-    [Q₂.HasOrthogonalProjection] [Q₃.HasOrthogonalProjection] (h32 : Q₃ ≤ Q₂) (P : H → H)
-    {ψ : H → ℝ} (hψ : ∀ z, ψ (Q₂.starProjection z) = ψ z) {y : H}
-    (hy : ContDiffAt ℝ ∞ (adjustmentMap Q₃ P ψ) y) :
-    ContDiffAt ℝ ∞ (adjustmentMap Q₃ P ψ) (Q₂.starProjection y) := by
-  set n : H := y - Q₂.starProjection y with hn
-  have hnmem : n ∈ Q₂ᗮ := Q₂.sub_starProjection_mem_orthogonal y
-  have hfun : adjustmentMap Q₃ P ψ = fun z => adjustmentMap Q₃ P ψ (z + n) - n := by
-    funext z
-    rw [adjustmentMap_add_orthogonal Q₂ Q₃ h32 P hψ hnmem, add_sub_cancel_right]
-  have hpt : Q₂.starProjection y + n = y := by rw [hn]; abel
-  rw [hfun]
-  have hy' : ContDiffAt ℝ ∞ (adjustmentMap Q₃ P ψ) (Q₂.starProjection y + n) := by rwa [hpt]
-  exact (ContDiffAt.comp (f := fun z : H => z + n) (Q₂.starProjection y) hy'
-    (contDiffAt_id.add contDiffAt_const)).sub contDiffAt_const
-
 end Adjustment
 
 section Theta
@@ -128,25 +112,6 @@ theorem rf_fiber_eq {M H Y : Type*} (f : M → H) (πE : M → Y) (Θ : H → Y)
   intro hp hpV
   rw [hfac p hp hpV]
   exact ⟨fun h => hinj hpV hw₀ h, fun h => by rw [h]⟩
-
-theorem ker_fderiv_comp_eq_of_local_left_inverse {X H G : Type*} [NormedAddCommGroup X]
-    [NormedSpace ℝ X] [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {f : X → H} {Θ : H → G} {lam : G → H} {p : X}
-    (hf : DifferentiableAt ℝ f p) (hΘ : DifferentiableAt ℝ Θ (f p))
-    (hlam : DifferentiableAt ℝ lam (Θ (f p))) (hleft : (fun y => lam (Θ (f y))) =ᶠ[𝓝 p] f) :
-    LinearMap.ker (fderiv ℝ (Θ ∘ f) p : X →ₗ[ℝ] G) = LinearMap.ker (fderiv ℝ f p : X →ₗ[ℝ] H) := by
-  rw [fderiv_comp p hΘ hf]
-  refine LinearMap.ker_comp_eq_of_left_inverse (fderiv ℝ f p : X →ₗ[ℝ] H)
-    (fderiv ℝ Θ (f p) : H →ₗ[ℝ] G) (fderiv ℝ lam (Θ (f p)) : G →ₗ[ℝ] H) ?_
-  have h1 : fderiv ℝ (fun y => lam (Θ (f y))) p = fderiv ℝ f p := hleft.fderiv_eq
-  have h2 : fderiv ℝ (fun y => lam (Θ (f y))) p =
-      (fderiv ℝ lam (Θ (f p))).comp ((fderiv ℝ Θ (f p)).comp (fderiv ℝ f p)) := by
-    have := (hlam.hasFDerivAt.comp p (hΘ.hasFDerivAt.comp p hf.hasFDerivAt)).fderiv
-    exact this
-  rw [h2] at h1
-  ext x
-  have := congrArg (fun T : X →L[ℝ] H => T x) h1
-  simpa using this
 
 private theorem chart_comp_eq {M H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup E] [NormedSpace ℝ E] (f πE : M → H) (Θ : H → H) (κ : H →L[ℝ] E)

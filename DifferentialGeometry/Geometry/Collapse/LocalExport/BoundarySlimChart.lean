@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ theorem slim_submersion_interior (j : S.SlimIdx) (x : W.pieceInterior ⊤)
       (fun p => S.slimKappa j (C.toChain.stageMap 2 p)) q.val :=
     ((S.slimKappa j).comp ((actualSlots S).stageProj 2)).differentiableAt
       |>.comp_mdifferentiableAt (((C.stage_smooth 3) q.val).mdifferentiableAt (by simp))
-  have h1 := surjective_mfderiv_clm_comp realToFin1 hfd
+  have h1 := surjective_mfderiv_clm_equiv_comp realToFin1 hfd
     (C.stage_submersion_slim j hd (by nlinarith))
   have hfd1 : MDifferentiableAt W.model 𝓘(ℝ, ℝ¹)
       (fun p => S.slimKappa1 j (C.toChain.stageMap 2 p)) q.val := by

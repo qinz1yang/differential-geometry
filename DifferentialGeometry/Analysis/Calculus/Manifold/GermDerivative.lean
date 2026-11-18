@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold
+open Bundle Filter Function Manifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
@@ -182,5 +183,48 @@ theorem mvfderiv_component_apply (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
 
 end Component
 
+
+end DifferentialGeometry.Analysis
+
+
+namespace DifferentialGeometry.Analysis
+
+theorem abs_mvfderiv_comp_div_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {f : ℝ → ℝ} (hf : Differentiable ℝ f) {P : ℝ}
+    (hP : ∀ s, |deriv f s| ≤ P) {c : ℝ} (hc : 0 < c) {u : M → ℝ} {x : M}
+    (hu : MDifferentiableAt I 𝓘(ℝ, ℝ) u x) (v : TangentSpace I x) :
+    MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f (u y / c)) x ∧
+      |mvfderiv I (fun y => f (u y / c)) x v| ≤ P / c * |mvfderiv I u x v| := by
+  have hd : HasDerivAt (fun s => f (s / c)) (deriv f (u x / c) * (1 / c)) (u x) :=
+    hasDerivAt_comp_div hf c (u x)
+  refine ⟨hd.differentiableAt.comp_mdifferentiableAt hu, ?_⟩
+  have hchain : mvfderiv I (fun y => f (u y / c)) x v =
+      (deriv f (u x / c) * (1 / c)) * mvfderiv I u x v := by
+    rw [mvfderiv_comp_hasFDerivAt hu hd.hasFDerivAt v]
+    simp [mul_comm]
+  rw [hchain, abs_mul, abs_mul, abs_of_pos (one_div_pos.mpr hc)]
+  calc |deriv f (u x / c)| * (1 / c) * |mvfderiv I u x v| ≤
+        P * (1 / c) * |mvfderiv I u x v| :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hP _) (one_div_pos.mpr hc).le)
+          (abs_nonneg _)
+    _ = P / c * |mvfderiv I u x v| := by ring
+
+theorem surjective_mfderiv_clm_equiv_comp {EM HM M F G : Type*} [NormedAddCommGroup EM]
+    [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
+    [ChartedSpace HM M] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
+    [NormedSpace ℝ G] (L : F ≃L[ℝ] G) {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
+    (hs : Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
+    Surjective (mfderiv I 𝓘(ℝ, G) (fun y => L (f y)) x) := by
+  intro v
+  obtain ⟨w, hw⟩ := hs (L.symm v)
+  refine ⟨w, ?_⟩
+  have h := L.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
+  have hcomp : mfderiv I 𝓘(ℝ, G) (fun y => L (f y)) x w =
+      (L : F →L[ℝ] G) (mfderiv I 𝓘(ℝ, F) f x w) :=
+    congrArg (fun T => T w) h.mfderiv
+  rw [hcomp, hw]
+  exact L.apply_symm_apply v
 
 end DifferentialGeometry.Analysis

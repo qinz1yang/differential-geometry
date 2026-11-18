@@ -16,11 +16,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis
 
-theorem im_eq_zero_of_mem_realAxis {t : ℂ} (ht : t ∈ realAxis) : t.im = 0 := by
-  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp ht
-  rw [← hc]
-  simp
-
 theorem horizontalLine_graph_eq :
     {z : ℂ | z.im = 1} ∩ ball Complex.I 6 =
       {z | ∃ t ∈ ball (0 : realAxis) 6,
