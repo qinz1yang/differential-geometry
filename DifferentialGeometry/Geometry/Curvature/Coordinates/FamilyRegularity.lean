@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section ChartRiemannTensorRegularity
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
