@@ -787,6 +787,20 @@ theorem operatorFieldApplication_iteratedCovGrad_drop_singleSum_le (g : SmoothRi
       (gridWindowSum_nonneg (dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C) 0 0 j),
     fun W j x => operatorFieldApplication_iteratedCovGrad_drop_singleSum_le_explicit (I := I) (M := M) g b₀ s₀ C W j x⟩
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem slotExtendIter_smul
+    (g : SmoothRiemannianMetric I M) (r s w : ℕ)
+    (a : ℝ) (X : SmoothCcTensor g r s) :
+    slotExtendIter (I := I) (M := M) g r s w (a • X) =
+      a • slotExtendIter (I := I) (M := M) g r s w X := by
+  induction w with
+  | zero => simp only [slotExtendIter]
+  | succ w ih =>
+      change slotExtend (I := I) (M := M) g (r + w) (s + w)
+          (slotExtendIter (I := I) (M := M) g r s w (a • X)) = _
+      rw [ih, slotExtend_smul]
+      rfl
+
 end Spectral
 end Analysis
 end DifferentialGeometry

@@ -672,6 +672,38 @@ theorem covGrad_operatorFieldApply_eq (g : SmoothRiemannianMetric I M) (r s : �
   exact congrArg (fun A : TensorRSSpace 0 s I x => A d)
     (tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g r s Φ W x v0)
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem slotExtend_smul
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (a : ℝ) (X : SmoothCcTensor g r s) :
+    slotExtend (I := I) (M := M) g r s (a • X) =
+      a • slotExtend (I := I) (M := M) g r s X := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  apply ContinuousLinearMap.ext
+  intro D
+  rw [show ((a • slotExtend (I := I) (M := M) g r s X).toSection x) =
+      a • (slotExtend (I := I) (M := M) g r s X).toSection x from by
+    rw [SmoothCcTensor.toSection_smul]
+    rfl]
+  rw [smul_apply]
+  rw [show ((slotExtend (I := I) (M := M) g r s (a • X)).toSection x) D =
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
+        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+          (a • X).toSection x).comp
+          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x D)) from rfl]
+  rw [show ((slotExtend (I := I) (M := M) g r s X).toSection x) D =
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
+        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+          X.toSection x).comp
+          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x D)) from rfl]
+  rw [show ((a • X).toSection x : TensorRSSpace r s I x) =
+      a • X.toSection x from by
+    rw [SmoothCcTensor.toSection_smul]
+    rfl]
+  rw [ContinuousLinearMap.smul_comp, map_smul]
+
 end Spectral
 end Analysis
 end DifferentialGeometry

@@ -48,7 +48,7 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 omit [I.Boundaryless] in
-private theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
+theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -89,7 +89,7 @@ private theorem iteratedCovGrad_slotInsertEndoCc_normSq_le
   exact hsq
 
 omit [I.Boundaryless] in
-private theorem covariantJetNormSq_slotInsertEndoCc_le
+theorem covariantJetNormSq_slotInsertEndoCc_le
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :

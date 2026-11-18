@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 public import DifferentialGeometry.Geometry.Metric.Contraction.InteriorProduct
+public import DifferentialGeometry.Geometry.Operator.Tensor.CometricRaise
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -60,7 +62,9 @@ namespace DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad covGrad_zero unitTensor unitModel
+  (covGrad covGrad_zero unitTensor unitModel cometricRaiseSlot0Field
+    cometricRaiseSlot0Field_toSection cometricRaiseSlot0Fib_clm_apply
+    smoothCcTensor_ext_of_unitModel
     reindexCoefficientInputSlots reindexCoefficientInputSlots_toSection reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply)
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open TensorMultilinear
@@ -467,5 +471,38 @@ theorem norm_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetric I M) :
   rw [← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g 0 (1 + m)
       (iteratedCovGrad (I := I) g 0 1 m om),
     ← SmoothCcTensor.norm_def]
+
+omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+theorem operatorFieldApplication_ipLowCc_eq_cometricRaiseSlot0Field
+    (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g 0 1)
+    (W : SmoothCcTensor g 0 2) :
+    operatorFieldApply (I := I) (M := M) g 2 1
+        (ipLowCc (I := I) (M := M) g om) W =
+      operatorFieldApply (I := I) (M := M) g 1 1
+        (cometricRaiseSlot0Field (I := I) (M := M) g 0 W) om := by
+  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
+  intro x
+  let alpha : Tensor0SSpace 1 I x :=
+    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from om.toSection x)
+      (unitTensor (I := I) (M := M) x)
+  have hflat : ∀ z : TangentSpace I x,
+      unitModel (I := I) (M := M) g 1 om x (fun _ : Fin 1 => z) =
+        g.inner x (inverseMetricSharpFib (I := I) g x alpha) z := by
+    intro z
+    rw [inverseMetricSharpFib_inner]
+    change Tensor0SSpace.toModel alpha (fun _ : Fin 1 => (z : E)) =
+      cotangentToDualLinear (I := I) (x := x) alpha z
+    rw [show cotangentToDualLinear (I := I) (x := x) alpha z =
+      cotangentToDual (I := I) (x := x) alpha z from rfl]
+    rw [cotangentToDual_apply]
+    rfl
+  apply ContinuousMultilinearMap.ext
+  intro m
+  rw [unitModel, unitModel, operatorFieldApplication_toSection, operatorFieldApplication_toSection,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
+  rw [ipLowCc_toSec_ip (I := I) (M := M) g om x
+    (inverseMetricSharpFib (I := I) g x alpha) hflat]
+  rw [cometricRaiseSlot0Field_toSection,
+    cometricRaiseSlot0Fib_clm_apply]
 
 end DifferentialGeometry.Integral.Connection

@@ -190,6 +190,47 @@ lemma koszulCovecCc_unitModel (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcT
     funext i; fin_cases i <;> simp [Equiv.swap_apply_def]
   rw [e1, e2, e3]
 
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem cometricRaiseSlot0Field_smul
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (a : ℝ)
+    (W : SmoothCcTensor g 0 (s + 2)) :
+    cometricRaiseSlot0Field (I := I) (M := M) g s (a • W) =
+      a • cometricRaiseSlot0Field (I := I) (M := M) g s W := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [show ((a • cometricRaiseSlot0Field (I := I) (M := M) g s W).toSection x) =
+      a • (cometricRaiseSlot0Field (I := I) (M := M) g s W).toSection x from by
+    rw [SmoothCcTensor.toSection_smul]
+    rfl]
+  rw [cometricRaiseSlot0Field_toSection, cometricRaiseSlot0Field_toSection]
+  rw [show ((a • W).toSection x : TensorRSSpace 0 (s + 2) I x) =
+      a • W.toSection x from by
+    rw [SmoothCcTensor.toSection_smul]
+    rfl]
+  rw [smul_apply]
+  apply ContinuousLinearMap.ext
+  intro om
+  rw [smul_apply,
+    cometricRaiseSlot0Fib_clm_apply, cometricRaiseSlot0Fib_clm_apply]
+  rw [map_smul]
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem cometricRaiseSlot0Field_zero_sub
+    (g : SmoothRiemannianMetric I M)
+    (W W' : SmoothCcTensor g 0 2) :
+    cometricRaiseSlot0Field (I := I) (M := M) g 0 (W - W') =
+      cometricRaiseSlot0Field (I := I) (M := M) g 0 W -
+        cometricRaiseSlot0Field (I := I) (M := M) g 0 W' := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  simp only [SmoothCcTensor.toSection_sub,
+    cometricRaiseSlot0Field_toSection]
+  rfl
+
 end TensorSpectral
 end Parabolic
 end Analysis

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PureTraceDifference
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 
 @[expose] public section
 
@@ -131,7 +132,7 @@ theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
           (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1)
           (ccTensor02Symm (I := I) (M := M) g D) q]
       _ = covariantJetNormSq (I := I) (M := M) g m D := by rw [hD]
-  have hslot := RicciDeTurckPairing.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 m
+  have hslot := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 m
     (symmRaiseEndo (I := I) (M := M) g D)
   rw [h0] at hslot
   simpa only [pow_one] using hslot

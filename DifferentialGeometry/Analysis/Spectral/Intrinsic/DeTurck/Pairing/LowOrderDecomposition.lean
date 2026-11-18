@@ -5,6 +5,9 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.T
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
 public import DifferentialGeometry.Analysis.Estimates.FirstOrderInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.L2JetBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 
 @[expose] public section
 
@@ -26,6 +29,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
+open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -332,6 +336,180 @@ theorem ricciDeTurckLowOrderAction_pairing_bound
     simp only [ricciDeTurckLowOrderAction, inner_add_right]
   rw [hadd]
   nlinarith
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+theorem operatorFieldComposition_slotExtendIter_two_apply
+    (g : SmoothRiemannianMetric I M) (a b c : ℕ)
+    (A : SmoothCcTensor g b c) (B : SmoothCcTensor g a b) :
+    ccOperatorFieldComp (I := I) (M := M) g (a + 2) (b + 2) (c + 2)
+        (slotExtendIter (I := I) (M := M) g b c 2 A)
+        (slotExtendIter (I := I) (M := M) g a b 2 B) =
+      slotExtendIter (I := I) (M := M) g a c 2
+        (ccOperatorFieldComp (I := I) (M := M) g a b c A B) := by
+  change ccOperatorFieldComp (I := I) (M := M) g ((a + 1) + 1) ((b + 1) + 1) ((c + 1) + 1)
+      (slotExtend (I := I) (M := M) g (b + 1) (c + 1)
+        (slotExtend (I := I) (M := M) g b c A))
+      (slotExtend (I := I) (M := M) g (a + 1) (b + 1)
+        (slotExtend (I := I) (M := M) g a b B)) =
+    slotExtend (I := I) (M := M) g (a + 1) (c + 1)
+      (slotExtend (I := I) (M := M) g a c
+        (ccOperatorFieldComp (I := I) (M := M) g a b c A B))
+  rw [operatorFieldComposition_slotExtend_apply (I := I) (M := M) g (a + 1) (b + 1) (c + 1)]
+  rw [operatorFieldComposition_slotExtend_apply (I := I) (M := M) g a b c]
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+lemma slotExtendIter_two_zero_four_apply (g : SmoothRiemannianMetric I M)
+    (K : SmoothCcTensor g 0 4) (x : M) (D : Tensor0SSpace 2 I x) :
+    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
+      (slotExtendIter (I := I) (M := M) g 0 4 2 K).toSection x) D =
+    Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
+      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from K.toSection x)
+        (unitTensor (I := I) (M := M) x)) D := by
+  apply Tensor0SSpace.toModel_injective
+  apply ContinuousMultilinearMap.ext
+  intro m
+  beta_reduce
+  set kappa : Tensor0SSpace 4 I x :=
+    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from K.toSection x)
+      (unitTensor (I := I) (M := M) x) with hkappa
+  have hLHS : Tensor0SSpace.toModel
+      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
+        (slotExtendIter (I := I) (M := M) g 0 4 2 K).toSection x) D) m =
+      Tensor0SSpace.toModel D ![m 0, m 1] *
+        Tensor0SSpace.toModel kappa (fun j : Fin 4 => m (Fin.natAdd 2 j)) := by
+    rw [show
+        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
+          (slotExtendIter (I := I) (M := M) g 0 4 2 K).toSection x) D) =
+          slotExtendFib (I := I) (M := M) 1 5 x
+            (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
+              (slotExtendIter (I := I) (M := M) g 0 4 1 K).toSection x) D
+          from rfl]
+    rw [show m = Fin.cons (m 0) (Fin.tail m) from (Fin.cons_self_tail m).symm]
+    simp only [slotExtendFib]
+    rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 1 5 x _ D
+      (m 0) (Fin.tail m)]
+    set D₁ : Tensor0SSpace 1 I x :=
+      tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) with hD₁
+    rw [show
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
+          (slotExtendIter (I := I) (M := M) g 0 4 1 K).toSection x) D₁) =
+          slotExtendFib (I := I) (M := M) 0 4 x
+            (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+              K.toSection x) D₁ from rfl]
+    rw [show (Fin.tail m : Fin 5 → E) =
+        Fin.cons (m 1) (fun j : Fin 4 => m (Fin.natAdd 2 j)) from by
+      funext k
+      fin_cases k <;> rfl]
+    simp only [slotExtendFib]
+    rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 4 x _ D₁
+      (m 1) (fun j : Fin 4 => m (Fin.natAdd 2 j))]
+    have hcurry0 :
+        tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x D₁
+            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)) =
+          (Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1)) •
+            unitTensor (I := I) (M := M) x := by
+      apply Tensor0SSpace.toModel_injective
+      apply ContinuousMultilinearMap.ext
+      intro mm
+      beta_reduce
+      have h1 : Tensor0SSpace.toModel
+          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x D₁
+            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))) mm =
+          Tensor0SSpace.toModel D₁ (Fin.cons (m 1) mm) :=
+        DifferentialGeometry.TensorMultilinear.tensor0S_curry_toModel_apply
+          (I := I) (M := M) (n := 0) (T := D₁) (v0 := m 1) (vs := mm)
+      rw [h1, Tensor0SSpace.toModel_smul, smul_apply]
+      have hunit : Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) mm = 1 := by
+        rw [unitTensor, Tensor0SSpace.toModel_ofModel]
+        rfl
+      rw [hunit, smul_eq_mul, mul_one]
+      congr 1
+      funext k
+      refine Fin.cases ?_ (fun j => j.elim0) k
+      rfl
+    rw [hcurry0]
+    rw [ContinuousLinearMap.map_smul]
+    rw [← hkappa, Tensor0SSpace.toModel_smul,
+      smul_apply, smul_eq_mul]
+    have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =
+        Tensor0SSpace.toModel D ![m 0, m 1] := by
+      rw [hD₁, TensorMultilinear.tensor0S_curry_toModel_apply
+        (I := I) (M := M) (n := 1) (T := D) (v0 := m 0)
+        (vs := fun _ : Fin 1 => m 1)]
+      congr 1
+      funext k
+      fin_cases k <;> rfl
+    rw [hD₁val]
+    first
+      | rfl
+      | (congr 1; first | rfl | (congr 1; funext k; fin_cases k <;> rfl))
+  rw [hLHS, Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x kappa D,
+    Tensor0SSpace.toModel_ofModel,
+    Bundle.continuousMultilinearMap.modelProduct_apply]
+  congr 1
+  all_goals
+    first
+      | rfl
+      | (congr 1; funext k; fin_cases k <;> rfl)
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem riemannCurvatureCoefficientField_sub
+    (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
+    riemannCurvatureCoefficientField (I := I) (M := M) g T - riemannCurvatureCoefficientField (I := I) (M := M) g U =
+      riemannCurvatureCoefficientField (I := I) (M := M) g (T - U) := by
+  simp only [riemannCurvatureCoefficientField, riemannCurvatureCoefficientField]
+  rw [ccOperatorFieldComp_sub_right, ccOperatorFieldComp_sub_right]
+  module
+
+theorem exists_riemannCurvatureCoefficientField_covariantJetNormSq_bound
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (T : SmoothCcTensor g 0 2),
+        covariantJetNormSq (I := I) (M := M) g 2
+            (riemannCurvatureCoefficientField (I := I) (M := M) g T) ≤
+          C * covariantJetNormSq (I := I) (M := M) g 2 T := by
+  obtain ⟨C₀, hC₀, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 2 4
+  refine ⟨2 * (C₀ * covariantJetNormSq (I := I) (M := M) g 2
+        (riemannLoweredContractionA (I := I) (M := M) g) +
+      C₀ * covariantJetNormSq (I := I) (M := M) g 2
+        (riemannLoweredContractionB (I := I) (M := M) g)), ?_, ?_⟩
+  · have h1 : 0 ≤ C₀ * covariantJetNormSq (I := I) (M := M) g 2
+        (riemannLoweredContractionA (I := I) (M := M) g) :=
+      mul_nonneg hC₀ (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _)
+    have h2 : 0 ≤ C₀ * covariantJetNormSq (I := I) (M := M) g 2
+        (riemannLoweredContractionB (I := I) (M := M) g) :=
+      mul_nonneg hC₀ (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _)
+    linarith
+  intro T
+  rw [riemannCurvatureCoefficientField]
+  calc
+    covariantJetNormSq (I := I) (M := M) g 2
+        (ccOperatorFieldComp (I := I) (M := M) g 0 2 4
+            (riemannLoweredContractionA (I := I) (M := M) g) T +
+          ccOperatorFieldComp (I := I) (M := M) g 0 2 4
+            (riemannLoweredContractionB (I := I) (M := M) g) T) ≤
+      2 * (covariantJetNormSq (I := I) (M := M) g 2
+          (ccOperatorFieldComp (I := I) (M := M) g 0 2 4
+            (riemannLoweredContractionA (I := I) (M := M) g) T) +
+        covariantJetNormSq (I := I) (M := M) g 2
+          (ccOperatorFieldComp (I := I) (M := M) g 0 2 4
+            (riemannLoweredContractionB (I := I) (M := M) g) T)) :=
+      Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
+    _ ≤ 2 * (C₀ * covariantJetNormSq (I := I) (M := M) g 2
+            (riemannLoweredContractionA (I := I) (M := M) g) *
+          covariantJetNormSq (I := I) (M := M) g 2 T +
+        C₀ * covariantJetNormSq (I := I) (M := M) g 2
+            (riemannLoweredContractionB (I := I) (M := M) g) *
+          covariantJetNormSq (I := I) (M := M) g 2 T) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (happ _ T) (happ _ T)) (by norm_num)
+    _ = 2 * (C₀ * covariantJetNormSq (I := I) (M := M) g 2
+          (riemannLoweredContractionA (I := I) (M := M) g) +
+        C₀ * covariantJetNormSq (I := I) (M := M) g 2
+          (riemannLoweredContractionB (I := I) (M := M) g)) *
+        covariantJetNormSq (I := I) (M := M) g 2 T := by ring
 
 end Spectral
 end Analysis
