@@ -162,6 +162,7 @@ public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Extremum
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Sandwich
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivative
+public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapLocality
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
 public import DifferentialGeometry.Analysis.Calculus.ContinuousMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.ContinuousQuadraticForm
@@ -19292,6 +19293,7 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Subtype
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
+public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.ComponentSimplyConnected
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
 public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding

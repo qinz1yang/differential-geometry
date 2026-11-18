@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Geometry.Manifold.Instances.Real
 
 @[expose] public section
 
@@ -11,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open scoped Topology
+open scoped Manifold Topology
 
 namespace DifferentialGeometry.Manifold
 
@@ -47,5 +48,14 @@ theorem fderiv_eq_of_eqOn_halfspace
     simpa only [inter_comm] using (hu x hx).inter (hU.mem_nhds hxU)
   rw [← fderivWithin_eq_fderiv hs hF, ← fderivWithin_eq_fderiv hs hG]
   exact fderivWithin_congr' heq ⟨hxU, hx⟩
+
+theorem not_boundaryless_euclideanHalfSpace (n : ℕ) [NeZero n] : ¬ (𝓡∂ n).Boundaryless := by
+  intro h
+  have hmem : EuclideanSpace.single (0 : Fin n) (-1 : ℝ) ∈ Set.range (𝓡∂ n) := by
+    rw [ModelWithCorners.range_eq_univ]
+    exact Set.mem_univ _
+  rw [range_modelWithCornersEuclideanHalfSpace, Set.mem_ofPred_eq] at hmem
+  rw [PiLp.single_apply] at hmem
+  norm_num at hmem
 
 end DifferentialGeometry.Manifold

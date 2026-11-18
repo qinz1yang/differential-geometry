@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.LinearAlgebra.Dimension.Finite
 
 @[expose] public section
 
@@ -261,5 +262,22 @@ theorem contMDiff_tangentFiber [IsManifold I 1 M] {n : ℕ∞ω} (p : M) :
   rw [heq]
   exact (show E →L[𝕜] E from
     (trivializationAt E (TangentSpace I) p).continuousLinearMapAt 𝕜 p).contMDiff.contMDiffAt
+
+
+section
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+  {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
+
+theorem exists_tangentVector_ne_zero [NeZero (Module.finrank ℝ E')] (p : M') :
+    ∃ v : TangentSpace I' p, v ≠ 0 := by
+  have hpos : 0 < Module.finrank ℝ E' := Nat.pos_of_ne_zero (NeZero.ne _)
+  obtain ⟨v, hv⟩ := @exists_ne E' (Module.nontrivial_of_finrank_pos hpos) 0
+  refine ⟨(tangentSpaceModelContinuousLinearEquiv (I := I') p).symm v, ?_⟩
+  intro h0
+  exact hv (by
+    simpa using congrArg (tangentSpaceModelContinuousLinearEquiv (I := I') p) h0)
+
+end
 
 end DifferentialGeometry

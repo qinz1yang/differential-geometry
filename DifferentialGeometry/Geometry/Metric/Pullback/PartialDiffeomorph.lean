@@ -45,4 +45,32 @@ theorem mfderiv_inner_eq_of_eventually_isometry
   simpa only [ContinuousLinearMap.comp_apply] using
     hF (φ x) hx (mfderiv IX I φ x v) (mfderiv IX I φ x w)
 
+
+namespace PartialDiffeomorph
+
+theorem inner_symm_of_inner
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (Φ : PartialDiffeomorph I J M N ∞)
+    (hinner : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,
+      g.inner x v w = h.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
+    {y : N} (hy : y ∈ Φ.target) (v w : TangentSpace J y) :
+    h.inner y v w = g.inner (Φ.symm y)
+      (mfderiv J I Φ.symm y v) (mfderiv J I Φ.symm y w) := by
+  have hright : Φ (Φ.symm y) = y := Φ.right_inv' hy
+  have heq : (Φ : M → N) ∘ (Φ.symm : N → M) =ᶠ[𝓝 y] id := by
+    filter_upwards [Φ.open_target.mem_nhds hy] with z hz
+    exact Φ.right_inv' hz
+  have hd (u : TangentSpace J y) :
+      (mfderiv I J Φ (Φ.symm y) : E →L[ℝ] F) (mfderiv J I Φ.symm y u) = u := by
+    have hc := mfderiv_comp_apply y (Φ.mdifferentiableAt (by simp) (Φ.symm.map_source' hy))
+      (Φ.symm.mdifferentiableAt (by simp) hy) u
+    rw [heq.mfderiv_eq, mfderiv_id] at hc
+    exact hc.symm
+  have hh := hinner (Φ.symm y) (Φ.symm.map_source' hy)
+    (mfderiv J I Φ.symm y v) (mfderiv J I Φ.symm y w)
+  rw [hd v, hd w] at hh
+  exact (congrArg (fun z : N => h.inner z v w) hright).symm.trans hh.symm
+
+end PartialDiffeomorph
+
 end DifferentialGeometry

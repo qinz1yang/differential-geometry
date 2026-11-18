@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Analysis.Estimates.Telescoping
 public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
 
 @[expose] public section
@@ -44,18 +45,11 @@ theorem time_last_le_of_nonemptySliceBounded (H : ObservedHistory.{u}) {B : ℝ}
   have : B < (B + H.time (Fin.last H.eventCount)) / 2 := by linarith
   linarith
 
-theorem mul_le_of_step {N : ℕ} (f : Fin (N + 1) → ℝ) (δ : ℝ)
-    (hnonneg : ∀ i : Fin (N + 1), 0 ≤ f i)
-    (hstep : ∀ i : Fin N, f i.succ + δ ≤ f i.castSucc) : N * δ ≤ f 0 := by
-  have h := DifferentialGeometry.nsmul_le_of_forall_succ_add_le (α := ℝ) (N := N)
-    (f := f) (δ := δ) hnonneg hstep
-  simpa [nsmul_eq_mul] using h
-
 theorem eventCount_mul_le_of_debit (H : ObservedHistory.{u}) {δ : ℝ}
     (vol : Fin (H.eventCount + 1) → ℝ) (hvol : ∀ i, 0 ≤ vol i)
     (hdebit : ∀ i : Fin H.eventCount, vol i.succ + δ ≤ vol i.castSucc) :
     (H.eventCount : ℝ) * δ ≤ vol 0 :=
-  mul_le_of_step vol δ hvol hdebit
+  DifferentialGeometry.Analysis.Estimates.mul_le_of_step vol δ hvol hdebit
 
 theorem mul_le_time_of_gap (H : ObservedHistory.{u}) {η : ℝ}
     (hgap : ∀ i : Fin H.eventCount, H.time i.castSucc + η ≤ H.time i.succ) :

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescalingRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -50,7 +51,7 @@ def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
   oldTerminal := (E.incoming.rescale_terminalRegularOpen r hr).symm ▸ E.oldTerminal
   oldTerminal_eq := by
     intro x
-    exact (MetricCutCapEvent.cast_continuousMap_apply_val _ E.oldTerminal x).trans (E.oldTerminal_eq x)
+    exact (DifferentialGeometry.Manifold.cast_continuousMap_apply_val _ E.oldTerminal x).trans (E.oldTerminal_eq x)
   oldOutput := E.oldOutput
   oldOutput_eq := E.oldOutput_eq
   old_metric_eq := by

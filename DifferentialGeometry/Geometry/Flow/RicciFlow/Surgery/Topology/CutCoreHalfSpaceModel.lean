@@ -58,21 +58,6 @@ theorem TubeSystem.iUnion_range_coreBoundarySphere_eq_empty (T : TubeSystem M) [
 
 end TubeSystemSlots
 
-section CappingSlot
-
-variable {M : Type u} [TopologicalSpace M] {N : Type u} [TopologicalSpace N]
-
-theorem Capping.isSmoothEmbedding_coreInclusion_of_euclideanHalfSpaceProd {T : TubeSystem M}
-    (K : Capping T N) [ChartedSpace EuclideanHalfSpaceProdModel T.core]
-    [ChartedSpace ThreeSpace N]
-    (h : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ K.coreInclusion) :
-    letI := euclideanHalfSpaceProdChartedSpace T.core
-    IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ K.coreInclusion :=
-  DifferentialGeometry.Manifold.isSmoothEmbedding_coreInclusion_of_euclideanHalfSpaceProd
-    K.coreInclusion h
-
-end CappingSlot
-
 section CutCoreWorld
 
 open DifferentialGeometry.Topology.ThreeManifold.Surgery

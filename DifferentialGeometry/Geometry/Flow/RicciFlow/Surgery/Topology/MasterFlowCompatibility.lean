@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 
 @[expose] public section
 
@@ -317,26 +318,15 @@ theorem appendEvent_extendHorizon_successor (H : RetainedCoreHistory.{u})
   ((appendEvent_isPrefixOf H hs E hinit hhor hcompat).trans
     (extendHorizon_isPrefixOf (H.appendEvent hs E hinit) T hT S hS hslab)).presentation
 
-theorem exists_tangentVector_ne_zero (P : OrientedThreeStage.{u}) (p : P.Carrier) :
-    ∃ v : TangentSpace ThreeModel p, v ≠ 0 := by
-  classical
-  have hb := mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  refine ⟨(tangentChartEquiv (M := P.Carrier) p p hb).symm
-    (EuclideanSpace.single 0 (1 : ℝ)), ?_⟩
-  intro h0
-  have h1 := congrArg (tangentChartEquiv (M := P.Carrier) p p hb) h0
-  simp only [LinearEquiv.apply_symm_apply, map_zero] at h1
-  have h2 : (EuclideanSpace.single 0 (1 : ℝ) : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
-    intro h
-    have hv := congrArg (fun f : EuclideanSpace ℝ (Fin 3) => f.ofLp 0) h
-    rw [PiLp.single_apply] at hv
-    simp at hv
-  exact h2 h1
-
 theorem conformalMetric_const_one_ne (P : OrientedThreeStage.{u}) (g : P.Metric)
     (p : P.Carrier) :
     DifferentialGeometry.conformalMetric g (ContMDiffMap.const (1 : ℝ)) ≠ g := by
-  obtain ⟨v, hv⟩ := exists_tangentVector_ne_zero P p
+  have hfin : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by
+    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) ≠ 0
+    rw [finrank_euclideanSpace_fin]
+    norm_num⟩
+  obtain ⟨v, hv⟩ := @DifferentialGeometry.exists_tangentVector_ne_zero ThreeSpace _ _
+    ThreeSpace _ ThreeModel P.Carrier _ _ hfin p
   intro h
   have hpos := g.pos p v hv
   have h2 : Real.exp 2 * g.inner p v v = g.inner p v v := by

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapLocality
 
 @[expose] public section
 
@@ -105,30 +106,6 @@ end Smooth
 
 end TubeSystem
 
-theorem continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds {E F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {D : E →L[ℝ] F} {U : Set E} {z : E} {c : F} (hU : U ∈ 𝓝 z) (h : ∀ w ∈ U, D w = c) :
-    c = 0 := by
-  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hU
-  have hz : D z = c := h z (hball (by rw [Metric.mem_ball, dist_self]; exact hδ))
-  have hw : ∀ w : E, D w = 0 := by
-    intro w
-    have hpos : 0 < δ / (2 * (‖w‖ + 1)) := by positivity
-    have hsmall : δ / (2 * (‖w‖ + 1)) * ‖w‖ < δ := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-      nlinarith [norm_nonneg w]
-    have hmem : z + (δ / (2 * (‖w‖ + 1))) • w ∈ U :=
-      hball (by
-        rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
-          abs_of_pos hpos]
-        exact hsmall)
-    have h1 : D z + (δ / (2 * (‖w‖ + 1))) • D w = D z := by
-      rw [← map_smul, ← map_add, h (z + _ • w) hmem, hz]
-    have h2 : (δ / (2 * (‖w‖ + 1))) • D w = 0 :=
-      add_left_cancel (show D z + (δ / (2 * (‖w‖ + 1))) • D w = D z + 0 by rw [add_zero]; exact h1)
-    exact (smul_eq_zero.mp h2).resolve_left (ne_of_gt hpos)
-  rw [← hz, hw z]
-
 theorem not_exists_eqOn_canonicalProductChart (y : Sphere 2)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (equiv : (EuclideanSpace ℝ (Fin 2) × F) ≃L[ℝ]
@@ -169,7 +146,7 @@ theorem not_exists_eqOn_canonicalProductChart (y : Sphere 2)
       rw [χ.extend_target_eq_image_source]
       exact mem_image_of_mem _ (mem_chart_source _ y))
   refine chartAt_middleLevel_extend_ne_zero ?_
-  simpa only [e] using continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds hmem hconst
+  simpa only [e] using DifferentialGeometry.Analysis.Calculus.continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds hmem hconst
 
 namespace SmoothCutCapTransition
 

@@ -15,15 +15,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem not_boundaryless_euclideanHalfSpace (n : ℕ) [NeZero n] : ¬ (𝓡∂ n).Boundaryless := by
-  intro h
-  have hmem : EuclideanSpace.single (0 : Fin n) (-1 : ℝ) ∈ Set.range (𝓡∂ n) := by
-    rw [ModelWithCorners.range_eq_univ]
-    exact Set.mem_univ _
-  rw [range_modelWithCornersEuclideanHalfSpace, Set.mem_ofPred_eq] at hmem
-  rw [PiLp.single_apply] at hmem
-  norm_num at hmem
-
 namespace CutCapTopology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
