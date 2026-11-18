@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalPointedCompactness
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -416,7 +417,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
     (fun i => (A (ind i)).flow.scalar (time (ind i)))
     (fun i y => endpoint_scalar_eq_limit_C11KX (A (ind i)) y) (fun i => hq (ind i))
     (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
-    (@age_comp (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
+    (@DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
     (fun i j => hderiv (ind i) j) (fun i => hfinal (ind i))
     (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) (fun i => hUrho (ind i)) hbufR
     (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ (ind i)) (fun i => htested (ind i))
@@ -432,7 +433,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
       (fun i => (A (ind i)).flow.scalar (time (ind i)))
       (fun i y => endpoint_scalar_eq_limit_C11KX (A (ind i)) y) (fun i => hq (ind i))
       (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
-      (@age_comp (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
+      (@DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop (fun n => Q n * (time n - a n)) ind hQa hind.tendsto_atTop)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) (fun i => hfinal (ind i))
       (fun i j _ => hpinch (ind i) j) (fun i => hpinchFinal (ind i)) hrho
       (fun i => hUrho (ind i)) (by

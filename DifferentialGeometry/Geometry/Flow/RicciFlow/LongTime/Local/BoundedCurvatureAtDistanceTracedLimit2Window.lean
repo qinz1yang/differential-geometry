@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Bounde
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscapeWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactnessWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NormalizedTerminalBallVolumeAge
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -317,7 +318,7 @@ theorem
     (fun i => hs (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
     (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => hq (ind i))
     (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
-    (age_comp hQa hind.tendsto_atTop)
+    (DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop hQa hind.tendsto_atTop)
     (fun i j => hderiv (ind i) j) (fun i => hfinal (ind i))
     (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) (fun i => hUrho (ind i)) hbufR
     (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ (ind i)) (fun i => htested (ind i))
@@ -329,7 +330,7 @@ theorem
       (fun i => hinit (ind i)) (fun i => x (ind i)) (fun i => q (ind i))
       (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => hq (ind i))
       (fun i => hqQ (ind i)) (fun i => hQ (ind i)) (fun i => U (ind i)) (fun i => a (ind i))
-      (age_comp hQa hind.tendsto_atTop)
+      (DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop hQa hind.tendsto_atTop)
       (fun i j first _ hf _ => hderiv (ind i) j first hf) (fun i => hfinal (ind i))
       (fun i j _ => hpinch (ind i) j) (fun i => hpinchFinal (ind i)) hrho
       (fun i => hUrho (ind i)) (by

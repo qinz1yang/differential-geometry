@@ -328,7 +328,7 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {ep
     have e1 := le_max_right Rad 0
     have e2 := Real.sqrt_nonneg MC
     have e3 : L n / 4 + Dd ≤ L n / 2 := by linarith only [hLbig, hρg0, e1, hMC1, e2]
-    exact budget_mono e3 hwseed hsR.le
+    exact DifferentialGeometry.Analysis.Estimates.le_add_ofReal_div_of_le e3 hwseed hsR.le
   have hrrx : Rad / Real.sqrt ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
       le_rfl).flow.scalar v w) ≤ max Rad 0 / Real.sqrt (R n) :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
@@ -349,10 +349,10 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {ep
     have hMpos : 0 < max (Cg * R n) ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
         le_rfl).flow.scalar v x) :=
       lt_of_lt_of_le (mul_pos hCg0 hRn) (le_max_left _ _)
-    have hlow := pa_lower (σ := (σ n : ℝ)) hRn (pa_q_ge
+    have hlow := pa_lower (σ := (σ n : ℝ)) hRn (DifferentialGeometry.Analysis.le_max_mul_div
       (X := (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.scalar v x)
           hCg0 hRn) hβ0 hβ1 hvσ1 (le_max_right B 0)
-    exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, pa_window hCg0 hMpos hg⟩
+    exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hCg0 hMpos hg⟩
   have hcl' : ∀ x ∈ riemannianBallOf ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin
       n) le_rfl).flow.base.metric v) w
       (Rad / Real.sqrt ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
@@ -387,8 +387,8 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {ep
     have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact RetainedCoreHistory.windowSeed_pointAnchor hC2 (K n) (hfin n) (haT n)
       (hsT n) (has n) (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) h1
-      h2 hv2 (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
-      hvσ hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (pa_xv hCg0) τ hwτ
+      h2 hv2 (DifferentialGeometry.Analysis.le_max_mul_div hCg0 hRn) hCg0 (DifferentialGeometry.Analysis.mul_le_mul_max_div hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
+      hvσ hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hCg0) τ hwτ
       hτv hτ1
   have hst' := hst v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w
     (by rw [(K n).stageMetric_last_restrict (hfin n)]; exact hwseed2)

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -31,16 +32,6 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p6FineEta_pos p6FineEta_le)
 
 namespace ObservedHistory
-
-theorem recenter_mul_delta_eventually_le_half {δ : ℝ → ℝ} {rc : ℝ}
-    (hrc : 0 < rc) (hδ : Tendsto δ atTop (𝓝 0)) :
-    ∃ Tδ : ℝ, ∀ τ : ℝ, Tδ ≤ τ → rc * δ τ ≤ 1 / 2 := by
-  obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-    (hδ.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * rc) by positivity)))
-  refine ⟨Tδ, fun τ hτ => ?_⟩
-  have h := hTδ τ hτ
-  rw [le_div_iff₀ (by positivity)] at h
-  nlinarith only [h]
 
 theorem local_gap_estimate_at_four_radius_of_recent_cutoff_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -416,7 +407,7 @@ theorem local_gap_estimate_at_four_radius_of_recent_cutoff_supply {P : OrientedT
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
     have hrc : 0 < q.recenterConstant :=
       lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
-    refine Exists.elim (recenter_mul_delta_eventually_le_half hrc hδq) ?_
+    refine Exists.elim (DifferentialGeometry.Analysis.exists_forall_ge_mul_le_half_of_tendsto_zero hrc hδq) ?_
     intro Tδ hTδ
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]

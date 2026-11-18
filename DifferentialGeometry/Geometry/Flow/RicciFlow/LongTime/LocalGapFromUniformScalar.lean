@@ -400,7 +400,7 @@ theorem local_gap_estimate_at_eight_radius_of_uniform_scalar_control {P : Orient
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    obtain ⟨Tδ, hTδ⟩ := recenter_mul_delta_eventually_le_half
+    obtain ⟨Tδ, hTδ⟩ := DifferentialGeometry.Analysis.exists_forall_ge_mul_le_half_of_tendsto_zero
       (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four) hδq
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]

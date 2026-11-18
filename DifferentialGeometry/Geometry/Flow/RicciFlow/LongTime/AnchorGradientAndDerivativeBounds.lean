@@ -215,11 +215,11 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [← hΛdef] at hg
     have hMpos : 0 < max (Λ * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) :=
       lt_of_lt_of_le (mul_pos hΛ0 hRk0) (le_max_left _ _)
-    have hRq := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_q_ge (X := ((Kh k).event (i k)).incoming.flow.scalar t z) hΛ0 hRk0
+    have hRq := DifferentialGeometry.Analysis.le_max_mul_div (X := ((Kh k).event (i k)).incoming.flow.scalar t z) hΛ0 hRk0
     have hlow := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_lower (σ := (σ k : ℝ)) (σ₁ := -1) (X := 0) hRk0 hRq hβ0 hβ1 ht2 le_rfl
     have e2 : ((0 : ℝ) - -1 + 1) / R k = 2 / R k := by norm_num
     rw [e2] at hlow
-    have hwτ := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_window hΛ0 hMpos hg
+    have hwτ := DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hΛ0 hMpos hg
     have hav : (aSeed k : ℝ) ≤ t - 1 / (2 * max (Ctime : ℝ) 1) / Λ /
         (max (Λ * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) / Λ) := haSk.trans hlow
     have hL2R : 2 / R k ≤ L k ^ 2 / R k :=
@@ -250,9 +250,9 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hsm k) (hclock k) (seedTrace k) (le_refl (0 : ℝ))
       (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hRk0 (hgood k) (i k) h1 h2 ht.2 hRq hΛ0
-      ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_CgL hΛ0))
+      ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.Analysis.mul_le_mul_max_div hΛ0))
       (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_bud Ctime.coe_nonneg hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
-      ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_xv hΛ0) v' hwτ hv't hv'1
+      ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hΛ0) v' hwτ hv't hv'1
     exact ⟨⟨hav.trans hwτ, hσL.trans hwτ⟩, hd⟩
   intro z hz v' hv' hwin hRv' hg ξ
   obtain ⟨⟨haτ, hLτ⟩, hd⟩ := hcl z hz v' hg hv'.2.le hv'.1
@@ -521,11 +521,11 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
     rw [← hΛdef] at hg
     have hMpos : 0 < max (Λ * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) :=
       lt_of_lt_of_le (mul_pos hΛ0 hRk0) (le_max_left _ _)
-    have hRq := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_q_ge (X := ((Kh k).event (i k)).incoming.flow.scalar t z) hΛ0 hRk0
+    have hRq := DifferentialGeometry.Analysis.le_max_mul_div (X := ((Kh k).event (i k)).incoming.flow.scalar t z) hΛ0 hRk0
     have hlow := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_lower (σ := (σ k : ℝ)) (σ₁ := -1) (X := 0) hRk0 hRq hβ0 hβ1 ht2 le_rfl
     have e2 : ((0 : ℝ) - -1 + 1) / R k = 2 / R k := by norm_num
     rw [e2] at hlow
-    have hwτ := DifferentialGeometry.RicciFlow.Surgery.Topology.pa_window hΛ0 hMpos hg
+    have hwτ := DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hΛ0 hMpos hg
     have hav : (aSeed k : ℝ) ≤ t - 1 / (2 * max (Ctime : ℝ) 1) / Λ /
         (max (Λ * R k) (((Kh k).event (i k)).incoming.flow.scalar t z) / Λ) := haSk.trans hlow
     have hL2R : 2 / R k ≤ L k ^ 2 / R k :=
@@ -556,9 +556,9 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
       (hsm k) (hclock k) (seedTrace k) (le_refl (0 : ℝ))
       (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hRk0 (hgood k) (i k) h1 h2 ht.2 hRq hΛ0
-      ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_CgL hΛ0))
+      ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.Analysis.mul_le_mul_max_div hΛ0))
       (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_bud Ctime.coe_nonneg hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
-      ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_xv hΛ0) v' hwτ hv't hv'1
+      ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hΛ0) v' hwτ hv't hv'1
     exact ⟨⟨hav.trans hwτ, hσL.trans hwτ⟩, hd⟩
   have hΛCg : Λ = Cg := by rw [hΛdef]; exact max_eq_right hCg4
   refine ⟨?_, ?_⟩

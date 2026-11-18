@@ -14,6 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter
+open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
@@ -90,5 +91,20 @@ theorem eventually_le_sq_and_le_of_tendsto_atTop {L : ℕ → ℝ} (hL : Tendsto
 theorem exists_pos_eventually_le_of_tendsto_atTop {g : ℕ → ℝ} (h : Tendsto g atTop atTop) :
     ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i :=
   ⟨1, one_pos, h.eventually_ge_atTop 1⟩
+
+theorem exists_pos_eventually_le_comp_of_tendsto_atTop {g : ℕ → ℝ} {φ : ℕ → ℕ}
+    (h : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i) (hφ : Tendsto φ atTop atTop) :
+    ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g (φ i) :=
+  h.imp fun _ hβ => ⟨hβ.1, hφ.eventually hβ.2⟩
+
+theorem exists_forall_ge_mul_le_half_of_tendsto_zero {δ : ℝ → ℝ} {rc : ℝ}
+    (hrc : 0 < rc) (hδ : Tendsto δ atTop (𝓝 0)) :
+    ∃ Tδ : ℝ, ∀ τ : ℝ, Tδ ≤ τ → rc * δ τ ≤ 1 / 2 := by
+  obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
+    (hδ.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * rc) by positivity)))
+  refine ⟨Tδ, fun τ hτ => ?_⟩
+  have h := hTδ τ hτ
+  rw [le_div_iff₀ (by positivity)] at h
+  nlinarith only [h]
 
 end DifferentialGeometry.Analysis

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBoundsWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
 @[expose] public section
@@ -19,16 +20,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-
-theorem age_comp {g : ℕ → ℝ} {φ : ℕ → ℕ}
-    (h : ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i) (hφ : Tendsto φ atTop atTop) :
-    ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g (φ i) :=
-  h.imp fun _ hβ => ⟨hβ.1, hφ.eventually hβ.2⟩
-
-theorem window_start_le_of_age {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : θ ≤ β)
-    (ha : β ≤ Q * (s - a)) : a ≤ s - θ / Q := by
-  have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
-  linarith
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -203,7 +194,7 @@ theorem
   have hQn : 0 < Q n := zero_lt_one.trans_le (hQ n)
   have hstart : (H n).time first ≤ s n - θ / Q n :=
     hstart₁.trans (by linarith [div_le_div_of_nonneg_right hθθ₁ hQn.le])
-  have hwn : a n ≤ s n - θ / Q n := window_start_le_of_age hQn hθβ hθn
+  have hwn : a n ≤ s n - θ / Q n := DifferentialGeometry.Analysis.le_sub_div_of_le_of_le_mul_sub hQn hθβ hθn
   have hsub : Ici (s n - θ / Q n) ⊆ Ici (a n) := Ici_subset_Ici.mpr hwn
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (U n)

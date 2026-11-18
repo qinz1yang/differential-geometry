@@ -191,7 +191,7 @@ theorem
   have hQn : 0 < Q n := zero_lt_one.trans_le (hQ n)
   have hstart : (H n).time first ≤ s n - θ / Q n :=
     hstart₁.trans (by linarith [div_le_div_of_nonneg_right hθθ₁ hQn.le])
-  have hwn : a n ≤ s n - θ / Q n := window_start_le_of_age hQn hθβ hθn
+  have hwn : a n ≤ s n - θ / Q n := DifferentialGeometry.Analysis.le_sub_div_of_le_of_le_mul_sub hQn hθβ hθn
   have hsub : Ici (s n - θ / Q n) ⊆ Ici (a n) := Ici_subset_Ici.mpr hwn
   have hQ1 := hQ n
   have hMc : (C : ℝ) * (2 * (A * Q n)) * (θ / Q n) ≤ 1 / 2 := by

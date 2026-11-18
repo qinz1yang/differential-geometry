@@ -85,6 +85,10 @@ theorem eventually_ne_top_of_add_ofReal_le {d : ℕ → ℝ≥0∞} {a b : ℕ �
     ∀ᶠ n in atTop, d n ≠ ⊤ :=
   h.mono fun _ hn => (ENNReal.add_ne_top.1 (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hn)).1
 
+theorem le_add_ofReal_div_of_le {x e : ℝ≥0∞} {a c s : ℝ} (hac : a ≤ c)
+    (hx : x ≤ e + ENNReal.ofReal (a / s)) (hs : 0 ≤ s) : x ≤ e + ENNReal.ofReal (c / s) :=
+  hx.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hac hs)))
+
 end Estimates
 end Analysis
 end DifferentialGeometry

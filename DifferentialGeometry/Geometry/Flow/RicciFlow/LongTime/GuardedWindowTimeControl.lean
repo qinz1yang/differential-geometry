@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichoto
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
 public import DifferentialGeometry.Analysis.Integration.ENNRealBounds
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 
 @[expose] public section
 
@@ -24,26 +26,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-
-theorem pa_q_ge {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
-    Rn ≤ max (Cg * Rn) X / Cg := by
-  rw [le_div_iff₀ hCg, mul_comm]
-  exact le_max_left _ _
-
-theorem pa_CgL {Cg Rn X : ℝ} (hCg : 0 < Cg) : Cg * Rn ≤ Cg * (max (Cg * Rn) X / Cg) := by
-  rw [mul_div_cancel₀ _ hCg.ne']
-  exact le_max_left _ _
-
-theorem pa_xv {Cg Rn X : ℝ} (hCg : 0 < Cg) : X ≤ Cg * (max (Cg * Rn) X / Cg) := by
-  rw [mul_div_cancel₀ _ hCg.ne']
-  exact le_max_right _ _
-
-theorem pa_window {Cg M v τ cs : ℝ} (hCg : 0 < Cg) (hM : 0 < M) (hg : (v - τ) * M ≤ cs) :
-    v - cs / Cg / (M / Cg) ≤ τ := by
-  have e : cs / Cg / (M / Cg) = cs / M := by field_simp
-  rw [e]
-  have h : v - τ ≤ cs / M := by rw [le_div_iff₀ hM]; exact hg
-  linarith only [h]
 
 theorem pa_lower {Rn q β σ σ₁ v X : ℝ} (hRn : 0 < Rn) (hq : Rn ≤ q) (hβ0 : 0 ≤ β)
     (hβ1 : β ≤ 1) (hv : σ + σ₁ / Rn ≤ v) (hX : 0 ≤ X) :
@@ -66,10 +48,6 @@ theorem pa_bud {Ct Cg : ℝ} (_hCt : 0 ≤ Ct) (hCg : 0 < Cg) :
   have e : Ct * Cg * (1 / (2 * max Ct 1) / Cg) = Ct / (2 * max Ct 1) := by field_simp
   rw [e, div_le_div_iff₀ (by positivity) (by norm_num)]
   linarith only [le_max_left Ct 1]
-
-theorem budget_mono {x e : ℝ≥0∞} {a c s : ℝ} (hac : a ≤ c)
-    (hx : x ≤ e + ENNReal.ofReal (a / s)) (hs : 0 ≤ s) : x ≤ e + ENNReal.ofReal (c / s) :=
-  hx.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hac hs)))
 
 theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
@@ -323,7 +301,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
     have e1 := le_max_right Rad 0
     have e2 := Real.sqrt_nonneg MC
     have e3 : L n / 4 + Dd ≤ L n / 2 := by linarith only [hLbig, hρg0, e1, hMC1, e2]
-    budget_mono e3 hwseed hsR.le
+    DifferentialGeometry.Analysis.Estimates.le_add_ofReal_div_of_le e3 hwseed hsR.le
   have hrrx : Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w) ≤
       max Rad 0 / Real.sqrt (R n) :=
     (div_le_div_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)).trans
@@ -340,11 +318,11 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
     intro x τ hg
     have hMpos : 0 < max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) :=
       lt_of_lt_of_le (mul_pos hCg0 hRn) (le_max_left _ _)
-    have hlow := pa_lower (σ := (σ n : ℝ)) hRn (pa_q_ge
+    have hlow := pa_lower (σ := (σ n : ℝ)) hRn (DifferentialGeometry.Analysis.le_max_mul_div
       (X := ((Kh n).event j').incoming.flow.scalar v x) hCg0 hRn) hβ0 hβ1 hvσ1
       (le_max_right B 0)
     have hX1 : 1 ≤ max B 0 - σ₁ + 1 := hX1
-    exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, pa_window hCg0 hMpos hg⟩
+    exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hCg0 hMpos hg⟩
   have hcl' : ∀ x ∈ riemannianBallOf (((Kh n).event j').incoming.flow.base.metric v) w
       (Rad / Real.sqrt (((Kh n).event j').incoming.flow.scalar v w)), ∀ τ : ℝ,
       (v - τ) * max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) ≤
@@ -372,8 +350,8 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
     have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact Topology.ObservedHistory.windowSeed_pointAnchor hC2 (Kh n) (haT n) (hsT n) (has n)
       (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) j' h1 h2 hv2
-      (pa_q_ge hCg0 hRn) hCg0 (pa_CgL hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
-      hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (pa_xv hCg0) τ hwτ hτv
+      (DifferentialGeometry.Analysis.le_max_mul_div hCg0 hRn) hCg0 (DifferentialGeometry.Analysis.mul_le_mul_max_div hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
+      hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hCg0) τ hwτ hτv
       hτ1
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro x hx hRx

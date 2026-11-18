@@ -398,7 +398,7 @@ theorem exists_cutoff_records_and_scalar_control_with_radius_bound_of_slab_estim
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
     have hrc : 0 < q.recenterConstant :=
       lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four
-    obtain ⟨Tδ, hTδ⟩ := recenter_mul_delta_eventually_le_half hrc hδq
+    obtain ⟨Tδ, hTδ⟩ := DifferentialGeometry.Analysis.exists_forall_ge_mul_le_half_of_tendsto_zero hrc hδq
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
     exact hTδ τ hτ

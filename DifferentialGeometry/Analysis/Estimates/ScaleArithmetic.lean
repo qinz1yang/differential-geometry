@@ -45,4 +45,31 @@ theorem sq_le_div_of_le_div_of_le {ρ R c N : ℝ} (hρ : 0 < ρ) (hR : 0 < R) (
     linarith
   exact h2.trans (div_le_div_of_nonneg_left hc hN hNR)
 
+theorem mul_le_mul_max_div {Cg Rn X : ℝ} (hCg : 0 < Cg) :
+    Cg * Rn ≤ Cg * (max (Cg * Rn) X / Cg) := by
+  rw [mul_div_cancel₀ _ hCg.ne']
+  exact le_max_left _ _
+
+theorem le_max_mul_div {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
+    Rn ≤ max (Cg * Rn) X / Cg := by
+  rw [le_div_iff₀ hCg, mul_comm]
+  exact le_max_left _ _
+
+theorem le_mul_max_mul_div {Cg Rn X : ℝ} (hCg : 0 < Cg) :
+    X ≤ Cg * (max (Cg * Rn) X / Cg) := by
+  rw [mul_div_cancel₀ _ hCg.ne']
+  exact le_max_right _ _
+
+theorem sub_div_div_le_of_sub_mul_le {Cg M v τ cs : ℝ} (hCg : 0 < Cg) (hM : 0 < M)
+    (hg : (v - τ) * M ≤ cs) : v - cs / Cg / (M / Cg) ≤ τ := by
+  have e : cs / Cg / (M / Cg) = cs / M := by field_simp
+  rw [e]
+  have h : v - τ ≤ cs / M := by rw [le_div_iff₀ hM]; exact hg
+  linarith only [h]
+
+theorem le_sub_div_of_le_of_le_mul_sub {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : θ ≤ β)
+    (ha : β ≤ Q * (s - a)) : a ≤ s - θ / Q := by
+  have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
+  linarith
+
 end DifferentialGeometry.Analysis

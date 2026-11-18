@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Bounde
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedSecondLevelWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedConeWindowAge
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -268,7 +269,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_age
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => U (ind i))
     (fun i => a (ind i)) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)
-    (age_comp hQa hind.tendsto_atTop) Rad (fun i => hU (ind i)) hPhi (fun i => hpinch _)
+    (DifferentialGeometry.Analysis.exists_pos_eventually_le_comp_of_tendsto_atTop hQa hind.tendsto_atTop) Rad (fun i => hU (ind i)) hPhi (fun i => hpinch _)
     (fun i => hpinchFinal _) (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ _)
     (fun i => htested (ind i)) (fun i => hW (ind i)) hf Pl F M hcan hradial hrhoRad W hWc qW
     delta hdelta hK
