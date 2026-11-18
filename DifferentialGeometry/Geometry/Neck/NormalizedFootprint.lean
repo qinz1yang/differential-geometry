@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
+public import DifferentialGeometry.Geometry.Neck.PrecisionMonotonicity
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Flat.TorsionFree
@@ -151,5 +153,112 @@ theorem NormalizedNeck.isConnected_interior_image_closedSlab
     ext z
     simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_Ioo, mem_ofPred_eq]
   exact hset ▸ hc.image N.chart N.chart.continuous.continuousOn
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open Set Manifold
+open scoped Manifold ContDiff _root_.Topology ENNReal
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+
+universe u
+
+theorem NormalizedNeck.exists_compact_long_neck_footprint
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric ThreeModel M} {δ₀ δ eps : ℝ} {k : ℕ}
+    (N : NormalizedNeck g δ₀ k) (hδ : δ₀ ≤ δ) (hδ1 : δ < 1)
+    (hprecision : δ₀ ≤ eps) (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
+    (a : ℝ) (ha : 24 < a) (hpublic : δ⁻¹ + 1 ≤ a) (hfit : 4 * a < eps⁻¹) :
+    ∃ K : Set M,
+      K = N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a} ∧
+      IsCompact K ∧ IsConnected K ∧ N.center ∈ K ∧
+      range (N.monoDelta hδ hδ1).chart ⊆ interior K ∧
+      IsCompact (riemannianClosedBallOf g N.center (2 * a / Real.sqrt N.scale)) ∧
+      riemannianClosedBallOf g N.center (2 * a / Real.sqrt N.scale) ⊆ interior K ∧
+      K ⊆ riemannianBallOf g N.center (4 * a / Real.sqrt N.scale) ∧
+      ∀ x ∈ K, N.scale / 2 ≤ metricScalarAt g x ∧ metricScalarAt g x ≤ 2 * N.scale := by
+  have hepspos : 0 < eps := N.delta_pos.trans_le hprecision
+  have hinv : eps⁻¹ ≤ δ₀⁻¹ := inv_anti₀ N.delta_pos hprecision
+  have ha0 : 0 < a := by linarith
+  have hsmall' : eps < 1 / 11 := hsmall.trans_lt (by norm_num)
+  obtain ⟨nk,hmark,hmap⟩ := N.exists_spatialNeck hprecision hsmall' hk
+  have hQ : 0 < metricScalarAt g N.center := N.scale_scalar ▸ N.scale_pos
+  have h3 : 3 * a < eps⁻¹ := by linarith
+  have hslab : (univ ×ˢ Icc (-(3*a)) (3*a) : Set NeckCylinder) ⊆
+      univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
+    intro z hz
+    exact ⟨hz.1,(neg_lt_neg h3).trans_le hz.2.1,hz.2.2.trans_lt h3⟩
+  let K := nk.map '' (univ ×ˢ Icc (-(3*a)) (3*a))
+  have hK : IsCompact K := (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
+    (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
+  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+  have hconn : IsConnected K := (isConnected_univ.prod (isConnected_Icc (by linarith : -(3*a) ≤ 3*a))).image nk.map
+    (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
+  have hp : N.center ∈ K := ⟨(nk.center,0),⟨mem_univ _,by constructor <;> linarith⟩,nk.center_eq⟩
+  have hopen : IsOpen (nk.map '' (univ ×ˢ Ioo (-(3*a)) (3*a))) :=
+    nk.map.toOpenPartialHomeomorph.isOpen_image_of_subset_source (isOpen_univ.prod isOpen_Ioo)
+      (fun z hz => nk.domain (hslab ⟨hz.1,hz.2.1.le,hz.2.2.le⟩))
+  have hinter : nk.map '' (univ ×ˢ Ioo (-(3*a)) (3*a)) ⊆ interior K :=
+    hopen.subset_interior_iff.mpr (image_mono (prod_mono subset_rfl Ioo_subset_Icc_self))
+  have hchart : range (N.monoDelta hδ hδ1).chart ⊆ interior K := by
+    rintro x ⟨q,rfl⟩
+    apply hinter
+    refine ⟨q.val,⟨mem_univ _,?_,?_⟩,?_⟩
+    · linarith [q.property.1]
+    · linarith [q.property.2]
+    · exact hmap (TopologicalSpace.Opens.inclusion (neckBuffer_le_of_le N.delta_pos hδ) q)
+  have hball : riemannianClosedBallOf g N.center (2*a/Real.sqrt N.scale) ⊆ interior K := by
+    have hcap := nk.ball_subset_image_slab (by linarith : 0 < 5*a/2)
+      (by linarith : 5*a/2 < eps⁻¹)
+    have hsqrt : 4/5 < Real.sqrt (1-eps) := by
+      have hs := Real.sq_sqrt (by linarith : 0 ≤ 1-eps)
+      nlinarith [Real.sqrt_nonneg (1-eps)]
+    have hr : 2*a/Real.sqrt N.scale <
+        (5*a/2)*Real.sqrt (1-eps)/Real.sqrt (metricScalarAt g N.center) := by
+      rw [← N.scale_scalar]
+      apply div_lt_div_of_pos_right _ (Real.sqrt_pos.mpr N.scale_pos)
+      nlinarith
+    intro x hx
+    have hxopen : x ∈ riemannianBallOf g N.center
+        ((5*a/2)*Real.sqrt (1-eps)/Real.sqrt (metricScalarAt g N.center)) := by
+      exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hr)
+    obtain ⟨z,hz,rfl⟩ := hcap hxopen
+    apply hinter
+    exact ⟨z,⟨hz.1,by linarith [hz.2.1],by linarith [hz.2.2]⟩,rfl⟩
+  have hcball : IsCompact (riemannianClosedBallOf g N.center (2*a/Real.sqrt N.scale)) :=
+    hK.of_isClosed_subset
+      (isClosed_le (continuous_riemannianEDist g N.center) continuous_const)
+      (hball.trans interior_subset)
+  have houter : K ⊆ riemannianBallOf g N.center (4*a/Real.sqrt N.scale) := by
+    have hdist := nk.image_slab_subset_closedBall (by linarith : 0 ≤ 3*a) h3
+    have hsqrt : Real.sqrt (1+eps) < 11/10 := by
+      have hs := Real.sq_sqrt (by linarith [hepspos] : 0 ≤ 1+eps)
+      nlinarith [Real.sqrt_nonneg (1+eps)]
+    have hr : (3*a+6)*Real.sqrt (1+eps)/Real.sqrt (metricScalarAt g N.center) <
+        4*a/Real.sqrt N.scale := by
+      rw [← N.scale_scalar]
+      apply div_lt_div_of_pos_right _ (Real.sqrt_pos.mpr N.scale_pos)
+      nlinarith
+    intro x hx
+    exact (hdist hx).trans_lt ((ENNReal.ofReal_lt_ofReal_iff
+      (div_pos (by positivity) (Real.sqrt_pos.mpr N.scale_pos))).mpr hr)
+  have hKexact : K = N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a} := by
+    ext x
+    constructor
+    · rintro ⟨z,hz,rfl⟩
+      have hzbuf : z ∈ neckBuffer δ₀ := by
+        constructor <;> linarith [hz.2.1,hz.2.2]
+      exact ⟨⟨z,hzbuf⟩,hz.2,(hmap ⟨z,hzbuf⟩).symm⟩
+    · rintro ⟨z,hz,rfl⟩
+      exact ⟨z.val,⟨mem_univ _,hz⟩,hmap z⟩
+  refine ⟨K,hKexact,hK,hconn,hp,hchart,hcball,hball,houter,?_⟩
+  intro x hx
+  have hs := nk.scalar_bounds_on_image_window (image_mono hslab hx)
+  rw [← N.scale_scalar] at hs
+  constructor <;> nlinarith [N.scale_pos]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

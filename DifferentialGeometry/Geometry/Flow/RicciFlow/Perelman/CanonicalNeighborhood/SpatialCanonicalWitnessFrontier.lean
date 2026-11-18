@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessUniverseTransport
+public import DifferentialGeometry.Topology.Connected.Basic
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessUniverseTransport
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -151,23 +152,6 @@ theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : 
       (p := fun e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N P ∞ =>
         e.source = univ ∧ e.target = f '' univ ∧ (e : N → P) = f) _).2.2
 
-omit [IsManifold ThreeSpaceModel ∞ P] [SigmaCompactSpace P] [IsManifold ThreeSpaceModel ∞ N] [SigmaCompactSpace N] in
-theorem isPreconnected_frontier_image_of_injective {f : N → P}
-    (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {D : Set N}
-    (hD : IsCompact D) (h : IsPreconnected (frontier D)) : IsPreconnected (frontier (f '' D)) := by
-  have he : Topology.IsOpenEmbedding f :=
-    Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap hf.contMDiff.continuous hinj
-      hf.isOpenMap
-  have hc : IsClosed (f '' D) := (hD.image he.continuous).isClosed
-  rcases isEmpty_or_nonempty N with hN | hN
-  · rw [Set.eq_empty_of_isEmpty D, image_empty, frontier_empty]
-    exact isPreconnected_empty
-  have himg := (he.toOpenPartialHomeomorph f).image_frontier_of_subset_source (s := D)
-    (by simp) hD.isClosed (by simpa using hc)
-  simp only [Topology.IsOpenEmbedding.toOpenPartialHomeomorph_apply] at himg
-  rw [← himg]
-  exact h.image _ he.continuous.continuousOn
-
 theorem SpatialCanonicalWitness.isPreconnected_frontier_pushforwardOfInjectiveULift
     {f : N → P} (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Function.Injective f) {z : N}
     (W : SpatialCanonicalWitness (localPullMetric gP f hf) eps C1 C2 z) {R : ℝ}
@@ -176,7 +160,7 @@ theorem SpatialCanonicalWitness.isPreconnected_frontier_pushforwardOfInjectiveUL
     (h : IsPreconnected (frontier W.domain.carrier)) :
     IsPreconnected (frontier (Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier) := by
   rw [Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier hf hinj W hR hcpt]
-  exact isPreconnected_frontier_image_of_injective hf hinj W.domain.compact h
+  exact DifferentialGeometry.Topology.isPreconnected_frontier_image_of_injective hf hinj W.domain.compact h
 
 end Pushforward
 

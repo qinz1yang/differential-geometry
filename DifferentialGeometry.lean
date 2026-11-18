@@ -22645,6 +22645,7 @@ public import DifferentialGeometry.Topology.Connected.ArcFrontier
 public import DifferentialGeometry.Topology.Connected.ArcPartition
 public import DifferentialGeometry.Topology.Connected.BallComplement
 public import DifferentialGeometry.Topology.Connected.BallInterior
+public import DifferentialGeometry.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.Connected.BicollarComplement
 public import DifferentialGeometry.Topology.Connected.BicollarSeparation
 public import DifferentialGeometry.Topology.Connected.BicollaredReplacement

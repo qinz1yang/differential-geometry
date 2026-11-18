@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

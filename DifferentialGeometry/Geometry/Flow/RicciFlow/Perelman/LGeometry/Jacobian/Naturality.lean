@@ -509,30 +509,3 @@ theorem lGramDeriv_comp_of_localPullMetric
 end Gram
 
 end DifferentialGeometry.RicciFlow.Perelman
-
-section
-
-open scoped Manifold ContDiff
-
-variable {E H₁ H₂ M₁ M₂ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [TopologicalSpace H₁] [TopologicalSpace H₂]
-  {I₁ : ModelWithCorners ℝ E H₁} {I₂ : ModelWithCorners ℝ E H₂}
-  [TopologicalSpace M₁] [ChartedSpace H₁ M₁] [IsManifold I₁ ∞ M₁]
-  [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
-
-theorem DifferentialGeometry.Integral.Measure.paramDensity_comp_of_inner_eq
-    (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
-    {f : M₁ → M₂} {Ψ : E → M₁} {w : E} (hf : MDifferentiableAt I₁ I₂ f (Ψ w))
-    (hΨ : MDifferentiableAt 𝓘(ℝ, E) I₁ Ψ w)
-    (hmet : ∀ v v' : TangentSpace I₁ (Ψ w),
-      h.inner (f (Ψ w)) (mfderiv I₁ I₂ f (Ψ w) v) (mfderiv I₁ I₂ f (Ψ w) v') =
-        g.inner (Ψ w) v v') :
-    paramDensity h (f ∘ Ψ) w = paramDensity g Ψ w := by
-  simp only [paramDensity_apply]
-  congr 2
-  ext i j
-  have hc (v : E) : (mfderiv 𝓘(ℝ, E) I₂ (f ∘ Ψ) w v : E) =
-      mfderiv I₁ I₂ f (Ψ w) (mfderiv 𝓘(ℝ, E) I₁ Ψ w v) := mfderiv_comp_apply w hf hΨ v
-  exact (congrArg₂ (fun a b : E => h.inner (f (Ψ w)) a b) (hc _) (hc _)).trans (hmet _ _)
-
-end

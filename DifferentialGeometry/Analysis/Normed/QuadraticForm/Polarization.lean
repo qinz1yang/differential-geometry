@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -122,6 +123,13 @@ theorem quadraticSeminorm_scaled_three_term_le
     _ ≤ 1 * (10 * B) :=
       mul_le_mul hs hxyz hxyz_nonneg (by norm_num)
     _ = 10 * B := one_mul _
+
+theorem symmetric_bilinear_polarization {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
+    (hB : ∀ v w, B v w = B w v) (v w : V) :
+    B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
+  simp only [map_add, add_apply, hB w v]
+  ring
 
 end Analysis
 end DifferentialGeometry

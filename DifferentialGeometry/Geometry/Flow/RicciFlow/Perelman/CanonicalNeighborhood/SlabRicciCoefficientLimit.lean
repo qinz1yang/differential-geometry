@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabMetricCoefficientLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 public import DifferentialGeometry.Geometry.Curvature.Metric.MetricRicciDifference
@@ -200,7 +201,7 @@ private theorem mappedRicciCoefficient_polarization
   change B (F v) (F w) = (B (F (v + w)) (F (v + w)) - B (F v) (F v) -
     B (F w) (F w)) / 2
   rw [F.map_add]
-  exact Geometry.Neck.symmetric_bilinear_polarization B (ricciTensor_symm _ _) (F v) (F w)
+  exact DifferentialGeometry.Analysis.symmetric_bilinear_polarization B (ricciTensor_symm _ _) (F v) (F w)
 
 theorem slabComparison_ricciCoeff_tendstoUniformlyOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
@@ -224,7 +225,7 @@ theorem slabComparison_ricciCoeff_tendstoUniformlyOn
   have hw' := hw t ht
   rw [Real.dist_eq] at hsum' hv' hw' ⊢
   rw [mappedRicciCoefficient_polarization,
-    Geometry.Neck.symmetric_bilinear_polarization (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x) (ricciTensor_symm _ _) v w]
+    DifferentialGeometry.Analysis.symmetric_bilinear_polarization (ricciTensor (I := Topology.Manifold.ThreeSpaceModel) (g t) x) (ricciTensor_symm _ _) v w]
   obtain ⟨hsl, hsu⟩ := abs_lt.mp hsum'
   obtain ⟨hvl, hvu⟩ := abs_lt.mp hv'
   obtain ⟨hwl, hwu⟩ := abs_lt.mp hw'

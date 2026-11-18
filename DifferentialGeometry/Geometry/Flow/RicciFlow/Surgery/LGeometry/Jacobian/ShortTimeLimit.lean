@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedJacobianLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -51,4 +51,26 @@ theorem paramDensity_eventuallyEq
     paramDensity g Ψ =ᶠ[𝓝 x] paramDensity g Φ :=
   h.eventuallyEq_nhds.mono fun _ hy => paramDensity_eq_of_eventuallyEq g hy
 
+section
+
+variable {H₂ : Type*} [TopologicalSpace H₂] {I₂ : ModelWithCorners ℝ E H₂}
+variable {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
+
+theorem paramDensity_comp_of_inner_eq
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I₂ M₂)
+    {f : M → M₂} {Ψ : E → M} {w : E} (hf : MDifferentiableAt I I₂ f (Ψ w))
+    (hΨ : MDifferentiableAt 𝓘(ℝ, E) I Ψ w)
+    (hmet : ∀ v v' : TangentSpace I (Ψ w),
+      h.inner (f (Ψ w)) (mfderiv I I₂ f (Ψ w) v) (mfderiv I I₂ f (Ψ w) v') =
+        g.inner (Ψ w) v v') :
+    paramDensity h (f ∘ Ψ) w = paramDensity g Ψ w := by
+  simp only [paramDensity_apply]
+  congr 2
+  ext i j
+  have hc (v : E) : (mfderiv 𝓘(ℝ, E) I₂ (f ∘ Ψ) w v : E) =
+      mfderiv I I₂ f (Ψ w) (mfderiv 𝓘(ℝ, E) I Ψ w v) := mfderiv_comp_apply w hf hΨ v
+  exact (congrArg₂ (fun a b : E => h.inner (f (Ψ w)) a b) (hc _) (hc _)).trans (hmet _ _)
+
+end
+
 end DifferentialGeometry.Integral.Measure
