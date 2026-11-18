@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 public import DifferentialGeometry.Topology.Connected.FinitePartitions
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
 @[expose] public section
 

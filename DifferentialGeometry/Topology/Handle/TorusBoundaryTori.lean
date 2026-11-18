@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryAtlas
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

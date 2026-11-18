@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge

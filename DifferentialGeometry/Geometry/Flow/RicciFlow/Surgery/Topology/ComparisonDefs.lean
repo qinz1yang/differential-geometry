@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 
 @[expose] public section
 
@@ -55,7 +55,7 @@ structure ComparisonSupport where
   boundary_eq : ∀ b,
     (Subtype.val : support.region → (G.Parent c).Carrier) '' Set.range (support.sphere (boundaryLabel b)) =
       Set.range (fun y => collar b (y, ⟨level b, le_rfl, (level_negative b).le⟩))
-  exterior : ExteriorRegions support
+  exterior : DifferentialGeometry.Topology.ThreeManifold.ExteriorRegions support
   localCollapse : (b : G.ChildBoundary c) →
     C(neckCentralDomain (G.static b.1).delta, (G.Child c).Carrier)
   localCollapse_eq : ∀ b x, (localCollapse b x).1 =

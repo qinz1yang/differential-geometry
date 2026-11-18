@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

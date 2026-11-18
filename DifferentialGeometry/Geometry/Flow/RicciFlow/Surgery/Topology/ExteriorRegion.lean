@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.Manifold.InteriorImage
 public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
@@ -246,7 +246,7 @@ theorem exists_sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carr
       (fun y : Sphere 2 => (C.sphere b y).1) (C.sphere_smooth b)
   have hWsub : C.interiorImage ⊆
       (Set.range fun y : Sphere 2 => (C.sphere b y).1)ᶜ :=
-    interiorImage_subset_compl_sphere P C b
+    DifferentialGeometry.Topology.ThreeManifold.interiorImage_subset_compl_sphere P C b
   have hsplit : C.interiorImage ⊆ U ∨ C.interiorImage ⊆ V :=
     C.interior_connected.isPreconnected.subset_or_subset hUopen hVopen hUVdisj
       (hUVunion ▸ hWsub)
@@ -280,11 +280,11 @@ noncomputable def sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.C
 
 theorem exists_exteriorRegions (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) :
-    Nonempty (ExteriorRegions C) := by
+    Nonempty (DifferentialGeometry.Topology.ThreeManifold.ExteriorRegions C) := by
   classical
   let : LocallyConnectedSpace P.Carrier :=
     ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
-  refine rfs_exterior_branches_of_boundary_sides P C
+  refine DifferentialGeometry.Topology.ThreeManifold.rfs_exterior_branches_of_boundary_sides P C
     (fun b => (sphericalSide P C b).outer)
     (fun b => (sphericalSide P C b).isOpen_outer)
     (fun b => (sphericalSide P C b).isConnected_outer)

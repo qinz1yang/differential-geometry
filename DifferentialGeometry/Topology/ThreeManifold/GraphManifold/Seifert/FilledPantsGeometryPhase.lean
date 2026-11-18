@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Complex.LocalPower
 public import DifferentialGeometry.Topology.Order.Interval
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
 @[expose] public section
 

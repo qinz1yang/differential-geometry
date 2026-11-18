@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.InitialSphericalFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 public import DifferentialGeometry.Geometry.Neck.Chart
 
 @[expose] public section

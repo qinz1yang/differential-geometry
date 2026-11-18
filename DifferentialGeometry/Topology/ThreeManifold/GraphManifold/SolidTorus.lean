@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 

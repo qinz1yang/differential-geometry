@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
 @[expose] public section
 

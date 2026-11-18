@@ -11,9 +11,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 noncomputable section
 
 open Set Bundle Manifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -373,4 +374,4 @@ theorem smoothSphericalRegion_of_collar_side (P : OrientedThreeStage.{u})
            sphere_disjoint := fun b d h => absurd (Subsingleton.elim b d) h
            boundary_eq := hbdy }⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

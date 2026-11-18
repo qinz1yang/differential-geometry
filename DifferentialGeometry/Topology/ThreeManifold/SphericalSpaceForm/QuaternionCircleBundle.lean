@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvarian
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction
 public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

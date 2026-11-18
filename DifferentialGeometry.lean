@@ -18389,7 +18389,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Spat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCollarFilling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegionComponentFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
@@ -29603,6 +29602,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ComponentTransport
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ConnectedSum
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfCollarBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
@@ -30518,7 +30518,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSoli
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSpacePresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveSum
@@ -31266,6 +31265,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalFrontierRegion
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.QuaternionCircleBundle
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
