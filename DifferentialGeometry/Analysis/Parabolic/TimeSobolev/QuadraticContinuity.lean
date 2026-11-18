@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
 
 @[expose] public section
@@ -69,7 +69,7 @@ theorem tendsto_intervalIntegral_quadratic_of_tendsto_timeH1
   have hlimK : ∀ r ∈ Icc (0 : ℝ) L, uLim.toFun r ∈ K := by
     intro r hr
     exact hK.isClosed.mem_of_tendsto
-      ((DifferentialGeometry.Analysis.timeH1_tendstoUniformly u uLim hu).tendsto_at ⟨r, hr⟩)
+      ((timeH1_tendstoUniformly u uLim hu).tendsto_at ⟨r, hr⟩)
       (Eventually.of_forall fun n => huK n r hr)
   have hCseq : ∀ n, ∀ᵐ r ∂timeMeasure L, ‖A n r‖ ≤ (Cseq n : ℝ) := by
     intro n

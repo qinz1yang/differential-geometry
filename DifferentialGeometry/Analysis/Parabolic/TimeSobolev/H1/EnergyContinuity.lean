@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
 @[expose] public section
 
@@ -51,7 +51,7 @@ theorem tendsto_integral_quadratic_of_tendsto_timeH1
   have htoFun : TendstoUniformly
       (fun n (r : Icc (0 : ℝ) L) => (u n).toFun r.1)
       (fun r => uLim.toFun r.1) atTop :=
-    DifferentialGeometry.Analysis.timeH1_tendstoUniformly u uLim hu
+    timeH1_tendstoUniformly u uLim hu
   have hpairUniform : TendstoUniformly
       (fun n (r : Icc (0 : ℝ) L) => (τ n r.1, (u n).toFun r.1))
       (fun r => (τLim r.1, uLim.toFun r.1)) atTop := by

@@ -90,7 +90,7 @@ theorem chart_head_act_lim
       simpa only [zero_smul] using
         timeH1.rampDown_smul hL (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := timeH1_uniform v u₀ hv
+  have hcoord := timeH1_tendstoUniformly v u₀ hv
   have hsymm : UniformContinuousOn (extChartAt I p).symm K :=
     hKc.uniformContinuousOn_of_continuous <|
       (continuousOn_extChartAt_symm p).mono (hKchart.trans interior_subset)
@@ -429,7 +429,7 @@ theorem lCost_lt_x_event
     have hr₀ : timeH1.rampDown c (0 : E) = 0 := by
       simpa only [zero_smul] using timeH1.rampDown_smul hc (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := timeH1_uniform v u₀ hv
+  have hcoord := timeH1_tendstoUniformly v u₀ hv
   have hu₀Range : IsCompact
       (range fun r : Icc (0 : Real) c ↦ u₀.toFun r.1) := by
     rw [← image_univ]

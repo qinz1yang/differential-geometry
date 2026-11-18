@@ -294,7 +294,7 @@ private theorem exists_flat_chart_approx
       (F := fun n (r : Icc (0 : ℝ) L) ↦ (w n).toFun r.1)
       (F' := fun n r ↦ v n r.1)
       (Eventually.of_forall fun n ↦ funext fun r ↦ hwv n r.2)).mp
-      (DifferentialGeometry.Analysis.timeH1_tendstoUniformly w uLim hw)
+      (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1_tendstoUniformly w uLim hw)
   have hcompact : IsCompact (range fun r : Icc (0 : ℝ) L ↦ uLim.toFun r.1) :=
     isCompact_range uLim.continuousOn_toFun.domRestrict
   obtain ⟨delta, hdelta, hthick⟩ := hcompact.exists_thickening_subset_open

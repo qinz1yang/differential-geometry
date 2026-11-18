@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem mfderiv_apply_mfderiv_symm_apply_of_mem_target
+theorem mfderiv_apply_mfderiv_symm_of_mem_target
     {A B : Type*} [TopologicalSpace A] [ChartedSpace H A]
     [TopologicalSpace B] [ChartedSpace H B]
     (e : PartialDiffeomorph I I A B ∞) {z : B} (hz : z ∈ e.target)
@@ -47,8 +47,8 @@ theorem isometryOn_symm_of_isometryOn {A B : Type*} [TopologicalSpace A]
   have hz' : z ∈ e.target := hz
   have hsrc : e.symm z ∈ e.source := e.map_target hz'
   have h := hiso (e.symm z) hsrc (mfderiv I I e.symm z v) (mfderiv I I e.symm z w)
-  rw [mfderiv_apply_mfderiv_symm_apply_of_mem_target e hz',
-    mfderiv_apply_mfderiv_symm_apply_of_mem_target e hz'] at h
+  rw [mfderiv_apply_mfderiv_symm_of_mem_target e hz',
+    mfderiv_apply_mfderiv_symm_of_mem_target e hz'] at h
   have hez : e (e.symm z) = z := e.right_inv' hz'
   rw [← h]
   generalize e (e.symm z) = y at hez ⊢

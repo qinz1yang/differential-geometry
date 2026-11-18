@@ -193,7 +193,7 @@ theorem chartKin_tendsto_on_carrier
       (by
         rintro ⟨r, x⟩ ⟨hr, hx⟩
         exact ⟨⟨r, hr, rfl⟩, hLimK ⟨r, hr⟩⟩)
-  have hpairUnif := DifferentialGeometry.Analysis.timeH1_tendstoUniformly u uLim hu
+  have hpairUnif := DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1_tendstoUniformly u uLim hu
   have hpairUnif' : TendstoUniformly
       (fun n (r : Icc (0 : ℝ) L) ↦ (tau r.1, (u n).toFun r.1))
       (fun r ↦ (tau r.1, uLim.toFun r.1)) atTop := by

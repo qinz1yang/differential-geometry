@@ -84,7 +84,7 @@ private theorem chart_tail_lim
         timeH1.rampUp_smul hL (0 : Real) (0 : E)
     simpa only [v, hr0, add_zero] using
       tendsto_const_nhds.add hr
-  have hcoord := timeH1_uniform v u0 hv
+  have hcoord := timeH1_tendstoUniformly v u0 hv
   have hsymm : UniformContinuousOn (extChartAt I p).symm K :=
     hKc.uniformContinuousOn_of_continuous <|
       (continuousOn_extChartAt_symm p).mono (hKchart.trans interior_subset)
@@ -412,7 +412,7 @@ theorem lCost_lt_event_of_carrier
       simpa only [zero_smul] using
         timeH1.rampUp_smul (sub_pos.mpr hcb) (0 : Real) (0 : E)
     simpa only [v, hr0, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := timeH1_uniform v u0 hv
+  have hcoord := timeH1_tendstoUniformly v u0 hv
   have hu0Range : IsCompact
       (range fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1) := by
     rw [← image_univ]

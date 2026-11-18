@@ -583,6 +583,41 @@ theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
   subst b
   exact hv
 
+section TendstoUniformly
+
+variable [NormedSpace ℝ X]
+
+omit [CompleteSpace X] in
+theorem timeH1_tendstoUniformly {L : ℝ}
+    (v : ℕ → timeH1 X L) (u : timeH1 X L)
+    (hv : Tendsto v atTop (𝓝 u)) :
+    TendstoUniformly
+      (fun n (r : Icc (0 : ℝ) L) ↦ (v n).toFun r.1)
+      (fun r ↦ u.toFun r.1) atTop := by
+  rw [Metric.tendstoUniformly_iff]
+  intro epsilon hepsilon
+  let C : ℝ := 1 + Real.sqrt L
+  have hC : 0 < C := by dsimp only [C]; positivity
+  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (𝓝 0) := by
+    simpa only [sub_self, norm_zero] using
+      (tendsto_const_nhds.sub hv :
+        Tendsto (fun n ↦ u - v n) atTop (𝓝 (u - u))).norm
+  filter_upwards [hnorm.eventually (Iio_mem_nhds (div_pos hepsilon hC))] with n hn
+  intro r
+  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
+    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
+    have hneg := timeH1.toFun_smul (-1 : ℝ) (v n) r.2
+    simpa only [neg_one_smul, sub_eq_add_neg] using
+      congrArg (u.toFun r.1 + ·) hneg
+  rw [dist_eq_norm, ← hfun]
+  calc
+    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
+      (u - v n).norm_toFun_le_norm r.2
+    _ < C * (epsilon / C) := mul_lt_mul_of_pos_left hn hC
+    _ = epsilon := by field_simp
+
+end TendstoUniformly
+
 theorem exists_timeH1_of_scalar_representatives
     {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [CompleteSpace X] [TopologicalSpace.SeparableSpace X]

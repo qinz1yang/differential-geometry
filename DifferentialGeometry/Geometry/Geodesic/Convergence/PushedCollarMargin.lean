@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MovingPairingLimit
+public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
 
 @[expose] public section
 
@@ -34,22 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem mfderiv_apply_mfderiv_symm_of_mem_target {X Y : Type*} [TopologicalSpace X]
-    [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H Y]
-    (j : PartialDiffeomorph I I X Y ∞) {y : Y} (hy : y ∈ j.target)
-    (u : TangentSpace I y) :
-    mfderiv I I (j : X → Y) (j.symm y) (mfderiv I I (j.symm : Y → X) y u) = u := by
-  have heq : (fun z : Y => j (j.symm z)) =ᶠ[𝓝 y] id :=
-    j.toOpenPartialHomeomorph.eventually_right_inverse hy
-  have hc := mfderiv_comp_apply y
-    (j.mdifferentiableAt (by simp) (j.map_target hy))
-    (j.symm.mdifferentiableAt (by simp) hy) u
-  have hh := congrArg (fun L : TangentSpace I y →L[ℝ] TangentSpace I y => L u)
-    (heq.mfderiv_eq (I := I) (I' := I))
-  rw [mfderiv_id] at hh
-  exact hc.symm.trans hh
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metricCPConvergenceOn_zero_of_one {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
@@ -151,7 +136,8 @@ theorem eventually_pushed_field_collar_margin
       have hsrc : q ∈ (j i).source := (hj i).symm ▸ mem_univ q
       have htgt : j i q ∈ (j i).target := (j i).map_source hsrc
       have hleft : (j i).symm (j i q) = q := (j i).left_inv hsrc
-      have hinv := mfderiv_apply_mfderiv_symm_of_mem_target (j i) htgt (wS (phi k))
+      have hinv := DifferentialGeometry.Geometry.Metric.mfderiv_apply_mfderiv_symm_of_mem_target
+        (j i) htgt (wS (phi k))
       have hrw : mfderiv I I (j i : U → M i) q
           (mfderiv I I ((j i).symm : M i → U) (j i q) (wS (phi k))) = wS (phi k) := by
         have h2 := hinv

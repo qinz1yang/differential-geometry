@@ -220,7 +220,7 @@ theorem lAction_h1_lim
       (nhds (lRegularizedAction S T gamma a b)) := by
   exact lAction_chart_lim S hMet hSc T a b t htmono ht0 htlast p alpha gamma
     u uLim hsrc hrep hsrcLim hrepLim K hKc hKchart huK huLimK
-    (fun i ↦ timeH1_uniform (u i) (uLim i) (hu i))
+    (fun i ↦ timeH1_tendstoUniformly (u i) (uLim i) (hu i))
     (fun i ↦ tendsto_deriv_of_tendsto_timeH1 (u i) (uLim i) (hu i))
     halpha huniform hreg
 
@@ -288,7 +288,7 @@ theorem lAction_c1_dense
       (F := fun n (r : Icc (0 : Real) (partitionIntervalLength t i)) ↦ (w i n).toFun r.1)
       (F' := fun n r ↦ v i n r.1)
       (Eventually.of_forall fun n ↦ funext fun r ↦ hwv i n r.2)).mp
-        (timeH1_uniform (w i) (uLim i) (hw i))
+        (timeH1_tendstoUniformly (w i) (uLim i) (hw i))
   have hfc (i : Fin m) : IsCompact
       (range fun r : Icc (0 : Real) (partitionIntervalLength t i) ↦ (uLim i).toFun r.1) :=
     isCompact_range (uLim i).continuousOn_toFun.domRestrict

@@ -476,7 +476,7 @@ theorem chart_head_T_lim
       simpa only [zero_smul] using
         timeH1.rampDown_smul hL (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := timeH1_uniform v u₀ hv
+  have hcoord := timeH1_tendstoUniformly v u₀ hv
   have hderiv : Tendsto (fun n ↦ (v n).deriv) atTop (nhds u₀.deriv) := by
     change Tendsto ((timeH1.timeDeriv E (c - a)) ∘ v) atTop
       (nhds ((timeH1.timeDeriv E (c - a)) u₀))
@@ -763,7 +763,7 @@ theorem lCost_lt_param
     have hr₀ : timeH1.rampDown c (0 : E) = 0 := by
       simpa only [zero_smul] using timeH1.rampDown_smul hc (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := timeH1_uniform v u₀ hv
+  have hcoord := timeH1_tendstoUniformly v u₀ hv
   have hu₀Range : IsCompact
       (range fun r : Icc (0 : Real) c ↦ u₀.toFun r.1) := by
     rw [← image_univ]
