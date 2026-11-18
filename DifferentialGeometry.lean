@@ -31733,6 +31733,15 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Forms
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LocalEquality
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuality
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Mass
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.AffinePushforward
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Constancy
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
+public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitaliConsequences
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.Besicovitch
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.RelativeComparison
