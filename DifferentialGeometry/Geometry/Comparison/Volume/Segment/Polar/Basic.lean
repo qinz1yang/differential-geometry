@@ -93,7 +93,6 @@ import all Mathlib.Topology.Order.Real
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
-public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 @[expose] public section
 
