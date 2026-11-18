@@ -26,51 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [hNonempty : Nonempty M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {a b : ℝ}
 
-omit hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
-private theorem metricRm04StandardAt_eq_zero_of_first_eq_zero
-    (g : SmoothRiemannianMetric I M) (x : M) (Y Z W : TangentSpace I x) :
-    metricRm04StandardAt g x 0 Y Z W = 0 := by
-  rw [metricRm04StandardAt_apply]
-  exact (metricRm04At g x).map_coord_zero 0 (by simp [vec4])
-
-omit hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
-theorem hasAmbientGaussEquation_of_subsingleton
-    {m : ℕ} (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin m)))
-    (F : EuclideanSpace ℝ (Fin m) → M) (g : SmoothRiemannianMetric I M)
-    (h : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) U)
-    (hs : Subsingleton (EuclideanSpace ℝ (Fin m))) :
-    Submanifold.hasAmbientGaussEquation U F g h := by
-  intro x X Y Z W
-  have hX : X = (0 : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x) := hs.elim X 0
-  have hmfX : (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x)
-      (0 : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x) = (0 : TangentSpace I (F x)) :=
-    ContinuousLinearMap.map_zero _
-  have hL : metricRm04StandardAt h x X Y Z W = 0 :=
-    (congrArg (fun Z' : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x =>
-      metricRm04StandardAt h x Z' Y Z W) hX).trans
-      (metricRm04StandardAt_eq_zero_of_first_eq_zero h x Y Z W)
-  have hAmb : metricRm04StandardAt g (F x)
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) X)
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) Y)
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) Z)
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) W) = 0 := by
-    have h0 : (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) X =
-        (0 : TangentSpace I (F x)) := by
-      rw [hX]; exact hmfX
-    exact (congrArg (fun Z' : TangentSpace I (F x) => metricRm04StandardAt g (F x) Z'
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) Y)
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) Z)
-      ((mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x) W)) h0).trans
-      (metricRm04StandardAt_eq_zero_of_first_eq_zero g (F x) _ _ _)
-  have hIIXW : ((secondFundamentalFormAmbientAt h g (fun y : U => F y) x) X) W = 0 := by
-    rw [hX, ContinuousLinearMap.map_zero]
-    exact zero_apply W
-  have hIIXZ : ((secondFundamentalFormAmbientAt h g (fun y : U => F y) x) X) Z = 0 := by
-    rw [hX, ContinuousLinearMap.map_zero]
-    exact zero_apply Z
-  rw [hL, hAmb, hIIXW, hIIXZ]
-  simp
-
 omit [SigmaCompactSpace M] in
 theorem rfs_csf_embedded_area_iff_window (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M)

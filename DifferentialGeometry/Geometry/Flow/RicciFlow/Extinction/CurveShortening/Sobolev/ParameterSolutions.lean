@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.TimeShift
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
@@ -527,54 +528,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-
-theorem _root_.DifferentialGeometry.Analysis.exists_extendClosedBall_comp_bounds
-    {P X V A : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup A]
-    (J : X →L[ℝ] V) {R : ℝ} (hR : 0 < R)
-    (a : P → ℝ → Metric.closedBall (0 : V) R → A) (q : A) (Ca : ℝ≥0)
-    (ha : ∀ p, LipschitzWith Ca (fun z : ℝ × Metric.closedBall (0 : V) R => a p z.1 z.2))
-    (hclose : ∀ p t, t ∈ Set.Icc (-R) R → ∀ z, ‖a p t z - q‖ ≤ (Ca : ℝ) * (2 * R)) :
-    ∃ (ρ : ℝ) (hρ : 0 < ρ) (hJρ : ‖J‖ * ρ ≤ R),
-      ρ = R / (1 + ‖J‖) ∧ ρ ≤ R ∧
-      let alpha := fun p => extendClosedBall hρ.le
-        (fun t z => a p t (J.closedBallMap hJρ z))
-      (∀ p t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ → ∀ w, ‖w‖ ≤ ρ →
-        ‖alpha p t z - alpha p t w‖ ≤ ((Ca : ℝ) * ‖J‖) * ‖z - w‖) ∧
-      (∀ p t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ →
-        ‖alpha p t z - q‖ ≤ (2 * (Ca : ℝ) * (1 + ‖J‖)) * ρ) ∧
-      (∀ p, Continuous (fun z : Set.Icc (-ρ) ρ × Metric.closedBall (0 : X) ρ =>
-        alpha p z.1 z.2)) ∧
-      (∀ p t (z : Metric.closedBall (0 : X) ρ), alpha p t z = a p t (J.closedBallMap hJρ z)) := by
-  obtain ⟨ρ, hρ, hJρ, hρeq, hρR, hlip, hclose', _⟩ :=
-    DifferentialGeometry.Analysis.exists_lipschitzWith_comp_closedBallMap
-      J hR a q Ca (Set.Icc (-R) R) ha hclose
-  refine ⟨ρ, hρ, hJρ, hρeq, hρR, ?_, ?_, ?_, ?_⟩
-  · intro p t ht z hz w hw
-    dsimp only
-    have hz' : z ∈ Metric.closedBall (0 : X) ρ := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hz
-    have hw' : w ∈ Metric.closedBall (0 : X) ρ := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hw
-    rw [extendClosedBall_apply hρ.le _ t z hz', extendClosedBall_apply hρ.le _ t w hw']
-    exact hlip p t ⟨(neg_le_neg hρR).trans ht.1, ht.2.trans hρR⟩ ⟨z, hz'⟩ ⟨w, hw'⟩
-  · intro p t htt z hz
-    dsimp only
-    have hz' : z ∈ Metric.closedBall (0 : X) ρ := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hz
-    rw [extendClosedBall_apply hρ.le _ t z hz']
-    exact hclose' p t ⟨(neg_le_neg hρR).trans htt.1, htt.2.trans hρR⟩ ⟨z, hz'⟩
-  · intro p
-    have hc : Continuous (fun z : Set.Icc (-ρ) ρ × Metric.closedBall (0 : X) ρ =>
-        a p z.1 (J.closedBallMap hJρ z.2)) :=
-      ((ha p).prod_precomp_closedBall J hJρ).continuous.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
-    apply hc.congr
-    intro z
-    exact (extendClosedBall_apply hρ.le
-      (fun t v => a p t (J.closedBallMap hJρ v)) z.1 z.2.val z.2.property).symm
-  · intro p t z
-    exact extendClosedBall_apply hρ.le _ t z.val z.property
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 

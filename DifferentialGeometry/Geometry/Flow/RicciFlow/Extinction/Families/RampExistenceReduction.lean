@@ -217,7 +217,9 @@ theorem RampSolutionExistence.of_uniformExtension
           mul_nonneg (Nat.cast_nonneg n) hτ.le
         have hle : a ≤ min b (a + (n : ℝ) * H.localTime) := le_min B.lt.le (by linarith)
         have heq : min b (a + (n : ℝ) * H.localTime) = a + (n : ℝ) * H.localTime :=
-          RampExistenceInput.min_eq_right_of_lt b _ hlt
+          min_eq_right_of_lt (lt_of_not_ge fun hxb => by
+            rw [min_eq_left hxb] at hlt
+            exact absurd hlt (lt_irrefl b))
         obtain ⟨c', hsol', hramp', hagree, hcurv'⟩ :=
           H.extend (I := I) (M := Q) (D := D) (a := a) (b := b)
             (min b (a + (n : ℝ) * H.localTime)) c c₀ hle hlt hsmooth hramp₀

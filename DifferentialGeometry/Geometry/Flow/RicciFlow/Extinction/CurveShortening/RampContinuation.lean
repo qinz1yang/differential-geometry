@@ -113,12 +113,6 @@ def RampLocalUniqueness
 
 namespace RampExistenceInput
 
-protected theorem min_eq_right_of_lt (b x : ℝ) (h : min b x < b) : min b x = x := by
-  rcases le_total b x with hbx | hxb
-  · rw [min_eq_left hbx] at h
-    exact absurd h (lt_irrefl b)
-  · exact min_eq_right hxb
-
 theorem of_uniformExtension_and_localUniqueness
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
     (H : RampUniformExtension (I := I) (M := M) (D := D) (a := a) (b := b) B lambda)
@@ -170,7 +164,9 @@ theorem of_uniformExtension_and_localUniqueness
             mul_nonneg (Nat.cast_nonneg n) hτ.le
           have hle : a ≤ min b (a + (n : ℝ) * H.localTime) := le_min B.lt.le (by linarith)
           have heq : min b (a + (n : ℝ) * H.localTime) = a + (n : ℝ) * H.localTime :=
-            RampExistenceInput.min_eq_right_of_lt b _ hlt
+            min_eq_right_of_lt (lt_of_not_ge fun hxb => by
+              rw [min_eq_left hxb] at hlt
+              exact absurd hlt (lt_irrefl b))
           obtain ⟨c', hsol', hramp', hagree, hcurv'⟩ :=
             H.extend (min b (a + (n : ℝ) * H.localTime)) c c₀ hle hlt hsmooth hramp₀
               hdat hsol hramp hcurv

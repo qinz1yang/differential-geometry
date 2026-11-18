@@ -42,21 +42,6 @@ private theorem inner_smul_smul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x :
 
 end Curvature
 
-theorem diskMapMetricVariationDensity_eq_neg_sectionalDensity_and_half_scalar_mul
-    (hdim : Module.finrank ℝ E = 3)
-    (hconf : DiskMapConformalAt (G t) U z)
-    (hderiv : ∀ X Y : E, HasDerivAt (fun r : ℝ => (G r).inner (U z) X Y)
-      (-2 * ricciTensor (I := 𝓘(ℝ, E)) (G t) (U z) X Y) t) :
-    diskMapMetricVariationDensity G t U z =
-      -(diskMapSectionalDensity (G t) U z +
-        metricScalarAt (I := 𝓘(ℝ, E)) (G t) (U z) *
-          diskMapConformalCoefficient (G t) U z / 2) := by
-  rw [diskMapMetricVariationDensity_eq_neg_ricciTrace_of_hasDerivAt
-    (Ric := fun y X Y => ricciTensor (I := 𝓘(ℝ, E)) (G t) y X Y) hderiv]
-  rw [Geometry.neg_ricci_trace_eq (G t) (U z) hdim _ _
-    hconf.1 hconf.2]
-  rw [diskMapSectionalDensity, diskMapConformalCoefficient]
-
 open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn metricDerivAt) in
 theorem diskMapMetricVariationDensity_eq_neg_ricciTrace_of_isSolutionOn
     {D : RealTimeInterval} (S : SolutionOn (I := 𝓘(ℝ, E)) (M := M) D)

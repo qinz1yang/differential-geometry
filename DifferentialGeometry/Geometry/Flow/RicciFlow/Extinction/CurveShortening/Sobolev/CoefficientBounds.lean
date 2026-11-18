@@ -5,6 +5,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.PiLpLift
 
 @[expose] public section
 
@@ -1206,49 +1207,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 variable {n : ℕ}
 
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_timeL2_piLp_lift_norm_le
-    {α X Y : Type*} [Fintype α]
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (T : ℝ) (P : X →L[ℝ] Y)
-    (b : ℝ → PiLp 2 (fun _ : α => Y)) (A : α → ℝ) (B : ℝ)
-    (h : ∀ j : α, ∃ v : timeL2 X T,
-      (fun t => P (v t)) =ᵐ[timeMeasure T] (fun t => b t j) ∧ ‖v‖ ≤ A j * B) :
-    ∃ b₂ : timeL2 (PiLp 2 (fun _ : α => X)) T,
-      (fun t => (ContinuousLinearMap.piLpMap 2 fun _ : α => P) (b₂ t)) =ᵐ[timeMeasure T] b ∧
-      ‖b₂‖ ≤ (∑ j, A j) * B := by
-  classical
-  obtain ⟨v, hvall⟩ := Classical.axiomOfChoice h
-  have hv (j : α) := (hvall j).1
-  have hvnorm (j : α) := (hvall j).2
-  let e₂ := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : α => X) (timeMeasure T)
-  let vpi : PiLp 2 (fun _ : α => timeL2 X T) := WithLp.toLp 2 v
-  let b₂ := e₂.symm vpi
-  have hb₂ : ∀ᵐ t ∂timeMeasure T, ∀ j, b₂ t j = v j t := by
-    filter_upwards [Lp.piLpEquiv_symm_apply (𝕜 := ℝ) (timeMeasure T) vpi] with t ht
-    intro j
-    exact congrArg (fun z : PiLp 2 (fun _ : α => X) => z j) ht
-  have hb₂norm : ‖b₂‖ ≤ ∑ j, ‖v j‖ := by
-    change ‖e₂.symm vpi‖ ≤ _
-    rw [e₂.symm.norm_map]
-    have hs : vpi = ∑ j, PiLp.single 2 j (v j) := by
-      apply PiLp.ext
-      intro j
-      simp [vpi]
-    rw [hs]
-    simpa only [PiLp.norm_single] using norm_sum_le Finset.univ
-      (fun j : α => (PiLp.single 2 j (v j) : PiLp 2 (fun _ : α => timeL2 X T)))
-  refine ⟨b₂, ?_, hb₂norm.trans ?_⟩
-  · filter_upwards [hb₂, Filter.eventually_all.mpr hv] with t ht hvt
-    apply PiLp.ext
-    intro j
-    change P (b₂ t j) = b t j
-    rw [ht j]
-    exact hvt j
-  · calc
-      ∑ j, ‖v j‖ ≤ ∑ j, A j * B := Finset.sum_le_sum (fun j _ => hvnorm j)
-      _ = (∑ j, A j) * B := (Finset.sum_mul _ _ _).symm
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_reaction_h2_norm_le
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -1417,7 +1375,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
   have hj (j : Fin n) := hc j T hT1 field w (fun t => b t j)
     (memLp_of_continuousOn ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g₀ 0 0 1) j).comp_continuousOn hb)).aestronglyMeasurable
     hwu hRange hBound (heval j)
-  exact _root_.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_timeL2_piLp_lift_norm_le T
+  exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_timeL2_piLp_lift_norm_le T
     (tensorHsInclusion (g := g₀) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ 2))
     b A (Real.sqrt T + ‖field‖) hj
 

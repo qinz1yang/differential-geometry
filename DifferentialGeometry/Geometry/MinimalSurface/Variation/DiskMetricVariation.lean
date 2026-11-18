@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing
 public import DifferentialGeometry.Geometry.Metric.ParameterDerivative
 public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.Curvature.NegTraceRicci
 
 @[expose] public section
 
@@ -71,6 +72,30 @@ theorem contDiffOn_diskMapMetricVariationDensity
   have hd (v w : ℂ) := (contDiffAt_deriv_fst (hp v w)).comp z
     (contDiffAt_const.prodMk contDiffAt_id)
   exact ((hd 1 1).add (hd Complex.I Complex.I)).div_const 2 |>.contDiffWithinAt
+
+variable [T2Space M] {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {t : ℝ} {U : ℂ → M} {z : ℂ}
+
+theorem diskMapMetricVariationDensity_eq_neg_sectionalDensity_add_half_scalar_mul
+    (hdim : Module.finrank ℝ E = 3)
+    (hconf : DiskMapConformalAt (G t) U z)
+    (hderiv : ∀ X Y : E, HasDerivAt (fun r : ℝ => (G r).inner (U z) X Y)
+      (-2 * ricciTensor (I := 𝓘(ℝ, E)) (G t) (U z) X Y) t) :
+    diskMapMetricVariationDensity G t U z =
+      -(diskMapSectionalDensity (G t) U z +
+        metricScalarAt (I := 𝓘(ℝ, E)) (G t) (U z) *
+          diskMapConformalCoefficient (G t) U z / 2) := by
+  have htrace : diskMapMetricVariationDensity G t U z =
+      -(ricciTensor (I := 𝓘(ℝ, E)) (G t) (U z) (diskMapPartial U z 1)
+          (diskMapPartial U z 1) +
+        ricciTensor (I := 𝓘(ℝ, E)) (G t) (U z) (diskMapPartial U z Complex.I)
+          (diskMapPartial U z Complex.I)) := by
+    rw [diskMapMetricVariationDensity]
+    have h1 := (hderiv (diskMapPartial U z 1) (diskMapPartial U z 1)).deriv
+    have h2 := (hderiv (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I)).deriv
+    rw [h1, h2]
+    ring
+  rw [htrace, neg_ricci_trace_eq (G t) (U z) hdim _ _ hconf.1 hconf.2]
+  rw [diskMapSectionalDensity, diskMapConformalCoefficient]
 
 end DifferentialGeometry.Geometry
 

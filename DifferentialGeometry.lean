@@ -3546,6 +3546,7 @@ public import DifferentialGeometry.Analysis.Parabolic.HigherCurvatureContraction
 public import DifferentialGeometry.Analysis.Parabolic.LocalUniformExistence
 public import DifferentialGeometry.Analysis.Parabolic.MassConservation
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.AbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Continuity
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Energy
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.ForcingLift
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.InteriorSmoothing
@@ -3998,6 +3999,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Response
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.PiLpLift
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.BoundaryMomentum
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
@@ -20740,6 +20742,7 @@ public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStat
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Metric.Noncollapsing
+public import DifferentialGeometry.Geometry.Metric.NormalProjection
 public import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
 public import DifferentialGeometry.Geometry.Metric.NormalizedCenter
 public import DifferentialGeometry.Geometry.Metric.OnDomain
@@ -24167,6 +24170,7 @@ public import DifferentialGeometry.Topology.LoopSpace.PathLoopInjectivity
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
 public import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.PositiveClassHomologyNaturality
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanLink

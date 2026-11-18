@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Continuity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ForcingFamilies
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
@@ -53,18 +54,6 @@ open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-
-theorem _root_.DifferentialGeometry.Analysis.Parabolic.tendsto_maximalRegularityDuhamelVectorField
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (hT : 0 < T) (x₀ : X)
-    (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (hforce : Tendsto gforce l (𝓝 (gforce x₀))) :
-    Tendsto (fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)) l
-      (𝓝 (maximalRegularityDuhamelVectorField hT 0 (gforce x₀))) := by
-  simpa only [Function.comp_def, maximalRegularityVectorFieldL_eq_duhamel hT] using
-    ((maximalRegularityVectorFieldL (ι := Fin n) (g := g₀) (r := 0) (s := 0)
-      ((1 : ℕ) : ℝ) hT.le).continuous.tendsto (gforce x₀)).comp hforce
 
 private theorem reference_forcing_weakEquation_of_representative
     {n : ℕ}
@@ -179,7 +168,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_parameterDeriva
     change Tendsto (fun x => K₄ (f₄ x)) l (𝓝 (K₄ (f₄ x₀))) at h
     simpa only [hbase] using h
   have hV : Tendsto V l (𝓝 (V x₀)) :=
-    tendsto_maximalRegularityDuhamelVectorField g₀ hT x₀ gforce hforce
+    DifferentialGeometry.Analysis.Parabolic.tendsto_maximalRegularityDuhamelVectorField g₀ hT x₀ gforce hforce
   have hpair := _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_initial_coefficients_tendsto_timeShift
     g₀ T x₀ σ hσ fref f hf F G hF hG hS alpha reaction V hV W hW₀ hW a₂ b₂
     hcoeff hWV hgood hσlo hσhi hbound₀ ha₂ hb₂
@@ -606,7 +595,7 @@ theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_h2_forci
     _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_principal_coefficient_h2_tendsto g₀ T x₀ σ hσ fref f hf
       F G hF hS alpha reaction W₃ hW₃ hW₃lim W a₂ hcoeff hW₃low hgood ha₂
   have hVlim : Tendsto V l (𝓝 (V x₀)) :=
-    tendsto_maximalRegularityDuhamelVectorField g₀ hT x₀ gforce hforce
+    DifferentialGeometry.Analysis.Parabolic.tendsto_maximalRegularityDuhamelVectorField g₀ hT x₀ gforce hforce
   have hpair := _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_initial_coefficients_tendsto_timeShift
     g₀ T x₀ σ hσ fref f hf F G hF hG hS alpha reaction V hVlim
     W (hWcont x₀) hW a₂ b₂ hcoeff hWV (Eventually.of_forall hgood)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauAreaVariationBound
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
 
 @[expose] public section
@@ -92,7 +93,7 @@ theorem SmoothDisk.metricVariationDensity_eq_neg_two_mul_sectionalDensity_sub_sc
     congr 1
     funext r
     rw [← hU.1 z, SmoothDisk.differential_eq_diskMapPartial u hU z Complex.I]
-  have hmain := diskMapMetricVariationDensity_eq_neg_sectionalDensity_and_half_scalar_mul
+  have hmain := diskMapMetricVariationDensity_eq_neg_sectionalDensity_add_half_scalar_mul
     (E := E) (M := Q) hdim (hconf z hz) (hderiv z hz)
   rw [diskMapMetricVariationDensity, ← hd1, ← hd2] at hmain
   have hsum : derivWithin (fun r : ℝ =>
