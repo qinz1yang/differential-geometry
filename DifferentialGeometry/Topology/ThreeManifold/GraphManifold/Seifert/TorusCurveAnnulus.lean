@@ -611,7 +611,7 @@ theorem exists_isotopic_height_one_of_cross_data (φ : TDiff)
           ((hasDerivAt_id t).const_add t₀).prodMk (hasDerivAt_const t (0 : ℝ))
         exact hΦd.hasFDerivAt.comp_hasDerivAt t hl
       have h4 := h2.unique h3
-      have h5 := injective_fderiv_of_diffeomorph Φ (t₀ + t, 0)
+      have h5 := DifferentialGeometry.Topology.Manifold.Diffeomorph.injective_fderiv Φ (t₀ + t, 0)
         (show fderiv ℝ Φ (t₀ + t, 0) (1, 0) = fderiv ℝ Φ (t₀ + t, 0) 0 by rw [← h4, map_zero])
       exact one_ne_zero (congrArg Prod.fst h5)
   have hend : ∀ t, t ≤ ε' / 2 ∨ 1 - ε' / 2 ≤ t → γ t = L t := by

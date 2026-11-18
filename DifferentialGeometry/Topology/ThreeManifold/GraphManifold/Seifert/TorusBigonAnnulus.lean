@@ -561,7 +561,7 @@ theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hDz z hz
     obtain ⟨⟨h1', h2'⟩, h3', h4'⟩ := hDz _ hz'
     simp only at h1' h2' h3' h4'
-    refine ⟨int_eq_zero_of_abs_lt_one ?_, int_eq_zero_of_abs_lt_one ?_⟩
+    refine ⟨DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one ?_, DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one ?_⟩
     · have e : τ * (z.1 + m - c) = τ * (z.1 - c) + τ * m := by ring
       rw [e] at h1' h2'
       have : |τ * (m : ℝ)| < 1 := by rw [abs_lt]; constructor <;> linarith
@@ -629,7 +629,7 @@ theorem exists_annulus_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     by_contra hcon
     refine Set.disjoint_left.mp hNP ht ⟨(t, n), ⟨⟨n, rfl⟩, fun hm => hcon ?_⟩, rfl⟩
     have hn : n = 0 := by
-      refine int_eq_zero_of_abs_lt_one ?_
+      refine DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one ?_
       rw [abs_lt]
       constructor <;> linarith [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩

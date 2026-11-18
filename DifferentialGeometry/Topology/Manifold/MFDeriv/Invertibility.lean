@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -37,6 +38,23 @@ theorem PartialDiffeomorph.bijective_mfderiv_of_mem_source
 theorem Diffeomorph.bijective_mfderiv (Φ : M ≃ₘ⟮I, I'⟯ M') (x : M) :
     Bijective (mfderiv I I' Φ x) :=
   PartialDiffeomorph.bijective_mfderiv_of_mem_source Φ.toPartialDiffeomorph (mem_univ x)
+
+theorem Diffeomorph.injective_fderiv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Φ : E ≃ₘ[ℝ] E) (q : E) : Function.Injective (fderiv ℝ Φ q) := by
+  have hΦd : DifferentiableAt ℝ Φ q :=
+    ((contMDiff_iff_contDiff.mp Φ.contMDiff).differentiable (by simp)) q
+  have hΨd : DifferentiableAt ℝ Φ.symm (Φ q) :=
+    ((contMDiff_iff_contDiff.mp Φ.symm.contMDiff).differentiable (by simp)) _
+  have hcomp : HasFDerivAt (Φ.symm ∘ Φ) ((fderiv ℝ Φ.symm (Φ q)).comp (fderiv ℝ Φ q)) q :=
+    hΨd.hasFDerivAt.comp q hΦd.hasFDerivAt
+  have hid : (Φ.symm ∘ Φ : E → E) = id := funext fun p => Φ.symm_apply_apply p
+  rw [hid] at hcomp
+  have hu := hcomp.unique (hasFDerivAt_id q)
+  intro v w hvw
+  have h1 := congrArg (fun L : E →L[ℝ] E => L v) hu
+  have h2 := congrArg (fun L : E →L[ℝ] E => L w) hu
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at h1 h2
+  rw [← h1, ← h2, hvw]
 
 theorem IsLocalDiffeomorphAt.bijective_mfderiv {f : M → M'} {x : M}
     (h : IsLocalDiffeomorphAt I I' ∞ f x) : Bijective (mfderiv I I' f x) := by

@@ -368,10 +368,10 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have h4 := hDx _ hz'
     simp only at h2 h4
     constructor
-    · apply int_eq_zero_of_abs_lt_one
+    · apply DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one
       rw [abs_lt]
       constructor <;> linarith only [h3.1, h3.2, h4.1, h4.2]
-    · apply int_eq_zero_of_abs_lt_one
+    · apply DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one
       rw [abs_lt]
       constructor <;> linarith only [h1.1, h1.2, h2.1, h2.2]
   have hinjD : InjOn torusCover D := by
@@ -444,7 +444,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     apply ht.1.2
     refine ⟨(t, n), ⟨⟨n, rfl⟩, fun hm => hcon ?_⟩, rfl⟩
     have hn : n = 0 := by
-      refine int_eq_zero_of_abs_lt_one ?_
+      refine DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one ?_
       rw [abs_lt]
       constructor <;> linarith only [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩

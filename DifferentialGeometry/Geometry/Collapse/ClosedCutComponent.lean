@@ -30,30 +30,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-section Transport
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-  [CompleteSpace F]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
-variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y] [IsManifold J ∞ Y] [T2Space Y]
-
-theorem sectionalBoundedBelowAt_pullbackMetricCross
-    (g : SmoothRiemannianMetric J Y) (Φ : X ≃ₘ⟮I, J⟯ Y) {K : ℝ} (x : X)
-    (hK : Riemannian.SectionalBoundedBelowAt g (Φ x) K) :
-    Riemannian.SectionalBoundedBelowAt
-      (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Φ) x K := by
-  intro v w
-  rw [Curvature.metricRm04Standard_pullbackCross,
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner,
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner,
-    DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
-  exact hK _ _
-
-end Transport
-
 section CutPiece
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}

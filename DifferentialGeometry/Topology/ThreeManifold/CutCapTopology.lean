@@ -121,6 +121,24 @@ theorem core_eq_univ_of_isEmpty [IsEmpty T.Index] : T.core = univ := by
   core := T.core
   coreBoundarySphere := T.coreBoundarySphere
 
+theorem isPreconnected_closedBand (a : T.Index) :
+    IsPreconnected (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) := by
+  let : PreconnectedSpace (Sphere 2) := isPreconnected_iff_preconnectedSpace.mp
+    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) 1)
+  let : PreconnectedSpace (Icc (-1 : ℝ) 1) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
+  let j : Sphere 2 × Icc (-1 : ℝ) 1 → TubeDomain :=
+    fun q => (q.1,⟨q.2.val,by constructor <;> linarith [q.2.property.1,q.2.property.2]⟩)
+  have hj : Continuous j := continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+  have hr : range (T.tube a ∘ j) = T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
+    ext x
+    constructor
+    · rintro ⟨q,rfl⟩
+      exact ⟨j q,q.2.property,rfl⟩
+    · rintro ⟨q,hq,rfl⟩
+      exact ⟨(q.1,⟨q.2.val,hq⟩),rfl⟩
+  exact hr ▸ isPreconnected_range ((T.tube a).continuous.comp hj)
+
 end TubeSystem
 
 abbrev ComponentCarrier {X : Type*} [TopologicalSpace X] (c : ConnectedComponents X) :=

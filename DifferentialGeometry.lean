@@ -4159,6 +4159,7 @@ public import DifferentialGeometry.Analysis.Real.EscapeRadius
 public import DifferentialGeometry.Analysis.Real.FiniteMin
 public import DifferentialGeometry.Analysis.Real.HeightIdentities
 public import DifferentialGeometry.Analysis.Real.Inequalities
+public import DifferentialGeometry.Analysis.Real.IntegerBounds
 public import DifferentialGeometry.Analysis.Real.InterpolationBounds
 public import DifferentialGeometry.Analysis.Real.Monotone
 public import DifferentialGeometry.Analysis.Real.NonnegSquare

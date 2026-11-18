@@ -289,7 +289,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       have h1 := hDy z hz
       have h2 := hDy _ hz'
       simp only at h2
-      exact int_eq_zero_of_abs_lt_one (by rw [abs_lt]; constructor <;> linarith)
+      exact DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one (by rw [abs_lt]; constructor <;> linarith)
     subst hn
     refine ⟨?_, rfl⟩
     by_contra hm
@@ -310,7 +310,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     have hmfar : ∀ t ∈ Icc a b, t + (m : ℝ) ∉ Icc a b := by
       intro t ht ht'
       apply hm
-      exact int_eq_zero_of_abs_lt_one (by
+      exact DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one (by
         rw [abs_lt]; constructor <;> linarith [ht.1, ht.2, ht'.1, ht'.2])
     have hreg' : bigonRegion γ' a b = (fun w => w + v) '' D := bigonRegion_add γ a b v
     have hdisj := hbig.disjoint_region hbig' ?_ ?_
@@ -398,7 +398,7 @@ theorem exists_height_bigon (Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     apply ht.2
     refine ⟨(t, n), ⟨⟨n, rfl⟩, fun hm => hcon ?_⟩, rfl⟩
     have hn : n = 0 := by
-      refine int_eq_zero_of_abs_lt_one ?_
+      refine DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one ?_
       rw [abs_lt]
       constructor <;> linarith [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩

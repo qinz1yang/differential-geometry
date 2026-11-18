@@ -344,7 +344,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
           (hasDerivAt_const t (0 : ℝ)).prodMk (hasDerivAt_id t)
         exact hΦd.hasFDerivAt.comp_hasDerivAt t hl
       have h4 := h2.unique h3
-      have h5 := injective_fderiv_of_diffeomorph Φ (0, t)
+      have h5 := DifferentialGeometry.Topology.Manifold.Diffeomorph.injective_fderiv Φ (0, t)
         (show fderiv ℝ Φ (0, t) (0, 1) = fderiv ℝ Φ (0, t) 0 by rw [← h4, map_zero])
       exact one_ne_zero (congrArg Prod.snd h5)
   have hend : ∀ t, t ≤ ε' / 2 ∨ 1 - ε' / 2 ≤ t → γ t = L t := by

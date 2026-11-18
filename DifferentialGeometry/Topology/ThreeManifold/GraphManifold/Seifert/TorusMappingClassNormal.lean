@@ -1,10 +1,12 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
 public import DifferentialGeometry.Topology.Compactness.TubeLemma
 public import DifferentialGeometry.Topology.Connected.RealLine
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Analysis.Real.IntegerBounds
 public import DifferentialGeometry.Topology.Covering.Deck
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
 
@@ -125,23 +127,6 @@ theorem exists_isotopic_chart_correction (φ : TDiff) {Φ : ℝ × ℝ → ℝ �
     conv_lhs => rw [← hΘz]
     exact Diffeomorph.symm_apply_apply _ _
 
-theorem injective_fderiv_of_diffeomorph {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (Φ : E ≃ₘ[ℝ] E) (q : E) : Function.Injective (fderiv ℝ Φ q) := by
-  have hΦd : DifferentiableAt ℝ Φ q :=
-    ((contMDiff_iff_contDiff.mp Φ.contMDiff).differentiable (by simp)) q
-  have hΨd : DifferentiableAt ℝ Φ.symm (Φ q) :=
-    ((contMDiff_iff_contDiff.mp Φ.symm.contMDiff).differentiable (by simp)) _
-  have hcomp : HasFDerivAt (Φ.symm ∘ Φ) ((fderiv ℝ Φ.symm (Φ q)).comp (fderiv ℝ Φ q)) q :=
-    hΨd.hasFDerivAt.comp q hΦd.hasFDerivAt
-  have hid : (Φ.symm ∘ Φ : E → E) = id := funext fun p => Φ.symm_apply_apply p
-  rw [hid] at hcomp
-  have hu := hcomp.unique (hasFDerivAt_id q)
-  intro v w hvw
-  have h1 := congrArg (fun L : E →L[ℝ] E => L v) hu
-  have h2 := congrArg (fun L : E →L[ℝ] E => L w) hu
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at h1 h2
-  rw [← h1, ← h2, hvw]
-
 theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     (hfix : ∀ z, φ (alphaCircle z) = alphaCircle z) :
     ∃ Φ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),
@@ -180,7 +165,7 @@ theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
         fderiv ℝ Φ (x, 0) ((fderiv ℝ Φ (x, 0) (0, 1)).1 • ((1 : ℝ), (0 : ℝ))) := by
       rw [map_smul, h10]
       exact Prod.ext (by simp) (by simp [h0])
-    have h4 := congrArg Prod.snd (injective_fderiv_of_diffeomorph Φ (x, 0) h3)
+    have h4 := congrArg Prod.snd (DifferentialGeometry.Topology.Manifold.Diffeomorph.injective_fderiv Φ (x, 0) h3)
     simp at h4
   have hdc : Continuous fun x : ℝ => (fderiv ℝ Φ (x, 0) (0, 1)).2 :=
     (((hΦc.continuous_fderiv (by simp)).comp (continuous_id.prodMk continuous_const)).clm_apply
@@ -228,12 +213,6 @@ theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     linarith [hy₀.1]
   exact ⟨Φ, hlift, hdeck', hzero, fun x t ht =>
     DifferentialGeometry.Analysis.injective_convex_of_triangular (h10 x) (hpos x) ht⟩
-
-theorem int_eq_zero_of_abs_lt_one {n : ℤ} (h : |(n : ℝ)| < 1) : n = 0 := by
-  rw [abs_lt] at h
-  have h1 : -1 < n := by exact_mod_cast h.1
-  have h2 : n < 1 := by exact_mod_cast h.2
-  omega
 
 theorem lift_eq_self_of_convex {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (hΦ : Continuous Φ)
     (hlift : ∀ p, ψ (torusCover p) = torusCover (Φ p)) {C : Set (ℝ × ℝ)} (hC : Convex ℝ C)
@@ -309,7 +288,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
     refine hψ₁fix _ (hfix z) fun q hq hqz => Or.inl ?_
     rw [← cexp_rep z, ← hα] at hqz
     obtain ⟨m, n, rfl⟩ := hpre hqz
-    have hn : n = 0 := int_eq_zero_of_abs_lt_one (by
+    have hn : n = 0 := DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one (by
       rw [abs_lt]
       constructor <;> linarith [hq.2.1, hq.2.2])
     simp [hn]
@@ -371,7 +350,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
     intro p hp
     refine hψ₂fix _ (hψ₁V p (hB₁V hp)) fun q hq hqz => Or.inr ?_
     obtain ⟨m, n, rfl⟩ := hpre hqz
-    have hn : n = 0 := int_eq_zero_of_abs_lt_one (by
+    have hn : n = 0 := DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one (by
       rw [abs_lt]
       constructor <;> linarith [hq.2.1, hq.2.2, hp.2.1, hp.2.2])
     exact ⟨m, by simpa [hn] using hp⟩
