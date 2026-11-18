@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
+public import DifferentialGeometry.Topology.Manifold.WorldBridges
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
@@ -28,9 +29,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
-
-theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
-  rw [Topology.Manifold.finrank_threeSpace_eq_three]; norm_num
 
 private theorem rpow_mixedCurvatureWeight_zero_zero (R : ℝ) :
     R ^ mixedCurvatureWeight 0 0 = R := by
@@ -67,7 +65,7 @@ theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
         Real.sqrt ((F.S.base.metric t).inner x v v) := by
   have hR : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht x
   have hbase := abs_scalarDifferential_le (I := Topology.Manifold.ThreeSpaceModel) F.S t x v
-  rw [threeSpace_finrank_cast_eq_three] at hbase
+  simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hbase
   have hjet : Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 1 t x) =
       mixedCurvatureNorm F.S 1 0 t x := rfl
   rw [hjet] at hbase
@@ -103,7 +101,7 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
         2 * normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x) :=
     (hevol.hasDerivAt hnhds).deriv
   have hlap0 := abs_laplacian_scalar_le_second_curvature (I := Topology.Manifold.ThreeSpaceModel) F.S t x
-  rw [threeSpace_finrank_cast_eq_three] at hlap0
+  simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hlap0
   have hjet2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 2 t x) =
       mixedCurvatureNorm F.S 2 0 t x := rfl
   rw [hjet2] at hlap0
@@ -119,7 +117,7 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
         nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
     ricciSq_le_rm04 (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) (F.S.base.metric t) x
-  rw [threeSpace_finrank_cast_eq_three] at hric
+  simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hric
   have hnn0 : (0 : ℝ) ≤ nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
     normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _
   have hsq0 : nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x =

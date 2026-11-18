@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
 
 @[expose] public section
 
@@ -104,5 +105,37 @@ end Chart
 end Sobolev
 end Analysis
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
+
+open Manifold Set
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem contDiffOn_extChartAt_coordChange_prod_fderiv (x0 x1 : M) :
+    ContDiffOn ℝ ∞ (fun z : E × E => (extChartAt I x1 ((extChartAt I x0).symm z.1),
+      fderiv ℝ (extChartAt I x1 ∘ (extChartAt I x0).symm) z.1 z.2))
+      {z | z.1 ∈ (extChartAt I x0).target ∧
+        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
+  let O : Set E :=
+    {y | y ∈ (extChartAt I x0).target ∧
+      (extChartAt I x0).symm y ∈ (extChartAt I x1).source}
+  have hO : IsOpen O :=
+    (continuousOn_extChartAt_symm x0).isOpen_inter_preimage (isOpen_extChartAt_target x0)
+      (isOpen_extChartAt_source x1)
+  have hφ : ContDiffOn ℝ ∞ (extChartAt I x1 ∘ (extChartAt I x0).symm) O :=
+    (contDiffOn_ext_coord_change (I := I) (n := ∞) x1 x0).mono fun y hy => ⟨hy.1, hy.2⟩
+  have hset : O ×ˢ (Set.univ : Set E) =
+      {z : E × E | z.1 ∈ (extChartAt I x0).target ∧
+        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
+    ext z
+    simp only [O, Set.mem_prod, Set.mem_ofPred_eq, Set.mem_univ, and_true]
+  rw [← hset]
+  exact DifferentialGeometry.Analysis.Calculus.contDiffOn_prod_fderiv hO hφ
+
+end DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
 
 end

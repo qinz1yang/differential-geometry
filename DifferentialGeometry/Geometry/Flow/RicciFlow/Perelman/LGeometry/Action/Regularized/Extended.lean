@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 
 @[expose] public section
@@ -18,10 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
-
-theorem integrable_const_mul_sq_on_Ioo (B a b : ℝ) :
-    Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) := by
-  exact (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
 
 private theorem scalar_floor_le_lRegularizedLagrangian
     (S : SolutionOn (I := I) (M := M) D) (T B a b : ℝ) (α : ℝ → M)

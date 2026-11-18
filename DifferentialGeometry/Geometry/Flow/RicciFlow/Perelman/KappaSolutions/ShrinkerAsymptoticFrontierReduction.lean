@@ -89,23 +89,6 @@ theorem terminalCurvatureRankAt_of_finrank_metricRm04_form (x : F.M)
   rw [terminalCurvatureRankAt_eq_finrank_metricRm04_form (I := I) F x]
   exact h
 
-open _root_.Matrix in
-theorem rank_two_posSemidef_with_null_vector_countermodel :
-    ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 2 ∧
-      ∃ v : Fin 3 → ℝ, v ≠ 0 ∧ A.mulVec v ⬝ᵥ v = 0 := by
-  refine ⟨Matrix.diagonal ![0, 1, 1], ?_, ?_, ?_⟩
-  · exact Matrix.PosSemidef.diagonal fun i => by fin_cases i <;> norm_num
-  · have hf : (Finset.univ.filter
-        (fun i : Fin 3 => (![0, 1, 1] : Fin 3 → ℝ) i ≠ 0)) = {1, 2} := by
-      ext i
-      fin_cases i <;> simp
-    rw [Matrix.rank_diagonal, Fintype.card_subtype, hf]
-    decide
-  · refine ⟨![1, 0, 0], ?_, ?_⟩
-    · intro h
-      simpa using congrFun h 0
-    · simp [Matrix.mulVec, dotProduct, Matrix.diagonal, Fin.sum_univ_three]
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

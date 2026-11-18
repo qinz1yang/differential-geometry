@@ -311,28 +311,6 @@ theorem exists_lPhaseFlow_union (S : SolutionOn (I := I) (M := M) D)
   · obtain ⟨_, hreg, hint⟩ := hΨ₂d _ hp₂ s hs2
     exact ⟨hd s (Or.inr hs2), hreg, by rw [h2 s hs2]; exact hint⟩
 
-omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem contDiffOn_extChartAt_coordChange_prod_fderiv (x0 x1 : M) :
-    ContDiffOn ℝ ∞ (fun z : E × E => (extChartAt I x1 ((extChartAt I x0).symm z.1),
-      fderiv ℝ (extChartAt I x1 ∘ (extChartAt I x0).symm) z.1 z.2))
-      {z | z.1 ∈ (extChartAt I x0).target ∧
-        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
-  let O : Set E :=
-    {y | y ∈ (extChartAt I x0).target ∧
-      (extChartAt I x0).symm y ∈ (extChartAt I x1).source}
-  have hO : IsOpen O :=
-    (continuousOn_extChartAt_symm x0).isOpen_inter_preimage (isOpen_extChartAt_target x0)
-      (isOpen_extChartAt_source x1)
-  have hφ : ContDiffOn ℝ ∞ (extChartAt I x1 ∘ (extChartAt I x0).symm) O :=
-    (contDiffOn_ext_coord_change (I := I) (n := ∞) x1 x0).mono fun y hy => ⟨hy.1, hy.2⟩
-  have hset : O ×ˢ (Set.univ : Set E) =
-      {z : E × E | z.1 ∈ (extChartAt I x0).target ∧
-        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
-    ext z
-    simp only [O, Set.mem_prod, Set.mem_ofPred_eq, Set.mem_univ, and_true]
-  rw [← hset]
-  exact DifferentialGeometry.Analysis.Calculus.contDiffOn_prod_fderiv hO hφ
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem eqOn_lPhaseCurve_of_coordChange (S : SolutionOn (I := I) (M := M) D)

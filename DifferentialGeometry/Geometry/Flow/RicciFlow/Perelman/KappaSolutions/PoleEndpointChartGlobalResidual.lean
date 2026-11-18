@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartResidualSupport
 public import DifferentialGeometry.Topology.Order.CompactSupportInterval
 

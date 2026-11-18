@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CompactSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartSourceResidual
 
@@ -11,28 +12,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 noncomputable section
 
 open Set _root_.Manifold
-
-namespace DifferentialGeometry.Analysis
-
-open Set Filter
-open scoped _root_.Topology
-
-theorem time_spatial_derivatives_eq_zero_of_notMem_tsupport
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (ψ : ℝ × E → ℝ) {z : ℝ × E} (hz : z ∉ tsupport ψ) :
-    deriv (fun t => ψ (t, z.2)) z.1 = 0 ∧
-      fderiv ℝ (fun y => ψ (z.1, y)) z.2 = 0 := by
-  have ht : z.1 ∉ tsupport (fun t => ψ (t, z.2)) := by
-    intro ht
-    exact hz (tsupport_comp_subset_preimage ψ
-      (continuous_id.prodMk continuous_const) ht)
-  have hx : z.2 ∉ tsupport (fun y => ψ (z.1, y)) := by
-    intro hx
-    exact hz (tsupport_comp_subset_preimage ψ
-      (continuous_const.prodMk continuous_id) hx)
-  exact ⟨deriv_of_notMem_tsupport ht, fderiv_of_notMem_tsupport ℝ hx⟩
-
-end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

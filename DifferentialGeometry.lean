@@ -7914,6 +7914,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Map
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.InjectivityRadius
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.StableNet
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.StaircaseBase
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
@@ -10438,6 +10439,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceGauge
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TotalScalarCurvature
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality

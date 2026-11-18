@@ -42,28 +42,30 @@ lemma scalarOnE_contDiffOn (x₀ : M) {f : M → ℝ}
     hf_on.comp hsymm (fun _ _ => mem_univ _)
   exact hcomp.contDiffOn
 
+omit [IsManifold I ∞ M] in
 lemma scalarOnE_contDiffOn_prod
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {k : WithTop ℕ∞} [IsManifold I k M]
     (x₀ : M) {f : P → M → ℝ} {s : Set P}
-    (hf : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) ∞
+    (hf : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) k
       (fun p : P × M => f p.1 p.2) (s ×ˢ univ)) :
-    ContDiffOn ℝ ∞
+    ContDiffOn ℝ k
       (fun p : P × E => scalarOnE (I := I) x₀ (f p.1) p.2)
       (s ×ˢ (extChartAt I x₀).target) := by
-  have hfst : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) 𝓘(ℝ, P) ∞
+  have hfst : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) 𝓘(ℝ, P) k
       (fun p : P × E => p.1) (s ×ˢ (extChartAt I x₀).target) :=
     contMDiffOn_fst
-  have hsnd : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) I ∞
+  have hsnd : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) I k
       (fun p : P × E => (extChartAt I x₀).symm p.2)
       (s ×ˢ (extChartAt I x₀).target) := by
     refine (contMDiffOn_extChartAt_symm (I := I) x₀).comp contMDiffOn_snd ?_
     exact fun _ hp => hp.2
-  have hpair : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) (𝓘(ℝ, P).prod I) ∞
+  have hpair : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) (𝓘(ℝ, P).prod I) k
       (fun p : P × E => (p.1, (extChartAt I x₀).symm p.2))
       (s ×ˢ (extChartAt I x₀).target) :=
     hfst.prodMk hsnd
   have hcomp := hf.comp hpair (fun _ hp => ⟨hp.1, mem_univ _⟩)
-  have hcont : ContDiffOn ℝ ∞
+  have hcont : ContDiffOn ℝ k
       (fun p : P × E => f p.1 ((extChartAt I x₀).symm p.2))
       (s ×ˢ (extChartAt I x₀).target) := by
     rw [← contMDiffOn_iff_contDiffOn, modelWithCornersSelf_prod,

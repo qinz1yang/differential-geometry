@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Rademacher
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Coordinates.Calculus.ParametricZeroExtension
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitzTests
 public import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
@@ -59,32 +60,6 @@ private theorem locallyLipschitzOn_chart_mul
   exact hmul.comp (hrhoL.restrict.prodMk hψ.restrict)
 
 omit [IsManifold I ∞ M] in
-theorem contDiffOn_scalarOnE_prod
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {k : WithTop ℕ∞} [IsManifold I k M]
-    (alpha : M) {f : P × M → ℝ} {s : Set P}
-    (hf : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) k f (s ×ˢ univ)) :
-    ContDiffOn ℝ k
-      (fun z : P × E => scalarOnE (I := I) alpha (fun x => f (z.1, x)) z.2)
-      (s ×ˢ (extChartAt I alpha).target) := by
-  have hfst : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) 𝓘(ℝ, P) k
-      (fun z : P × E => z.1) (s ×ˢ (extChartAt I alpha).target) := contMDiffOn_fst
-  have hsnd : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) I k
-      (fun z : P × E => (extChartAt I alpha).symm z.2)
-      (s ×ˢ (extChartAt I alpha).target) := by
-    refine (contMDiffOn_extChartAt_symm (I := I) alpha).comp contMDiffOn_snd ?_
-    exact fun _ hz => hz.2
-  have hpair := hfst.prodMk hsnd
-  have hcomp := hf.comp hpair (fun _ hz => ⟨hz.1, mem_univ _⟩)
-  have hcont : ContDiffOn ℝ k
-      (fun z : P × E => f (z.1, (extChartAt I alpha).symm z.2))
-      (s ×ˢ (extChartAt I alpha).target) := by
-    rw [← contMDiffOn_iff_contDiffOn, modelWithCornersSelf_prod,
-      ← chartedSpaceSelf_prod]
-    exact hcomp
-  exact hcont
-
-omit [IsManifold I ∞ M] in
 private theorem locallyLipschitzOn_chart_prod_of_contMDiff
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [IsManifold I 1 M] [I.Boundaryless]
@@ -95,7 +70,7 @@ private theorem locallyLipschitzOn_chart_prod_of_contMDiff
   have hraw : ContDiffOn ℝ 1
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2))
       (univ ×ˢ (extChartAt I alpha).target) :=
-    contDiffOn_scalarOnE_prod alpha hψ.contMDiffOn
+    Tensor.Coordinates.scalarOnE_contDiffOn_prod (f := fun t x => ψ (t, x)) alpha hψ.contMDiffOn
   intro z hz
   have hat : ContDiffAt ℝ 1
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)) z :=

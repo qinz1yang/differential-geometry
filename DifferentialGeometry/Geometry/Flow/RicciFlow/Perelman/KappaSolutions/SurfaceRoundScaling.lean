@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.TotalScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
 import all Mathlib.Algebra.Group.Basic
@@ -43,19 +44,6 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
 
 local instance surfaceRoundMeasurable : MeasurableSpace M := borel M
 local instance surfaceRoundBorel : BorelSpace M := ⟨rfl⟩
-
-theorem totalScalarCurvature_eq_area_mul_of_spatially_constant
-    (g : SmoothRiemannianMetric I M)
-    (hconstant : ∃ c : Real, ∀ y : M, metricScalarAt (I := I) g y = c) (x : M) :
-    totalScalarCurvature g = surfaceArea g * metricScalarAt (I := I) g x := by
-  obtain ⟨c, hc⟩ := hconstant
-  have heq : (fun y : M => metricScalarAt (I := I) g y) =
-      fun _ : M => metricScalarAt (I := I) g x := by
-    funext y
-    exact (hc y).trans (hc x).symm
-  unfold totalScalarCurvature
-  rw [heq, integral_const, smul_eq_mul]
-  rfl
 
 section NonemptySurface
 

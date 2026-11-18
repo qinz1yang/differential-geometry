@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 
 @[expose] public section
@@ -122,6 +123,10 @@ theorem integral_quadratic_difference_le_of_coefficient_comparison
     linarith
   have hres := (le_div_iff₀ hlam).mpr (show N D * lam ≤ 2 * ε * N G by nlinarith)
   simpa only [div_mul_eq_mul_div] using hres
+
+theorem integrable_const_mul_sq_on_Ioo (B a b : ℝ) :
+    Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) := by
+  exact (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
 
 end DifferentialGeometry.Analysis
 

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+public import DifferentialGeometry.Topology.Manifold.WorldBridges
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTim
   have hric := ricciSq_le_rm04 (I := ThreeModel) (S.base.metric t) (S.base.metric t) x
   have hric0 := Tensor0SBundle.normSq0S_nonneg (I := ThreeModel) (S.family.metric t) x 2
     (S.ricci t x)
-  rw [Perelman.KappaSolutions.threeSpace_finrank_cast_eq_three] at hlap hric
+  simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hlap hric
   rw [nablaKRm04NormSqIntrinsic_eq_curvDerivNormSq] at hlap
   have h0 : nablaKRm04NormSqIntrinsic (I := ThreeModel) S 0 t x =
       curvDerivNormSq 0 (S.base.metric t) x :=

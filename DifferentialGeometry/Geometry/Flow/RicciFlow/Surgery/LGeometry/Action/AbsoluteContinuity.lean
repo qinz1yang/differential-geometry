@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
 public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.BlockMinimizer
 public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.PathSplitting
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
 public import DifferentialGeometry.Topology.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Extended
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

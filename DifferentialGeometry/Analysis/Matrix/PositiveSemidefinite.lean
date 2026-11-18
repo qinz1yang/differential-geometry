@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Matrix.Diagonal
 
@@ -51,3 +52,24 @@ theorem eq_smul_one_of_trace_div_card_le_eigenvalue {ι : Type*} [Fintype ι] [D
         from Unitary.coe_mul_star_self hA.eigenvectorUnitary]
 
 end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
+
+open _root_.Matrix in
+theorem rank_two_posSemidef_with_null_vector_countermodel :
+    ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 2 ∧
+      ∃ v : Fin 3 → ℝ, v ≠ 0 ∧ A.mulVec v ⬝ᵥ v = 0 := by
+  refine ⟨Matrix.diagonal ![0, 1, 1], ?_, ?_, ?_⟩
+  · exact Matrix.PosSemidef.diagonal fun i => by fin_cases i <;> norm_num
+  · have hf : (Finset.univ.filter
+        (fun i : Fin 3 => (![0, 1, 1] : Fin 3 → ℝ) i ≠ 0)) = {1, 2} := by
+      ext i
+      fin_cases i <;> simp
+    rw [Matrix.rank_diagonal, Fintype.card_subtype, hf]
+    decide
+  · refine ⟨![1, 0, 0], ?_, ?_⟩
+    · intro h
+      simpa using congrFun h 0
+    · simp [Matrix.mulVec, dotProduct, Matrix.diagonal, Fin.sum_univ_three]
+
+end DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite

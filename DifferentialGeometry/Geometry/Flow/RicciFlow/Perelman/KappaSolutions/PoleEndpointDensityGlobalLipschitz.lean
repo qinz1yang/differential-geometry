@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Rademacher
 public import DifferentialGeometry.Analysis.Integration.Measure.IteratedIntegral
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartLocality
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalIntegrability
 
 @[expose] public section
@@ -67,7 +68,7 @@ private theorem locallyLipschitzOn_chart_prod_of_contMDiff
   have hraw : ContDiffOn ℝ 1
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2))
       (univ ×ˢ (extChartAt I alpha).target) :=
-    contDiffOn_scalarOnE_prod alpha hψ.contMDiffOn
+    Tensor.Coordinates.scalarOnE_contDiffOn_prod (f := fun t x => ψ (t, x)) alpha hψ.contMDiffOn
   intro z hz
   have hat : ContDiffAt ℝ 1
       (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)) z :=

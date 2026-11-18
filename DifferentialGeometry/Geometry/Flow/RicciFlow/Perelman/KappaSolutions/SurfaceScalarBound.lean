@@ -10,27 +10,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
-
-open _root_.Bundle
-open scoped _root_.DifferentialGeometry.Manifold ContDiff
-
-universe u uE uH
-
-variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-omit [CompleteSpace E] in
-theorem MetricCompactSeed.hasInjRadiusAt_mu
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactSeed (I := I) X) (k : ℕ) (x : (X.obj k).M) :
-    HasInjRadiusAt (I := I) (X.obj k) x
-      (b.decay.mu (b.decay.dist k x (X.obj k).basepoint)) :=
-  b.decay.decay k x
-
-end DifferentialGeometry.CheegerGromovCompactness
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter
