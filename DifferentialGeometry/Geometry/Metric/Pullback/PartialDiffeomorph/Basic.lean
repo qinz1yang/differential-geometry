@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
 @[expose] public section
 
@@ -330,3 +331,25 @@ theorem PartialDiffeomorph.symm_symm
 end SymmSymm
 
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+
+theorem PartialDiffeomorph.mem_target_of_mem_trans_target
+    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder X (((⊤ : ℕ∞) : WithTop ℕ∞)))
+    (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder (((⊤ : ℕ∞) : WithTop ℕ∞)))
+    {z : Cylinder} (hz : z ∈ Φ.source)
+    (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
+  have htgt : (ψ.trans Φ).target = Φ.target ∩ Φ.symm ⁻¹' ψ.target := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+      PartialEquiv.trans_target]
+    rfl
+  rw [htgt] at hzt
+  have h2 : Φ.symm (Φ z) ∈ ψ.target := hzt.2
+  have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
+  rwa [h3] at h2
+
+end DifferentialGeometry.Geometry.Neck

@@ -269,20 +269,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
-theorem PartialDiffeomorph.mem_target_of_mem_trans_target
-    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞)
-    (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞)
-    {z : Cylinder} (hz : z ∈ Φ.source)
-    (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
-  have htgt : (ψ.trans Φ).target = Φ.target ∩ Φ.symm ⁻¹' ψ.target := by
-    rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
-      PartialEquiv.trans_target]
-    rfl
-  rw [htgt] at hzt
-  have h2 : Φ.symm (Φ z) ∈ ψ.target := hzt.2
-  have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
-  rwa [h3] at h2
-
 theorem partialDiffeomorph_trans_symm_axial_fderiv
     {Φ Ψ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder N ∞}
     {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}

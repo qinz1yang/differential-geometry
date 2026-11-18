@@ -21758,6 +21758,7 @@ public import DifferentialGeometry.Geometry.Neck.CompactCapClassification
 public import DifferentialGeometry.Geometry.Neck.CompactCapCover
 public import DifferentialGeometry.Geometry.Neck.CompactCapGrowth
 public import DifferentialGeometry.Geometry.Neck.CompactClassification
+public import DifferentialGeometry.Geometry.Neck.CompactComplementaryComponents
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Neck.CompactDomainVolume
