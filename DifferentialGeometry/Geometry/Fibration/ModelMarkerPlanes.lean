@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 
 @[expose] public section
 
@@ -53,17 +54,6 @@ theorem range_fderiv_le_ker_blockMarkerCLM [Finite κ] {Φ : E → BlockSpace V}
   rintro _ ⟨h, rfl⟩
   exact blockMarkerCLM_fderiv_eq_zero t hΦ hloc h
 
-omit [Fintype κ] [∀ i, InnerProductSpace ℝ (V i)] [NormedSpace ℝ E] in
-theorem scaledCutoffBlock_snd_eventually {F : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] {φ : F → ℝ} {r s : ℝ} (hφ : ∀ z, ‖z‖ ≤ r → φ z = 1) {u : E → F} {a : E}
-    (hu : ContinuousAt u a) (ha : ‖s⁻¹ • u a‖ < r) :
-    (fun y => (scaledCutoffBlock s φ (u y)).snd) =ᶠ[𝓝 a] fun _ => s := by
-  have hcont : ContinuousAt (fun y => ‖s⁻¹ • u y‖) a :=
-    (continuous_norm.continuousAt).comp ((continuous_const_smul s⁻¹).continuousAt.comp hu)
-  filter_upwards [hcont.eventually (gt_mem_nhds ha)] with y hy
-  change s * φ (s⁻¹ • u y) = s
-  rw [hφ _ hy.le, mul_one]
-
 end Generic
 
 section Models
@@ -100,7 +90,7 @@ theorem tcpModelGraph_marker_fderiv
     rfl
   · by_cases hS : (.inl j : GlobalBlockIndex L Z) ∈ S
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
-      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8)
+      have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ρ j.1 / ρ i) (r := 8)
         (φ := (circleCutoffBump : ℝ² → ℝ))
         (fun z hz => circleCutoffBump.one_of_mem_closedBall (by
           rw [mem_closedBall, dist_zero_right]; exact hz))
@@ -153,7 +143,7 @@ theorem sgpFullGraph_slim_marker_fderiv_eq_zero
   · by_cases hS : j.1 ∈ sgpSlimList L.slim i.1
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i.1) _ hΦ ?_ h
       have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
-      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i.1)
+      have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ρ j.1 / ρ i.1)
         (r := 8 * (10 ^ 5 * Δ)) (φ := sgpProfile (10 ^ 5 * Δ))
         (fun z hz => sgpProfile_eq_one hℓ (by rwa [Real.norm_eq_abs] at hz))
         (u := fun y => sgn j.1 * y + c j.1)
@@ -191,7 +181,7 @@ theorem egpModelGraph_marker_fderiv
     rfl
   · by_cases hS : j.1 ∈ egpEdgeList L i
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
-      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8 * Δ)
+      have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ρ j.1 / ρ i) (r := 8 * Δ)
         (φ := scaledEdgeCoordinateProfile Δ)
         (fun z hz => by
           rw [Real.norm_eq_abs] at hz

@@ -139,7 +139,7 @@ theorem radius_bound_of_scalar_lower_bound_on_closedDisk (t : ℝ)
       have hx' : x ∉ tsupport ψ := fun hh => hx (hψΩ hh)
       obtain ⟨h1, h2⟩ := fderiv_eq_zero_of_notMem_tsupport hx'
       simp [h1, h2]
-  exact radius_bound_of_norm_stability_and_scalar_lower_bound (postMetric F.observation t) G hMor hloc hQ
+  exact radius_bound_of_normStability_and_scalar_lower_bound_open (postMetric F.observation t) G hMor hloc hQ
     (himm Q hQ) VJ hC hVJle (planarStability_comp_val_of_open _ G hQ hloc VJ hstabG) hσ
 
 variable {K : ℕ} {cores : PersistentHyperbolicCores F K}

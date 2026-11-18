@@ -135,7 +135,7 @@ theorem edge_pp_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
     have h1 : S.rho q.val / 5 ≤ 99 / 100 * S.rho a.1 := edgeClause_small_radius hra hqa
     exact (hm.trans_le h1).le
   have h0 := S.edge_small_block hΔ hΛ hΛΔ a sgn c m hsmall
-  rw [fderiv_block_eq_zero_of_block_zero (S.edgeModelOf a sgn c) _ h0 u v]
+  rw [BlockSpace.fderiv_eq_zero_of_eq_zero (S.edgeModelOf a sgn c) _ h0 u v]
   rfl
 
 theorem edge_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -371,7 +371,7 @@ theorem edge_zero_block_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hρa : 80 / 3 * (S.zeroRadius k / T) < S.rho a.1 := by
     exact edgeClause_zero_reference (div_pos hRk hT0) (by rwa [mul_div_assoc] at hρp) hρq hqa
   have habs := S.not_zeroMeets_edge hΛ hΛΔ hT0 he a k hρa
-  refine fderiv_block_eq_zero_of_block_zero (S.edgeModelOf a sgn c) _ (fun w => ?_) _ v
+  refine BlockSpace.fderiv_eq_zero_of_eq_zero (S.edgeModelOf a sgn c) _ (fun w => ?_) _ v
   exact S.edgeModelOf_zero_eq_zero a sgn c k habs w
 
 end BoundarySupply

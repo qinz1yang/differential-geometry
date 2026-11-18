@@ -10,6 +10,9 @@ public import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
 
 set_option autoImplicit false
 
+open Filter
+open scoped Topology
+
 namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -23,6 +26,18 @@ theorem contDiff_scaledCutoffBlock {φ : E → ℝ} {n : WithTop ℕ∞}
     hφ.comp (contDiff_const.smul contDiff_id)
   exact (WithLp.prodContinuousLinearEquiv 2 ℝ E ℝ).symm.contDiff.comp
     ((h.smul contDiff_id).prodMk (contDiff_const.mul h))
+
+
+omit [NormedSpace ℝ E] in
+theorem scaledCutoffBlock_snd_eventuallyEq_const {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {φ : F → ℝ} {r s : ℝ} (hφ : ∀ z, ‖z‖ ≤ r → φ z = 1) {u : E → F} {a : E}
+    (hu : ContinuousAt u a) (ha : ‖s⁻¹ • u a‖ < r) :
+    (fun y => (scaledCutoffBlock s φ (u y)).snd) =ᶠ[𝓝 a] fun _ => s := by
+  have hcont : ContinuousAt (fun y => ‖s⁻¹ • u y‖) a :=
+    (continuous_norm.continuousAt).comp ((continuous_const_smul s⁻¹).continuousAt.comp hu)
+  filter_upwards [hcont.eventually (gt_mem_nhds ha)] with y hy
+  change s * φ (s⁻¹ • u y) = s
+  rw [hφ _ hy.le, mul_one]
 
 theorem scaledCutoffBlock_derivative_bounds {φ : E → ℝ} (hφ : ContDiff ℝ 2 φ)
     {s C L₁ L₂ : ℝ} (hs : 0 < s) (hC : 0 ≤ C) (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂)
@@ -114,5 +129,50 @@ theorem scaledCutoffBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X]
   exact c1_comp_sub_le_of_derivative_bounds (hW.differentiable (by norm_num)) hDW hU hV
     (by positivity) (by positivity) hL hε (fun y => (hb y).1) (fun y => (hb y).2)
     hclose hDclose hDV
+
+
+theorem scaledCutoffBlock_arg_norm_lt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {φ : F → ℝ} {s e M r : ℝ} (hs : 0 < s)
+    (he : e < s) {η u : F} (hη : ‖η‖ ≤ M)
+    (hclose : ‖(WithLp.toLp 2 (s • η, s) : WithLp 2 (F × ℝ)) - scaledCutoffBlock s φ u‖ < e)
+    (hr : M + e / s ≤ r * (1 - e / s)) : ‖s⁻¹ • u‖ < r := by
+  set m := φ (s⁻¹ • u) with hm
+  have hdiff : (WithLp.toLp 2 (s • η, s) : WithLp 2 (F × ℝ)) - scaledCutoffBlock s φ u =
+      WithLp.toLp 2 (s • η - m • u, s - s * m) := rfl
+  rw [hdiff] at hclose
+  have hsnd : ‖s - s * m‖ < e :=
+    lt_of_le_of_lt (WithLp.norm_snd_le (x := WithLp.toLp 2 (s • η - m • u, s - s * m))) hclose
+  have hfst : ‖s • η - m • u‖ < e :=
+    lt_of_le_of_lt (WithLp.norm_fst_le (x := WithLp.toLp 2 (s • η - m • u, s - s * m))) hclose
+  rw [Real.norm_eq_abs] at hsnd
+  have hes : e / s < 1 := (div_lt_one hs).mpr he
+  have hm1 : 1 - e / s < m := by
+    have h1 : s * (1 - m) < e := by
+      have := (abs_lt.mp hsnd).2
+      linarith
+    have h2 : 1 - m < e / s := by
+      rw [lt_div_iff₀ hs]
+      linarith
+    linarith
+  have hm0 : 0 < m := by linarith
+  have hsη : ‖s • η‖ ≤ s * M := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs]
+    exact mul_le_mul_of_nonneg_left hη hs.le
+  have hmu : m * ‖u‖ < s * M + e := by
+    have h1 : ‖m • u‖ ≤ ‖s • η‖ + ‖s • η - m • u‖ := by
+      have := norm_sub_le (s • η) (s • η - m • u)
+      rwa [sub_sub_cancel] at this
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hm0] at h1
+    linarith
+  have hgoal : ‖s⁻¹ • u‖ = ‖u‖ / s := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hs), inv_mul_eq_div]
+  rw [hgoal, div_lt_iff₀ hs]
+  have hk : 0 < 1 - e / s := by linarith
+  have hu0 : 0 ≤ ‖u‖ := norm_nonneg u
+  have h1 : (1 - e / s) * ‖u‖ ≤ m * ‖u‖ := mul_le_mul_of_nonneg_right hm1.le hu0
+  have h2 : s * M + e = s * (M + e / s) := by field_simp
+  have h3 : s * (M + e / s) ≤ s * (r * (1 - e / s)) := mul_le_mul_of_nonneg_left hr hs.le
+  have h4 : (1 - e / s) * ‖u‖ < (1 - e / s) * (r * s) := by nlinarith
+  exact lt_of_mul_lt_mul_left h4 hk.le
 
 end DifferentialGeometry.Analysis

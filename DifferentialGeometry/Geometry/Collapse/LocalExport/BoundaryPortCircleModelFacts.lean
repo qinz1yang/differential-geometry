@@ -86,7 +86,7 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
     (y := y) (m := tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u)
     (r := ρ i) (e := eg) (R := ρ j.1) (.inl j) (η := η) hTG hy
   rw [hmt] at hcl
-  exact scaledCutoffBlock_arg_lt_of_close (div_pos (hρ j.1) (hρ i)) hnum.1 hη hcl
+  exact scaledCutoffBlock_arg_norm_lt (div_pos (hρ j.1) (hρ i)) hnum.1 hη hcl
     (by simpa only [mul_one] using hnum.2)
 
 open Classical in

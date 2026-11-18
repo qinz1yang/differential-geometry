@@ -118,55 +118,6 @@ theorem stagePlane_le_ker_proj (model : ι → E → BlockSpace V)
 
 end Blocks
 
-section Plateau
-
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem scaledCutoffBlock_arg_lt_of_close {φ : F → ℝ} {s e M r : ℝ} (hs : 0 < s)
-    (he : e < s) {η u : F} (hη : ‖η‖ ≤ M)
-    (hclose : ‖(WithLp.toLp 2 (s • η, s) : WithLp 2 (F × ℝ)) - scaledCutoffBlock s φ u‖ < e)
-    (hr : M + e / s ≤ r * (1 - e / s)) : ‖s⁻¹ • u‖ < r := by
-  set m := φ (s⁻¹ • u) with hm
-  have hdiff : (WithLp.toLp 2 (s • η, s) : WithLp 2 (F × ℝ)) - scaledCutoffBlock s φ u =
-      WithLp.toLp 2 (s • η - m • u, s - s * m) := rfl
-  rw [hdiff] at hclose
-  have hsnd : ‖s - s * m‖ < e :=
-    lt_of_le_of_lt (WithLp.norm_snd_le (x := WithLp.toLp 2 (s • η - m • u, s - s * m))) hclose
-  have hfst : ‖s • η - m • u‖ < e :=
-    lt_of_le_of_lt (WithLp.norm_fst_le (x := WithLp.toLp 2 (s • η - m • u, s - s * m))) hclose
-  rw [Real.norm_eq_abs] at hsnd
-  have hes : e / s < 1 := (div_lt_one hs).mpr he
-  have hm1 : 1 - e / s < m := by
-    have h1 : s * (1 - m) < e := by
-      have := (abs_lt.mp hsnd).2
-      linarith
-    have h2 : 1 - m < e / s := by
-      rw [lt_div_iff₀ hs]
-      linarith
-    linarith
-  have hm0 : 0 < m := by linarith
-  have hsη : ‖s • η‖ ≤ s * M := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs]
-    exact mul_le_mul_of_nonneg_left hη hs.le
-  have hmu : m * ‖u‖ < s * M + e := by
-    have h1 : ‖m • u‖ ≤ ‖s • η‖ + ‖s • η - m • u‖ := by
-      have := norm_sub_le (s • η) (s • η - m • u)
-      rwa [sub_sub_cancel] at this
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hm0] at h1
-    linarith
-  have hgoal : ‖s⁻¹ • u‖ = ‖u‖ / s := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hs), inv_mul_eq_div]
-  rw [hgoal, div_lt_iff₀ hs]
-  have hk : 0 < 1 - e / s := by linarith
-  have hu0 : 0 ≤ ‖u‖ := norm_nonneg u
-  have h1 : (1 - e / s) * ‖u‖ ≤ m * ‖u‖ := mul_le_mul_of_nonneg_right hm1.le hu0
-  have h2 : s * M + e = s * (M + e / s) := by field_simp
-  have h3 : s * (M + e / s) ≤ s * (r * (1 - e / s)) := mul_le_mul_of_nonneg_left hr hs.le
-  have h4 : (1 - e / s) * ‖u‖ < (1 - e / s) * (r * s) := by nlinarith
-  exact lt_of_mul_lt_mul_left h4 hk.le
-
-end Plateau
-
 section Ratio
 
 theorem ratio_ge_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ Ca Ct : ℝ}

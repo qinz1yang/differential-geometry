@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistancePrope
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
 @[expose] public section
 
@@ -57,6 +58,17 @@ theorem diskConformalFactor_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   · rw [h]
     simp
   · exact (g.pos _ _ h).le
+
+
+theorem diskExtension_eventuallyEq_of_extension {Y : Type*} [TopologicalSpace Y]
+    {u : C(closedDisk, Y)} {U : ℂ → Y} (hU : ∀ w : closedDisk, U w = u w) {z : ℂ}
+    (hz : z ∈ Metric.ball (0 : ℂ) 1) :
+    diskExtension u =ᶠ[𝓝 z] U := by
+  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with y hy
+  have hy' : y ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hy
+  have h := diskExtension_coe u ⟨y, hy'⟩
+  change diskExtension u y = u ⟨y, hy'⟩ at h
+  rw [h, ← hU ⟨y, hy'⟩]
 
 theorem riemannianCurveSpeed_seg_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E := E) q)
@@ -164,6 +176,20 @@ theorem diskMapConformalAt_comp_val [FiniteDimensional ℝ E]
     exact congrArg (fun A => A v w) h
   exact (diskMapConformalAt_restrictOpen g U (diskExtension q) z).mp
     ((diskMapConformalAt_congr_of_metric G (g.restrictOpen U) hpt).mp hz)
+
+
+omit [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X] in
+theorem injective_mfderiv_diskExtension_comp_val {U : TopologicalSpace.Opens X}
+    {q : C(closedDisk, U)} {Q : ℂ → U} (hQ : SmoothDiskExtension (E := E) q Q) {z : ℂ}
+    (hz : z ∈ Metric.ball (0 : ℂ) 1)
+    (hinj : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :
+    Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
+      (diskExtension ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q)) z) := by
+  have hev : diskExtension ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) =ᶠ[𝓝 z]
+      (Subtype.val ∘ Q) :=
+    diskExtension_eventuallyEq_of_extension (fun w => congrArg Subtype.val (hQ.1 w)) hz
+  rw [hev.mfderiv_eq, DifferentialGeometry.Topology.mfderiv_subtypeVal_comp]
+  exact hinj
 
 theorem radius_bound_of_conformal_open [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) {U : TopologicalSpace.Opens X}

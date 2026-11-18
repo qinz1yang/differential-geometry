@@ -69,7 +69,7 @@ theorem tcpModelGraph_fderiv_marker_block
     rfl
   · by_cases hS : (.inl j : BlockTag L Z) ∈ S
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
-      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8)
+      have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ρ j.1 / ρ i) (r := 8)
         (φ := (circleCutoffBump : ℝ² → ℝ))
         (fun z hz => circleCutoffBump.one_of_mem_closedBall (by
           rw [mem_closedBall, dist_zero_right]; exact hz))

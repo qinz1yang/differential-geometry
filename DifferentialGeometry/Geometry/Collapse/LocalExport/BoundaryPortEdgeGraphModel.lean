@@ -568,7 +568,7 @@ theorem edgeModelGraph_marker_fderiv_eq_zero
     rfl
   · by_cases hS : j.1 ∈ edgeComparisonList L i
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i) _ hΦ ?_ h
-      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i) (r := 8 * Δ)
+      have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ρ j.1 / ρ i) (r := 8 * Δ)
         (φ := scaledEdgeCoordinateProfile Δ)
         (fun z hz => by
           rw [Real.norm_eq_abs] at hz

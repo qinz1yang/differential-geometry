@@ -121,4 +121,42 @@ theorem planarStability_comp_val_of_open
       rw [diskMapConformalCoefficient_eq_diskConformalFactor_comp_val g G hQ hloc hx]
   exact (Measure.absolutelyContinuous_of_le (Measure.restrict_mono hΩ le_rfl)).ae_le hball
 
+
+theorem radius_bound_of_normStability_and_scalar_lower_bound_open
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
+    [CompleteSpace E]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) {U : TopologicalSpace.Opens X}
+    (G : SmoothRiemannianMetric 𝓘(ℝ, E) U) {γU : freeLoop U} {q : C(closedDisk, U)}
+    (hMor : IsMorreyDisk G γU q)
+    (hloc : ∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z), G.inner y = (g.restrictOpen U).inner y)
+    {Q : ℂ → U} (hQ : SmoothDiskExtension (E := E) q Q)
+    (himm : ∀ z ∈ Metric.ball (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))
+    (VJ : ℂ → ℝ) (hVJ : ContDiffOn ℝ (⊤ : ℕ∞) VJ (Metric.ball (0 : ℂ) 1))
+    (hVJle : ∀ z ∈ Metric.ball (0 : ℂ) 1, VJ z ≤
+      -Laplacian.laplacian (fun p => Real.log (diskConformalFactor g
+        ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) p)) z /
+        (2 * diskConformalFactor g ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q)
+          z) - metricScalarAt g
+            (diskExtension ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z) / 2)
+    (hstab : ∀ Ω : Set ℂ, Ω ⊆ Metric.ball (0 : ℂ) 1 →
+      ∀ ψ : ℂ → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ → tsupport ψ ⊆ Ω →
+        0 ≤ ∫ x in Ω, (‖fderiv ℝ ψ x‖ ^ 2 + diskConformalFactor g
+          ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) x * VJ x * ψ x ^ 2))
+    {σ : ℝ} (hσ : 0 < σ) :
+    ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
+      IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist g
+        ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z₀ z ≤ ENNReal.ofReal r} →
+      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g
+        ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z₀ z = ENNReal.ofReal r) →
+      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g
+        ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) z₀ z ≤ ENNReal.ofReal r →
+        ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension
+          ((⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp q) w)) →
+      r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) :=
+  radius_bound_of_normStability g (diskSmoothInterior_comp_val hMor.smoothInterior)
+    (fun z hz => diskMapConformalAt_comp_val g G hloc (hMor.conformal z hz))
+    (fun z hz => injective_mfderiv_diskExtension_comp_val hQ hz (himm z hz)) hσ VJ hVJ hVJle
+    hstab
+
 end DifferentialGeometry.Geometry.MinimalSurface

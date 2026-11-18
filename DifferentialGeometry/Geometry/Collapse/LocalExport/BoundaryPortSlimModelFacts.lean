@@ -24,31 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Generic
-
-variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
-  [∀ i, InnerProductSpace ℝ (V i)] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-theorem fderiv_block_eq_zero_of_block_zero [Finite κ] (Φ : E → BlockSpace V) (t : κ)
-    (h0 : ∀ u, Φ u t = 0) (a h : E) : fderiv ℝ Φ a h t = 0 := by
-  have := Fintype.ofFinite κ
-  by_cases hd : DifferentiableAt ℝ Φ a
-  · have h1 : HasFDerivAt (fun u => blockProjCLM (V := V) t (Φ u))
-        ((blockProjCLM (V := V) t).comp (fderiv ℝ Φ a)) a :=
-      (blockProjCLM (V := V) t).hasFDerivAt.comp a hd.hasFDerivAt
-    have hfun : (fun u => blockProjCLM (V := V) t (Φ u)) = fun _ => 0 := funext h0
-    rw [hfun] at h1
-    have h3 := h1.unique (hasFDerivAt_const 0 a)
-    have h4 := congrArg (fun L : E →L[ℝ] WithLp 2 (V t × ℝ) => L h) h3
-    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
-      zero_apply] at h4
-    rw [blockProjCLM_apply] at h4
-    exact h4
-  · rw [fderiv_zero_of_not_differentiableAt hd]
-    rfl
-
-end Generic
-
 section Model
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -100,7 +75,7 @@ theorem sgpFullGraph_marker_fderiv (hΔ : 0 < Δ) (i : L.slim.finite_centres.toF
   · by_cases hS : j.1 ∈ slimList L.slim i.1
     · refine blockMarkerCLM_fderiv_eq_zero (c := ρ j.1 / ρ i.1) _ hΦ ?_ h
       have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
-      have hev := scaledCutoffBlock_snd_eventually (s := ρ j.1 / ρ i.1)
+      have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ρ j.1 / ρ i.1)
         (r := 8 * (10 ^ 5 * Δ)) (φ := sgpProfile (10 ^ 5 * Δ))
         (fun z hz => sgpProfile_eq_one hℓ (by rwa [Real.norm_eq_abs] at hz))
         (u := fun y => sgn j.1 * y + c j.1)
@@ -214,7 +189,7 @@ theorem sgpFullGraph_marker_fderiv_of_close (hΔ : 0 < Δ) (i a : L.slim.finite_
       change slimModelBlock L a sgn c i u = _
       simp only [slimModelBlock, hia, hlist, ite_true, ite_false]
     have hcl := embed_block_close _ hTG hy hmt
-    have harg := scaledCutoffBlock_arg_lt_of_close (div_pos (hρ i.1) (hρ a.1)) hnum.1
+    have harg := scaledCutoffBlock_arg_norm_lt (div_pos (hρ i.1) (hρ a.1)) hnum.1
       (by rw [Real.norm_eq_abs]; exact hη) hcl hnum.2
     rw [smul_eq_mul, Real.norm_eq_abs] at harg
     exact harg

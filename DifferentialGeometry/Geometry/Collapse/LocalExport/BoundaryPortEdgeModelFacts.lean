@@ -40,10 +40,10 @@ theorem marker_fderiv_of_close_edge {Φ : ℝ → BlockSpace (fun _ : τ => ℝ�
     ((fderiv ℝ Φ u v) t).snd = 0 := by
   have hnum := plateau_numbers hℓ (s := ri / ra) hs heg0 heg
   have hcl := lift_block_close t hTG hy (hmt u)
-  have harg := scaledCutoffBlock_arg_lt_of_close (div_pos hri hra) hnum.1
+  have harg := scaledCutoffBlock_arg_norm_lt (div_pos hri hra) hnum.1
     (by rw [Real.norm_eq_abs]; exact hη) hcl hnum.2
   have hℓ0 : 0 < ℓ := by linarith
-  have hev := scaledCutoffBlock_snd_eventually (s := ri / ra) (r := 8 * ℓ)
+  have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ri / ra) (r := 8 * ℓ)
     (φ := scaledEdgeCoordinateProfile ℓ)
     (fun z hz => by
       rw [Real.norm_eq_abs] at hz

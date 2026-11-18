@@ -355,7 +355,7 @@ theorem circleStage_small_marker_derivative_eq_zero (hΛ : 0 ≤ Λ) (hΛΔ : 10
     have h1 : S.rho q.val / 5 ≤ S.rho (jref ⟨x, hx⟩).1 / 2 := by linarith only [hqa, hra]
     exact (hm.trans_le h1).le
   rw [S.circleStageModel_comp Acf ccf A1f c1f Bτf cτf hj]
-  rw [fderiv_block_eq_zero_of_block_zero _ _
+  rw [BlockSpace.fderiv_eq_zero_of_eq_zero _ _
     (S.circleModelOf_marker _ _ _ _ _ _ _ m hsmall) _ v]
   rfl
 

@@ -239,7 +239,7 @@ theorem FirstStagePlaneFamily.full_marker
     simp only [modelComponent, hia, hlist, ite_true, ite_false]
   have hcl := norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
   rw [hmt] at hcl
-  exact scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1 hv.le hcl
+  exact scaledCutoffBlock_arg_norm_lt (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)
 
 end C14

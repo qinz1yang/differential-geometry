@@ -380,7 +380,7 @@ theorem circle_zero_block_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have h11 : 27 / 125 * (200 * S.zeroRadius k / T) < S.rho q.val :=
       lt_of_lt_of_le (mul_lt_mul_of_pos_left hρp (by norm_num)) hρq
     linarith only [h11, hqa, h10, div_pos hRk hT0]
-  exact fderiv_block_eq_zero_of_block_zero (S.circleModelOf a Ac cc A1 c1 Bτ cτ) _
+  exact BlockSpace.fderiv_eq_zero_of_eq_zero (S.circleModelOf a Ac cc A1 c1 Bτ cτ) _
     (fun w => S.circleModelOf_zero_eq_zero a Ac cc A1 c1 Bτ cτ hΛ hΛΔ hΔ1 hT0 he k hρa w) _ v
 
 end BoundarySupply

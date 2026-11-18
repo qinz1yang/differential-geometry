@@ -232,7 +232,7 @@ theorem EdgeStagePlanes.full_marker
       (.inr (.inr (.inl i))) (P.edge.coord a.1 q) = _
     simp only [egpModelComponent, hia, hlist, ite_true, ite_false]
   have hcl := lift_block_close _ hTG hyt hmt
-  have harg := scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1
+  have harg := scaledCutoffBlock_arg_norm_lt (by positivity) hnum.1
     (by rw [Real.norm_eq_abs]; exact hv.le) hcl hnum.2
   rw [smul_eq_mul, Real.norm_eq_abs] at harg
   exact harg
@@ -397,7 +397,7 @@ theorem FirstStagePlanes.full_marker
     simp only [tcpModelComponent, hia, hlist, ite_true, ite_false]
   have hcl := norm_sub_block_of_fullBlock_eq (.inl i) hTG hyt
   rw [hmt] at hcl
-  exact scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1 hv.le hcl
+  exact scaledCutoffBlock_arg_norm_lt (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)
 
 theorem SlimStagePlanes.pre_plateau
@@ -573,7 +573,7 @@ theorem SlimStagePlanes.full_marker
       ((P.slim.centre a.1 ((Set.Finite.mem_toFinset _).mp a.2)).coord q) = _
     simp only [sgpSlimModelBlock, hia, hlist, ite_true, ite_false]
   have hcl := embed_block_close _ hTG hyt hmt
-  have harg := scaledCutoffBlock_arg_lt_of_close (by positivity) hnum.1
+  have harg := scaledCutoffBlock_arg_norm_lt (by positivity) hnum.1
     (by rw [Real.norm_eq_abs]; exact hv.le) hcl hnum.2
   rw [smul_eq_mul, Real.norm_eq_abs] at harg
   linarith only [harg]

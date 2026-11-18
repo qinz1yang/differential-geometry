@@ -51,10 +51,10 @@ theorem marker_fderiv_of_close {Φ : ℝ → BlockSpace (fun _ : τ => ℝ²)}
     ((fderiv ℝ Φ u v) t).snd = 0 := by
   have hnum := plateau_numbers hℓ (s := ri / ra) hs heg0 heg
   have hcl := embed_block_close t hTG hy (hmt u)
-  have harg := scaledCutoffBlock_arg_lt_of_close (div_pos hri hra) hnum.1
+  have harg := scaledCutoffBlock_arg_norm_lt (div_pos hri hra) hnum.1
     (by rw [Real.norm_eq_abs]; exact hη) hcl hnum.2
   have hℓ0 : 0 < ℓ := by linarith
-  have hev := scaledCutoffBlock_snd_eventually (s := ri / ra) (r := 8 * ℓ) (φ := sgpProfile ℓ)
+  have hev := scaledCutoffBlock_snd_eventuallyEq_const (s := ri / ra) (r := 8 * ℓ) (φ := sgpProfile ℓ)
     (fun z hz => sgpProfile_eq_one hℓ0 (by rwa [Real.norm_eq_abs] at hz))
     (u := fun w => sg * w + cc)
     ((continuous_const.mul continuous_id).add continuous_const).continuousAt harg
@@ -125,7 +125,7 @@ theorem slim_pp_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
     have h1 : S.rho q.val / 5 ≤ 99 / 100 * S.rho a.1 := by linarith only [hqa, hra]
     exact (hm.trans_le h1).le
   have h0 := S.slim_small_block hΔ hΛ hΛΔ a sgn c Φ hcirc hedge hslim m hsmall
-  rw [fderiv_block_eq_zero_of_block_zero Φ _ h0 u v]
+  rw [BlockSpace.fderiv_eq_zero_of_eq_zero Φ _ h0 u v]
   rfl
 
 theorem markerCLM_slim (j : S.SlimIdx) :
@@ -416,7 +416,7 @@ theorem slim_zero_block_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       lt_of_lt_of_le (mul_lt_mul_of_pos_left hρp (by norm_num)) hρq
     linarith only [h11, hqa, h10, div_pos hRk hT0]
   have habs := S.not_sgpZeroMeets hΛ hΛΔ hT0 he a k hρa
-  refine fderiv_block_eq_zero_of_block_zero Φ _ (fun w => ?_) _ v
+  refine BlockSpace.fderiv_eq_zero_of_eq_zero Φ _ (fun w => ?_) _ v
   rw [hzblk w]
   unfold slimZeroModelBlock
   rw [ite_eq_right habs]
