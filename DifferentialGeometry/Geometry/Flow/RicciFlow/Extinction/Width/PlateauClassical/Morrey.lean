@@ -63,7 +63,7 @@ theorem classical_plateau_morrey_of_finite_lipschitz
     rw [loopVelocity_postcomposeDiffeomorph Φ gamma hsmooth]
     exact fun h => himm t ((mfderiv_eq_zero_iff_of_diffeomorph Φ _).mp h)
   obtain ⟨w, hwmap, hwcomp, hwarea⟩ :=
-    exists_spanning_disk_of_postcomposeDiffeomorph g Φ gamma.toContinuousLoop v htracev
+    DifferentialGeometry.Geometry.exists_spanningDiskCompetitor_of_postcomposeDiffeomorph g Φ gamma.toContinuousLoop v htracev
   have hfinite' : (Geometry.spanningDiskCompetitors g' gamma'.toContinuousLoop).Nonempty :=
     ⟨w.1.map, hwcomp⟩
   have hmorrey := Geometry.exists_morrey_disk g' hcomplete'

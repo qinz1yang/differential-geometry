@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Geometry.Measure.Area.Manifold
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Topology.Homotopy.LoopFamily
 
 @[expose] public section
 
@@ -13,7 +15,7 @@ noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open DifferentialGeometry.Geometry.Measure DifferentialGeometry.Topology
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
@@ -61,4 +63,41 @@ theorem diskArea_pullbackMetricCross
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
     riemannianDiskArea_pullbackMetricCross (I := I₂) (M := M₂)]
 
+
+section PostcomposeDiffeomorph
+
+variable {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
+
+theorem exists_spanningDiskCompetitor_of_postcomposeDiffeomorph
+    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
+    (gamma : ContinuousFreeLoop Q) (v : LipschitzDisk g)
+    (htrace : ∀ theta, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) =
+      gamma theta) :
+    ∃ w : DiskCompetitor (Diffeomorph.pullbackMetricCross g Φ.symm)
+        ((⟨Φ, Φ.continuous⟩ : C(Q, A)).comp gamma),
+      (∀ z, w.1.map z = Φ (v.map z)) ∧
+      w.1.map ∈ Geometry.spanningDiskCompetitors (Diffeomorph.pullbackMetricCross g Φ.symm)
+        ((⟨Φ, Φ.continuous⟩ : C(Q, A)).comp gamma) ∧
+      diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w.1.map = diskArea g v.map := by
+  have hf : ∀ x y : Q, riemannianEDistOf (Diffeomorph.pullbackMetricCross g Φ.symm)
+      (Φ x) (Φ y) ≤ (1 : ℝ≥0∞) * riemannianEDistOf g x y := by
+    intro x y
+    rw [DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross]
+    simp only [Diffeomorph.symm_apply_apply, one_mul, le_refl]
+  let u : LipschitzDisk (Diffeomorph.pullbackMetricCross g Φ.symm) :=
+    ⟨(⟨Φ, Φ.continuous⟩ : C(Q, A)).comp v.map, by
+      obtain ⟨V, hV⟩ := v.isLipschitz
+      exact ⟨1 * V, fun z w => (hf (v.map z) (v.map w)).trans (by
+        simpa only [ENNReal.coe_one, ENNReal.coe_mul, one_mul, mul_assoc] using
+          mul_le_mul' (le_refl (1 : ℝ≥0∞)) (hV z w))⟩⟩
+  let w : DiskCompetitor (Diffeomorph.pullbackMetricCross g Φ.symm)
+      ((⟨Φ, Φ.continuous⟩ : C(Q, A)).comp gamma) :=
+    ⟨u, fun theta => congrArg (fun p => Φ p) (htrace theta)⟩
+  refine ⟨w, fun z => rfl, DifferentialGeometry.Geometry.mem_spanningDiskCompetitors_of_diskCompetitor _ _ w, ?_⟩
+  rw [DifferentialGeometry.Geometry.diskArea_pullbackMetricCross]
+  congr 1
+  funext z
+  exact Φ.symm_apply_apply (v.map z)
+
+end PostcomposeDiffeomorph
 end DifferentialGeometry.Geometry

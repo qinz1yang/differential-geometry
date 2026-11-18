@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowScalarBoundNeckAlternatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitWindowNeckAlternatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitWindowTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricFamilyShift
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing

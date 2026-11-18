@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorDiskTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
 
@@ -39,7 +38,7 @@ theorem hasConformalMinimizingInteriorDisk_of_diffeomorph
   · exact hfinite.congr_fun_ae (Geometry.diskJacobian_pullbackMetricCross_ae g Φ u.map)
   · intro w hw
     obtain ⟨w', _, _, harea⟩ :=
-      exists_spanning_disk_of_postcomposeDiffeomorph g Φ gamma.toContinuousLoop w hw
+      DifferentialGeometry.Geometry.exists_spanningDiskCompetitor_of_postcomposeDiffeomorph g Φ gamma.toContinuousLoop w hw
     calc diskArea g v.map = diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
         (DifferentialGeometry.Geometry.diskArea_pullbackMetricCross g Φ.symm u.map).symm
       _ ≤ diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.1.map := hminL w'.1 w'.2
