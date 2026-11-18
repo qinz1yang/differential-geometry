@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCompactness
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
 @[expose] public section
 
@@ -32,21 +33,6 @@ private theorem inv_sqrt_two_div_four_lt_one_div_four : (Real.sqrt 2)⁻¹ / 4 <
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have h2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
   linarith
-
-theorem sectionalBoundedBelowAt_scaleMetric {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (gM : SmoothRiemannianMetric ThreeModel M) (Q : ℝ) (hQ : 0 < Q) (w : M) {ε : ℝ}
-    (h : SectionalBoundedBelowAt gM w (-(ε * Q))) :
-    SectionalBoundedBelowAt (scaleMetric Q hQ gM) w (-ε) := by
-  intro v u
-  have hvu := h v u
-  rw [metricRmStandard_scale]
-  simp only [scaleMetric_inner]
-  have key := mul_le_mul_of_nonneg_left hvu hQ.le
-  have e : ∀ a b c : ℝ, -ε * (Q * a * (Q * b) - (Q * c) ^ 2) =
-      Q * (-(ε * Q) * (a * b - c ^ 2)) := by intros; ring
-  rw [e]
-  exact key
 
 theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hShi : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
@@ -198,7 +184,15 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
         (r / Real.sqrt (metricScalarAt (s n).metric (y n))) := by
       rw [← riemannianBallOf_scaleMetric _ (hpos n) (s n).metric (y n), e1]
       exact hw
-    exact sectionalBoundedBelowAt_scaleMetric _ _ (hpos n) w (hn w hw')
+    have hεQ : -(ε * metricScalarAt (s n).metric (y n)) /
+        metricScalarAt (s n).metric (y n) = -ε := by
+      rw [neg_div, neg_inj]
+      exact mul_div_cancel_right₀ ε (ne_of_gt (hpos n))
+    simpa only [hεQ] using
+      (DifferentialGeometry.Geometry.Curvature.sectionalBoundedBelowAt_scaleMetric
+        (g := (s n).metric)
+        (Ksec := -(ε * metricScalarAt (s n).metric (y n))) (x := w)
+        (hn w hw') (metricScalarAt (s n).metric (y n)) (hpos n))
   obtain ⟨LM, i1, i2, i3, i4, i5, gL, x₀, f, hf, φ, src, hPHI, hbase, hrad0, hcl, -, -, hscal,
       hradial, hpair, hsecL, hscb⟩ :=
     sliceLocalCompactness (fun n => (s n).stage.Carrier) (fun n => (s n).metric) y

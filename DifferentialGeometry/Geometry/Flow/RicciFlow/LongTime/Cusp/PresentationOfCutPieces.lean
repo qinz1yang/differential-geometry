@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutRegions
+public import DifferentialGeometry.Topology.Connected.FinitePartition
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
 
 @[expose] public section
@@ -112,7 +113,8 @@ theorem piece_dichotomy (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first �
     rintro _ ⟨x, hx, rfl⟩ hy
     obtain ⟨q, z, hz⟩ := Set.mem_iUnion.mp (range_diff_subset_ports L j hj i hy)
     exact psi_not_port L j hj C hx.2 ⟨i, q⟩ z hz.symm
-  rcases classify (fun i => coreInteriorImage L j hj i)
+  rcases IsPreconnected.subset_piece_or_subset_compl_iUnion
+    (fun i => coreInteriorImage L j hj i)
     (fun i => Set.range (coreMap L j hj i)) (isOpen_coreInteriorImage L j hj)
     (coreInteriorImage_disjoint L j hj) (isClosed_range_coreMap L j hj)
     (coreInteriorImage_subset_range L j hj) _ hXc.isPreconnected hXc.nonempty hB with

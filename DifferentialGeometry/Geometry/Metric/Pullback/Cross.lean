@@ -256,6 +256,25 @@ theorem Diffeomorph.pullbackMetricCross_trans
   rw [hcomp]
   rfl
 
+theorem Diffeomorph.pullbackMetricCross_trans_inner
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℝ, V) ∞ X] [T2Space X]
+    {Y : Type*} [TopologicalSpace Y] [ChartedSpace V Y] [IsManifold 𝓘(ℝ, V) ∞ Y]
+    (h : SmoothRiemannianMetric 𝓘(ℝ, V) Y)
+    (Φ : X ≃ₘ⟮𝓘(ℝ, V), 𝓘(ℝ, V)⟯ X) (ι : X ≃ₘ⟮𝓘(ℝ, V), 𝓘(ℝ, V)⟯ Y) (q : X)
+    (w w' : TangentSpace 𝓘(ℝ, V) q) :
+    (Diffeomorph.pullbackMetricCross h (Φ.trans ι)).inner q w w' =
+      (Diffeomorph.pullbackMetricCross h ι).inner (Φ q)
+        (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) Φ q w) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) Φ q w') := by
+  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner]
+  have hd : mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) (Φ.trans ι) q =
+      (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) ι (Φ q)).comp (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) Φ q) := by
+    rw [Diffeomorph.coe_trans]
+    exact mfderiv_comp q (ι.contMDiff.mdifferentiableAt (by simp))
+      (Φ.contMDiff.mdifferentiableAt (by simp))
+  rw [hd]
+  rfl
+
 theorem Diffeomorph.pullbackMetricCross_refl
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :

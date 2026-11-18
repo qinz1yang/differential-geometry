@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
+public import DifferentialGeometry.Geometry.Curvature.Metric.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

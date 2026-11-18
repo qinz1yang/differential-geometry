@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfComparisonAndEventTransport
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Family.WindowComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
 
@@ -89,7 +90,7 @@ theorem hrightE_of_window (M : PrescribedCuspMeridianTop cores) :
       have h2 := (hcs p w).2
       rw [hGι, hG₀] at h2
       exact h2
-    rw [← pullbackMetricCross_trans_inner, Diffeomorph.pullbackMetricCross_inner] at key
+    rw [← Diffeomorph.pullbackMetricCross_trans_inner, Diffeomorph.pullbackMetricCross_inner] at key
     exact key
 
 end Discharge

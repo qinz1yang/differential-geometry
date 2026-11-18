@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaComparison
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 public import DifferentialGeometry.Topology.Order.FiniteIntervalCountable
 
@@ -56,29 +57,6 @@ theorem exists_smooth_minimizer (M : PrescribedCuspMeridianTop cores) (tmin : �
     hrange).symm
 
 end Minimizer
-
-section Transport
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X] [T2Space X]
-  {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ, E) ∞ Y]
-
-theorem pullbackMetricCross_trans_inner (h : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
-    (Φ : X ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ X) (ι : X ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ Y) (q : X)
-    (w w' : TangentSpace 𝓘(ℝ, E) q) :
-    (Diffeomorph.pullbackMetricCross h (Φ.trans ι)).inner q w w' =
-      (Diffeomorph.pullbackMetricCross h ι).inner (Φ q)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q w) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q w') := by
-  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner]
-  have hd : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.trans ι) q =
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ι (Φ q)).comp (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ q) := by
-    rw [Diffeomorph.coe_trans]
-    exact mfderiv_comp q (ι.contMDiff.mdifferentiableAt (by simp))
-      (Φ.contMDiff.mdifferentiableAt (by simp))
-  rw [hd]
-  rfl
-
-end Transport
 
 section Window
 
@@ -142,7 +120,7 @@ theorem ht_left_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
     rw [← hγι θ, ← hψ, ψ.symm_apply_apply]
   · intro p _ w
     have key := hcs (ψ.symm p) (mfderiv (𝓡 3) (𝓡 3) ψ.symm p w)
-    rw [hG₀, hGι, ← pullbackMetricCross_trans_inner] at key
+    rw [hG₀, hGι, ← Diffeomorph.pullbackMetricCross_trans_inner] at key
     have hgs : Diffeomorph.pullbackMetricCross
         (Diffeomorph.pullbackMetricCross (postMetric O s) ψ) ψ.symm = postMetric O s :=
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl

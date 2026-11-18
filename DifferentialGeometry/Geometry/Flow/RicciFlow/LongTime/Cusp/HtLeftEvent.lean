@@ -18,31 +18,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-section Window
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ∞ X]
-  {Y : Type*} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℝ, E) ∞ Y]
-
-theorem tpw_of_window_compact {D : Type*} [TopologicalSpace D]
-    (gX : SmoothRiemannianMetric 𝓘(ℝ, E) X) (gY : SmoothRiemannianMetric 𝓘(ℝ, E) Y)
-    {ι : D → X} (hι : Topology.IsOpenEmbedding ι) {φ : X → Y}
-    (hφ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ (range ι)) {W₀ : Set X} {W₁ : Set Y}
-    (hW : MapsTo φ (W₀ ∩ range ι) W₁) {KD : Set D} {c : ℝ}
-    (hmet : ∀ p ∈ ι '' KD, ∀ w : TangentSpace 𝓘(ℝ, E) p,
-      gY.inner (φ p) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ p w) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ p w) ≤
-        c * gX.inner p w w) :
-    IsOpen (ι '' interior KD) ∧ ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ (ι '' interior KD) ∧
-      MapsTo φ (ι '' interior KD ∩ W₀) W₁ ∧
-      ∀ p ∈ ι '' interior KD, ∀ w : TangentSpace 𝓘(ℝ, E) p,
-        gY.inner (φ p) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ p w) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ p w) ≤
-          c * gX.inner p w w :=
-  ⟨hι.isOpenMap _ isOpen_interior, hφ.mono (image_subset_range _ _),
-    fun _ hp => hW ⟨hp.2, image_subset_range _ _ hp.1⟩,
-    fun p hp => hmet p (image_mono interior_subset hp)⟩
-
-end Window
-
 section Top
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}

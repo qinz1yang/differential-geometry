@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutPieces
+public import DifferentialGeometry.Topology.Maps.EmbeddingFactorization
 public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 
 @[expose] public section
@@ -59,7 +60,7 @@ theorem ports_incompressible_of_decomposition_presentation (L : LateCutFamily F 
       have hc0 := hi0 (port_m 1).val (port_m 1).2
       exact Set.disjoint_left.mp (range_coreMap_disjoint L j hj hne) ⟨c, hc⟩ hc0
     subst hii
-    obtain ⟨ψ, hψ⟩ := exists_lift (coreMap L j hj (L.port j hj ⟨C, j'⟩).1)
+    obtain ⟨ψ, hψ⟩ := exists_lift_of_isEmbedding (coreMap L j hj (L.port j hj ⟨C, j'⟩).1)
       (coreMap_isEmbedding L j hj _)
       ⟨fun z : (componentCarrier G.cutCarrier G.components i).Carrier => psi L j C z.val,
         (psi L j C).continuous.comp continuous_subtype_val⟩

@@ -13,14 +13,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem classify {Y : Type*} [TopologicalSpace Y] {n : ℕ} (U Cl : Fin n → Set Y)
-    (hUo : ∀ i, IsOpen (U i)) (hUd : Pairwise fun i j => Disjoint (U i) (U j))
-    (hCc : ∀ i, IsClosed (Cl i)) (hUC : ∀ i, U i ⊆ Cl i) (X : Set Y)
-    (hX : IsPreconnected X) (hne : X.Nonempty) (hB : ∀ i, Disjoint X (Cl i \ U i)) :
-    (∃ i, X ⊆ U i) ∨ X ⊆ (⋃ i, Cl i)ᶜ :=
-  DifferentialGeometry.Topology.IsPreconnected.subset_piece_or_subset_compl_iUnion
-    U Cl hUo hUd hCc hUC X hX hne hB
-
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
