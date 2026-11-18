@@ -16896,8 +16896,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Separat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCollarRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierRecentering
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialReturnComponent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticQuarterBand
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticSlabCapture
@@ -17734,7 +17732,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWitnessDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CapCurvatureAction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistanceNormalized
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CompactWindowClassification
@@ -17796,7 +17793,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.N
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNaturality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionScaling
@@ -17936,7 +17932,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapW
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowStandardComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappedChildPi1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapturedCapClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartPointPushing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
@@ -17946,7 +17941,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Chil
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierStarCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonCanonicalSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonCompactSupport
@@ -18019,7 +18013,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreComponentCount
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreHalfSpaceModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutNeckPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
@@ -18045,7 +18038,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Deep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransportHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollarSide
@@ -21971,6 +21963,8 @@ public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 public import DifferentialGeometry.Geometry.Neck.SpatialRestrictionSections
 public import DifferentialGeometry.Geometry.Neck.SpatialReturn
 public import DifferentialGeometry.Geometry.Neck.SpatialReturnAnnulus
+public import DifferentialGeometry.Geometry.Neck.SpatialReturnComponent
+public import DifferentialGeometry.Geometry.Neck.SpatialScalarEscape
 public import DifferentialGeometry.Geometry.Neck.SpatialSectionCurvature
 public import DifferentialGeometry.Geometry.Neck.SpatialSlabReturn
 public import DifferentialGeometry.Geometry.Neck.SpatialSourceBounds
@@ -21979,11 +21973,13 @@ public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Geometry.Neck.SpatialUnitBandReturn
 public import DifferentialGeometry.Geometry.Neck.SphericalRegionFilling
 public import DifferentialGeometry.Geometry.Neck.Stability
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseMap
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionDomination
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
 public import DifferentialGeometry.Geometry.Neck.StandardCap.MarkedWindow
+public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBounds
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
@@ -31309,10 +31305,14 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFinite
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCappingSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedSmoothCutCapTransition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSystem
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappedChildPi1
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierStarCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDescendants
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCoreComponentCount
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreCollarImmersion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreCollarToInterior

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -325,7 +325,7 @@ theorem exists_normalizedDatum_modelWindow_error_lt
             (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)))
           (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow (D + 1))) (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow (D + 1))) <
           ENNReal.ofReal ε := by
-  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
+  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA D hD.le m ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro δ hδ hδle

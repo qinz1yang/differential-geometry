@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingCurvatureJets
@@ -40,7 +40,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
   have hC (j : ℕ) : 0 < C j := by dsimp only [C]; linarith [hK j]
   refine ⟨C, hC, ?_⟩
   intro A hA m
-  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
+  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA 0 le_rfl (m + 2) (1 / 2) (by norm_num)
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro δ hδ hδle

@@ -68,7 +68,7 @@ theorem exists_wideModel_request_threshold (A : ℝ) (hA : 0 < A) (P : StaticReq
           (wideModelMap_isSmoothEmbedding (inv_pos.mpr d.precision_pos)).isEmbedding.injective
           (adjunctionCell (radialCapBoundary transitionEnd_pos)
             (retainedBoundary (inv_pos.mpr d.precision_pos)) WideStaticRequests.capTip) := by
-  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
+  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA P.radius P.radius_pos.le P.order P.error P.error_pos
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro δ hδ hle

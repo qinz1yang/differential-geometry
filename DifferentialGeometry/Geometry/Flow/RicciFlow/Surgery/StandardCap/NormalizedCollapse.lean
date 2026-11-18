@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
 public import DifferentialGeometry.Topology.MetricSpace.Variation

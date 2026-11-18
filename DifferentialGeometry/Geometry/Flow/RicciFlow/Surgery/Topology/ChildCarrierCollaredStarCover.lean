@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierStarCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierStarCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
@@ -16,6 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Topology
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff ContinuousMap
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

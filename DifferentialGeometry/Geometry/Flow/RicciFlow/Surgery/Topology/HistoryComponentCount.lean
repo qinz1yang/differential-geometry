@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreComponentCount
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCoreComponentCount
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapEventWitnesses
 public import DifferentialGeometry.Topology.Connected.Sum
 public import DifferentialGeometry.Analysis.Estimates.Telescoping

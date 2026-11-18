@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
+public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 

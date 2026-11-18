@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 public import DifferentialGeometry.Geometry.Curvature.PositiveStability
 public import DifferentialGeometry.Geometry.Curvature.SectionalOperator
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -50,7 +50,7 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
     exact StandardCap.sectionalCurvature_pos (lt_of_le_of_lt hx hr)
   obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn StandardCap.metric hK hpos
   obtain ⟨δ₀, hδ₀, hδ₀half, hmod⟩ :=
-    exists_normalizedDatum_insertedMetric_ball_error_lt A hA 0 (by norm_num) 2 ε hε
+    DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt A hA 0 (by norm_num) 2 ε hε
   refine ⟨δ₀, hδ₀, hδ₀half, ?_⟩
   intro δ hδ hδle
   obtain ⟨hAB, _, hb⟩ := hmod δ hδ hδle

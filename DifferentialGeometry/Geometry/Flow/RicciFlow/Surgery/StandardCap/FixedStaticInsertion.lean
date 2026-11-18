@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.I
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WideStaticRequests
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
@@ -207,7 +207,7 @@ private theorem fixedStaticInsertion_wholeCap_metric_domination (A : ℝ) (hA : 
           2 * StandardCap.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v) := by
-  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
+  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA 0 (by norm_num) 0 (1 / 2) (by norm_num)
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro δ hδ hle

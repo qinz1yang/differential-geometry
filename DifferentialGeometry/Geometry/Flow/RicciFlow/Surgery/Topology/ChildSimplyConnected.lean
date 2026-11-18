@@ -14,6 +14,7 @@ import all Mathlib.Tactic.NormNum.Result
 noncomputable section
 
 open Set
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

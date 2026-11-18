@@ -51,8 +51,9 @@ noncomputable section
 open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev NormalizedInsertionNorm.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -140,4 +141,4 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_lt
   exact (hb δ hAB hDB k hmk g x₀ d).trans
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr herr)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Descendants
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDescendants
 
 @[expose] public section
 

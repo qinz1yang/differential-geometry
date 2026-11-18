@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionNorm
+public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionVolume
 public import DifferentialGeometry.Geometry.Neck.Orientation
 import all Mathlib.Algebra.Group.Basic
@@ -90,7 +90,7 @@ theorem exists_wholeCap_metric_domination (A : ℝ) (hA : 0 < A) :
           2 * StandardCap.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : WholeCapDomination.Cap → WholeCapDomination.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : WholeCapDomination.Cap → WholeCapDomination.E3) x v) := by
-  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
+  obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA 0 (by norm_num) 0 (1 / 2) (by norm_num)
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro δ hδ hle

@@ -17,8 +17,9 @@ open Bundle Set Manifold TopologicalSpace MeasureTheory Filter DifferentialGeome
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff InnerProductSpace Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 abbrev CollapseDomination.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : CollapseDomination.E3) 1
 abbrev CollapseDomination.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
@@ -164,4 +165,4 @@ theorem collapseMap_eVariationOn_le_of_cylinder_lower {A B η : ℝ}
   exact Real.sqrt_le_sqrt
     (collapseMap_inner_le_of_cylinder_lower hA hAB hη g q hq v (hlower q v))
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
