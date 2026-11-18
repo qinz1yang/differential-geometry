@@ -38,52 +38,6 @@ private local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
-private theorem isPoincareStandard_component_of_capCore_union_cap
-    {K : Set N.Carrier} (cap : CapCore K) (b : T.Boundary)
-    (c : ConnectedComponents N.Carrier)
-    (hcover : K ∪ range (C.cap b) = N.componentSet c) :
-    isPoincareStandard (N.component c).Carrier := by
-  let U := N.componentOpen c
-  have hKU : K ⊆ U := by
-    intro x hx
-    change x ∈ N.componentSet c
-    rw [← hcover]
-    exact Or.inl hx
-  have hfU (x : ClosedCell 3) : C.cap b x ∈ U := by
-    change C.cap b x ∈ N.componentSet c
-    rw [← hcover]
-    exact Or.inr (mem_range_self x)
-  obtain ⟨capU⟩ := DifferentialGeometry.Geometry.Neck.CapCore.nonempty_preimage_open cap U hKU
-  let f : ClosedCell 3 → U := fun x => ⟨C.cap b x, hfU x⟩
-  have hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f := by
-    apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph
-      (I := 𝓡∂ 3) (J := 𝓡 3) (N := U) (g := f)
-      (DifferentialGeometry.isLocalDiffeomorph_subtype_val U) (C.cap_embedding b)
-      ((C.cap b).continuous.subtype_mk hfU)
-    intro x
-    rfl
-  obtain ⟨B, hB, hBf⟩ := Manifold.exists_partialDiffeomorph_extension_closedCell f hf
-  have hBimage : B '' Metric.closedBall (0 : ThreeSpace) 1 = range f := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, mem_closedBall_zero_iff.mp hx⟩, (hBf _).symm⟩
-    · rintro ⟨x, rfl⟩
-      exact ⟨x.val, mem_closedBall_zero_iff.mpr x.property, hBf x⟩
-  have hcov : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪
-      (Subtype.val ⁻¹' K : Set U) = univ := by
-    rw [hBimage]
-    apply eq_univ_of_forall
-    intro y
-    have hy : y.val ∈ K ∪ range (C.cap b) := by
-      rw [hcover]
-      exact y.property
-    rcases hy with hy | ⟨x, hx⟩
-    · exact Or.inr hy
-    · exact Or.inl ⟨x, Subtype.ext hx⟩
-  obtain ⟨W⟩ := nonempty_positiveComponent_of_ball_cap_cover B hB capU hcov
-  exact isPoincareStandard_of_positiveComponent W
-
 private theorem capCore_cap_and_frontier (b : T.Boundary) :
     Nonempty (CapCore (range (C.cap b))) ∧
       frontier (range (C.cap b)) = range (C.coreInclusion.comp (T.coreBoundarySphere b)) := by
