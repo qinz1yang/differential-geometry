@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingZeroSection
 import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
@@ -94,9 +95,6 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_half
   have h1 : y.2.val 0 < 1 := hy
   have h0 : 0 ≤ y.2.val 0 := y.2.2
   exact ⟨by linarith, by linarith⟩
-
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TwistedCover.zero_mem_signedCollarSource (t : Torus) : ((t, 0) : Torus × ℝ) ∈ signedCollarSource :=
-  ⟨by norm_num, by norm_num⟩
 
 end TwistedCover
 

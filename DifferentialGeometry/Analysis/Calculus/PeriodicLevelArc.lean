@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.Periodic
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
@@ -69,22 +70,16 @@ theorem isClosed_crossSet (hg : Continuous g) : IsClosed (crossSet g) := by
   rw [this]
   exact Real.isClosed_range_intCast.preimage hg
 
-theorem crossSet_add_int (hper : ∀ t, g (t + 1) = g t) (t : ℝ) (m : ℤ) :
-    g (t + m) = g t := by
-  have hp : Function.Periodic g 1 := hper
-  have := hp.int_mul m t
-  rwa [mul_one] at this
-
 theorem IsUpperArc.shift (hper : ∀ t, g (t + 1) = g t) {a b : ℝ} (h : IsUpperArc g a b)
     (m : ℤ) : IsUpperArc g (a + m) (b + m) := by
   refine ⟨by linarith [h.lt], ?_, ?_, ?_⟩
   · obtain ⟨k, hk⟩ := h.level
-    exact ⟨k, by rw [crossSet_add_int hper, hk]⟩
-  · rw [crossSet_add_int hper, crossSet_add_int hper, h.same]
+    exact ⟨k, by rw [periodic_int_of_add_one hper, hk]⟩
+  · rw [periodic_int_of_add_one hper, periodic_int_of_add_one hper, h.same]
   · intro t ht
     have ht' : t - m ∈ Ioo a b := ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have := h.between (t - m) ht'
-    rw [show t = (t - m) + m by ring, crossSet_add_int hper, crossSet_add_int hper]
+    rw [show t = (t - m) + m by ring, periodic_int_of_add_one hper, periodic_int_of_add_one hper]
     exact this
 
 theorem IsUpperArc.not_mem_crossSet {a b : ℝ} (h : IsUpperArc g a b) {t : ℝ}
@@ -115,7 +110,7 @@ theorem exists_upperArc (hg : Continuous g) (hper : ∀ t, g (t + 1) = g t)
     have h1 := hmax (show t - ⌊t⌋ ∈ Icc (0 : ℝ) 1 from
       ⟨by linarith [Int.floor_le t], by linarith [Int.lt_floor_add_one t]⟩)
     have h2 : g (t - ⌊t⌋) = g t := by
-      rw [show t - ⌊t⌋ = t + ((-⌊t⌋ : ℤ) : ℝ) by push_cast; ring, crossSet_add_int hper]
+      rw [show t - ⌊t⌋ = t + ((-⌊t⌋ : ℤ) : ℝ) by push_cast; ring, periodic_int_of_add_one hper]
     rw [← h2]
     exact h1
   set K : ℤ := ⌊g tm⌋ with hKdef
@@ -137,7 +132,7 @@ theorem exists_upperArc (hg : Continuous g) (hper : ∀ t, g (t + 1) = g t)
       exact htr tm ⟨K, heq.symm⟩ hloc.deriv_eq_zero
     · exact hlt
   obtain ⟨u₀, hu₀⟩ := hKatt
-  have hshift (u : ℝ) (m : ℤ) : g (u + m) = g u := crossSet_add_int hper u m
+  have hshift (u : ℝ) (m : ℤ) : g (u + m) = g u := periodic_int_of_add_one hper u m
   set A := {u | u ≤ tm ∧ g u ≤ K}
   have hAne : A.Nonempty := by
     refine ⟨u₀ + ((-⌈u₀ - tm⌉ : ℤ) : ℝ), ?_, ?_⟩

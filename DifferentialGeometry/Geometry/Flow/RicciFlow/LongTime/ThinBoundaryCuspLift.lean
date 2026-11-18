@@ -161,7 +161,7 @@ theorem phi_imm
       ((D.truncation x.1.1).cuspMap x.1.2 p)) := by
     exact (((isLocalDiffeomorphAt_map ht x.1.1 hy).mfderivToContinuousLinearEquiv (by simp))).injective
   intro a b hab
-  exact cuspMap_immersion (D.truncation x.1.1) x.1.2 p
+  exact injective_mfderiv_cuspMap (D.truncation x.1.1) x.1.2 p
     (hinjf ((hder a).trans (hab.trans (hder b).symm)))
 
 end Producer

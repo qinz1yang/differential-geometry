@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
@@ -48,10 +49,6 @@ section Interior
 variable {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbolicModel.{u}}
   (T : HyperbolicTruncation H) (i : Fin T.count)
 
-theorem cuspMap_immersion (x : CuspHalfSpace) :
-    Function.Injective (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) x) :=
-  ((T.cuspEmbedding i).isImmersion.isImmersionAt x).mfderiv_injective (by simp)
-
 def cuspInteriorMap : cuspInterior → H.Carrier := fun x => T.cuspMap i x
 
 theorem contMDiff_cuspInteriorMap :
@@ -67,7 +64,7 @@ theorem mfderiv_cuspInteriorMap (x : cuspInterior) (v : TangentSpace halfCollarM
 theorem cuspInteriorMap_immersion (x : cuspInterior) :
     Function.Injective (mfderiv halfCollarModel (𝓡 3) (cuspInteriorMap T i) x) := by
   intro v w h
-  exact cuspMap_immersion T i x
+  exact injective_mfderiv_cuspMap T i x
     ((mfderiv_cuspInteriorMap T i x v).symm.trans (h.trans (mfderiv_cuspInteriorMap T i x w)))
 
 theorem cuspInteriorMap_injective : Function.Injective (cuspInteriorMap T i) :=
@@ -139,7 +136,7 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
     have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) y :=
       (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     rw [mfderiv_comp y hfd hφd] at h
-    exact cuspMap_immersion T i y (himm _ hyU h)
+    exact injective_mfderiv_cuspMap T i y (himm _ hyU h)
   rw [Metric.Pullback.rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) cuspInterior hfe
     himme k x]
   have hfV : ContMDiffOn (𝓡 3) W.model ∞ f V := hf.mono hVU

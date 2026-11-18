@@ -49,7 +49,7 @@ def CuspEmbedding.ofTruncation {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbo
       have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) p :=
         (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
       rw [mfderiv_comp p hfd hφd] at h
-      exact cuspMap_immersion T i p (himm _ hyU h))
+      exact injective_mfderiv_cuspMap T i p (himm _ hyU h))
     hslice hX (cuspMetricErrorBound_of_H T i g K δ f Uo hrange hf himm herr)
 
 end DifferentialGeometry.Geometry.Collapse

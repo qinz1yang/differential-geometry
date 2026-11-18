@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingZeroSection
 public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
 public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import Mathlib.RingTheory.Etale.Weakly
@@ -42,9 +43,6 @@ end OpenCover
 
 section Collar
 
-theorem zero_mem_signedCollarSource (t : Torus) : (t, (0 : ℝ)) ∈ signedCollarSource :=
-  ⟨by norm_num, by norm_num⟩
-
 theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ}
     (hp : p ∈ signedCollarSource) : (p.1, (τ : ℝ) * p.2) ∈ signedCollarSource := by
   obtain ⟨h1, h2⟩ := hp
@@ -55,7 +53,7 @@ theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ}
   · constructor <;> nlinarith
 
 def signedCollarCore : C(Torus, signedCollarSource) :=
-  ⟨fun t => ⟨(t, 0), zero_mem_signedCollarSource t⟩, by fun_prop⟩
+  ⟨fun t => ⟨(t, 0), TwistedCover.zero_mem_signedCollarSource t⟩, by fun_prop⟩
 
 def signedCollarProjection : C(signedCollarSource, Torus) :=
   ⟨fun p => p.1.1, by fun_prop⟩
@@ -92,7 +90,7 @@ theorem isOpen_seamCollar : IsOpen (G.seamCollar j) := (G.seam j).open_target
 def seamTorus : C(Torus, W.Carrier) where
   toFun t := G.seam j (t, 0)
   continuous_toFun := (G.continuousOn_seam j).comp_continuous (by fun_prop)
-    fun t => G.mem_seam_source j (zero_mem_signedCollarSource t)
+    fun t => G.mem_seam_source j (TwistedCover.zero_mem_signedCollarSource t)
 
 theorem seamTorus_apply (t : Torus) : G.seamTorus j t = G.seam j (t, 0) := rfl
 
@@ -107,7 +105,7 @@ theorem seamTorus_eq_cutMap_right (t : Torus) :
   rfl
 
 theorem seamTorus_mem_seamCollar (t : Torus) : G.seamTorus j t ∈ G.seamCollar j :=
-  (G.seam j).map_source' (G.mem_seam_source j (zero_mem_signedCollarSource t))
+  (G.seam j).map_source' (G.mem_seam_source j (TwistedCover.zero_mem_signedCollarSource t))
 
 def seamTorusIn (S : Set W.Carrier) (hS : G.seamCollar j ⊆ S) : C(Torus, S) :=
   ⟨fun t => ⟨G.seamTorus j t, hS (G.seamTorus_mem_seamCollar j t)⟩,
@@ -123,7 +121,7 @@ theorem bijective_seamTorusIn (S : Set W.Carrier) (hS : S = G.seamCollar j) (t :
     ((Homeomorph.setCongr hS).toHomotopyEquiv.trans (G.seamCollarHomotopyEquiv j)) _
     (fun s => ?_) t
   change ((G.seam j).toPartialEquiv.symm (G.seam j (s, 0))).1 = s
-  rw [(G.seam j).toPartialEquiv.left_inv (G.mem_seam_source j (zero_mem_signedCollarSource s))]
+  rw [(G.seam j).toPartialEquiv.left_inv (G.mem_seam_source j (TwistedCover.zero_mem_signedCollarSource s))]
 
 def seamSurface : Set W.Carrier := Set.range (G.seamTorus j)
 
@@ -137,7 +135,7 @@ private theorem snd_eq_zero_of_mem_seamSurface {p : Torus × ℝ} (hp : p ∈ si
     (h : G.seam j p ∈ G.seamSurface j) : p.2 = 0 := by
   obtain ⟨t, ht⟩ := h
   rw [← (G.seam j).toPartialEquiv.injOn
-    (G.mem_seam_source j (zero_mem_signedCollarSource t)) (G.mem_seam_source j hp) ht]
+    (G.mem_seam_source j (TwistedCover.zero_mem_signedCollarSource t)) (G.mem_seam_source j hp) ht]
 
 theorem prod_univ_Ioo_subset_signedCollarSource {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
     (Set.univ : Set Torus) ×ˢ Set.Ioo a b ⊆ signedCollarSource :=

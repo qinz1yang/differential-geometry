@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeGraph
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
 
 @[expose] public section
 
@@ -50,21 +51,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (i : Fin G.components.count)
 
-theorem pathConnectedSpace_piece' : PathConnectedSpace (G.components.piece i) := by
-  have := Manifold.locallyPathConnectedSpace_of_modelWithCorners (M := G.cutCarrier.Carrier)
-    G.cutCarrier.model
-  have hc : IsConnected (G.components.piece i : Set G.cutCarrier.Carrier) :=
-    isConnected_iff_connectedSpace.mpr (G.components.connected i)
-  exact isPathConnected_iff_pathConnectedSpace.mp
-    ((G.components.piece i).isOpen.isConnected_iff_isPathConnected.mp hc)
-
 theorem freelyIndecomposable_piece_of_interior
     (y : G.cutCarrier.pieceInterior (G.components.piece i))
     (h : DifferentialGeometry.GroupTheory.FreelyIndecomposable
       (FundamentalGroup (G.cutCarrier.pieceInterior (G.components.piece i)) y))
     (x : G.components.piece i) :
     DifferentialGeometry.GroupTheory.FreelyIndecomposable (FundamentalGroup (G.components.piece i) x) := by
-  have := G.pathConnectedSpace_piece' i
+  have := G.pathConnectedSpace_piece i
   have hy : DifferentialGeometry.GroupTheory.FreelyIndecomposable
       (FundamentalGroup (G.components.piece i) (G.pieceInteriorToPiece i y)) :=
     h.of_mulEquiv (MulEquiv.ofBijective _ (G.bijective_pieceInteriorToPiece i y))
@@ -73,7 +66,7 @@ theorem freelyIndecomposable_piece_of_interior
 theorem not_isCyclic_piece_of_port (hports : (G.pieceBoundaryTori i).incompressible)
     (m : Fin (Fintype.card (G.OwnedSide i))) (x : G.components.piece i) :
     ¬ IsCyclic (FundamentalGroup (G.components.piece i) x) := by
-  have := G.pathConnectedSpace_piece' i
+  have := G.pathConnectedSpace_piece i
   let t : Torus := (1, 1)
   have hnc : ¬ IsCyclic (FundamentalGroup (G.components.piece i)
       ((G.pieceBoundaryTori i).boundaryMap m t)) :=

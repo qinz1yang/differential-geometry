@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
@@ -358,11 +359,6 @@ theorem isPreconnected_openTarget : IsPreconnected σ.openTarget := by
   · rw [norm_neg]
     norm_num
 
-theorem cos_θ₁_lt_one' : Real.cos σ.θ₁ < 1 := by
-  have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [σ.θ₁_le, Real.pi_pos])
-    σ.θ₁_pos
-  rwa [Real.cos_zero] at this
-
 theorem cos_θ₂_lt_one (h : 0 < σ.θ₂) : Real.cos σ.θ₂ < 1 := by
   have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [σ.θ₂_le, Real.pi_pos]) h
   rwa [Real.cos_zero] at this
@@ -391,7 +387,7 @@ theorem im_pos_of_truncation {z : ℂ} {δ : ℝ} (hδ : 0 < δ) (h0 : 0 ≤ z.i
   change 0 ≤ σ.width - z.re at h1'
   change 0 ≤ (z.re - σ.centre) ^ 2 + z.im ^ 2 - 1 / 16 at h2'
   rw [← h] at h2'
-  have hc1 := σ.cos_θ₁_lt_one'
+  have hc1 := σ.cos_θ₁_lt_one
   have hW := σ.width_sub_centre
   have hcq := σ.centre_le_quarter
   have hs1 : z.re - σ.centre < 1 / 4 := by linarith
@@ -649,7 +645,7 @@ theorem wallZeroPt_mem {y : ℝ} (hy : Real.sin σ.θ₂ / 4 ≤ y) (hy0 : 0 < y
 theorem arcPt_sq_lt {x : ℝ} (hx0 : 0 ≤ x) (hxW : x ≤ σ.width) (hpos : 0 < x ∨ 0 < σ.θ₂) :
     (x - σ.centre) ^ 2 < 1 / 16 := by
   have hW := σ.width_sub_centre
-  have hc1 := σ.cos_θ₁_lt_one'
+  have hc1 := σ.cos_θ₁_lt_one
   have hcq := σ.centre_le_quarter
   have hcn := σ.centre_nonneg
   have h1 : x - σ.centre < 1 / 4 := by linarith

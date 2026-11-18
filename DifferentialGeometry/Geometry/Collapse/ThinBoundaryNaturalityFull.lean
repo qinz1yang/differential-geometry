@@ -48,7 +48,7 @@ theorem rawNorm_eq_all (g : SmoothRiemannianMetric W.model W.Carrier)
     have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) y :=
       (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     rw [mfderiv_comp y hfd hφd] at h
-    exact cuspMap_immersion T i y (himm _ hyU h)
+    exact injective_mfderiv_cuspMap T i y (himm _ hyU h)
   have hcusp := fun x : DifferentialGeometry.Geometry.Hyperbolic.cuspDomainOpens =>
     Metric.Pullback.rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) DifferentialGeometry.Geometry.Hyperbolic.cuspDomainOpens hfe
       himme k x
