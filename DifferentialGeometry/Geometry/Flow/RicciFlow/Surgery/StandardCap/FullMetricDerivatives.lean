@@ -36,8 +36,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev JetGE3 := EuclideanSpace ℝ (Fin 3)
-local instance instChartedSpaceFullMetricDerivatives {B : ℝ} {hB : 0 < B} : ChartedSpace JetGE3 (InsertionQuotient hB) :=
+local instance instChartedSpaceFullMetricDerivatives {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance FullMetricDerivatives.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -72,7 +71,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 
 theorem finiteFullPreparedMetric_witness_curvature_jets (b : JetGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace JetGE3 JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ JetGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space JetGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -82,7 +81,7 @@ theorem finiteFullPreparedMetric_witness_curvature_jets (b : JetGB) :
           Real.sqrt (normSq0S (w b).data.outMetric q (4 + j)
             (iterCov (w b).data.outMetric 4 (metricRm04 (w b).data.outMetric) j q)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace JetGE3 JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ JetGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space JetGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -97,7 +96,7 @@ theorem finiteFullPreparedMetric_witness_curvature_jets (b : JetGB) :
 theorem finiteFullPreparedMetric_cap_derivatives {C : ℕ → ℝ}
     (hw : ∀ b : JetGB, StaticInsertionAdditionalProperties C (w b)) (b : JetGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace JetGE3 JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ JetGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space JetGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -106,7 +105,7 @@ theorem finiteFullPreparedMetric_cap_derivatives {C : ℕ → ℝ}
         (iterCov gRet 4 (metricRm04 gRet) j (finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b q))) ≤
           C j * (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) ^ (1 + (j : ℝ) / 2) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace JetGE3 JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) JetGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ JetGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space JetGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only

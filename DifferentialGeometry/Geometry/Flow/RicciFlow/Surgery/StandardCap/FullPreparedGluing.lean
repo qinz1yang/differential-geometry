@@ -29,8 +29,7 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullPreparedGluing.FullGE3 := EuclideanSpace ℝ (Fin 3)
-local instance instChartedSpaceFullPreparedGluing {B : ℝ} {hB : 0 < B} : ChartedSpace FullPreparedGluing.FullGE3 (InsertionQuotient hB) :=
+local instance instChartedSpaceFullPreparedGluing {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldFullPreparedGluing {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -64,11 +63,11 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 
 def finiteFullPreparedMetric :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullPreparedGluing.FullGE3 FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     SmoothRiemannianMetric (𝓡 3) FullGRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullPreparedGluing.FullGE3 FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   exact finiteGluedMetric I hδ f hf hdisj hs U g R hRet
     (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)
@@ -77,7 +76,7 @@ def finiteFullPreparedMetric :
 
 theorem finiteFullPreparedMetric_witness_inner (b : FullGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullPreparedGluing.FullGE3 FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     ∀ (q : InsertionQuotient (inv_pos.mpr (d b).precision_pos)) (v z : TangentSpace (𝓡 3) q),
       (finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w).inner
@@ -86,7 +85,7 @@ theorem finiteFullPreparedMetric_witness_inner (b : FullGB) :
         (mfderiv (𝓡 3) (𝓡 3) (finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b) q z) =
           (w b).data.outMetric.inner q v z := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullPreparedGluing.FullGE3 FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space FullGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   dsimp only
@@ -105,7 +104,7 @@ theorem finiteFullPreparedMetric_original_inner (p : coreInteriorDomain f)
     (hp : (⟨p.val, interior_subset p.property⟩ : cutCore f) ∈ retainedCore f R)
     (v z : TangentSpace I p) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullPreparedGluing.FullGE3 FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     (finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w).inner
       (Opens.inclusion inf_le_left (finiteRetainedInteriorImage transitionEnd_pos hδ f hf hdisj R p hp))
@@ -113,7 +112,7 @@ theorem finiteFullPreparedMetric_original_inner (p : coreInteriorDomain f)
       (mfderiv I (𝓡 3) (finiteCoreInteriorMap transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) p z) =
         g.inner ⟨p.val, hRet hp⟩ v z := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullPreparedGluing.FullGE3 FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   exact finiteGluedMetric_original_inner I hδ f hf hdisj hs U g R hRet
     (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)

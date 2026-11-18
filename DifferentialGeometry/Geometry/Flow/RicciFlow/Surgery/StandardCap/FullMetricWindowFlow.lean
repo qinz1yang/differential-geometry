@@ -47,8 +47,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullMetricWindowFlow.ModelGE3 := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricWindowFlow.ModelGE3 (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -83,7 +82,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSpace M]
     (b : ModelGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricWindowFlow.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace ModelGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -101,18 +100,18 @@ theorem finiteFullPreparedMetric_exists_window_pullback_solution [SigmaCompactSp
           (L.base.metric t).inner x v z = (S.base.metric t).inner (Φ x)
             (mfderiv (𝓡 3) (𝓡 3) Φ x v) (mfderiv (𝓡 3) (𝓡 3) Φ x z)) ∧
         (∀ J : Set ℝ,
-          (∀ (p : ModelGRet) (i j : Fin (Module.finrank ℝ FullMetricWindowFlow.ModelGE3)),
+          (∀ (p : ModelGRet) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × ModelGRet =>
                 DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric q.1) p q.2 i j)
-              (J ×ˢ (trivializationAt FullMetricWindowFlow.ModelGE3 (TangentSpace (𝓡 3)) p).baseSet)) →
-          ∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ FullMetricWindowFlow.ModelGE3)),
+              (J ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) →
+          ∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
                 DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
-              (J ×ˢ (trivializationAt FullMetricWindowFlow.ModelGE3 (TangentSpace (𝓡 3)) p).baseSet)) := by
+              (J ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullMetricWindowFlow.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace ModelGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj

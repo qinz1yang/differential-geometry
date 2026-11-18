@@ -41,15 +41,14 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev SeamGE3 := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace SeamGE3 (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-abbrev SeamS2 := Metric.sphere (0 : SeamGE3) 1
+abbrev SeamS2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 private theorem fullMetricSeam_curvature_of_restriction
-    {Q₃ : Type*} [TopologicalSpace Q₃] [ChartedSpace SeamGE3 Q₃] [T2Space Q₃]
+    {Q₃ : Type*} [TopologicalSpace Q₃] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q₃] [T2Space Q₃]
     [IsManifold (𝓡 3) ∞ Q₃] (oldOpen newOpen : Opens Q₃) [SigmaCompactSpace oldOpen]
     (hOpen : oldOpen ≤ newOpen)
     (oldMetric : SmoothRiemannianMetric (𝓡 3) oldOpen)
@@ -109,13 +108,13 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 omit [SigmaCompactSpace M] in
 theorem finiteFullPreparedMetric_restrict_retainedInterior :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     (finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w).restrictOpenOfSubset inf_le_left =
       finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   apply SmoothRiemannianMetric.ext_inner
@@ -128,7 +127,7 @@ theorem finiteFullPreparedMetric_restrict_retainedInterior :
 
 theorem finiteFullPreparedMetric_curvature_retainedInterior :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -139,7 +138,7 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
             (metricAlgebraicCurvatureTensorAt gRet (Opens.inclusion inf_le_left q)) =
           leastCurvatureOperatorEigenvalueAt g (Ψ q) (metricAlgebraicCurvatureTensorAt g (Ψ q)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space SeamQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SecondCountableTopology H := I.secondCountableTopology
@@ -150,7 +149,7 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
     .of_continuous_injective_isOpenMap hlocal.contMDiff.continuous
       (injective_finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet) hlocal.isOpenMap
   let : SecondCountableTopology SeamOld := hi.isEmbedding.secondCountableTopology
-  let : LocallyCompactSpace SeamOld := ChartedSpace.locallyCompactSpace SeamGE3 SeamOld
+  let : LocallyCompactSpace SeamOld := ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) SeamOld
   let : SigmaCompactSpace SeamOld := inferInstance
   let old := finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -168,7 +167,7 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
 omit [SigmaCompactSpace M] in
 theorem finiteFullPreparedMetric_collar_comparison (b : SeamB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (c * precision b.val.1)⁻¹) :=
       halfClosedIntervalChartedSpace (inv_pos.mpr (d b).precision_pos)
@@ -182,7 +181,7 @@ theorem finiteFullPreparedMetric_collar_comparison (b : SeamB) :
       g.inner (Ψ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ q v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ q v) ≤
         gRet.inner (Φ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ q v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ q v)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   dsimp only
   have h := finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc

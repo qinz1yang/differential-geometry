@@ -20,8 +20,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullMetricInitialComparison.ModelGE3 := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricInitialComparison.ModelGE3 (InsertionQuotient hB) :=
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -111,7 +110,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
       [SigmaCompactSpace M] (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}), ε
         ≤ ε₀ → N + 2 ≤ m →
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricInitialComparison.ModelGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf
       i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective)
       hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -138,12 +137,12 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
             (L.base.metric t).inner x v z = (H.S.base.metric t).inner ((F ∘ (w b).window) x)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x v)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x z)) ∧
-          (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ FullMetricInitialComparison.ModelGE3)),
+          (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
                 DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2
                   i j)
-              (Icc 0 τ ×ˢ (trivializationAt FullMetricInitialComparison.ModelGE3 (TangentSpace (𝓡 3)) p).baseSet)) ∧
+              (Icc 0 τ ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) p).baseSet)) ∧
           ∀ S : StandardSolution, ∀ t ∈ Icc 0 τ,
             metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
               (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
@@ -158,7 +157,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
   intro E H M _ _ _ _ _ I _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A ε hA m w _ b heps hm
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FullMetricInitialComparison.ModelGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf
     i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective)
     hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
