@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonAttainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 
 @[expose] public section
 
@@ -60,12 +61,6 @@ theorem interiorSmoothDiskConst_isSignedWeaklyMonotoneTrace (q : Q) :
       (constantLoops q) :=
   ⟨id, continuous_id, Or.inl ⟨monotone_id, fun _ => rfl⟩, fun _ => rfl⟩
 
-omit [FiniteDimensional ℝ E] in
-theorem diskArea_le_of_lipschitzDisk_of_constantLoops (g : SmoothRiemannianMetric I Q) (q : Q)
-    (w : LipschitzDisk g) (hw : ∀ theta, w.map (diskBoundary theta) = constantLoops q theta) :
-    diskArea g (fun _ : Disk => q) ≤ diskArea g w.map :=
-  diskArea_const_le_diskCompetitor g q ⟨w, hw⟩
-
 theorem diskArea_le_of_smoothDisk_of_constantLoops
     [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (q : Q)
@@ -104,7 +99,7 @@ theorem hasConformalMinimizingInteriorDisk_constLoops_of_analytic
     hharm,
     interiorSmoothDiskConst_isSignedWeaklyMonotoneTrace q,
     hfinite,
-    fun w hw => diskArea_le_of_lipschitzDisk_of_constantLoops g q w hw,
+    fun w hw => DifferentialGeometry.Geometry.diskArea_le_of_lipschitzDisk_of_constantLoops g q w hw,
     fun w hw => diskArea_le_of_smoothDisk_of_constantLoops g q w hw⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

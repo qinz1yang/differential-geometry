@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
 public import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
 public import DifferentialGeometry.Topology.LoopSpace.Loops
@@ -100,5 +101,22 @@ theorem IsMorreyDisk.exists_pos_integral_energy_lt
     (diskMapEnergyDensity g (diskExtension u))
   rw [Real.norm_eq_abs] at hle
   exact ((le_abs_self _).trans hle).trans_lt (hbound a)
+
+section ConstantLoops
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem diskArea_le_of_lipschitzDisk_of_constantLoops
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
+    (g : SmoothRiemannianMetric I Q) (q : Q)
+    (w : LipschitzDisk g) (hw : ∀ theta, w.map (Measure.diskBoundary theta) = constantLoops q theta) :
+    diskArea g (fun _ : Disk => q) ≤ diskArea g w.map := by
+  let _ := hw
+  rw [diskArea_const g q]
+  exact diskArea_nonneg g w.map
+
+end ConstantLoops
 
 end DifferentialGeometry.Geometry

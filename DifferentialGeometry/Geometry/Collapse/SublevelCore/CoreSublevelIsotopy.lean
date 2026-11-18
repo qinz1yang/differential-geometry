@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.SublevelMetric
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import all Mathlib.Algebra.Group.Basic
@@ -83,56 +84,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem radial_sublevel_clauses (g : SmoothRiemannianMetric I M)
-    {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
-    (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
-    (hlip : LipschitzWith ε (fun x => η x - dist p x))
-    {W : Set M} (hW : IsOpen W) (hCW : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 → x ∈ W)
-    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
-    (hgrad : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 →
-      (1 - (ε : ℝ)) ^ 2 ≤
-        g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
-    {ρ : ℝ} (hρ : ρ ∈ Ioo (1 / 8 : ℝ) 3) :
-    IsClosed {x | η x ≤ ρ} ∧ {x | η x ≤ 1 / 8} ⊆ interior {x | η x ≤ ρ} ∧
-      {x | η x ≤ ρ} ⊆ {x | η x < 3} ∧
-      ∀ q ∈ frontier {x | η x ≤ ρ}, ∃ U : Set M, IsOpen U ∧ q ∈ U ∧ ∃ f : M → ℝ,
-        ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U ∧ {x | η x ≤ ρ} ∩ U = {x | f x ≤ 0} ∩ U ∧
-          mvfderiv (I := I) f q
-            ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
-              gradientFun (I := I) g η q) = 1 := by
-  have hη : Continuous η :=
-    (hlip.continuous.add (continuous_const.dist continuous_id)).congr
-      (fun x => sub_add_cancel (η x) (dist p x))
-  have hcl : IsClosed {x | η x ≤ ρ} := isClosed_le hη continuous_const
-  have hopen : IsOpen {x | η x < ρ} := isOpen_lt hη continuous_const
-  refine ⟨hcl, fun x hx => interior_maximal (fun y hy => le_of_lt hy) hopen
-    (lt_of_le_of_lt hx hρ.1), fun x hx => lt_of_le_of_lt hx hρ.2, ?_⟩
-  intro q hq
-  have hqle : η q ≤ ρ := hcl.frontier_subset hq
-  have hqge : ρ ≤ η q := by
-    by_contra h
-    exact hq.2 (interior_maximal (fun y hy => le_of_lt hy) hopen (lt_of_not_ge h))
-  have hqρ : η q = ρ := le_antisymm hqle hqge
-  have hqK : q ∈ η ⁻¹' Icc (1 / 8 : ℝ) 3 := by
-    change η q ∈ Icc (1 / 8 : ℝ) 3
-    rw [hqρ]
-    exact ⟨hρ.1.le, hρ.2.le⟩
-  have hann := radialBand_subset_annulus hclose he hqK
-  have hqW : q ∈ W := hCW q hann.1.le hann.2.le
-  refine ⟨W, hW, hqW, fun x => η x - ρ, hηW.sub contMDiffOn_const, ?_, ?_⟩
-  · ext x
-    simp only [mem_inter_iff, mem_ofPred_eq, sub_nonpos]
-  · have hηd : MDifferentiableAt I 𝓘(ℝ, ℝ) η q :=
-      (hηW.contMDiffAt (hW.mem_nhds hqW)).mdifferentiableAt (by simp)
-    have hm : 0 < 1 - (ε : ℝ) := sub_pos.mpr hε1
-    have hpos : 0 < g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q) :=
-      lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad q hann.1.le hann.2.le)
-    rw [mvfderiv_fun_sub hηd mdifferentiableAt_const, mvfderiv_const, sub_zero, map_smul,
-      ← inner_gradientFun (I := I) g η q, smul_eq_mul, inv_mul_cancel₀ hpos.ne']
-
 theorem exists_core_sublevel_isotopy_with_regular_boundary {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -190,7 +141,7 @@ theorem exists_core_sublevel_isotopy_with_regular_boundary {N : Type*} [Topologi
     exists_model_core_sublevel_isotopy gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1 he
       hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V hV hdef hZB hdir hmargin
   obtain ⟨j₁, hj₁⟩ := hHs.2.2.2.2
-  have hcl := radial_sublevel_clauses g hε1 he hclose hlip hW hCW hηW hgrad
+  have hcl := DifferentialGeometry.Geometry.Boundary.radial_sublevel_defining_functions g hε1 he hclose hlip hW hCW hηW hgrad
     one_mem_Ioo_oneEighth_three
   rw [← hj₁.2.2.2] at hcl
   exact ⟨Hs, hHs.1, hHs.2.1, hHs.2.2.1, hHs.2.2.2.1, j₁, hj₁.1, hj₁.2.1, hj₁.2.2.1,
@@ -365,7 +316,7 @@ theorem eventually_exists_core_sublevel_representation
   obtain ⟨j₁, hjrest⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j i) n (Hs 1)
     hSrest.2.1 (fun x hx => (hSrest.2.2 1 x hx).1) hn hHsrest.2.2.2.2
   exact ⟨j₁, hjrest.1.trans (hj i), hjrest.2.2.1, ⟨Hs 1, hjrest.2.1⟩, hjrest.2.2.2,
-    radial_sublevel_clauses (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad
+    DifferentialGeometry.Geometry.Boundary.radial_sublevel_defining_functions (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad
       one_mem_Ioo_oneEighth_three⟩
 
 end Sequence
