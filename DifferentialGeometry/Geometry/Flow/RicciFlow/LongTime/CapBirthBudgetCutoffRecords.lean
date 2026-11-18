@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetParabolicWindow
 
 @[expose] public section
@@ -14,12 +15,6 @@ open scoped Topology NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem window_two {c Tno Tn σ L R τ : ℝ} (hc : 0 < c) (hTn : Tno = c * Tn)
-    (h2c : 2 * c < Tno) (hroom : Tn - 1 ^ 2 / 2 ≤ σ - L ^ 2 / R) (hR1 : 1 ≤ R)
-    (hτ : c * (σ - L / R) ≤ τ) : Tno ≤ 2 * τ := by
-  exact DifferentialGeometry.Analysis.mul_le_two_mul_of_parabolic_window hc hTn h2c
-    (by simpa only [one_pow] using hroom) hR1 hτ
 
 theorem deltaRho_le_window_two {p : CutoffParameters} (hpc : SurgeryParamCompat p 2)
     {τ T : ℝ} (hτ0 : 0 ≤ τ) (hT0 : 0 ≤ T) (hw : T ≤ 2 * τ) :
@@ -54,7 +49,9 @@ theorem capBirthScaleBound_of_late_delta_records {P : OrientedThreeStage.{u}} {g
     have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
   have hw : Tno n ≤ 2 * τ :=
-    window_two (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
+    DifferentialGeometry.Analysis.mul_le_two_mul_of_parabolic_window (hc n) (hTno n)
+      (h2c n) (by simpa only [one_pow] using hroom n) hR1
+      ((le_max_right _ _).trans hi)
   have hlate := lateDelta_of_thr q hδq hCbpos
     (n := n) (t := τ) ((hT₀δ n).trans ((le_max_left _ _).trans hi))
   have hρT := q.neckRadius_pos _ (hTno0 n)

@@ -92,22 +92,6 @@ theorem rfs_plateau_upper_comparison_of_frontiers
     gamma hgamma hemb himm hctr F.disk F.sigma F.trace F.conformal F.harmonic F.minimizing
     Phi hPhi hid hboundary V.flux_integrable V.hasDerivWithinAt
 
-omit hBoundary hT2 hCompact hSigma in
-theorem slope_le_add_of_upper_bound
-    {S L : ℝ → ℝ} {t₀ variation upper : ℝ} {a b : ℝ} (ht₀ : t₀ ∈ Ico a b)
-    (hderiv : HasDerivWithinAt S variation (Icc a b) t₀) (hvar : variation ≤ upper)
-    (hle : ∀ t ∈ Icc a b, L t ≤ S t) (heq : L t₀ = S t₀) :
-    ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t₀ + h ≤ b →
-      (L (t₀ + h) - L t₀) / h ≤ upper + epsilon := by
-  intro epsilon hepsilon
-  obtain ⟨delta, hdelta, hdelta'⟩ :=
-    DifferentialGeometry.Analysis.right_slope_le_of_upper_contact ht₀ hderiv hle heq
-      (epsilon / 2) (by linarith)
-  refine ⟨delta, hdelta, fun h hh hb => ?_⟩
-  have h := hdelta' h hh hb
-  have hhalf : variation + epsilon / 2 ≤ upper + epsilon := by linarith
-  linarith
-
 omit hSigma in
 theorem plateau_upper_slope_bound_of_frontiers
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
@@ -137,7 +121,7 @@ theorem plateau_upper_slope_bound_of_frontiers
   have hmain := rfs_plateau_upper_comparison_of_frontiers W t₀ ht₀ gamma hgamma hemb himm hctr
     F Phi hPhi hid hboundary V
   dsimp only at hmain
-  exact slope_le_add_of_upper_bound ht₀ hmain.2.2.2.2.1 hupper
+  exact DifferentialGeometry.Analysis.slope_le_add_of_upper_bound ht₀ hmain.2.2.2.2.1 hupper
     hmain.2.2.1 hmain.2.2.2.1
 
 omit hSigma in
@@ -209,7 +193,7 @@ theorem plateau_upper_slope_bound_of_plateauSpanningFrontier
   have hmain := rfs_plateau_upper_comparison_of_plateauSpanningFrontier W t₀ ht₀ gamma hgamma
     hemb himm hctr F Phi hPhi hid hboundary
   dsimp only at hmain
-  exact slope_le_add_of_upper_bound ⟨ht₀.1.le, ht₀.2⟩ hmain.2.2.2.2.1 hupper
+  exact DifferentialGeometry.Analysis.slope_le_add_of_upper_bound ⟨ht₀.1.le, ht₀.2⟩ hmain.2.2.2.2.1 hupper
     hmain.2.2.1 hmain.2.2.2.1
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in

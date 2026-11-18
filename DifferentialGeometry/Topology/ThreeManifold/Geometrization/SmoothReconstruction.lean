@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -140,5 +141,14 @@ universe u
 
 def StandardFactorEndpoints : Prop :=
   ∀ P : ConnectedClosedOrientedManifold.{u} 3, isStandardFactor P → Geometrizes P
+
+theorem cycle_geometrizes_of_standard (standard : StandardFactorEndpoints.{u}) :
+    Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u}) := by
+  apply standard
+  apply isStandardFactor_of_isSphereTwoTimesCircleFactor
+  obtain ⟨f, hf⟩ := isSphereTwoTimesCircleFactor_sphereTwoTimesCircleLift
+  let U := (ClosedOrientedManifold.uliftOrientedDiffeomorph.{0, u}
+    sphereTwoTimesCircleLift.toClosedOrientedManifold).symm
+  exact ⟨U.val.trans f, Diffeomorph.preservesOrientation_trans U.property hf⟩
 
 end DifferentialGeometry.Topology.ThreeManifold

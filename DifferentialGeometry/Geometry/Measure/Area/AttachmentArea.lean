@@ -211,6 +211,30 @@ def parametricJacobian (g : SmoothRiemannianMetric I Q) (u : ℂ → Q)
 def diskJacobian (g : SmoothRiemannianMetric I Q) (u : DifferentialGeometry.Geometry.Measure.Disk → Q) (z : ℂ) : ℝ :=
   parametricJacobian g (DifferentialGeometry.Geometry.Measure.diskExtension u) (Metric.closedBall (0 : ℂ) 1) z
 
+theorem diskJacobian_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ) :
+    diskJacobian g (fun _ : Disk => q) z = 0 := by
+  have hconst : diskExtension (fun _ : Disk => q) = fun _ : ℂ => q :=
+    funext fun w => by
+      rw [diskExtension]
+      split_ifs <;> rfl
+  rw [diskJacobian, hconst, parametricJacobian]
+  split_ifs with h
+  · have hzj (j : Fin 2) : (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
+        (Metric.closedBall (0 : ℂ) 1) z (diskBasis j) : E) = 0 :=
+      congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L (diskBasis j)) mfderivWithin_const
+    have hzero : (fun i j : Fin 2 => g.inner q
+        (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
+          (Metric.closedBall (0 : ℂ) 1) z (diskBasis i))
+        (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
+          (Metric.closedBall (0 : ℂ) 1) z (diskBasis j))) =
+        (0 : Matrix (Fin 2) (Fin 2) ℝ) := by
+      funext i j
+      rw [hzj i, hzj j]
+      simp
+    rw [hzero, Matrix.det_zero]
+    simp
+  · rfl
+
 def diskArea (g : SmoothRiemannianMetric I Q) (u : DifferentialGeometry.Geometry.Measure.Disk → Q) : ℝ :=
   ∫ z in Metric.closedBall (0 : ℂ) 1, diskJacobian g u z
 

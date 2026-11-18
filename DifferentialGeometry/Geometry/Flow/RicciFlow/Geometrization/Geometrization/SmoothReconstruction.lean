@@ -56,13 +56,4 @@ theorem geometrizes_of_poincareStandard (standard : StandardFactorEndpoints.{u})
   exact geometrizes_of_diffeomorph R.diffeomorph.symm
     (geometrizes_finiteConnectedSum R.factors (fun P hP => standard P (R.standard P hP)))
 
-theorem cycle_geometrizes_of_standard (standard : StandardFactorEndpoints.{u}) :
-    Geometrizes (sphereTwoTimesCircleLift.ulift.{0, u}) := by
-  apply standard
-  apply isStandardFactor_of_isSphereTwoTimesCircleFactor
-  obtain ⟨f, hf⟩ := isSphereTwoTimesCircleFactor_sphereTwoTimesCircleLift
-  let U := (ClosedOrientedManifold.uliftOrientedDiffeomorph.{0, u}
-    sphereTwoTimesCircleLift.toClosedOrientedManifold).symm
-  exact ⟨U.val.trans f, Diffeomorph.preservesOrientation_trans U.property hf⟩
-
 end DifferentialGeometry.Topology.ThreeManifold

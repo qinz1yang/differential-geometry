@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetCutoffRecords
 
 @[expose] public section
@@ -65,7 +66,9 @@ theorem capBirthScaleBound_of_kernel_delta {P : OrientedThreeStage.{u}} {g : P.M
     have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
   have hw : Tno n ≤ 2 * τ :=
-    window_two (hc n) (hTno n) (h2c n) (hroom n) hR1 ((le_max_right _ _).trans hi)
+    DifferentialGeometry.Analysis.mul_le_two_mul_of_parabolic_window (hc n) (hTno n)
+      (h2c n) (by simpa only [one_pow] using hroom n) hR1
+      ((le_max_right _ _).trans hi)
   have hδτ := hδW n i hi
   have hδ0 := q.delta_pos τ hτ0
   have hΛ : q.recenterConstant * q.delta τ ≤ 1 / 2 :=

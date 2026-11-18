@@ -161,6 +161,21 @@ theorem right_slope_le_of_upper_contact
     EReal.coe_lt_coe_iff.mp hlt
   linarith
 
+theorem slope_le_add_of_upper_bound
+    {S L : ℝ → ℝ} {t₀ variation upper : ℝ} {a b : ℝ} (ht₀ : t₀ ∈ Ico a b)
+    (hderiv : HasDerivWithinAt S variation (Icc a b) t₀) (hvar : variation ≤ upper)
+    (hle : ∀ t ∈ Icc a b, L t ≤ S t) (heq : L t₀ = S t₀) :
+    ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t₀ + h ≤ b →
+      (L (t₀ + h) - L t₀) / h ≤ upper + epsilon := by
+  intro epsilon hepsilon
+  obtain ⟨delta, hdelta, hdelta'⟩ :=
+    DifferentialGeometry.Analysis.right_slope_le_of_upper_contact ht₀ hderiv hle heq
+      (epsilon / 2) (by linarith)
+  refine ⟨delta, hdelta, fun h hh hb => ?_⟩
+  have h := hdelta' h hh hb
+  have hhalf : variation + epsilon / 2 ≤ upper + epsilon := by linarith
+  linarith
+
 end DifferentialGeometry.Analysis
 
 end

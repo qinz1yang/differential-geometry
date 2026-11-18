@@ -28,29 +28,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ray_continuousOn {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM]
-    [IsManifold ThreeModel ∞ LM] [T2Space LM] (gL : SmoothRiemannianMetric ThreeModel LM)
-    {γ : ℝ → LM} {ρ : ℝ}
-    (hγ : ∀ t₁ ∈ Ico (0 : ℝ) ρ, ∀ t₂ ∈ Ico (0 : ℝ) ρ,
-      riemannianEDistOf gL (γ t₁) (γ t₂) = ENNReal.ofReal |t₁ - t₂|) :
-    ContinuousOn γ (Ico (0 : ℝ) ρ) := by
-  let _ : LocallyCompactSpace LM :=
-    Manifold.locallyCompact_of_finiteDimensional (M := LM) ThreeModel
-  let _ : Bundle.RiemannianBundle (TangentSpace Manifold.ThreeSpaceModel : LM → Type _) :=
-    ⟨gL.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle ThreeSpace (TangentSpace Manifold.ThreeSpaceModel : LM → Type _) :=
-    ⟨gL.inner, gL.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let _ : PseudoEMetricSpace LM := PseudoEMetricSpace.ofRiemannianMetric ThreeModel LM
-  have hiso : Isometry (fun t : Ico (0 : ℝ) ρ => γ t) := by
-    intro a b
-    have h := hγ a a.2 b b.2
-    change riemannianEDistOf gL (γ a) (γ b) = _
-    rw [h, Subtype.edist_eq, edist_dist, Real.dist_eq]
-  have hc : Continuous (fun t : Ico (0 : ℝ) ρ => γ t) := hiso.continuous
-  exact continuousOn_iff_continuous_domRestrict.mpr hc
-
 variable {N : ℕ → Type u} [∀ k, TopologicalSpace (N k)] [∀ k, ChartedSpace ThreeSpace (N k)]
   [∀ k, IsManifold ThreeModel ∞ (N k)]
   {LM : Type u} [TopologicalSpace LM] [ChartedSpace ThreeSpace LM] [IsManifold ThreeModel ∞ LM]

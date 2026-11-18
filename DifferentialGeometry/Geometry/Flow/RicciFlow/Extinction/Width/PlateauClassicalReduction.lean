@@ -69,31 +69,6 @@ theorem interiorSmoothDiskConst_isHarmonic (g : SmoothRiemannianMetric I Q) (q :
   exact (diskLocalTension_congr_germ g F.map (fun _ : ℂ => q) (z : ℂ) hgerm).trans
     (diskLocalTension_const (I := I) (Q := Q) g q (z : ℂ))
 
-omit [FiniteDimensional ℝ E] in
-theorem diskJacobian_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ) :
-    diskJacobian g (fun _ : Disk => q) z = 0 := by
-  have hconst : diskExtension (fun _ : Disk => q) = fun _ : ℂ => q :=
-    funext fun w => by
-      rw [diskExtension]
-      split_ifs <;> rfl
-  rw [diskJacobian, hconst, parametricJacobian]
-  split_ifs with h
-  · have hzj (j : Fin 2) : (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-        (Metric.closedBall (0 : ℂ) 1) z (diskBasis j) : E) = 0 :=
-      congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L (diskBasis j)) mfderivWithin_const
-    have hzero : (fun i j : Fin 2 => g.inner q
-        (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-          (Metric.closedBall (0 : ℂ) 1) z (diskBasis i))
-        (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-          (Metric.closedBall (0 : ℂ) 1) z (diskBasis j))) =
-        (0 : Matrix (Fin 2) (Fin 2) ℝ) := by
-      funext i j
-      rw [hzj i, hzj j]
-      simp
-    rw [hzero, Matrix.det_zero]
-    simp
-  · rfl
-
 theorem hasMinimizingSpanningConformalDisk_constLoops (g : SmoothRiemannianMetric I Q)
     (q : Q) :
     HasMinimizingSpanningConformalDisk (I := I) (Q := Q) g
@@ -108,7 +83,7 @@ theorem hasMinimizingSpanningConformalDisk_constLoops (g : SmoothRiemannianMetri
   · rw [regularLoopConst_toContinuousLoop]
     exact interiorSmoothDiskConst_isSignedWeaklyMonotoneTrace (I := I) (Q := Q) q
   · have hzeroJ : diskJacobian g (fun _ : Disk => q) = fun _ : ℂ => 0 :=
-      funext (diskJacobian_const g q)
+      funext (DifferentialGeometry.Geometry.Measure.diskJacobian_const g q)
     rw [hmap, hzeroJ]
     exact integrableOn_zero
   · intro w _
