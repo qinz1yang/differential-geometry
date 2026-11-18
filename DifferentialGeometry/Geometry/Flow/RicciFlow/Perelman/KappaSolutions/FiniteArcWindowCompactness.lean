@@ -402,7 +402,8 @@ theorem highCurvatureArcSeq_horizon_tendsto {T theta : Real} (hT : 0 < T) (hthet
     (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop) :
     Tendsto (highCurvatureArcSeq hT S hS x t htmem htpos hpos).horizon atTop atTop := by
   simpa only [highCurvatureArcSeq_horizon] using
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tendsto_mul_atTop_of_pos_le theta htheta t (fun i => S.scalar (t i) (x i)) htle
+    DifferentialGeometry.Analysis.tendsto_mul_atTop_of_pos_le theta htheta t
+      (fun i => S.scalar (t i) (x i)) htle
       hscalar
 
 end Blowup

@@ -31,7 +31,8 @@ open DifferentialGeometry.Analysis.Parabolic (lowerState)
 open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_add ccTensorToHs_coeff ccToHsLin ccToHsLin_apply
     ccToHsLin_dense deTurckSmoothN deTurckSmoothRemainder
-    deTurckSmoothRemainderTensorHs norm_smoothCcToTensorHs_ccTensor02Symm_le smoothCcToTensorHs
+    deTurckSmoothRemainderTensorHs norm_smoothCc_congr norm_smoothCcToTensorHs_ccTensor02Symm_le
+    smoothCcToTensorHs smoothCcToTensorHs_eq_ccToHs
     tensorHsCongr_smoothCc tensorHsInclusion_ccTensorToHs tensorHsInclusion_smoothCcToTensorHs)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -41,13 +42,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [BoundarylessManifold I M] in
-theorem smoothCcToTensorHs_eq_ccToHs (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (S : SmoothCcTensor g 0 2) :
-    smoothCcToTensorHs (I := I) (M := M) g σ S =
-      ccTensorToHs (I := I) (M := M) g 2 σ S :=
-  TensorHs.ext (funext fun _ => rfl)
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem tensorHsCongr_symm_self (g : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) (u : TensorHs (I := I) (M := M) g 0 2 a) :
@@ -55,15 +49,6 @@ theorem tensorHsCongr_symm_self (g : SmoothRiemannianMetric I M) {a b : ℝ}
         (tensorHsCongr (I := I) (M := M) g 0 2 hab u) = u := by
   cases hab
   rfl
-
-omit [BoundarylessManifold I M] in
-theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
-    (hab : a = b) (S : SmoothCcTensor g 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g a S‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g b S‖ := by
-  cases hab
-  rfl
-
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in

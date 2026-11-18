@@ -32,7 +32,8 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic (lowerState zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin ccToHsLin_apply ccToHsLin_dense smoothCcToTensorHs
+  (ccTensorToHs ccToHsLin ccToHsLin_apply ccToHsLin_dense norm_smoothCc_congr smoothCcToTensorHs
+    smoothCcToTensorHs_eq_ccToHs
     tensorResolventL2_isCompactOperator)
 
 variable

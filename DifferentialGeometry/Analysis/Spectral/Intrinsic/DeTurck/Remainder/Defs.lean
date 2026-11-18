@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Equivalence
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -121,6 +122,21 @@ theorem norm_smoothCcToTensorHs_zero_le (g₀ : SmoothRiemannianMetric I M) (σ 
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
   rw [smoothCcToTensorHs_zero, norm_zero]
   exact hR
+
+omit [BoundarylessManifold I M] in
+theorem smoothCcToTensorHs_eq_ccToHs (g : SmoothRiemannianMetric I M) (σ : ℝ)
+    (S : SmoothCcTensor g 0 2) :
+    smoothCcToTensorHs (I := I) (M := M) g σ S =
+      ccTensorToHs (I := I) (M := M) g 2 σ S :=
+  TensorHs.ext (funext fun _ => rfl)
+
+omit [BoundarylessManifold I M] in
+theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
+    (hab : a = b) (S : SmoothCcTensor g 0 2) :
+    ‖smoothCcToTensorHs (I := I) (M := M) g a S‖ =
+      ‖smoothCcToTensorHs (I := I) (M := M) g b S‖ := by
+  cases hab
+  rfl
 
 omit [BoundarylessManifold I M] in
 theorem finiteEigenComboHs_eq (g₀ : SmoothRiemannianMetric I M)

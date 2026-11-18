@@ -103,7 +103,8 @@ theorem hPRrev
     (fun j hj p hp => (hck j hj p (hp₀ball hp)).trans_le (min_le_right _ _))
   let V : Opens H'.Carrier :=
     ⟨riemannianBallOf H'.metric H'.basepoint R₀, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
-  have hemb₁ := isSmoothEmbedding_invFunOn_comp id f ⊤ V U le_top hidemb hemb hmem hsm'
+  have hemb₁ := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_comp_invFunOn
+    id f ⊤ V U le_top hidemb hemb hmem hsm'
   obtain ⟨e, he, he', hiso, -⟩ := hHG H Tr' Tr (hcnt Tr Tr').le V _
     (riemannianClosedBallOf_subset_riemannianBallOf_of_lt H'.metric H'.basepoint hξR₀ hR₀pos) hsm' hemb₁
     (fun j hj p hp => hck' j hj p (riemannianClosedBallOf_subset_riemannianBallOf_of_lt H'.metric H'.basepoint hξR₀ hR₀pos hp))

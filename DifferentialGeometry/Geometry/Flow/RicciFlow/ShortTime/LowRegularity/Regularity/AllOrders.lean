@@ -30,7 +30,7 @@ open DifferentialGeometry.Analysis.Spectral
     deTurckSmoothN_path_coeff_finiteOrder_jetSpectralMass
     hs2_opBound_at_two maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
     perModeConvolution_allOrder_timeDeriv_spectralMass_le
-    perModeConvolution_finiteOrder_timeJet_spectralMass_gain smoothCcToTensorHs
+    norm_smoothCc_congr perModeConvolution_finiteOrder_timeJet_spectralMass_gain smoothCcToTensorHs
     smoothCcToTensorHs_coeff smoothCcToTensorHs_smul symmCoeffPath
     symmCoeffPath_contDiff symmCoeffPath_realizes symmCoeffPath_spectralMass
     tensorHsInclusion_smoothCcToTensorHs

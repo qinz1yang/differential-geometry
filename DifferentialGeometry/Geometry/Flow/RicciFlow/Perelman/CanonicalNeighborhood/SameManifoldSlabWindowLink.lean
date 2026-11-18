@@ -152,7 +152,7 @@ theorem highCurvatureSameManifoldFlowSeq_horizon_tendsto {T theta : ℝ} (hT : 0
   have hfun : (highCurvatureSameManifoldFlowSeq hT S hS x t htmem htpos hpos).horizon =
       fun i => t i * S.scalar (t i) (x i) := rfl
   rw [hfun]
-  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.tendsto_mul_atTop_of_pos_le theta htheta t
+  exact DifferentialGeometry.Analysis.tendsto_mul_atTop_of_pos_le theta htheta t
     (fun i => S.scalar (t i) (x i)) htle hscalar
 
 noncomputable def highCurvatureSlabArcSeq {T : ℝ} (hT : 0 < T)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 public import Mathlib.Order.WellFounded
 
@@ -79,23 +80,6 @@ theorem eventually_windowInterval_carrier_subset_closed
         (RealTimeInterval.closed (-(horizon i)) 0 (neg_nonpos.mpr (hpos i))).carrier := by
   filter_upwards [htendsto.eventually_ge_atTop (n : ℝ)] with i hi
   exact (windowInterval_carrier_subset_closed_iff (hpos i)).mpr hi
-
-theorem tendsto_mul_atTop_of_pos_le (theta : ℝ) (htheta : 0 < theta)
-    (t Q : ℕ → ℝ) (ht : ∀ i, theta ≤ t i) (hQ : Tendsto Q atTop atTop) :
-    Tendsto (fun i => t i * Q i) atTop atTop := by
-  refine tendsto_atTop.2 fun B => ?_
-  by_cases hB : B ≤ 0
-  · filter_upwards [hQ.eventually_ge_atTop 0] with i hi
-    have hti : 0 ≤ t i := htheta.le.trans (ht i)
-    nlinarith [mul_nonneg hti hi]
-  · have hB0 : 0 < B := lt_of_not_ge hB
-    filter_upwards [hQ.eventually_ge_atTop (B / theta)] with i hi
-    have hQ0 : 0 ≤ Q i := (div_nonneg hB0.le htheta.le).trans hi
-    have h1 : B ≤ theta * Q i := by
-      have hmul := mul_le_mul_of_nonneg_left hi htheta.le
-      rwa [mul_div_cancel₀ B (ne_of_gt htheta)] at hmul
-    have h2 : theta * Q i ≤ t i * Q i := mul_le_mul_of_nonneg_right (ht i) hQ0
-    linarith
 
 theorem iUnion_windowInterval_carrier :
     (⋃ n : ℕ, (windowInterval n).carrier) = Set.Iic 0 := by
@@ -217,7 +201,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (windowInterval windowInterval_carrier windowInterval_carrier_subset_closed_iff
-    eventually_windowInterval_carrier_subset_closed tendsto_mul_atTop_of_pos_le)
+    eventually_windowInterval_carrier_subset_closed)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
@@ -252,7 +236,8 @@ theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {T theta 
         (highCurvatureInterval hT S x t htpos hpos i).carrier := by
   have hhorizon : Filter.Tendsto (fun i => t i * S.scalar (t i) (x i)) Filter.atTop
       Filter.atTop :=
-    tendsto_mul_atTop_of_pos_le theta htheta t (fun i => S.scalar (t i) (x i)) htle hscalar
+    DifferentialGeometry.Analysis.tendsto_mul_atTop_of_pos_le theta htheta t
+      (fun i => S.scalar (t i) (x i)) htle hscalar
   have hpos' : ∀ i, 0 ≤ t i * S.scalar (t i) (x i) :=
     fun i => (mul_pos (htpos i) (hpos i)).le
   have hclosed := eventually_windowInterval_carrier_subset_closed

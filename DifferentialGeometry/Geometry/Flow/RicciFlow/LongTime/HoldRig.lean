@@ -165,7 +165,8 @@ theorem holdRig {P : OrientedThreeStage.{u}} {g : P.Metric}
   let V : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint R₀, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hVU : V ≤ UQ := riemannianBallOf_mono _ _ (by linarith)
-  have hemb₁ := isSmoothEmbedding_invFunOn_comp q (mold i t hi) UQ V U' hVU hqemb hmemb
+  have hemb₁ := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_comp_invFunOn
+    q (mold i t hi) UQ V U' hVU hqemb hmemb
     hmem hsm'
   by_cases hcnt : ∀ (Tr : HyperbolicTruncation H) (Tr' : HyperbolicTruncation (Hold i)),
       Tr'.count < Tr.count

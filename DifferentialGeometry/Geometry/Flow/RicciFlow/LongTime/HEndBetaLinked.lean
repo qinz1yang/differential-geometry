@@ -162,7 +162,8 @@ theorem hstep_of_window_beta {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨δ, Tw, hδ, hw⟩ := dyadic_window_lift F H hLTF04 R' ε' k' hR' hε'
   have hM : 0 < max (4 * R') ((k' : ℝ) + 3) :=
     lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 4) hR') (le_max_left _ _)
-  obtain ⟨Tb, hTb⟩ := exists_beta_threshold β hβ hβ0 hδ hM
+  obtain ⟨Tb, hTb⟩ :=
+    DifferentialGeometry.Analysis.exists_le_and_ge_inv_of_tendsto_zero β hβ hβ0 hδ hM
   refine ⟨max Te (max Tw Tb), fun t t₂ ht hT ht₂ g₁ hg₁ => ?_⟩
   have hTe' : Te ≤ t := (le_max_left _ _).trans hT
   have hTw' : Tw ≤ t := ((le_max_left _ _).trans (le_max_right _ _)).trans hT

@@ -25,19 +25,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem isSmoothEmbedding_invFunOn_comp {M M' N : Type u}
-    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
-    [Nonempty M'] [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
-    (f : M → N) (φ : M' → N) (U V : Opens M) (U' : Opens M') (hVU : V ≤ U)
-    (hfemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x))
-    (hφemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
-    (hmem : ∀ p ∈ V, f p ∈ φ '' (U' : Set M'))
-    (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun p => Function.invFunOn φ U' (f p)) V) :
-    IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : V => Function.invFunOn φ U' (f x)) := by
-  exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_comp_invFunOn
-    f φ U V U' hVU hfemb hφemb hmem hsm
-
 theorem comparison
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
@@ -116,7 +103,8 @@ theorem comparison
     Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint _⟩
   have hVU : V ≤ U := fun x hx =>
     hbU (riemannianBallOf_mono H.metric H.basepoint (by linarith) hx)
-  have hemb := isSmoothEmbedding_invFunOn_comp f φ U V U' hVU hfemb hφemb hmem hsm
+  have hemb := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_comp_invFunOn
+    f φ U V U' hVU hfemb hφemb hmem hsm
   obtain ⟨e, he, he', hiso, hsmO, hdist, hclose, -⟩ := hS1 H Tr Tr le_rfl V
     (fun p => Function.invFunOn φ U' (f p))
     (riemannianBallOf_mono H.metric H.basepoint (by linarith)) hsm hemb

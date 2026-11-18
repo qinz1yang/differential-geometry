@@ -176,7 +176,8 @@ theorem exists_dyadic_step_on_window_with_backward_survivor {P : OrientedThreeSt
   obtain ⟨ε', R', k', hε', hR', hεε, hRR, hkk, Te, hTe⟩ := hend ε R k hε hR
   obtain ⟨δ, Tw, hδ, hw⟩ := dyadic_window_lift F H hLTF04 R' ε' k' hR' hε'
   have hM : 0 < max (4 * R') ((k' : ℝ) + 3) := lt_of_lt_of_le (by positivity) (le_max_left _ _)
-  obtain ⟨Tb, hTb⟩ := exists_beta_threshold β hβ hβ0 hδ hM
+  obtain ⟨Tb, hTb⟩ :=
+    DifferentialGeometry.Analysis.exists_le_and_ge_inv_of_tendsto_zero β hβ hβ0 hδ hM
   refine ⟨max Te (max Tw Tb), fun t t₂ ht hT ht₂ g₁ hg₁ => ?_⟩
   have hTe' : Te ≤ t := (le_max_left _ _).trans hT
   have hTw' : Tw ≤ t := ((le_max_left _ _).trans (le_max_right _ _)).trans hT

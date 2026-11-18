@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
+public import DifferentialGeometry.Topology.Manifold.Embedding
 public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
@@ -19,24 +20,6 @@ open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem isOpen_image_slice {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
-    [IsManifold (𝓡 3) ∞ X] (U : TopologicalSpace.Opens M) (f : M → X)
-    (hf : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) {B : Set M} (hB : IsOpen B)
-    (hBU : B ⊆ U) : IsOpen (f '' B) := by
-  have hM_keep : IsManifold (𝓡 3) ∞ M := ‹IsManifold (𝓡 3) ∞ M›
-  have hX_keep : IsManifold (𝓡 3) ∞ X := ‹IsManifold (𝓡 3) ∞ X›
-  have hrange : IsOpen (Set.range (fun x : U => f x)) :=
-    Manifold.isOpen_range_of_isSmoothEmbedding (I := 𝓡 3) (J := 𝓡 3) rfl hf
-  have hOE : Topology.IsOpenEmbedding (fun x : U => f x) := ⟨hf.isEmbedding, hrange⟩
-  have himg : f '' B = (fun x : U => f x) '' (Subtype.val ⁻¹' B) := by
-    ext z; constructor
-    · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hBU hx⟩, hx, rfl⟩
-    · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
-  rw [himg]
-  exact hOE.isOpenMap _ (hB.preimage continuous_subtype_val)
 
 theorem riemannianClosedBallOf_subset_ballOf (H : FiniteVolumeHyperbolicModel.{u})
     {r r' : ℝ} (hr : 0 ≤ r) (h : r < r') :
@@ -127,7 +110,8 @@ theorem disjoint_fixed_radius {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hCU : riemannianClosedBallOf (model i).metric (model i).basepoint ρ ⊆ sourceSlice (Ω' i) t :=
     (riemannianClosedBallOf_subset_ballOf _ hρpos.le hρ2).trans (hba i t hi)
   have hAopen : IsOpen (map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ) :=
-    isOpen_image_slice _ (map i t hi) (hem i t hi) (isOpen_riemannianBallOf _ _)
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_isSmoothEmbedding_opens _ (map i t hi)
+      rfl (hem i t hi) (isOpen_riemannianBallOf _ _)
       (hBC.trans hCU)
   have htr : ∀ (v : ℝ), 0 < v → v ≤ w0 i → ∀ q ∈ riemannianClosedBallOf (model i).metric
       (model i).basepoint ρ, ∀ r : ℝ, 0 < r →

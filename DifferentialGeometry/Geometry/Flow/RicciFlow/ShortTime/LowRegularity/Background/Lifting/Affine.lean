@@ -20,7 +20,8 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_add ccTensorToHs_coeff ccToHsLin ccToHsLin_apply
     deTurckSmoothN deTurckSmoothRemainder deTurckSmoothRemainderTensorHs
-    norm_smoothCcToTensorHs_ccTensor02Symm_le smoothCcToTensorHs
+    norm_smoothCc_congr norm_smoothCcToTensorHs_ccTensor02Symm_le smoothCcToTensorHs
+    smoothCcToTensorHs_eq_ccToHs
     tensorHsCongr_smoothCc tensorHsInclusion_ccTensorToHs tensorHsInclusion_smoothCcToTensorHs)
 open DifferentialGeometry.Analysis.Parabolic (lowerState)
 

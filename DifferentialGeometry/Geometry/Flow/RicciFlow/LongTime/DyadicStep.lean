@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
@@ -24,15 +25,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem exists_beta_threshold (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
-    (hβ0 : Filter.Tendsto β Filter.atTop (nhds 0)) {δ M : ℝ} (hδ : 0 < δ) (hM : 0 < M) :
-    ∃ Tb : ℝ, ∀ t : ℝ, Tb ≤ t → β t ≤ δ ∧ M ≤ (β t)⁻¹ := by
-  obtain ⟨Tb, hTb⟩ := Filter.eventually_atTop.1
-    ((hβ0.eventually (gt_mem_nhds hδ)).and (hβ0.eventually (gt_mem_nhds (inv_pos.2 hM))))
-  refine ⟨Tb, fun t ht => ⟨(hTb t ht).1.le, ?_⟩⟩
-  have h := inv_anti₀ (hβ t) (hTb t ht).2.le
-  rwa [inv_inv] at h
 
 theorem hstep_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
@@ -184,7 +176,8 @@ theorem hstep_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨δ, Tw, hδ, hw⟩ := dyadic_window F H hLTF04 R' ε' k' hR' hε'
   have hM : 0 < max (4 * R') ((k' : ℝ) + 3) :=
     lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 4) hR') (le_max_left _ _)
-  obtain ⟨Tb, hTb⟩ := exists_beta_threshold β hβ hβ0 hδ hM
+  obtain ⟨Tb, hTb⟩ :=
+    DifferentialGeometry.Analysis.exists_le_and_ge_inv_of_tendsto_zero β hβ hβ0 hδ hM
   refine ⟨max Te (max Tw Tb), fun t t₂ ht hT ht₂ g₁ hg₁ => ?_⟩
   have hTe' : Te ≤ t := (le_max_left _ _).trans hT
   have hTw' : Tw ≤ t := ((le_max_left _ _).trans (le_max_right _ _)).trans hT

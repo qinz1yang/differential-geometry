@@ -59,6 +59,32 @@ theorem eventually_map_shift_strictMono {P : ℕ → Prop} (N : ℕ) {φ : ℕ �
     have hnK : K ≤ n - N := by omega
     simpa [Nat.sub_add_cancel hNn] using hK (n - N) hnK
 
+theorem exists_le_and_ge_inv_of_tendsto_zero (β : ℝ → ℝ) (hβ : ∀ t, 0 < β t)
+    (hβ0 : Filter.Tendsto β Filter.atTop (nhds 0)) {δ M : ℝ} (hδ : 0 < δ) (hM : 0 < M) :
+    ∃ Tb : ℝ, ∀ t : ℝ, Tb ≤ t → β t ≤ δ ∧ M ≤ (β t)⁻¹ := by
+  obtain ⟨Tb, hTb⟩ := Filter.eventually_atTop.1
+    ((hβ0.eventually (gt_mem_nhds hδ)).and (hβ0.eventually (gt_mem_nhds (inv_pos.2 hM))))
+  refine ⟨Tb, fun t ht => ⟨(hTb t ht).1.le, ?_⟩⟩
+  have h := inv_anti₀ (hβ t) (hTb t ht).2.le
+  rwa [inv_inv] at h
+
+theorem tendsto_mul_atTop_of_pos_le (theta : ℝ) (htheta : 0 < theta)
+    (t Q : ℕ → ℝ) (ht : ∀ i, theta ≤ t i) (hQ : Tendsto Q atTop atTop) :
+    Tendsto (fun i => t i * Q i) atTop atTop := by
+  refine tendsto_atTop.2 fun B => ?_
+  by_cases hB : B ≤ 0
+  · filter_upwards [hQ.eventually_ge_atTop 0] with i hi
+    have hti : 0 ≤ t i := htheta.le.trans (ht i)
+    nlinarith [mul_nonneg hti hi]
+  · have hB0 : 0 < B := lt_of_not_ge hB
+    filter_upwards [hQ.eventually_ge_atTop (B / theta)] with i hi
+    have hQ0 : 0 ≤ Q i := (div_nonneg hB0.le htheta.le).trans hi
+    have h1 : B ≤ theta * Q i := by
+      have hmul := mul_le_mul_of_nonneg_left hi htheta.le
+      rwa [mul_div_cancel₀ B (ne_of_gt htheta)] at hmul
+    have h2 : theta * Q i ≤ t i * Q i := mul_le_mul_of_nonneg_right (ht i) hQ0
+    linarith
+
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis.Asymptotics

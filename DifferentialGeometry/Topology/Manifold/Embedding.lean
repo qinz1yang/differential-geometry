@@ -136,4 +136,26 @@ theorem isSmoothEmbedding_codRestrict_opens {E F H G M N : Type*} [NormedAddComm
   · intro z hz
     exact h.writtenInCharts hz
 
+theorem isOpen_image_of_isSmoothEmbedding_opens
+    {E F H H' M X : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace H']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace X] [ChartedSpace H' X]
+    [I.Boundaryless] [J.Boundaryless]
+    (U : Opens M) (f : M → X) (hrank : Module.finrank ℝ E = Module.finrank ℝ F)
+    (hf : IsSmoothEmbedding I J ∞ (fun x : U => f x)) {B : Set M} (hB : IsOpen B)
+    (hBU : B ⊆ U) : IsOpen (f '' B) := by
+  have hrange : IsOpen (Set.range (fun x : U => f x)) :=
+    _root_.Manifold.isOpen_range_of_isSmoothEmbedding (I := I) (J := J) hrank hf
+  have hOE : IsOpenEmbedding (fun x : U => f x) := ⟨hf.isEmbedding, hrange⟩
+  have himg : f '' B = (fun x : U => f x) '' (Subtype.val ⁻¹' B) := by
+    ext z; constructor
+    · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, hBU hx⟩, hx, rfl⟩
+    · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
+  rw [himg]
+  exact hOE.isOpenMap _ (hB.preimage continuous_subtype_val)
+
 end DifferentialGeometry.Topology.Manifold

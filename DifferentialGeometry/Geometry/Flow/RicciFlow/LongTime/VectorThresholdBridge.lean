@@ -139,7 +139,9 @@ theorem jb_facts (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage
   have hpos : 0 < 2 * R := mul_pos two_pos hR
   have hconn : IsPreconnected (riemannianBallOf H.metric H.basepoint (2 * R)) :=
     (isPathConnected_riemannianBallOf H.metric H.basepoint hpos).isConnected.isPreconnected
-  refine ⟨hf.mono hU, ?_, isOpen_image_slice U f hemb (isOpen_riemannianBallOf H _) hU,
+  refine ⟨hf.mono hU, ?_,
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_isSmoothEmbedding_opens U f rfl hemb
+      (isOpen_riemannianBallOf H _) hU,
     hconn.image f (hf.continuousOn.mono hU), ?_⟩
   · intro x hx y hy hxy
     have := hemb.isEmbedding.injective
