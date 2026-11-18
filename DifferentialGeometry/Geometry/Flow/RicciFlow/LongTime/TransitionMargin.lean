@@ -57,6 +57,7 @@ theorem htrans (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g : P.M
     (p6FineEta_pos Γ.epsilon_pos) (thirteenK_mul_fineEta_le Γ.epsilon)
     (smallEta_le_backgroundJetSmallness Γ.epsilon) (one_le_fineC.{u} Γ.epsilon)
     (one_le_fineC.{u} Γ.epsilon) le_rfl le_rfl (min_le_left _ _) (min_le_right _ _)
-    (two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ) (thousand_mul_fineCX_le.{u} Γ) htube
+    (two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ)
+    (by linarith [p6FineC_mul_le_secondClosedTermCeiling.{u} Γ]) htube
 
 end DifferentialGeometry.RicciFlow.LongTime

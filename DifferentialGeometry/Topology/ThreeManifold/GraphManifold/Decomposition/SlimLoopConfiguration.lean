@@ -106,21 +106,20 @@ def slimLoopSlimCut : SlimCutPieces slimLoopDecompositionGeometry slimLoopCutCho
     · exact (wholePiece_range sphereTwoTimesCircleLift).symm ▸ mem_univ x
   shared_eq := fun e _ _ => e.2.elim
 
-theorem slimRegionM1_c : zeroCuspComplement (W := slimWc) slimZero slimCusps = univ := slim_zeroCuspComplement_eq_univ
-
 theorem relativeInteriorUniv_c : relInterior (univ : Set slimWc.Carrier) univ = univ :=
   relInterior_univ _
 
 theorem slimLoopCutChoice_excisedRegion_eq_empty : slimLoopCutChoice.M₂ = ∅ := by
   change zeroCuspComplement (W := slimWc) slimZero slimCusps \ relInterior (zeroCuspComplement (W := slimWc) slimZero
     slimCusps) slimLoopCutChoice.slimSet = ∅
-  rw [slimRegionM1_c, slimLoopCutChoice_slimSet, relativeInteriorUniv_c, sdiff_self]
+  rw [show zeroCuspComplement (W := slimWc) slimZero slimCusps = univ from
+      slim_zeroCuspComplement_eq_univ, slimLoopCutChoice_slimSet, relativeInteriorUniv_c, sdiff_self]
 
 def slimLoopCutGeometry : CutGeometry slimLoopDecompositionGeometry slimLoopCutChoice :=
   CutGeometry.ofSlim slimZero slimCusps slimLoopSubmersion slimLoopCutChoice
     slimLoopSlimCut slimLoopCutChoice_excisedRegion_eq_empty
     (eq_univ_of_univ_subset fun x _ => Or.inl (Or.inr (slimLoopCutChoice_slimSet ▸ mem_univ x)))
-    (fun x _ => slimRegionM1_c ▸ mem_univ x)
+    (fun x _ => slim_zeroCuspComplement_eq_univ ▸ mem_univ x)
     (fun i _ => i.elim0)
     (configurationResidualEmpty true) (configurationSharedEmpty true)
 

@@ -502,7 +502,7 @@ private theorem order0CLM_apply_eq (x : M)
       + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z))))
       + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (Z)))
       + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroTwo x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z)))))
-      - slotPermCLM (I := I) Spectral.ricPerm3012 x (connContrCLM (I := I) 1 2 x DA (Z))
+      - slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x (connContrCLM (I := I) 1 2 x DA (Z))
       - slotPermCLM (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z))) := by
   rfl
 
@@ -579,7 +579,7 @@ private theorem order0CLM_metricPerturbationPath_jointContMDiffOn
       (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs p.1
         (connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm p.1 (Z p))))
       (slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationRotateInputs (S := S) _ hinnJ'))
-  have hu₁ := slotPermField_jointContMDiffOn (I := I) Spectral.ricPerm3012 (S := S) _
+  have hu₁ := slotPermField_jointContMDiffOn (I := I) permutationFinFourCycleZeroThreeTwoOne (S := S) _
     (connContrField_jointContMDiffOn (I := I) 1 2 (S := S) DAf hDA (fun p => Z p) hZ)
   have hu₂ := slotPermField_jointContMDiffOn (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne (S := S) _
     (connContrField_jointContMDiffOn (I := I) 1 2 (S := S) DAf hDA

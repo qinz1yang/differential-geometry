@@ -55,9 +55,6 @@ def ricciQuadraticPermutationCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
 def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
   ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
 
-def ricPerm3012 : Equiv.Perm (Fin 4) :=
-  ⟨![3, 0, 1, 2], ![1, 2, 3, 0], by decide, by decide⟩
-
 def LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne : Equiv.Perm (Fin 4) :=
   ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩
 
@@ -150,7 +147,7 @@ def ricQuad5 (g gm : SmoothRiemannianMetric I M) :
 def ricDer0 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-    (permCoeff (I := I) (M := M) g ricPerm3012)
+    (permCoeff (I := I) (M := M) g permutationFinFourCycleZeroThreeTwoOne)
     (connectionDifferenceGradContrInsertionField (I := I) g gm)
 
 def ricDer1 (g gm : SmoothRiemannianMetric I M) :
@@ -207,7 +204,6 @@ theorem ricciKer_split (g gm : SmoothRiemannianMetric I M) :
       show ricciQuadraticPermutationCycleZeroOneThreeTwo = permutationFinFourCycleZeroOneThreeTwo from rfl,
       show ricciQuadraticPermutationCycleZeroOneTwo = permutationFinFourCycleZeroOneTwo from rfl,
       show ricciQuadraticPermutationSwapZeroTwo = permutationFinFourSwapZeroTwo from rfl,
-      show ricPerm3012 = permutationFinFourCycleZeroThreeTwoOne from rfl,
       show LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = permutationFinFourCycleZeroTwoOne from rfl,
       show ricciQuadraticPermutationSwapZeroOne = permutationFinThreeSwapZeroOne from rfl,
       show ricciQuadraticPermutationRotateInputs = permutationFinThreeCycleZeroOneTwo from rfl]
@@ -241,9 +237,9 @@ theorem ricciCoeff_split (g gm : SmoothRiemannianMetric I M) :
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma ricPerm3012_eval (x : M) (D : Tensor0SSpace 4 I x)
+private lemma permutationFinFourCycleZeroThreeTwoOne_eval (x : M) (D : Tensor0SSpace 4 I x)
     (a b c d : E) :
-    Tensor0SSpace.toModel (slotPermCLM (I := I) ricPerm3012 x D)
+    Tensor0SSpace.toModel (slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x D)
         ![a, b, c, d] =
       Tensor0SSpace.toModel D ![d, a, b, c] := by
   rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel,
@@ -300,7 +296,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : S
     (covGrad (I := I) (M := M) g 1 2
       (connectionDifferenceSection (I := I) gm g)).toSection x
   change Tensor0SSpace.toModel
-      (((-(slotPermCLM (I := I) ricPerm3012 x).comp
+      (((-(slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x).comp
           (connContrCLM (I := I) 1 2 x DA) -
         (slotPermCLM (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x).comp
           ((connContrCLM (I := I) 1 2 x DA).comp
@@ -313,7 +309,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : S
     funext i
     fin_cases i <;> rfl
   rw [hv]
-  rw [ricPerm3012_eval, ricPerm2013_eval]
+  rw [permutationFinFourCycleZeroThreeTwoOne_eval, ricPerm2013_eval]
   rw [connectionContraction_one_two_insert, connectionContraction_one_two_insert]
   rw [ricPerm2_eval]
   simp
@@ -436,7 +432,7 @@ def ricciConnectionDifferenceCovariantDerivativeTensor (g gm : SmoothRiemannianM
 
 def ricciCovariantDerivativeConnectionDifferenceFluxReindex (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 4 :=
-  domDomCongrSection (I := I) g ricPerm3012.symm
+  domDomCongrSection (I := I) g permutationFinFourCycleZeroThreeTwoOne.symm
     (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W)
 
 omit [SigmaCompactSpace M] in
@@ -493,7 +489,7 @@ theorem ricciPart_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
           (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W)).toSection x) := by
   rw [ricciCovariantDerivativeConnectionDifferenceFluxReindex]
   exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-    (I := I) (M := M) g ricPerm3012.symm
+    (I := I) (M := M) g permutationFinFourCycleZeroThreeTwoOne.symm
       (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W) j x
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
@@ -1031,7 +1027,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceFluxReindex_unitModel (g gm 
               v 0] := by
   rw [ricciCovariantDerivativeConnectionDifferenceFluxReindex, domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
-  have hv : (fun i => v (ricPerm3012.symm i)) =
+  have hv : (fun i => v (permutationFinFourCycleZeroThreeTwoOne.symm i)) =
       ![v 1, v 2, v 3, v 0] := by
     funext i
     fin_cases i <;> rfl

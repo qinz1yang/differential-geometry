@@ -1207,7 +1207,7 @@ lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
   have hu₈ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
       (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hinn'))
-  have hu₁ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricPerm3012
+  have hu₁ := fibPointwiseBound_slotPerm (I := I) g₀ x permutationFinFourCycleZeroThreeTwoOne
     (fibPointwiseBound_connContr12 (I := I) g₀ x e horth hrepr DA hCDA hDAf hD)
   have hu₂ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
     (fibPointwiseBound_connContr12 (I := I) g₀ x e horth hrepr DA hCDA hDAf hDswap)
@@ -1231,7 +1231,7 @@ lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
           (connContrCLM (I := I) 2 1 x A
             (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x
               (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)))))
-      - slotPermCLM (I := I) Spectral.ricPerm3012 x (connContrCLM (I := I) 1 2 x DA D)
+      - slotPermCLM (I := I) permutationFinFourCycleZeroThreeTwoOne x (connContrCLM (I := I) 1 2 x DA D)
       - slotPermCLM (I := I) Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x
           (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)) := rfl
   have hsum := fibPointwiseBound_add (I := I) g₀ x

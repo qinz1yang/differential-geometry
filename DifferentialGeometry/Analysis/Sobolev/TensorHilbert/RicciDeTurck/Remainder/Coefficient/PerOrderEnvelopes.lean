@@ -1145,17 +1145,6 @@ theorem ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceC
   intro x
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem ricciFirstOrderKoszulCoeff_eq_ccOperatorFieldComp
-    (g₀ g₁ : SmoothRiemannianMetric I M) :
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciFirstOrderKoszulCoeff
-        (I := I) g₀ g₁ =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
-        (cometricCastG0 (I := I) g₀ g₁) :=
-  ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast
-    (I := I) (M := M) g₀ g₁
-
 section RaisedKoszulOrder0SumHelpers
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 

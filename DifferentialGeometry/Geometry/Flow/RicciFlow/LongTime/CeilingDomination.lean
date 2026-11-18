@@ -152,11 +152,6 @@ theorem p6FineC_mul_le_secondClosedTermCeiling (Γ : ClosedBirthConstants) :
     1200000 * p6FineC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
   le_trans (smallEtaCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ) (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)
 
-theorem thousand_mul_fineCX_le (Γ : ClosedBirthConstants) :
-    1000 * (1200 * p6FineC.{u} Γ.epsilon) ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
-  have h := p6FineC_mul_le_secondClosedTermCeiling.{u} Γ
-  linarith
-
 theorem fineConstant_le_secondCeiling (Γ : ClosedBirthConstants) :
     p6FineC.{u} Γ.epsilon ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have h := p6FineC_mul_le_secondClosedTermCeiling.{u} Γ

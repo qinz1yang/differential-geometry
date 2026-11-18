@@ -72,7 +72,9 @@ theorem chain04_etaFine (Γ : ClosedBirthConstants) :
 theorem chain05_recover (Γ : ClosedBirthConstants) :
     2 * fineFirstComparisonConstant.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
       1000 * fineSecondComparisonConstant.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ :=
-  ⟨two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling Γ, thousand_mul_fineCX_le Γ⟩
+  ⟨two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling Γ, by
+    unfold fineSecondComparisonConstant
+    linarith [p6FineC_mul_le_secondClosedTermCeiling.{u} Γ]⟩
 
 theorem chain06_footprintFields (Γ : ClosedBirthConstants) :
     Γ.epsilon < 1 / 11 ∧ 1 ≤ fineFirstComparisonConstant.{u} Γ ∧ 1 ≤ fineSecondComparisonConstant.{u} Γ ∧ 0 < p6M.{u} Γ ∧
@@ -159,7 +161,7 @@ theorem chain12_positive (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 �
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
   have hm : p6FineC.{u} Γ.epsilon ≤ max (p6FineC.{u} Γ.epsilon) 9 := le_max_left _ _
   have h5 := two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ
-  have h6 := thousand_mul_fineCX_le.{u} Γ
+  have h6 := p6FineC_mul_le_secondClosedTermCeiling.{u} Γ
   refine ⟨h1, h2, hε.1, by linarith [hε.2], ?_, ?_⟩
   · linarith
   · linarith
@@ -175,7 +177,7 @@ theorem chain13_round (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
   have hs := Real.sqrt_nonneg (p6FineC.{u} Γ.epsilon)
   have hm : p6FineC.{u} Γ.epsilon ≤ max (p6FineC.{u} Γ.epsilon) 9 := le_max_left _ _
   have h5 := two_mul_max_smallEtaCeiling_add_sqrt_le_firstClosedTermCeiling.{u} Γ
-  have h6 := thousand_mul_fineCX_le.{u} Γ
+  have h6 := p6FineC_mul_le_secondClosedTermCeiling.{u} Γ
   have hle := p6FineEta_le Γ.epsilon
   refine ⟨p6FineEta_pos hε.1, by linarith, by linarith [hε.2],
     smallEta_le_backgroundJetSmallness Γ.epsilon, ?_, ?_⟩

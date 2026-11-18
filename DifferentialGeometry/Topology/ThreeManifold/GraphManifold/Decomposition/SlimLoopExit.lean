@@ -126,7 +126,7 @@ def slimLoopCutGeometryOfExit :
   CutGeometry.ofSlim slimZero slimCusps slimLoopSubmersion slimLoopCutChoice
     slimLoopSlimCutOfExit slimLoopCutChoice_excisedRegion_eq_empty
     (eq_univ_of_univ_subset fun x _ => Or.inl (Or.inr (slimLoopCutChoice_slimSet ▸ mem_univ x)))
-    (fun x _ => slimRegionM1_c ▸ mem_univ x)
+    (fun x _ => slim_zeroCuspComplement_eq_univ ▸ mem_univ x)
     (fun i _ => i.elim0) slimLoopOfExit_residual_isEmpty slimLoopOfExit_shared_isEmpty
 
 def slimLoopRowsOfExit : Rows slimWc (BoundaryTori.empty slimWc) :=
