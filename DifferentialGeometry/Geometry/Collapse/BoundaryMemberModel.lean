@@ -166,8 +166,8 @@ theorem map_riemannianVolumeMeasure_pullbackMetricCross
     Measure.map ψ (riemannianVolumeMeasure W₀.model W₀.Carrier
       (Diffeomorph.pullbackMetricCross g ψ)) = riemannianVolumeMeasure W.model W.Carrier g := by
   exact DifferentialGeometry.Integral.Measure.map_riemannianVolumeMeasure_pullbackMetricCross g ψ
-    (CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W g)
-    (CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W₀
+    (riemannianVolumeMeasure_boundary_carrierModel_eq_zero W.kind g)
+    (riemannianVolumeMeasure_boundary_carrierModel_eq_zero W₀.kind
       (Diffeomorph.pullbackMetricCross g ψ))
 
 end CarrierVolume

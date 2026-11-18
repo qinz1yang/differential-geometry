@@ -65,4 +65,19 @@ theorem relInterior_subtype_iff {X : Type*} [TopologicalSpace X] {Q : Topologica
     rintro _ ⟨⟨y, hy, rfl⟩, hyM⟩
     exact hO'E ⟨hy, hyM⟩
 
+theorem isClosed_diff_relInt {X : Type*} [TopologicalSpace X] {A : Set X} (hA : IsClosed A)
+    (S : Set X) : IsClosed (A \ relInterior A S) := by
+  have heq : A \ relInterior A S = Subtype.val '' (interior ((Subtype.val : A → X) ⁻¹' S))ᶜ := by
+    ext x
+    constructor
+    · rintro ⟨hxA, hx⟩
+      exact ⟨⟨x, hxA⟩, fun h => hx ⟨⟨x, hxA⟩, h, rfl⟩, rfl⟩
+    · rintro ⟨y, hy, rfl⟩
+      refine ⟨y.2, ?_⟩
+      rintro ⟨z, hz, hzy⟩
+      have : z = y := Subtype.ext hzy
+      exact hy (this ▸ hz)
+  rw [heq]
+  exact hA.isClosedEmbedding_subtypeVal.isClosedMap _ isOpen_interior.isClosed_compl
+
 end DifferentialGeometry.Topology

@@ -27,25 +27,6 @@ local instance diskChartsSafeRows : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem relInt_subset {X : Type*} [TopologicalSpace X] (A S : Set X) : Topology.relInterior A S ⊆ A := by
-  rintro _ ⟨x, -, rfl⟩
-  exact x.2
-
-theorem isClosed_diff_relInt {X : Type*} [TopologicalSpace X] {A : Set X} (hA : IsClosed A)
-    (S : Set X) : IsClosed (A \ Topology.relInterior A S) := by
-  have heq : A \ Topology.relInterior A S = Subtype.val '' (interior ((Subtype.val : A → X) ⁻¹' S))ᶜ := by
-    ext x
-    constructor
-    · rintro ⟨hxA, hx⟩
-      exact ⟨⟨x, hxA⟩, fun h => hx ⟨⟨x, hxA⟩, h, rfl⟩, rfl⟩
-    · rintro ⟨y, hy, rfl⟩
-      refine ⟨y.2, ?_⟩
-      rintro ⟨z, hz, hzy⟩
-      have : z = y := Subtype.ext hzy
-      exact hy (this ▸ hz)
-  rw [heq]
-  exact hA.isClosedEmbedding_subtypeVal.isClosedMap _ isOpen_interior.isClosed_compl
-
 namespace Rows
 
 variable (Rw : Rows W E)

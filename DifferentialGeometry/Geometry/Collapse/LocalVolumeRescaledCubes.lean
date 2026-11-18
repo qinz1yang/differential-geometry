@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
+public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -182,7 +183,8 @@ theorem exists_uniform_rescaled_volume_cubes_of_dimH_gt_two
       (fun R => 4 * (2 : ℝ) ^ 2 * Real.sqrt (Module.finrank ℝ E) * Real.sinh (2 * R))
       (fun R hR => by positivity)
       (fun R hR η hη _ =>
-        eventually_rescaled_ceil_nets (mX := mZ) g hmetric p hρ hL hsec R hR η hη)
+        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.eventually_rescaled_ceil_nets
+          (mX := mZ) g hmetric p hρ hL hsec R hR η hη)
     rwa [hdim, Nat.cast_ofNat] at h
   have : CompleteSpace Y := hconv.complete_space
   obtain ⟨q, hq, a, b, hp, hinj, hne⟩ := exists_local_paired_angle_anchors

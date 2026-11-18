@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -243,6 +244,34 @@ lemma de_turck_term_fibre_const_mul_div_le_half {n : ℕ} (hn : 1 ≤ n) {δ : �
     calc C * (δ / (1 - δ)) ≤ C * (1 / (2 * C)) :=
           mul_le_mul_of_nonneg_left hratio (by linarith)
       _ = 1 / 2 := by field_simp
+
+end DifferentialGeometry.Analysis.Spectral
+
+end
+
+noncomputable section
+
+open Bundle
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Integral.L2
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+theorem tensorHsCongr_smoothCc (g : SmoothRiemannianMetric I M) {a b : ℝ}
+    (hab : a = b) (S : SmoothCcTensor g 0 2) :
+    tensorHsCongr (I := I) (M := M) g 0 2 hab
+        (smoothCcToTensorHs (I := I) (M := M) g a S) =
+      smoothCcToTensorHs (I := I) (M := M) g b S := by
+  cases hab
+  rfl
 
 end DifferentialGeometry.Analysis.Spectral
 

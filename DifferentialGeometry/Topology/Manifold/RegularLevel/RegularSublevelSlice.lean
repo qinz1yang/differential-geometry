@@ -85,4 +85,31 @@ theorem regularSublevel_contMDiff_iff {F' G' N : Type*} [NormedAddCommGroup F']
 
 end RegularSublevel
 
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem nonempty_diffeomorph_regularSublevel_of_eq {d : ℕ}
+    (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
+    {Ψ Ψ' B B' : M → ℝ} (hΨ : ContMDiff I 𝓘(ℝ, ℝ) ∞ Ψ) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
+    (hΨ' : ContMDiff I 𝓘(ℝ, ℝ) ∞ Ψ') (hB' : ContMDiff I 𝓘(ℝ, ℝ) ∞ B')
+    (hreg : ∀ x, Ψ x = 0 → 0 ≤ B x → Surjective (mfderiv I 𝓘(ℝ, ℝ) Ψ x))
+    (hregb : ∀ x, Ψ x = 0 → B x = 0 →
+      Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun y => (Ψ y, B y)) x))
+    (hreg' : ∀ x, Ψ' x = 0 → 0 ≤ B' x → Surjective (mfderiv I 𝓘(ℝ, ℝ) Ψ' x))
+    (hregb' : ∀ x, Ψ' x = 0 → B' x = 0 →
+      Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun y => (Ψ' y, B' y)) x))
+    (h₁ : Ψ' = Ψ) (h₂ : B' = B) :
+    letI := regularSublevelChartedSpace hdim hΨ hB hreg hregb
+    letI := regularSublevelChartedSpace hdim hΨ' hB' hreg' hregb'
+    Nonempty ({x : M // Ψ x = 0 ∧ 0 ≤ B x} ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯
+      {x : M // Ψ' x = 0 ∧ 0 ≤ B' x}) := by
+  subst h₁ h₂
+  let _ := regularSublevelChartedSpace hdim hΨ hB hreg hregb
+  exact ⟨Diffeomorph.refl _ _ _⟩
+
+end
+
 end DifferentialGeometry.Manifold.RegularLevel

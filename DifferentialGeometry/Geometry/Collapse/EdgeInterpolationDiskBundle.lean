@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.AffineFibre
 public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.AffineFibreInterpolation
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.IntervalBundleTrivialization
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
 
 @[expose] public section
 
@@ -166,25 +167,6 @@ theorem edgeInterp_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : Partial
       ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
   have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx hg hs
   rwa [hjy] at h
-
-theorem nonempty_diffeomorph_regularSublevel_of_eq {d : ℕ}
-    (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
-    {Ψ Ψ' B B' : M → ℝ} (hΨ : ContMDiff I 𝓘(ℝ, ℝ) ∞ Ψ) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
-    (hΨ' : ContMDiff I 𝓘(ℝ, ℝ) ∞ Ψ') (hB' : ContMDiff I 𝓘(ℝ, ℝ) ∞ B')
-    (hreg : ∀ x, Ψ x = 0 → 0 ≤ B x → Surjective (mfderiv I 𝓘(ℝ, ℝ) Ψ x))
-    (hregb : ∀ x, Ψ x = 0 → B x = 0 →
-      Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun y => (Ψ y, B y)) x))
-    (hreg' : ∀ x, Ψ' x = 0 → 0 ≤ B' x → Surjective (mfderiv I 𝓘(ℝ, ℝ) Ψ' x))
-    (hregb' : ∀ x, Ψ' x = 0 → B' x = 0 →
-      Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun y => (Ψ' y, B' y)) x))
-    (h₁ : Ψ' = Ψ) (h₂ : B' = B) :
-    letI := regularSublevelChartedSpace hdim hΨ hB hreg hregb
-    letI := regularSublevelChartedSpace hdim hΨ' hB' hreg' hregb'
-    Nonempty ({x : M // Ψ x = 0 ∧ 0 ≤ B x} ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯
-      {x : M // Ψ' x = 0 ∧ 0 ≤ B' x}) := by
-  subst h₁ h₂
-  let _ := regularSublevelChartedSpace hdim hΨ hB hreg hregb
-  exact ⟨Diffeomorph.refl _ _ _⟩
 
 end Bundle
 

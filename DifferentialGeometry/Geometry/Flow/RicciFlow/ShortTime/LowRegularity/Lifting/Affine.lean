@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.FixedPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.Symmetry
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
 @[expose] public section
@@ -28,7 +30,7 @@ open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_add ccTensorToHs_coeff ccToHsLin ccToHsLin_apply
     ccToHsLin_dense deTurckSmoothN deTurckSmoothRemainder
     deTurckSmoothRemainderTensorHs norm_smoothCcToTensorHs_ccTensor02Symm_le smoothCcToTensorHs
-    tensorHsInclusion_smoothCcToTensorHs)
+    tensorHsCongr_smoothCc tensorHsInclusion_ccTensorToHs tensorHsInclusion_smoothCcToTensorHs)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,25 +45,6 @@ theorem smoothCcToTensorHs_eq_ccToHs (g : SmoothRiemannianMetric I M) (σ : ℝ)
     smoothCcToTensorHs (I := I) (M := M) g σ S =
       ccTensorToHs (I := I) (M := M) g 2 σ S :=
   TensorHs.ext (funext fun _ => rfl)
-
-omit [BoundarylessManifold I M] in
-theorem tensorHsCongr_smoothCc (g : SmoothRiemannianMetric I M) {a b : ℝ}
-    (hab : a = b) (S : SmoothCcTensor g 0 2) :
-    tensorHsCongr (I := I) (M := M) g 0 2 hab
-        (smoothCcToTensorHs (I := I) (M := M) g a S) =
-      smoothCcToTensorHs (I := I) (M := M) g b S := by
-  cases hab
-  rfl
-
-omit [BoundarylessManifold I M] in
-theorem tensorHsInclusion_ccToHs (g : SmoothRiemannianMetric I M) {τ σ : ℝ}
-    (hτσ : τ ≤ σ) (S : SmoothCcTensor g 0 2) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hτσ
-        (ccTensorToHs (I := I) (M := M) g 2 σ S) =
-      ccTensorToHs (I := I) (M := M) g 2 τ S := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff, ccTensorToHs_coeff]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem tensorHsCongr_symm_self (g : SmoothRiemannianMetric I M) {a b : ℝ}
@@ -389,7 +372,7 @@ theorem deTurckRemainderOnLowerState_affine
           (ccToHsLin (I := I) (M := M) g₀ 2 (3 : ℝ) S) =
         ccToHsLin (I := I) (M := M) g₀ 2 (2 : ℝ) S := by
       rw [ccToHsLin_apply, ccToHsLin_apply]
-      exact tensorHsInclusion_ccToHs (I := I) (M := M) g₀ _ S
+      exact tensorHsInclusion_ccTensorToHs (I := I) (M := M) g₀ 2 _ S
     have e6 : F.secondOrderActionThirdToFirstOrder (I := I) (M := M)
           (ccToHsLin (I := I) (M := M) g₀ 2 (3 : ℝ) S') =
         ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)

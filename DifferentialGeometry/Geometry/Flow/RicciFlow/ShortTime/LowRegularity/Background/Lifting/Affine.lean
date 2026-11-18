@@ -19,7 +19,7 @@ open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_add ccTensorToHs_coeff ccToHsLin ccToHsLin_apply
     deTurckSmoothN deTurckSmoothRemainder deTurckSmoothRemainderTensorHs
     norm_smoothCcToTensorHs_ccTensor02Symm_le smoothCcToTensorHs
-    tensorHsInclusion_smoothCcToTensorHs)
+    tensorHsCongr_smoothCc tensorHsInclusion_ccTensorToHs tensorHsInclusion_smoothCcToTensorHs)
 open DifferentialGeometry.Analysis.Parabolic (lowerState)
 
 variable
@@ -247,7 +247,7 @@ theorem deTurckRemainderOnLowerState_affine_background
           (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
         ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S := by
       rw [ccToHsLin_apply, ccToHsLin_apply]
-      exact tensorHsInclusion_ccToHs (I := I) (M := M) g _ S
+      exact tensorHsInclusion_ccTensorToHs (I := I) (M := M) g 2 _ S
     have e6 : A.secondOrderActionThirdToFirstOrder (I := I) (M := M)
           (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S') =
         ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)

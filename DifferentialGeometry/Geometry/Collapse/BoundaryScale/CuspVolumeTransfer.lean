@@ -215,11 +215,6 @@ theorem riemannianVolumeMeasure_boundary_carrierModel_eq_zero (k : CarrierModel)
     rw [h, measure_empty]
   | withBoundary => exact riemannianVolumeMeasure_boundary_eq_zero g
 
-theorem CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero (W : CompactCarrier.{u})
-    (g : SmoothRiemannianMetric W.model W.Carrier) :
-    riemannianVolumeMeasure W.model W.Carrier g (W.model.boundary W.Carrier) = 0 :=
-  riemannianVolumeMeasure_boundary_carrierModel_eq_zero W.kind g
-
 theorem measurableSet_borel_of_prod {S : Set (Topology.Torus × ℝ)} (hS : MeasurableSet S) :
     MeasurableSet[borel (Topology.Torus × ℝ)] S := by
   rwa [BorelSpace.measurable_eq (α := Topology.Torus × ℝ)] at hS
@@ -274,7 +269,7 @@ theorem CuspEmbedding.volume_transfer (e : CuspEmbedding W g K δ X) (hδ0 : 0 �
     change max p.2 0 = 0
     rw [hp.2, max_self]
   have hvol0 : riemannianVolumeMeasure W.model W.Carrier g (e.toFun '' (L '' S0)) = 0 :=
-    measure_mono_null hT0 (CompactCarrier.riemannianVolumeMeasure_boundary_eq_zero W g)
+    measure_mono_null hT0 (riemannianVolumeMeasure_boundary_carrierModel_eq_zero W.kind g)
   have hTsplit : T ⊆ e.toFun '' (L '' Sp) ∪ e.toFun '' (L '' S0) := by
     rw [← image_union, ← image_union]
     exact image_mono (image_mono hsplit)
