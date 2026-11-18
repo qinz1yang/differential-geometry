@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSli
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -327,7 +328,7 @@ theorem zero_edge_saturation_of_meeting_ball
   have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
   have h400 : |400 * Δ * a₀| = 400 * Δ := by
     rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Bi
+  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Bi
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a₀) (by
       change |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
       rw [h400]

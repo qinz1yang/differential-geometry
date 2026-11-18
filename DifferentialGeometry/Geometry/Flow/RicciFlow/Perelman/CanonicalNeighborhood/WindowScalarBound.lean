@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckWitnessConversion
 public import DifferentialGeometry.Geometry.Neck.UnboundedComponent
 public import DifferentialGeometry.Geometry.Neck.SeparatingSphere
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
+public import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.ScalarBounds
 public import DifferentialGeometry.Geometry.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
+public import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities

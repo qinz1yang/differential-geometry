@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
 public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -164,7 +165,7 @@ theorem slim_saturation
   have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
-  obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Sj.Z
+  obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Sj.Z
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
       rw [hL10]

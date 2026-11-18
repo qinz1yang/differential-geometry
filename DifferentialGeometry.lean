@@ -21953,6 +21953,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCommonCenterGraph
 public import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+public import DifferentialGeometry.Geometry.Neck.SpatialDiameter
 public import DifferentialGeometry.Geometry.Neck.SpatialExtension
 public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering

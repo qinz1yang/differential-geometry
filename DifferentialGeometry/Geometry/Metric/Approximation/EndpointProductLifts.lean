@@ -108,4 +108,52 @@ theorem exists_unit_product_lift {X Y : Type*} [MetricSpace X] [MetricSpace Y] {
     have f3 := dist_comm (sp.toFun y) ys
     linarith [(abs_le.mp hyp).1]
 
+theorem exists_offset_lift {p : X} {q : Y} {β : ℝ}
+    (f : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β) (x : X) (T : ℝ)
+    (hbuf : |T| + 2 * dist x p + 5 * β < β⁻¹) :
+    ∃ y : X, dist y p < |T| + 2 * dist x p + 5 * β ∧
+      |(f.toFun y).fst - (f.toFun x).fst - T| < 2 * β ∧ abs (dist x y - |T|) < 3 * β := by
+  have hb := f.error_pos
+  have hxp := dist_nonneg (x := x) (y := p)
+  have hT := abs_nonneg T
+  have hx : x ∈ ball p β⁻¹ := mem_ball.mpr (by linarith)
+  have hrad := f.radial_error x hx
+  have hfst := WithLp.dist_fst_le (f.toFun x) (WithLp.toLp 2 ((0 : ℝ), q))
+  change dist (f.toFun x).fst 0 ≤ _ at hfst
+  rw [Real.dist_eq, sub_zero] at hfst
+  have hsnd := WithLp.dist_snd_le (f.toFun x) (WithLp.toLp 2 ((0 : ℝ), q))
+  change dist (f.toFun x).snd q ≤ _ at hsnd
+  have hfx : dist (f.toFun x) (WithLp.toLp 2 ((0 : ℝ), q)) ≤ dist x p + β := by
+    linarith [(abs_le.mp hrad).2]
+  have htabs : |(f.toFun x).fst + T| ≤ |(f.toFun x).fst| + |T| := abs_add_le _ _
+  obtain ⟨y, hy1, hy2, -⟩ := f.exists_product_lift_radius ((f.toFun x).fst + T) (f.toFun x).snd
+    (by linarith)
+  have hyb : dist y p < |T| + 2 * dist x p + 5 * β := by linarith
+  refine ⟨y, hyb, ?_, ?_⟩
+  · have h := WithLp.dist_fst_le (f.toFun y) (WithLp.toLp 2 ((f.toFun x).fst + T, (f.toFun x).snd))
+    change dist (f.toFun y).fst ((f.toFun x).fst + T) ≤ _ at h
+    rw [Real.dist_eq] at h
+    have he : (f.toFun y).fst - (f.toFun x).fst - T = (f.toFun y).fst - ((f.toFun x).fst + T) := by
+      ring
+    rw [he]
+    linarith
+  · have hy : y ∈ ball p β⁻¹ := mem_ball.mpr (by linarith)
+    have hd := f.distortion y hy x hx
+    have hxx : WithLp.toLp 2 ((f.toFun x).fst, (f.toFun x).snd) = f.toFun x := rfl
+    have hT' : dist (WithLp.toLp 2 ((f.toFun x).fst + T, (f.toFun x).snd))
+        (f.toFun x) = |T| := by
+      have h := (WithLp.isometry_prodMk_right (E := ℝ) (f.toFun x).snd).dist_eq
+        ((f.toFun x).fst + T) (f.toFun x).fst
+      rw [hxx] at h
+      rw [h, Real.dist_eq, add_sub_cancel_left]
+    have t1 := dist_triangle (f.toFun y) (WithLp.toLp 2 ((f.toFun x).fst + T, (f.toFun x).snd))
+      (f.toFun x)
+    have t2 := dist_triangle (WithLp.toLp 2 ((f.toFun x).fst + T, (f.toFun x).snd)) (f.toFun y)
+      (f.toFun x)
+    rw [dist_comm (WithLp.toLp 2 ((f.toFun x).fst + T, (f.toFun x).snd)) (f.toFun y)] at t2
+    rw [dist_comm x y]
+    rw [abs_lt] at ⊢
+    rw [abs_le] at hd
+    constructor <;> linarith [hd.1, hd.2]
+
 end DifferentialGeometry.MetricGeometry.KleinerLottApprox

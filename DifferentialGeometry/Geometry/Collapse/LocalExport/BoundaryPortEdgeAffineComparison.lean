@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlo
 public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -120,7 +121,7 @@ theorem edge_affine_comparison_pair
     have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball hri hx
     have h400 : |400 * Δ * a| = 400 * Δ := by
       rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
-    obtain ⟨y, hyR, hyu, hyd⟩ := @exists_raw_offset_lift X Bi
+    obtain ⟨y, hyR, hyu, hyd⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_offset_lift X Bi
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a) (by
         change |400 * Δ * a| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
         rw [h400]
