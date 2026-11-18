@@ -20313,6 +20313,7 @@ public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Distance
 public import DifferentialGeometry.Geometry.Metric.DirectLimit.Properness
 public import DifferentialGeometry.Geometry.Metric.DirectionPackingShortening
+public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
 public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Conformal
 public import DifferentialGeometry.Geometry.Metric.DisjointGreedy
@@ -31582,6 +31583,7 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscCoreConnectedness
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreEmbedding
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreInterior
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreScaling
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 public import DifferentialGeometry.Topology.VectorBundle.Equiv.Continuity

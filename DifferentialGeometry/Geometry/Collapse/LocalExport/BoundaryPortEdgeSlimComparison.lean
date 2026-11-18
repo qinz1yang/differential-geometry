@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
+public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
@@ -307,7 +308,7 @@ theorem slim_edge_derivative_close_of_meeting_ball
     refine h.trans ?_
     gcongr
     linarith only [hεs, hσs0, hfrac0]
-  have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2)
+  have hsat := DifferentialGeometry.Geometry.Metric.abs_sub_le_of_common_unit_metric g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr (hρ i)) 2) ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hjc).coord x)
     (a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x) hεs0 hDj hDi v hv
     (by rw [smul_apply, smul_eq_mul]; linarith only [hsj', hεs, hσc0])

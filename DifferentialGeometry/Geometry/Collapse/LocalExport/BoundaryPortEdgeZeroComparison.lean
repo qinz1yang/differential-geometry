@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSlimComparison
+public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
@@ -499,7 +500,7 @@ theorem zero_edge_derivative_close_of_meeting_ball
     rw [div_self hri.ne', one_mul] at h
     exact h.trans (mul_le_mul_of_nonneg_right (by linarith only [hεs, hζ0, hF0])
       (Real.sqrt_nonneg _))
-  have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2)
+  have hsat := DifferentialGeometry.Geometry.Metric.abs_sub_le_of_common_unit_metric g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr hri) 2)
     (((P.zero.zero k hk).radius / ρ i) • mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
     (a₀ • mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x) hεs0 hD0 hDi v hv

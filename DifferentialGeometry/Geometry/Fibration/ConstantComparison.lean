@@ -167,28 +167,6 @@ theorem circle_tests_common_dir
   rw [hlin, hinv] at hT
   exact hT
 
-theorem coisometry_adjoint_single {m k : ℕ}
-    (A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))
-    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) (a : Fin k) :
-    ‖ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1)‖ = 1 ∧
-      A (ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1)) =
-        EuclideanSpace.single a 1 ∧
-      ∀ v, A v a = inner ℝ v (ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1)) := by
-  have hAA : A (ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1)) =
-      EuclideanSpace.single a 1 := by
-    have := congrArg (fun T => T (EuclideanSpace.single a (1 : ℝ))) hA
-    simpa using this
-  have hin : ∀ v, A v a = inner ℝ v (ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1)) :=
-    fun v => by
-      rw [ContinuousLinearMap.adjoint_inner_right, EuclideanSpace.inner_single_right]
-      simp
-  refine ⟨?_, hAA, hin⟩
-  have h1 := hin (ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1))
-  rw [hAA, real_inner_self_eq_norm_sq] at h1
-  norm_num at h1
-  have hn := norm_nonneg (ContinuousLinearMap.adjoint A (EuclideanSpace.single a (1 : ℝ)))
-  nlinarith
-
 theorem saturation_scalar {c q r γ E₀ β : ℝ} (hq : 1 / (400 + 3 * β) ≤ q)
     (hβ0 : 0 ≤ β) (hβ : β ≤ 1 / 1000) (hE0 : 0 ≤ E₀) (hE : E₀ ≤ 1)
     (hr : |r| ≤ 2 * E₀ + 2 * β) (hc : |c - q * (400 + r)| ≤ γ) :
@@ -321,7 +299,7 @@ theorem circle_component_saturation
   obtain ⟨hs1, hs2⟩ := hs
   have hrj1 : ρ j < 101 / 100 * ρ i := by rwa [div_lt_iff₀ hri] at hs2
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
-  obtain ⟨hξ, hAξ, hcomp⟩ := coisometry_adjoint_single A hA a
+  obtain ⟨hξ, hAξ, hcomp⟩ := ContinuousLinearMap.coisometry_adjoint_single A hA a
   let _ := (P.circleAdapted i hi).instY
   have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
     _ _ _ _ (P.circleAdapted i hi).split

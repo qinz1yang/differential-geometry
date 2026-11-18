@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
+public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentEdge
 
@@ -372,7 +373,7 @@ theorem zero_derivative
     refine h.trans ?_
     gcongr
     linarith only [hεs, hζ0, hF0]
-  have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2)
+  have hsat := DifferentialGeometry.Geometry.Metric.abs_sub_le_of_common_unit_metric g x (c := (ρ i)⁻¹ ^ 2)
     (pow_pos (inv_pos.mpr hri) 2)
     (((P.zero.zero k hk).radius / ρ i) • mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
     (a₀ • mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x) hεs0 hD0 hDi v hv

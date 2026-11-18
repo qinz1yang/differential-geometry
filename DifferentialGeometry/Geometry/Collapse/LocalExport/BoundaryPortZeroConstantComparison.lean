@@ -79,7 +79,7 @@ theorem exists_unit_vector_zero_radial_deriv_and_circle_coord_lower_bound
     let _ := Ai.instY
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
-  obtain ⟨hξ1, hAξ, hin⟩ := coisometry_adjoint_single A hA 0
+  obtain ⟨hξ1, hAξ, hin⟩ := ContinuousLinearMap.coisometry_adjoint_single A hA 0
   set ξ := ContinuousLinearMap.adjoint A (EuclideanSpace.single (0 : Fin 1) 1) with hξdef
   obtain ⟨y, hd1, hd2, hyi, hlift⟩ := exists_circle_reference_lift P' hi hx hβ ξ hξ1
   have hdpos : 0 < dist x y := lt_of_lt_of_le (by positivity) hd1

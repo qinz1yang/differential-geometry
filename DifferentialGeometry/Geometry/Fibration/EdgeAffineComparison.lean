@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
+public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
 public import DifferentialGeometry.Geometry.Fibration.FreezeScale
@@ -234,7 +235,7 @@ theorem edge_pair
       gcongr
       linarith only [hεs, div_nonneg he0 hℓ0.le]
     intro w hw
-    have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
+    have hsat := DifferentialGeometry.Geometry.Metric.abs_sub_le_of_common_unit_metric g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
       ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) x)
       (a • mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x) hεs0 hDj hDi v hv
       (by rw [smul_apply, smul_eq_mul]; exact hsj')

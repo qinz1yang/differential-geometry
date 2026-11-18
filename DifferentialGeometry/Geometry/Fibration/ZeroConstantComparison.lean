@@ -106,7 +106,7 @@ theorem zero_component_saturation
     let _ := Ai.instY
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
-  obtain ⟨hξ1, hAξ, hin⟩ := coisometry_adjoint_single A hA 0
+  obtain ⟨hξ1, hAξ, hin⟩ := ContinuousLinearMap.coisometry_adjoint_single A hA 0
   set ξ := ContinuousLinearMap.adjoint A (EuclideanSpace.single (0 : Fin 1) 1) with hξdef
   obtain ⟨y, hd1, hd2, hyi, hlift⟩ := circle_reference_lift P' hi hx hβ ξ hξ1
   have hdpos : 0 < dist x y := lt_of_lt_of_le (by positivity) hd1

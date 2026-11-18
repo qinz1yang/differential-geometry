@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeChartTests
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
 
@@ -229,7 +230,7 @@ theorem edge_affine_comparison_pair
       gcongr
       linarith only [hεs, div_nonneg he0 hℓ0.le]
     intro w hw
-    have hsat := abs_sub_le_of_common_unit g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
+    have hsat := DifferentialGeometry.Geometry.Metric.abs_sub_le_of_common_unit_metric g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
       ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x)
       (a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x) hεs0 hDj hDi v hv
       (by rw [smul_apply, smul_eq_mul]; exact hsj')

@@ -190,7 +190,7 @@ theorem circleCoord_component_saturation
   obtain ⟨hs1, hs2⟩ := hs
   have hrj1 : ρ j < 101 / 100 * ρ i := by rwa [div_lt_iff₀ hri] at hs2
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
-  obtain ⟨hξ, hAξ, hcomp⟩ := coisometry_adjoint_single A hA a
+  obtain ⟨hξ, hAξ, hcomp⟩ := ContinuousLinearMap.coisometry_adjoint_single A hA a
   let _ := (P.circleAdapted i hi).instY
   have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
     _ _ _ _ (P.circleAdapted i hi).split
