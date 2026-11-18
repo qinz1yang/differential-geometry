@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TransportedAreaVariation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtensionAgreement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
 
 @[expose] public section
@@ -21,12 +22,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Width
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
 
-omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
-theorem SmoothDiskExtension.eqOn_diskExtension {u : C(Disk, Q)} {U : ℂ → Q}
-    (hU : SmoothDiskExtension (E := E) u U) :
-    EqOn (DifferentialGeometry.Geometry.Measure.diskExtension u) U (Metric.closedBall (0 : ℂ) 1) := fun w hw =>
-  (DifferentialGeometry.Geometry.Measure.diskExtension_coe u ⟨w, hw⟩).trans (hU.1 ⟨w, hw⟩).symm
-
 theorem diskJacobian_eq_diskExtension_conformalFactor (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) {U : ℂ → Q}
     (hU : SmoothDiskExtension (E := E) u.map U)
@@ -37,7 +32,7 @@ theorem diskJacobian_eq_diskExtension_conformalFactor (u : SmoothDisk (I := 𝓘
   have h1 : diskJacobian g u.map z =
       parametricJacobian g U (Metric.closedBall (0 : ℂ) 1) z := by
     simp only [diskJacobian]
-    exact parametricJacobian_congr_on g (SmoothDiskExtension.eqOn_diskExtension hU) hzcb
+    exact parametricJacobian_congr_on g (DifferentialGeometry.Geometry.SmoothDiskExtension.eqOn_diskExtension hU) hzcb
   refine h1.trans ((parametricJacobian_eq_riemannianAreaDensity g U z hz).trans ?_)
   calc riemannianAreaDensity g U z
       = diskMapEnergyDensity g U z := (hball z hz).areaDensity_eq_energy
@@ -56,7 +51,7 @@ theorem diskExtension_conformalFactor_ae_eq_riemannianAreaDensity
   filter_upwards [ae_disk_interior] with z hz
   refine (diskJacobian_eq_diskExtension_conformalFactor u g hU hball hz).symm.trans ?_
   simp only [diskJacobian]
-  refine (parametricJacobian_congr_on g (SmoothDiskExtension.eqOn_diskExtension hU)
+  refine (parametricJacobian_congr_on g (DifferentialGeometry.Geometry.SmoothDiskExtension.eqOn_diskExtension hU)
     (Metric.ball_subset_closedBall hz)).trans (parametricJacobian_eq_riemannianAreaDensity g U z hz)
 
 theorem integrableOn_diskExtension_conformalFactor (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))

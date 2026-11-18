@@ -4,11 +4,13 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.Quotient
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 @[expose] public section
 
-open Set
+open Manifold Set
 open scoped Manifold ContDiff
 
 namespace AddCircle
@@ -62,3 +64,18 @@ theorem deriv_comp_coe_ne_zero
     (by simp) (heq.trans (map_zero _).symm)
 
 end AddCircle
+
+namespace DifferentialGeometry.Topology
+
+theorem is_smooth_embedding_homeomorph_circle :
+    Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
+      (fun z : _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.Circle =>
+        (AddCircle.homeomorphCircle one_ne_zero z : ℂ)) := by
+  let _ : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by norm_num⟩
+  have hc : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 1) ∞ AddCircle.diffeomorphCircle :=
+    _root_.DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
+      AddCircle.diffeomorphCircle.isLocalDiffeomorph AddCircle.diffeomorphCircle.injective
+  exact (_root_.isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp hc (by simp)
+
+end DifferentialGeometry.Topology
+

@@ -70,25 +70,4 @@ theorem metric_inner_hasDerivWithinAt_on_closed_interval
     · subst t
       simpa [f] using hpair.2
 
-omit [T2Space M] in
-theorem norm_ricci_pairing_le_of_metric_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (gRef : SmoothRiemannianMetric I M) {t B C Rv Rw : ℝ}
-    (hB : 0 ≤ B) (x : M) (v w : TangentSpace I x)
-    (hmetric : ∀ u : TangentSpace I x,
-      (S.base.metric t).inner x u u ≤ B * gRef.inner x u u)
-    (hRic : Real.sqrt (normSq0S (S.base.metric t) x 2 (S.ricciAt t x)) ≤ C)
-    (hv : Real.sqrt (gRef.inner x v v) ≤ Rv)
-    (hw : Real.sqrt (gRef.inner x w w) ≤ Rw) :
-    ‖-2 * S.ricciAt t x (vec2 v w)‖ ≤ 2 * C * B * (Rv * Rw) := by
-  have h := abs_ricci_pairing_le_of_metric_le (I := I) (M := M)
-    (S.base.metric t) gRef x v w hB hmetric hRic hv hw
-  have h' : |S.ricciAt t x (vec2 v w)| ≤ C * B * (Rv * Rw) := by
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
-  rw [Real.norm_eq_abs, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
-  calc
-    2 * |S.ricciAt t x (vec2 v w)| ≤ 2 * (C * B * (Rv * Rw)) :=
-      mul_le_mul_of_nonneg_left h' (by norm_num)
-    _ = 2 * C * B * (Rv * Rw) := by ring
-
 end DifferentialGeometry.RicciFlow

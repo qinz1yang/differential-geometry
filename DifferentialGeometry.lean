@@ -592,6 +592,7 @@ public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 public import DifferentialGeometry.Analysis.Calculus.LimitInequalities
 public import DifferentialGeometry.Analysis.Calculus.Limits.Basic
 public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
+public import DifferentialGeometry.Analysis.Calculus.Limits.Quotient
 public import DifferentialGeometry.Analysis.Calculus.LineDeriv
 public import DifferentialGeometry.Analysis.Calculus.LinearBlend
 public import DifferentialGeometry.Analysis.Calculus.LinearCeiling
@@ -6230,6 +6231,7 @@ public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.SpacetimeKernel
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubmersionTrivialization
+public import DifferentialGeometry.Geometry.Bundle.Tangent
 public import DifferentialGeometry.Geometry.Bundle.Tangent.OpenRestriction
 public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
 public import DifferentialGeometry.Geometry.Bundle.TangentChart
@@ -21696,6 +21698,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtensionAgreement
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskAreaDensity

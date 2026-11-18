@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.IsLUB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
+public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
@@ -199,8 +200,9 @@ theorem exists_endMetric
                 Real.sqrt (Lambda * gRef.inner x w w))) :=
               mul_le_mul_of_nonneg_left (hRicAbs s hs) (by norm_num)
       obtain ⟨L, hLimit⟩ :=
-        chartGramMatrix_tendsto_nhdsLT_of_bounded_deriv (I := I)
-          S.base.metric hBetaOmega x0 x i j hDeriv hDerivBound
+        DifferentialGeometry.Analysis.exists_tendsto_nhdsLT_of_bounded_deriv
+          (F := ℝ) (a := beta) (b := omega) hBetaOmega hDeriv
+          (fun s hs => by simpa [Real.norm_eq_abs] using hDerivBound s hs)
       have hSeqLeft : Tendsto tSeq atTop (nhdsWithin omega (Set.Iio omega)) :=
         tendsto_nhdsWithin_mono_right
           (Set.range_subset_iff.2 (fun n => (hSeqMem n).2))

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
 public import DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
+public import DifferentialGeometry.Geometry.Bundle.Tangent
 import all DifferentialGeometry.Geometry.LoopSpace.LoopFamilyExtension
 
 @[expose] public section
@@ -14,8 +15,6 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Geometry (isOpen_setOf_tangentBundle_snd_ne_zero)
-
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,23 +23,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem isOpen_tangentBundle_snd_ne_zero :
-    IsOpen {v : TangentBundle I M | v.2 ≠ 0} :=
-  isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem isOpen_setOf_tangentBundle_snd_ne_zero :
-    IsOpen {v : TangentBundle I M | v.2 ≠ 0} := by
-  exact isOpen_tangentBundle_snd_ne_zero (I := I) (M := M)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem curveShorteningImmersedPersistence :
     CurveShorteningImmersedPersistence (I := I) (M := M) := by
   intro t₀ T ht c hc hX₀
   let F : ℝ × ℝ → TangentBundle I M := fun p =>
     (⟨c.lift p.1 p.2, c.X p.1 p.2⟩ : TangentBundle I M)
   let U : Set (TangentBundle I M) := {v | v.2 ≠ 0}
-  have hU : IsOpen U := isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
+  have hU : IsOpen U := DifferentialGeometry.Geometry.Bundle.isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
   have hF : ContinuousOn F ((Icc (0 : ℝ) 1) ×ˢ Icc t₀ T) :=
     (CurveMap.Field.smoothOn_X c (Icc t₀ T) hc).continuousOn.mono
       (Set.prod_mono (subset_univ _) Subset.rfl)
@@ -81,7 +70,7 @@ theorem exists_immersedOn_Icc_superset {a b : ℝ} (hab : a ≤ b)
   let F : ℝ × ℝ → TangentBundle I M := fun p =>
     ⟨c.lift p.1 p.2, c.X p.1 p.2⟩
   let U : Set (TangentBundle I M) := {v | v.2 ≠ 0}
-  have hU : IsOpen U := isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
+  have hU : IsOpen U := DifferentialGeometry.Geometry.Bundle.isOpen_setOf_tangentBundle_snd_ne_zero (I := I) (M := M)
   have hF : Continuous F := by
     simpa only [univ_prod_univ, continuousOn_univ] using
       (Field.smoothOn_X c univ hc).continuousOn

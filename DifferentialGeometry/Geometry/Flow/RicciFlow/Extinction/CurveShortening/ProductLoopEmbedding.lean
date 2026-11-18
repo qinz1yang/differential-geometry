@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Topology.LoopSpace.Loops
 public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
 @[expose] public section
@@ -14,16 +15,6 @@ open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
-
-theorem isSmoothEmbedding_homeomorphCircle :
-    IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun z : Surgery.Topology.Circle =>
-        (AddCircle.homeomorphCircle one_ne_zero z : ℂ)) := by
-  let _ : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by norm_num⟩
-  have hc : IsSmoothEmbedding 𝓘(ℝ, ℝ) (𝓡 1) ∞ AddCircle.diffeomorphCircle :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
-      AddCircle.diffeomorphCircle.isLocalDiffeomorph AddCircle.diffeomorphCircle.injective
-  exact (isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp hc (by simp)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -46,7 +37,7 @@ def QuotientProductAtlas.smoothLoopEmbedding
       Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv).trans
         (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := N) (m := 2)).symm
   have hκ : IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ κ :=
-    isSmoothEmbedding_homeomorphCircle
+    DifferentialGeometry.Topology.is_smooth_embedding_homeomorph_circle
   have hκcoe : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
       (fun t : ℝ => κ (t : Surgery.Topology.Circle)) :=
     hκ.contMDiff.comp AddCircle.contMDiff_coe

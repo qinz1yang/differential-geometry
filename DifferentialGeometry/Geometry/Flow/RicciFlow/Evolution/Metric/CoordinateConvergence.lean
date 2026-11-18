@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciPairing
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 
 @[expose] public section
@@ -59,12 +60,26 @@ theorem exists_chartGramMatrix_right_endpoint_bound
     have hs' : s ∈ Icc a b := ⟨ht.1.trans hs.1, hs.2.le⟩
     have hRic : Real.sqrt (normSq0S (S.family.metric s) x 2 (S.ricciAt s x)) ≤ C :=
       hShi 0 le_rfl 0 s hs' x hx
-    exact (norm_ricci_pairing_le_of_metric_le S R (le_max_left 0 B) x
+    have h := abs_ricci_pairing_le_of_metric_le (I := I) (M := M)
+      (S.base.metric s) R x
       (chartBasisVecFiber (I := I) α i x) (chartBasisVecFiber (I := I) α j x)
+      (le_max_left 0 B)
       (fun v => (hmetric s hs' x hx v).trans
         (mul_le_mul_of_nonneg_right (le_max_right 0 B) (metric_inner_self_nonneg R x v)))
-      hRic (hframe x hx i) (hframe x hx j)).trans
-      (le_max_right _ _)
+      hRic (hframe x hx i) (hframe x hx j)
+    have h' : |S.ricciAt s x (vec2 (chartBasisVecFiber (I := I) α i x)
+        (chartBasisVecFiber (I := I) α j x))| ≤ C * max 0 B * (Rf * Rf) := by
+      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
+    have hnorm : ‖-2 * S.ricciAt s x (vec2 (chartBasisVecFiber (I := I) α i x)
+        (chartBasisVecFiber (I := I) α j x))‖ ≤
+        2 * C * max 0 B * (Rf * Rf) := by
+      rw [Real.norm_eq_abs, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
+      calc
+        2 * |S.ricciAt s x (vec2 (chartBasisVecFiber (I := I) α i x)
+            (chartBasisVecFiber (I := I) α j x))| ≤
+            2 * (C * max 0 B * (Rf * Rf)) := mul_le_mul_of_nonneg_left h' (by norm_num)
+        _ = 2 * C * max 0 B * (Rf * Rf) := by ring
+    exact hnorm.trans (le_max_right _ _)
   simpa only [dist_eq_norm] using
     norm_image_sub_le_of_norm_deriv_le_segment' hderiv hbound b (right_mem_Icc.mpr ht.2)
 

@@ -25,26 +25,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem chartGramMatrix_tendsto_nhdsLT_of_bounded_deriv
-    (g_fam : ℝ → SmoothRiemannianMetric I M) {α omega : ℝ} (hαomega : α < omega)
-    (x₀ x : M) (i j : Fin (Module.finrank ℝ E))
-    {C : ℝ}
-    (hderiv : ∀ s : ℝ, s ∈ Set.Ioo α omega →
-      HasDerivAt (fun u : ℝ =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam u) x₀ x i j)
-        (deriv (fun u : ℝ =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam u) x₀ x i j) s) s)
-    (hbound : ∀ s : ℝ, s ∈ Set.Ioo α omega →
-      |deriv (fun u : ℝ =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam u) x₀ x i j) s| ≤ C) :
-    ∃ L : ℝ, Tendsto (fun s : ℝ =>
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam s) x₀ x i j) (𝓝[<] omega) (𝓝 L) := by
-  refine DifferentialGeometry.Analysis.exists_tendsto_nhdsLT_of_bounded_deriv
-    (F := ℝ) (a := α) (b := omega) (C := C) hαomega hderiv (fun s hs => ?_)
-  simpa [Real.norm_eq_abs] using hbound s hs
-
 structure SmoothMetricLimit
     (g_fam : ℝ → SmoothRiemannianMetric I M) (α omega : ℝ) (hαomega : α < omega) where
   limitMetric : SmoothRiemannianMetric I M

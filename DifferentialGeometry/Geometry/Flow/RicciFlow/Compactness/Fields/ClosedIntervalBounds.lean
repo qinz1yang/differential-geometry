@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciPairing
 
 @[expose] public section
 
@@ -71,9 +72,16 @@ theorem source_metric_inner_hasDerivWithinAt_bound_on_closed_interval
   constructor
   · exact metric_inner_hasDerivWithinAt_on_closed_interval
       (sourceFlow Φ k (hsrc k) (htgt k)) hS hab hcarrier hregular ht x v w
-  · apply norm_ricci_pairing_le_of_metric_le
-      (sourceFlow Φ k (hsrc k) (htgt k)) (sourceMetricRestriction Φ R k)
-      (zero_le_one.trans hEq.1) x v w (fun u => (hEq.2 x (mem_univ x) u).2) ?_ hv hw
-    exact hShi
+  · have h := abs_ricci_pairing_le_of_metric_le (I := I)
+      ((sourceFlow Φ k (hsrc k) (htgt k)).base.metric t) (sourceMetricRestriction Φ R k)
+      x v w (zero_le_one.trans hEq.1) (fun u => (hEq.2 x (mem_univ x) u).2) hShi hv hw
+    have h' : |(sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t x (vec2 v w)| ≤
+        C * B * (Rv * Rw) := by
+      simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt] using h
+    rw [Real.norm_eq_abs, abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
+    calc
+      2 * |(sourceFlow Φ k (hsrc k) (htgt k)).ricciAt t x (vec2 v w)| ≤
+          2 * (C * B * (Rv * Rw)) := mul_le_mul_of_nonneg_left h' (by norm_num)
+      _ = 2 * C * B * (Rv * Rw) := by ring
 
 end DifferentialGeometry.CheegerGromovCompactness
