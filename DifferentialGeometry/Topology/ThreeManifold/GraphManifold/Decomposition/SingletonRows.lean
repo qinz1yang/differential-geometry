@@ -131,18 +131,18 @@ def emptyEdges (Q : ConnectedClosedOrientedManifold.{0} 3) : EdgeBundle (NoCuts.
   source := ⊥
   source_interior := by simp
   proj := CircleRegion.emptyProj (NoCuts.carrier Q)
-  proj_smooth x := (CircleRegion.false_of_bot (NoCuts.carrier Q) x).elim
-  proj_submersion x := (CircleRegion.false_of_bot (NoCuts.carrier Q) x).elim
-  height x := (CircleRegion.false_of_bot (NoCuts.carrier Q) x).elim
-  height_smooth x := (CircleRegion.false_of_bot (NoCuts.carrier Q) x).elim
+  proj_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  proj_submersion x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  height x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  height_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   level := 0
-  rank_two x := (CircleRegion.false_of_bot (NoCuts.carrier Q) x).elim
+  rank_two x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   proper K hK := by
     convert isCompact_empty using 1
     ext x
     constructor
     · rintro ⟨q, hq, rfl⟩
-      exact (CircleRegion.false_of_bot (NoCuts.carrier Q) q).elim
+      exact (TopologicalSpace.Opens.mem_bot.mp q.2).elim
     · intro hx
       exact hx.elim
   fibre_disk c := c.elim
@@ -181,19 +181,19 @@ theorem emptyEdgePiece (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (emptyEdges Q).edgePiece = ∅ := by
   apply eq_empty_of_forall_notMem
   rintro x ⟨q, hq, rfl⟩
-  exact (CircleRegion.false_of_bot (NoCuts.carrier Q) q).elim
+  exact (TopologicalSpace.Opens.mem_bot.mp q.2).elim
 
 theorem emptyEdgeVertical (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (emptyEdges Q).vertical = ∅ := by
   apply eq_empty_of_forall_notMem
   rintro x ⟨q, hq, rfl⟩
-  exact (CircleRegion.false_of_bot (NoCuts.carrier Q) q).elim
+  exact (TopologicalSpace.Opens.mem_bot.mp q.2).elim
 
 theorem emptyCircleRegion (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (emptyCircles Q).region = ∅ := by
   apply eq_empty_of_forall_notMem
   rintro x ⟨q, hq, rfl⟩
-  exact (CircleRegion.false_of_bot (NoCuts.carrier Q) q).elim
+  exact (TopologicalSpace.Opens.mem_bot.mp q.2).elim
 
 instance emptyEdgeComponents (Q : ConnectedClosedOrientedManifold.{0} 3) :
     IsEmpty (emptyEdges Q).EdgeBaseComponent :=

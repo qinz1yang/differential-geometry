@@ -99,8 +99,8 @@ def configurationCircleLink (b : Bool) : CircleRestrictionLink (configurationRow
     apply Eq.symm
     apply eq_empty_of_forall_notMem
     rintro x ⟨q, hq, rfl⟩
-    exact (CircleRegion.false_of_bot (configurationW b) q).elim
-  proj_eq x := (CircleRegion.false_of_bot (configurationW b) x).elim
+    exact (TopologicalSpace.Opens.mem_bot.mp q.2).elim
+  proj_eq x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
 
 def configurationGlobalLink (b : Bool) : GlobalFaceLink (configurationGlobalFaces b)
     (CircleRegion.empty (configurationW b)) (configurationCircleLink b) where
@@ -152,7 +152,7 @@ def configurationAdapted (b : Bool) : AdaptedEdgeRimData (configurationPrepared 
   rim_closure_in_safe h := h.elim0
   rounding_in_safe := by
     rintro x ⟨q, hq, rfl⟩
-    exact (CircleRegion.false_of_bot (configurationW b) q).elim
+    exact (TopologicalSpace.Opens.mem_bot.mp q.2).elim
 
 theorem configurationPortLink (b : Bool) : PortModelLink (configurationRows b)
     (configurationVertexLink b) (configurationPorts b) where

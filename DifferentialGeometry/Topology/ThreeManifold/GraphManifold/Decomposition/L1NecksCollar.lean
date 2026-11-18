@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBinding
 public import DifferentialGeometry.Topology.Uniform.Tube
 public import DifferentialGeometry.Analysis.Normed.LinearMap
+public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.NormalDerivative
@@ -245,12 +246,6 @@ theorem contDiff_endCoord (b : Bool) : ContDiff ℝ ∞ (endCoord b) := by
   · have h : endCoord true = fun t => 1 - t := funext fun t => by simp [endCoord]
     rw [h]
     exact contDiff_const.sub contDiff_id
-
-theorem mem_range_coe_of_bijective {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
-    EuclideanSpace ℝ (Fin 3)} (h : Bijective L) :
-    L ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) →
-      (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
-  ⟨(LinearEquiv.ofBijective L.toLinearMap h).toContinuousLinearEquiv, rfl⟩
 
 def collarWeight (z : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   Real.smoothTransition ((‖z‖ ^ 2 - (235 / 256) ^ 2) / ((59 / 64) ^ 2 - (235 / 256) ^ 2))
@@ -584,7 +579,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
   have hKV : ∀ z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (15 / 16), (z, (0 : ℝ)) ∈ V := by
     intro z hz
     have hz' : ‖z‖ < 61 / 64 := lt_of_le_of_lt (mem_closedBall_zero_iff.mp hz) (by norm_num)
-    exact ⟨⟨hz', by simpa using hη₃⟩, mem_range_coe_of_bijective (hGb0 z hz'), hinner0 z hz'⟩
+    exact ⟨⟨hz', by simpa using hη₃⟩, DifferentialGeometry.Analysis.mem_range_coe_of_bijective (hGb0 z hz'), hinner0 z hz'⟩
   obtain ⟨η, hη, hηV⟩ := IsCompact.exists_slab_subset (isCompact_closedBall _ _) hV hKV
   have hCV : ∀ q ∈ collarDomain η, q ∈ V := by
     intro q hq

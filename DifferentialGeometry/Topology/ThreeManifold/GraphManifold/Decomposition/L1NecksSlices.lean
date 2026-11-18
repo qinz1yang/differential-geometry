@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 
 @[expose] public section
 
@@ -88,16 +89,6 @@ theorem BallHandleCycle.disjoint_rimSlice {W : CompactCarrier.{u}} (C : BallHand
       (C.mem_target_of_mem_source (C.rimAnnulus_subset_source k b hp))
       (hpp' ▸ C.mem_target_of_mem_source (C.rimAnnulus_subset_source k' b' hp'))
 
-theorem nonneg_of_deriv_pos_Ico {σ : ℝ → ℝ} {a : ℝ} (hσ : ContDiff ℝ ∞ σ) (hσ0 : σ 0 = 0)
-    (hσd : ∀ y ∈ Ico 0 a, 0 < deriv σ y) {y : ℝ} (hy : y ∈ Ico 0 a) : 0 ≤ σ y := by
-  have hmono : StrictMonoOn σ (Icc 0 y) := by
-    apply strictMonoOn_of_deriv_pos (convex_Icc 0 y) hσ.continuous.continuousOn
-    intro x hx
-    rw [interior_Icc] at hx
-    exact hσd x ⟨hx.1.le, hx.2.trans hy.2⟩
-  rw [← hσ0]
-  exact hmono.monotoneOn ⟨le_rfl, hy.1⟩ ⟨hy.1, le_rfl⟩ hy.1
-
 theorem exists_planeOfCircle_eq {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ = 1) :
     ∃ θ : Circle, planeOfCircle θ = v := by
   refine ⟨unitOf (Complex.orthonormalBasisOneI.repr.symm v), ?_⟩
@@ -146,8 +137,8 @@ theorem BallHandleCycle.rimHeight_lt {W : CompactCarrier.{u}} (C : BallHandleCyc
   have hv : v ∈ Ico 0 a₁ := ⟨mul_nonneg hs.1 hy₁.1,
     lt_of_le_of_lt (mul_le_of_le_one_left hy₁.1 hs.2) hy₁.2⟩
   have huv : σ₀ u + σ₁ v = 1 := hs1
-  have hu0 := nonneg_of_deriv_pos_Ico hσ₀ hσ₀0 hσ₀d hu
-  have hv0 := nonneg_of_deriv_pos_Ico hσ₁ hσ₁0 hσ₁d hv
+  have hu0 := DifferentialGeometry.Analysis.nonneg_of_deriv_pos_Ico hσ₀ hσ₀0 hσ₀d hu
+  have hv0 := DifferentialGeometry.Analysis.nonneg_of_deriv_pos_Ico hσ₁ hσ₁0 hσ₁d hv
   let θ₀ : Circle := 1
   have hw₀ : ‖A₀ (planeOfCircle θ₀)‖ = 1 := by
     rw [LinearIsometryEquiv.norm_map, norm_planeOfCircle_eq_one]

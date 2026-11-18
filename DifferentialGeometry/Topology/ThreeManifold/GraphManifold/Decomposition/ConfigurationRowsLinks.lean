@@ -69,7 +69,7 @@ theorem edgeLink_configuration (b : Bool) :
   · rw [hcb, image_empty]
   · rw [hsrc, image_empty]
   · intro x
-    exact (CircleRegion.false_of_bot (NoCuts.carrier (configurationQ b)) x).elim
+    exact (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   · change (emptyEdges (configurationQ b)).edgePiece = _
     rw [emptyEdgePiece, image_empty]
     rfl
@@ -86,7 +86,7 @@ theorem circleLink_configuration (b : Bool) :
   · rw [hcb, image_empty]
   · rw [hdom, image_empty]
   · intro x
-    exact (CircleRegion.false_of_bot (NoCuts.carrier (configurationQ b)) x).elim
+    exact (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   · change (emptyCircles (configurationQ b)).region = _
     rw [emptyCircleRegion, image_empty]
     rfl

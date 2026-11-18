@@ -285,7 +285,7 @@ theorem faceModel_slimEnd_of_neighbourFaces (R : CutRows A D)
     have hrel : x ∈ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ R.slimPieces.endFn e x < 0 := by
       constructor
       · intro h
-        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open.1 h
+        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_image_interior_preimage_val_iff.1 h
         refine lt_of_mem_interior_sublevel hxint
           (((R.slimPieces.endFn_smooth e).contMDiffAt
             ((R.slimPieces.endNear e).isOpen.mem_nhds hxn')).mdifferentiableAt (by simp))
@@ -309,7 +309,7 @@ theorem faceModel_slimEnd_of_neighbourFaces (R : CutRows A D)
         have := (Set.ext_iff.1 (R.slimPieces.endFn_eq e) y).1 ⟨hj, hyn⟩
         exact this.2
       · intro hlt
-        refine mem_relInt_iff_exists_open.2 ⟨hxM1, ?_⟩
+        refine mem_image_interior_preimage_val_iff.2 ⟨hxM1, ?_⟩
         refine ⟨(R.slimPieces.endNear e : Set W.Carrier) ∩ R.slimPieces.endFn e ⁻¹' Iio 0,
           (R.slimPieces.endFn_smooth e).continuousOn.isOpen_inter_preimage
             (R.slimPieces.endNear e).isOpen isOpen_Iio, ⟨hxn', hlt⟩, ?_⟩

@@ -245,18 +245,12 @@ theorem rounding_le_zero_iff {R : CircleRegion W} {b : R.Base}
   have h := Set.ext_iff.1 R.rounding_agree b
   exact ⟨fun hr => (h.1 ⟨hr, hb⟩).1, fun hc => (h.2 ⟨hc, hb⟩).1⟩
 
-theorem false_of_bot (W : CompactCarrier.{u}) (x : (⊥ : TopologicalSpace.Opens W.Carrier)) :
-    False := by
-  have h := x.2
-  rw [← SetLike.mem_coe, TopologicalSpace.Opens.coe_bot] at h
-  exact h
-
 def emptyProj (W : CompactCarrier.{u}) : C((⊥ : TopologicalSpace.Opens W.Carrier), PEmpty.{u + 1}) where
-  toFun x := (false_of_bot W x).elim
+  toFun x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   continuous_toFun := continuous_def.2 fun s _ => by
     convert isOpen_empty
     ext x
-    exact (false_of_bot W x).elim
+    exact (TopologicalSpace.Opens.mem_bot.mp x.2).elim
 
 def empty (W : CompactCarrier.{u}) : CircleRegion W where
   Base := PEmpty.{u + 1}
@@ -267,8 +261,8 @@ def empty (W : CompactCarrier.{u}) : CircleRegion W where
   domain := ⊥
   domain_interior := by simp
   proj := emptyProj W
-  proj_smooth x := (false_of_bot W x).elim
-  proj_submersion x := (false_of_bot W x).elim
+  proj_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  proj_submersion x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   neighborhood b := b.elim
   mem_neighborhood b := b.elim
   trivialization b := b.elim

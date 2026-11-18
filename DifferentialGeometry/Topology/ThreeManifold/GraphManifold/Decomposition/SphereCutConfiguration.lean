@@ -59,7 +59,7 @@ def sphereCutGeometry : CutGeometry sphereStageGeometry sphereCutChoice :=
     (eq_univ_of_univ_subset fun x _ =>
       Or.inl (Or.inl (Or.inl (mem_iUnion.2
         ⟨(0 : Fin 1), zeroClosedPiece_cover.symm ▸ mem_univ x⟩))))
-    (fun x hx => (CircleRegion.false_of_bot zeroW ⟨x, hx.1⟩).elim)
+    (fun _x hx => (TopologicalSpace.Opens.mem_bot.mp hx.1).elim)
     (fun _ b => b.elim0)
     (configurationResidualEmpty false) (configurationSharedEmpty false)
 

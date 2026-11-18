@@ -41,7 +41,7 @@ theorem newEnd_subset_M₂ (R : CutRows A D) (cov : CutCoverFacts A D)
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
   have hM1 : x₀ ∈ zeroCuspComplement A.zero A.cusp := cov.slimSet_subset_M₁ hsl
   refine ⟨hM1, fun hrel => ?_⟩
-  obtain ⟨-, O', hO', hx₀O', hO'S⟩ := mem_relInt_iff_exists_open.1 hrel
+  obtain ⟨-, O', hO', hx₀O', hO'S⟩ := mem_image_interior_preimage_val_iff.1 hrel
   have hint : x₀ ∈ interior (zeroCuspComplement A.zero A.cusp) := by
     by_contra h
     exact hfree x₀ hx₀ ⟨subset_closure hM1, h⟩

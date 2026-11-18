@@ -22,10 +22,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem mem_relInt_iff_exists_open {X : Type*} [TopologicalSpace X] {A S : Set X} {x : X} :
-    x ∈ Topology.relInterior A S ↔ x ∈ A ∧ ∃ O : Set X, IsOpen O ∧ x ∈ O ∧ O ∩ A ⊆ S :=
-  DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff
-
 theorem isClosed_M₂ {A : SmoothDecompositionGeometry W E} (D : CutChoice A) :
     IsClosed D.M₂ :=
   isClosed_diff_relInt (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_zeroCuspComplement A.zero A.cusp) _
@@ -184,7 +180,7 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
     have hrel : x ∈ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ R.slimPieces.endFn e x < 0 := by
       constructor
       · intro h
-        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_relInt_iff_exists_open.1 h
+        obtain ⟨-, O', hO', hxO', hO'S⟩ := mem_image_interior_preimage_val_iff.1 h
         refine lt_of_mem_interior_sublevel hxint
           (((R.slimPieces.endFn_smooth e).contMDiffAt
             ((R.slimPieces.endNear e).isOpen.mem_nhds hxn')).mdifferentiableAt (by simp))
@@ -208,7 +204,7 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
         have := (Set.ext_iff.1 (R.slimPieces.endFn_eq e) y).1 ⟨hj, hyn⟩
         exact this.2
       · intro hlt
-        refine mem_relInt_iff_exists_open.2 ⟨hxM1, ?_⟩
+        refine mem_image_interior_preimage_val_iff.2 ⟨hxM1, ?_⟩
         refine ⟨(R.slimPieces.endNear e : Set W.Carrier) ∩ R.slimPieces.endFn e ⁻¹' Iio 0,
           (R.slimPieces.endFn_smooth e).continuousOn.isOpen_inter_preimage
             (R.slimPieces.endNear e).isOpen isOpen_Iio, ⟨hxn', hlt⟩, ?_⟩

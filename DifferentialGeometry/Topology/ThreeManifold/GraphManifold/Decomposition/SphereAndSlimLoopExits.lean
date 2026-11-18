@@ -55,14 +55,14 @@ def sphereStageKernel : StageGeometryKernelU (Equiv.refl zeroW.Carrier) zeroDoma
       PEmpty.instIsEmpty
     stageIdent_of_isEmpty _ _ _ _
   edge_ident := ⟨Topology.IsEmbedding.of_subsingleton _,
-    fun x => (CircleRegion.false_of_bot zeroW x).elim, by
+    fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim, by
       change ((⊥ : TopologicalSpace.Opens zeroW.Carrier) : Set zeroW.Carrier) = _
       simp [sphereExitsData]⟩
   circle_ident := stageIdent_of_isEmpty _ _ _ _
   slim_C₃ := image_empty _
   slim_slab := image_empty _
   slim_faces := image_empty _
-  edge_height := fun x => (CircleRegion.false_of_bot zeroW x).elim
+  edge_height := fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   edge_level := rfl
   cut := sphereCutChoice
   cut_K₃ := image_empty _
@@ -131,13 +131,13 @@ def slimLoopStageKernel : StageGeometryKernelU (Equiv.refl slimWc.Carrier) slimZ
   ιcircle := fun b => PEmpty.elim b
   slim_ident := ⟨Topology.IsEmbedding.id, fun _ => rfl, fun _ _ => trivial⟩
   edge_ident := ⟨Topology.IsEmbedding.of_subsingleton _,
-    fun x => (CircleRegion.false_of_bot slimWc x).elim,
+    fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim,
     TopologicalSpace.Opens.coe_bot.trans (image_empty _).symm⟩
   circle_ident := stageIdent_of_isEmpty _ _ _ _
   slim_C₃ := image_id _
   slim_slab := image_empty _
   slim_faces := image_empty _
-  edge_height := fun x => (CircleRegion.false_of_bot slimWc x).elim
+  edge_height := fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   edge_level := rfl
   cut := slimLoopCutChoice
   cut_K₃ := image_id _

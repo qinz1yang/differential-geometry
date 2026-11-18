@@ -34,6 +34,12 @@ theorem adjoint_single {m : ℕ}
   have h0 := norm_nonneg (ContinuousLinearMap.adjoint A e)
   nlinarith
 
+theorem mem_range_coe_of_bijective {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
+    EuclideanSpace ℝ (Fin 3)} (h : Function.Bijective L) :
+    L ∈ Set.range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) →
+      (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
+  ⟨(LinearEquiv.ofBijective L.toLinearMap h).toContinuousLinearEquiv, rfl⟩
+
 end DifferentialGeometry.Analysis
 
 namespace LinearMap

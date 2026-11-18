@@ -28,8 +28,8 @@ def SmoothSubmersion.empty (W : CompactCarrier.{u}) (k : ℕ) : SmoothSubmersion
   parent := ⊥
   parent_interior := by simp
   proj := CircleRegion.emptyProj W
-  proj_smooth x := (CircleRegion.false_of_bot W x).elim
-  proj_submersion x := (CircleRegion.false_of_bot W x).elim
+  proj_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  proj_submersion x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
 
 def SlimSubmersion.empty (W : CompactCarrier.{u}) : SlimSubmersion W where
   toSmoothSubmersion := SmoothSubmersion.empty W 1
@@ -39,8 +39,8 @@ def SlimSubmersion.empty (W : CompactCarrier.{u}) : SlimSubmersion W where
 
 def EdgeHeightSubmersion.empty (W : CompactCarrier.{u}) : EdgeHeightSubmersion W where
   toSmoothSubmersion := SmoothSubmersion.empty W 1
-  height x := (CircleRegion.false_of_bot W x).elim
-  height_smooth x := (CircleRegion.false_of_bot W x).elim
+  height x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  height_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   level := 0
 
 instance isEmptySmoothSubmersionEmptyBase (W : CompactCarrier) (k : ℕ) :
@@ -82,18 +82,18 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimSubmersion W)
   (D : CutChoice (SmoothDecompositionGeometry.smoothGeometry Z C Sl))
 
 theorem slimOnly_edgeSource_isEmpty : IsEmpty D.edgeSource :=
-  ⟨fun x => CircleRegion.false_of_bot W
-    ⟨x.1, ((SmoothDecompositionGeometry.smoothGeometry Z C Sl).edge.exists_of_mem_restrictParent x.2).1⟩⟩
+  ⟨fun x => TopologicalSpace.Opens.mem_bot.mp
+    ((SmoothDecompositionGeometry.smoothGeometry Z C Sl).edge.exists_of_mem_restrictParent x.2).1⟩
 
 theorem slimOnly_circleSource_isEmpty : IsEmpty D.circleSource :=
-  ⟨fun x => CircleRegion.false_of_bot W
-    ⟨x.1, ((SmoothDecompositionGeometry.smoothGeometry Z C Sl).circle.exists_of_mem_restrictParent x.2).1⟩⟩
+  ⟨fun x => TopologicalSpace.Opens.mem_bot.mp
+    ((SmoothDecompositionGeometry.smoothGeometry Z C Sl).circle.exists_of_mem_restrictParent x.2).1⟩
 
 theorem slimOnly_edgeSet_eq_empty : D.edgeSet = ∅ :=
-  eq_empty_of_forall_notMem fun x ⟨h, _, _⟩ => CircleRegion.false_of_bot W ⟨x, h⟩
+  eq_empty_of_forall_notMem fun _x ⟨h, _, _⟩ => TopologicalSpace.Opens.mem_bot.mp h
 
 theorem slimOnly_circleRegion_eq_empty : D.circleRegion = ∅ :=
-  eq_empty_of_forall_notMem fun x ⟨h, _⟩ => CircleRegion.false_of_bot W ⟨x, h⟩
+  eq_empty_of_forall_notMem fun _x ⟨h, _⟩ => TopologicalSpace.Opens.mem_bot.mp h
 
 theorem slimOnly_edgeBoundaryRegion_eq_empty_of_slimBoundaryRegion_eq_empty (hM2 : D.M₂ = ∅) : D.M₃ = ∅ := by
   change D.M₂ \ _ = ∅

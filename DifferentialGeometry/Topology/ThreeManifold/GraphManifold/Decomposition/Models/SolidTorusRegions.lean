@@ -469,8 +469,8 @@ theorem relInt_edge :
     · exact isOpen_lt (RadialBand.height_continuous.comp continuous_subtype_val) continuous_const
 
 theorem slimSet_eq : (cutChoice ballZeroDomainsL).slimSet = ∅ :=
-  eq_empty_of_forall_notMem fun x ⟨h, _⟩ =>
-    (CircleRegion.false_of_bot Wc ⟨x, h⟩).elim
+  eq_empty_of_forall_notMem fun _x ⟨h, _⟩ =>
+    (TopologicalSpace.Opens.mem_bot.mp h).elim
 
 theorem regionTwo_eq_regionOneSet : (cutChoice ballZeroDomainsL).M₂ = regionOneSet := by
   change zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores \

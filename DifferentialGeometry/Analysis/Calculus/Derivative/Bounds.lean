@@ -1,12 +1,14 @@
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 @[expose] public section
 
 open Filter Set
-open scoped Topology
+open scoped Topology ContDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -132,5 +134,15 @@ theorem deriv_inv_mul_nonpos_of_eq_zero {σ φ : ℝ → ℝ} {x₀ L : ℝ}
     ring
   rw [hderiv.deriv]
   exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr hσpos.le) hL
+
+theorem nonneg_of_deriv_pos_Ico {σ : ℝ → ℝ} {a : ℝ} (hσ : ContDiff ℝ ∞ σ) (hσ0 : σ 0 = 0)
+    (hσd : ∀ y ∈ Ico 0 a, 0 < deriv σ y) {y : ℝ} (hy : y ∈ Ico 0 a) : 0 ≤ σ y := by
+  have hmono : StrictMonoOn σ (Icc 0 y) := by
+    apply strictMonoOn_of_deriv_pos (convex_Icc 0 y) hσ.continuous.continuousOn
+    intro x hx
+    rw [interior_Icc] at hx
+    exact hσd x ⟨hx.1.le, hx.2.trans hy.2⟩
+  rw [← hσ0]
+  exact hmono.monotoneOn ⟨le_rfl, hy.1⟩ ⟨hy.1, le_rfl⟩ hy.1
 
 end DifferentialGeometry.Analysis

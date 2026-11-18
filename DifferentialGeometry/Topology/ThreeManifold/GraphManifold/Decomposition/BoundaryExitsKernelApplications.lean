@@ -75,7 +75,7 @@ def sphereBoundaryKernel :
   circle_range := by
     rintro y ⟨b, -⟩
     exact isEmptyElim b
-  edge_height := fun x => (CircleRegion.false_of_bot zeroW x).elim
+  edge_height := fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   edge_level := rfl
   cut := sphereCutChoice
   cut_D₃ := image_empty _
@@ -155,7 +155,7 @@ def slimLoopBoundaryKernel :
   circle_range := by
     rintro y ⟨b, -⟩
     exact isEmptyElim b
-  edge_height := fun x => (CircleRegion.false_of_bot slimWc x).elim
+  edge_height := fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   edge_level := rfl
   cut := slimLoopCutChoice
   cut_D₃ := image_id _
