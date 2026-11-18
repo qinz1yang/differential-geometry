@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
@@ -500,7 +501,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
     (P₀ : OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric) :
     SmallScaleNoncollapsingThroughSurgery P₀ g₀ := by
   intro B ε C1 C2 C1s C2s τmin Ctime Cgrad phi κ₁ hB hε hε' hC1 hC2 hC1s hC2s hτ hphi hκ₁
-  obtain ⟨cBG, hcBG, hBG⟩ := exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
+  obtain ⟨cBG, hcBG, hBG⟩ := DifferentialGeometry.Geometry.Comparison.exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
   obtain ⟨κW, hκW, hW⟩ :=
     exists_ball_volume_of_spatialCanonicalWitness_of_simplyConnected.{u} ε C1s C2s
   obtain ⟨κ₀, η, hκ₀, hη, hinit⟩ :=

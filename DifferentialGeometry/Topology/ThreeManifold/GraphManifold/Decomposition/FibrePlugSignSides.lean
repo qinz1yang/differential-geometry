@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugPlanarSides
+public import DifferentialGeometry.Topology.Manifold.AddCircle
 
 @[expose] public section
 
@@ -57,10 +58,6 @@ theorem fibrePlug_circleHalf_connected (t : Bool) :
       rw [coe_unitOf hn, Circle.norm_coe, inv_one, one_smul]
   rw [← he]
   exact ⟨hne.image unitOf, hA.isPreconnected.image _ hcont⟩
-
-theorem fibrePlug_circlePower_re (e : ℤ) (he : e = 1 ∨ e = -1) (ν : Circle) :
-    ((ν ^ e : Circle) : ℂ).re = (ν : ℂ).re := by
-  rcases he with rfl | rfl <;> simp
 
 theorem fibrePlug_strip_boundary_sign (l : Fin 3) (t : Bool) {R : ℝ}
     (hR : 2 ≤ R) (θ : Circle) :
@@ -148,12 +145,12 @@ theorem fibrePlugSolidSide_connected (t : Bool) :
       refine ⟨g q, ?_, rfl⟩
       change 0 < SplitTube.sgnR t *
         (-(((q.2.val ^ (E.boundedSplitCharts h hlin).e₀ : Circle) : ℂ).re))
-      rw [SplitTube.fibrePlug_circlePower_re _ (E.boundedSplitCharts h hlin).he₀]
+      rw [AddCircle.pow_re_of_eq_one_or_neg_one _ (E.boundedSplitCharts h hlin).he₀]
       exact q.2.property
     · rintro ⟨q, hq, rfl⟩
       change 0 < SplitTube.sgnR t *
         (-(((q.2 ^ (E.boundedSplitCharts h hlin).e₀ : Circle) : ℂ).re)) at hq
-      rw [SplitTube.fibrePlug_circlePower_re _ (E.boundedSplitCharts h hlin).he₀] at hq
+      rw [AddCircle.pow_re_of_eq_one_or_neg_one _ (E.boundedSplitCharts h hlin).he₀] at hq
       refine ⟨(q.1, (⟨q.2, hq⟩ : A)), ?_⟩
       rfl
   rw [← he]
@@ -192,7 +189,7 @@ theorem fibrePlugSide_connected (t : Bool) :
     refine ⟨qV, ?_, rfl⟩
     change 0 < SplitTube.sgnR t *
       (-(((ν ^ (E.boundedSplitCharts h hlin).e₀ : Circle) : ℂ).re))
-    rw [SplitTube.fibrePlug_circlePower_re _ (E.boundedSplitCharts h hlin).he₀]
+    rw [AddCircle.pow_re_of_eq_one_or_neg_one _ (E.boundedSplitCharts h hlin).he₀]
     exact hν
   have hfirst : (E.crossMap j b (1, ν)).1 = ν ^ (E.boundedSplitCharts h hlin).e₀ := by
     rw [hlin.crossMap_apply]
@@ -212,7 +209,7 @@ theorem fibrePlugSide_connected (t : Bool) :
     rw [hz, SplitTube.fibrePlug_hostInv_boundary]
     apply (SplitTube.fibrePlug_strip_boundary_sign _ t
       (SplitTube.two_le_hostRadius _) _).mpr
-    rw [hfirst, SplitTube.fibrePlug_circlePower_re _ (E.boundedSplitCharts h hlin).he₀]
+    rw [hfirst, AddCircle.pow_re_of_eq_one_or_neg_one _ (E.boundedSplitCharts h hlin).he₀]
     exact hν
   have he := E.fibrePlug_product_boundary_pair h (1, ν)
   change E.toTorus.cutMap ((E.splitData h).ΘV qV).val =

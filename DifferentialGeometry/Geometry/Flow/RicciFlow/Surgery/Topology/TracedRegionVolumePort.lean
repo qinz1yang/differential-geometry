@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
+public import DifferentialGeometry.Geometry.Measure.RiemannianVolume.RestrictOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -21,27 +22,6 @@ universe u
 
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := ⟨rfl⟩
-
-theorem volume_ball_restrictOpen_eq_of_subset
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (U : Opens P.Carrier)
-    [SigmaCompactSpace U] (p : U) (r : ℝ)
-    (hball : riemannianBallOf g p.val r ⊆ U) :
-    riemannianVolumeMeasure ThreeModel U (g.restrictOpen U)
-        (riemannianBallOf (g.restrictOpen U) p r) =
-      riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p.val r) := by
-  have hset : riemannianBallOf (g.restrictOpen U) p r =
-      (Subtype.val : U → P.Carrier) ⁻¹' riemannianBallOf g p.val r := by
-    ext x
-    constructor
-    · intro hx
-      exact (riemannianEDistOf_le_restrictOpen g U p x).trans_lt hx
-    · intro hx
-      exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-        g U p x hball hx
-  rw [hset]
-  exact Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g U
-    (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist g p.val)
-      continuous_const).measurableSet hball
 
 theorem volume_ball_ge_along_trace_of_isTracedRegion
     (H : ObservedHistory.{u}) (t v : Icc (0 : ℝ) H.horizon) (hvt : v ≤ t)
@@ -110,7 +90,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
   have hterminalVolume : ENNReal.ofReal κ * ENNReal.ofReal (α * r) ^ 3 ≤
       riemannianVolumeMeasure ThreeModel U (S.base.metric t)
         (riemannianBallOf (S.base.metric t) x (α * r)) := by
-    rw [hterminal, volume_ball_restrictOpen_eq_of_subset
+    rw [hterminal, DifferentialGeometry.Geometry.riemannianVolumeMeasure_ball_restrictOpen_eq_of_subset
       (H.stageMetric (H.activeStage t) t) U x (α * r) hsubset]
     exact hvolume (α * r) hαr hαrR
   have hcomparison := riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound S hS

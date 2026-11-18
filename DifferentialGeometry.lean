@@ -9280,6 +9280,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelC
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThreeApplications
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAmbientRay
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
@@ -19433,6 +19434,7 @@ public import DifferentialGeometry.Geometry.Measure.ProductLevel
 public import DifferentialGeometry.Geometry.Measure.ProductMetric
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
+public import DifferentialGeometry.Geometry.Measure.RiemannianVolume.RestrictOpen
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderBallVolume
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Measure.TorusAngleMeasure
@@ -25758,6 +25760,7 @@ public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
 public import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+public import DifferentialGeometry.Topology.Morse.RegularExtension
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Band
 public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Bicollar

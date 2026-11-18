@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSignSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
 
@@ -66,7 +67,7 @@ theorem fibrePlug_bandHeight_covers (l : ℕ) {Y : ℝ}
 
 theorem fibrePlug_circle_zero_phase {e : ℤ} (he : e = 1 ∨ e = -1) (ν : Circle)
     (hν : (((ν ^ e : Circle) : ℂ).re) = 0) : ∃ s : Bool, tubeFibre e s 0 = ν := by
-  have hr : (ν : ℂ).re = 0 := (fibrePlug_circlePower_re e he ν).symm.trans hν
+  have hr : (ν : ℂ).re = 0 := (AddCircle.pow_re_of_eq_one_or_neg_one e he ν).symm.trans hν
   have hn := Circle.normSq_coe ν
   rw [Complex.normSq_apply, hr] at hn
   have hi : (ν : ℂ).im = 1 ∨ (ν : ℂ).im = -1 :=
@@ -341,7 +342,7 @@ theorem fibrePlug_middle_zero_image :
       change (((SplitTube.tubeFibre (E.boundedSplitCharts h hlin).e₀
         (SplitTube.SplitCharts.side (p, 0)) 0 ^
           (E.boundedSplitCharts h hlin).e₀ : Circle) : ℂ).re) = 0
-      rw [SplitTube.fibrePlug_circlePower_re _ (E.boundedSplitCharts h hlin).he₀]
+      rw [AddCircle.pow_re_of_eq_one_or_neg_one _ (E.boundedSplitCharts h hlin).he₀]
       exact SplitTube.fibrePlug_cap_fibre_zero _ (E.boundedSplitCharts h hlin).he₀ _
     · left
       have hp' : 0 < SplitTube.seamHeight (SplitTube.heightOf p) := lt_of_not_ge hp

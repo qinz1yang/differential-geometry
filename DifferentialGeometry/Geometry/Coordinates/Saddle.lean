@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Convex.Star
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Tactic.Ext
 public import Mathlib.Tactic.FinCases
@@ -79,6 +81,22 @@ private theorem eq_of_saddle_invariants_one {y z : Fin 2 → ℝ}
   fin_cases i
   · exact h0
   · exact h1
+
+theorem starConvex_saddle_cross :
+    StarConvex ℝ 0 {z : ℂ | |z.re ^ 2 - z.im ^ 2| ≤ 1 ∧ ‖z‖ ≤ 2} := by
+  intro z hz a b ha hb hab
+  simp only [smul_zero, zero_add, Set.mem_ofPred_eq]
+  have hb1 : b ≤ 1 := by linarith
+  have hb2 : b ^ 2 ≤ 1 := by nlinarith
+  refine ⟨?_, ?_⟩
+  · have he : (b • z).re ^ 2 - (b • z).im ^ 2 = b ^ 2 * (z.re ^ 2 - z.im ^ 2) := by
+      simp only [Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+        Complex.ofReal_im, zero_mul, sub_zero, add_zero]
+      ring
+    rw [he, abs_mul, abs_of_nonneg (sq_nonneg b)]
+    nlinarith [hz.1, abs_nonneg (z.re ^ 2 - z.im ^ 2)]
+  · rw [norm_smul, Real.norm_of_nonneg hb]
+    nlinarith [hz.2, norm_nonneg z]
 
 theorem injOn_saddle_invariants (i : Fin 2) (s : ℝ)
     (hs : s = 1 ∨ s = -1) :

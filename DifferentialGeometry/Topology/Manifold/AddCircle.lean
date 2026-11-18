@@ -127,6 +127,10 @@ private lemma bijective_mfderiv_circleExp [Fact (Module.finrank ℝ ℂ = 1 + 1)
     (inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 1))))
     hfin (f := B.toLinearMap)).mp hBinj⟩
 
+theorem pow_re_of_eq_one_or_neg_one (e : ℤ) (he : e = 1 ∨ e = -1) (ν : Circle) :
+    ((ν ^ e : Circle) : ℂ).re = (ν : ℂ).re := by
+  rcases he with rfl | rfl <;> simp
+
 theorem bijective_mfderiv_coe (t : ℝ) :
     Function.Bijective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (fun s : ℝ => (s : AddCircle (1 : ℝ))) t) := by

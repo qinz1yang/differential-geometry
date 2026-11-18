@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmallScaleNoncollapsingThroughSurgery
 
 @[expose] public section
@@ -170,7 +171,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
     (hdegree : UniformHistoryDegreeBound P₀ g₀ N) :
     SmallScaleNoncollapsingThroughSurgery P₀ g₀ := by
   intro B ε C1 C2 C1s C2s τmin Ctime Cgrad phi κ₁ hB hε hε' hC1 hC2 hC1s hC2s hτ hphi hκ₁
-  obtain ⟨cBG, hcBG, hBG⟩ := exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
+  obtain ⟨cBG, hcBG, hBG⟩ := DifferentialGeometry.Geometry.Comparison.exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
   obtain ⟨κW, hκW, hW⟩ :=
     exists_uniform_ball_volume_lower_of_canonicalWitness_stageDegreeBound.{u} ε C1s C2s N hN
   obtain ⟨κ₀, η, hκ₀, hη, hinit⟩ :=

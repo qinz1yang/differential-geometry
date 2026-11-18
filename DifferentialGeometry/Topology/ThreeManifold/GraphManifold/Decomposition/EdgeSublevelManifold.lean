@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+public import DifferentialGeometry.Topology.Morse.RegularExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -19,31 +20,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-theorem exists_regular_extension_agree (W : CompactCarrier.{u})
-    (U : TopologicalSpace.Opens W.Carrier) (hU : (U : Set W.Carrier) ⊆ W.interior)
-    (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiffOn W.model 𝓘(ℝ, ℝ) ∞ f U)
-    (hreg : ∀ x ∈ U, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
-    (hK : IsCompact {x | x ∈ U ∧ f x ≤ c}) :
-    ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧
-      (∀ x, F x = c → mfderiv W.model 𝓘(ℝ, ℝ) F x ≠ 0) ∧
-      (∀ x, F x = c → x ∈ W.interior) ∧
-      (∀ x, F x ≤ c ↔ (x ∈ U ∧ f x ≤ c)) ∧
-      (∀ x, F x = c ↔ (x ∈ U ∧ f x = c)) ∧
-      ∀ x, x ∈ U → f x ≤ c → F =ᶠ[𝓝 x] f := by
-  obtain ⟨F, hFs, hregF, hle, hFK⟩ :=
-    DifferentialGeometry.Analysis.exists_contMDiff_regularLevel_extension
-      (I := W.model) U hU f c hf hreg hK
-  refine ⟨F, hFs, hregF, ?_, hle, ?_, hFK⟩
-  · intro x hx
-    exact hU ((hle x).mp hx.le).1
-  · intro x
-    constructor
-    · intro hx
-      obtain ⟨hxU, hfxle⟩ := (hle x).mp hx.le
-      exact ⟨hxU, (hFK x hxU hfxle).self_of_nhds.symm.trans hx⟩
-    · rintro ⟨hxU, hfxc⟩
-      exact (hFK x hxU hfxc.le).self_of_nhds.trans hfxc
 
 namespace Decomposition
 
@@ -133,7 +109,8 @@ theorem exists_sublevelExt {B : Set P.Base} (hB : IsOpen B) (hBk : IsCompact B) 
       (∀ x, F x = P.level ↔ (x ∈ P.overOpen B hB ∧ P.heightExt x = P.level)) ∧
       ∀ x, x ∈ P.overOpen B hB → P.heightExt x ≤ P.level →
         F =ᶠ[𝓝 x] P.heightExt :=
-  exists_regular_extension_agree W (P.overOpen B hB) (overOpen_subset_interior B hB)
+  exists_regular_extension_agree (I := W.model) (M := W.Carrier)
+    (P.overOpen B hB) (overOpen_subset_interior B hB)
     P.heightExt P.level
     (P.contMDiffOn_heightExt.mono fun _ hx => (mem_overOpen.mp hx).1)
     (fun _ hx h0 => heightExt_regular (mem_overOpen.mp hx).1 h0)

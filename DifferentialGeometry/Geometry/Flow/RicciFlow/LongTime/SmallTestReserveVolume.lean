@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.UniformReserveBallPort
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WholeCanonicalComponentSeedVolumePort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 
@@ -198,7 +199,7 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
   classical
   obtain ⟨εcap, hεcap, reserve⟩ :=
     exists_same_native_reserve_ball_control_of_retained_class_quality.{u} Dstar hDstar
-  obtain ⟨cBG, hcBG, hBG⟩ := exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
+  obtain ⟨cBG, hcBG, hBG⟩ := DifferentialGeometry.Geometry.Comparison.exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
   refine ⟨εcap, cBG, hεcap, hcBG, ?_⟩
   intro P g C
   obtain ⟨_phi, _hphi, cMax, hcMax, hreserve⟩ := reserve P g C

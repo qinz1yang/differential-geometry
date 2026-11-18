@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Connected.TwoOpenSides
+public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugZeroImage
 
 @[expose] public section
@@ -131,7 +132,7 @@ theorem fibrePlugCutSide_isOpen (t : Bool) : IsOpen (E.fibrePlugCutSide h hlin t
       ext q
       change (0 < SplitTube.sgnR t *
         (-(((q.2 ^ (E.boundedSplitCharts h hlin).e₀ : Circle) : ℂ).re))) ↔ _
-      rw [SplitTube.fibrePlug_circlePower_re _ (E.boundedSplitCharts h hlin).he₀]
+      rw [AddCircle.pow_re_of_eq_one_or_neg_one _ (E.boundedSplitCharts h hlin).he₀]
       rfl
     rw [he]
     have hm := (E.toTorus.components.piece (E.seamPiece j b)).isOpen.isOpenMap_subtype_val _

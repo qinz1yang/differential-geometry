@@ -65,23 +65,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance normalizationMeasurable : MeasurableSpace M := borel M
 private local instance normalizationBorel : BorelSpace M := ⟨rfl⟩
 
-theorem totalScalarCurvature_pos [Nonempty M] (g : SmoothRiemannianMetric I M)
-    (hscal : ∀ x, 0 < metricScalarAt g x) : 0 < totalScalarCurvature g := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let _ : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  have hint : Integrable (metricScalarAt g) μ :=
-    hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hsupp : Function.support (metricScalarAt g) = univ :=
-    eq_univ_of_forall fun x => Function.mem_support.mpr (hscal x).ne'
-  unfold totalScalarCurvature
-  rw [integral_pos_iff_support_of_nonneg (fun x => (hscal x).le) hint, hsupp]
-  have harea := surfaceArea_pos (I := I) (M := M) g
-  unfold surfaceArea at harea
-  rw [measureReal_def] at harea
-  exact (ENNReal.toReal_pos_iff.mp harea).1
-
 theorem carrier_of_mem_Icc {T t : ℝ} (hT : 0 < T) (ht : t < T) :
     Icc 0 t ⊆ (RealTimeInterval.closedOpen 0 T hT).carrier :=
   fun s hs => (⟨hs.1, lt_of_le_of_lt hs.2 ht⟩ : s ∈ Ico 0 T)

@@ -33,6 +33,29 @@ def totalScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
 def meanScalarCurvature (g : SmoothRiemannianMetric I M) : ℝ :=
   totalScalarCurvature g / surfaceArea g
 
+theorem totalScalarCurvature_pos [Nonempty M] (g : SmoothRiemannianMetric I M)
+    (hscal : ∀ x, 0 < metricScalarAt g x) : 0 < totalScalarCurvature g := by
+  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let _ : IsFiniteMeasure μ :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
+  have hint : Integrable (metricScalarAt g) μ :=
+    hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hsupp : Function.support (metricScalarAt g) = univ :=
+    eq_univ_of_forall fun x => Function.mem_support.mpr (hscal x).ne'
+  unfold totalScalarCurvature
+  rw [integral_pos_iff_support_of_nonneg (fun x => (hscal x).le) hint, hsupp]
+  have harea : 0 < surfaceArea (I := I) (M := M) g := by
+    let ν := riemannianVolumeMeasure (I := I) (M := M) g
+    let _ : IsFiniteMeasure ν :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+    let _ : ν.IsOpenPosMeasure :=
+      riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
+    exact measureReal_univ_pos
+  unfold surfaceArea at harea
+  rw [measureReal_def] at harea
+  exact (ENNReal.toReal_pos_iff.mp harea).1
+
 def surfaceEntropy (g : SmoothRiemannianMetric I M) : ℝ :=
   ∫ x, metricScalarAt (I := I) g x *
     Real.log (metricScalarAt (I := I) g x * surfaceArea g)

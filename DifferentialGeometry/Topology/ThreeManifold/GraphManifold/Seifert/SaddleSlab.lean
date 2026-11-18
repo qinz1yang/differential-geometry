@@ -477,20 +477,4 @@ theorem sigNeg_chartHessianAt_saddleModel_pantsHeight_zero :
     isNondegenerateCriticalPointAt_pantsHeight_zero.1]
   exact sigNeg_chartHessianAt_pantsHeight_zero
 
-theorem starConvex_saddleCross :
-    StarConvex ℝ 0 {z : ℂ | |z.re ^ 2 - z.im ^ 2| ≤ 1 ∧ ‖z‖ ≤ 2} := by
-  intro z hz a b ha hb hab
-  simp only [smul_zero, zero_add, mem_ofPred_eq]
-  have hb1 : b ≤ 1 := by linarith
-  have hb2 : b ^ 2 ≤ 1 := by nlinarith
-  refine ⟨?_, ?_⟩
-  · have he : (b • z).re ^ 2 - (b • z).im ^ 2 = b ^ 2 * (z.re ^ 2 - z.im ^ 2) := by
-      simp only [Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
-        Complex.ofReal_im, zero_mul, sub_zero, add_zero]
-      ring
-    rw [he, abs_mul, abs_of_nonneg (sq_nonneg b)]
-    nlinarith [hz.1, abs_nonneg (z.re ^ 2 - z.im ^ 2)]
-  · rw [norm_smul, Real.norm_of_nonneg hb]
-    nlinarith [hz.2, norm_nonneg z]
-
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowParametricIntegral
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral
 public import DifferentialGeometry.Geometry.Operator.Laplacian
 public import DifferentialGeometry.Analysis.ODE.LinearUniqueness
