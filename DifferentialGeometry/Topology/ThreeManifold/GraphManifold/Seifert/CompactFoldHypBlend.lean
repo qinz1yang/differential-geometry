@@ -70,7 +70,7 @@ include h
 
 theorem canon_one_zero : canon σ 1 0 = tauThree σ := by
   change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo 0‖ = _
-  rw [mob_zero_right, norm_neg, norm_vertexTwo h, ← oplus_tauTwo_tauThree h]
+  rw [Complex.diskMoebius_zero_apply, norm_neg, norm_vertexTwo h, ← oplus_tauTwo_tauThree h]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauTwo_lt_one (by linarith [tauTwo_pos h])
     (by nlinarith [tauTwo_pos h, tauThree_pos h])
 
@@ -82,7 +82,7 @@ theorem canon_two_zero : canon σ 2 0 = -tauThree σ := by
 
 theorem canon_zero_zero : canon σ 0 0 = tauThree σ := by
   change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne 0‖ = _
-  rw [mob_zero_right, norm_neg, norm_vertexOne h, ← oplus_tauOne_tauThree h]
+  rw [Complex.diskMoebius_zero_apply, norm_neg, norm_vertexOne h, ← oplus_tauOne_tauThree h]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauOne_lt_one (by linarith [tauOne_pos h])
     (by nlinarith [tauOne_pos h, tauThree_pos h])
 

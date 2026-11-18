@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphInjective
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
 @[expose] public section
@@ -308,15 +309,9 @@ theorem im_apex_eq_sph (c : ℝ) {w : ℂ} (hψ : 0 < ‖w‖ + w.re) (p : ℕ) 
     Complex.exp_ofReal_mul_I_im]
   ring
 
-omit hs in
-theorem norm_three_halves_sph : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by
-  rw [show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
-    Real.norm_eq_abs]
-  norm_num
-
 theorem sphApexOne_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.sphApexOne z).im ∧ ‖σ.sphApexOne z‖ ≤ 2 := by
-  refine ⟨?_, norm_apex_le_sph (norm_three_halves_sph) (norm_rotOne_le_one_sph hs hz) _⟩
+  refine ⟨?_, norm_apex_le_sph (by norm_num) (norm_rotOne_le_one_sph hs hz) _⟩
   by_cases h0 : σ.rotOne z = 0
   · rw [sphApexOne, h0, zero_pow (by have := σ.two_le_p₁; omega)]
     simp
@@ -342,7 +337,7 @@ theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
 
 theorem sphApexTwo_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.sphApexTwo z).im ∧ ‖σ.sphApexTwo z‖ ≤ 2 := by
-  refine ⟨?_, norm_apex_le_sph (by rw [norm_neg]; exact norm_three_halves_sph)
+  refine ⟨?_, norm_apex_le_sph (by norm_num)
     (norm_rotTwo_le_one_sph hs hz) _⟩
   by_cases h0 : σ.rotTwo z = 0
   · rw [sphApexTwo, h0, zero_pow (by have := σ.two_le_p₂; omega)]
@@ -427,7 +422,7 @@ theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := negHalfArg_mem_Ioo_sph r2.2 j2
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
   exact angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.angle_open_combo' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
+    (DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
 
 theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -1187,7 +1182,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   have hQE : Q =ᶠ[𝓝 qmax] E' := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
   have hQpos : ∀ u, 0 < (fderiv ℝ Q u).det := by
     have hq := (hsph qmax hqmax).1
-    refine det_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
+    refine DifferentialGeometry.Analysis.Calculus.det_fderiv_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
     rw [hQE.fderiv_eq]
     exact hE'det qmax (by linarith only [hq, hδ]) (by linarith only [hq, hδ])
   have hQball : Q '' ball c r ⊆ openHalfSeven := by

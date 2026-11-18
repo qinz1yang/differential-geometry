@@ -47,7 +47,7 @@ theorem normSq_one_sub_circle (p W : ℂ) (t : ℝ) :
     ring
   rw [e, map_mul, map_mul, hn, mul_one, Complex.normSq_conj]
 
-private theorem hasDerivAt_re_conj_mul_circle (p W : ℂ) :
+theorem hasDerivAt_re_conj_mul_circle (p W : ℂ) :
     HasDerivAt (fun t : ℝ => (conj p * (W * exp ((t : ℂ) * I))).re)
       (-(conj p * W).im) 0 := by
   have h : HasDerivAt (fun t : ℝ => conj p * (W * exp ((t : ℂ) * I))) (conj p * W * I) 0 := by

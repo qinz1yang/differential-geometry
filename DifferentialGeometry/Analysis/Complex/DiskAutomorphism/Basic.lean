@@ -26,6 +26,9 @@ theorem diskMoebius_eq_zero_iff {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
   · intro hza
     exact Or.inl (sub_eq_zero.mpr hza)
 
+theorem diskMoebius_zero_apply (a : ℂ) : diskMoebius a 0 = -a := by
+  simp [diskMoebius]
+
 theorem diskMoebius_denominator_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
     1 - conj a * z ≠ 0 := by
   apply sub_ne_zero.mpr
@@ -67,6 +70,25 @@ theorem norm_diskMoebius_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1
     exact hn
   rw [normSq_eq_norm_sq] at hsq
   nlinarith [norm_nonneg (diskMoebius a z)]
+
+theorem norm_lt_one_of_norm_diskMoebius_lt_one {a z : ℂ} (ha : ‖a‖ < 1)
+    (hne : 1 - conj a * z ≠ 0) (hm : ‖diskMoebius a z‖ < 1) : ‖z‖ < 1 := by
+  have h2 : 0 < 1 - normSq a := by
+    rw [← Complex.sq_norm]
+    nlinarith [norm_nonneg a]
+  have h3 : 0 < normSq (1 - conj a * z) := normSq_pos.2 hne
+  have hm' : normSq (diskMoebius a z) < 1 := by
+    rw [← Complex.sq_norm]
+    nlinarith [norm_nonneg (diskMoebius a z)]
+  have hpos : normSq (z - a) < normSq (1 - conj a * z) := by
+    rw [diskMoebius, normSq_div] at hm'
+    exact (div_lt_one h3).mp hm'
+  have hi := Complex.normSq_diskMoebius_identity a z
+  have h4 : 0 < (1 - normSq a) * (1 - normSq z) := by
+    nlinarith
+  have h5 : 0 < 1 - normSq z := pos_of_mul_pos_right h4 h2.le
+  rw [← Complex.sq_norm] at h5
+  nlinarith [norm_nonneg z]
 
 theorem diskMoebius_denominator_re_pos {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
     0 < (1 - conj a * z).re := by
@@ -137,10 +159,10 @@ theorem diskMoebius_sub {a z w : ℂ} (hz : 1 - conj a * z ≠ 0) (hw : 1 - conj
   field_simp [hz, hw, hz', hw']
   ring
 
-private theorem conj_one_sub_conj_mul (v a : ℂ) : conj (1 - conj v * a) = 1 - v * conj a := by
+theorem conj_one_sub_conj_mul (v a : ℂ) : conj (1 - conj v * a) = 1 - v * conj a := by
   simp [map_sub, map_mul]
 
-private theorem norm_one_sub_mul_conj {v a : ℂ} :
+theorem norm_one_sub_mul_conj {v a : ℂ} :
     ‖1 - v * conj a‖ = ‖1 - conj v * a‖ := by
   rw [← Complex.norm_conj]
   simp [map_sub, map_mul]
@@ -196,6 +218,12 @@ theorem diskMoebius_mul_mul {u : ℂ} (hu : ‖u‖ = 1) (a z : ℂ) :
 theorem diskMoebius_conj_conj (a z : ℂ) :
     diskMoebius (conj a) (conj z) = conj (diskMoebius a z) := by
   simp [diskMoebius, map_div₀, map_sub, map_mul]
+
+theorem norm_diskMoebius_ofReal_conj (t : ℝ) (W : ℂ) :
+    ‖diskMoebius (t : ℂ) (conj W)‖ = ‖diskMoebius (t : ℂ) W‖ := by
+  have e := diskMoebius_conj_conj (t : ℂ) W
+  rw [conj_ofReal] at e
+  rw [e, norm_conj]
 
 theorem norm_diskMoebius_comm (a z : ℂ) : ‖diskMoebius a z‖ = ‖diskMoebius z a‖ := by
   rw [diskMoebius, diskMoebius, norm_div, norm_div, ← norm_neg (z - a), neg_sub]

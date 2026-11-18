@@ -72,32 +72,13 @@ theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖Complex.diskMoebius (hypC
     have : (hypLayout σ).b₃ ≤ tauThree σ / 2 := min_le_left _ _
     linarith
 
-omit h in
-theorem norm_lt_one_of_mob_lt {a z : ℂ} (ha : ‖a‖ < 1) (hne : 1 - conj a * z ≠ 0)
-    (hm : ‖Complex.diskMoebius a z‖ < 1) : ‖z‖ < 1 := by
-  have e := one_sub_normSq_mob hne
-  have h1 : 0 < 1 - normSq (Complex.diskMoebius a z) := by
-    have := normSq_lt_one_of_norm_lt hm; linarith
-  have h2 : 0 < 1 - normSq a := by
-    have := normSq_lt_one_of_norm_lt ha; linarith
-  have h3 : 0 < normSq (1 - conj a * z) := normSq_pos.2 hne
-  rw [e] at h1
-  have h4 : 0 < (1 - normSq a) * (1 - normSq z) := by
-    by_contra hn
-    push Not at hn
-    have := div_nonpos_of_nonpos_of_nonneg hn h3.le
-    linarith
-  have h5 : 0 < 1 - normSq z := pos_of_mul_pos_right h4 h2.le
-  rw [← Complex.sq_norm] at h5
-  nlinarith [norm_nonneg z]
-
 theorem mem_disc_of_apexDisc {v z : ℂ} (hv : ‖v‖ < 1) {r : ℝ} (hr : r < 1)
     (hz : z ∈ σ.apexDisc v r) : ‖z‖ < 1 ∧ ‖Complex.diskMoebius v z‖ < r := by
   obtain ⟨hne, hm⟩ := hz
   rw [CompactShape.eps_of_hyp _ h] at hne
   rw [CompactShape.disc_eq_mob h] at hm
   have hne' : 1 - conj v * z ≠ 0 := by simpa using hne
-  exact ⟨norm_lt_one_of_mob_lt hv hne' (lt_trans hm hr), hm⟩
+  exact ⟨Complex.norm_lt_one_of_norm_diskMoebius_lt_one hv hne' (lt_trans hm hr), hm⟩
 
 theorem foldData_of_injOn (hinj : InjOn (hypPreFold σ (hypLayout σ)) (σ.triangle \ {0})) :
     Nonempty σ.FoldData := by

@@ -12,6 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter Set Metric
+open DifferentialGeometry.Geometry.Hyperbolic (hpForm hpForm_smul_ge)
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert

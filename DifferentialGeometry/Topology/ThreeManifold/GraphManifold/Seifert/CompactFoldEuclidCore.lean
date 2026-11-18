@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
@@ -56,14 +57,6 @@ theorem outside_halfSeven {u : ℂ} (hu : u ∉ openHalfSeven) :
     intro v hv hvp
     have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     linarith [hvp.1]
-
-theorem det_pos_of_ne_zero {Q : ℂ → ℂ} (hQ : ContDiff ℝ ∞ Q)
-    (hne : ∀ u, (fderiv ℝ Q u).det ≠ 0) {u₀ : ℂ} (h0 : 0 < (fderiv ℝ Q u₀).det) (u : ℂ) :
-    0 < (fderiv ℝ Q u).det := by
-  have hc : Continuous fun v => (fderiv ℝ Q v).det :=
-    ContinuousLinearMap.continuous_det.comp (hQ.continuous_fderiv (by simp))
-  exact IsPreconnected.pos_of_ne_zero isPreconnected_univ hc.continuousOn
-    (fun x _ => hne x) (mem_univ u₀) h0 u (mem_univ u)
 
 theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^ p ≤ 7) :
     ‖compactOuterGerm p z‖ = 7 / 2 - ‖z‖ ^ p / 2 := by
@@ -337,7 +330,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_foldCo
     have hq := (hsph qmax hqmax).1
     obtain ⟨-, -, -, a1, a2, hg⟩ :=
       hann qmax (by linarith only [hq, hδ]) (by linarith only [hq, hδ])
-    refine det_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
+    refine DifferentialGeometry.Analysis.Calculus.det_fderiv_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
     rw [hQE.fderiv_eq]
     exact (σ.good_preFold hg a1 a2).2
   have hQball : Q '' ball c r ⊆ openHalfSeven := by

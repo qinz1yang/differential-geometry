@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
 @[expose] public section
@@ -21,6 +22,18 @@ local instance : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ where
 
 local instance : ContMDiffInv₀ 𝓘(ℝ, ℂ) ∞ ℂ where
   contMDiffAt_inv₀ _x hx := (contDiffAt_inv ℝ hx).contMDiffAt
+
+theorem det_fderiv_diskMoebius_pos {a z : ℂ} (ha : normSq a ≠ 1) (h : 1 - conj a * z ≠ 0) :
+    0 < (fderiv ℝ (diskMoebius a) z).det := by
+  rw [det_fderiv_of_hasDerivAt (hasDerivAt_diskMoebius h)]
+  apply normSq_pos.2
+  apply div_ne_zero
+  · intro h0
+    apply ha
+    have := congrArg Complex.re h0
+    simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re, Complex.zero_re] at this
+    linarith
+  · exact pow_ne_zero 2 h
 
 theorem contMDiff_circle_coe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun v : Circle => (v : ℂ)) :=
   contMDiff_coe_sphere

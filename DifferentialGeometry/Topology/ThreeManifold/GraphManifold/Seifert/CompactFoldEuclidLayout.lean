@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.Real.TrigBounds
 
 @[expose] public section
 
@@ -144,17 +145,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_le_r
   rw [Geometry.Euclidean.EuclidShape.inradius, Geometry.Euclidean.EuclidShape.radThree, div_le_iff₀ hS]
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.one_le_sin_add_cos {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ Real.pi / 2) :
-    1 ≤ Real.sin θ + Real.cos θ := by
-  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux h0 h1
-  have hc := Geometry.Euclidean.EuclidShape.cos_nonneg_aux h0 h1
-  have hp := Real.sin_sq_add_cos_sq θ
-  nlinarith [mul_nonneg hs.le hc]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radOne_lt_altitude : σ.radOne < Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
   have he := σ.sin_θ₁_eq
-  have a2 := Geometry.Euclidean.EuclidShape.one_le_sin_add_cos σ.θ₂_pos σ.θ₂_le
-  have a3 := Geometry.Euclidean.EuclidShape.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
+  have a2 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₂_pos σ.θ₂_le
+  have a3 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
   have h1 := σ.sin_θ₁_pos
   have h2 := σ.sin_θ₂_pos
   have h3 := σ.sin_θ₃_pos
@@ -182,8 +176,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radOne_lt_alt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radTwo_lt_altitude : σ.radTwo < Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
   have he := σ.sin_θ₂_eq
-  have a1 := Geometry.Euclidean.EuclidShape.one_le_sin_add_cos σ.θ₁_pos σ.θ₁_le
-  have a3 := Geometry.Euclidean.EuclidShape.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
+  have a1 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₁_pos σ.θ₁_le
+  have a3 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
   have h1 := σ.sin_θ₁_pos
   have h2 := σ.sin_θ₂_pos
   have h3 := σ.sin_θ₃_pos

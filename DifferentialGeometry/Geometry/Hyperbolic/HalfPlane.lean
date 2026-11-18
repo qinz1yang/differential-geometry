@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
@@ -11,19 +12,19 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-namespace HypFold
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def hpForm (α : ℝ) (u z : ℂ) : ℝ := α * (1 + normSq z) + (u * z).re
 
-end HypFold
-
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-namespace DifferentialGeometry.Geometry.Hyperbolic
-
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold
+theorem hpForm_smul_ge {A : ℝ} {u Z : ℂ} (h1 : 0 ≤ hpForm A u Z) {s : ℝ} (hs0 : 0 ≤ s) :
+    A * (1 - s) * (1 - s * normSq Z) ≤ hpForm A u ((s : ℂ) * Z) := by
+  have e : hpForm A u ((s : ℂ) * Z) = A * (1 + s ^ 2 * normSq Z) + s * (u * Z).re := by
+    rw [hpForm, normSq_mul, normSq_ofReal, show u * ((s : ℂ) * Z) = (s : ℂ) * (u * Z) by ring,
+      re_ofReal_mul]
+    ring
+  rw [e]
+  unfold hpForm at h1
+  nlinarith only [hs0, h1, mul_nonneg hs0 h1]
 
 theorem halfPlaneForm_mobInv (α : ℝ) (u : ℂ) {p Z : ℂ} (hD : 1 + conj p * Z ≠ 0) :
     hpForm α u ((Z + p) / (1 + conj p * Z)) * normSq (1 + conj p * Z) =

@@ -161,12 +161,6 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
     rw [refl_two_eq h, hm, mobInv_mob (normSq_vertexTwo_ne_one h)
       (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)]
 
-omit h in
-theorem norm_mob_conj_ofReal (t : ℝ) (W : ℂ) : ‖Complex.diskMoebius (t : ℂ) (conj W)‖ = ‖Complex.diskMoebius (t : ℂ) W‖ := by
-  have e := Complex.diskMoebius_conj_conj (t : ℂ) W
-  rw [Complex.conj_ofReal] at e
-  rw [e, Complex.norm_conj]
-
 theorem norm_disc_refl_zero_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 0 z)‖ = ‖σ.disc 0 z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left, mob_zero_left]
   exact Complex.norm_conj z
@@ -174,7 +168,7 @@ theorem norm_disc_refl_zero_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 0 z)‖ = ‖
 theorem norm_disc_refl_zero_two (z : ℂ) :
     ‖σ.disc σ.vertexTwo (σ.refl 0 z)‖ = ‖σ.disc σ.vertexTwo z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, σ.vertexTwo_eq_real]
-  exact norm_mob_conj_ofReal _ z
+  exact Complex.norm_diskMoebius_ofReal_conj _ z
 
 theorem norm_disc_refl_one_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 1 z)‖ = ‖σ.disc 0 z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left, mob_zero_left]
@@ -198,7 +192,7 @@ theorem norm_disc_refl_one_one (z : ℂ) :
     rw [← mul_assoc, mul_comm u, hcu, one_mul]
   rw [e1, mul_comm (CompactShape.sideTanOne σ : ℂ) u, Complex.diskMoebius_mul_mul hu1, norm_mul, hu1, one_mul]
   conv_rhs => rw [e2, Complex.diskMoebius_mul_mul hu1, norm_mul, hu1, one_mul]
-  rw [← norm_mob_conj_ofReal, map_mul, Complex.conj_conj]
+  rw [← Complex.norm_diskMoebius_ofReal_conj, map_mul, Complex.conj_conj]
 
 theorem norm_disc_refl_two_two {z : ℂ} (hz : ‖z‖ < 1) :
     ‖σ.disc σ.vertexTwo (σ.refl 2 z)‖ = ‖σ.disc σ.vertexTwo z‖ := by
@@ -213,7 +207,7 @@ theorem norm_disc_vertexOne_eq {z : ℂ} (hz : ‖z‖ < 1) :
 theorem norm_disc_refl_two_one {z : ℂ} (hz : ‖z‖ < 1) :
     ‖σ.disc σ.vertexOne (σ.refl 2 z)‖ = ‖σ.disc σ.vertexOne z‖ := by
   rw [norm_disc_vertexOne_eq h (norm_refl_lt_one h 2 hz), norm_disc_vertexOne_eq h hz,
-    rotTwo_refl_two h hz, norm_mob_conj_ofReal]
+    rotTwo_refl_two h hz, Complex.norm_diskMoebius_ofReal_conj]
 
 theorem wallSide_two_vertexOne : σ.wallSide 2 σ.vertexOne = 0 := by
   rw [wallSide_two_eq_rotTwo h, rotTwo_vertexOne h, ofReal_im, zero_mul]

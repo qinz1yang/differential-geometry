@@ -91,7 +91,7 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
 
 theorem pairCof_conj {t a b : ℝ} (W : ℂ) : pairCof t a b (conj W) = pairCof t a b W := by
   unfold pairCof Geometry.Hyperbolic.bracketCof
-  rw [norm_mob_conj_ofReal, Complex.norm_conj, Complex.conj_re, Complex.conj_im, neg_sq]
+  rw [Complex.norm_diskMoebius_ofReal_conj, Complex.norm_conj, Complex.conj_re, Complex.conj_im, neg_sq]
 
 variable (σ : CompactShape)
 

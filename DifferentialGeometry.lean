@@ -4084,6 +4084,7 @@ public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Analysis.Real.SquareDensity
 public import DifferentialGeometry.Analysis.Real.StereographicHeight
 public import DifferentialGeometry.Analysis.Real.TimeRatio
+public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Analysis.Recurrence.TwoIndex
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Bounds.SecondJet
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Bounds.Value
@@ -8166,6 +8167,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Th
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SurfaceGaugeLimit
 public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
 public import DifferentialGeometry.Geometry.Compactness.NormalizedNeckDetection
 public import DifferentialGeometry.Geometry.Compactness.SegmentTail
@@ -10413,6 +10415,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyPullback
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropySoliton
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceGauge
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Geometry.Curvature.DiskBoundary

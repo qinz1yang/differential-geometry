@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSectors
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
+public import DifferentialGeometry.Analysis.Real.TrigBounds
 
 @[expose] public section
 
@@ -16,21 +18,12 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex Filter Set Metric
+open DifferentialGeometry.Geometry.Hyperbolic (hpForm hpForm_smul_ge)
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-theorem hpForm_smul_ge {A : ℝ} {u Z : ℂ} (h1 : 0 ≤ hpForm A u Z) {s : ℝ} (hs0 : 0 ≤ s) :
-    A * (1 - s) * (1 - s * normSq Z) ≤ hpForm A u ((s : ℂ) * Z) := by
-  have e : hpForm A u ((s : ℂ) * Z) = A * (1 + s ^ 2 * normSq Z) + s * (u * Z).re := by
-    rw [hpForm, normSq_mul, normSq_ofReal, show u * ((s : ℂ) * Z) = (s : ℂ) * (u * Z) by ring,
-      re_ofReal_mul]
-    ring
-  rw [e]
-  unfold hpForm at h1
-  nlinarith only [hs0, h1, mul_nonneg hs0 h1]
 
 variable {σ : CompactShape}
 
@@ -242,12 +235,6 @@ theorem norm_real_add_polar_le (c S Θ : ℝ) (hS : 0 ≤ S) :
   rw [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg hS, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
 
-theorem angle_open_combo' {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 < x ∧ x < Real.pi)
-    (hy : 0 < y ∧ y < Real.pi) :
-    0 < τ * x + (1 - τ) * y ∧ τ * x + (1 - τ) * y < Real.pi := by
-  have e := angle_open_combo (τ := 1 - τ) (sub_nonneg.2 h1) (sub_le_self 1 h0) hx hy
-  rwa [sub_sub_cancel] at e
-
 theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ}
     (h1 : 0 < w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im < 0) :
     0 < discAngle w ∧ discAngle w < θ := by
@@ -445,7 +432,7 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     have hB2 : angleTwoAtOne σ z < Real.pi :=
       negHalfArg_lt_pi (hpos_two_at_one h hd12)
         (im_bridgeTwo_pos h hd12 (im_rotTwo_pos h (hpos 2)))
-    have hin' := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.angle_open_combo' (coneStep_nonneg β β' (lensCoord σ z))
+    have hin' := DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg β β' (lensCoord σ z))
       (coneStep_le_one β β' _) ⟨hB1, hA1.2⟩ ⟨hA2.1, hB2⟩
     have hΘ' : 0 < angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z < Real.pi :=
       angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
@@ -601,7 +588,7 @@ theorem det_fderiv_mobInv_pos {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) 
     0 < (fderiv ℝ (mobInv p) Z).det := by
   have e : mobInv p = Complex.diskMoebius (-p) := funext (mobInv_eq_mob_neg p)
   rw [e]
-  apply det_fderiv_mob_pos
+  apply Complex.det_fderiv_diskMoebius_pos
   · rw [normSq_neg]
     exact (normSq_lt_one_of_norm_lt hp).ne
   · rw [map_neg, neg_mul, sub_neg_eq_add]
@@ -753,7 +740,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     have hq := (hsph qmax hqmax).1
     obtain ⟨hq1, -, -, -, a1, a2, hG, -⟩ := hann qmax
       (by rw [hq]; exact sub_lt_self t hm) (by rw [hq]; exact lt_add_of_pos_right t hm)
-    refine det_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
+    refine DifferentialGeometry.Analysis.Calculus.det_fderiv_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
     rw [hQE.fderiv_eq, hdE qmax hq1 hG]
     exact mul_pos (hEd _ hG a1 a2) (det_fderiv_mobInv_pos hp hq1)
   have hQball : Q '' ball (0 : ℂ) t ⊆ openHalfSeven := by
@@ -826,7 +813,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     rcases hz.1 with hw | hg
     · rw [(hevW z hw).fderiv_eq, det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
         ((hφc z (hWmem z hw).1).differentiableAt (by simp))]
-      exact mul_pos (hQpos _) (det_fderiv_mob_pos (normSq_lt_one_of_norm_lt hp).ne
+      exact mul_pos (hQpos _) (Complex.det_fderiv_diskMoebius_pos (normSq_lt_one_of_norm_lt hp).ne
         (one_sub_conj_mul_ne_zero hp (hWmem z hw).1))
     · rw [(hevG z hg).fderiv_eq]
       exact hEd z hg.1 h1 h2

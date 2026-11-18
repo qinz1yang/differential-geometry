@@ -3,6 +3,12 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.Data.Set.Basic
+public import DifferentialGeometry.Topology.Connected.Order
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
@@ -32,3 +38,17 @@ theorem of_components {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   simpa [e, Function.comp_def] using h'
 
 end HasDerivWithinAt
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+open Set
+
+theorem det_fderiv_pos_of_ne_zero {Q : ℂ → ℂ} (hQ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) Q)
+    (hne : ∀ u, (fderiv ℝ Q u).det ≠ 0) {u₀ : ℂ} (h0 : 0 < (fderiv ℝ Q u₀).det) (u : ℂ) :
+    0 < (fderiv ℝ Q u).det := by
+  have hc : Continuous fun v => (fderiv ℝ Q v).det :=
+    ContinuousLinearMap.continuous_det.comp (hQ.continuous_fderiv (by simp))
+  exact IsPreconnected.pos_of_ne_zero isPreconnected_univ hc.continuousOn
+    (fun x _ => hne x) (mem_univ u₀) h0 u (mem_univ u)
+
+end DifferentialGeometry.Analysis.Calculus

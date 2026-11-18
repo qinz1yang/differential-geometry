@@ -33,9 +33,6 @@ theorem mob_self (a : ℂ) : diskMoebius a a = 0 := by
 theorem mob_zero_left (z : ℂ) : diskMoebius 0 z = z := by
   simp [diskMoebius]
 
-theorem mob_zero_right (a : ℂ) : diskMoebius a 0 = -a := by
-  simp [diskMoebius]
-
 theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := by
   rw [← Complex.sq_norm]
   nlinarith [norm_nonneg z]
@@ -108,20 +105,6 @@ theorem one_sub_conj_mul_mobInv {a w : ℂ} (h : 1 + conj a * w ≠ 0) :
   field_simp
   ring
 
-theorem mob_sub_mob {v a z : ℂ} (ha : 1 - conj v * a ≠ 0) (hz : 1 - conj v * z ≠ 0) :
-    diskMoebius v z - diskMoebius v a = (z - a) * (1 - normSq v) / ((1 - conj v * z) * (1 - conj v * a)) := by
-  rw [diskMoebius, diskMoebius, Complex.normSq_eq_conj_mul_self, div_sub_div _ _ hz ha]
-  congr 1
-  ring
-
-theorem conj_one_sub_conj_mul (v a : ℂ) : conj (1 - conj v * a) = 1 - v * conj a := by
-  simp [map_sub, map_mul]
-
-theorem norm_one_sub_mul_conj {v a : ℂ} :
-    ‖1 - v * conj a‖ = ‖1 - conj v * a‖ := by
-  rw [← Complex.norm_conj]
-  simp [map_sub, map_mul]
-
 theorem mob_mul_normSq {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     diskMoebius a z * (normSq (1 - conj a * z) : ℂ) = (z - a) * conj (1 - conj a * z) := by
   rw [diskMoebius, Complex.normSq_eq_conj_mul_self, div_mul_eq_mul_div, mul_div_assoc,
@@ -149,34 +132,9 @@ theorem contDiffAt_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) : ContDiffAt ℝ �
     contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
   exact (h1.div h2 h).restrict_scalars ℝ
 
-theorem det_fderiv_mob_pos {a z : ℂ} (ha : normSq a ≠ 1) (h : 1 - conj a * z ≠ 0) :
-    0 < (fderiv ℝ (diskMoebius a) z).det := by
-  rw [det_fderiv_of_hasDerivAt (hasDerivAt_mob h)]
-  apply normSq_pos.2
-  apply div_ne_zero _ (pow_ne_zero 2 h)
-  rw [mul_comm, Complex.mul_conj]
-  intro h0
-  apply ha
-  have := congrArg Complex.re h0
-  simp at this
-  linarith
-
 theorem normSq_mob_eq (p W : ℂ) :
     normSq (diskMoebius p W) = normSq (W - p) / normSq (1 - conj p * W) := by
   exact DifferentialGeometry.Geometry.Hyperbolic.normSq_mob_eq p W
-
-theorem hasDerivAt_re_conj_mul_circle (p W : ℂ) :
-    HasDerivAt (fun t : ℝ => (conj p * (W * exp ((t : ℂ) * I))).re)
-      (-(conj p * W).im) 0 := by
-  have h : HasDerivAt (fun t : ℝ => conj p * (W * exp ((t : ℂ) * I))) (conj p * W * I) 0 := by
-    have he : HasDerivAt (fun t : ℝ => exp ((t : ℂ) * I)) I 0 := by
-      have := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I).cexp
-      simpa using this
-    have := (he.const_mul W).const_mul (conj p)
-    simpa [mul_assoc] using this
-  have hre := (Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 h)
-  refine hre.congr_deriv ?_
-  simp [mul_re, I_re, I_im]
 
 end HypFold
 
