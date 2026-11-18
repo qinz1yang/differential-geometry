@@ -99,9 +99,9 @@ theorem boundarySupplyCore
   refine t16.2.elim fun δ t17 => ?_
   refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax βd εN hβd hεN => ?_⟩
   refine (t17.2.2 Lmax hLmax βd εN hβd hεN).mono fun n hn oM => ?_
-  obtain ⟨P, hcusp, hratio, ρ, hρpos, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, hconn, ĝ, O, hO,
+  obtain ⟨P, hcusp, -, ρ, hρpos, c1, c2, c3, c4, c5, -, -, -, -, c10, hconn, ĝ, O, hO,
     hOsub, hOeq, hle, hcomp, hF⟩ := hn
-  obtain ⟨F, r1, r2, r3, -, r5, r6, r7⟩ := hF oM
+  obtain ⟨F, -, r2, -, -, -, r6, r7⟩ := hF oM
   exact ⟨{
     boundaryCollar := P
     rho := ρ
@@ -117,8 +117,8 @@ theorem boundarySupplyCore
     family := F
     cusp_eq := hcusp
     scale_spec := ⟨c1, c2, c3, c4, c10⟩
-    cusp_spec := ⟨hratio, c5, c6, c7, c8, c9⟩
-    transport_spec := ⟨r1, r2, r3, r5, r6⟩
+    cusp_spec := c5
+    transport_spec := ⟨r2, r6.2.1⟩
     geometric_cases := r7 }⟩
 
 theorem eventually_nonempty_boundary_supply
@@ -213,9 +213,9 @@ theorem eventually_nonempty_boundary_supply
                                                                         ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ =>
                                                                           (t17.2.2 Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ).mono fun n hn oM =>
                                                                             by
-                                                                              obtain ⟨P, hcusp, hratio, ρ, hρpos, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, hconn, ĝ, O, hO,
+                                                                              obtain ⟨P, hcusp, -, ρ, hρpos, c1, c2, c3, c4, c5, -, -, -, -, c10, hconn, ĝ, O, hO,
                                                                                 hOsub, hOeq, hle, hcomp, hF⟩ := hn
-                                                                              obtain ⟨F, r1, r2, r3, -, r5, r6, r7, ba⟩ := hF oM
+                                                                              obtain ⟨F, -, r2, -, -, -, r6, r7, ba⟩ := hF oM
                                                                               exact ⟨{
                                                                                 boundaryCollar := P
                                                                                 rho := ρ
@@ -231,8 +231,8 @@ theorem eventually_nonempty_boundary_supply
                                                                                 family := F
                                                                                 cusp_eq := hcusp
                                                                                 scale_spec := ⟨c1, c2, c3, c4, c10⟩
-                                                                                cusp_spec := ⟨hratio, c5, c6, c7, c8, c9⟩
-                                                                                transport_spec := ⟨r1, r2, r3, r5, r6⟩
+                                                                                cusp_spec := c5
+                                                                                transport_spec := ⟨r2, r6.2.1⟩
                                                                                 geometric_cases := r7
                                                                                 ba_spec := ba }⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 

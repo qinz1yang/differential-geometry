@@ -36,6 +36,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
   {Bscale : BoundaryScale W g w Λ}
 
+def LabelledWholeProduct {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {δn ε : ℝ}
+    (P : BoundaryCollarWithProductOrSeparation W g K A δn ε) : Prop :=
+  ∃ (i j : Fin P.cusp.count), i ≠ j ∧
+    ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1)
+      W.Carrier ∞,
+      (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
+        ∀ p, D p ∈ P.cusp.component j ↔ p.2.1 = 1
+
 def boundaryCuspDichotomy (_β : ℕ → ℝ) (_βd _εN : ℝ)
     (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (_β 1) _βd _εN)) : Prop :=
   ((  ∃ (i j : Fin P.cusp.count), i ≠ j ∧

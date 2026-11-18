@@ -194,7 +194,7 @@ theorem rho_lt_of_mem_tsupport_block {rd : ℝ} (hrd : 0 < rd)
     S.boundaryCollar.toBoundaryCollar.exists_of_mem_tsupport_block hx
   have hε := S.boundaryCollar.toBoundaryCollar.tolerance_le_one
   have h96 : q.2.val 0 ≤ 96 := by linarith
-  have h := S.cusp_spec.2.1 rd hrd hprem i q h96
+  have h := S.cuspSmall rd hrd hprem i q h96
   rw [← hqx]
   exact h
 

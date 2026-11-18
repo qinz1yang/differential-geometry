@@ -183,7 +183,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.circle.centres_subset hj).1
-    have htr := S.transport_spec.2.1 j.1 hj1
+    have htr := S.transportBall j.1 hj1
     have hrj := S.rho_pos j.1
     have hxs : x ∈ Metric.ball j.1 (200 * S.rho j.1) :=
       S.family.circle.tsupport_subset_ball j.1 hj
@@ -194,7 +194,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.slim.centres_subset hj).1
-    have htr := S.transport_spec.2.1 j.1 hj1
+    have htr := S.transportBall j.1 hj1
     have hrj := S.rho_pos j.1
     have hpos := mul_pos hΔ hrj
     have hS : tsupport (S.family.slim.cutoff j.1) ⊆
@@ -211,7 +211,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
       S.family.edgeB.centres_subset hj
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩) hj2
-    have htr := S.transport_spec.2.1 j.1 hj1
+    have htr := S.transportBall j.1 hj1
     have hrj := S.rho_pos j.1
     have hpos := mul_pos hΔ hrj
     have hS := (S.family.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
@@ -223,7 +223,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
   · have hi := (Set.Finite.mem_toFinset _).mp i.2
     have hi1 : ENNReal.ofReal 10 < distanceToBoundary W g i.1 :=
       S.family.zero.centres_subset hi
-    have hI := S.transport_spec.2.2.2.2.2.1 i.1 hi
+    have hI := S.transportZeroBallMetrics i.1 hi
     have hcen := S.family.zero.zero_center i.1 hi
     have hr := (S.family.zero.zero i.1 hi).radius_pos
     have hspec := (S.family.zero.zero i.1 hi).radial_spec.2.2.2.2.2.2.2.2.2.2.2

@@ -187,7 +187,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.circle.centres_subset hj).1
-    have htr := S.transport_spec.2.1 j.1 hj1
+    have htr := S.transportBall j.1 hj1
     have hrj := S.rho_pos j.1
     have hKr := mul_le_mul_of_nonneg_right hK0 hrj.le
     have hpos := mul_pos hΔ hrj
@@ -202,7 +202,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       (S.family.slim.centres_subset hj).1
-    have htr := S.transport_spec.2.1 j.1 hj1
+    have htr := S.transportBall j.1 hj1
     have hrj := S.rho_pos j.1
     have hKr := mul_le_mul_of_nonneg_right hK0 hrj.le
     have hpos := mul_pos hΔ hrj
@@ -222,7 +222,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
       S.family.edgeB.centres_subset hj
     have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
       lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩) hj2
-    have htr := S.transport_spec.2.1 j.1 hj1
+    have htr := S.transportBall j.1 hj1
     have hrj := S.rho_pos j.1
     have hKr := mul_le_mul_of_nonneg_right hK0 hrj.le
     have hpos := mul_pos hΔ hrj
@@ -236,7 +236,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
       (hplane.comp_contMDiffOn (S.family.edgeB.contMDiffOn_coord hj))
       (S.family.contMDiff_edgeB_cutoff hΛ hΔ hμ hτ hΔΛ j.1) contMDiff_const hS
   · have hi := (Set.Finite.mem_toFinset _).mp i.2
-    have hI := S.transport_spec.2.2.2.2.2.1 i.1 hi
+    have hI := S.transportZeroBallMetrics i.1 hi
     have hcen := S.family.zero.zero_center i.1 hi
     have hr := (S.family.zero.zero i.1 hi).radius_pos
     have hO := Classical.choose_spec (S.family.zero.zero i.1 hi).radial_spec.2.1

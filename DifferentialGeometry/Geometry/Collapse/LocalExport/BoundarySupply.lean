@@ -1,5 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
+public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
@@ -75,89 +79,10 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
       (n : ℝ) * (distanceToBoundary W g p).toReal /
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / rho p)
-  cusp_spec :
-    δn ≤ βd ^ 2 / 1000 ∧
-    (∀ r : ℝ, 0 < r →
-      1000 * δn ^ 2 <
-        w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
-      ∀ (i : Fin boundaryCollar.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-        rho ((boundaryCollar.cusp.collar i).toFun q) < r) ∧
-    (∀ L γd : ℝ, 0 ≤ L → βd < γd → γd < 1 →
-      1000 * δn ^ 2 <
-        w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (βd ^ 3 / (2000 * (1 + L)) / 4) ^ 2 →
-      ∀ (i : Fin boundaryCollar.cusp.count) (q₀ : CuspHalfSpace), 2 ≤ q₀.2.val 0 → q₀.2.val 0 ≤ 98 →
-        5 ≤ boundaryCollar.height i ((boundaryCollar.cusp.collar i).toFun q₀) →
-        boundaryCollar.height i ((boundaryCollar.cusp.collar i).toFun q₀) ≤ 95 →
-        letI := (inducedMetricSpace g).rescale (rho ((boundaryCollar.cusp.collar i).toFun q₀))⁻¹
-          (inv_pos.mpr (rho_pos _));
-        letI := (inducedMetricSpace (boundaryCollar.cusp.collar i).cusp.torusMetric).rescale
-          ((rho ((boundaryCollar.cusp.collar i).toFun q₀))⁻¹ * Real.exp (-(q₀.2.val 0) / 2))
-          (mul_pos (inv_pos.mpr (rho_pos _)) (Real.exp_pos _));
-        ∃ t₀ : Topology.Torus, t₀ = q₀.1 ∧ ∃ f : KleinerLottApprox ((boundaryCollar.cusp.collar i).toFun q₀)
-            (WithLp.toLp 2 ((0 : ℝ), t₀)) βd,
-          (∀ x, (f.toFun x).fst =
-            (boundaryCollar.height i x - boundaryCollar.height i ((boundaryCollar.cusp.collar i).toFun q₀)) /
-              rho ((boundaryCollar.cusp.collar i).toFun q₀)) ∧
-          ∀ x, (rho ((boundaryCollar.cusp.collar i).toFun q₀))⁻¹ *
-              (riemannianEDistOf g x ((boundaryCollar.cusp.collar i).toFun q₀)).toReal ≤ βd⁻¹ + βd →
-            (f.toFun x).snd = (invFunOn (boundaryCollar.cusp.collar i).toFun cuspDomain x).1) ∧
-    (∀ (i : Fin boundaryCollar.cusp.count) (p : CuspHalfSpace), p ∈ cuspDomain → 2 ≤ p.2.val 0 →
-      p.2.val 0 ≤ 98 →
-      (∀ u : TangentSpace W.model ((boundaryCollar.cusp.collar i).toFun p),
-        |mvfderiv W.model (boundaryCollar.height i) ((boundaryCollar.cusp.collar i).toFun p) u| ≤
-          (1 + 2 * (εN + βd ^ 2 / 1000)) *
-            Real.sqrt (g.inner ((boundaryCollar.cusp.collar i).toFun p) u u)) ∧
-      ∀ (R : ℝ), 0 < R → ∀ u w : TangentSpace W.model ((boundaryCollar.cusp.collar i).toFun p),
-        R⁻¹ * |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian
-            (leviCivitaConnection g) (boundaryCollar.height i) ((boundaryCollar.cusp.collar i).toFun p) u w| ≤
-          2 * R * (R⁻¹ * Real.sqrt (g.inner ((boundaryCollar.cusp.collar i).toFun p) u u)) *
-            (R⁻¹ * Real.sqrt (g.inner ((boundaryCollar.cusp.collar i).toFun p) w w))) ∧
-    (∀ H : ℝ, 0 < H →
-      1000 * δn ^ 2 <
-        w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (H⁻¹ / 4) ^ 2 →
-    ∀ (i : Fin boundaryCollar.cusp.count) (pa p : CuspHalfSpace), pa.2.val 0 ≤ 96 → 19 ≤ p.2.val 0 →
-      p.2.val 0 ≤ 91 →
-    ∀ (a : ℝ) (c : ℝ → W.Carrier) (x₀ ℓ : ℝ), 0 < ℓ → ℓ ≤ H →
-      (∀ t ∈ Icc x₀ (x₀ + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 c t) →
-      (∀ t ∈ Icc x₀ (x₀ + ℓ), HasGeodesicEquationAt g c t) →
-      (∀ t ∈ Icc x₀ (x₀ + ℓ), g.inner (c t)
-        (mfderiv 𝓘(ℝ, ℝ) W.model c t ((NormedSpace.fromTangentSpace t).symm 1))
-        (mfderiv 𝓘(ℝ, ℝ) W.model c t ((NormedSpace.fromTangentSpace t).symm 1)) ≤
-          rho ((boundaryCollar.cusp.collar i).toFun pa) ^ 2) →
-      (boundaryCollar.cusp.collar i).toFun p = c x₀ →
-      (∀ t ∈ Icc x₀ (x₀ + ℓ), ∃ q ∈ cuspDomain, (boundaryCollar.cusp.collar i).toFun q = c t ∧
-        2 ≤ q.2.val 0 ∧ q.2.val 0 ≤ 98) ∧
-      |deriv (fun t => (boundaryCollar.height i (c t) - a) / rho ((boundaryCollar.cusp.collar i).toFun pa)) x₀ -
-        ((boundaryCollar.height i (c (x₀ + ℓ)) - a) / rho ((boundaryCollar.cusp.collar i).toFun pa) -
-          (boundaryCollar.height i (c x₀) - a) / rho ((boundaryCollar.cusp.collar i).toFun pa)) / ℓ| ≤
-        rho ((boundaryCollar.cusp.collar i).toFun pa) * ℓ) ∧
-    (∀ L H ϑ c₃ : ℝ, 0 < L → 0 < H → 0 < ϑ → 0 ≤ c₃ →
-      1000 * δn ^ 2 <
-        w / (2 * (1 + 2 * Λ⁻¹) ^ 3) *
-          min (1 / 2) (cuspPhysicalScale βd L H ϑ c₃ / 4) ^ 2 →
-      (∀ (i : Fin boundaryCollar.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-        rho ((boundaryCollar.cusp.collar i).toFun q) < cuspPhysicalScale βd L H ϑ c₃ ∧
-        rho ((boundaryCollar.cusp.collar i).toFun q) ≤ βd ^ 3 / (2000 * (1 + H)) ∧
-        rho ((boundaryCollar.cusp.collar i).toFun q) * H < 1 / 100 ∧
-        2 * rho ((boundaryCollar.cusp.collar i).toFun q) * (12 * L + 1000) < ϑ ^ 2 / 10 ^ 8 ∧
-        20 * c₃ * rho ((boundaryCollar.cusp.collar i).toFun q) < 1 / 1000000) ∧
-      ∀ (C : ℝ) (p : W.Carrier) (b : Fin boundaryCollar.cusp.count), C ≤ 95 / 100 * L →
-        Λ * C ≤ 1 / 2 →
-        (∃ x ∈ tsupport (boundaryCollar.toBoundaryCollar.block b),
-          riemannianEDistOf g p x < ENNReal.ofReal (C * rho p)) →
-        rho p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
-        ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * rho p) →
-          ∃ q ∈ cuspDomain, (boundaryCollar.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
-            q.2.val 0 < 91 ∧ 19 < boundaryCollar.height b y ∧ boundaryCollar.height b y < 91)
+  cusp_spec : boundaryCuspSmallRadius δn w Λ boundaryCollar.toBoundaryCollar rho
   transport_spec :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
-    (∀ x : W.pieceInterior ⊤,
-      ENNReal.ofReal 5 < distanceToBoundary W g x →
-      scaledSplittingRank.{0, 0} (fun y : W.pieceInterior ⊤ => rho y)
-          (fun y => rho_pos y) β x =
-        @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) rho rho_pos β
-          x) ∧
     (∀ j : W.pieceInterior ⊤,
       ENNReal.ofReal 10 < distanceToBoundary W g j →
       Subtype.val '' Metric.ball j
@@ -170,45 +95,12 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (letI := family.instMetricN
     letI := family.instChartedN
     letI := family.instMetricC
-    ∀ z (hz : z ∈ family.zero.centres),
-      Subtype.val '' Metric.ball z (family.zero.zero z hz).radius =
-        riemannianBallOf g z.val (family.zero.zero z hz).radius) ∧
-    (∀ j ∈ family.edgeB.centres, ∀ x ∈ Metric.ball j (200 * Δ * rho j),
-      Metric.infDist x (closure {y : W.pieceInterior ⊤ |
-          @isEdgePoint.{0, 0} _ ((inducedMetricSpace completion.metric).rescale (rho y)⁻¹
-            (inv_pos.mpr (rho_pos y))) y Δ b' s'}) =
-        @Metric.infDist W.Carrier (inducedMetricSpace g).toPseudoMetricSpace
-          x.val (@closure W.Carrier _ {y : W.Carrier |
-            @isEdgePoint.{0, 0} _ ((inducedMetricSpace g).rescale (rho y)⁻¹
-              (inv_pos.mpr (rho_pos y))) y Δ b' s'})) ∧
-    (letI := family.instMetricN
-    letI := family.instChartedN
-    letI := family.instMetricC
-    (∀ c (hc : c ∈ family.zero.centres),
-      ∀ y ∈ riemannianBallOf g c.val (400 * (family.zero.zero c hc).radius),
-      SectionalBoundedBelowAt g y
-        (-((1 / 60) ^ 2 * ((family.zero.zero c hc).radius)⁻¹ ^ 2))) ∧
-    (∀ c (hc : c ∈ family.zero.centres),
+    ∀ c (hc : c ∈ family.zero.centres),
       Subtype.val '' Metric.ball c (400 * (family.zero.zero c hc).radius) =
         riemannianBallOf g c.val (400 * (family.zero.zero c hc).radius) ∧
       ∀ y ∈ Metric.ball c (400 * (family.zero.zero c hc).radius),
         ∀ z ∈ Metric.ball c (400 * (family.zero.zero c hc).radius),
-          riemannianEDistOf g y.val z.val = edist y z) ∧
-    (∀ c (hc : c ∈ family.zero.centres), ∀ q, (family.zero.zero c hc).radius / 10 ≤ dist c q →
-      dist c q ≤ 10 * (family.zero.zero c hc).radius →
-      (∀ x ∈ @Metric.ball _ ((inducedMetricSpace completion.metric).rescale (rho q)⁻¹
-          (inv_pos.mpr (rho_pos q))).toPseudoMetricSpace q (β 1)⁻¹,
-        x ∈ Metric.ball c (11 * (family.zero.zero c hc).radius)) ∧
-      ∀ (lam : ℝ) (hlam : 0 < lam), Λz ≤ lam →
-        ∀ x ∈ @Metric.ball _ (((inducedMetricSpace completion.metric).rescale
-            ((family.zero.zero c hc).radius)⁻¹
-            (inv_pos.mpr (family.zero.zero c hc).radius_pos)).rescale lam
-            hlam).toPseudoMetricSpace q ζ⁻¹,
-          x ∈ Metric.ball c (11 * (family.zero.zero c hc).radius)) ∧
-    ∀ c (hc : c ∈ family.zero.centres), ∀ q : W.Carrier,
-      riemannianEDistOf g c.val q ≤
-        ENNReal.ofReal (10 * (family.zero.zero c hc).radius) →
-      T / 20 ≤ (family.zero.zero c hc).radius / rho q)
+          riemannianEDistOf g y.val z.val = edist y z)
   geometric_cases :
     letI := inducedMetricSpace completion.metric
     letI := completion.complete
@@ -317,6 +209,71 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     W g δn n B oM)
 
+abbrev collar :
+    BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN) :=
+  S.boundaryCollar
+
+abbrev scale : BoundaryScale W g w Λ where
+  rho := S.rho
+  rho_pos := S.rho_pos
+  smooth := S.scale_spec.1
+  lipschitz := S.scale_spec.2.1
+  volume_sandwich := S.scale_spec.2.2.1
+
+abbrev boundaryCompletion : BoundaryCompletion W g where
+  metric := S.completion.metric
+  agree := S.completion.agree
+  isOpen_agree := S.completion.isOpen_agree
+  far_subset_agree := S.completion.far_subset_agree
+  inner_eq_on_agree := S.completion.inner_eq_on_agree
+  inner_le := S.completion.inner_le
+  complete := S.completion.complete
+
+abbrev charts :
+    BoundaryCharts W g S.boundaryCompletion w Λ S.scale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+      δ εr e T V vs ζ Λz oM :=
+  S.family
+
+theorem cuspEq : S.collar.cusp = B :=
+  S.cusp_eq
+
+theorem scaleCuspBound : boundaryScaleCuspBound β S.collar.toBoundaryCollar S.scale.rho :=
+  S.scale_spec.2.2.2.1
+
+theorem scaleIndexLower : boundaryScaleIndexLower g S.scale.rho n :=
+  S.scale_spec.2.2.2.2
+
+theorem cuspSmall : boundaryCuspSmallRadius δn w Λ S.collar.toBoundaryCollar S.scale.rho :=
+  S.cusp_spec
+
+theorem transportBall : boundaryTransportBall S.boundaryCompletion S.scale β Δ V b :=
+  S.transport_spec.1
+
+theorem transportZeroBallMetrics :
+    boundaryTransportZeroBallMetrics S.boundaryCompletion S.charts :=
+  S.transport_spec.2
+
+theorem geometricCases :
+    letI := inducedMetricSpace S.boundaryCompletion.metric
+    letI := S.boundaryCompletion.complete
+    letI := S.charts.instMetricN
+    letI := S.charts.instChartedN
+    letI := S.charts.instMetricC
+    LabelledWholeProduct S.collar ∨
+      ((∀ i j : Fin S.collar.cusp.count, i ≠ j →
+        Disjoint ((S.collar.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
+          ((S.collar.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) ∧
+        Disjoint {x | S.collar.level i x ≤ 90} {y | S.collar.level j y ≤ 90} ∧
+        ∀ x y, S.collar.level i x ≤ 90 → S.collar.level j y ≤ 90 →
+          ENNReal.ofReal 1 ≤ riemannianEDistOf g x y) ∧
+      (∀ z (hz : z ∈ S.charts.zero.centres) (i : Fin S.collar.cusp.count),
+        Disjoint (riemannianBallOf g z.val (S.charts.zero.zero z hz).radius)
+          ((S.collar.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
+      Disjoint (⋃ z, ⋃ hz : z ∈ S.charts.zero.centres,
+          riemannianBallOf g z.val (S.charts.zero.zero z hz).radius)
+        (⋃ i, tsupport (S.collar.toBoundaryCollar.block i))) :=
+  S.geometric_cases
+
 def localCoveringFamily :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
@@ -388,5 +345,32 @@ theorem edgeHeightRaw_apply (x : W.pieceInterior ⊤) :
     rfl
 
 end BoundarySupplyCore
+
+namespace BoundarySupply
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    θ W g δn n B oM)
+
+theorem circleHeightAlignment :
+    boundaryCircleHeightAlignment θ S.collar.toBoundaryCollar S.boundaryCompletion S.scale
+      S.charts :=
+  S.ba_spec.1
+
+theorem edgeHeightAlignment :
+    boundaryEdgeHeightAlignment θ S.collar.toBoundaryCollar S.boundaryCompletion S.scale
+      S.charts :=
+  S.ba_spec.2.1
+
+theorem slimHeightAlignment :
+    boundarySlimHeightAlignment θ S.collar.toBoundaryCollar S.boundaryCompletion S.scale
+      S.charts :=
+  S.ba_spec.2.2
+
+end BoundarySupply
 
 end DifferentialGeometry.Geometry.Collapse

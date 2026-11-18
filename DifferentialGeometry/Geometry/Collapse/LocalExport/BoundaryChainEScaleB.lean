@@ -107,7 +107,7 @@ theorem rho_sub_le_circle (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 :
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
     (S.family.circle.centres_subset hj).1
-  have htr := (S.transport_spec.2.1 j.1 hj1).2
+  have htr := (S.transportBall j.1 hj1).2
   have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j.1
   have hqK : q ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j.1) :=
@@ -267,7 +267,7 @@ private theorem contributor_rho_pair_bound_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
     (S.family.circle.centres_subset hj).1
-  have htr := (S.transport_spec.2.1 j.1 hj1).2
+  have htr := (S.transportBall j.1 hj1).2
   have hrj := S.rho_pos j.1
   have hC : (200 : ℝ) ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
     have hβinv : 0 ≤ (β 1)⁻¹ := inv_nonneg.mpr hβ1.le

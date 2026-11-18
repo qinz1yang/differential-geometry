@@ -36,6 +36,14 @@ def boundaryScaleCuspBound (β : ℕ → ℝ)
   ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
     rho ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000
 
+def boundaryCuspSmallRadius (δn w Λ : ℝ)
+    (P : BoundaryCollar W g K A w₀ ε) (rho : W.Carrier → ℝ) : Prop :=
+  ∀ r : ℝ, 0 < r →
+    1000 * δn ^ 2 <
+      w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
+    ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
+      rho ((P.cusp.collar i).toFun q) < r
+
 def boundaryCuspSmall (βd δn w Λ : ℝ)
     (P : BoundaryCollar W g K A w₀ ε) (rho : W.Carrier → ℝ) : Prop :=
       δn ≤ βd ^ 2 / 1000 ∧

@@ -156,7 +156,7 @@ theorem circle_scale_comparable (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     S.family.circle.tsupport_subset_ball j.1 hj (subset_tsupport _ hpos.ne')
   have hj1 : ENNReal.ofReal 10 < distanceToBoundary W g j.1 :=
     (S.family.circle.centres_subset hj).1
-  have htr := (S.transport_spec.2.1 j.1 hj1).2
+  have htr := (S.transportBall j.1 hj1).2
   have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j.1
   have hqK : q ∈ ball j.1 ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j.1) :=

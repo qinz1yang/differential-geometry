@@ -6333,7 +6333,6 @@ public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Completion
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
-public import DifferentialGeometry.Geometry.Collapse.Boundary.FromSupply
 public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Scale
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport

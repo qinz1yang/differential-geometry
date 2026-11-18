@@ -305,9 +305,9 @@ theorem BoundaryCollarLinearCompletion.supply {m : ℕ}
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) :
     Nonempty (BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
       Λ' θ W g δn m B oM) := by
-  obtain ⟨P, hcusp, hratio, ρ, hρpos, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, hconn, ĝ, O, hO,
+  obtain ⟨P, hcusp, -, ρ, hρpos, c1, c2, c3, c4, c5, -, -, -, -, c10, hconn, ĝ, O, hO,
     hOsub, hOeq, hle, hcomp, hF⟩ := h
-  obtain ⟨F, r1, r2, r3, -, r5, r6, r7, ba⟩ := hF oM
+  obtain ⟨F, -, r2, -, -, -, r6, r7, ba⟩ := hF oM
   exact ⟨{
     boundaryCollar := P
     rho := ρ
@@ -323,8 +323,8 @@ theorem BoundaryCollarLinearCompletion.supply {m : ℕ}
     family := F
     cusp_eq := hcusp
     scale_spec := ⟨c1, c2, c3, c4, c10⟩
-    cusp_spec := ⟨hratio, c5, c6, c7, c8, c9⟩
-    transport_spec := ⟨r1, r2, r3, r5, r6⟩
+    cusp_spec := c5
+    transport_spec := ⟨r2, r6.2.1⟩
     geometric_cases := r7
     ba_spec := ba }⟩
 

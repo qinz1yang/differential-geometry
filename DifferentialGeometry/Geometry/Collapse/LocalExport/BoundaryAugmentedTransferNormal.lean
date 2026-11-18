@@ -189,7 +189,7 @@ theorem four_lt_distanceToBoundary_of_dist_lt (hV : 0 ≤ V) (hβ1 : 0 < β 1) (
     have : 0 ≤ (β 1)⁻¹ := inv_nonneg.mpr hβ1.le
     have : 0 ≤ b⁻¹ := inv_nonneg.mpr hb.le
     nlinarith
-  have hball := (S.transport_spec.2.1 a ha).1
+  have hball := (S.transportBall a ha).1
   have hR := ofReal_le_distanceToBoundary_of_image_ball (g := g) S.completion.metric hball
   have hadd := distanceToBoundary_le_add W g a.val q.val
   have hdg : riemannianEDistOf g a.val q.val < ENNReal.ofReal (C * S.rho a) := by

@@ -181,7 +181,7 @@ theorem abs_rho_sub_le_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hV : 0 ≤
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hΔ : 0 < Δ := by linarith
-  have htr := (S.transport_spec.2.1 j hj).2
+  have htr := (S.transportBall j hj).2
   have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hrj := S.rho_pos j
   have hqK : q ∈ ball j ((2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹) * S.rho j) := by
