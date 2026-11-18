@@ -130,7 +130,7 @@ structure BoundaryThresholdValidity (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEar
   N_ge : gafMultiplicity ≤ D.N
   P_ge : cgpProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  Ξ_isSmoothingModulus : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
   threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).beta3UpperBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : ∀ ϑ sh bc, (T.interior ϑ sh bc).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   family : ∀ (R : BoundaryRegister D T) (m : ℕ), max 2 R.tail ≤ m →

@@ -101,16 +101,16 @@ theorem enhancedAdmissibilityFull_of_thinNeckExclusion_and_cutoffEstimates (P : 
       2 ≤ pB.modelOrder →
       Monotone (T₀sel Γ T F q) ∧ Monotone (Qtsel Γ T F q))
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ)
-    (hgapJ : EnhancedAdmissibilityFromRegularNeckExclusion.GapJ P g εP6 Csel T₀sel Qtsel)
-    (hgapJ8 : EnhancedAdmissibilityFromRegularNeckExclusion.GapJ8 P g εP6 Csel T₀sel Qtsel)
-    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapJF P g εP6 Csel T₀sel Qtsel)
-    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.GapJF8 P g εP6 Csel T₀sel Qtsel)
+    (hgapJ : EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfEventSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJ8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfEventSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfFinalSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfFinalSlab P g εP6 Csel T₀sel Qtsel)
     (hmargin : EnhancedAdmissibilityFromRegularNeckExclusion.Margin P g εP6)
     (hrecords : EnhancedAdmissibilityFromRegularNeckExclusion.Records P g εP6)
     (hpinch : EnhancedAdmissibilityFromRegularNeckExclusion.Pinch P g εP6)
     (hderivL : EnhancedAdmissibilityFromRegularNeckExclusion.DerivL P g εP6 Cgsel)
     (hgradL : EnhancedAdmissibilityFromRegularNeckExclusion.GradL P g εP6 Cgsel)
-    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.DistLA P g εP6)
+    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.BackwardDistanceBoundAtRegularCrossing P g εP6)
     (hscaleSep : EnhancedAdmissibilityFromRegularNeckExclusion.ScaleSep P g εP6)
     (hcollar :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →

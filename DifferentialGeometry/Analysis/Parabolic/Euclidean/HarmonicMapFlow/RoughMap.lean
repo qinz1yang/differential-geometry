@@ -24,8 +24,8 @@ variable {V G F : Type*}
 structure HarmonicMapFlowCoefficients (eps K : ℝ)
     (A : ℝ × V → G →L[ℝ] F)
     (Q : ℝ × V → G →L[ℝ] G →L[ℝ] F) : Prop where
-  eps0 : 0 ≤ eps
-  K0 : 0 ≤ K
+  eps_nonneg : 0 ≤ eps
+  K_nonneg : 0 ≤ K
   principal : ∀ z, ‖A z‖ ≤ eps
   quadratic : ∀ z, ‖Q z‖ ≤ K
 
@@ -47,7 +47,7 @@ theorem harmonicMapFlowPrincipalWeightedBound {eps K T C : ℝ}
     {d : ℝ × V → G}
     (h : HarmonicMapFlowCoefficients eps K A Q) (hd : GradientWeightedBound T C d) :
     GradientWeightedBound T (eps * C) (fun z ↦ A z (d z)) :=
-  linear_weighted_bound A h.principal h.eps0 hd
+  linear_weighted_bound A h.principal h.eps_nonneg hd
 
 theorem harmonicMapFlowPrincipalCarlesonBound {eps K T : ℝ} {C : ℝ≥0∞}
     {A : ℝ × V → G →L[ℝ] F}
@@ -58,7 +58,7 @@ theorem harmonicMapFlowPrincipalCarlesonBound {eps K T : ℝ} {C : ℝ≥0∞}
       (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd : GradientCarlesonBound T C d) :
     GradientCarlesonBound T (ENNReal.ofReal (eps ^ 2) * C) (fun z ↦ A z (d z)) :=
-  linear_carleson_bound A h.principal h.eps0 hae hd
+  linear_carleson_bound A h.principal h.eps_nonneg hae hd
 
 omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
@@ -70,7 +70,7 @@ theorem harmonicMapFlowCriticalTimeIntegralBound {eps K C t : ℝ}
     {Q : ℝ × V → G →L[ℝ] G →L[ℝ] F}
     (h : HarmonicMapFlowCoefficients eps K A Q) (hC : 0 ≤ C) (ht : 0 < t) :
     (∫ s : ℝ in 0..t, (eps * C) * criticalTimeKernel t s) ≤ 4 * (eps * C) :=
-  criticalTimeKernel_const_mul_integral_le ht (mul_nonneg h.eps0 hC)
+  criticalTimeKernel_const_mul_integral_le ht (mul_nonneg h.eps_nonneg hC)
 
 omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
@@ -153,10 +153,10 @@ theorem harmonicMapFlowDiffSplit {eps K T A₁ A₂ AΔ : ℝ}
       (fun z ↦ A z (d₁ z - d₂ z))
       (fun z ↦ Q z (d₁ z) (d₁ z) - Q z (d₂ z) (d₂ z)) := by
   exact ⟨
-    linear_weighted_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps0 hwΔ,
-    linear_carleson_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps0 haep hcΔ,
-    quadratic_difference_weighted_bound Q h.quadratic h.K0 hA₂0 hAΔ0 hw₁ hw₂ hwΔ,
-    quadratic_difference_carleson_bound Q h.quadratic h.K0 hae₁ hae₂ hc₁ hc₂ hcΔ⟩
+    linear_weighted_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps_nonneg hwΔ,
+    linear_carleson_bound_on A (fun t x _ _ => h.principal (t, x)) h.eps_nonneg haep hcΔ,
+    quadratic_difference_weighted_bound Q h.quadratic h.K_nonneg hA₂0 hAΔ0 hw₁ hw₂ hwΔ,
+    quadratic_difference_carleson_bound Q h.quadratic h.K_nonneg hae₁ hae₂ hc₁ hc₂ hcΔ⟩
 
 end Euclidean
 end Parabolic

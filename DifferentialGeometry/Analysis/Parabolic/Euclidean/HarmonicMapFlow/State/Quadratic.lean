@@ -23,8 +23,8 @@ variable {V Y G F : Type*}
 
 structure HarmonicMapFlowStateQuadraticCoefficients (K L : ℝ)
     (Q : ℝ × V → Y → G →L[ℝ] G →L[ℝ] F) : Prop where
-  K0 : 0 ≤ K
-  L0 : 0 ≤ L
+  K_nonneg : 0 ≤ K
+  L_nonneg : 0 ≤ L
   base : ∀ z, ‖Q z 0‖ ≤ K
   state_lip : ∀ z y₁ y₂, ‖Q z y₁ - Q z y₂‖ ≤ L * ‖y₁ - y₂‖
 
@@ -44,7 +44,7 @@ theorem HarmonicMapFlowStateQuadraticCoefficients.norm_le {K L R : ℝ}
     _ ≤ K + L * ‖y - 0‖ := add_le_add (h.base z) (h.state_lip z y 0)
     _ = K + L * ‖y‖ := by rw [sub_zero]
     _ ≤ K + L * R :=
-      add_le_add le_rfl (mul_le_mul_of_nonneg_left hy h.L0)
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hy h.L_nonneg)
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedSpace ℝ Y] in
@@ -54,7 +54,7 @@ theorem HarmonicMapFlowStateQuadraticCoefficients.dist_le {K L D : ℝ}
     (hy : ‖y₁ - y₂‖ ≤ D) :
     ‖Q z y₁ - Q z y₂‖ ≤ L * D :=
   (h.state_lip z y₁ y₂).trans
-    (mul_le_mul_of_nonneg_left hy h.L0)
+    (mul_le_mul_of_nonneg_left hy h.L_nonneg)
 
 def harmonicMapFlowStateQuadraticSource
     (Q : ℝ × V → Y → G →L[ℝ] G →L[ℝ] F)
@@ -115,8 +115,8 @@ theorem harmonicMapFlowStateQuadraticSourceWeightedBound
       (fun z ↦ harmonicMapFlowStateQuadraticSource Q p₁ d₁ z -
         harmonicMapFlowStateQuadraticSource Q p₂ d₂ z) := by
   have hcoef : 0 ≤ K + L * R :=
-    add_nonneg h.K0 (mul_nonneg h.L0 hR)
-  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
+    add_nonneg h.K_nonneg (mul_nonneg h.L_nonneg hR)
+  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L_nonneg hDp
   have h₁ := bilinear_weighted_bound_on (fun z ↦ Q z (p₁ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.norm_le h (hp₁ t x ht hT))
     hcoef hDg hdΔ hd₁
@@ -158,8 +158,8 @@ theorem harmonicMapFlowStateQuadraticSourceCarlesonBound
       (fun z ↦ harmonicMapFlowStateQuadraticSource Q p₁ d₁ z -
         harmonicMapFlowStateQuadraticSource Q p₂ d₂ z) := by
   have hcoef : 0 ≤ K + L * R :=
-    add_nonneg h.K0 (mul_nonneg h.L0 hR)
-  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
+    add_nonneg h.K_nonneg (mul_nonneg h.L_nonneg hR)
+  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L_nonneg hDp
   have h₁ := bilinear_carleson_bound_on (fun z ↦ Q z (p₁ z))
     (fun t x ht hT ↦ HarmonicMapFlowStateQuadraticCoefficients.norm_le h (hp₁ t x ht hT))
     hcoef hae₁ hdΔ hd₁

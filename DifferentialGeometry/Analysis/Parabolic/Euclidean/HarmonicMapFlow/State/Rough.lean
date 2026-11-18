@@ -21,8 +21,8 @@ variable {V Y G F : Type*}
 
 structure HarmonicMapFlowStateCoefficients (eps L : ℝ)
     (A : ℝ × V → Y → G →L[ℝ] F) : Prop where
-  eps0 : 0 ≤ eps
-  L0 : 0 ≤ L
+  eps_nonneg : 0 ≤ eps
+  L_nonneg : 0 ≤ L
   base : ∀ z, ‖A z 0‖ ≤ eps
   state_lip : ∀ z y₁ y₂, ‖A z y₁ - A z y₂‖ ≤ L * ‖y₁ - y₂‖
 
@@ -46,7 +46,7 @@ theorem stateCoeff_bound {eps L R : ℝ}
     _ ≤ eps + L * ‖y - 0‖ := add_le_add (h.base z) (h.state_lip z y 0)
     _ = eps + L * ‖y‖ := by rw [sub_zero]
     _ ≤ eps + L * R :=
-      add_le_add le_rfl (mul_le_mul_of_nonneg_left hy h.L0)
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hy h.L_nonneg)
 omit [NormedAddCommGroup V]
   [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -59,7 +59,7 @@ theorem stateCoeff_sub {eps L D : ℝ}
     (hy : ‖y₁ - y₂‖ ≤ D) :
     ‖A z y₁ - A z y₂‖ ≤ L * D :=
   (h.state_lip z y₁ y₂).trans
-    (mul_le_mul_of_nonneg_left hy h.L0)
+    (mul_le_mul_of_nonneg_left hy h.L_nonneg)
 
 def harmonicMapFlowStateFlux
     (A : ℝ × V → Y → G →L[ℝ] F)
@@ -109,8 +109,8 @@ theorem harmonicMapFlowStateFluxWeightedBound
   have hAD : ‖A z (p₁ z) - A z (p₂ z)‖ ≤ L * Dp :=
     stateCoeff_sub h hpD
   have hcoef : 0 ≤ eps + L * R :=
-    add_nonneg h.eps0 (mul_nonneg h.L0 hR)
-  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
+    add_nonneg h.eps_nonneg (mul_nonneg h.L_nonneg hR)
+  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L_nonneg hDp
   change Real.sqrt t *
       ‖harmonicMapFlowStateFlux A p₁ d₁ z - harmonicMapFlowStateFlux A p₂ d₂ z‖ ≤
         (eps + L * R) * Dg + L * Dp * Rg
@@ -159,8 +159,8 @@ theorem harmonicMapFlowStateFluxTermsWeightedBounds
       GradientWeightedBound T ((L * Dp) * Rg)
         (fun z ↦ (A z (p₁ z) - A z (p₂ z)) (d₂ z)) := by
   have hcoef : 0 ≤ eps + L * R :=
-    add_nonneg h.eps0 (mul_nonneg h.L0 hR)
-  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
+    add_nonneg h.eps_nonneg (mul_nonneg h.L_nonneg hR)
+  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L_nonneg hDp
   constructor
   · apply linear_weighted_bound_on (fun z ↦ A z (p₁ z))
       (fun t x ht hT ↦ stateCoeff_bound h (hp₁ t x ht hT))
@@ -191,8 +191,8 @@ theorem harmonicMapFlowStateFluxTermsCarlesonBounds
       GradientCarlesonBound T (ENNReal.ofReal ((L * Dp) ^ 2) * C₂)
         (fun z ↦ (A z (p₁ z) - A z (p₂ z)) (d₂ z)) := by
   have hcoef : 0 ≤ eps + L * R :=
-    add_nonneg h.eps0 (mul_nonneg h.L0 hR)
-  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L0 hDp
+    add_nonneg h.eps_nonneg (mul_nonneg h.L_nonneg hR)
+  have hcoefD : 0 ≤ L * Dp := mul_nonneg h.L_nonneg hDp
   constructor
   · apply linear_carleson_bound_on (fun z ↦ A z (p₁ z))
       (fun t x ht hT ↦ stateCoeff_bound h (hp₁ t x ht hT))

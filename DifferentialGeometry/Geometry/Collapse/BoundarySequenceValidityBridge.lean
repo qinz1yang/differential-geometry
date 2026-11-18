@@ -64,7 +64,7 @@ theorem exists_sourced_boundaryEarlyData (K : ℕ) :
   refine ⟨δS, hδS, fun δ hδ hle => ?_⟩
   exact
     { toPartialBoundaryThresholdValidity :=
-        { N_ge := hN, P_ge := hP, P_ge_sgp := hPs, P_ge_zero := hPz, L₀_ge := hL, Ξ_cfs15 := hΞ
+        { N_ge := hN, P_ge := hP, P_ge_sgp := hPs, P_ge_zero := hPz, L₀_ge := hL, Ξ_isSmoothingModulus := hΞ
           Ξ_range := hΞr
           threshold_le_threeSplittingExclusionThreshold := fun _ _ _ => le_rfl
           I₁_eq := fun _ _ _ => rfl }
@@ -83,7 +83,7 @@ theorem of_refines {T U : BoundaryThresholdsWithDetailedErrors D}
     (hv : PartialBoundaryThresholdValidityWithCollarBounds K D U) (h : BoundaryStrategyRefines T U) :
     PartialBoundaryThresholdValidityWithCollarBounds K D T :=
   { N_ge := hv.N_ge, P_ge := hv.P_ge, P_ge_sgp := hv.P_ge_sgp, P_ge_zero := hv.P_ge_zero
-    L₀_ge := hv.L₀_ge, Ξ_cfs15 := hv.Ξ_cfs15, Ξ_range := hv.Ξ_range
+    L₀_ge := hv.L₀_ge, Ξ_isSmoothingModulus := hv.Ξ_isSmoothingModulus, Ξ_range := hv.Ξ_range
     threshold_le_threeSplittingExclusionThreshold := fun ϑ sh bc => (h.interior_refines ϑ sh bc).threeSplittingExclusionBound_le.trans (hv.threshold_le_threeSplittingExclusionThreshold ϑ sh bc)
     I₁_eq := fun ϑ sh bc => (h.interior_refines ϑ sh bc).I₁_eq.trans (hv.I₁_eq ϑ sh bc)
     C_ge := hv.C_ge, C₀_eq := hv.C₀_eq, cuspCollarBallVolume_le := hv.cuspCollarBallVolume_le

@@ -23,7 +23,7 @@ structure PartialBoundaryThresholdValidity (K : ℕ) (D : BoundaryEarlyData)
   P_ge_sgp : sgpProfileBound ≤ D.P
   P_ge_zero : zeroProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  Ξ_isSmoothingModulus : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
   Ξ_range : ∀ (st : ClosedStage D.toClosedEarlyData) j,
     smoothingModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
   threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}

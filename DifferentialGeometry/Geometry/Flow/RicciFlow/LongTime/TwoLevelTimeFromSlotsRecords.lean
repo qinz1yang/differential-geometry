@@ -1595,14 +1595,14 @@ theorem two_level_time_of_slots_records (P : OrientedThreeStage.{u}) (g : P.Metr
       Monotone (T₀sel Γ T F q) ∧ Monotone (Qtsel Γ T F q))
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hgapJ : TwoLevelTimeFromSlotsRecords.GapJ P g εP6 Csel T₀sel Qtsel)
-    (hgapJ8 : EnhancedAdmissibilityFromRegularNeckExclusion.GapJ8 P g εP6 Csel T₀sel Qtsel)
-    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapJF P g εP6 Csel T₀sel Qtsel)
-    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.GapJF8 P g εP6 Csel T₀sel Qtsel)
+    (hgapJ8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfEventSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfFinalSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfFinalSlab P g εP6 Csel T₀sel Qtsel)
     (hmargin : TwoLevelTimeFromSlotsRecords.Margin P g εP6)
     (hpinch : TwoLevelTimeFromSlotsRecords.Pinch P g εP6)
     (hderivL : TwoLevelTimeFromSlotsRecords.DerivL P g εP6 Cgsel)
     (hgradL : TwoLevelTimeFromSlotsRecords.GradL P g εP6 Cgsel)
-    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.DistLA P g εP6)
+    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.BackwardDistanceBoundAtRegularCrossing P g εP6)
     (hscaleSep : TwoLevelTimeFromSlotsRecords.ScaleSep P g εP6)
     (hcollar :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -1692,7 +1692,7 @@ theorem enhanced_surgery_full_existence_of_slots_and_records (P : OrientedThreeS
     (hpinch : TwoLevelTimeFromSlotsRecords.Pinch P g εP6)
     (hderivL : TwoLevelTimeFromSlotsRecords.DerivL P g εP6 Cgsel)
     (hgradL : TwoLevelTimeFromSlotsRecords.GradL P g εP6 Cgsel)
-    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.DistLA P g εP6)
+    (hdistLA : EnhancedAdmissibilityFromRegularNeckExclusion.BackwardDistanceBoundAtRegularCrossing P g εP6)
     (hscaleSep : TwoLevelTimeFromSlotsRecords.ScaleSep P g εP6) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
   run_tac Lean.Elab.Tactic.withMainContext do

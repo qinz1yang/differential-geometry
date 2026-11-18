@@ -313,7 +313,7 @@ structure PartialClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ
   P_ge_sgp : sgpProfileBound ≤ D.P
   P_ge_zero : zeroProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
-  Ξ_cfs15 : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
+  Ξ_isSmoothingModulus : ∀ j, isSmoothingModulus (gafStageDim j) K (5 / 3) (D.Ξ j)
   Ξ_range : ∀ (st : ClosedStage D) j, smoothingModulusAt (gafStageDim j) K (5 / 3) (D.Ξ j) (st.Γ j)
   threeSplittingExclusionBound_le : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2

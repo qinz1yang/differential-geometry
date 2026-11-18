@@ -101,10 +101,10 @@ theorem state_split_fixed
         sourcePot (harmonicMapFlowQuadraticSource Q grad u) = u ∧
       PathUniformBound T R (path u) ∧ GradientWeightedBound T R (grad u) ∧
         GradientCarlesonBound T C (grad u) := by
-  have heps0 : 0 ≤ eps + 2 * L * R := by nlinarith [hA.eps0, hA.L0, M.R0]
+  have heps0 : 0 ≤ eps + 2 * L * R := by nlinarith [hA.eps_nonneg, hA.L_nonneg, M.R_nonneg]
   have hrate0 : 0 ≤ harmonicMapFlowStateRate eps L K R := by
     rw [harmonicMapFlowStateRate]
-    exact add_nonneg (mul_nonneg (by norm_num) heps0) (mul_nonneg hK0 M.R0)
+    exact add_nonneg (mul_nonneg (by norm_num) heps0) (mul_nonneg hK0 M.R_nonneg)
   let κ : ℝ≥0 := ⟨harmonicMapFlowStateRate eps L K R, hrate0⟩
   have hκ : κ < 1 := by
     rw [← NNReal.coe_lt_coe]
@@ -132,10 +132,10 @@ theorem state_split_fixed
       A z (path u z) (grad u z - grad v z)
     let p₂ : ℝ × V → F := fun z ↦
       (A z (path u z) - A z (path v z)) (grad v z)
-    have hw := harmonicMapFlowStateFluxTermsWeightedBounds hA M.R0 (norm_nonneg (u - v))
+    have hw := harmonicMapFlowStateFluxTermsWeightedBounds hA M.R_nonneg (norm_nonneg (u - v))
       (M.path_ball u hu) (M.path_diff u v)
       (M.grad_ball v hv) (M.grad_diff u v)
-    have hc := harmonicMapFlowStateFluxTermsCarlesonBounds hA M.R0 (norm_nonneg (u - v))
+    have hc := harmonicMapFlowStateFluxTermsCarlesonBounds hA M.R_nonneg (norm_nonneg (u - v))
       (M.path_ball u hu) (M.path_diff u v)
       (hmeas.state_grad u v) (hmeas.state_value u v)
       (M.carleson_ball v hv) (M.carleson_diff u v)
@@ -159,7 +159,7 @@ theorem state_split_fixed
           simp only [D]
           ring
     have hQ0 : 0 ≤ K / 2 := by linarith
-    have hwq := quadratic_difference_weighted_bound Q hQ hQ0 M.R0 (norm_nonneg (u - v))
+    have hwq := quadratic_difference_weighted_bound Q hQ hQ0 M.R_nonneg (norm_nonneg (u - v))
       (M.grad_ball u hu) (M.grad_ball v hv) (M.grad_diff u v)
     have hcq := quadratic_difference_carleson_bound Q hQ hQ0
       (hmeas.quad_left u v) (hmeas.quad_right u v)
@@ -195,7 +195,7 @@ theorem state_split_fixed
         ring
   obtain ⟨u, hu, huniq⟩ :=
     DifferentialGeometry.Analysis.exists_unique_fixedPoint_mem_closedBall
-      M.R0 hκ hΦ0 hΦ
+      M.R_nonneg hκ hΦ0 hΦ
   have huTrace : tr u = 0 := by
     rw [← hu.2]
     simp only [Φ, map_add, htrace, H.trace_flux, H.trace_source, add_zero]

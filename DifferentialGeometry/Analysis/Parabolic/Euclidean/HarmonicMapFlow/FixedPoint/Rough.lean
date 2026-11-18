@@ -42,7 +42,7 @@ structure HeatRoughBound (T : ℝ) (tr : X →L[ℝ] E)
 
 structure HarmonicMapFlowRoughModel (T R : ℝ) (C : ℝ≥0∞)
     (path : X → ℝ × V → F) (grad : X → ℝ × V → G) : Prop where
-  R0 : 0 ≤ R
+  R_nonneg : 0 ≤ R
   grad_zero : grad 0 = 0
   path_ball : ∀ u, u ∈ Metric.closedBall (0 : X) R → PathUniformBound T R (path u)
   grad_ball : ∀ u, u ∈ Metric.closedBall (0 : X) R → GradientWeightedBound T R (grad u)
@@ -93,9 +93,9 @@ theorem existsUnique_harmonicMapFlow_fixedPoint {T eps K R eta : ℝ} {C : ℝ�
       PathUniformBound T R (path u) ∧
       GradientWeightedBound T R (grad u) ∧
       GradientCarlesonBound T C (grad u) := by
-  have hK0 : 0 ≤ K := by nlinarith [hc.K0]
+  have hK0 : 0 ≤ K := by nlinarith [hc.K_nonneg]
   have hrate0 : 0 ≤ harmonicMapFlowContractionRate eps K R :=
-    add_nonneg (mul_nonneg (by norm_num) hc.eps0) (mul_nonneg hK0 M.R0)
+    add_nonneg (mul_nonneg (by norm_num) hc.eps_nonneg) (mul_nonneg hK0 M.R_nonneg)
   let κ : ℝ≥0 := ⟨harmonicMapFlowContractionRate eps K R, hrate0⟩
   have hκ : κ < 1 := by
     rw [← NNReal.coe_lt_coe]
@@ -117,7 +117,7 @@ theorem existsUnique_harmonicMapFlow_fixedPoint {T eps K R eta : ℝ} {C : ℝ�
     apply LipschitzOnWith.of_dist_le_mul
     intro u hu v hv
     rw [dist_eq_norm]
-    have hs := harmonicMapFlowDiffSplit hc M.R0 (norm_nonneg (u - v))
+    have hs := harmonicMapFlowDiffSplit hc M.R_nonneg (norm_nonneg (u - v))
       (hmeas.principal u v) (hmeas.quad_left u v) (hmeas.quad_right u v)
       (M.grad_ball u hu) (M.grad_ball v hv) (M.grad_diff u v)
       (M.carleson_ball u hu) (M.carleson_ball v hv) (M.carleson_diff u v)
@@ -158,7 +158,7 @@ theorem existsUnique_harmonicMapFlow_fixedPoint {T eps K R eta : ℝ} {C : ℝ�
         ring
   obtain ⟨u, hu, huniq⟩ :=
     DifferentialGeometry.Analysis.exists_unique_fixedPoint_mem_closedBall
-      M.R0 hκ hΦ0 hΦ
+      M.R_nonneg hκ hΦ0 hΦ
   have huTrace : tr u = 0 := by
     rw [← hu.2]
     simp only [Φ, map_add, htrace, H.trace_flux, H.trace_source, add_zero]

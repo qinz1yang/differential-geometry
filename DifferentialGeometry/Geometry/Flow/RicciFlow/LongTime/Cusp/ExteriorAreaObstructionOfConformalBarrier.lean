@@ -191,7 +191,7 @@ theorem false_of_conformal_barrier_and_event_transport {δ : ℝ → ℝ} (H : A
       hB t (hTs.trans ht) (hT₂.trans ht) hE
     obtain ⟨ρ, hρ, hreg, -, -, γU, q, hγ, hsm, hMor, hrange, -, -, -, hweak, hloc⟩ :=
       hHC T hT₀' t ht
-    exact morreyAreaS_barrier_of_confined_morrey_HC_conf H M.exterior.region T γ ht
+    exact exists_morreyAreaS_barrier_of_confined_morrey_disk_of_conformal_extension H M.exterior.region T γ ht
       (zero_le_one.trans (hT1.trans ht)) hI htI hG hD hG₀ hΦ hΦ₀
       (fun t' ht' hT' => hι t' ht' (hTs.trans hT'))
       hder a ha ρ hρ hreg γU q hγ hsm hMor hrange hloc

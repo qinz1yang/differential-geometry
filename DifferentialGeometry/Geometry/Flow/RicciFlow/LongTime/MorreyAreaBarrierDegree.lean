@@ -149,7 +149,7 @@ theorem exists_morreyAreaS_barrier_of_confined_morrey_disk
   rw [hAreaEq]
   linarith [hbound]
 
-theorem morreyAreaS_barrier_of_confined_morrey_HC_of_deg
+theorem exists_morreyAreaS_barrier_of_confined_morrey_disk_of_boundary_inequality_without_degree
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage F.observation t).Carrier)

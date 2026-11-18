@@ -24,7 +24,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ' : ℝ → ℝ}
 
-theorem morreyAreaS_barrier_of_confined_morrey_HC_conf
+theorem exists_morreyAreaS_barrier_of_confined_morrey_disk_of_conformal_extension
     (H : AnalyticSurgeryProfile F δ')
     (W : (t : ℝ) → Set (postStage F.observation t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage F.observation t).Carrier)

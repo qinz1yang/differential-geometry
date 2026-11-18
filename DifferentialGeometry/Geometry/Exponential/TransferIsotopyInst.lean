@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 universe u
 
-section S99
+section HyperbolicModelInstances
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
@@ -43,7 +43,7 @@ macro "withS99% " Hm:ident " as " hE:ident ", " b:term : term =>
       fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) ($Hm).metric x v
     $b)
 
-private theorem s99ContinuousRiemannianBundle (Hm : FiniteVolumeHyperbolicModel.{u}) :
+private theorem hyperbolicModel_isContinuousRiemannianBundle (Hm : FiniteVolumeHyperbolicModel.{u}) :
     letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
       ⟨Hm.metric.toRiemannianMetric⟩
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
@@ -171,7 +171,7 @@ theorem transfer_isotopy_of_Ck_close_finiteVolumeHyperbolic (Hm : FiniteVolumeHy
   letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
     ⟨Hm.metric.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := hyperbolicModel_isContinuousRiemannianBundle Hm
   letI : PseudoEMetricSpace Hm.Carrier :=
     (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
   letI : CompleteSpace Hm.Carrier := Hm.complete.complete
@@ -206,7 +206,7 @@ theorem transfer_isotopy_of_field_finiteVolumeHyperbolic (Hm : FiniteVolumeHyper
   letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
     ⟨Hm.metric.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := hyperbolicModel_isContinuousRiemannianBundle Hm
   letI : PseudoEMetricSpace Hm.Carrier :=
     (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
   letI : CompleteSpace Hm.Carrier := Hm.complete.complete
@@ -238,7 +238,7 @@ theorem transfer_isotopy_Ck_bound_finiteVolumeHyperbolic (Hm : FiniteVolumeHyper
   letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
     ⟨Hm.metric.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := hyperbolicModel_isContinuousRiemannianBundle Hm
   letI : PseudoEMetricSpace Hm.Carrier :=
     (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
   letI : CompleteSpace Hm.Carrier := Hm.complete.complete
@@ -274,7 +274,7 @@ theorem exists_CkSmall_transfer_field_finiteVolumeHyperbolic (Hm : FiniteVolumeH
   letI : RiemannianBundle (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
     ⟨Hm.metric.toRiemannianMetric⟩
   letI : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := s99ContinuousRiemannianBundle Hm
+      (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) := hyperbolicModel_isContinuousRiemannianBundle Hm
   letI : PseudoEMetricSpace Hm.Carrier :=
     (EMetricSpace.ofRiemannianMetric (𝓡 3) Hm.Carrier).toPseudoEMetricSpace
   letI : CompleteSpace Hm.Carrier := Hm.complete.complete
@@ -284,5 +284,5 @@ theorem exists_CkSmall_transfer_field_finiteVolumeHyperbolic (Hm : FiniteVolumeH
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   exists_CkSmall_transfer_field_edistOf Hm.metric hE A hD1 hD2 hD12 k
 
-end S99
+end HyperbolicModelInstances
 end DifferentialGeometry.Geometry.Riemannian.Exponential
