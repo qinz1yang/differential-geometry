@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
@@ -257,11 +259,6 @@ end Model
 
 section Bounds
 
-theorem norm_iteratedFDeriv_two_eq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) :
-    ‖iteratedFDeriv ℝ 2 f x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖ := by
-  rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
-
 theorem affine_block_derivative_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
     {B : ℝ} (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) {σ c : ℝ} (hσ : |σ| ≤ 1) (a : ℝ) {n : ℕ}
@@ -313,13 +310,8 @@ theorem own_block_derivative_bounds (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n 
     rw [norm_iteratedFDeriv_one, hd]
     exact hnorm
   · obtain rfl : n = 2 := by omega
-    rw [norm_iteratedFDeriv_two_eq, hDD, norm_zero]
+    rw [norm_iteratedFDeriv_two_eq_fderiv, hDD, norm_zero]
     exact zero_le_one
-
-theorem zero_block_iteratedFDeriv (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) :
-    ‖iteratedFDeriv ℝ n (fun _ : ℝ => (0 : WithLp 2 (ℝ² × ℝ))) a‖ = 0 := by
-  rw [iteratedFDeriv_const_of_ne (by omega)]
-  simp
 
 end Bounds
 
@@ -454,6 +446,9 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     ‖iteratedFDeriv ℝ n (sgpSlimModelBlock L i sgn c j) a‖ ≤
       (open Classical in if j = i ∨ j.1 ∈ sgpSlimList L.slim i.1 then sgpBlockBound else 0) := by
   classical
+  have hzero : ‖iteratedFDeriv ℝ n (fun _ : ℝ => (0 : WithLp 2 (ℝ² × ℝ))) a‖ = 0 := by
+    rw [iteratedFDeriv_const_of_ne (𝕜 := ℝ) (by omega) (0 : WithLp 2 (ℝ² × ℝ))]
+    simp
   have hB := one_le_sgpBlockBound
   by_cases hji : j = i
   · have hf : sgpSlimModelBlock L i sgn c j = fun a => WithLp.toLp 2 (planeAxis a, (1 : ℝ)) :=
@@ -476,7 +471,7 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     linarith
   · have hf : sgpSlimModelBlock L i sgn c j = fun _ => 0 :=
       funext fun a => by simp [sgpSlimModelBlock, hji, hjl]
-    rw [hf, zero_block_iteratedFDeriv a hn1]
+    rw [hf, hzero]
     split_ifs <;> linarith
 
 theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
@@ -488,6 +483,9 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
       (open Classical in if sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1
         ((Set.Finite.mem_toFinset _).mp k.2) then sgpBlockBound else 0) := by
   classical
+  have hzero : ‖iteratedFDeriv ℝ n (fun _ : ℝ => (0 : WithLp 2 (ℝ² × ℝ))) a‖ = 0 := by
+    rw [iteratedFDeriv_const_of_ne (𝕜 := ℝ) (by omega) (0 : WithLp 2 (ℝ² × ℝ))]
+    simp
   by_cases hm : sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2)
   · have hf : sgpZeroModelBlock L Z i zsgn zc k = fun a => sgpBlockEmbed (zeroModelBlock
         ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i.1)
@@ -504,7 +502,7 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le (i : L.slim.finite_centres.toFinset)
     linarith
   · have hf : sgpZeroModelBlock L Z i zsgn zc k = fun _ => 0 :=
       funext fun a => by simp [sgpZeroModelBlock, hm]
-    rw [hf, zero_block_iteratedFDeriv a hn1, ite_eq_right hm]
+    rw [hf, hzero, ite_eq_right hm]
 
 theorem sqrt_count_le_sgpGraphBound {Nc : ℝ} (hN0 : 0 ≤ Nc) (hN : Nc ≤ slimChartCountBound) :
     Real.sqrt ((Nc + 2) * sgpBlockBound ^ 2) ≤ sgpGraphBound := by
@@ -538,6 +536,9 @@ theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       k₁ = k₂) (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
     ‖iteratedFDeriv ℝ n (sgpFullGraph L Z i sgn c zsgn zc) a‖ ≤ sgpGraphBound := by
   classical
+  have hzero : ‖iteratedFDeriv ℝ n (fun _ : ℝ => (0 : WithLp 2 (ℝ² × ℝ))) a‖ = 0 := by
+    rw [iteratedFDeriv_const_of_ne (𝕜 := ℝ) (by omega) (0 : WithLp 2 (ℝ² × ℝ))]
+    simp
   have hΔ0 : 0 < Δ := by linarith
   have hB := one_le_sgpBlockBound
   let bd : GlobalBlockIndex L Z → ℝ
@@ -548,11 +549,11 @@ theorem sgpFullGraph_iteratedFDeriv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hbd : ∀ t, ‖iteratedFDeriv ℝ n (sgpFullTag L Z i sgn c zsgn zc t) a‖ ≤ bd t := by
     intro t
     rcases t with j | j | j | k | bb
-    · exact (zero_block_iteratedFDeriv a hn1).le
+    · exact (hzero).le
     · exact sgpSlimModelBlock_iteratedFDeriv_le L hΔ hΛ hLΛ i sgn c hsgn j a hn1 hn
-    · exact (zero_block_iteratedFDeriv a hn1).le
+    · exact (hzero).le
     · exact sgpZeroModelBlock_iteratedFDeriv_le L Z i zsgn zc hzsgn k (hs0 _ _) a hn1 hn
-    · exact (zero_block_iteratedFDeriv a hn1).le
+    · exact (hzero).le
   have hmain := DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le
     (E := ℝ) (sgpFullTag L Z i sgn c zsgn zc)
     (fun t => (contDiff_sgpFullTag L Z i sgn c zsgn zc t).of_le (by simp)) hn a bd hbd
@@ -587,7 +588,7 @@ theorem full_model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (by norm_num) le_rfl
   rw [norm_iteratedFDeriv_one] at h1
   refine ⟨h1, ?_, h2⟩
-  rw [← norm_iteratedFDeriv_two_eq]
+  rw [← norm_iteratedFDeriv_two_eq_fderiv]
   exact h2
 
 theorem model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -606,14 +607,17 @@ theorem model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ
   have hgen : ∀ {n : ℕ}, 1 ≤ n → n ≤ 2 →
       ‖iteratedFDeriv ℝ n (sgpModelGraph L Z i sgn c) a‖ ≤ sgpGraphBound := by
     intro n hn1 hn
+    have hzero : ‖iteratedFDeriv ℝ n (fun _ : ℝ => (0 : WithLp 2 (ℝ² × ℝ))) a‖ = 0 := by
+      rw [iteratedFDeriv_const_of_ne (𝕜 := ℝ) (by omega) (0 : WithLp 2 (ℝ² × ℝ))]
+      simp
     have hbd : ∀ t, ‖iteratedFDeriv ℝ n (sgpModelTag L Z i sgn c t) a‖ ≤ bd t := by
       intro t
       rcases t with j | j | j | k | bb
-      · exact (zero_block_iteratedFDeriv a hn1).le
+      · exact (hzero).le
       · exact sgpSlimModelBlock_iteratedFDeriv_le L hΔ hΛ hLΛ i sgn c hsgn j a hn1 hn
-      · exact (zero_block_iteratedFDeriv a hn1).le
-      · exact (zero_block_iteratedFDeriv a hn1).le
-      · exact (zero_block_iteratedFDeriv a hn1).le
+      · exact (hzero).le
+      · exact (hzero).le
+      · exact (hzero).le
     have hmain := DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le (sgpModelTag L Z i sgn c)
       (fun t => (contDiff_sgpModelTag L Z i sgn c t).of_le (by simp)) hn a bd hbd
     have hsum : ∑ t, bd t ^ 2 ≤
@@ -631,7 +635,7 @@ theorem model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ
   have h2 := hgen (by norm_num : 1 ≤ 2) le_rfl
   rw [norm_iteratedFDeriv_one] at h1
   refine ⟨h1, ?_, h2⟩
-  rw [← norm_iteratedFDeriv_two_eq]
+  rw [← norm_iteratedFDeriv_two_eq_fderiv]
   exact h2
 
 end ModelBounds

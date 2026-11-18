@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloud

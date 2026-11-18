@@ -76,4 +76,19 @@ theorem tsupport_intervalPlateauProfile_subset {a b c d : ℝ} (hab : a < b) (hc
   · exact hx (intervalPlateauProfile_zero_left hab (le_of_not_ge hlo))
   · exact hx (intervalPlateauProfile_zero_right hcd (le_of_not_ge hhi))
 
+theorem eq_one_of_mul_eq_one {u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hv : v ∈ Icc (0 : ℝ) 1)
+    (h : u * v = 1) : u = 1 ∧ v = 1 := by
+  constructor <;> nlinarith [hu.1, hu.2, hv.1, hv.2]
+
+theorem descendingIntervalProfile_lt_one {a b x : ℝ} (hab : a < b) (hx : a < x) :
+    descendingIntervalProfile a b x < 1 := by
+  apply CutoffProfile.value_lt_one
+  have : 0 < (x - a) / (b - a) := div_pos (by linarith) (by linarith)
+  linarith
+
+theorem le_of_descendingIntervalProfile_eq_one {a b x : ℝ} (hab : a < b)
+    (h : descendingIntervalProfile a b x = 1) : x ≤ a := by
+  by_contra hx
+  exact (descendingIntervalProfile_lt_one hab (lt_of_not_ge hx)).ne h
+
 end DifferentialGeometry.Analysis

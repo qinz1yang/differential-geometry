@@ -383,6 +383,12 @@ theorem abs_deriv3_le_deriv3Bound (s : ℝ) :
     |deriv (deriv (deriv value)) s| ≤ deriv3Bound :=
   (Classical.choose_spec exists_deriv3_bound).2 s
 
+theorem value_lt_one {s : ℝ} (hs : 1 < s) : value s < 1 := by
+  have h0 : 0 < Real.smoothTransition (s - 1) := Real.smoothTransition.pos_of_pos (by linarith)
+  have h1 := Real.smoothTransition.le_one (s - 1)
+  unfold value stem
+  nlinarith
+
 end DifferentialGeometry.Analysis.CutoffProfile
 
 end

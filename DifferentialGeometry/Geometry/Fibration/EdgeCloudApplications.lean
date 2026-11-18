@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.RankOneSaturation
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloud
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphApplications
 
@@ -108,7 +109,7 @@ theorem rank_point
     rw [hw, Real.sqrt_one, mul_one] at h
     exact h
   have hrk := fun w (hw : (ρ i)⁻¹ ^ 2 * g.inner q w w = 1) =>
-    rank_one_projection Tq hT hTC (hEGq w hw)
+    starProjection_range_bounds_of_rank_one Tq hT hTC (hEGq w hw)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · exact hηq
   · intro w hw
@@ -125,7 +126,7 @@ theorem rank_point
     linarith
   · obtain ⟨-, -, h3, -⟩ := hrk w₀ hw₀
     have h6 := le_abs_self (mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) q w₀)
-    refine rank_one_onto (w₀ := w₀) Tq
+    refine rank_one_starProjection_surjective (w₀ := w₀) Tq
       (fun w : TangentSpace 𝓘(ℝ, E3) q =>
         (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (cgpEdgeProjectionTags L Z)) q w) ?_ ?_
     · intro c w

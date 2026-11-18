@@ -100,4 +100,14 @@ theorem edgeProfiles_derivative_le {f : ℝ → ℝ}
       ∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ edgeProfileDerivativeBound :=
   (Classical.choose_spec exists_edgeProfiles_derivative_bounds).2 f hf
 
+theorem abs_le_of_edgeCoordinateProfile_eq_one {y : ℝ} (h : edgeCoordinateProfile y = 1) :
+    |y| ≤ 8 := by
+  have h1 := descendingIntervalProfile_mem_Icc (-(-8)) (-(-9)) (-y)
+  have h2 := descendingIntervalProfile_mem_Icc 8 9 y
+  obtain ⟨hl, hr⟩ := eq_one_of_mul_eq_one h1 h2 h
+  have hl' := le_of_descendingIntervalProfile_eq_one (by norm_num) hl
+  have hr' := le_of_descendingIntervalProfile_eq_one (by norm_num) hr
+  rw [abs_le]
+  constructor <;> linarith
+
 end DifferentialGeometry.Analysis

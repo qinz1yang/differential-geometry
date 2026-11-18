@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
@@ -24,40 +26,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Profile
-
-theorem cutoffProfile_value_lt_one {s : ℝ} (hs : 1 < s) : CutoffProfile.value s < 1 := by
-  have h0 : 0 < Real.smoothTransition (s - 1) := Real.smoothTransition.pos_of_pos (by linarith)
-  have h1 := Real.smoothTransition.le_one (s - 1)
-  unfold CutoffProfile.value CutoffProfile.stem
-  nlinarith
-
-theorem descendingIntervalProfile_lt_one {a b x : ℝ} (hab : a < b) (hx : a < x) :
-    descendingIntervalProfile a b x < 1 := by
-  apply cutoffProfile_value_lt_one
-  have : 0 < (x - a) / (b - a) := div_pos (by linarith) (by linarith)
-  linarith
-
-theorem le_of_descendingIntervalProfile_eq_one {a b x : ℝ} (hab : a < b)
-    (h : descendingIntervalProfile a b x = 1) : x ≤ a := by
-  by_contra hx
-  exact (descendingIntervalProfile_lt_one hab (lt_of_not_ge hx)).ne h
-
-theorem eq_one_of_mul_eq_one {u v : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) (hv : v ∈ Icc (0 : ℝ) 1)
-    (h : u * v = 1) : u = 1 ∧ v = 1 := by
-  constructor <;> nlinarith [hu.1, hu.2, hv.1, hv.2]
-
-theorem abs_le_of_edgeCoordinateProfile_eq_one {y : ℝ} (h : edgeCoordinateProfile y = 1) :
-    |y| ≤ 8 := by
-  have h1 := descendingIntervalProfile_mem_Icc (-(-8)) (-(-9)) (-y)
-  have h2 := descendingIntervalProfile_mem_Icc 8 9 y
-  obtain ⟨hl, hr⟩ := eq_one_of_mul_eq_one h1 h2 h
-  have hl' := le_of_descendingIntervalProfile_eq_one (by norm_num) hl
-  have hr' := le_of_descendingIntervalProfile_eq_one (by norm_num) hr
-  rw [abs_le]
-  constructor <;> linarith
-
-end Profile
 
 section Marker
 
@@ -247,78 +215,5 @@ theorem reference_bounds
 
 end Reference
 
-section RankOne
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-
-theorem rank_one_projection (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : ℝ, |z| ≤ ‖T z‖)
-    (hTC : ‖T‖ ≤ C) [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection]
-    {d : H} {a e : ℝ} (hd : ‖d - T a‖ < e) :
-    ‖d - (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ < e ∧
-      ‖(LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d - T a‖ < e ∧
-      |a| - e < ‖(LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ ∧
-      ‖(LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ < C * |a| + e := by
-  set K := LinearMap.range (T : ℝ →ₗ[ℝ] H) with hK
-  have hTa : T a ∈ K := LinearMap.mem_range_self (T : ℝ →ₗ[ℝ] H) a
-  have hPTa : K.starProjection (T a) = T a := (K.starProjection_eq_self_iff).mpr hTa
-  have hP : K.starProjection d - T a = K.starProjection (d - T a) := by
-    rw [map_sub, hPTa]
-  have h2 : ‖K.starProjection d - T a‖ < e := by
-    rw [hP]
-    exact (K.norm_starProjection_apply_le _).trans_lt hd
-  have h1 : ‖d - K.starProjection d‖ < e := by
-    have hdist := K.dist_starProjection_eq_infDist d
-    have hinf : Metric.infDist d (K : Set H) ≤ dist d (T a) :=
-      Metric.infDist_le_dist_of_mem hTa
-    rw [← dist_eq_norm, hdist]
-    exact hinf.trans_lt (by rw [dist_eq_norm]; exact hd)
-  have hTa_le : ‖T a‖ ≤ C * |a| := by
-    have := T.le_opNorm a
-    rw [Real.norm_eq_abs] at this
-    exact this.trans (mul_le_mul_of_nonneg_right hTC (abs_nonneg a))
-  have hlow := hT a
-  have htri1 : ‖T a‖ ≤ ‖K.starProjection d‖ + ‖K.starProjection d - T a‖ := by
-    have := norm_sub_norm_le (T a) (K.starProjection d)
-    rw [norm_sub_rev (T a)] at this
-    linarith
-  have htri2 : ‖K.starProjection d‖ ≤ ‖T a‖ + ‖K.starProjection d - T a‖ := by
-    have := norm_sub_norm_le (K.starProjection d) (T a)
-    linarith
-  exact ⟨h1, h2, by linarith, by linarith⟩
-
-theorem rank_one_onto (T : ℝ →L[ℝ] H)
-    [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection] {V : Type*} [SMul ℝ V]
-    (D : V → H) (hD : ∀ (c : ℝ) (w : V), D (c • w) = c • D w) {w₀ : V}
-    (hw₀ : (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection (D w₀) ≠ 0) :
-    ∀ k ∈ LinearMap.range (T : ℝ →ₗ[ℝ] H),
-      ∃ w, (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection (D w) = k := by
-  set K := LinearMap.range (T : ℝ →ₗ[ℝ] H) with hK
-  obtain ⟨z₀, hz₀⟩ := K.starProjection_apply_mem (D w₀)
-  have hz₀0 : z₀ ≠ 0 := by
-    rintro rfl
-    apply hw₀
-    rw [← hz₀]
-    exact map_zero _
-  rintro k ⟨z, rfl⟩
-  refine ⟨(z / z₀) • w₀, ?_⟩
-  rw [hD, map_smul]
-  change (z / z₀) • K.starProjection (D w₀) = T z
-  rw [← hz₀]
-  change (z / z₀) • T z₀ = T z
-  rw [← map_smul, smul_eq_mul, div_mul_cancel₀ z hz₀0]
-
-theorem finrank_range (T : ℝ →L[ℝ] H) (hT : ∀ z : ℝ, |z| ≤ ‖T z‖) :
-    Module.finrank ℝ (LinearMap.range (T : ℝ →ₗ[ℝ] H)) = 1 := by
-  have hinj : Function.Injective (T : ℝ →ₗ[ℝ] H) := by
-    intro z z' h
-    have h0 : T (z - z') = 0 := by
-      rw [map_sub]
-      exact sub_eq_zero.mpr h
-    have := hT (z - z')
-    rw [h0, norm_zero] at this
-    exact sub_eq_zero.mp (abs_nonpos_iff.mp this)
-  rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_self]
-
-end RankOne
 
 end DifferentialGeometry.Geometry.Collapse

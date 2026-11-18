@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
@@ -176,7 +178,7 @@ theorem edge_cloud_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
   exact coverage_point P.toLocalChartFamily P.zero hΔ hΛ (hsm Λ hLΛ) hΓ0 hS hSΓ hC hSC
     heg.le hegΓ j _ (hcd.of_le (by simp))
     (fun a => egpModelGraph_own P.toLocalChartFamily P.zero i sgn c j rfl a)
-    (fun a => (norm_iteratedFDeriv_two_eq _ a).trans_le (hbd a).2)
+    (fun a => (norm_iteratedFDeriv_two_eq_fderiv _ a).trans_le (hbd a).2)
     (fun x hx hη ht => (hEG x hx hη ht).1)
     (fun u hu => by
       obtain ⟨h1, -, h3, h4⟩ := hsec' ⟨u, abs_lt.mp hu⟩
@@ -305,7 +307,7 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
   · intro x hx
     rw [hplane x hx, ← hTx x hx]
     have hlow := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.1
-    refine finrank_range _ fun z => ?_
+    refine DifferentialGeometry.Analysis.LinearMap.finrank_range_eq_one_of_norm_ge _ fun z => ?_
     have h := hlow (P.edge.coord (jx x hx).1 (qx x hx)) z
     rwa [Real.norm_eq_abs] at h
   · intro select hselect x hx

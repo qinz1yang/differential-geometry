@@ -123,4 +123,62 @@ theorem surjective_orthogonalProjection_comp_of_close {V H : Type*} [AddCommGrou
         add_le_add h3 (mul_le_mul_of_nonneg_right heC hν0)
       _ = 3 * C * Real.sqrt (B v v) := by ring
 
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+theorem starProjection_range_bounds_of_rank_one (T : ℝ →L[ℝ] H) {C : ℝ} (hT : ∀ z : ℝ, |z| ≤ ‖T z‖)
+    (hTC : ‖T‖ ≤ C) [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection]
+    {d : H} {a e : ℝ} (hd : ‖d - T a‖ < e) :
+    ‖d - (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ < e ∧
+      ‖(LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d - T a‖ < e ∧
+      |a| - e < ‖(LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ ∧
+      ‖(LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection d‖ < C * |a| + e := by
+  set K := LinearMap.range (T : ℝ →ₗ[ℝ] H) with hK
+  have hTa : T a ∈ K := LinearMap.mem_range_self (T : ℝ →ₗ[ℝ] H) a
+  have hPTa : K.starProjection (T a) = T a := (K.starProjection_eq_self_iff).mpr hTa
+  have hP : K.starProjection d - T a = K.starProjection (d - T a) := by
+    rw [map_sub, hPTa]
+  have h2 : ‖K.starProjection d - T a‖ < e := by
+    rw [hP]
+    exact (K.norm_starProjection_apply_le _).trans_lt hd
+  have h1 : ‖d - K.starProjection d‖ < e := by
+    have hdist := K.dist_starProjection_eq_infDist d
+    have hinf : Metric.infDist d (K : Set H) ≤ dist d (T a) :=
+      Metric.infDist_le_dist_of_mem hTa
+    rw [← dist_eq_norm, hdist]
+    exact hinf.trans_lt (by rw [dist_eq_norm]; exact hd)
+  have hTa_le : ‖T a‖ ≤ C * |a| := by
+    have := T.le_opNorm a
+    rw [Real.norm_eq_abs] at this
+    exact this.trans (mul_le_mul_of_nonneg_right hTC (abs_nonneg a))
+  have hlow := hT a
+  have htri1 : ‖T a‖ ≤ ‖K.starProjection d‖ + ‖K.starProjection d - T a‖ := by
+    have := norm_sub_norm_le (T a) (K.starProjection d)
+    rw [norm_sub_rev (T a)] at this
+    linarith
+  have htri2 : ‖K.starProjection d‖ ≤ ‖T a‖ + ‖K.starProjection d - T a‖ := by
+    have := norm_sub_norm_le (K.starProjection d) (T a)
+    linarith
+  exact ⟨h1, h2, by linarith, by linarith⟩
+
+theorem rank_one_starProjection_surjective (T : ℝ →L[ℝ] H)
+    [(LinearMap.range (T : ℝ →ₗ[ℝ] H)).HasOrthogonalProjection] {V : Type*} [SMul ℝ V]
+    (D : V → H) (hD : ∀ (c : ℝ) (w : V), D (c • w) = c • D w) {w₀ : V}
+    (hw₀ : (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection (D w₀) ≠ 0) :
+    ∀ k ∈ LinearMap.range (T : ℝ →ₗ[ℝ] H),
+      ∃ w, (LinearMap.range (T : ℝ →ₗ[ℝ] H)).starProjection (D w) = k := by
+  set K := LinearMap.range (T : ℝ →ₗ[ℝ] H) with hK
+  obtain ⟨z₀, hz₀⟩ := K.starProjection_apply_mem (D w₀)
+  have hz₀0 : z₀ ≠ 0 := by
+    rintro rfl
+    apply hw₀
+    rw [← hz₀]
+    exact map_zero _
+  rintro k ⟨z, rfl⟩
+  refine ⟨(z / z₀) • w₀, ?_⟩
+  rw [hD, map_smul]
+  change (z / z₀) • K.starProjection (D w₀) = T z
+  rw [← hz₀]
+  change (z / z₀) • T z₀ = T z
+  rw [← map_smul, smul_eq_mul, div_mul_cancel₀ z hz₀0]
+
 end DifferentialGeometry.Analysis

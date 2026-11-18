@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -25,5 +27,18 @@ theorem bijective_of_ne_zero_of_finrank_eq_one {V : Type*} [AddCommGroup V] [Mod
     · rw [hc, zero_smul]
     · exact absurd hc hv
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hinj⟩
+
+theorem finrank_range_eq_one_of_norm_ge {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (T : ℝ →L[ℝ] H) (hT : ∀ z : ℝ, |z| ≤ ‖T z‖) :
+    Module.finrank ℝ (LinearMap.range (T : ℝ →ₗ[ℝ] H)) = 1 := by
+  have hinj : Function.Injective (T : ℝ →ₗ[ℝ] H) := by
+    intro z z' h
+    have h0 : T (z - z') = 0 := by
+      rw [map_sub]
+      exact sub_eq_zero.mpr h
+    have := hT (z - z')
+    rw [h0, norm_zero] at this
+    exact sub_eq_zero.mp (abs_nonpos_iff.mp this)
+  rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_self]
 
 end DifferentialGeometry.Analysis.LinearMap

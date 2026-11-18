@@ -63,4 +63,9 @@ theorem clm_comp_bounds {K : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K]
     rw [hDDA, norm_zero, zero_mul, zero_add, A.fderiv]
     exact (mul_le_mul hA (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
 
+theorem norm_iteratedFDeriv_two_eq_fderiv {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) :
+    ‖iteratedFDeriv ℝ 2 f x‖ = ‖fderiv ℝ (fderiv ℝ f) x‖ := by
+  rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
+
 end DifferentialGeometry.Analysis
