@@ -358,7 +358,7 @@ private theorem triangleNormals3_closed (i : Fin 12) (g : Fin 2) :
   · exact triangleNormalStep3_10 g
   · exact triangleNormalStep3_11 g
 
-theorem finite_sphericalTriangleGroup_2_3_3 : Finite (SphericalTriangleGroup 2 3 3) :=
+theorem finite_sphericalTriangleGroup_tetrahedral : Finite (SphericalTriangleGroup 2 3 3) :=
   finite_of_sphericalTriangleNormalWords 2 3 3 (by decide) (by decide)
     triangleNormals3 ⟨0, rfl⟩ triangleNormals3_closed
 
@@ -795,7 +795,7 @@ private theorem triangleNormals4_closed (i : Fin 24) (g : Fin 2) :
   · exact triangleNormalStep4_22 g
   · exact triangleNormalStep4_23 g
 
-theorem finite_sphericalTriangleGroup_2_3_4 : Finite (SphericalTriangleGroup 2 3 4) :=
+theorem finite_sphericalTriangleGroup_octahedral : Finite (SphericalTriangleGroup 2 3 4) :=
   finite_of_sphericalTriangleNormalWords 2 3 4 (by decide) (by decide)
     triangleNormals4 ⟨0, rfl⟩ triangleNormals4_closed
 
@@ -1769,7 +1769,7 @@ private theorem triangleNormals5_closed (i : Fin 60) (g : Fin 2) :
   · exact triangleNormalStep5_58 g
   · exact triangleNormalStep5_59 g
 
-theorem finite_sphericalTriangleGroup_2_3_5 : Finite (SphericalTriangleGroup 2 3 5) :=
+theorem finite_sphericalTriangleGroup_icosahedral : Finite (SphericalTriangleGroup 2 3 5) :=
   finite_of_sphericalTriangleNormalWords 2 3 5 (by decide) (by decide)
     triangleNormals5 ⟨0, rfl⟩ triangleNormals5_closed
 
@@ -1856,7 +1856,7 @@ private theorem triangle_involution_rotation {G : Type*} [Group G] {x y : G}
   rw [hconj, inv_zpow, ← zpow_neg] at h
   simpa only [mul_assoc, inv_mul_cancel, mul_one] using h
 
-theorem finite_sphericalTriangleGroup_2_2 (n : ℕ) (hn : 0 < n) :
+theorem finite_sphericalTriangleGroup_dihedral (n : ℕ) (hn : 0 < n) :
     Finite (SphericalTriangleGroup 2 2 n) := by
   let x := sphericalTriangleX 2 2 n
   let y := sphericalTriangleY 2 2 n
@@ -1927,20 +1927,20 @@ private theorem finite_triangle_2_3 (r : ℕ) (hr : 3 ≤ r)
     linarith
   have he : r = 3 ∨ r = 4 ∨ r = 5 := by omega
   rcases he with rfl | rfl | rfl
-  · exact finite_sphericalTriangleGroup_2_3_3
-  · exact finite_sphericalTriangleGroup_2_3_4
-  · exact finite_sphericalTriangleGroup_2_3_5
+  · exact finite_sphericalTriangleGroup_tetrahedral
+  · exact finite_sphericalTriangleGroup_octahedral
+  · exact finite_sphericalTriangleGroup_icosahedral
 
 private theorem finite_triangle_2 (q r : ℕ) (hq : 2 ≤ q) (hr : 2 ≤ r)
     (hchi : (1 : ℚ) < 1 / 2 + 1 / q + 1 / r) :
     Finite (SphericalTriangleGroup 2 q r) := by
   by_cases hq2 : q = 2
   · subst q
-    exact finite_sphericalTriangleGroup_2_2 r (by omega)
+    exact finite_sphericalTriangleGroup_dihedral r (by omega)
   by_cases hr2 : r = 2
   · subst r
     have : Finite (SphericalTriangleGroup 2 2 q) :=
-      finite_sphericalTriangleGroup_2_2 q (by omega)
+      finite_sphericalTriangleGroup_dihedral q (by omega)
     exact Finite.of_equiv _ (sphericalTriangleSwapLast 2 2 q).toEquiv
   have hq3 : 3 ≤ q := by omega
   have hr3 : 3 ≤ r := by omega
