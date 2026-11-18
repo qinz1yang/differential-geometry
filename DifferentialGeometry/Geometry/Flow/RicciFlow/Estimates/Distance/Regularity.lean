@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
@@ -79,7 +80,7 @@ theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metr
     AbsolutelyContinuousOnInterval
       (fun u => (riemannianEDistOf (S.base.metric (T - u)) (x u) (y u)).toReal) a b := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hquad := twoTensorQuadBound_of_solutions
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions
     (fun _ : ℕ => S) Set.univ (T - b) (T - a) K (fun _ q hq z _ => hRm q hq z)
   apply absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_abs_ricciTensor_le
     S hS hab hreg (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) _ x y hx hy

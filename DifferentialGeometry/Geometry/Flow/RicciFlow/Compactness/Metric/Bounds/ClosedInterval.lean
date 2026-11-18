@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ theorem FlowCurvatureBoundedOnCompactWindows.metric_equiv_on_closed_interval
   let : T2Space (X.term k).M := (X.term k).t2
   let : IsManifold I ∞ (X.term k).M := (X.term k).smooth
   let : SigmaCompactSpace (X.term k).M := (X.term k).sigmaCompact
-  have hquad := twoTensorQuadBound_of_solutions (fun _ => (X.term k).S)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (fun _ => (X.term k).S)
     univ a b C (fun _ t ht x _ => hC k t ht x)
   have hEq := metric_uniform_equivalent_on_closed_interval_of_solution
     (X.term k).S (X.term k).isSolution hab hcarrier hregular ht₀ hA
@@ -146,7 +147,7 @@ theorem exists_uniform_metric_equivalence_on_closed_interval_of_curvature_bound
   let C : ℝ := Real.exp (2 * A * (b - a))
   have hC : 1 ≤ C := Real.one_le_exp
     (mul_nonneg (mul_nonneg (by norm_num) hA) (sub_nonneg.mpr hab.le))
-  have hquad := twoTensorQuadBound_of_solutions (I := I) (fun _ => S) univ a b R
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I) (fun _ => S) univ a b R
     (fun _ t ht x _ => hcurv t ht x)
   have hEq := metric_uniform_equivalent_on_closed_interval_of_solution
     S hS hab hcarrier hregular (left_mem_Icc.mpr hab.le) hA

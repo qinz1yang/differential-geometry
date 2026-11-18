@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Canonical.Compatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Local
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Blowup
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -519,7 +520,7 @@ private theorem hamilton_win_equiv
     dsimp only [hamiltonShiLeft]
     nlinarith [sq_pos_of_pos hamilton_reference_radius_pos, ht.1]
   have hquad :=
-    DifferentialGeometry.Geometry.Curvature.twoTensorQuadBound_of_solutions
+    DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions
       (I := I)
       Sseq Set.univ (-(hamiltonReferenceRadius ^ 2)) 0 C
     (fun _ t ht x _hx ↦ by

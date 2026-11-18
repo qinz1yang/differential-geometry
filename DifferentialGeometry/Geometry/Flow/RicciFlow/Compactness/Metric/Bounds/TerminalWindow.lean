@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.StaticTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ theorem StaticTerminalLimit.eventually_metric_uniformly_equivalent_on_compact
     (epsilon := 1 / 2) (by norm_num)] with i hcurv hinit
   refine ⟨hinit.1, ?_⟩
   let U : Set (X.term (L.subseq i)).M := L.maps.map i '' K
-  have hquad := twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
     (fun _ => (X.term (L.subseq i)).S) U (-width) 0 C
     (fun _ t ht y hy => by
       obtain ⟨x, hx, rfl⟩ := hy

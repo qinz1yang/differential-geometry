@@ -4,6 +4,7 @@ public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -272,7 +273,7 @@ theorem mem_lRegularizedDomain_of_compact_range
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   let C : ℝ := max Cg P
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg P)
-  have hquad := twoTensorQuadBound_of_solutions (I := I)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
     (fun _ : ℕ ↦ S) Cpt (T - b ^ 2) T K
     (fun _ t ht y hy ↦ hRm t ht y hy)
   have hgradRay (r : ℝ) (hr : r ∈ Icc (0 : ℝ) b)
@@ -436,7 +437,7 @@ theorem lRegDomain_lim_of_rm
   let P : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   let C : ℝ := max Cg P
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg P)
-  have hquad := twoTensorQuadBound_of_solutions (I := I)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
     (fun _ : ℕ ↦ S) univ (T - b ^ 2) T K
     (fun _ t ht y _ ↦ hRm t ht y)
   have hgradRay (r : ℝ) (hr : r ∈ Icc (0 : ℝ) b)

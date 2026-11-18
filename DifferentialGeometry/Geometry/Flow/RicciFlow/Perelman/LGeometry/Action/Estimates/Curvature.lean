@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionLowerBound
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
@@ -205,7 +206,7 @@ theorem lRegularizedMetric_le_rm
       ∀ y : M, y ∈ (Set.univ : Set M) → ∀ w : TangentSpace I y,
         |S.ricciAt t y (vec2 (I := I) w w)| ≤
           A * (S.base.metric t).inner y w w := by
-    have hbound := twoTensorQuadBound_of_solutions (I := I)
+    have hbound := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
       (fun _ : Nat ↦ S) Set.univ (T - b ^ 2) T K
       (fun _ t ht y _ ↦ hRm t ht y)
     intro i t ht y hy w

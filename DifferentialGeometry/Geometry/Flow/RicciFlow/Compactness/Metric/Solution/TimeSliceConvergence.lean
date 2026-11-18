@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ theorem exists_eventually_metric_uniform_equivalence_of_time_slice_convergence
   have hB : 1 ≤ B := Real.one_le_exp (by positivity)
   refine ⟨2 * B, by linarith, ?_⟩
   filter_upwards [hcurv, hinit] with i hi hini
-  have hquad := twoTensorQuadBound_of_solutions (fun _ => S i) K a b (C ^ 2)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (fun _ => S i) K a b (C ^ 2)
     (fun _ t ht x hx => by
       have hsq := (Real.sqrt_le_iff.mp (hi t ht x hx)).2
       change curvDerivNormSq 0 ((S i).base.metric t) x ≤ C ^ 2

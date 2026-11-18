@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -132,7 +133,7 @@ theorem exists_eventually_pointed_extension_uniform_equivalence
   obtain ⟨U, _hU, hKU, _hUF, hpair⟩ := hGi
   let V := riemannianClosedBallOf (I := I) ((X.term (phi i)).S.base.metric 0)
     (X.term (phi i)).basepoint (2 * A + 1)
-  have hquad := twoTensorQuadBound_of_solutions (fun _ => (X.term (phi i)).S)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (fun _ => (X.term (phi i)).S)
     V a b Q (fun _ t ht x hx => hQi t ht x hx)
   have hEq := metric_uniform_equivalent_on_closed_interval_of_solution
     (X.term (phi i)).S (X.term (phi i)).isSolution hab hcarrier hregular hzero hD

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -118,7 +119,7 @@ theorem exists_eventually_curvDerivNorm_bound_of_terminal_scalar_le {kappa : ℝ
   have hcomplete : RiemannianMetricComplete (I := Topology.Manifold.ThreeSpaceModel) ((X.term i).S.base.metric 0) :=
     ⟨X.complete i 0 hzero⟩
   have hcpt : IsCompact U := hcomplete.closedEBall_isCompact y radius
-  have hquad := twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
     (fun _ => (X.term i).S) U (-delta) 0 (K ^ 2)
     (fun _ t ht z hz => hcurv t ht z hz)
   have hEq := metric_uniform_equivalent_on_closed_interval_of_solution

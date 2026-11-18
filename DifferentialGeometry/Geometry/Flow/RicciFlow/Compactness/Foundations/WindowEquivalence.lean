@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -111,7 +112,7 @@ theorem metricEquiv_open
     fun _ => (X.term k).S
   have hSseq : ∀ i : Nat, DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) (Sseq i) :=
     fun _ => (X.term k).isSolution
-  have hquad := twoTensorQuadBound_of_solutions (I := I) Sseq Set.univ
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I) Sseq Set.univ
     beta psi C (fun _ t ht x _ => by
       simpa only [PointedFlowData.rmNormSq, Sseq, SolutionOn.family_metric] using
         hcurvC k t ht x)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -134,7 +135,7 @@ theorem lRegInit_shrink_of_rm
     lScalarGradient_bound_on_compact S hS hslab hCpt
   let C : ℝ := max Cg P
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg P)
-  have hquad := twoTensorQuadBound_of_solutions (I := I)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := I)
     (fun _ : ℕ ↦ S) univ (T - R ^ 2) T K
     (fun _ t ht y _ ↦ hRm t ht y)
   let e : ℝ := Real.exp ((1 + 2 * C * R ^ 2 + 4 * C * R) * R)

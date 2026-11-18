@@ -24,6 +24,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Estimates.eventually_pointed_metri
   obtain ⟨hsource, hinit⟩ := hN i hiN
   refine ⟨hsource, ?_⟩
   let U : Set (X.term (f i)).M := F.partialDiffeomorph i '' K
-  have hquad := twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
+  have hquad := DifferentialGeometry.CheegerGromovCompactness.twoTensorQuadBound_of_solutions (I := Topology.Manifold.ThreeSpaceModel)
     (fun _ => (X.term (f i)).S) U (-width) 0 Bcurv
     (fun _ t ht y hy => by
       obtain ⟨x, hx, rfl⟩ := hy
