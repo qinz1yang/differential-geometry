@@ -73,7 +73,7 @@ theorem ballVolume_of_isometricOnOpen [CompactSpace N] [J.Boundaryless]
     simp [DifferentialGeometry.Topology.PartialDiffeomorph.restrict]
   unfold ballVolume
   rw [← hΦp, ← himage]
-  exact (DifferentialGeometry.Geometry.Collapse.riemannianVolumeMeasure_image_eq_of_isometricOn
+  exact (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn
     (A := riemannianBallOf g₁ p r) g₁ h₁ Φ' hmetric
     (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g₁ p)
       continuous_const) hball').symm

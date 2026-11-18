@@ -91,7 +91,7 @@ structure StaticInsertionProperties (d : normalizedDatum g x₀ δ k)
   cap_embedding : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ s.capInclusion
   retained_embedding :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
-    IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3) ∞ s.retainedInclusion
+    IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞ s.retainedInclusion
   inclusions_cover : range s.capInclusion ∪ range s.retainedInclusion = univ
   inclusions_inter : range s.capInclusion ∩ range s.retainedInclusion =
     range (s.capInclusion ∘ radialCapBoundary transitionEnd_pos)
@@ -100,11 +100,11 @@ structure StaticInsertionProperties (d : normalizedDatum g x₀ δ k)
   outMetric_eq : s.outMetric = d.oriented.positiveSideInsertionMetric hA cut_fit
   retained_metric :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
-    ∀ (q : StaticWitness.Retained δ) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR q),
+    ∀ (q : StaticWitness.Retained δ) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel q),
       s.outMetric.inner (s.retainedInclusion q)
-        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3) s.retainedInclusion q v) (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3) s.retainedInclusion q w) =
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) s.retainedInclusion q v) (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) s.retainedInclusion q w) =
       g.inner (d.oriented.positiveRetainedMap q)
-        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.oriented.positiveRetainedMap q v) (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.oriented.positiveRetainedMap q w)
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel I d.oriented.positiveRetainedMap q v) (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel I d.oriented.positiveRetainedMap q w)
   windowMap_eq : s.windowMap = modelWindowMap (inv_pos.mpr d.precision_pos) window_fit
   window_embedding : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ s.windowMap
   window_local : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ s.windowMap

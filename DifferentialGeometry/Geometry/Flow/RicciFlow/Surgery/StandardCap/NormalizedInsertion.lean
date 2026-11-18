@@ -69,19 +69,19 @@ private def retainedIntoControlled (d : normalizedDatum g x₀ δ k) :
 
 private theorem retainedIntoControlled_smooth (d : normalizedDatum g x₀ δ k) :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
-    ContMDiff DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR IC ∞ d.retainedIntoControlled := by
+    ContMDiff DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel IC ∞ d.retainedIntoControlled := by
   let hB := inv_pos.mpr d.precision_pos
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   intro q
-  exact codRestr_contMDiffAt (I := DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR) (J := IC) (V := openCylinder δ⁻¹)
+  exact codRestr_contMDiffAt (I := DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel) (J := IC) (V := openCylinder δ⁻¹)
     (fun p => (d.retainedIntoControlled p).property)
     (contMDiff_fst.prodMk
       ((isSmoothEmbedding_halfClosedInterval_inclusion hB).contMDiff.comp contMDiff_snd)).contMDiffAt
 
 theorem positiveRetainedMap_smooth (d : normalizedDatum g x₀ δ k) :
     letI := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
-    ContMDiff DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I ∞ d.positiveRetainedMap := by
+    ContMDiff DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel I ∞ d.positiveRetainedMap := by
   let := halfClosedIntervalChartedSpace (inv_pos.mpr d.precision_pos)
   let := halfClosedInterval_isManifold (inv_pos.mpr d.precision_pos)
   exact d.controlledMap_smooth.comp d.retainedIntoControlled_smooth
@@ -90,35 +90,35 @@ theorem positiveSideInsertionMetric_retained (d : normalizedDatum g x₀ δ k)
     {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
     let hB := inv_pos.mpr d.precision_pos
     letI := halfClosedIntervalChartedSpace hB
-    ∀ (q : NormalizedInsertion.Retained δ) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR q),
+    ∀ (q : NormalizedInsertion.Retained δ) (v w : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel q),
       (d.positiveSideInsertionMetric hA hAB).inner
         (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB) q)
-        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3)
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3)
           (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) q v)
-        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR (𝓡 3)
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3)
           (adjunctionLower (i := radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) q w) =
       g.inner (d.positiveRetainedMap q)
-        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.positiveRetainedMap q v)
-        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.positiveRetainedMap q w) := by
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel I d.positiveRetainedMap q v)
+        (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel I d.positiveRetainedMap q w) := by
   let hB := inv_pos.mpr d.precision_pos
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   dsimp only
   intro q v w
   let ρ := d.retainedIntoControlled
-  have hρ : ContMDiff DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR IC ∞ ρ := d.retainedIntoControlled_smooth
-  have hcoord (u : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR q) :
-      mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR IC ρ q u =
-        mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR IC (fun p : NormalizedInsertion.Retained δ => (p.1, p.2.val)) q u := by
+  have hρ : ContMDiff DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel IC ∞ ρ := d.retainedIntoControlled_smooth
+  have hcoord (u : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel q) :
+      mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel IC ρ q u =
+        mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel IC (fun p : NormalizedInsertion.Retained δ => (p.1, p.2.val)) q u := by
     have hh := mfderiv_comp q
       ((contMDiff_subtype_val (I := IC) (U := openCylinder δ⁻¹) (n := ∞)).mdifferentiableAt (by decide))
       (hρ.mdifferentiableAt (by decide))
     rw [mfderiv_subtype_val] at hh
     exact (congrArg (fun D => D u) hh).symm
-  have htotal (u : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR q) :
-      mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR I d.positiveRetainedMap q u =
+  have htotal (u : TangentSpace DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel q) :
+      mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel I d.positiveRetainedMap q u =
         mfderiv IC I d.controlledMap (ρ q)
-          (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.IR IC (fun p : NormalizedInsertion.Retained δ => (p.1, p.2.val)) q u) := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary.SphereHalfSpaceModel IC (fun p : NormalizedInsertion.Retained δ => (p.1, p.2.val)) q u) := by
     have hh := mfderiv_comp q (d.controlledMap_smooth.mdifferentiableAt (by decide))
       (hρ.mdifferentiableAt (by decide))
     have hu := congrArg (fun D => D u) hh
