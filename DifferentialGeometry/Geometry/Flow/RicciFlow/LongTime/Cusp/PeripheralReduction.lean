@@ -12,15 +12,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem peripheral_injective_of_ambient {H : FiniteVolumeHyperbolicModel.{u}}
-    (T : HyperbolicTruncation H) (q : Fin T.count) (y : Torus)
-    (h : Function.Injective (FundamentalGroup.map
-      (T.inclusion.comp (T.boundary.boundaryMap q)) y)) :
-    Function.Injective (FundamentalGroup.map (T.boundary.boundaryMap q) y) := by
-  intro a b hab
-  apply h
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp, Function.comp_apply, Function.comp_apply, hab]
-
 theorem hperi_of_ambient {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
     (L : LateCutFamily F K slices) (j : ℕ)
@@ -29,6 +20,6 @@ theorem hperi_of_ambient {P : OrientedThreeStage.{u}} {g : P.Metric}
         ((L.truncation j i).inclusion.comp ((L.truncation j i).boundary.boundaryMap q)) y)) :
     ∀ (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Torus),
       Function.Injective (FundamentalGroup.map ((L.truncation j i).boundary.boundaryMap q) y) :=
-  fun i q y => peripheral_injective_of_ambient _ q y (hamb i q y)
+  fun i q y => injective_inner_of_composite _ _ _ (hamb i q y)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -70,19 +70,4 @@ theorem exists_positive_cyclePartition_solidTorus :
   obtain ⟨_hu, hi, hr⟩ := P.toBallHandleCycle_spec loopCertificate_rimProduct j
   exact exists_solidTorus_of_ballHandleCycle_of_rimProduct (P.toBallHandleCycle j) hr hi
 
-theorem nonempty_rawGraphPresentation_standardThreeSphere : Nonempty (RawGraphPresentation
-    (NoCuts.carrier standardThreeSphereLift.{0})) :=
-  loopCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero
-    sphereMeasure_zero vertex_ne_closedZero not_slimOverCircle loopCertificate_rimProduct
-
-theorem nonempty_rawGraphPresentation_standardThreeSphere_or_boundary_empty_and_exists_sectionalBoundedBelow_zero :
-    Nonempty (RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{0})) ∨
-      ((NoCuts.carrier standardThreeSphereLift.{0}).model.boundary
-          (NoCuts.carrier standardThreeSphereLift.{0}).Carrier = ∅ ∧
-        ∃ g : SmoothRiemannianMetric (NoCuts.carrier standardThreeSphereLift.{0}).model
-            (NoCuts.carrier standardThreeSphereLift.{0}).Carrier,
-          DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow g 0) :=
-  exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct _
-    loopCertificate loopStrongCertificate.property
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LoopCycle

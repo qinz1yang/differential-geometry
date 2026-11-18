@@ -77,15 +77,6 @@ theorem torLp_ge : 8 * 10 ^ 7 * R ≤ FlatTorus.planePeriod Λ := by
     mul_le_mul_of_nonneg_left hβ2s (mul_nonneg (by norm_num) hR.le)
   linarith
 
-theorem mem_image_ellDom_of_dist_lt (pt : E3) (q : DifferentialGeometry.FlatTorus.Tor Λ) {r : ℝ}
-    (hr : r ≤ FlatTorus.planePeriod Λ / 2) (h : dist (DifferentialGeometry.FlatTorus.torPi Λ pt) q < r) :
-    q ∈ DifferentialGeometry.FlatTorus.torPi Λ '' ellDom Λ pt := by
-  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ pt q h
-  refine ⟨y, ?_, rfl⟩
-  change ‖FlatTorus.planeL (y - pt)‖ < _
-  rw [norm_sub_rev] at hy
-  linarith [FlatTorus.norm_planeL_le (y - pt)]
-
 include hR hβ2 hβ2s hLp in
 theorem contMDiffOn_torEta (j : DifferentialGeometry.FlatTorus.Tor Λ) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (torEta Λ R j)
@@ -97,7 +88,7 @@ theorem contMDiffOn_torEta (j : DifferentialGeometry.FlatTorus.Tor Λ) :
     exact ((contDiff_const_smul R⁻¹).contMDiff :
       ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, ℝ²) ∞ fun v : ℝ² => R⁻¹ • v).comp_contMDiffOn h
   refine hsm.mono fun q hq => ?_
-  refine mem_image_ellDom_of_dist_lt Λ (torLift Λ j) q (r := 200 * R) (by nlinarith) ?_
+  refine mem_torPi_image_ellDom_of_dist_lt Λ (torLift Λ j) q (r := 200 * R) (by nlinarith) ?_
   have h2 : R⁻¹ * dist q j < 200 := hq
   rw [dist_comm, torPi_torLift]
   rw [inv_mul_lt_iff₀ hR] at h2

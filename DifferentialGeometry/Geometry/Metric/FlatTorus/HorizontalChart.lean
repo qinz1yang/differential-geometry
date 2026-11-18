@@ -91,6 +91,15 @@ theorem isOpen_image_ellDom (Λ : DifferentialGeometry.FlatTorus.LatticePeriods)
     IsOpen (DifferentialGeometry.FlatTorus.torPi Λ '' ellDom Λ pt) :=
   (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).isLocalHomeomorph.isOpenMap _ (isOpen_ellDom Λ pt)
 
+theorem mem_torPi_image_ellDom_of_dist_lt (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) (q : DifferentialGeometry.FlatTorus.Tor Λ) {r : ℝ}
+    (hr : r ≤ FlatTorus.planePeriod Λ / 2) (h : dist (DifferentialGeometry.FlatTorus.torPi Λ pt) q < r) :
+    q ∈ DifferentialGeometry.FlatTorus.torPi Λ '' ellDom Λ pt := by
+  obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ pt q h
+  refine ⟨y, ?_, rfl⟩
+  change ‖FlatTorus.planeL (y - pt)‖ < _
+  rw [norm_sub_rev] at hy
+  linarith [FlatTorus.norm_planeL_le (y - pt)]
+
 theorem surjective_mfderiv_ell (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) {y : E3}
     (hy : y ∈ ellDom Λ pt) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ pt) (DifferentialGeometry.FlatTorus.torPi Λ y)) := by

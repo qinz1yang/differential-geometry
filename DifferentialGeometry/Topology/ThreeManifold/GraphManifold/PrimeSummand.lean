@@ -59,22 +59,3 @@ theorem diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPri
       exact Or.inr ⟨v.symm.trans (c.symm.trans e')⟩
 
 end DifferentialGeometry.Topology
-
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-theorem rawGraphPresentation_of_sphere_summand_of_isPrime
-    (G₀ : RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}))
-    {M P : ConnectedClosedOrientedManifold.{u} 3} (hM : DifferentialGeometry.Topology.ThreeManifold.IsPrime M)
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier P)) := by
-  have h := diffeomorph_sphere_or_orientedDiffeomorph_of_finiteConnectedSum_of_isPrime hM
-    S.reconstruction S.index
-  rw [S.factor_eq] at h
-  rcases h with hf | hg
-  · obtain ⟨f⟩ := hf
-    obtain ⟨g⟩ := nonempty_orientedDiffeomorph_standardThreeSphereLift_of_diffeomorph P f
-    exact ⟨G₀.transport g.symm.1 g.symm.2⟩
-  · obtain ⟨g⟩ := hg
-    exact ⟨G.transport g.symm.1 g.symm.2⟩
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
