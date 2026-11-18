@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 noncomputable section
 
 open Complex
-open scoped ComplexConjugate
+open scoped ComplexConjugate Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -65,5 +65,19 @@ theorem normSq_eq_one_add_neg_re_div_im_sq_mul_im_sq {ζ : ℂ} (hY : 0 < ζ.im)
   · rw [normSq_apply]
     field_simp
     ring
+
+theorem im_pos_of_upperHalf_mem_nhds {u : ℂ} (h : {v : ℂ | 0 ≤ v.im} ∈ 𝓝 u) : 0 < u.im := by
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h
+  by_contra hle
+  push Not at hle
+  have hmem : u - ((ε / 2 : ℝ) : ℂ) * I ∈ Metric.ball u ε := by
+    rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
+      mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
+    linarith
+  have := hball hmem
+  change 0 ≤ (u - ((ε / 2 : ℝ) : ℂ) * I).im at this
+  simp only [sub_im, mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, mul_zero,
+    add_zero] at this
+  linarith
 
 end DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane

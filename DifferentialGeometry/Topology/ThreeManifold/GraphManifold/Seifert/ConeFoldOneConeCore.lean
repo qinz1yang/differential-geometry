@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
@@ -170,7 +171,7 @@ theorem foldE_mem_openTarget {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Rea
     change 0 ≤ (g w).im
     rw [← hwe]
     exact (σ.foldE_mem_target hθ h₁ hp hpθ hwT).2.1
-  have := DifferentialGeometry.Topology.ThreeManifold.Seifert.im_pos_of_mem_nhds (Filter.mem_of_superset himg hsub)
+  have := DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane.im_pos_of_upperHalf_mem_nhds (Filter.mem_of_superset himg hsub)
   rwa [← hEg.self_of_nhds] at this
 
 include hθ h₁ in

@@ -77,6 +77,12 @@ theorem exp_two_pi_sub_mul_I (θ : ℝ) :
 theorem norm_mul_exp_I (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = ‖ζ‖ := by
   rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
 
+theorem hasDerivAt_mul_exp_I (ζ : ℂ) :
+    HasDerivAt (fun t : ℝ => ζ * exp ((t : ℂ) * I)) (ζ * I) 0 := by
+  have h := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I).cexp.const_mul ζ
+  refine h.congr_deriv ?_
+  simp
+
 theorem hasDerivAt_im_mul_rot (c φ : ℂ) :
     HasDerivAt (fun t : ℝ => (c * (φ * exp ((t : ℂ) * I))).im) (c * φ).re 0 := by
   have he : HasDerivAt (fun t : ℝ => exp ((t : ℂ) * I)) I 0 := by

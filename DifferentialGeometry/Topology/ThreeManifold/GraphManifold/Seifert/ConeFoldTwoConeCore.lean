@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeInjective
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
@@ -84,7 +85,7 @@ theorem foldE₂_mem_openTarget {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ 
     change 0 ≤ (g w).im
     rw [← hwe]
     exact (σ.foldE₂_mem_target hθ h₁ h₂ hp hq hpθ hqθ hwT).2
-  have := DifferentialGeometry.Topology.ThreeManifold.Seifert.im_pos_of_mem_nhds (Filter.mem_of_superset himg hsub)
+  have := DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane.im_pos_of_upperHalf_mem_nhds (Filter.mem_of_superset himg hsub)
   rwa [← hEg.self_of_nhds] at this
 
 include hθ h₁ h₂ in

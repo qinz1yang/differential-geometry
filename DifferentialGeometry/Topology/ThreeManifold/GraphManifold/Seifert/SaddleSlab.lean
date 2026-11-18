@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Topology.Morse.CriticalPoints
 public import DifferentialGeometry.Topology.Morse.ModelTransport
 public import Mathlib.Algebra.Order.Star.Real
@@ -141,15 +142,10 @@ def pantsUpper (z : ℂ) : ℝ := 9 - z.re ^ 2 - z.im ^ 2
 
 def pantsHeight (z : ℂ) : ℝ := pantsLower z / (pantsLower z + pantsUpper z)
 
-theorem sq_norm_sub_real (z : ℂ) (c : ℝ) : ‖z - c‖ ^ 2 = (z.re - c) ^ 2 + z.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
-  ring
-
 theorem pantsLower_eq (z : ℂ) : pantsLower z =
     (‖z - ((3 / 2 : ℝ) : ℂ)‖ ^ 2 - (1 / 2) ^ 2) *
       (‖z - ((-(3 / 2) : ℝ) : ℂ)‖ ^ 2 - (1 / 2) ^ 2) := by
-  rw [sq_norm_sub_real, sq_norm_sub_real, pantsLower]
+  rw [Complex.sq_norm_sub_real, Complex.sq_norm_sub_real, pantsLower]
   ring
 
 theorem pantsUpper_eq (z : ℂ) : pantsUpper z = 3 ^ 2 - ‖z‖ ^ 2 := by

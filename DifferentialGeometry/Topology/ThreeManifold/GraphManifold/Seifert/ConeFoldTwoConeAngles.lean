@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeBridges
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
@@ -94,7 +95,7 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
     rw [h, Real.sqrt_zero] at hm0
     linarith
   have hW : HasDerivAt Wf (Wf 0 * I) 0 := by
-    have := (DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀).const_mul c
+    have := (Complex.hasDerivAt_mul_exp_I ω₀).const_mul c
     refine this.congr_deriv ?_
     simp [hWf]
     ring
@@ -233,7 +234,7 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
     have e2 : (fun t => σ.wallTwo (γ t)) =
         fun t : ℝ => -(c * (ω₀ * exp ((t : ℂ) * I))).im := funext hwc
     rw [e2]
-    have := (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) ((DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀).const_mul c)).neg
+    have := (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) ((Complex.hasDerivAt_mul_exp_I ω₀).const_mul c)).neg
     refine this.congr_deriv ?_
     simp
     ring

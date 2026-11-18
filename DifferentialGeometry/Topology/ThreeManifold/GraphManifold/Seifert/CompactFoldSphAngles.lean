@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
@@ -396,7 +397,7 @@ theorem eventually_rotTwo_sphCirc {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
 
 theorem hasDerivAt_sphSideTwo_sphCirc {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     HasDerivAt (fun t => σ.sphSideTwo (sphCirc σ.vertexTwo z t)) (σ.rotTwo z).re 0 := by
-  have hd := hasDerivAt_im_curve_sph (hasDerivAt_rot_sph (σ.rotTwo z))
+  have hd := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (σ.rotTwo z))
   have e : (σ.rotTwo z * I).im = (σ.rotTwo z).re := by simp
   rw [e] at hd
   refine hd.congr_of_eventuallyEq ?_
@@ -671,7 +672,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     have hδ : HasDerivAt (fun t => 1 + conj σ.vertexOne * sphCirc σ.vertexOne z t)
         (conj σ.vertexOne * V) 0 := (hγ.const_mul _).const_add 1
     have hNd := hasDerivAt_normSq_curve_sph hδ
-    have hR := hasDerivAt_im_curve_sph (hasDerivAt_rot_sph (σ.rotOne z))
+    have hR := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (σ.rotOne z))
     have h1 := (hR.mul hNd)
     have h2 := hW.mul_const (1 + σ.sideTanOne ^ 2)
     have heq : (fun t => σ.wallSide 1 (sphCirc σ.vertexOne z t) * (1 + σ.sideTanOne ^ 2)) =ᶠ[𝓝 0]
@@ -803,7 +804,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
           (1 - conj σ.vertexOne * sphMoeb σ.vertexOne z) ^ 2 * (sphMoeb σ.vertexOne z * I))) 0 :=
       (hR2.const_mul _).const_add 1
     have hNd := hasDerivAt_normSq_curve_sph hδ
-    have hR := hasDerivAt_im_curve_sph (hasDerivAt_rot_sph (conj c))
+    have hR := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (conj c))
     have h1 := (hR.neg).mul hNd
     have h2 := hW.mul_const (1 + σ.sphTOneTwo ^ 2)
     have heq : (fun t => σ.sphSideTwo (sphCirc σ.vertexOne z t) * (1 + σ.sphTOneTwo ^ 2)) =ᶠ[𝓝 0]

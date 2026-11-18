@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Order.SmallParameter
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -126,20 +127,6 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem im_pos_of_mem_nhds {u : ℂ} (h : {v : ℂ | 0 ≤ v.im} ∈ 𝓝 u) : 0 < u.im := by
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h
-  by_contra hle
-  push Not at hle
-  have hmem : u - ((ε / 2 : ℝ) : ℂ) * I ∈ Metric.ball u ε := by
-    rw [Metric.mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I,
-      mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
-    linarith
-  have := hball hmem
-  change 0 ≤ (u - ((ε / 2 : ℝ) : ℂ) * I).im at this
-  simp only [sub_im, mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, mul_zero,
-    add_zero] at this
-  linarith
-
 theorem outerGerm_ray {p : ℕ} {θ : ℝ} (hθ : θ * p = Real.pi) {a : ℝ} (ha : 0 < a) :
     compactOuterGerm p ((a : ℂ) * exp ((θ : ℂ) * I)) = ((7 / 2 - a ^ p / 2 : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ) * exp ((θ : ℂ) * I)‖ = a := by
@@ -253,7 +240,7 @@ theorem im_f_pos {z : ℂ} (hz : z ∈ σ.plane) (h : ∀ i, 0 < σ.wallSide i z
   have hzU := D.triangle_diff_subset_U hT
   have himg := image_mem_nhds_of_det_ne_zero (σ.isOpen_openTriangle.mem_nhds hO)
     (D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hzU)) (D.det_fderiv_pos z hzU h1 h2).ne'
-  refine im_pos_of_mem_nhds (Filter.mem_of_superset himg ?_)
+  refine DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane.im_pos_of_upperHalf_mem_nhds (Filter.mem_of_superset himg ?_)
   rintro _ ⟨w, hw, rfl⟩
   have hw0 := (σ.ne_of_mem_openTriangle hw).1
   exact (D.bijOn_f.mapsTo ⟨σ.openTriangle_subset hw, hw0⟩).2

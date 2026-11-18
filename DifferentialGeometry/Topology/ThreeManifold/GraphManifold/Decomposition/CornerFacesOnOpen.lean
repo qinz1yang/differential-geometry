@@ -90,7 +90,7 @@ theorem localFaces_corner_loc (F : JunctionFaceFacts A D R)
     rw [hxeq] at h0
     exact hxe ▸ h0
   obtain ⟨U', heU', hU'U, hU'comp⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_nhds_component_iff heU hb hb0 hbreg hCU
+    DifferentialGeometry.Topology.Manifold.exists_nhds_connectedComponentIn_iff_of_regular heU hb hb0 hbreg hCU
   have hmodel0 : ∀ x ∈ R.slimPieces.residualSet (F.horizontal e), ∃ O : Set W.Carrier,
       IsOpen O ∧ x ∈ O ∧ O ⊆ (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier) ∧
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧

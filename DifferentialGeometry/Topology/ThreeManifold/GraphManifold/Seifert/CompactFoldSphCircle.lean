@@ -21,12 +21,6 @@ theorem sphCirc_zero {a z : ℂ} (h : 1 + conj a * z ≠ 0) : sphCirc a z 0 = z 
   simp only [sphCirc, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
   exact sphMoebInv_sphMoeb h
 
-theorem hasDerivAt_rot_sph (ζ : ℂ) :
-    HasDerivAt (fun t : ℝ => ζ * exp ((t : ℂ) * I)) (ζ * I) 0 := by
-  have h := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I).cexp.const_mul ζ
-  refine h.congr_deriv ?_
-  simp
-
 theorem hasDerivAt_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
     HasDerivAt (sphMoebInv a) ((1 + conj a * a) / (1 - conj a * w) ^ 2) w := by
   have h1 : HasDerivAt (fun u : ℂ => u + a) 1 w := (hasDerivAt_id w).add_const a
@@ -40,7 +34,7 @@ theorem hasDerivAt_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
 theorem hasDerivAt_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     HasDerivAt (sphCirc a z)
       ((1 + conj a * a) / (1 - conj a * sphMoeb a z) ^ 2 * (sphMoeb a z * I)) 0 := by
-  have hr := DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph (sphMoeb a z)
+  have hr := Complex.hasDerivAt_mul_exp_I (sphMoeb a z)
   have hm : HasDerivAt (sphMoebInv a) ((1 + conj a * a) / (1 - conj a * sphMoeb a z) ^ 2)
       (sphMoeb a z * exp (((0 : ℝ) : ℂ) * I)) := by
     simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]

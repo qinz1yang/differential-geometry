@@ -59,6 +59,11 @@ theorem normSq_sub_real (z : ℂ) (c : ℝ) :
   rw [Complex.normSq_apply]
   simp
 
+theorem sq_norm_sub_real (z : ℂ) (c : ℝ) : ‖z - c‖ ^ 2 = (z.re - c) ^ 2 + z.im ^ 2 := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
+  ring
+
 theorem normSq_sub_ofReal (w : ℂ) (C : ℝ) :
     Complex.normSq (w - C) = Complex.normSq w - 2 * C * w.re + C ^ 2 := by
   rw [Complex.normSq_apply, Complex.normSq_apply]

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerZero
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
@@ -76,7 +77,7 @@ theorem circleCurve_im_pos {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 
 
 theorem hasDerivAt_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) :
     HasDerivAt (circleCurve v ω₀) ((v - conj v) * (ω₀ * I) / (1 - ω₀) ^ 2) 0 := by
-  have hr := DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀
+  have hr := Complex.hasDerivAt_mul_exp_I ω₀
   have hn := (hr.const_mul (conj v)).const_sub v
   have hd := hr.const_sub 1
   have hne : (fun t : ℝ => 1 - ω₀ * exp ((t : ℂ) * I)) 0 ≠ 0 := by
@@ -213,7 +214,7 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
   have hw : HasDerivAt (fun t => σ.wallOne (γ t)) ω₀.re 0 := by
     have e : (fun t => σ.wallOne (γ t)) = fun t : ℝ => (ω₀ * exp ((t : ℂ) * I)).im := funext hwc
     rw [e]
-    have := imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀)
+    have := imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) (Complex.hasDerivAt_mul_exp_I ω₀)
     refine this.congr_deriv ?_
     simp
   have hPc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (-(3 / 2)) u.im η₁ (σ.cofOne u)) z := by
@@ -392,7 +393,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     have e2 : (fun t => σ.wallTwo (γ t)) =
         fun t : ℝ => -(c * (ω₀ * exp ((t : ℂ) * I))).im := funext hwc
     rw [e2]
-    have := (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) ((DifferentialGeometry.Topology.ThreeManifold.Seifert.hasDerivAt_rot_sph ω₀).const_mul c)).neg
+    have := (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) ((Complex.hasDerivAt_mul_exp_I ω₀).const_mul c)).neg
     refine this.congr_deriv ?_
     simp
     ring
