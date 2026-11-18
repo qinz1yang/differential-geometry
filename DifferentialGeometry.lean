@@ -20147,6 +20147,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciLo
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RiemannTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarSupConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CurvatureLimit

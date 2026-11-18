@@ -43,22 +43,6 @@ namespace DifferentialGeometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Adapter
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-
-theorem riemannianMetricComplete_iff_inducedMetricSpace
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] {g : SmoothRiemannianMetric I M} :
-    RiemannianMetricComplete (I := I) g ↔
-      letI := inducedMetricSpace g
-      CompleteSpace M :=
-  letI := inducedMetricSpace g
-  riemannianMetricComplete_iff_completeSpace (inducedMetricSpace_hmetric g)
-
-end Adapter
-
 section Consequences
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarSupConvergence
 
 @[expose] public section
 

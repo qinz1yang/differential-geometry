@@ -98,6 +98,15 @@ theorem riemannianMetricComplete_iff_completeSpace
   riemannianMetricComplete_iff_completeSpace_of_edist fun a b => by
     rw [hmetric, edist_dist]
 
+theorem riemannianMetricComplete_iff_inducedMetricSpace
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] {g : SmoothRiemannianMetric I M} :
+    RiemannianMetricComplete (I := I) g ↔
+      letI := inducedMetricSpace g
+      CompleteSpace M :=
+  letI := inducedMetricSpace g
+  riemannianMetricComplete_iff_completeSpace (inducedMetricSpace_hmetric g)
+
 end RiemannianCompleteness
 
 theorem inducedMetricSpace_toTopologicalSpace [T3Space M] [ConnectedSpace M]
