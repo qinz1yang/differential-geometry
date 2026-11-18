@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -152,7 +153,7 @@ theorem ObservedHistory.scalar_derivWithin_abs_le_of_sameSlab_selection
       |derivWithin (fun w => (G n).flow.scalar w x) (Iic v) v| ≤
         (Ctime' : ℝ) * (G n).flow.scalar v x ^ 2 := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
+  filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq hg
@@ -276,7 +277,7 @@ theorem ObservedHistory.scalarDifferential_abs_le_of_sameSlab_selection
             Real.sqrt
               (((G n).flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
+  filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdistWG (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq hg w

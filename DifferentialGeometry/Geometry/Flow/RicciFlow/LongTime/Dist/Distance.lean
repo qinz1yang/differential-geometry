@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -298,7 +299,7 @@ theorem hwit_of_selection (Hs : ℕ → ObservedHistory.{u}) {eps C1' C2' : ℝ}
   intro D T hD hT
   obtain ⟨c, hc, hev⟩ := hrate D T hD hT
   filter_upwards [hev, hgood, hwin T hT, hR, hL.eventually_ge_atTop (D + c * T),
-    ObservedHistory.eventually_window_scale_le hL T D] with n hn hgn hwn hRn hLn hθn
+    DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D] with n hn hgn hwn hRn hLn hθn
   obtain ⟨hsm, hevt⟩ := hn
   intro x hx v hvt hθv _ _ tr hq
   have hsq : 0 < Real.sqrt (R n) := Real.sqrt_pos.2 hRn

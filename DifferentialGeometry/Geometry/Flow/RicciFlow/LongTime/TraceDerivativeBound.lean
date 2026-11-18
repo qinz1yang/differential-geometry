@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -116,7 +117,7 @@ theorem timeFootprint_sameSlab_of_hdistW {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
             (A.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
               ((Kh n).activeStage_mono hvt)) ^ 2 := by
   intro D T hD hT
-  filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdistW D T hD hT]
+  filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D, hwin T hT, hdistW D T hD hT]
     with n hsc hw hd
   intro x hx a haσ hTa hact A
   have haS : aSeed n ≤ a := show (aSeed n : ℝ) ≤ a from hw.trans hTa

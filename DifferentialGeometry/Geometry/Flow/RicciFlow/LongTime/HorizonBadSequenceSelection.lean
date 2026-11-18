@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Earlie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -127,14 +128,14 @@ theorem hwit_hderiv_of_selection_split {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           Ctime' * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2)  := by
   refine ⟨fun D T hD hT => ?_, fun D T hD hT => ?_⟩
-  · filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
+  · filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
     intro x hx v hvt hTv _ _ tr hq
     have hav : aSeed n ≤ v := hw.trans hTv
     have hLθ : (σ n : ℝ) - L n ^ 2 / R n ≤ (σ n : ℝ) - T / R n :=
       sub_le_sub_left (div_le_div_of_nonneg_right hn.1 (hR n).le) _
     exact hgoodS n v hav hvt (hLθ.trans hTv) _ (hd x hx v hav hvt hTv tr) hq.le
-  · filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
+  · filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
     intro x hx v hvt hTv hvσ hage tr hq
     have hav : aSeed n ≤ v := hw.trans hTv

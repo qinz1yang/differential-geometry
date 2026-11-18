@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurva
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -154,7 +155,7 @@ theorem hgrad_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2 : 0 ≤ 
           (C2'.toNNReal : ℝ) * (G n).flow.scalar v x * Real.sqrt ((G n).flow.scalar v x) *
             Real.sqrt (((G n).flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
+  filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq w

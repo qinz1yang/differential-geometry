@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Earlie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.GoodCoeff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -98,7 +99,7 @@ theorem hwit_hderiv_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
         (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro D T hD hT
-    filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
+    filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
     exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces_Cg (haT n) (hsT n) (has n)
       (seedTrace n) (y n) (hR n) (hgood n) hn.1 hw hd
@@ -291,7 +292,7 @@ theorem hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} 
             Real.sqrt
               ((((K n).toHistory.event (j n)).incoming.flow.base.metric v).inner x w w) := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
+  filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (by positivity), hdist (max Rad 1) (max B 1) (by positivity) (by positivity)]
     with n hsc hw hd
   intro x hx v hv hBv hq w

@@ -132,14 +132,6 @@ theorem scalar_gradient_at_terminal_of_good
   obtain ⟨⟨W, -⟩, -⟩ := hx
   exact W.gradient w
 
-theorem eventually_window_scale_le {L : ℕ → ℝ} (hL : Tendsto L atTop atTop) (θ Rad : ℝ) :
-    ∀ᶠ n in atTop, θ ≤ L n ^ 2 ∧ Rad ≤ L n := by
-  filter_upwards [hL.eventually_ge_atTop (max (max θ Rad) 1)] with n hn
-  have h1 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hn
-  have hθ : θ ≤ L n := ((le_max_left θ Rad).trans (le_max_left _ _)).trans hn
-  refine ⟨hθ.trans ?_, ((le_max_right θ Rad).trans (le_max_left _ _)).trans hn⟩
-  nlinarith
-
 end ObservedHistory
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

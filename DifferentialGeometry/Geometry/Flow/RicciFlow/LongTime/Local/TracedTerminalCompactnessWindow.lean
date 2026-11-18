@@ -25,10 +25,6 @@ theorem age_comp {g : ℕ → ℝ} {φ : ℕ → ℕ}
     ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g (φ i) :=
   h.imp fun _ hβ => ⟨hβ.1, hφ.eventually hβ.2⟩
 
-theorem age_of_tendsto {g : ℕ → ℝ} (h : Tendsto g atTop atTop) :
-    ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i :=
-  ⟨1, one_pos, h.eventually_ge_atTop 1⟩
-
 theorem window_start_le_of_age {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : θ ≤ β)
     (ha : β ≤ Q * (s - a)) : a ≤ s - θ / Q := by
   have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)

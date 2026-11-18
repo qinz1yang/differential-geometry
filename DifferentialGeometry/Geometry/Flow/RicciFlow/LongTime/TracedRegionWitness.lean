@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem hwitC_hderivC_of_hdistC {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro φ hφ D T K hD hT hK htr
     filter_upwards [Filter.Eventually.filter_mono hφ.tendsto_atTop
-        (eventually_window_scale_le hL T D),
+        (DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D),
       Filter.Eventually.filter_mono hφ.tendsto_atTop (hwin T hT), hdistC φ hφ D T K hD hT hK htr]
       with n hn hw hd
     exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces (haT n) (hsT n) (has n)

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundsAtDistanceWindow
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -149,7 +150,7 @@ theorem hslabsLoc_fixed_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : �
           (Btr.point i.castSucc hf (Fin.le_last _)) ^ 2 := by
   intro Rad B
   filter_upwards [hstayLoc Rad B, hwin (max c 1) (by positivity),
-    eventually_window_scale_le hL (max c 1) 0] with n hst hw hsc
+    DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max c 1) 0] with n hst hw hsc
   intro i first hf z hz Btr v hv hBv hcv hq
   have hRn0 := hR n
   have hlast : ((K n).prefixAt (j n).castSucc).time i.succ ≤ (K n).time (j n).castSucc :=

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -92,7 +93,7 @@ theorem hwit_hderiv_of_selection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         (Kh n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v
           (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvs)) := by
     intro D T hD hT
-    filter_upwards [eventually_window_scale_le hL T D, hwin T hT, hdist D T hD hT]
+    filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL T D, hwin T hT, hdist D T hD hT]
       with n hn hw hd
     exact (Kh n).hasSpatialCanonicalTimeControl_on_window_traces (haT n) (hsT n) (has n)
       (seedTrace n) (y n) (hR n) (hgood n) hn.1 hw hd

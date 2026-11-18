@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagona
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectionCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundAtDistanceClosureWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -151,7 +152,7 @@ theorem hderSel_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
       |derivWithin (fun w => ((K n).toHistory.event (j n)).incoming.flow.scalar w x) (Iic v) v| ≤
         (Ctime' : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 := by
   intro Rad B
-  filter_upwards [eventually_window_scale_le hL (max B 1) (max Rad 1),
+  filter_upwards [DifferentialGeometry.Analysis.eventually_le_sq_and_le_of_tendsto_atTop hL (max B 1) (max Rad 1),
     hwin (max B 1) (lt_max_iff.mpr (Or.inr zero_lt_one)),
     hdistW (max Rad 1) (max B 1) (lt_max_iff.mpr (Or.inr zero_lt_one))
       (lt_max_iff.mpr (Or.inr zero_lt_one))]

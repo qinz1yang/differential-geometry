@@ -78,4 +78,17 @@ theorem exists_stable_level_of_anti_mono (Q : ℝ → ℕ → Prop)
   rw [hKK j]
   exact Nat.find_spec (hex j)
 
+theorem eventually_le_sq_and_le_of_tendsto_atTop {L : ℕ → ℝ} (hL : Tendsto L atTop atTop)
+    (θ Rad : ℝ) :
+    ∀ᶠ n in atTop, θ ≤ L n ^ 2 ∧ Rad ≤ L n := by
+  filter_upwards [hL.eventually_ge_atTop (max (max θ Rad) 1)] with n hn
+  have h1 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hn
+  have hθ : θ ≤ L n := ((le_max_left θ Rad).trans (le_max_left _ _)).trans hn
+  refine ⟨hθ.trans ?_, ((le_max_right θ Rad).trans (le_max_left _ _)).trans hn⟩
+  nlinarith
+
+theorem exists_pos_eventually_le_of_tendsto_atTop {g : ℕ → ℝ} (h : Tendsto g atTop atTop) :
+    ∃ β : ℝ, 0 < β ∧ ∀ᶠ i in atTop, β ≤ g i :=
+  ⟨1, one_pos, h.eventually_ge_atTop 1⟩
+
 end DifferentialGeometry.Analysis

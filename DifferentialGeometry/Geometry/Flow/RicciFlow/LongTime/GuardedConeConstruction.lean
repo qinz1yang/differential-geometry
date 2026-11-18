@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPuncturedConeExclusion
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -433,13 +434,13 @@ theorem
             (1 + eps) * P.metric.inner z v v := by
   have hvol :=
     guardedConeLeaf
-    Phi hPhi H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto hQc) hderiv
+    Phi hPhi H s G L hinit hs x q Q Rtop hRtop hq hqQ hQ U c (DifferentialGeometry.Analysis.exists_pos_eventually_le_of_tendsto_atTop hQc) hderiv
       hfinal hpinch hpinchFinal
       hU hbuffer σ hκ hσ₀ hσQ htested
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
     ObservedHistory.terminalTraceCompactness
       Phi hPhi (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) s G L hinit
-      x q Q Rtop hRtop hq hqQ hQ U c (age_of_tendsto hQc) (fun n j first _ hf _ => hderiv n
+      x q Q Rtop hRtop hq hqQ hQ U c (DifferentialGeometry.Analysis.exists_pos_eventually_le_of_tendsto_atTop hQc) (fun n j first _ hf _ => hderiv n
           j first hf) hfinal
       (fun n j _ => hpinch n j) hpinchFinal hrho hU (by
         intro R hR hRrho
