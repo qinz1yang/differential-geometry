@@ -42,20 +42,4 @@ theorem exists_rawGraphPresentation_annulusCircleCarrier_opposite :
   exists_rawGraphPresentation_of_torusProduct_diffeomorph (W := annulusCircleCarrier.{u}.opposite)
     (Diffeomorph.refl annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier ∞)
 
-theorem exists_rawGraphPresentation_of_carrierDiffeomorph_trans {W W' W'' : CompactCarrier.{u}}
-    [PreconnectedSpace W.Carrier] (G : RawGraphPresentation W)
-    (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier)
-    (e' : W'.Carrier ≃ₘ⟮W'.model, W''.model⟯ W''.Carrier) :
-    ∃ G'' : RawGraphPresentation W'', ∃ h : G''.externalCount = G.externalCount,
-      ∀ i t, G''.external.torusMap i t = e' (e (G.external.torusMap (Fin.cast h i) t)) := by
-  have : PreconnectedSpace W'.Carrier := by
-    refine ⟨?_⟩
-    have h := (isPreconnected_univ (α := W.Carrier)).image e e.continuous.continuousOn
-    rwa [image_univ, (show range e = univ from e.surjective.range_eq)] at h
-  obtain ⟨G', h', -, -, ht'⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph G e
-  obtain ⟨G'', h'', -, -, ht''⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph G' e'
-  refine ⟨G'', h''.trans h', fun i t => ?_⟩
-  rw [ht'', ht']
-  rfl
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

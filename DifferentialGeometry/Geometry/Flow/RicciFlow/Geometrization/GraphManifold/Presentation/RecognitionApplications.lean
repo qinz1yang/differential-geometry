@@ -77,24 +77,4 @@ theorem row_torusPresentation_solidTorus_or_twisted {W : CompactCarrier.{u}}
   · obtain ⟨G, -⟩ := h5 he
     exact ⟨G⟩
 
-theorem row_connectedSum_cyclic (G₁ G₂ : SphericalSpaceFormGroup)
-    [IsCyclic G₁.group] [IsCyclic G₂.group] :
-    Nonempty (RawGraphPresentation (NoCuts.carrier
-      (connectedSum G₁.manifold.ulift.{0, u} G₂.manifold.ulift.{0, u}))) := by
-  obtain ⟨-, -, h3, -, -, -, -, h8, -⟩ := row.{u}
-  exact h3 _ _ (h8 G₁) (h8 G₂)
-
-theorem row_connectedSum_projective_sphereTwoTimesCircle :
-    Nonempty (RawGraphPresentation (NoCuts.carrier
-      (connectedSum projectiveThreeSpaceLift.{u} sphereTwoTimesCircleLift.ulift.{0, u}))) := by
-  obtain ⟨-, -, h3, -, -, h6, h7, -⟩ := row.{u}
-  refine h3 _ _ ?_ ?_
-  · obtain ⟨G, -⟩ := h7 (W := NoCuts.carrier projectiveThreeSpaceLift.{u})
-      ⟨Diffeomorph.refl _ _ ∞⟩
-    exact ⟨G⟩
-  · exact h6 (NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u})
-      ⟨sphereTwoTimesCircleUliftProduct.{u}.trans
-        ((uliftDiffeomorph (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).symm.prodCongr
-          sphereOneDiffeomorphCircle.symm)⟩
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
