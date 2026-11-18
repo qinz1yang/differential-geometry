@@ -2639,6 +2639,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Volum
 public import DifferentialGeometry.Analysis.Integration.Measure.SandwichConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
+public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralZero
 public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity

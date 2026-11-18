@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
 public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
+public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ theorem admitsConstantPositiveSectionalCurvature_of_positiveComponent
     admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) := by
   cases R with
   | sphere F hs ht =>
-    exact admitsConstantPositiveSectionalCurvature_of_positiveComponent_sphere M hs ht
+    exact DifferentialGeometry.Geometry.Curvature.admitsConstantPositiveSectionalCurvature_of_positiveComponent_sphere M hs ht
   | projective Z presentation F hs ht =>
     obtain ⟨e, he⟩ := presentation.exists_realProjectiveThree_diffeomorph
     let d := e.trans (diffeomorphOfPartialDiffeomorphUniv F hs ht)

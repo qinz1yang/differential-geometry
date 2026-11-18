@@ -5,6 +5,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
+public import DifferentialGeometry.Analysis.Matrix.ContDiff
 
 @[expose] public section
 
@@ -175,5 +177,30 @@ theorem metricFrameComp_jointContMDiffOn_of_chartGram
   have hpx := happ p hp
   rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
   exact hpx.2
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem cartesianInverseMetric_contDiffOn
+    (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (i j : Fin (Module.finrank ℝ E)) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × E => chartInvGramMatrix (g p.1) p.2 p.2 i j)
+      (K ×ˢ (univ : Set E)) := by
+  let A : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    fun p => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) p.2 p.2
+  have hA : ∀ a b, ContDiffOn ℝ ∞ (fun p => A p a b) (K ×ˢ (univ : Set E)) := by
+    intro a b
+    have hpair := (hg.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a))).clm_apply
+      (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b))
+    apply hpair.congr
+    intro p _
+    simp only [A, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, TangentBundle.symmL_model_space]
+    rfl
+  have hdet : ∀ p ∈ K ×ˢ (univ : Set E), (A p).det ≠ 0 := by
+    intro p _
+    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) p.2
+      (FiberBundle.mem_baseSet_trivializationAt' p.2))
+  have hfull := DifferentialGeometry.Analysis.contDiffOn_matrix_inv_of_det_ne_zero hA hdet
+  change ContDiffOn ℝ ∞ (fun p : ℝ × E => (A p)⁻¹ i j) (K ×ˢ (univ : Set E))
+  exact (contDiffOn_pi.mp (contDiffOn_pi.mp hfull i) j)
 
 end DifferentialGeometry.Geometry.Metric

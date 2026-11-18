@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 @[expose] public section
 
@@ -221,6 +223,33 @@ theorem basisTensor0S_component
   exact continuousMultilinearMapBasisElem_apply basis s slots slots'
 
 end Tensor0S
+
+section ComponentDerivative
+
+theorem hasDerivWithinAt_of_forall_component0S_hasDerivWithinAt
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' 1 M']
+    {ι : Type*} [Finite ι] {s : ℕ} {x : M'}
+    (basis : Module.Basis ι ℝ (TangentSpace I' x))
+    (T : ℝ → Tensor0SSpace (𝕜 := ℝ) s I' x)
+    (Tdot : Tensor0SSpace (𝕜 := ℝ) s I' x) (J : Set ℝ) (t : ℝ)
+    (h : ∀ m : Fin s → ι, HasDerivWithinAt (fun r => component0S basis (T r) m)
+      (component0S basis Tdot m) J t) : HasDerivWithinAt T Tdot J t := by
+  classical
+  let _ := Fintype.ofFinite ι
+  let b := tensor0SBasis (I := I') basis s
+  have hh := HasDerivWithinAt.sum (u := Finset.univ) (fun m _ => (h m).smul_const (b m))
+  have he : (∑ m, fun r => component0S basis (T r) m • b m) = T := by
+    funext r
+    rw [Finset.sum_apply]
+    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I') basis s).sum_repr (T r)
+  have he' : (∑ m, component0S basis Tdot m • b m) = Tdot := by
+    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I') basis s).sum_repr Tdot
+  rw [he, he'] at hh
+  exact hh
+
+end ComponentDerivative
 
 end Tensor0SBundle
 end DifferentialGeometry

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricCovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 @[expose] public section
 
@@ -16,32 +17,6 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-omit [I.Boundaryless] in
-theorem zero_norm_bound (g gRef : SmoothRiemannianMetric I M) (Λ : ℝ) (hΛ : 1 ≤ Λ)
-    (he : MetricUniformEquivalentOn univ gRef g Λ) (x : M) :
-    metricCovDerivNorm 0 g gRef x ≤ Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E) := by
-  classical
-  have hsymm := metricUniformEquivalentOn_symm he
-  have hc := sqrt_normSq0S_le_of_metric_equiv (g := g) (h := gRef) x 2 hΛ
-    (fun v => hsymm.2 x (mem_univ x) v) (metricTensor0S g x)
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g x
-  have hinv : MetricInverseInBasis g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hh := metricInverseInBasis_of_orthonormal g basis hON
-    intro i j
-    simpa only [identityInvMetric, diagonalInvMetric] using hh i j
-  have hcard := normSq0S_metricTensor0S_eq_card g basis
-    (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv
-  rw [Fintype.card_fin, show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at hcard
-  have hz : metricCovDerivNorm 0 g gRef x = Real.sqrt (normSq0S gRef x 2 (metricTensor0S g x)) := by
-    change Real.sqrt (normSq0S gRef x 2 (metricTensorField g x)) = _
-    have heq : metricTensorField g x = metricTensor0S g x := by
-      ext v
-      rw [metricTensorField_apply, metricTensor0S_apply]
-    rw [heq]
-  rw [hz]
-  simpa only [hcard] using hc
 
 theorem exists_uniform_closed_initial_metric_bounds {D : RealTimeInterval}
     (T : ℝ) (hT : 0 ≤ T) (hreg : Ioo 0 T ⊆ D.regular)
@@ -76,8 +51,10 @@ theorem exists_uniform_closed_initial_metric_bounds {D : RealTimeInterval}
     | _ N ih =>
       by_cases hN : N = 0
       · subst N
-        exact ⟨Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E), by positivity,
-          fun S hS t ht x => zero_norm_bound _ _ Λ hΛ (hS.2.2.1 t ht) x⟩
+        exact ⟨Λ * Real.sqrt (Module.finrank ℝ E), by positivity,
+          fun S hS t ht x =>
+            covNorm0_le (I := I) (S.base.metric t) (S.base.metric 0) x hΛ
+              (fun v => (metricUniformEquivalentOn_symm (hS.2.2.1 t ht)).2 x (mem_univ x) v)⟩
       · let Cg := fun r => if hr : r < N then (ih r hr).choose else 0
         have hCg (r : ℕ) (hr : r < N) : 0 ≤ Cg r ∧
             ∀ S : SolutionOn (I := I) (M := M) D, Good S →

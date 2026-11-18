@@ -45,15 +45,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (RoundCompone
 
 universe u v
 
-theorem admitsConstantPositiveSectionalCurvature_of_positiveComponent_sphere
-    (M : ConnectedClosedOrientedManifold.{u} 3)
-    {F : PartialDiffeomorph (𝓡 3) ThreeModel
-      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) M.Carrier ∞}
-    (source_eq : F.source = Set.univ) (target_eq : F.target = Set.univ) :
-    admitsConstantPositiveSectionalCurvature (I := ThreeModel) (M := M.Carrier) :=
-  admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree M
-    (diffeomorphOfPartialDiffeomorphUniv F source_eq target_eq).symm
-
 theorem componentwisePositiveCurvatureOrSphereProduct_of_componentwiseRoundOrSphereProduct
     (D : ClosedOrientedManifold.{u} 3)
     (h : ∀ C : ConnectedComponents D.Carrier,

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 
@@ -111,18 +112,6 @@ theorem iteratedCovGrad_comp_normSq_eq
         (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
   rw [iteratedCovGrad_comp_norm_rs (I := I) (M := M) (r := r) g s l m S]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r (s + 1) j
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2) ≤
-      ∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
-  exact sum_iteratedCovGrad_covGrad_le_four_jet (I := I) (M := M) g r s S
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in

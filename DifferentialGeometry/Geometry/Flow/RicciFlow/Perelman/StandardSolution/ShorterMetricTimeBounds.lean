@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.ClosedIntervalLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricJetBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
 @[expose] public section
 
@@ -60,8 +61,10 @@ private theorem exists_shorter_spatial_bounds (T Λ : ℝ) (hΛ : 1 ≤ Λ)
     | _ N ih =>
       by_cases hN : N = 0
       · subst N
-        exact ⟨Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E), by positivity,
-          fun D θ _ _ _ S hS t ht x => zero_norm_bound _ _ Λ hΛ (hS.2.2.1 t ht) x⟩
+        exact ⟨Λ * Real.sqrt (Module.finrank ℝ E), by positivity,
+          fun D θ _ _ _ S hS t ht x =>
+            covNorm0_le (I := I) (S.base.metric t) (S.base.metric 0) x hΛ
+              (fun v => (metricUniformEquivalentOn_symm (hS.2.2.1 t ht)).2 x (mem_univ x) v)⟩
       · let Cg := fun r => if hr : r < N then (ih r hr).choose else 0
         have hCg (r : ℕ) (hr : r < N) : 0 ≤ Cg r ∧
             ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →

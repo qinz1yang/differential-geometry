@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciFamilyRegularity
 public import DifferentialGeometry.Analysis.Matrix.ContDiff
+public import DifferentialGeometry.Geometry.Metric.Family.ChartGramSmoothness
 
 @[expose] public section
 
@@ -35,30 +36,6 @@ private theorem matrixInverseEntry_contDiffOn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem cartesianInverseMetric_contDiffOn
-    (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
-    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (fun p : ℝ × E => chartInvGramMatrix (g p.1) p.2 p.2 i j)
-      (K ×ˢ (univ : Set E)) := by
-  let A : ℝ × E → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun p => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := 𝓘(ℝ, E)) (g p.1) p.2 p.2
-  have hA : ∀ a b, ContDiffOn ℝ ∞ (fun p => A p a b) (K ×ˢ (univ : Set E)) := by
-    intro a b
-    have hpair := (hg.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a))).clm_apply
-      (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b))
-    apply hpair.congr
-    intro p _
-    simp only [A, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, TangentBundle.symmL_model_space]
-    rfl
-  have hdet : ∀ p ∈ K ×ˢ (univ : Set E), (A p).det ≠ 0 := by
-    intro p _
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) p.2
-      (FiberBundle.mem_baseSet_trivializationAt' p.2))
-  have hfull := DifferentialGeometry.Analysis.contDiffOn_matrix_inv_of_det_ne_zero hA hdet
-  change ContDiffOn ℝ ∞ (fun p : ℝ × E => (A p)⁻¹ i j) (K ×ˢ (univ : Set E))
-  exact (contDiffOn_pi.mp (contDiffOn_pi.mp hfull i) j)
-
 theorem scalarFamily_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
@@ -71,7 +48,7 @@ theorem scalarFamily_contDiffOn
           cartesianRicciFamily g p (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))
       (K ×ˢ (univ : Set E)) := by
     refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
-    exact (cartesianInverseMetric_contDiffOn g K hg i j).mul
+    exact (DifferentialGeometry.Geometry.Metric.cartesianInverseMetric_contDiffOn g K hg i j).mul
       ((hRic.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))).clm_apply
         (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)))
   apply hsum.congr

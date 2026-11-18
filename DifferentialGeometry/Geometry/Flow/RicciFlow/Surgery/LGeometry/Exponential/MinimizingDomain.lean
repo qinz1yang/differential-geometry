@@ -24,13 +24,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 variable {H : ObservedHistory.{u}}
 
-theorem setLIntegral_eq_zero_of_forall_mem_eq_zero {X : Type*} [MeasurableSpace X]
-    (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} (hf : ∀ x ∈ s, f x = 0) :
-    ∫⁻ x in s, f x ∂μ = 0 := by
-  have h := MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ
-    (s := ∅) (t := s) (f := f) (empty_subset s) (fun x hx => hf x hx.1)
-  simpa using h
-
 variable (H) in
 def historyLCurve {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) (T v : ℝ)
     (p : (H.stage last).Carrier) (Z : H.historyLExpDomain hle T v p) :

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
+public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
 
 @[expose] public section
 
@@ -13,32 +13,6 @@ open Bundle Manifold Set
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.Geometry.Curvature
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-  [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
-    {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet 2 J (fun t x => metricTensorField (g t) x))
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn
-      (fun q : ℝ × M => chartGramMatrix (g q.1) α q.2 i j)
-      (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-  let A : ℝ → (x : M) → Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) 2 x := fun t x => metricTensorField (g t) x
-  have hA : tensor0SFamilyContinuousOnSet 2 J A := hg
-  have h := DifferentialGeometry.Geometry.continuousOn_chartGramMatrix_of_tensor0SFamily
-    (I := I) (M := M) (A := A) hA α i j
-  refine h.congr ?_
-  intro q _
-  simp only [A, metricTensorField_apply, chartGramMatrix_apply]
-  congr 1
-
-end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.SolutionOn
 

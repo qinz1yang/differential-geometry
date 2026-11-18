@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Topology.Compactness.Connected
 
 @[expose] public section
 
@@ -33,9 +34,6 @@ variable {E H M : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance componentBallSigmaCompact (p : M) :
-    SigmaCompactSpace (connectedComponentOpen (I := I) p) :=
-  (isClosed_connectedComponent (x := p)).sigmaCompactSpace
 
 theorem isSolutionOn_restrict_connCompOpen
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S) (p : M) :
