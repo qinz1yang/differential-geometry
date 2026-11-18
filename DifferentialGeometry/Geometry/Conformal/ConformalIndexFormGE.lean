@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 public import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
@@ -20,23 +21,10 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Analysis
 
-theorem hasDerivAt_norm_curve {a : ℝ → ℂ} {b : ℂ} {s : ℝ} (ha : HasDerivAt a b s)
-    (h : a s ≠ 0) : HasDerivAt (fun t => ‖a t‖) (inner ℝ (a s) b / ‖a s‖) s := by
-  have h1 := ha.norm_sq
-  have hn : ‖a s‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.2 h)
-  have h2 := h1.sqrt hn
-  have h3 : (fun t => √(‖a t‖ ^ 2)) = fun t => ‖a t‖ := by
-    funext t
-    exact Real.sqrt_sq (norm_nonneg _)
-  rw [h3] at h2
-  refine h2.congr_deriv ?_
-  rw [Real.sqrt_sq (norm_nonneg _)]
-  have : ‖a s‖ ≠ 0 := norm_ne_zero_iff.2 h
-  field_simp
-
 theorem hasDerivAt_nuVec {a : ℝ → ℂ} {b : ℂ} {s : ℝ} (ha : HasDerivAt a b s)
     (h : a s ≠ 0) : HasDerivAt (fun t => nuVec (a t)) (nuDeriv (a s) b) s := by
-  have hn := hasDerivAt_norm_curve ha h
+  have hn : HasDerivAt (fun t => ‖a t‖) (inner ℝ (a s) b / ‖a s‖) s := by
+    simpa only [sub_zero] using (HasDerivAt.norm_sub (q := (0 : ℂ)) ha h)
   have hne : ‖a s‖ ≠ 0 := norm_ne_zero_iff.2 h
   exact (hn.inv hne).smul (ha.const_mul Complex.I)
 
@@ -144,7 +132,9 @@ theorem hasDerivAt_potZ {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : �
       (((hc.differentiable (by norm_num)) s).hasDerivAt)
   have hG := hg.clm_apply ha
   have hf2 := (hasDerivAt_fTil hρ hρpos hc hφ s).pow 2
-  have hn := hasDerivAt_norm_curve ha (hreg s)
+  have hn : HasDerivAt (fun t => ‖deriv c t‖)
+      (inner ℝ (deriv c s) (deriv (deriv c) s) / ‖deriv c s‖) s := by
+    simpa only [sub_zero] using (HasDerivAt.norm_sub (q := (0 : ℂ)) ha (hreg s))
   have hne : ‖deriv c s‖ ≠ 0 := norm_ne_zero_iff.2 (hreg s)
   refine ((hG.mul hf2).div hn hne).congr_deriv ?_
   simp only [Pi.mul_apply, Pi.pow_apply, fTil, Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
