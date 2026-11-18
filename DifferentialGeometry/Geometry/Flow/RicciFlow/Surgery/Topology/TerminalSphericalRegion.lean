@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBarrierComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.DisjointBarrierRegion
+public import DifferentialGeometry.Geometry.Neck.DisjointBarrierRegion
 public import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar
 public import DifferentialGeometry.Geometry.Neck.BoundaryAtlas
 
