@@ -159,6 +159,10 @@ theorem finrank_prod_euclidean_one_eq_euclidean_three : Module.finrank ℝ
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
   simp [Module.finrank_prod]
 
+theorem finrank_euclidean_three_sub_one :
+    Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ = 2 := by
+  rw [finrank_euclideanSpace_fin, Module.finrank_self]
+
 theorem exists_family_linearMap_finrank_ne_two_not_constant :
     ∃ A : ℝ → (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ),
       (∀ t : ℝ, Module.finrank ℝ (A t).range ≠ 2) ∧

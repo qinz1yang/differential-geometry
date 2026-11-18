@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrd
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Mod
 
 theorem finrank_splittingSurfaceModel_eq :
     Module.finrank ℝ P = Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by
-  rw [Module.finrank_fin_fun, finrank_euclidean_three_sub_one, finrank_euclideanSpace_fin]
+  rw [Module.finrank_fin_fun, DifferentialGeometry.Analysis.finrank_euclidean_three_sub_one, finrank_euclideanSpace_fin]
 
 def splittingSurfaceModelEquiv : P ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ContinuousLinearEquiv.ofFinrankEq finrank_splittingSurfaceModel_eq

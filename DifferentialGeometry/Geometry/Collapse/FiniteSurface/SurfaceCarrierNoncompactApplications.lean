@@ -49,7 +49,7 @@ theorem surfaceFactor_smoothCarrier_of_finite_limit_noncompact {N W : Type u} [M
   have hsec' : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x),
       0 ≤ (finiteMetricReindex K hK G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨S, mS, cS, iS, hc, hconn, φ, -, -, -, ⟨ψ, -⟩, κ, -, hsecS, hR, -⟩ :=
-    surfaceFactor_smoothCarrier_noncompact (finiteMetricReindex K hK G) (two_le_finiteOrderReindex K hK)
+    surfaceFactor_smoothCarrier_noncompact (finiteMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
       (finiteMetricReindex_enorm K hK G) hsec' e
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨ψ⟩, κ, hsecS, hR⟩
 

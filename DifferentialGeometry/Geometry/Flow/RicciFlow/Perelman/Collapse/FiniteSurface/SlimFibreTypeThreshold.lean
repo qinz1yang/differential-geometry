@@ -109,7 +109,7 @@ theorem slimChart_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤
     rw [hpt i]
     exact hi
   obtain ⟨S, mS, cS, iS, -, hconnS, -, htype, hev⟩ :=
-    exists_sphere_or_torus_eventually_slimChart_zeroLevel (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK4)
+    exists_sphere_or_torus_eventually_slimChart_zeroLevel (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK4)
       (finiteMetricReindex K hK4 G) (finiteMetricReindex_enorm K hK4 G)
       (fun x v w => hsecG x v w) oN (fun i => g (φ i)) (fun i => hEnorm (φ i))
       (fun i => hmetric (φ i)) (by omega : 2 ≤ K) q j hexh

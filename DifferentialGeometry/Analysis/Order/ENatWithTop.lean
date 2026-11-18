@@ -22,4 +22,7 @@ theorem withTop_natCast_add_one (k : ℕ) : (((k : ℕ∞) : ℕ∞ω) + 1) = ((
   push_cast
   rfl
 
+theorem two_le_natCast_sub_two_enat (K : ℕ) (hK : 4 ≤ K) : (2 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by
+  exact_mod_cast (show 2 ≤ K - 2 by omega)
+
 end DifferentialGeometry.Analysis

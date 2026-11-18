@@ -48,7 +48,7 @@ theorem surfaceFactor_smoothCarrier_of_finite_limit {N W : Type u} [MetricSpace 
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   obtain ⟨S, mS, cS, iS, hc, hconn, φ, -, -, κ, -, hκ, hor⟩ :=
-    surfaceFactor_smoothCarrier (finiteMetricReindex K hK G) (two_le_finiteOrderReindex K hK)
+    surfaceFactor_smoothCarrier (finiteMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
       (finiteMetricReindex_enorm K hK G) (fun x v w => hsec x v w) hD e
   exact ⟨S, mS, cS, iS, hc, hconn, ⟨φ⟩, κ, hκ, hor⟩
 

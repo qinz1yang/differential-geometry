@@ -137,20 +137,20 @@ theorem exists_finite_model_line_splitting_factor
           TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) := ⟨G.toRiemannianMetric⟩
         letI : IsRiemannianManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N := hRiem
         letI := splittingFactorChartedSpace (finiteOrderMetricReindex K hK G)
-          (two_le_finiteOrderReindex K hK) (finiteOrderMetricReindex_enorm K hK G) e
+          (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e
         letI := splittingFactor_isManifold_one (finiteOrderMetricReindex K hK G)
-          (two_le_finiteOrderReindex K hK) (finiteOrderMetricReindex_enorm K hK G) e
+          (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e
         CompleteSpace {x : N // (e x).fst = 0} ∧
         (∀ (z : {x : N // (e x).fst = 0})
           (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
             Module.finrank ℝ ℝ) → ℝ) z),
-          0 ≤ (inducedMetric (finiteOrderMetricReindex K hK G) (two_le_finiteOrderReindex K hK)
+          0 ≤ (inducedMetric (finiteOrderMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
             (finiteOrderMetricReindex_enorm K hK G) e).sectionalCurvature z v w) ∧
         ContMDiff ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) -
             Module.finrank ℝ ℝ) → ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
           ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 2)
           (splittingProductDiffeomorph (finiteOrderMetricReindex K hK G)
-            (two_le_finiteOrderReindex K hK) (finiteOrderMetricReindex_enorm K hK G) e) := by
+            (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK) (finiteOrderMetricReindex_enorm K hK G) e) := by
   obtain ⟨-, -, N, mN, cN, hMN, G, -, -, hprop, hRiem, -, -, -, -, -, -, -, -, W, m, -, -, -, -,
       e, -, -, -, -, -, hcZ, hsecZ, hΨ, -, -, -⟩ :=
     exists_finite_model_exact_splitting n K hn hK hr hv A hA g hmetric p hvol hcurv hη hL hsec Φ hδ

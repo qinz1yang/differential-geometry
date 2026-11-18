@@ -43,7 +43,7 @@ theorem surfaceFactor_sphere_or_flat_torus_of_finite_limit {N W : Type u} [Metri
   let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) N := hRiem
   obtain ⟨S, mS, cS, iS, hc, hconn, ho, φ, -, -, κ, -, -, htype⟩ :=
-    surfaceFactor_smoothCarrier_oriented (finiteMetricReindex K hK G) (two_le_finiteOrderReindex K hK)
+    surfaceFactor_smoothCarrier_oriented (finiteMetricReindex K hK G) (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK)
       (finiteMetricReindex_enorm K hK G) hsec oN hD e
   exact ⟨S, mS, cS, iS, hc, hconn, ho, ⟨φ⟩, Or.imp id And.left htype⟩
 

@@ -144,7 +144,7 @@ theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) 
     rw [hpt i]
     exact hi
   have he0 : (e q).fst = 0 := by rw [he]; rfl
-  obtain ⟨V, hVdir, hdt, hev⟩ := eventually_slimChart_model_embedding (DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK4)
+  obtain ⟨V, hVdir, hdt, hev⟩ := eventually_slimChart_model_embedding (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK4)
     (finiteMetricReindex K hK4 G) (finiteMetricReindex_enorm K hK4 G) (fun i => g (φ i))
     (fun i => hEnorm (φ i)) (fun i => hmetric (φ i)) (by omega : 2 ≤ K) q j hexh
     (fun x L hL hLt => (hconv x L hL hLt).mono_order (by omega)) hdist hcover e hΔ hσ hσ1 hDW

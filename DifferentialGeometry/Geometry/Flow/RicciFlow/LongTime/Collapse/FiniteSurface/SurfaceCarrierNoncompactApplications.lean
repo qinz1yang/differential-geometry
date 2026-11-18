@@ -59,7 +59,7 @@ theorem surfaceFactor_edge_model_disks_of_finite_limit_noncompact {N W : Type u}
       0 ≤ (finiteMetricReindex K hK4 G).sectionalCurvature x v w := fun x v w => hsec x v w
   obtain ⟨S, mS, cS, iS, hc, hconn, ⟨o⟩, φ, -, -, -, ⟨ψ, -⟩, κ, -, hsecS, hR, hnormS⟩ :=
     surfaceFactor_smoothCarrier_oriented_noncompact (finiteMetricReindex K hK4 G)
-      (two_le_finiteOrderReindex K hK4) (finiteMetricReindex_enorm K hK4 G) hsec' oN e
+      (DifferentialGeometry.Analysis.two_le_natCast_sub_two_enat K hK4) (finiteMetricReindex_enorm K hK4 G) hsec' oN e
   let _ : RiemannianBundle (fun x : S => TangentSpace (𝓡 2) x) := ⟨κ.toRiemannianMetric⟩
   have _ : IsRiemannianManifold (𝓡 2) S := hR
   let κ' : ContMDiffRiemannianMetric (𝓡 2) ((((K - 2 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E2
