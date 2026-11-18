@@ -106,7 +106,7 @@ theorem exists_past_seed_core_traces
   have hcompare (x : U) (z : TangentSpace ThreeModel x) :
       (S.base.metric t).inner x z z ≤
         L ^ 2 * (localPullMetric g (f j) (hf j)).inner x z z := by
-    have hh := metricEquiv_Icc S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
       (metricPDE_Icc S hS (Icc_subset_Icc ha0a le_rfl) (Ioo_subset_Ioo ha0a le_rfl))
       (fun s hs x z => hRic s ⟨le_trans (show (a0 : ℝ) ≤ a from ha0a) hs.1, hs.2⟩ x z)
       t ⟨hat, le_rfl⟩ x z

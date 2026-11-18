@@ -88,7 +88,7 @@ private theorem capture_terminal_quarter
   have hcompare (z : U) (w : TangentSpace ThreeModel z) :
       (S.base.metric t).inner z w w ≤
         L ^ 2 * (localPullMetric (H.stageMetric (H.activeStage a) a) f hf).inner z w w := by
-    have hh := metricEquiv_Icc S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
       (metricPDE_Icc S hS (Icc_subset_Icc hSeedA' le_rfl) (Ioo_subset_Ioo hSeedA' le_rfl))
       (fun s hs z w => hRic s ⟨hSeedA'.trans hs.1, hs.2⟩ z w)
       t ⟨hat, le_rfl⟩ z w

@@ -44,7 +44,7 @@ theorem PartialStandardSolution.metric_comparison_closed (S : PartialStandardSol
   have hric : ∀ s ∈ Icc 0 θ, ∀ (y : UniformMetricComparison.E3) (u : TangentSpace (𝓡 3) y),
       |ricciTensor (S.metric s) y u u| ≤ (9 * K) * (S.metric s).inner y u u :=
     fun s hs y u => S.ricci_quadratic_bound hK y (hRm s hs y) u
-  have h := metricEquiv_Icc S.metric hpde hric t ht x v
+  have h := metric_equiv_Icc_of_abs_ricciTensor_le S.metric hpde hric t ht x v
   simpa only [S.initial, sub_zero, show (2 : ℝ) * (9 * K) = 18 * K by ring] using h
 
 theorem uniformStandardLifetime_metricComparison (θ : ℝ) (hθ : 0 ≤ θ)

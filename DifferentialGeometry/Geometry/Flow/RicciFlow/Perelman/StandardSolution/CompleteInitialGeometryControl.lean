@@ -101,7 +101,7 @@ private theorem initialFan_metric_comparison_closed
         fun s hs ↦ ⟨hs.1, hs.2.trans hτT.le⟩
       have hpde := metricPDE_Icc (I := I) S hS (hsub.trans hslab)
         (fun s hs ↦ hregular ⟨hs.1, hs.2.trans hτT⟩)
-      have hh := metricEquiv_Icc (I := I) S.base.metric hpde
+      have hh := metric_equiv_Icc_of_abs_ricciTensor_le (I := I) S.base.metric hpde
         (fun s hs y w ↦ hRic s (hsub hs) y w) r ⟨hr.1, hrτ⟩ x v
       simp only [sub_zero] at hh
       have hscale : 2 * Q * r ≤ 2 * Q * α :=

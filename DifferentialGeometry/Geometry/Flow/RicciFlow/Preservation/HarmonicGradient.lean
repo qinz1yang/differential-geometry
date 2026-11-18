@@ -99,7 +99,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
     linarith only [hbochner, hnonneg]
   let L := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K
   have hL : 0 ≤ L := by dsimp [L]; positivity
-  have heq := metricEquiv_Icc S.base.metric
+  have heq := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
     (metricPDE_Icc S hS hslab (Ioo_subset_Icc_self.trans hreg))
     (fun t ht x v => ricci_quadratic_form_bound_of_solution_curvature_bound S x v (hcurv t ht x))
   have hbound (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) : N t x ≤ Real.exp (2 * L * T) * c := by

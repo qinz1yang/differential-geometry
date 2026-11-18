@@ -261,7 +261,7 @@ private theorem original_initial_measure_le_evolved
         k * (S.base.metric s).inner z v v := by
     intro s hs z v
     exact ricci_quadratic_form_bound_of_solution_curvature_bound S z v (hRm s hs z)
-  have hequiv := metricEquiv_Icc S.base.metric
+  have hequiv := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
     (metricPDE_Icc S hS hcarrier (fun _ ht ↦ hreg ⟨ht.1, ht.2.le⟩)) hric
   have hcomp : ∀ z : M, ∀ v : TangentSpace I z,
       (S.base.metric 0).inner z v v ≤

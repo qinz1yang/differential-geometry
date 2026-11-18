@@ -41,7 +41,7 @@ private theorem closed_comparison {D : RealTimeInterval}
       MetricUniformEquivalentOn univ g₀ (S.base.metric t) Λ := by
     refine ⟨hΛ, ?_⟩
     intro x _ v
-    have hh := metricEquiv_Icc S.base.metric
+    have hh := metric_equiv_Icc_of_abs_ricciTensor_le S.base.metric
       (fun s hs y u w => (hpde s hs y u w).mono Icc_subset_Ici_self) hric t ht x v
     rw [hzero] at hh
     simp only [sub_zero, show (2 : ℝ) * (9 * K) = 18 * K by ring] at hh

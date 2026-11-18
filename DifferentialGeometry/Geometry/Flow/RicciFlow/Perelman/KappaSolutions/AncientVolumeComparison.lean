@@ -130,7 +130,7 @@ theorem exists_ancientKappa_metric_inner_le_exp
         K * (F.S.base.metric r).inner y w w :=
     fun r hr y w => ricci_quadratic_form_bound_of_solution_curvature_bound F.S y w
       (hB r (hslab hr) y)
-  have hpair := (metricEquiv_Icc F.S.base.metric hpde hric t ⟨hst, le_rfl⟩ x v).1
+  have hpair := (metric_equiv_Icc_of_abs_ricciTensor_le F.S.base.metric hpde hric t ⟨hst, le_rfl⟩ x v).1
   calc
     (F.S.base.metric s).inner x v v =
         Real.exp (2 * K * (t - s)) *

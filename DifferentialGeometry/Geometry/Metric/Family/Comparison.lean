@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 @[expose] public section
 
@@ -144,5 +145,111 @@ theorem inner_le_exp_mul_of_ricci_lower_bound
   intro q hq
   have hlow := hRic q hq x u
   linarith
+
+section
+
+variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
+
+private theorem metric_deriv_bound
+    (g : ℝ → SmoothRiemannianMetric I M) {a b K : ℝ}
+    (hpde : ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      HasDerivWithinAt (fun u => (g u).inner x v v)
+        (-2 * ricciTensor (g r) x v v) (Icc a b) r)
+    (hric : ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      |ricciTensor (g r) x v v| ≤ K * (g r).inner x v v) :
+    ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      ∃ d : ℝ, HasDerivWithinAt (fun u => (g u).inner x v v) d (Icc a b) r ∧
+        |d| ≤ (2 * K) * (g r).inner x v v := by
+  intro r hr x v
+  refine ⟨_, hpde r hr x v, ?_⟩
+  rw [abs_mul, abs_neg, abs_two]
+  calc
+    2 * |ricciTensor (g r) x v v| ≤ 2 * (K * (g r).inner x v v) :=
+      mul_le_mul_of_nonneg_left (hric r hr x v) (by norm_num)
+    _ = (2 * K) * (g r).inner x v v := by ring
+
+private theorem metric_pair_Icc
+    (g : ℝ → SmoothRiemannianMetric I M)
+    {a b K s t : ℝ}
+    (hpde : ∀ r ∈ Icc a b, ∀ x : M,
+      ∀ v w : TangentSpace I x,
+        HasDerivWithinAt (fun u : ℝ ↦ (g u).inner x v w)
+          ((-2 : ℝ) * ricciTensor (I := I) (g r) x v w)
+          (Icc a b) r)
+    (hric : ∀ r ∈ Icc a b, ∀ x : M,
+      ∀ v : TangentSpace I x,
+        |ricciTensor (I := I) (g r) x v v| ≤
+          K * (g r).inner x v v)
+    (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
+    (x : M) (v : TangentSpace I x) :
+    Real.exp (-(2 * K * |s - t|)) * (g t).inner x v v ≤
+        (g s).inner x v v ∧
+      (g s).inner x v v ≤
+        Real.exp (2 * K * |s - t|) * (g t).inner x v v := by
+  have hd := metric_deriv_bound g (fun r hr x v => hpde r hr x v v) hric
+  have hst := inner_le_exp_mul_inner_of_abs_deriv_le g x v (fun r hr => hd r hr x v) hs ht
+  have hts := inner_le_exp_mul_inner_of_abs_deriv_le g x v (fun r hr => hd r hr x v) ht hs
+  rw [abs_sub_comm t s] at hts
+  refine ⟨?_, hst⟩
+  calc
+    Real.exp (-(2 * K * |s - t|)) * (g t).inner x v v ≤
+        Real.exp (-(2 * K * |s - t|)) *
+          (Real.exp (2 * K * |s - t|) * (g s).inner x v v) :=
+      mul_le_mul_of_nonneg_left hts (Real.exp_pos _).le
+    _ = (g s).inner x v v := by
+      rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
+
+theorem metric_equiv_Icc_of_abs_ricciTensor_le
+    (g : ℝ → SmoothRiemannianMetric I M)
+    {a b K : ℝ}
+    (hpde : ∀ t ∈ Icc a b, ∀ x : M,
+      ∀ v w : TangentSpace I x,
+        HasDerivWithinAt (fun s : ℝ ↦ (g s).inner x v w)
+          ((-2 : ℝ) * ricciTensor (I := I) (g t) x v w)
+          (Icc a b) t)
+    (hric : ∀ t ∈ Icc a b, ∀ x : M,
+      ∀ v : TangentSpace I x,
+        |ricciTensor (I := I) (g t) x v v| ≤
+          K * (g t).inner x v v) :
+    ∀ s ∈ Icc a b, ∀ x : M,
+      ∀ v : TangentSpace I x,
+        Real.exp (-(2 * K * (s - a))) * (g a).inner x v v ≤
+            (g s).inner x v v ∧
+          (g s).inner x v v ≤
+            Real.exp (2 * K * (s - a)) * (g a).inner x v v := by
+  intro s hs x v
+  have ha : a ∈ Icc a b := ⟨le_rfl, hs.1.trans hs.2⟩
+  simpa only [abs_of_nonneg (sub_nonneg.mpr hs.1)] using
+    metric_pair_Icc g hpde hric hs ha x v
+
+theorem riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le
+    (g : ℝ → SmoothRiemannianMetric I M) {a b K s t : ℝ}
+    (hpde : ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      HasDerivWithinAt (fun u => (g u).inner x v v)
+        (-2 * ricciTensor (g r) x v v) (Icc a b) r)
+    (hric : ∀ r ∈ Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
+      |ricciTensor (g r) x v v| ≤ K * (g r).inner x v v)
+    (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (x y : M) :
+    ENNReal.ofReal (Real.exp (-K * |s - t|)) * riemannianEDistOf (g t) x y ≤
+        riemannianEDistOf (g s) x y ∧
+      riemannianEDistOf (g s) x y ≤
+        ENNReal.ofReal (Real.exp (K * |s - t|)) * riemannianEDistOf (g t) x y := by
+  have hd := metric_deriv_bound g hpde hric
+  have hst := riemannianEDistOf_le_exp_mul_of_abs_deriv_le g hd hs ht x y
+  have hts := riemannianEDistOf_le_exp_mul_of_abs_deriv_le g hd ht hs x y
+  rw [show 2 * K / 2 = K by ring] at hst hts
+  rw [abs_sub_comm t s] at hts
+  refine ⟨?_, hst⟩
+  calc
+    ENNReal.ofReal (Real.exp (-K * |s - t|)) * riemannianEDistOf (g t) x y ≤
+        ENNReal.ofReal (Real.exp (-K * |s - t|)) *
+          (ENNReal.ofReal (Real.exp (K * |s - t|)) * riemannianEDistOf (g s) x y) :=
+      mul_le_mul' le_rfl hts
+    _ = riemannianEDistOf (g s) x y := by
+      rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add,
+        show -K * |s - t| + K * |s - t| = 0 by ring,
+        Real.exp_zero, ENNReal.ofReal_one, one_mul]
+
+end
 
 end DifferentialGeometry

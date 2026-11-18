@@ -123,7 +123,7 @@ theorem exists_uniform_metric_first_order_bound_on_slab
         intro t ht
         refine ⟨hLambda, ?_⟩
         intro x hx v
-        have hpair := metricEquiv_Icc (I := I) (fun s => S.base.metric s) hpde
+        have hpair := metric_equiv_Icc_of_abs_ricciTensor_le (I := I) (fun s => S.base.metric s) hpde
           (fun s hs y w => hric s ⟨hbuffer.le.trans hs.1, hs.2⟩ y w) t ht x v
         have htime : 0 ≤ t - alpha ∧ t - alpha ≤ b - alpha := by
           constructor <;> linarith [ht.1, ht.2]

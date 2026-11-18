@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
+public import DifferentialGeometry.Geometry.Metric.Family.Comparison
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
 @[expose] public section
@@ -114,58 +115,6 @@ theorem metric_inner_antitoneOn_of_ricci_nonnegative
     have hnonneg := hRic t (interior_subset ht) x v
     nlinarith
 
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [IsManifold I 1 M]
-  [SigmaCompactSpace M] in
-private theorem metric_deriv_bound
-    (g : ℝ → SmoothRiemannianMetric I M) {a b K : ℝ}
-    (hpde : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
-      HasDerivWithinAt (fun u => (g u).inner x v v)
-        (-2 * ricciTensor (g r) x v v) (Set.Icc a b) r)
-    (hric : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
-      |ricciTensor (g r) x v v| ≤ K * (g r).inner x v v) :
-    ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
-      ∃ d : ℝ, HasDerivWithinAt (fun u => (g u).inner x v v) d (Set.Icc a b) r ∧
-        |d| ≤ (2 * K) * (g r).inner x v v := by
-  intro r hr x v
-  refine ⟨_, hpde r hr x v, ?_⟩
-  rw [abs_mul, abs_neg, abs_two]
-  calc
-    2 * |ricciTensor (g r) x v v| ≤ 2 * (K * (g r).inner x v v) :=
-      mul_le_mul_of_nonneg_left (hric r hr x v) (by norm_num)
-    _ = (2 * K) * (g r).inner x v v := by ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M] in
-private theorem metric_pair_Icc
-    (g : Real → SmoothRiemannianMetric I M)
-    {a b K s t : Real}
-    (hpde : ∀ r ∈ Set.Icc a b, ∀ x : M,
-      ∀ v w : TangentSpace I x,
-        HasDerivWithinAt (fun u : Real ↦ (g u).inner x v w)
-          ((-2 : Real) * ricciTensor (I := I) (g r) x v w)
-          (Set.Icc a b) r)
-    (hric : ∀ r ∈ Set.Icc a b, ∀ x : M,
-      ∀ v : TangentSpace I x,
-        |ricciTensor (I := I) (g r) x v v| ≤
-          K * (g r).inner x v v)
-    (hs : s ∈ Set.Icc a b) (ht : t ∈ Set.Icc a b)
-    (x : M) (v : TangentSpace I x) :
-    Real.exp (-(2 * K * |s - t|)) * (g t).inner x v v ≤
-        (g s).inner x v v ∧
-      (g s).inner x v v ≤
-        Real.exp (2 * K * |s - t|) * (g t).inner x v v := by
-  have hd := metric_deriv_bound g (fun r hr x v => hpde r hr x v v) hric
-  have hst := inner_le_exp_mul_inner_of_abs_deriv_le g x v (fun r hr => hd r hr x v) hs ht
-  have hts := inner_le_exp_mul_inner_of_abs_deriv_le g x v (fun r hr => hd r hr x v) ht hs
-  rw [abs_sub_comm t s] at hts
-  refine ⟨?_, hst⟩
-  calc
-    Real.exp (-(2 * K * |s - t|)) * (g t).inner x v v ≤
-        Real.exp (-(2 * K * |s - t|)) *
-          (Real.exp (2 * K * |s - t|) * (g s).inner x v v) :=
-      mul_le_mul_of_nonneg_left hts (Real.exp_pos _).le
-    _ = (g s).inner x v v := by
-      rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
-
 omit [NeZero (Module.finrank ℝ E)]
   [CompleteSpace E]
   [IsManifold I 1 M]
@@ -222,63 +171,6 @@ theorem metricEquiv_Icc_on
       abs_of_nonneg (sub_nonneg.mpr hs.1)] at hmvt
     exact hmvt
   exact CheegerGromovCompactness.exp_bounds_of_abs_log_sub_le (hpos a) (hpos s) hlog
-
-omit [NeZero (Module.finrank ℝ E)]
-  [CompleteSpace E]
-  [IsManifold I 1 M]
-  [SigmaCompactSpace M] in
-theorem metricEquiv_Icc
-    (g : Real → SmoothRiemannianMetric I M)
-    {a b K : Real}
-    (hpde : ∀ t ∈ Set.Icc a b, ∀ x : M,
-      ∀ v w : TangentSpace I x,
-        HasDerivWithinAt (fun s : Real ↦ (g s).inner x v w)
-          ((-2 : Real) * ricciTensor (I := I) (g t) x v w)
-          (Set.Icc a b) t)
-    (hric : ∀ t ∈ Set.Icc a b, ∀ x : M,
-      ∀ v : TangentSpace I x,
-        |ricciTensor (I := I) (g t) x v v| ≤
-          K * (g t).inner x v v) :
-    ∀ s ∈ Set.Icc a b, ∀ x : M,
-      ∀ v : TangentSpace I x,
-        Real.exp (-(2 * K * (s - a))) * (g a).inner x v v ≤
-            (g s).inner x v v ∧
-          (g s).inner x v v ≤
-            Real.exp (2 * K * (s - a)) * (g a).inner x v v := by
-  intro s hs x v
-  have ha : a ∈ Set.Icc a b := ⟨le_rfl, hs.1.trans hs.2⟩
-  simpa only [abs_of_nonneg (sub_nonneg.mpr hs.1)] using
-    metric_pair_Icc g hpde hric hs ha x v
-
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [IsManifold I 1 M]
-  [SigmaCompactSpace M] in
-theorem riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le
-    (g : ℝ → SmoothRiemannianMetric I M) {a b K s t : ℝ}
-    (hpde : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
-      HasDerivWithinAt (fun u => (g u).inner x v v)
-        (-2 * ricciTensor (g r) x v v) (Set.Icc a b) r)
-    (hric : ∀ r ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,
-      |ricciTensor (g r) x v v| ≤ K * (g r).inner x v v)
-    (hs : s ∈ Set.Icc a b) (ht : t ∈ Set.Icc a b) (x y : M) :
-    ENNReal.ofReal (Real.exp (-K * |s - t|)) * riemannianEDistOf (g t) x y ≤
-        riemannianEDistOf (g s) x y ∧
-      riemannianEDistOf (g s) x y ≤
-        ENNReal.ofReal (Real.exp (K * |s - t|)) * riemannianEDistOf (g t) x y := by
-  have hd := metric_deriv_bound g hpde hric
-  have hst := riemannianEDistOf_le_exp_mul_of_abs_deriv_le g hd hs ht x y
-  have hts := riemannianEDistOf_le_exp_mul_of_abs_deriv_le g hd ht hs x y
-  rw [show 2 * K / 2 = K by ring] at hst hts
-  rw [abs_sub_comm t s] at hts
-  refine ⟨?_, hst⟩
-  calc
-    ENNReal.ofReal (Real.exp (-K * |s - t|)) * riemannianEDistOf (g t) x y ≤
-        ENNReal.ofReal (Real.exp (-K * |s - t|)) *
-          (ENNReal.ofReal (Real.exp (K * |s - t|)) * riemannianEDistOf (g s) x y) :=
-      mul_le_mul' le_rfl hts
-    _ = riemannianEDistOf (g s) x y := by
-      rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add,
-        show -K * |s - t| + K * |s - t| = 0 by ring,
-        Real.exp_zero, ENNReal.ofReal_one, one_mul]
 
 section
 
@@ -337,6 +229,13 @@ theorem edistCont_Icc
       (fun q ↦ Or.inl (ne_of_gt
         (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.2 (Real.exp_pos _)))))
       (fun _ ↦ Or.inr ENNReal.ofReal_ne_top)
+  have hderiv : ∀ r ∈ Set.Icc a b, ∀ y : M, ∀ v : TangentSpace I y,
+      ∃ d : ℝ, HasDerivWithinAt (fun u => (S.base.metric u).inner y v v) d (Set.Icc a b) r ∧
+        |d| ≤ (2 * K) * (S.base.metric r).inner y v v := by
+    intro r hr y v
+    refine ⟨_, hpde r hr y v v, ?_⟩
+    rw [abs_mul, abs_neg, abs_two, mul_assoc]
+    exact mul_le_mul_of_nonneg_left (hric r hr y v) (by norm_num)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
     (g := fun q : Real × M ↦
       ENNReal.ofReal (Real.sqrt (Real.exp (-A q))) * d₀ q)
@@ -352,17 +251,25 @@ theorem edistCont_Icc
       Real.exp_zero, Real.sqrt_one, ENNReal.ofReal_one, one_mul] using
       (hhi_mul.tendsto p).mono_left inf_le_left
   · filter_upwards [self_mem_nhdsWithin] with q hq
-    have hpair := metric_pair_Icc (I := I)
-      (fun r ↦ S.base.metric r) hpde hric hq.1 hp.1
-    exact le_edistOf_of_quad
+    refine le_edistOf_of_quad
       (I := I) (S.base.metric p.1) (S.base.metric q.1)
-      (Real.exp_pos _) (fun y v ↦ (hpair y v).1) O q.2
+      (Real.exp_pos _) (fun y v ↦ ?_) O q.2
+    have hts := inner_le_exp_mul_inner_of_abs_deriv_le (fun r => S.base.metric r) y v
+      (fun r hr => hderiv r hr y v) hp.1 hq.1
+    rw [abs_sub_comm p.1 q.1] at hts
+    calc
+      Real.exp (-(2 * K * |q.1 - p.1|)) * (S.base.metric p.1).inner y v v ≤
+          Real.exp (-(2 * K * |q.1 - p.1|)) *
+            (Real.exp (2 * K * |q.1 - p.1|) * (S.base.metric q.1).inner y v v) :=
+        mul_le_mul_of_nonneg_left hts (Real.exp_pos _).le
+      _ = (S.base.metric q.1).inner y v v := by
+        rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
   · filter_upwards [self_mem_nhdsWithin] with q hq
-    have hpair := metric_pair_Icc (I := I)
-      (fun r ↦ S.base.metric r) hpde hric hq.1 hp.1
     exact edistOf_le_of_quad
       (I := I) (S.base.metric p.1) (S.base.metric q.1)
-      (Real.exp_pos _) (fun y v ↦ (hpair y v).2) O q.2
+      (Real.exp_pos _) (fun y v ↦
+        inner_le_exp_mul_inner_of_abs_deriv_le (fun r => S.base.metric r) y v
+          (fun r hr => hderiv r hr y v) hq.1 hp.1) O q.2
 
 end
 
