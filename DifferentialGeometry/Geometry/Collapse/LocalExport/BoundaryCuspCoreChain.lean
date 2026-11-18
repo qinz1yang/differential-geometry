@@ -104,7 +104,8 @@ theorem row_chain
       BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar
         (chainBoundaryU C.E) (chainBoundaryV C.E)
         S.toBoundarySupplyCore.zeroBall :=
-  S.toBoundarySupplyCore.row_supply hu hεd hc₃0 hc₃ hBI hBFM hBD
+  row_of_separatedZeroBall S.collar S.boundaryCompletion S.scale S.charts S.geometricCases hu hεd hc₃0
+    hc₃ hBI hBFM hBD
 
 theorem cuspCore_disjoint_initialCores
     (h : S.boundaryCollar.toBoundaryCollar.BoundaryCuspCoreSpec (chainBoundaryU C.E)
@@ -136,7 +137,8 @@ theorem output_chain_initialCores
       (chainBoundaryU C.E) (chainBoundaryV C.E) ZC.core := by
   refine (S.boundaryCollar.toBoundaryCollar.cuspCore_row
     (cuspTolerance_le_thousandth _ _ _) hu hεd hc₃0 hc₃ hBI hBFM hBD ZC.core ?_).2
-  rcases S.toBoundarySupplyCore.geometric_alternative with hprod | ⟨hsep, hZ⟩
+  rcases geometric_alternative S.collar S.boundaryCompletion S.scale S.charts S.geometricCases with
+    hprod | ⟨hsep, hZ⟩
   · exact Or.inl hprod
   · refine Or.inr ⟨hsep, fun k i => ?_⟩
     obtain ⟨hk, hsub⟩ := ZC.core_subset_ball k

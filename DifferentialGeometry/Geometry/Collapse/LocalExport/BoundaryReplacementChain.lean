@@ -181,7 +181,7 @@ theorem edgeBlockV_eq_markerCLM {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCen
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.edgeB.centres := hj
-  unfold BoundarySupplyCore.edgeBlockV
+  unfold BoundarySupplyCore.edgeBlockV Collapse.edgeBlockV
   rw [dite_eq_left hj']
   rfl
 
@@ -334,7 +334,7 @@ theorem edgeBlockU_eq_vector {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentre
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.edgeB.centres := hj
-  unfold BoundarySupplyCore.edgeBlockU
+  unfold BoundarySupplyCore.edgeBlockU Collapse.edgeBlockU
   rw [dite_eq_left hj']
   rfl
 

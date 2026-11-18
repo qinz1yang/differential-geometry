@@ -135,12 +135,12 @@ theorem zeroBlock_original_eq_zero
   have hne : S.zeroTag k ≠ S.scaleTag := by
     intro h
     cases h
-  unfold BoundarySupplyCore.intSlotW
+  unfold BoundarySupplyCore.intSlotW BoundaryMap.intSlotW
   simp only [hne, ↓reduceIte]
   by_cases hyr : ∃ x : W.pieceInterior ⊤, x.val = y
   · obtain ⟨x, rfl⟩ := hyr
     rw [Subtype.val_injective.extend_apply]
-    rw [S.interiorMapOn_eq_cgpGlobalMap]
+    rw [Collapse.interiorMapOn_eq_cgpGlobalMap S.boundaryCompletion S.scale S.charts]
     exact globalBlockMap_zeroBlock_eq_zero_of_radius_div_lt_rho S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hT he k hy
   · rw [Function.extend_apply' _ _ _ (fun ⟨x, hx⟩ => hyr ⟨x, hx⟩)]
     rfl

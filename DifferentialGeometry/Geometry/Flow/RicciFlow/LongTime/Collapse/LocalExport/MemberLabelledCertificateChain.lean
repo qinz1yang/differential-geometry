@@ -72,7 +72,7 @@ theorem member_separated_to_labelled_certificate_of_chain {K : ℕ} {hK : 10 ≤
   have hb' : EW.early.b' < 1 / 1000000 := by
     refine lt_of_lt_of_le EW.early.b'_lt ?_
     exact one_div_le_one_div_of_le (by norm_num) (by nlinarith)
-  exact labelledCertificate_of_cuspComponents Sup
+  exact labelledCertificate_of_cuspComponents Sup.collar Sup.cuspEq
     (C.exists_rimProductDecompositionCertificate hβ2 hγ hd (by omega) mr.index hμ hτ hσc hbA hC hε0 hε
       hγc hγc1 hβc1 hεr he R.rd_pos R.toBoundaryRegisterOver.rd_lt_ten_thousandth
       rr.rd_mul (memberPremise hm) EW.θ_lt hΔ EW.early.Λ_pos.le hT EW.early.σs_pos.le

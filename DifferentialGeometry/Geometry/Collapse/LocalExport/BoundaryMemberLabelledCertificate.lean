@@ -30,21 +30,20 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
-  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ} {βd εN : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
-  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
-  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {δn : ℝ} {B : NearlyCuspidalBoundary W g K δn}
 
-theorem labelledCertificate_of_cuspComponents (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s
-    b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    (h : ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
+theorem labelledCertificate_of_cuspComponents
+    (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN))
+    (hcusp : P.cusp = B)
+    (h : ∃ Et : BoundaryTori W P.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i) :
+        ∀ i, range (Et.torusMap i) = P.cusp.component i) :
     ∃ Et : BoundaryTori W B.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = B.component i := by
-  rw [← S.cusp_eq]
+  rw [← hcusp]
   exact h
 
 attribute [local instance] BoundaryStandingSequence.conn
