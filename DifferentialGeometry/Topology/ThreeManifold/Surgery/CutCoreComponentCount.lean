@@ -110,20 +110,4 @@ theorem card_connectedComponents_core_le
 
 end TubeSystem
 
-namespace SmoothCutCapTransition
-
-universe u
-
-variable {P Q D N : OrientedThreeStage.{u}}
-
-theorem card_connectedComponents_core_le (X : SmoothCutCapTransition P Q D N) :
-    Nat.card (ConnectedComponents X.trace.tubes.core) ≤
-      Nat.card (ConnectedComponents P.Carrier) + Nat.card X.trace.tubes.Index := by
-  let _ := X.core_compact
-  let _ := X.core_locallyConnected
-  let _ : LocallyConnectedSpace P.Carrier := ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
-  exact X.trace.tubes.card_connectedComponents_core_le
-
-end SmoothCutCapTransition
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

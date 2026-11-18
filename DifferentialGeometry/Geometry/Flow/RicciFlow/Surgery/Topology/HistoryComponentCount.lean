@@ -40,7 +40,7 @@ theorem SmoothCutCapTransition.card_connectedComponents_output_add_discarded_le
     _ = Nat.card (ConnectedComponents X.trace.tubes.core) :=
       (Nat.card_congr X.trace.capping.componentEquiv).symm
     _ ≤ Nat.card (ConnectedComponents P.Carrier) + Nat.card X.trace.tubes.Index :=
-      X.card_connectedComponents_core_le
+      X.trace.tubes.card_connectedComponents_core_le
 
 theorem MetricCutCapEvent.one_le_card_cut_add_card_discarded
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
