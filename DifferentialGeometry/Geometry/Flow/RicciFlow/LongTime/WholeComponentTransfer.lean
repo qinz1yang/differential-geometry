@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Component
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -353,7 +354,7 @@ theorem wholeComponent_positive_transfer (E : MetricCutCapEvent P Q a s) {p : P.
     have hlim := le_of_tendsto_of_tendsto hu1.abs (hR.mul hu2.sqrt) hev
     exact hlim.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hC hQ.le) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
-  have hcmpn := (tendsto_nhdsLT_of_slab hv hvt).eventually (hcmp 2 δ hδ)
+  have hcmpn := (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually (hcmp 2 δ hδ)
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
       metricScalarAt (E.incoming.flow.base.metric (v n)) p :=
     hsc.eventually (eventually_ge_nhds (half_lt_self hQ))

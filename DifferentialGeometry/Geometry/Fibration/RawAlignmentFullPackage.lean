@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
@@ -26,12 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem single_mul_sub_clm_sub_single {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : F →L[ℝ] E1) (r a c : ℝ) (u : F) :
-    EuclideanSpace.single (0 : Fin 1) (r * a) - A u - EuclideanSpace.single 0 (r * c) =
-      EuclideanSpace.single 0 (r * (a - c)) - A u := by
-  rw [sub_right_comm, single_zero_sub, ← mul_sub]
 
 theorem exists_zero_distance_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -60,7 +55,7 @@ theorem exists_zero_distance_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀
   obtain ⟨A₀, hA₀, hal⟩ := hzero P.toLocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithZeroShell hΛ hΔ hLΛ he hT hν3
     hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   refine ⟨A₀, hA₀, fun x hx => ?_⟩
-  rw [single_mul_sub_clm_sub_single]
+  rw [EuclideanSpace.single_zero_mul_sub_clm_sub_single_zero_mul]
   exact hal x hx
 
 theorem exists_raw_alignment_parameters_all_markers {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
@@ -117,7 +112,7 @@ theorem exists_raw_alignment_parameters_all_markers {E₀ ν : ℝ} (hE : 0 < E�
   refine ⟨hc, hsl, hed, fun k hk hmeet => ?_⟩
   obtain ⟨A₀, hA₀, hal⟩ := hz k hk hmeet
   refine ⟨A₀, hA₀, fun x hx => ?_⟩
-  rw [single_mul_sub_clm_sub_single]
+  rw [EuclideanSpace.single_zero_mul_sub_clm_sub_single_zero_mul]
   exact hal x hx
 
 theorem exists_zero_difference_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :

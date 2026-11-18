@@ -58,7 +58,7 @@ theorem norm_tcpNetwork_le {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : �
     cgpEdgeH_mem_Icc (fun y => (edgeProfiles_mem_Icc y).2.2.2)
     hf.1 hg.1 hh.1 hc.1 hf.2 hg.2 hh.2 hc.2 edgeProfiles_support.1 tsupport_cgpEdgeH_subset
     s hs (fun j => EuclideanSpace.proj (some j)) (EuclideanSpace.proj none)
-    (fun j => norm_euclideanProj_le _) (norm_euclideanProj_le _) y
+    (fun j => EuclideanSpace.norm_euclideanProj_le _) (EuclideanSpace.norm_euclideanProj_le _) y
   exact hb.1
 
 theorem tcp_networkBlock_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ)

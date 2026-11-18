@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
       (Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)) := by
   have hKG : (univ : Set L) ⊆ G.source := hsrc ▸ subset_rfl
   choose B hB using fun (b : ℕ) (s : ℝ) =>
-    exists_tensor0SField_eq_partialPullback G isCompact_univ hKG (c.jet b s)
+    DifferentialGeometry.exists_tensor0SField_eq_partialPullback G isCompact_univ hKG (c.jet b s)
   exact
     { tower := B
       zero_eq := fun s y _ v => hB 0 s y (mem_univ y) v
@@ -492,7 +493,7 @@ theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Car
     exists_roundDelta (max 2 order) hC2 (half_pos hQ) hepsc
   have hgrad := E.gradient_bound_of_frequently hcross hv hvt hQ (by linarith : C2 ≤ C2out)
     (hfine.mono fun n ⟨W, _⟩ => W.gradient)
-  have hcmpn := (tendsto_nhdsLT_of_slab hv hvt).eventually (hcmp (max 2 order) δ hδ)
+  have hcmpn := (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually (hcmp (max 2 order) δ hδ)
   have hsc := E.scalar_tendsto_of_regularCrossing hcross hv hvt
   have hlow : ∀ᶠ n in atTop, metricScalarAt E.outputMetric q / 2 ≤
       metricScalarAt (E.incoming.flow.base.metric (v n)) p :=

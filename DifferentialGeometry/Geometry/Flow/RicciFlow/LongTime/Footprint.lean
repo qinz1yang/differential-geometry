@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
 public import DifferentialGeometry.Analysis.Order.Approximation
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -96,7 +97,7 @@ theorem nonempty_footprintData_of_terminalBall {E : MetricCutCapEvent P Q a s}
     rintro _ ⟨x, hx, rfl⟩
     exact hsurv hx
   exact nonempty_footprintData_of_crossing hη hC1 hC2 hm0 hm1 hk hcross U hK hUK hKold
-    v hv hvt hQ ((tendsto_nhdsLT_of_slab hv hvt).eventually
+    v hv hvt hQ ((tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually
       (E.eventually_footprint_of_terminalBall p hcross hc hQ hR hcpt))
 
 theorem isCompact_preimage_old (E : MetricCutCapEvent P Q a s) :

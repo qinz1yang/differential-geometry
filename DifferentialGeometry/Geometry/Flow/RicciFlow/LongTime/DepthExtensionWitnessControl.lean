@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -206,7 +207,7 @@ theorem exists_spatialCanonicalWitness_with_capTubeNeckChart_and_abs_deriv_le_of
   obtain ⟨N, hN⟩ := exists_shift_forall_of_eventually (hhalf.and (htime.and (hsmall.and
     (hclock.and (hpin.and (hcan.and (hacc.and (hord.and hrad))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift hφ N (fun h => ?_) htr
+  refine eventually_map_shiftSub hφ N (fun h => ?_) htr
   exact hC (fun n => K (n + N)) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
     (fun n => haT (n + N)) (fun n => hsT (n + N)) (fun n => has (n + N)) (fun n => pT (n + N))

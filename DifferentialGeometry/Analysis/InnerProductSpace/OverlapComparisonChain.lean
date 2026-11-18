@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
@@ -71,7 +72,7 @@ theorem norm_sub_comp_le_of_long_short_tests {T : Type*} [NormedAddCommGroup T]
               (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
         _ ≤ 1 * (1 * (1 + αG)) := by
             gcongr
-            · exact DifferentialGeometry.Geometry.Collapse.norm_euclideanProj_le i
+            · exact EuclideanSpace.norm_euclideanProj_le i
         _ = 1 + αG := by ring
     have hxi : |Ψ x i - ((A (u x)) i + b₀ i)| ≤ E := by
       refine le_trans (le_of_eq ?_) ((hcoord _ i).trans hx)

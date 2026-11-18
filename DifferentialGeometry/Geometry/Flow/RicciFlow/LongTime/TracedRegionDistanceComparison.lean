@@ -21,30 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-section Reindex
-
-theorem exists_shift_forall_of_eventually {P : ℕ → Prop} (h : ∀ᶠ n in atTop, P n) :
-    ∃ N : ℕ, ∀ m : ℕ, P (m + N) := by
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 h
-  exact ⟨N, fun m => hN (m + N) (Nat.le_add_left N m)⟩
-
-theorem strictMono_shiftSub {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) :
-    StrictMono (fun m => φ (m + N) - N) := by
-  intro a b hab
-  have h1 : a + N ≤ φ (a + N) := hφ.id_le (a + N)
-  have h2 : φ (a + N) < φ (b + N) := hφ (by omega)
-  change φ (a + N) - N < φ (b + N) - N
-  omega
-
-theorem eventually_map_of_shift {φ : ℕ → ℕ} (hφ : StrictMono φ) (N : ℕ) {P Q : ℕ → Prop}
-    (h : (∀ᶠ m in map (fun m => φ (m + N) - N) atTop, P (m + N)) →
-      ∀ᶠ m in map (fun m => φ (m + N) - N) atTop, Q (m + N))
-    (hP : ∀ᶠ n in map φ atTop, P n) : ∀ᶠ n in map φ atTop, Q n := by
-  rw [DifferentialGeometry.Analysis.Order.map_eq_map_shift hφ N] at hP ⊢
-  exact Filter.eventually_map.2 (h (Filter.eventually_map.1 hP))
-
-end Reindex
-
 section Main
 
 theorem traceDistance_le_seedDistance_add_of_tracedRegion :
@@ -116,7 +92,7 @@ theorem traceDistance_le_seedDistance_add_of_tracedRegion :
     (hhalf.and (htime.and (hsmall.and (hclock.and (hpin.and (hcan.and (hacc.and
     (hord.and hrad)))))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift hφ N (fun h => ?_) htr
+  refine eventually_map_shiftSub hφ N (fun h => ?_) htr
   exact hC (fun n => K (n + N)) (fun n => j (n + N)) (fun n => t (n + N)) (fun n => (hN n).1)
     (fun n => (hN n).2.1) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))

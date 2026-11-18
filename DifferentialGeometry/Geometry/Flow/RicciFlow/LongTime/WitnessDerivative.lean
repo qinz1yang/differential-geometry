@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -209,7 +210,7 @@ theorem canonicalWitness_and_derivative_bound_of_tracedRegion_finalSlab :
     (hhalf.and (htime.and (hsmall.and (hclock.and (hpin.and (hcan.and (hacc.and
     (hord.and hrad)))))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
-  refine eventually_map_of_shift hφ N (fun h => ?_) htr
+  refine eventually_map_shiftSub hφ N (fun h => ?_) htr
   have hdistC := hC (fun n => K (n + N)) (fun n => t (n + N)) (fun n => (hN n).1)
     (fun n => (hN n).2.1) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))

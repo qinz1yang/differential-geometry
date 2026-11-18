@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
@@ -159,11 +160,11 @@ theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
     exact ⟨A, hA, fun x hx => (hR x hx).trans hθ2, hTC⟩
   · obtain ⟨A, hA, hR, hTC⟩ := hZrow k hk hm
     refine ⟨A, hA, fun x hx => ?_, fun x hx => ?_⟩
-    · rw [single_mul_sub_clm_sub_single]
+    · rw [EuclideanSpace.single_zero_mul_sub_clm_sub_single_zero_mul]
       exact (hR x hx).trans hθ2
     · obtain ⟨hv, hd⟩ := hTC x hx
       refine ⟨?_, hd⟩
-      rw [single_mul_sub_clm_sub_single]
+      rw [EuclideanSpace.single_zero_mul_sub_clm_sub_single_zero_mul]
       exact hv
 
 theorem chart_comparison_family_strict {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)

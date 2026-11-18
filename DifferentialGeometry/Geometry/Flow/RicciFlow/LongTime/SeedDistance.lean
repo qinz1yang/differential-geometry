@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
 public import DifferentialGeometry.Analysis.Calculus.SqrtPerturbation
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -122,7 +123,7 @@ theorem seedDist_seq_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s)) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ n in atTop, riemannianEDistOf (I := ThreeModel) (E.incoming.flow.base.metric (v n)) o p' ≤
       riemannianEDistOf (I := ThreeModel) E.outputMetric o' y + ENNReal.ofReal η :=
-  (tendsto_nhdsLT_of_slab hv hvt).eventually
+  (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually
     (E.eventually_seedDist_le hco hcp hd0 hd hr hK hKold hη)
 
 end MetricCutCapEvent

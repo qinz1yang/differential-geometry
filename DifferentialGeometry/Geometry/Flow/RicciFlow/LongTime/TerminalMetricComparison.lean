@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTran
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarDerivativeBounds
 public import DifferentialGeometry.Topology.Manifold.CurveTransversality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalar
+public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Metric.Convergence.TerminalComparison
 
 @[expose] public section
@@ -46,10 +47,6 @@ end OrientedThreeStage.IncomingSlab
 namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-
-theorem tendsto_nhdsLT_of_slab {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s)
-    (hvt : Tendsto v atTop (𝓝 s)) : Tendsto v atTop (𝓝[<] s) :=
-  tendsto_nhdsWithin_iff.mpr ⟨hvt, Eventually.of_forall fun n => (hv n).2⟩
 
 theorem eventually_comparison_of_terminal (E : MetricCutCapEvent P Q a s)
     (J : PartialDiffeomorph ThreeModel ThreeModel P.Carrier Q.Carrier ∞)
@@ -105,7 +102,7 @@ theorem comparison_seq_of_terminal (E : MetricCutCapEvent P Q a s)
     ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop,
       Nonempty (Geometry.Metric.Comparison.MetricComparisonOn (fun _ => E.incoming.flow.base.metric (v n))
         (fun _ => E.outputMetric) J U {0} k δ) := fun _ hδ =>
-  (tendsto_nhdsLT_of_slab hv hvt).eventually
+  (tendsto_nhdsLT_of_mem_Ioo hv hvt).eventually
     (E.eventually_comparison_of_terminal J U hK hUK hKJ hKΩ hiso k hδ)
 
 theorem scalar_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
@@ -116,7 +113,7 @@ theorem scalar_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
   have hp : p ∈ E.incoming.terminalRegularOpen := hcross.mem_terminalRegularRegion E
   have h := E.terminal.tendsto_metricScalarAt ⟨p, hp⟩
   rw [RegularCrossing.scalar_eq E (p := ⟨p, hp⟩) hcross] at h
-  exact h.comp (tendsto_nhdsLT_of_slab hv hvt)
+  exact h.comp (tendsto_nhdsLT_of_mem_Ioo hv hvt)
 
 theorem gradient_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
     {p : P.Carrier} {q : Q.Carrier} (hcross : E.RegularCrossing p q) {v : ℕ → ℝ}
@@ -162,11 +159,11 @@ theorem gradient_tendsto_of_regularCrossing (E : MetricCutCapEvent P Q a s)
   refine ⟨u, ?_, ?_⟩
   · have h1 := E.terminal.tendsto_scalar_differential p' u
     rw [hdiff] at h1
-    refine (h1.comp (tendsto_nhdsLT_of_slab hv hvt)).congr fun n => ?_
+    refine (h1.comp (tendsto_nhdsLT_of_mem_Ioo hv hvt)).congr fun n => ?_
     exact OrientedThreeStage.IncomingSlab.scalar_differential_restrictOpen E.incoming _ p' u
   · have h2 := E.terminal.tendsto_inner p' u u
     rw [hinner] at h2
-    exact h2.comp (tendsto_nhdsLT_of_slab hv hvt)
+    exact h2.comp (tendsto_nhdsLT_of_mem_Ioo hv hvt)
 
 def BufferedFootprintData.ofTerminal {E : MetricCutCapEvent P Q a s} {p : P.Carrier}
     {q : Q.Carrier} {ηout C1 C2 m : ℝ} {k : ℕ} (hη : ηout < 1 / 11) (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)

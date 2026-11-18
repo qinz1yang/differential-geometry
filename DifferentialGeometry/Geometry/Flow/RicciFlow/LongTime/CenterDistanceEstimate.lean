@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -177,7 +178,7 @@ theorem hcenE_history (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   have hnos := H.surgery_no_shortcut i (fun b => Rc.static b) Rc.old_eq_retained hcan hacc
     hD hco hcp (hseed · (hf.trans hcs) hl) (H.bad_not_mem_innerWindow i Rc hcol hσ hsel hyq)
     hδ
-  have hev := (MetricCutCapEvent.tendsto_nhdsLT_of_slab D.v_mem D.v_tendsto).eventually hnos
+  have hev := (Filter.tendsto_nhdsLT_of_mem_Ioo D.v_mem D.v_tendsto).eventually hnos
   have hRHS : riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
       (seedTrace.point (H.activeStage σ) (H.activeStage_mono has) (H.activeStage_mono hsT)) y =
       riemannianEDistOf (H.stageMetric i.succ (H.time i.succ))

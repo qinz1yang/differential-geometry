@@ -67,12 +67,6 @@ theorem tsupport_cgpEdgeH_subset : tsupport cgpEdgeH ⊆ Icc (1 / 5) 9 := by
   · exact hx (cgpEdgeH_eq_zero_of_le (le_of_lt (lt_of_not_ge h)))
   · exact hx (cgpEdgeH_eq_zero_of_ge (le_of_lt (lt_of_not_ge h)))
 
-theorem norm_euclideanProj_le {κ : Type*} [Fintype κ] (o : κ) :
-    ‖(EuclideanSpace.proj o : EuclideanSpace ℝ κ →L[ℝ] ℝ)‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
-    rw [one_mul]
-    exact PiLp.norm_apply_le x o
-
 theorem tcpNetwork_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀ j, s j ∈ Icc (1 / 2) 2)
     (y : EuclideanSpace ℝ (Option ι)) :
     ‖fderiv ℝ (tcpNetwork Δ s) y‖ ≤ Real.sqrt ((Fintype.card ι : ℝ) + 1) *
@@ -91,7 +85,7 @@ theorem tcpNetwork_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (s : ι → ℝ) (hs : ∀
     cgpEdgeH_mem_Icc (fun y => (edgeProfiles_mem_Icc y).2.2.2)
     hf.1 hg.1 hh.1 hc.1 hf.2 hg.2 hh.2 hc.2 edgeProfiles_support.1 tsupport_cgpEdgeH_subset
     s hs (fun j => EuclideanSpace.proj (some j)) (EuclideanSpace.proj none)
-    (fun j => norm_euclideanProj_le _) (norm_euclideanProj_le _) y
+    (fun j => EuclideanSpace.norm_euclideanProj_le _) (EuclideanSpace.norm_euclideanProj_le _) y
   exact ⟨hb.2.1, hb.2.2⟩
 
 end Network

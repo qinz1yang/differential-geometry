@@ -38,6 +38,21 @@ theorem norm_smul_single_zero_sub (s d : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
     simp
   rw [h, DifferentialGeometry.Analysis.norm_single_sub]
 
+theorem norm_euclideanProj_le {κ : Type*} [Fintype κ] (o : κ) :
+    ‖(EuclideanSpace.proj o : EuclideanSpace ℝ κ →L[ℝ] ℝ)‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
+    rw [one_mul]
+    exact PiLp.norm_apply_le x o
+
+theorem single_zero_mul_sub_clm_sub_single_zero_mul {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] (A : F →L[ℝ] EuclideanSpace ℝ (Fin 1)) (r a c : ℝ) (u : F) :
+    EuclideanSpace.single (0 : Fin 1) (r * a) - A u - EuclideanSpace.single 0 (r * c) =
+      EuclideanSpace.single 0 (r * (a - c)) - A u := by
+  ext m
+  fin_cases m
+  simp
+  ring
+
 theorem norm_proj_zero_comp_le (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1))
     (hA : ‖A‖ ≤ 1) :
     ‖(EuclideanSpace.proj (0 : Fin 1)).comp A‖ ≤ 1 := by
