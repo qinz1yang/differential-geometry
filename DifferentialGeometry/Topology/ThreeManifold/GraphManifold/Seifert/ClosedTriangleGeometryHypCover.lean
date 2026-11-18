@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -135,10 +137,6 @@ open TwoConeFold
 variable {σ : CompactShape} {D : σ.FoldData} (hσ : σ.curv = .hyperbolic)
 include hσ
 
-omit hσ in
-theorem exp_neg_mul_exp (x : ℝ) : exp (-((x : ℂ) * I)) * exp ((x : ℂ) * I) = 1 := by
-  rw [← Complex.exp_add, neg_add_cancel, Complex.exp_zero]
-
 theorem rotOne_ray {t : ℝ} (ht : t < 1) :
     σ.rotOne ((t : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
       (((σ.sideTanOne - t) / (1 - σ.sideTanOne * t) : ℝ) : ℂ) := by
@@ -152,7 +150,7 @@ theorem rotOne_ray {t : ℝ} (ht : t < 1) :
   have hd' : (1 : ℂ) - (σ.sideTanOne : ℂ) * t ≠ 0 := by exact_mod_cast hd
   rw [HypFold.rotOne_eq_mul_mob hσ, Complex.diskMoebius, σ.vertexOne_eq_ray, map_mul, conj_ofReal,
     Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
-  have hEE := exp_neg_mul_exp σ.θ₃
+  have hEE := Geometry.Euclidean.EuclidShape.exp_neg_mul_exp ((σ.θ₃ : ℂ) * I) 1
   have e2 : 1 - (σ.sideTanOne : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) * ((t : ℂ) *
       exp ((σ.θ₃ : ℂ) * I)) = 1 - (σ.sideTanOne : ℂ) * t := by
     linear_combination (-(σ.sideTanOne : ℂ) * t) * hEE
@@ -268,15 +266,8 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     (D.re_f_wallOne ⟨hz, hw⟩ h0 h1).1, Or.inr ?_, Or.inr ?_⟩
   · rw [hR]
     exact ofReal_mem_wedgeSet (div_pos (by linarith) hdpos) (by linarith [σ.θ₁_pos])
-  · rw [← mul_assoc, mul_comm (exp _) (t : ℂ), mul_assoc, exp_neg_mul_exp, mul_one]
+  · rw [mul_comm (t : ℂ) (exp _), Geometry.Euclidean.EuclidShape.exp_neg_mul_exp]
     exact ofReal_mem_wedgeSet htp (by linarith [σ.θ₃_pos])
-
-omit hσ in
-theorem eq_of_mob_eq_zero {v z : ℂ} (hd : 1 - conj v * z ≠ 0) (h : Complex.diskMoebius v z = 0) :
-    z = v := by
-  have h' : Complex.diskMoebius v z = 0 := by
-    simpa only [Complex.diskMoebius, Complex.diskMoebius] using h
-  exact (Complex.diskMoebius_eq_zero_iff hd).mp h'
 
 theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0)
     (h0 : z ≠ 0) : z ∈ mainSet D ∪ discOne D ∪ discTwo D ∪ discThree D := by
@@ -370,7 +361,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     rw [HypFold.rotTwo_eq_mul_mob hσ] at h'
     have hne : -exp ((σ.θ₂ : ℂ) * I) ≠ 0 := neg_ne_zero.mpr (Complex.exp_ne_zero _)
     have hm := (mul_eq_zero.mp h').resolve_left hne
-    exact eq_of_mob_eq_zero (by rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact hd2) hm
+    exact (Complex.diskMoebius_eq_zero_iff (by rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact hd2)).mp hm
   have hrp : 0 < r := lt_of_le_of_ne hr0 (Ne.symm hrne)
   have hr1 : r < 1 := by
     have := HypFold.norm_rotTwo_lt_one hσ hz1
@@ -399,7 +390,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     have h' : σ.rotOne z = 0 := by rw [hrotOne, h, ofReal_zero, mul_zero]
     rw [HypFold.rotOne_eq_mul_mob hσ] at h'
     have hne : -exp (-((σ.θ₃ : ℂ) * I)) ≠ 0 := neg_ne_zero.mpr (Complex.exp_ne_zero _)
-    exact eq_of_mob_eq_zero hd1 ((mul_eq_zero.mp h').resolve_left hne)
+    exact (Complex.diskMoebius_eq_zero_iff hd1).mp ((mul_eq_zero.mp h').resolve_left hne)
   have hRp : 0 < R := lt_of_le_of_ne hR0 (Ne.symm hRne)
   have hnR : ‖σ.rotOne z‖ = R := by
     rw [hrotOne, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_real,

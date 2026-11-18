@@ -836,14 +836,14 @@ theorem norm_sphPreFold_regionOne {z : ℂ} (hz : z ∈ σ.sphRegionOne) :
     ‖σ.sphPreFold z - 3 / 2‖ =
       sphInnerRadial σ.p₁ σ.sphBlendStart σ.sphBlendEnd (σ.sphTau 0) ‖σ.rotOne z‖ := by
   rw [sphPreFold_regionOne hs hz, sphFoldCornerOne, sphCornerOne, Complex.three_halves_eq_ofReal]
-  exact norm_real_add_polar _ _ _ (sphInnerOne_nonneg hs (norm_nonneg _))
+  exact Complex.norm_real_add_polar _ _ _ (sphInnerOne_nonneg hs (norm_nonneg _))
 
 theorem norm_sphPreFold_regionTwo {z : ℂ} (hz : z ∈ σ.sphRegionTwo) :
     ‖σ.sphPreFold z + 3 / 2‖ =
       sphInnerRadial σ.p₂ σ.sphBlendStart σ.sphBlendEnd (σ.sphTau 1) ‖σ.rotTwo z‖ := by
   rw [sphPreFold_regionTwo hs hz, sphFoldCornerTwo, sphCornerTwo,
     show ∀ u : ℂ, u + 3 / 2 = u - ((-(3 / 2) : ℝ) : ℂ) by intro u; push_cast; ring]
-  exact norm_real_add_polar _ _ _ (sphInnerTwo_nonneg hs (norm_nonneg _))
+  exact Complex.norm_real_add_polar _ _ _ (sphInnerTwo_nonneg hs (norm_nonneg _))
 
 theorem image_sphRegionOne {z : ℂ} (hz : z ∈ σ.sphRegionOne) :
     ‖σ.sphPreFold z - 3 / 2‖ < 3 / 2 - compactProfileSlope * σ.sphCornerShrink := by
@@ -911,9 +911,9 @@ theorem sphValidThree_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (
   have hp0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re := by linarith
   obtain ⟨w0, w1, -⟩ := (mem_triangle_iff_sph hs).1 hz
   exact ⟨d1, d0, (discAngle_mem_sphInj hs hz h0).1, hp1, hp0,
-    (EuclidShape.halfArg_mem_Ico hp1 (im_sphBridgeOne_nonneg_sphInj hs hz)).1,
+    (DifferentialGeometry.Analysis.halfArg_mem_Ico (im_sphBridgeOne_nonneg_sphInj hs hz) hp1).1,
     sphAngleOneAtThree_le_sphAngleZeroAtThree hs d1 d0 hp1 hp0 w1 w0 (by linarith),
-    (EuclidShape.negHalfArg_mem_Ioc hp0 (im_sphBridgeZero_nonneg_sphInj hs hz)).2⟩
+    (DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (im_sphBridgeZero_nonneg_sphInj hs hz) hp0).2⟩
 
 theorem sphPreFold_regionThree_far {z : ℂ} (hz : z ∈ σ.sphRegionThree)
     (h : σ.sphOuterBlendEnd ≤ ‖z‖) :
@@ -1079,8 +1079,8 @@ theorem sphAngleCornerOne_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
       σ.sphAngleCornerOne σ.sphBlendStart σ.sphBlendEnd σ.sphLensWidth σ.sphSwitchTop u ≤
         Real.pi := by
   obtain ⟨-, -, -, hp1, hp2, -, -⟩ := sphValidOne_sphInj hs hu h0 h1 h2 hd
-  have a1 := EuclidShape.halfArg_mem_Ico hp1 (im_sphBridgeOne_nonneg_sphInj hs hu)
-  have a2 := EuclidShape.negHalfArg_mem_Ioc hp2 (im_sphBridgeTwo_nonneg_sphInj hs hu)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (im_sphBridgeOne_nonneg_sphInj hs hu) hp1
+  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (im_sphBridgeTwo_nonneg_sphInj hs hu) hp2
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiOne_mem_sphInj hs hu h1
   exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     (mul_mem_angle_sphInj σ.θ₁_mul_sph ψ0 ψ1)
@@ -1093,8 +1093,8 @@ theorem sphAngleCornerTwo_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
       σ.sphAngleCornerTwo σ.sphBlendStart σ.sphBlendEnd σ.sphLensWidth σ.sphSwitchTop u ≤
         Real.pi := by
   obtain ⟨-, -, hp2, hp0, -, -⟩ := sphValidTwo_sphInj hs hu h0 h1 h2 hd
-  have a2 := EuclidShape.halfArg_mem_Ico hp2 (im_sphBridgeTwo_nonneg_sphInj hs hu)
-  have a0 := EuclidShape.negHalfArg_mem_Ioc hp0 (im_sphBridgeZero_nonneg_sphInj hs hu)
+  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Ico (im_sphBridgeTwo_nonneg_sphInj hs hu) hp2
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (im_sphBridgeZero_nonneg_sphInj hs hu) hp0
   have a2' : 0 ≤ σ.sphAngleTwoAtTwo u ∧ σ.sphAngleTwoAtTwo u < Real.pi := a2
   have a0' : 0 < σ.sphAngleZeroAtTwo u ∧ σ.sphAngleZeroAtTwo u ≤ Real.pi := a0
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiTwo_mem_sphInj hs hu h2

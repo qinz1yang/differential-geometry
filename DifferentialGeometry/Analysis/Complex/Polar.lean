@@ -55,4 +55,9 @@ theorem two_mul_ofReal_mul_I (θ : ℝ) : 2 * (θ : ℂ) * I = ((2 * θ : ℝ) :
   push_cast
   ring
 
+theorem norm_real_add_polar (c S Θ : ℝ) (hS : 0 ≤ S) :
+    ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I) - (c : ℂ)‖ = S := by
+  rw [add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+    Real.norm_eq_abs, abs_of_nonneg hS]
+
 end Complex

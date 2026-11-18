@@ -321,9 +321,9 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
     IsOpen {u : ℂ | u.re < -(3 / 2)})
   have hd2 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z)
     (continuousOn_rotTwo hσ) (continuousOn_const.mul (continuousOn_rotTwo hσ)) (radTwo D) _
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+    (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)
   have hd3 := isOpen_wedge_cond (g := id) (g' := id) continuousOn_id continuousOn_id
-    (radThree D) _ (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le)
+    (radThree D) _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)
   have e : patchZero D = (D.V 0 ∩ {z | D.f z ∈ {u : ℂ | u.re < -(3 / 2)}}) ∩
       ({z | kap D < σ.wallSide 1 z} ∩ ({z | kap D < σ.wallSide 2 z} ∩
       ({z | kap D < σ.wallSide 1 (σ.refl 0 z)} ∩ ({z | kap D < σ.wallSide 2 (σ.refl 0 z)} ∩
@@ -343,10 +343,10 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
   have h0 := isOpen_preimage_f D 1 (isOpen_lt continuous_const continuous_re :
     IsOpen {u : ℂ | 3 / 2 < u.re})
   have hd1 := isOpen_wedge_cond (continuousOn_rotOne hσ) (continuousOn_rotOne hσ) (radOne D) _
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
+    (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)
   have hd3 := isOpen_wedge_cond (g := id) (g' := fun z => exp (-((σ.θ₃ : ℂ) * I)) * id z)
     continuousOn_id (continuousOn_const.mul continuousOn_id) (radThree D) _
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le)
+    (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)
   have e : patchOne D = (D.V 1 ∩ {z | D.f z ∈ {u : ℂ | 3 / 2 < u.re}}) ∩
       ({z | kap D < σ.wallSide 0 z} ∩ ({z | kap D < σ.wallSide 2 z} ∩
       ({z | kap D < σ.wallSide 0 (σ.refl 1 z)} ∩ ({z | kap D < σ.wallSide 2 (σ.refl 1 z)} ∩
@@ -369,9 +369,9 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
     IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4})
   have hd1 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z)
     (continuousOn_rotOne hσ) (continuousOn_const.mul (continuousOn_rotOne hσ)) (radOne D) _
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
+    (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)
   have hd2 := isOpen_wedge_cond (continuousOn_rotTwo hσ) (continuousOn_rotTwo hσ) (radTwo D) _
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+    (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)
   have e : patchTwo D = (D.V 2 ∩ {z | D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}}) ∩
       ({z | kap D < σ.wallSide 0 z} ∩ ({z | kap D < σ.wallSide 1 z} ∩
@@ -490,13 +490,13 @@ theorem refl_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : σ.refl 0 z ∈ 
       exact h
     · right
       rw [HypFold.rotTwo_refl_zero hσ, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
   · rcases hw3 with h | h
     · left
       change radThree D < ‖conj z‖
       rwa [Complex.norm_conj]
     · right
-      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ patchOne D := by
   obtain ⟨hV, h1, h2, h3, h4, hf, hw1, hw3⟩ := hz
@@ -508,7 +508,7 @@ theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ pa
       rwa [HypFold.rotOne_refl_one hσ, Complex.norm_conj]
     · right
       rw [HypFold.rotOne_refl_one hσ]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw3 with h | h
     · left
       change radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
@@ -517,7 +517,7 @@ theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ pa
     · right
       change exp (-((σ.θ₃ : ℂ) * I)) * (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) ∈ _
       rw [DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ patchTwo D := by
   obtain ⟨hV, h1, h2, h3, h4, hf1, hf2, hf3, hw1, hw2⟩ := hz
@@ -534,13 +534,13 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
       exact h
     · right
       rw [HypFold.rotOne_refl_two hσ hz1, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw2 with h | h
     · left
       rwa [HypFold.rotTwo_refl_two hσ hz1, Complex.norm_conj]
     · right
       rw [HypFold.rotTwo_refl_two hσ hz1]
-      exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
+      exact conj_mem_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le) h
 
 end Basic
 

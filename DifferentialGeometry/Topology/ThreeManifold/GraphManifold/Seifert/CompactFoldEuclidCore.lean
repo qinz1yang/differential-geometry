@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Topology.Connected.Order
@@ -92,29 +93,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.mem_of_near {
       z ≠ σ.vertexTwo :=
   ⟨fun i => (σ.wallSide_pos_of_near h i).le, σ.wallSide_pos_of_near h,
     σ.ne_of_interior (σ.wallSide_pos_of_near h)⟩
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_lineMap (i : Fin 3) (a b : ℂ) (s : ℝ) :
-    σ.wallSide i (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide i a + s * σ.wallSide i b := by
-  fin_cases i
-  · change (a + (s : ℂ) * (b - a)).im = (1 - s) * a.im + s * b.im
-    simp only [add_im, mul_im, ofReal_re, ofReal_im, sub_re, sub_im, zero_mul, add_zero]
-    ring
-  · change σ.wallSide 1 _ = (1 - s) * σ.wallSide 1 a + s * σ.wallSide 1 b
-    simp only [Geometry.Euclidean.EuclidShape.wallSide_one_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
-      sub_im, zero_mul, sub_zero, add_zero]
-    ring
-  · change σ.wallSide 2 _ = (1 - s) * σ.wallSide 2 a + s * σ.wallSide 2 b
-    simp only [Geometry.Euclidean.EuclidShape.wallSide_two_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
-      sub_im, zero_mul, sub_zero, add_zero]
-    ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lineMap_mem {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b ∈ σ.triangle) {s : ℝ} (hs0 : 0 ≤ s)
-    (hs1 : s ≤ 1) : a + (s : ℂ) * (b - a) ∈ σ.triangle := fun i => by
-  rw [σ.wallSide_lineMap]
-  have := ha i
-  have := hb i
-  have : 0 ≤ 1 - s := by linarith
-  positivity
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.incenter_mem : σ.incenter ∈ σ.triangle := fun i => by
   rw [σ.wallSide_incenter]

@@ -1250,6 +1250,144 @@ theorem half_le_sin_θ₃ : 1 / 2 ≤ Real.sin σ.θ₃ := by
   rw [← Real.sin_pi_div_six]
   exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) σ.θ₃_le h1
 
+theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
+  fin_cases i
+  · exact continuous_im
+  · change Continuous fun z : ℂ => (exp ((σ.θ₃ : ℂ) * I) * conj z).im
+    fun_prop
+  · change Continuous fun z : ℂ => (σ.rotTwo z).im
+    unfold rotTwo
+    fun_prop
+
+theorem continuous_refl (i : Fin 3) : Continuous (σ.refl i) := by
+  fin_cases i
+  · exact continuous_conj
+  · change Continuous fun z : ℂ => exp (2 * (σ.θ₃ : ℂ) * I) * conj z
+    fun_prop
+  · change Continuous fun z : ℂ =>
+      σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo)
+    fun_prop
+
+theorem continuous_rotOne : Continuous σ.rotOne := by
+  unfold rotOne
+  fun_prop
+
+theorem continuous_rotTwo : Continuous σ.rotTwo := by
+  unfold rotTwo
+  fun_prop
+
+theorem contAt_normRotTwo (z : ℂ) :
+    ContinuousAt (fun u => ‖σ.rotTwo u‖ + (σ.rotTwo u).re) z :=
+  (σ.continuous_rotTwo.norm.add (Complex.continuous_re.comp σ.continuous_rotTwo)).continuousAt
+
+theorem contAt_normRotOne (z : ℂ) :
+    ContinuousAt (fun u => ‖σ.rotOne u‖ + (σ.rotOne u).re) z :=
+  (σ.contDiff_rotOne.continuous.norm.add
+    (Complex.continuous_re.comp σ.contDiff_rotOne.continuous)).continuousAt
+
+theorem norm_lt_two_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ < 2 := by
+  linarith [σ.norm_le_one_of_mem hz]
+
+theorem wallSide_lineMap (i : Fin 3) (a b : ℂ) (s : ℝ) :
+    σ.wallSide i (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide i a + s * σ.wallSide i b := by
+  fin_cases i
+  · change (a + (s : ℂ) * (b - a)).im = (1 - s) * a.im + s * b.im
+    simp only [add_im, mul_im, ofReal_re, ofReal_im, sub_re, sub_im, zero_mul, add_zero]
+    ring
+  · change σ.wallSide 1 _ = (1 - s) * σ.wallSide 1 a + s * σ.wallSide 1 b
+    simp only [wallSide_one_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
+      sub_im, zero_mul, sub_zero, add_zero]
+    ring
+  · change σ.wallSide 2 _ = (1 - s) * σ.wallSide 2 a + s * σ.wallSide 2 b
+    simp only [wallSide_two_apply, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re,
+      sub_im, zero_mul, sub_zero, add_zero]
+    ring
+
+theorem lineMap_mem {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b ∈ σ.triangle) {s : ℝ} (hs0 : 0 ≤ s)
+    (hs1 : s ≤ 1) : a + (s : ℂ) * (b - a) ∈ σ.triangle := fun i => by
+  rw [σ.wallSide_lineMap]
+  have := ha i
+  have := hb i
+  have : 0 ≤ 1 - s := by linarith
+  positivity
+
+theorem wallSide_one_vertexTwo : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
+  rw [wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _,
+    vertexTwo_im]
+  ring
+
+theorem abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
+  change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
+  rw [← sub_im, ← mul_sub, ← map_sub]
+  refine le_trans (Complex.abs_im_le_norm _) ?_
+  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
+
+theorem wallSide_one_eq_proj (z : ℂ) :
+    σ.wallSide 1 z = Real.sin σ.θ₁ * (Real.sin σ.θ₃ - (σ.rotTwo z).re) -
+      Real.cos σ.θ₁ * σ.wallSide 2 z := by
+  have h := σ.rotTwo_eq_rotOne z
+  have e : σ.rotOne z = exp ((σ.θ₁ : ℂ) * I) * ((Real.sin σ.θ₃ : ℂ) - σ.rotTwo z) := by
+    have e2 : (Real.sin σ.θ₃ : ℂ) - (-(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) +
+        (Real.sin σ.θ₃ : ℂ)) = exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z := by ring
+    rw [h, e2, ← mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, one_mul]
+  rw [wallSide_one_eq_im_rotOne, e]
+  change _ = _ - _ * (σ.rotTwo z).im
+  simp only [mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, sub_re, sub_im,
+    ofReal_re, ofReal_im]
+  ring
+
+theorem wallSide_zero_eq_proj (z : ℂ) :
+    σ.wallSide 0 z = Real.sin σ.θ₂ * (σ.rotTwo z).re - Real.cos σ.θ₂ * σ.wallSide 2 z := by
+  rw [wallSide_zero_eq_rotTwo, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring]
+  change _ = _ - _ * (σ.rotTwo z).im
+  simp only [mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
+    Real.sin_neg]
+  ring
+
+theorem proj_one_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
+    0 ≤ Real.sin σ.θ₃ - (σ.rotTwo z).re := by
+  have h1 := hz 1
+  have h2 := hz 2
+  rw [σ.wallSide_one_eq_proj] at h1
+  by_contra hneg
+  have := mul_neg_of_pos_of_neg σ.sin_θ₁_pos (not_le.1 hneg)
+  nlinarith [mul_nonneg σ.cos_θ₁_nonneg h2]
+
+theorem proj_two_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotTwo z).re := by
+  have h0 := hz 0
+  have h2 := hz 2
+  rw [σ.wallSide_zero_eq_proj] at h0
+  by_contra hneg
+  have := mul_neg_of_pos_of_neg σ.sin_θ₂_pos (not_le.1 hneg)
+  nlinarith [mul_nonneg σ.cos_θ₂_nonneg h2]
+
+theorem p₁_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₁) :
+    0 ≤ (σ.p₁ : ℝ) * ψ ∧ (σ.p₁ : ℝ) * ψ ≤ Real.pi := by
+  have hp : (0 : ℝ) ≤ σ.p₁ := Nat.cast_nonneg _
+  refine ⟨mul_nonneg hp h0, ?_⟩
+  rw [← σ.θ₁_mul, mul_comm σ.θ₁]
+  exact mul_le_mul_of_nonneg_left h1 hp
+
+theorem p₂_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₂) :
+    0 ≤ (σ.p₂ : ℝ) * ψ ∧ (σ.p₂ : ℝ) * ψ ≤ Real.pi := by
+  have hp : (0 : ℝ) ≤ σ.p₂ := Nat.cast_nonneg _
+  refine ⟨mul_nonneg hp h0, ?_⟩
+  rw [← σ.θ₂_mul, mul_comm σ.θ₂]
+  exact mul_le_mul_of_nonneg_left h1 hp
+
+theorem p₃_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₃) :
+    0 ≤ (σ.p₃ : ℝ) * ψ ∧ (σ.p₃ : ℝ) * ψ ≤ Real.pi := by
+  have hp : (0 : ℝ) ≤ σ.p₃ := Nat.cast_nonneg _
+  refine ⟨mul_nonneg hp h0, ?_⟩
+  rw [← σ.θ₃_mul, mul_comm σ.θ₃]
+  exact mul_le_mul_of_nonneg_left h1 hp
+
+theorem re_rotOne (z : ℂ) :
+    (σ.rotOne z).re = Real.sin σ.θ₂ - (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
+  have hv : exp (-((σ.θ₃ : ℂ) * I)) * σ.vertexOne = (Real.sin σ.θ₂ : ℂ) := by
+    rw [vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
+  rw [rotOne, mul_sub, hv, neg_sub, sub_re, ofReal_re]
+
 end EuclidShape
 
 end DifferentialGeometry.Geometry.Euclidean

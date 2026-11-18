@@ -409,10 +409,10 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   have hpθ : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ
   have hA0 : 0 ≤ (σ.p₁ : ℝ) * psiOne σ z ∧ (σ.p₁ : ℝ) * psiOne σ z ≤ Real.pi :=
     ⟨mul_nonneg hp.le hψ.1, by rw [← hpθ]; exact mul_le_mul_of_nonneg_left hψ.2 hp.le⟩
-  have hA1 := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico (hpos_one_at_one h hz1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
-  have hA2 := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc (hpos_two_at_one h hd12)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im)
+  have hA1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
+    (hpos_one_at_one h hz1)
+  have hA2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im)
+    (hpos_two_at_one h hd12)
   have hin := Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA1.1, hA1.2.le⟩ ⟨hA2.1.le, hA2.2⟩
   have hΘ : 0 ≤ angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z ≤ Real.pi :=
@@ -462,10 +462,10 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   have hpθ : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ
   have hA0 : 0 ≤ (σ.p₂ : ℝ) * psiTwo σ z ∧ (σ.p₂ : ℝ) * psiTwo σ z ≤ Real.pi :=
     ⟨mul_nonneg hp.le hψ.1, by rw [← hpθ]; exact mul_le_mul_of_nonneg_left hψ.2 hp.le⟩
-  have hA2 := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico (hpos_two_at_two h hd12)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hs.1 : 0 ≤ (bridgeTwo σ z).im)
-  have hA0' := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_two h hz1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
+  have hA2 := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hs.1 : 0 ≤ (bridgeTwo σ z).im)
+    (hpos_two_at_two h hd12)
+  have hA0' := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
+    (hpos_zero_at_two h hz1)
   have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA2.1, hA2.2.le⟩ ⟨hA0'.1.le, hA0'.2⟩
   have hΘ : 0 ≤ angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z ≤ Real.pi :=
@@ -512,10 +512,10 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     exact mul_le_mul_of_nonneg_left hψ.2 hp.le
   have hA0 : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
     ⟨sub_nonneg.2 hle, sub_le_self _ (mul_nonneg hp.le hψ.1)⟩
-  have hZ := Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc (hpos_zero_at_three h hz1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
-  have hO := Geometry.Euclidean.EuclidShape.halfArg_mem_Ico (hpos_one_at_three h hz1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
+  have hZ := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
+    (hpos_zero_at_three h hz1)
+  have hO := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
+    (hpos_one_at_three h hz1)
   have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg (-w) w (blendThree σ w δ z)) (coneStep_le_one _ _ _)
     ⟨hZ.1.le, hZ.2⟩ ⟨hO.1, hO.2.le⟩
   have hΘ : 0 ≤ angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z ≤ Real.pi :=

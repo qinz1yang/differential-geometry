@@ -58,9 +58,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
       σ.angleCornerOne σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop z < Real.pi := by
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_interior hpos
   obtain ⟨d1, d2, hψ, hp1, hp2, -⟩ := σ.validOne_of hz h0 h1 h2 hd
-  have a1 := halfArg_mem_Ico hp1 (σ.im_bridgeOne_nonneg hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
   have a1' := halfArg_pos hp1 (σ.im_bridgeOne_pos d1 (hpos 1))
-  have a2 := negHalfArg_mem_Ioc hp2 (σ.im_bridgeTwo_nonneg hz)
+  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeTwo_nonneg hz) hp2
   have a2' := negHalfArg_lt_pi hp2 (σ.im_bridgeTwo_pos d2 (hpos 2))
   have w1 := hpos 1
   have w2 := hpos 2
@@ -93,9 +93,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTw
       σ.angleCornerTwo σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop z < Real.pi := by
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_interior hpos
   obtain ⟨d2, d0, hψ, hp2, hp0, -⟩ := σ.validTwo_of hz h0 h1 h2 hd
-  have a2 := halfArg_mem_Ico hp2 (σ.im_bridgeTwo_nonneg hz)
+  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeTwo_nonneg hz) hp2
   have a2' := halfArg_pos hp2 (σ.im_bridgeTwo_pos d2 (hpos 2))
-  have a0 := negHalfArg_mem_Ioc hp0 (σ.im_bridgeZero_nonneg hz)
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeZero_nonneg hz) hp0
   have a0' := negHalfArg_lt_pi hp0 (σ.im_bridgeZero_pos d0 (hpos 0))
   have w2 := hpos 2
   have w0 := hpos 0
@@ -121,9 +121,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTh
   have hM := σ.modThree_pos d1.2.2
   have hp1 : 0 < σ.modThree z + (σ.bridgeOne z).re := by linarith [σ.re_bridgeOne_pos hz]
   have hp0 : 0 < σ.modThree z - (σ.bridgeZero z).re := by linarith [σ.re_bridgeZero_neg hz]
-  have a1 := halfArg_mem_Ico hp1 (σ.im_bridgeOne_nonneg hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
   have a1' := halfArg_pos hp1 (σ.im_bridgeOne_pos d1 (hpos 1))
-  have a0 := negHalfArg_mem_Ioc hp0 (σ.im_bridgeZero_nonneg hz)
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeZero_nonneg hz) hp0
   have a0' := negHalfArg_lt_pi hp0 (σ.im_bridgeZero_pos d0 (hpos 0))
   have hψ := σ.discAngle_mem hz h0
   have hψ0 := hψ.2.2.1 (hpos 0)
@@ -284,7 +284,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.dist_one_of_s
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.dist_two_of_strip_one {z : ℂ} (h : |σ.wallSide 1 z| < σ.cornerShrink) :
     σ.radTwo - σ.cornerShrink < ‖z - σ.vertexTwo‖ := by
   have hi := σ.abs_wallSide_one_sub_le z σ.vertexTwo
-  rw [σ.wallSide_one_vertexTwo'] at hi
+  rw [σ.wallSide_one_vertexTwo] at hi
   have := σ.radTwo_lt_altitude
   rw [abs_lt] at h
   have := (abs_le.1 hi).1
@@ -393,15 +393,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_psiTwo
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_psiOne' {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     ContinuousAt (fun u => 2 * σ.θ₁ - σ.psiOne u) z :=
   continuousAt_const.sub (σ.contDiffAt_psiOne h).continuousAt
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_normRotTwo (z : ℂ) :
-    ContinuousAt (fun u => ‖σ.rotTwo u‖ + (σ.rotTwo u).re) z :=
-  (σ.continuous_rotTwo.norm.add (Complex.continuous_re.comp σ.continuous_rotTwo)).continuousAt
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_normRotOne (z : ℂ) :
-    ContinuousAt (fun u => ‖σ.rotOne u‖ + (σ.rotOne u).re) z :=
-  (σ.contDiff_rotOne.continuous.norm.add
-    (Complex.continuous_re.comp σ.contDiff_rotOne.continuous)).continuousAt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_wallSetZero : IsOpen σ.wallSetZero := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
@@ -541,10 +532,6 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSetOne : Set 
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallNbhdOne : Set ℂ := σ.wallSetOne ∩ σ.refl 1 ⁻¹' σ.wallSetOne
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.continuous_refl_one : Continuous (σ.refl 1) := by
-  change Continuous fun z : ℂ => exp (2 * (σ.θ₃ : ℂ) * I) * conj z
-  exact continuous_const.mul Complex.continuous_conj
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.continuous_refl_two : Continuous (σ.refl 2) := by
   change Continuous fun z : ℂ =>
     σ.vertexTwo + exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (z - σ.vertexTwo)
@@ -566,7 +553,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_wallSe
   exact ⟨b1, b2, b3, b4, b5, b6, b7⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_wallNbhdOne : IsOpen σ.wallNbhdOne :=
-  σ.isOpen_wallSetOne.inter (σ.isOpen_wallSetOne.preimage σ.continuous_refl_one)
+  σ.isOpen_wallSetOne.inter (σ.isOpen_wallSetOne.preimage (σ.continuous_refl 1))
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_mem_wallSetOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : z ∈ σ.wallSetOne := by

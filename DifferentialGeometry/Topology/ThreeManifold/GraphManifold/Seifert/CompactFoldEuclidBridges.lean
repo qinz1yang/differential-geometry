@@ -65,10 +65,6 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.domTwo : Set ℂ 
   {z | 0 < ‖z - σ.vertexTwo‖ + (σ.rotTwo z).re ∧
     0 < ‖z - σ.vertexOne‖ + (Real.sin σ.θ₃ - (σ.rotTwo z).re) ∧ ‖z‖ < 2}
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.continuous_rotTwo : Continuous σ.rotTwo := by
-  unfold Geometry.Euclidean.EuclidShape.rotTwo
-  fun_prop
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_domOne : IsOpen σ.domOne := by
   have h1 : Continuous fun z : ℂ => ‖z‖ + (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by fun_prop
   have h2 : Continuous fun z : ℂ =>
@@ -92,9 +88,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_domTwo
   have h3 : Continuous fun z : ℂ => ‖z‖ := by fun_prop
   exact (isOpen_lt continuous_const h1).inter ((isOpen_lt continuous_const h2).inter
     (isOpen_lt h3 continuous_const))
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_lt_two_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ < 2 := by
-  linarith [σ.norm_le_one_of_mem hz]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.triangle_subset_domOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) : z ∈ σ.domOne :=

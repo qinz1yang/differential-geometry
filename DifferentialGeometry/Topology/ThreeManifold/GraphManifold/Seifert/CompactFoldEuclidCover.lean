@@ -83,28 +83,6 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_eq_proj (z : ℂ) :
-    σ.wallSide 1 z = Real.sin σ.θ₁ * (Real.sin σ.θ₃ - (σ.rotTwo z).re) -
-      Real.cos σ.θ₁ * σ.wallSide 2 z := by
-  have h := σ.rotTwo_eq_rotOne z
-  have e : σ.rotOne z = exp ((σ.θ₁ : ℂ) * I) * ((Real.sin σ.θ₃ : ℂ) - σ.rotTwo z) := by
-    have e2 : (Real.sin σ.θ₃ : ℂ) - (-(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z) +
-        (Real.sin σ.θ₃ : ℂ)) = exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z := by ring
-    rw [h, e2, ← mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, one_mul]
-  rw [Geometry.Euclidean.EuclidShape.wallSide_one_eq_im_rotOne, e]
-  change _ = _ - _ * (σ.rotTwo z).im
-  simp only [mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, sub_re, sub_im,
-    ofReal_re, ofReal_im]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_zero_eq_proj (z : ℂ) :
-    σ.wallSide 0 z = Real.sin σ.θ₂ * (σ.rotTwo z).re - Real.cos σ.θ₂ * σ.wallSide 2 z := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_eq_rotTwo, show -((σ.θ₂ : ℂ) * I) = ((-σ.θ₂ : ℝ) : ℂ) * I by push_cast; ring]
-  change _ = _ - _ * (σ.rotTwo z).im
-  simp only [mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
-    Real.sin_neg]
-  ring
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ ∧ (0 < σ.wallSide 0 z → 0 < discAngle z) ∧
       (0 < σ.wallSide 1 z → discAngle z < σ.θ₃) ∧ (σ.wallSide 0 z = 0 → discAngle z = 0) ∧
@@ -242,23 +220,13 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_pos_of_cor
       abs_of_pos (mul_pos σ.sin_θ₂_pos σ.sin_θ₃_pos)] at hi
     linarith [σ.radOne_lt_altitude]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_vertexTwo' : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, Geometry.Euclidean.EuclidShape.vertexTwo_im]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
-  change |(exp ((σ.θ₃ : ℂ) * I) * conj z).im - (exp ((σ.θ₃ : ℂ) * I) * conj w).im| ≤ _
-  rw [← sub_im, ← mul_sub, ← map_sub]
-  refine le_trans (Complex.abs_im_le_norm _) ?_
-  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul, Complex.norm_conj]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_one_pos_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle)
     (h : ‖z - σ.vertexTwo‖ ≤ σ.radTwo) : 0 < σ.wallSide 1 z := by
   rcases (hz 1).lt_or_eq with h0 | h0
   · exact h0
   · exfalso
     have hi := σ.abs_wallSide_one_sub_le z σ.vertexTwo
-    rw [← h0, zero_sub, abs_neg, σ.wallSide_one_vertexTwo',
+    rw [← h0, zero_sub, abs_neg, σ.wallSide_one_vertexTwo,
       abs_of_pos (mul_pos σ.sin_θ₁_pos σ.sin_θ₃_pos)] at hi
     linarith [σ.radTwo_lt_altitude]
 
@@ -301,8 +269,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_lt_
   rw [Geometry.Euclidean.EuclidShape.foldBlend_eq]
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cos_θ₃_lt_one : Real.cos σ.θ₃ < 1 := Geometry.Euclidean.EuclidShape.cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 0 z = 0) : σ.foldBlend z < -1 := by
   have hδ := σ.cornerShrink_pos
@@ -313,7 +279,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_lt_
     rcases hx0.lt_or_eq with h | h
     · exact h
     · exact absurd (Complex.ext h.symm hy) h0
-  have hc := σ.cos_θ₃_lt_one
+  have hc := Geometry.Euclidean.EuclidShape.cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
   have hs2 := σ.sin_θ₂_pos
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have h2 : ‖z - σ.vertexTwo‖ = Real.sin σ.θ₁ - z.re := by
@@ -369,7 +335,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_gt_
       apply Complex.ext
       · rw [hxr, ← h, mul_zero, zero_re]
       · rw [hyr, ← h, mul_zero, zero_im]
-  have hc := σ.cos_θ₃_lt_one
+  have hc := Geometry.Euclidean.EuclidShape.cos_lt_one_aux σ.θ₃_pos σ.θ₃_le
   have hs1 := σ.sin_θ₁_pos
   have h1 : ‖z - σ.vertexOne‖ = Real.sin σ.θ₂ - t := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,

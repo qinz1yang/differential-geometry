@@ -682,20 +682,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeZero_eq
   rw [ofReal_re, sub_zero] at hsq
   exact Complex.eq_of_polar_zero (negHalfArg_polar (σ.modThree_pos hz.2.2) hpos hsq)
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.halfArg_mem_Ico {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 ≤ J) :
-    0 ≤ halfArg S R J ∧ halfArg S R J < Real.pi := by
-  unfold halfArg
-  have h1 := Real.arctan_lt_pi_div_two (J / (S + R))
-  have h2 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR.le)
-  constructor <;> linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.negHalfArg_mem_Ioc {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 ≤ J) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
-  have h1 := Real.arctan_lt_pi_div_two (J / (S - R))
-  have h2 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR.le)
-  constructor <;> linarith
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_nonneg_of_bridge {u : ℂ} {w P : ℝ} (hw : 0 ≤ w) (hu : u.im = w * Real.sqrt P / 3) :
     0 ≤ u.im := by
   rw [hu]

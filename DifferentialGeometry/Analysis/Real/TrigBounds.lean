@@ -37,4 +37,8 @@ theorem angle_open_combo_swap {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1)
         nlinarith
       · simpa using hx.2
 
+theorem div_two_le_pi_of_le_pi_div_two (θ : ℝ) (h0 : 0 < θ) (h : θ ≤ Real.pi / 2) :
+    θ / 2 ≤ Real.pi := by
+  linarith [Real.pi_pos]
+
 end DifferentialGeometry.Analysis.Real

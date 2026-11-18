@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
+public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
@@ -68,11 +69,6 @@ theorem outerRadial_of_ge {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hd : b ≤
   rw [outerRadial, coneStep_eq_one hab hd]
   ring
 
-theorem norm_real_add_polar (c S Θ : ℝ) (hS : 0 ≤ S) :
-    ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I) - (c : ℂ)‖ = S := by
-  rw [add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_nonneg hS]
-
 theorem convex_mem_angle {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y ≤ Real.pi := by
   constructor <;> nlinarith only [h0, h1, hx, hy]
@@ -85,23 +81,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.proj_one_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
-    0 ≤ Real.sin σ.θ₃ - (σ.rotTwo z).re := by
-  have h1 := hz 1
-  have h2 := hz 2
-  rw [σ.wallSide_one_eq_proj] at h1
-  by_contra hneg
-  have := mul_neg_of_pos_of_neg σ.sin_θ₁_pos (not_le.1 hneg)
-  nlinarith [mul_nonneg σ.cos_θ₁_nonneg h2]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.proj_two_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotTwo z).re := by
-  have h0 := hz 0
-  have h2 := hz 2
-  rw [σ.wallSide_zero_eq_proj] at h0
-  by_contra hneg
-  have := mul_neg_of_pos_of_neg σ.sin_θ₂_pos (not_le.1 hneg)
-  nlinarith [mul_nonneg σ.cos_θ₂_nonneg h2]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.kappa_delta_pos : 0 < Geometry.Euclidean.EuclidShape.profileSlope * σ.cornerShrink := by
   unfold Geometry.Euclidean.EuclidShape.profileSlope
@@ -285,14 +264,14 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_preFold_
     ‖σ.preFold z - 3 / 2‖ =
       innerRadial σ.p₁ σ.blendStart σ.blendEnd σ.radOne ‖z - σ.vertexOne‖ := by
   rw [σ.preFold_regionOne hz, Geometry.Euclidean.EuclidShape.foldCornerOne, Geometry.Euclidean.EuclidShape.cornerOne, Complex.three_halves_eq_ofReal]
-  exact norm_real_add_polar _ _ _ (σ.innerOne_nonneg (norm_nonneg _))
+  exact Complex.norm_real_add_polar _ _ _ (σ.innerOne_nonneg (norm_nonneg _))
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_preFold_regionTwo {z : ℂ} (hz : z ∈ σ.regionTwo) :
     ‖σ.preFold z + 3 / 2‖ =
       innerRadial σ.p₂ σ.blendStart σ.blendEnd σ.radTwo ‖z - σ.vertexTwo‖ := by
   rw [σ.preFold_regionTwo hz, Geometry.Euclidean.EuclidShape.foldCornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo,
     show ∀ u : ℂ, u + 3 / 2 = u - ((-(3 / 2) : ℝ) : ℂ) by intro u; push_cast; ring]
-  exact norm_real_add_polar _ _ _ (σ.innerTwo_nonneg (norm_nonneg _))
+  exact Complex.norm_real_add_polar _ _ _ (σ.innerTwo_nonneg (norm_nonneg _))
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.image_regionOne {z : ℂ} (hz : z ∈ σ.regionOne) :
     ‖σ.preFold z - 3 / 2‖ < 3 / 2 - Geometry.Euclidean.EuclidShape.profileSlope * σ.cornerShrink := by
@@ -382,10 +361,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angles_three 
   have hM := σ.modThree_pos d1.2.2
   have r1 := σ.re_bridgeOne_pos hz
   have r0 := σ.re_bridgeZero_neg hz
-  refine ⟨(halfArg_mem_Ico (by linarith) (σ.im_bridgeOne_nonneg hz)).1,
+  refine ⟨(DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) (by linarith)).1,
     (halfArg_lt_negHalfArg_of_re hM r1 r0 (σ.sq_of_bridgeOne_three d1)
       (σ.sq_of_bridgeZero_three d0)).le,
-    (negHalfArg_mem_Ioc (by linarith) (σ.im_bridgeZero_nonneg hz)).2⟩
+    (DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeZero_nonneg hz) (by linarith)).2⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_regionThree_far {z : ℂ} (hz : z ∈ σ.regionThree)
     (h : σ.outerBlendEnd ≤ ‖z‖) :
@@ -463,11 +442,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.image_regionT
     · nlinarith only [q1, r1, cA, m1, hM, hk, hk0, norm_nonneg (σ.preFold z - 3 / 2)]
     · nlinarith only [q0, r0, cB, m2, hM, hk, hk0, norm_nonneg (σ.preFold z + 3 / 2)]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rotTwo_inj {z w : ℂ} (h : σ.rotTwo z = σ.rotTwo w) : z = w := by
-  have := σ.norm_sub_eq_rotTwo z w
-  rw [h, sub_self, norm_zero, norm_eq_zero, sub_eq_zero] at this
-  exact this
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.injOn_regionLens : InjOn σ.preFold σ.regionLens := by
   intro z hz w hw h
   rw [σ.preFold_regionLens hz, σ.preFold_regionLens hw] at h
@@ -500,28 +474,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.injOn_regionL
   have hW : σ.wallSide 2 z = σ.wallSide 2 w := by
     have hsq : σ.wallSide 2 z ^ 2 = σ.wallSide 2 w ^ 2 := by rw [hX] at q2; linarith
     exact (pow_left_inj₀ (hT 2) (hT' 2) two_ne_zero).1 hsq
-  exact σ.rotTwo_inj (Complex.ext hX hW)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.p₁_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₁) :
-    0 ≤ (σ.p₁ : ℝ) * ψ ∧ (σ.p₁ : ℝ) * ψ ≤ Real.pi := by
-  have hp : (0 : ℝ) ≤ σ.p₁ := Nat.cast_nonneg _
-  refine ⟨mul_nonneg hp h0, ?_⟩
-  rw [← σ.θ₁_mul, mul_comm σ.θ₁]
-  exact mul_le_mul_of_nonneg_left h1 hp
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.p₂_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₂) :
-    0 ≤ (σ.p₂ : ℝ) * ψ ∧ (σ.p₂ : ℝ) * ψ ≤ Real.pi := by
-  have hp : (0 : ℝ) ≤ σ.p₂ := Nat.cast_nonneg _
-  refine ⟨mul_nonneg hp h0, ?_⟩
-  rw [← σ.θ₂_mul, mul_comm σ.θ₂]
-  exact mul_le_mul_of_nonneg_left h1 hp
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.p₃_mul_le {ψ : ℝ} (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₃) :
-    0 ≤ (σ.p₃ : ℝ) * ψ ∧ (σ.p₃ : ℝ) * ψ ≤ Real.pi := by
-  have hp : (0 : ℝ) ≤ σ.p₃ := Nat.cast_nonneg _
-  refine ⟨mul_nonneg hp h0, ?_⟩
-  rw [← σ.θ₃_mul, mul_comm σ.θ₃]
-  exact mul_le_mul_of_nonneg_left h1 hp
+  exact σ.rotTwo_injective (Complex.ext hX hW)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
     (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ s * x + (1 - s) * y ∧ s * x + (1 - s) * y ≤ Real.pi := by
@@ -562,8 +515,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
     0 ≤ σ.angleCornerOne σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop z ∧
       σ.angleCornerOne σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop z ≤ Real.pi := by
   obtain ⟨-, -, -, hp1, hp2, -⟩ := σ.validOne_of hz h0 h1 h2 hd
-  have a1 := halfArg_mem_Ico hp1 (σ.im_bridgeOne_nonneg hz)
-  have a2 := negHalfArg_mem_Ioc hp2 (σ.im_bridgeTwo_nonneg hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
+  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeTwo_nonneg hz) hp2
   have hψ := σ.psiOne_mem hz h0 h1
   exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     (σ.p₁_mul_le hψ.1 hψ.2) (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
@@ -574,8 +527,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTw
     0 ≤ σ.angleCornerTwo σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop z ∧
       σ.angleCornerTwo σ.blendStart σ.blendEnd σ.lensWidth σ.switchTop z ≤ Real.pi := by
   obtain ⟨-, -, -, hp2, hp0, -⟩ := σ.validTwo_of hz h0 h1 h2 hd
-  have a2 := halfArg_mem_Ico hp2 (σ.im_bridgeTwo_nonneg hz)
-  have a0 := negHalfArg_mem_Ioc hp0 (σ.im_bridgeZero_nonneg hz)
+  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeTwo_nonneg hz) hp2
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeZero_nonneg hz) hp0
   have hψ := σ.psiTwo_mem hz h1 h2
   have a2' : 0 ≤ σ.angleTwoAtTwo z ∧ σ.angleTwoAtTwo z < Real.pi := a2
   have a0' : 0 < σ.angleZeroAtTwo z ∧ σ.angleZeroAtTwo z ≤ Real.pi := a0
@@ -693,7 +646,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.arcTwo_mem {d
         (by linarith [σ.θ₂_le] : σ.θ₂ - φ ≤ Real.pi)
       nlinarith only [this, hd0]
     · have hi := σ.abs_wallSide_one_sub_le (σ.arcTwo d φ) σ.vertexTwo
-      rw [hn, σ.wallSide_one_vertexTwo'] at hi
+      rw [hn, σ.wallSide_one_vertexTwo] at hi
       have := σ.radTwo_lt_altitude
       change 0 ≤ σ.wallSide 1 (σ.arcTwo d φ)
       linarith [(abs_le.1 hi).1]
@@ -861,12 +814,6 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.arcThree (r φ : 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_arcThree {z : ℂ} (h : 0 < ‖z‖ + z.re) : z = Geometry.Euclidean.EuclidShape.arcThree ‖z‖ (discAngle z) := by
   rw [Geometry.Euclidean.EuclidShape.arcThree, zero_add]
   exact halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.re_rotOne (z : ℂ) :
-    (σ.rotOne z).re = Real.sin σ.θ₂ - (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-  have hv : exp (-((σ.θ₃ : ℂ) * I)) * σ.vertexOne = (Real.sin σ.θ₂ : ℂ) := by
-    rw [Geometry.Euclidean.EuclidShape.vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
-  rw [Geometry.Euclidean.EuclidShape.rotOne, mul_sub, hv, neg_sub, sub_re, ofReal_re]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.re_bridgeOne_pos_of {z : ℂ} (hz : z ∈ σ.domOne) (h : σ.modOne z ≤ σ.modThree z) :
     0 < (σ.bridgeOne z).re := by
