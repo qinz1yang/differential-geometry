@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartPhase
 public import DifferentialGeometry.Geometry.Metric.Defs
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -147,9 +149,13 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
       simp only [lVelocity]
       rw [hgerm.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)]
       rfl
-    have h := lPhaseSeed_velocity (I := I) x0 ((hcurves Z0 hZ0V).2.2 s₁ hs₁K).2.1 hsrcα
-    simp only [sd, st, h, hvel]
+    have h := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hcurves Z0 hZ0V).2.2 s₁ hs₁K).2.1 hsrcα
+    rw [hαs₁] at hvel
+    simp only [sd, st, h]
     rw [hαs₁]
+    apply Prod.ext
+    · rfl
+    · exact congrArg (trivToE I x0 (γ s₁)) hvel
   let U : Set (E × E) := {z | (s₁, z) ∈ W}
   have hUo : IsOpen U := hWo.preimage (continuous_const.prodMk continuous_id)
   have hseedU : sd Z0 ∈ U := by
@@ -270,7 +276,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
       exact hsrcZ
     have hseedZ : (sd Z).2 = trivToE (I := I) x0 (α (Z, s₁))
         (lVelocity (I := I) (fun s => α (Z, s)) s₁) :=
-      lPhaseSeed_velocity (I := I) x0 ((hcurves Z hZ₁.1.1.1).2.2 s₁ hs₁K).2.1 hsrcZ
+      DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hcurves Z hZ₁.1.1.1).2.2 s₁ hs₁K).2.1 hsrcZ
     change trivFromE (I := I) x0 (lPhaseCurve (I := I) x0 z s₁) (z s₁).2 = _
     rw [hηs₁, hzs₁, hseedZ]
     exact (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbaseZ _

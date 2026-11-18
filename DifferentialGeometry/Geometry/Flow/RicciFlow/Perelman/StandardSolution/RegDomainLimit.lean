@@ -3,6 +3,8 @@ module
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -77,9 +79,13 @@ private theorem original_domain_step_of_phase
   have hseed' :
       (extChartAt I p (alpha (Z, s₀)),
         fderiv ℝ (fun r : ℝ ↦ extChartAt I p (alpha (Z, r))) s₀ 1) ∈ U := by
-    have hseedVel := lPhaseSeed_velocity (I := I) p
+    have hseedVel := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) p
       ((hcurves Z hZV).2.2 s₀ hs₀L).2.1 hsrc'
-    rw [hseedVel, hpos, hvel]
+    have hseedVel' : fderiv ℝ (fun s : ℝ => extChartAt I p (alpha (Z, s))) s₀ (1 : ℝ) =
+        trivToE (I := I) p (alpha (Z, s₀))
+          (lVelocity (I := I) (fun s => alpha (Z, s)) s₀) := by
+      simpa only [lVelocity] using hseedVel
+    rw [hseedVel', hpos, hvel]
     exact hseed
   obtain ⟨W, _hWopen, hZW, _hWV, beta, _hbeta, hbetaCurves⟩ :=
     lRegularizedFamily_step_of S hS T x p hVopen hZV

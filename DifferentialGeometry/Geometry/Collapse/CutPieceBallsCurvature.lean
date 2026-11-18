@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
@@ -21,21 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-section Admissible
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
-
-theorem curvatureAdmissible_anti (g : SmoothRiemannianMetric I X) (p : X) {r s : ℝ}
-    (hs : 0 < s) (hsr : s ≤ r)
-    (hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) :
-    ∀ q ∈ riemannianBallOf g p s, SectionalBoundedBelowAt g q (-(s ^ 2)⁻¹) := by
-  intro q hq
-  refine (hP q (riemannianBallOf_mono g p hsr hq)).mono ?_
-  exact neg_le_neg (inv_anti₀ (pow_pos hs 2) (pow_le_pow_left₀ hs.le hsr 2))
-
-end Admissible
 
 section CutPiece
 
@@ -174,13 +160,13 @@ theorem min_curvatureRadius_cutPieceMap (g : SmoothRiemannianMetric (𝓡 3) M.C
       (P := fun r => ∀ q ∈ riemannianBallOf h p r, SectionalBoundedBelowAt h q (-(r ^ 2)⁻¹))
       (Q := fun r => ∀ y ∈ riemannianBallOf g (cutPieceMap D i p) r,
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹))
-      (fun _ _ hs hsr hP => curvatureAdmissible_anti h p hs hsr hP)
+      (fun _ _ hs hsr hP => sectionalBoundedBelowAt_mono_ball h p hs hsr hP)
       (fun _ _ hrd => (curvatureAdmissible_cutPieceMap_iff g h hind hrd).mp)
   · exact DifferentialGeometry.Analysis.min_iSup_ofReal_le_of_agree
       (P := fun r => ∀ y ∈ riemannianBallOf g (cutPieceMap D i p) r,
         SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹))
       (Q := fun r => ∀ q ∈ riemannianBallOf h p r, SectionalBoundedBelowAt h q (-(r ^ 2)⁻¹))
-      (fun _ _ hs hsr hP => curvatureAdmissible_anti g _ hs hsr hP)
+      (fun _ _ hs hsr hP => sectionalBoundedBelowAt_mono_ball g _ hs hsr hP)
       (fun _ _ hrd => (curvatureAdmissible_cutPieceMap_iff g h hind hrd).mpr)
 
 theorem curvatureRadius_cutPieceMap_eq_of_lt (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)

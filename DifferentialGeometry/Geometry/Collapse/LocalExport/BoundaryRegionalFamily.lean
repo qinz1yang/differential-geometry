@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
@@ -25,12 +26,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem sectional_ball_of_buffer {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {p : X} {r R κ : ℝ}
-    (h : ∀ y ∈ ball p r, SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹)) (hR : R ≤ r)
-    (hκ : κ ≤ -(r ^ 2)⁻¹) : ∀ y ∈ ball p R, SectionalBoundedBelowAt g y κ :=
-  fun y hy => (h y (_root_.Metric.ball_subset_ball hR hy)).mono hκ
 
 theorem regional_sectional_forms {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {p : X} {r Δ κ b β₁ β₂ : ℝ}

@@ -4,7 +4,9 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightD
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 import all DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
@@ -119,13 +121,6 @@ theorem inner_mfderiv_val
       ĝ.inner x u w := by
   rw [heq x hx, pieceInteriorMetric_inner W g ⊤ x u w]
 
-theorem deriv_comp_eq_mvfderiv {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    (f : M → ℝ) (γ : ℝ → M) (t : ℝ) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t))
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t) :
-    deriv (fun s => f (γ s)) t = mvfderiv I f (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) :=
-  (DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along I f γ t hf hγ).deriv
-
 variable {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem abs_mvfderiv_height_completion_le (P : BoundaryCollar W g K A w₀ ε)
@@ -228,7 +223,8 @@ theorem cusp_taylor_completion (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ 
       (differentiableAt_id.sub_const a).div_const R
     exact DifferentiableAt.comp_mdifferentiableAt (f := fun y : W.pieceInterior ⊤ => P.height i y)
       hφ hηv
-  have hderiv := deriv_comp_eq_mvfderiv (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R)
+  have hderiv := DifferentialGeometry.Analysis.Calculus.deriv_comp_mfderiv_along
+    (I := 𝓡 3) (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R)
     c 0 hU ((hc 0 h0).mdifferentiableAt (by simp))
   rw [zero_add] at htay
   have hbound : F (c 0) (dc 0) ≤ R * ℓ :=
@@ -306,7 +302,7 @@ theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   refine ⟨intrinsicGeodesic_contMDiff gR hnR x w, fun t => ?_, intrinsicGeodesic_zero gR hnR x w,
     intrinsicGeodesic_mfderiv_zero gR hnR x w, fun t => ?_, fun t ht => ?_⟩
-  · exact (isGeodesic_scaleMetric_iff (R⁻¹ ^ 2) (pow_pos hRi 2)).mp
+  · exact (DifferentialGeometry.Geometry.isGeodesic_scaleMetric_iff (R⁻¹ ^ 2) (pow_pos hRi 2)).mp
       (intrinsicGeodesic_isGeodesic gR hnR x w) t
   · have h := intrinsicGeodesic_speedSq_eq gR hnR x w t
     change R⁻¹ ^ 2 * g.inner _ _ _ = R⁻¹ ^ 2 * g.inner x w w at h

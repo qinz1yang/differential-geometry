@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 
 @[expose] public section
 
@@ -24,7 +24,7 @@ private theorem isGeodesic_scaleMetric_of_isGeodesic
     (hγ : IsGeodesic (I := I) g γ) :
     IsGeodesic (I := I) (scaleMetric (I := I) c hc g) γ := by
   unfold IsGeodesic HasGeodesicEquationAt at hγ ⊢
-  simpa only [Collapse.chartChristoffelContraction_scaleMetric (I := I) c hc g] using hγ
+  simpa only [DifferentialGeometry.Geometry.chartChristoffelContraction_scaleMetric (I := I) c hc g] using hγ
 
 variable [I.Boundaryless]
 

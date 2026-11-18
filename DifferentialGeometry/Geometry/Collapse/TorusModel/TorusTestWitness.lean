@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.FlatTorus.Geodesic
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Thurston.Descent
 
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -89,7 +91,7 @@ theorem torIntrinsic_line (xt v : E3) :
     ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   have hΓ : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric 1 one_pos gR)
       (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (xt + t • v)) :=
-    (isGeodesic_scaleMetric_iff 1 one_pos).mpr
+    (DifferentialGeometry.Geometry.isGeodesic_scaleMetric_iff 1 one_pos).mpr
       (DifferentialGeometry.FlatTorus.isGeodesic_torPi_line Λ (c := R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) xt v)
   have hcont : Continuous (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (xt + t • v)) :=
     (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).continuous.comp (by fun_prop)
@@ -126,7 +128,7 @@ theorem torIntrinsic_line (xt v : E3) :
     have h4 := hpt (γ' 0) xt hγ0 (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) γ' 0 (1 : ℝ))
     change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ ∘ γ') 0 (1 : ℝ) : E3) = _
     rw [h3, h4, hγder]
-  exact eq_intrinsicGeodesic_of_isGeodesic_scaleMetric gR hnR one_pos hΓ hcont h0 hder
+  exact DifferentialGeometry.Geometry.eq_intrinsicGeodesic_of_isGeodesic_scaleMetric gR hnR one_pos hΓ hcont h0 hder
 
 include hR in
 theorem torTest_witness (j : DifferentialGeometry.FlatTorus.Tor Λ) (hLp : 404 * R ≤ FlatTorus.planePeriod Λ) :

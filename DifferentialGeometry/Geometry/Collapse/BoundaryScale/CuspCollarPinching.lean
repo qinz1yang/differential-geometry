@@ -39,21 +39,13 @@ theorem CuspEmbedding.one_le_curvatureRadius_of_pinching (e : CuspEmbedding W g 
   have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g (e.toFun q) v w
   linarith
 
-theorem curvatureRadius_lt_three_of_sectional_le (g : SmoothRiemannianMetric W.model W.Carrier)
-    (x : W.Carrier)
-    (hup : ∀ u w : TangentSpace W.model x, metricRm04StandardAt g x u w w u ≤
-      -(1 / 8) * (g.inner x u u * g.inner x w w - g.inner x u w ^ 2)) :
-    curvatureRadius g x < 3 := by
-  obtain ⟨v, w, hgram⟩ := exists_carrier_gram_pos W g x
-  exact curvatureRadius_lt_three_of_negative_plane g x v w hgram (hup v w)
-
 theorem CuspEmbedding.curvatureRadius_lt_three_of_pinching (e : CuspEmbedding W g K δ X)
     (hup : ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 → ∀ u w : TangentSpace W.model (e.toFun q),
       metricRm04StandardAt g (e.toFun q) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2))
     {p : CuspHalfSpace} (hpd : p ∈ cuspDomain) (hp : p.2.val 0 ≤ 98) :
     curvatureRadius g (e.toFun p) < 3 :=
-  curvatureRadius_lt_three_of_sectional_le g _ (hup p hpd hp)
+  curvatureRadius_lt_three_of_sectional_le g _ (by norm_num) (hup p hpd hp)
 
 theorem CuspEmbedding.curvatureRadius_mem_Ico (e : CuspEmbedding W g K δ X) (hδ : δ ≤ 1 / 100)
     (hpinch : ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 → ∀ u w : TangentSpace W.model (e.toFun q),

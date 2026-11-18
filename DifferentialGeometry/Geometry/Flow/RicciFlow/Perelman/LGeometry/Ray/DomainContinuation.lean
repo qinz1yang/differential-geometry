@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ra
 public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
 public import DifferentialGeometry.Topology.Order.Interval
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -237,7 +239,7 @@ theorem mem_lRegularizedDomain_of_isCompact_range_of_speed_le
         (extChartAt I y (gamma t0), vel n) := by
       apply Prod.ext
       · rw [hpos]
-      · have hseedVel := lPhaseSeed_velocity (I := I) y
+      · have hseedVel := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) y
           ((hcurves Z hZV).2.2 t0 ht0L).2.1 ht0src
         calc
           fderiv Real (fun r : Real ↦ extChartAt I y (alpha (Z, r))) t0

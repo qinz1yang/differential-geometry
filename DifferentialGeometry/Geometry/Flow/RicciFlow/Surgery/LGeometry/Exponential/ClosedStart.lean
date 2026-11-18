@@ -8,6 +8,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Expone
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -779,7 +781,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
   have hσv : ∀ Z ∈ V₁', σ Z = (extChartAt ThreeModel x0 (F₁ (Z, c₀)),
       trivToE (I := ThreeModel) x0 (F₁ (Z, c₀))
         (lVelocity (I := ThreeModel) (fun s => F₁ (Z, s)) c₀)) := fun Z hZ =>
-    Prod.ext rfl (lPhaseSeed_velocity (I := ThreeModel) x0 ((hF₁geo Z hZ.1) c₀ hc₀J₁).2.1 hZ.2)
+    Prod.ext rfl (DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := ThreeModel) x0 ((hF₁geo Z hZ.1) c₀ hc₀J₁).2.1 hZ.2)
   set V₂ : Set ThreeSpace :=
     V₁' ∩ (fun Z => ((c₀, σ Z) : ℝ × (ThreeSpace × ThreeSpace))) ⁻¹' W
   have hV₂ : IsOpen V₂ :=

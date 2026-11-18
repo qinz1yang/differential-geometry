@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
+public import DifferentialGeometry.Geometry.Metric.BasicBounds
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
@@ -361,5 +363,57 @@ theorem exists_toReal_curvatureRadius_bounds [CompactSpace M]
     rwa [ENNReal.toReal_ofReal ha.le] at h
   · have h := hb (mem_image_of_mem _ (mem_univ p))
     simpa using h
+
+end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Riemannian
+
+open DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem curvatureRadius_lt_three_of_sectional_le (g : SmoothRiemannianMetric I M)
+    (x : M) (hdim : 2 ≤ Module.finrank ℝ E)
+    (hup : ∀ u w : TangentSpace I x, metricRm04StandardAt g x u w w u ≤
+      -(1 / 8) * (g.inner x u u * g.inner x w w - g.inner x u w ^ 2)) :
+    curvatureRadius g x < 3 := by
+  have hdim1 : 1 < Module.finrank ℝ E := by omega
+  have hnt : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (by omega)
+  obtain ⟨v, hv⟩ : ∃ v : E, v ≠ 0 := @exists_ne E hnt 0
+  obtain ⟨w, hvw⟩ := exists_linearIndependent_pair_of_one_lt_finrank
+    (R := ℝ) (M := E) hdim1 hv
+  have hw : ∀ t : ℝ, w - t • v ≠ 0 := by
+    intro t h
+    have hzero : (-t) • v + (1 : ℝ) • w = 0 := by
+      calc
+        (-t) • v + (1 : ℝ) • w = (-t) • v + (1 : ℝ) • (t • v) := by
+          rw [sub_eq_zero.mp h]
+        _ = (-t) • v + t • v := by rw [one_smul]
+        _ = (-t + t) • v := by rw [add_smul]
+        _ = 0 := by simp
+    exact one_ne_zero ((LinearIndependent.pair_iff.mp hvw) (-t) 1 hzero).2
+  have hgram : 0 < g.inner x v v * g.inner x w w - g.inner x v w ^ 2 :=
+    DifferentialGeometry.Geometry.Metric.gram_pos_of_sub_smul_ne_zero g x hv hw
+  exact curvatureRadius_lt_three_of_negative_plane g x v w hgram (hup v w)
+
+theorem sectionalBoundedBelowAt_mono_ball (g : SmoothRiemannianMetric I M) (p : M)
+    {r s : ℝ} (hs : 0 < s) (hsr : s ≤ r)
+    (hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹)) :
+    ∀ q ∈ riemannianBallOf g p s, SectionalBoundedBelowAt g q (-(s ^ 2)⁻¹) := by
+  intro q hq
+  refine (hP q (riemannianBallOf_mono g p hsr hq)).mono ?_
+  exact neg_le_neg (inv_anti₀ (pow_pos hs 2) (pow_le_pow_left₀ hs.le hsr 2))
+
+theorem sectional_ball_of_buffer {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+    {p : X} {r R κ : ℝ}
+    (h : ∀ y ∈ _root_.Metric.ball p r, SectionalBoundedBelowAt g y (-(r ^ 2)⁻¹)) (hR : R ≤ r)
+    (hκ : κ ≤ -(r ^ 2)⁻¹) : ∀ y ∈ _root_.Metric.ball p R, SectionalBoundedBelowAt g y κ :=
+  fun y hy => (h y (_root_.Metric.ball_subset_ball hR hy)).mono hκ
 
 end DifferentialGeometry.Geometry.Riemannian

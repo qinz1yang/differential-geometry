@@ -31,6 +31,57 @@ universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+section ChartScaling
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [I.Boundaryless] in
+theorem Operator.chartChristoffel_scaleMetric (c : ℝ) (hc : 0 < c)
+    (g : SmoothRiemannianMetric I M) (x₀ : M)
+    (i j k : Fin (Module.finrank ℝ E)) (y : E) :
+    Operator.chartChristoffel (I := I) (scaleMetric c hc g) x₀ i j k y =
+      Operator.chartChristoffel (I := I) g x₀ i j k y := by
+  classical
+  have hc₀ : c ≠ 0 := ne_of_gt hc
+  rw [Operator.chartChristoffel_def, Operator.chartChristoffel_def]
+  apply congrArg ((1 / 2 : ℝ) * ·)
+  apply Finset.sum_congr rfl
+  intro l _
+  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartInvGramMatrix_scaleMetric
+    (I := I) c hc g]
+  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
+      (I := I) c hc g x₀ l j,
+    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
+      (I := I) c hc g x₀ l i,
+    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
+      (I := I) c hc g x₀ i j]
+  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀,
+    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀,
+    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀]
+  simp only [Matrix.smul_apply, smul_eq_mul]
+  field_simp [hc₀]
+
+omit [I.Boundaryless] in
+theorem chartChristoffelContraction_scaleMetric (c : ℝ) (hc : 0 < c)
+    (g : SmoothRiemannianMetric I M) (x₀ : M) (v w y : E) :
+    chartChristoffelContraction (I := I) (scaleMetric c hc g) x₀ v w y =
+      chartChristoffelContraction (I := I) g x₀ v w y := by
+  classical
+  unfold chartChristoffelContraction
+  simp_rw [chartChristoffel_scaleMetric (I := I) c hc g]
+
+omit [I.Boundaryless] in
+theorem isGeodesic_scaleMetric_iff (c : ℝ) (hc : 0 < c)
+    {g : SmoothRiemannianMetric I M} {γ : ℝ → M} :
+    IsGeodesic (I := I) (scaleMetric c hc g) γ ↔ IsGeodesic (I := I) g γ := by
+  unfold IsGeodesic HasGeodesicEquationAt
+  simp only [chartChristoffelContraction_scaleMetric (I := I) c hc g]
+
+
+end ChartScaling
+
+
 variable {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [hM : CompleteSpace M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [T2Space M] [T2Space (TangentBundle I M)]
 
@@ -86,47 +137,27 @@ theorem exists_unit_speed_geodesic (g : SmoothRiemannianMetric I M)
     exact hv
   exact ⟨w, hw, hgeo⟩
 
-omit [I.Boundaryless] hM [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [T2Space M] [T2Space (TangentBundle I M)] in
-private theorem chartChristoffel_scaleMetric (c : ℝ) (hc : 0 < c)
-    (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (i j k : Fin (Module.finrank ℝ E)) (y : E) :
-    Operator.chartChristoffel (I := I) (scaleMetric c hc g) x₀ i j k y =
-      Operator.chartChristoffel (I := I) g x₀ i j k y := by
-  classical
-  have hc₀ : c ≠ 0 := ne_of_gt hc
-  rw [Operator.chartChristoffel_def, Operator.chartChristoffel_def]
-  apply congrArg ((1 / 2 : ℝ) * ·)
-  apply Finset.sum_congr rfl
-  intro l _
-  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartInvGramMatrix_scaleMetric
-    (I := I) c hc g]
-  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
-      (I := I) c hc g x₀ l j,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
-      (I := I) c hc g x₀ l i,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric
-      (I := I) c hc g x₀ i j]
-  rw [DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀,
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.partialDeriv_const_mul c hc₀]
-  simp only [Matrix.smul_apply, smul_eq_mul]
-  field_simp [hc₀]
+section IntrinsicEquality
 
-omit [I.Boundaryless] hM [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [T2Space M] [T2Space (TangentBundle I M)] in
-private theorem chartChristoffelContraction_scaleMetric (c : ℝ) (hc : 0 < c)
-    (g : SmoothRiemannianMetric I M) (x₀ : M) (v w y : E) :
-    chartChristoffelContraction (I := I) (scaleMetric c hc g) x₀ v w y =
-      chartChristoffelContraction (I := I) g x₀ v w y := by
-  classical
-  unfold chartChristoffelContraction
-  simp_rw [chartChristoffel_scaleMetric (I := I) c hc g]
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [I.Boundaryless] hM [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [T2Space M] [T2Space (TangentBundle I M)] in
-private theorem isGeodesic_scaleMetric_iff (c : ℝ) (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {γ : ℝ → M} :
-    IsGeodesic (I := I) (scaleMetric c hc g) γ ↔ IsGeodesic (I := I) g γ := by
-  unfold IsGeodesic HasGeodesicEquationAt
-  simp only [chartChristoffelContraction_scaleMetric (I := I) c hc g]
+omit [T2Space (TangentBundle I M)] in
+theorem eq_intrinsicGeodesic_of_isGeodesic_scaleMetric
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {c : ℝ}
+    (hc : 0 < c) {p : M} {v : TangentSpace I p} {Γ : ℝ → M}
+    (hΓ : IsGeodesic (I := I) (scaleMetric c hc g) Γ) (hcont : Continuous Γ) (h0 : Γ 0 = p)
+    (hv : (mfderiv 𝓘(ℝ, ℝ) I Γ 0 (1 : ℝ) : E) = (v : E)) :
+    Γ = intrinsicGeodesic (I := I) g hEnorm p v :=
+  isGeodesic_eq_of_initial (I := I) g ((isGeodesic_scaleMetric_iff c hc).mp hΓ)
+    (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v) hcont
+    (intrinsicGeodesic_continuous (I := I) g hEnorm p v)
+    (h0.trans (intrinsicGeodesic_zero (I := I) g hEnorm p v).symm)
+    (hv.trans (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v).symm)
+
+end IntrinsicEquality
+
 
 theorem exists_forall_radial_scale_geodesic
     (g : SmoothRiemannianMetric I M)

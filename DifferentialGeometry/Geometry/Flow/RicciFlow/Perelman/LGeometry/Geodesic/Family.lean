@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.PhaseFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -360,7 +362,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
     have hseedVelocity : (seed A).2 =
         trivToE (I := I) x0 (alpha (A, t))
           (lVelocity (I := I) (fun r ↦ alpha (A, r)) t) :=
-      lPhaseSeed_velocity (I := I) x0 ((hcurves A (hWV hA)).2.2 t htJ).2.1 hsrcA
+      DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hcurves A (hWV hA)).2.2 t htJ).2.1 hsrcA
     have hetaGamma : (fun r ↦ eta (A, r)) = gamma := by rfl
     have hgamma0 : gamma t = alpha (A, t) := by
       rw [← hetaGamma]
@@ -781,7 +783,7 @@ private theorem extend_lRegularizedGeodesicFamily_to_time
       apply Prod.ext
       · simp only [zref, chartCurve]
         rw [hpos]
-      · have hseedVelocity := lPhaseSeed_velocity (I := I) x0
+      · have hseedVelocity := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0
           ((hcurves A0 hA0V).2.2 t htK).2.1 halphaSource
         calc
           fderiv Real

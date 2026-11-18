@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
@@ -9,6 +11,7 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
@@ -458,6 +461,19 @@ theorem deriv_along_curve_eq_on
       (mfderiv 𝓘(ℝ, ℝ) I γ t (realTangentOne t))
     symm
     exact hinner
+
+omit [FiniteDimensional ℝ E] in
+theorem fderiv_extChartAt_comp_eq
+    {γ : ℝ → M} {s₀ : ℝ} (x₀ : M)
+    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s₀)
+    (hsrc : γ s₀ ∈ (chartAt H x₀).source) :
+    fderiv ℝ (fun s : ℝ => extChartAt I x₀ (γ s)) s₀ 1 =
+      trivToE (I := I) x₀ (γ s₀)
+        (mfderiv 𝓘(ℝ, ℝ) I γ s₀ (1 : ℝ)) := by
+  have hcoord :=
+    DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
+      (I := I) (M := M) hγ x₀ hsrc
+  simpa only [Function.comp_def] using hcoord.symm
 
 end DifferentialGeometry.Analysis.Calculus
 

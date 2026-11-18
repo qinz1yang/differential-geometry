@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.MinimizingDomain
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -92,7 +94,7 @@ private theorem exists_family_step (S : SolutionOn (I := I) (M := M) D)
     (contDiffAt_familySeed x0 hp.2 (hβAt p hp.1 r' hr'K)).contDiffWithinAt
   have hσv : ∀ p ∈ V₁, σ p = (extChartAt I x0 (β (p, r')),
       trivToE I x0 (β (p, r')) (lVelocity (I := I) (fun s => β (p, s)) r')) := fun p hp =>
-    Prod.ext rfl (lPhaseSeed_velocity (I := I) x0 ((hgeo p hp.1 r' hr'K).2.1) hp.2)
+    Prod.ext rfl (DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0 ((hgeo p hp.1 r' hr'K).2.1) hp.2)
   let V' : Set P := V₁ ∩ (fun p => ((r', σ p) : ℝ × (E × E))) ⁻¹' W
   have hV' : IsOpen V' :=
     (continuousOn_const.prodMk hσ.continuousOn).isOpen_inter_preimage hV₁ hW

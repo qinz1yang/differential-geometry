@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
 public import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -561,22 +563,6 @@ private theorem lPhaseSeed_smooth
     timeVelocity_smoothAt hF
   simpa only [F] using hpos.prodMk hvel
 
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-theorem lPhaseSeed_velocity
-    {gamma : Real → M} {s0 : Real} (x0 : M)
-    (hgamma : MDifferentiableAt 𝓘(Real, Real) I gamma s0)
-    (hsrc : gamma s0 ∈ (chartAt H x0).source) :
-    fderiv Real (fun s : Real => extChartAt I x0 (gamma s)) s0
-        (1 : Real) =
-      trivToE (I := I) x0 (gamma s0)
-        (lVelocity (I := I) gamma s0) := by
-  have hcoord :=
-    DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
-        (I := I) (M := M) hgamma x0 hsrc
-  simpa only [Function.comp_def, lVelocity] using hcoord.symm
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
@@ -953,7 +939,7 @@ theorem lRegularizedFamily_step_of
     have hseedVelocity : (seed Z).2 =
         trivToE (I := I) x0 (alpha (Z, s0))
           (lVelocity (I := I) (fun s => alpha (Z, s)) s0) := by
-      exact lPhaseSeed_velocity (I := I) x0
+      exact DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0
         ((hcurves Z (hWV hZ)).2.2 s0 hs0J).2.1 hsrc
     have hetaGamma : (fun s => eta (Z, s)) = gamma := by
       rfl
@@ -1225,7 +1211,7 @@ theorem lRegularizedFamily_extend
       apply Prod.ext
       · simp only [zref, chartCurve]
         rw [hpos]
-      · have hseedVelocity := lPhaseSeed_velocity (I := I) x0
+      · have hseedVelocity := DifferentialGeometry.Analysis.Calculus.fderiv_extChartAt_comp_eq (I := I) x0
           ((hcurves Z0 hZ0V).2.2 t htK).2.1 halphaSource
         calc
           fderiv Real
