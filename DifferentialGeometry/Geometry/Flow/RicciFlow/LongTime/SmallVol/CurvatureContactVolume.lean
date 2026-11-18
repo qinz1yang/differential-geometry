@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Bis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 
 @[expose] public section
@@ -51,7 +52,7 @@ theorem witness_ball_control_near_contact {P : OrientedThreeStage.{u}} {g : P.Me
         ring
   · have hQ := V.Q_pos
     have hsQ : 0 < Real.sqrt (metricScalarAt g w) := Real.sqrt_pos.mpr hQ
-    have hthree := sqrt_scalarAt_mul_le_three_of_rm_le g w hcurv
+    have hthree := DimensionThree.sqrt_scalarAt_mul_le_three_of_rm_le g w hcurv
     have hrad : 3 * σ / 100 ≤ V.radius := by
       refine le_trans ?_ V.radius_lower
       rw [inv_eq_one_div]
@@ -321,7 +322,7 @@ theorem terminal_volume_of_curvature_contact_of_ricci_lower_bound (ε C1 C2 K : 
   have hsQ : 0 < Real.sqrt (metricScalarAt (H.stageMetric (H.activeStage v) v)
       (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))) :=
     Real.sqrt_pos.mpr V.Q_pos
-  have hthree := sqrt_scalarAt_mul_le_three_of_rm_le _ _ hcurv
+  have hthree := DimensionThree.sqrt_scalarAt_mul_le_three_of_rm_le _ _ hcurv
   have hρQ : σ / 100 ≤ (Real.sqrt (metricScalarAt (H.stageMetric (H.activeStage v) v)
       (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))))⁻¹ := by
     rw [inv_eq_one_div]

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePinching
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceCurvature
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceMetric
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

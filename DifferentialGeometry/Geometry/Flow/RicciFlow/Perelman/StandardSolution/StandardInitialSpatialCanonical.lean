@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardCap.EndNeckPerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
+public import DifferentialGeometry.Geometry.Neck.CylinderFrontier
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -24,65 +26,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem exists_pos_le_spatialNeck_unit_slab_volume :
-    ∃ κ : ℝ, 0 < κ ∧
-      ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-        {B K : ℝ}, 1 ≤ B → metricScalarAt g p ≤ B →
-          Real.sqrt (normSq0S g p 4 (metricRm04 g p)) ≤ K →
-          ENNReal.ofReal (κ * (2 * (K + B + 1))⁻¹ ^ 3) ≤
-            riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel M g (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
-  obtain ⟨κ, hκ, hvol⟩ := exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
-  refine ⟨κ, hκ, ?_⟩
-  intro M _ _ _ _ _ g eps p nk B K hB hQB hRm
-  have hK : 0 ≤ K := (Real.sqrt_nonneg _).trans hRm
-  set s := K + B + 1 with hs
-  have hs2 : 2 ≤ s := by linarith
-  set r := (2 * s)⁻¹ with hr
-  have hr0 : 0 < r := by positivity
-  have hrs : r * (2 * s) = 1 := inv_mul_cancel₀ (by positivity)
-  have hN := normSq0S_nonneg g p 4 (metricRm04 g p)
-  have hNK : normSq0S g p 4 (metricRm04 g p) ≤ K ^ 2 := by
-    have h := Real.sq_sqrt hN
-    nlinarith [Real.sqrt_nonneg (normSq0S g p 4 (metricRm04 g p))]
-  have htest : r ^ 4 * normSq0S g p 4 (metricRm04At g p) ≤ 1 := by
-    rw [← metricRm04_apply]
-    have hKs : K ^ 2 ≤ s ^ 2 := by nlinarith
-    have h1 : r ^ 4 * normSq0S g p 4 (metricRm04 g p) ≤ r ^ 4 * s ^ 2 :=
-      mul_le_mul_of_nonneg_left (hNK.trans hKs) (by positivity)
-    have h2 : r ^ 4 * s ^ 2 ≤ 1 := by
-      have hrs' : r * s = 1 / 2 := by linarith
-      have : r ^ 4 * s ^ 2 = (r * s) ^ 2 * r ^ 2 := by ring
-      rw [this, hrs']
-      have hr1 : r ≤ 1 := by nlinarith
-      nlinarith
-    linarith
-  have hball := hvol nk r hr0 htest
-  have hQ := nk.Q_pos
-  have hsmall : (1 : ℝ) < eps⁻¹ := by
-    have h := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small] :
-      eps < (1 : ℝ)⁻¹)
-    exact h
-  have hsub := nk.ball_subset_image_slab (r := 1) (by norm_num) hsmall
-  have hrad : r ≤ 1 * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g p) := by
-    have hsq : Real.sqrt (metricScalarAt g p) ≤ B := by
-      rw [Real.sqrt_le_left (by linarith)]
-      nlinarith
-    have hhalf : (1 / 2 : ℝ) ≤ Real.sqrt (1 - eps) := by
-      apply Real.le_sqrt_of_sq_le
-      linarith [nk.eps_small]
-    have hroot := Real.sqrt_pos.mpr hQ
-    rw [one_mul, le_div_iff₀ hroot]
-    have hrB : r * B ≤ 1 / 2 := by
-      have : r * B ≤ r * s := mul_le_mul_of_nonneg_left (by linarith) hr0.le
-      linarith
-    calc r * Real.sqrt (metricScalarAt g p) ≤ r * B := mul_le_mul_of_nonneg_left hsq hr0.le
-      _ ≤ 1 / 2 := hrB
-      _ ≤ Real.sqrt (1 - eps) := hhalf
-  exact hball.trans (MeasureTheory.measure_mono
-    ((riemannianBallOf_mono g p hrad).trans (by simpa only [neg_one_mul] using hsub)))
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]

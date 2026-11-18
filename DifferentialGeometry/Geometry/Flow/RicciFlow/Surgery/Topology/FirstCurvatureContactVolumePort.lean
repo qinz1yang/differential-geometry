@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.FirstContact
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -234,7 +235,7 @@ theorem exists_ball_volume_lower_of_seed_and_canonical_first_contacts
     have hinnerSeed : ENNReal.ofReal (κcan * s ^ 3) ≤
         riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g z (2 * s)) :=
       hWvolume.trans (measure_mono hseedInside)
-    have hthree := sqrt_scalarAt_mul_le_three_of_rm_le g w hcontact.le
+    have hthree := DimensionThree.sqrt_scalarAt_mul_le_three_of_rm_le g w hcontact.le
     have hscalar : metricScalarAt g w ≤ 9 / r ^ 2 := by
       apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
       have hh := (sq_le_sq₀ (mul_nonneg (Real.sqrt_nonneg _) hr.le) (by norm_num : (0 : ℝ) ≤ 3)).mpr hthree

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingWire
 public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceMetric
 
 @[expose] public section
 

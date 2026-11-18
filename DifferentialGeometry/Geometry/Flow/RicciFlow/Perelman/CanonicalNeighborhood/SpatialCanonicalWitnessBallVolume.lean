@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
+public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
@@ -109,7 +111,7 @@ private theorem ball_volume_of_positive {P : OrientedThreeStage.{u}} {g : P.Metr
   have hsQsq : Real.sqrt Q ^ 2 = Q := Real.sq_sqrt hQ.le
   set L := 3 * A / Real.sqrt Q with hLdef
   have hrL : r ≤ L := by
-    have h3 := sqrt_scalarAt_mul_le_three_of_rm_le g x hcurv
+    have h3 := DimensionThree.sqrt_scalarAt_mul_le_three_of_rm_le g x hcurv
     rw [hLdef, le_div_iff₀ hsQ]
     nlinarith
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by
@@ -413,7 +415,7 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [mul_div_assoc]
       linarith
     rwa [← le_div_iff₀ hsQ]
-  have h3 := sqrt_scalarAt_mul_le_three_of_rm_le g x hcurv
+  have h3 := DimensionThree.sqrt_scalarAt_mul_le_three_of_rm_le g x hcurv
   have hrD : r ≤ D := by
     refine le_trans ?_ hDge
     rw [le_div_iff₀ hsQ]

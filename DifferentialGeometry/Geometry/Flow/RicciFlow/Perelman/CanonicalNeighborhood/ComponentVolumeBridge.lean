@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
@@ -39,7 +40,7 @@ theorem exists_ball_volume_of_normalizedComponentVolume (C1 C2 ν : ℝ) (hν : 
   set L := 3 * A / Real.sqrt Q with hLdef
   have hL : 0 < L := by positivity
   have hrL : r ≤ L := by
-    have h3 := sqrt_scalarAt_mul_le_three_of_rm_le g x hcurv
+    have h3 := DimensionThree.sqrt_scalarAt_mul_le_three_of_rm_le g x hcurv
     rw [hLdef, le_div_iff₀ hsQ]
     nlinarith
   have hball : riemannianBallOf g x L ⊆ W.domain.carrier := by

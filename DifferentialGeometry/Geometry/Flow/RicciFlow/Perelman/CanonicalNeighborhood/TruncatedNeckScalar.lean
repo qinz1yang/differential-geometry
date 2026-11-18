@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Cylinder
 public import DifferentialGeometry.Geometry.Curvature.ScalarStability
 public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Neck.CylinderReferenceMetric
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeck
 public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
@@ -28,12 +29,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Geometry.Neck
 
 universe u
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReference) {s : ℝ}
-    (hs : s ≤ 0) : C.metric s = cylinderReferenceMetric s := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro y v w
-  rw [C.inner_eq s hs, cylinderReferenceMetric_inner s hs]
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] {D : RealTimeInterval}

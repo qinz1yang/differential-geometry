@@ -51,17 +51,6 @@ theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
   ⟨CanonicalAlternative.cap L fun y hy =>
     hr.trans (metricDistance_ge_of_not_mem_riemannianBallOf (S.base.metric t) (havoid y hy))⟩
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.frontier_image_univ_prod_Icc {a b : ℝ} (hab : a ≤ b)
-    (Φ : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
-    (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
-    (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
-    frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by
-  have h := Φ.toOpenPartialHomeomorph.image_frontier_of_subset_source hsub
-    (isClosed_univ.prod isClosed_Icc) hci
-  simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph, frontier_univ_prod_eq,
-    frontier_Icc hab] using h.symm
-
 section NeckChain
 
 variable {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
