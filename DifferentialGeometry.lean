@@ -9399,6 +9399,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRowApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
@@ -20737,6 +20738,7 @@ public import DifferentialGeometry.Geometry.Metric.Product.Isometry
 public import DifferentialGeometry.Geometry.Metric.Product.ProductBall
 public import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
+public import DifferentialGeometry.Geometry.Metric.Product.ScaledLine
 public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DeckGroup
 public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.DevelopingMap
 public import DifferentialGeometry.Geometry.Metric.Product.SphereLine.UniversalCover

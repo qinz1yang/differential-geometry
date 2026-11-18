@@ -122,10 +122,4 @@ theorem nonempty_homogeneousCoordinates_euclideanMetric (n : ℕ) :
       (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))) n) :=
   ⟨euclideanHomogeneousCoordinates n⟩
 
-theorem homogeneouslyRegularMetric_euclideanMetric :
-    HomogeneouslyRegularMetric
-      (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) :=
-  homogeneouslyRegularMetric_of_homogeneousCoordinates _
-    (euclideanHomogeneousCoordinates 3)
-
 end DifferentialGeometry.Geometry

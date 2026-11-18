@@ -279,7 +279,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
       Real.sqrt (innerS y (gradS (fun z => FS z / ρS z) y - gradS FS y)
         (gradS (fun z => FS z / ρS z) y - gradS FS y)) ≤ 100 * Δ * Λ := by
     intro y hy
-    have hidentity := smallModel_gradient_difference_inner S g (fun z => F z / ρ z) F y
+    have hidentity := SmallManifoldModel.gradientFun_sub_inner_eq S g (fun z => F z / ρ z) F y
     change innerS y
         (gradS (fun z => FS z / ρS z) y - gradS FS y)
         (gradS (fun z => FS z / ρS z) y - gradS FS y) = _ at hidentity

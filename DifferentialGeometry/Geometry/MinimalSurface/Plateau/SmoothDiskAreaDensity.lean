@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
 
 @[expose] public section
 
@@ -231,5 +232,22 @@ theorem exists_isMorreyDisk_of_exists_conformalMinimizingDisk_of_areaDenseForWea
     ∃ u : C(closedDisk, M), IsMorreyDisk g γ u := by
   obtain ⟨u, σ, U, hconf⟩ := h
   exact ⟨u, isMorreyDisk_of_conformalMinimizingDisk_of_areaDenseForWeakTraces g hdensity hconf⟩
+
+
+omit [FiniteDimensional ℝ E] in
+theorem smoothDiskAreaDensity_of_subsingleton [Subsingleton M] [Nonempty M]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
+    SmoothDiskAreaDensity (E := E) g γ := by
+  intro v hv
+  let q : M := Classical.arbitrary M
+  have hvconst : v = ContinuousMap.const closedDisk q := by
+    ext z
+    exact Subsingleton.elim _ _
+  have htr : diskTrace (ContinuousMap.const closedDisk q) = γ := by
+    ext θ
+    exact Subsingleton.elim _ _
+  rw [hvconst]
+  exact diskAreaDensityAt_of_smoothDiskExtension g (smoothDiskExtension_const q) htr
+
 
 end DifferentialGeometry.Geometry

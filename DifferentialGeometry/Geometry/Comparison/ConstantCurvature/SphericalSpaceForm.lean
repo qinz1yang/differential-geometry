@@ -5,16 +5,23 @@ public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BallVolumeBound
+public import DifferentialGeometry.Geometry.Neck.ComparisonVolume
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Integral.Measure
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Metric
+open Bundle Metric MeasureTheory Set
 open scoped ContDiff Manifold
 open scoped EuclideanSpace
 
@@ -85,6 +92,118 @@ theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_cu
     roundSphereQuotientOfConstantPositiveSectionalCurvature
       (I := I) (M := M) hn inferInstance inferInstance hbdry hdim g c hc hsec
   exact ⟨data, ⟨Φ⟩⟩
+
+
+section SphericalVolumeBound
+
+variable {Z : Type u} [TopologicalSpace Z]
+local instance sphericalMeasurable : MeasurableSpace Z := borel Z
+local instance sphericalBorel : BorelSpace Z := ⟨rfl⟩
+
+theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z]
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z]
+    [T2Space Z] [CompactSpace Z] [SimplyConnectedSpace Z]
+    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Z)
+    (hcc : ∀ z (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
+      metricRm04At h z (fun i : Fin 4 => ![v, w, w, v] i) =
+        (1 / 6 : ℝ) * (h.inner z v v * h.inner z w w - (h.inner z v w) ^ 2)) :
+    ENNReal.ofReal (8 * Real.sqrt 6 * Real.pi) ≤
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel Z h univ := by
+  have hsec : ∀ x : Z, ∀ X Y : TangentSpace Topology.Manifold.ThreeSpaceModel x,
+      metricRm04StandardAt (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h x X Y Y X =
+        (1 / 6 : ℝ) *
+          (h.inner x X X * h.inner x Y Y - h.inner x X Y * h.inner x X Y) := by
+    intro x X Y
+    have hvec : vec4 X Y Y X = (fun i : Fin 4 => ![X, Y, Y, X] i) := by
+      funext i
+      fin_cases i <;> simp [vec4]
+    rw [metricRm04StandardAt_apply, hvec, hcc, sq]
+  obtain ⟨Φ, hΦ⟩ :=
+    exists_isometry_round_sphere_of_constant_positive_sectional_curvature
+      (I := Topology.Manifold.ThreeSpaceModel) (M := Z) (n := 3) (by norm_num)
+      (by simp) h (1 / 6) (by norm_num) hsec
+  let F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel
+      Topology.Manifold.ThreeSpaceModel Z
+      (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞ :=
+    { toPartialEquiv := Φ.toHomeomorph.toPartialEquiv
+      open_source := isOpen_univ
+      open_target := isOpen_univ
+      contMDiffOn_toFun := Φ.contMDiff.contMDiffOn
+      contMDiffOn_invFun := Φ.symm.contMDiff.contMDiffOn }
+  have hcmp := DifferentialGeometry.Geometry.Neck.riemannianVolumeMeasure_image_sandwich
+    (J := Topology.Manifold.ThreeSpaceModel) (k := h)
+    (g := roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
+    F isOpen_univ (by simp [F]) isCompact_univ (subset_univ _)
+    (by norm_num : (0 : ℝ) < 6) (by norm_num : (0 : ℝ) < 1 / 6)
+    (fun y hy v => by
+      dsimp only [F]
+      have hG : (Φ.toHomeomorph.toPartialEquiv :
+          Z → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) =
+          (Φ : Z → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := rfl
+      rw [hG]
+      have hh := hΦ y v v
+      rw [hh]
+      nlinarith)
+    (fun y hy v => by
+      dsimp only [F]
+      have hG : (Φ.toHomeomorph.toPartialEquiv :
+          Z → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) =
+          (Φ : Z → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := rfl
+      rw [hG]
+      rw [hΦ y v v])
+  have himage : (F.toPartialEquiv : Z → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ''
+      Set.univ = Set.univ := by
+    change (Φ : Z → sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) '' Set.univ = Set.univ
+    exact image_univ_of_surjective Φ.surjective
+  have hupper := hcmp.2
+  rw [himage] at hupper
+  rw [show Module.finrank ℝ DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace = 3 by
+    simp [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace]] at hupper
+  have hd : ENNReal.ofReal (Real.sqrt ((1 / 6 : ℝ) ^ 3)) *
+      ENNReal.ofReal (6 * Real.sqrt 6) = 1 := by
+    rw [← ENNReal.ofReal_mul (by positivity)]
+    have hsq : Real.sqrt ((1 / 6 : ℝ) ^ 3) * (6 * Real.sqrt 6) = 1 := by
+      rw [show (1 / 6 : ℝ) ^ 3 = 1 / 216 by norm_num]
+      rw [show Real.sqrt (1 / 216 : ℝ) = 1 / (6 * Real.sqrt 6) by
+        rw [← Real.sqrt_sq (show (0 : ℝ) ≤ 1 / (6 * Real.sqrt 6) by positivity)]
+        congr 1
+        rw [div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
+        norm_num]
+      field_simp
+    rw [hsq, ENNReal.ofReal_one]
+  have hmul : riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+      (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ *
+      ENNReal.ofReal (6 * Real.sqrt 6) ≤
+      riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h Set.univ := by
+    calc
+      riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+          (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+          (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ *
+          ENNReal.ofReal (6 * Real.sqrt 6) ≤
+          (ENNReal.ofReal (Real.sqrt ((1 / 6 : ℝ) ^ 3)) *
+            riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+              (M := Z) h Set.univ) * ENNReal.ofReal (6 * Real.sqrt 6) := by
+            gcongr
+      _ = riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h Set.univ := by
+            rw [mul_assoc, mul_comm _ (ENNReal.ofReal (6 * Real.sqrt 6)),
+              ← mul_assoc, hd, one_mul]
+  calc
+    ENNReal.ofReal (8 * Real.sqrt 6 * Real.pi) =
+        ENNReal.ofReal (4 * Real.pi / 3) * ENNReal.ofReal (6 * Real.sqrt 6) := by
+          rw [← ENNReal.ofReal_mul (by positivity)]
+          congr 1
+          ring
+    _ ≤ riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel)
+          (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+          (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ *
+          ENNReal.ofReal (6 * Real.sqrt 6) := by
+          gcongr
+          exact ofReal_four_pi_div_three_le_riemannianVolumeMeasure_roundMetric_univ
+    _ ≤ riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := Z) h Set.univ := hmul
+
+end SphericalVolumeBound
 
 end Geometry
 end DifferentialGeometry

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
@@ -227,7 +228,7 @@ theorem euclideanFlatFlow_kLimExceptFlatness {kappa : ℝ} (hkappa : 0 < kappa)
 theorem euclideanFlatFlow_seedTerminalUnitVolume :
     seedTerminalUnitVolume (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
   rw [seedTerminalUnitVolume, euclideanFlatFlow_metric]
-  rw [euclideanMetric_ball_volume (0 : ThreeSpace) (r := 1) one_pos]
+  rw [DifferentialGeometry.Geometry.Comparison.Volume.euclideanMetric_ball_volume (0 : ThreeSpace) (r := 1) one_pos]
   simp
 
 theorem kLimLocalCurvatureBound_of_seedAncientLimit_and_almostAncientCollapse

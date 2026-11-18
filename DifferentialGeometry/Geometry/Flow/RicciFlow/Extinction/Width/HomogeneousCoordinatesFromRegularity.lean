@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousEuclideanCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
 @[expose] public section
 

@@ -33,19 +33,6 @@ def diffImage (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (U : Opens H.
 theorem subset_diffImage (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (U : Opens H.Carrier) :
     e '' (U : Set H.Carrier) ⊆ (diffImage H e U : Set H.Carrier) := fun _ hy => hy
 
-omit [IsManifold (𝓡 3) ∞ N] in
-theorem mfderiv_comp_diff (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (U : Opens H.Carrier)
-    (f : H.Carrier → N) (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (e '' (U : Set H.Carrier)))
-    (x : U) (v : TangentSpace (𝓡 3) (x : H.Carrier)) :
-    mfderiv (𝓡 3) (𝓡 3) (f ∘ e) (x : H.Carrier) v =
-      mfderiv (𝓡 3) (𝓡 3) f (e x) (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v) := by
-  have hf' : MDifferentiableAt (𝓡 3) (𝓡 3) f (e x) :=
-    (hf.contMDiffAt ((diffImage H e U).isOpen.mem_nhds ⟨x, x.2, rfl⟩)).mdifferentiableAt
-      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
-  have he' : MDifferentiableAt (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x :=
-    e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
-  exact mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) (x : H.Carrier) hf' he' (v := v)
-
 theorem pullbackRestrict_self_eq_fixed (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier)
     (U : Opens H.Carrier) (he : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e : H.Carrier → H.Carrier) U)
     (hinj : ∀ y ∈ (U : Set H.Carrier),
@@ -71,6 +58,11 @@ theorem pullbackRestrict_comp_eq_fixed (g : SmoothRiemannianMetric (𝓡 3) N)
         (pullbackRestrict H g f (diffImage H e U) hf hinj) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
+  have hf' : MDifferentiableAt (𝓡 3) (𝓡 3) f (e x) :=
+    (hf.contMDiffAt ((diffImage H e U).isOpen.mem_nhds ⟨x, x.2, rfl⟩)).mdifferentiableAt
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
+  have he' : MDifferentiableAt (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x :=
+    e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   rw [Geometry.Metric.Convergence.fixedDomainPullbackMetric_inner]
   have hL := SmoothRiemannianMetric.pullbackOfImmersion_inner (I := 𝓡 3) g
     (fun z : U => (f ∘ e) z) (Geometry.Metric.Pullback.contMDiff_restrict (f ∘ e) U (Diffeomorph.contMDiffOn_comp e U f hf))
@@ -89,8 +81,10 @@ theorem pullbackRestrict_comp_eq_fixed (g : SmoothRiemannianMetric (𝓡 3) N)
   have e2 := Geometry.Metric.Pullback.mfderiv_comp_val f (diffImage H e U) hf ⟨e x, x, x.2, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x w)
   exact congrArg₂ (fun a b => g.inner (f (e x)) a b)
-    ((mfderiv_comp_diff H e U f hf x v).trans e1.symm)
-    ((mfderiv_comp_diff H e U f hf x w).trans e2.symm)
+    ((mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3)
+      (x : H.Carrier) hf' he' (v := v)).trans e1.symm)
+    ((mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3)
+      (x : H.Carrier) hf' he' (v := w)).trans e2.symm)
 
 end Geom
 

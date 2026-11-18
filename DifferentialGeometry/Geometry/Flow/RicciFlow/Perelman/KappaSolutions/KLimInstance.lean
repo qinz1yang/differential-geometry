@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
 public import DifferentialGeometry.Geometry.Metric.Distance.EuclideanBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
 
 @[expose] public section
 
@@ -69,27 +70,6 @@ theorem euclideanFlatFlow_nonnegativeCurvatureOperator (t : ℝ) :
     DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   simp only [Tensor0SSpace.zero_apply, mul_zero, Finset.sum_const_zero, le_refl]
 
-theorem flatUnitBallVolume_three :
-    (MeasureTheory.volume : MeasureTheory.Measure ThreeSpace) (Metric.ball (0 : ThreeSpace) 1)
-      = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 := by
-  rw [DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume_three]
-  have h := InnerProductSpace.volume_ball_of_dim_odd (E := ThreeSpace) (k := 1)
-    (by simp) (0 : ThreeSpace) 1
-  rw [h]
-  norm_num [Nat.doubleFactorial]
-  ring_nf
-
-theorem euclideanMetric_ball_volume (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
-    riemannianVolumeMeasure (I := Topology.Manifold.ThreeSpaceModel) (M := ThreeSpace) (euclideanMetric (E := ThreeSpace))
-        (riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) (euclideanMetric (E := ThreeSpace)) c r)
-      = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 * ENNReal.ofReal (r ^ 3) := by
-  rw [riemannianBallOf_euclideanMetric c hr, riemannianVolumeMeasure_euclideanMetric]
-  have hball := MeasureTheory.Measure.addHaar_ball_of_pos (E := ThreeSpace)
-    (μ := MeasureTheory.volume) c hr
-  rw [hball]
-  rw [flatUnitBallVolume_three, finrank_euclideanSpace, Fintype.card_fin]
-  rw [mul_comm]
-
 theorem euclideanFlatFlow_noncollapsed {kappa : ℝ} (hkappa : 0 < kappa)
     (hvol : ENNReal.ofReal kappa ≤ DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3) :
     PointedFlowNoncollapsedAllScales (I := Topology.Manifold.ThreeSpaceModel) euclideanFlatFlow kappa := by
@@ -99,7 +79,7 @@ theorem euclideanFlatFlow_noncollapsed {kappa : ℝ} (hkappa : 0 < kappa)
       ENNReal.ofReal (B.radius ^ 3) := by
     simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
       volumeMeasureOn_eq_metric, SolutionOn.family_metric, SolutionOn.const_metric]
-    exact euclideanMetric_ball_volume B.center B.radius_pos
+    exact DifferentialGeometry.Geometry.Comparison.Volume.euclideanMetric_ball_volume B.center B.radius_pos
   rw [hvolume]
   simp only [finrank_euclideanSpace, Fintype.card_fin]
   rw [← ENNReal.ofReal_pow B.radius_pos.le]

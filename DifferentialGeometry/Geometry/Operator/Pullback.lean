@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Topology.Manifold.SmallTransport
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions
@@ -440,3 +441,64 @@ theorem hessFun_localPull
       rw [hpoint]
 
 end DifferentialGeometry.Geometry.Operator
+
+namespace DifferentialGeometry.Geometry.Operator
+namespace SmallManifoldModel
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "I3" => 𝓡 3
+
+variable {M : Type u} [MetricSpace M] [ChartedSpace E3 M]
+  [IsManifold I3 ∞ M] (S : DifferentialGeometry.Manifold.SmallManifoldModel (I := I3) M)
+
+theorem gradientFun_comp_eq (g : SmoothRiemannianMetric I3 M)
+    (F : M → ℝ) (x : S.Carrier) :
+    gradFun (S.metric g) (F ∘ S.diffeo) x =
+      (S.diffeo.mfderivToContinuousLinearEquiv (by simp) x).symm
+        (gradFun g F (S.diffeo x)) := by
+  by_cases hF : MDifferentiableAt I3 𝓘(ℝ, ℝ) F (S.diffeo x)
+  · exact gradientFun_pullbackCross g S.diffeo F x hF
+  · have hFS : ¬ MDifferentiableAt I3 𝓘(ℝ, ℝ) (F ∘ S.diffeo) x := by
+      intro hFS
+      have hback : MDifferentiableAt I3 𝓘(ℝ, ℝ) (F ∘ S.diffeo)
+          (S.diffeo.symm (S.diffeo x)) := by
+        simpa only [Diffeomorph.symm_apply_apply] using hFS
+      have hcomp := hback.comp (S.diffeo x)
+        (S.diffeo.symm.contMDiff.mdifferentiableAt (by simp))
+      apply hF
+      simpa only [Function.comp_def, Diffeomorph.apply_symm_apply] using hcomp
+    have hzeroS : gradFun (S.metric g) (F ∘ S.diffeo) x = 0 :=
+      gradientFun_eq_zero_of_mfderiv_eq_zero (S.metric g) (F ∘ S.diffeo)
+        (mfderiv_zero_of_not_mdifferentiableAt hFS)
+    have hzeroM : gradFun g F (S.diffeo x) = 0 :=
+      gradientFun_eq_zero_of_mfderiv_eq_zero g F
+        (mfderiv_zero_of_not_mdifferentiableAt hF)
+    rw [hzeroS, hzeroM, map_zero]
+
+theorem gradientFun_sub_inner_eq (g : SmoothRiemannianMetric I3 M)
+    (F G : M → ℝ) (x : S.Carrier) :
+    (S.metric g).inner x
+      (gradFun (S.metric g) (F ∘ S.diffeo) x - gradFun (S.metric g) (G ∘ S.diffeo) x)
+      (gradFun (S.metric g) (F ∘ S.diffeo) x - gradFun (S.metric g) (G ∘ S.diffeo) x) =
+      g.inner (S.diffeo x)
+        (gradFun g F (S.diffeo x) - gradFun g G (S.diffeo x))
+        (gradFun g F (S.diffeo x) - gradFun g G (S.diffeo x)) := by
+  let d := S.diffeo.mfderivToContinuousLinearEquiv (by simp) x
+  have hF : d (gradFun (S.metric g) (F ∘ S.diffeo) x) =
+      gradFun g F (S.diffeo x) := by
+    rw [gradientFun_comp_eq]
+    exact d.apply_symm_apply _
+  have hG : d (gradFun (S.metric g) (G ∘ S.diffeo) x) =
+      gradFun g G (S.diffeo x) := by
+    rw [gradientFun_comp_eq]
+    exact d.apply_symm_apply _
+  rw [S.metric_inner]
+  rw [← S.diffeo.mfderivToContinuousLinearEquiv_coe (by simp)]
+  change g.inner (S.diffeo x) (d (_ - _)) (d (_ - _)) = _
+  rw [map_sub, hF, hG]
+
+end SmallManifoldModel
+end DifferentialGeometry.Geometry.Operator
+

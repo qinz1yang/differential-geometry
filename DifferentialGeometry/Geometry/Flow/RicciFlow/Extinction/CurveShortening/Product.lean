@@ -164,14 +164,6 @@ theorem coverProductMetric_inner [T2Space M] (g : SmoothRiemannianMetric I M) (l
   ring
 
 omit [CompleteSpace E] in
-theorem exists_coverProductMetric [T2Space M] (g : SmoothRiemannianMetric I M) (lambda : ℝ)
-    (hlambda : 0 < lambda) :
-    ∃ ĝ : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ),
-      ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p),
-        ĝ.inner p v w = g.inner p.1 v.1 w.1 + lambda ^ 2 * v.2 * w.2 :=
-  ⟨coverProductMetric g lambda hlambda, coverProductMetric_inner g lambda hlambda⟩
-
-omit [CompleteSpace E] in
 theorem coverProductMetric_unique [T2Space M]
     (g : SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
     (ĝ : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))

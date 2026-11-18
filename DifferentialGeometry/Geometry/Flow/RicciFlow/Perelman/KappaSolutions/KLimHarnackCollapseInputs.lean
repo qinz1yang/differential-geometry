@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundSphereShrinkFlow
 public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
 
 @[expose] public section
 
@@ -293,7 +294,7 @@ theorem not_pointedFlowNoncollapsedAllScales_euclideanFlatFlow_of_lt {kappa : â„
   have hvolB : B.volume = DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume 3 * ENNReal.ofReal (B.radius ^ 3) := by
     simp only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
       volumeMeasureOn_eq_metric, SolutionOn.family_metric, SolutionOn.const_metric]
-    exact euclideanMetric_ball_volume B.center B.radius_pos
+    exact DifferentialGeometry.Geometry.Comparison.Volume.euclideanMetric_ball_volume B.center B.radius_pos
   have hrad : B.radius = 1 := rfl
   rw [hvolB, hrad] at hle
   simp only [one_pow, _root_.ENNReal.ofReal_one, mul_one] at hle

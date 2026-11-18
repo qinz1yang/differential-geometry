@@ -70,9 +70,4 @@ theorem plateauDiskDensity_of_smoothDiskAreaDensity (g : SmoothRiemannianMetric 
     rw [hflat, htarget]
     exact htend
 
-theorem smoothDiskAreaDensity_of_subsingleton [Subsingleton Q] [Nonempty Q]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : ContinuousFreeLoop Q) :
-    Geometry.SmoothDiskAreaDensity (E := E) g γ :=
-  smoothDiskAreaDensity_of_plateauDiskDensity g γ (plateauDiskDensity_of_subsingleton g γ)
-
 end DifferentialGeometry.RicciFlow.Extinction.Width

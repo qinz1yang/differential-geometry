@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.CompactDomainVolume
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BallVolumeBound
+public import DifferentialGeometry.Geometry.Comparison.ConstantCurvature.SphericalSpaceForm
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -112,34 +113,6 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.ofReal_eight_sqrt_six_mul
   rw [hscale, hpow, hconst, ENNReal.ofReal_mul (by positivity)]
   exact mul_le_mul' le_rfl hround
 
-theorem _root_.DifferentialGeometry.Geometry.Curvature.ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
-    {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z]
-    [T2Space Z] [CompactSpace Z] [SimplyConnectedSpace Z]
-    (h : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Z)
-    (hcc : ∀ z (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
-      metricRm04At h z (fun i : Fin 4 => ![v, w, w, v] i) =
-        (1 / 6 : ℝ) * (h.inner z v v * h.inner z w w - (h.inner z v w) ^ 2)) :
-    ENNReal.ofReal (8 * Real.sqrt 6 * Real.pi) ≤ riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel Z h univ := by
-  obtain ⟨Φ, hΦ⟩ := exists_isometry_roundSphereThree_of_constantCurvature h hcc
-  have hsand := riemannianVolumeMeasure_image_sandwich h roundSphereThreeMetric
-    Φ.toPartialDiffeomorph isOpen_univ (subset_univ _) isCompact_univ (subset_univ _)
-    one_pos one_pos
-    (fun y _ v => by
-      rw [one_mul]
-      exact (hΦ y v v).symm.le)
-    (fun y _ v => by
-      rw [one_mul]
-      exact (hΦ y v v).le)
-  have himage : (Φ.toPartialDiffeomorph : Z → RoundSphereThree) '' univ = univ :=
-    image_univ_of_surjective Φ.surjective
-  have hupper := hsand.2
-  rw [himage] at hupper
-  have hone : ENNReal.ofReal (Real.sqrt (1 ^ Module.finrank ℝ ThreeSpace)) = 1 := by
-    simp
-  rw [hone, one_mul] at hupper
-  exact ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree_univ.trans
-    hupper
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
@@ -162,7 +135,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.volume_l
         (Homeomorph.setCongr D.target_eq))
   let _ : SimplyConnectedSpace D.Z := e.toHomotopyEquiv.simplyConnectedSpace
   have hvolZ :=
-    ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
+    DifferentialGeometry.Geometry.ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
       D.metric D.constant_curvature
   have hsand := riemannianVolumeMeasure_image_sandwich D.metric g D.map isOpen_univ
     (by rw [D.source_eq]) isCompact_univ (subset_univ _)
