@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.Covering.CircleLift
 public import DifferentialGeometry.Topology.Uniform.LebesgueNumber
@@ -543,96 +544,7 @@ theorem circleBundlesOverDiscStandard_iff_nonempty_principalAtlas :
 
 end DiscConsequences
 
-def fibreChartLinearEquiv :
-    (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
-  (((SmoothBoundaryAtlas.firstCoordinateEquiv 1).symm.prodCongr
-      (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 1)))).trans
-    (ContinuousLinearEquiv.prodAssoc ℝ ℝ _ _)).trans
-    (((ContinuousLinearEquiv.refl ℝ ℝ).prodCongr
-      (ContinuousLinearEquiv.ofFinrankEq (by simp))).trans
-      (SmoothBoundaryAtlas.firstCoordinateEquiv 2))
-
-theorem fibreChartLinearEquiv_apply_zero
-    (p : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :
-    fibreChartLinearEquiv p 0 = p.1 0 := by
-  change SmoothBoundaryAtlas.firstCoordinateEquiv 2 _ 0 = _
-  rw [SmoothBoundaryAtlas.firstCoordinateEquiv_apply_zero]
-  conv_rhs => rw [← (SmoothBoundaryAtlas.firstCoordinateEquiv 1).apply_symm_apply p.1]
-  rfl
-
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-
-theorem CircleFibration.exists_productChart (F : CircleFibration C U) {K : Set F.base.Carrier}
-    (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 K) (x : U)
-    (hx : F.projection x ∈ K) :
-    ∃ Φ : PartialDiffeomorph C.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
-        U (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) ∞,
-      x ∈ Φ.source ∧ ∀ y ∈ Φ.source, F.projection y ∈ (A.ambientChart ⟨_, hx⟩).source ∧
-        (Φ y).1 = A.ambientChart ⟨_, hx⟩ (F.projection y) := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  let b := F.projection x
-  let φ := A.ambientChart ⟨b, hx⟩
-  let N := F.neighborhood b
-  let W := TopologicalSpace.Opens.comap F.projection N
-  have hxW : x ∈ W := F.mem_neighborhood b
-  let τ := F.trivialization b
-  let θ := (τ ⟨x, hxW⟩).2
-  let χ := PartialDiffeomorph.extendedChart (I := 𝓡 1) θ
-  let ιW := PartialDiffeomorph.subtypeVal (I := C.model) W ⟨⟨x, hxW⟩⟩
-  let Ψ := (τ.toPartialDiffeomorph.trans
-    (((PartialDiffeomorph.subtypeVal (I := SurfaceModel.model F.base.kind) N
-      ⟨⟨b, F.mem_neighborhood b⟩⟩).prod
-      (Diffeomorph.refl (𝓡 1) Circle ∞).toPartialDiffeomorph).trans (φ.prod χ)))
-  let Φ := ιW.symm.trans Ψ
-  have hb : b ∈ φ.source := A.mem_source ⟨b, hx⟩
-  have hWt : ιW.target = W := TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target W _
-  have hsymm : ∀ y : U, ∀ hy : y ∈ W, ιW.symm y = ⟨y, hy⟩ := by
-    intro y hy
-    apply Subtype.ext
-    exact ιW.toPartialEquiv.right_inv' (by rw [hWt]; exact hy)
-  refine ⟨Φ, ?_, ?_⟩
-  · have h1 : x ∈ ιW.symm.source := by
-      change x ∈ ιW.target
-      rw [hWt]
-      exact hxW
-    have hb' : ((τ ⟨x, hxW⟩).1 : F.base.Carrier) ∈ φ.source := by
-      rw [F.projection_trivialization]
-      exact hb
-    have h2 : (⟨x, hxW⟩ : W) ∈ Ψ.source :=
-      ⟨trivial, ⟨trivial, trivial⟩, hb', mem_extChartAt_source θ⟩
-    have h3 : ιW.symm x ∈ Ψ.source := by
-      rw [hsymm x hxW]
-      exact h2
-    exact ⟨h1, h3⟩
-  · intro y hy
-    have hyW : y ∈ W := by
-      have h1 : y ∈ ιW.target := hy.1
-      rw [hWt] at h1
-      exact h1
-    have h2 : ιW.symm y ∈ Ψ.source := hy.2
-    rw [hsymm y hyW] at h2
-    have hπ : ((τ ⟨y, hyW⟩).1 : F.base.Carrier) = F.projection y := F.projection_trivialization b _
-    have h3 : ((τ ⟨y, hyW⟩).1 : F.base.Carrier) ∈ φ.source := h2.2.2.1
-    rw [hπ] at h3
-    refine ⟨h3, ?_⟩
-    change φ (((τ (ιW.symm y)).1 : F.base.Carrier)) = φ (F.projection y)
-    rw [hsymm y hyW, hπ]
-
-theorem CircleFibration.exists_totalChart (F : CircleFibration C U) {K : Set F.base.Carrier}
-    (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 K) (x : F.projection ⁻¹' K) :
-    ∃ Ψ : PartialDiffeomorph C.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) U
-        (EuclideanSpace ℝ (Fin 3)) ∞,
-      x.val ∈ Ψ.source ∧ ∀ y ∈ Ψ.source, y ∈ F.projection ⁻¹' K ↔ 0 ≤ Ψ y 0 := by
-  obtain ⟨Φ, hxΦ, hΦ⟩ := CircleFibration.exists_productChart F A x.val x.2
-  let L := SmoothBoundaryAtlas.affineDiffeomorph fibreChartLinearEquiv 0
-  refine ⟨Φ.trans L.toPartialDiffeomorph, ⟨hxΦ, trivial⟩, fun y hy => ?_⟩
-  obtain ⟨hsrc, hval⟩ := hΦ y hy.1
-  have h0 : (Φ.trans L.toPartialDiffeomorph) y 0 =
-      A.ambientChart ⟨_, x.2⟩ (F.projection y) 0 := by
-    change (fibreChartLinearEquiv (Φ y) + 0) 0 = _
-    rw [add_zero, fibreChartLinearEquiv_apply_zero, hval]
-  rw [h0]
-  exact A.mem_iff ⟨_, x.2⟩ (F.projection y) hsrc
 
 def CircleFibration.totalAtlas (F : CircleFibration C U) {K : Set F.base.Carrier}
     (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 K) :
@@ -640,34 +552,6 @@ def CircleFibration.totalAtlas (F : CircleFibration C U) {K : Set F.base.Carrier
   ambientChart x := Classical.choose (CircleFibration.exists_totalChart F A x)
   mem_source x := (Classical.choose_spec (CircleFibration.exists_totalChart F A x)).1
   mem_iff x := (Classical.choose_spec (CircleFibration.exists_totalChart F A x)).2
-
-theorem CircleFibration.isCompact_preimage (F : CircleFibration C U) {K : Set F.base.Carrier}
-    (hK : IsClosed K) : IsCompact (F.projection ⁻¹' K) := by
-  have hloc : ∀ k ∈ K, ∃ L ∈ 𝓝 k, L ⊆ F.neighborhood k ∧ IsCompact L := fun k _ =>
-    local_compact_nhds (CircleFibration.neighborhood_mem_nhds F k)
-  choose! L hLn hLs hLc using hloc
-  obtain ⟨t, htK, hcov⟩ := hK.isCompact.elim_nhds_subcover L hLn
-  let img : F.base.Carrier → Set U := fun k =>
-    (fun q => ((F.trivialization k).symm q).val) ''
-      ((Subtype.val ⁻¹' L k : Set (F.neighborhood k)) ×ˢ univ)
-  have himg : ∀ k ∈ t, IsCompact (img k) := by
-    intro k hk
-    have h1 : IsCompact (Subtype.val ⁻¹' L k : Set (F.neighborhood k)) := by
-      rw [Subtype.isCompact_iff, image_preimage_eq_inter_range, Subtype.range_coe,
-        inter_eq_left.mpr (hLs k (htK k hk))]
-      exact hLc k (htK k hk)
-    exact (h1.prod isCompact_univ).image
-      (continuous_subtype_val.comp (F.trivialization k).symm.continuous)
-  refine (t.isCompact_biUnion himg).of_isClosed_subset
-    (hK.preimage F.projection.continuous) fun y hy => ?_
-  obtain ⟨k, hk, hyk⟩ := mem_iUnion₂.mp (hcov hy)
-  have hyN : F.projection y ∈ F.neighborhood k := hLs k (htK k hk) hyk
-  refine mem_iUnion₂.mpr ⟨k, hk, ⟨F.trivialization k ⟨y, hyN⟩, ⟨?_, trivial⟩, ?_⟩⟩
-  · change ((F.trivialization k ⟨y, hyN⟩).1 : F.base.Carrier) ∈ L k
-    rw [F.projection_trivialization]
-    exact hyk
-  · change (((F.trivialization k).symm (F.trivialization k ⟨y, hyN⟩)) : U) = y
-    rw [Diffeomorph.symm_apply_apply]
 
 variable (F : CircleFibration C U) {K : Set F.base.Carrier}
   (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 K) (hK : IsClosed K)

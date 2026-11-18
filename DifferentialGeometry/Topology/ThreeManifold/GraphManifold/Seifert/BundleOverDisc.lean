@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -148,15 +149,6 @@ theorem CircleFibration.productOfGlobalTrivialization_fst (F : CircleFibration C
     (b : F.base.Carrier) (hb : ∀ y, y ∈ F.neighborhood b) (x : U) :
     (CircleFibration.productOfGlobalTrivialization F b hb x).1 = F.projection x :=
   F.projection_trivialization b _
-
-theorem CircleFibration.neighborhood_mem_nhds (F : CircleFibration C U) (b : F.base.Carrier) :
-    (F.neighborhood b : Set F.base.Carrier) ∈ 𝓝 b :=
-  (F.neighborhood b).isOpen.mem_nhds (F.mem_neighborhood b)
-
-theorem CircleFibration.projection_trivialization_symm (F : CircleFibration C U)
-    (b : F.base.Carrier) (q : F.neighborhood b × Circle) :
-    F.projection ((F.trivialization b).symm q).val = q.1.val := by
-  rw [← F.projection_trivialization, Diffeomorph.apply_symm_apply]
 
 def CircleFibration.restrictTrivialization (F : CircleFibration C U) (b : F.base.Carrier)
     (V : TopologicalSpace.Opens F.base.Carrier) (hV : V ≤ F.neighborhood b) :

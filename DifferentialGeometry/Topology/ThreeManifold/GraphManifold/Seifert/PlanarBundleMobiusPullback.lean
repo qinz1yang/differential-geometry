@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.CoveringAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
 public import Mathlib.Geometry.Manifold.Sheaf.Basic

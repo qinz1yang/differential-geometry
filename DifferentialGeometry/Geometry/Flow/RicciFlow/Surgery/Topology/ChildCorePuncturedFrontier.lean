@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 
 @[expose] public section
@@ -21,14 +22,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem puncturedCore_global_hypothesis_refuted :
-    (∃ (M : Type) (_ : TopologicalSpace M) (T : TubeSystem M),
-        ¬ SimplyConnectedSpace ↥T.puncturedCore) ∧
-      (∃ (M : Type) (_ : TopologicalSpace M) (T : TubeSystem M),
-        Nonempty T.Index ∧ ¬ SimplyConnectedSpace ↥T.puncturedCore) :=
-  ⟨exists_tubeSystem_not_simplyConnectedSpace_puncturedCore,
-    exists_tubeSystem_nonemptyIndex_not_simplyConnectedSpace_puncturedCore⟩
 
 theorem componentwiseSimplyConnected_emptyTubeSystem_of_totallyDisconnected
     (M : Type*) [TopologicalSpace M] [TotallyDisconnectedSpace M] :
@@ -48,12 +41,12 @@ theorem componentwiseSimplyConnected_emptyTubeSystem_of_totallyDisconnected
 
 theorem exists_tubeSystem_componentwiseSimplyConnected_not_simplyConnectedSpace :
     ∃ (M : Type) (_ : TopologicalSpace M) (T : TubeSystem M),
-      T.componentwiseSimplyConnected ∧ ¬ SimplyConnectedSpace ↥T.puncturedCore :=
-  ⟨Bool, inferInstance, emptyTubeSystem Bool,
-    componentwiseSimplyConnected_emptyTubeSystem_of_totallyDisconnected Bool,
-    @TubeSystem.not_simplyConnectedSpace_puncturedCore_of_not_pathConnected
-      Bool _ (emptyTubeSystem Bool) ⟨fun a => a.elim⟩
-      (not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial (X := Bool))⟩
+      T.componentwiseSimplyConnected ∧ ¬ SimplyConnectedSpace ↥T.puncturedCore := by
+  have hI : IsEmpty (emptyTubeSystem Bool).Index := ⟨fun a => a.elim⟩
+  refine ⟨Bool, inferInstance, emptyTubeSystem Bool,
+    componentwiseSimplyConnected_emptyTubeSystem_of_totallyDisconnected Bool, fun hsc => ?_⟩
+  have := (emptyTubeSystem Bool).simplyConnectedSpace_puncturedCore_iff_of_isEmpty.mp hsc
+  exact not_pathConnectedSpace_of_totallyDisconnectedSpace_of_nontrivial (X := Bool) inferInstance
 
 namespace SmoothCutCapTransition
 

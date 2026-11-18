@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 
 @[expose] public section
 
@@ -36,13 +37,5 @@ theorem componentwiseSimplyConnected_of_isEmpty [IsEmpty T.Index] [SimplyConnect
     ((simplyConnectedSpace_puncturedCore_iff_of_isEmpty T).mpr inferInstance)
 
 end TubeSystem
-
-theorem not_forall_simplyConnectedSpace_puncturedCore :
-    ¬ (∀ (M : Type) (_ : TopologicalSpace M) (T : TubeSystem M),
-      SimplyConnectedSpace ↥T.puncturedCore) := by
-  intro h
-  obtain ⟨M, htop, T, _, hcon⟩ :=
-    exists_tubeSystem_nonemptyIndex_not_simplyConnectedSpace_puncturedCore
-  exact hcon (h M htop T)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -118,6 +118,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseWithBoundaryExcision
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 import all Mathlib.Algebra.Group.Action.Units
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -182,45 +183,10 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibrat
 
 variable {C : CompactCarrier.{u}}
 
-private theorem closedCarrierBoundaryless (hc : C.kind = .closed) :
-    BoundarylessManifold C.model C.Carrier := by
-  cases C
-  cases hc
-  infer_instance
-
-private theorem firstInterior {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [TopologicalSpace M]
-    [ChartedSpace H M] (p : M × Circle)
-    (hp : (I.prod (𝓡 1)).IsInteriorPoint p) : I.IsInteriorPoint p.1 := by
-  have h : p ∈ (I.prod (𝓡 1)).interior (M × Circle) := hp
-  rw [ModelWithCorners.interior_prod] at h
-  exact h.1
-
-private theorem basePointInterior (F : CircleFibration C ⊤)
-    [BoundarylessManifold C.model C.Carrier] (b : F.base.Carrier) :
-    (SurfaceModel.model F.base.kind).IsInteriorPoint b := by
-  let V := F.neighborhood b
-  let p : V × Circle := (⟨b, F.mem_neighborhood b⟩, 1)
-  let d := F.trivialization b
-  have hx : C.model.IsInteriorPoint (d.symm p) := BoundarylessManifold.isInteriorPoint
-  have h := ((d.isLocalDiffeomorph (d.symm p)).isInteriorPoint_iff
-    (by simp : (∞ : ℕ∞ω) ≠ 0)).mp hx
-  rw [Diffeomorph.apply_symm_apply] at h
-  have hb := firstInterior (SurfaceModel.model F.base.kind) p h
-  exact (SurfaceModel.model F.base.kind).isInteriorPoint_iff_isInteriorPoint_val.mp hb
-
-theorem base_boundary_eq_empty (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
-    (SurfaceModel.model F.base.kind).boundary F.base.Carrier = ∅ := by
-  have := closedCarrierBoundaryless hc
-  apply Set.eq_empty_iff_forall_notMem.mpr
-  intro b hb
-  exact ((SurfaceModel.model F.base.kind).isInteriorPoint_iff_not_isBoundaryPoint b).mp
-    (basePointInterior F b) hb
-
 private theorem FibreBaseExcision.baseBoundaryless (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
-    BoundarylessManifold (SurfaceModel.model F.base.kind) F.base.Carrier := by
-  have := closedCarrierBoundaryless hc
-  exact ⟨basePointInterior F⟩
+    BoundarylessManifold (SurfaceModel.model F.base.kind) F.base.Carrier :=
+  ModelWithCorners.Boundaryless.of_boundary_eq_empty
+    (base_boundary_eq_empty_of_kind_eq_closed F hc)
 
 private abbrev FibreBaseExcision.closedBase (F : CircleFibration C ⊤) (hc : C.kind = .closed) :
     CompactSurface.{u} := by

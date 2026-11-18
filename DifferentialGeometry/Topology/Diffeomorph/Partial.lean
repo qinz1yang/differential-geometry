@@ -49,4 +49,17 @@ theorem exists_partialDiffeomorph_of_injective {f : Q → P}
     (hf.isLocalDiffeomorphOn Set.univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
   exact ⟨e, hs, hf'⟩
 
+theorem isInteriorPoint_of_mem_target {E E' H H' M N : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
+    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
+    [IsManifold I ∞ M] [IsManifold J ∞ N] [BoundarylessManifold I M]
+    (c : PartialDiffeomorph I J M N ∞) {b : N} (hb : b ∈ c.target) : J.IsInteriorPoint b := by
+  have hs : c.symm b ∈ c.source := c.toPartialEquiv.map_target hb
+  have h := ((PartialDiffeomorph.isLocalDiffeomorphAt (I := I) (J := J) (n := ∞) c hs
+    ).isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
+  have e : c (c.symm b) = b := c.toPartialEquiv.right_inv hb
+  change J.IsInteriorPoint (c (c.symm b)) at h
+  rwa [e] at h
+
 end DifferentialGeometry.PartialDiffeomorph

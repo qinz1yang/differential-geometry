@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProdLeft
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
 public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
@@ -211,7 +212,7 @@ theorem fibrePullbackProjection_square (x : FibrePullbackTotal F B' b) :
 
 instance fibrePullbackCompact : CompactSpace (FibrePullbackTotal F B' b) := by
   apply isCompact_iff_compactSpace.mp
-  apply DifferentialGeometry.Topology.ThreeManifold.Seifert.CircleFibration.isCompact_preimage F
+  apply DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.isCompact_preimage F
   exact (isCompact_range b.continuous).isClosed
 
 def fibrePullbackInclusion : C(FibrePullbackTotal F B' b, C.Carrier) :=

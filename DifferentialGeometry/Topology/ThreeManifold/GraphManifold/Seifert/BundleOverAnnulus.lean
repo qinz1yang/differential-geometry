@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Algebra.Ring.Periodic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
@@ -907,11 +908,6 @@ theorem CircleFibration.restrictChart_snd (x : U) (hx : F.projection x ∈ D) :
 
 theorem CircleFibration.restrictChart_apply (x : U) (hx : F.projection x ∈ D) :
     CircleFibration.restrictChart F hD τ hτ ⟨x, hx⟩ = (⟨F.projection x, hx⟩, (τ ⟨x, hD hx⟩).2) :=
-  Prod.ext (Subtype.ext (hτ _)) rfl
-
-include hτ in
-theorem CircleFibration.chart_eq_mk (x : U) (hx : F.projection x ∈ V) :
-    τ ⟨x, hx⟩ = (⟨F.projection x, hx⟩, (τ ⟨x, hx⟩).2) :=
   Prod.ext (Subtype.ext (hτ _)) rfl
 
 structure AnnulusChartPair (F : CircleFibration C U) where

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoffRiemannian
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.EventualAnnularCutoff
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -31,6 +31,7 @@ open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -69,8 +70,8 @@ theorem eventual_riemannian_cutoff_physical_annulus (g : ∀ α, SmoothRiemannia
       ∃ r : ℝ, T * ρ α p ≤ r ∧ r ≤ V * ρ α p ∧ ∃ ζ : M α → ℝ,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ (∀ x, ζ x ∈ Icc (0 : ℝ) 1) ∧
         ∀ x, ζ x ≠ 0 → (1 / 5 - e) * r < dist x p ∧ dist x p < (9 / 10 + e) * r := by
-  obtain ⟨V, hTV, α₀, h⟩ := exists_eventual_annularCutoff_riemannian g hmetric ρ hρ hL hsec gN
-    hmetricN hsecN n hmodel hε hε1 he he1 hT
+  obtain ⟨V, hTV, α₀, h⟩ := exists_eventual_annularCutoff_of_pointedGHConverges g hmetric ρ hρ hL
+    hsec gN hmetricN hsecN n hmodel hε hε1 he he1 hT
   refine ⟨V, hTV, α₀, fun α hα p => ?_⟩
   obtain ⟨r, hr, hTr, hrV, -, -, F, hbody⟩ := h α hα p
   have hsmooth := hbody.2.2.2.2.2.2.2.2.2.1

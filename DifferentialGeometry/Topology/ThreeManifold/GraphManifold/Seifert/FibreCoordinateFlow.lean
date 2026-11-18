@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+public import DifferentialGeometry.Topology.Diffeomorph.Partial
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -182,85 +184,9 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 section LiftFlow
 
-theorem FibreCoordinate.isInteriorPoint {F : CircleFibration C U}
-    {V : TopologicalSpace.Opens F.base.Carrier} (τ : FibreCoordinate F V)
-    (x : TopologicalSpace.Opens.comap F.projection V)
-    (hx : (SurfaceModel.model F.base.kind).IsInteriorPoint (F.projection x.val)) :
-    C.model.IsInteriorPoint x.val := by
-  have hfst : (SurfaceModel.model F.base.kind).IsInteriorPoint (τ.toDiffeo x).1 := by
-    rw [ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val, τ.fst_eq]
-    exact hx
-  have h1 : ((SurfaceModel.model F.base.kind).prod (𝓡 1)).IsInteriorPoint (τ.toDiffeo x) := by
-    have hmem : τ.toDiffeo x ∈ ((SurfaceModel.model F.base.kind).prod (𝓡 1)).interior
-        (V × Circle) := by
-      rw [ModelWithCorners.interior_prod]
-      exact ⟨hfst, BoundarylessManifold.isInteriorPoint⟩
-    exact hmem
-  exact ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mp
-    (((τ.toDiffeo.isLocalDiffeomorph x).isInteriorPoint_iff (by simp)).mpr h1)
-
-theorem CircleFibration.isInteriorPoint_of_projection (F : CircleFibration C U) {x : U}
-    (hx : (SurfaceModel.model F.base.kind).IsInteriorPoint (F.projection x)) :
-    C.model.IsInteriorPoint x :=
-  (FibreCoordinate.ofTrivialization F (F.projection x)).isInteriorPoint
-    ⟨x, F.mem_neighborhood (F.projection x)⟩ hx
-
-theorem CircleFibration.surjective_mfderiv_projection (F : CircleFibration C U) (x : U) :
-    Function.Surjective (mfderiv C.model (SurfaceModel.model F.base.kind) F.projection x) := by
-  set τ := FibreCoordinate.ofTrivialization F (F.projection x)
-  set N := F.neighborhood (F.projection x)
-  set x' : TopologicalSpace.Opens.comap F.projection N := ⟨x, F.mem_neighborhood _⟩
-  intro w
-  obtain ⟨v, hv⟩ := (τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp) x').surjective
-    ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
-  refine ⟨v, ?_⟩
-  have hπ : MDifferentiableAt C.model (SurfaceModel.model F.base.kind) F.projection x :=
-    F.smooth.mdifferentiableAt (by simp)
-  have hval : MDifferentiableAt C.model C.model
-      (Subtype.val : TopologicalSpace.Opens.comap F.projection N → U) x' :=
-    ((contMDiff_subtype_val (n := ∞)).mdifferentiable (by simp)) x'
-  have h1 := mfderiv_comp_apply x' hπ hval v
-  rw [mfderiv_subtype_val_apply] at h1
-  have hvf : MDifferentiableAt ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (SurfaceModel.model F.base.kind) (Subtype.val ∘ Prod.fst : N × Circle → F.base.Carrier)
-      (τ.toDiffeo x') :=
-    (((contMDiff_subtype_val (n := ∞)).comp contMDiff_fst).mdifferentiable (by simp)) _
-  have hτ : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      τ.toDiffeo x' := (τ.toDiffeo.contMDiff.mdifferentiable (by simp)) x'
-  have h2 := mfderiv_comp_apply x' hvf hτ v
-  have hcomp : (Subtype.val ∘ Prod.fst) ∘ τ.toDiffeo =
-      (F.projection ∘ Subtype.val : TopologicalSpace.Opens.comap F.projection N →
-        F.base.Carrier) := funext fun y => τ.fst_eq y
-  have hv' : mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) τ.toDiffeo x' v =
-      ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) := hv
-  have h3 : mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (SurfaceModel.model F.base.kind) (Subtype.val ∘ Prod.fst : N × Circle → F.base.Carrier)
-      (τ.toDiffeo x') ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = w := by
-    have h4 := mfderiv_comp_apply (τ.toDiffeo x')
-      (((contMDiff_subtype_val (n := ∞) (I := SurfaceModel.model F.base.kind)
-        (U := N)).mdifferentiable (by simp)) (τ.toDiffeo x').1)
-      (mdifferentiableAt_fst (I := SurfaceModel.model F.base.kind) (I' := 𝓡 1))
-      ((w, 0) : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
-    refine h4.trans ?_
-    rw [mfderiv_fst, mfderiv_subtype_val_apply]
-    rfl
-  rw [hcomp, hv', h3] at h2
-  rw [← h1]
-  exact h2
-
 variable {F : CircleFibration C U}
   {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞}
-
-theorem isInteriorPoint_of_mem_target {b : F.base.Carrier} (hb : b ∈ c.target) :
-    (SurfaceModel.model F.base.kind).IsInteriorPoint b := by
-  have hs : c.symm b ∈ c.source := c.toPartialEquiv.map_target hb
-  have h := ((PartialDiffeomorph.isLocalDiffeomorphAt (I := (𝓡 1).prod 𝓘(ℝ, ℝ))
-    (J := SurfaceModel.model F.base.kind) (n := ∞) c hs).isInteriorPoint_iff (by simp)).mp
-    BoundarylessManifold.isInteriorPoint
-  have e : c (c.symm b) = b := c.toPartialEquiv.right_inv hb
-  change (SurfaceModel.model F.base.kind).IsInteriorPoint (c (c.symm b)) at h
-  rwa [e] at h
 
 def collarOpens (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) : TopologicalSpace.Opens F.base.Carrier :=
@@ -269,7 +195,8 @@ def collarOpens (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceM
 instance boundarylessManifold_collar :
     BoundarylessManifold C.model (TopologicalSpace.Opens.comap F.projection (collarOpens c)) where
   isInteriorPoint' x := ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mpr
-    (CircleFibration.isInteriorPoint_of_projection F (isInteriorPoint_of_mem_target x.2))
+    (CircleFibration.isInteriorPoint_of_projection F
+      (PartialDiffeomorph.isInteriorPoint_of_mem_target c x.2))
 
 variable (F c) in
 def CollarTotal : Type u := TopologicalSpace.Opens.comap F.projection (collarOpens c)

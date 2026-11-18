@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Connected.Component
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.Torus.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
@@ -74,7 +75,7 @@ theorem BaseMorseData.mfderiv_f_projection_ne_zero (F : CircleFibration C U)
     mfderiv_comp x (D.smooth.mdifferentiableAt (by simp)) (F.smooth.mdifferentiableAt (by simp))
   apply D.mfderiv_ne_zero_of_le hx
   ext v
-  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.CircleFibration.surjective_mfderiv_projection F x v
+  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.surjective_mfderiv_projection F x v
   have h1 := congrArg (fun L => L w) (hc.symm.trans h)
   simpa using h1
 
@@ -271,7 +272,7 @@ theorem mfderiv_portHeight_ne_zero_of {x : U}
     mfderiv_comp x (D.smooth.mdifferentiableAt (by simp)) (F.smooth.mdifferentiableAt (by simp))
   apply hx
   ext v
-  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.CircleFibration.surjective_mfderiv_projection F x v
+  obtain ⟨w, rfl⟩ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.surjective_mfderiv_projection F x v
   exact congrArg (fun L => L w) (hc.symm.trans h)
 
 theorem mfderiv_portHeight_ne_zero {x : U} (hx : portHeight F D x < D.level 0 + 2 * D.κ) :
