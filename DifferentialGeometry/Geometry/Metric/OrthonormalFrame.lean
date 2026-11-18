@@ -1,6 +1,11 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
@@ -144,3 +149,49 @@ end Riemannian
 end DifferentialGeometry
 
 end
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open Filter DifferentialGeometry.Tensor0SBundle
+open scoped Manifold Topology ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem mvfderiv_basisInvMetric_eq_zero_of_parallel_frame {n : ℕ} {x : M} {w : TangentSpace I x}
+    (g : SmoothRiemannianMetric I M)
+    (V : Fin n → (y : M) → TangentSpace I y)
+    (basisOf : (p : M) → Module.Basis (Fin n) ℝ (TangentSpace I p))
+    (hbasis : ∀ᶠ p in 𝓝 x, ∀ a, basisOf p a = V a p)
+    (hV : ∀ a b, MDiffAt (fun p => g.inner p (V a p) (V b p)) x)
+    (h0 : ∀ a b, mvfderiv I (fun p => g.inner p (V a p) (V b p)) x w = 0)
+    (i j : Fin n) :
+    mvfderiv I (fun p => basisInvMetric (I := I) g p (basisOf p) i j) x w = 0 := by
+  classical
+  let Gram : M → Matrix (Fin n) (Fin n) ℝ :=
+    fun p => Matrix.of (fun a b => g.inner p (V a p) (V b p))
+  have hGram : ∀ a b, MDiffAt (fun p => Gram p a b) x := fun a b => hV a b
+  have hGram0 : ∀ a b, mvfderiv I (fun p => Gram p a b) x w = 0 := fun a b => h0 a b
+  have hbx : ∀ a, basisOf x a = V a x := hbasis.self_of_nhds
+  have hprod : Matrix.of (basisInvMetric (I := I) g x (basisOf x)) * Gram x = 1 := by
+    ext a b
+    rw [Matrix.mul_apply, Matrix.one_apply]
+    simpa only [Gram, Matrix.of_apply, hbx] using
+      (basisInvMetric_isInverse (I := I) g x (basisOf x) a b).1
+  have hdet : (Gram x).det ≠ 0 := Matrix.det_ne_zero_of_left_inverse hprod
+  have hmain := DifferentialGeometry.Analysis.mvfderiv_matrix_inv_eq_zero_of_entry_mvfderiv_eq_zero (I := I)
+    (G := Gram) hGram hGram0 hdet i j
+  have heq : (fun p => basisInvMetric (I := I) g p (basisOf p) i j)
+      =ᶠ[𝓝 x] (fun p => (Gram p)⁻¹ i j) := by
+    filter_upwards [hbasis] with p hp
+    have hmat : Matrix.of (fun a b => g.inner p (basisOf p a) (basisOf p b)) = Gram p := by
+      ext a b
+      simp only [Gram, Matrix.of_apply]
+      rw [hp a, hp b]
+    rw [basisInvMetric_eq_matrix_inv (I := I) g (basisOf p), hmat]
+  rw [DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq heq]
+  exact hmain
+
+end DifferentialGeometry.Geometry.Metric

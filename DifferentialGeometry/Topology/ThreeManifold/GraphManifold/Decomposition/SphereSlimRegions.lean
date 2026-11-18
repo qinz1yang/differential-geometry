@@ -19,11 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem stereoHeight_lt_stereoHeight {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
-    (a - 4) / (a + 4) < (b - 4) / (b + 4) :=
-  DifferentialGeometry.Analysis.Real.stereoHeight_strictMonoOn (a := 4)
-    (by norm_num) ha (le_trans ha (le_of_lt hab)) hab
-
 theorem continuous_ambient_false : Continuous (cycleBallAmbient false) := by
   rw [← continuousOn_univ, ← cycleBallAmbient_source]
   exact (cycleBallAmbient false).contMDiffOn_toFun.continuousOn
@@ -52,12 +47,6 @@ theorem mem_closure_height_below {x : sphereW.Carrier} (hx : |sphereHeight x| < 
   (DifferentialGeometry.Analysis.mem_closure_Ioo_of_mfderiv_ne_zero (I := sphereW.model)
     (f := sphereHeight) (x := x) (contMDiff_sphereHeight x)
     (mfderiv_sphereHeight_ne_zero hx) c).2 hc
-
-theorem not_mem_interior_of_mem_closure {X : Type*} [TopologicalSpace X] {A B : Set X} {x : X}
-    (hx : x ∈ closure B) (hAB : Disjoint A B) : x ∉ interior A := by
-  intro hint
-  obtain ⟨z, hzA, hzB⟩ := mem_closure_iff.1 hx (interior A) isOpen_interior hint
-  exact Set.disjoint_left.1 hAB (interior_subset hzA) hzB
 
 theorem sphere_zero_union :
     (⋃ i, range (sphereZeroDomains.piece i).map) ∪

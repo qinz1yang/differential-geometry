@@ -125,7 +125,7 @@ theorem sphereSharedSeam_neg_mem (z : ClosureSphere.{0}) {s : ℝ} (hs : s ≤ 0
   have hle : sharedCollarRadius s ^ 2 ≤ 1 / 4 := by
     unfold sharedCollarRadius at hr ⊢
     nlinarith
-  have := (stereoHeight_le_iff (sq_nonneg (sharedCollarRadius s)) (by norm_num :
+  have := (DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg (sharedCollarRadius s)) (by norm_num :
     (-15 / 17 : ℝ) < 1)).2 (by norm_num; linarith)
   linarith
 
@@ -165,7 +165,7 @@ theorem sphereHeight_le_of_mem_sharedSeam {x : sphereW.Carrier}
   have hle : sharedCollarRadius p.2 ^ 2 ≤ 4 / 13 := by
     unfold sharedCollarRadius at hr ⊢
     nlinarith [hs.2]
-  exact (stereoHeight_le_iff (sq_nonneg _) (by norm_num)).2 (by norm_num; linarith)
+  exact (DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num)).2 (by norm_num; linarith)
 
 theorem closure_sphereSharedSeam_target :
     closure sphereSharedSeam.collar.target ⊆ (sphereSharedNear : Set sphereW.Carrier) := by
@@ -202,7 +202,7 @@ theorem sphereHeight_edgePiece {x : sphereW.Carrier} (hx : x ∈ sphereEdgeBundl
   · rw [DifferentialGeometry.Analysis.Real.le_stereoHeight_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num),
       show (4 * (1 + -3 / 5) / (1 - -3 / 5) : ℝ) = 1 by norm_num]
     nlinarith
-  · rw [stereoHeight_le_iff (sq_nonneg _) (by norm_num),
+  · rw [DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num),
       show (4 * (1 + 3 / 5) / (1 - 3 / 5) : ℝ) = 16 by norm_num]
     nlinarith
 

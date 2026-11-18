@@ -1,6 +1,9 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.PeriodicBounds
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.AffineDerivative
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopCover
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 public import DifferentialGeometry.Geometry.Metric.Product.Circle
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 
@@ -33,12 +36,9 @@ def circleCoverS (ℓ a : ℝ) : ℝ → AddCircle (1 : ℝ) :=
 def loopCoverS (ℓ a : ℝ) : sphereCylinder → SphereLoop :=
   Prod.map id (circleCoverS ℓ a)
 
-theorem contDiff_shiftDiv (ℓ a : ℝ) : ContDiff ℝ ∞ (fun s : ℝ => (s + a) / ℓ) :=
-  (contDiff_id.add contDiff_const).div_const ℓ
-
 theorem circleCoverS_contMDiff (ℓ a : ℝ) :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (circleCoverS ℓ a) :=
-  AddCircle.contMDiff_coe.comp (contDiff_shiftDiv ℓ a).contMDiff
+  AddCircle.contMDiff_coe.comp (DifferentialGeometry.Analysis.contDiff_affine_div ℓ a).contMDiff
 
 theorem loopCoverS_contMDiff (ℓ a : ℝ) : ContMDiff IC IC ∞ (loopCoverS ℓ a) :=
   contMDiff_id.prodMap (circleCoverS_contMDiff ℓ a)
@@ -53,7 +53,7 @@ theorem mfderiv_circleCoverS (ℓ a : ℝ) (t : ℝ) (v : TangentSpace 𝓘(ℝ,
       ((t + a) / ℓ) :=
     AddCircle.contMDiff_coe.mdifferentiableAt (by decide)
   have h2 : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s + a) / ℓ) t :=
-    (contDiff_shiftDiv ℓ a).contMDiff.mdifferentiableAt (by decide)
+    (DifferentialGeometry.Analysis.contDiff_affine_div ℓ a).contMDiff.mdifferentiableAt (by decide)
   have hcomp : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (fun s : ℝ => (((s + a) / ℓ : ℝ) : AddCircle (1 : ℝ))) t =
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) ((t + a) / ℓ)).comp
@@ -153,7 +153,7 @@ theorem loopCoverS_eq_iff {ℓ : ℝ} (a : ℝ) (hℓ : 0 < ℓ) {x y : sphereCy
   rw [Prod.mk.injEq]
   refine and_congr_right fun _ => ?_
   change (((x.2 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) = (((y.2 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) ↔ _
-  rw [addCircle_coe_eq_coe_iff]
+  rw [DifferentialGeometry.Geometry.FlatSurface.addCircle_coe_eq_coe_iff]
   refine exists_congr fun n => ?_
   constructor
   · intro h
@@ -256,7 +256,7 @@ theorem loopDist_eq_cylS_of_close (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCy
     loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) = dist x y := by
   rw [loopDist_eq_iInf_round ℓ a hℓ x y]
   have hmin : ∀ n : ℤ, (x.2 - y.2) ^ 2 ≤ (x.2 - y.2 - n * ℓ) ^ 2 :=
-    fun n => sq_le_sq_sub_int ℓ (x.2 - y.2) hℓ hxy n
+    fun n => DifferentialGeometry.Analysis.sq_le_sq_sub_int_mul ℓ (x.2 - y.2) hℓ hxy n
   have hbdd : BddBelow (Set.range fun n : ℤ =>
       Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2 - n * ℓ) ^ 2)) :=
     ⟨0, by rintro _ ⟨n, rfl⟩; exact Real.sqrt_nonneg _⟩

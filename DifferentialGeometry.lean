@@ -31688,3 +31688,6 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Analysis.Asymptotics.PeriodicBounds
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Parallel
+public import DifferentialGeometry.Topology.Sets.Disjoint

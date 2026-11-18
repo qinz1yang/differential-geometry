@@ -1,6 +1,13 @@
 module
 
 public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 
@@ -342,5 +349,29 @@ theorem exists_smooth_parallel_orthonormal_frame_on_Ioo
   obtain ⟨eps, heps, F, _, hF⟩ :=
     exists_smooth_parallel_frame_on_Ioo q alpha halpha hab basis hbasis
   exact ⟨eps, heps, F, hF⟩
+
+
+open DifferentialGeometry.Tensor0SBundle
+
+omit [I.Boundaryless] in
+theorem mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame {n : ℕ} {x : M}
+    {w : TangentSpace I x}
+    {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
+    {g : SmoothRiemannianMetric I M}
+    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
+    (V : Fin n → (y : M) → TangentSpace I y)
+    (basisOf : (p : M) → Module.Basis (Fin n) ℝ (TangentSpace I p))
+    (hbasis : ∀ᶠ p in 𝓝 x, ∀ a, basisOf p a = V a p)
+    (hV : ∀ a b, MDiffAt (fun p => g.inner p (V a p) (V b p)) x)
+    (hVs : ∀ a, MDiffAt (fun y => (⟨y, V a y⟩ : Bundle.TotalSpace E (TangentSpace I : M → Type _))) x)
+    (hpar : ∀ a, cov (V a) x w = 0) (i j : Fin n) :
+    mvfderiv I (fun p => basisInvMetric (I := I) g p (basisOf p) i j) x w = 0 :=
+  DifferentialGeometry.Geometry.Metric.mvfderiv_basisInvMetric_eq_zero_of_parallel_frame (I := I) g V basisOf hbasis hV
+    (fun a b => by
+      have h := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
+        (I := I) hmc (x := x) w (hVs a) (hVs b)
+      rw [hpar a, hpar b] at h
+      simpa using h)
+    i j
 
 end DifferentialGeometry.Geometry.Riemannian

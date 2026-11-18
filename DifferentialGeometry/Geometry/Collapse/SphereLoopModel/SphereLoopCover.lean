@@ -1,10 +1,12 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.PeriodicBounds
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 public import DifferentialGeometry.Geometry.Metric.Quotient
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
@@ -234,22 +236,13 @@ theorem cyl_sq_dist (x y : sphereCylinder) :
   rw [h0] at h
   simpa only [sub_zero, pow_two, zero_mul] using h
 
-theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
-    ((a : ℝ) : AddCircle (1 : ℝ)) = ((b : ℝ) : AddCircle (1 : ℝ)) ↔ ∃ n : ℤ, b = a + n := by
-  rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
-  constructor
-  · rintro ⟨n, hn⟩
-    exact ⟨-n, by simp at hn; push_cast; linarith⟩
-  · rintro ⟨n, hn⟩
-    exact ⟨-n, by simp; linarith⟩
-
 theorem loopCover_eq_iff {ℓ : ℝ} (hℓ : 0 < ℓ) {x y : sphereCylinder} :
     loopCover ℓ x = loopCover ℓ y ↔ x.1 = y.1 ∧ ∃ n : ℤ, y.2 = x.2 + n * ℓ := by
   change (x.1, circleCover ℓ x.2) = (y.1, circleCover ℓ y.2) ↔ _
   rw [Prod.mk.injEq]
   refine and_congr_right fun _ => ?_
   change ((x.2 / ℓ : ℝ) : AddCircle (1 : ℝ)) = ((y.2 / ℓ : ℝ) : AddCircle (1 : ℝ)) ↔ _
-  rw [addCircle_coe_eq_coe_iff]
+  rw [DifferentialGeometry.Geometry.FlatSurface.addCircle_coe_eq_coe_iff]
   refine exists_congr fun n => ?_
   constructor
   · intro h
@@ -258,6 +251,7 @@ theorem loopCover_eq_iff {ℓ : ℝ} (hℓ : 0 < ℓ) {x y : sphereCylinder} :
   · intro h
     rw [h]
     field_simp
+    ring
 
 def loopDist (ℓ : ℝ) (hℓ : 0 < ℓ) (a b : SphereLoop) : ℝ :=
   (riemannianEDistOf (loopMetric ℓ hℓ) a b).toReal
@@ -282,26 +276,6 @@ theorem loopDist_le_cyl (ℓ : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
   rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul, cyl_edist] at h
   exact ENNReal.toReal_le_of_le_ofReal dist_nonneg h
 
-theorem sq_le_sq_sub_int (ℓ u : ℝ) (hℓ : 0 < ℓ) (hu : |u| ≤ ℓ / 2) (n : ℤ) :
-    u ^ 2 ≤ (u - n * ℓ) ^ 2 := by
-  have h1 : |u| ≤ |u - n * ℓ| := by
-    rcases eq_or_ne n 0 with rfl | hn
-    · simp
-    · have hn1 : (1 : ℝ) ≤ |(n : ℝ)| := by
-        have : (1 : ℤ) ≤ |n| := Int.one_le_abs hn
-        exact_mod_cast this
-      have h2 : |(n : ℝ) * ℓ| = |(n : ℝ)| * ℓ := by rw [abs_mul, abs_of_pos hℓ]
-      have h3 : ℓ ≤ |(n : ℝ) * ℓ| := by
-        rw [h2]
-        simpa only [one_mul] using mul_le_mul_of_nonneg_right hn1 hℓ.le
-      have h4 : |(n : ℝ) * ℓ| ≤ |u - n * ℓ| + |u| := by
-        have ha := abs_sub_abs_le_abs_sub ((n : ℝ) * ℓ) u
-        rw [abs_sub_comm ((n : ℝ) * ℓ) u] at ha
-        linarith only [ha]
-      linarith only [hu, h3, h4]
-  simpa only [sq_abs] using
-    (sq_le_sq₀ (abs_nonneg u) (abs_nonneg (u - n * ℓ))).2 h1
-
 private theorem cyl_dist_le_of_loopCover_eq_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ)
     (x y x' : sphereCylinder) (hxy : |x.2 - y.2| ≤ ℓ / 2)
     (hx' : loopCover ℓ x' = loopCover ℓ y) : dist x y ≤ dist x x' := by
@@ -311,7 +285,7 @@ private theorem cyl_dist_le_of_loopCover_eq_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ)
     linarith only [hn]
   have hsq : (x.2 - y.2) ^ 2 ≤ (x.2 - x'.2) ^ 2 := by
     rw [hcoord]
-    exact sq_le_sq_sub_int ℓ (x.2 - y.2) hℓ hxy (-n)
+    exact DifferentialGeometry.Analysis.sq_le_sq_sub_int_mul ℓ (x.2 - y.2) hℓ hxy (-n)
   apply le_of_sq_le_sq ?_ dist_nonneg
   rw [cyl_sq_dist, cyl_sq_dist, h1]
   exact add_le_add hsq le_rfl

@@ -141,7 +141,7 @@ theorem exists_ambient_of_height_lt {x : sphereW.Carrier} (hx : sphereHeight x <
 
 theorem norm_le_one_iff_height {y : E3} :
     (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) ≤ -3 / 5 ↔ ‖y‖ ≤ 1 := by
-  rw [stereoHeight_le_iff (sq_nonneg _) (by norm_num)]
+  rw [DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg _) (by norm_num)]
   constructor
   · intro h
     nlinarith [norm_nonneg y]
@@ -192,7 +192,7 @@ theorem range_slimMap_end (b : Bool) :
       cases b <;> norm_num [slimEndHeight]
     obtain ⟨y, rfl, hy⟩ := exists_ambient_of_height_lt hlt
     rw [hy] at hx
-    have hy1 := (stereoHeight_eq_iff (sq_nonneg ‖y‖) (by cases b <;> norm_num [slimEndHeight])).1
+    have hy1 := (DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (by norm_num) (sq_nonneg ‖y‖) (by cases b <;> norm_num [slimEndHeight])).1
       hx
     have hn : ‖y‖ = (1 + ((iccEnd b : Icc (0 : ℝ) 1) : ℝ)) / 2 := by
       have hpos : 0 ≤ (1 + ((iccEnd b : Icc (0 : ℝ) 1) : ℝ)) / 2 := by

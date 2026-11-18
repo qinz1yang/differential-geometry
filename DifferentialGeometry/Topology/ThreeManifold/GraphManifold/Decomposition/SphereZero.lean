@@ -215,14 +215,6 @@ theorem closedCell_isBoundaryPoint_iff {x : ClosedCell 3} :
   rw [closedCell_boundary_eq_sphere]
   rfl
 
-theorem stereoHeight_le_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
-    (t - 4) / (t + 4) ≤ c ↔ t ≤ 4 * (1 + c) / (1 - c) :=
-  DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) ht hc
-
-theorem stereoHeight_eq_iff {t c : ℝ} (ht : 0 ≤ t) (hc : c < 1) :
-    (t - 4) / (t + 4) = c ↔ t = 4 * (1 + c) / (1 - c) :=
-  DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (by norm_num) ht hc
-
 theorem sphereHeight_pole : sphereHeight (ULift.up cycleBallPole) = 1 :=
   sphereHeight_eq_one_iff.2 rfl
 
@@ -246,7 +238,7 @@ theorem pieceBoundary_innerBall :
       norm_num at hx
     obtain ⟨y, rfl⟩ := exists_ambient_false hne
     rw [sphereHeight_ambient_false] at hx
-    have hy := (stereoHeight_eq_iff (sq_nonneg ‖y‖) (by norm_num : (-15 / 17 : ℝ) < 1)).1
+    have hy := (DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (by norm_num) (sq_nonneg ‖y‖) (by norm_num : (-15 / 17 : ℝ) < 1)).1
       (by linarith)
     have hy' : ‖y‖ = 1 / 2 := by
       have h4 : ‖y‖ ^ 2 = (1 / 2) ^ 2 := by rw [hy]; norm_num
@@ -274,7 +266,7 @@ theorem range_innerBall :
       have := v.property
       have h0 := norm_nonneg v.val
       nlinarith
-    have := (stereoHeight_le_iff (by positivity : (0 : ℝ) ≤ ‖v.val‖ ^ 2 / 4)
+    have := (DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (by positivity : (0 : ℝ) ≤ ‖v.val‖ ^ 2 / 4)
       (by norm_num : (-15 / 17 : ℝ) < 1)).2 (by norm_num; linarith)
     linarith
   · intro hx
@@ -285,7 +277,7 @@ theorem range_innerBall :
       norm_num at hx
     obtain ⟨y, rfl⟩ := exists_ambient_false hne
     rw [sphereHeight_ambient_false] at hx
-    have hy := (stereoHeight_le_iff (sq_nonneg ‖y‖) (by norm_num : (-15 / 17 : ℝ) < 1)).1
+    have hy := (DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg ‖y‖) (by norm_num : (-15 / 17 : ℝ) < 1)).1
       (by linarith)
     have hy' : ‖y‖ ≤ 1 / 2 := by
       have h4 : ‖y‖ ^ 2 ≤ (1 / 2) ^ 2 := by rw [show (1 / 2 : ℝ) ^ 2 = 1 / 4 by norm_num]; linarith
@@ -317,7 +309,7 @@ theorem pieceBoundary_outerBall :
       norm_num at hx
     obtain ⟨y, rfl⟩ := exists_ambient_true hne
     rw [sphereHeight_ambient_true] at hx
-    have hy := (stereoHeight_eq_iff (sq_nonneg ‖y‖) (by norm_num : (-3 / 5 : ℝ) < 1)).1
+    have hy := (DifferentialGeometry.Analysis.Real.stereoHeight_eq_iff (a := 4) (by norm_num) (sq_nonneg ‖y‖) (by norm_num : (-3 / 5 : ℝ) < 1)).1
       (by linarith)
     have hy' : ‖y‖ = 1 := by
       have h4 : ‖y‖ ^ 2 = 1 ^ 2 := by rw [hy]; norm_num
@@ -335,7 +327,7 @@ theorem range_outerBall :
       have := v.property
       have h0 := norm_nonneg v.val
       nlinarith
-    have := (stereoHeight_le_iff (sq_nonneg ‖v.val‖) (by norm_num : (-3 / 5 : ℝ) < 1)).2
+    have := (DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg ‖v.val‖) (by norm_num : (-3 / 5 : ℝ) < 1)).2
       (by rw [show (4 * (1 + -3 / 5) / (1 - -3 / 5) : ℝ) = 1 by norm_num]; exact hv)
     linarith
   · intro hx
@@ -346,7 +338,7 @@ theorem range_outerBall :
       norm_num at hx
     obtain ⟨y, rfl⟩ := exists_ambient_true hne
     rw [sphereHeight_ambient_true] at hx
-    have hy := (stereoHeight_le_iff (sq_nonneg ‖y‖) (by norm_num : (-3 / 5 : ℝ) < 1)).1
+    have hy := (DifferentialGeometry.Analysis.Real.stereoHeight_le_iff (a := 4) (by norm_num) (sq_nonneg ‖y‖) (by norm_num : (-3 / 5 : ℝ) < 1)).1
       (by linarith)
     have hy' : ‖y‖ ≤ 1 := by
       have h4 : ‖y‖ ^ 2 ≤ 1 ^ 2 := by norm_num at hy ⊢; linarith

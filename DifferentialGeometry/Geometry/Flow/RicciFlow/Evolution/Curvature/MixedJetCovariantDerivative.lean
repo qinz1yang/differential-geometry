@@ -3,8 +3,9 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Algebra.MvPolynomial.Rename
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameMetricInverse
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Analysis.Calculus.Polynomial.ChainRule
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -305,7 +306,7 @@ theorem component0S_totalNabla_curvatureJetPolynomial
       S.metricCompatible (D.regularToFlow ⟨t, ht⟩)
   have hd0 : ∀ a : Fin n × Fin n,
       mvfderiv I (fun p => curvatureJetPolynomialValues S N t (basisOf p) (Sum.inl a)) x w = 0 :=
-    fun a => mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame (I := I)
+    fun a => DifferentialGeometry.Geometry.Riemannian.mvfderiv_basisInvMetric_eq_zero_of_metricCompatible_parallel_frame (I := I)
       hmetricCompatible V basisOf hbasisOf hVmet hVs hVpar a.1 a.2
   have hd : ∀ (k : Fin (N + 1)) (ts : Fin (4 + k.val) → Fin n),
       mvfderiv I (fun p => curvatureJetPolynomialValues S N t (basisOf p) (Sum.inr ⟨k, ts⟩)) x w

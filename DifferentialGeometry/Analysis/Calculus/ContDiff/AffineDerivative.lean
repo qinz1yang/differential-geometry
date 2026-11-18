@@ -52,3 +52,12 @@ theorem contDiffOn_of_fderiv_eq_add_clm_apply
       (contDiffOn_infty.mp hA n) (contDiffOn_infty.mp hΓ n)
 
 end DifferentialGeometry.Analysis.Calculus
+
+namespace DifferentialGeometry.Analysis
+
+open scoped ContDiff
+
+theorem contDiff_affine_div (ℓ a : ℝ) : ContDiff ℝ ∞ (fun s : ℝ => (s + a) / ℓ) :=
+  (contDiff_id.add contDiff_const).div_const ℓ
+
+end DifferentialGeometry.Analysis
