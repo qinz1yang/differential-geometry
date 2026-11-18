@@ -265,7 +265,10 @@ private theorem slotInsert_deTurckLieInsertionCorrectionEndomorphism
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
     connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
     connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise]
-  rw [deTurckVectorFieldCovariantDerivativeLowered, deTurckVectorFieldCovariantDerivativeLowered, cometricRaiseSlot0Field_add_at_zero, cometricRaiseSlot0Field_add_at_zero, cometricRaiseSlot0Field_sub]
+  rw [deTurckVectorFieldCovariantDerivativeLowered, deTurckVectorFieldCovariantDerivativeLowered,
+    DifferentialGeometry.Analysis.Spectral.cometricRaiseSlot0Field_add_at_zero,
+    DifferentialGeometry.Analysis.Spectral.cometricRaiseSlot0Field_add_at_zero,
+    cometricRaiseSlot0Field_sub]
   module
 
 private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariantJetNormSq_tame_bound
@@ -346,7 +349,7 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
     have hΦ2 : covariantJetNormSq (I := I) (M := M) g 2 Φ ≤
         (Bt R * Q) ^ 2 :=
       (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) Φ).trans hΦ3
-    rw [deTurckVectorFieldCovector_backgroundDifference_sub (I := I) (M := M) g g_bg gT gU]
+    rw [DifferentialGeometry.Analysis.Spectral.deTurckVectorFieldCovector_backgroundDifference_sub (I := I) (M := M) g g_bg gT gU]
     change covariantJetNormSq (I := I) (M := M) g 3
         (ccOperatorFieldComp (I := I) (M := M) g 0 3 1 Φ P) ≤
       (B R * Q) ^ 2
@@ -417,7 +420,7 @@ private theorem exists_deTurckVectorFieldCovariantDerivativeLoweredBase_backgrou
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
     R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
-  rw [deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_sub (I := I) (M := M) g g_bg gT gU, covariantJetNormSq_domDomCongrSection]
+  rw [DifferentialGeometry.Analysis.Spectral.deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_sub (I := I) (M := M) g g_bg gT gU, covariantJetNormSq_domDomCongrSection]
   exact (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g
     ((deTurckVectorFieldCovector (I := I) (M := M) g gT g_bg -
         deTurckVectorFieldCovector (I := I) (M := M) g gT g) -

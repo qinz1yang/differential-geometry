@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 
@@ -35,15 +36,6 @@ theorem strip_time_ge {ℓ b₁ u r a a' w : ℝ} (hℓ : 0 < ℓ) (hb₁ : 0 < 
     nlinarith [hb₁, hℓ]
   have h3 : (1 + ℓ) * r ^ 2 ≤ u / 4 := by nlinarith [hsq, hb2, hℓ]
   nlinarith [h3]
-
-theorem sqrt_le_two_sqrt {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 * Real.sqrt w := by
-  have h4 : Real.sqrt (4 * w) = 2 * Real.sqrt w := by
-    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
-    congr 1
-    rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
-    exact Real.sqrt_sq (by norm_num)
-  rw [← h4]
-  exact Real.sqrt_le_sqrt h
 
 theorem seedStrip_big {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
@@ -89,7 +81,8 @@ theorem seedStrip_big {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hw4 : (u : ℝ) ≤ 4 * w :=
     strip_time_ge hℓ hb₁0 hb₁ℓ u.2.1 hr hrb hua ha'eq haw
   have hwT : T₀ ≤ (w : ℝ) := by linarith
-  have hsq : Real.sqrt u ≤ 2 * Real.sqrt w := sqrt_le_two_sqrt hw4
+  have hsq : Real.sqrt u ≤ 2 * Real.sqrt w :=
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt hw4
   have hrw : r ≤ 2 * b₁ * Real.sqrt w := by
     calc r ≤ b₁ * Real.sqrt u := hrb
       _ ≤ b₁ * (2 * Real.sqrt w) := mul_le_mul_of_nonneg_left hsq hb₁0.le

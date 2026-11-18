@@ -122,4 +122,24 @@ theorem natCast_add_one_mul_max_le_add (n N : ℕ) (q : ℝ) :
   mul_le_mul (natCast_add_one_le_add n N) (max_le_max (natCast_add_one_le_add n N) le_rfl)
     ((by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)) (by positivity)
 
+theorem sqrt_le_two_mul_sqrt {u w : ℝ} (h : u ≤ 4 * w) : Real.sqrt u ≤ 2 * Real.sqrt w := by
+  have h4 : Real.sqrt (4 * w) = 2 * Real.sqrt w := by
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
+    congr 1
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  rw [← h4]
+  exact Real.sqrt_le_sqrt h
+
+theorem one_le_mul_of_natCast_add_one_le_of_one_le (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
+    (ha : ∀ n, 1 ≤ a n) : ∀ n, 1 ≤ R n * a n := fun n => by
+  have h1 := hR n
+  have h2 := ha n
+  have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
+  nlinarith
+
+theorem div_pos_of_eq_div {a₀ : ℝ} {c a₀K : ℕ → ℝ} (ha₀ : 0 < a₀) (hc : ∀ n, 0 < c n)
+    (h : ∀ n, a₀K n = a₀ / c n) : ∀ n, 0 < a₀K n :=
+  fun n => (h n).symm ▸ div_pos ha₀ (hc n)
+
 end DifferentialGeometry.Analysis.Estimates

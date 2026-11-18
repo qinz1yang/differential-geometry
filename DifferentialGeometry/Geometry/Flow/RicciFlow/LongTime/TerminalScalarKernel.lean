@@ -210,9 +210,9 @@ theorem terminal_scalar_bound {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hRt'.1, hRk])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hRt'.1, hRk])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hRt'.2, hRk])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hRt'.2, hRk])
   have hpinchW : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
       (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi :=

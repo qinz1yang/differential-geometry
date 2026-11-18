@@ -220,9 +220,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local {ε : ℝ}
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hRk, hRt'.1])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hRk, hRt'.1])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hRk, hRt'.2])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hRk, hRt'.2])
   have hpinchW : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
       (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi :=

@@ -454,7 +454,7 @@ theorem depthExtendableDriverResidualEstimate_of_thresholdDriverResidualEstimate
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
     hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale (c n) (hc n)) hδ hphi
     hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
-    hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos ha₀ hc ha₀K) hT₀X' hJ3
+    hgood hRdef hRpos hRr hfinK hsep hev (DifferentialGeometry.Analysis.Estimates.div_pos_of_eq_div ha₀ hc ha₀K) hT₀X' hJ3
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
 
@@ -502,7 +502,7 @@ theorem timeDerivativeDriverResidualEstimate_of_thresholdDriverResidualEstimate
   obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
     hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale (c n) (hc n)) hδ hphi
     hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
-    hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos ha₀ hc ha₀K) hT₀X' hJ3
+    hgood hRdef hRpos hRr hfinK hsep hev (DifferentialGeometry.Analysis.Estimates.div_pos_of_eq_div ha₀ hc ha₀K) hT₀X' hJ3
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
 

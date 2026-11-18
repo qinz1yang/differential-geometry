@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
 
@@ -130,9 +131,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late {ε : ℝ}
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hRt'.1, hRt0])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hRt'.1, hRt0])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hRt'.2, hRk])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hRt'.2, hRk])
   have hBt : Bw / Rt ≤ 2 * Bw / Rk := by
     rw [div_le_div_iff₀ hRt0 hRk]
     nlinarith only [hRt'.1, hBw]

@@ -34,8 +34,10 @@ theorem rc_factor_two {R Rc L T : ℝ} (hR : 0 < R) (hlo : R / 2 < Rc) (hhi : Rc
   have hRc : 0 < Rc := by linarith
   have hsR := Real.sqrt_pos.2 hR
   have hsRc := Real.sqrt_pos.2 hRc
-  have hsq1 : Real.sqrt R ≤ 2 * Real.sqrt Rc := LongTime.sqrt_le_two_sqrt (by linarith)
-  have hsq2 : Real.sqrt Rc ≤ 2 * Real.sqrt R := LongTime.sqrt_le_two_sqrt (by linarith)
+  have hsq1 : Real.sqrt R ≤ 2 * Real.sqrt Rc :=
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith)
+  have hsq2 : Real.sqrt Rc ≤ 2 * Real.sqrt R :=
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [div_le_div_iff₀ hRc hR]
     have := mul_le_mul_of_nonneg_left (show R ≤ 2 * Rc by linarith) hT.le

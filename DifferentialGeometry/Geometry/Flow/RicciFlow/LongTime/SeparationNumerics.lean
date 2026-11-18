@@ -55,13 +55,6 @@ theorem hsepT_hsep4_ev_of_sepRho {Ctime' : ℝ≥0} {Cg θ₀ : ℝ}
   exact theta_mul_le_and_four_mul_lt_of_neck_scale_bound (hRpos n) (hceil n) (hs i hi b hij (Or.inr hy))
     (by linarith) (by linarith)
 
-theorem one_le_mul_of_natCast_add_one_le_of_one_le (R a : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
-    (ha : ∀ n, 1 ≤ a n) : ∀ n, 1 ≤ R n * a n := fun n => by
-  have h1 := hR n
-  have h2 := ha n
-  have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-  nlinarith
-
 theorem div_le_of_le_mul_of_pos (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n) (h : ∀ n, T₀ n ≤ c n * a n) :
     ∀ n, T₀ n / c n ≤ a n := fun n => by
   rw [div_le_iff₀ (hc n)]

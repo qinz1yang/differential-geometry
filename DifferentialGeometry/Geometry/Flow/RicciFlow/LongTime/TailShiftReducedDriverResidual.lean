@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 
@@ -23,10 +24,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
-
-theorem a0K_pos {a₀ : ℝ} {c a₀K : ℕ → ℝ} (ha₀ : 0 < a₀) (hc : ∀ n, 0 < c n)
-    (h : ∀ n, a₀K n = a₀ / c n) : ∀ n, 0 < a₀K n :=
-  fun n => (h n).symm ▸ div_pos ha₀ (hc n)
 
 def TailShiftDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (ε C1 C2 : ℝ)
@@ -426,7 +423,7 @@ theorem residual_of_tail_reduced_residual
     (fun n i => (records (ind n) i).rescale (c n) (hc n)) hδ (phi := phi) hphi
     (Q := Q) (a₀K := a₀K) hHI hscale hbirth hpinchK
     Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf (L := L) hL
-    hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos ha₀ hc ha₀K) hT₀X hJ3
+    hgood hRdef hRpos hRr hfinK hsep hev (DifferentialGeometry.Analysis.Estimates.div_pos_of_eq_div ha₀ hc ha₀K) hT₀X hJ3
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
 
@@ -477,7 +474,7 @@ theorem derivative_residual_of_tail_reduced_residual
     (Q := fun n => ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
     (a₀K := a₀K) hHI hscale hbirth hpinchK
     Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf (L := L) hL
-    hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos ha₀ hc ha₀K) hT₀X hJ3
+    hgood hRdef hRpos hRr hfinK hsep hev (DifferentialGeometry.Analysis.Estimates.div_pos_of_eq_div ha₀ hc ha₀K) hT₀X hJ3
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
 

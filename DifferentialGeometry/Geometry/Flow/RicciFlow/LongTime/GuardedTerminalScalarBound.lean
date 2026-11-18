@@ -41,9 +41,9 @@ private theorem scalar_window_bounds_P6HS
       Λ ≤ Rt * t ∧ Λ ≤ ρ * Real.sqrt Rt ∧ Λ ≤ Rt := by
   have hRt : 0 < Rt := (div_pos hRk (by norm_num : (0 : ℝ) < 2)).trans hlo
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hlo, hRt])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hlo, hRt])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    LongTime.sqrt_le_two_sqrt (by linarith only [hhi, hRk])
+    DifferentialGeometry.Analysis.Estimates.sqrt_le_two_mul_sqrt (by linarith only [hhi, hRk])
   have hBt : Bw / Rt ≤ 2 * Bw / Rk := by
     rw [div_le_div_iff₀ hRt hRk]
     calc Bw * Rk ≤ Bw * (Rt * 2) :=

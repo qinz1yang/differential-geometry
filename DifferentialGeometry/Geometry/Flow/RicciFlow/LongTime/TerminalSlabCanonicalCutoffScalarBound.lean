@@ -196,7 +196,7 @@ theorem eventual_scalar_bound_of_terminal_slab_and_canonical_cutoff_records {Cg 
     (hsmall := hsmallK) (hclock := hclock) (a₀ := fun _ => 0) (ha₀ := fun _ => le_rfl)
     (hpin := fun n s x =>
       ObservedHistory.hpin_rescaled_of_records F records ind c hc n s x)
-    (hRa := one_le_mul_of_natCast_add_one_le_of_one_le R (fun n => (aSeed n : ℝ)) hRle ha1)
+    (hRa := DifferentialGeometry.Analysis.Estimates.one_le_mul_of_natCast_add_one_le_of_one_le R (fun n => (aSeed n : ℝ)) hRle ha1)
     (T₀X := fun n => T₀o n / c n)
     (hT₀X := div_le_of_le_mul_of_pos T₀o c (fun n => (aSeed n : ℝ)) hc hT₀o)
     (hOldX := fun _ _ _ => rfl) (hdσ := fun n => ne_top_of_lt (hyball n)) (hκ := hκ)
