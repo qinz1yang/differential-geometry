@@ -17948,7 +17948,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Chil
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonLocalLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreComponentRetraction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreNeighborhood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
@@ -31432,6 +31431,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphereSurgery
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ThreeBallInterior
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges
 public import DifferentialGeometry.Topology.ThreeManifold.TopHomologyCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve

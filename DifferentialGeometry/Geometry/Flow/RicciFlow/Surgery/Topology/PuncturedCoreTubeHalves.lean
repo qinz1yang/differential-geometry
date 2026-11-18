@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 
 @[expose] public section
 
