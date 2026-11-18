@@ -31801,3 +31801,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Besicov
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ChartTangentDifferential
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ConeTrichotomy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FiniteMassBoundary
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.IntervalProduct
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
