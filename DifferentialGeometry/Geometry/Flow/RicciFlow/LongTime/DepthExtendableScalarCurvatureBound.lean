@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
+public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
 
 @[expose] public section
@@ -45,7 +46,7 @@ theorem j14_of_depthExt {Kh : ℕ → ObservedHistory.{u}}
                 ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq ?_
+  refine DifferentialGeometry.Topology.exists_const_ge_one_eventually_of_subseq_tail ?_
   intro φ hφ
   obtain ⟨ψ, hψ, hdx⟩ := hDext φ hφ
   obtain ⟨K, hK0, htr⟩ := hdx T hT (2 * D) (by positivity)

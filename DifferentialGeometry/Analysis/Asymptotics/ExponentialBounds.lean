@@ -65,4 +65,8 @@ theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
     norm_num
   nlinarith [Real.exp_pos (1 / 2)]
 
+theorem exists_lt_levelRep (A : ℝ) : ∃ m : ℕ, A < 12 * 3 ^ m := by
+  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (A / 12) (by norm_num : (1 : ℝ) < 3)
+  exact ⟨m, by linarith⟩
+
 end DifferentialGeometry.Analysis

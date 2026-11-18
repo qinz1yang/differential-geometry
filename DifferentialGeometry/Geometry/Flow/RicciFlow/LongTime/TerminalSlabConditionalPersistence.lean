@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabPersistence
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
+public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 
 @[expose] public section
 
@@ -93,7 +95,7 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_tracedRegion
   set θb : ℝ := max B 0 - σ₁ + 1 with hθbdef
   set D : ℝ := Dw + 2 * (Dd + max Rad 0) + 1 with hDdef
   have hD : 0 < D := by rw [hDdef]; linarith
-  obtain ⟨C₀, -, hfin⟩ := exists_const_eventually_of_subseq (P := fun n (_ : ℝ) =>
+  obtain ⟨C₀, -, hfin⟩ := DifferentialGeometry.Topology.exists_const_ge_one_eventually_of_subseq_tail (P := fun n (_ : ℝ) =>
         ∀ (v : ℝ), (Kh n).time (Fin.last (Kh n).eventCount) < v →
         v < (Kh n).horizon → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
         ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
@@ -133,7 +135,10 @@ theorem ObservedHistory.backward_distance_bound_in_terminal_slab_of_tracedRegion
     have htr' : ∀ᶠ n in map (φ ∘ ψ) atTop, (Kh n).isTracedRegion (σ n) (y n)
         (2 * D / Real.sqrt (R n)) (θb / R n) (K * R n) := Filter.eventually_map.mpr htr
     have hfoot := hdistC (φ ∘ ψ) (hφ.comp hψ) D θb K hD hθ hK htr'
-    have hE := (Topology.ObservedHistory.eventually_exp_le_two hPhi R hRr hK hθ).filter_mono hφψ
+    have hRt : Tendsto R atTop atTop :=
+      tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+    have hE := (DifferentialGeometry.Analysis.eventually_exp_pinching_mul_inv_le_two
+      hPhi.quotientTendsto hRt hK hθ).filter_mono hφψ
     have hW := (hwin θb hθ).filter_mono hφψ
     have hL0 := (hL.eventually_ge_atTop 0).filter_mono hφψ
     refine ⟨ψ, hψ, 1, ?_⟩

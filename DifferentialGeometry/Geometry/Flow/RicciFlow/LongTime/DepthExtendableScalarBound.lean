@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 
 @[expose] public section
 
@@ -23,23 +24,6 @@ universe u
 open Perelman.CanonicalNeighborhood
 
 namespace ObservedHistory
-
-theorem exists_const_eventually_of_subseq {P : ℕ → ℝ → Prop}
-    (h : ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ C₀ : ℝ,
-      ∀ᶠ i in atTop, ∀ C : ℝ, C₀ ≤ C → P (φ (ψ i)) C) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ n in atTop, P n C := by
-  by_contra hcon
-  have hfreq : ∀ k : ℕ, ∃ᶠ n in atTop, ¬ P n ((k : ℝ) + 1) := by
-    intro k
-    refine Filter.not_eventually.mp fun hev => hcon ⟨(k : ℝ) + 1, ?_, hev⟩
-    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    linarith
-  obtain ⟨φ, hφ, hbad⟩ := Filter.extraction_forall_of_frequently hfreq
-  obtain ⟨ψ, hψ, C₀, hev⟩ := h φ hφ
-  obtain ⟨N, hN⟩ := exists_nat_ge C₀
-  obtain ⟨i, hi, hiN⟩ := (hev.and (eventually_ge_atTop N)).exists
-  have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
-  exact hbad (ψ i) (hi _ (by linarith))
 
 theorem scalar_le_of_tracedRegion (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon)
     (y : (H.stageAt σ).Carrier) {R D T K C : ℝ} (hR : 0 < R) (hD : 0 < D) (hK : 0 ≤ K)
@@ -107,7 +91,7 @@ theorem eventually_scalar_bound_of_depth_extendable (Kh : ℕ → ObservedHistor
               ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
             metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n := by
   intro D T hD hT
-  refine exists_const_eventually_of_subseq fun φ hφ => ?_
+  refine DifferentialGeometry.Topology.exists_const_ge_one_eventually_of_subseq_tail fun φ hφ => ?_
   obtain ⟨ψ, hψ, hdep⟩ := hdepth φ hφ
   obtain ⟨K, hK, hev⟩ := hdep T hT (2 * D) (by positivity)
   refine ⟨ψ, hψ, max (max 1 (9 * K)) ((Real.exp (9 * K * T) / D) ^ 2), ?_⟩

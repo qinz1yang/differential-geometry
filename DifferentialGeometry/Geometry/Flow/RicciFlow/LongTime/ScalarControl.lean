@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
+public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvivalHamiltonIvey
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 
@@ -19,14 +20,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace ObservedHistory
-
-theorem eventually_exp_le_two {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (R : ℕ → ℝ) (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {K θ : ℝ} (hK : 0 ≤ K) (hθ : 0 < θ) :
-    ∀ᶠ n in atTop, Real.exp (3 * Phi (9 * (K * R n)) * (θ / R n)) ≤ 2 := by
-  have hRt : Tendsto R atTop atTop :=
-    tendsto_atTop_mono hR (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-  exact _root_.DifferentialGeometry.Analysis.eventually_exp_pinching_mul_inv_le_two
-    hPhi.quotientTendsto hRt hK hθ
 
 theorem j16_slice_of_traced (H : ObservedHistory.{u})
     (Tn aSeed σ : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (hsT : σ ≤ Tn) (has : aSeed ≤ σ)
@@ -207,12 +200,16 @@ theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
   have hρ : 0 < Dw + 2 * (Dd + max Rad 0) + 2 * 1 := by
     have := le_max_right Rad 0
     linarith
-  refine exists_const_eventually_of_subseq ?_
+  refine DifferentialGeometry.Topology.exists_const_ge_one_eventually_of_subseq_tail ?_
   intro φ hφ
   obtain ⟨ψ, hψ, hdx⟩ := hDext φ hφ
   obtain ⟨K, hK, htr⟩ := hdx _ hθ _ hρ
   have hφψ : Tendsto (φ ∘ ψ) atTop atTop := (hφ.comp hψ).tendsto_atTop
-  have hE := hφψ.eventually (Topology.ObservedHistory.eventually_exp_le_two hPhi R hRr hK hθ)
+  have hRt : Tendsto R atTop atTop :=
+    tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
+  have hE := hφψ.eventually
+    (DifferentialGeometry.Analysis.eventually_exp_pinching_mul_inv_le_two
+      hPhi.quotientTendsto hRt hK hθ)
   have hW := hφψ.eventually (hwin _ hθ)
   refine ⟨ψ, hψ, max (9 * K) 1, ?_⟩
   filter_upwards [htr, hE, hW] with i htri hEi hWi

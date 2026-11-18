@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineEndToEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockBarrier
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 import all Mathlib.Data.Nat.Find
 
 @[expose] public section
@@ -118,16 +119,12 @@ theorem dyadicBlock_window {t : ℝ} (ht : 0 < t) {s : ℝ} (hs : s ∈ Icc (t /
   unfold dyadicBlock
   omega
 
-theorem exists_lt_levelRep (A : ℝ) : ∃ m : ℕ, A < 12 * 3 ^ m := by
-  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (A / 12) (by norm_num : (1 : ℝ) < 3)
-  exact ⟨m, by linarith⟩
-
-def kappaLevel (A : ℝ) : ℕ := Nat.find (exists_lt_levelRep A)
+def kappaLevel (A : ℝ) : ℕ := Nat.find (DifferentialGeometry.Analysis.exists_lt_levelRep A)
 
 def levelRep (A : ℝ) : ℝ := 12 * 3 ^ kappaLevel A
 
 theorem lt_levelRep (A : ℝ) : A < levelRep A :=
-  Nat.find_spec (exists_lt_levelRep A)
+  Nat.find_spec (DifferentialGeometry.Analysis.exists_lt_levelRep A)
 
 theorem discreteLevel_le_iff {A : ℝ} {m : ℕ} : kappaLevel A ≤ m ↔ A < 12 * 3 ^ m := by
   constructor
@@ -137,7 +134,7 @@ theorem discreteLevel_le_iff {A : ℝ} {m : ℕ} : kappaLevel A ≤ m ↔ A < 12
     unfold levelRep at h4
     linarith
   · intro h
-    exact Nat.find_min' (exists_lt_levelRep A) h
+    exact Nat.find_min' (DifferentialGeometry.Analysis.exists_lt_levelRep A) h
 
 theorem le_of_lt_kappaLevel {A : ℝ} {m : ℕ} (h : m < kappaLevel A) :
     12 * 3 ^ m ≤ A := by
