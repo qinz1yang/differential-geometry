@@ -1831,6 +1831,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 public import DifferentialGeometry.Analysis.FiniteSum.Basic
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
 public import DifferentialGeometry.Analysis.FiniteSum.ProdDelta
+public import DifferentialGeometry.Analysis.FiniteSum.RangeSplit
 public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.FiniteSum.WeightedSum
@@ -25207,6 +25208,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarHalf
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarSphere
 public import DifferentialGeometry.Topology.Manifold.SmoothUniformInverse
 public import DifferentialGeometry.Topology.Manifold.SpatialJets
 public import DifferentialGeometry.Topology.Manifold.Sphere.Hemisphere

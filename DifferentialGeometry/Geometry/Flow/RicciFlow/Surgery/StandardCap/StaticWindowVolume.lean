@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
+public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
@@ -331,34 +332,6 @@ theorem exists_pos_le_normalized_tip_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
       mul_le_mul' le_rfl (hball.trans hmono)
     _ ≤ _ := w.normalized_tip_ball_volume_ge heps hρ hρD
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_uniform_standard_cap_coordinate_ball_volume_lower (R : ℝ) :
-    ∃ ν : ℝ, 0 < ν ∧ ∀ p : ThreeSpace, ‖p‖ ≤ R →
-      ∀ r : ℝ, 0 < r → r ≤ 1 →
-        ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall p (r / 4)) := by
-  obtain ⟨ν₀, hν₀, hν₀bound⟩ :=
-    DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
-      (n := 3) (g := StandardCap.metric) (K := Metric.closedBall (0 : ThreeSpace) R)
-      (isCompact_closedBall 0 R) (r0 := 1 / 4) (by norm_num)
-  refine ⟨ν₀ * (1 / 4 : ℝ) ^ 3, by positivity, ?_⟩
-  intro p hp r hr hr1
-  have hpK : p ∈ Metric.closedBall (0 : ThreeSpace) R := by
-    rwa [Metric.mem_closedBall, dist_zero_right]
-  have hsmall := hν₀bound p hpK (r / 4) (by positivity) (by nlinarith)
-  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.ball p (r / 4)) ≤
-      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall p (r / 4)) :=
-    measure_mono Metric.ball_subset_closedBall
-  have heq : ENNReal.ofReal (ν₀ * (1 / 4 : ℝ) ^ 3) * ENNReal.ofReal r ^ 3 =
-      ENNReal.ofReal ν₀ * ENNReal.ofReal (r / 4) ^ 3 := by
-    rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_pow (by positivity : 0 ≤ r / 4)]
-    rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ ν₀ * (1 / 4 : ℝ) ^ 3)]
-    rw [← ENNReal.ofReal_mul hν₀.le]
-    congr 1
-    ring
-  exact heq.trans_le (hsmall.trans hmono)
-
 namespace CanonicalStaticInsertionWitness
 
 variable (w : CanonicalStaticInsertionWitness d A hA D m ε)
@@ -489,7 +462,8 @@ theorem exists_uniform_normalized_window_ball_volume_lower (R : ℝ) :
               (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
               (riemannianBallOf (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
                 (w.window p) r) := by
-  obtain ⟨v, hv, hvol⟩ := exists_uniform_standard_cap_coordinate_ball_volume_lower R
+  obtain ⟨v, hv, hvol⟩ :=
+    DifferentialGeometry.Geometry.Neck.StandardCap.exists_uniform_coordinate_ball_volume_lower R
   refine ⟨v / 4, by positivity, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ε w heps p hp r hr hr1 hmargin
   have h := (mul_le_mul' (le_rfl : ENNReal.ofReal (1 / 4 : ℝ) ≤ _) (hvol p.val hp r hr hr1)).trans

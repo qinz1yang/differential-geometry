@@ -173,7 +173,7 @@ theorem exists_uniform_scaled_window_ball_volume_lower (R₀ : ℝ) :
         ENNReal.ofReal κ * ENNReal.ofReal (r / Real.sqrt q) ^ 3 ≤
           riemannianVolumeMeasure ThreeModel N g
             (riemannianBallOf g (Φ p) (r / Real.sqrt q)) := by
-  obtain ⟨ν, hν, hvol⟩ := exists_uniform_standard_cap_coordinate_ball_volume_lower R₀
+  obtain ⟨ν, hν, hvol⟩ := DifferentialGeometry.Geometry.Neck.StandardCap.exists_uniform_coordinate_ball_volume_lower R₀
   refine ⟨ν / 8, by positivity, ?_⟩
   intro N _ _ _ _ _ D g Φ hemb q hq hmetric p hp r hr hr1 hmargin
   have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=

@@ -6,6 +6,8 @@ Authors: Bennett Chow, OpenAI
 module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Embedding.SubtypeRestriction
 
@@ -130,6 +132,52 @@ protected theorem contMDiff_subtype_val :
   change y.val = (C.ambientChart x).symm (C.chart x y).val
   rw [chart, OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy]
   exact ((C.ambientChart x).toPartialEquiv.left_inv hy).symm
+
+section
+
+variable {n : ℕ} [NeZero n]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  {K : Set M}
+
+theorem isSmoothEmbedding_subtypeVal
+    (C : SmoothBoundaryAtlas (𝓡 n) n K) [IsManifold (𝓡 n) ∞ M] :
+    letI := C.toChartedSpace
+    letI := C.isManifold
+    IsSmoothEmbedding (𝓡∂ n) (𝓡 n) ∞ (Subtype.val : K → M) := by
+  let := C.toChartedSpace
+  let := C.isManifold
+  refine ⟨?_, Topology.IsEmbedding.subtypeVal⟩
+  apply Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1})
+  intro x
+  apply IsImmersionAtOfComplement.mk_of_charts
+    (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin n)) PUnit.{1})
+    (C.chart x) (C.ambientChart x).toOpenPartialHomeomorph
+    (C.mem_source x) (C.mem_source x)
+    (IsManifold.chart_mem_maximalAtlas x)
+    ((C.ambientChart x).toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+      (C.ambientChart x).contMDiffOn_toFun (C.ambientChart x).contMDiffOn_invFun)
+    (fun y hy => by
+      change y ∈ Subtype.val ⁻¹' (C.ambientChart x).toOpenPartialHomeomorph.source at hy
+      exact hy)
+  intro z hz
+  rw [OpenPartialHomeomorph.extend_target'] at hz
+  obtain ⟨w, hw, rfl⟩ := hz
+  have hwt : ((𝓡∂ n) w) ∈ (C.ambientChart x).target := by
+    change w ∈ Subtype.val ⁻¹' (C.ambientChart x).toOpenPartialHomeomorph.target at hw
+    simpa using hw
+  have hst : ((𝓡∂ n) w) ∈
+      (C.ambientChart x).toOpenPartialHomeomorph.target := hwt
+  have hsymm : (Subtype.val ((C.chart x).symm w) : M) =
+      (C.ambientChart x).symm ((𝓡∂ n) w) := by
+    rw [SmoothBoundaryAtlas.chart]
+    exact OpenPartialHomeomorph.restrictSubtypes_symm_apply _ _ _ _ _ _ _ hst
+  have hleft : (𝓡∂ n).symm ((𝓡∂ n) w) = w := (𝓡∂ n).left_inv w
+  simp only [Function.comp_apply, OpenPartialHomeomorph.extend_coe,
+    OpenPartialHomeomorph.extend_coe_symm, hleft, hsymm,
+    ContinuousLinearEquiv.prodUnique_apply, modelWithCornersSelf_coe, id_eq]
+  exact (C.ambientChart x).toOpenPartialHomeomorph.right_inv hst
+
+end
 
 end SmoothBoundaryAtlas
 

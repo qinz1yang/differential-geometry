@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnectedComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
 
@@ -15,32 +16,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem simplyConnectedSpace_componentCarrier_of_connected {X : Type u} [TopologicalSpace X]
-    [ConnectedSpace X] [SimplyConnectedSpace X] (c : ConnectedComponents X) :
-    SimplyConnectedSpace (ComponentCarrier c) := by
-  have hmk : ∀ x : X, ConnectedComponents.mk x = c := by
-    intro x
-    obtain ⟨y, hy⟩ := ConnectedComponents.surjective_coe c
-    rw [← hy]
-    exact ConnectedComponents.coe_eq_coe'.mpr (by
-      rw [PreconnectedSpace.connectedComponent_eq_univ]
-      exact Set.mem_univ x)
-  let e : ComponentCarrier c ≃ₜ X :=
-    { toFun := Subtype.val
-      invFun := fun x => ⟨x, hmk x⟩
-      left_inv := fun y => Subtype.ext rfl
-      right_inv := fun x => rfl
-      continuous_toFun := continuous_subtype_val
-      continuous_invFun := continuous_id.subtype_mk fun x => hmk x }
-  exact e.toHomotopyEquiv.simplyConnectedSpace
-
 theorem sphereThreeStage_componentCarrier_simplyConnected
     (c : ConnectedComponents sphereThreeStage.Carrier) :
     SimplyConnectedSpace (sphereThreeStage.component c).Carrier := by
   have hconn : ConnectedSpace (Sphere 3) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4))
       (by rw [← Module.finrank_eq_rank]; norm_num) 0 (by norm_num))
-  exact @simplyConnectedSpace_componentCarrier_of_connected sphereThreeStage.Carrier _
+  exact @DifferentialGeometry.Topology.simplyConnectedSpace_componentCarrier_of_connected sphereThreeStage.Carrier _
     hconn (inferInstance : SimplyConnectedSpace
       DifferentialGeometry.Topology.SphereThree) c
 

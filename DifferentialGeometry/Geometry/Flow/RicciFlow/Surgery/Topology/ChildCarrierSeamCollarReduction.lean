@@ -182,14 +182,3 @@ theorem childCoreCapCoverExists_of_childCoreCapCover
 end SmoothCutCapTransition
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
-
-namespace DifferentialGeometry.Topology
-
-theorem nonempty_smoothTwoSidedCollar_roundSphere :
-    Nonempty (SmoothTwoSidedCollar (𝓡 2) (𝓡 3)
-      (Subtype.val : SphereTwo → EuclideanSpace ℝ (Fin 3))) :=
-  exists_smoothTwoSidedCollar_of_smoothSphereEmbedding
-    (Subtype.val : SphereTwo → EuclideanSpace ℝ (Fin 3))
-    (isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
-
-end DifferentialGeometry.Topology

@@ -634,7 +634,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
-    have := RetainedCoreHistory.sum_range_ite_add (Nc := Nc) (N := N) δc δ
+    have := Finset.sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
     linarith
@@ -1212,7 +1212,7 @@ theorem chain_traces_of_not_capWindowPoint_of_closedSlab
       rw [ite_eq_right hjc, ite_eq_right hjc] at hw
       exact hb _ (by omega) w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
-    have := RetainedCoreHistory.sum_range_ite_add (Nc := Nc) (N := N) δc δ
+    have := Finset.sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
     linarith

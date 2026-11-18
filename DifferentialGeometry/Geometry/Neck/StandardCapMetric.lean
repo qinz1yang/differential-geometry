@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.SmoothExtension
+public import DifferentialGeometry.Geometry.Measure.Volume.BallLowerBound
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
 public import DifferentialGeometry.Geometry.Metric.RadialField
@@ -11,6 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.RoundNormal
 noncomputable section
 
 open Bundle Set Filter Topology DifferentialGeometry
+open DifferentialGeometry.Integral.Measure MeasureTheory
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff InnerProductSpace
@@ -290,5 +292,33 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.norm_sq_le_metric {y v : Three
     (fun x hx v w => by rw [metricField_of_ne_zero hx])
     (fun r hr hrK => _root_.DifferentialGeometry.Geometry.Neck.warpingFunction_ge_div hr hrK hK) (x := y) (v := v) hyK
   simpa only [metric_inner] using h
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_uniform_coordinate_ball_volume_lower (R : ℝ) :
+    ∃ ν : ℝ, 0 < ν ∧ ∀ p : ThreeSpace, ‖p‖ ≤ R →
+      ∀ r : ℝ, 0 < r → r ≤ 1 →
+        ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
+          riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
+  obtain ⟨ν₀, hν₀, hν₀bound⟩ :=
+    DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
+      (n := 3) (g := metric) (K := Metric.closedBall (0 : ThreeSpace) R)
+      (isCompact_closedBall 0 R) (r0 := 1 / 4) (by norm_num)
+  refine ⟨ν₀ * (1 / 4 : ℝ) ^ 3, by positivity, ?_⟩
+  intro p hp r hr hr1
+  have hpK : p ∈ Metric.closedBall (0 : ThreeSpace) R := by
+    rwa [Metric.mem_closedBall, dist_zero_right]
+  have hsmall := hν₀bound p hpK (r / 4) (by positivity) (by nlinarith)
+  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.ball p (r / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) :=
+    measure_mono Metric.ball_subset_closedBall
+  have heq : ENNReal.ofReal (ν₀ * (1 / 4 : ℝ) ^ 3) * ENNReal.ofReal r ^ 3 =
+      ENNReal.ofReal ν₀ * ENNReal.ofReal (r / 4) ^ 3 := by
+    rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_pow (by positivity : 0 ≤ r / 4)]
+    rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ ν₀ * (1 / 4 : ℝ) ^ 3)]
+    rw [← ENNReal.ofReal_mul hν₀.le]
+    congr 1
+    ring
+  exact heq.trans_le (hsmall.trans hmono)
 
 end DifferentialGeometry.Geometry.Neck.StandardCap

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteSum.RangeSplit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
@@ -65,15 +66,6 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux
   exact hnot (H.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last records hcan
     hscale hacc hphi hpinch hut h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ hwin)
-
-theorem sum_range_ite_add {Nc N : ℕ} (a b : ℕ → ℝ) :
-    ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then a j else b (j - Nc)) =
-      ∑ j ∈ Finset.range Nc, a j + ∑ j ∈ Finset.range (N + 1), b j := by
-  rw [show Nc + N + 1 = Nc + (N + 1) by ring, Finset.sum_range_add]
-  congr 1
-  · exact Finset.sum_congr rfl fun j hj => ite_eq_left (Finset.mem_range.mp hj)
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    rw [ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
 private theorem append_chain_properties {α : Type u}
     (B : α → ℝ → Set α) (f : α → ℝ) {Nc N : ℕ}
@@ -207,7 +199,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab
       rw [hmet] at hw ⊢
       exact hspaceP' j hj w hw
   have hsum : ∑ j ∈ Finset.range (Nc + N + 1), Δ j ≤ lamc + ∑ j ∈ Finset.range (N + 1), δ j := by
-    have := sum_range_ite_add (Nc := Nc) (N := N) δc δ
+    have := Finset.sum_range_ite_add (Nc := Nc) (N := N) δc δ
     change ∑ j ∈ Finset.range (Nc + N + 1), (if j < Nc then δc j else δ (j - Nc)) ≤ _
     rw [this]
     exact _root_.add_le_add hlamc le_rfl
