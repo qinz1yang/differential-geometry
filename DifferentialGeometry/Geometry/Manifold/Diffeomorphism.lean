@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
 
@@ -47,6 +48,13 @@ theorem contMDiff_comp_symm (ψ : M ≃ₘ⟮I, J⟯ N) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) : ContMDiff J 𝓘(ℝ, ℝ) ∞ (f ∘ ψ.symm) :=
   hf.comp ψ.symm.contMDiff
 
+theorem contMDiffOn_comp_symm (ψ : M ≃ₘ⟮I, J⟯ N) {O : Set M} {f : M → X}
+    (hf : ContMDiffOn I I' ∞ f O) :
+    ContMDiffOn J I' ∞ (f ∘ ψ.symm) (ψ '' O) :=
+  hf.comp ψ.symm.contMDiff.contMDiffOn (fun y hy => by
+    obtain ⟨x, hx, rfl⟩ := hy
+    simpa using hx)
+
 theorem joint_symm_smooth
     (Ψ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
     (hlocal : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod I)
@@ -74,5 +82,11 @@ theorem joint_symm_smoothOn
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
   exact DifferentialGeometry.Analysis.ODE.contMDiffOn_inverseFamily
     (Φ := Ψ_fam) (U := Set.Ioo (0 : ℝ) T) hlocal
+
+theorem nonempty_diffeomorph_sphereThree_sphereThree :
+    Nonempty (Diffeomorph (𝓡 3) (𝓡 3)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞) :=
+  ⟨Diffeomorph.refl (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞⟩
 
 end Diffeomorph

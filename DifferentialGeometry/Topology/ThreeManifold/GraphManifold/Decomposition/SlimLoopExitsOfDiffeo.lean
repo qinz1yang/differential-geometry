@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Connected.OpenMap
 public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 
 @[expose] public section
@@ -58,14 +59,6 @@ def loopRegionOfDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     exact BoundarylessManifold.isInteriorPoint
   connected := hconn.image _ ψ.continuous.continuousOn
 
-omit [IsManifold I3 ∞ X] in
-theorem loopProjOfDiffeo_smooth {O : Set X} {p : X → Circle}
-    (hp : ContMDiffOn I3 (𝓡 1) ∞ p O) :
-    ContMDiffOn W.model (𝓡 1) ∞ (p ∘ ψ.symm) (ψ '' O) :=
-  hp.comp ψ.symm.contMDiff.contMDiffOn (fun y hy => by
-    obtain ⟨x, hx, rfl⟩ := hy
-    simpa using hx)
-
 def SphereLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
     (hconn : IsPreconnected O) {p : X → Circle} (hp : ContMDiffOn I3 (𝓡 1) ∞ p O)
     (hsub : ∀ x ∈ O, Surjective (mfderiv I3 (𝓡 1) p x)) {emb : ClosureSphere.{0} → X}
@@ -74,7 +67,7 @@ def SphereLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
   region := loopRegionOfDiffeo ψ hW hO hc hconn
   p := p ∘ ψ.symm
   fibre := ψ ∘ emb
-  p_smooth := loopProjOfDiffeo_smooth ψ hp
+  p_smooth := Diffeomorph.contMDiffOn_comp_symm ψ hp
   p_sub := DifferentialGeometry.Analysis.surjective_mfderiv_comp_diffeomorph_symm ψ hO hp hsub
   fibre_embedding := isSmoothEmbedding_sphere_comp_carrier74 ψ hemb
   fibre_range := by
@@ -98,7 +91,7 @@ def TorusLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
   region := loopRegionOfDiffeo ψ hW hO hc hconn
   p := p ∘ ψ.symm
   fibre := ψ ∘ emb
-  p_smooth := loopProjOfDiffeo_smooth ψ hp
+  p_smooth := Diffeomorph.contMDiffOn_comp_symm ψ hp
   p_sub := DifferentialGeometry.Analysis.surjective_mfderiv_comp_diffeomorph_symm ψ hO hp hsub
   fibre_embedding := DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_torus_comp_diffeomorph ψ hemb
   fibre_range := by

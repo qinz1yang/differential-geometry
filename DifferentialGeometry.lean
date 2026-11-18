@@ -21855,6 +21855,7 @@ public import DifferentialGeometry.Geometry.Neck.ProductChart
 public import DifferentialGeometry.Geometry.Neck.ProfileEstimates
 public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
 public import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
+public import DifferentialGeometry.Geometry.Neck.PuncturedConeEnd
 public import DifferentialGeometry.Geometry.Neck.QuarterBandPacking
 public import DifferentialGeometry.Geometry.Neck.Recentering
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds

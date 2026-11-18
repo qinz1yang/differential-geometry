@@ -70,9 +70,4 @@ theorem exists_subsingleton_deckGroup_sphericalSpaceFormQuotientModel_sphereThre
   ⟨sphericalSpaceFormQuotientModelSphereThree,
     instSubsingletonSphericalSpaceFormQuotientModelSphereThreeDeckGroup⟩
 
-theorem nonempty_diffeomorph_sphereThree_sphereThree :
-    Nonempty (Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel (Sphere 3) (Sphere 3) ∞) :=
-  DifferentialGeometry.Geometry.exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
-    sphericalSpaceFormQuotientModelSphereThree
-
 end DifferentialGeometry.Geometry.Neck
