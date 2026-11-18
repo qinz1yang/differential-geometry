@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Complex.UnitDisc
@@ -86,7 +87,7 @@ theorem contDiffOn_hypGauge (c : ℂ) (hc : ‖c‖ < 1) :
   have hs : 1 - conj c * w ∈ slitPlane := Or.inl hre
   have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => 1 - conj c * u) w :=
     contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
-  exact (contDiffAt_const.mul ((DifferentialGeometry.Geometry.contDiffAt_arg hs).comp w h1)).contDiffWithinAt
+  exact (contDiffAt_const.mul ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hs).comp w h1)).contDiffWithinAt
 
 end GaugeD
 

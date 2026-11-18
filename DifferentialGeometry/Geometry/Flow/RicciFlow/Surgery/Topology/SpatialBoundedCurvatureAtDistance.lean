@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Curvature.ScalarDistance
 public import DifferentialGeometry.Geometry.Curvature.SumRangeInvSqrtPow
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 
 @[expose] public section
 open DifferentialGeometry.Geometry.Neck
@@ -20,18 +21,6 @@ namespace DifferentialGeometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem mem_connectedComponent_of_riemannianEDistOf_lt_top (g : SmoothRiemannianMetric I M)
-    {x z : M} (h : riemannianEDistOf (I := I) g x z < ⊤) : z ∈ connectedComponent x := by
-  obtain ⟨γ, hγ0, hγ1, hγ, _⟩ := exists_lt_of_edistOf_lt g h
-  have hpre : IsPreconnected (γ '' Icc (0 : ℝ) 1) :=
-    isPreconnected_Icc.image γ hγ.continuousOn
-  have hx : x ∈ γ '' Icc (0 : ℝ) 1 := ⟨0, ⟨le_rfl, zero_le_one⟩, hγ0⟩
-  have hz : z ∈ γ '' Icc (0 : ℝ) 1 := ⟨1, ⟨zero_le_one, le_rfl⟩, hγ1⟩
-  exact hpre.subset_connectedComponent hx hz
 
 end DifferentialGeometry
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
@@ -286,7 +287,7 @@ theorem contDiffAt_liftAngle {a : ℝ} {w : ℂ}
     (hw : (Circle.exp (-(2 * Real.pi * a)) : ℂ) * w ∈ Complex.slitPlane) :
     ContDiffAt ℝ ∞ (liftAngle a) w := by
   unfold liftAngle
-  exact contDiffAt_const.add (((contDiffAt_arg hw).comp w
+  exact contDiffAt_const.add (((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hw).comp w
     ((contDiff_const.mul contDiff_id).contDiffAt)).div_const _)
 
 private theorem euclidean3_ext {x y : E3} (h0 : x 0 = y 0) (h1 : x 1 = y 1) (h2 : x 2 = y 2) :

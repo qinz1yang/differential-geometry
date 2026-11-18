@@ -79,4 +79,16 @@ theorem riemannianEDistOf_ne_top [PreconnectedSpace M]
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   exact (Manifold.riemannianEDist_lt_top (I := I) x y).ne
 
+theorem mem_connectedComponent_of_riemannianEDistOf_lt_top
+    (g : SmoothRiemannianMetric I M) {x z : M}
+    (h : riemannianEDistOf (I := I) g x z < ⊤) : z ∈ connectedComponent x := by
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  change Manifold.riemannianEDist I x z < (⊤ : ℝ≥0∞) at h
+  obtain ⟨γ, hγ0, hγ1, hγ, _⟩ := Manifold.exists_lt_of_riemannianEDist_lt (I := I) h
+  have hpre : IsPreconnected (γ '' Icc (0 : ℝ) 1) :=
+    isPreconnected_Icc.image γ hγ.continuousOn
+  have hx : x ∈ γ '' Icc (0 : ℝ) 1 := ⟨0, ⟨le_rfl, zero_le_one⟩, hγ0⟩
+  have hz : z ∈ γ '' Icc (0 : ℝ) 1 := ⟨1, ⟨zero_le_one, le_rfl⟩, hγ1⟩
+  exact hpre.subset_connectedComponent hx hz
+
 end DifferentialGeometry

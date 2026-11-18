@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.TimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.TimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
 
 @[expose] public section
 
@@ -248,7 +249,7 @@ theorem forward_unique_of_assumptions
     (h0 : g₁ a = g₂ a)
     (hin : ForwardUniquenessAssumptions (I := I) g₁ g₂ Avec Svec Sfield Uflux rem a b) :
     ∀ t ∈ Ico a b, g₁ t = g₂ t := by
-  refine metrics_eq_ico (I := I) g₁ g₂ ?_
+  refine metrics_eq_Ico_of_eq_Icc (I := I) g₁ g₂ ?_
   intro c hc t ht
   have hsub : Ioo a c ⊆ Ioo a b := fun s hs => ⟨hs.1, lt_trans hs.2 hc.2⟩
   have hsubIcc : Icc a c ⊆ Ico a b := fun s hs => ⟨hs.1, lt_of_le_of_lt hs.2 hc.2⟩

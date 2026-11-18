@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Complex.LocalPower
 public import DifferentialGeometry.Topology.Order.Interval
@@ -45,7 +46,7 @@ theorem contDiffAt_phaseArg {c : ℝ} {u : ℂ} (hu : u ∈ phaseDomain c) :
     ContDiffAt ℝ ∞ (phaseArg c) u := by
   have h1 : ContDiffAt ℝ ∞ (fun v : ℂ => -I * (v - c)) u :=
     (contDiff_const.mul (contDiff_id.sub contDiff_const)).contDiffAt
-  exact ((DifferentialGeometry.Geometry.contDiffAt_arg hu).comp u h1).add contDiffAt_const
+  exact ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hu).comp u h1).add contDiffAt_const
 
 theorem phaseArg_conj_of_lt {c : ℝ} {u : ℂ} (h : c < u.re) :
     phaseArg c (conj u) = -phaseArg c u := by

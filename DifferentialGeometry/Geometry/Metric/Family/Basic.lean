@@ -537,4 +537,12 @@ omit [FiniteDimensional ℝ E] in
 
 end IntervalSmoothness
 
+theorem metrics_eq_Ico_of_eq_Icc (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ}
+    (h : ∀ c ∈ Set.Ioo a b, ∀ t ∈ Set.Icc a c, g₁ t = g₂ t) :
+    ∀ t ∈ Set.Ico a b, g₁ t = g₂ t := by
+  intro t ht
+  have htb : t < b := ht.2
+  have hat : a ≤ t := ht.1
+  refine h ((t + b) / 2) ⟨by linarith, by linarith⟩ t ⟨hat, by linarith⟩
+
 end DifferentialGeometry.Geometry.Curvature

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialBoundedCurvatureAtDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Metric.Distance.FirstContact
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic

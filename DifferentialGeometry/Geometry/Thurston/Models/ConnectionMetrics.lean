@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
 @[expose] public section
 
@@ -781,15 +782,6 @@ theorem normSq_hopfAngleCoord (a : ℝ) (u : EuclideanSpace ℝ (Fin 4)) :
   rw [Complex.normSq_apply, hopfAngleCoord_re, hopfAngleCoord_im]
   linear_combination (u 0 ^ 2 + u 1 ^ 2) * Real.sin_sq_add_cos_sq a
 
-theorem contDiffAt_arg {z : ℂ} (hz : z ∈ Complex.slitPlane) :
-    ContDiffAt ℝ ∞ Complex.arg z := by
-  have hlog := (Complex.contDiffAt_log hz (n := ∞)).restrict_scalars ℝ
-  have h := Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have hfun : (Complex.imCLM ∘ Complex.log) = Complex.arg := by
-    funext w
-    exact Complex.log_im w
-  rwa [hfun] at h
-
 def hopfChartAmbient (a : ℝ) (u : EuclideanSpace ℝ (Fin 4)) : ModelCoordinates :=
   !₂[(u 2 * u 0 + u 3 * u 1) / (u 0 ^ 2 + u 1 ^ 2),
     (u 3 * u 0 - u 2 * u 1) / (u 0 ^ 2 + u 1 ^ 2), a + Complex.arg (hopfAngleCoord a u)]
@@ -815,7 +807,8 @@ theorem contDiffAt_hopfChartAmbient (a : ℝ) {u : EuclideanSpace ℝ (Fin 4)}
   · change ContDiffAt ℝ ∞ (fun u : EuclideanSpace ℝ (Fin 4) =>
       a + Complex.arg (hopfAngleCoord a u)) u
     exact contDiffAt_const.add
-      ((contDiffAt_arg hu).comp u (contDiff_hopfAngleCoord a).contDiffAt)
+      ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hu).comp u
+        (contDiff_hopfAngleCoord a).contDiffAt)
 
 theorem hopfAngleCoord_hopfAmbient (a : ℝ) (q : ModelCoordinates) :
     hopfAngleCoord a (hopfAmbient q) = ((Real.sqrt (stereoDenom q))⁻¹ : ℝ) *

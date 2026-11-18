@@ -303,15 +303,6 @@ theorem metrics_eq_on
   exact fun t ht => metric_eq_of_energy_zero (I := I) g₁ g₂ (hdcont t ht) (hidens t ht)
     (hzero t ht)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem metrics_eq_ico (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ}
-    (h : ∀ c ∈ Ioo a b, ∀ t ∈ Icc a c, g₁ t = g₂ t) :
-    ∀ t ∈ Ico a b, g₁ t = g₂ t := by
-  intro t ht
-  have htb : t < b := ht.2
-  have hat : a ≤ t := ht.1
-  refine h ((t + b) / 2) ⟨by linarith, by linarith⟩ t ⟨hat, by linarith⟩
-
 end Capstone
 
 end DifferentialGeometry.RicciFlow

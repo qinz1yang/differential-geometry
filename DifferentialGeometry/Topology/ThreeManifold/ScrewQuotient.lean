@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 public import Mathlib.RingTheory.SimpleRing.Principal
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all Mathlib.Algebra.CharZero.Defs
@@ -188,7 +189,7 @@ theorem contDiffAt_liftChart (x₀ : ModelCoordinates) {z : ℂ × ℂ}
   have hh : ContDiffAt ℝ ∞ (fun z : ℂ × ℂ => screwLiftHeight ℓ x₀ z.2) z := by
     unfold screwLiftHeight
     exact contDiffAt_const.add ((contDiffAt_const.mul
-      ((contDiffAt_arg hz).comp z contDiffAt_snd)).div_const _)
+      ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hz).comp z contDiffAt_snd)).div_const _)
   have he : ContDiffAt ℝ ∞ (fun z : ℂ × ℂ =>
       (Circle.exp (θ * screwLiftHeight ℓ x₀ z.2 / ℓ) : ℂ) * z.1) z := by
     simp only [Circle.coe_exp]

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Bounds
 
@@ -53,7 +54,7 @@ theorem contDiffAt_psiS (v : ℂ) {z : ℂ} (hz : 1 + conj v * z ∈ slitPlane) 
     ContDiffAt ℝ ∞ (psiS v) z := by
   have h1 : ContDiff ℝ ∞ (fun z : ℂ => 1 + conj v * z) :=
     contDiff_const.add (contDiff_const.mul contDiff_id)
-  exact ((DifferentialGeometry.Geometry.contDiffAt_arg hz).comp z h1.contDiffAt).neg
+  exact ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hz).comp z h1.contDiffAt).neg
 
 structure SphPhaseData where
   k₁ : ℝ
