@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
@@ -119,13 +120,6 @@ theorem neckPreservesAt_iff_of_isPreconnected {W : CompactCarrier.{u}}
   exact orientationMap_mfderiv_iff_of_isPreconnected (Φ := N) (oY := W.orientation)
     (oV := neckSpaceOrientation) (hsource := hsource) hs hq hq'
 
-theorem iff_iff_iff_pos_iff_mul_pos {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (Q : Prop) :
-    ((Q ↔ 0 < a) ↔ (Q ↔ 0 < b)) ↔ 0 < a * b := by
-  have key : ((Q ↔ 0 < a) ↔ (Q ↔ 0 < b)) ↔ (0 < a ↔ 0 < b) := by tauto
-  rw [key]
-  rcases lt_or_gt_of_ne ha with ha' | ha' <;> rcases lt_or_gt_of_ne hb with hb' | hb' <;>
-    simp [mul_pos_iff, ha', hb', not_lt.mpr ha'.le, not_lt.mpr hb'.le]
-
 section Ball
 
 local instance ballChartsO : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
@@ -209,7 +203,7 @@ theorem PieceEmbedding.neckPreservesAt_iff_ballNeckDetAmb {W : CompactCarrier.{u
       (hbg := bijective_mfderiv_closedCellVal_comp e) (oY := W.orientation)
       (oV := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) B.smooth
       (contMDiff_closedCellVal_comp e) (e.symm x₀) (e.symm x₁)]
-  exact iff_iff_iff_pos_iff_mul_pos (ballNeckDetAmb_ne_zero B e x₀ N₀ h₀)
+  exact DifferentialGeometry.Analysis.Calculus.iff_iff_iff_pos_iff_mul_pos (ballNeckDetAmb_ne_zero B e x₀ N₀ h₀)
     (ballNeckDetAmb_ne_zero B e x₁ N₁ h₁) _
 
 end Ball

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenClosedGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingBaseSliceBound
@@ -50,19 +51,6 @@ private theorem closedBall_one_subset_of_ball_eq_window {M : Type*} [Topological
         (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
-
-theorem lt_ofReal_div_of_ofReal_mul_lt {a b : ℝ} (ha : 0 < a) {d : ENNReal}
-    (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
-  have hd : d ≠ ⊤ := by
-    rintro rfl
-    rw [ENNReal.mul_top (ENNReal.ofReal_pos.mpr ha).ne'] at h
-    exact (not_top_lt h)
-  rw [← ENNReal.ofReal_toReal hd, ← ENNReal.ofReal_mul ha.le] at h
-  obtain ⟨h1, hb⟩ := (ENNReal.ofReal_lt_ofReal_iff').mp h
-  rw [← ENNReal.ofReal_toReal hd]
-  refine (ENNReal.ofReal_lt_ofReal_iff' ).mpr ⟨?_, div_pos hb ha⟩
-  rw [lt_div_iff₀ ha]
-  linarith
 
 theorem depth_schedule_pos_monotone_cofinal {T : ℝ} (hT : 0 < T) :
     (∀ k : ℕ, 0 < T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) ∧
@@ -319,7 +307,7 @@ theorem survivor_blocks_scalar_le_at_distance
   have hd : riemannianEDistOf ((Hs n).stageMetric j.val v) (fs j z) (fs j x) <
       ENNReal.ofReal (max Dd 1 / Real.sqrt (R n)) := by
     rw [hs1, edistOf_scale] at hzx
-    have h1 := lt_ofReal_div_of_ofReal_mul_lt (Real.sqrt_pos.mpr hR0) hzx
+    have h1 := DifferentialGeometry.Analysis.Calculus.lt_ofReal_div_of_ofReal_mul_lt (Real.sqrt_pos.mpr hR0) hzx
     have h2 := edistOf_le_of_quad_of_localDiffeomorph
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos

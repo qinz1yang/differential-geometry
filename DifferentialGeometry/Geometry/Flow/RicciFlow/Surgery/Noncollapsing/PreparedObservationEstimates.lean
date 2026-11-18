@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQualityPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapseRadius
@@ -104,7 +105,7 @@ theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
     hqTail, hqsTail, hqsTailC, hδTail, hρTail, hεTail, hDTail, tailAnalytic⟩ :=
     analytic (H.stage (Fin.last H.eventCount)) (H.initialMetric (Fin.last H.eventCount))
       (B - H.time (Fin.last H.eventCount)) κTail hBtail hκTail
-  obtain ⟨ρ, hρ, hρR, hqsρ⟩ := exists_canonical_radius_below hR (hqTail.trans_le hqsTail)
+  obtain ⟨ρ, hρ, hρR, hqsρ⟩ := DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq hR (hqTail.trans_le hqsTail)
   refine ⟨κTail, qTail, qsTail, ρ, hκTail, hqTail, hqsTail, hqsTailC,
     hρ, hρR, hqsρ, ?_⟩
   intro δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
@@ -294,7 +295,7 @@ theorem exists_prepared_extension_with_reserved_later_class :
     exact newAnalytic pNew δNew ρNew haccNewAnal hDNewAnal hmNewAnal
       hδNewAnal hρNewAnal hrecNew L IL pL records hLB hclass
       (newNoncollapse L IL pL records hLB hclass)
-  obtain ⟨ρ, hρ, hρR, hqsρ⟩ := exists_canonical_radius_below hR (hqNew.trans_le hqsNew)
+  obtain ⟨ρ, hρ, hρR, hqsρ⟩ := DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq hR (hqNew.trans_le hqsNew)
   refine ⟨pNew, δNew, ρNew, κNew, qNew, qsNew, ρ, εNewLocal, κNewLocal,
     hfixedNew, hrcNew, hδNew, hρNew, hκNew, hqNew, hqsNew, hqsNewC, hρ, hρR, hqsρ,
     hεNewLocal, hεNewLocal11, hκNewLocal, extendNew, newNoncollapse, newEstimates, ?_⟩

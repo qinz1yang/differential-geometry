@@ -304,13 +304,4 @@ theorem exists_terminalCorePresentationInput_of_reduction
   obtain ⟨τ, hτ, hS⟩ := exists_hasInitialSphericalFrontier_of_reduction h
   exact hasInitialSphericalFrontier_iff_exists_terminalCorePresentationInput.mp ⟨τ, hτ, hS⟩
 
-theorem exists_one_le_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → ℝ)
-    (hf : ∀ i, 1 ≤ f i) : ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ i, f i ≤ Λ := by
-  classical
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨1, le_rfl, fun i => (hι.false i).elim⟩
-  · have : Fintype ι := Fintype.ofFinite ι
-    obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ f Finset.univ_nonempty
-    exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

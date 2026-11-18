@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyTolerances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornPointSliceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornTerminalScalarBound
@@ -139,7 +140,7 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
     (hεP n).trans ((min_le_right _ _).trans (min_le_right _ _))
   have heps : 0 < min (εc / (1 + εc)) (1 / 12) := lt_min (div_pos hεc (add_pos zero_lt_one hεc)) (by norm_num)
   have hfit : εc⁻¹ + 1 ≤ (min (εc / (1 + εc)) (1 / 12))⁻¹ :=
-    inv_add_one_le_inv_of_le_div_one_add hεc heps (min_le_left _ _)
+    DifferentialGeometry.Analysis.Calculus.inv_add_one_le_inv_of_le_div_one_add hεc heps (min_le_left _ _)
   have hhorn : ∀ n, x n ∈ (P n).hornHalfRange (c n) (e n) := fun n => interior_subset (hxint n)
   have hcomp : ∀ n, c n ∈ (P n).component := fun n => by
     by_contra hnot

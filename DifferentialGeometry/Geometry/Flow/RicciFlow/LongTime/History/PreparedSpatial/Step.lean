@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepJoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialWindowTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainJoin
@@ -223,7 +224,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     rw [← hcapacity]
     exact newExtension
   have hsqrt : 0 < Real.sqrt nextClass.Qall := Real.sqrt_pos.2 nextClass.Qall_pos
-  obtain ⟨rNext, hrNext, hrNextR, hqrNext⟩ := exists_canonical_radius_below
+  obtain ⟨rNext, hrNext, hrNextR, hqrNext⟩ := DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq
     (R := min rSupply (100 * cMax / Real.sqrt nextClass.Qall))
     (lt_min hrSupply (div_pos (mul_pos (by norm_num) hcMax) hsqrt))
     (lt_max_of_lt_left nextClass.Qall_pos : 0 < max nextClass.Qall nextClass.qStrong)

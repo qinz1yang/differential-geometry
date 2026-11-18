@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientation
 public import DifferentialGeometry.Topology.Manifold.OrientationDifferentials
@@ -301,7 +302,7 @@ theorem neckPreservesAt_iff_det_mul_neg {W : CompactCarrier.{u}} (H : EdgeHandle
       LinearMap.det F.toLinearMap ≠ 0 := by
     intro F
     rcases LinearEquiv.det_linearIsometryEquiv_eq_one_or_neg_one F with h | h <;> rw [h] <;> norm_num
-  rw [iff_iff_iff_pos_iff_mul_pos (by simpa using hne A₀) (by simpa using hne A₁)]
+  rw [DifferentialGeometry.Analysis.Calculus.iff_iff_iff_pos_iff_mul_pos (by simpa using hne A₀) (by simpa using hne A₁)]
   simp only [Bool.false_eq_true, ite_false, ite_true]
   constructor <;> intro h <;> nlinarith
 

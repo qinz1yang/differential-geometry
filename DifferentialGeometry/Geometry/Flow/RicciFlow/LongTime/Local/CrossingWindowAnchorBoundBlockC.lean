@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -109,7 +110,7 @@ theorem survivor_blocks_scalar_le_at_distance_block
   have hd : riemannianEDistOf ((Hs n).stageMetric j.val v) (fs j z) (fs j x) <
       ENNReal.ofReal (max Dd 1 / Real.sqrt (R n)) := by
     rw [hs1, edistOf_scale] at hzx
-    have h1 := lt_ofReal_div_of_ofReal_mul_lt (Real.sqrt_pos.mpr hR0) hzx
+    have h1 := DifferentialGeometry.Analysis.Calculus.lt_ofReal_div_of_ofReal_mul_lt (Real.sqrt_pos.mpr hR0) hzx
     have h2 := edistOf_le_of_quad_of_localDiffeomorph
       (localPullMetric ((Hs n).stageMetric j.val v) (fs j) (hfs j))
       ((Hs n).stageMetric j.val v) (fs j) (hfs j) one_pos

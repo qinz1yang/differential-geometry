@@ -12,18 +12,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-theorem exists_canonical_radius_below {R q : ℝ} (hR : 0 < R) (hq : 0 < q) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ R ∧ q ≤ (ρ ^ 2)⁻¹ := by
-  let ρ := min R (Real.sqrt q⁻¹)
-  have hρ : 0 < ρ := lt_min hR (Real.sqrt_pos.mpr (inv_pos.mpr hq))
-  have hsq : ρ ^ 2 ≤ q⁻¹ := by
-    calc
-      ρ ^ 2 ≤ (Real.sqrt q⁻¹) ^ 2 :=
-        pow_le_pow_left₀ hρ.le (min_le_right _ _) 2
-      _ = q⁻¹ := Real.sq_sqrt (inv_pos.mpr hq).le
-  refine ⟨ρ, hρ, min_le_left _ _, ?_⟩
-  simpa only [inv_inv] using inv_anti₀ (sq_pos_of_pos hρ) hsq
-
 private theorem affine_future_neckRadius_budget
     {H K J : RetainedCoreHistory.{u}}
     (A : AffineEventPrefix K J (H.time (Fin.last H.eventCount)) H.eventCount

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.AffineJoinNoncollapsePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
@@ -919,7 +920,7 @@ theorem exists_prepared_two_overlap_extension
     have hn := enlargeNew V V.horizon (ncNewClass V IV pV records hVB hclass)
     exact ⟨hn, newAnalytic pNew δNew ρNew haccNewAnal hDNewAnal hmNewAnal
       hδNewAnal hρNewAnal hrecNew V IV pV records hVB hclass hn⟩
-  obtain ⟨r, hr, hrR, hqsr⟩ := exists_canonical_radius_below hR (hqNew.trans_le hqsNew)
+  obtain ⟨r, hr, hrR, hqsr⟩ := DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq hR (hqNew.trans_le hqsNew)
   obtain ⟨κJ, hκJ, makeGeometry⟩ :=
     exists_ready_two_overlap_geometric_extension fixed recenter ε hε
       P g H IH pH recordsH hfixedH hrcH hcapH hcontrolH hwinH κH hκH hncH

@@ -109,6 +109,56 @@ theorem eight_le_twentyFour_mul_integral_sinh_sq :
       exact pow_le_pow_left₀ ht.1 (Real.self_le_sinh_iff.mpr ht.1) 2
   linarith [h13]
 
+universe u
+
+theorem inv_add_one_le_inv_of_le_div_one_add {εc eps : ℝ} (hεc : 0 < εc) (heps : 0 < eps)
+    (h : eps ≤ εc / (1 + εc)) : εc⁻¹ + 1 ≤ eps⁻¹ := by
+  have hpos : 0 < εc / (1 + εc) := div_pos hεc (by linarith)
+  calc εc⁻¹ + 1 = (εc / (1 + εc))⁻¹ := by
+        rw [inv_div, add_div, div_self hεc.ne', one_div, add_comm]
+    _ ≤ eps⁻¹ := inv_anti₀ heps h
+
+theorem exists_one_le_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → ℝ)
+    (hf : ∀ i, 1 ≤ f i) : ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ i, f i ≤ Λ := by
+  classical
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · exact ⟨1, le_rfl, fun i => (hι.false i).elim⟩
+  · have : Fintype ι := Fintype.ofFinite ι
+    obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ f Finset.univ_nonempty
+    exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
+
+theorem lt_ofReal_div_of_ofReal_mul_lt {a b : ℝ} (ha : 0 < a) {d : ENNReal}
+    (h : ENNReal.ofReal a * d < ENNReal.ofReal b) : d < ENNReal.ofReal (b / a) := by
+  have hd : d ≠ ⊤ := by
+    rintro rfl
+    rw [ENNReal.mul_top (ENNReal.ofReal_pos.mpr ha).ne'] at h
+    exact (not_top_lt h)
+  rw [← ENNReal.ofReal_toReal hd, ← ENNReal.ofReal_mul ha.le] at h
+  obtain ⟨h1, hb⟩ := (ENNReal.ofReal_lt_ofReal_iff').mp h
+  rw [← ENNReal.ofReal_toReal hd]
+  refine (ENNReal.ofReal_lt_ofReal_iff' ).mpr ⟨?_, div_pos hb ha⟩
+  rw [lt_div_iff₀ ha]
+  linarith
+
+theorem exists_pos_le_and_le_inv_sq {R q : ℝ} (hR : 0 < R) (hq : 0 < q) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ R ∧ q ≤ (ρ ^ 2)⁻¹ := by
+  let ρ := min R (Real.sqrt q⁻¹)
+  have hρ : 0 < ρ := lt_min hR (Real.sqrt_pos.mpr (inv_pos.mpr hq))
+  have hsq : ρ ^ 2 ≤ q⁻¹ := by
+    calc
+      ρ ^ 2 ≤ (Real.sqrt q⁻¹) ^ 2 :=
+        pow_le_pow_left₀ hρ.le (min_le_right _ _) 2
+      _ = q⁻¹ := Real.sq_sqrt (inv_pos.mpr hq).le
+  refine ⟨ρ, hρ, min_le_left _ _, ?_⟩
+  simpa only [inv_inv] using inv_anti₀ (sq_pos_of_pos hρ) hsq
+
+theorem iff_iff_iff_pos_iff_mul_pos {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (Q : Prop) :
+    ((Q ↔ 0 < a) ↔ (Q ↔ 0 < b)) ↔ 0 < a * b := by
+  have key : ((Q ↔ 0 < a) ↔ (Q ↔ 0 < b)) ↔ (0 < a ↔ 0 < b) := by tauto
+  rw [key]
+  rcases lt_or_gt_of_ne ha with ha' | ha' <;> rcases lt_or_gt_of_ne hb with hb' | hb' <;>
+    simp [mul_pos_iff, ha', hb', not_lt.mpr ha'.le, not_lt.mpr hb'.le]
+
 end DifferentialGeometry.Analysis.Calculus
 
 namespace Real

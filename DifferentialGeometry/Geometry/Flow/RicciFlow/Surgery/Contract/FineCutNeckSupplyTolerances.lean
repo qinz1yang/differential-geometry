@@ -20,13 +20,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-theorem inv_add_one_le_inv_of_le_div_one_add {εc eps : ℝ} (hεc : 0 < εc) (heps : 0 < eps)
-    (h : eps ≤ εc / (1 + εc)) : εc⁻¹ + 1 ≤ eps⁻¹ := by
-  have hpos : 0 < εc / (1 + εc) := div_pos hεc (by linarith)
-  calc εc⁻¹ + 1 = (εc / (1 + εc))⁻¹ := by
-        rw [inv_div, add_div, div_self hεc.ne', one_div, add_comm]
-    _ ≤ eps⁻¹ := inv_anti₀ heps h
-
 theorem exists_fineCutNeckSupplyStrong_tolerances :
     ∃ eta εcone : ℝ, 0 < eta ∧ 0 < εcone ∧ εcone ≤ eta ∧ εcone ≤ 1 / 1000 ∧
     (∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))

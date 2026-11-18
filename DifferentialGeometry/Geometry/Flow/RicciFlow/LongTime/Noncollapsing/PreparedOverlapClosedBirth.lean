@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedClosedBirthClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedTwoOverlapExtension
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedTwoOverlapExtension
@@ -283,7 +284,7 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
   obtain ⟨hκNew, hqNew, hqsNew, hqsNewC, hQbirthNew, hQallNew,
     hpreparedRest19⟩ := hpreparedRest13
   obtain ⟨hQallNewPos, hcapNew, hrecNew, newExtension, newControl⟩ := hpreparedRest19
-  obtain ⟨r, hr, hrR, hQallr⟩ := exists_canonical_radius_below hR hQallNewPos
+  obtain ⟨r, hr, hrR, hQallr⟩ := DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq hR hQallNewPos
   refine ⟨r, ?_⟩
   obtain ⟨κJ, hκJ, make⟩ := exists_ready_two_overlap_geometric_extension_with_native_certificate
     certificate

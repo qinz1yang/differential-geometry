@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
 
@@ -51,7 +52,7 @@ theorem exists_prepared_spatial_base_with_small_test_margin
   have hmargin : 0 < 100 * cMax / Real.sqrt prepared.Qall :=
     div_pos (mul_pos (by norm_num) hcMax) hroot
   obtain ⟨r, hr, hrceiling, hthreshold⟩ :=
-    exists_canonical_radius_below
+    DifferentialGeometry.Analysis.Calculus.exists_pos_le_and_le_inv_sq
       (R := min 1 (100 * cMax / Real.sqrt prepared.Qall))
       (lt_min one_pos hmargin) (lt_max_of_lt_left prepared.Qall_pos : 0 < max prepared.Qall
         prepared.qStrong)

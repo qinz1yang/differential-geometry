@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalRegionSublevel
 
 @[expose] public section
@@ -122,7 +123,7 @@ private theorem exists_initialTerminalRegion_of_component_regions
             mul_le_mul_of_nonneg_right (le_max_right _ _) (inv_nonneg.mpr (sq_nonneg r))
   choose core hcore_terminal bound hbound_ge_one hcore_component hlow_mem_interior
     neckFrontier point neck hpreserved hbound using hcore
-  obtain ⟨Λ, hΛ, hΛbound⟩ := exists_one_le_forall_le_of_finite bound hbound_ge_one
+  obtain ⟨Λ, hΛ, hΛbound⟩ := DifferentialGeometry.Analysis.Calculus.exists_one_le_forall_le_of_finite bound hbound_ge_one
   refine ⟨Λ, hΛ, {
     epsilon_pos := hε
     epsilon_lt_one := hε1
