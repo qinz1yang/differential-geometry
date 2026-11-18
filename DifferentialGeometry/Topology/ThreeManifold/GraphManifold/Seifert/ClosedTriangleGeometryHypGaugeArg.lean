@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGauge
+public import DifferentialGeometry.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.UnitDisc
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
@@ -24,45 +27,12 @@ namespace Hyp
 
 open DifferentialGeometry.Geometry
 
-section Args
-
-theorem abs_arg_lt_of_re_pos {z : ℂ} (h : 0 < z.re) : |arg z| < Real.pi / 2 :=
-  abs_arg_lt_pi_div_two_iff.mpr (Or.inl h)
-
-theorem arg_eq_arctan_of_re_pos {z : ℂ} (h : 0 < z.re) : arg z = Real.arctan (z.im / z.re) := by
-  have hb := abs_lt.mp (abs_arg_lt_of_re_pos h)
-  rw [← tan_arg, Real.arctan_tan hb.1 hb.2]
-
-theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (hY : 0 < Y.re)
-    (hW : 0 < W.re) (hU : 0 < U.re) (h : X * Y = r * (W * U)) :
-    arg X + arg Y = arg W + arg U := by
-  have a1 := abs_lt.mp (abs_arg_lt_of_re_pos hX)
-  have a2 := abs_lt.mp (abs_arg_lt_of_re_pos hY)
-  have a3 := abs_lt.mp (abs_arg_lt_of_re_pos hW)
-  have a4 := abs_lt.mp (abs_arg_lt_of_re_pos hU)
-  have h1 := arg_mul_coe_angle (Complex.ne_zero_of_re_pos hX) (Complex.ne_zero_of_re_pos hY)
-  have h2 := arg_mul_coe_angle (Complex.ne_zero_of_re_pos hW) (Complex.ne_zero_of_re_pos hU)
-  rw [h, arg_real_mul _ hr, h2] at h1
-  apply Real.Angle.eq_of_coe_angle_eq_of_abs_sub_lt_two_pi
-  · rw [Real.Angle.coe_add, Real.Angle.coe_add, h1]
-  · rw [abs_lt]
-    constructor <;> linarith only [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2]
-
-end Args
-
 def hypGauge (c w : ℂ) : ℝ := 2 * arg (1 - conj c * w)
 
 section GaugeD
 
-theorem re_one_sub_conj_mul_pos {c w : ℂ} (hc : ‖c‖ < 1) (hw : ‖w‖ < 1) :
-    0 < (1 - conj c * w).re := by
-  have h := HypFold.norm_conj_mul_lt_one hc hw
-  have := re_le_norm (conj c * w)
-  rw [sub_re, one_re]
-  linarith
-
 theorem abs_hypGauge_lt {c w : ℂ} (hc : ‖c‖ < 1) (hw : ‖w‖ < 1) : |hypGauge c w| < Real.pi := by
-  have := abs_arg_lt_of_re_pos (re_one_sub_conj_mul_pos hc hw)
+  have := Complex.abs_arg_lt_pi_div_two_of_re_pos (DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos hc hw)
   rw [hypGauge, abs_mul, abs_two]
   linarith only [this]
 
@@ -82,7 +52,7 @@ theorem hypGauge_odd {c z z' : ℂ} (hz : 0 < (1 - conj c * z).re)
     (h : conj c * z' = conj (conj c * z)) : hypGauge c z' = -hypGauge c z := by
   have e : 1 - conj c * z' = conj (1 - conj c * z) := by rw [h, map_sub, map_one]
   have hne : arg (1 - conj c * z) ≠ Real.pi := by
-    have hlt := abs_lt.mp (abs_arg_lt_of_re_pos hz)
+    have hlt := abs_lt.mp (Complex.abs_arg_lt_pi_div_two_of_re_pos hz)
     intro h'; linarith only [hlt.1, hlt.2, Real.pi_pos, h']
   rw [hypGauge, hypGauge, e, arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' hne)]
   ring
@@ -92,7 +62,7 @@ theorem hypGauge_conj {c w : ℂ} (hw : 0 < (1 - conj c * w).re) :
   have e : 1 - conj (conj c) * conj w = conj (1 - conj c * w) := by
     simp only [map_sub, map_mul, map_one]
   have hne : arg (1 - conj c * w) ≠ Real.pi := by
-    have hlt := abs_lt.mp (abs_arg_lt_of_re_pos hw)
+    have hlt := abs_lt.mp (Complex.abs_arg_lt_pi_div_two_of_re_pos hw)
     intro h'; linarith only [hlt.1, hlt.2, Real.pi_pos, h']
   rw [hypGauge, hypGauge, e, arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' hne)]
   ring
@@ -112,7 +82,7 @@ theorem contDiffOn_hypGauge (c : ℂ) (hc : ‖c‖ < 1) :
     ContDiffOn ℝ ∞ (hypGauge c) (Metric.ball 0 1) := by
   intro w hw
   rw [mem_ball_zero_iff] at hw
-  have hre := re_one_sub_conj_mul_pos hc hw
+  have hre := DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos hc hw
   have hs : 1 - conj c * w ∈ slitPlane := Or.inl hre
   have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => 1 - conj c * u) w :=
     contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
@@ -125,7 +95,7 @@ section Formula
 theorem gam_eq_neg_arg {Z : ℂ} (hZ : 0 < Z.im + 1) : gam Z = -2 * arg (1 - I * Z) := by
   have hre : (1 - I * Z).re = Z.im + 1 := by simp; ring
   have him : (1 - I * Z).im = -Z.re := by simp
-  rw [arg_eq_arctan_of_re_pos (by rw [hre]; exact hZ), hre, him, neg_div, Real.arctan_neg, gam]
+  rw [DifferentialGeometry.Analysis.arg_eq_arctan_of_re_pos (by rw [hre]; exact hZ), hre, him, neg_div, Real.arctan_neg, gam]
   ring
 
 theorem cay_cayInv {w : ℂ} (hw : w ≠ I) : cay (cayInv w) = w :=
@@ -160,17 +130,6 @@ theorem gauge_ratio (v : ModelCoordinates) {Z : ℂ} (hZ : 0 < Z.im) :
   field_simp
   ring
 
-theorem norm_cay_lt_one {Z : ℂ} (hZ : 0 < Z.im) : ‖cay Z‖ < 1 := by
-  have h1 := add_I_ne_zero hZ
-  rw [cay, norm_div, div_lt_one (norm_pos_iff.mpr h1)]
-  have hs : normSq (I * Z + 1) < normSq (Z + I) := by
-    have h : normSq (Z + I) = normSq (I * Z + 1) + 4 * Z.im := by
-      simp only [normSq_apply, add_re, add_im, mul_re, mul_im, I_re, I_im, one_re, one_im]
-      ring
-    linarith only [h, hZ]
-  rw [normSq_eq_norm_sq, normSq_eq_norm_sq] at hs
-  exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) hs
-
 theorem gaugeU_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {Z : ℂ} (hZ : 0 < Z.im) :
     gaugeU v Z = hypGauge (hb v) (cay Z) := by
   have hA := hypShiftA_pos v
@@ -184,8 +143,8 @@ theorem gaugeU_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {Z : ℂ} (hZ :
     simp only [sub_re, one_re, mul_re, I_re, I_im, zero_mul, one_mul, zero_sub]
     linarith only [hW]
   have hW : 0 < (1 - conj (cay (uhp v)) * cay Z).re :=
-    re_one_sub_conj_mul_pos (norm_cay_lt_one hVim) (norm_cay_lt_one hZ)
-  have key := arg_add_arg_eq hr (hreU _ hZ') (hreU _ hVim) hW (hreU _ hZ) (gauge_ratio v hZ)
+    DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (DifferentialGeometry.Analysis.norm_cay_lt_one hVim) (DifferentialGeometry.Analysis.norm_cay_lt_one hZ)
+  have key := DifferentialGeometry.Analysis.arg_add_arg_eq hr (hreU _ hZ') (hreU _ hVim) hW (hreU _ hZ) (gauge_ratio v hZ)
   have h1 : 0 < Z.im + 1 := by linarith only [hZ]
   have h2 : 0 < ((Z - hypShiftB v) / hypShiftA v).im + 1 := by linarith only [hZ']
   have h3 : 0 < (uhp v).im + 1 := by linarith only [hVim]
@@ -194,7 +153,7 @@ theorem gaugeU_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {Z : ℂ} (hZ :
 
 theorem gauge_eq_hypGauge (v : ModelCoordinates) (hv : v 2 = 0) {w : ℂ} (hw : ‖w‖ < 1) :
     Hyp.gauge v w = hypGauge (hb v) w := by
-  rw [Hyp.gauge, gaugeU_eq_hypGauge v hv (cayInv_im_pos hw), cay_cayInv (ne_I_of_norm_lt hw)]
+  rw [Hyp.gauge, gaugeU_eq_hypGauge v hv (cayInv_im_pos hw), cay_cayInv (DifferentialGeometry.Analysis.Complex.ne_I_of_norm_lt_one hw)]
 
 theorem screwAt_universalSL2_two_centre
     (hm : ConnectionModel.universalSL2.baseCurvature ≤ 0)

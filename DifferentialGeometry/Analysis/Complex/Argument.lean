@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Analysis.Complex.Basic
 
 @[expose] public section
 
@@ -401,6 +402,18 @@ theorem arg_mem_Icc_of_im_nonneg {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hw : w �
   have hs : 0 < Real.sin (arg w - θ) :=
     Real.sin_pos_of_pos_of_lt_pi (by linarith only [hlt, hθ0]) (by linarith only [hπ, hθ0])
   linarith only [h2, mul_pos hr hs]
+
+theorem abs_arg_lt_pi_div_two_of_re_pos {z : ℂ} (h : 0 < z.re) : |arg z| < Real.pi / 2 :=
+  abs_arg_lt_pi_div_two_iff.mpr (Or.inl h)
+
+theorem mem_slitPlane_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ)
+    (h : |2 * Real.pi * (t - a)| < Real.pi) :
+    (Circle.exp (-(2 * Real.pi * a)) : ℂ) * ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) ∈
+      Complex.slitPlane := by
+  rw [Complex.mem_slitPlane_iff_arg, DifferentialGeometry.Analysis.arg_circleExp_neg_mul hρ h]
+  refine ⟨(abs_lt.1 h).2.ne, ?_⟩
+  rw [DifferentialGeometry.Analysis.circleExp_neg_mul_real_mul]
+  exact mul_ne_zero (by exact_mod_cast hρ.ne') (Circle.coe_ne_zero _)
 
 end Complex
 

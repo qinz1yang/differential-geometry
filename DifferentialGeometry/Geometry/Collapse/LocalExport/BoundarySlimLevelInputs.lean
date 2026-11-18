@@ -33,6 +33,11 @@ theorem isCompact_slab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a
     (ha : a < 905 * 10 ^ 3 * Δ) :
     IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} := by
   have hr := hρ j
+  have hball1e6 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) =
+      @ball X mX.toPseudoMetricSpace j ((10 ^ 6 * Δ) * ρ j) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((10 ^ 6 * Δ) * ρ j)
+    have hrad : (ρ j)⁻¹ * ((10 ^ 6 * Δ) * ρ j) = (10 ^ 6 * Δ) := by field_simp
+    simpa [hrad] using h
   let P := c.zeroLevelChart
   let iZ := c.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -46,7 +51,7 @@ theorem isCompact_slab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a
   have h1 := P.toSlimChart.isCompact_closedSlab ha
   convert h1 using 1
   ext x
-  exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 10 ^ 6 * Δ)).symm
+  exact and_congr_left' (Set.ext_iff.mp hball1e6 x).symm
 
 end SlimCentreOn
 

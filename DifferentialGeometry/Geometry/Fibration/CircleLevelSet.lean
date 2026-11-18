@@ -59,6 +59,11 @@ theorem isCompact_circleSlab (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σ
       ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ a} := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hr := hρ i.1
+  have hball200 : @ball X (mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace i.1 (200) =
+      @ball X mX.toPseudoMetricSpace i.1 ((200) * ρ i.1) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ i.1)⁻¹ (inv_pos.mpr hr) i.1 ((200) * ρ i.1)
+    have hrad : (ρ i.1)⁻¹ * ((200) * ρ i.1) = (200) := by field_simp
+    simpa [hrad] using h
   have hc0 := P.circle.chart_center i.1 hj
   let c := P.circle.chart i.1 hj
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)
@@ -67,7 +72,7 @@ theorem isCompact_circleSlab (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σ
   rw [hc] at h1
   convert h1 using 1
   ext x
-  exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
+  exact and_congr_left' (Set.ext_iff.mp hball200 x).symm
 
 theorem isConnected_circleLevel (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.circle.finite_centres.toFinset)
@@ -76,6 +81,11 @@ theorem isConnected_circleLevel (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ
       cgpCoord P.toLocalChartFamily P.zero (.inl i) p = a} := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hr := hρ i.1
+  have hball200 : @ball X (mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace i.1 (200) =
+      @ball X mX.toPseudoMetricSpace i.1 ((200) * ρ i.1) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ i.1)⁻¹ (inv_pos.mpr hr) i.1 ((200) * ρ i.1)
+    have hrad : (ρ i.1)⁻¹ * ((200) * ρ i.1) = (200) := by field_simp
+    simpa [hrad] using h
   have hc0 := P.circle.chart_center i.1 hj
   let c := P.circle.chart i.1 hj
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)
@@ -89,7 +99,7 @@ theorem isConnected_circleLevel (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ
   · rintro ⟨hx, hxa⟩
     have hxR : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
       rw [hc]
-      exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).mpr hx
+      exact (Set.ext_iff.mp hball200 x).mpr hx
     have hxa' : c.coord x = a := hxa
     refine ⟨⟨x, hxR, ?_⟩, ?_, rfl⟩
     · change c.coord x ∈ ball (0 : ℝ²) 100
@@ -103,7 +113,7 @@ theorem isConnected_circleLevel (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ
       exact congrArg Subtype.val hy
     have hxR' : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := hyx ▸ y.2.1
     rw [hc] at hxR'
-    exact ⟨(mem_ball_rescale_iff (m := mX) hr (k := 200)).mp hxR', hy'⟩
+    exact ⟨(Set.ext_iff.mp hball200 x).mp hxR', hy'⟩
 
 namespace StageChain
 

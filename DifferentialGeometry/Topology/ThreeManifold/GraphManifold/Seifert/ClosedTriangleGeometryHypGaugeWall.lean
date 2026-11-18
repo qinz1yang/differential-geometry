@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.UnitDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 
@@ -33,10 +35,10 @@ theorem hypArea_pos : 0 < hypArea σ := by
   linarith
 
 theorem re_vertexTwo_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (1 - conj σ.vertexTwo * w).re :=
-  re_one_sub_conj_mul_pos (HypFold.norm_vertexTwo_lt_one h) hw
+  DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (HypFold.norm_vertexTwo_lt_one h) hw
 
 theorem re_vertexOne_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (1 - conj σ.vertexOne * w).re :=
-  re_one_sub_conj_mul_pos (HypFold.norm_vertexOne_lt_one h) hw
+  DifferentialGeometry.Analysis.Complex.re_one_sub_conj_mul_pos (HypFold.norm_vertexOne_lt_one h) hw
 
 theorem hypGauge_vertexTwo_conj {w : ℂ} (hw : ‖w‖ < 1) :
     hypGauge σ.vertexTwo (conj w) = -hypGauge σ.vertexTwo w := by
@@ -265,7 +267,7 @@ theorem two_arg_vertex :
       arg_mul_coe_angle (Complex.exp_ne_zero _) ha0, hexp]
   have hπ2 : (Real.pi : Real.Angle) + (Real.pi : Real.Angle) = 0 := by
     rw [← Real.Angle.coe_add, ← two_mul, Real.Angle.coe_two_pi]
-  have hb := abs_lt.mp (abs_arg_lt_of_re_pos hre)
+  have hb := abs_lt.mp (Complex.abs_arg_lt_pi_div_two_of_re_pos hre)
   apply Real.Angle.eq_of_coe_angle_eq_of_abs_sub_lt_two_pi
   · simp only [two_mul, Real.Angle.coe_add, Real.Angle.coe_sub]
     rw [Real.Angle.coe_neg] at e

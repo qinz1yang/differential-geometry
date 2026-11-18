@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypScrews
 public import DifferentialGeometry.Analysis.Complex.Cayley
+public import DifferentialGeometry.Analysis.Complex.UnitDisc
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
 
@@ -136,10 +137,6 @@ theorem cayInv_im {w : ℂ} (hw : w ≠ I) :
     (cayInv w).im = (1 - normSq w) / normSq (w - I) :=
   Complex.cayleyInv_im hw
 
-theorem ne_I_of_norm_lt {w : ℂ} (hw : ‖w‖ < 1) : w ≠ I := by
-  rintro rfl
-  simp at hw
-
 theorem cayInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (cayInv w).im :=
   Complex.cayleyInv_im_pos hw
 
@@ -187,7 +184,7 @@ theorem contDiffOn_gauge (v : ModelCoordinates) :
   have hw' : ‖w‖ < 1 := hw
   have hZ := cayInv_im_pos hw'
   have hA := hypShiftA_pos v
-  have hc := contDiffAt_cayInv (ne_I_of_norm_lt hw')
+  have hc := contDiffAt_cayInv (DifferentialGeometry.Analysis.Complex.ne_I_of_norm_lt_one hw')
   have g1 := (contDiffAt_gam (Z := cayInv w) (by linarith)).comp w hc
   have him : ((cayInv w - hypShiftB v) / hypShiftA v).im + 1 ≠ 0 := by
     have : ((cayInv w - hypShiftB v) / hypShiftA v).im = (cayInv w).im / hypShiftA v := by

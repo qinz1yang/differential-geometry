@@ -41,6 +41,11 @@ theorem nonempty_homeomorph_circleLevel_circle (P : LocalChartAtlas X g hmetric 
       cgpCoord P.toLocalChartFamily P.zero (.inl i) p = a} ≃ₜ Circle) := by
   have hj := (Set.Finite.mem_toFinset _).mp i.2
   have hr := hρ i.1
+  have hball200 : @ball X (mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace i.1 (200) =
+      @ball X mX.toPseudoMetricSpace i.1 ((200) * ρ i.1) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ i.1)⁻¹ (inv_pos.mpr hr) i.1 ((200) * ρ i.1)
+    have hrad : (ρ i.1)⁻¹ * ((200) * ρ i.1) = (200) := by field_simp
+    simpa [hrad] using h
   have hc0 := P.circle.chart_center i.1 hj
   let c := P.circle.chart i.1 hj
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hr)
@@ -51,7 +56,7 @@ theorem nonempty_homeomorph_circleLevel_circle (P : LocalChartAtlas X g hmetric 
       x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
     intro x
     rw [hc]
-    exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
+    exact (Set.ext_iff.mp hball200 x).symm
   let _ := regularFiberChartedSpace (diskPreimageMap (ball c.center 200) isOpen_ball c.coord
       c.contMDiffOn_coord.continuousOn 100) ⟨a, hz⟩
     (contMDiff_diskPreimageMap isOpen_ball c.contMDiffOn_coord 100)

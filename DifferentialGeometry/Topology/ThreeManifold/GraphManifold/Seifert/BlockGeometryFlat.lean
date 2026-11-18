@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import Mathlib.Algebra.Order.Star.Real
@@ -251,15 +252,6 @@ theorem liftAngle_eq {a t ρ : ℝ} (hρ : 0 < ρ) (h : |2 * Real.pi * (t - a)| 
   field_simp
   ring
 
-theorem mem_slitPlane_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ)
-    (h : |2 * Real.pi * (t - a)| < Real.pi) :
-    (Circle.exp (-(2 * Real.pi * a)) : ℂ) * ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) ∈
-      Complex.slitPlane := by
-  rw [Complex.mem_slitPlane_iff_arg, DifferentialGeometry.Analysis.arg_circleExp_neg_mul hρ h]
-  refine ⟨(abs_lt.1 h).2.ne, ?_⟩
-  rw [DifferentialGeometry.Analysis.circleExp_neg_mul_real_mul]
-  exact mul_ne_zero (by exact_mod_cast hρ.ne') (Circle.coe_ne_zero _)
-
 theorem norm_mul_circleExp_liftAngle (a : ℝ) (w : ℂ) :
     (‖w‖ : ℂ) * Circle.exp (2 * Real.pi * liftAngle a w) = w := by
   have hv : ‖(Circle.exp (-(2 * Real.pi * a)) : ℂ) * w‖ = ‖w‖ := by
@@ -403,10 +395,10 @@ def flatChart (x₀ : E3) :
     refine ⟨?_, ?_, ?_⟩
     · rw [norm_flatWrap_fst]
       exact hρ
-    · exact mem_slitPlane_circleExp_neg_mul (by linarith [hρ.1]) h0
+    · exact Complex.mem_slitPlane_circleExp_neg_mul (by linarith [hρ.1]) h0
     · change (Circle.exp _ : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) ∈ _
       rw [circle_eq_one_mul (Circle.exp (2 * Real.pi * x 1))]
-      exact mem_slitPlane_circleExp_neg_mul one_pos h1
+      exact Complex.mem_slitPlane_circleExp_neg_mul one_pos h1
   map_target' y hy := by
     obtain ⟨_, h0, h1⟩ := hy
     refine ⟨?_, ?_⟩

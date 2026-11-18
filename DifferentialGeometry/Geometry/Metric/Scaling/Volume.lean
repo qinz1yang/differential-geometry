@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -32,5 +33,22 @@ theorem ballVolume_scaleMetric_finrank (c : ℝ) (hc : 0 < c) (g : SmoothRiemann
       ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E *
         DifferentialGeometry.Geometry.Collapse.ballVolume g p r :=
   volume_riemannianBallOf_scaleMetric c hc g p r
+
+private theorem ofReal_mul_sqrt_mul_pow_three (c : ℝ) (hc : 0 < c) (w t : ℝ) :
+    ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) =
+      ENNReal.ofReal (Real.sqrt c) ^ 3 * ENNReal.ofReal (w * t ^ 3) := by
+  rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg c), ← ENNReal.ofReal_mul (by positivity)]
+  congr 1
+  ring
+
+theorem ballVolume_scaleMetric_le_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
+    {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
+    DifferentialGeometry.Geometry.Collapse.ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ≤
+        ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) ↔
+      DifferentialGeometry.Geometry.Collapse.ballVolume g p t ≤ ENNReal.ofReal (w * t ^ 3) := by
+  rw [ballVolume_scaleMetric_finrank, hdim, ofReal_mul_sqrt_mul_pow_three c hc]
+  exact ENNReal.mul_le_mul_iff_right
+    (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne')
+    (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
 end DifferentialGeometry.Geometry.Riemannian

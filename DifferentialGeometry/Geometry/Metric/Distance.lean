@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceComparison
+public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 @[expose] public section
 
@@ -163,6 +164,25 @@ theorem ratio_of_common_point {X : Type*} [MetricSpace X] {ρ : X → ℝ} {Λ C
   have h2' : Λ * dist q t ≤ Λ * (Ct * ρ t) := mul_le_mul_of_nonneg_left hqt.le hΛ
   have ha := (abs_le.mp (h1.trans h1')).1
   have ht := (abs_le.mp (h2.trans h2')).2
+  nlinarith
+
+theorem buffer_ratio_of_support_meet {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
+    (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {i x : Y} (hx : 0 < ρ x)
+    {C : ℝ} (hC : 0 ≤ C) (hd : dist i x < 10 * ρ x + C * ρ i)
+    (hsmall : Λ * (10 + 2 * C) < 1 / 100) :
+    ρ i / ρ x ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧ dist i x < (10 + 101 / 100 * C) * ρ x := by
+  have hl := hρL.dist_le_mul i x
+  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hl
+  have hle : ρ i - ρ x ≤ Λ * dist i x := (le_abs_self _).trans hl
+  have hΛd : Λ * dist i x ≤ Λ * (10 * ρ x + C * ρ i) := mul_le_mul_of_nonneg_left hd.le hΛ
+  have h10 : Λ * 10 < 1 / 100 := by nlinarith
+  have hρi : ρ i ≤ 2 * ρ x := by nlinarith
+  have hd2 : dist i x ≤ (10 + 2 * C) * ρ x := by nlinarith
+  have hratio := DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ hρL hx hd2 hsmall
+  refine ⟨hratio, ?_⟩
+  have hρi' : ρ i < 101 / 100 * ρ x := by
+    have := hratio.2
+    rwa [div_lt_iff₀ hx] at this
   nlinarith
 
 end DifferentialGeometry.Geometry.Metric

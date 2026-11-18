@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.FieldSimp
@@ -37,41 +38,12 @@ theorem ballVolume_scaleMetric (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc :
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ballVolume g p r := by
   rw [DifferentialGeometry.Geometry.Riemannian.ballVolume_scaleMetric_finrank, hdim]
 
-omit [SigmaCompactSpace M] in
-theorem ofReal_mul_lt_curvatureRadius_scaleMetric_iff (c : ℝ) (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {p : M} {t : ℝ} :
-    ENNReal.ofReal (Real.sqrt c * t) < curvatureRadius (scaleMetric c hc g) p ↔
-      ENNReal.ofReal t < curvatureRadius g p := by
-  rw [curvatureRadius_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
-  exact ENNReal.mul_lt_mul_iff_right (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
-    ENNReal.ofReal_ne_top
-
-omit [SigmaCompactSpace M] in
-theorem curvatureRadius_scaleMetric_eq_ofReal_mul_iff (c : ℝ) (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {p : M} {t : ℝ} :
-    curvatureRadius (scaleMetric c hc g) p = ENNReal.ofReal (Real.sqrt c * t) ↔
-      curvatureRadius g p = ENNReal.ofReal t := by
-  rw [curvatureRadius_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
-  exact ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
-    ENNReal.ofReal_ne_top
-
 private theorem ofReal_mul_sqrt_mul_pow_three (c : ℝ) (hc : 0 < c) (w t : ℝ) :
     ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) =
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ENNReal.ofReal (w * t ^ 3) := by
   rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg c), ← ENNReal.ofReal_mul (by positivity)]
   congr 1
   ring
-
-omit [CompleteSpace E] in
-theorem ballVolume_scaleMetric_le_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
-    ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ≤
-        ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) ↔
-      ballVolume g p t ≤ ENNReal.ofReal (w * t ^ 3) := by
-  rw [ballVolume_scaleMetric hdim, ofReal_mul_sqrt_mul_pow_three c hc]
-  exact ENNReal.mul_le_mul_iff_right
-    (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne')
-    (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
 omit [CompleteSpace E] in
 theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
@@ -83,18 +55,6 @@ theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ
   exact ENNReal.mul_le_mul_iff_right
     (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne')
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-
-omit [SigmaCompactSpace M] in
-theorem curvatureDerivativeNorm_scaleMetric_le_iff (c : ℝ) (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {k : ℕ} {x : M} {B t : ℝ} :
-    curvatureDerivativeNorm (scaleMetric c hc g) k x ≤ B * ((Real.sqrt c * t) ^ (k + 2))⁻¹ ↔
-      curvatureDerivativeNorm g k x ≤ B * (t ^ (k + 2))⁻¹ := by
-  have hpos : 0 < c * Real.sqrt c ^ k := mul_pos hc (pow_pos (Real.sqrt_pos.mpr hc) k)
-  have hrhs : B * ((Real.sqrt c * t) ^ (k + 2))⁻¹ = B * (t ^ (k + 2))⁻¹ / (c * Real.sqrt c ^ k) := by
-    rw [mul_pow, pow_add, Real.sq_sqrt hc.le]
-    field_simp
-  rw [curvatureDerivativeNorm_scaleMetric_div, hrhs]
-  exact div_le_div_iff_of_pos_right hpos
 
 private theorem forall_pos_iff_of_mul {s : ℝ} (hs : 0 < s) {P Q : ℝ → Prop}
     (h : ∀ t : ℝ, 0 < t → (P (s * t) ↔ Q t)) :

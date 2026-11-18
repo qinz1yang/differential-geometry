@@ -1161,6 +1161,7 @@ public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
 public import DifferentialGeometry.Analysis.Complex.StrictRadius
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import DifferentialGeometry.Analysis.Complex.UnitDisc
 public import DifferentialGeometry.Analysis.Complex.Univalent
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMollification

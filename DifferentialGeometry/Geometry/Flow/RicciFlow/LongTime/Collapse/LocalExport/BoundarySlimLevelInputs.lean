@@ -40,12 +40,17 @@ theorem standard_level_embedding (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ �
       IsSmoothEmbedding torusModel 𝓘(ℝ, E3) ∞ e ∧
         range e = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord x = a}) := by
   have hr := hρ j
+  have hball1e6 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) =
+      @ball X mX.toPseudoMetricSpace j ((10 ^ 6 * Δ) * ρ j) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((10 ^ 6 * Δ) * ρ j)
+    have hrad : (ρ j)⁻¹ * ((10 ^ 6 * Δ) * ρ j) = (10 ^ 6 * Δ) := by field_simp
+    simpa [hrad] using h
   have hset : ∀ a : ℝ, {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace
       j (10 ^ 6 * Δ) ∧ c.coord x = a} =
         {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord x = a} := by
     intro a
     ext x
-    exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 10 ^ 6 * Δ))
+    exact and_congr_left' (Set.ext_iff.mp hball1e6 x)
   let P := c.zeroLevelChart
   let PM := c.model
   let iZ := c.instZ

@@ -41,6 +41,11 @@ theorem isCompact_circleSlab_of_localCover
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ} (ha : a < 100) :
     IsCompact {p | p ∈ ball j (200 * ρ j) ∧ ‖circleCoord L j hj p‖ ≤ a} := by
   have hr := hρ j
+  have hball200 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (200) =
+      @ball X mX.toPseudoMetricSpace j ((200) * ρ j) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((200) * ρ j)
+    have hrad : (ρ j)⁻¹ * ((200) * ρ j) = (200) := by field_simp
+    simpa [hrad] using h
   have hc0 := L.circle.chart_center j hj
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
@@ -49,13 +54,18 @@ theorem isCompact_circleSlab_of_localCover
   rw [hc] at h1
   convert h1 using 1
   ext x
-  exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
+  exact and_congr_left' (Set.ext_iff.mp hball200 x).symm
 
 theorem isConnected_circleLevel_of_localCover
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ²} (ha : ‖a‖ < 100) :
     IsConnected {p | p ∈ ball j (200 * ρ j) ∧ circleCoord L j hj p = a} := by
   have hr := hρ j
+  have hball200 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (200) =
+      @ball X mX.toPseudoMetricSpace j ((200) * ρ j) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((200) * ρ j)
+    have hrad : (ρ j)⁻¹ * ((200) * ρ j) = (200) := by field_simp
+    simpa [hrad] using h
   have hc0 := L.circle.chart_center j hj
   let c := L.circle.chart j hj
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
@@ -69,7 +79,7 @@ theorem isConnected_circleLevel_of_localCover
   · rintro ⟨hx, hxa⟩
     have hxR : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
       rw [hc]
-      exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).mpr hx
+      exact (Set.ext_iff.mp hball200 x).mpr hx
     have hxa' : c.coord x = a := hxa
     refine ⟨⟨x, hxR, ?_⟩, ?_, rfl⟩
     · change c.coord x ∈ ball (0 : ℝ²) 100
@@ -83,7 +93,7 @@ theorem isConnected_circleLevel_of_localCover
       exact congrArg Subtype.val hy
     have hxR' : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := hyx ▸ y.2.1
     rw [hc] at hxR'
-    exact ⟨(mem_ball_rescale_iff (m := mX) hr (k := 200)).mp hxR', hy'⟩
+    exact ⟨(Set.ext_iff.mp hball200 x).mp hxR', hy'⟩
 
 theorem circle_gram_right_inverse
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

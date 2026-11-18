@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
 public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 
 @[expose] public section
@@ -25,25 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem buffer_ratio_of_support_meet {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ} {Λ : ℝ}
-    (hΛ : 0 ≤ Λ) (hρL : LipschitzWith (Real.toNNReal Λ) ρ) {i x : Y} (hx : 0 < ρ x)
-    {C : ℝ} (hC : 0 ≤ C) (hd : dist i x < 10 * ρ x + C * ρ i)
-    (hsmall : Λ * (10 + 2 * C) < 1 / 100) :
-    ρ i / ρ x ∈ Ioo (99 / 100 : ℝ) (101 / 100) ∧ dist i x < (10 + 101 / 100 * C) * ρ x := by
-  have hl := hρL.dist_le_mul i x
-  rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hl
-  have hle : ρ i - ρ x ≤ Λ * dist i x := (le_abs_self _).trans hl
-  have hΛd : Λ * dist i x ≤ Λ * (10 * ρ x + C * ρ i) := mul_le_mul_of_nonneg_left hd.le hΛ
-  have h10 : Λ * 10 < 1 / 100 := by nlinarith
-  have hρi : ρ i ≤ 2 * ρ x := by nlinarith
-  have hd2 : dist i x ≤ (10 + 2 * C) * ρ x := by nlinarith
-  have hratio := DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ hρL hx hd2 hsmall
-  refine ⟨hratio, ?_⟩
-  have hρi' : ρ i < 101 / 100 * ρ x := by
-    have := hratio.2
-    rwa [div_lt_iff₀ hx] at this
-  nlinarith
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -159,14 +141,14 @@ theorem LocalChartFamilyWithZeroSublevelTypes.whole_contributor_buffer
       _ < C * ρ i + 10 * ρ x := by linarith
       _ = 10 * ρ x + C * ρ i := by ring
   refine ⟨fun i hi hne => ?_, fun i hi hne => ?_, fun i hi hne => ?_⟩
-  · exact buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by norm_num)
+  · exact DifferentialGeometry.Geometry.Metric.buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by norm_num)
       (key i 102 _ (P.circle.tsupport_cutoff_subset_closedBall hi) hne) (by nlinarith)
-  · exact buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by positivity)
+  · exact DifferentialGeometry.Geometry.Metric.buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by positivity)
       (key i (100 * Δ) _ (fun y hy => by
         have := P.edge.tsupport_cutoff_subset i hy
         rw [mem_closedBall] at this ⊢
         linarith) hne) (by nlinarith)
-  · exact buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by positivity)
+  · exact DifferentialGeometry.Geometry.Metric.buffer_ratio_of_support_meet hΛ P.lipschitz_scale hx (by positivity)
       (key i (910000 * Δ) _ (slim_row P.toLocalChartFamily hΔ0 hi).1 hne) (by nlinarith)
 
 theorem LocalChartFamilyWithZeroSublevelTypes.circle_slab_subset_tsupport
@@ -175,12 +157,17 @@ theorem LocalChartFamilyWithZeroSublevelTypes.circle_slab_subset_tsupport
     {y | y ∈ ball i (200 * ρ i) ∧ ‖cgpCircleCoord P.toLocalChartFamily i hi y‖ ≤ 8} ⊆
       tsupport (P.circle.cutoff i) := by
   have hr := hρ i
+  have hball200 : @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace i (200) =
+      @ball X mX.toPseudoMetricSpace i ((200) * ρ i) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ i)⁻¹ (inv_pos.mpr hr) i ((200) * ρ i)
+    have hrad : (ρ i)⁻¹ * ((200) * ρ i) = (200) := by field_simp
+    simpa [hrad] using h
   have hone : ∀ y ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace i 200,
       ‖cgpCircleCoord P.toLocalChartFamily i hi y‖ ≤ 8 → P.circle.cutoff i y = 1 :=
     P.circle.cutoff_eq_one i hi
   intro y hy
   refine subset_tsupport _ ?_
-  rw [mem_support, hone y ((mem_ball_rescale_iff (m := mX) hr (k := 200)).mpr hy.1) hy.2]
+  rw [mem_support, hone y ((Set.ext_iff.mp hball200 y).mpr hy.1) hy.2]
   exact one_ne_zero
 
 theorem LocalChartFamilyWithZeroSublevelTypes.slim_slab_subset_tsupport

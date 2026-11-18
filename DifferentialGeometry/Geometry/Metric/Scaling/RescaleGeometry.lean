@@ -6,6 +6,10 @@ public import Mathlib.Topology.UniformSpace.Equiv
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -122,7 +126,7 @@ end
 
 namespace DifferentialGeometry.Geometry
 
-open Manifold MeasureTheory
+open _root_.Manifold MeasureTheory
 open scoped ENNReal
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -141,7 +145,6 @@ theorem riemannianEDist_eq_mul_of_enorm_eq_mul [TopologicalSpace M] [ChartedSpac
   refine iInf_congr fun _ => ?_
   rw [← lintegral_const_mul' a _ hatop]
   exact lintegral_congr fun t => h _ _
-
 
 section FiniteScaleRescale
 
@@ -202,3 +205,42 @@ theorem isRiemannianManifold_rescale_finiteScaleMetric {n : ℕ∞ω}
 
 end FiniteScaleRescale
 end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.Geometry.Riemannian
+
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M]
+
+theorem ofReal_mul_lt_curvatureRadius_scaleMetric_iff (c : ℝ) (hc : 0 < c)
+    {g : SmoothRiemannianMetric I M} {p : M} {t : ℝ} :
+    ENNReal.ofReal (Real.sqrt c * t) < curvatureRadius (scaleMetric c hc g) p ↔
+      ENNReal.ofReal t < curvatureRadius g p := by
+  rw [curvatureRadius_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
+  exact ENNReal.mul_lt_mul_iff_right (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
+    ENNReal.ofReal_ne_top
+
+theorem curvatureRadius_scaleMetric_eq_ofReal_mul_iff (c : ℝ) (hc : 0 < c)
+    {g : SmoothRiemannianMetric I M} {p : M} {t : ℝ} :
+    curvatureRadius (scaleMetric c hc g) p = ENNReal.ofReal (Real.sqrt c * t) ↔
+      curvatureRadius g p = ENNReal.ofReal t := by
+  rw [curvatureRadius_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
+  exact ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
+    ENNReal.ofReal_ne_top
+
+theorem curvatureDerivativeNorm_scaleMetric_le_iff (c : ℝ) (hc : 0 < c)
+    {g : SmoothRiemannianMetric I M} {k : ℕ} {x : M} {B t : ℝ} :
+    curvatureDerivativeNorm (scaleMetric c hc g) k x ≤ B * ((Real.sqrt c * t) ^ (k + 2))⁻¹ ↔
+      curvatureDerivativeNorm g k x ≤ B * (t ^ (k + 2))⁻¹ := by
+  have hpos : 0 < c * Real.sqrt c ^ k := mul_pos hc (pow_pos (Real.sqrt_pos.mpr hc) k)
+  have hrhs : B * ((Real.sqrt c * t) ^ (k + 2))⁻¹ = B * (t ^ (k + 2))⁻¹ / (c * Real.sqrt c ^ k) := by
+    rw [mul_pow, pow_add, Real.sq_sqrt hc.le]
+    field_simp
+  rw [curvatureDerivativeNorm_scaleMetric_div, hrhs]
+  exact div_le_div_iff_of_pos_right hpos
+
+end DifferentialGeometry.Geometry.Riemannian

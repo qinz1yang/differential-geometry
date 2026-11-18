@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
 public import DifferentialGeometry.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.SpecialFunctions.CosBounds
 public import DifferentialGeometry.Topology.Covering.FundamentalGroup.Naturality
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
@@ -1198,11 +1199,11 @@ theorem contDiffAt_kleinChartAt (x₀ : E3) {v : ℝ} (hv : v ^ 2 < 1) :
   have hslitA : (Circle.exp (-(2 * Real.pi * x₀ 0)) : ℂ) *
       (-modelFibrePoint (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4))) ∈ Complex.slitPlane := by
     rw [modelFibrePoint_kleinPoint, neg_neg, kleinPhase_sq_eq_circle]
-    exact mem_slitPlane_circleExp_neg_mul one_pos h0
+    exact Complex.mem_slitPlane_circleExp_neg_mul one_pos h0
   have hslitB : (Circle.exp (-(2 * Real.pi * x₀ 1)) : ℂ) *
       modelAnnulusPoint (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4)) ∈ Complex.slitPlane := by
     rw [modelAnnulusPoint_kleinPoint, exp_two_mul_kleinArg_eq]
-    exact mem_slitPlane_circleExp_neg_mul (Real.exp_pos _) h1'
+    exact Complex.mem_slitPlane_circleExp_neg_mul (Real.exp_pos _) h1'
   have hUne := Collapse.ZeroModel.Klein.modelAnnulusPoint_ne_zero hab
   have hLA := (contDiffAt_liftAngle hslitA).comp (f := fun q => -modelFibrePoint q) _ hF.neg
   have hLB := (contDiffAt_liftAngle hslitB).comp _ hU
