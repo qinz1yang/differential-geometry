@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
 public import DifferentialGeometry.Analysis.Calculus.OrderInequalities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreStageTime
 
 @[expose] public section
 
@@ -21,22 +22,6 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem RetainedCoreHistory.activeStage_eq_succ_of_time (K : RetainedCoreHistory.{u})
-    (i : Fin K.eventCount) (a : Icc (0 : ℝ) K.toHistory.horizon) (ha : (a : ℝ) = K.time i.succ) :
-    K.toHistory.activeStage a = i.succ := by
-  rcases Fin.eq_castSucc_or_eq_last i.succ with ⟨e2, he2⟩ | hl
-  · have hlt : K.toHistory.time e2.castSucc < K.toHistory.time e2.succ :=
-      K.toHistory.time_strictMono e2.castSucc_lt_succ
-    rw [he2]
-    refine K.toHistory.activeStage_eq_of_mem_slab e2 a ?_ ?_
-    · rw [ha, ← he2]
-    · rw [ha]
-      change K.toHistory.time i.succ < _
-      rw [he2]
-      exact hlt
-  · rw [hl]
-    exact K.toHistory.activeStage_eq_last_of_time_last_le a (by rw [ha, ← hl])
 
 theorem ObservedHistory.stay_cstar {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     {Cg Qb T K ℓ D : ℝ} (hC2 : 0 ≤ C2') (hCg : 1 ≤ Cg) (KH : RetainedCoreHistory.{u})

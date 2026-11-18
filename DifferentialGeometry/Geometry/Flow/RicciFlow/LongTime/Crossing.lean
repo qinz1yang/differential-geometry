@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreStageTime
 
 @[expose] public section
 
@@ -19,13 +20,6 @@ open scoped NNReal Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem activeStage_time_succ (K : RetainedCoreHistory.{u}) (e : Fin K.eventCount)
-    (σ : Icc (0 : ℝ) K.toHistory.horizon) (hσ : (σ : ℝ) = K.time e.succ) :
-    K.toHistory.activeStage σ = e.succ := by
-  refine ObservedHistory.activeStage_eq_of_maximal _ σ e.succ hσ.symm.le fun k' hk' => ?_
-  have h : K.time k' ≤ K.time e.succ := hσ ▸ hk'
-  exact K.time_strictMono.le_iff_le.mp h
 
 theorem edist_activeStage_eq (H : ObservedHistory.{u})
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
@@ -130,7 +124,7 @@ theorem hcomp_activeStage_of_event (K : RetainedCoreHistory.{u}) (e : Fin K.even
       (RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K) e t ht) _ _ hf
       ((Fin.castSucc_lt_succ (i := e)).le.trans hl) y ym hy,
     edist_activeStage_eq K.toHistory seedTrace s e.succ
-      (activeStage_time_succ K e s hs) _ _ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl
+      (RetainedCoreHistory.activeStage_eq_succ_of_time K e s hs) _ _ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl
       w wp hw, hs]
   exact hev
 

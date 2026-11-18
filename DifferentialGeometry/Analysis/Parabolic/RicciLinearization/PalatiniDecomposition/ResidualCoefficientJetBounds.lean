@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.ResidualCoefficientUniformBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.Basic
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedIdentity
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
 
 @[expose] public section
 
@@ -221,7 +222,7 @@ theorem exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metr
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))‖ = 0 :=
-      smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
+      SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
     have hK_nn : 0 ≤ C i * Kflat i := mul_nonneg (hC_nn i) (hKflat_nn i)
     nlinarith only [hwin_nn, hK_nn]
@@ -332,7 +333,7 @@ theorem ricci_background_curvature_difference_l2_jet_bound_on_metric_path
         (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
           - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)‖ = 0 :=
-      smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
+      SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
     have hK_nn : 0 ≤ C i * Kflat i := mul_nonneg (hC_nn i) (hKflat_nn i)
     nlinarith only [hwin_nn, hK_nn]
@@ -1105,7 +1106,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))‖ = 0 :=
-      smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
+      SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
     have hK_nn : 0 ≤ 4 * (C i * Kflat i) :=
       mul_nonneg (by norm_num) (mul_nonneg (hC_nn i) (hKflat_nn i))
@@ -1701,7 +1702,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciContractionRemainderField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))‖ = 0 :=
-      smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
+      SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
     have hK_nn : 0 ≤ C i * ∑ k ∈ Finset.range (i + 2), Kg k :=
       mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k)

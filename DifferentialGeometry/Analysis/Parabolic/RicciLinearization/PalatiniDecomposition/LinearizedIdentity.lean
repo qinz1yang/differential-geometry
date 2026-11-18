@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTermJetBounds
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 
 @[expose] public section
@@ -486,7 +487,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
                   Equiv.swap (0 : Fin 4) 1,
                 Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
               ![(-1 : ℝ), -1, 1] s)‖ = 0 :=
-        smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
+        SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
       rw [hz]
       have hK_nn : 0 ≤ C i * Kflat i := mul_nonneg (hC_nn i) (hKflat_nn i)
       nlinarith [hwin_nn, hK_nn]

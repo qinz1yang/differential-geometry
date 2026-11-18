@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphModel
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCutoffRatio
 
 @[expose] public section
 
@@ -260,21 +261,6 @@ local instance instMetricCBF_BPSm
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem rho_le_zero_radius_ratio_of_cutoff_tsupport
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-      ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) {c : X} (hc : c ∈ P.zero.centres) {p : X}
-    (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-      ((P.zero.zero c hc).radial y))) :
-    ρ p ≤ 20 * (P.zero.zero c hc).radius / T := by
-  have hband := zero_cutoff_tsupport_subset_annulus P.zero he hc hp
-  have hr := (P.zero.zero c hc).radius_pos
-  have hcp : dist c p ≤ 10 * (P.zero.zero c hc).radius := by linarith [hband.2]
-  have hratio := P.zero_local_comparison c hc p hcp
-  have hρp := hρ p
-  rw [le_div_iff₀ hρp] at hratio
-  rw [le_div_iff₀ hT]
-  linarith
 
 theorem zero_block_eq_zero_of_twenty_radius_lt
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertion
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
 
 @[expose] public section
 
@@ -68,12 +69,6 @@ lemma metricCauchySchwarzBound_nonneg (g₀ : SmoothRiemannianMetric I M) (x₀ 
     have h1 : δ * Real.sqrt (g₀.inner x₀ v v) < 0 := mul_neg_of_neg_of_pos hδc' hsqrt_pos
     exact mul_neg_of_neg_of_pos h1 hsqrt_pos
   exact (not_le_of_gt hrhs_neg) (habs_nn.trans hbound)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-lemma smoothCcTensor_norm_eq_zero_of_isEmpty [IsEmpty M] (g₀ : SmoothRiemannianMetric I M)
-    (r s : ℕ) (V : SmoothCcTensor g₀ r s) : ‖V‖ = 0 := by
-  rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
-    MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
 
 abbrev deTurckLieCovariantDerivativePairTracePermutation : Equiv.Perm (Fin 6) :=
   CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
@@ -2746,7 +2741,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_perOrder_l
     have hz : ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg -
           deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀)‖ = 0 :=
-      smoothCcTensor_norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
+      SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) g₀ 2 (2 + i) _
     rw [hz]
     have hK_nn : 0 ≤ C i * ∑ k ∈ Finset.range (i + 2), Kg k :=
       mul_nonneg (hC_nn i) (Finset.sum_nonneg fun k _ => hKg_nn k)

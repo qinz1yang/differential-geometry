@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.L2JetBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.FirstOrderTermJetBounds
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CorrectionFields
 
 @[expose] public section
@@ -303,7 +304,7 @@ private theorem lieFirstOrderPiece_connectionDifference_metricPerturbationPath_a
       dsimp only
       ring
     · have hIsE := not_nonempty_iff.mp hM
-      have h0 := lieFirstOrder_norm_isEmpty (I := I) (M := M) hIsE g₀ 3 (2 + i)
+      have h0 := SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) (hM := hIsE) g₀ 3 (2 + i)
         (iteratedCovGrad (I := I) g₀ 3 2 i
           (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ'
             ρ
@@ -633,7 +634,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
       dsimp only
       exact hfactor _ _ _ _ _ _ _ _
     · have hIsE := not_nonempty_iff.mp hM
-      have h0 := lieFirstOrder_norm_isEmpty (I := I) (M := M) hIsE g₀ 3 (2 + i)
+      have h0 := SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) (hM := hIsE) g₀ 3 (2 + i)
         (iteratedCovGrad (I := I) g₀ 3 2 i
           (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ gP σ'
             ρ
@@ -899,7 +900,7 @@ private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnve
       dsimp only
       ring
     · have hIsE := not_nonempty_iff.mp hM
-      have h0 := lieFirstOrder_norm_isEmpty (I := I) (M := M) hIsE g₀ 3 (2 + i)
+      have h0 := SmoothCcTensor.norm_eq_zero_of_isEmpty (I := I) (M := M) (hM := hIsE) g₀ 3 (2 + i)
         (iteratedCovGrad (I := I) g₀ 3 2 i
           (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) σ'
             ρ

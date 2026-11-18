@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCutoffRatio
 
 @[expose] public section
 
@@ -93,20 +94,6 @@ local instance instMetricCBF
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_cutoff_ratio
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
-      γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (hT : 0 < TX) (he : eX < 1 / 40) {c : X}
-    (hc : c ∈ P.zero.centres) {p : X}
-    (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-      ((P.zero.zero c hc).radial y))) :
-    ρ p ≤ 20 * (P.zero.zero c hc).radius / TX := by
-  have hband := zero_cutoff_tsupport_subset_annulus P.zero he hc hp
-  have hcp : dist c p ≤ 10 * (P.zero.zero c hc).radius := by linarith [hband.2]
-  have hratio := P.zero_local_comparison c hc p hcp
-  rw [le_div_iff₀ (hρ p)] at hratio
-  rw [le_div_iff₀ hT]
-  linarith
-
 theorem globalBlockMap_zeroBlock_eq_zero_of_radius_div_lt_rho
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X gX hmetric ρ hρ ΛX βX ΔX σsX KX σcX μX bX sX b'X s'X εX γcX βcX LmaxX τX
       γX δX εrX eX TX VX vsX ζX ΛzX U₁ U₂ Ue₁ Ue₂) (hT : 0 < TX) (he : eX < 1 / 40)
@@ -119,7 +106,7 @@ theorem globalBlockMap_zeroBlock_eq_zero_of_radius_div_lt_rho
     by_contra h
     have hmem : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
-    have := zero_cutoff_ratio P hT he hi hmem
+    have := rho_le_zero_radius_ratio_of_cutoff_tsupport P hT he hi hmem
     linarith
   change WithLp.toLp 2 ((blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i))))
       p *

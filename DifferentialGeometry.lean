@@ -2327,6 +2327,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInner
 public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
 public import DifferentialGeometry.Analysis.Integration.L2.Parametric.PathIntegralJet
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
@@ -7344,6 +7345,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCor
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontierSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspStageGeometryExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCutoffRatio
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspCoreManifold
@@ -18438,6 +18440,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Reta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreStageTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreUniformRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPri
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredRepresentation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
 
 @[expose] public section
 
@@ -397,16 +398,6 @@ theorem lieFirstOrder_normSq_iteratedCovGrad_raise_eq (g : SmoothRiemannianMetri
   rw [DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral, DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g s W i x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem lieFirstOrder_norm_isEmpty (hM : IsEmpty M) (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (W : SmoothCcTensor g r s) : ‖W‖ = 0 := by
-  have hW : W = 0 := by
-    apply SmoothCcTensor.ext
-    apply ContMDiffSection.ext
-    intro x
-    exact (hM.false x).elim
-  rw [hW, norm_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
