@@ -142,4 +142,10 @@ theorem div_pos_of_eq_div {a₀ : ℝ} {c a₀K : ℕ → ℝ} (ha₀ : 0 < a₀
     (h : ∀ n, a₀K n = a₀ / c n) : ∀ n, 0 < a₀K n :=
   fun n => (h n).symm ▸ div_pos ha₀ (hc n)
 
+theorem max_one_mul_div_cancel {c a : ℝ} (hc : 0 < c) (h1 : 1 ≤ a) :
+    max 1 (c * a / c) = a := by
+  have h : c * a / c = a := by field_simp
+  rw [h]
+  exact max_eq_right h1
+
 end DifferentialGeometry.Analysis.Estimates

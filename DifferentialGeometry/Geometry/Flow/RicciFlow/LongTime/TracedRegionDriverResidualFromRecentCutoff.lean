@@ -196,7 +196,7 @@ theorem drvResF_ThS_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
     exact (hRr n).trans hR'
   have hhi : max 1 (c n * (aSeed n : ℝ) / c n) ≤
       ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ := by
-    rw [t0K_eq_aSeed hcn (h1 n)]
+    rw [DifferentialGeometry.Analysis.Estimates.max_one_mul_div_cancel hcn (h1 n)]
     have := hclock n
     linarith
   have key := (F.tower.history (ind n)).hscaleK_rescale (hc n)
@@ -382,7 +382,7 @@ theorem driverResidualWithTimeDerivativeAndCurvatureLowerBoundAndThreshold_of_re
     exact (hRr n).trans hR'
   have hhi : max 1 (c n * (aSeed n : ℝ) / c n) ≤
       ((F.tower.history (ind n)).rescale (c n) (hc n)).time i.succ := by
-    rw [t0K_eq_aSeed hcn (h1 n)]
+    rw [DifferentialGeometry.Analysis.Estimates.max_one_mul_div_cancel hcn (h1 n)]
     have := hclock n
     linarith
   have key := (F.tower.history (ind n)).hscaleK_rescale (hc n)

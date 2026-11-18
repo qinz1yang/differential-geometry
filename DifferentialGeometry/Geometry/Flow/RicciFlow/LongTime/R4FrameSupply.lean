@@ -86,7 +86,7 @@ theorem r4Slot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun n => rfl) hTnc h2c hclock hone (fun n => le_rfl) (fun n => le_of_eq (by ring)) hRr hRρ
       hwin
   have hT0eq : ∀ n, max 1 (c n * (aSeed n : ℝ) / c n) = (aSeed n : ℝ) := fun n =>
-    t0K_eq_aSeed (hc n) (hone n)
+    DifferentialGeometry.Analysis.Estimates.max_one_mul_div_cancel (hc n) (hone n)
   have hcanK : ∀ n i hi b, (((F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n)
       i hi).static b).hasCanonicalWindow := fun n =>
     (F.tower.history (ind n)).hcanK_rescale (hc n) (recKHo n) (hcan n)

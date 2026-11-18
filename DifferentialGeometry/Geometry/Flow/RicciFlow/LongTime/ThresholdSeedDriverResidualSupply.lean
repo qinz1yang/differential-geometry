@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffDriverResidualSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdDriverResidual
 
@@ -25,11 +26,6 @@ theorem early_recent_dir {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius
   exact DifferentialGeometry.Analysis.Calculus.antitoneOn_inv_sq hanti
     (fun x hx => q.neckRadius_pos x hx) (Set.mem_Ici.mpr h2t) (Set.mem_Ici.mpr hT) htT
 
-theorem t0K_eq_aSeed {c a : ℝ} (hc : 0 < c) (h1 : 1 ≤ a) : max 1 (c * a / c) = a := by
-  have h : c * a / c = a := by field_simp
-  rw [h]
-  exact max_eq_right h1
-
 theorem seedStartTime_le_slabTime_sub_oneHundredthSq {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hclock : ∀ n, a n = Tn n - 1 ^ 2) (h1 : ∀ n, 1 ≤ a n)
     (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
@@ -42,7 +38,7 @@ theorem t0K_tail_aSeed {c a σ R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (h1 : ∀ 
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, max 1 (c n * a n / c n) ≤ σ n - T / R n := by
   intro T hT
   filter_upwards [hwin T hT] with n hn
-  rw [t0K_eq_aSeed (hc n) (h1 n)]
+  rw [DifferentialGeometry.Analysis.Estimates.max_one_mul_div_cancel (hc n) (h1 n)]
   exact hn
 
 theorem birthN_aSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
