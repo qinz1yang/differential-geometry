@@ -12,6 +12,7 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology NNReal ENNReal
+open DifferentialGeometry.Geometry.Metric (exists_riemannianEDistOf_lt_of_mem_Icc)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

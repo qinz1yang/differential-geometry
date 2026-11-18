@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Analysis.Real.TrigBounds
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
 @[expose] public section
 
@@ -15,29 +16,9 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem gap_bound {r v δ β ρ : ℝ} (hr : ρ ≤ r) (hδρ : δ < ρ) (hvr : v ≤ r)
-    (hd : (r - δ) ^ 2 ≤ (r - v) ^ 2 + β ^ 2) : v ≤ δ + β ^ 2 / (ρ - δ) := by
-  have hρδ : 0 < ρ - δ := by linarith
-  by_contra h
-  have h := not_le.1 h
-  have hβ : 0 ≤ β ^ 2 / (ρ - δ) := by positivity
-  have hvδ : δ < v := by linarith
-  have key : (v - δ) * (2 * r - v - δ) ≤ β ^ 2 := by nlinarith
-  have h2 : (v - δ) * (ρ - δ) ≤ (v - δ) * (2 * r - v - δ) :=
-    mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-  have h3 : v - δ ≤ β ^ 2 / (ρ - δ) := by
-    rw [le_div_iff₀ hρδ]
-    linarith
-  linarith
-
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
-
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
 
 open DifferentialGeometry.Geometry.Euclidean
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
@@ -343,7 +324,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.tangential_bo
       have hnn : 0 ≤ σ.radTwo - σ.cornerShrink := by linarith
       have := pow_le_pow_left₀ hnn h2 2
       nlinarith
-    have hv := gap_bound hr2 hδρ (by linarith) hd
+    have hv := DifferentialGeometry.Analysis.Real.le_add_sq_div_of_sub_sq_le hr2 hδρ
+      (by linarith) hd
     have hv0 : 0 ≤ σ.radTwo - (σ.rotTwo z).re := by linarith
     nlinarith
   · have hd : (σ.radOne - σ.cornerShrink) ^ 2 ≤
@@ -356,7 +338,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.tangential_bo
         linarith
       rw [e]
       nlinarith
-    have hv := gap_bound hr1 hδρ (by linarith) hd
+    have hv := DifferentialGeometry.Analysis.Real.le_add_sq_div_of_sub_sq_le hr1 hδρ
+      (by linarith) hd
     have hv0 : 0 ≤ (σ.rotTwo z).re - σ.radTwo := by linarith
     nlinarith
 

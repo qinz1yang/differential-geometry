@@ -254,6 +254,28 @@ theorem CkAtlas.isOpen_U {I : ModelWithCorners ℝ E H} {M : Type*} [Topological
     rw [extChartAt_source]
     exact isOpen_extChartAt_preimage (I := I) (A.ctr i) isOpen_ball
 
+omit [FiniteDimensional ℝ E] in
+theorem CkAtlas.exists_cover_of_isCompact {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {K : Set M} (hK : IsCompact K) :
+    ∃ A : CkAtlas I M, K ⊆ A.cover := by
+  have hr : ∀ x : M, ∃ r : ℝ, 0 < r ∧
+      closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target := by
+    intro x
+    obtain ⟨r, hr, hsub⟩ :=
+      Metric.isOpen_iff.1 (isOpen_extChartAt_target (I := I) x) _ (mem_extChartAt_target (I := I) x)
+    exact ⟨r / 2, half_pos hr, (closedBall_subset_ball (half_lt_self hr)).trans hsub⟩
+  choose r hr0 hrsub using hr
+  let U : M → Set M := fun x =>
+    (extChartAt I x).source ∩ extChartAt I x ⁻¹' ball (extChartAt I x x) (r x)
+  have hUo : ∀ x, IsOpen (U x) := fun x => isOpen_extChartAt_preimage' x isOpen_ball
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover U hUo
+    (fun x _ => mem_iUnion.2 ⟨x, mem_extChartAt_source (I := I) x, mem_ball_self (hr0 x)⟩)
+  refine ⟨⟨t.card, fun i => (t.equivFin.symm i : M), fun i => r (t.equivFin.symm i : M),
+    fun i => hrsub _⟩, fun y hy => ?_⟩
+  obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.1 (ht hy)
+  refine mem_iUnion.2 ⟨t.equivFin ⟨x, hx⟩, ?_⟩
+  simpa [CkAtlas.U, U] using hyx
+
 section Complete2
 variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]

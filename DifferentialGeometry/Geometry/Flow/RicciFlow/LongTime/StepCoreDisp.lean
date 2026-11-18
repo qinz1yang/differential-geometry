@@ -111,7 +111,7 @@ theorem step_core_disp
   have hbc : ∀ r : ℝ, riemannianBallOf H.metric H.basepoint r ⊆
       riemannianClosedBallOf H.metric H.basepoint r := fun r y hy =>
     show riemannianEDistOf H.metric H.basepoint y ≤ ENNReal.ofReal r from le_of_lt hy
-  obtain ⟨A, hA⟩ := exists_ckAtlas_cover (I := 𝓡 3) (hcb (4 * R))
+  obtain ⟨A, hA⟩ := CkAtlas.exists_cover_of_isCompact (I := 𝓡 3) (hcb (4 * R))
   have hDD1 : riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R) ⊆
       riemannianClosedBallOf H.metric H.basepoint (3 * R) :=
     riemannianClosedBallOf_mono _ _ (by linarith only [hR])

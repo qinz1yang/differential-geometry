@@ -78,6 +78,15 @@ theorem seed_control_radius (C : ℝ) (hC : 0 < C) :
   change rho ^ 4 * (3 * C ^ 2) ≤ 1
   nlinarith [hproduct]
 
+theorem mul_four_le_mul_four {a b c d A B C D : ℝ}
+    (hb0 : 0 ≤ b) (hc0 : 0 ≤ c) (hd0 : 0 ≤ d)
+    (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) (hC0 : 0 ≤ C)
+    (ha : a ≤ A) (hb : b ≤ B) (hc : c ≤ C) (hd : d ≤ D) :
+    a * b * c * d ≤ A * B * C * D :=
+  mul_le_mul
+    (mul_le_mul (mul_le_mul ha hb hb0 hA0) hc hc0 (mul_nonneg hA0 hB0))
+    hd hd0 (mul_nonneg (mul_nonneg hA0 hB0) hC0)
+
 end DifferentialGeometry.Analysis.Calculus
 
 end

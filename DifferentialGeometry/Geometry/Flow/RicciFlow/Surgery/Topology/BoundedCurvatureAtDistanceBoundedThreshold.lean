@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
@@ -16,6 +17,7 @@ open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
+open DifferentialGeometry.Geometry.Metric (exists_riemannianEDistOf_lt_of_mem_Icc)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -28,26 +30,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
-theorem exists_riemannianEDistOf_lt_of_mem_Icc {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) {f : M → ℝ} (hf : Continuous f) {y z : M}
-    {r : ℝ} (hyz : riemannianEDistOf g y z < ENNReal.ofReal r) {c : ℝ}
-    (hc : c ∈ Icc (f y) (f z)) :
-    ∃ x, f x = c ∧ riemannianEDistOf g x z < ENNReal.ofReal r := by
-  have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
-  have hconn := (isPathConnected_riemannianBallOf g z hr).isConnected.isPreconnected
-  have hy : y ∈ riemannianBallOf g z r := by
-    change riemannianEDistOf g z y < _
-    rwa [riemannianEDistOf_comm]
-  have hz : z ∈ riemannianBallOf g z r := by
-    change riemannianEDistOf g z z < _
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hr
-  obtain ⟨x, hx, hfx⟩ := hconn.intermediate_value hy hz hf.continuousOn hc
-  refine ⟨x, hfx, ?_⟩
-  have hx' : riemannianEDistOf g z x < ENNReal.ofReal r := hx
-  rwa [riemannianEDistOf_comm]
 
 theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))

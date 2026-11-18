@@ -122,4 +122,19 @@ theorem volume_lower_real {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 <
   rw [he] at hL
   nlinarith
 
+theorem le_add_sq_div_of_sub_sq_le {r v δ β ρ : ℝ} (hr : ρ ≤ r) (hδρ : δ < ρ) (hvr : v ≤ r)
+    (hd : (r - δ) ^ 2 ≤ (r - v) ^ 2 + β ^ 2) : v ≤ δ + β ^ 2 / (ρ - δ) := by
+  have hρδ : 0 < ρ - δ := by linarith
+  by_contra h
+  have h := not_le.1 h
+  have hβ : 0 ≤ β ^ 2 / (ρ - δ) := by positivity
+  have hvδ : δ < v := by linarith
+  have key : (v - δ) * (2 * r - v - δ) ≤ β ^ 2 := by nlinarith
+  have h2 : (v - δ) * (ρ - δ) ≤ (v - δ) * (2 * r - v - δ) :=
+    mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+  have h3 : v - δ ≤ β ^ 2 / (ρ - δ) := by
+    rw [le_div_iff₀ hρδ]
+    linarith
+  linarith
+
 end DifferentialGeometry.Analysis.Real

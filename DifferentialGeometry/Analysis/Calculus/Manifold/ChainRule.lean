@@ -154,6 +154,18 @@ theorem mvfderiv_comp_real {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V
 
 end General
 
+theorem injective_mfderiv_of_injective_mfderiv_comp {E F G H H' H'' M N P : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H'']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} {K : ModelWithCorners ℝ G H''}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
+    [TopologicalSpace P] [ChartedSpace H'' P] {f : M → N} {g : N → P} {x : M}
+    (hg : MDifferentiableAt J K g (f x)) (hf : MDifferentiableAt I J f x)
+    (h : Injective (mfderiv I K (g ∘ f) x)) : Injective (mfderiv I J f x) := by
+  rw [mfderiv_comp x hg hf] at h
+  exact Injective.of_comp h
+
 section Slice
 
 variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]

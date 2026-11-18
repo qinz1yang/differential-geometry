@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.H3
+public import DifferentialGeometry.Analysis.Calculus.Inequalities
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
@@ -28,6 +29,7 @@ open DifferentialGeometry.Analysis.Spectral
   (cc_partial_le_norm smoothCcTensorBilinForm_ccTensor02Symm_symm eigenIdxFinset galerkinEnergy spectralNorm_le_iteratedCovGrad_sum
     iteratedCovGrad_add smoothCcToTensorHs)
 open DifferentialGeometry.Analysis.Parabolic (zero_mem_lowerState)
+open DifferentialGeometry.Analysis.Calculus (mul_four_le_mul_four)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,15 +37,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-theorem mul_mul_mul_mul_le_mul_mul_mul_mul {a b c d A B C D : ℝ}
-    (hb0 : 0 ≤ b) (hc0 : 0 ≤ c) (hd0 : 0 ≤ d)
-    (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) (hC0 : 0 ≤ C)
-    (ha : a ≤ A) (hb : b ≤ B) (hc : c ≤ C) (hd : d ≤ D) :
-    a * b * c * d ≤ A * B * C * D :=
-  mul_le_mul
-    (mul_le_mul (mul_le_mul ha hb hb0 hA0) hc hc0 (mul_nonneg hA0 hB0))
-    hd hd0 (mul_nonneg (mul_nonneg hA0 hB0) hC0)
 
 private theorem lowerScaleActions_three_tame_scalar_bound
     (Cqa Cqb Ka Kb0 Kb1 : ℕ → ℝ)
@@ -110,27 +103,27 @@ private theorem lowerScaleActions_three_tame_scalar_bound
     dsimp only [Q]
     calc
       (1 + J4) * J5 = 1 * (1 + J4) * 1 * J5 := by ring
-      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul (by linarith only [hJ4nn]) zero_le_one hJ5nn
+      _ ≤ A * B * C * D := mul_four_le_mul_four (by linarith only [hJ4nn]) zero_le_one hJ5nn
         hAnn hBnn hCnn hA1 h1J4B hC1 hJ5D
   have eJ54 : (1 + J5) * J4 ≤ Q := by
     dsimp only [Q]
     calc
       (1 + J5) * J4 = 1 * J4 * 1 * (1 + J5) := by ring
-      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul hJ4nn zero_le_one
+      _ ≤ A * B * C * D := mul_four_le_mul_four hJ4nn zero_le_one
         (by linarith only [hJ5nn])
         hAnn hBnn hCnn hA1 hJ4B hC1 h1J5D
   have eJ3 : J3 ≤ Q := by
     dsimp only [Q]
     calc
       J3 = 1 * 1 * J3 * 1 := by ring
-      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul zero_le_one hJ3nn zero_le_one
+      _ ≤ A * B * C * D := mul_four_le_mul_four zero_le_one hJ3nn zero_le_one
         hAnn hBnn hCnn hA1 hB1 (le_trans hJ3Z hZC)
           (by dsimp only [D]; linarith only [hW])
   have eJ444 : (1 + J4) ^ 2 * J4 ≤ Q := by
     dsimp only [Q]
     calc
       (1 + J4) ^ 2 * J4 = 1 * ((1 + J4) ^ 2 * J4) * 1 * 1 := by ring
-      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul
+      _ ≤ A * B * C * D := mul_four_le_mul_four
         (mul_nonneg (sq_nonneg _) hJ4nn) zero_le_one zero_le_one
         hAnn hBnn hCnn hA1 hJ4cube hC1
           (by dsimp only [D]; linarith only [hW])
@@ -138,7 +131,7 @@ private theorem lowerScaleActions_three_tame_scalar_bound
     dsimp only [Q]
     calc
       (1 + J4) * (1 + J5) * J3 = 1 * (1 + J4) * J3 * (1 + J5) := by ring
-      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul (by linarith only [hJ4nn]) hJ3nn
+      _ ≤ A * B * C * D := mul_four_le_mul_four (by linarith only [hJ4nn]) hJ3nn
         (by linarith only [hJ5nn])
         hAnn hBnn hCnn hA1 h1J4B (le_trans hJ3Z hZC) h1J5D
   have eTop : (1 + J6) * J3 ≤ Z * X + Q := by

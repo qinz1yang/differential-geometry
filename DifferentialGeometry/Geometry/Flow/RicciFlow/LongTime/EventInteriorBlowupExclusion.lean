@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupplyContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+public import DifferentialGeometry.Topology.Sequences.Subsequence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -192,7 +193,10 @@ theorem selected_split {Kh : ℕ → ObservedHistory.{u}} (q : ℕ → CutoffPar
     r A hr hA aSeed haT haSeed seedTrace x hx hR hbad hdiv
   obtain ⟨σ, y, R, hsT, has, L, -, hRpos, -, -, -, -, -, hwin, -, -, -⟩ := hsel
   refine ⟨σ, R, hRpos, ?_⟩
-  rcases exists_strictMono_succ_lt_or_bdd R with ⟨ψ, hψ, hlt⟩ | hbdd
+  rcases DifferentialGeometry.Topology.Sequences.exists_strict_mono_lt_or_bdd R
+      (fun n : ℕ => (n : ℝ) + 1)
+      (tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop) with
+    ⟨ψ, hψ, hlt⟩ | hbdd
   · exact Or.inl ⟨ψ, hψ, hlt, fun T hT => hψ.tendsto_atTop.eventually (hwin T hT)⟩
   · exact Or.inr hbdd
 

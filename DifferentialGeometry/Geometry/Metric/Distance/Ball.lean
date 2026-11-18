@@ -203,6 +203,25 @@ theorem isPathConnected_riemannianBallOf
 
 namespace Geometry.Metric
 
+theorem exists_riemannianEDistOf_lt_of_mem_Icc
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Continuous f) {y z : M}
+    {r : ℝ} (hyz : riemannianEDistOf (I := I) g y z < ENNReal.ofReal r) {c : ℝ}
+    (hc : c ∈ Set.Icc (f y) (f z)) :
+    ∃ x, f x = c ∧ riemannianEDistOf (I := I) g x z < ENNReal.ofReal r := by
+  have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hyz)
+  have hconn := (isPathConnected_riemannianBallOf g z hr).isConnected.isPreconnected
+  have hy : y ∈ riemannianBallOf g z r := by
+    change riemannianEDistOf (I := I) g z y < _
+    rwa [riemannianEDistOf_comm]
+  have hz : z ∈ riemannianBallOf g z r := by
+    change riemannianEDistOf (I := I) g z z < _
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr hr
+  obtain ⟨x, hx, hfx⟩ := hconn.intermediate_value hy hz hf.continuousOn hc
+  refine ⟨x, hfx, ?_⟩
+  have hx' : riemannianEDistOf (I := I) g z x < ENNReal.ofReal r := hx
+  rwa [riemannianEDistOf_comm]
+
 open Set in
 theorem subset_ball_of_scaled_tip_distance_bounds
     (g : SmoothRiemannianMetric I M) (tip p : M) (K : Set M)

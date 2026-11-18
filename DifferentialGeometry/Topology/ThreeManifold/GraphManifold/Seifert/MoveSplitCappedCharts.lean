@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.Injective
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -133,17 +134,6 @@ open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-theorem injective_mfderiv_of_comp {E F G H H' H'' M N P : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} {K : ModelWithCorners ℝ G H''}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [TopologicalSpace P] [ChartedSpace H'' P] {f : M → N} {g : N → P} {x : M}
-    (hg : MDifferentiableAt J K g (f x)) (hf : MDifferentiableAt I J f x)
-    (h : Injective (mfderiv I K (g ∘ f) x)) : Injective (mfderiv I J f x) := by
-  rw [mfderiv_comp x hg hf] at h
-  exact Injective.of_comp h
-
 def tubeFibre (e : ℤ) (s : Bool) (h : ℝ) : Circle :=
   Circle.exp (e * (if s then 1 else -1) * hostTheta h)
 
@@ -182,7 +172,8 @@ theorem isLocalDiffeomorphAt_tubeFibre {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bo
       fun t : ℝ => Complex.exp ((((c * hostTheta t : ℝ)) : ℂ) * Complex.I) := by
     funext t
     exact Circle.coe_exp _
-  apply injective_mfderiv_of_comp (g := fun z : Circle => (z : ℂ))
+  apply DifferentialGeometry.Analysis.injective_mfderiv_of_injective_mfderiv_comp
+    (g := fun z : Circle => (z : ℂ))
     (ThreeManifold.contMDiff_circle_coe.mdifferentiableAt (by simp))
     ((contMDiff_tubeFibre e s).mdifferentiableAt (by simp))
   rw [hcomp, mfderiv_eq_fderiv, hexp.hasFDerivAt.fderiv]

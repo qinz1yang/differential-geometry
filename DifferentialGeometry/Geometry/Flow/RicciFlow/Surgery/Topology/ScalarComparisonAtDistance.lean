@@ -14,6 +14,7 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open scoped NNReal
+open DifferentialGeometry.Geometry.Metric (exists_riemannianEDistOf_lt_of_mem_Icc)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

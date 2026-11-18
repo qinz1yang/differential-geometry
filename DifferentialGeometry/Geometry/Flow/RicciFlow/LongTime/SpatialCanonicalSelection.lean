@@ -4,7 +4,6 @@ public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
-public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section
 
@@ -195,13 +194,6 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
     rw [DifferentialGeometry.Analysis.Real.sqrt_mul_sq (hR n).le (hr n)]
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
-
-theorem exists_strictMono_succ_lt_or_bdd (R : ℕ → ℝ) :
-    (∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n : ℕ, (n : ℝ) + 1 < R (ψ n)) ∨
-      ∃ M : ℝ, ∀ᶠ k in atTop, R k ≤ M :=
-  DifferentialGeometry.Topology.Sequences.exists_strict_mono_lt_or_bdd R
-    (fun n : ℕ => (n : ℝ) + 1)
-    (tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop)
 
 end ObservedHistory
 

@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces
+public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 
 @[expose] public section
 
@@ -28,28 +29,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem exists_ckAtlas_cover {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {Hm : Type*} [TopologicalSpace Hm] {I : ModelWithCorners ℝ E Hm} [I.Boundaryless]
-    {M : Type*} [TopologicalSpace M] [ChartedSpace Hm M] {K : Set M} (hK : IsCompact K) :
-    ∃ A : CkAtlas I M, K ⊆ A.cover := by
-  have hr : ∀ x : M, ∃ r : ℝ, 0 < r ∧
-      Metric.closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target := by
-    intro x
-    obtain ⟨r, hr, hsub⟩ :=
-      Metric.isOpen_iff.1 (isOpen_extChartAt_target (I := I) x) _ (mem_extChartAt_target (I := I) x)
-    exact ⟨r / 2, half_pos hr, (Metric.closedBall_subset_ball (half_lt_self hr)).trans hsub⟩
-  choose r hr0 hrsub using hr
-  let U : M → Set M := fun x =>
-    (extChartAt I x).source ∩ extChartAt I x ⁻¹' Metric.ball (extChartAt I x x) (r x)
-  have hUo : ∀ x, IsOpen (U x) := fun x => isOpen_extChartAt_preimage' x Metric.isOpen_ball
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover U hUo
-    (fun x _ => mem_iUnion.2 ⟨x, mem_extChartAt_source (I := I) x, Metric.mem_ball_self (hr0 x)⟩)
-  refine ⟨⟨t.card, fun i => (t.equivFin.symm i : M), fun i => r (t.equivFin.symm i : M),
-    fun i => hrsub _⟩, fun y hy => ?_⟩
-  obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.1 (ht hy)
-  refine mem_iUnion.2 ⟨t.equivFin ⟨x, hx⟩, ?_⟩
-  simpa [DifferentialGeometry.Geometry.Riemannian.Exponential.CkAtlas.U, U] using hyx
 
 theorem step_good (H : FiniteVolumeHyperbolicModel.{u})
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -174,7 +153,7 @@ theorem step_core
   have hbc : ∀ r : ℝ, riemannianBallOf H.metric H.basepoint r ⊆
       riemannianClosedBallOf H.metric H.basepoint r := fun r y hy =>
     show riemannianEDistOf H.metric H.basepoint y ≤ ENNReal.ofReal r from le_of_lt hy
-  obtain ⟨A, hA⟩ := exists_ckAtlas_cover (I := 𝓡 3) (hcb (4 * R))
+  obtain ⟨A, hA⟩ := CkAtlas.exists_cover_of_isCompact (I := 𝓡 3) (hcb (4 * R))
   have hDD1 : riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R) ⊆
       riemannianClosedBallOf H.metric H.basepoint (3 * R) :=
     riemannianClosedBallOf_mono _ _ (by linarith)
