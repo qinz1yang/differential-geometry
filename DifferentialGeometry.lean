@@ -31741,6 +31741,10 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Analysis.Schauder.Holder.Derivative
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.LegendreSystemUnitBall
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.EulerLagrangeC2Alpha
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.LegendreSystemHigherRegularity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Forms
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
