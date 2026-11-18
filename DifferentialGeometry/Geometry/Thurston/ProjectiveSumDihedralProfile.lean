@@ -62,11 +62,9 @@ theorem dihedralProfile_mul_neg {s : ℝ} (hs : s ∈ dihedralDomain) :
   rw [e1, e2, cos_neg, cos_neg, div_mul_div_comm, div_eq_iff (mul_ne_zero hb ha)]
   ring
 
-theorem cos_three_pi_div_eight_pos : 0 < cos (3 * π / 8) := by
-  apply cos_pos_of_mem_Ioo
-  constructor <;> linarith [pi_pos]
-
-theorem dihedralNeck_pos : 0 < dihedralNeck := mul_pos two_pos cos_three_pi_div_eight_pos
+theorem dihedralNeck_pos : 0 < dihedralNeck :=
+  mul_pos two_pos (cos_pos_of_mem_Ioo (x := 3 * π / 8)
+    ⟨by linarith [pi_pos], by linarith [pi_pos]⟩)
 
 theorem dihedralNeck_lt_one : dihedralNeck < 1 := by
   have h : cos (3 * π / 8) < cos (π / 3) :=
@@ -82,7 +80,8 @@ theorem dihedralProfile_quarter : dihedralProfile (1 / 4) = dihedralNeck := by
     show 3 * π / 4 * (1 / 4 - 1 / 4 : ℝ) = 0 by ring, cos_zero, div_one]
 
 theorem dihedralProfile_neg_quarter : dihedralProfile (-(1 / 4)) = 4 / dihedralNeck := by
-  have hc := cos_three_pi_div_eight_pos.ne'
+  have hc : cos (3 * π / 8) ≠ 0 :=
+    (cos_pos_of_mem_Ioo (x := 3 * π / 8) ⟨by linarith [pi_pos], by linarith [pi_pos]⟩).ne'
   unfold dihedralProfile dihedralNeck dihedralFrequency
   rw [show 3 * π / 4 * (-(1 / 4) + 1 / 4) = 0 by ring,
     show 3 * π / 4 * (-(1 / 4) - 1 / 4 : ℝ) = -(3 * π / 8) by ring, cos_zero, cos_neg]

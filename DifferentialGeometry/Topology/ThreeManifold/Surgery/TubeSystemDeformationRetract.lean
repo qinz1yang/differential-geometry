@@ -232,48 +232,6 @@ theorem compressCoord_one_le_neg_one (z : Icc (-2 : ℝ) 2) :
   rw [compressCoord_apply]
   simp
 
-theorem closure_Icc_pos :
-    closure {t : Icc (-2 : ℝ) 2 | 0 < t.1} = {t : Icc (-2 : ℝ) 2 | 0 ≤ t.1} := by
-  refine Subset.antisymm
-    (closure_minimal (by intro t ht; exact le_of_lt (show (0 : ℝ) < t.1 from ht))
-      (isClosed_le continuous_const continuous_subtype_val)) ?_
-  intro t ht
-  rcases lt_or_eq_of_le (show (0 : ℝ) ≤ t.1 from ht) with h | h
-  · exact subset_closure (show (0 : ℝ) < t.1 from h)
-  · refine mem_closure_iff.2 fun U hU hzU => ?_
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hU.mem_nhds hzU)
-    have hε' : (0 : ℝ) < ε / 2 := by linarith
-    have hlt : (0 : ℝ) < min 1 (ε / 2) := lt_min one_pos hε'
-    have hle : min 1 (ε / 2) ≤ ε / 2 := min_le_right _ _
-    have hI : min 1 (ε / 2) ∈ Set.Icc (-2 : ℝ) 2 :=
-      ⟨by linarith, by linarith [min_le_left (1 : ℝ) (ε / 2)]⟩
-    refine ⟨⟨min 1 (ε / 2), hI⟩, ?_, ?_⟩
-    · refine hball ?_
-      rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, ← h, sub_zero, abs_of_pos hlt]
-      linarith
-    · exact hlt
-
-theorem closure_Icc_neg :
-    closure {t : Icc (-2 : ℝ) 2 | t.1 < 0} = {t : Icc (-2 : ℝ) 2 | t.1 ≤ 0} := by
-  refine Subset.antisymm
-    (closure_minimal (by intro t ht; exact le_of_lt (show t.1 < 0 from ht))
-      (isClosed_le continuous_subtype_val continuous_const)) ?_
-  intro t ht
-  rcases lt_or_eq_of_le (show t.1 ≤ 0 from ht) with h | h
-  · exact subset_closure (show t.1 < 0 from h)
-  · refine mem_closure_iff.2 fun U hU hzU => ?_
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hU.mem_nhds hzU)
-    have hε' : (0 : ℝ) < ε / 2 := by linarith
-    have hlt : (0 : ℝ) < min 1 (ε / 2) := lt_min one_pos hε'
-    have hle : min 1 (ε / 2) ≤ ε / 2 := min_le_right _ _
-    have hI : -(min 1 (ε / 2)) ∈ Set.Icc (-2 : ℝ) 2 :=
-      ⟨by linarith [min_le_left (1 : ℝ) (ε / 2)], by linarith⟩
-    refine ⟨⟨-(min 1 (ε / 2)), hI⟩, ?_, ?_⟩
-    · refine hball ?_
-      rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, h, sub_zero, abs_neg, abs_of_pos hlt]
-      linarith
-    · exact (show -(min 1 (ε / 2)) < 0 from by linarith)
-
 theorem closure_tubeTime_pos :
     closure {z : TubeDomain | 0 < z.2.1} = {z : TubeDomain | 0 ≤ z.2.1} := by
   have hset : {z : TubeDomain | 0 < z.2.1} =
@@ -284,7 +242,10 @@ theorem closure_tubeTime_pos :
       (univ : Set (Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | 0 ≤ t.1} := by
     ext z
     simp
-  rw [hset, hset', closure_prod_eq, closure_univ, closure_Icc_pos]
+  rw [hset, hset', closure_prod_eq, closure_univ]
+  exact congrArg (fun A => (univ : Set (Sphere 2)) ×ˢ A)
+    (closure_Ioi' (a := (⟨0, by norm_num, by norm_num⟩ : Icc (-2 : ℝ) 2))
+      ⟨⟨1, by norm_num, by norm_num⟩, by change (0 : ℝ) < 1; norm_num⟩)
 
 theorem closure_tubeTime_neg :
     closure {z : TubeDomain | z.2.1 < 0} = {z : TubeDomain | z.2.1 ≤ 0} := by
@@ -296,7 +257,10 @@ theorem closure_tubeTime_neg :
       (univ : Set (Sphere 2)) ×ˢ {t : Icc (-2 : ℝ) 2 | t.1 ≤ 0} := by
     ext z
     simp
-  rw [hset, hset', closure_prod_eq, closure_univ, closure_Icc_neg]
+  rw [hset, hset', closure_prod_eq, closure_univ]
+  exact congrArg (fun A => (univ : Set (Sphere 2)) ×ˢ A)
+    (closure_Iio' (a := (⟨0, by norm_num, by norm_num⟩ : Icc (-2 : ℝ) 2))
+      ⟨⟨-1, by norm_num, by norm_num⟩, by change (-1 : ℝ) < 0; norm_num⟩)
 
 section Basic
 
@@ -514,17 +478,11 @@ section Closed
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] (T : TubeSystem M)
 
-theorem closure_tube_image (a : T.Index) (S : Set TubeDomain) :
-    closure (T.tube a '' S) = T.tube a '' closure S := by
-  refine Subset.antisymm ?_ (image_closure_subset_closure_image (T.tube a).continuous)
-  exact closure_minimal (image_mono subset_closure)
-    ((isClosed_closure).isCompact.image (T.tube a).continuous).isClosed
-
 theorem closure_positiveTube (a : T.Index) : closure (T.positiveTube a) = T.tubeTop a := by
-  rw [positiveTube, tubeTop, T.closure_tube_image, closure_tubeTime_pos]
+  rw [positiveTube, tubeTop, (T.tube a).continuous.isClosedMap.closure_image_eq_of_continuous (T.tube a).continuous, closure_tubeTime_pos]
 
 theorem closure_negativeTube (a : T.Index) : closure (T.negativeTube a) = T.tubeBot a := by
-  rw [negativeTube, tubeBot, T.closure_tube_image, closure_tubeTime_neg]
+  rw [negativeTube, tubeBot, (T.tube a).continuous.isClosedMap.closure_image_eq_of_continuous (T.tube a).continuous, closure_tubeTime_neg]
 
 theorem isClosed_iUnion_range : IsClosed (⋃ a, range (T.tube a)) := by
   have hfin : (univ : Set T.Index).Finite := Set.toFinite _
@@ -543,19 +501,15 @@ theorem isClosed_iUnion_middleSphere : IsClosed (⋃ a, T.middleSphere a) := by
 theorem isOpen_puncturedCore : IsOpen T.puncturedCore :=
   T.isClosed_iUnion_middleSphere.isOpen_compl
 
-theorem frontier_iUnion_range_subset :
-    frontier (⋃ a, range (T.tube a)) ⊆ ⋃ a, frontier (range (T.tube a)) := by
-  intro x hx
-  obtain ⟨a, ha⟩ := mem_iUnion.mp (T.isClosed_iUnion_range.closure_subset hx.1)
-  refine mem_iUnion.mpr ⟨a, ⟨subset_closure ha, fun hint => hx.2 ?_⟩⟩
-  exact interior_mono (subset_iUnion (fun a => range (T.tube a)) a) hint
-
+omit [T2Space M] in
 theorem mem_interior_iUnion_range_of_mem_range {x : M} (hx : x ∈ ⋃ a, range (T.tube a))
     (hfr : x ∉ ⋃ a, frontier (range (T.tube a))) :
     x ∈ interior (⋃ a, range (T.tube a)) := by
   by_contra hxint
-  exact hfr (T.frontier_iUnion_range_subset
-    ((mem_frontier_iff_notMem_interior hx).mpr hxint))
+  have hsub := (Set.toFinite (univ : Set T.Index)).frontier_biUnion_subset
+    (fun a => range (T.tube a))
+  simp only [mem_univ, iUnion_true] at hsub
+  exact hfr (hsub ((mem_frontier_iff_notMem_interior hx).mpr hxint))
 
 end Closed
 

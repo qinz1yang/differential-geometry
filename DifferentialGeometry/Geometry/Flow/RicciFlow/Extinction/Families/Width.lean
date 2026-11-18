@@ -26,12 +26,6 @@ variable {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [ConnectedSpace M] [SimplyConnectedSpace M]
     {D : RealTimeInterval} {a b : ℝ}
 
-theorem positiveFreeContractibleClass_isEssential (o : TangentOrientationSection M) :
-    DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass (Topology.positiveFreeContractibleClass o) := by
-  exact DifferentialGeometry.Geometry.Measure.Area.isEssentialFamilyClass_of_pi2_zero
-    (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1) (Topology.positiveFreeContractibleClass o)
-    (fun q => Topology.positiveFreeContractibleClass_nontrivial o q)
-
 theorem canonicalWidth_smooth_on_regular_slab
     (B : RicciBackground (I := ThreeModel) (M := M) D a b)
     (o : TangentOrientationSection M) :
@@ -48,7 +42,10 @@ theorem canonicalWidth_smooth_on_regular_slab
           Width.canonicalWidth (B.family.metric t) o := by
   simpa only [Width.canonicalWidth] using rfs_smooth_class_width B
     (by simp [ThreeSpace]) (Topology.positiveFreeContractibleClass o)
-    (positiveFreeContractibleClass_isEssential o)
+    (DifferentialGeometry.Geometry.Measure.Area.isEssentialFamilyClass_of_pi2_zero
+      (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1)
+      (Topology.positiveFreeContractibleClass o)
+      (fun q => Topology.positiveFreeContractibleClass_nontrivial o q))
 
 end CanonicalSlab
 

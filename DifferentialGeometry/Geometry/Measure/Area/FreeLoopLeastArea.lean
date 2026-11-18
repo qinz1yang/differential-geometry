@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaHomeomorphism
 public import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLipschitz
 public import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 
@@ -640,5 +641,76 @@ theorem short_loop_disk (g : SmoothRiemannianMetric I Q) :
         ∃ u : DiskCompetitor g γ, diskArea g u.1.map ≤ K * loopLength g γ ^ 2 := by
   obtain ⟨σ, K, hσ, hK, hfill⟩ := short_loop_disk_bridge g
   exact ⟨σ, hσ, K, hK, hfill⟩
+
+end DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+
+namespace DifferentialGeometry.Geometry.Measure.Area.FreeLoop
+
+open Surgery.Topology
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H G : Type*} [TopologicalSpace H] [TopologicalSpace G]
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+  {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
+  [ChartedSpace H P] [ChartedSpace G Q] [IsManifold I ∞ P] [IsManifold J ∞ Q]
+
+def _root_.DifferentialGeometry.Geometry.Measure.LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
+    (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
+    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
+      (L : ℝ≥0∞) * riemannianEDistOf g x y)
+    (u : LipschitzDisk g) : LipschitzDisk h where
+  map := f.comp u.map
+  isLipschitz := by
+    obtain ⟨V, hV⟩ := u.isLipschitz
+    refine ⟨L * V, fun z w => ?_⟩
+    exact (hf (u.map z) (u.map w)).trans (by
+      simpa only [ENNReal.coe_mul, mul_assoc] using
+        mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV z w))
+
+def _root_.DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose (g : SmoothRiemannianMetric I P)
+    (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
+    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
+      (L : ℝ≥0∞) * riemannianEDistOf g x y)
+    (γ : ContinuousFreeLoop P) (u : DiskCompetitor g γ) :
+    DiskCompetitor h (f.comp γ) := by
+  refine ⟨u.1.postcompose g h f L hf, fun θ => ?_⟩
+  exact congrArg f (u.2 θ)
+
+variable [finiteDimensionalE : FiniteDimensional ℝ E]
+  [finiteDimensionalF : FiniteDimensional ℝ F]
+  [boundarylessI : I.Boundaryless] [boundarylessJ : J.Boundaryless]
+  [t2P : T2Space P] [t2Q : T2Space Q]
+  [compactP : CompactSpace P] [compactQ : CompactSpace Q]
+
+theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
+    (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
+    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
+      (L : ℝ≥0∞) * riemannianEDistOf g x y)
+    (γ : ContinuousFreeLoop P) (hctr : IsContractibleLoop γ)
+    (hlip : IsLipschitzLoop g γ) :
+    Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
+      (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
+        (L : ℝ) ^ 2 * Area.FreeLoop.leastArea g γ hctr hlip := by
+  have hcomp (u : DiskCompetitor g γ) :
+      Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
+        (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
+          (L : ℝ) ^ 2 * diskArea g u.1.map := by
+    exact (Area.FreeLoop.leastArea_le_competitor h (f.comp γ) (hctr.postcompose f)
+      (IsLipschitzLoop.postcompose g h f L hf γ hlip)
+      (DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g h f L hf γ u)).trans
+        (diskArea_lipschitz_comp g h f L hf u.1)
+  by_cases hzero : (L : ℝ) = 0
+  · obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip
+    simpa only [hzero, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_mul] using hcomp u
+  · have hpos : 0 < (L : ℝ) ^ 2 := sq_pos_of_ne_zero hzero
+    have hdiv : Area.FreeLoop.leastArea h (f.comp γ) (hctr.postcompose f)
+        (IsLipschitzLoop.postcompose g h f L hf γ hlip) / (L : ℝ) ^ 2 ≤
+          Area.FreeLoop.leastArea g γ hctr hlip := by
+      apply le_csInf (Area.FreeLoop.competitorAreas_nonempty g γ hctr hlip)
+      rintro _ ⟨u, rfl⟩
+      apply (div_le_iff₀ hpos).mpr
+      simpa only [mul_comm] using hcomp u
+    simpa only [mul_comm] using (div_le_iff₀ hpos).mp hdiv
 
 end DifferentialGeometry.Geometry.Measure.Area.FreeLoop

@@ -84,21 +84,9 @@ def HasRecenterConstants (q : CutoffParameters) : Prop :=
         Nonempty (NeckRecenteringFields g k δ c N side)) ∧
     ∀ t, 0 ≤ t → q.delta t ≤ δ₀
 
-theorem exists_recenterConstants :
-    ∃ (c : ℝ) (δ₀ : ℝ), 4 ≤ c ∧ 0 < δ₀ ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (g : SmoothRiemannianMetric ThreeModel M) (k : ℕ), 2 ≤ k →
-        ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ N : NormalizedNeck g δ k, ∀ side : Bool,
-          Nonempty (NeckRecenteringFields g k δ c N side) := by
-  obtain ⟨c, hc, δ₀, hδ₀, h⟩ := exists_neckRecenteringFields
-  refine ⟨c, δ₀, hc, hδ₀, ?_⟩
-  intro M _ _ _ _ _ g k hk δ hδ hδle N side
-  exact h M g k hk δ hδ hδle N side
-
 theorem exists_cutoffParameters_hasRecenterConstants (q₀ : CutoffParameters) :
     ∃ q : CutoffParameters, HasRecenterConstants q := by
-  obtain ⟨c, δ₀, hc, hδ₀, huniv⟩ := exists_recenterConstants
+  obtain ⟨c, hc, δ₀, hδ₀, huniv⟩ := exists_neckRecenteringFields
   have hhalf : 0 < δ₀ / 2 := by linarith
   refine ⟨{ delta := fun _ => min (δ₀ / 2) (1 / 2)
             neckRadius := fun _ => 1

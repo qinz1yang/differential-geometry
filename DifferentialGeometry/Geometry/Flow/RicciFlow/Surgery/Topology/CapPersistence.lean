@@ -145,10 +145,6 @@ private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) 
   have h : dist (v : ThreeSpace) 0 ≤ 1 := Metric.mem_closedBall.mp v.2
   rwa [dist_eq_norm, sub_zero] at h
 
-theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ Topology.Manifold.ThreeBall := by
-  rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
-  exact h
-
 private theorem radius_abs_le_two (z : TubeDomain) : |(z.2 : ℝ)| ≤ 2 :=
   abs_le.mpr ⟨z.2.2.1, z.2.2.2⟩
 
@@ -221,7 +217,7 @@ private theorem isOpen_core_upper : IsOpen {z : cylinderTubeSystem.core | 1 ≤ 
 
 def lowerPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
   ⟨(-(z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
-    mem_threeBall_of_norm_le (by
+    mem_closedBall_zero_iff.2 (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
       have := radius_abs_le_two z
       rw [abs_div, abs_neg, abs_two]
@@ -229,7 +225,7 @@ def lowerPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
 
 def upperPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
   ⟨((z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
-    mem_threeBall_of_norm_le (by
+    mem_closedBall_zero_iff.2 (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
       have := radius_abs_le_two z
       rw [abs_div, abs_two]
@@ -354,7 +350,7 @@ theorem isEmbedding_coreInclusionMap : Topology.IsEmbedding coreInclusionMap := 
 
 def halfPoint (y : Topology.Manifold.ThreeBall) : Topology.Manifold.ThreeBall :=
   ⟨(1/2 : ℝ) • (y : ThreeSpace),
-    mem_threeBall_of_norm_le (by
+    mem_closedBall_zero_iff.2 (by
       rw [norm_smul]
       norm_num
       linarith [norm_le_one_of_mem_closedBall y])⟩
@@ -394,7 +390,7 @@ theorem isEmbedding_capMap (side : Bool) : Topology.IsEmbedding (capMap side) :=
 
 private theorem halfPoint_inl_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inl v ∈ Set.range (capMap false) := by
-  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_threeBall_of_norm_le (by
+  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_closedBall_zero_iff.2 (by
     rw [norm_smul]
     norm_num
     linarith)⟩, ?_⟩
@@ -405,7 +401,7 @@ private theorem halfPoint_inl_mem_range (v : Topology.Manifold.ThreeBall) (hv : 
 
 private theorem halfPoint_inr_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inr v ∈ Set.range (capMap true) := by
-  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_threeBall_of_norm_le (by
+  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_closedBall_zero_iff.2 (by
     rw [norm_smul]
     norm_num
     linarith)⟩, ?_⟩
@@ -439,7 +435,7 @@ private theorem normalizedSpherePoint_coe (v : ThreeSpace) (h : ‖v‖ ≠ 0) :
 
 private theorem mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
-    Sum.inl (⟨v, mem_threeBall_of_norm_le hv1⟩ : Topology.Manifold.ThreeBall) ∈
+    Sum.inl (⟨v, mem_closedBall_zero_iff.2 hv1⟩ : Topology.Manifold.ThreeBall) ∈
       Set.range coreInclusionMap := by
   have hpos : ‖v‖ ≠ 0 := by linarith
   have htmem : (-2 * ‖v‖) ∈ Set.Icc (-2 : ℝ) 2 := ⟨by linarith, by linarith⟩
@@ -505,7 +501,7 @@ private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
 
 private theorem mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
-    Sum.inr (⟨v, mem_threeBall_of_norm_le hv1⟩ : Topology.Manifold.ThreeBall) ∈
+    Sum.inr (⟨v, mem_closedBall_zero_iff.2 hv1⟩ : Topology.Manifold.ThreeBall) ∈
       Set.range coreInclusionMap := by
   have hpos : ‖v‖ ≠ 0 := by linarith
   have htmem : (2 * ‖v‖) ∈ Set.Icc (-2 : ℝ) 2 := ⟨by linarith, by linarith⟩
@@ -547,7 +543,7 @@ def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕
         have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
         refine Or.inl ?_
         have hmem := mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : Topology.Manifold.ThreeBall) = v :=
+        have hval : (⟨(v : ThreeSpace), mem_closedBall_zero_iff.2 hle1⟩ : Topology.Manifold.ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
     · by_cases hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2
@@ -557,7 +553,7 @@ def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕
         have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
         refine Or.inl ?_
         have hmem := mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : Topology.Manifold.ThreeBall) = v :=
+        have hval : (⟨(v : ThreeSpace), mem_closedBall_zero_iff.2 hle1⟩ : Topology.Manifold.ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
   core_cap_intersection := by
