@@ -46,16 +46,6 @@ noncomputable def coareaJacobian {E F : Type*} [NormedAddCommGroup E] [InnerProd
 
 end
 
-
-
-
-
-
-
-
-
-
-
 private theorem fderiv_bounds_of_contDiffOn_biLipschitz : ∀ (n N : ℕ) (B : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K : ℝ≥0) (c : ℝ), IsOpen B → ContDiffOn ℝ 1 ψ B → LipschitzOnWith K ψ B → (∀ u ∈ B, ∀ u' ∈ B, c * ‖u - u'‖ ≤ ‖ψ u - ψ u'‖) → ∀ v ∈ B, ‖fderiv ℝ ψ v‖ ≤ K ∧ ∀ w : EuclideanSpace ℝ (Fin n), c * ‖w‖ ≤ ‖fderiv ℝ ψ v w‖ := by
   intro n N B ψ K c hB hψ hLip hlow v hv
   have hBv : B ∈ 𝓝 v := hB.mem_nhds hv
@@ -80,11 +70,6 @@ private theorem fderiv_bounds_of_contDiffOn_biLipschitz : ∀ (n N : ℕ) (B : S
   calc c * ‖w‖ = t⁻¹ * (c * (t * ‖w‖)) := by field_simp
     _ ≤ t⁻¹ * ‖ψ (v + t • w) - ψ v‖ := by gcongr
 
-
-
-
-
-
 private theorem normDet_le_opNorm_pow : ∀ (n N : ℕ) (A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)), A.toLinearMap.normDet ≤ ‖A‖ ^ n := by
   intro n N A
   have hfin : finrank ℝ (EuclideanSpace ℝ (Fin n)) = n := finrank_euclideanSpace_fin
@@ -104,21 +89,6 @@ private theorem normDet_le_opNorm_pow : ∀ (n N : ℕ) (A : EuclideanSpace ℝ 
     rw [ENNReal.ofReal_pow (norm_nonneg _)]
     simpa [ofReal_norm, enorm_eq_nnnorm] using h3
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp h4
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N : ℕ) (B : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K : ℝ≥0), IsOpen B → LipschitzOnWith K ψ B → InjOn ψ B → ∀ g : EuclideanSpace ℝ (Fin N) → ℝ, Continuous g → ∫ y in ψ '' B, g y ∂μHE[n] = ∫ v in B, g (ψ v) * (fderiv ℝ ψ v).toLinearMap.normDet := by
   intro n
@@ -794,17 +764,6 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
   simp only
   rw [Real.coe_toNNReal _ (LinearMap.normDet_nonneg _), mul_comm]
 
-
-
-
-
-
-
-
-
-
-
-
 private theorem tendsto_blowUp_chart_integral_normDet : ∀ (n N : ℕ) (B : Set (EuclideanSpace ℝ (Fin n)))
     (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K : ℝ≥0) (c : ℝ), IsOpen B → ContDiffOn ℝ 1 ψ B →
     LipschitzOnWith K ψ B → 0 < c → (∀ u ∈ B, ∀ u' ∈ B, c * ‖u - u'‖ ≤ ‖ψ u - ψ u'‖) →
@@ -927,14 +886,6 @@ private theorem tendsto_blowUp_chart_integral_normDet : ∀ (n N : ℕ) (B : Set
   filter_upwards [self_mem_nhdsWithin] with r hr
   exact (hsub r hr).symm
 
-
-
-
-
-
-
-
-
 private theorem tendsto_blowUp_integral_zero_of_density_zero : ∀ (n N : ℕ) (S : Set (EuclideanSpace ℝ (Fin N))) (w : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)), (∀ ρ : ℝ, 0 < ρ → IntegrableOn w (S ∩ Metric.ball x ρ) μHE[n]) → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * ∫ z in S ∩ Metric.ball x ρ, |w z| ∂μHE[n]) (𝓝[>] 0) (𝓝 0) → ∀ f : C_c(EuclideanSpace ℝ (Fin N), ℝ), Tendsto (fun r : ℝ ↦ (r ^ n)⁻¹ * ∫ z in S, f (blowUp x r z) * w z ∂μHE[n]) (𝓝[>] 0) (𝓝 0) := by
   intro n N S w x hw hlim f
   obtain ⟨C, hC⟩ := f.continuous.bounded_above_of_compact_support f.hasCompactSupport
@@ -985,16 +936,6 @@ private theorem tendsto_blowUp_integral_zero_of_density_zero : ∀ (n N : ℕ) (
         rw [mul_pow]
         field_simp
 
-
-
-
-
-
-
-
-
-
-
 private theorem setIntegral_blowUpMap_weighted_split : ∀ (n N : ℕ) (M Γ : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (f : C_c(EuclideanSpace ℝ (Fin N), ℝ)) (r : ℝ), 0 < r → NullMeasurableSet M μHE[n] → NullMeasurableSet Γ μHE[n] → μHE[n] Γ < ∞ → IsPositiveLocallyIntegrableWeight n M θ → ∫ z in M, f (blowUp x r z) * θ z ∂μHE[n] = ∫ z in M \ Γ, f (blowUp x r z) * θ z ∂μHE[n] + θ x * (∫ z in Γ, f (blowUp x r z) ∂μHE[n] - ∫ z in Γ \ M, f (blowUp x r z) ∂μHE[n]) + ∫ z in M ∩ Γ, f (blowUp x r z) * (θ z - θ x) ∂μHE[n] := by
   intro n N M Γ θ x f r hr hM hΓ hΓfin hθ
   obtain ⟨-, -, hθmeas, hθint⟩ := hθ
@@ -1043,12 +984,6 @@ private theorem setIntegral_blowUpMap_weighted_split : ∀ (n N : ℕ) (M Γ : S
   rw [hD, ← hB, ← hA]
   ring
 
-
-
-
-
-
-
 private theorem setIntegral_blowUpMap_image : ∀ (N n : ℕ) (x : EuclideanSpace ℝ (Fin N)) (r : ℝ), 0 < r → ∀ (A : Set (EuclideanSpace ℝ (Fin N))) (g : EuclideanSpace ℝ (Fin N) → ℝ), ∫ y in blowUp x r '' A, g y ∂μHE[n] = (r ^ n)⁻¹ * ∫ z in A, g (blowUp x r z) ∂μHE[n] := by
   intro N n x r hr A g
   set e : EuclideanSpace ℝ (Fin N) ≃ᵐ EuclideanSpace ℝ (Fin N) :=
@@ -1069,13 +1004,6 @@ private theorem setIntegral_blowUpMap_image : ∀ (N n : ℕ) (x : EuclideanSpac
     rw [← he, ← integral_map_equiv, hres, integral_smul_nnreal_measure, NNReal.smul_def,
       NNReal.coe_pow, coe_nnnorm, Real.norm_of_nonneg hr.le, smul_eq_mul]
   rw [hint, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero n hr.ne'), one_mul]
-
-
-
-
-
-
-
 
 private theorem exists_ball_biLipschitz_of_contDiffOn_injective_fderiv : ∀ (n N : ℕ) (V : Set (EuclideanSpace ℝ (Fin n)))
     (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)), IsOpen V → ContDiffOn ℝ 1 ψ V →
@@ -1122,14 +1050,6 @@ private theorem exists_ball_biLipschitz_of_contDiffOn_injective_fderiv : ∀ (n 
       calc ‖L (u - u')‖ = ‖(ψ u - ψ u') - (ψ u - ψ u' - L (u - u'))‖ := by congr 1; abel
         _ ≤ ‖ψ u - ψ u'‖ + ‖ψ u - ψ u' - L (u - u')‖ := norm_sub_le _ _
     linarith
-
-
-
-
-
-
-
-
 
 private theorem biLipschitz_open_image_measure_properties : ∀ (n N : ℕ) (B : Set (EuclideanSpace ℝ (Fin n)))
     (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K : ℝ≥0) (c : ℝ), IsOpen B → Bornology.IsBounded B →
@@ -1209,14 +1129,6 @@ private theorem biLipschitz_open_image_measure_properties : ∀ (n N : ℕ) (B :
       _ ≤ (Real.toNNReal c⁻¹ : ℝ≥0∞) ^ n * μHE[n] Z := by gcongr; exact inter_subset_right
       _ = 0 := by rw [hZ, mul_zero]
 
-
-
-
-
-
-
-
-
 private theorem hasApproximateTangentSpaceAt_of_biLipschitz_contDiffOn : ∀ (n N : ℕ) (B : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K : ℝ≥0) (c : ℝ), IsOpen B → ContDiffOn ℝ 1 ψ B → LipschitzOnWith K ψ B → 0 < c → (∀ u ∈ B, ∀ u' ∈ B, c * ‖u - u'‖ ≤ ‖ψ u - ψ u'‖) → ∀ u ∈ B, HasApproximateTangentSpaceAt n (ψ '' B) (ψ u) (LinearMap.range (fderiv ℝ ψ u).toLinearMap) := by
   intro n N B ψ K c hB hψ hK hc hlow u hu
   have hzero : ∀ x : EuclideanSpace ℝ (Fin n), c * ‖x‖ ≤ 0 → x = 0 := fun x hx ↦
@@ -1247,16 +1159,6 @@ private theorem hasApproximateTangentSpaceAt_of_biLipschitz_contDiffOn : ∀ (n 
     fun_prop
   rw [setIntegral_blowUpMap_image N n (ψ u) r hr (ψ '' B) f,
     setIntegral_image_eq_setIntegral_mul_normDet_of_injOn n N B ψ K hB hK hinj _ hg]
-
-
-
-
-
-
-
-
-
-
 
 private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (EuclideanSpace ℝ (Fin N))) (w : EuclideanSpace ℝ (Fin N) → ℝ), NullMeasurableSet A μHE[n] → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → IntegrableOn w (A ∩ K) μHE[n]) → ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))), x ∉ A → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * ∫ z in A ∩ Metric.ball x ρ, |w z| ∂μHE[n]) (𝓝[>] 0) (𝓝 0) := by
   intro n N A w hA hw
@@ -1420,12 +1322,6 @@ private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (Eucli
     _ = ((k : ℝ) + 1)⁻¹ := by field_simp
     _ < ε := by simpa [one_div] using hk
 
-
-
-
-
-
-
 private theorem ae_mem_tendsto_lebesgue_point_density : ∀ (n N : ℕ) (S : Set (EuclideanSpace ℝ (Fin N))) (w : EuclideanSpace ℝ (Fin N) → ℝ) (C : ℝ), NullMeasurableSet S μHE[n] → μHE[n] S < ∞ → IntegrableOn w S μHE[n] → (∀ x ∈ S, ∀ ρ : ℝ, 0 < ρ → μHE[n] (S ∩ Metric.closedBall x ρ) ≤ ENNReal.ofReal (C * ρ ^ n)) → ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))), x ∈ S → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * ∫ z in S ∩ Metric.ball x ρ, |w z - w x| ∂μHE[n]) (𝓝[>] 0) (𝓝 0) := by
   intro n N S w C hS hSfin hw hC
   have : IsFiniteMeasure ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S) :=
@@ -1469,19 +1365,6 @@ private theorem ae_mem_tendsto_lebesgue_point_density : ∀ (n N : ℕ) (S : Set
           rw [← mul_assoc, mul_comm (ρ ^ n)]
           exact mul_le_mul_of_nonneg_right hmeas havg
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 private theorem hasWeightedApproximateTangentSpaceAt_of_density_tendsto : ∀ (n N : ℕ) (M Γ : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))), NullMeasurableSet M μHE[n] → NullMeasurableSet Γ μHE[n] → μHE[n] Γ < ∞ → IsPositiveLocallyIntegrableWeight n M θ → HasApproximateTangentSpaceAt n Γ x P → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * ∫ z in (M \ Γ) ∩ Metric.ball x ρ, |θ z| ∂μHE[n]) (𝓝[>] 0) (𝓝 0) → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * (μHE[n] ((Γ \ M) ∩ Metric.ball x ρ)).toReal) (𝓝[>] 0) (𝓝 0) → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * ∫ z in M ∩ Γ ∩ Metric.ball x ρ, |θ z - θ x| ∂μHE[n]) (𝓝[>] 0) (𝓝 0) → HasWeightedApproximateTangentSpaceAt n M θ x P := by
   intro n N M Γ θ x P hM hΓ hΓfin hθ hT h₁ h₂ h₃
   refine ⟨hT.1, fun f ↦ ?_⟩
@@ -1519,13 +1402,6 @@ private theorem hasWeightedApproximateTangentSpaceAt_of_density_tendsto : ∀ (n
   rw [setIntegral_blowUpMap_weighted_split n N M Γ θ x f r hr hM hΓ hΓfin hθ]
   ring
 
-
-
-
-
-
-
-
 private theorem hasLineDerivAt_of_comp_differentiableAt_locallyLipschitzOn : ∀ (n N p : ℕ)
     (U : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin p)) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (u : EuclideanSpace ℝ (Fin n)), IsOpen U →
     LocallyLipschitzOn U f → ψ u ∈ U → DifferentiableAt ℝ ψ u → DifferentiableAt ℝ (f ∘ ψ) u →
@@ -1551,13 +1427,6 @@ private theorem hasLineDerivAt_of_comp_differentiableAt_locallyLipschitzOn : ∀
   simp only [Function.comp_apply]
   abel
 
-
-
-
-
-
-
-
 private theorem ae_differentiableAt_comp_hasLineDerivAt : ∀ (n N p : ℕ) (U : Set (EuclideanSpace ℝ (Fin N)))
     (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin p)) (V : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)), IsOpen U → LocallyLipschitzOn U f →
     IsOpen V → ContDiffOn ℝ 1 ψ V →
@@ -1580,17 +1449,6 @@ private theorem ae_differentiableAt_comp_hasLineDerivAt : ∀ (n N p : ℕ) (U :
   have hdiff : DifferentiableAt ℝ (f ∘ ψ) u := hu ⟨huV, huU⟩
   exact ⟨hdiff, hasLineDerivAt_of_comp_differentiableAt_locallyLipschitzOn n N p U f ψ u hU hf
     huU ((hψ.contDiffAt (hV.mem_nhds huV)).differentiableAt one_ne_zero) hdiff⟩
-
-
-
-
-
-
-
-
-
-
-
 
 theorem ae_hasWeightedApproximateTangentSpaceAt_and_hasLineDerivAt_chart : ∀ (n ℓ p : ℕ) (M U : Set (EuclideanSpace ℝ (Fin (n + ℓ))))
     (θ : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ) (f : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin p)) (V : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))),
@@ -1660,7 +1518,5 @@ theorem ae_hasWeightedApproximateTangentSpaceAt_and_hasLineDerivAt_chart : ∀ (
     exact hu i hi hui huM
   filter_upwards [hA, hBC] with u hAu hBCu huV huM
   exact ⟨hAu huV huM, hBCu huV (hMU huM)⟩
-
-
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable

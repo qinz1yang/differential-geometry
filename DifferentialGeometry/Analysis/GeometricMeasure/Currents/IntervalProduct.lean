@@ -55,14 +55,6 @@ private theorem blowup_setIntegral :
   rw [hc] at h
   rw [← h, inv_mul_cancel_left₀ (pow_ne_zero n hr.ne')]
 
-
-
-
-
-
-
-
-
 theorem hausdorffMeasure_restrict_preimage_eq_map : ∀ (P m : ℕ) (A : Set (EuclideanSpace ℝ (Fin P))), (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (∀ g : EuclideanSpace ℝ (Fin (P + 1)) → ℝ≥0∞, Measurable g → ∫⁻ y in {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A}, g y ∂(μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) = ∫⁻ s : ℝ, ∫⁻ x in A, g ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A)) := by
   intro P m A hfin hPF
   have : IsFiniteMeasureOnCompacts ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A) :=
@@ -80,11 +72,6 @@ theorem hausdorffMeasure_restrict_preimage_eq_map : ∀ (P m : ℕ) (A : Set (Eu
   refine lintegral_congr fun s => ?_
   rw [← lintegral_indicator_one (measurable_prodMk_left (hΦ hB))]
   rfl
-
-
-
-
-
 
 private theorem slab_restrict_eq_map :
     ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) →
@@ -138,13 +125,6 @@ private theorem slab_restrict_eq_map :
   rw [hslab, ← Measure.restrict_restrict hO, hMP A hA hArect hAfin, Measure.restrict_map hΦ hO,
     hpre, ← Measure.prod_restrict, Measure.restrict_univ]
 
-
-
-
-
-
-
-
 private theorem slab_transfer : ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (∀ f : EuclideanSpace ℝ (Fin P) → ℝ, IntegrableOn f A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → IntegrableOn (fun y : EuclideanSpace ℝ (Fin (P + 1)) => f ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)))) {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1} (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1))))) ∧ ∀ g : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) m, AEStronglyMeasurable g ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A) → AEStronglyMeasurable (fun y : EuclideanSpace ℝ (Fin (P + 1)) => g ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)))) ((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1}) := by
   intro P m hMP A hA hArect hAfin
   have hD := slab_restrict_eq_map P m hMP A hA hArect hAfin
@@ -191,15 +171,6 @@ private theorem slab_transfer : ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace �
     refine (hg.comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_snd).congr
       (Eventually.of_forall fun p => ?_)
     simp only [Function.comp_apply, hπΦ]
-
-
-
-
-
-
-
-
-
 
 private theorem interval_product_slice_formula : ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) m) (ξ' : EuclideanSpace ℝ (Fin (P + 1)) → NVector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)), IsRectifiableTriple (univ : Set (EuclideanSpace ℝ (Fin P))) m M θ ξ → (∀ x ∈ M, 1 ≤ θ x) → (∀ (s : ℝ) (x : EuclideanSpace ℝ (Fin P)) (α : Covector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) (β : Covector (EuclideanSpace ℝ (Fin P)) m), (∀ v : Fin m → EuclideanSpace ℝ (Fin P), β v = α (Fin.cons (EuclideanSpace.single 0 1) fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (v i))))) → ξ' ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) α = ξ x β) → ∀ (η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) (φ : ℝ → EuclideanForm (EuclideanSpace ℝ (Fin P)) m), IntegrableOn (fun y : EuclideanSpace ℝ (Fin (P + 1)) => θ ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y))) * ξ' y (η y)) {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1} (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) → (∀ s ∈ Icc (0 : ℝ) 1, ∀ (x : EuclideanSpace ℝ (Fin P)) (v : Fin m → EuclideanSpace ℝ (Fin P)), φ s x v = η ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) (Fin.cons (EuclideanSpace.single 0 1) fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (v i))))) → rectifiableCurrentIntegral (m + 1) {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1} (fun y : EuclideanSpace ℝ (Fin (P + 1)) => θ ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)))) ξ' η = ∫ s in (0 : ℝ)..1, rectifiableCurrentIntegral m M θ ξ (φ s) := by
   intro P m hMP M θ ξ ξ' hT hθ1 hchar η φ hint hφ
@@ -281,10 +252,6 @@ private theorem interval_product_slice_formula : ∀ (P m : ℕ), (∀ A : Set (
     rw [hchar s x _ _ (fun v => hφ s (Ioo_subset_Icc_self hs) x v)]
   · exact hint'
 
-
-
-
-
 private theorem cylinder_nullMeasurableSet :
     ∀ (P m : ℕ), (∀ N : Set (EuclideanSpace ℝ (Fin P)), (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) N = 0 →
       (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) {y | (EuclideanSpace.equiv (Fin P) ℝ).symm
@@ -306,10 +273,6 @@ private theorem cylinder_nullMeasurableSet :
     rw [Measure.map_apply hπm hs]
     exact hNT s hs0
   exact hM.preimage hq
-
-
-
-
 
 private theorem cylinder_countablyRectifiable : ∀ (P m : ℕ), (∀ N : Set (EuclideanSpace ℝ (Fin P)), (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) N = 0 → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ N} = 0) → ∀ M : Set (EuclideanSpace ℝ (Fin P)), CountablyRectifiable m M → CountablyRectifiable (m + 1) {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M} := by
   intro P m hNT M hM
@@ -367,9 +330,6 @@ private theorem cylinder_countablyRectifiable : ∀ (P m : ℕ), (∀ N : Set (E
       simp only [ContinuousLinearEquiv.apply_symm_apply, Fin.cons_self_tail,
         ContinuousLinearEquiv.symm_apply_apply]
 
-
-
-
 private theorem product_frame_orthonormal :
     ∀ (P m : ℕ) (τ : Fin m → EuclideanSpace ℝ (Fin P)), Orthonormal ℝ τ →
       Orthonormal ℝ (Fin.cons (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1)))
@@ -401,12 +361,6 @@ private theorem product_frame_orthonormal :
     simp [Fin.succ_ne_zero i]
   · simp only [Fin.cons_succ, hinner, zero_mul, zero_add, Fin.succ_inj]
     exact hτ i j
-
-
-
-
-
-
 
 private theorem product_tangent_plane :
     ∀ (P m : ℕ) (τ : Fin m → EuclideanSpace ℝ (Fin P)), Orthonormal ℝ τ → Orthonormal ℝ (Fin.cons (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1))) (fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (τ i)))) : Fin (m + 1) → EuclideanSpace ℝ (Fin (P + 1))) ∧ Module.finrank ℝ (Submodule.span ℝ (range (Fin.cons (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1))) (fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (τ i)))) : Fin (m + 1) → EuclideanSpace ℝ (Fin (P + 1))))) = m + 1 ∧ ((Submodule.span ℝ (range (Fin.cons (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1))) (fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (τ i)))) : Fin (m + 1) → EuclideanSpace ℝ (Fin (P + 1)))) : Submodule ℝ (EuclideanSpace ℝ (Fin (P + 1)))) : Set (EuclideanSpace ℝ (Fin (P + 1)))) = {z : EuclideanSpace ℝ (Fin (P + 1)) | ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ z))) ∈ Submodule.span ℝ (range τ)} := by
@@ -502,14 +456,6 @@ private theorem product_tangent_plane :
     rw [hspan]
     rfl
 
-
-
-
-
-
-
-
-
 private theorem product_plane_fubini :
     ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ τ : Fin m → EuclideanSpace ℝ (Fin P), Orthonormal ℝ τ → ∀ f : EuclideanSpace ℝ (Fin (P + 1)) → ℝ, Continuous f → HasCompactSupport f → ∫ z in {z : EuclideanSpace ℝ (Fin (P + 1)) | ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ z))) ∈ Submodule.span ℝ (range τ)}, f z ∂(μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) = ∫ σ : ℝ, ∫ w in (Submodule.span ℝ (range τ) : Set (EuclideanSpace ℝ (Fin P))), f ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons σ (EuclideanSpace.equiv (Fin P) ℝ w))) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) := by
   intro P m hMP τ hτ f hfc hfcs
@@ -576,12 +522,6 @@ private theorem product_plane_fubini :
   change ∫ z, f z ∂((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {z | π z ∈ T}) = _
   rw [hMPT, hemb.integral_map, integral_prod _ hint]
 
-
-
-
-
-
-
 private theorem product_weighted_measure :
     ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ M : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet M (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m M → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (M ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2)))) (((volume : Measure ℝ).restrict (Ioo (0 : ℝ) 1)).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict M)) := by
   intro P m hMP M hMmeas hMrect hMfin
@@ -613,12 +553,6 @@ private theorem product_weighted_measure :
       exact hMfin K hK⟩
   rw [hset, ← Measure.restrict_restrict hO, hMP M hMmeas hMrect hMfin,
     Measure.restrict_map hΦc.measurable hO, hpre, ← Measure.prod_restrict, Measure.restrict_univ]
-
-
-
-
-
-
 
 private theorem product_blowup_mass_bound :
     ∀ (P m : ℕ) (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (x : EuclideanSpace ℝ (Fin P)) (T : Submodule ℝ (EuclideanSpace ℝ (Fin P))), NullMeasurableSet M (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → (∀ z ∈ M, 0 ≤ θ z) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → IntegrableOn θ (M ∩ K) (μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) → HasWeightedApproximateTangentSpaceAt m M θ x T → ∀ R : ℝ, ∃ B : ℝ, ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ (C : ℝ) (g : EuclideanSpace ℝ (Fin P) → ℝ), (∀ w, |g w| ≤ C) → (∀ w, R < ‖w‖ → g w = 0) → |∫ w in blowUp x r '' M, g w * θ (x + r • w) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))| ≤ C * B := by
@@ -717,13 +651,6 @@ private theorem product_blowup_mass_bound :
         ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) := by rw [hb]; ring
     _ ≤ C * (θ x * ∫ y in (T : Set (EuclideanSpace ℝ (Fin P))), g₀ y ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) + 1) :=
         mul_le_mul_of_nonneg_left hrB.le hC
-
-
-
-
-
-
-
 
 private theorem product_blowup_slice_identity :
     ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (x : EuclideanSpace ℝ (Fin P)) (s₀ : ℝ), NullMeasurableSet M (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m M → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (M ∩ K) < ∞) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → IntegrableOn θ (M ∩ K) (μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) → ∀ f : EuclideanSpace ℝ (Fin (P + 1)) → ℝ, Continuous f → HasCompactSupport f → ∀ r : ℝ, 0 < r → ∫ z in blowUp ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s₀ (EuclideanSpace.equiv (Fin P) ℝ x))) r '' {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1}, f z * θ ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ (((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s₀ (EuclideanSpace.equiv (Fin P) ℝ x))) + r • z)))) ∂(μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) = ∫ σ : ℝ, (Ioc (-s₀ / r) ((1 - s₀) / r)).indicator (fun σ : ℝ => ∫ w in blowUp x r '' M, f ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons σ (EuclideanSpace.equiv (Fin P) ℝ w))) * θ (x + r • w) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) σ := by
@@ -888,11 +815,6 @@ private theorem product_blowup_slice_identity :
   have hrm : (r ^ (m + 1))⁻¹ = (r ^ m)⁻¹ * r⁻¹ := by rw [pow_succ, mul_inv]
   rw [hrm, mul_assoc, ← hsub', ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero m hr.ne'), one_mul]
 
-
-
-
-
-
 private theorem product_blowup_slice_continuous :
     ∀ (P m : ℕ) (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (x : EuclideanSpace ℝ (Fin P)), (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → IntegrableOn θ (M ∩ K) (μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) → ∀ f : EuclideanSpace ℝ (Fin (P + 1)) → ℝ, Continuous f → HasCompactSupport f → ∀ r : ℝ, 0 < r → Continuous (fun σ : ℝ => ∫ w in blowUp x r '' M, f ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons σ (EuclideanSpace.equiv (Fin P) ℝ w))) * θ (x + r • w) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) := by
   intro P m M θ x hθint f hfc hfcs r hr
@@ -961,14 +883,6 @@ private theorem product_blowup_slice_continuous :
       (Filter.Eventually.of_forall fun u => by simp [Real.norm_eq_abs])
   · refine Filter.Eventually.of_forall fun u => ?_
     exact (hfc.comp (hΦc.comp (continuous_id.prodMk continuous_const))).mul continuous_const
-
-
-
-
-
-
-
-
 
 private theorem product_weighted_tangent :
     ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (x : EuclideanSpace ℝ (Fin P)) (τ : Fin m → EuclideanSpace ℝ (Fin P)) (s₀ : ℝ), NullMeasurableSet M (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m M → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (M ∩ K) < ∞) → (∀ z ∈ M, 0 ≤ θ z) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → IntegrableOn θ (M ∩ K) (μHE[m] : Measure (EuclideanSpace ℝ (Fin P)))) → Orthonormal ℝ τ → HasWeightedApproximateTangentSpaceAt m M θ x (Submodule.span ℝ (range τ)) → s₀ ∈ Ioo (0 : ℝ) 1 → HasWeightedApproximateTangentSpaceAt (m + 1) {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1} (fun y : EuclideanSpace ℝ (Fin (P + 1)) => θ ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)))) ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s₀ (EuclideanSpace.equiv (Fin P) ℝ x))) (Submodule.span ℝ (range (Fin.cons (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1))) (fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (τ i)))) : Fin (m + 1) → EuclideanSpace ℝ (Fin (P + 1))))) := by
@@ -1058,13 +972,6 @@ private theorem product_weighted_tangent :
     filter_upwards [hmem] with r hr
     refine Eq.symm ?_
     exact indicator_of_mem hr _
-
-
-
-
-
-
-
 
 private theorem interval_product_triple : ∀ (P m : ℕ), (∀ A : Set (EuclideanSpace ℝ (Fin P)), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))).restrict {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A} = Measure.map (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2))) ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A))) → ∀ (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) m), IsRectifiableTriple (univ : Set (EuclideanSpace ℝ (Fin P))) m M θ ξ → (∀ x ∈ M, 1 ≤ θ x) → ∃ ξ' : EuclideanSpace ℝ (Fin (P + 1)) → NVector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1), IsRectifiableTriple (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) (m + 1) {y : EuclideanSpace ℝ (Fin (P + 1)) | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ M ∧ EuclideanSpace.equiv (Fin (P + 1)) ℝ y 0 ∈ Ioo (0 : ℝ) 1} (fun y : EuclideanSpace ℝ (Fin (P + 1)) => θ ((EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)))) ξ' ∧ ∀ (s : ℝ) (x : EuclideanSpace ℝ (Fin P)) (α : Covector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) (β : Covector (EuclideanSpace ℝ (Fin P)) m), (∀ v : Fin m → EuclideanSpace ℝ (Fin P), β v = α (Fin.cons (EuclideanSpace.single 0 1) fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (v i))))) → ξ' ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) α = ξ x β := by
   intro P m hMP M θ ξ hT hθ1
@@ -1189,13 +1096,6 @@ private theorem interval_product_triple : ∀ (P m : ℕ), (∀ A : Set (Euclide
       rw [h, hsimple]
     · right
       rw [h, ContinuousLinearMap.neg_comp, hsimple]
-
-
-
-
-
-
-
 
 theorem hausdorffMeasure_cylinder_null : ∀ (P m : ℕ) (N : Set (EuclideanSpace ℝ (Fin P))), (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) N = 0 → (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ N} = 0 := by
   intro P m N hN
@@ -1753,11 +1653,6 @@ private theorem rectifiable_injective_pieces : ∀ (P m : ℕ) (A : Set (Euclide
       obtain ⟨p, hp⟩ := mem_iUnion.1 hxG
       exact hxU (mem_iUnion.2 ⟨p, hxA, hp⟩)
 
-
-
-
-
-
 private theorem cylinder_lift_gram_det : ∀ (P m : ℕ) (G : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin P)) (Gt : EuclideanSpace ℝ (Fin (m + 1)) → EuclideanSpace ℝ (Fin (P + 1))) (w : EuclideanSpace ℝ (Fin (m + 1))) (b : EuclideanSpace ℝ (Fin m)), (∀ v : EuclideanSpace ℝ (Fin (m + 1)), Gt v = (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons (EuclideanSpace.equiv (Fin (m + 1)) ℝ v 0) (EuclideanSpace.equiv (Fin P) ℝ (G ((EuclideanSpace.equiv (Fin m) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (m + 1)) ℝ v))))))) → b = (EuclideanSpace.equiv (Fin m) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (m + 1)) ℝ w)) → DifferentiableAt ℝ G b → (Matrix.of fun i j : Fin (m + 1) => inner ℝ (fderiv ℝ Gt w (EuclideanSpace.single i 1)) (fderiv ℝ Gt w (EuclideanSpace.single j 1))).det = (Matrix.of fun i j : Fin m => inner ℝ (fderiv ℝ G b (EuclideanSpace.single i 1)) (fderiv ℝ G b (EuclideanSpace.single j 1))).det := by
   intro P m G Gt w b hGt hb hd
   let Λ : (ℝ × EuclideanSpace ℝ (Fin P)) →L[ℝ] EuclideanSpace ℝ (Fin (P + 1)) := LinearMap.toContinuousLinearMap
@@ -1837,15 +1732,6 @@ private theorem cylinder_lift_gram_det : ∀ (P m : ℕ) (G : EuclideanSpace ℝ
   simp only [Matrix.submatrix_apply, Matrix.of_apply]
   rw [hentry, hpr0_succ, hpr0_succ, htl_succ, htl_succ]
   ring
-
-
-
-
-
-
-
-
-
 
 theorem hausdorffMeasure_piece_product :
     ∀ (P m : ℕ) (G : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin P)) (K : ℝ≥0) (B : Set (EuclideanSpace ℝ (Fin m))), LipschitzWith K G →
@@ -2555,16 +2441,6 @@ theorem hausdorffMeasure_piece_product :
       lintegral_prod H hHm.aemeasurable]
     exact lintegral_congr fun s => hinner s
 
-
-
-
-
-
-
-
-
-
-
 theorem hausdorffMeasure_product_formula : ∀ (P m : ℕ) (A : Set (EuclideanSpace ℝ (Fin P))), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → ∀ g : EuclideanSpace ℝ (Fin (P + 1)) → ℝ≥0∞, Measurable g → ∫⁻ y in {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A}, g y ∂(μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) = ∫⁻ s : ℝ, ∫⁻ x in A, g ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) := by
   intro P m A hA hrect _hfin g hg
   set pr : EuclideanSpace ℝ (Fin (P + 1)) → EuclideanSpace ℝ (Fin P) := fun y =>
@@ -2604,13 +2480,6 @@ theorem hausdorffMeasure_product_formula : ∀ (P m : ℕ) (A : Set (EuclideanSp
     lintegral_iUnion (fun p => hpr (hGBm p)) (fun p q hpq => (hdisj hpq).preimage pr),
     lintegral_congr hR, lintegral_tsum fun p => (hpiece p).1.aemeasurable]
   exact tsum_congr fun p => (hpiece p).2
-
-
-
-
-
-
-
 
 theorem interval_product_integer_multiplicity : ∀ (P m : ℕ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) m), CurrentOn.IsIntegerMultiplicity X → ∃ Z : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) (m + 1), CurrentOn.IsIntegerMultiplicity Z ∧ ∀ (η : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) (m + 1)) (φ : ℝ → TestFormOn (univ : Set (EuclideanSpace ℝ (Fin P))) m), (∀ s ∈ Icc (0 : ℝ) 1, ∀ (x : EuclideanSpace ℝ (Fin P)) (v : Fin m → EuclideanSpace ℝ (Fin P)), (φ s : EuclideanForm (EuclideanSpace ℝ (Fin P)) m) x v = (η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) (Fin.cons (EuclideanSpace.single 0 1) fun i => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (v i))))) → Z η = ∫ s in (0 : ℝ)..1, X (φ s) := by
   intro P m X hX

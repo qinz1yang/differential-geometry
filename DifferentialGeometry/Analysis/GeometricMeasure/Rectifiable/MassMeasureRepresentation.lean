@@ -27,10 +27,6 @@ private theorem ae_toOuterMeasure_caratheodory_iff {X : Type*} [TopologicalSpace
   simp only [ae_iff, (isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure_apply_all,
     Measure.toOuterMeasure_apply]
 
-
-
-
-
 private theorem mass_measure_abs_covector_apply_le :
     ∀ (P n : ℕ) (φ : Covector (EuclideanSpace ℝ (Fin P)) n) (v : Fin n → EuclideanSpace ℝ (Fin P)), |φ v| ≤
       (∑ β : IncreasingMultiIndex n P,
@@ -46,8 +42,6 @@ private theorem mass_measure_abs_covector_apply_le :
   exact (mul_le_mul_of_nonneg_right
     (abs_euclideanCovectorCoordinate_le_covectorEuclideanNorm P n φ β) (abs_nonneg _)).trans_eq
     (mul_comm _ _)
-
-
 
 private theorem mass_measure_abs_nvector_apply_le :
     ∀ (P n : ℕ) (w : NVector (EuclideanSpace ℝ (Fin P)) n) (θ : Covector (EuclideanSpace ℝ (Fin P)) n),
@@ -68,8 +62,6 @@ private theorem mass_measure_abs_nvector_apply_le :
   rw [abs_mul]
   exact mul_le_of_le_one_right (abs_nonneg _) (hcoord β)
 
-
-
 private theorem mass_measure_exists_testForm_smul :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (f : EuclideanSpace ℝ (Fin P) → ℝ) (θ : Covector (EuclideanSpace ℝ (Fin P)) n),
       ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f → HasCompactSupport f → tsupport f ⊆ U →
@@ -77,8 +69,6 @@ private theorem mass_measure_exists_testForm_smul :
   intro P n U f θ hf hcf hsf
   exact ⟨⟨fun x => f x • θ, ⟨⟨hf.smul contDiff_const, hcf.smul_right⟩,
     (tsupport_smul_subset_left f fun _ => θ).trans hsf⟩⟩, fun _ => rfl⟩
-
-
 
 private theorem mass_measure_abs_apply_le_mul_measure_diff :
     ∀ (P n : ℕ) (U W K : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U n) (μ : Measure (EuclideanSpace ℝ (Fin P)))
@@ -112,9 +102,6 @@ private theorem mass_measure_abs_apply_le_mul_measure_diff :
       ≤ ∫ x, (W \ K).indicator (fun _ => c * c') x ∂μ := norm_integral_le_of_norm_le hG hbound
     _ = c * c' * (μ (W \ K)).toReal := by
       rw [integral_indicator_const _ hA, measureReal_def, smul_eq_mul, mul_comm]
-
-
-
 
 private theorem mass_measure_abs_apply_top_form_le :
     ∀ (P m : ℕ) (U W K : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U (m + 1)) (μ : Measure (EuclideanSpace ℝ (Fin P)))
@@ -193,10 +180,6 @@ private theorem mass_measure_abs_apply_top_form_le :
   calc |T ζ| ≤ |T φ₁| + |T (ζ - φ₁)| := by rw [hsplit]; exact abs_add_le _ _
     _ ≤ c * c' * (μ (W \ K)).toReal + ε := by linarith
 
-
-
-
-
 private theorem potential_estimate_integral_eq_polar :
     ∀ (m : ℕ) (g : EuclideanSpace ℝ (Fin (m + 1)) → ℝ), Integrable g → ∫ x, g x =
       ∫ θ : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1, (∫ r in Ioi (0 : ℝ), r ^ m * g (r • (θ : EuclideanSpace ℝ (Fin (m + 1)))))
@@ -240,11 +223,6 @@ private theorem potential_estimate_integral_eq_polar :
   · rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_nonneg hx.out.le _), smul_eq_mul]
   · exact (measurable_subtype_coe.pow_const _).real_toNNReal
 
-
-
-
-
-
 private theorem potential_estimate_inv_norm_pow_ball :
     ∀ (m : ℕ) (ρ : ℝ), 0 < ρ → IntegrableOn (fun t : EuclideanSpace ℝ (Fin (m + 1)) => (‖t‖ ^ m)⁻¹) (ball (0 : EuclideanSpace ℝ (Fin (m + 1))) ρ) ∧ ∫ t in ball (0 : EuclideanSpace ℝ (Fin (m + 1))) ρ, (‖t‖ ^ m)⁻¹ = ((m : ℝ) + 1) * (volume (ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1)).toReal * ρ := by
   intro m ρ hρ
@@ -275,12 +253,6 @@ private theorem potential_estimate_inv_norm_pow_ball :
       finrank_euclideanSpace_fin, measureReal_def, smul_eq_mul, nsmul_eq_mul]
     push_cast
     ring
-
-
-
-
-
-
 
 private theorem potential_estimate_inv_norm_pow_set_bound : ∀ (m : ℕ) (S : Set (EuclideanSpace ℝ (Fin (m + 1)))), MeasurableSet S → volume S ≠ ⊤ → IntegrableOn (fun t : EuclideanSpace ℝ (Fin (m + 1)) => (‖t‖ ^ m)⁻¹) S ∧ ∫ t in S, (‖t‖ ^ m)⁻¹ ≤ ((m : ℝ) + 2) * (volume (ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1)).toReal ^ ((m : ℝ) / ((m : ℝ) + 1)) * (volume S).toReal ^ ((1 : ℝ) / ((m : ℝ) + 1)) := by
   intro m S hS hSfin
@@ -358,11 +330,6 @@ private theorem potential_estimate_inv_norm_pow_set_bound : ∀ (m : ℕ) (S : S
       _ = ((m : ℝ) + 2) * ω ^ ((m : ℝ) / ((m : ℝ) + 1)) * L ^ p := by
         rw [hωρ, mul_assoc]
 
-
-
-
-
-
 private theorem potential_estimate_kernel_locallyIntegrable : ∀ (m : ℕ) (j : Fin (m + 1)) (c : ℝ), LocallyIntegrable (fun t : EuclideanSpace ℝ (Fin (m + 1)) => t j / (c * ‖t‖ ^ (m + 1))) := by
   intro m j c
   have hmeas : Measurable fun t : EuclideanSpace ℝ (Fin (m + 1)) => t j / (c * ‖t‖ ^ (m + 1)) := by fun_prop
@@ -386,12 +353,6 @@ private theorem potential_estimate_kernel_locallyIntegrable : ∀ (m : ℕ) (j :
   exact ((potential_estimate_inv_norm_pow_ball m (‖x‖ + 1) (by positivity)).1.const_mul |c|⁻¹).mono'
     hmeas.aestronglyMeasurable (ae_of_all _ hbound)
 
-
-
-
-
-
-
 private theorem potential_estimate_convolution_contDiff_fderiv :
     ∀ (n : ℕ) (K a : EuclideanSpace ℝ (Fin n) → ℝ), LocallyIntegrable K → ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) a →
       HasCompactSupport a → ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun y => ∫ t, K t * a (y - t)) ∧
@@ -408,10 +369,6 @@ private theorem potential_estimate_convolution_contDiff_fderiv :
   · rw [hψ, (hsupp.hasFDerivAt_convolution_right _ hK ha1 y).fderiv,
       convolution_precompR_apply _ hK (hsupp.fderiv (𝕜 := ℝ)) hDa]
     rfl
-
-
-
-
 
 private theorem potential_estimate_ray_ftc :
     ∀ (n : ℕ) (a : EuclideanSpace ℝ (Fin n) → ℝ), ContDiff ℝ 1 a → HasCompactSupport a → ∀ y θ : EuclideanSpace ℝ (Fin n), θ ≠ 0 →
@@ -431,12 +388,6 @@ private theorem potential_estimate_ray_ftc :
   have key := HasCompactSupport.integral_Ioi_deriv_eq hh hhsupp 0
   simp_rw [hderiv, integral_neg, zero_smul, sub_zero] at key
   exact neg_injective key
-
-
-
-
-
-
 
 private theorem potential_estimate_kernel_representation : ∀ (m : ℕ) (a : EuclideanSpace ℝ (Fin (m + 1)) → ℝ), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) a → HasCompactSupport a → ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ∑ j : Fin (m + 1), ∫ t, t j / (((m : ℝ) + 1) * (volume (ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1)).toReal * ‖t‖ ^ (m + 1)) * fderiv ℝ a (y - t) (EuclideanSpace.single j (1 : ℝ)) = a y := by
   intro m a ha hca y
@@ -485,12 +436,6 @@ private theorem potential_estimate_kernel_representation : ∀ (m : ℕ) (a : Eu
   rw [integral_congr_ae (Eventually.of_forall hray), integral_const, smul_eq_mul,
     Measure.toSphere_real_apply_univ, finrank_euclideanSpace_fin, measureReal_def, ← hω,
     show ((m + 1 : ℕ) : ℝ) * ω = c by rw [hc]; push_cast; ring, mul_div_cancel₀ _ hc_pos.ne']
-
-
-
-
-
-
 
 private theorem potential_estimate_kernel_sup_bound : ∀ m : ℕ, ∃ C : ℝ, ∀ a : EuclideanSpace ℝ (Fin (m + 1)) → ℝ, HasCompactSupport a → ∀ M : ℝ, (∀ y, |a y| ≤ M) → ∀ (j : Fin (m + 1)) (y : EuclideanSpace ℝ (Fin (m + 1))), |∫ t, t j / (((m : ℝ) + 1) * (volume (ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1)).toReal * ‖t‖ ^ (m + 1)) * a (y - t)| ≤ C * M * ((volume (tsupport a)).toReal) ^ ((1 : ℝ) / ((m : ℝ) + 1)) := by
   intro m
@@ -552,12 +497,6 @@ private theorem potential_estimate_kernel_sup_bound : ∀ m : ℕ, ∃ C : ℝ, 
           (volume S).toReal ^ ((1 : ℝ) / ((m : ℝ) + 1)) := by
         ring
 
-
-
-
-
-
-
 private theorem potential_estimate : ∀ m : ℕ, ∃ C : ℝ, ∀ a : EuclideanSpace ℝ (Fin (m + 1)) → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) a → HasCompactSupport a → ∀ M : ℝ, (∀ y, |a y| ≤ M) → ∃ ψ : Fin (m + 1) → EuclideanSpace ℝ (Fin (m + 1)) → ℝ, (∀ j, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ψ j)) ∧ (∀ y, ∑ j : Fin (m + 1), fderiv ℝ (ψ j) y (EuclideanSpace.single j (1 : ℝ)) = a y) ∧ ∀ j y, |ψ j y| ≤ C * M * ((volume (tsupport a)).toReal) ^ ((1 : ℝ) / ((m : ℝ) + 1)) := by
   have hli := @potential_estimate_kernel_locallyIntegrable
   have hconv := @potential_estimate_convolution_contDiff_fderiv
@@ -574,7 +513,6 @@ private theorem potential_estimate : ∀ m : ℕ, ∃ C : ℝ, ∀ a : Euclidean
       ‖t‖ ^ (m + 1)) * a (y - t), fun j => (hψ j).1, fun y => ?_, fun j y => hC a hca M hM j y⟩
   rw [← hrep m a ha hca y]
   exact Finset.sum_congr rfl fun j _ => ((hψ j).2 y (EuclideanSpace.single j 1)).2
-
 
 private theorem potential_form_wedge_cons_isLinearMap :
     ∀ (P m : ℕ) (β : Fin m → (EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ)), IsLinearMap ℝ (fun γ : EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ =>
@@ -593,8 +531,6 @@ private theorem potential_form_wedge_cons_isLinearMap :
     congr 1
     ext v w
     simp [mul_smul]
-
-
 
 private theorem potential_form_wedge_cons_succAbove_sign :
     ∀ (P m : ℕ) (l : Fin (m + 1) → (EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ)) (j : Fin (m + 1)),
@@ -622,9 +558,6 @@ private theorem potential_form_wedge_cons_succAbove_sign :
     funext b
     simp [hk]
 
-
-
-
 private theorem potential_form_extDeriv_sum_smul_wedge : ∀ (P m : ℕ) (ι : Type) [Fintype ι] (g : ι → EuclideanSpace ℝ (Fin P) → ℝ) (β : ι → Fin m → (EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ)) (x : EuclideanSpace ℝ (Fin P)), (∀ j, DifferentiableAt ℝ (g j) x) → extDeriv (fun z => ∑ j : ι, g j z • wedgeCovectors m (β j)) x = ∑ j : ι, wedgeCovectors (m + 1) (Fin.cons (fderiv ℝ (g j) x) (β j) : Fin (m + 1) → (EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ)) := by
   intro P m ι _ g β x hg
   have hD : HasFDerivAt (fun z => ∑ j : ι, g j z • wedgeCovectors m (β j))
@@ -634,10 +567,6 @@ private theorem potential_form_extDeriv_sum_smul_wedge : ∀ (P m : ℕ) (ι : T
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [ContinuousAlternatingMap.alternatizeUncurryFinCLM_apply, wedgeCovectors, Fin.cons_zero,
     Fin.tail_cons]
-
-
-
-
 
 private theorem potential_form_wedge_cons_comp_succAbove :
     ∀ (P m : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1))) (ℓ : EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ] ℝ) (j : Fin (m + 1)),
@@ -674,10 +603,6 @@ private theorem potential_form_wedge_cons_comp_succAbove :
           wedgeCovectors (m + 1) lam := by
         rw [hΛ, hj, smul_smul, mul_comm]
 
-
-
-
-
 private theorem extDeriv_potential_form :
     ∀ (P m : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1))) (f : EuclideanSpace ℝ (Fin P) → ℝ)
       (ψ : Fin (m + 1) → EuclideanSpace ℝ (Fin (m + 1)) → ℝ) (x : EuclideanSpace ℝ (Fin P)),
@@ -713,9 +638,6 @@ private theorem extDeriv_potential_form :
   congr 2
   linear_combination (f x * fderiv ℝ (ψ j) (L x) (EuclideanSpace.single j (1 : ℝ))) * hsq
 
-
-
-
 private theorem abs_apply_le_opNorm_mul_massOn :
     ∀ (P n : ℕ) (U W : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U n) (ω : TestFormOn U n) (B C : ℝ),
       0 ≤ B → T.massOn W ≤ ENNReal.ofReal B → tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) ⊆ W →
@@ -739,9 +661,6 @@ private theorem abs_apply_le_opNorm_mul_massOn :
         abs_apply_le_of_massOn_le P n U W T ω B _ hB hM hW hE
     _ = (P : ℝ) ^ n * B * C := by ring
 
-
-
-
 theorem current_apply_eq_zero_of_lt_degree :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (X : CurrentOn U n), P < n →
       ∀ ω : TestFormOn U n, X ω = 0 := by
@@ -757,16 +676,6 @@ theorem current_apply_eq_zero_of_lt_degree :
     exact absurd hle (Nat.not_le.2 hPn)
   change X.toAlgebraicCurrent ω = 0
   rw [hω, map_zero]
-
-
-
-
-
-
-
-
-
-
 
 private theorem pullback_top_form_bound :
     ∀ (P m : ℕ) (U W : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U (m + 1)), W ⊆ U →
@@ -884,12 +793,6 @@ private theorem pullback_top_form_bound :
       rw [hR]
       ring
 
-
-
-
-
-
-
 theorem pairing_wedge_kronecker : ∀ (P n : ℕ) (I : IncreasingMultiIndex n P), euclideanCovectorCoordinate (wedgeCovectors n (fun j => EuclideanSpace.proj (I j))) I = 1 ∧ ∀ J : IncreasingMultiIndex n P, J ≠ I → euclideanCovectorCoordinate (wedgeCovectors n (fun j => EuclideanSpace.proj (I j))) J = 0 := by
   intro P n I
   have hdet : ∀ J : IncreasingMultiIndex n P,
@@ -918,11 +821,6 @@ theorem pairing_wedge_kronecker : ∀ (P n : ℕ) (I : IncreasingMultiIndex n P)
     rw [hdet]
     exact Matrix.det_eq_zero_of_row_eq_zero i fun j => by simp [hi j]
 
-
-
-
-
-
 theorem pairing_covector_ext : ∀ (P n : ℕ) (α β : Covector (EuclideanSpace ℝ (Fin P)) n), (∀ I : IncreasingMultiIndex n P, euclideanCovectorCoordinate α I = euclideanCovectorCoordinate β I) → α = β := by
   intro P n α β h
   apply ContinuousAlternatingMap.toAlternatingMap_injective
@@ -938,13 +836,6 @@ theorem pairing_covector_ext : ∀ (P n : ℕ) (α β : Covector (EuclideanSpace
   rw [he, AlternatingMap.map_perm, AlternatingMap.map_perm]
   congr 1
   exact h I
-
-
-
-
-
-
-
 
 private theorem covector_rotated_expansion : ∀ (P n : ℕ) (Q : EuclideanSpace ℝ (Fin P) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin P)) (φ : Covector (EuclideanSpace ℝ (Fin P)) n), φ = ∑ α : IncreasingMultiIndex n P, φ (fun i => Q.symm (EuclideanSpace.single (α i) (1 : ℝ))) • wedgeCovectors n (fun i => (EuclideanSpace.proj (α i) : EuclideanSpace ℝ (Fin P) →L[ℝ] ℝ).comp (Q : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin P))) := by
   intro P n Q φ
@@ -970,11 +861,6 @@ private theorem covector_rotated_expansion : ∀ (P n : ℕ) (Q : EuclideanSpace
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [map_smul, compContinuousLinearMapCLM_wedgeCovectors]
 
-
-
-
-
-
 private theorem null_compact_cutoff : ∀ (N : ℕ) (F : Set (EuclideanSpace ℝ (Fin N))), IsCompact F → (volume : Measure (EuclideanSpace ℝ (Fin N))) F = 0 → ∀ δ : ℝ, 0 < δ → ∃ b : EuclideanSpace ℝ (Fin N) → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) b ∧ HasCompactSupport b ∧ (∀ y, 0 ≤ b y ∧ b y ≤ 1) ∧ (∀ y ∈ F, b y = 1) ∧ ((volume : Measure (EuclideanSpace ℝ (Fin N))) (tsupport b)).toReal ≤ δ := by
   intro N F hF hF0 δ hδ
   obtain ⟨G, hFG, hGo, hGδ⟩ := Set.exists_isOpen_lt_of_lt F (ENNReal.ofReal δ)
@@ -988,14 +874,6 @@ private theorem null_compact_cutoff : ∀ (N : ℕ) (F : Set (EuclideanSpace ℝ
   refine ⟨b, contMDiff_iff_contDiff.mp b.contMDiff,
     hVc.of_isClosed_subset (isClosed_tsupport _) hsupp, fun y => hb01 y, fun y hy => hb1 hy, ?_⟩
   exact ENNReal.toReal_le_of_le_ofReal hδ.le ((measure_mono (hsupp.trans hVG)).trans hGδ.le)
-
-
-
-
-
-
-
-
 
 private theorem massOn_le_mul_measure_diff : ∀ (P m : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U (m + 1)), (∀ W, IsCompactlyContainedOpen W U → T.massOn W + T.boundary.massOn W < ∞) → ∀ (μ : Measure (EuclideanSpace ℝ (Fin P))) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) (m + 1)), CurrentOn.IsMeasureRepresentation T μ ξ → (∀ᵐ x ∂μ, ∑ β : IncreasingMultiIndex (m + 1) P, (euclideanNVectorCoordinate (ξ x) β) ^ 2 = 1) → ∀ (Q : EuclideanSpace ℝ (Fin P) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin P)) (K : Set (EuclideanSpace ℝ (Fin P))), IsCompact K → (∀ α : IncreasingMultiIndex (m + 1) P, (volume : Measure (EuclideanSpace ℝ (Fin (m + 1)))) ((fun x : EuclideanSpace ℝ (Fin P) => (WithLp.toLp 2 (fun i : Fin (m + 1) => Q x (α i)) : EuclideanSpace ℝ (Fin (m + 1)))) '' K) = 0) → ∃ C : ℝ≥0, ∀ W, IsCompactlyContainedOpen W U → T.massOn W ≤ (C : ℝ≥0∞) * μ (W \ K) := by
   intro P m U T hmass μ ξ hrep hξ Q K hK hnull
@@ -1076,10 +954,6 @@ private theorem massOn_le_mul_measure_diff : ∀ (P m : ℕ) (U : Set (Euclidean
       rw [ENNReal.ofReal_mul (by linarith), ENNReal.ofReal_toReal hD]
       rfl
 
-
-
-
-
 private theorem compact_null_of_le_mul_diff : ∀ (P : ℕ) (U K : Set (EuclideanSpace ℝ (Fin P))) (μ : Measure (EuclideanSpace ℝ (Fin P))) (C : ℝ≥0), IsOpen U → IsCompact K → K ⊆ U → (∀ W, IsCompactlyContainedOpen W U → μ W < ∞) → (∀ W, IsCompactlyContainedOpen W U → μ W ≤ (C : ℝ≥0∞) * μ (W \ K)) → μ K = 0 := by
   intro P U K μ C hU hK hKU hfin hle
   obtain ⟨r₀, hr₀, hsub⟩ := hK.exists_cthickening_subset_open hU hKU
@@ -1124,9 +998,6 @@ private theorem compact_null_of_le_mul_diff : ∀ (P : ℕ) (U K : Set (Euclidea
     simpa using ENNReal.Tendsto.const_mul hdiff (Or.inr ENNReal.coe_ne_top)
   refine le_antisymm (ge_of_tendsto' hlim fun q => ?_) bot_le
   exact (measure_mono (self_subset_thickening (hr_pos q) K)).trans (hle _ (hcc q))
-
-
-
 
 private theorem null_of_compact_null : ∀ (P : ℕ) (U E : Set (EuclideanSpace ℝ (Fin P))) (μ : Measure (EuclideanSpace ℝ (Fin P))), IsOpen U → μ Uᶜ = 0 → (∀ W, IsCompactlyContainedOpen W U → μ W < ∞) → MeasurableSet E → (∀ K, IsCompact K → K ⊆ E → K ⊆ U → μ K = 0) → μ E = 0 := by
   intro P U E μ hU hUc hfin hE hK
@@ -1952,13 +1823,6 @@ theorem mass_measure_representation : ∀ (P k : ℕ) (U : Set (EuclideanSpace �
       refine ⟨by rw [hfun]; exact hint, ?_⟩
       rw [hfun, ← heq, hLHω ω]
 
-
-
-
-
-
-
-
 theorem projection_null : ∀ (P m : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ T : CurrentOn U (m + 1), (∀ W, IsCompactlyContainedOpen W U → T.massOn W + T.boundary.massOn W < ∞) → ∀ μ : Measure (EuclideanSpace ℝ (Fin P)), CurrentOn.IsMassMeasure T μ → ∀ (Q : EuclideanSpace ℝ (Fin P) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin P)) (E : Set (EuclideanSpace ℝ (Fin P))), MeasurableSet E → (∀ α : IncreasingMultiIndex (m + 1) P, (volume : Measure (EuclideanSpace ℝ (Fin (m + 1)))) ((fun x : EuclideanSpace ℝ (Fin P) => (WithLp.toLp 2 (fun i : Fin (m + 1) => Q x (α i)) : EuclideanSpace ℝ (Fin (m + 1)))) '' E) = 0) → μ E = 0 := by
   intro P m U hU T hmass μ hμ Q E hE hproj
   have hT : ∀ W, IsCompactlyContainedOpen W U → T.massOn W < ∞ := fun W hW =>
@@ -1972,11 +1836,6 @@ theorem projection_null : ∀ (P m : ℕ) (U : Set (EuclideanSpace ℝ (Fin P)))
     fun α => measure_mono_null (image_mono hKE) (hproj α)
   exact compact_null_of_le_mul_diff P U K μ C hU hK hKU hfin fun W hW =>
     (hμ.2 W hW).trans_le (hC W hW)
-
-
-
-
-
 
 theorem mass_measure_abs_continuous :
     ∀ (P m : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ T : CurrentOn U (m + 1),

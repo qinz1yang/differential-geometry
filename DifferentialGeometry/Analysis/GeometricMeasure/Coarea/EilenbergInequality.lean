@@ -18,13 +18,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
-
-
-
-
-
-
-
 private theorem hausdorffMeasure_exists_cover_tsum_le_add : ∀ {X : Type} [EMetricSpace X]
     [MeasurableSpace X] [BorelSpace X] (d : ℝ) (s : Set X) (r ε : ℝ≥0∞), 0 < r → ε ≠ 0 →
     μH[d] s ≠ ∞ → ∃ t : ℕ → Set X, s ⊆ ⋃ n, t n ∧ (∀ n, Metric.ediam (t n) ≤ r) ∧
@@ -38,12 +31,6 @@ private theorem hausdorffMeasure_exists_cover_tsum_le_add : ∀ {X : Type} [EMet
   simp only [iInf_lt_iff] at hlt
   obtain ⟨t, hst, htr, hsum⟩ := hlt
   exact ⟨t, hst, htr, hsum.le⟩
-
-
-
-
-
-
 
 private theorem volume_closure_le_unitBall_mul_ediam_pow : ∀ (m : ℕ) (S : Set (EuclideanSpace ℝ (Fin m))),
     volume (closure S) ≤ volume (Metric.ball (0 : EuclideanSpace ℝ (Fin m)) 1) * Metric.ediam S ^ m := by
@@ -71,14 +58,6 @@ private theorem volume_closure_le_unitBall_mul_ediam_pow : ∀ (m : ℕ) (S : Se
         rw [Measure.addHaar_closedBall volume s₀ Metric.diam_nonneg, finrank_euclideanSpace_fin]
     _ = volume (Metric.ball (0 : EuclideanSpace ℝ (Fin m)) 1) * Metric.ediam S ^ m := by
         rw [mul_comm, ENNReal.ofReal_pow Metric.diam_nonneg, Metric.diam, ENNReal.ofReal_toReal hD]
-
-
-
-
-
-
-
-
 
 private theorem eilenberg_hausdorff_upper_integral_of_ne_top :
     ∀ (N m k : ℕ) (A : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (L : ℝ≥0), LipschitzWith L f →
@@ -165,14 +144,6 @@ private theorem eilenberg_hausdorff_upper_integral_of_ne_top :
           liminf_le_liminf (Eventually.of_forall hint)
       _ = ω * (L : ℝ≥0∞) ^ m * μH[((m + k : ℕ) : ℝ)] A := hlim.liminf_eq
 
-
-
-
-
-
-
-
-
 theorem eilenberg_inequality : ∀ (N m k : ℕ), ∃ C : ℝ≥0,
     ∀ (A : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (L : ℝ≥0), LipschitzWith L f →
       ∃ g : EuclideanSpace ℝ (Fin m) → ℝ≥0∞, Measurable g ∧ (∀ y, μHE[k] (A ∩ f ⁻¹' {y}) ≤ g y) ∧
@@ -230,7 +201,5 @@ theorem eilenberg_inequality : ∀ (N m k : ℕ), ∃ C : ℝ≥0,
         _ = C * c (m + k) * L ^ m * μH[((m + k : ℕ) : ℝ)] A := by rw [hCc]; ring
         _ = ((C * L ^ m : ℝ≥0) : ℝ≥0∞) * μHE[m + k] A := by
           rw [hHE, ENNReal.coe_mul, ENNReal.coe_pow]; ring
-
-
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Coarea

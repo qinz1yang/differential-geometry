@@ -5,7 +5,6 @@ Authors: Zhengyang Zhang
 -/
 module
 
-
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
 
 @[expose] public section
@@ -180,18 +179,6 @@ private theorem measurableSet_coneTrichotomy_exceptional : ∀ (n ℓ : ℕ) {X 
     rw [heq]
     exact MeasurableSet.iUnion fun j ↦ (isClosedMap_fst_of_compactSpace _ (hC j)).measurableSet
   exact (hA.isClosed.preimage hα).measurableSet.inter (h0.union (hinf.union hax)).compl
-
-
-
-
-
-
-
-
-
-
-
-
 
 private theorem outerMeasure_density_dichotomy_of_ball_bounds : ∀ (N n : ℕ) (σ : Measure (EuclideanSpace ℝ (Fin N))), IsFiniteMeasure σ → ∀ (S : Set (EuclideanSpace ℝ (Fin N))) (c₁ C₁ : ℝ), 0 < c₁ → (∀ ζ ∈ S, ∀ ρ : ℝ, 0 < ρ → ρ ≤ 2 → ENNReal.ofReal (c₁ * ρ ^ n) ≤ σ (Metric.ball ζ ρ)) → (∀ ζ ∈ S, ∀ ρ : ℝ, 0 < ρ → σ (Metric.ball ζ ρ) ≤ ENNReal.ofReal (C₁ * ρ ^ n)) → ∀ (m : OuterMeasure (EuclideanSpace ℝ (Fin N))) (F : Set (EuclideanSpace ℝ (Fin N))), MeasurableSet F → F ⊆ S → m F = 0 → σ {θ | θ ∈ F ∧ ¬ (∀ c : ℝ, 0 < c → ∃ η : ℝ, 0 < η ∧ ∀ t : ℝ, 0 < t → t < η → m (S ∩ Metric.ball θ t) ≤ ENNReal.ofReal (c * t ^ n)) ∧ ¬ (∀ K : ℝ, ∀ η : ℝ, 0 < η → ∃ t : ℝ, 0 < t ∧ t < η ∧ ENNReal.ofReal (K * t ^ n) < m (S ∩ Metric.ball θ t))} = 0 := by
   intro N n σ hσ S c₁ C₁ hc₁ hL hU m F hFm hFS hmF
@@ -446,14 +433,6 @@ private theorem outerMeasure_density_dichotomy_of_ball_bounds : ∀ (N n : ℕ) 
     exact Or.inr (mem_iUnion.2 ⟨k, hk, hnα, hnβ⟩)
   · exact Or.inl ⟨hθF, h⟩
 
-
-
-
-
-
-
-
-
 private theorem measurableSet_axisFree_unit_directions : ∀ (N : ℕ) (H : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (A : Set (EuclideanSpace ℝ (Fin N))), IsCompact A → ∀ (δ : ℝ) (a : EuclideanSpace ℝ (Fin N)), MeasurableSet {θ : EuclideanSpace ℝ (Fin N) | θ ∈ H ∧ ‖θ‖ = 1 ∧ ¬ ∃ b ∈ A, b ≠ a ∧ dist b a < δ ∧ H.starProjection (b - a) - inner ℝ (H.starProjection (b - a)) θ • θ = 0} := by
   intro N H A hA δ a
   let S : Set (EuclideanSpace ℝ (Fin N)) := (H : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.sphere 0 1
@@ -494,14 +473,6 @@ private theorem measurableSet_axisFree_unit_directions : ∀ (N : ℕ) (H : Subm
     have hhi : dist b a ≤ δ - 1 / ((j : ℝ) + 1) := by
       linarith [hj.trans_le (min_le_right _ _)]
     exact hno (Set.mem_iUnion.2 ⟨j, (θ, b), ⟨⟨⟨⟨hθS, hbA⟩, hlo⟩, hhi⟩, hg0⟩, rfl⟩)
-
-
-
-
-
-
-
-
 
 private theorem exists_doubleCone_outerMeasure_controls : ∀ (N n : ℕ) (H : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (A : Set (EuclideanSpace ℝ (Fin N))) (δ : ℝ), 0 < δ → ∀ a : EuclideanSpace ℝ (Fin N), ∃ m : OuterMeasure (EuclideanSpace ℝ (Fin N)), m {θ | θ ∈ H ∧ ‖θ‖ = 1 ∧ ¬ ∃ b ∈ A, b ≠ a ∧ dist b a < δ ∧ H.starProjection (b - a) - inner ℝ (H.starProjection (b - a)) θ • θ = 0} = 0 ∧ ∀ θ ∈ H, ‖θ‖ = 1 → ((∀ c : ℝ, 0 < c → ∃ η : ℝ, 0 < η ∧ ∀ t : ℝ, 0 < t → t < η → m ({ζ | ζ ∈ H ∧ ‖ζ‖ = 1} ∩ Metric.ball θ t) ≤ ENNReal.ofReal (c * t ^ n)) → ∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μHE[n] (A ∩ ({x | ‖H.starProjection (x - a) - inner ℝ (H.starProjection (x - a)) θ • θ‖ < s * ‖H.starProjection (x - a)‖} ∩ Metric.ball a r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∧ ((∀ K : ℝ, ∀ η : ℝ, 0 < η → ∃ t : ℝ, 0 < t ∧ t < η ∧ ENNReal.ofReal (K * t ^ n) < m ({ζ | ζ ∈ H ∧ ‖ζ‖ = 1} ∩ Metric.ball θ t)) → ∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖H.starProjection (x - a) - inner ℝ (H.starProjection (x - a)) θ • θ‖ < s * ‖H.starProjection (x - a)‖} ∩ Metric.ball a r))) := by
   intro N n H A δ hδ a
@@ -736,14 +707,6 @@ private theorem exists_doubleCone_outerMeasure_controls : ∀ (N n : ℕ) (H : S
           _ ≤ _ := h2.le
           _ ≤ _ := measure_mono hsub
 
-
-
-
-
-
-
-
-
 theorem exists_biInvariant_probMeasure_orthStabilizer : ∀ (N : ℕ) (U : Submodule ℝ (EuclideanSpace ℝ (Fin N))), ∃ θ : Measure (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)), IsProbabilityMeasure θ ∧ (∀ᵐ g ∂θ, ContinuousLinearMap.adjoint g * g = 1 ∧ ∀ x ∈ U, g x = x) ∧ ∀ k : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N), ContinuousLinearMap.adjoint k * k = 1 → (∀ x ∈ U, k x = x) → Measure.map (fun g ↦ k * g) θ = θ ∧ Measure.map (fun g ↦ g * k) θ = θ := by
   intro N U
   have hadj : Continuous (fun g : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N) ↦ ContinuousLinearMap.adjoint g) :=
@@ -854,15 +817,6 @@ theorem exists_biInvariant_probMeasure_orthStabilizer : ∀ (N : ℕ) (U : Submo
       have : (fun g : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N) ↦ g * k) ∘ ι = ι ∘ (fun h : K ↦ h * k') := rfl
       rw [this, ← Measure.map_map hι.measurable (measurable_mul_const k'), hright k']
 
-
-
-
-
-
-
-
-
-
 private theorem orthStabilizer_orbit_measure_eq_zero : ∀ (N n : ℕ) (V : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (θ : Measure (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N))), IsProbabilityMeasure θ → (∀ᵐ g ∂θ, ContinuousLinearMap.adjoint g * g = 1 ∧ ∀ x ∈ Vᗮ, g x = x) → (∀ k : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N), ContinuousLinearMap.adjoint k * k = 1 → (∀ x ∈ Vᗮ, k x = x) → Measure.map (fun g ↦ k * g) θ = θ ∧ Measure.map (fun g ↦ g * k) θ = θ) → 0 < μHE[n] {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1} → μHE[n] {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1} < ∞ → ∀ ζ ∈ V, ‖ζ‖ = 1 → ∀ Y : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet Y → μHE[n] (Y ∩ {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1}) = 0 → θ {g | g ζ ∈ Y} = 0 := by
   intro N n V θ hθP hθK hθinv hpos hfin ζ hζV hζ1 Y hY hYnull
   set S : Set (EuclideanSpace ℝ (Fin N)) := {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1}
@@ -940,13 +894,6 @@ private theorem orthStabilizer_orbit_measure_eq_zero : ∀ (N n : ℕ) (V : Subm
     rw [lintegral_congr_ae hae, lintegral_const, Measure.restrict_apply_univ]
   exact (mul_eq_zero.mp (h2.symm.trans h1)).resolve_right hpos.ne'
 
-
-
-
-
-
-
-
 private theorem measure_eq_zero_of_ae_rightCoset_null :
     ∀ (N : ℕ) (θ θ' : Measure (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N))), IsFiniteMeasure θ → IsProbabilityMeasure θ' →
       (∀ᵐ k ∂θ', Measure.map (fun g ↦ g * k) θ = θ) → ∀ B : Set (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)),
@@ -973,12 +920,6 @@ private theorem measure_eq_zero_of_ae_rightCoset_null :
       _ = θ B := by rw [lintegral_const, measure_univ, mul_one]
   rw [← h1, h0]
 
-
-
-
-
-
-
 private theorem starProjection_map_orthogonal : ∀ (N : ℕ) (g : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)), ContinuousLinearMap.adjoint g * g = 1 → ∀ V : Submodule ℝ (EuclideanSpace ℝ (Fin N)), (V.map (g : EuclideanSpace ℝ (Fin N) →ₗ[ℝ] EuclideanSpace ℝ (Fin N))).starProjection = g * V.starProjection * ContinuousLinearMap.adjoint g ∧ finrank ℝ (V.map (g : EuclideanSpace ℝ (Fin N) →ₗ[ℝ] EuclideanSpace ℝ (Fin N))) = finrank ℝ V := by
   intro N g hg V
   have hgg : ∀ x, ContinuousLinearMap.adjoint g (g x) = x := by
@@ -995,11 +936,6 @@ private theorem starProjection_map_orthogonal : ∀ (N : ℕ) (g : EuclideanSpac
         ← ContinuousLinearMap.adjoint_inner_left, hgg, ← inner_sub_left]
       exact Submodule.starProjection_inner_eq_zero _ _ hy
   · exact (LinearEquiv.finrank_eq (Submodule.equivMapOfInjective _ hinj V)).symm
-
-
-
-
-
 
 private theorem exists_orthogonal_map_submodule_eq : ∀ (N : ℕ) (W₀ W : Submodule ℝ (EuclideanSpace ℝ (Fin N))), finrank ℝ W₀ = finrank ℝ W → ∃ h : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N), ContinuousLinearMap.adjoint h * h = 1 ∧ W₀.map (h : EuclideanSpace ℝ (Fin N) →ₗ[ℝ] EuclideanSpace ℝ (Fin N)) = W := by
   intro N W₀ W hdim
@@ -1022,7 +958,6 @@ private theorem exists_orthogonal_map_submodule_eq : ∀ (N : ℕ) (W₀ W : Sub
       refine ⟨(e.symm ⟨w, hw⟩ : EuclideanSpace ℝ (Fin N)), (e.symm ⟨w, hw⟩).2, ?_⟩
       change h (e.symm ⟨w, hw⟩ : EuclideanSpace ℝ (Fin N)) = w
       rw [hL (e.symm ⟨w, hw⟩), LinearIsometryEquiv.apply_symm_apply]
-
 
 private theorem haar_orthogonal_planeDirection_null : ∀ (n N : ℕ) (Bad : Set (EuclideanSpace ℝ (Fin N) × (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) × EuclideanSpace ℝ (Fin N))), MeasurableSet Bad → ∀ a : EuclideanSpace ℝ (Fin N), (∀ H : Submodule ℝ (EuclideanSpace ℝ (Fin N)), finrank ℝ H = n + 1 → μHE[n] {x | x ∈ H ∧ ‖x‖ = 1 ∧ (a, H.starProjection, x) ∈ Bad} = 0) → ∀ θ : Measure (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)), IsProbabilityMeasure θ → (∀ᵐ g ∂θ, ContinuousLinearMap.adjoint g * g = 1) → (∀ k : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N), ContinuousLinearMap.adjoint k * k = 1 → Measure.map (fun g ↦ g * k) θ = θ) → ∀ V : Submodule ℝ (EuclideanSpace ℝ (Fin N)), finrank ℝ V = n + 1 → 0 < μHE[n] {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1} → μHE[n] {x : EuclideanSpace ℝ (Fin N) | x ∈ V ∧ ‖x‖ = 1} < ∞ → ∀ ζ ∈ V, ‖ζ‖ = 1 → θ {g | (a, g * V.starProjection * ContinuousLinearMap.adjoint g, g ζ) ∈ Bad} = 0 := by
   intro n N Bad hBad a hnull θ _ hθO hθR V hV hS0 hSfin ζ hζV hζ1
@@ -1092,14 +1027,6 @@ private theorem haar_orthogonal_planeDirection_null : ∀ (n N : ℕ) (Bad : Set
   rw [hcoset] at hg'B'
   exact hg'Y hg'B'
 
-
-
-
-
-
-
-
-
 private theorem haar_orthogonal_exceptional_pointwise_null : ∀ (n ℓ : ℕ) (Exc : Set (EuclideanSpace ℝ (Fin (n + ℓ)) × (EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ))))) (Bad : Set (EuclideanSpace ℝ (Fin (n + ℓ)) × (EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ))) × EuclideanSpace ℝ (Fin (n + ℓ)))), MeasurableSet Bad → (∀ H : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ H = n + 1 → 0 < μHE[n] {x : EuclideanSpace ℝ (Fin (n + ℓ)) | x ∈ H ∧ ‖x‖ = 1} ∧ μHE[n] {x : EuclideanSpace ℝ (Fin (n + ℓ)) | x ∈ H ∧ ‖x‖ = 1} < ∞) → ∀ a : EuclideanSpace ℝ (Fin (n + ℓ)), (∀ H : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ H = n + 1 → μHE[n] {x | x ∈ H ∧ ‖x‖ = 1 ∧ (a, H.starProjection, x) ∈ Bad} = 0) → (∀ W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ W = n → (a, W.starProjection) ∈ Exc → ∀ u : Fin ℓ → EuclideanSpace ℝ (Fin (n + ℓ)), Orthonormal ℝ u → (∀ j, u j ∈ Wᗮ) → ∃ j, (a, (W ⊔ Submodule.span ℝ {u j}).starProjection, u j) ∈ Bad) → ∀ θ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ))), IsProbabilityMeasure θ → (∀ᵐ g ∂θ, ContinuousLinearMap.adjoint g * g = 1) → (∀ k : EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ)), ContinuousLinearMap.adjoint k * k = 1 → Measure.map (fun g ↦ g * k) θ = θ) → ∀ W₀ : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ W₀ = n → θ {g | (a, g * W₀.starProjection * ContinuousLinearMap.adjoint g) ∈ Exc} = 0 := by
   intro n ℓ Exc Bad hBad hS a h1 h2 θ hθP hθG hθR W₀ hW₀
   have hdim : finrank ℝ W₀ᗮ = ℓ := by
@@ -1167,16 +1094,6 @@ private theorem haar_orthogonal_exceptional_pointwise_null : ∀ (n ℓ : ℕ) (
   rw [key _ _ hsup, (starProjection_map_orthogonal (n + ℓ) g hgG (V j)).1] at hj
   exact hj
 
-
-
-
-
-
-
-
-
-
-
 private theorem exists_pos_euclideanHausdorffMeasure_submodule_ball : ∀ n : ℕ, ∃ ω : ℝ, 0 < ω ∧ ∀ (N : ℕ) (T : Submodule ℝ (EuclideanSpace ℝ (Fin N))), finrank ℝ T = n → ∀ w ∈ T, ∀ ρ : ℝ, 0 < ρ → μHE[n] ((T : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.ball w ρ) = ENNReal.ofReal (ω * ρ ^ n) := by
   intro n
   have hB₀pos : 0 < volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1) := Metric.measure_ball_pos _ _ one_pos
@@ -1202,13 +1119,6 @@ private theorem exists_pos_euclideanHausdorffMeasure_submodule_ball : ∀ n : �
   rw [himg, hι.euclideanHausdorffMeasure_image, EuclideanSpace.euclideanHausdorffMeasure_eq_volume,
     Measure.addHaar_ball_of_pos _ _ hρ, finrank_euclideanSpace_fin,
     ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hB₀fin.ne, mul_comm]
-
-
-
-
-
-
-
 
 private theorem euclideanHausdorffMeasure_submodule_ball_le_sphereCap : ∀ (n N : ℕ) (H : Submodule ℝ (EuclideanSpace ℝ (Fin N))), finrank ℝ H = n + 1 → ∀ ζ ∈ H, ‖ζ‖ = 1 → ∃ T : Submodule ℝ (EuclideanSpace ℝ (Fin N)), finrank ℝ T = n ∧ ∀ ρ : ℝ, 0 < ρ → ρ ≤ 2 → μHE[n] ((T : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.ball 0 (ρ / 2)) ≤ μHE[n] ({θ | θ ∈ H ∧ ‖θ‖ = 1} ∩ Metric.ball ζ ρ) := by
   intro n N H hH ζ hζ hζ1
@@ -1262,13 +1172,6 @@ private theorem euclideanHausdorffMeasure_submodule_ball_le_sphereCap : ∀ (n N
         LipschitzOnWith.euclideanHausdorffMeasure_image_le n
           T.lipschitzWith_starProjection.lipschitzOnWith
     _ = μHE[n] ({θ | θ ∈ H ∧ ‖θ‖ = 1} ∩ Metric.ball ζ ρ) := by simp
-
-
-
-
-
-
-
 
 private theorem euclideanHausdorffMeasure_sphereCap_le_submodule_ball : ∀ (n N : ℕ) (H : Submodule ℝ (EuclideanSpace ℝ (Fin N))), finrank ℝ H = n + 1 → ∀ ζ ∈ H, ‖ζ‖ = 1 → ∃ T : Submodule ℝ (EuclideanSpace ℝ (Fin N)), finrank ℝ T = n ∧ ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 / 2 → μHE[n] ({θ | θ ∈ H ∧ ‖θ‖ = 1} ∩ Metric.ball ζ ρ) ≤ 2 ^ n * μHE[n] ((T : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.ball 0 ρ) := by
   intro n N H hH ζ hζ hζ1
@@ -1351,15 +1254,6 @@ private theorem euclideanHausdorffMeasure_sphereCap_le_submodule_ball : ∀ (n N
         LipschitzOnWith.euclideanHausdorffMeasure_image_le n hlip
     _ = 2 ^ n * μHE[n] ((T : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.ball 0 ρ) := by norm_num
 
-
-
-
-
-
-
-
-
-
 private theorem exists_sphereCap_euclideanHausdorffMeasure_bounds : ∀ (n ℓ : ℕ), 0 < n → ∀ H : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ H = n + 1 → ∃ c C : ℝ, 0 < c ∧ ∀ ζ ∈ H, ‖ζ‖ = 1 → ∀ ρ : ℝ, 0 < ρ → (ρ ≤ 2 → ENNReal.ofReal (c * ρ ^ n) ≤ μHE[n] ({θ | θ ∈ H ∧ ‖θ‖ = 1} ∩ Metric.ball ζ ρ)) ∧ μHE[n] ({θ | θ ∈ H ∧ ‖θ‖ = 1} ∩ Metric.ball ζ ρ) ≤ ENNReal.ofReal (C * ρ ^ n) := by
   intro n ℓ _ H hH
   set S : Set (EuclideanSpace ℝ (Fin (n + ℓ))) := {θ | θ ∈ H ∧ ‖θ‖ = 1} with hS
@@ -1421,17 +1315,6 @@ private theorem exists_sphereCap_euclideanHausdorffMeasure_bounds : ∀ (n ℓ :
           refine ENNReal.ofReal_le_ofReal ?_
           nlinarith [mul_nonneg hσ0 (sub_nonneg.2 h1), mul_nonneg hω.le (zero_le_one.trans h1)]
 
-
-
-
-
-
-
-
-
-
-
-
 private theorem ae_sphere_slabCone_trichotomy : ∀ (n ℓ : ℕ), 0 < n → ∀ H : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ H = n + 1 → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A → μHE[n] A < ∞ → ∀ δ : ℝ, 0 < δ → ∀ a : EuclideanSpace ℝ (Fin (n + ℓ)), μHE[n] {θ | θ ∈ H ∧ ‖θ‖ = 1 ∧ ¬ ((∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μHE[n] (A ∩ ({x | ‖H.starProjection (x - a) - inner ℝ (H.starProjection (x - a)) θ • θ‖ < s * ‖H.starProjection (x - a)‖} ∩ Metric.ball a r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∨ (∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖H.starProjection (x - a) - inner ℝ (H.starProjection (x - a)) θ • θ‖ < s * ‖H.starProjection (x - a)‖} ∩ Metric.ball a r))) ∨ ∃ b ∈ A, b ≠ a ∧ dist b a < δ ∧ H.starProjection (b - a) - inner ℝ (H.starProjection (b - a)) θ • θ = 0)} = 0 := by
   intro n ℓ hn H hH A hA _ δ hδ a
   let S : Set (EuclideanSpace ℝ (Fin (n + ℓ))) := {θ | θ ∈ H ∧ ‖θ‖ = 1}
@@ -1471,12 +1354,6 @@ private theorem ae_sphere_slabCone_trichotomy : ∀ (n ℓ : ℕ), 0 < n → ∀
   exact ⟨⟨⟨hθH, hθ1, hAx⟩, fun hα ↦ hΨ0 ((hm θ hθH hθ1).1 hα),
     fun hβ ↦ hΨinf ((hm θ hθH hθ1).2 hβ)⟩, hθH, hθ1⟩
 
-
-
-
-
-
-
 private theorem starProjection_sup_span_singleton : ∀ (N : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (u : EuclideanSpace ℝ (Fin N)), u ∈ Wᗮ → ‖u‖ = 1 → ∀ y : EuclideanSpace ℝ (Fin N), (W ⊔ Submodule.span ℝ {u}).starProjection y = W.starProjection y + inner ℝ y u • u := by
   intro N W u hu hu1 y
   apply Submodule.eq_starProjection_of_mem_orthogonal
@@ -1494,14 +1371,6 @@ private theorem starProjection_sup_span_singleton : ∀ (N : ℕ) (W : Submodule
       rw [inner_sub_right, inner_add_right, real_inner_smul_right, hPu,
         real_inner_self_eq_norm_sq, hu1, real_inner_comm]
       ring
-
-
-
-
-
-
-
-
 
 private theorem cone_subset_iUnion_slabCones : ∀ (n ℓ : ℕ), 0 < ℓ → ∀ W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ W = n → ∀ u : Fin ℓ → EuclideanSpace ℝ (Fin (n + ℓ)), Orthonormal ℝ u → (∀ j, u j ∈ Wᗮ) → ∀ (y : EuclideanSpace ℝ (Fin (n + ℓ))) (s : ℝ), ‖W.starProjection y‖ < s * ‖y‖ → ∃ j, ‖W.starProjection y‖ < Real.sqrt (ℓ : ℝ) * s * ‖W.starProjection y + inner ℝ y (u j) • u j‖ := by
   intro n ℓ hℓ W hW u hu huW y s hys
@@ -1564,15 +1433,6 @@ private theorem cone_subset_iUnion_slabCones : ∀ (n ℓ : ℕ), 0 < ℓ → �
         rw [mul_pow, mul_pow, hsqrt, hpj]
         ring
 
-
-
-
-
-
-
-
-
-
 private theorem coneTrichotomy_of_comparable_cover : ∀ (N n : ℕ) (ι : Type) [Finite ι] [Nonempty ι] (μ : Measure (EuclideanSpace ℝ (Fin N))) (A : Set (EuclideanSpace ℝ (Fin N))) (δ κ : ℝ) (a : EuclideanSpace ℝ (Fin N)) (X : ℝ → Set (EuclideanSpace ℝ (Fin N))) (Z : ι → ℝ → Set (EuclideanSpace ℝ (Fin N))) (Ax : Prop) (Ax' : ι → Prop), 0 < κ → (∀ j (s : ℝ), 0 < s → Z j s ⊆ X s) → (∀ s : ℝ, 0 < s → X s ⊆ ⋃ j, Z j (κ * s)) → (∀ j, Ax' j → Ax) → (∀ j, ((∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μ (A ∩ (Z j s ∩ Metric.ball a r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∨ (∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μ (A ∩ (Z j s ∩ Metric.ball a r))) ∨ Ax' j)) → ((∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μ (A ∩ (X s ∩ Metric.ball a r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∨ (∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μ (A ∩ (X s ∩ Metric.ball a r))) ∨ Ax) := by
   intro N n ι _ _ μ A δ κ a X Z Ax Ax' hκ hZX hXZ hAx hcases
   let _ := Fintype.ofFinite ι
@@ -1618,15 +1478,6 @@ private theorem coneTrichotomy_of_comparable_cover : ∀ (N n : ℕ) (ι : Type)
         field_simp
         ring
 
-
-
-
-
-
-
-
-
-
 private theorem coneTrichotomy_of_slabCone_trichotomy : ∀ (n ℓ : ℕ), 0 < n → 0 < ℓ → ∀ W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), finrank ℝ W = n → ∀ u : Fin ℓ → EuclideanSpace ℝ (Fin (n + ℓ)), Orthonormal ℝ u → (∀ j, u j ∈ Wᗮ) → ∀ (A : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (δ : ℝ) (a : EuclideanSpace ℝ (Fin (n + ℓ))), (∀ j, ((∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μHE[n] (A ∩ ({x | ‖(W ⊔ Submodule.span ℝ {u j}).starProjection (x - a) - inner ℝ ((W ⊔ Submodule.span ℝ {u j}).starProjection (x - a)) (u j) • u j‖ < s * ‖(W ⊔ Submodule.span ℝ {u j}).starProjection (x - a)‖} ∩ Metric.ball a r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∨ (∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖(W ⊔ Submodule.span ℝ {u j}).starProjection (x - a) - inner ℝ ((W ⊔ Submodule.span ℝ {u j}).starProjection (x - a)) (u j) • u j‖ < s * ‖(W ⊔ Submodule.span ℝ {u j}).starProjection (x - a)‖} ∩ Metric.ball a r))) ∨ ∃ b ∈ A, b ≠ a ∧ dist b a < δ ∧ (W ⊔ Submodule.span ℝ {u j}).starProjection (b - a) - inner ℝ ((W ⊔ Submodule.span ℝ {u j}).starProjection (b - a)) (u j) • u j = 0)) → ((∀ c : ℝ, 0 < c → ∃ ε : ℝ, 0 < ε ∧ ∀ s : ℝ, 0 < s → s < ε → ∀ r : ℝ, 0 < r → r < δ → μHE[n] (A ∩ ({x | ‖W.starProjection (x - a)‖ < s * ‖x - a‖} ∩ Metric.ball a r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) ∨ (∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖W.starProjection (x - a)‖ < s * ‖x - a‖} ∩ Metric.ball a r))) ∨ ∃ b ∈ A, b ≠ a ∧ dist b a < δ ∧ W.starProjection (b - a) = 0) := by
   intro n ℓ _ hℓ W hWn u hu hW A δ a hslab
   have : Nonempty (Fin ℓ) := ⟨⟨0, hℓ⟩⟩
@@ -1661,12 +1512,6 @@ private theorem coneTrichotomy_of_slabCone_trichotomy : ∀ (n ℓ : ℕ), 0 < n
     rwa [hp]
   · rintro j ⟨b, hbA, hba, hbδ, hb⟩
     exact ⟨b, hbA, hba, hbδ, (hq j (b - a)).symm.trans hb⟩
-
-
-
-
-
-
 
 private theorem forAlmostAllProjections_haar_measure_exceptional_eq_zero
     (n ℓ : ℕ) (hn : 0 < n) (_hℓ : 0 < ℓ) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
@@ -1743,26 +1588,6 @@ private theorem forAlmostAllProjections_haar_measure_exceptional_eq_zero
   intro g hg
   rw [hQ]
   exact hg
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 noncomputable def haarOrthogonal (N : ℕ) :
     Measure (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) :=
@@ -1978,7 +1803,5 @@ theorem ae_coneTrichotomy_forAlmostAllProjections :
   refine measure_mono_null ?_ hP
   intro a ha
   exact ⟨ha, ha.1⟩
-
-
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable

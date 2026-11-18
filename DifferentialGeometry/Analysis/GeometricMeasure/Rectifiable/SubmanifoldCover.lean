@@ -259,17 +259,6 @@ theorem countablyRectifiable_of_submanifold_cover
     exact countablyRectifiable_iUnion C hC
   exact hall.mono hcover
 
-
-
-
-
-
-
-
-
-
-
-
 private theorem c1_injective_fderiv_local_lower_bounds : ∀ (n p : ℕ) (G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p))
     (U : Set (EuclideanSpace ℝ (Fin n))), IsOpen U → ContDiffOn ℝ 1 G U → ∀ x ∈ U,
     Function.Injective (fderiv ℝ G x) → ∃ r : ℝ, 0 < r ∧ Metric.closedBall x r ⊆ U ∧
@@ -318,12 +307,6 @@ private theorem c1_injective_fderiv_local_lower_bounds : ∀ (n p : ℕ) (G : Eu
         _ ≤ _ := norm_sub_le _ _
     linarith [hL v]
 
-
-
-
-
-
-
 private theorem isC1EmbeddedSubmanifold_image_ball_of_injOn_closedBall : ∀ (n p : ℕ)
     (G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p)) (x : EuclideanSpace ℝ (Fin n)) (r : ℝ), ContDiffOn ℝ 1 G (Metric.closedBall x r) →
     Set.InjOn G (Metric.closedBall x r) → (∀ z ∈ Metric.ball x r, Function.Injective
@@ -351,13 +334,6 @@ private theorem isC1EmbeddedSubmanifold_image_ball_of_injOn_closedBall : ∀ (n 
   exact (isCompact_closedBall x r).of_isClosed_subset
     (hGc.preimage_isClosed_of_isClosed Metric.isClosed_closedBall hK.isClosed) inter_subset_left
 
-
-
-
-
-
-
-
 private theorem regular_point_ball_image_isC1EmbeddedSubmanifold : ∀ (n p : ℕ) (G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p)),
     ContDiff ℝ 1 G → ∀ x : EuclideanSpace ℝ (Fin n), Function.Injective (fderiv ℝ G x) →
       ∃ σ : ℝ, 0 < σ ∧ IsC1EmbeddedSubmanifold n (G '' Metric.ball x σ) := by
@@ -374,19 +350,6 @@ private theorem regular_point_ball_image_isC1EmbeddedSubmanifold : ∀ (n p : �
     have h := hDG_lower z (Metric.ball_subset_closedBall hz) v
     rw [hv, norm_zero] at h
     exact norm_le_zero_iff.1 (nonpos_of_mul_nonpos_right h hc)
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 private theorem range_null_union_submanifolds : ∀ (n p : ℕ) (G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p)),
     ContDiff ℝ 1 G → ∃ (N₀ : Set (EuclideanSpace ℝ (Fin p))) (N : ℕ → Set (EuclideanSpace ℝ (Fin p))), μHE[n] N₀ = 0 ∧
@@ -573,13 +536,6 @@ private theorem range_null_union_submanifolds : ∀ (n p : ℕ) (G : EuclideanSp
       exact Or.inr (mem_iUnion.2 ⟨k, by rw [hk]; exact mem_image_of_mem G hzx⟩)
     · exact Or.inl ⟨z, hz, rfl⟩
 
-
-
-
-
-
-
-
 theorem countablyRectifiable_iff_submanifold_cover : ∀ (n ℓ : ℕ) (M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))),
     CountablyRectifiable n M ↔
       ∃ (N₀ : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (N : ℕ → Set (EuclideanSpace ℝ (Fin (n + ℓ)))),
@@ -623,7 +579,5 @@ theorem countablyRectifiable_iff_submanifold_cover : ∀ (n ℓ : ℕ) (M : Set 
     · exact Or.inl (Or.inl (Or.inr (mem_iUnion.2 ⟨j, z, fun i hi ↦ hz ⟨i, hi⟩, rfl⟩)))
   · rintro ⟨N₀, N, hN₀, hN, hM⟩
     exact countablyRectifiable_of_submanifold_cover hN₀ hN hM
-
-
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable

@@ -78,13 +78,6 @@ private theorem cone_slab_subset_two_cones : ∀ (N : ℕ) (P : EuclideanSpace �
     change ‖P (z - x)‖ < s * ‖z - x‖
     linarith
 
-
-
-
-
-
-
-
 private theorem tsum_rpow_le_of_disjoint_ball_subspace : ∀ (n N : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin N))), finrank ℝ W = n → ∀ (ι : Type) (T : Set ι) (w : ι → EuclideanSpace ℝ (Fin N)) (ρ : ι → ℝ) (w₀ : EuclideanSpace ℝ (Fin N)) (R : ℝ), T.Countable → (∀ i ∈ T, w i ∈ W) → w₀ ∈ W → (∀ i ∈ T, 0 < ρ i) → T.PairwiseDisjoint (fun i ↦ Metric.ball (w i) (ρ i)) → (∀ i ∈ T, Metric.ball (w i) (ρ i) ⊆ Metric.ball w₀ R) → ∑' i : T, ENNReal.ofReal (ρ i ^ n) ≤ ENNReal.ofReal (R ^ n) := by
   intro n N W hW ι T w ρ w₀ R hTc hwW hw₀ hρ hdisj hsub
   rcases T.eq_empty_or_nonempty with hT | ⟨i₀, hi₀⟩
@@ -122,15 +115,6 @@ private theorem tsum_rpow_le_of_disjoint_ball_subspace : ∀ (n N : ℕ) (W : Su
           measure_mono (iUnion₂_subset fun i hi ↦ inter_subset_inter_right _ (hsub i hi))
       _ = ENNReal.ofReal (R ^ n) * ω := hball w₀ hw₀ R hR
   exact (ENNReal.mul_le_mul_iff_left hω0 hωtop).1 key
-
-
-
-
-
-
-
-
-
 
 private theorem countablyRectifiable_of_local_coneFree :
     ∀ (n ℓ : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ (s r : ℝ), 0 < s → 0 < r →
@@ -178,17 +162,6 @@ private theorem countablyRectifiable_of_local_coneFree :
   refine Or.inr (mem_iUnion.2 ⟨k, u, ?_⟩)
   change G k (J u) = a
   rw [hu, ← hGEq k ⟨a, hak, rfl⟩, hφ k a hak]
-
-
-
-
-
-
-
-
-
-
-
 
 private theorem euclideanHausdorffMeasure_ball_le_of_coneMass_le : ∀ (n ℓ : ℕ), 0 < n → ∀ (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ (s δ c : ℝ), 0 < s → s < 1 → 0 < δ → 0 ≤ c → ∀ B : Set (EuclideanSpace ℝ (Fin (n + ℓ))), PurelyUnrectifiable n B → (∀ x ∈ B, ∀ r : ℝ, 0 < r → r < δ → μHE[n] (B ∩ ({y | ‖W.starProjection (y - x)‖ < s * ‖y - x‖} ∩ Metric.ball x r)) ≤ ENNReal.ofReal (c * (r * s) ^ n)) → ∀ a : EuclideanSpace ℝ (Fin (n + ℓ)), μHE[n] (B ∩ Metric.ball a (δ / 8)) ≤ ENNReal.ofReal (2 * 15 ^ n * c * δ ^ n) := by
   intro n ℓ hn W hW s δ c hs hs1 hδ hc B hB hH a
@@ -326,16 +299,6 @@ private theorem euclideanHausdorffMeasure_ball_le_of_coneMass_le : ∀ (n ℓ : 
         rw [div_pow, show (60 : ℝ) ^ n = 15 ^ n * 4 ^ n by rw [← mul_pow]; norm_num]
         field_simp
 
-
-
-
-
-
-
-
-
-
-
 private theorem euclideanHausdorffMeasure_zero_coneDensity_eq_zero : ∀ (n ℓ : ℕ), 0 < n →
     ∀ (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))),
     PurelyUnrectifiable n A → ∀ δ : ℝ, 0 < δ →
@@ -396,12 +359,6 @@ private theorem euclideanHausdorffMeasure_zero_coneDensity_eq_zero : ∀ (n ℓ 
   exact measure_null_of_locally_null Z fun a _ ↦ ⟨Z ∩ Metric.ball a (δ / 8),
     inter_mem_nhdsWithin Z (Metric.ball_mem_nhds a (div_pos hδ (by norm_num))), hnull a⟩
 
-
-
-
-
-
-
 private theorem euclideanHausdorffMeasure_submodule_inter_closedBall : ∀ (n N : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin N))), finrank ℝ W = n → μHE[n] ((W : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.closedBall 0 1) < ∞ ∧ ∀ y ∈ W, ∀ ρ : ℝ, 0 ≤ ρ → μHE[n] ((W : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.closedBall y ρ) = ENNReal.ofReal (ρ ^ n) * μHE[n] ((W : Set (EuclideanSpace ℝ (Fin N))) ∩ Metric.closedBall 0 1) := by
   intro n N W hW
   subst hW
@@ -427,15 +384,6 @@ private theorem euclideanHausdorffMeasure_submodule_inter_closedBall : ∀ (n N 
   · intro y hy ρ hρ
     rw [show y = ((⟨y, hy⟩ : W) : EuclideanSpace ℝ (Fin N)) from rfl, hmeas ⟨y, hy⟩ ρ, h01,
       Measure.addHaar_closedBall' _ _ hρ]
-
-
-
-
-
-
-
-
-
 
 private theorem exists_disjoint_closedBall_covering_ae_submodule : ∀ (n N : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin N))),
     finrank ℝ W = n → ∀ (ι : Type) (S : Set (EuclideanSpace ℝ (Fin N))) (t : Set ι) (c : ι → EuclideanSpace ℝ (Fin N)) (ρ : ι → ℝ),
@@ -504,16 +452,6 @@ private theorem exists_disjoint_closedBall_covering_ae_submodule : ∀ (n N : �
         exact mem_iUnion₂.2 ⟨i, hi, Subtype.ext hwz ▸ hw⟩
     rw [hset, isometry_subtype_coe.euclideanHausdorffMeasure_image]
     exact hnull
-
-
-
-
-
-
-
-
-
-
 
 private theorem euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zero : ∀ (n ℓ : ℕ), 0 < n → ∀ (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A → μHE[n] A < ∞ → ∀ δ : ℝ, 0 < δ → μHE[n] (W.starProjection '' {a | a ∈ A ∧ ∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖W.starProjection (x - a)‖ < s * ‖x - a‖} ∩ Metric.ball a r))}) = 0 := by
   intro n ℓ _hn W hW A hA hAfin δ hδ
@@ -604,11 +542,6 @@ private theorem euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zer
   exact nonpos_iff_eq_zero.mp
     (ge_of_tendsto hlim (by filter_upwards [eventually_gt_atTop 0] with K hK using key K hK))
 
-
-
-
-
-
 private theorem euclideanHausdorffMeasure_zero_eq_encard :
     ∀ (N : ℕ) (S : Set (EuclideanSpace ℝ (Fin N))), μHE[0] S = (S.encard : ℝ≥0∞) := by
   intro N S
@@ -627,13 +560,6 @@ private theorem euclideanHausdorffMeasure_zero_eq_encard :
     calc (r : ℝ≥0∞) ≤ (⌈r⌉₊ : ℝ≥0∞) := by exact_mod_cast Nat.le_ceil r
       _ = μH[0] (t : Set (EuclideanSpace ℝ (Fin N))) := by rw [hfin, htc]
       _ ≤ μH[0] S := measure_mono hts
-
-
-
-
-
-
-
 
 private theorem exists_lipschitz_chart_eq_fibres_starProjection : ∀ (n ℓ : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∃ f : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin n), LipschitzWith 1 f ∧ (∀ a b : EuclideanSpace ℝ (Fin (n + ℓ)), f a = f b ↔ W.starProjection a = W.starProjection b) ∧ ∀ S : Set (EuclideanSpace ℝ (Fin (n + ℓ))), μHE[n] (W.starProjection '' S) = volume (f '' S) := by
   intro n ℓ W hW
@@ -656,13 +582,6 @@ private theorem exists_lipschitz_chart_eq_fibres_starProjection : ∀ (n ℓ : �
       rw [LinearIsometryEquiv.symm_apply_apply, Submodule.starProjection_apply]
     rw [hP, hJ.euclideanHausdorffMeasure_image, EuclideanSpace.euclideanHausdorffMeasure_eq_volume]
 
-
-
-
-
-
-
-
 private theorem euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero : (∀ (N m k : ℕ), ∃ C : ℝ≥0, ∀ (A : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (L : ℝ≥0), LipschitzWith L f → ∃ g : EuclideanSpace ℝ (Fin m) → ℝ≥0∞, Measurable g ∧ (∀ y, μHE[k] (A ∩ f ⁻¹' {y}) ≤ g y) ∧ ∫⁻ y, g y ≤ ((C * L ^ m : ℝ≥0) : ℝ≥0∞) * μHE[m + k] A) → ∀ (n ℓ : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), μHE[n] A < ∞ → μHE[n] (W.starProjection '' {a | a ∈ A ∧ {b | b ∈ A ∧ W.starProjection b = W.starProjection a}.Infinite}) = 0 := by
   intro hEil n ℓ W hW A hA
   obtain ⟨f, hf, hfib, hvol⟩ := exists_lipschitz_chart_eq_fibres_starProjection n ℓ W hW
@@ -681,16 +600,6 @@ private theorem euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero : (�
   rw [hfibre, euclideanHausdorffMeasure_zero_eq_encard, Set.encard_eq_top_iff.mpr hinf,
     ENat.toENNReal_top] at hfa
   exact not_lt.mpr hfa
-
-
-
-
-
-
-
-
-
-
 
 private theorem forAlmostAllProjections_image_null_of_isCompact_purelyUnrectifiable :
     (∀ (N m k : ℕ), ∃ C : ℝ≥0, ∀ (A : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (L : ℝ≥0),
@@ -746,14 +655,6 @@ private theorem forAlmostAllProjections_image_null_of_isCompact_purelyUnrectifia
   rw [map_sub, sub_eq_zero] at hPb
   exact hball (Metric.mem_ball.2 (hdist.trans hi)) ⟨⟨hbA, hPb⟩, hba⟩
 
-
-
-
-
-
-
-
-
 private theorem exists_compact_purelyUnrectifiable_cover : ∀ (n ℓ : ℕ) (Q : Set (EuclideanSpace ℝ (Fin (n + ℓ)))),
     PurelyUnrectifiable n Q →
       (∃ Qj : ℕ → Set (EuclideanSpace ℝ (Fin (n + ℓ))), Q = ⋃ j, Qj j ∧ ∀ j, μHE[n] (Qj j) < ∞) →
@@ -807,16 +708,6 @@ private theorem exists_compact_purelyUnrectifiable_cover : ∀ (n ℓ : ℕ) (Q 
       simpa only [Nat.unpair_pair] using hi
     · exact Or.inl (mem_iUnion.2 ⟨j, Or.inr ⟨hxP, by simpa only [mem_iUnion] using hxK⟩⟩)
 
-
-
-
-
-
-
-
-
-
-
 theorem besicovitch_federer_projection :
     ∀ (n ℓ : ℕ) (Q : Set (EuclideanSpace ℝ (Fin (n + ℓ)))),
       PurelyUnrectifiable n Q →
@@ -854,7 +745,5 @@ theorem besicovitch_federer_projection :
   refine measure_mono_null (image_mono hQZK) ?_
   rw [image_union, image_iUnion]
   exact measure_union_null (hnull P Z hZ) (measure_iUnion_null fun i ↦ hv i)
-
-
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable

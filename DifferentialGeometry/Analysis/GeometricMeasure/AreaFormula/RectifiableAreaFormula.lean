@@ -13,12 +13,10 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Submani
 open Filter MeasureTheory Module Set
 open scoped CompactlySupported ENNReal NNReal Topology
 
-
 namespace DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-
 
 open Classical in
 private noncomputable def approxTangentPlane (n : ℕ) {E : Type*} [NormedAddCommGroup E]
@@ -54,15 +52,6 @@ private theorem tangentialDifferential_eq_of_has {E F : Type*} [NormedAddCommGro
   rw [dite_eq_left hex]
   exact ContinuousLinearMap.ext fun τ ↦ (hex.choose_spec τ).unique (hL τ)
 
-
-
-
-
-
-
-
-
-
 private theorem euclideanHausdorffMeasure_image_eq_zero_of_locallyLipschitzOn : ∀ (N P n : ℕ)
     (U Z : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin P)), LocallyLipschitzOn U f → Z ⊆ U → μHE[n] Z = 0 →
     μHE[n] (f '' Z) = 0 := by
@@ -90,16 +79,6 @@ private theorem euclideanHausdorffMeasure_image_eq_zero_of_locallyLipschitzOn : 
     rw [measure_mono_null inter_subset_left hZ, mul_zero] at h
     exact nonpos_iff_eq_zero.mp h
   exact measure_mono_null hcover ((measure_biUnion_null_iff hTc).2 hpiece)
-
-
-
-
-
-
-
-
-
-
 
 private theorem exists_biLipschitz_chart_cover_of_submanifold_cover : ∀ (n N p : ℕ) (M U N₀ : Set (EuclideanSpace ℝ (Fin N))) (S : ℕ → Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin p)), IsOpen U → M ⊆ U → LocallyLipschitzOn U f → (∀ j, IsC1EmbeddedSubmanifold n (S j)) → M ⊆ N₀ ∪ ⋃ j, S j → ∃ (V D : ℕ → Set (EuclideanSpace ℝ (Fin n))) (ψ : ℕ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (K C : ℕ → ℝ≥0), (∀ α, IsOpen (V α) ∧ ContDiffOn ℝ 1 (ψ α) (V α) ∧ (∀ u ∈ V α, Function.Injective (fderiv ℝ (ψ α) u)) ∧ IsCompact (D α) ∧ D α ⊆ V α ∧ LipschitzOnWith (K α) (ψ α) (D α) ∧ (∀ u ∈ D α, ∀ v ∈ D α, dist u v ≤ (C α : ℝ) * dist (ψ α u) (ψ α v)) ∧ LipschitzOnWith (K α) (f ∘ ψ α) (D α)) ∧ M ⊆ N₀ ∪ ⋃ α, ψ α '' D α := by
   intro n N p M U N₀ S f hU hMU hf hS hcov
@@ -298,15 +277,6 @@ private theorem exists_biLipschitz_chart_cover_of_submanifold_cover : ∀ (n N p
       · obtain ⟨π, hπI, -⟩ := hcovI x hxM hxN
         exact absurd ⟨π, hπI⟩ hIne
 
-
-
-
-
-
-
-
-
-
 private theorem areaJacobian_mul_normDet_eq_normDet_comp : ∀ (n N p : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin p)) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (u : EuclideanSpace ℝ (Fin n)), θ (ψ u) ≠ 0 → HasWeightedApproximateTangentSpaceAt n M θ (ψ u) (LinearMap.range (fderiv ℝ ψ u).toLinearMap) → (∀ w : EuclideanSpace ℝ (Fin n), HasLineDerivAt ℝ f (fderiv ℝ (f ∘ ψ) u w) (ψ u) (fderiv ℝ ψ u w)) → approxTangentPlane n M θ (ψ u) = LinearMap.range (fderiv ℝ ψ u).toLinearMap ∧ (∃ L : ↥(LinearMap.range (fderiv ℝ ψ u).toLinearMap) →L[ℝ] EuclideanSpace ℝ (Fin p), HasTangentialDifferentialAt (LinearMap.range (fderiv ℝ ψ u).toLinearMap) f (ψ u) L) ∧ Rectifiable.areaJacobian (tangentialDifferential (approxTangentPlane n M θ (ψ u)) f (ψ u)) * (fderiv ℝ ψ u).toLinearMap.normDet = (fderiv ℝ (f ∘ ψ) u).toLinearMap.normDet := by
   intro n N p M θ f ψ u hθ hW hline
   classical
@@ -356,23 +326,6 @@ private theorem areaJacobian_mul_normDet_eq_normDet_comp : ∀ (n N p : ℕ) (M 
     (by rw [finrank_euclideanSpace_fin, hW.1])
   rw [hcomp, hcod, LinearMap.normDet_codRestrict] at h2
   exact h2.symm
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin p)) (D : Set (EuclideanSpace ℝ (Fin n))) (K C : ℝ≥0) (J : EuclideanSpace ℝ (Fin N) → ℝ) (S : Set (EuclideanSpace ℝ (Fin N))) (h : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), IsCompact D → (∀ u ∈ D, DifferentiableAt ℝ ψ u) → (∀ u ∈ D, Function.Injective (fderiv ℝ ψ u)) → LipschitzOnWith K ψ D → (∀ u ∈ D, ∀ v ∈ D, dist u v ≤ (C : ℝ) * dist (ψ u) (ψ v)) → LipschitzOnWith K (f ∘ ψ) D → S ⊆ ψ '' D → NullMeasurableSet S μHE[n] → (∀ᵐ u ∂(volume : Measure (EuclideanSpace ℝ (Fin n))), u ∈ D → ψ u ∈ S → DifferentiableAt ℝ (f ∘ ψ) u ∧ J (ψ u) * (fderiv ℝ ψ u).toLinearMap.normDet = (fderiv ℝ (f ∘ ψ) u).toLinearMap.normDet) → AEMeasurable h ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S) → (∫⁻ x in S, h x * ENNReal.ofReal (J x) ∂μHE[n] = ∫⁻ y, ∑' x : ↥(S ∩ f ⁻¹' {y}), h x ∂μHE[n]) ∧ AEMeasurable (fun y ↦ ∑' x : ↥(S ∩ f ⁻¹' {y}), h x) (μHE[n] : Measure (EuclideanSpace ℝ (Fin p))) := by
   intro n
@@ -1142,16 +1095,6 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
     _ = ∫⁻ y, ∑' x : ↥(B ∩ (f ∘ ψ) ⁻¹' {y}), h (ψ x) ∂μHE[n] := A2.2.symm
     _ = ∫⁻ y, ∑' x : ↥(S ∩ f ⁻¹' {y}), h x ∂μHE[n] := lintegral_congr hfib2
 
-
-
-
-
-
-
-
-
-
-
 private theorem lintegral_eq_lintegral_tsum_of_cover : ∀ (X Y : Type) [MeasurableSpace X]
     [MeasurableSpace Y] (μ : Measure X) (ν : Measure Y) (f : X → Y) (g h : X → ℝ≥0∞) (M : Set X)
     (G : ℕ → Set X), NullMeasurableSet M μ → (∀ α, NullMeasurableSet (G α) μ) →
@@ -1207,22 +1150,6 @@ private theorem lintegral_eq_lintegral_tsum_of_cover : ∀ (X Y : Type) [Measura
     _ = ∫⁻ y, ∑' α, ∑' x : ↥(S α ∩ f ⁻¹' {y}), h x ∂ν :=
         (lintegral_tsum fun α ↦ (H α (S α) (hSsub α) (hSmeas α)).2).symm
     _ = ∫⁻ y, ∑' x : ↥(M ∩ f ⁻¹' {y}), h x ∂ν := lintegral_congr_ae hE
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 private theorem area_formula_of_countablyRectifiable_aux :
     ∀ (n ℓ ℓ₁ : ℕ) (M U : Set (EuclideanSpace ℝ (Fin (n + ℓ))))
@@ -1328,8 +1255,6 @@ private theorem area_formula_of_countablyRectifiable_aux :
       (huncov M subset_rfl) (himnull M subset_rfl) fun α S hS hSmeas ↦
         hpiece h α S hS hSmeas (hh.mono_measure (Measure.restrict_mono (fun x hx ↦ (hS hx).1)
           le_rfl))
-
-
 
 private noncomputable def canonicalAreaJacobian {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]

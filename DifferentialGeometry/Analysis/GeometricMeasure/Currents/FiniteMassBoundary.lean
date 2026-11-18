@@ -20,10 +20,6 @@ open AreaFormula Rectifiable
 
 noncomputable section
 
-
-
-
-
 private theorem abs_apply_le_mul_mass :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (Y : CurrentOn U n) (ω : TestFormOn U n) (C : ℝ),
       0 < C → (∀ x : EuclideanSpace ℝ (Fin P), euclideanCovectorNorm ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) x) ≤ C) →
@@ -167,11 +163,6 @@ theorem CurrentOn.IsIntegerMultiplicity.zero_dim_dirac_repr :
     have h0 : (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) 0) x = 0 := hzero x hx'
     simp [h0]
 
-
-
-
-
-
 theorem dirac_sum_massOn_ge :
     ∀ (P : ℕ) (U W N : Set (EuclideanSpace ℝ (Fin P))) (Y : CurrentOn U 0) (c : EuclideanSpace ℝ (Fin P) → ℤ), IsOpen W →
       W ⊆ U → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U → (N ∩ K).Finite) →
@@ -285,13 +276,6 @@ theorem dirac_sum_massOn_ge :
   calc ENNReal.ofReal (∑ x ∈ S, |(c x : ℝ)|) = ENNReal.ofReal (Y ω) := by rw [hval]
     _ ≤ Y.massOn W := Y.le_massOn hadm
 
-
-
-
-
-
-
-
 theorem weak_limit_dirac_sum_local : ∀ (P : ℕ) (U W : Set (EuclideanSpace ℝ (Fin P))) (Xj : ℕ → CurrentOn U 0) (X : CurrentOn U 0) (N : ℕ → Set (EuclideanSpace ℝ (Fin P))) (c : ℕ → EuclideanSpace ℝ (Fin P) → ℤ) (Λ : ℝ), IsCompact (closure W) → WeaklyConvergesOn Xj X → (∀ j, ∀ x ∈ N j, c j x ≠ 0) → (∀ j, (N j ∩ W).Finite) → (∀ j (S : Finset (EuclideanSpace ℝ (Fin P))), (↑S : Set (EuclideanSpace ℝ (Fin P))) ⊆ N j ∩ W → ∑ x ∈ S, |(c j x : ℝ)| ≤ Λ) → (∀ j (ω : TestFormOn U 0), tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) 0) ⊆ W → Xj j ω = ∑ᶠ x ∈ N j, (c j x : ℝ) * (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) 0) x ![]) → ∃ (D : Finset (EuclideanSpace ℝ (Fin P))) (a : EuclideanSpace ℝ (Fin P) → ℤ), (↑D : Set (EuclideanSpace ℝ (Fin P))) ⊆ W ∧ ∀ ω : TestFormOn U 0, tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) 0) ⊆ W → X ω = ∑ x ∈ D, (a x : ℝ) * (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) 0) x ![] := by
   intro P U W Xj X N c Λ hW hconv hc hfin hbound hrepr
   classical
@@ -388,13 +372,6 @@ theorem weak_limit_dirac_sum_local : ∀ (P : ℕ) (U W : Set (EuclideanSpace �
       exact Finset.sum_congr rfl fun ℓ hℓ => by rw [(Finset.mem_filter.1 hℓ).2]
     · have hyW : y ℓ ∉ W := by simpa [s] using hℓ
       rw [hvan ω (y ℓ) fun h => hyW (hω h), mul_zero]
-
-
-
-
-
-
-
 
 theorem isIntegerMultiplicity_finite_dirac_sum :
     ∀ (P : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (D : Finset (EuclideanSpace ℝ (Fin P))) (a : EuclideanSpace ℝ (Fin P) → ℤ),
@@ -507,10 +484,6 @@ theorem isIntegerMultiplicity_finite_dirac_sum :
     intro x _ hne ha
     exact hne (by simp [ha])
 
-
-
-
-
 theorem exists_covector_separating_nVector :
     ∀ (P k : ℕ), ∃ (L : ℕ) (b : Fin L → Covector (EuclideanSpace ℝ (Fin P)) k),
       ∀ w w' : NVector (EuclideanSpace ℝ (Fin P)) k, (∀ l, w (b l) = w' (b l)) → w = w' := by
@@ -527,12 +500,6 @@ theorem exists_covector_separating_nVector :
   let b := Module.finBasis ℝ (Covector (EuclideanSpace ℝ (Fin P)) k)
   exact ⟨Module.finrank ℝ (Covector (EuclideanSpace ℝ (Fin P)) k), b, fun w w' h =>
     ContinuousLinearMap.coe_injective (b.ext h)⟩
-
-
-
-
-
-
 
 theorem simpleNVector_orthonormal_rigidity :
     ∀ (P k : ℕ) (τ τ' : Fin k → EuclideanSpace ℝ (Fin P)) (w w' : NVector (EuclideanSpace ℝ (Fin P)) k) (a a' : ℝ),
@@ -580,12 +547,6 @@ theorem simpleNVector_orthonormal_rigidity :
   refine ⟨haa, fun ha0 => ?_⟩
   rw [← haa] at h
   exact smul_right_injective _ ha0 h
-
-
-
-
-
-
 
 theorem IsRectifiableTriple.unique_on_open :
     ∀ (P k : ℕ) (U O : Set (EuclideanSpace ℝ (Fin P))), IsOpen O → O ⊆ U →
@@ -700,12 +661,6 @@ theorem IsRectifiableTriple.unique_on_open :
   · rw [ae_restrict_iff'₀ (hT₁.nullMeasurableSet.inter hO.measurableSet.nullMeasurableSet)]
     filter_upwards [hpt] with x hx hxMO
     exact (hx hxMO.2).2 hxMO.1
-
-
-
-
-
-
 
 theorem IsRectifiableTriple.glue_of_ae_eq :
     ∀ (P k : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), (∀ (A A' : Set (EuclideanSpace ℝ (Fin P))) (ϑ ϑ' : EuclideanSpace ℝ (Fin P) → ℝ) (x : EuclideanSpace ℝ (Fin P)) (W : Set (EuclideanSpace ℝ (Fin P))), IsOpen W → x ∈ W → (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) (symmDiff A A' ∩ W) = 0 → (∀ᵐ y ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict (A ∩ W)), ϑ y = ϑ' y) → ϑ x = ϑ' x → ∀ L : Submodule ℝ (EuclideanSpace ℝ (Fin P)), HasWeightedApproximateTangentSpaceAt k A ϑ x L → HasWeightedApproximateTangentSpaceAt k A' ϑ' x L) → ∀ (V M : ℕ → Set (EuclideanSpace ℝ (Fin P))) (θ : ℕ → EuclideanSpace ℝ (Fin P) → ℝ) (ξ : ℕ → EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) k), (∀ i, IsOpen (V i)) → U ⊆ ⋃ i, V i → (∀ i, IsRectifiableTriple U k (M i) (θ i) (ξ i)) → (∀ i, ∀ x ∈ M i, ∃ n : ℕ, θ i x = n) → (∀ i j, (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) (symmDiff (M i) (M j) ∩ (V i ∩ V j)) = 0 ∧ ∀ᵐ x ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict (M i ∩ (V i ∩ V j))), θ i x = θ j x ∧ ξ i x = ξ j x) → ∃ (M₀ : Set (EuclideanSpace ℝ (Fin P))) (θ₀ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ₀ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) k), IsRectifiableTriple U k M₀ θ₀ ξ₀ ∧ (∀ x ∈ M₀, ∃ n : ℕ, θ₀ x = n) ∧ ∀ i, (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) (symmDiff (M i) M₀ ∩ V i) = 0 ∧ ∀ᵐ x ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict (M i ∩ V i)), θ i x = θ₀ x ∧ ξ i x = ξ₀ x := by
@@ -839,14 +794,6 @@ theorem IsRectifiableTriple.glue_of_ae_eq :
     rw [hθ₀_D x i hiD]
     exact hint i x hiM
 
-
-
-
-
-
-
-
-
 theorem CurrentOn.eq_rectifiableCurrentIntegral_of_local :
     ∀ (P k : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (X : CurrentOn U k) (M : Set (EuclideanSpace ℝ (Fin P)))
       (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) k), IsRectifiableTriple U k M θ ξ →
@@ -902,12 +849,6 @@ theorem CurrentOn.eq_rectifiableCurrentIntegral_of_local :
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only
   rw [← Finset.mul_sum, ← map_sum (ξ x) (fun i => g i x) Finset.univ, hsum x]
-
-
-
-
-
-
 
 theorem CurrentOn.isIntegerMultiplicity_of_local :
     ∀ (P k : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ X : CurrentOn U k,
@@ -968,13 +909,6 @@ theorem CurrentOn.isIntegerMultiplicity_of_local :
   exact rectifiableCurrentIntegral_congr_on_open P k (M i) M₀ (θ i) θ₀ (ξ i) ξ₀ (Vx (f i))
     (hVo _ (hfU i)) (hagree i).1 (hagree i).2 ω hω
 
-
-
-
-
-
-
-
 theorem isIntegerMultiplicity_zero_dim_of_weaklyConvergesOn : ∀ (P : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ (Xj : ℕ → CurrentOn U 0) (X : CurrentOn U 0), (∀ j, CurrentOn.IsIntegerMultiplicity (Xj j)) → (∀ W, IsCompactlyContainedOpen W U → (⨆ j, (Xj j).massOn W) < ∞) → WeaklyConvergesOn Xj X → CurrentOn.IsIntegerMultiplicity X := by
   intro P U hU Xj X hXj hmass hconv
   choose N c hNU hNfin hc hrepr using fun j => CurrentOn.IsIntegerMultiplicity.zero_dim_dirac_repr P U (Xj j) (hXj j)
@@ -1001,11 +935,6 @@ theorem isIntegerMultiplicity_zero_dim_of_weaklyConvergesOn : ∀ (P : ℕ) (U :
   exact ⟨W, isOpen_ball, mem_ball_self (half_pos hε), hWU, Y, hY,
     fun ω hω => (hXD ω hω).trans (hYD ω).symm⟩
 
-
-
-
-
-
 theorem TestFormOn.exists_covectorEuclideanNorm_le : ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (ω : TestFormOn U n), ∃ C : ℝ, 0 < C ∧ ∀ x : EuclideanSpace ℝ (Fin P), euclideanCovectorNorm ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) x) ≤ C := by
   intro P n U ω
   have hω : Continuous (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) := ω.property.1.1.continuous
@@ -1024,12 +953,6 @@ theorem TestFormOn.exists_covectorEuclideanNorm_le : ∀ (P n : ℕ) (U : Set (E
   refine ⟨C₀ + 1, by linarith [(norm_nonneg _).trans (hC₀ 0)], fun x => ?_⟩
   linarith [le_abs_self (euclideanCovectorNorm ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) x)),
     (Real.norm_eq_abs _).symm.trans_le (hC₀ x)]
-
-
-
-
-
-
 
 theorem setIntegral_latticeFace_eq_cube :
     ∀ (P d : ℕ) (ρ : ℝ) (G : LatticeFaceIndex d P) (g : EuclideanSpace ℝ (Fin P) → ℝ),
@@ -1117,11 +1040,6 @@ theorem setIntegral_latticeFace_eq_cube :
         rw [hpre]
         simp only [hL]
 
-
-
-
-
-
 theorem weaklyConvergesOn_of_flat_decomposition_tendsto_zero : ∀ (P m : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (X : CurrentOn U (m + 1)) (Pk S : ℕ → CurrentOn U (m + 1)) (R : ℕ → CurrentOn U (m + 2)), (∀ (k : ℕ) (ω : TestFormOn U (m + 1)), X ω - Pk k ω = (R k).boundary ω + S k ω) → Tendsto (fun k => (R k).mass) atTop (𝓝 0) → Tendsto (fun k => (S k).mass) atTop (𝓝 0) → WeaklyConvergesOn Pk X := by
   intro P m U X Pk S R hdec hR hS ω
   obtain ⟨C₁, hC₁, hω⟩ := TestFormOn.exists_covectorEuclideanNorm_le P (m + 1) U ω
@@ -1147,12 +1065,6 @@ theorem weaklyConvergesOn_of_flat_decomposition_tendsto_zero : ∀ (P m : ℕ) (
       (𝓝 0) := by
     simpa using (hRreal.const_mul C₂).add (hSreal.const_mul C₁)
   simpa using (tendsto_const_nhds (x := X ω)).sub (squeeze_zero_norm' hbound hlim)
-
-
-
-
-
-
 
 private theorem setIntegral_cube_fderiv_eq_faces :
     ∀ (n : ℕ) (ρ : ℝ), 0 ≤ ρ → ∀ (φ : (Fin (n + 1) → ℝ) → ℝ), ContDiff ℝ 1 φ →
@@ -1197,15 +1109,6 @@ private theorem setIntegral_cube_fderiv_eq_faces :
   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hρ]
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hderiv t)
     (hcont.intervalIntegrable 0 ρ)
-
-
-
-
-
-
-
-
-
 
 private theorem setIntegral_cube_extDeriv_eq_faces :
     ∀ (P m : ℕ) (ρ : ℝ), 0 < ρ → ∀ (F : LatticeFaceIndex (m + 1) P)
@@ -1303,11 +1206,6 @@ private theorem setIntegral_cube_extDeriv_eq_faces :
   · refine setIntegral_congr_fun measurableSet_Icc fun s' _ => ?_
     simp only [φ, hA_ins, hrem, zero_smul, add_zero]
 
-
-
-
-
-
 theorem latticeFaceIntegral_extDeriv :
     ∀ (P m : ℕ) (ρ : ℝ), 0 < ρ → ∀ (F : LatticeFaceIndex (m + 1) P)
       (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) m), IsSmoothForm ω →
@@ -1318,16 +1216,6 @@ theorem latticeFaceIntegral_extDeriv :
   intro P m ρ hρ F ω hω
   simp only [latticeFaceIntegral, setIntegral_latticeFace_eq_cube]
   exact setIntegral_cube_extDeriv_eq_faces P m ρ hρ F ω hω
-
-
-
-
-
-
-
-
-
-
 
 theorem CurrentOn.IsLatticeChain.boundary_isIntegerMultiplicity :
     ∀ (P m : ℕ) (ρ : ℝ), 0 < ρ → ∀ (β : LatticeFaceIndex (m + 1) P → ℤ)
@@ -3354,12 +3242,6 @@ theorem exists_latticeChain_weaklyConvergesOn_topDim : ∀ (m : ℕ) (X : Curren
     rw [mul_zero, zero_mul] at h
     exact h.congr fun k => by ring
 
-
-
-
-
-
-
 theorem exists_latticeChain_weaklyConvergesOn_of_finite_mass : (∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : ℝ≥0, ∀ (T : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin (m + 1 + ℓ)))) (m + 1)),
     T.mass + T.boundary.mass < ∞ → ∀ ρ : ℝ, 0 < ρ →
     ∃ (Pc : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin (m + 1 + ℓ)))) (m + 1))
@@ -3411,10 +3293,6 @@ theorem exists_latticeChain_weaklyConvergesOn_of_finite_mass : (∀ m ℓ : ℕ,
         (tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (hlim _ hXb.ne)
           (fun _ => zero_le) hS)
     · exact (iSup_le hPb).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hXb)
-
-
-
-
 
 theorem CurrentOn.IsIntegerMultiplicity.boundary_of_finite_mass :
     (∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : ℝ≥0, ∀ (T : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin (m + 1 + ℓ)))) (m + 1)),
