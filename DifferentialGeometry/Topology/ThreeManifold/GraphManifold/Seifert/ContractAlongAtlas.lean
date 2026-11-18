@@ -166,18 +166,18 @@ theorem exists_along_seam_chart {W : CompactCarrier.{u}}
         x ∈ φ.source ∧ φ.source ⊆ (T.seam k).target ∧
           ∀ y ∈ φ.source, φ y 0 = -f ((T.seam k).symm y) := by
     obtain ⟨ψ, hψ, hψf⟩ := SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub
-      signedCollarModel finrank_signedCollarModel_eq_three hf
+      signedCollarModel EuclideanSpace.finrank_euclideanOne_prod_euclideanOne_prod_real hf
       (hreg ((T.seam k).symm x)) 0
     refine ⟨(T.seam k).symm.trans ψ, ⟨hx, hψ⟩, fun y hy => hy.1, fun y hy => ?_⟩
     have hh := hψf ((T.seam k).symm y) hy.2
     rw [zero_sub] at hh
     exact hh
   cases positive
-  · simpa using hchart Prod.snd contMDiff_snd mfderiv_snd_ne_zero
+  · simpa using hchart Prod.snd contMDiff_snd mfderiv_signedCollarModel_snd_ne_zero
   · have hreg (p : Torus × ℝ) :
         mfderiv signedCollarModel 𝓘(ℝ, ℝ) (-Prod.snd) p ≠ 0 := by
       rw [mfderiv_neg]
-      exact neg_ne_zero.mpr (mfderiv_snd_ne_zero p)
+      exact neg_ne_zero.mpr (mfderiv_signedCollarModel_snd_ne_zero p)
     simpa using hchart (-Prod.snd) contMDiff_snd.neg hreg
 
 def alongSeamHalfRange {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W)
@@ -309,14 +309,14 @@ def alongInteriorAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topolo
     (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
     (hext : ∀ i, T.externalPiece i ∉ S) :
     SmoothBoundaryAtlas W.model 3 (T.alongInteriorRange S K) where
-  ambientChart x := (exists_chart_coord_pos_of_isInteriorPoint
+  ambientChart x := (CompactCarrier.exists_chart_coord_pos_of_isInteriorPoint
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose
-  mem_source x := (exists_chart_coord_pos_of_isInteriorPoint
+  mem_source x := (CompactCarrier.exists_chart_coord_pos_of_isInteriorPoint
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose_spec.1
   mem_iff x y hy := by
-    have hc := (exists_chart_coord_pos_of_isInteriorPoint
+    have hc := (CompactCarrier.exists_chart_coord_pos_of_isInteriorPoint
       (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
       (T.isOpen_alongInteriorRange S K) x.property).choose_spec
     exact iff_of_true (hc.2.1 hy) (hc.2.2 y hy).le
@@ -330,7 +330,7 @@ theorem alongInteriorAtlas_isInteriorPoint {W : CompactCarrier.{u}}
   let := (T.alongInteriorAtlas S K hext).toChartedSpace
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint,
     (T.alongInteriorAtlas S K hext).isBoundaryPoint_iff]
-  have hc := (exists_chart_coord_pos_of_isInteriorPoint
+  have hc := (CompactCarrier.exists_chart_coord_pos_of_isInteriorPoint
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose_spec
   exact (hc.2.2 x.val hc.1).ne'

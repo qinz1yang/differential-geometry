@@ -234,11 +234,11 @@ theorem portPoint_not_mem_portTarget_flip (c : Fin D.seamCount) {b b' : Bool} (h
     change ContinuousAt (D.portPoint (.inl (c, b)) ∘ γ) 0
     refine ContinuousAt.comp ?_ hγ.continuousAt
     rw [hγ0]
-    exact (D.continuousOn_portPoint _).continuousAt (ConeFilling.isOpen_halfCollarSource.mem_nhds hp)
+    exact (D.continuousOn_portPoint _).continuousAt (isOpen_halfCollarSource.mem_nhds hp)
   have hev : ∀ᶠ ε in 𝓝 (0 : ℝ), D.portPoint (.inl (c, b)) (γ ε) ∈ D.portTarget (.inl (c, b')) ∧
       γ ε ∈ halfCollarSource := by
     refine (hcont.eventually ((D.isOpen_portTarget _).mem_nhds ?_)).and
-      (hγ.continuousAt.eventually (ConeFilling.isOpen_halfCollarSource.mem_nhds ?_))
+      (hγ.continuousAt.eventually (isOpen_halfCollarSource.mem_nhds ?_))
     · change D.portPoint (.inl (c, b)) (γ 0) ∈ _
       rw [hγ0]
       exact hz

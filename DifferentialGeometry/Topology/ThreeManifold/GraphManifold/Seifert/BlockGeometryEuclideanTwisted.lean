@@ -216,7 +216,9 @@ theorem twoHoleProductShear_productCollar_one (n₁ n₂ : ℤ)
     twoHoleProductShear n₁ n₂ (productCollar.{u} 3 (Or.inr rfl) 1 p) =
       productCollar.{u} 3 (Or.inr rfl) 1 ((p.1.1, p.1.2 * p.1.1 ^ (-n₁)), p.2) := by
   rw [twoHoleProductShear_productCollar,
-    twoHolePhase_collar_one n₁ n₂ p.1.1 (min_mem_unit p.2).1 (min_mem_unit p.2).2]
+    twoHolePhase_collar_one n₁ n₂ p.1.1
+      (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).1
+      (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).2]
 
 theorem twoHoleProductShear_productCollar_two (n₁ n₂ : ℤ)
     (p : Torus × EuclideanHalfSpace 1) :
@@ -224,7 +226,9 @@ theorem twoHoleProductShear_productCollar_two (n₁ n₂ : ℤ)
       productCollar.{u} 3 (Or.inr rfl) 2
         ((p.1.1, p.1.2 * ((circleI ^ 2) ^ n₂ * p.1.1 ^ (-n₂))), p.2) := by
   rw [twoHoleProductShear_productCollar,
-    twoHolePhase_collar_two n₁ n₂ p.1.1 (min_mem_unit p.2).1 (min_mem_unit p.2).2]
+    twoHolePhase_collar_two n₁ n₂ p.1.1
+      (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).1
+      (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).2]
 
 theorem twoHolePhase_seamModel_one (d : SeifertData) (m : Fin d.fillingCount)
     (j : Fin d.k) (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (n₁ n₂ : ℤ)

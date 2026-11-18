@@ -345,7 +345,7 @@ def restrictionCollarHomeomorph :
     B' b hinj γ hγ hγradial hp
   right_inv' x hx := restrictionCollar_right_inv F β φ hβ hφ hU hprojection hsaturated
     B' b hinj γ hγ hγradial hx
-  open_source := ConeFilling.isOpen_halfCollarSource
+  open_source := isOpen_halfCollarSource
   open_target := γ.open_target.preimage (F.fibrePullbackProjection B' b hinj).continuous
   continuousOn_toFun := restrictionCollar_continuous F β φ hβ hφ hU hprojection B' b γ hγradial
   continuousOn_invFun := restrictionCollarInv_continuous F β φ hβ hφ hsaturated
@@ -500,7 +500,7 @@ theorem restrictionCollar_smooth :
     exact mem_univ _
   have hs := (d.contMDiffOn.contMDiffAt (d.open_source.mem_nhds hd)).comp p hg
   have hn : ∀ᶠ q in 𝓝 p, q ∈ halfCollarSource ∧ a q ∈ α.source :=
-    Filter.Eventually.and (ConeFilling.isOpen_halfCollarSource.mem_nhds hp)
+    Filter.Eventually.and (isOpen_halfCollarSource.mem_nhds hp)
       (ha.continuous.continuousAt.preimage_mem_nhds (α.open_source.mem_nhds hα))
   apply (hs.congr_of_eventuallyEq ?_).contMDiffWithinAt
   filter_upwards [hn] with q hq

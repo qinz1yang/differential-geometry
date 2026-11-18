@@ -56,10 +56,20 @@ theorem le_zero_of_halfSpaceOneLift_eq_zero {s : ℝ}
   rw [max_self] at hcoord
   exact (le_max_left s 0).trans hcoord.le
 
+theorem halfSpaceOneLift_injOn_Ici : InjOn halfSpaceOneLift (Ici (0 : ℝ)) := by
+  intro s hs t ht h
+  have h' := congrArg (fun q : EuclideanHalfSpace 1 => q.val 0) h
+  change max s 0 = max t 0 at h'
+  rwa [max_eq_left hs, max_eq_left ht] at h'
+
 theorem isOpen_prod_halfSpaceOne_lt_one {X : Type*} [TopologicalSpace X] :
     IsOpen {p : X × EuclideanHalfSpace 1 | p.2.1 0 < 1} :=
   isOpen_lt (((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp
     continuous_snd) continuous_const
+
+theorem min_halfSpaceOne_coord_mem_Icc (h : EuclideanHalfSpace 1) :
+    0 ≤ min (h.val 0) 1 ∧ min (h.val 0) 1 ≤ 1 :=
+  ⟨le_min h.2 zero_le_one, min_le_right _ _⟩
 
 theorem contMDiffOn_halfSpaceOneLift :
     ContMDiffOn 𝓘(ℝ) (𝓡∂ 1) ∞ halfSpaceOneLift (Ici 0) := by

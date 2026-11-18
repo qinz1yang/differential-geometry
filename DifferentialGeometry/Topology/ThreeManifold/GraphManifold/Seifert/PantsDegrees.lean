@@ -21,74 +21,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-section TopologicalGroup
-variable {Y K : Type*} [TopologicalSpace Y] [TopologicalSpace K] [Group K]
-  [IsTopologicalGroup K]
-
-def mulRightMap (b : K) : C(K, K) := ⟨fun x => x * b, by fun_prop⟩
-
-def mulLeftMap (a : K) : C(K, K) := ⟨fun x => a * x, by fun_prop⟩
-
-theorem fundamentalGroup_map_mul (F G : C(Y, K)) (y : Y) (g : FundamentalGroup Y y) :
-    FundamentalGroup.map (F * G) y g =
-      @id (FundamentalGroup K (F y * G y))
-          (FundamentalGroup.map (mulRightMap (G y)) (F y) (FundamentalGroup.map F y g)) *
-        @id (FundamentalGroup K (F y * G y))
-          (FundamentalGroup.map (mulLeftMap (F y)) (G y) (FundamentalGroup.map G y g)) := by
-  induction g using Path.Homotopic.Quotient.ind with
-  | mk γ =>
-    let γF := γ.map F.continuous
-    let γG := γ.map G.continuous
-    have h1 : (γF.prod γG).Homotopic (((Path.refl (F y)).trans γF).prod
-        (γG.trans (Path.refl (G y)))) :=
-      ⟨Path.Homotopic.prodHomotopy (Path.Homotopy.reflTrans γF).symm
-        (Path.Homotopy.transRefl γG).symm⟩
-    have h2 := h1.map ⟨fun p : K × K => p.1 * p.2, continuous_mul⟩
-    rw [← Path.trans_prod_eq_prod_trans, Path.map_trans] at h2
-    change Path.Homotopic.Quotient.mk (γ.map (F * G).continuous) =
-      Path.Homotopic.Quotient.mk ((γG.map (mulLeftMap (F y)).continuous).trans
-        (γF.map (mulRightMap (G y)).continuous))
-    exact Path.Homotopic.Quotient.eq.2 h2
-
-end TopologicalGroup
-
 section TorusMaps
-
-def mulRightHomotopy (b : Torus) : (mulRightMap b).Homotopy (ContinuousMap.id Torus) where
-  toFun p := p.2 * (PathConnectedSpace.somePath b 1) p.1
-  continuous_toFun := by fun_prop
-  map_zero_left x := by simp [mulRightMap]
-  map_one_left x := by simp
-
-def mulLeftHomotopy (a : Torus) : (mulLeftMap a).Homotopy (ContinuousMap.id Torus) where
-  toFun p := (PathConnectedSpace.somePath a 1) p.1 * p.2
-  continuous_toFun := by fun_prop
-  map_zero_left x := by simp [mulLeftMap]
-  map_one_left x := by simp
-
-theorem torusAut_mul_apply (F G : C(Torus, Torus)) (a : FundamentalGroup Torus torusBase) :
-    torusAut (F * G) a = torusAut F a * torusAut G a := by
-  let β := PathConnectedSpace.somePath torusBase ((F * G) torusBase)
-  have hF : torusAut F = torusAut ((mulRightMap (G torusBase)).comp F) := by
-    rw [torusAut_comp, torusAut_eq_of_homotopy (mulRightHomotopy _), torusAut_id,
-      MonoidHom.id_comp]
-  have hG : torusAut G = torusAut ((mulLeftMap (F torusBase)).comp G) := by
-    rw [torusAut_comp, torusAut_eq_of_homotopy (mulLeftHomotopy _), torusAut_id,
-      MonoidHom.id_comp]
-  rw [hF, hG, torusAut_eq (F * G) β, torusAut_eq ((mulRightMap _).comp F) β,
-    torusAut_eq ((mulLeftMap _).comp G) β]
-  simp only [DifferentialGeometry.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  rw [fundamentalGroup_map_mul, map_mul]
-  rfl
-
-theorem torusMapMatrix_zpow (F : C(Torus, Torus)) (n : ℤ) :
-    torusMapMatrix (F ^ n) = n • torusMapMatrix F := by
-  induction n using Int.induction_on with
-  | zero => rw [zpow_zero, torusMapMatrix_one, zero_smul]
-  | succ n ih => rw [zpow_add_one, torusMapMatrix_mul, ih, add_smul, one_smul]
-  | pred n ih => rw [zpow_sub_one, torusMapMatrix_mul, ih, torusMapMatrix_inv, sub_smul, one_smul,
-      sub_eq_add_neg]
 
 theorem toAdd_torusCoordinates (g : FundamentalGroup Torus torusBase) :
     toAdd (torusCoordinates g) =

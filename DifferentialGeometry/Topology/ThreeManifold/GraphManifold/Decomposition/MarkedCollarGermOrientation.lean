@@ -181,7 +181,7 @@ theorem markedCollarGermOrientation
     have hd : {p : Torus × EuclideanHalfSpace 1 | p.2.val 0 < δ} ∈ 𝓝 (t, halfZero) :=
       (isOpen_lt (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd)
         continuous_const).mem_nhds hδ
-    filter_upwards [ConeFilling.isOpen_halfCollarSource.mem_nhds
+    filter_upwards [isOpen_halfCollarSource.mem_nhds
       (zero_mem_halfCollarSource t), hd] with p hp hpδ
     change boundaryPortRightCollar K S hK hS E 0 (f p.1, p.2) =
       boundaryPortRightCollar K S hK hS (markedSolidBoundary S g ψ) 0

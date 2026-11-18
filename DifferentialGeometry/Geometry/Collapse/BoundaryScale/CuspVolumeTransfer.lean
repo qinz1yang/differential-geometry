@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 @[expose] public section
 
@@ -133,12 +134,6 @@ theorem image_lift_eq_image_cuspAngleSet (S : Set (Topology.Torus × ℝ)) :
       rw [ContinuousLinearEquiv.apply_symm_apply, hut]
   · rintro ⟨v, hv, rfl⟩
     exact ⟨(Measure.torusAngleParam (cuspCoordEquiv v).1, v 2), hv.2, rfl⟩
-
-theorem halfSpaceOneLift_injOn_Ici : InjOn halfSpaceOneLift (Ici (0 : ℝ)) := by
-  intro s hs t ht h
-  have h' := congrArg (fun q : EuclideanHalfSpace 1 => q.val 0) h
-  change max s 0 = max t 0 at h'
-  rwa [max_eq_left hs, max_eq_left ht] at h'
 
 theorem injOn_cuspAngleParam :
     InjOn cuspAngleParam {v : E₃ | (cuspCoordEquiv v).1 ∈ Measure.torusAngleDomain ∧ 0 ≤ v 2} := by

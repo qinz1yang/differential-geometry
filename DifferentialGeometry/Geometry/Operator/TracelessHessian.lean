@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
+public import DifferentialGeometry.Geometry.Operator.Hessian
+public import DifferentialGeometry.Geometry.Operator.Laplacian
 
 @[expose] public section
 
@@ -66,5 +69,29 @@ theorem tracelessHessAt_frameTuple (g : SmoothRiemannianMetric I M)
   change _ = covStep g 1 (covStep g 0 (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f
     f.contMDiff)) x _
   rw [← duSec_eq_covStep_fromScalarField, covStep_duSec_apply_vec]
+
+omit [CompactSpace M] in
+theorem tracelessHess_normSq_continuous [NeZero (Module.finrank ℝ E)]
+    (hdim : Module.finrank ℝ E = 2)
+    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) :
+    Continuous (fun x : M => normSq0S (I := I) g x 2 (tracelessHessAt g f x)) := by
+  have hΔ : Continuous (fun x : M => ΔG (I := I) g f x) := (Δ_g_contMDiff g f).continuous
+  exact ((continuous_normSq_hessTensor hdim g f).sub ((hΔ.pow 2).div_const 2)).congr
+    fun x => (surfaceEntropy_traceFree_hessian_norm g hdim f x).symm
+
+omit [CompactSpace M] in
+theorem tracelessHessAt_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c)
+    (ψ : M ≃ₘ⟮I, I⟯ M) (u : C^∞⟮I, M; ℝ⟯) (x : M) (v : Fin 2 → TangentSpace I x) :
+    tracelessHessAt (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap)
+        x v = tracelessHessAt g u (ψ x) (fun j => mfderiv I I ψ x (v j)) := by
+  have hv : v = vec2 (v 0) (v 1) := by funext j; fin_cases j <;> rfl
+  have hw : (fun j => mfderiv I I ψ x (v j)) =
+      vec2 (mfderiv I I ψ x (v 0)) (mfderiv I I ψ x (v 1)) := by
+    funext j; fin_cases j <;> rfl
+  rw [hw, hv, tracelessHessAt_vec2, tracelessHessAt_vec2, laplacian_pullback_scale,
+    ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hessFun_pullbackCross,
+    Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, hessFun_scaleMetric]
+  simp only [vec2, ↓reduceIte, show ¬((1 : Fin 2) = 0) from by decide]
+  field_simp
 
 end DifferentialGeometry.Geometry

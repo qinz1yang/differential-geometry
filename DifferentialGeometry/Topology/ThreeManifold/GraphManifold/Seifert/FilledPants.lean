@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollarRegularity
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
@@ -84,6 +85,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
+open DifferentialGeometry.Topology.FundamentalGroup in
 theorem torusMapMatrix_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     torusMapMatrix ⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ = A := by
   have h : (⟨linearTorusMap A, (contMDiff_linearTorusMap A).continuous⟩ : C(Torus, Torus)) =
@@ -99,10 +101,6 @@ theorem torusMapMatrix_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
 namespace ConeFilling
 
 variable (c : ConeFilling)
-
-theorem isOpen_halfCollarSource : IsOpen halfCollarSource :=
-  isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
-    continuous_const
 
 def rightCollarMatched :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) FilledCut.{u} ∞ :=

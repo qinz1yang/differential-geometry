@@ -682,12 +682,12 @@ theorem halfCollarHeight_mem_seam_source (c : Fin S.seamCount) (t : Torus) :
 theorem fold_leftCollar_eventuallyEq (c : Fin S.seamCount) (t : Torus) :
     S.fold ∘ S.sideCollar (S.side c true) =ᶠ[𝓝 (t, halfZero)]
       S.seam c ∘ seamReflection ∘ halfCollarHeight := by
-  filter_upwards [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
+  filter_upwards [DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
   exact S.fold_leftCollar c hq
 
 theorem fold_rightMatched_eventuallyEq (c : Fin S.seamCount) (t : Torus) :
     S.fold ∘ S.rightMatched c =ᶠ[𝓝 (t, halfZero)] S.seam c ∘ halfCollarHeight := by
-  filter_upwards [DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
+  filter_upwards [DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)] with q hq
   exact S.fold_rightCollar c hq
 
 theorem mfderiv_seam_congr (c : Fin S.seamCount) (y₁ y₂ : Torus × ℝ) (h : y₁ = y₂)
@@ -910,7 +910,7 @@ theorem exists_externalCollar (i : Fin S.externalCount) :
         Φ.toPartialEquiv.target = (S.fold ∘ S.sideCollar (S.externalSide i)) '' halfCollarSource ∧
           Φ.toFun = S.fold ∘ S.sideCollar (S.externalSide i) :=
   IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    (fun p => S.isLocalDiffeomorphAt_externalMap i p.property) DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource
+    (fun p => S.isLocalDiffeomorphAt_externalMap i p.property) DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource
     ⟨_, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource 1⟩ (S.injOn_externalMap i)
 
 def externalCollar (i : Fin S.externalCount) :

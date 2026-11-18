@@ -23,6 +23,7 @@ public import DifferentialGeometry.Geometry.Metric.FamilySmoothness
 public import DifferentialGeometry.Geometry.Operator.Gradient
 public import DifferentialGeometry.Geometry.Operator.Hessian
 public import DifferentialGeometry.Geometry.Operator.Laplacian
+public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Action.Pi
@@ -149,14 +150,6 @@ theorem scalar_eq_two_of_tracelessHess_eq_zero (hdim : Module.finrank ℝ E = 2)
   exact (complete_surface_shrinker_compact_constant_scalar k (-f) two_pos hdim
     (RiemannianMetricComplete.of_compact k) hsol hpos).2
 
-omit [CompactSpace M] [ConnectedSpace M] in
-theorem tracelessHess_normSq_continuous (hdim : Module.finrank ℝ E = 2)
-    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) :
-    Continuous (fun x : M => normSq0S (I := I) g x 2 (tracelessHessAt g f x)) := by
-  have hΔ : Continuous (fun x : M => ΔG (I := I) g f x) := (Δ_g_contMDiff g f).continuous
-  exact ((continuous_normSq_hessTensor hdim g f).sub ((hΔ.pow 2).div_const 2)).congr
-    fun x => (surfaceEntropy_traceFree_hessian_norm g hdim f x).symm
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem normalizedFlowMetric_eq
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
@@ -196,21 +189,6 @@ theorem gauge_potential_poisson
     change (1 / (2 * τ))⁻¹ * (S.scalar t (ψ x) - 1 / τ) =
       (1 / (2 * τ))⁻¹ * S.scalar t (ψ x) - 2
     field_simp
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpace M] in
-theorem tracelessHessAt_pullback_scale (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c)
-    (ψ : M ≃ₘ⟮I, I⟯ M) (u : C^∞⟮I, M; ℝ⟯) (x : M) (v : Fin 2 → TangentSpace I x) :
-    tracelessHessAt (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) (u.comp ψ.toContMDiffMap)
-        x v = tracelessHessAt g u (ψ x) (fun j => mfderiv I I ψ x (v j)) := by
-  have hv : v = vec2 (v 0) (v 1) := by funext j; fin_cases j <;> rfl
-  have hw : (fun j => mfderiv I I ψ x (v j)) =
-      vec2 (mfderiv I I ψ x (v 0)) (mfderiv I I ψ x (v 1)) := by
-    funext j; fin_cases j <;> rfl
-  rw [hw, hv, tracelessHessAt_vec2, tracelessHessAt_vec2, laplacian_pullback_scale,
-    ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, hessFun_pullbackCross,
-    Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner, hessFun_scaleMetric]
-  simp only [vec2, ↓reduceIte, show ¬((1 : Fin 2) = 0) from by decide]
-  field_simp
 
 omit [NeZero (Module.finrank ℝ E)] [ConnectedSpace M] in
 theorem gauge_tracelessHess_normSq_le

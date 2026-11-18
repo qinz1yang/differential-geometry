@@ -161,7 +161,7 @@ theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : P
     rw [P.isClosedEmbedding_map.isEmbedding.continuousOn_iff]
     exact (c.contMDiffOn_toFun.continuousOn.mono fun p hp => hcs p hp).congr fun p hp => hL0 p hp
   have hL0sm : ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ L0 halfCollarSource :=
-    DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource
+    DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource
       hΨsm hΨsrc hLA hΨL hLΨ hL0c hbijΨ
   let L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞ :=
     { toFun := L0
@@ -172,7 +172,7 @@ theorem exists_halfCollar_of_target_subset_range {W : CompactCarrier.{u}} (P : P
       map_target' := hΨsrc
       left_inv' := hΨL
       right_inv' := hLΨ
-      open_source := DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeFilling.isOpen_halfCollarSource
+      open_source := DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource
       open_target := hAopen
       contMDiffOn_toFun := hL0sm
       contMDiffOn_invFun := hΨsm }

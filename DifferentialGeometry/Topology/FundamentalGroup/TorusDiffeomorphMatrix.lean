@@ -280,7 +280,7 @@ private theorem fundamentalGroup_map_mul_aux (F G : C(Torus, Torus)) (y : Torus)
         (γF.map (mulRightMapAux (G y)).continuous))
     exact Path.Homotopic.Quotient.eq.2 h2
 
-private theorem torusAut_mul_apply_aux (F G : C(Torus, Torus))
+theorem torusAut_mul_apply (F G : C(Torus, Torus))
     (a : FundamentalGroup Torus torusBase) :
     torusAut (F * G) a = torusAut F a * torusAut G a := by
   let β := PathConnectedSpace.somePath torusBase ((F * G) torusBase)
@@ -297,27 +297,12 @@ private theorem torusAut_mul_apply_aux (F G : C(Torus, Torus))
   rw [fundamentalGroup_map_mul_aux, map_mul]
   rfl
 
-end DifferentialGeometry.Topology.FundamentalGroup
-
-namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.FundamentalGroup
-
 theorem torusMapMatrix_mul (F G : C(Torus, Torus)) :
     torusMapMatrix (F * G) = torusMapMatrix F + torusMapMatrix G := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   rw [Matrix.add_mulVec, torusMapMatrix_mulVec, torusMapMatrix_mulVec, torusMapMatrix_mulVec,
-    torusAut_mul_apply_aux, map_mul, toAdd_mul]
-
-end DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-namespace DifferentialGeometry.Topology.FundamentalGroup
-
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
-open Multiplicative
+    torusAut_mul_apply, map_mul, toAdd_mul]
 
 theorem torusMapMatrix_const (c : Torus) : torusMapMatrix (ContinuousMap.const Torus c) = 0 := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
@@ -335,5 +320,13 @@ theorem torusMapMatrix_inv (F : C(Torus, Torus)) :
   have h := torusMapMatrix_mul F F⁻¹
   rw [mul_inv_cancel, torusMapMatrix_one] at h
   rw [eq_neg_iff_add_eq_zero, add_comm, ← h]
+
+theorem torusMapMatrix_zpow (F : C(Torus, Torus)) (n : ℤ) :
+    torusMapMatrix (F ^ n) = n • torusMapMatrix F := by
+  induction n using Int.induction_on with
+  | zero => rw [zpow_zero, torusMapMatrix_one, zero_smul]
+  | succ n ih => rw [zpow_add_one, torusMapMatrix_mul, ih, add_smul, one_smul]
+  | pred n ih => rw [zpow_sub_one, torusMapMatrix_mul, ih, torusMapMatrix_inv, sub_smul, one_smul,
+      sub_eq_add_neg]
 
 end DifferentialGeometry.Topology.FundamentalGroup

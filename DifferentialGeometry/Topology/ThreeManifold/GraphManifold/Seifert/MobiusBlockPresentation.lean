@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.Manifold.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
@@ -688,11 +690,6 @@ theorem solidFoldMinus_chart (y : mobiusBundleSet.{u})
   change lensUp (solidNegSection (solidNegChart y.val)) = y.val
   rw [(solidNegSection_solidNegChart hx h1 hab hS).2, lensUp_lensDown]
 
-theorem finrank_planeCircle_eq :
-    Module.finrank ℝ (ℂ × EuclideanSpace ℝ (Fin 1)) =
-      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
-  rw [finrank_planeCircleModel, finrank_euclideanSpace_fin]
-
 theorem mfderiv_solidSection_bijective {y : PlaneLift.{u} × Circle} (hy : coneGood y) :
     Bijective (mfderiv PlaneCircleModel (𝓡 3) (fun y => lensUp.{u} (solidSection y)) y) := by
   have hf : MDifferentiableAt PlaneCircleModel (𝓡 3) (fun y => lensUp.{u} (solidSection y)) y :=
@@ -710,7 +707,8 @@ theorem mfderiv_solidSection_bijective {y : PlaneLift.{u} × Circle} (hy : coneG
   have hg : MDifferentiableAt (𝓡 3) PlaneCircleModel solidChart.{u} (lensUp (solidSection y)) :=
     (contMDiffAt_solidChart (x := sphereDownPoint (solidSectionLift y)) rfl h2
       (solidSectionLift_sq_sub_ne_zero hy) hS).mdifferentiableAt (by simp)
-  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse hf hg ?_ finrank_planeCircle_eq
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse hf hg ?_
+    EuclideanSpace.finrank_complex_prod_euclideanOne_eq_euclideanThree
   filter_upwards [isOpen_coneGood.mem_nhds hy] with y' hy'
   exact solidChart_solidSection hy'
 
@@ -741,7 +739,8 @@ theorem mfderiv_solidNegSection_bijective {y : PlaneLift.{u} × Circle} (hy : co
       (lensUp (solidNegSection y)) :=
     (contMDiffAt_solidNegChart (x := sphereDownPoint (solidNegSectionLift y)) rfl h1 hab
       hS).mdifferentiableAt (by simp)
-  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse hf hg ?_ finrank_planeCircle_eq
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_leftInverse hf hg ?_
+    EuclideanSpace.finrank_complex_prod_euclideanOne_eq_euclideanThree
   filter_upwards [isOpen_coneNegGood.mem_nhds hy] with y' hy'
   exact solidNegChart_solidNegSection hy'
 
@@ -2110,7 +2109,7 @@ theorem halfCollarHeight_mem_mobiusSeam_source (i : Fin 2) (t : Torus) :
 theorem mobiusFold_leftCollar_eventuallyEq (i : Fin 2) (t : Torus) :
     mobiusFold.{u} ∘ mobiusLeftCollar i =ᶠ[𝓝 (t, halfZero)]
       mobiusSeamAt i ∘ seamReflection ∘ halfCollarHeight := by
-  filter_upwards [ConeFilling.isOpen_halfCollarSource.mem_nhds (zero_mem_halfCollarSource t)]
+  filter_upwards [isOpen_halfCollarSource.mem_nhds (zero_mem_halfCollarSource t)]
     with q hq
   have hq' : q.2.val 0 < 1 := hq
   have h0 : 0 ≤ q.2.val 0 := q.2.2
@@ -2124,7 +2123,7 @@ theorem mobiusFold_leftCollar_eventuallyEq (i : Fin 2) (t : Torus) :
 theorem mobiusFold_rightCollarMatched_eventuallyEq (i : Fin 2) (t : Torus) :
     mobiusFold.{u} ∘ mobiusRightCollarMatched i =ᶠ[𝓝 (t, halfZero)]
       mobiusSeamAt i ∘ halfCollarHeight := by
-  filter_upwards [ConeFilling.isOpen_halfCollarSource.mem_nhds (zero_mem_halfCollarSource t)]
+  filter_upwards [isOpen_halfCollarSource.mem_nhds (zero_mem_halfCollarSource t)]
     with q hq
   have hq' : q.2.val 0 < 1 := hq
   have h0 : 0 ≤ q.2.val 0 := q.2.2
@@ -2656,17 +2655,18 @@ theorem pantsShear_productCollar (j : Fin 3) (p : Torus × EuclideanHalfSpace 1)
         p.2) :=
   rfl
 
-theorem min_mem_unit (h : EuclideanHalfSpace 1) : 0 ≤ min (h.val 0) 1 ∧ min (h.val 0) 1 ≤ 1 :=
-  ⟨le_min h.2 zero_le_one, min_le_right _ _⟩
-
 theorem pantsShear_productCollar_one (p : Torus × EuclideanHalfSpace 1) :
     pantsShear (productCollar.{u} 3 (Or.inr rfl) 1 p) =
       productCollar.{u} 3 (Or.inr rfl) 1 ((p.1.1, p.1.2 * p.1.1⁻¹), p.2) := by
-  rw [pantsShear_productCollar, holeShear_collar_one _ (min_mem_unit p.2).1 (min_mem_unit p.2).2]
+  rw [pantsShear_productCollar, holeShear_collar_one _
+    (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).1
+    (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).2]
 
 theorem pantsShear_productCollar_two (p : Torus × EuclideanHalfSpace 1) :
     pantsShear (productCollar.{u} 3 (Or.inr rfl) 2 p) = productCollar.{u} 3 (Or.inr rfl) 2 p := by
-  rw [pantsShear_productCollar, holeShear_collar_two _ (min_mem_unit p.2).1 (min_mem_unit p.2).2,
+  rw [pantsShear_productCollar, holeShear_collar_two _
+    (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).1
+    (DifferentialGeometry.Topology.Manifold.min_halfSpaceOne_coord_mem_Icc p.2).2,
     mul_one]
 
 def twistHomeo : Torus ≃ₜ Torus where
