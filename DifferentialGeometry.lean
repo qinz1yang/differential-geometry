@@ -31804,3 +31804,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Submani
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FiniteMassBoundary
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.IntervalProduct
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Completeness
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.WeakLimitPositiveDensity
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.PushforwardHomotopy
+public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.Localization
