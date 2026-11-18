@@ -40,4 +40,8 @@ theorem antitoneOn_dilate {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) :
   exact hanti (show 4 * a / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * a / 3; linarith)
     (show 4 * b / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * b / 3; linarith) (by linarith)
 
+theorem antitoneOn_max_zero_le {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) (s : ℝ) :
+    nr (max s 0) ≤ nr 0 :=
+  hanti (le_refl (0 : ℝ)) (le_max_right s 0) (le_max_right s 0)
+
 end DifferentialGeometry.Analysis.Order

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
@@ -151,7 +152,7 @@ theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) 
   obtain ⟨κ, hκ, hL⟩ := wideLate_of_wideSupply hS7
     (localKappaWideSupply_clamp hwide) hA
   obtain ⟨κ', hκ', T, hT, hK⟩ := hE (nr := fun s => q.neckRadius (max s 0))
-    (M := q.neckRadius 0) hA hκ (nr_clamp_le hρanti)
+    (M := q.neckRadius 0) hA hκ (DifferentialGeometry.Analysis.Order.antitoneOn_max_zero_le hρanti)
     (wideWindow_of_wideLate (F := F) (nr := fun s => q.neckRadius (max s 0)) (κ := κ) hA
       hL)
     (hcapS_restrict_of_records records hwin hq hprof.2.1 hD)

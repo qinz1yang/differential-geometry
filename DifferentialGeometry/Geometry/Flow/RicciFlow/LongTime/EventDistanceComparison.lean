@@ -31,15 +31,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem edist_restrict_eq_center
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M)
-    (x y : U) {ρ : ℝ} (hball : riemannianBallOf g x.val ρ ⊆ U)
-    (hy : riemannianEDistOf g x.val y.val < ENNReal.ofReal ρ) :
-    riemannianEDistOf (g.restrictOpen U) x y = riemannianEDistOf g x.val y.val := by
-  exact riemannianEDistOf_restrictOpen_eq_of_mem_ball g U x y hball hy
-
 theorem terminal_edist_le_output_of_survivor_ball
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) {ρ : ℝ}
     (x y : H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le)
@@ -72,6 +63,6 @@ theorem terminal_edist_le_output_of_survivor_ball
     ((H.initialMetric i.succ).restrictOpen U) (H.event i).terminal.metric f hf
     (c := 1) one_pos (fun z v => by rw [hinner, one_mul]) x y
   simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hh
-  exact hh.trans_eq (edist_restrict_eq_center _ U x y hball hy)
+  exact hh.trans_eq (DifferentialGeometry.riemannianEDistOf_restrictOpen_eq_of_mem_ball _ U x y hball hy)
 
 end DifferentialGeometry.RicciFlow.LongTime

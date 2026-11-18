@@ -301,7 +301,7 @@ theorem splicePost_band_transfer {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ) (hq
     isLocalDiffeomorph_comp J.isLocalDiffeomorph hι3
   let jW : W → cylBand L := fun w' => ⟨J (ι3 w'), hJb w'⟩
   have hjW : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞ jW :=
-    isLocalDiffeomorph_codRestrict (cylBand L) hJι3 hJb
+    DifferentialGeometry.PartialDiffeomorph.isLocalDiffeomorph_codRestrict (cylBand L) hJι3 hJb
   have hfun : (ι ∘ Ψ) ∘ (Subtype.val : W → U) = (Ξ ∘ f) ∘ jW := by
     funext w'
     have hmx := hpt w'.1 w'.2

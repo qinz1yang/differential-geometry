@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FarRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCyl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFrame
@@ -27,36 +28,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 private local instance s16j_cylOpensSigma (V : Opens SpatialNeckCylinder) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel V.isOpen)
-
-section CodRestrict
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
-
-theorem isLocalDiffeomorph_codRestrict (O : Opens N) {f : M → N}
-    (hf : IsLocalDiffeomorph I J ∞ f) (hO : ∀ x, f x ∈ O) :
-    IsLocalDiffeomorph I J ∞ (fun x => (⟨f x, hO x⟩ : O)) := by
-  intro x
-  obtain ⟨Φ, hxΦ, hΦ⟩ := hf x
-  obtain ⟨Θ, hΘx, hΘ⟩ := isLocalDiffeomorph_subtype_val (I := J) O ⟨f x, hO x⟩
-  have htgt : ∀ y ∈ Φ.source, Φ y ∈ Θ.target → (Θ.symm (Φ y) : N) = f y := by
-    intro y hy hyt
-    have hs : Θ.symm (Φ y) ∈ Θ.source := Θ.toPartialEquiv.map_target hyt
-    rw [hΘ hs]
-    exact (Θ.toPartialEquiv.right_inv hyt).trans (hΦ hy).symm
-  refine ⟨Φ.trans Θ.symm, ⟨hxΦ, ?_⟩, ?_⟩
-  · change Φ x ∈ Θ.target
-    rw [← hΦ hxΦ]
-    have h := Θ.toPartialEquiv.map_source hΘx
-    rwa [← hΘ hΘx] at h
-  · rintro y ⟨hy, hyt⟩
-    exact Subtype.ext (htgt y hy hyt).symm
-
-end CodRestrict
 
 section CylinderIsometry
 
@@ -164,7 +135,7 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     linarith [z.2.2.2]
   let f : cylBand L → standardCapWindow Dwin := fun z => ⟨Φ z.val, hmem z⟩
   have hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f :=
-    isLocalDiffeomorph_codRestrict (standardCapWindow Dwin) hf0 hmem
+    DifferentialGeometry.PartialDiffeomorph.isLocalDiffeomorph_codRestrict (standardCapWindow Dwin) hf0 hmem
   refine ⟨f, hf, fun z => Neck.StandardCap.initialPolarDiffeomorph_apply _ _ _, ?_⟩
   intro g hg q hq z
   set Qw := (Q.val.metric T).restrictOpen (standardCapWindow Dwin) with hQw

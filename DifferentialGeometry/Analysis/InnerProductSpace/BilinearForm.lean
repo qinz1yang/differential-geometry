@@ -74,6 +74,16 @@ theorem quadraticForm_uniformEquivalent_of_abs_sub_le
       nlinarith
     exact hub.trans (mul_le_mul_of_nonneg_right hfac hgv)
 
+theorem eq_smul_of_quadratic_eq {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (A B : W →L[ℝ] W →L[ℝ] ℝ) (c : ℝ) (hA : ∀ v w, A v w = A w v) (hB : ∀ v w, B v w = B w v)
+    (h : ∀ v, A v v = c * B v v) (v w : W) : A v w = c * B v w := by
+  have h1 := h (v + w)
+  have h2 := h v
+  have h3 := h w
+  simp only [map_add, add_apply] at h1
+  rw [hA w v, hB w v] at h1
+  linarith
+
 theorem abs_bilinear_form_apply_le_of_unit_bound
     (A : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ v w, A v w = A w v)
     {δ : ℝ} (hδ : 0 ≤ δ)

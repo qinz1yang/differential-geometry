@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapRestrictionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HamiltonIveyComparison
 
@@ -77,7 +78,7 @@ theorem smallVolWindow_of_hext (ε C1 C2 : ℝ) (N : ℕ) (hN : 0 < N) :
   obtain ⟨κ, hκ, hL⟩ := wideLate_of_wideSupply hS7
     (localKappaWideSupply_clamp hwide) hA
   exact hE (nr := fun s => q.neckRadius (max s 0)) (M := q.neckRadius 0) hA hκ
-    (nr_clamp_le hρanti)
+    (DifferentialGeometry.Analysis.Order.antitoneOn_max_zero_le hρanti)
     (wideWindow_of_wideLate (F := F) (nr := fun s => q.neckRadius (max s 0)) (κ := κ) hA
       hL)
     (hcapS_restrict_of_records records (hwin_of_linkedWindows hlink) hq hord2 hD)

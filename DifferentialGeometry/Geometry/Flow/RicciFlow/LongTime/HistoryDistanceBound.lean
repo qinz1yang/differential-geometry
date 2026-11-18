@@ -148,7 +148,7 @@ theorem dist_trace_le (H : ObservedHistory.{u})
       change (P.flow.base.metric t).restrictOpen G.terminalRegularOpen = _
       rw [H.closedPrefixAt_metric]
     have hterm : riemannianEDistOf L.metric xm ym ≤ ENNReal.ofReal (budget t) := by
-      rw [hL, edist_restrict_eq_center _ _ xm ym (ρ := ρ) (by
+      rw [hL, DifferentialGeometry.riemannianEDistOf_restrictOpen_eq_of_mem_ball _ _ xm ym (ρ := ρ) (by
         intro z _; change z ∈ G.terminalRegularRegion; rw [hfull]; trivial) hq]
       dsimp [budget, d]
       rw [sub_self, mul_zero, add_zero, ENNReal.ofReal_toReal hfin]

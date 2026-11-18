@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Hsmall
@@ -68,10 +69,6 @@ theorem localKappaWindow_zero_of_wideSupply (D : ℝ)
   intro P g F δ α nr A M hA hnrM hacc hwide hcapS hcan hdeg
   obtain ⟨κ, hκ, hL⟩ := wideLate_of_wideSupply hacc hwide hA
   exact hE hA hκ hnrM (wideWindow_of_wideLate hA hL) hcapS hcan hdeg
-
-theorem nr_clamp_le {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) (s : ℝ) :
-    (fun s' => nr (max s' 0)) s ≤ nr 0 :=
-  hanti (le_refl (0 : ℝ)) (le_max_right s 0) (le_max_right s 0)
 
 theorem localKappaWideSupply_clamp {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr : ℝ → ℝ}
@@ -171,7 +168,7 @@ theorem localKappaWindow_zero_of_narrowTuple (D : ℝ)
   have hcan := hcan_of_canonicalSupply hanti hcanon hcomp
   subst hDq
   exact hE (nr := fun s => q.neckRadius (max s 0)) (M := q.neckRadius 0) hA
-    (nr_clamp_le hanti) hacc (localKappaWideSupply_clamp hwide)
+    (DifferentialGeometry.Analysis.Order.antitoneOn_max_zero_le hanti) hacc (localKappaWideSupply_clamp hwide)
     (hcapS_of_records records hwin hacc' hord)
     (by
       intro n H v v' hv'v w s hs hsnr hvs hcont

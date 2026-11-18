@@ -260,7 +260,7 @@ theorem localKappaWindow_zero_of_narrowTuple_late (D : ℝ)
   obtain ⟨κ, hκ, hL⟩ := wideLate_of_wideSupply hacc
     (localKappaWideSupply_clamp hwide) hA
   exact hE (nr := fun s => q.neckRadius (max s 0)) (M := q.neckRadius 0) hA hκ
-    (nr_clamp_le hanti)
+    (DifferentialGeometry.Analysis.Order.antitoneOn_max_zero_le hanti)
     (wideWindow_of_wideLate (F := F) (nr := fun s => q.neckRadius (max s 0)) (κ := κ) hA
       hL)
     (hcapS_of_records records hwin hacc' hord)

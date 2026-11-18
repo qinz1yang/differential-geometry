@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdWide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.ProfileAlign
@@ -214,7 +215,7 @@ theorem hsmallSeedFwd_of_wideFwdSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.
   obtain ⟨κ, hκ, hW⟩ := wideWindowFwd_of_wideFwd hS7
     (localKappaWideFwdSupply_clamp hwide) hA
   obtain ⟨κ', hκ', T, hT, hK⟩ := hE (nr := fun s => q.neckRadius (max s 0))
-    (M := q.neckRadius 0) hA hκ (nr_clamp_le hρanti) hW
+    (M := q.neckRadius 0) hA hκ (DifferentialGeometry.Analysis.Order.antitoneOn_max_zero_le hρanti) hW
     (hcapS_restrict_of_records records hwin hq hprof.2.1 hD)
     ⟨T₀, by
       intro n H v v' hT0 hv'v w s hs hsnr hvs hcont

@@ -131,16 +131,6 @@ private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel 
 
 end Static
 
-theorem bilin_eq_of_quad_eq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (A B : V →L[ℝ] V →L[ℝ] ℝ) (c : ℝ) (hA : ∀ v w, A v w = A w v) (hB : ∀ v w, B v w = B w v)
-    (h : ∀ v, A v v = c * B v v) (v w : V) : A v w = c * B v w := by
-  have h1 := h (v + w)
-  have h2 := h v
-  have h3 := h w
-  simp only [map_add, add_apply] at h1
-  rw [hA w v, hB w v] at h1
-  linarith
-
 private theorem epsilon_mul_div_lt_O5 (B e : ℝ) (hB : 0 ≤ B) (he : 0 < e) :
     e / (B + 1) * B < e := by
   rw [div_mul_eq_mul_div, div_lt_iff₀ (add_pos_of_nonneg_of_pos hB zero_lt_one)]
