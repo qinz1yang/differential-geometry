@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistance
 
@@ -39,16 +40,6 @@ theorem event_eq_of_mem (H : ObservedHistory.{u}) {j j' : Fin H.eventCount} {s :
       exact Nat.succ_le_of_lt (Fin.lt_def.mp h)
     have := H.time_strictMono.monotone hle
     linarith
-
-theorem time_conv {c σ t θ s : ℝ} (hc : 0 < c) (hs : 0 < s)
-    (h : σ - t / c ≤ θ * (c * s)⁻¹) : c * σ - t ≤ θ * s⁻¹ := by
-  have h' := mul_le_mul_of_nonneg_left h hc.le
-  have e1 : c * (σ - t / c) = c * σ - t := by
-    rw [mul_sub, mul_div_cancel₀ t hc.ne']
-  have e2 : c * (θ * (c * s)⁻¹) = θ * s⁻¹ := by
-    field_simp
-  rw [e1, e2] at h'
-  exact h'
 
 namespace ObservedHistory
 
@@ -1138,7 +1129,8 @@ theorem canonicalLateCore_of_jointD :
   subst hj
   obtain rfl := eq_of_heq ((hyGc n).symm.trans hy)
   refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
-  exact time_conv (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
+  exact DifferentialGeometry.Analysis.mul_sub_le_mul_inv_of_sub_div_le (hc n)
+    ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
 
 end ObservedHistory
 

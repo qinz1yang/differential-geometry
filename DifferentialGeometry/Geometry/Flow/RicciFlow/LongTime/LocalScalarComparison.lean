@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
 
 @[expose] public section
@@ -21,13 +22,6 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem mul_max_le_cstar_of_guard {Rz q C t v : ℝ} (hC : 0 < C)
-    (h : 2 * C * max Rz q * (t - v) ≤ 1) : (t - v) * max q Rz ≤ 1 / (2 * C) := by
-  rw [le_div_iff₀ (by positivity), max_comm]
-  have e : (t - v) * max Rz q * (2 * C) = 2 * C * max Rz q * (t - v) := by ring
-  rw [e]
-  exact h
 
 theorem local_scalar_comparison_of_short_time_lower_bound :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
@@ -114,7 +108,7 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
     exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq
-      (hslabs j first hf z hz B v hv hvw (mul_max_le_cstar_of_guard hC0 hg) hqv)
+      (hslabs j first hf z hz B v hv hvw (DifferentialGeometry.Analysis.mul_max_le_inv_two_mul_of_le_one hC0 hg) hqv)
   · intro x hx v hv hvw hqv _
     exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hder x hx v hv hvw hqv)
   · intro x hx v hv hvw hqv _

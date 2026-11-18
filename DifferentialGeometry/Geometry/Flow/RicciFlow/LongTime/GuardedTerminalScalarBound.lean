@@ -238,12 +238,12 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_late_guarded {ε : ℝ}
     (fun w hw hqw => hWt w hw hqw)
     (fun first hfl z' hz' B i hf hij v' hv' hwin hqv hg => DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq
       (hslt first hfl z' hz' B i hf hij v' hv' (hwinT.trans hwin) hqv
-        (by rw [NNReal.coe_max, NNReal.coe_one] at hg; exact mul_max_le_cstar_of_guard hC0 hg)))
+        (by rw [NNReal.coe_max, NNReal.coe_one] at hg; exact DifferentialGeometry.Analysis.mul_max_le_inv_two_mul_of_le_one hC0 hg)))
     (fun z' hz' v' hv' hwin hqv hg => DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq
       (hdert z' hz' v' hv' (hwinT.trans hwin) hqv
-        (by rw [NNReal.coe_max, NNReal.coe_one] at hg; exact mul_max_le_cstar_of_guard hC0 hg)))
+        (by rw [NNReal.coe_max, NNReal.coe_one] at hg; exact DifferentialGeometry.Analysis.mul_max_le_inv_two_mul_of_le_one hC0 hg)))
     (fun z' hz' v' hv' hwin hqv hg ξ => hgradt z' hz' v' hv' (hwinT.trans hwin) hqv
-        (by rw [NNReal.coe_max, NNReal.coe_one] at hg; exact mul_max_le_cstar_of_guard hC0 hg) ξ)
+        (by rw [NNReal.coe_max, NNReal.coe_one] at hg; exact DifferentialGeometry.Analysis.mul_max_le_inv_two_mul_of_le_one hC0 hg) ξ)
     (fun τ hτ1 hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl =>
       hnct τ (hwinT.trans hτ1) hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl)
     hnott z.1 hzt

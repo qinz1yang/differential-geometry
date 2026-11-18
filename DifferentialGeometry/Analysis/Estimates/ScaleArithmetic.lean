@@ -72,4 +72,21 @@ theorem le_sub_div_of_le_of_le_mul_sub {Q s a θ β : ℝ} (hQ : 0 < Q) (hθ : �
   have h1 : θ / Q ≤ s - a := (div_le_iff₀ hQ).mpr (by rw [mul_comm]; linarith)
   linarith
 
+theorem mul_sub_le_mul_inv_of_sub_div_le {c σ t θ s : ℝ} (hc : 0 < c) (hs : 0 < s)
+    (h : σ - t / c ≤ θ * (c * s)⁻¹) : c * σ - t ≤ θ * s⁻¹ := by
+  have h' := mul_le_mul_of_nonneg_left h hc.le
+  have e1 : c * (σ - t / c) = c * σ - t := by
+    rw [mul_sub, mul_div_cancel₀ t hc.ne']
+  have e2 : c * (θ * (c * s)⁻¹) = θ * s⁻¹ := by
+    field_simp
+  rw [e1, e2] at h'
+  exact h'
+
+theorem mul_max_le_inv_two_mul_of_le_one {Rz q C t v : ℝ} (hC : 0 < C)
+    (h : 2 * C * max Rz q * (t - v) ≤ 1) : (t - v) * max q Rz ≤ 1 / (2 * C) := by
+  rw [le_div_iff₀ (by positivity), max_comm]
+  have e : (t - v) * max Rz q * (2 * C) = 2 * C * max Rz q * (t - v) := by ring
+  rw [e]
+  exact h
+
 end DifferentialGeometry.Analysis

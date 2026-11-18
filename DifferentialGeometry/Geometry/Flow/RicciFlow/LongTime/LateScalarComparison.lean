@@ -106,7 +106,7 @@ theorem local_scalar_comparison_on_terminal_slab :
   refine hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
-    have hc := mul_max_le_cstar_of_guard hC0 hg
+    have hc := DifferentialGeometry.Analysis.mul_max_le_inv_two_mul_of_le_one hC0 hg
     rw [NNReal.coe_max, NNReal.coe_one] at hc
     exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
   · intro x hx v hv hvw hqv _

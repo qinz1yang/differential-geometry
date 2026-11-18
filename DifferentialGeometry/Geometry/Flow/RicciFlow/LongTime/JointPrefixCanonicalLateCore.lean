@@ -597,7 +597,8 @@ theorem canonicalLateCore_of_jointD_gap_T :
   subst hj
   obtain rfl := eq_of_heq ((hyGc n).symm.trans hy)
   refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
-  exact time_conv (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
+  exact DifferentialGeometry.Analysis.mul_sub_le_mul_inv_of_sub_div_le (hc n)
+    ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
 
 theorem canonicalLateTimeCore_of_jointD_coarse_T :
     NotKKernelExpT.{u} →

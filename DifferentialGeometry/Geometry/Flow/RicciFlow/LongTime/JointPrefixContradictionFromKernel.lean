@@ -1180,7 +1180,8 @@ theorem false_of_jointPrefixV_eventRerun8_no :
   cases hj
   cases eq_of_heq ((hyGc n).symm.trans hy)
   exact hnotKo n ⟨i, hi, hl, A', b, x, hA', hx,
-    time_conv (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht⟩
+    DifferentialGeometry.Analysis.mul_sub_le_mul_inv_of_sub_div_le (hc n)
+      ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht⟩
 
 end ObservedHistory
 

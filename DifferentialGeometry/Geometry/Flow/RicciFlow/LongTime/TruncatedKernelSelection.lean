@@ -1190,7 +1190,8 @@ theorem exists_diagonal_selection_of_truncated_kernel_gap :
     subst hj
     obtain rfl := eq_of_heq ((hyGc n).symm.trans hy)
     refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
-    exact time_conv (hc n) ((recordsKg n i hi).static b).neck.scale_pos ht
+    exact DifferentialGeometry.Analysis.mul_sub_le_mul_inv_of_sub_div_le (hc n)
+      ((recordsKg n i hi).static b).neck.scale_pos ht
   · exact ⟨κd, hκd, hvolK_of_orig (Ho := Ho) hc σ y R hRpos hO⟩
   · exact hdistC_rescaled (Ho := Ho) hc recordsKg
       recordsF (fun _ => ha₀) hHI (fun n i hi b => hcanK n i _ b)
