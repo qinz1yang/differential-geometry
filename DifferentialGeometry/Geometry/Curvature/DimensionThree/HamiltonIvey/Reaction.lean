@@ -21,7 +21,7 @@ open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Dim3Reaction
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators NNReal
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators NNReal
 open scoped Matrix.Norms.Frobenius
 
 def hamiltonIveyMatrixReactionEuclidean

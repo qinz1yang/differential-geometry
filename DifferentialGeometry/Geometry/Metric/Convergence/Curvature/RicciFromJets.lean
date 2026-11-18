@@ -24,7 +24,7 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem

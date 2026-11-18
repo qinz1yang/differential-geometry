@@ -33,7 +33,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open _root_.Bundle Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]

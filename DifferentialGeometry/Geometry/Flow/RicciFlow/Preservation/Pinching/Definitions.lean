@@ -25,7 +25,7 @@ namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Tensor0SBundle (fin4ikjl)

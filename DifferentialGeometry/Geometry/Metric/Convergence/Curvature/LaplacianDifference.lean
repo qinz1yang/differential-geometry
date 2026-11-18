@@ -26,7 +26,7 @@ namespace CheegerGromovCompactness
 open Bundle
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

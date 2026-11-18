@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature.DimensionThree (three_bivector_quadratic_realized)
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

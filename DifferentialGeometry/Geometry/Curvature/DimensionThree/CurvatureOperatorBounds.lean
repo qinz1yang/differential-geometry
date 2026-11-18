@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 private theorem matrix_quad_abs_le_of_component_bound
     {n : Type*} [Fintype n] (A : Matrix n n Real) {R : Real} (hR : 0 ≤ R)

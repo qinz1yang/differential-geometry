@@ -14,7 +14,7 @@ open _root_.Bundle Module
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -123,7 +123,7 @@ end DifferentialGeometry.Geometry.Curvature.DimensionThree
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 theorem curvatureOperatorPositiveAt_or_exists_nullPlane
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]

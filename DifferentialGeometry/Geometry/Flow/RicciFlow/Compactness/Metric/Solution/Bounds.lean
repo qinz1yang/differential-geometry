@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
 open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped BigOperators Manifold ContDiff
+open scoped BigOperators _root_.Manifold ContDiff
 
 noncomputable section
 

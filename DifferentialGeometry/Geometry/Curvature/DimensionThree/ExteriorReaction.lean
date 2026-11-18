@@ -374,7 +374,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open _root_.Bundle
 open Tensor0SBundle
-open scoped Manifold ContDiff BigOperators RealInnerProductSpace
+open scoped _root_.Manifold ContDiff BigOperators RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

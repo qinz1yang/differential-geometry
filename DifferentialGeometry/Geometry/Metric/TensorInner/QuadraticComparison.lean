@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open _root_.Bundle
-open scoped Manifold ContDiff RealInnerProductSpace
+open scoped _root_.Manifold ContDiff RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

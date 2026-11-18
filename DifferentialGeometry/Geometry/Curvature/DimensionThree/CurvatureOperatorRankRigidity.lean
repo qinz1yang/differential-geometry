@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open scoped BigOperators
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe uE uH uM
 
