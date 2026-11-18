@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Measure.VolumeComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -20,138 +21,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem edist_le_two (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
-    (U : TopologicalSpace.Opens H.Carrier)
-    (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (U : Set H.Carrier))
-    (hinj : Set.InjOn f (U : Set H.Carrier))
-    (hlow : ∀ p ∈ (U : Set H.Carrier), ∀ w : TangentSpace (𝓡 3) p,
-      (1 / 4 : ℝ) * H.metric.inner p w w ≤
-        gb.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w))
-    (hup : ∀ p ∈ (U : Set H.Carrier), ∀ w : TangentSpace (𝓡 3) p,
-      gb.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w) ≤
-        3 * H.metric.inner p w w)
-    {ρ : ℝ} (hρU : riemannianBallOf H.metric H.basepoint ρ ⊆ (U : Set H.Carrier))
-    {y : H.Carrier} (hy : y ∈ riemannianBallOf H.metric H.basepoint ρ) :
-    riemannianEDistOf gb (f H.basepoint) (f y) ≤
-      ENNReal.ofReal 2 * riemannianEDistOf H.metric H.basepoint y := by
-  obtain ⟨Φ, hs, hΦ⟩ := exists_partialDiffeomorph_of_lower H gb f U hf hinj (δ := 3 / 4)
-    (by norm_num) (fun p hp w => by
-      have := hlow p hp w
-      norm_num
-      linarith)
-  have hfin : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal ρ := hy
-  have hdtop : riemannianEDistOf H.metric H.basepoint y ≠ ⊤ := ne_top_of_lt hfin
-  have hρ0 : 0 < ρ := by
-    by_contra hneg
-    rw [not_lt] at hneg
-    rw [ENNReal.ofReal_of_nonpos hneg] at hfin
-    exact absurd hfin (not_lt_zero)
-  have hdr : (riemannianEDistOf H.metric H.basepoint y).toReal < ρ :=
-    ENNReal.toReal_lt_of_lt_ofReal hfin
-  have hd0 : 0 ≤ (riemannianEDistOf H.metric H.basepoint y).toReal := ENNReal.toReal_nonneg
-  set R'' : ℝ := ((riemannianEDistOf H.metric H.basepoint y).toReal + ρ) / 2 with hR''
-  have hR''0 : 0 < R'' := by rw [hR'']; linarith
-  have hR''ρ : R'' < ρ := by rw [hR'']; linarith
-  have hsub : riemannianClosedBallOf H.metric H.basepoint R'' ⊆ riemannianBallOf H.metric H.basepoint ρ :=
-    fun z hz => lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff hρ0).mpr hR''ρ)
-  have hsource : riemannianClosedBallOf H.metric H.basepoint R'' ⊆ Φ.source :=
-    fun z hz => hs ▸ hρU (hsub hz)
-  have hupper : ∀ z ∈ riemannianClosedBallOf H.metric H.basepoint R'', ∀ v : TangentSpace (𝓡 3) z,
-      gb.inner (Φ z) (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → N) z v)
-        (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → N) z v) ≤ 2 ^ 2 * H.metric.inner z v v := by
-    intro z hz v
-    rw [hΦ]
-    have h1 := hup z (hρU (hsub hz)) v
-    have h2 := metric_inner_self_nonneg H.metric z v
-    nlinarith
-  have hy' : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal R'' :=
-    lt_of_eq_of_lt (ENNReal.ofReal_toReal hdtop).symm
-      ((ENNReal.ofReal_lt_ofReal_iff hR''0).mpr (by rw [hR'']; linarith))
-  have key := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
-    H.metric gb Φ H.basepoint y hR''0 (by norm_num : (0 : ℝ) < 2) hsource hupper hy'
-  rw [hΦ] at key
-  exact key
-
-theorem volume_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    [T2Space N] [SigmaCompactSpace N] (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
-    (U : TopologicalSpace.Opens H.Carrier)
-    (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (U : Set H.Carrier))
-    (hinj : Set.InjOn f (U : Set H.Carrier))
-    (hlow : ∀ p ∈ (U : Set H.Carrier), ∀ w : TangentSpace (𝓡 3) p,
-      (1 / 4 : ℝ) * H.metric.inner p w w ≤
-        gb.inner (f p) (mfderiv (𝓡 3) (𝓡 3) f p w) (mfderiv (𝓡 3) (𝓡 3) f p w))
-    {S : Set H.Carrier} (hS : IsOpen S) (hSU : S ⊆ (U : Set H.Carrier)) :
-    ENNReal.ofReal (1 / 8) *
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric S ≤
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (𝓡 3) N gb (f '' S) := by
-  classical
-  let : MeasurableSpace H.Carrier := borel _
-  have : BorelSpace H.Carrier := ⟨rfl⟩
-  let : MeasurableSpace N := borel _
-  have : BorelSpace N := ⟨rfl⟩
-  let : MeasurableSpace U := borel _
-  have : BorelSpace U := ⟨rfl⟩
-  let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
-  have hsm : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) :=
-    hf.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
-  have hmd : ∀ x : U, MDifferentiableAt (𝓡 3) (𝓡 3) f x.val := fun x =>
-    (hf.mdifferentiableOn (by simp) x.val x.2).mdifferentiableAt (U.isOpen.mem_nhds x.2)
-  have hcomp : ∀ x : U, mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x =
-      (mfderiv (𝓡 3) (𝓡 3) f x.val).comp (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : U → _) x) :=
-    fun x => mfderiv_comp x (hmd x) (hasMFDerivAt_subtype_val (I := 𝓡 3) U x).mdifferentiableAt
-  have hfx : ∀ (x : U) (v : TangentSpace (𝓡 3) x),
-      mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x v = mfderiv (𝓡 3) (𝓡 3) f x.val v := by
-    intro x v
-    rw [hcomp x]
-    simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
-  have hf' : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) := by
-    refine isLocalDiffeomorph_of_injective_mfderiv _ hsm (fun x v w hvw => ?_) rfl
-    by_contra hne
-    have hne' : v - w ≠ 0 := sub_ne_zero.mpr hne
-    have h1 := hlow x.val x.2 (v - w)
-    have hz : mfderiv (𝓡 3) (𝓡 3) f x.val (v - w) = 0 := by
-      rw [← hfx, map_sub, hvw, sub_self]
-    rw [hz] at h1
-    have h2 := H.metric.pos x.val (v - w) hne'
-    have h3 : gb.inner (f x.val) (0 : TangentSpace (𝓡 3) (f x.val))
-        (0 : TangentSpace (𝓡 3) (f x.val)) = 0 := by simp
-    rw [h3] at h1
-    nlinarith
-  have hinj' : Function.Injective (fun x : U => f x) := fun x y hxy =>
-    Subtype.ext (hinj x.2 y.2 hxy)
-  have hSopen : IsOpen ((Subtype.val : U → _) ⁻¹' S) := hS.preimage continuous_subtype_val
-  have hcomp' : ∀ x ∈ (Subtype.val ⁻¹' S : Set U), ∀ v : TangentSpace (𝓡 3) x,
-      (1 / 4 : ℝ) * (H.metric.restrictOpen U).inner x v v ≤
-        gb.inner (f x) (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x v)
-          (mfderiv (𝓡 3) (𝓡 3) (fun x : U => f x) x v) := by
-    intro x hx v
-    rw [hfx]
-    change (1 / 4 : ℝ) * H.metric.inner x.val v v ≤ _
-    exact hlow x.val x.2 v
-  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_image_of_metric_lower
-    (g := H.metric.restrictOpen U) (h := gb) (f := fun x : U => f x) hf' hinj'
-    hSopen.measurableSet (c := 1 / 4) (by norm_num) hcomp'
-  have himg : (fun x : U => f x) '' (Subtype.val ⁻¹' S) = f '' S := by
-    ext z
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨x.val, hx, rfl⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, hSU hx⟩, hx, rfl⟩
-  have hS2 := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-    H.metric U hS.measurableSet hSU
-  rw [himg, hS2] at hle
-  have hrank : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
-  have hsqrt : Real.sqrt ((1 / 4 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) = 1 / 8 := by
-    rw [hrank]
-    rw [show (1 / 4 : ℝ) ^ 3 = (1 / 8) ^ 2 by norm_num]
-    exact Real.sqrt_sq (by norm_num)
-  simpa only [hsqrt] using hle
 
 theorem seed_geom (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]

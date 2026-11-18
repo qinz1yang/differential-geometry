@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
-public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
 @[expose] public section
 
@@ -13,19 +13,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-theorem CylinderReference.axial_edist_le (C : CylinderReference) (p : Sphere 2) (a b : ℝ) :
-    riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal |a - b| := by
-  have hforward (a b : ℝ) (hab : a ≤ b) :
-      riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal (b - a) := by
-    have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) CylinderModel 1 (fun s : ℝ => (p, s)) (Icc a b) :=
-      contMDiffOn_const.prodMk contMDiffOn_id
-    exact (edistOf_le_metricPathELength (C.metric 0) hab hcurve).trans
-      (C.axial_metricPathELength_le p a b)
-  rcases le_total a b with hab | hba
-  · simpa only [abs_of_nonpos (sub_nonpos.mpr hab), neg_sub] using hforward a b hab
-  · rw [riemannianEDistOf_comm]
-    simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hforward b a hba
 
 theorem exists_cylinderReference_axial_distance_error :
     ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (x y : Cylinder),

@@ -28,62 +28,6 @@ theorem collarPath_bounds {x z : ThreeSpace} {R m τ : ℝ}
         (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (z - x)‖ ≤ ‖z - x‖ * (R + 2) := by
   exact norm_smul_affine_interpolation_bounds hxR hzR hm1 hmx hmz hh hτ0 hτ1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem CylinderReference.height_edist_le (C : CylinderReference) (x y : Cylinder) :
-    ENNReal.ofReal |x.2 - y.2| ≤ riemannianEDistOf (C.metric 0) x y := by
-  apply ofReal_abs_sub_le_riemannianEDistOf (C.metric 0) Prod.snd contMDiff_snd
-  intro z v
-  change (show ℝ from mfderiv CylinderModel 𝓘(ℝ, ℝ) Prod.snd z v) *
-    (show ℝ from mfderiv CylinderModel 𝓘(ℝ, ℝ) Prod.snd z v) ≤ _
-  rw [mfderiv_snd, C.inner_eq 0 le_rfl]
-  change v.2 * v.2 ≤ 2 * (1 - 0) * inner ℝ
-    (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1)
-    (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1) + v.2 * v.2
-  nlinarith [real_inner_self_nonneg (x :=
-    (show ThreeSpace from mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) z.1 v.1))]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem CylinderReference.axial_metricPathELength_le (C : CylinderReference) (p : Sphere 2)
-    (a b : ℝ) :
-    metricPathELength (C.metric 0) (fun u : ℝ => ((p, u) : Cylinder)) a b ≤
-      ENNReal.ofReal (b - a) := by
-  have hderiv : ∀ u : ℝ,
-      mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1 =
-        ((0, 1) : TangentSpace CylinderModel ((p, u) : Cylinder)) := by
-    intro u
-    rw [mfderiv_prod_right (x₀ := p) (y₀ := u)]
-    rfl
-  have hinner : ∀ u : ℝ, (C.metric 0).inner ((p, u) : Cylinder)
-      (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1)
-      (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1) = 1 := by
-    intro u
-    have h := C.inner_eq 0 le_rfl ((p, u) : Cylinder)
-      (((0, 1)) : TangentSpace CylinderModel ((p, u) : Cylinder))
-      (((0, 1)) : TangentSpace CylinderModel ((p, u) : Cylinder))
-    rw [hderiv u]
-    rw [h]
-    change 2 * (1 - 0) * inner ℝ
-        ((mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
-          (0 : TangentSpace SphereModel p))
-        ((mfderiv SphereModel Topology.Manifold.ThreeSpaceModel (fun z : Sphere 2 => (z : ThreeSpace)) p)
-          (0 : TangentSpace SphereModel p)) + (1 : ℝ) * 1 = 1
-    rw [map_zero]
-    simp
-  rw [metricPathELength_eq]
-  refine le_of_eq ?_
-  calc ∫⁻ u in Set.Ioo a b, ENNReal.ofReal (Real.sqrt
-        ((C.metric 0).inner ((p, u) : Cylinder)
-          (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1)
-          (mfderiv 𝓘(ℝ, ℝ) CylinderModel (fun v : ℝ => ((p, v) : Cylinder)) u 1)))
-      = ∫⁻ _u in Set.Ioo a b, ENNReal.ofReal 1 := by
-        refine setLIntegral_congr_fun measurableSet_Ioo fun u _ => ?_
-        rw [hinner u, Real.sqrt_one]
-    _ = ENNReal.ofReal (b - a) := by
-        rw [setLIntegral_const, Real.volume_Ioo]
-        simp
-
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]

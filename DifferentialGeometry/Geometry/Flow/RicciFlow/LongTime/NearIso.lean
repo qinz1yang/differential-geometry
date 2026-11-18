@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Metric.Comparison.ApproximateIsometry
@@ -124,7 +124,7 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
   · intro q hq A hA y hy
     have hAL : A < L * Real.sqrt (1 - α s) :=
     hA.trans (by simpa [div_eq_mul_inv] using mul_lt_mul_of_pos_left hsq hL)
-    obtain ⟨q', hq', hq'y⟩ := member_of_drift Hold _ (mold s hs) U hf hinj (δ := α s)
+    obtain ⟨q', hq', hq'y⟩ := DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeHyperbolicModel.mem_image_ball_of_lower_metric_bound Hold _ (mold s hs) U hf hinj (δ := α s)
       (by linarith) hlow hL hRU hAL ⟨q, hq, hy⟩
     refine ⟨q', hq', hq'y, ?_⟩
     have hA0 : 0 < A := by

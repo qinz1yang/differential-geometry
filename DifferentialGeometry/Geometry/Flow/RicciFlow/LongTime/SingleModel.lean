@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlphaCkErr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceInBall
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
 
 @[expose] public section
@@ -101,7 +102,7 @@ theorem singleModel {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
   obtain ⟨Ω₀, hΩ₀, hpatch₀⟩ := persistentModelPatch_of_windows_tail F H hT hTs₀ α₀ θ B hBpos.le hθ
     hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hηt hρ hE (fun j μ => (hEb j μ).2) hE0 hsupp hispeed hend
     hacc2 hbud₀ J₀ hlift0
-  obtain ⟨Ω'', hΩ''le, hΩ'', hsl⟩ := exists_slice_in_ball H hT ρ hρm hρ Ω₀ hΩ₀
+  obtain ⟨Ω'', hΩ''le, hΩ'', hsl⟩ := FiniteVolumeHyperbolicModel.exists_slice_in_ball H hT ρ hρm hρ Ω₀ hΩ₀
   choose τ hτ using hΩ''
   obtain ⟨startβ, β, hTsβ, hposβ, hantiβ, hdecβ, hkeyβ⟩ := exists_diagonal_alpha hT
     (fun m j => τ (2 * m) < dyadicTime T j)
