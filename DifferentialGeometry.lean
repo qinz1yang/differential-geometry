@@ -1907,6 +1907,8 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.TangentSpace
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Rescaling
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
 public import DifferentialGeometry.Analysis.Heat.Kernel.Approximation
@@ -2627,6 +2629,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
 public import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
+public import DifferentialGeometry.Analysis.Integration.Measure.PolarNorm
 public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 public import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
@@ -31757,6 +31760,10 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaP
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitaliConsequences
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.Besicovitch
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.RelativeComparison
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.IntegralDerivative
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.JacobianBounds
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.JacobianDerivative
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.AreaNormalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.General
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Differentiation
