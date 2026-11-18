@@ -19,9 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SaddleSlabProof
 
 def topBox (ε : ℝ) : Set (MorseModel 2) := {y | |saddleQ y - ε| < ε / 2 ∧ |saddleK y| < 2 * ε}
 
-theorem saddleBox_subset_openBox {ε : ℝ} (hε : 0 < ε) : saddleBox ε ⊆ openBox (2 * ε) :=
-  fun _ hy => ⟨by linarith [hy.1], by linarith [hy.2]⟩
-
 theorem isOpen_topBox (ε : ℝ) : IsOpen (topBox ε) :=
   (isOpen_lt (continuous_abs.comp (continuous_saddleQ.sub continuous_const)) continuous_const).inter
     (isOpen_lt (continuous_abs.comp continuous_saddleK) continuous_const)

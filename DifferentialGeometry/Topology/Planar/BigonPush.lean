@@ -1041,4 +1041,67 @@ theorem exists_bigon_push_below {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ �
     htr₁ htr₂ himm hinj hN hDN
   exact ⟨H, h1, h2, h3, h4, fun t ht => by linarith [h5 t ht]⟩
 
+theorem exists_bigon_push_vertical {σ : ℝ} (hσ : σ ^ 2 = 1) {γ : ℝ → ℝ × ℝ}
+    (hγ : ContDiff ℝ ∞ γ) {c t₁ t₂ ε : ℝ} (ht : t₁ < t₂) (hε : 0 < ε)
+    (h₁ : (γ t₁).1 = c) (h₂ : (γ t₂).1 = c)
+    (hin : ∀ t ∈ Ioo t₁ t₂, 0 < σ * ((γ t).1 - c))
+    (hout : ∀ t ∈ Icc (t₁ - ε) (t₂ + ε), t < t₁ ∨ t₂ < t → σ * ((γ t).1 - c) < 0)
+    (htr₁ : (deriv γ t₁).1 ≠ 0) (htr₂ : (deriv γ t₂).1 ≠ 0)
+    (himm : ∀ t ∈ Icc (t₁ - ε) (t₂ + ε), deriv γ t ≠ 0)
+    (hinj : InjOn γ (Icc (t₁ - ε) (t₂ + ε)))
+    {N : Set (ℝ × ℝ)} (hN : IsOpen N) (hDN : bigonRegion γ t₁ t₂ ⊆ N) :
+    ∃ H : ℝ → (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ),
+      ContDiff ℝ ∞ (fun q : ℝ × (ℝ × ℝ) => H q.1 q.2) ∧
+      ContDiff ℝ ∞ (fun q : ℝ × (ℝ × ℝ) => (H q.1).symm q.2) ∧
+      H 0 = Diffeomorph.refl 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) ∞ ∧
+      (∃ K : Set (ℝ × ℝ), IsCompact K ∧ K ⊆ N ∧ ∀ s z, z ∉ K → H s z = z) ∧
+      ∀ t ∈ Icc (t₁ - ε) (t₂ + ε), σ * ((H 1 (γ t)).1 - c) < 0 := by
+  set S : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ) := (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).toDiffeomorph
+  set γ' : ℝ → ℝ × ℝ := fun t => (γ t).swap
+  have hγ' : ContDiff ℝ ∞ γ' := hγ.snd.prodMk hγ.fst
+  have hd (t : ℝ) : deriv γ' t = (deriv γ t).swap := by
+    have h := (hγ.differentiable (by simp) t).hasDerivAt
+    have h' := (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).hasFDerivAt.comp_hasDerivAt t h
+    exact h'.deriv
+  have hinj' : InjOn γ' (Icc (t₁ - ε) (t₂ + ε)) := fun t ht t' ht' he =>
+    hinj ht ht' (Prod.swap_injective he)
+  have hcurve : S.toHomeomorph '' bigonCurveSet γ t₁ t₂ = bigonCurveSet γ' t₁ t₂ := by
+    unfold bigonCurveSet
+    rw [image_union]
+    congr 1
+    · rw [image_image]
+      rfl
+    · exact image_segment ℝ (LinearEquiv.prodComm ℝ ℝ ℝ).toLinearMap.toAffineMap _ _
+  have hregion := bigonRegion_image S.toHomeomorph hcurve
+  have hDN' : bigonRegion γ' t₁ t₂ ⊆ S '' N := by
+    rw [← hregion]
+    exact image_mono hDN
+  obtain ⟨H', hH', hH'', hH'0, ⟨K', hK'c, hK'N, hK'fix⟩, hpush⟩ :=
+    exists_bigon_push_of_sign hσ hγ' ht hε h₁ h₂ hin hout (by rw [hd]; exact htr₁)
+      (by rw [hd]; exact htr₂)
+      (fun t ht h => by rw [hd] at h; exact himm t ht (Prod.swap_injective (h.trans rfl)))
+      hinj' (S.toHomeomorph.isOpenMap N hN) hDN'
+  have hSs : ContDiff ℝ ∞ (S : ℝ × ℝ → ℝ × ℝ) := (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ).contDiff
+  refine ⟨fun s => S.trans ((H' s).trans S.symm), ?_, ?_, ?_,
+    ⟨S.symm '' K', hK'c.image S.symm.continuous, ?_, ?_⟩, ?_⟩
+  · exact hSs.comp (hH'.comp (contDiff_fst.prodMk (hSs.comp contDiff_snd)))
+  · exact hSs.comp (hH''.comp (contDiff_fst.prodMk (hSs.comp contDiff_snd)))
+  · refine Diffeomorph.ext fun z => ?_
+    change S.symm (H' 0 (S z)) = z
+    rw [hH'0]
+    exact Prod.swap_swap z
+  · rintro _ ⟨z, hz, rfl⟩
+    obtain ⟨y, hy, hyz⟩ := hK'N hz
+    rw [← hyz]
+    change (y.swap).swap ∈ N
+    rw [Prod.swap_swap]
+    exact hy
+  · intro s z hz
+    have hz' : S z ∉ K' := fun h => hz ⟨S z, h, Prod.swap_swap z⟩
+    change S.symm (H' s (S z)) = z
+    rw [hK'fix s _ hz']
+    exact Prod.swap_swap z
+  · intro t ht
+    exact hpush t ht
+
 end DifferentialGeometry.Topology.Planar

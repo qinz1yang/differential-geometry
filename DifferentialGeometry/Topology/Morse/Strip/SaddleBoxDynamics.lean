@@ -89,6 +89,9 @@ theorem openBox_of_morseNorm_lt {r : ℝ} (hr : 0 ≤ r) {y : MorseModel 2}
 theorem openBox_subset_saddleBox (ε : ℝ) : openBox ε ⊆ saddleBox ε :=
   fun _ hy => ⟨hy.1.le, hy.2.le⟩
 
+theorem saddleBox_subset_openBox {ε : ℝ} (hε : 0 < ε) : saddleBox ε ⊆ openBox (2 * ε) :=
+  fun _ hy => ⟨by linarith [hy.1], by linarith [hy.2]⟩
+
 theorem normSq_of_saddleBox_not_openBox {ε : ℝ} {y : MorseModel 2} (hn : y ∉ openBox ε) :
     2 * ε ≤ y 0 ^ 2 + y 1 ^ 2 := by
   have hq := two_abs_saddleQ_le y

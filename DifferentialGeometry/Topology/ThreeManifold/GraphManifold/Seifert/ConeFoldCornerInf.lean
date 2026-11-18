@@ -276,7 +276,7 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
   set κ₁ := -(4 * z.im * σ.vertexOne.im) /
     ((1 - ϖ) ^ 2 * ϖ * normSq (z - conj σ.vertexOne)) with hκ₁
   have hη' : HasDerivAt η (σ.wallOne z * κ₁) 0 := by
-    have := hasDerivAt_coneHeight_horizontal σ.vertexOne_im_pos hz.1 hzv
+    have := Geometry.Hyperbolic.hasDerivAt_coneHeight_horizontal σ.vertexOne_im_pos hz.1 hzv
     exact this
   have hϖpos : 0 < ϖ := norm_pos_iff.2 (σ.discOne_ne_zero hz)
   have hϖ1 : ϖ < 1 := σ.norm_discOne_lt_one hz.1
