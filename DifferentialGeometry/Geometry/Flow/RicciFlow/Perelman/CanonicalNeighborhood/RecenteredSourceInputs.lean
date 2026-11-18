@@ -25,15 +25,6 @@ theorem parabolicTime_mem_recenteredWindow {Hd s B u : ℝ} (hB : 0 < B)
   change -Hd ≤ s + u / B ∧ s + u / B ≤ 0
   constructor <;> linarith
 
-theorem rescalePinchingFunction_rescale (B Q : ℝ) (Phi : ℝ → ℝ) :
-    DifferentialGeometry.Analysis.rescalePinchingFunction B (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) =
-      DifferentialGeometry.Analysis.rescalePinchingFunction (B * Q) Phi := by
-  funext u
-  simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_inv]
-  have harg : Q * (B * u) = B * Q * u := by ring
-  rw [harg]
-  ring
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

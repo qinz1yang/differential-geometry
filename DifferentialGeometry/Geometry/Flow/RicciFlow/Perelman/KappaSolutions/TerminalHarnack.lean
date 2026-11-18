@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalCurveHarnack
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
 
 @[expose] public section
 
@@ -121,7 +122,7 @@ private theorem curve_scalar_le_add_ricci_integral (hS : IsSolutionOn S)
         (D.carrier ×ˢ (Set.univ : Set M)) :=
       fun t ht => ⟨hcar ⟨ht.1, ht.2⟩, mem_univ _⟩
     simpa only [Function.comp_def] using hS.scalarCont.comp hmap hmaps
-  have hmono := monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg (a := a) (b := 0) ha hs he
+  have hmono := DifferentialGeometry.Analysis.monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg (a := a) (b := 0) ha hs he
     (derivative := fun t => deriv (fun s : ℝ => S.scalar s (gamma t)) t +
       (S.base.metric t).inner (gamma t)
         (gradientFun (I := I) (S.base.metric t) (S.scalar t) (gamma t))

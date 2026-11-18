@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderOpenCovariantJets
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderOpenCovariantJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkingCylinderTimeChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
@@ -23,7 +24,7 @@ theorem strongNeckBackground_tensor02CovDeriv_eq
       (M := spatialNeckBuffer epsilon) (n := ∞) 2) (a : ℕ) :
     tensor02CovDeriv A (strongNeckBackgroundMetric epsilon s) a =
       tensor02CovDeriv A (strongNeckBackgroundMetric epsilon t) a := by
-  exact shrinkingCylinder_open_tensor02CovDeriv_eq (min s 0) (min t 0)
+  exact DifferentialGeometry.Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_open_tensor02CovDeriv_eq (min s 0) (min t 0)
     ((min_le_right s 0).trans_lt zero_lt_one)
     ((min_le_right t 0).trans_lt zero_lt_one) (spatialNeckBuffer epsilon) A a
 

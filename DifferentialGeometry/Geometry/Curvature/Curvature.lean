@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
+public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 @[expose] public section
@@ -193,5 +194,14 @@ theorem secLower_zero_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
   (DifferentialGeometry.Geometry.Curvature.DimensionThree.secLower_scaleMetric_iff hc
     (euclideanMetric (E := ThreeSpace)) U).mpr
     (by simpa using secLower_zero_euclideanMetric U)
+
+theorem secLower_scaleMetric_roundMetricSphereThree {a : ℝ} (ha : 0 < a) :
+    SecLower (M := Sphere 3)
+      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha
+        (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))) a⁻¹ Set.univ :=
+  (DimensionThree.secLower_scaleMetric_iff ha (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
+    Set.univ).mpr (by
+      rw [inv_mul_cancel₀ ha.ne']
+      exact DifferentialGeometry.Geometry.Neck.secLower_roundMetricSphereThree)
 
 end DifferentialGeometry.Geometry.Curvature

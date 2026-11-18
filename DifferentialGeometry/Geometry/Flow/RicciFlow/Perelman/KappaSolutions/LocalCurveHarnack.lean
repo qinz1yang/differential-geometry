@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShortCurveRicciEnergy
 import all Mathlib.Algebra.Group.Basic
@@ -67,39 +68,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff _root_.Topology Interval
 
 universe u uE uH
-
-theorem monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg {a b : ℝ}
-    {scalar energy derivative : ℝ → ℝ} (hab : a ≤ b)
-    (hs : ContinuousOn scalar (Icc a b)) (he : ContinuousOn energy (Icc a b))
-    (hd : ∀ t ∈ Ioo a b, HasDerivAt scalar (derivative t) t)
-    (hnonneg : ∀ t ∈ Ioo a b, 0 ≤ derivative t + (1 / 2 : ℝ) * energy t) :
-    MonotoneOn (fun t => scalar t + (1 / 2 : ℝ) * ∫ s in a..t, energy s) (Icc a b) := by
-  have hi : ContinuousOn (fun t => ∫ s in a..t, energy s) (Icc a b) := by
-    have hint : IntervalIntegrable energy volume a b := he.intervalIntegrable_of_Icc hab
-    have h := intervalIntegral.continuousOn_primitive_interval' hint
-      (a := a) left_mem_uIcc
-    simpa only [uIcc_of_le hab] using h
-  have htotal (t : ℝ) (ht : t ∈ Ioo a b) :
-      HasDerivAt (fun q => scalar q + (1 / 2 : ℝ) * ∫ s in a..q, energy s)
-        (derivative t + (1 / 2 : ℝ) * energy t) t := by
-    have htcc : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
-    let _ : Fact (t ∈ Icc a b) := ⟨htcc⟩
-    have hint : IntervalIntegrable energy volume a t :=
-      (he.mono (uIcc_subset_Icc ⟨le_rfl, hab⟩ htcc)).intervalIntegrable
-    have hFTC : HasDerivWithinAt (fun q => ∫ s in a..q, energy s)
-        (energy t) (Icc a b) t :=
-      intervalIntegral.integral_hasDerivWithinAt_right hint
-        (he.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t) (he t htcc)
-    exact (hd t ht).add ((hFTC.hasDerivAt (Icc_mem_nhds ht.1 ht.2)).const_mul (1 / 2 : ℝ))
-  apply monotoneOn_of_deriv_nonneg (convex_Icc a b) (hs.add (hi.const_mul (1 / 2 : ℝ)))
-  · intro t ht
-    have ht' : t ∈ Ioo a b := by simpa only [interior_Icc] using ht
-    exact (htotal t ht').differentiableAt.differentiableWithinAt
-  · intro t ht
-    have ht' : t ∈ Ioo a b := by simpa only [interior_Icc] using ht
-    change 0 ≤ deriv (fun q => scalar q + (1 / 2 : ℝ) * ∫ s in a..q, energy s) t
-    rw [(htotal t ht').deriv]
-    exact hnonneg t ht'
 
 section LocalEnergy
 
@@ -276,7 +244,7 @@ theorem KLim.compensated_scalar_monotoneOn
     klimit_curve_energy_continuousOn (F := F) gamma hU hgamma hcar hcurve
   have hs : ContinuousOn (fun t => F.S.scalar t (gamma t)) (Icc a b) :=
     klimit_curve_scalar_continuousOn (F := F) gamma hgamma hcar hcurve
-  apply monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg hab hs he
+  apply DifferentialGeometry.Analysis.monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg hab hs he
     (derivative := fun t => deriv (fun s => F.S.scalar s (gamma t)) t +
       (F.S.base.metric t).inner (gamma t)
         (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t))

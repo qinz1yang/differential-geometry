@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
@@ -38,6 +39,23 @@ structure SphericalSpaceFormQuotientModel
 
 def isSphericalSpaceForm : Prop :=
   Nonempty (SphericalSpaceFormQuotientModel I M)
+
+section ExistsDiffeomorph
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+
+variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+
+theorem exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
+    (P : SphericalSpaceFormQuotientModel ThreeSpaceModel N)
+    [Subsingleton P.quotient.Γ] :
+    Nonempty (Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) N ∞) :=
+  ⟨((P.quotient.proj_isLocalDiffeomorph_of_subsingleton_deckGroup).diffeomorphOfBijective
+      ⟨P.quotient.proj_injective_of_subsingleton_deckGroup, P.quotient.proj_surjective⟩).trans
+    P.equiv.symm⟩
+
+end ExistsDiffeomorph
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem constant_positive_sectional_curvature_implies_spherical_space_form

@@ -117,12 +117,6 @@ theorem nonempty_positiveComponent_realProjectiveThree :
     realProjectiveThreePresentation (Diffeomorph.refl ThreeSpaceModel RealProjectiveThreeSpace ∞)⟩
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
-    Nonempty (Diffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞) :=
-  ⟨(P.quotient.sphereDiffeomorphOfSubsingletonDeckGroup).trans P.equiv.symm⟩
-
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_positiveComponent_of_sphericalSpaceFormQuotientModel
     (P : SphericalSpaceFormQuotientModel ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
     Nonempty (PositiveComponent (M := M) Set.univ) :=

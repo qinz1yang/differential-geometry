@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Topology.Order.IntermediateValue
@@ -42,6 +43,39 @@ theorem strictAntiOn_exp_neg_intervalIntegral {f : ℝ → ℝ} {a : ℝ}
     exact ⟨Real.exp_pos _, by
       rw [← Real.exp_zero]
       exact Real.exp_le_exp.mpr (by linarith)⟩
+
+theorem monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg {a b : ℝ}
+    {scalar energy derivative : ℝ → ℝ} (hab : a ≤ b)
+    (hs : ContinuousOn scalar (Icc a b)) (he : ContinuousOn energy (Icc a b))
+    (hd : ∀ t ∈ Ioo a b, HasDerivAt scalar (derivative t) t)
+    (hnonneg : ∀ t ∈ Ioo a b, 0 ≤ derivative t + (1 / 2 : ℝ) * energy t) :
+    MonotoneOn (fun t => scalar t + (1 / 2 : ℝ) * ∫ s in a..t, energy s) (Icc a b) := by
+  have hi : ContinuousOn (fun t => ∫ s in a..t, energy s) (Icc a b) := by
+    have hint : IntervalIntegrable energy volume a b := he.intervalIntegrable_of_Icc hab
+    have h := intervalIntegral.continuousOn_primitive_interval' hint
+      (a := a) left_mem_uIcc
+    simpa only [uIcc_of_le hab] using h
+  have htotal (t : ℝ) (ht : t ∈ Ioo a b) :
+      HasDerivAt (fun q => scalar q + (1 / 2 : ℝ) * ∫ s in a..q, energy s)
+        (derivative t + (1 / 2 : ℝ) * energy t) t := by
+    have htcc : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
+    let _ : Fact (t ∈ Icc a b) := ⟨htcc⟩
+    have hint : IntervalIntegrable energy volume a t :=
+      (he.mono (uIcc_subset_Icc ⟨le_rfl, hab⟩ htcc)).intervalIntegrable
+    have hFTC : HasDerivWithinAt (fun q => ∫ s in a..q, energy s)
+        (energy t) (Icc a b) t :=
+      intervalIntegral.integral_hasDerivWithinAt_right hint
+        (he.stronglyMeasurableAtFilter_nhdsWithin measurableSet_Icc t) (he t htcc)
+    exact (hd t ht).add ((hFTC.hasDerivAt (Icc_mem_nhds ht.1 ht.2)).const_mul (1 / 2 : ℝ))
+  apply monotoneOn_of_deriv_nonneg (convex_Icc a b) (hs.add (hi.const_mul (1 / 2 : ℝ)))
+  · intro t ht
+    have ht' : t ∈ Ioo a b := by simpa only [interior_Icc] using ht
+    exact (htotal t ht').differentiableAt.differentiableWithinAt
+  · intro t ht
+    have ht' : t ∈ Ioo a b := by simpa only [interior_Icc] using ht
+    change 0 ≤ deriv (fun q => scalar q + (1 / 2 : ℝ) * ∫ s in a..q, energy s) t
+    rw [(htotal t ht').deriv]
+    exact hnonneg t ht'
 
 end DifferentialGeometry.Analysis
 

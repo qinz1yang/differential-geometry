@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.Order.Field
@@ -64,6 +65,12 @@ theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
     rw [← Real.exp_add]
     norm_num
   nlinarith [Real.exp_pos (1 / 2)]
+
+theorem exists_activation_ge (v : ℝ) : ∃ j : ℕ, v ≤ (5 / 6 : ℝ) * 3 ^ j := by
+  obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (y := (3 : ℝ)) (v * 6 / 5) (by norm_num)
+  refine ⟨j, ?_⟩
+  have h := mul_lt_mul_of_pos_left hj (by norm_num : (0 : ℝ) < 5 / 6)
+  nlinarith
 
 theorem exists_lt_levelRep (A : ℝ) : ∃ m : ℕ, A < 12 * 3 ^ m := by
   obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (A / 12) (by norm_num : (1 : ℝ) < 3)

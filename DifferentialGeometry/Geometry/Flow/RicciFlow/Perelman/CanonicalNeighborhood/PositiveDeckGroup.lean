@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 
 @[expose] public section
 
@@ -71,7 +72,7 @@ theorem exists_subsingleton_deckGroup_sphericalSpaceFormQuotientModel_sphereThre
 
 theorem nonempty_diffeomorph_sphereThree_sphereThree :
     Nonempty (Diffeomorph (𝓡 3) Manifold.ThreeSpaceModel (Sphere 3) (Sphere 3) ∞) :=
-  exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
+  DifferentialGeometry.Geometry.exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
     sphericalSpaceFormQuotientModelSphereThree
 
 end DifferentialGeometry.Geometry.Neck

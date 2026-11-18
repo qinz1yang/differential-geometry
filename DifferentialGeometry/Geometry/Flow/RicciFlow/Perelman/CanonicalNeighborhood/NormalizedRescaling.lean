@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Analysis.Pinching.Rescale
 
 @[expose] public section
 
@@ -93,7 +94,7 @@ abbrev normalizedTerminalCurvatureRescale
       ((X.term i).S.scalar 0 (x i)) (lt_of_lt_of_le zero_lt_one (hQ i)) (hzero i) _
       (Real.sqrt (scale i) * sigma) (hnoncollapse i)
   pinching i := by
-    rw [← rescalePinchingFunction_rescale]
+    rw [← DifferentialGeometry.Analysis.rescalePinchingFunction_comp]
     exact phiAlmostNonnegative_paraSolution (X.term i).S
       (lt_of_lt_of_le zero_lt_one (hQ i)) (hzero i) (hpinching i)
   higher_good i s hs y hy := by

@@ -20285,6 +20285,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.IsometryExtension
 public import DifferentialGeometry.Geometry.Metric.Cylinder.Line
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderConnection
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderOpenCovariantJets
 public import DifferentialGeometry.Geometry.Metric.Cylinder.TangentFraming
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation

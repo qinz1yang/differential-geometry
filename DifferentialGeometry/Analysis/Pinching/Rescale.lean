@@ -78,4 +78,13 @@ theorem rescalePinchingFunction_le_of_half_le {Phi : ℝ → ℝ}
           mul_le_mul_of_nonneg_right hinv hpl.le
       _ ≤ 2 * Phi u + 2 * Phi 0 := by linarith
 
+theorem rescalePinchingFunction_comp (B Q : ℝ) (Phi : ℝ → ℝ) :
+    rescalePinchingFunction B (rescalePinchingFunction Q Phi) =
+      rescalePinchingFunction (B * Q) Phi := by
+  funext u
+  simp only [rescalePinchingFunction, mul_inv]
+  have harg : Q * (B * u) = B * Q * u := by ring
+  rw [harg]
+  ring
+
 end DifferentialGeometry.Analysis

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import all Mathlib.Data.Nat.Find
 
@@ -190,21 +191,18 @@ theorem eventSlabsDerivative_qcanBandLast (S : PreparedSpatialChain pBase C P g)
     ht.2.le.trans ((F.tower.history n).time_strictMono.monotone (Fin.le_last _))
   exact h.1 n j y t ht ((qcanBand_mono S htL).trans_lt hR)
 
-theorem exists_activation_ge (v : ℝ) : ∃ j : ℕ, v ≤ (5 / 6 : ℝ) * 3 ^ j :=
-  ⟨⌈v⌉₊, (Nat.le_ceil v).trans (nat_le_activation _)⟩
-
 theorem neckRadius_diagonal_le_band (S : PreparedSpatialChain pBase C P g) {v : ℝ}
     (hv : 0 ≤ v) :
     (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius v ≤
       (S.state (bandIdx v)).radius := by
-  have hright := Nat.find_spec (exists_activation_ge v)
-  have hleft : ∀ i < Nat.find (exists_activation_ge v), (5 / 6 : ℝ) * 3 ^ i < v :=
-    fun i hi => not_le.mp (Nat.find_min (exists_activation_ge v) hi)
+  have hright := Nat.find_spec (DifferentialGeometry.Analysis.exists_activation_ge v)
+  have hleft : ∀ i < Nat.find (DifferentialGeometry.Analysis.exists_activation_ge v), (5 / 6 : ℝ) * 3 ^ i < v :=
+    fun i hi => not_le.mp (Nat.find_min (DifferentialGeometry.Analysis.exists_activation_ge v) hi)
   rw [neckRadius_diagonal_eq_band S _ hv hright hleft]
   refine PreparedSpatialChain.state_radius_antitone S ?_
   by_contra hlt
   have h1 := le_of_lt_bandIdx (not_le.mp hlt)
-  have h3 : (0 : ℝ) < 3 ^ Nat.find (exists_activation_ge v) := by positivity
+  have h3 : (0 : ℝ) < 3 ^ Nat.find (DifferentialGeometry.Analysis.exists_activation_ge v) := by positivity
   linarith
 
 end Band

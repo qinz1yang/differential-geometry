@@ -45,15 +45,6 @@ theorem canonicalAlternative_transport_positive_of_scaled_eigenvalue_lower_bound
 
 end ScaledEigenvalue
 
-theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric_roundMetricSphereThree {a : ℝ} (ha : 0 < a) :
-    SecLower (M := Sphere 3)
-      (scaleMetric (I := Topology.Manifold.ThreeSpaceModel) a ha
-        (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))) a⁻¹ Set.univ :=
-  (secLower_scaleMetric_iff ha (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
-    Set.univ).mpr (by
-      rw [inv_mul_cancel₀ ha.ne']
-      exact DifferentialGeometry.Geometry.Neck.secLower_roundMetricSphereThree)
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false

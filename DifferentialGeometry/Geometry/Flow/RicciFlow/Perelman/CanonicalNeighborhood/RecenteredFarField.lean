@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.Distance.Scaling
 public import DifferentialGeometry.Geometry.Metric.IntermediateValueDistance
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Analysis.Pinching.Rescale
 
 @[expose] public section
 
@@ -254,7 +255,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       have hpara := DifferentialGeometry.RicciFlow.Perelman.phiAlmostNonnegative_paraSolution
         (((X n).term (i n)).S) hBpos (hmem n) ((X n).pinching (i n))
       have hres := hpara u (hcarSub n hu) x
-      rwa [rescalePinchingFunction_rescale] at hres
+      rwa [DifferentialGeometry.Analysis.rescalePinchingFunction_comp] at hres
     higher_good := fun n u hu x hx => by
       let := smoothOne n
       have hx' : 2 ≤ (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
