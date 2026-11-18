@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOpennessPreparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOriginalError
 public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 
 @[expose] public section
@@ -64,163 +65,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Geometry.Riemannian
 
 
-section Generic
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
-    (g : ℝ → SmoothRiemannianMetric I M)
-    (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (A' : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
-    {V : Set E} (hV : IsOpen V) (hpV : extChartAt I p p ∈ V)
-    (hVt : V ⊆ (extChartAt I p).target)
-    {J L : Set ℝ}
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
-    (hA : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => A z.1 ((extChartAt I p).symm z.2)
-        (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (J ×ˢ V))
-    (hB : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => B z.1 ((extChartAt I p).symm z.2)
-        (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (L ×ˢ V))
-    (hunif : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E),
-      ∀ Q : Set E, IsCompact Q → Q ⊆ V → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, ∀ n ≥ N, ∀ τ ∈ J, ∀ z ∈ Q,
-        ‖iteratedFDeriv ℝ r (fun w => (A' n τ - A τ) ((extChartAt I p).symm w)
-          (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm w))) z‖ ≤ ε)
-    (m : ℕ → ℕ) (hm : Tendsto m atTop atTop)
-    (tau upsilon : ℕ → ℝ) (htau : ∀ n, tau n ∈ J) (hupsilon : ∀ n, upsilon n ∈ L)
-    {t u : ℝ} (ht : t ∈ J) (hu : u ∈ L)
-    (htlim : Tendsto tau atTop (𝓝 t)) (hulim : Tendsto upsilon atTop (𝓝 u))
-    (c alpha beta : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    {c₀ alpha₀ beta₀ : ℝ} (hc₀ : 0 < c₀)
-    (hclim : Tendsto c atTop (𝓝 c₀))
-    (halim : Tendsto alpha atTop (𝓝 alpha₀)) (hblim : Tendsto beta atTop (𝓝 beta₀))
-    (y : ℕ → M) (hy : Tendsto y atTop (𝓝 p)) (a : ℕ) :
-    Tendsto (fun n => tensor02CovDerivNormWith (I := I) a
-      (alpha n • A' (m n) (tau n) - beta n • B (upsilon n))
-      (scaleMetric (c n) (hc n) (g (upsilon n)))
-      (scaleMetric (c n) (hc n) (g (upsilon n))) (y n))
-      atTop (𝓝 (tensor02CovDerivNormWith (I := I) a
-        (alpha₀ • A t - beta₀ • B u)
-        (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) p)) := by
-  obtain ⟨K, z, hK, hKV, hpK, hzK, hz, heq⟩ :=
-    Geometry.Metric.Convergence.exists_compact_chart_sequence p hV hpV y hy
-  have hn := DifferentialGeometry.Geometry.Metric.weighted_error_covariant_norm_tendsto_of_uniform_perturbation g A B A' p hV hVt
-    hgram hA hB hunif m hm tau upsilon htau hupsilon ht hu htlim hulim c alpha beta hc hc₀
-    hclim halim hblim hK hKV z hzK hpK hz a
-  rw [(extChartAt I p).left_inv (mem_extChartAt_source p)] at hn
-  apply hn.congr'
-  filter_upwards [heq] with n hn
-  rw [hn]
-
-variable [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
-    (g : ℝ → SmoothRiemannianMetric I M)
-    (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (A' : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (p : M) (R : ℝ) {K : Set M} (hK : IsCompact K)
-    {J L : Set ℝ}
-    (hregular : ∀ y ∈ K, ∃ V : Set E, IsOpen V ∧ extChartAt I y y ∈ V ∧
-      V ⊆ (extChartAt I y).target ∧
-      (∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) y i j z.2) (L ×ˢ V)) ∧
-      (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => A z.1 ((extChartAt I y).symm z.2)
-          (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm z.2)))
-          (J ×ˢ V)) ∧
-      (∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-        (fun z : ℝ × E => B z.1 ((extChartAt I y).symm z.2)
-          (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm z.2)))
-          (L ×ˢ V)))
-    (hperturb : ∀ y ∈ K, ∃ V : Set E, IsOpen V ∧ extChartAt I y y ∈ V ∧
-      V ⊆ (extChartAt I y).target ∧ ∀ slots : Fin 2 → Fin (Module.finrank ℝ E),
-      ∀ Q : Set E, IsCompact Q → Q ⊆ V → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, ∀ n ≥ N, ∀ τ ∈ J, ∀ z ∈ Q,
-        ‖iteratedFDeriv ℝ r (fun w => (A' n τ - A τ) ((extChartAt I y).symm w)
-          (fun j => chartBasisVecFiber (I := I) y (slots j) ((extChartAt I y).symm w))) z‖ ≤ ε)
-    (center : ℕ → M) (hcenter : Tendsto center atTop (𝓝 p))
-    (t Q c alpha beta : ℕ → ℝ) {t₀ Q₀ c₀ alpha₀ beta₀ : ℝ}
-    (hQ₀ : 0 < Q₀) (hc : ∀ n, 0 < c n) (hc₀ : 0 < c₀)
-    (htlim : Tendsto t atTop (𝓝 t₀)) (hQlim : Tendsto Q atTop (𝓝 Q₀))
-    (hclim : Tendsto c atTop (𝓝 c₀)) (halim : Tendsto alpha atTop (𝓝 alpha₀))
-    (hblim : Tendsto beta atTop (𝓝 beta₀))
-    {lo hi eps : ℝ} (order : ℕ)
-    (hcontain : ∀ n, riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R ⊆ K)
-    (hsource : ∀ n s, s ∈ Icc lo hi → t n + s / Q n ∈ J)
-    (hmodel : ∀ n s, s ∈ Icc lo hi → s / c n ∈ L)
-    (hsource₀ : ∀ s ∈ Icc lo hi, t₀ + s / Q₀ ∈ J)
-    (hmodel₀ : ∀ s ∈ Icc lo hi, s / c₀ ∈ L)
-    (hstrict : ∀ s ∈ Icc lo hi,
-      ∀ y ∈ riemannianClosedBallOf (scaleMetric c₀ hc₀ (g 0)) p R,
-        tensor02CovDerivNormWith (I := I) order
-          (alpha₀ • A (t₀ + s / Q₀) - beta₀ • B (s / c₀))
-          (scaleMetric c₀ hc₀ (g (s / c₀))) (scaleMetric c₀ hc₀ (g (s / c₀))) y < eps) :
-    ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,
-      ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R,
-        tensor02CovDerivNormWith (I := I) order
-          (alpha n • A' n (t n + s / Q n) - beta n • B (s / c n))
-          (scaleMetric (c n) (hc n) (g (s / c n)))
-          (scaleMetric (c n) (hc n) (g (s / c n))) y < eps := by
-  classical
-  let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
-  let f (n : ℕ) (s : ℝ) (y : M) := tensor02CovDerivNormWith (I := I) order
-    (alpha n • A' n (t n + s / Q n) - beta n • B (s / c n))
-    (scaleMetric (c n) (hc n) (g (s / c n))) (scaleMetric (c n) (hc n) (g (s / c n))) y
-  change ∀ᶠ n in atTop, ∀ s ∈ Icc lo hi,
-    ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R, f n s y < eps
-  by_contra hnot
-  have hfreq : ∃ᶠ n in atTop, ¬ (∀ s ∈ Icc lo hi,
-      ∀ y ∈ riemannianClosedBallOf (scaleMetric (c n) (hc n) (g 0)) (center n) R,
-        f n s y < eps) := by
-    simpa only [Filter.Frequently, not_not] using hnot
-  obtain ⟨ns, hns, hbad⟩ := Filter.exists_seq_forall_of_frequently hfreq
-  have hbad' (n : ℕ) : ∃ s ∈ Icc lo hi,
-      ∃ y ∈ riemannianClosedBallOf (scaleMetric (c (ns n)) (hc (ns n)) (g 0)) (center (ns n)) R,
-        eps ≤ f (ns n) s y := by
-    have hh := hbad n
-    push Not at hh
-    exact hh
-  choose s hs y hy hbadnorm using hbad'
-  obtain ⟨w, hw, phi, hphi, hwlim⟩ := (isCompact_Icc.prod hK).tendsto_subseq
-    (x := fun n => (s n, y n)) (fun n => ⟨hs n, hcontain (ns n) (hy n)⟩)
-  let pick := ns ∘ phi
-  have hpick : Tendsto pick atTop atTop := hns.comp hphi.tendsto_atTop
-  have hslim : Tendsto (fun n => s (phi n)) atTop (𝓝 w.1) :=
-    (continuous_fst.tendsto w).comp hwlim
-  have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
-    (continuous_snd.tendsto w).comp hwlim
-  have hwball := Geometry.Metric.mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g 0) (fun n => center (pick n))
-    (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
-    (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
-  obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2
-  obtain ⟨V', hV', hwV', _hV't, hunif⟩ := hperturb w.2 hw.2
-  have hsourcelim : Tendsto (fun n => t (pick n) + s (phi n) / Q (pick n)) atTop
-      (𝓝 (t₀ + w.1 / Q₀)) := (htlim.comp hpick).add (hslim.div (hQlim.comp hpick) hQ₀.ne')
-  have hmodellim : Tendsto (fun n => s (phi n) / c (pick n)) atTop (𝓝 (w.1 / c₀)) :=
-    hslim.div (hclim.comp hpick) hc₀.ne'
-  have hnorm := weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
-    g A B A' w.2 (hV.inter hV') ⟨hwV, hwV'⟩ (inter_subset_left.trans hVt)
-    (fun i j => (hgram i j).mono (prod_mono Subset.rfl inter_subset_left))
-    (fun slots => (hA slots).mono (prod_mono Subset.rfl inter_subset_left))
-    (fun slots => (hB slots).mono (prod_mono Subset.rfl inter_subset_left))
-    (fun slots Q' hQ' hQ'V r ε hε =>
-      hunif slots Q' hQ' (hQ'V.trans inter_subset_right) r ε hε)
-    pick hpick (fun n => t (pick n) + s (phi n) / Q (pick n))
-    (fun n => s (phi n) / c (pick n))
-    (fun n => hsource (pick n) (s (phi n)) (hs (phi n)))
-    (fun n => hmodel (pick n) (s (phi n)) (hs (phi n)))
-    (hsource₀ w.1 hw.1) (hmodel₀ w.1 hw.1) hsourcelim hmodellim
-    (fun n => c (pick n)) (fun n => alpha (pick n)) (fun n => beta (pick n))
-    (fun n => hc (pick n)) hc₀ (hclim.comp hpick) (halim.comp hpick) (hblim.comp hpick)
-    (fun n => y (phi n)) hylim order
-  have hge := ge_of_tendsto hnorm (Filter.Eventually.of_forall (fun n => hbadnorm (phi n)))
-  exact (not_le_of_gt (hstrict w.1 hw.1 w.2 hwball)) hge
-
-end Generic
 
 section Pullback
 
@@ -812,7 +656,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows
       hQφ.mul ((hQφ.inv₀ W.scalar_pos.ne').pow j)
     have hBeta : Tendsto (fun k => C (φ k) * (C (φ k))⁻¹ ^ j) atTop (𝓝 (1 : ℝ)) := by
       simpa only [inv_one, one_pow, one_mul] using hCφ.mul ((hCφ.inv₀ one_ne_zero).pow j)
-    have hh := eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
+    have hh := DifferentialGeometry.Geometry.Metric.eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
       (fun s => W.model.S.base.metric s) (A j) (B j) (fun k => A' (φ k) j)
       W.model.basepoint (modelRadius eps) hK
       (fun y hy => by

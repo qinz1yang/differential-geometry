@@ -2,10 +2,14 @@ module
 
 public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
 set_option autoImplicit false
+
+open scoped Manifold ContDiff Topology EuclideanSpace
+
 namespace MetricSpace
 
 variable {X : Type*}
@@ -51,4 +55,19 @@ theorem lipschitzWith_normalized_scale {X : Type*} [m : MetricSpace X]
     _ ≤ ((Λ : ℝ) * @dist X m.toDist x y) / ρ p := div_le_div_of_nonneg_right hh hp.le
     _ = _ := by ring
 
+
 end DifferentialGeometry.MetricGeometry
+
+namespace DifferentialGeometry.Geometry
+
+theorem scaleMetric_mul_inv {X : Type*} [TopologicalSpace X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
+    (g : SmoothRiemannianMetric (𝓡 3) X)
+    {c Ro : ℝ} (hc : 0 < c) (hRo : 0 < Ro) (hR : 0 < c * Ro) :
+    scaleMetric (c * Ro) hR (scaleMetric c⁻¹ (inv_pos.mpr hc) g) = scaleMetric Ro hRo g := by
+  ext x a b
+  simp only [scaleMetric_inner]
+  rw [show c * Ro * (c⁻¹ * g.inner x a b) = (c * c⁻¹) * (Ro * g.inner x a b) by ring,
+    mul_inv_cancel₀ hc.ne', one_mul]
+
+end DifferentialGeometry.Geometry

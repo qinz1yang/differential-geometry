@@ -95,7 +95,4 @@ theorem theta0_cgSel (Ctime : ℝ≥0) :
       (Ctime : ℝ) * (2 * cgSel) * theta0 Ctime cgSel ≤ 1 / 2 ∧ 1 ≤ cgSel :=
   theta0_spec Ctime (le_refl 4)
 
-theorem q_le_cg_mul {Q R Cg : ℝ} (hQ : Q ≤ R) (hR : 0 ≤ R) (hCg : 1 ≤ Cg) : Q ≤ Cg * R := by
-  nlinarith
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

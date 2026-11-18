@@ -114,20 +114,6 @@ theorem hsepX_gap_witness :
   have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith
 
-theorem scale_ratio {δ ρe ρT r R : ℝ} (hδ : 0 < δ) (hρe : 0 < ρe) (hr : 0 < r)
-    (hnom : r < δ ^ 2 * ρe) (hpc : δ * ρe ≤ ρT) (hceil : R ≤ (ρT ^ 2)⁻¹) :
-    R < δ ^ 2 * (r ^ 2)⁻¹ := by
-  have hdp : 0 < δ * ρe := mul_pos hδ hρe
-  have h1 : (ρT ^ 2)⁻¹ ≤ ((δ * ρe) ^ 2)⁻¹ :=
-    inv_anti₀ (pow_pos hdp 2) (pow_le_pow_left₀ hdp.le hpc 2)
-  have h2 : ((δ ^ 2 * ρe) ^ 2)⁻¹ < (r ^ 2)⁻¹ :=
-    inv_strictAnti₀ (pow_pos hr 2) (pow_lt_pow_left₀ hnom hr.le two_ne_zero)
-  have h3 : ((δ * ρe) ^ 2)⁻¹ = δ ^ 2 * ((δ ^ 2 * ρe) ^ 2)⁻¹ := by
-    field_simp
-  have h4 : δ ^ 2 * ((δ ^ 2 * ρe) ^ 2)⁻¹ < δ ^ 2 * (r ^ 2)⁻¹ :=
-    mul_lt_mul_of_pos_left h2 (pow_pos hδ 2)
-  linarith
-
 theorem window_half {c Tn σ e r : ℝ} (hc : 0 < c) (h2 : 2 * c < c * Tn)
     (hσ : Tn - 1 / 2 ≤ σ) (he : c * (σ - r ^ 2) ≤ e) (hr : r ^ 2 ≤ 1 / 2) :
     c * Tn ≤ 2 * e := by

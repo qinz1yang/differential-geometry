@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison
 
 @[expose] public section
 
@@ -263,7 +264,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
       hQφ.mul ((hQφ.inv₀ W.scalar_pos.ne').pow j)
     have hBeta : Tendsto (fun k => C (φ k) * (C (φ k))⁻¹ ^ j) atTop (𝓝 (1 : ℝ)) := by
       simpa only [inv_one, one_pow, one_mul] using hCφ.mul ((hCφ.inv₀ one_ne_zero).pow j)
-    have hh := Geometry.Neck.eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
+    have hh := DifferentialGeometry.Geometry.Metric.eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
       (fun s => W.model.S.base.metric s) (A j) (B j) (fun k => A' (φ k) j)
       W.model.basepoint (modelRadius eps) hK
       (fun y hy => by

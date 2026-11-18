@@ -20143,6 +20143,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.WeightedPointwise
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CurvatureDerivativeLimitBound

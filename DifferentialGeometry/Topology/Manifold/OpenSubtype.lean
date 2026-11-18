@@ -17,6 +17,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
+theorem heq_of_opens_val {X : Type*} [TopologicalSpace X]
+    {U V : TopologicalSpace.Opens X} (h : U = V) (x : U) (y : V) (hv : (x : X) = y) :
+    HEq x y := by
+  subst h
+  exact heq_of_eq (Subtype.ext hv)
+
 theorem hasMFDerivAt_subtype_val (U : TopologicalSpace.Opens M) (x : U) :
     HasMFDerivAt I I (Subtype.val : U → M) x (ContinuousLinearMap.id Real E) := by
   constructor

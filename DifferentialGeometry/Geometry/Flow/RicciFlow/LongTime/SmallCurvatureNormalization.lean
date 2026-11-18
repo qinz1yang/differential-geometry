@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurvatureNormRescaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 @[expose] public section
 
@@ -29,12 +30,6 @@ private theorem rm_sq_eq_of_open_heq_P6X3 {P : OrientedThreeStage.{u}}
   obtain rfl := eq_of_heq hg
   obtain rfl := eq_of_heq hx
   rfl
-
-theorem heq_of_opens_val {X : Type*} [TopologicalSpace X]
-    {U V : TopologicalSpace.Opens X} (h : U = V) (x : U) (y : V) (hv : (x : X) = y) :
-    HEq x y := by
-  subst h
-  exact heq_of_eq (Subtype.ext hv)
 
 theorem trace_transfer_point {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
     (hf : f = f') (hl : l = l') {hle : f ≤ l} {hle' : f' ≤ l'} {x : (Hh.stage l).Carrier}
@@ -107,7 +102,7 @@ theorem isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : 
     intro xS
     refine (OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc ρ xS _
       ?_).trans_le (hρ.2 i hf0 hl0)
-    exact heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
+    exact DifferentialGeometry.heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
       _ _ (hpt _ _ _ hf0 _)
 
 theorem hasSmallParabolicCurvature_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)

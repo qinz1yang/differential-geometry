@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 @[expose] public section
 
@@ -19,15 +21,6 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem scaleMetric_mul_inv {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] (g : SmoothRiemannianMetric ThreeModel X)
-    {c Ro : ℝ} (hc : 0 < c) (hRo : 0 < Ro) (hR : 0 < c * Ro) :
-    scaleMetric (c * Ro) hR (scaleMetric c⁻¹ (inv_pos.mpr hc) g) = scaleMetric Ro hRo g := by
-  ext x a b
-  simp only [scaleMetric_inner]
-  rw [show c * Ro * (c⁻¹ * g.inner x a b) = (c * c⁻¹) * (Ro * g.inner x a b) by ring,
-    mul_inv_cancel₀ hc.ne', one_mul]
 
 namespace RetainedCoreHistory
 
@@ -145,7 +138,7 @@ theorem isRmControlled_of_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat
         (B.crossing i hf' hl').mem_terminalRegularRegion
           ((K.rescale c hc).toHistory.event i)⟩ :
           ((K.toHistory.event i).incoming.rescale c hc).terminalRegularOpen) xO :=
-      heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
+      DifferentialGeometry.heq_of_opens_val ((K.toHistory.event i).incoming.rescale_terminalRegularOpen c hc)
         _ _ (K.traceOfRescaleAt_point hc hat B _ _ _ hf'
           (i.castSucc_lt_succ.le.trans hl')).symm
     rw [← OrientedThreeStage.IncomingSlab.TerminalLimitMetric.weighted_rm_sq_rescale (K.toHistory.event i).terminal c hc
@@ -198,7 +191,7 @@ theorem le_ballVolume_scale_castRescale {K : RetainedCoreHistory.{u}} {c : ℝ} 
       (K.rescaleTime hc v)) = scaleMetric Ro hRo (K.toHistory.stageMetric
         ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v)) v) := by
     rw [hmetric]
-    exact scaleMetric_mul_inv _ hc hRo hR
+    exact DifferentialGeometry.Geometry.scaleMetric_mul_inv _ hc hRo hR
   rw [hmetric']
   exact carrier_transfer (S := K.stage)
     (Pr := fun j w => ENNReal.ofReal (κ * ϱ ^ 3) ≤

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 @[expose] public section
 
@@ -186,7 +187,7 @@ theorem rescaleTrace_terminal_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
       r ^ 4 * normSq0S (H.toHistory.event i).terminal.metric x 4
         (metricRm04At (H.toHistory.event i).terminal.metric x) := by
   intro H' hf' hl' x' x
-  have hx : HEq x' x := heq_of_opens_val
+  have hx : HEq x' x := DifferentialGeometry.heq_of_opens_val
     ((H.toHistory.event i).incoming.rescale_terminalRegularOpen c hc) x' x
     (H.rescaleTrace_point_CXSP hc hat A i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
       hf' (i.castSucc_lt_succ.le.trans hl'))
