@@ -65,7 +65,7 @@ theorem thick_scale_lower_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsubU : riemannianClosedBallOf s.normalizedMetric p ρ ⊆
       {y | curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1} := fun y hy => by
     have h : curvatureDerivativeNorm s.normalizedMetric 0 y ≤ M0 :=
-      hclosed (riemannianClosedBallOf_subset_closure_riemannianBallOf s.stage s.normalizedMetric p hρ hy)
+      hclosed (Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf s.normalizedMetric p hρ hy)
     change curvatureDerivativeNorm s.normalizedMetric 0 y < M0 + 1
     linarith
   obtain ⟨r', hρr', hr'sub⟩ :=

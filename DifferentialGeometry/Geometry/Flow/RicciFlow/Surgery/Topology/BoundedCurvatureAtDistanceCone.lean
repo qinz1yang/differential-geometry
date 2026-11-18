@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
@@ -27,21 +28,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
-theorem localPullMetric_restrict_inner {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) (Φ : PartialDiffeomorph ThreeModel ThreeModel M N ∞)
-    (V : TopologicalSpace.Opens M)
-    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : V => Φ z.val))
-    (z : V) (v w : TangentSpace ThreeModel z) :
-    (localPullMetric g (fun z : V => Φ z.val) hf).inner z v w =
-      g.inner (Φ z) (mfderiv ThreeModel ThreeModel Φ z v)
-        (mfderiv ThreeModel ThreeModel Φ z w) := by
-  rw [localPullMetric_inner]
-  have hd := DifferentialGeometry.mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel) Φ V z
-  rw [hd]
-  rfl
 
 private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStage.{u}} {a b : ℝ}
     (A : P.ClosedSlab a b)

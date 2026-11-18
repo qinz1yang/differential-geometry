@@ -87,7 +87,7 @@ theorem pathLength_first_exit {D : RealTimeInterval}
   have hfinal : ∀ z : Unit, f (b, z) < ENNReal.ofReal R := fun _ =>
     hlen.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hℓR)
   have hstay : ∀ t ∈ Icc a b, metricPathELength (S.base.metric t) γ 0 1 < ENNReal.ofReal R := by
-    have hh := compact_backward_first_exit hfc
+    have hh := DifferentialGeometry.Analysis.Order.compact_backward_first_exit hfc
       ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hroom) hfinal
     apply fun t ht => hh ?_ t ht ()
     intro v hv hgood z

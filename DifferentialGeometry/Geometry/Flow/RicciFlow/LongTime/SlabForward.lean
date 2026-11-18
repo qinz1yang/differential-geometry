@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 public import DifferentialGeometry.Geometry.Metric.PathApproximation
 public import DifferentialGeometry.Geometry.Metric.Distance.Path
+public import DifferentialGeometry.Analysis.Order.FirstExit
 
 @[expose] public section
 
@@ -20,28 +21,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
-    (hcont : ContinuousOn f (Icc a b)) (hLR : L < R) (hinit : f a < R)
-    (hboost : ∀ v ∈ Icc a b, (∀ w ∈ Ico a v, f w < R) → f v ≤ L) :
-    ∀ v ∈ Icc a b, f v < R := by
-  by_contra hfail
-  push Not at hfail
-  obtain ⟨v, hv, hfv⟩ := hfail
-  have hAc : IsCompact {t | t ∈ Icc a b ∧ R ≤ f t} :=
-    isCompact_Icc.of_isClosed_subset (isClosed_Icc.isClosed_le continuousOn_const hcont)
-      (fun q hq => hq.1)
-  obtain ⟨t, ht, hmin⟩ := hAc.exists_isLeast ⟨v, hv, hfv⟩
-  have hta : a < t := lt_of_le_of_ne ht.1.1 (by
-    intro h
-    exact (not_le_of_gt hinit) (h ▸ ht.2))
-  have hbefore : ∀ w ∈ Ico a t, f w < R := by
-    intro w hw
-    by_contra hbad
-    exact (not_le_of_gt hw.2) (hmin ⟨⟨hw.1, hw.2.le.trans ht.1.2⟩, le_of_not_gt hbad⟩)
-  exact (not_le_of_gt hLR) (ht.2.trans (hboost t ht.1 hbefore))
 
 theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)
@@ -119,7 +98,7 @@ theorem slab_path_length {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomin
   have hLR : ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) < ENNReal.ofReal R :=
     (ENNReal.ofReal_lt_ofReal_iff hR).mpr hroom
   exact hboost t ⟨ht.1, le_rfl⟩ (fun w hw =>
-    compact_forward_first_exit hc hLR hinit hboost w ⟨hw.1, hw.2.le⟩)
+    DifferentialGeometry.Analysis.Order.compact_forward_first_exit hc hLR hinit hboost w ⟨hw.1, hw.2.le⟩)
 
 theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (L : G.TerminalLimitMetric) {u w : P.Carrier} {Kb ℓ R : ℝ} (hK : 0 ≤ Kb) (hℓ : 0 ≤ ℓ)

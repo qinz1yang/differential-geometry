@@ -14,6 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
+open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis.Order
 
@@ -157,5 +158,64 @@ theorem downward_bootstrap {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
     · exact ⟨le_max_left _ _, max_lt hx.2.1 (by linarith)⟩
   intro v hv
   exact hv0G.2.2 v hv
+
+theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : ℝ≥0∞}
+    (hcont : ContinuousOn f (Icc a b)) (hLR : L < R) (hinit : f a < R)
+    (hboost : ∀ v ∈ Icc a b, (∀ w ∈ Ico a v, f w < R) → f v ≤ L) :
+    ∀ v ∈ Icc a b, f v < R := by
+  by_contra hfail
+  push Not at hfail
+  obtain ⟨v, hv, hfv⟩ := hfail
+  have hAc : IsCompact {t | t ∈ Icc a b ∧ R ≤ f t} :=
+    isCompact_Icc.of_isClosed_subset (isClosed_Icc.isClosed_le continuousOn_const hcont)
+      (fun q hq => hq.1)
+  obtain ⟨t, ht, hmin⟩ := hAc.exists_isLeast ⟨v, hv, hfv⟩
+  have hta : a < t := lt_of_le_of_ne ht.1.1 (by
+    intro h
+    exact (not_le_of_gt hinit) (h ▸ ht.2))
+  have hbefore : ∀ w ∈ Ico a t, f w < R := by
+    intro w hw
+    by_contra hbad
+    exact (not_le_of_gt hw.2) (hmin ⟨⟨hw.1, hw.2.le.trans ht.1.2⟩, le_of_not_gt hbad⟩)
+  exact (not_le_of_gt hLR) (ht.2.trans (hboost t ht.1 hbefore))
+
+theorem compact_backward_first_exit {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    {a b : ℝ} {f : ℝ × X → ℝ≥0∞} {L R : ℝ≥0∞}
+    (hcont : ContinuousOn f (Icc a b ×ˢ (univ : Set X))) (hLR : L < R)
+    (hfinal : ∀ x, f (b, x) < R)
+    (hboost : ∀ v ∈ Icc a b,
+      (∀ w ∈ Icc v b, ∀ x, f (w, x) < R) → ∀ x, f (v, x) ≤ L) :
+    ∀ v ∈ Icc a b, ∀ x, f (v, x) < R := by
+  by_contra hfail
+  push Not at hfail
+  obtain ⟨v, hv, x, hx⟩ := hfail
+  let A := {q : ℝ × X | q ∈ Icc a b ×ˢ (univ : Set X) ∧ R ≤ f q}
+  have hAc : IsCompact A :=
+    (isCompact_Icc.prod isCompact_univ).of_isClosed_subset
+      ((isClosed_Icc.prod isClosed_univ).isClosed_le continuousOn_const hcont)
+      (fun q hq => hq.1)
+  obtain ⟨q, hq, hmax⟩ := hAc.exists_isMaxOn ⟨(v, x), ⟨hv, mem_univ _⟩, hx⟩
+    continuous_fst.continuousOn
+  have hqb : q.1 < b := lt_of_le_of_ne hq.1.1.2 (by
+    intro heq
+    exact (not_le_of_gt (hfinal q.2)) (heq ▸ hq.2))
+  have hafter : ∀ w ∈ Ioc q.1 b, ∀ z, f (w, z) < R := by
+    intro w hw z
+    by_contra hbad
+    have hmem : (w, z) ∈ A := ⟨⟨⟨hq.1.1.1.trans hw.1.le, hw.2⟩, mem_univ _⟩,
+      le_of_not_gt hbad⟩
+    exact (not_le_of_gt hw.1) (hmax hmem)
+  have hle : ∀ w ∈ Ioc q.1 b, f (w, q.2) ≤ L := by
+    intro w hw
+    exact hboost w ⟨hq.1.1.1.trans hw.1.le, hw.2⟩
+      (fun z hz => hafter z ⟨hw.1.trans_le hz.1, hz.2⟩) q.2
+  have hc : ContinuousOn (fun w => f (w, q.2)) (closure (Ioc q.1 b)) := by
+    rw [closure_Ioc hqb.ne]
+    exact hcont.comp (continuous_id.prodMk continuous_const).continuousOn
+      (fun w hw => ⟨⟨hq.1.1.1.trans hw.1, hw.2⟩, mem_univ _⟩)
+  have hqL : f q ≤ L := le_on_closure hle hc continuousOn_const (by
+    rw [closure_Ioc hqb.ne]
+    exact ⟨le_rfl, hqb.le⟩)
+  exact (not_le_of_gt hLR) (hq.2.trans hqL)
 
 end DifferentialGeometry.Analysis.Order

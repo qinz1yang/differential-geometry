@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Ball
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
@@ -400,31 +401,6 @@ private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buff
     rw [hterminalPoint] at hbound
     exact hbound.le
 
-theorem riemannianClosedBallOf_subset_closure_riemannianBallOf
-    (P : OrientedThreeStage) (g : P.Metric) (p : P.Carrier) {r : ℝ} (hr : 0 < r) :
-    riemannianClosedBallOf g p r ⊆ closure (riemannianBallOf g p r) := by
-  intro x hx
-  by_cases hxr : x ∈ riemannianBallOf g p r
-  · exact subset_closure hxr
-  have he : riemannianEDistOf g p x = ENNReal.ofReal r := le_antisymm hx (le_of_not_gt hxr)
-  have hR : riemannianEDistOf g p x < ENNReal.ofReal (r + 1) := by
-    rw [he]
-    exact ENNReal.ofReal_lt_ofReal_iff (by linarith) |>.mpr (by linarith)
-  obtain ⟨γ, hzero, hend, hγ, hd⟩ :=
-    Geometry.Riemannian.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
-      g p x hR (Geometry.Metric.isClosed_riemannianClosedBallOf g p (r + 1)).isCompact
-  have hdist : (riemannianEDistOf g p x).toReal = r := by rw [he, ENNReal.toReal_ofReal hr.le]
-  rw [hdist] at hend hγ hd
-  have hc : ContinuousWithinAt γ (Ico 0 r) r :=
-    (hγ.continuousOn r ⟨hr.le, le_rfl⟩).mono Ico_subset_Icc_self
-  rw [← hend]
-  apply hc.mem_closure (by rw [closure_Ico hr.ne]; exact ⟨hr.le, le_rfl⟩)
-  intro s hs
-  change riemannianEDistOf g p (γ s) < ENNReal.ofReal r
-  rw [← hzero, hd 0 ⟨le_rfl, hr.le⟩ s ⟨hs.1, hs.2.le⟩]
-  simpa only [zero_sub, abs_neg, abs_of_nonneg hs.1] using
-    (ENNReal.ofReal_lt_ofReal_iff hr).mpr hs.2
-
 private theorem curvature_le_on_closed_trace_buffer
     (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {σ : ℝ} (hσ : 0 < σ) (ha : a.val < t.val - σ ^ 2)
@@ -485,7 +461,7 @@ private theorem curvature_le_on_closed_trace_buffer
       σ ^ 4 * F (v, x) ≤ 1 := by
     have hcl : x ∈ closure {y : U | y.val ∈ riemannianBallOf (H.stageMetric last t.val) p σ} :=
       U.isOpenEmbedding'.isOpenMap.preimage_closure_subset_closure_preimage
-        (riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stage last) (H.stageMetric last t.val) p hσ hx)
+        (Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stageMetric last t.val) p hσ hx)
     apply le_on_closure (fun y hy => hopen v hv y hy) _ continuousOn_const hcl
     exact (continuous_const.mul (hF.comp (continuous_const.prodMk continuous_id))).continuousOn
   have hclosed (v : Icc a.val t.val) (hv : t.val - σ ^ 2 ≤ v.val)
@@ -924,7 +900,7 @@ theorem ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRm
     let y : U := ⟨x, ⟨A⟩⟩
     have hcl : y ∈ closure {z : U | z.val ∈ riemannianBallOf (H.stageMetric last t.val) p σ} :=
       U.isOpenEmbedding'.isOpenMap.preimage_closure_subset_closure_preimage
-        (riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stage last) (H.stageMetric last t.val) p hσ hx)
+        (Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stageMetric last t.val) p hσ hx)
     have hbound (v : Icc b.val t.val) : σ ^ 4 * F (v, y) ≤ 1 := by
       refine le_on_closure (f := fun z : U => σ ^ 4 * F (v, z)) (g := fun _ => (1 : ℝ))
         ?_ ?_ continuousOn_const hcl
@@ -966,7 +942,7 @@ theorem ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRm
       have hv : v = b := le_antisymm hvb hbv
       subst v
       rw [A.endpoint_eq]
-      have hcl := riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stageAt b)
+      have hcl := Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf
         (H.stageMetric (H.activeStage b) b.val) p hσ hx
       refine le_on_closure (f := fun z => σ ^ 4 * normSq0S
         (H.stageMetric (H.activeStage b) b.val) z 4

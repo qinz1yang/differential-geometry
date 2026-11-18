@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Distance.Closure
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
@@ -84,6 +87,55 @@ theorem exists_lt_radius_of_mem_riemannianBall (g : SmoothRiemannianMetric I M) 
   have hρ'pos : 0 < ρ' := ENNReal.ofReal_pos.mp hpos
   have hρpos : 0 < ρ := ENNReal.ofReal_pos.mp (hpos.trans hρ'ρ)
   exact ⟨ρ', hρ'pos, (ENNReal.ofReal_lt_ofReal_iff hρpos).mp hρ'ρ, hzρ'⟩
+
+section CompactClosedBall
+
+variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [T2Space M] [CompactSpace M]
+
+theorem riemannianClosedBallOf_subset_closure_riemannianBallOf
+    (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r) :
+    riemannianClosedBallOf g p r ⊆ closure (riemannianBallOf g p r) := by
+  rw [DifferentialGeometry.closure_riemannianBallOf g
+    (RiemannianMetricComplete.of_compact g) p hr]
+
+end CompactClosedBall
+
+section CompactScaledBall
+
+variable [FiniteDimensional ℝ E] [T2Space M]
+
+theorem isCompact_riemannianClosedBallOf_and_subset_interior_scaledClosedBall_of_mem_scaledBall (g : SmoothRiemannianMetric I M)
+    {Q R r : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hr : 0 < r) {x z : M}
+    (hK : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)))
+    (hz : riemannianEDistOf (scaleMetric Q hQ g) x z < ENNReal.ofReal R) :
+    IsCompact (riemannianClosedBallOf g z (r / Real.sqrt Q)) ∧
+      riemannianBallOf g z (r / Real.sqrt Q) ⊆
+        interior (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)) := by
+  have heq : riemannianClosedBallOf (scaleMetric Q hQ g) z r =
+      riemannianClosedBallOf g z (r / Real.sqrt Q) := by
+    conv_lhs => rw [show r = Real.sqrt Q * (r / Real.sqrt Q) by field_simp]
+    exact riemannianClosedBallOf_scaleMetric Q hQ g z _
+  have hsub : riemannianClosedBallOf g z (r / Real.sqrt Q) ⊆
+      riemannianBallOf (scaleMetric Q hQ g) x (R + r) := by
+    intro y hy
+    have hy' : riemannianEDistOf (scaleMetric Q hQ g) z y ≤ ENNReal.ofReal r := by
+      change y ∈ riemannianClosedBallOf (scaleMetric Q hQ g) z r
+      rwa [heq]
+    change riemannianEDistOf (scaleMetric Q hQ g) x y < _
+    calc
+      _ ≤ riemannianEDistOf (scaleMetric Q hQ g) x z +
+          riemannianEDistOf (scaleMetric Q hQ g) z y := riemannianEDistOf_triangle _ _ _ _
+      _ < ENNReal.ofReal R + ENNReal.ofReal r :=
+        ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy') hz hy'
+      _ = ENNReal.ofReal (R + r) := (ENNReal.ofReal_add hR.le hr.le).symm
+  refine ⟨hK.of_isClosed_subset (isClosed_riemannianClosedBallOf g z _) ?_, ?_⟩
+  · intro y hy
+    exact (show riemannianEDistOf (scaleMetric Q hQ g) x y < ENNReal.ofReal (R + r) from hsub hy).le
+  · intro y hy
+    exact riemannianBallOf_subset_interior_riemannianClosedBallOf _ _ _ (hsub (show riemannianEDistOf g z y ≤ ENNReal.ofReal (r / Real.sqrt Q) from le_of_lt hy))
+
+end CompactScaledBall
 
 section CompactBall
 
