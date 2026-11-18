@@ -17,7 +17,7 @@ open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-open Riemannian Riemannian.CovariantDerivativeAlong
+open _root_.DifferentialGeometry.Geometry.Riemannian Riemannian.CovariantDerivativeAlong
 
 private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩

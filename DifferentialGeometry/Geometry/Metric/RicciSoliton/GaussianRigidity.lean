@@ -76,7 +76,7 @@ open scoped Bundle Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open Riemannian
+open _root_.DifferentialGeometry.Geometry.Riemannian
 open Riemannian.CovariantDerivativeAlong
 open Riemannian.Exponential
 open Riemannian.Geodesic
@@ -468,7 +468,7 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry
 
 open Curvature Operator
-open Riemannian
+open _root_.DifferentialGeometry.Geometry.Riemannian
 open Riemannian.Exponential
 open Riemannian.Geodesic
 open Riemannian.NormalCoordinates

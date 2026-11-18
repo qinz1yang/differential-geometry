@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
-open Collapse Riemannian Connection DifferentialGeometry.Tensor0SBundle
+open Collapse _root_.DifferentialGeometry.Geometry.Riemannian Connection DifferentialGeometry.Tensor0SBundle
 
 private theorem quadratic_bounds_from_error {a b δ : ℝ} (hδ : 0 ≤ δ)
     (hδhalf : δ ≤ 1 / 2) (ha : 0 ≤ a)

@@ -18,7 +18,7 @@ open scoped ContDiff ENNReal Interval Manifold Topology
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open Riemannian
+open _root_.DifferentialGeometry.Geometry.Riemannian
 open Riemannian.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
