@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
@@ -540,6 +541,84 @@ theorem laplacianAt_inner0S_eq_inner_roughLap_flowG_of_flat
       (by simpa [flowG] using hB) (by simpa [flowG] using h2B)
       hcov basis gInv (by simpa [flowG] using hinv)
       hBflat1 (by simpa [flowG] using hBflat2)
+
+end
+
+end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.RicciFlow
+
+open Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
+open scoped Manifold ContDiff BigOperators
+
+noncomputable section
+
+section Realization
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
+
+theorem SolutionOn.canonical_curvature_norm_sq_bounded_of_realization
+    {alpha omega : Real} {hAlphaOmega : alpha < omega}
+    {S : SolutionOn (I := I) (M := M)
+      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
+    (Rm04 : Real -> Tensor04Section (I := I) (M := M))
+    (hRm : ∀ t ∈ Set.Ico alpha omega,
+      rm04RealizesConnection (I := I) (S.base.metric t)
+        (metricCov (I := I) (M := M) (S.base.metric t)) (Rm04 t))
+    (hbound : exists K : Real, forall t : Real, forall x : M,
+      alpha <= t -> t < omega ->
+        normSq0S (I := I) (S.base.metric t) x 4 (Rm04 t x) <= K) :
+    exists K : Real, forall t : Real, forall x : M,
+      alpha <= t -> t < omega ->
+        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) <= K := by
+  obtain ⟨K, hK⟩ := hbound
+  refine ⟨K, fun t x htAlpha htOmega => ?_⟩
+  have hcan :
+      rm04RealizesConnection (I := I) (S.base.metric t)
+        (metricCov (I := I) (M := M) (S.base.metric t)) (S.base.rm04 t) := by
+    change rm04RealizesConnection (I := I) (S.base.metric t)
+      (leviCivitaConnection (I := I) (S.base.metric t))
+      (metricRm04 (I := I) (M := M) (S.base.metric t))
+    rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
+      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]
+    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
+  have heq := eq_of_realizes (I := I) (S.base.metric t)
+    (metricCov (I := I) (M := M) (S.base.metric t)) hcan
+    (hRm t ⟨htAlpha, htOmega⟩) x
+  rw [heq]
+  exact hK t x htAlpha htOmega
+
+end Realization
+
+section OrthonormalTrace
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M] [BoundarylessManifold I M]
+
+theorem SolutionOn.sum_ricciAt_orthonormal_eq_scalar
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (B : Fin (Module.finrank Real E) → TangentSpace I x)
+    (hB : ∀ i j, (S.base.metric t).inner x (B i) (B j) = if i = j then 1 else 0) :
+    ∑ i, S.ricciAt t x (vec2 (B i) (B i)) = S.scalar t x := by
+  calc ∑ i, S.ricciAt t x (vec2 (B i) (B i)) =
+        ∑ i, ricciTensor (I := I) (S.base.metric t) x (B i) (B i) :=
+          Finset.sum_congr rfl fun i _ => metricRicciAt_apply_eq_ricciTensor (I := I)
+            (S.base.metric t) x (B i) (B i)
+    _ = scalarCurv (I := I) (S.base.metric t) x :=
+      (scalarCurv_eq_orthonormal_trace (I := I) (S.base.metric t) x B hB).symm
+    _ = metricScalarAt (I := I) (S.base.metric t) x :=
+      (metricScalar_eq_scal (I := I) (S.base.metric t) x).symm
+
+end OrthonormalTrace
 
 end
 

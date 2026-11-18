@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement

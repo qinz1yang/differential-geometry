@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.NormNum
@@ -75,5 +77,16 @@ theorem exists_activation_ge (v : ℝ) : ∃ j : ℕ, v ≤ (5 / 6 : ℝ) * 3 ^ 
 theorem exists_lt_levelRep (A : ℝ) : ∃ m : ℕ, A < 12 * 3 ^ m := by
   obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (A / 12) (by norm_num : (1 : ℝ) < 3)
   exact ⟨m, by linarith⟩
+
+theorem one_third_le_integral_sinh_sq : (1 / 3 : ℝ) ≤ ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
+  have hpow : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by
+    rw [integral_pow]
+    norm_num
+  rw [← hpow]
+  refine intervalIntegral.integral_mono_on zero_le_one ?_ ?_ ?_
+  · exact (continuous_pow 2).intervalIntegrable 0 1
+  · exact (Real.continuous_sinh.pow 2).intervalIntegrable 0 1
+  · intro t ht
+    exact pow_le_pow_left₀ ht.1 (Real.self_le_sinh_iff.mpr ht.1) 2
 
 end DifferentialGeometry.Analysis

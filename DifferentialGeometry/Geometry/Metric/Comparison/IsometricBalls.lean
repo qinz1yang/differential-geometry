@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 
 @[expose] public section
@@ -96,6 +98,55 @@ theorem image_riemannianBall_eq_of_isometric_on_compact_ball
     exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdr)
 
 end DifferentialGeometry.PartialDiffeomorph
+
+namespace DifferentialGeometry.Geometry
+
+section Buffered
+
+open _root_.Bundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [SigmaCompactSpace N]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T3Space M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : N => TangentSpace I x)]
+  [IsRiemannianManifold I N] [CompleteSpace N]
+  [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
+
+theorem buffered_embedding_of_complete (h : SmoothRiemannianMetric I N)
+    (hEnorm : IsMetricNorm (I := I) (M := N) h) (g : SmoothRiemannianMetric I M)
+    (j : PartialDiffeomorph I I N M ∞) (n : N) {L lam : ℝ} (hL : 0 < L) (hlam0 : 0 ≤ lam)
+    (hlam1 : lam < 1) (hsrc : riemannianClosedBallOf h n L ⊆ j.source)
+    (hlower : ∀ z ∈ riemannianClosedBallOf h n L, ∀ v : TangentSpace I z,
+      (1 - lam) ^ 2 * h.inner z v v ≤
+        g.inner (j z) (mfderiv I I (j : N → M) z v) (mfderiv I I (j : N → M) z v))
+    (hupper : ∀ z ∈ riemannianClosedBallOf h n L, ∀ v : TangentSpace I z,
+      g.inner (j z) (mfderiv I I (j : N → M) z v) (mfderiv I I (j : N → M) z v) ≤
+        (1 + lam) ^ 2 * h.inner z v v) :
+    riemannianBallOf g (j n) ((1 - lam) * L) ⊆ (j : N → M) '' riemannianBallOf h n L ∧
+      ∀ x, riemannianEDistOf h n x < ENNReal.ofReal L →
+        ENNReal.ofReal (1 - lam) * riemannianEDistOf h n x ≤ riemannianEDistOf g (j n) (j x) ∧
+        riemannianEDistOf g (j n) (j x) ≤ ENNReal.ofReal (1 + lam) * riemannianEDistOf h n x := by
+  have hball : riemannianClosedBallOf h n L = Metric.closedBall n L := by
+    ext y
+    change riemannianEDistOf h n y ≤ ENNReal.ofReal L ↔ y ∈ Metric.closedBall n L
+    rw [riemannianEDistOf_eq_riemannianEDist h hEnorm, ← IsRiemannianManifold.out (I := I),
+      edist_dist, ENNReal.ofReal_le_ofReal_iff hL.le, Metric.mem_closedBall, dist_comm]
+  have hcpt : IsCompact (riemannianClosedBallOf h n L) := by
+    rw [hball]
+    exact DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall (I := I) h hEnorm n L
+  exact ⟨riemannianBallOf_subset_image_ball_of_buffered h g j n hlam1 hcpt hsrc hlower,
+    fun x hx => ⟨le_riemannianEDistOf_map_of_buffered h g j n hlam1 hcpt hsrc hlower hx,
+      riemannianEDistOf_map_le_of_buffered h g j n hL hlam0 hsrc hupper hx⟩⟩
+
+end Buffered
+
+end DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

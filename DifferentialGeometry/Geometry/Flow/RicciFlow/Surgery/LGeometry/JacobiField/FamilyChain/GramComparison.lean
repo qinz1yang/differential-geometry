@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.IndexTrace
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 
 @[expose] public section
@@ -350,7 +351,7 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
       (fun i => ch.jacobiField i k₀ v) (fun l => P l k₀ v) hspan hON
     rw [hRm']
     refine h.trans ?_
-    rw [← sum_ricciAt_eq_scalar (ch.W k₀).S (T - v ^ 2) x (fun l => P l k₀ v) hON]
+    rw [← (ch.W k₀).S.sum_ricciAt_orthonormal_eq_scalar (T - v ^ 2) x (fun l => P l k₀ v) hON]
     exact Finset.sum_congr rfl fun l _ =>
       (metricRicciAt_apply_eq_ricciTensor (I := ThreeModel) g x _ _).symm
   have hsum := sum_historyLIndex hP hn hv

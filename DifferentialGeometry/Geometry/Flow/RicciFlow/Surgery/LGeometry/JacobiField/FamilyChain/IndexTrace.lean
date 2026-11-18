@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 
 @[expose] public section
@@ -128,22 +129,6 @@ private theorem isLRegularizedCurveOn_of_geodesic {X : Type*} [TopologicalSpace 
   rw [two_nsmul, ← add_smul]
   norm_num
 
-theorem sum_ricciAt_eq_scalar {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (t : ℝ) (x : X)
-    (B : Fin (Module.finrank ℝ ThreeSpace) → TangentSpace ThreeModel x)
-    (hB : ∀ i j, (S.base.metric t).inner x (B i) (B j) = if i = j then 1 else 0) :
-    ∑ i, S.ricciAt t x (vec2 (B i) (B i)) = S.scalar t x := by
-  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  calc ∑ i, S.ricciAt t x (vec2 (B i) (B i)) =
-        ∑ i, ricciTensor (I := ThreeModel) (S.base.metric t) x (B i) (B i) :=
-          Finset.sum_congr rfl fun i _ => metricRicciAt_apply_eq_ricciTensor (I := ThreeModel)
-            (S.base.metric t) x (B i) (B i)
-    _ = scalarCurv (I := ThreeModel) (S.base.metric t) x :=
-      (scalarCurv_eq_orthonormal_trace (I := ThreeModel) (S.base.metric t) x B hB).symm
-    _ = metricScalarAt (I := ThreeModel) (S.base.metric t) x :=
-      (metricScalar_eq_scal (I := ThreeModel) (S.base.metric t) x).symm
-
 variable {P : Fin (Module.finrank ℝ ThreeSpace) → ch.toLWindowChain.Field}
 
 private theorem IsAdaptedFrame.isLAdaptedAt (hP : ch.IsAdaptedFrame P)
@@ -176,7 +161,7 @@ private theorem sum_integrand_eq (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k :
     field_simp
   rw [Finset.sum_congr rfl fun l _ => hterm l, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, ← Finset.mul_sum,
-    sum_ricciAt_eq_scalar (ch.W k).S _ _ (fun l => P l k s) hON, Finset.sum_const,
+    (ch.W k).S.sum_ricciAt_orthonormal_eq_scalar _ _ (fun l => P l k s) hON, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin]
   have h3 : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by exact_mod_cast Topology.Manifold.finrank_threeSpace_eq_three
   simp only [nsmul_eq_mul]

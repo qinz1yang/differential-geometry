@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 
@@ -375,12 +376,14 @@ theorem edgeGraph_point
     · rfl
     · rfl
     · exact hl.elim
-  have hfin : ((Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)).card : ℝ) *
+  have hfin : Real.sqrt ((Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)).card : ℝ) *
       (4 * (50 * (egpProfileConst + 1)) * θ) ≤
       (edgeSlimListCountBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) :=
-    mul_le_mul_of_nonneg_right hcard hδ
+    mul_le_mul_of_nonneg_right
+      ((Real.sqrt_le_self_iff.mpr
+        ((Nat.eq_zero_or_pos _).imp (fun h => by simp [h]) Nat.one_le_cast.mpr)).trans hcard) hδ
   constructor
-  · refine (norm_le_card_mul_of_blocks _
+  · refine (norm_le_of_active_blocks _
       (Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)) hδ ?_ ?_).trans hfin
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
@@ -421,7 +424,7 @@ theorem edgeGraph_point
           (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w) :=
       fun t => fderiv_blockGraph_apply hdiff _ _ t
     rw [hD]
-    refine (norm_le_card_mul_of_blocks _
+    refine (norm_le_of_active_blocks _
       (Finset.univ.filter (egpModelListed P.toLocalChartFamily P.zero i)) hδ ?_ ?_).trans hfin
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2

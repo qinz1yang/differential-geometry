@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
@@ -163,7 +164,7 @@ theorem extends_of_rmBounded
     have h := _hRm ⟨t, ht⟩
     simpa [SolutionOn.family, SolutionFamily.connection, metricCov] using h
   have hric := ric_quad_le_of_solution (I := I) hRmRaw hbound_raw
-  have hbound_can := canonical_curvature_norm_sq_bounded_of_realization
+  have hbound_can := SolutionOn.canonical_curvature_norm_sq_bounded_of_realization
     (I := I) Rm04 hRmRaw ⟨K', hbound_raw⟩
   obtain ⟨hell, hcov⟩ := exists_metric_equivalence_and_covariant_derivative_bounds_of_solution (I := I) hdim _hS
     (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K') (by positivity) hric hbound_can

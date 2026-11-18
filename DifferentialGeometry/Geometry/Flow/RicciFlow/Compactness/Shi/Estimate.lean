@@ -34,39 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
 variable [T2Space M] [CompactSpace M] [BoundarylessManifold I M]
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 2 M]
-  [CompactSpace M] [BoundarylessManifold I M] in
-theorem canonical_curvature_norm_sq_bounded_of_realization
-    {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (Rm04 : Real -> Tensor04Section (I := I) (M := M))
-    (hRm : ∀ t ∈ Set.Ico alpha omega,
-      rm04RealizesConnection (I := I) (S.base.metric t)
-        (metricCov (I := I) (M := M) (S.base.metric t)) (Rm04 t))
-    (hbound : exists K : Real, forall t : Real, forall x : M,
-      alpha <= t -> t < omega ->
-        normSq0S (I := I) (S.base.metric t) x 4 (Rm04 t x) <= K) :
-    exists K : Real, forall t : Real, forall x : M,
-      alpha <= t -> t < omega ->
-        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) <= K := by
-  obtain ⟨K, hK⟩ := hbound
-  refine ⟨K, fun t x htAlpha htOmega => ?_⟩
-  have hcan :
-      rm04RealizesConnection (I := I) (S.base.metric t)
-        (metricCov (I := I) (M := M) (S.base.metric t)) (S.base.rm04 t) := by
-    change rm04RealizesConnection (I := I) (S.base.metric t)
-      (leviCivitaConnection (I := I) (S.base.metric t))
-      (metricRm04 (I := I) (M := M) (S.base.metric t))
-    rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]
-    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
-  have heq := eq_of_realizes (I := I) (S.base.metric t)
-    (metricCov (I := I) (M := M) (S.base.metric t)) hcan
-    (hRm t ⟨htAlpha, htOmega⟩) x
-  rw [heq]
-  exact hK t x htAlpha htOmega
-
 theorem movingRmBoundSolution
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
     {S : SolutionOn (I := I) (M := M)

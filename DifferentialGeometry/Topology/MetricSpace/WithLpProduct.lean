@@ -9,6 +9,10 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Metric
 
+theorem withLp_prod_ext {α β : Type*} {u v : WithLp 2 (α × β)} (h1 : u.fst = v.fst)
+    (h2 : u.snd = v.snd) : u = v :=
+  WithLp.ofLp_injective 2 (Prod.ext h1 h2)
+
 theorem dist_withLp_prod {W : Type*} [PseudoMetricSpace W]
     (p q : WithLp 2 (ℝ × W)) :
     dist p q = Real.sqrt (dist p.fst q.fst ^ 2 + dist p.snd q.snd ^ 2) := by

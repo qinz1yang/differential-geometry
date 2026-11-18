@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -84,10 +85,6 @@ end ManifoldGeneric
 
 section Algebra
 
-theorem withLp_prod_ext {α β : Type*} {u v : WithLp 2 (α × β)} (h1 : u.fst = v.fst)
-    (h2 : u.snd = v.snd) : u = v :=
-  WithLp.ofLp_injective 2 (Prod.ext h1 h2)
-
 theorem block_split (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s = R) (ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
       r • blockLift (scaledCutoffBlock s φ (s * c)) +
@@ -96,7 +93,7 @@ theorem block_split (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s
     rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hs, one_mul]
   have hP : ∀ a : ℝ, planeAxis a = a • planeAxis 1 := fun a => by
     rw [← map_smul, smul_eq_mul, mul_one]
-  refine withLp_prod_ext ?_ ?_
+  refine DifferentialGeometry.Metric.withLp_prod_ext ?_ ?_
   · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply,
       scaledCutoffBlock, hsc]
     rw [hP (φ c • (s * c)), hP c, smul_smul, smul_smul, smul_smul, smul_smul, ← add_smul]
@@ -112,7 +109,7 @@ theorem own_block_split (R ζ c : ℝ) :
     (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
       R • blockLift (WithLp.toLp 2 (1 * c, 1)) +
         (ζ - 1) • (R • blockLift (WithLp.toLp 2 (c, 1))) := by
-  refine withLp_prod_ext ?_ ?_
+  refine DifferentialGeometry.Metric.withLp_prod_ext ?_ ?_
   · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply, one_mul]
     rw [smul_smul, ← add_smul]
     congr 1
@@ -154,39 +151,6 @@ theorem tag_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf
   subst hcomp
   rw [DifferentialGeometry.Analysis.Calculus.fderiv_clm_comp_affine Lf hWd]
   exact block_compare Lf hLf hW hB h1 h2 hθ1 hr hu.le hdu.le hσ hda hb hdb
-
-theorem norm_le_card_mul_of_blocks {κ : Type*} [Fintype κ] {V : κ → Type*}
-    [∀ t, NormedAddCommGroup (V t)] (v : PiLp 2 V)
-    (S : Finset κ) {δ : ℝ} (hδ : 0 ≤ δ) (h1 : ∀ t ∈ S, ‖v t‖ ≤ δ) (h0 : ∀ t, t ∉ S → v t = 0) :
-    ‖v‖ ≤ (S.card : ℝ) * δ := by
-  classical
-  have hsq : ‖v‖ ^ 2 ≤ (S.card : ℝ) * δ ^ 2 := by
-    rw [PiLp.norm_sq_eq_of_L2]
-    calc ∑ t, ‖v t‖ ^ 2 ≤ ∑ t, (if t ∈ S then δ ^ 2 else 0) := by
-          refine Finset.sum_le_sum fun t _ => ?_
-          by_cases ht : t ∈ S
-          · simp only [ht, ↓reduceIte]
-            exact pow_le_pow_left₀ (norm_nonneg _) (h1 t ht) 2
-          · simp only [ht, ↓reduceIte]
-            rw [h0 t ht, norm_zero]
-            norm_num
-      _ = (S.card : ℝ) * δ ^ 2 := by
-          rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
-  have hc : (S.card : ℝ) * δ ^ 2 ≤ ((S.card : ℝ) * δ) ^ 2 := by
-    have hn : (1 : ℝ) ≤ S.card ∨ S.card = 0 := by
-      rcases Nat.eq_zero_or_pos S.card with h | h
-      · exact Or.inr h
-      · exact Or.inl (by exact_mod_cast h)
-    rcases hn with hn | hn
-    · have hδ2 : 0 ≤ δ ^ 2 := sq_nonneg δ
-      calc (S.card : ℝ) * δ ^ 2 ≤ (S.card : ℝ) * (S.card : ℝ) * δ ^ 2 := by
-            have : (S.card : ℝ) ≤ (S.card : ℝ) * (S.card : ℝ) := by nlinarith
-            exact mul_le_mul_of_nonneg_right this hδ2
-        _ = ((S.card : ℝ) * δ) ^ 2 := by ring
-    · rw [hn]
-      simp
-  have h0' : 0 ≤ (S.card : ℝ) * δ := mul_nonneg (Nat.cast_nonneg _) hδ
-  nlinarith [norm_nonneg v, sq_nonneg (‖v‖ - (S.card : ℝ) * δ)]
 
 end Compare
 

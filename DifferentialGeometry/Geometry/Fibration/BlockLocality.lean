@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
 public import DifferentialGeometry.Geometry.Fibration.StageChainE
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ZeroBlock
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -149,7 +150,7 @@ theorem projMap_block_eq_zero (st : Fin 3) (i : RetainedMarkerIndex L) (q : X)
   · rw [cgpProjMap_apply_of_mem L Z hmem]
     have hb := cgpGlobalMap_markerBlock L Z i q
     rw [h0, mul_zero, zero_smul] at hb
-    exact withLp_prod_ext hb.1 hb.2
+    exact DifferentialGeometry.Metric.withLp_prod_ext hb.1 hb.2
   · exact cgpProjMap_apply_of_not_mem L Z hmem q
 
 end Models
