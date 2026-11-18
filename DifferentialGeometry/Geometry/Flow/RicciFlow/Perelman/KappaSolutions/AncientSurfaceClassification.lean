@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceSmoothModels
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
 public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalSurfaceOrientation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -57,7 +58,7 @@ theorem ancientKappaSurface_two_dimensional_classification
   refine ⟨_, hT, pi, hlocal, hcover, hsurj, hmetric, ?_, hdeck, ?_⟩
   · rcases hcases with hsphere | hfibres
     · exact Or.inl hsphere
-    · exact Or.inr (exists_antipodal_quotient_diffeomorph pi hlocal hsurj hfibres)
+    · exact Or.inr (DifferentialGeometry.Topology.exists_antipodal_quotient_diffeomorph pi hlocal hsurj hfibres)
   · rintro ⟨o⟩
     rcases hcases with hsphere | hfibres
     · exact hsphere

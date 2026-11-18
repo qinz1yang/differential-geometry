@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.OrientedCylinderExclusion
 public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceSmoothModels
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedCompactDiagonalProjective
 
@@ -34,7 +35,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private theorem nonempty_antipodal_projectivePlane_diffeomorph :
     Nonempty (SphereAntipodalQuotient ≃ₘ⟮𝓡 2, 𝓡 2⟯ RealProjectivePlane) := by
   let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-  obtain ⟨e, _he⟩ := exists_antipodal_quotient_diffeomorph
+  obtain ⟨e, _he⟩ := DifferentialGeometry.Topology.exists_antipodal_quotient_diffeomorph
     realProjectivePlaneQuotientMap
     (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
     realProjectivePlaneQuotientMap_surjective (by

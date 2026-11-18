@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
+public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
@@ -157,27 +158,6 @@ variable {P : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifol
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace ThreeSpace Q] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Q]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-omit [SigmaCompactSpace L] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel L M ∞)
-    {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
-    (A : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := M) (n := ∞) 2) :
-    ∃ B : Tensor0SField (I := Topology.Manifold.ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
-      ∀ v : Fin 2 → TangentSpace Topology.Manifold.ThreeSpaceModel y,
-        B y v = A (G y) (fun j => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel G y (v j)) := by
-  let U : TopologicalSpace.Opens L := ⟨G.source, G.open_source⟩
-  let V : TopologicalSpace.Opens M :=
-    ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
-  let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
-  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := Topology.Manifold.ThreeSpaceModel) 2 (V := V) A)
-  obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
-  refine ⟨B, fun y hy v => ?_⟩
-  refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
-  refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
-  change A (G y) (fun j => mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
-  congr 1
-  funext j
-  exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
-
 def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel Q} {F : P → Q} {U : Set P} {times : Set ℝ} {order : ℕ}
     {eps : ℝ} (C : MetricComparisonOn h g F U times order eps) (Ψ : L ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P)
@@ -190,7 +170,7 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.tr
     MetricComparisonOn (fun s => DifferentialGeometry.Diffeomorph.pullbackMetricCross (h s) Ψ)
       g' G (Ψ ⁻¹' U) times order eps := by
   classical
-  have hB := fun s => DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback G hK hKG
+  have hB := fun s => DifferentialGeometry.exists_tensor0SField_eq_partialPullback G hK hKG
     (metricTensorField (I := Topology.Manifold.ThreeSpaceModel) (g' s))
   choose B hB using hB
   refine

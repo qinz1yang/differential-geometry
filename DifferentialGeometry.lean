@@ -8137,6 +8137,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MinimizingArms
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MinimizingLensAngle
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ModelChange
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.NoncompactLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.OpenEmbedding
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.OpenPullback
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.QuadraticBounds

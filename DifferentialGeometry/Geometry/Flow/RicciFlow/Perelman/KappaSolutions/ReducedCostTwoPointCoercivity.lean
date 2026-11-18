@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceSlope
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceBound
 
@@ -63,44 +64,6 @@ theorem collapsedVolumeChi_eq_blueprint_two_point_constant :
 theorem collapsedVolumeChi_mul_two_point_denominator :
     collapsedVolumeChi * 9216 = 1 := by
   norm_num [collapsedVolumeChi]
-
-theorem exists_endpoint_integral_data_not_dini_bound :
-    ∃ D : ℝ → ℝ, ContinuousOn D (Icc (0 : ℝ) 1) ∧ D 0 = 0 ∧ D 1 = 1 ∧
-      D 1 - D 0 ≤ ∫ _ in (0 : ℝ)..1, (1 : ℝ) ∧
-      ¬ (∀ t ∈ Ioo (0 : ℝ) 1, ∀ eps : ℝ, 0 < eps →
-        ∀ᶠ s in 𝓝[>] t, slope D t s ≤ (1 : ℝ) + eps) := by
-  let D : ℝ → ℝ := fun t => max 0 (2 * (t - 1 / 2))
-  have hD0 : D 0 = 0 := by
-    dsimp only [D]
-    norm_num
-  have hD1 : D 1 = 1 := by
-    dsimp only [D]
-    norm_num
-  have hcont : ContinuousOn D (Icc (0 : ℝ) 1) := by
-    dsimp only [D]
-    exact (continuous_const.max
-      (continuous_const.mul (continuous_id.sub continuous_const))).continuousOn
-  refine ⟨D, hcont, hD0, hD1, ?_, ?_⟩
-  · rw [hD1, hD0, sub_zero]
-    simp
-  · intro h
-    have h1 := h (1 / 2) ⟨by norm_num, by norm_num⟩ (1 / 2) (by norm_num)
-    have h2 : ∀ᶠ s in 𝓝[>] ((1 : ℝ) / 2), s ∈ Ioo ((1 : ℝ) / 2) (3 / 4) :=
-      Ioo_mem_nhdsGT (by norm_num)
-    obtain ⟨s, hsl, hs⟩ := (h1.and h2).exists
-    have hslt : (1 : ℝ) / 2 < s := hs.1
-    have hDs : D s = 2 * (s - 1 / 2) := by
-      dsimp only [D]
-      rw [max_eq_right (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sub_nonneg.mpr hslt.le))]
-    have hDt : D (1 / 2) = 0 := by
-      dsimp only [D]
-      norm_num
-    have hslope : slope D (1 / 2) s = 2 := by
-      rw [slope_def_field, hDs, hDt, sub_zero]
-      have hne : s - 1 / 2 ≠ 0 := sub_ne_zero.mpr (ne_of_gt hslt)
-      rw [div_eq_iff hne]
-    rw [hslope] at hsl
-    exact absurd hsl (by norm_num)
 
 theorem reducedCostDistanceEikonal_of_changingDistance
     (h : ReducedCostChangingDistanceBound (I := I) F) :

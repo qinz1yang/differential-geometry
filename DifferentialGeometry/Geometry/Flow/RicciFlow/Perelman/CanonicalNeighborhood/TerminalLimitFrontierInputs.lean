@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CompactSectionalBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabFlowBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLimitConstruction
 
@@ -104,13 +105,6 @@ theorem terminal_limit_compactness_frontier_of_terminal_limit_exists {kappa sigm
       convergence := { metrics := L.converges } }
   exact ⟨P, L.canonical_domains, L.connected, L.capture, L.precompact, L.connected_domains,
     L.nested, ⟨L.orientation, L.orientation_preserved⟩, L.noncollapse⟩
-
-theorem _root_.DifferentialGeometry.CheegerGromovCompactness.exists_metricScalarAt_upper_bound_of_compactSpace
-    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) [CompactSpace P.M] :
-    ∃ C : ℝ, ∀ x : P.M, metricScalarAt P.metric x ≤ C := by
-  obtain ⟨x₀, -, hmax⟩ := isCompact_univ.exists_isMaxOn ⟨P.basepoint, Set.mem_univ _⟩
-    (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) P.metric).continuous.continuousOn
-  exact ⟨metricScalarAt P.metric x₀, fun x => hmax (Set.mem_univ x)⟩
 
 def TerminalLimitCompactLimitSpaceFrontier (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

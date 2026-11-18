@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPinching
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
@@ -110,5 +113,49 @@ theorem exists_pos_sectional_pinching_of_pullback_metricDerivNorm_le
   have hb := hpinch E H I U (localPullMetric h (fun y : U => Φ y) hΦ)
     (G.restrictOpen U) x hsmall hsecU
   exact sectional_pinching_of_localPullMetric h (fun y : U => Φ y) hΦ x hb.1 hb.2
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Connection
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X] [T2Space X]
+
+theorem secLower_of_metricCovDerivClose
+    {g ĝ : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel X} {U : Set X} {δ R K c c' L : ℝ}
+    (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
+    (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      |ĝ.inner y u v - g.inner y u v| ≤
+        δ * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v))
+    (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      let d := riemannOp (cov := leviCivitaConnection ĝ) (hcov := leviCivitaConnection_contMDiffCovariantDerivative ĝ) y u v w -
+        riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) y u v w
+      Real.sqrt (g.inner y d d) ≤
+        R * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
+          Real.sqrt (g.inner y w w))
+    (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      let r := riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) y u v w
+      Real.sqrt (g.inner y r r) ≤
+        K * Real.sqrt (g.inner y u u) * Real.sqrt (g.inner y v v) *
+          Real.sqrt (g.inner y w w))
+    (hupper : ∀ y ∈ U, ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      ĝ.inner y u u ≤ L * g.inner y u u)
+    (hsec : SecLower g c U)
+    (hsmall : ((1 + δ) * R + δ * K) + c' * L ^ 2 ≤ c) :
+    SecLower ĝ c' U := by
+  change ∀ y ∈ U, ∀ u v : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+    c' * (ĝ.inner y u u * ĝ.inner y v v - (ĝ.inner y u v) ^ 2) ≤
+      metricRm04StandardAt ĝ y u v v u
+  refine metricRm04StandardAt_lower_bound_on_of_metric_and_riemannOp_bounds
+    ĝ g hδ hc' hL hmetric hdiff hmodel hupper ?_ hsmall
+  intro y hy u v
+  have hvec : vec4 (I := Topology.Manifold.ThreeSpaceModel) (x := y) u v v u =
+      (fun i : Fin 4 => ![u, v, v, u] i) := by
+    funext i
+    fin_cases i <;> rfl
+  simpa only [metricRm04StandardAt_apply, hvec] using hsec y hy u v
 
 end DifferentialGeometry.Geometry.Curvature

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -128,5 +129,29 @@ theorem isPoincareStandard_of_antipodal_presentation
     SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold
   exact isPoincareStandard_of_diffeomorph (e.symm.trans L.val)
     isPoincareStandard_projectiveThreeSpaceLift
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+theorem exists_antipodal_quotient_diffeomorph
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    (pi : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M)
+    (hlocal : IsLocalDiffeomorph (𝓡 2) I ∞ pi)
+    (hsurj : Function.Surjective pi)
+    (hfibres : ∀ x y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+      pi x = pi y ↔ y = x ∨ y = -x) :
+    ∃ d : SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ M,
+      ∀ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1,
+        d (SphereAntipodalQuotient.proj x) = pi x := by
+  obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_homeomorph pi
+    hlocal.isLocalHomeomorph.continuous hlocal.isLocalHomeomorph.isOpenMap hsurj hfibres
+  obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    SphereAntipodalQuotient.proj SphereAntipodalQuotient.isLocalDiffeomorph_proj
+    SphereAntipodalQuotient.surjective_proj pi hlocal d hd
+  refine ⟨D, ?_⟩
+  intro x
+  rw [hD]
+  exact hd x
 
 end DifferentialGeometry.Topology

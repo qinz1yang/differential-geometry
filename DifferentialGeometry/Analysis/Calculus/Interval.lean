@@ -75,3 +75,18 @@ theorem not_exists_pastWindow_containing_zero :
   exact absurd h0.2 (not_lt.mpr hb)
 
 end DifferentialGeometry.Analysis
+
+namespace Set
+
+theorem Icc_subset_iff_Ico_subset_and_mem {α : Type*} [LinearOrder α]
+    {s : Set α} {a b : α} (hab : a ≤ b) :
+    Icc a b ⊆ s ↔ Ico a b ⊆ s ∧ b ∈ s := by
+  constructor
+  · intro h
+    exact ⟨fun x hx => h ⟨hx.1, hx.2.le⟩, h (right_mem_Icc.mpr hab)⟩
+  · rintro ⟨h₁, h₂⟩ x hx
+    rcases eq_or_lt_of_le hx.2 with hxb | hxb
+    · simpa only [hxb] using h₂
+    · exact h₁ ⟨hx.1, hxb⟩
+
+end Set

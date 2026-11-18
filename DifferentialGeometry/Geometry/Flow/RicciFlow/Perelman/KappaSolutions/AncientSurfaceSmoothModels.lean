@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceFixedCover
+public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -23,25 +24,6 @@ open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-theorem exists_antipodal_quotient_diffeomorph
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    (pi : SphereTwo → M) (hlocal : IsLocalDiffeomorph (𝓡 2) I ∞ pi)
-    (hsurj : Function.Surjective pi)
-    (hfibres : ∀ x y : SphereTwo, pi x = pi y ↔ y = x ∨ y = -x) :
-    ∃ d : SphereAntipodalQuotient ≃ₘ⟮𝓡 2, I⟯ M,
-      ∀ x : SphereTwo, d (SphereAntipodalQuotient.proj x) = pi x := by
-  obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_homeomorph pi
-    hlocal.isLocalHomeomorph.continuous hlocal.isLocalHomeomorph.isOpenMap hsurj hfibres
-  obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
-    SphereAntipodalQuotient.proj SphereAntipodalQuotient.isLocalDiffeomorph_proj
-    SphereAntipodalQuotient.surjective_proj pi hlocal d hd
-  refine ⟨D, ?_⟩
-  intro x
-  rw [hD]
-  exact hd x
 
 universe u uE uH
 
@@ -75,7 +57,7 @@ theorem ancientKappaSurface_fixed_smooth_models
   refine ⟨_, hT, pi, hlocal, hcover, hsurj, hmetric, ?_, hdeck⟩
   rcases hcases with hsphere | hfibres
   · exact Or.inl hsphere
-  · exact Or.inr (exists_antipodal_quotient_diffeomorph pi hlocal hsurj hfibres)
+  · exact Or.inr (DifferentialGeometry.Topology.exists_antipodal_quotient_diffeomorph pi hlocal hsurj hfibres)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

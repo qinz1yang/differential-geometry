@@ -1,7 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.SectionalContraction
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -63,3 +66,21 @@ theorem exists_uniform_abs_sectionalCurvature_bound_orthogonal
       nlinarith [hab]
 
 end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Curvature
+
+universe u
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+
+theorem exists_metricScalarAt_upper_bound_of_compactSpace
+    (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) [CompactSpace P.M] :
+    ∃ C : ℝ, ∀ x : P.M, metricScalarAt P.metric x ≤ C := by
+  obtain ⟨x₀, -, hmax⟩ := isCompact_univ.exists_isMaxOn ⟨P.basepoint, Set.mem_univ _⟩
+    (metricScalar_smooth (I := Topology.Manifold.ThreeSpaceModel) P.metric).continuous.continuousOn
+  exact ⟨metricScalarAt P.metric x₀, fun x => hmax (Set.mem_univ x)⟩
+
+end DifferentialGeometry.CheegerGromovCompactness
