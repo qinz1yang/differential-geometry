@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.RHS
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReverseSecondDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.Bounds

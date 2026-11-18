@@ -11,11 +11,11 @@ noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Connection
 
 namespace DifferentialGeometry
-namespace RicciFlow
+namespace CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -345,7 +345,7 @@ theorem exists_third_iterated_covariant_derivative_comparison_bound
     exact le_max_left _ _
   · exact third_iterated_covariant_derivative_le_comparison_constant (I := I) g₁ g₂ r hEq hjet hJet1 hJet2 hJet3
 
-end RicciFlow
+end CheegerGromovCompactness
 end DifferentialGeometry
 
 end

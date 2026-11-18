@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.LineSurfaceRows
 public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
+public import DifferentialGeometry.Topology.ProjectiveSpace.RankOneSurfaceBundle
+public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitMapClassification
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -19,6 +20,7 @@ open DifferentialGeometry.Topology.Morse
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
+open DifferentialGeometry.Topology.ProjectiveSpace
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 open DifferentialGeometry.Topology.Manifold
 

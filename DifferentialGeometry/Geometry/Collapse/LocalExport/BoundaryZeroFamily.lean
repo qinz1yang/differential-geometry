@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniformWitnesses
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRank
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.HomeomorphismPullback
 
 @[expose] public section
 

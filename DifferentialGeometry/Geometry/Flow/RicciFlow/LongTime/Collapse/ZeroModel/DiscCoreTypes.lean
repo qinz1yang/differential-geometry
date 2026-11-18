@@ -18,6 +18,7 @@ open DifferentialGeometry.Topology.Morse
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.VectorBundle
+open DifferentialGeometry.Topology.ProjectiveSpace
 open DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 open DifferentialGeometry.Topology.Manifold
 

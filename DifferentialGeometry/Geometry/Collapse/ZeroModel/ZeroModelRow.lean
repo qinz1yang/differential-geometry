@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
+public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

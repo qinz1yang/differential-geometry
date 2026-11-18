@@ -11,9 +11,8 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.MetricGeometry
 
-open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 abbrev homeomorphComapMetric {Ns N : Type*} [TopologicalSpace Ns] [MetricSpace N]
@@ -49,4 +48,4 @@ theorem homeomorphComapMetric_model_clauses {Ns N C : Type*} [TopologicalSpace N
   · obtain ⟨R₀, hR₀⟩ := hcone_of_isometryEquiv κ hcone δ₁ hδ₁ hδ₁1
     exact ⟨R₀, fun R hR hRpos => hR₀ R hRpos hR⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.MetricGeometry

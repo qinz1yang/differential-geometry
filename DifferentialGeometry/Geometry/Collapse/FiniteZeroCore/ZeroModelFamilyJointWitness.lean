@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.HomeomorphismPullback
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
 public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 

@@ -6684,7 +6684,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteLimitM
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrierMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.HomeomorphismMetricPullback
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
@@ -7716,7 +7715,6 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroM
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignment
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
@@ -11493,7 +11491,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Un
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.UniformActionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ThirdCovariantDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.CanonicalCompatibility
@@ -11748,7 +11745,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WSpan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WeakEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.FirstVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Geometric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
@@ -31681,3 +31677,7 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Geometry.Metric.Approximation.HomeomorphismPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
+public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph
+public import DifferentialGeometry.Topology.ProjectiveSpace.RankOneSurfaceBundle
