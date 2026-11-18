@@ -1,12 +1,15 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Tensor0SBundle
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -66,5 +69,37 @@ theorem metricScalar_chartTrace_eq
   congr 1
   exact metricRicciAt_apply_eq_ricciTensor (I := I) g x
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
+  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+theorem scalar_hasDerivWithinAt_of_ricci_deriv
+    {g : ℝ → SmoothRiemannianMetric I M} {x : M} {t : ℝ} {J : Set ℝ}
+    (B : DifferentialGeometry.Tensor0SBundle.Tensor0SSpace (I := I) 2 x)
+    (hg : ∀ v w : TangentSpace I x,
+      HasDerivWithinAt (fun r => (g r).inner x v w)
+        (-2 * metricRicciAt (I := I) (g t) x (vec2 v w)) J t)
+    (hRic : ∀ v : Fin 2 → TangentSpace I x,
+      HasDerivWithinAt (fun r => metricRicciAt (I := I) (g r) x v)
+        (- (1 / 2 : ℝ) * B v) J t) :
+    HasDerivWithinAt (fun r => metricScalarAt (I := I) (g r) x)
+      (2 * normSq0S (I := I) (g t) x 2 (metricRicciAt (I := I) (g t) x) -
+        (1 / 2 : ℝ) * metricTracePair0SAt (I := I) (g t) B) J t := by
+  have hh := hasDerivWithinAt_metricTracePair0SAt (I := I) (M := M) (g := g)
+    ((-2 : ℝ) • metricRicciAt (I := I) (g t) x)
+    (fun r => metricRicciAt (I := I) (g r) x) ((-(1 / 2 : ℝ)) • B)
+    (by
+      intro v w
+      simpa only [smul_apply, smul_eq_mul] using hg v w)
+    (by
+      intro v
+      simpa only [smul_apply, smul_eq_mul] using hRic v)
+  change HasDerivWithinAt (fun r => metricScalarAt (I := I) (g r) x) _ J t at hh
+  convert hh using 1
+  rw [_root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left, metricTracePair0SAt_smul]
+  change 2 * normSq0S (I := I) (g t) x 2 (metricRicciAt (I := I) (g t) x) -
+      1 / 2 * metricTracePair0SAt (I := I) (g t) B =
+    - (-2 * normSq0S (I := I) (g t) x 2 (metricRicciAt (I := I) (g t) x)) +
+      -(1 / 2) * metricTracePair0SAt (I := I) (g t) B
+  ring
 
 end DifferentialGeometry.Geometry.Curvature

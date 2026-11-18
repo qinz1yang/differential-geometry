@@ -51,6 +51,20 @@ theorem algebraicCurvatureTensorProjection_comp_linearIsometry
       (g0 := g) (g1 := g) (p := y) (y := p)
       (e := e.symm) hesymm A
 
+theorem isAlgCurvForm_compContinuousLinearMap
+    [T2Space M]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
+    (ι : F ≃L[Real] TangentSpace I x) :
+    IsAlgCurvForm (fun a b c d =>
+      (metricRm04At (I := I) (M := M) g x).compContinuousLinearMap
+        (fun _ => ι.toContinuousLinearMap) ![a, b, c, d]) := by
+  have hT := mem_algebraicCurvatureTensorSubmodule.mp
+    (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) g x)
+  change IsAlgCurvForm
+    (fun a b c d => metricRm04At (I := I) (M := M) g x ![a, b, c, d]) at hT
+  exact hT.compContinuousLinearMap ι.toContinuousLinearMap
+
 end DifferentialGeometry.Geometry.Curvature
 
 end

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockDerivativeBoundsApplications
+public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
@@ -170,7 +171,7 @@ theorem norm_mvfderiv_globalBlockMap_le_of_localChartAtlas
     global_remainingBlock_budget L Z hΔ hσs hσc hγc hεr (by linarith) hmargin i h1 h2
       hx v
   have hcount := active_blockTag_excluding_scale_and_edge_ncard_le_supportBound_add_one F hΛ hΔ hLΛ hLmax he hT x
-  have h := norm_mvfderiv_blockMap_apply_le_two_blocks (R := blockRadius L Z)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_blockMap_le_of_two_distinguished (R := blockRadius L Z)
     (ζ := blockCutoff L Z) (η := blockCoord L Z) hF v hν _ _ hρE hscale hEblock hblock
     hcount
   refine h.trans (mul_le_mul_of_nonneg_right ?_ hν)

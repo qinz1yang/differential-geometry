@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TailFrameRegularity
+public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ theorem tailChristoffel
         (fun y : M => ricciCompInFrame (I := I) S' frame t y a b) x := by
     intro a b t _ht x hx
     simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt] using
-      ricciFrame_mdiffAt (I := I) (g := S'.family.metric t)
+      DifferentialGeometry.Geometry.Curvature.ricciFrame_mdifferentiableAt (I := I) (g := S'.family.metric t)
         frame hframe hu hx a b
   simpa [S', D'] using
     christoffelEvolution_of_solution (I := I) (Idx := Idx) S' hS'

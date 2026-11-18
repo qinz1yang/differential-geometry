@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Metric.CloudSupportScale
 public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Topology.Support.Invariant
 
 @[expose] public section
 
@@ -26,15 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 section Marker
 
 variable {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
-
-theorem extend_val_restrict_eq {Y : Type*} {S : Set Y} {f : Y → ℝ}
-    (hf : ∀ p, f p ≠ 0 → p ∈ S) (p : Y) :
-    (Subtype.val : S → Y).extend (fun z => f z.1) 0 p = f p := by
-  by_cases hp : p ∈ S
-  · exact Subtype.val_injective.extend_apply (fun z => f z.1) 0 ⟨p, hp⟩
-  · rw [Function.extend_apply' _ _ _ (fun ⟨z, hz⟩ => hp (hz ▸ z.2))]
-    by_contra h
-    exact hp (hf p (Ne.symm h))
 
 end Marker
 
@@ -126,7 +118,7 @@ theorem cgpMarker_globalMap
       (Subtype.val : ball (cgpMarkerCentre L i)
         (cgpMarkerDomain L i * ρ (cgpMarkerCentre L i)) → X).extend
         (fun z => cgpMarkerCutoff L i z.1) 0 p := by
-  rw [extend_val_restrict_eq (cgpMarkerCutoff_ne_zero L hΔ i) p]
+  rw [DifferentialGeometry.Topology.extend_val_restrict_eq (cgpMarkerCutoff_ne_zero L hΔ i) p]
   rcases i with j | j | j <;> rfl
 
 theorem cgpMarkerCutoff_core

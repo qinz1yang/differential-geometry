@@ -9744,6 +9744,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Product
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.PullbackScaling
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.ScaledEuclidean
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel

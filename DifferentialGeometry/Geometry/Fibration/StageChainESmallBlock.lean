@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Analysis.Normed.Lp.ProdLp
 
 @[expose] public section
 
@@ -24,13 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem withLp_prod_eq_zero {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    {z : WithLp 2 (A × B)} (h1 : z.fst = 0) (h2 : z.snd = 0) : z = 0 := by
-  have h : WithLp.ofLp z = 0 := Prod.ext h1 h2
-  calc z = WithLp.toLp 2 (WithLp.ofLp z) := (WithLp.toLp_ofLp 2 z).symm
-    _ = WithLp.toLp 2 0 := by rw [h]
-    _ = 0 := rfl
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -71,7 +65,7 @@ theorem blockProj_eq_zero_of_large (C : StageChain P Kj Ξ Γ S eg c cw) {st : F
     (ContinuousLinearMap.id ℝ ℝ²) q₀
   simp only [hz, mul_zero, zero_smul, hq₀'] at hb
   rw [blockProjCLM_apply]
-  exact withLp_prod_eq_zero hb.1 hb.2
+  exact WithLp.prod_eq_zero hb.1 hb.2
 
 end StageChain
 

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
 public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Topology.Support.Invariant
 
 @[expose] public section
 
@@ -120,7 +121,7 @@ theorem markerValue_globalBlockMap
       (Subtype.val : ball (markerCentre L i)
         (markerDomain L i * ρ (markerCentre L i)) → X).extend
         (fun z => markerCutoff L i z.1) 0 p := by
-  rw [extend_val_restrict_eq (mem_marker_ball_of_markerCutoff_ne_zero L hΔ i) p]
+  rw [DifferentialGeometry.Topology.extend_val_restrict_eq (mem_marker_ball_of_markerCutoff_ne_zero L hΔ i) p]
   rcases i with j | j | j <;> rfl
 
 end DifferentialGeometry.Geometry.Collapse

@@ -17,4 +17,11 @@ theorem norm_toLp_prod_le {W : Type*} [NormedAddCommGroup W] (w : W) (t : ℝ) :
   rw [h1, h2, Real.norm_eq_abs]
   nlinarith [norm_nonneg w, abs_nonneg t, sq_abs t]
 
+theorem prod_eq_zero {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+    {z : WithLp 2 (A × B)} (h1 : z.fst = 0) (h2 : z.snd = 0) : z = 0 := by
+  have h : WithLp.ofLp z = 0 := Prod.ext h1 h2
+  calc z = WithLp.toLp 2 (WithLp.ofLp z) := (WithLp.toLp_ofLp 2 z).symm
+    _ = WithLp.toLp 2 0 := by rw [h]
+    _ = 0 := rfl
+
 end WithLp

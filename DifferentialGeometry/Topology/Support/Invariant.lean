@@ -40,4 +40,13 @@ theorem tsupport_smul_prod_subset {M : Type*} [TopologicalSpace M] {V : Type*}
   rw [h0, mul_zero, zero_smul]
   rfl
 
+theorem extend_val_restrict_eq {Y : Type*} {S : Set Y} {f : Y → ℝ}
+    (hf : ∀ p, f p ≠ 0 → p ∈ S) (p : Y) :
+    (Subtype.val : S → Y).extend (fun z => f z.1) 0 p = f p := by
+  by_cases hp : p ∈ S
+  · exact Subtype.val_injective.extend_apply (fun z => f z.1) 0 ⟨p, hp⟩
+  · rw [Function.extend_apply' _ _ _ (fun ⟨z, hz⟩ => hp (hz ▸ z.2))]
+    by_contra h
+    exact hp (hf p (Ne.symm h))
+
 end DifferentialGeometry.Topology

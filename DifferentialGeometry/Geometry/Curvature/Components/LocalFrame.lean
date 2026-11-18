@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 
 @[expose] public section
 
@@ -26,6 +28,30 @@ variable {x : M}
 section LocalFrame
 
 variable {u : Set M}
+
+omit [Fintype Idx] [DecidableEq Idx] in
+theorem ricciFrame_mdifferentiableAt
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M)
+    (frame : Idx -> (x : M) -> TangentSpace I x)
+    (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
+    (hu : IsOpen u) (hx : x ∈ u) (i j : Idx) :
+    MDifferentiableAt I (modelWithCornersSelf Real Real)
+      (fun y : M => metricRicciAt (I := I) g y
+        (vec2 (I := I) (frame i y) (frame j y))) x := by
+  obtain ⟨sec, hsec⟩ := hframe.exists_contMDiffSection_eqOn_nhd hu hx
+  have hscalar :
+      ContMDiff I (modelWithCornersSelf Real Real) ∞
+        (fun y : M => ricciTensor (I := I) g y (sec i y) (sec j y)) :=
+    ricciTensor_pairing_contMDiff (I := I) g (sec i).contMDiff (sec j).contMDiff
+  have hsmooth :
+      ContMDiffAt I (modelWithCornersSelf Real Real) ∞
+        (fun y : M => metricRicciAt (I := I) g y
+          (vec2 (I := I) (frame i y) (frame j y))) x := by
+    refine (hscalar x).congr_of_eventuallyEq ?_
+    filter_upwards [hsec] with y hy
+    rw [hy i, hy j, metricRicciAt_apply_eq_ricciTensor]
+  exact hsmooth.mdifferentiableAt (by simp)
 
 omit [Fintype Idx] [DecidableEq Idx] in
 theorem ricciCompAt_eq_frame

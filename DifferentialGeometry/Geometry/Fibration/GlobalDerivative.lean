@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
+public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
 public import DifferentialGeometry.Topology.FiniteSet
@@ -200,7 +201,7 @@ theorem norm_mvfderiv_globalBlockMap_le
       i ≠ cgpScaleTag P.toLocalChartFamily P.zero ∧ i ≠ cgpEdgeTag P.toLocalChartFamily P.zero ∧
         x ∈ tsupport (cgpCutoff P.toLocalChartFamily P.zero i)}.ncard ≤ ⌊activeSupportBound⌋₊ :=
     Nat.le_floor (cgp_active_tags_ncard_le_active_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT x)
-  have h := norm_mvfderiv_blockMap_apply_le_two_blocks (R := cgpRadius P.toLocalChartFamily P.zero)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_blockMap_le_of_two_distinguished (R := cgpRadius P.toLocalChartFamily P.zero)
     (ζ := cgpCutoff P.toLocalChartFamily P.zero) (η := cgpCoord P.toLocalChartFamily P.zero) hF v
     hν _ _ hρE hscale hEblock hblock hcount
   refine h.trans (mul_le_mul_of_nonneg_right ?_ hν)
