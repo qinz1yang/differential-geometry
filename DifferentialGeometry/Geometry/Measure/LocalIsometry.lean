@@ -223,7 +223,7 @@ theorem riemannianVolumeMeasure_ball_eq_of_localPullMetric
 
 end DifferentialGeometry.Geometry.Measure
 
-namespace DifferentialGeometry.Geometry.Measure
+namespace DifferentialGeometry.Geometry.Measure.LocalIsometry
 
 open _root_.Set
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -278,7 +278,7 @@ private theorem injective_isoSource (e : PartialDiffeomorph ThreeModel ThreeMode
     have h := congrArg e.invFun hpq
     rwa [e.left_inv' p.2, e.left_inv' q.2] at h)
 
-theorem riemannianVolumeMeasure_image_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+theorem riemannianVolumeMeasure_image_eq_of_isometryOn (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
       g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
     {A : Set N} (hA : A ⊆ e.source) (hAc : IsClosed A) :
@@ -310,4 +310,4 @@ theorem riemannianVolumeMeasure_image_eq_of_isometryOn_lift (e : PartialDiffeomo
     rw [← hvalB, image_image]
   rw [← heB, ← h2, h1, hvalB]
 
-end DifferentialGeometry.Geometry.Measure
+end DifferentialGeometry.Geometry.Measure.LocalIsometry

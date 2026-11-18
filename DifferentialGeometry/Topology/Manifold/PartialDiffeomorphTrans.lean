@@ -39,6 +39,16 @@ theorem symm_apply_apply (Φ : PartialDiffeomorph I J M N n) {x : M} (hx : x ∈
 theorem apply_symm_apply (Φ : PartialDiffeomorph I J M N n) {y : N} (hy : y ∈ Φ.target) :
     Φ (Φ.symm y) = y := Φ.toPartialEquiv.right_inv hy
 
+theorem trans_symm_apply (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n)
+    {y : N} (hy : y ∈ Ψ.source) : (Φ.trans Ψ).symm (Ψ y) = Φ.symm y := by
+  simp only [PartialDiffeomorph.symm_toPartialEquiv, PartialDiffeomorph.trans_toPartialEquiv,
+    OpenPartialHomeomorph.trans_toPartialEquiv, PartialEquiv.coe_trans_symm, Function.comp_apply]
+  change (Φ.toPartialEquiv.symm : N → M) ((Ψ.toPartialEquiv.symm : P → N) (Ψ.toPartialEquiv y)) =
+    (Φ.toPartialEquiv.symm : N → M) y
+  have h2 : (Ψ.toPartialEquiv.symm : P → N) (Ψ.toPartialEquiv y) = y :=
+    PartialEquiv.left_inv' Ψ.toPartialEquiv hy
+  rw [h2]
+
 end PartialDiffeomorph
 
 namespace PartialDiffeomorph

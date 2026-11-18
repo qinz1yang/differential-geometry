@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactAncientTopology
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -42,7 +43,7 @@ theorem nonempty_positiveComponent_of_compact_nonround_pointed_limit
   let _ : CompactSpace (X (phi N)).M := hcompact
   obtain ⟨data⟩ := nonempty_positiveComponent_of_compact_nonround_ancientKappa
     (X (phi N)) (hX (phi N)) (hnotround (phi N)) (orient (phi N))
-  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data e.symm.toPartialDiffeomorph (subset_univ _)
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph_lift data e.symm.toPartialDiffeomorph (subset_univ _)
   have himage : e.symm.toPartialDiffeomorph '' (univ : Set ((X (phi N)).atTime 0).M) = univ := by
     change e.symm '' (univ : Set ((X (phi N)).atTime 0).M) = univ
     rw [image_univ]

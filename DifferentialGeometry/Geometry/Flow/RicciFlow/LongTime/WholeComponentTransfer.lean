@@ -1,10 +1,12 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
 public import DifferentialGeometry.Geometry.Metric.Distance.Component
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section
 
@@ -51,35 +53,6 @@ theorem scalar_bounds_real {a a' q q' θ C2 C2' : ℝ} (hq : 0 < q) (hC2 : 1 ≤
   have h5 : C2 * q ≤ 2 * (C2 * q') := by nlinarith
   have h6 : 4 * (C2 * q') ≤ C2' * q' := by nlinarith
   constructor <;> nlinarith
-
-theorem volume_lower_real {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 < q)
-    (hq' : q / 2 ≤ q') (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') :
-    C2'⁻¹ / (q' * Real.sqrt q') ≤ Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := by
-  have hsq : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
-  have hq'0 : 0 < q' := by linarith
-  have hsq' : Real.sqrt q / 2 ≤ Real.sqrt q' := by
-    apply Real.le_sqrt_of_sq_le
-    rw [div_pow, Real.sq_sqrt hq.le]
-    linarith
-  have hZ' : q * Real.sqrt q / 4 ≤ q' * Real.sqrt q' := by
-    have := mul_le_mul hq' hsq' (by positivity) hq'0.le
-    linarith
-  have hC2pos : 0 < C2 := by linarith
-  have hinv : C2'⁻¹ ≤ (1000 * C2)⁻¹ := inv_anti₀ (by positivity) hC2'
-  have hL : C2'⁻¹ / (q' * Real.sqrt q') ≤ (1000 * C2)⁻¹ / (q * Real.sqrt q / 4) :=
-    div_le_div₀ (by positivity) hinv (by positivity) hZ'
-  have he : (1000 * C2)⁻¹ / (q * Real.sqrt q / 4) = 1 / 250 * (C2⁻¹ / (q * Real.sqrt q)) := by
-    field_simp
-    ring
-  have hs : 1 / 2 ≤ Real.sqrt ((1 - δ) ^ 3) := by
-    apply Real.le_sqrt_of_sq_le
-    have h1 : (9 / 10 : ℝ) ^ 3 ≤ (1 - δ) ^ 3 := pow_le_pow_left₀ (by norm_num) (by linarith) 3
-    nlinarith
-  have hX : 0 ≤ C2⁻¹ / (q * Real.sqrt q) := by positivity
-  have h2 : 1 / 2 * (C2⁻¹ / (q * Real.sqrt q)) ≤
-      Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := mul_le_mul_of_nonneg_right hs hX
-  rw [he] at hL
-  nlinarith
 
 theorem radius_upper_real {r δ q q' C1 C1' : ℝ} (hq : 0 < q) (hq' : 0 < q')
     (hq'2 : q' ≤ 2 * q) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 10) (hC1 : 1 ≤ C1) (hC1' : 2 * C1 ≤ C1')
@@ -270,7 +243,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
     rw [hdim] at hV
     calc ENNReal.ofReal (C2'⁻¹ / (Q' * Real.sqrt Q'))
         ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (Q * Real.sqrt Q))) :=
-          ENNReal.ofReal_le_ofReal (volume_lower_real hδ1 hQ hQ'2 hC2 hC2')
+          ENNReal.ofReal_le_ofReal (DifferentialGeometry.Analysis.Real.volume_lower_real hδ1 hQ hQ'2 hC2 hC2')
       _ = ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * ENNReal.ofReal (C2⁻¹ / (Q * Real.sqrt Q)) :=
           ENNReal.ofReal_mul (Real.sqrt_nonneg _)
       _ ≤ ENNReal.ofReal (Real.sqrt ((1 - δ) ^ 3)) * riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P g
@@ -286,7 +259,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
       F.toOpenPartialHomeomorph.image_interior_of_subset_source hdomF]
     exact ⟨x, W.center_inside, rfl⟩
   let A' : SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
-    SpatialCanonicalAlternative.positive himg (Classical.choice (positiveComponent_transport_of_partialDiffeomorph data F
+    SpatialCanonicalAlternative.positive himg (Classical.choice (positiveComponent_transport_of_partialDiffeomorph_lift data F
       hdomF)) hsec'
   let W' : SpatialCanonicalWitness g' eps' C1' C2' (F x) :=
     { Q_pos := hQ'

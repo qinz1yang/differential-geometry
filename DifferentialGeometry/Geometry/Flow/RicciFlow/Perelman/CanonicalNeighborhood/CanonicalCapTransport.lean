@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -143,7 +145,7 @@ def LocalCap.map
     core_inside := ?_
     center_inside := ?_
     coreModel := Classical.choice
-      (capCore_transport_of_partialDiffeomorph L.coreModel e hcore)
+      (CapCore.image_of_partialDiffeomorph L.coreModel e hcore)
     tube := e '' L.tube
     tubeMap := L.tubeMap.trans e
     tube_domain := ?_

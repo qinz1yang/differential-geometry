@@ -175,6 +175,10 @@ theorem neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : be
           _ = 2 * alpha := (two_mul alpha).symm)
   exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (neg_le_neg hinv) hinv)
 
+theorem center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
+    ((c, 0) : Cylinder) ∈ (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) :=
+  ⟨trivial, neg_neg_of_pos (inv_pos.mpr heps), inv_pos.mpr heps⟩
+
 section NeckTransport
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]

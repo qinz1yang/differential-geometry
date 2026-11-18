@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSourceBallSandwich
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSectionalComparison
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
   have hwhole : U.carrier = connectedComponent x :=
     W.image_canonical_domain_eq_connectedComponent_of_isOpen K hbuffer
       (by rw [hKuniv]; exact isOpen_univ)
-  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data W.embedding
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph_lift data W.embedding
     (W.canonical_domain_subset_source K hbuffer)
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := inv_anti₀ (by positivity) (by linarith)
   have hCinv4 : C⁻¹ ≤ (4 * C2)⁻¹ := inv_anti₀ (by positivity) hC4

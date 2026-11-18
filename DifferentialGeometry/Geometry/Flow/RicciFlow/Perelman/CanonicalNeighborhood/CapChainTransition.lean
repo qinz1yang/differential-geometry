@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 public import DifferentialGeometry.Geometry.Neck.AxialReflection
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 
@@ -41,31 +42,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_
   simp
 
 end CylinderReparametrization
-
-section Composition
-
-variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-  {H₁ : Type*} [TopologicalSpace H₁] {J₁ : ModelWithCorners ℝ E₁ H₁}
-  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-  {H₂ : Type*} [TopologicalSpace H₂] {J₂ : ModelWithCorners ℝ E₂ H₂}
-  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
-  {H₃ : Type*} [TopologicalSpace H₃] {J₃ : ModelWithCorners ℝ E₃ H₃}
-  {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
-  {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
-  {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_apply (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
-    (Ψ : PartialDiffeomorph J₂ J₃ B C ∞) {y : B} (hy : y ∈ Ψ.source) :
-    (Φ.trans Ψ).symm (Ψ y) = Φ.symm y := by
-  simp only [PartialDiffeomorph.symm_toPartialEquiv, PartialDiffeomorph.trans_toPartialEquiv,
-    OpenPartialHomeomorph.trans_toPartialEquiv, PartialEquiv.coe_trans_symm, Function.comp_apply]
-  change (Φ.toPartialEquiv.symm : B → A) ((Ψ.toPartialEquiv.symm : C → B) (Ψ.toPartialEquiv y)) =
-    (Φ.toPartialEquiv.symm : B → A) y
-  have h2 : (Ψ.toPartialEquiv.symm : C → B) (Ψ.toPartialEquiv y) = y :=
-    PartialEquiv.left_inv' Ψ.toPartialEquiv hy
-  rw [h2]
-
-end Composition
 
 universe u
 

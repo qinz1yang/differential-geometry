@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section
 
@@ -74,49 +75,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_trans
     exact ⟨x, hx, hz⟩
 
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
-    [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    {X : Set P} (c : Geometry.Neck.CapCore (M := P) X) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
-    (he : X ⊆ e.source) : Nonempty (Geometry.Neck.CapCore (M := M) (e '' X)) := by
-  cases c with
-  | ball F h hx =>
-    rw [← hx]
-    exact ⟨Geometry.Neck.CapCore.ball (PartialDiffeomorph.trans F e)
-      (fun y hy => ⟨h hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
-      (by rw [partialDiffeomorph_image_trans])⟩
-  | projective Z pr ball hb F hc hx =>
-    rw [← hx]
-    exact ⟨Geometry.Neck.CapCore.projective Z pr ball hb (PartialDiffeomorph.trans F e)
-      (fun y hy => ⟨hc hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
-      (by rw [partialDiffeomorph_image_trans])⟩
-
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
-    [TopologicalSpace P] [ChartedSpace ThreeSpace P]
-    [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    {U : Set P} (c : Geometry.Neck.PositiveComponent (M := P) U)
-    (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞) (he : U ⊆ e.source) :
-    Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' U)) := by
-  cases c with
-  | sphere F hsrc htgt =>
-    rw [← htgt]
-    refine ⟨Geometry.Neck.PositiveComponent.sphere (PartialDiffeomorph.trans F e) ?_ ?_⟩
-    · rw [partialDiffeomorph_trans_source, hsrc, univ_inter]
-      exact Set.eq_univ_of_forall fun z =>
-        he (htgt ▸ PartialEquiv.map_source F.toPartialEquiv (hsrc.symm ▸ Set.mem_univ z))
-    · rw [partialDiffeomorph_trans_target, htgt]
-      exact congrArg (fun s => ↑e.toPartialEquiv '' s) (Set.inter_eq_self_of_subset_right he)
-  | projective Z pr F hsrc htgt =>
-    rw [← htgt]
-    refine ⟨Geometry.Neck.PositiveComponent.projective Z pr (PartialDiffeomorph.trans F e) ?_ ?_⟩
-    · rw [partialDiffeomorph_trans_source, hsrc, univ_inter]
-      exact Set.eq_univ_of_forall fun z =>
-        he (htgt ▸ PartialEquiv.map_source F.toPartialEquiv (hsrc.symm ▸ Set.mem_univ z))
-    · rw [partialDiffeomorph_trans_target, htgt]
-      exact congrArg (fun s => ↑e.toPartialEquiv '' s) (Set.inter_eq_self_of_subset_right he)
-
-
 theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
@@ -126,7 +84,7 @@ theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P
     (he : U ⊆ e.source) (hwhole : e '' U = connectedComponent x)
     (hsec : SecLower (S.base.metric t) (C⁻¹ * S.scalar t x) (e '' U)) :
     Nonempty (CanonicalAlternative S eps C x t (connectedComponent x)) := by
-  obtain ⟨d⟩ := positiveComponent_transport_of_partialDiffeomorph data e he
+  obtain ⟨d⟩ := positiveComponent_transport_of_partialDiffeomorph_lift data e he
   exact ⟨hwhole ▸ CanonicalAlternative.positive hwhole d hsec⟩
 
 theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]

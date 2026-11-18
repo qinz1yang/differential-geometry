@@ -61,4 +61,33 @@ theorem sqrt_mul_eq_mul_sqrt_assoc {B : ℝ} (hB : 0 ≤ B) (Q sigma : ℝ) :
   ring
 
 
+theorem volume_lower_real {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 < q)
+    (hq' : q / 2 ≤ q') (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') :
+    C2'⁻¹ / (q' * Real.sqrt q') ≤ Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := by
+  have hsq : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq
+  have hq'0 : 0 < q' := by linarith
+  have hsq' : Real.sqrt q / 2 ≤ Real.sqrt q' := by
+    apply Real.le_sqrt_of_sq_le
+    rw [div_pow, Real.sq_sqrt hq.le]
+    linarith
+  have hZ' : q * Real.sqrt q / 4 ≤ q' * Real.sqrt q' := by
+    have := mul_le_mul hq' hsq' (by positivity) hq'0.le
+    linarith
+  have hC2pos : 0 < C2 := by linarith
+  have hinv : C2'⁻¹ ≤ (1000 * C2)⁻¹ := inv_anti₀ (by positivity) hC2'
+  have hL : C2'⁻¹ / (q' * Real.sqrt q') ≤ (1000 * C2)⁻¹ / (q * Real.sqrt q / 4) :=
+    div_le_div₀ (by positivity) hinv (by positivity) hZ'
+  have he : (1000 * C2)⁻¹ / (q * Real.sqrt q / 4) = 1 / 250 * (C2⁻¹ / (q * Real.sqrt q)) := by
+    field_simp
+    ring
+  have hs : 1 / 2 ≤ Real.sqrt ((1 - δ) ^ 3) := by
+    apply Real.le_sqrt_of_sq_le
+    have h1 : (9 / 10 : ℝ) ^ 3 ≤ (1 - δ) ^ 3 := pow_le_pow_left₀ (by norm_num) (by linarith) 3
+    nlinarith
+  have hX : 0 ≤ C2⁻¹ / (q * Real.sqrt q) := by positivity
+  have h2 : 1 / 2 * (C2⁻¹ / (q * Real.sqrt q)) ≤
+      Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := mul_le_mul_of_nonneg_right hs hX
+  rw [he] at hL
+  nlinarith
+
 end DifferentialGeometry.Analysis.Real

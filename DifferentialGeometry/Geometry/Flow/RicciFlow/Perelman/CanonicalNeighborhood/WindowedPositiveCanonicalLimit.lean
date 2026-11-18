@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonSectionalCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalBoundsLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalDomainLimit
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section
 
@@ -135,7 +136,7 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
       (by rw [hKuniv]; exact isOpen_univ) hsrc (interior_subset K.center_inside)
     change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
     rwa [hbase] at hh
-  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph_lift data (Psi i) hsrc
   let V : TopologicalSpace.Opens L.M := ⊤
   have hVsrc : (V : Set L.M) ⊆ (Psi i).source := by rw [show (V : Set L.M) = univ from rfl, ← hKuniv]; exact hsrc
   have hVK : (V : Set L.M) ⊆ K.domain.carrier := by rw [hKuniv]; exact subset_univ _
@@ -314,7 +315,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
       (by rw [hKuniv]; exact isOpen_univ) hsrc (interior_subset K.center_inside)
     change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
     rwa [hbase] at hh
-  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph_lift data (Psi i) hsrc
   have hsrcsec : SecLower ((S (phi i)).base.metric (t (phi i)))
       (C⁻¹ * (S (phi i)).scalar (t (phi i)) (x (phi i))) U.carrier := by
     let V : TopologicalSpace.Opens L.M := ⊤

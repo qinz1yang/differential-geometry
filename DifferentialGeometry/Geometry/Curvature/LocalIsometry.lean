@@ -111,8 +111,24 @@ theorem metricScalarAt_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel 
   rw [localPull_isoSource_eq e hiso] at h1
   exact h2.symm.trans h1
 
+end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Curvature.LocalIsometry
+
+open _root_.Set
+open scoped Manifold ContDiff _root_.Topology
+open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
+open _root_.DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Riemannian
+
+variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+  [IsManifold ThreeModel ∞ N] [T2Space N] [SigmaCompactSpace N]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeModel M} {h : SmoothRiemannianMetric ThreeModel N}
+
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem rmNormSq_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+theorem rmNormSq_eq_of_isometryOn (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
       g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
     {z : N} (hz : z ∈ e.source) :
@@ -125,7 +141,7 @@ theorem rmNormSq_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeM
   exact h2.symm.trans h1
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-private theorem metricRm04At_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+theorem metricRm04At_eq_of_isometryOn (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
       g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
     {z : N} (hz : z ∈ e.source) (u : Fin 4 → TangentSpace ThreeModel z) :
@@ -149,7 +165,7 @@ private theorem metricRm04At_eq_of_isometryOn_lift (e : PartialDiffeomorph Three
         exact mfderiv_subtype_val_apply (isoSource e) ⟨z, hz⟩ (u i)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem mfderiv_metricScalarAt_eq_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+theorem mfderiv_metricScalarAt_eq_of_isometryOn (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
       g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
     {z : N} (hz : z ∈ e.source) (v : TangentSpace ThreeModel z) :
@@ -188,7 +204,7 @@ theorem mfderiv_metricScalarAt_eq_of_isometryOn_lift (e : PartialDiffeomorph Thr
   exact hB.symm.trans (h0.symm.trans hA)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem secLower_image_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
+theorem secLower_image_of_isometryOn (e : PartialDiffeomorph ThreeModel ThreeModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeModel z,
       g.inner (e z) (mfderiv ThreeModel ThreeModel e z v) (mfderiv ThreeModel ThreeModel e z w) = h.inner z v w)
     {K : ℝ} {V : Set N} (hV : V ⊆ e.source) (hsec : SecLower h K V) :
@@ -199,7 +215,7 @@ theorem secLower_image_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel Thr
   obtain ⟨v, rfl⟩ := L.surjective v'
   obtain ⟨w, rfl⟩ := L.surjective w'
   rw [hL, hL, hiso y (hV hy), hiso y (hV hy), hiso y (hV hy)]
-  have hrm := metricRm04At_eq_of_isometryOn_lift e hiso (hV hy) (fun i : Fin 4 => ![v, w, w, v] i)
+  have hrm := metricRm04At_eq_of_isometryOn e hiso (hV hy) (fun i : Fin 4 => ![v, w, w, v] i)
   have hvec : (fun i : Fin 4 => mfderiv ThreeModel ThreeModel e y (![v, w, w, v] i)) =
       fun i : Fin 4 => ![mfderiv ThreeModel ThreeModel e y v, mfderiv ThreeModel ThreeModel e y w, mfderiv ThreeModel ThreeModel e y w,
         mfderiv ThreeModel ThreeModel e y v] i := by
@@ -209,4 +225,4 @@ theorem secLower_image_of_isometryOn_lift (e : PartialDiffeomorph ThreeModel Thr
   rw [hrm]
   exact hsec y hy v w
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature.LocalIsometry

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
 public import DifferentialGeometry.Geometry.Neck.AxialReflection
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 
@@ -108,7 +109,7 @@ theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S eps x t) {w
   have hsrc : nk.map.symm w ∈ nk.map.source := nk.map.map_target' hw
   rw [StrongNeck.axialReflection_map]
   conv_lhs => rw [← nk.map.right_inv' hw]
-  exact Geometry.Neck.PartialDiffeomorph.trans_symm_apply Geometry.Neck.cylinderAxialReflection nk.map hsrc
+  exact PartialDiffeomorph.trans_symm_apply Geometry.Neck.cylinderAxialReflection nk.map hsrc
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : StrongNeck S eps x t}

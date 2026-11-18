@@ -4,8 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Neck.SpatialTransport
 public import DifferentialGeometry.Topology.Diffeomorph.Partial
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -32,12 +34,13 @@ open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature.LocalIsometry
 open DifferentialGeometry.CheegerGromovCompactness (tensor02CovDerivNormWith)
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Measure
-  (riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-   riemannianVolumeMeasure_image_eq_of_isometryOn_lift)
+  (riemannianVolumeMeasure_image_eq_of_injective_local_isometry)
+open DifferentialGeometry.Geometry.Measure.LocalIsometry
 open DifferentialGeometry.Topology (uliftChartedSpace isManifold_ulift uliftDiffeomorph)
 open DifferentialGeometry.Geometry.Metric.Convergence (pullbackTensor02FieldCross
   pullbackTensor02FieldCross_apply tensor02CovDerivNormWith_pullbackTensor02FieldCross)
@@ -719,7 +722,7 @@ def SpatialCanonicalAlternative.pushforwardLift {x : N} {V : Set N}
     refine SpatialCanonicalAlternative.positive hwhole
       (Classical.choice (positiveComponent_transport_of_partialDiffeomorph_lift data e hV)) ?_
     rw [hR]
-    exact secLower_image_of_isometryOn_lift e hiso hV sec
+    exact secLower_image_of_isometryOn e hiso hV sec
   | round whole data =>
     have hwhole : e '' V = connectedComponent (e x) := by
       rw [whole] at hVc hV ⊢
@@ -889,20 +892,20 @@ def SpatialCanonicalWitness.pushforwardLift {x : N} (W : SpatialCanonicalWitness
     have h0 := W.rm_bound y hy
     change Real.sqrt (normSq0S g (e y) 4 (metricRm04At g (e y))) ≤ _
     change Real.sqrt (normSq0S h y 4 (metricRm04At h y)) ≤ _ at h0
-    rw [rmNormSq_eq_of_isometryOn_lift e hiso (hdom hy), hRx]
+    rw [rmNormSq_eq_of_isometryOn e hiso (hdom hy), hRx]
     exact h0
   · intro hv
     have hv' : W.alternative.requiresVolume :=
       (SpatialCanonicalAlternative.pushforwardLift_requiresVolume W.alternative e hiso hdom
         W.domain.compact hdist hneck hcap).mp hv
     change _ ≤ riemannianVolumeMeasure ThreeSpaceModel M g (e '' W.domain.carrier)
-    rw [riemannianVolumeMeasure_image_eq_of_isometryOn_lift e hiso hdom W.domain.compact.isClosed, hRx]
+    rw [riemannianVolumeMeasure_image_eq_of_isometryOn e hiso hdom W.domain.compact.isClosed, hRx]
     exact W.volume hv'
   · intro v'
     let L := (e.isLocalDiffeomorphAt ThreeSpaceModel ThreeSpaceModel ∞ hx).mfderivToContinuousLinearEquiv (by simp)
     obtain ⟨v, rfl⟩ := L.surjective v'
     have hL : L v = mfderiv ThreeSpaceModel ThreeSpaceModel e x v := rfl
-    rw [hL, mfderiv_metricScalarAt_eq_of_isometryOn_lift e hiso hx v, hiso x hx v v, hRx]
+    rw [hL, mfderiv_metricScalarAt_eq_of_isometryOn e hiso hx v, hiso x hx v v, hRx]
     exact W.gradient v
 
 private theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforwardLift {x : N}

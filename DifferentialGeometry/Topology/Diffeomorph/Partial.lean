@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
@@ -40,5 +41,12 @@ theorem partialDiffeomorph_image_frontier_of_subset_source_lift
     (htc : IsClosed (F '' s)) :
     F '' frontier s = frontier (F '' s) :=
   F.toOpenPartialHomeomorph.image_frontier_of_subset_source hs hsc htc
+
+theorem exists_partialDiffeomorph_of_injective {f : Q → P}
+    (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (hinj : Function.Injective f) (x : Q) :
+    ∃ e : PartialDiffeomorph ThreeModel ThreeModel Q P ∞, e.source = Set.univ ∧ (e : Q → P) = f := by
+  obtain ⟨e, hs, -, hf'⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    (hf.isLocalDiffeomorphOn Set.univ) isOpen_univ ⟨x, trivial⟩ hinj.injOn
+  exact ⟨e, hs, hf'⟩
 
 end DifferentialGeometry.PartialDiffeomorph
