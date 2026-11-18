@@ -22,6 +22,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticSlabCapture
 
 @[expose] public section
 

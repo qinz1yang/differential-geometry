@@ -16,6 +16,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 @[expose] public section
 

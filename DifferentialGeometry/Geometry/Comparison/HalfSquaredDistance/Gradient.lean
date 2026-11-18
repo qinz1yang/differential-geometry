@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 @[expose] public section
 
