@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Opens.Empty
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
 
@@ -168,10 +169,6 @@ def extportSlim : SlimPieces carrierW extportZeroDomains extportCuspCores where
 
 theorem extportSlim_piece (j : Fin 1) : extportSlim.piece j = slimPiece :=
   rfl
-
-instance isEmpty_bot {X : Type*} [TopologicalSpace X] :
-    IsEmpty (⊥ : TopologicalSpace.Opens X) :=
-  Set.isEmpty_coe_sort.mpr rfl
 
 abbrev emptyEdgeBase : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)) := ⊥
 

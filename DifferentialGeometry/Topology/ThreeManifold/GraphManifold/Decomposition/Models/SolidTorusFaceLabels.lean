@@ -94,18 +94,13 @@ theorem mfderiv_phiBall (c : rows.circle.Base) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) phiBall c = reL :=
   mfderiv_planar c (hasFDerivAt_gBall _)
 
-theorem eval2 (v w : EuclideanSpace ℝ (Fin 2)) :
-    ((2 : ℕ) • innerSL ℝ v) w = 2 * (v 0 * w 0 + v 1 * w 1) := by
-  rw [two_nsmul, add_apply, innerSL_apply_apply, DifferentialGeometry.MetricGeometry.inner_fin_two]
-  ring
-
 theorem mfderiv_phiCusp_ne (c : rows.circle.Base) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) phiCusp c ≠ 0 := by
   rw [mfderiv_phiCusp]
   intro h
   have h1 : (-((2 : ℕ) • innerSL ℝ (vOf c))) (vOf c) =
       (0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ) (vOf c) := DFunLike.congr_fun h (vOf c)
-  rw [neg_apply, zero_apply, eval2] at h1
+  rw [neg_apply, zero_apply, DifferentialGeometry.MetricGeometry.two_nsmul_innerSL_apply_fin_two] at h1
   have := norm_v_pos c
   have hn : ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
     rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two]
@@ -117,7 +112,7 @@ theorem mfderiv_phiVert_ne (c : rows.circle.Base) :
   intro h
   have h1 : ((2 : ℕ) • innerSL ℝ (vOf c)) (vOf c) =
       (0 : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ) (vOf c) := DFunLike.congr_fun h (vOf c)
-  rw [zero_apply, eval2] at h1
+  rw [zero_apply, DifferentialGeometry.MetricGeometry.two_nsmul_innerSL_apply_fin_two] at h1
   have := norm_v_pos c
   have hn : ‖vOf c‖ ^ 2 = vOf c 0 * vOf c 0 + vOf c 1 * vOf c 1 := by
     rw [← real_inner_self_eq_norm_sq, DifferentialGeometry.MetricGeometry.inner_fin_two]

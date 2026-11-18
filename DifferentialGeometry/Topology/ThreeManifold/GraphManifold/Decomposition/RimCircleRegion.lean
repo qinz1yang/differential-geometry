@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRoundApplications
 
@@ -65,22 +66,6 @@ theorem mem_restrictSource_target {φ : PartialDiffeomorph I₁ I₂ M₁ M₂ �
 
 end Restrict
 
-section OpenBase
-
-theorem mfderiv_comp_val {B : Type*} [TopologicalSpace B]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) B] (O : TopologicalSpace.Opens B) {g : B → ℝ}
-    (hg : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ g O) (b : O) :
-    mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun c : O => g c.val) b = mfderiv (𝓡 2) 𝓘(ℝ, ℝ) g b.val := by
-  have hgd : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) g b.val :=
-    (hg.contMDiffAt (O.isOpen.mem_nhds b.2)).mdifferentiableAt (by simp)
-  have hval : ContMDiff (𝓡 2) (𝓡 2) ∞ (Subtype.val : O → B) := contMDiff_subtype_val
-  change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (g ∘ Subtype.val) b = _
-  rw [mfderiv_comp b hgd ((hval b).mdifferentiableAt (by simp)),
-    DifferentialGeometry.mfderiv_subtype_val O b]
-  rfl
-
-end OpenBase
-
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem SafeNeighbourhoods.cornerBase_disjoint {Rw : Rows W E}
@@ -135,7 +120,10 @@ theorem PreparedGraphManifoldRows.exists_circleRegion_of_cornerCharts (Pr : Prep
   have hdf : ∀ l (b : Pr.globalFaces.base),
       mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f l) b =
         mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (Pr.globalFaces.fn (faceIndex l)) b.val := fun l b =>
-    mfderiv_comp_val Pr.globalFaces.base (Pr.globalFaces.smooth (faceIndex l)) b
+    ContinuousLinearMap.ext fun v =>
+      DifferentialGeometry.Geometry.Metric.Pullback.mfderiv_comp_val
+        (Pr.globalFaces.fn (faceIndex l)) Pr.globalFaces.base
+        (Pr.globalFaces.smooth (faceIndex l)) b v
   have hreg : ∀ l b, f l b = 0 → mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (f l) b ≠ 0 := fun l b hb => by
     rw [hdf]
     exact Pr.globalFaces.zero_regular _ _ b.2 hb

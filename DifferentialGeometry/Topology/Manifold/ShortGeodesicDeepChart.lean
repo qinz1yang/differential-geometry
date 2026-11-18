@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
 
 @[expose] public section
@@ -54,7 +55,7 @@ theorem exists_interior_partialDiffeomorph {N : Type*} [TopologicalSpace N]
   refine IsImmersionAt.nhds_le_map_of_halfSpace (I := halfCollarModel) (J := 𝓡 3)
     (by simp [Module.finrank_prod]) ⟨heightFunctional, heightFunctional_ne_zero, ?_⟩
     (Or.inl ModelWithCorners.Boundaryless.range_eq_univ) (he.isImmersion.isImmersionAt y) ?_
-  · exact DifferentialGeometry.Topology.HalfCollar.range_halfCollarModel
+  · exact _root_.DifferentialGeometry.Topology.Manifold.range_halfCollarModel
   · intro hb
     exfalso
     have hint := (isInteriorPoint_halfCollar_iff y).mpr hy

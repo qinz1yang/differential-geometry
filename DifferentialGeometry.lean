@@ -31669,3 +31669,6 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Affine
+public import DifferentialGeometry.Topology.Basic.OpenSets
+public import DifferentialGeometry.Topology.Opens.Empty

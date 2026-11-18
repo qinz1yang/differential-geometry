@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Basic.OpenSets
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelSphere
 
 @[expose] public section
@@ -62,10 +63,6 @@ private theorem orbitRadius_inverse (p : SphereCarrier.{0}) :
   have he : 1 - ‖sphereSecond p‖ ^ 2 = ‖sphereFirst p‖ ^ 2 := by linarith
   rw [he, Real.sqrt_sq (norm_nonneg _)]
 
-theorem orbitSource_open :
-    IsOpen {p : EuclideanSpace ℝ (Fin 2) × Circle | ‖p.1‖ < 1} :=
-  isOpen_lt (continuous_norm.comp continuous_fst) continuous_const
-
 theorem orbitTarget_open : IsOpen {p : SphereCarrier.{0} | sphereFirst p ≠ 0} :=
   isOpen_ne.preimage contMDiff_sphereFirst.continuous
 
@@ -81,7 +78,7 @@ theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) ∞ orbi
       (Real.contDiffAt_sqrt hpos.ne').comp p.1
         (contDiff_const.sub (contDiff_norm_sq ℝ)).contDiffAt
     exact (hd.contMDiffAt.comp p contMDiff_fst.contMDiffAt).contMDiffWithinAt
-  refine contMDiffOn_of_sphereFirst_sphereSecond orbitSource_open ?_ ?_
+  refine contMDiffOn_of_sphereFirst_sphereSecond DifferentialGeometry.Topology.isOpen_setOf_norm_lt ?_ ?_
   · apply (contMDiffOn_smul_of_real hr
       (contMDiff_circle_coe.comp contMDiff_snd).contMDiffOn).congr
     intro p hp
@@ -125,7 +122,7 @@ def loopCircleCoordinates : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3)
       exact norm_smul_unitOf (sphereFirst p)
     · rw [orbitMap_second (orbitInverse_source hp)]
       exact modelPlaneComplex.apply_symm_apply (sphereSecond p)
-  open_source := orbitSource_open
+  open_source := DifferentialGeometry.Topology.isOpen_setOf_norm_lt
   open_target := orbitTarget_open
   contMDiffOn_toFun := orbitMap_smooth
   contMDiffOn_invFun := orbitInverse_smooth

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
 
 @[expose] public section
@@ -37,7 +38,7 @@ theorem halfCollar_instance_torusIcc :
       fun h => by
         have := congrArg (fun L => L ((0, 0), EuclideanSpace.single 0 1)) h
         simp at this,
-      range_halfCollarModel⟩)
+      DifferentialGeometry.Topology.Manifold.range_halfCollarModel⟩)
     (id : Torus × Icc (0 : ℝ) 1 → Torus × Icc (0 : ℝ) 1)
     (IsSmoothEmbedding.id (I := halfCollarModel) (M := Torus × Icc (0 : ℝ) 1) (n := ∞)) h0
   exact ⟨d, hs, ht.trans (image_id _), hv⟩

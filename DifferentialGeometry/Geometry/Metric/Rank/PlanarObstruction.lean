@@ -72,6 +72,11 @@ theorem inner_fin_two (x y : EuclideanSpace ℝ (Fin 2)) :
   simp [PiLp.inner_apply, Fin.sum_univ_two]
   ring
 
+theorem two_nsmul_innerSL_apply_fin_two (v w : EuclideanSpace ℝ (Fin 2)) :
+    ((2 : ℕ) • innerSL ℝ v) w = 2 * (v 0 * w 0 + v 1 * w 1) := by
+  rw [two_nsmul, add_apply, innerSL_apply_apply, inner_fin_two]
+  ring
+
 theorem rel_fin_two (u v w : EuclideanSpace ℝ (Fin 2)) :
     (v 0 * w 1 - v 1 * w 0) • u + (w 0 * u 1 - w 1 * u 0) • v + (u 0 * v 1 - u 1 * v 0) • w =
       0 := by

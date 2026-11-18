@@ -8,10 +8,19 @@ set_option autoImplicit false
 
 noncomputable section
 
+open Set
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
+
+theorem range_halfCollarModel :
+    range (torusModel.prod (𝓡∂ 1)) =
+      {v | 0 ≤ ((EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
+        (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))) v} := by
+  rw [ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace]
+  ext v
+  simp [torusModel]
 
 theorem halfCollar_isBoundaryPoint_halfZero (t : Torus) :
     halfCollarModel.IsBoundaryPoint (t, halfZero) := by

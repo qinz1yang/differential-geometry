@@ -163,7 +163,8 @@ theorem localFaces_corner (c : rows.circle.Base) (hV : phiVert c = 0)
     have hw1 : w 1 = (a / 2 - vOf c 0 * b) / vOf c 1 := rfl
     have hdV : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (phiL labVert) c w =
         2 * (vOf c 0 * w 0 + vOf c 1 * w 1) :=
-      (DFunLike.congr_fun (mfderiv_phiVert c) w).trans (eval2 _ _)
+      (DFunLike.congr_fun (mfderiv_phiVert c) w).trans
+        (DifferentialGeometry.MetricGeometry.two_nsmul_innerSL_apply_fin_two _ _)
     have hdB : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (phiL labBall) c w = w 0 :=
       (DFunLike.congr_fun (mfderiv_phiBall c) w).trans (reL_apply w)
     refine ⟨w, funext fun k => ?_⟩

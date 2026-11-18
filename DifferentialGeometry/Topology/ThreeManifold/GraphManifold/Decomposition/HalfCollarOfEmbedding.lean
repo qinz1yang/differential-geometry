@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.Ehresmann.Interval
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierModelRange
 public import DifferentialGeometry.Topology.Manifold.BoundaryImmersionOpenMap
@@ -73,14 +74,6 @@ def iccLeftPartialDiffeomorph (a b : ℝ) [Fact (a < b)] :
   contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (Set.mem_insert _ _))
 
-theorem range_halfCollarModel :
-    range (torusModel.prod (𝓡∂ 1)) =
-      {v | 0 ≤ ((EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
-        (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1)))) v} := by
-  rw [ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace]
-  ext v
-  simp [torusModel]
-
 theorem halfCollar_of_boundary_embedding_general {E'' : Type u} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [FiniteDimensional ℝ E''] {G : Type*} [TopologicalSpace G]
     {J : ModelWithCorners ℝ E'' G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
@@ -115,7 +108,7 @@ theorem halfCollar_of_boundary_embedding_general {E'' : Type u} [NormedAddCommGr
       range (torusModel.prod (𝓡∂ 1)) = {v | 0 ≤ ℓ₁ v} := by
     refine ⟨(EuclideanSpace.proj 0).comp (ContinuousLinearMap.snd ℝ
       (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))),
-      fun h => ?_, range_halfCollarModel⟩
+      fun h => ?_, DifferentialGeometry.Topology.Manifold.range_halfCollarModel⟩
     have := congrArg (fun L : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
       EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ => L ((0, 0), EuclideanSpace.single 0 1)) h
     simp at this

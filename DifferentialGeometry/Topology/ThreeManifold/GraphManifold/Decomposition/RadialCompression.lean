@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckCompression
 
@@ -212,20 +213,10 @@ theorem radialCompressDiffeo_image_closedBall (hl : 0 < l) (ha : 0 ≤ a)
     rw [← hiff, Diffeomorph.apply_symm_apply]
     exact mem_closedBall_zero_iff.mp hy
 
-theorem sphereDirection_smul_of_pos (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-    {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) {c : ℝ} (hc : 0 < c) :
-    DifferentialGeometry.Topology.Manifold.sphereDirection v (c • x) =
-      DifferentialGeometry.Topology.Manifold.sphereDirection v x := by
-  apply Subtype.ext
-  rw [DifferentialGeometry.Topology.Manifold.coe_sphereDirection v (smul_ne_zero hc.ne' hx),
-    DifferentialGeometry.Topology.Manifold.coe_sphereDirection v hx, norm_smul,
-    Real.norm_of_nonneg hc.le, smul_smul]
-  congr 1
-  field_simp
-
 theorem southCapMap_smul_of_pos {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) {c : ℝ} (hc : 0 < c) :
     southCapMap (c • x) = ((southCapMap x).1, c * ‖x‖ - 1) := by
-  rw [southCapMap_apply, southCapMap_apply, sphereDirection_smul_of_pos _ hx hc, norm_smul,
+  rw [southCapMap_apply, southCapMap_apply,
+    DifferentialGeometry.Topology.Manifold.sphereDirection_smul_of_pos _ hx hc, norm_smul,
     Real.norm_of_nonneg hc.le]
 
 theorem capMap_radialCompressDiffeo (hl : 0 < l) (ha : 0 ≤ a) (hla : l * (1 / 2 + a) ≤ 3 / 4)

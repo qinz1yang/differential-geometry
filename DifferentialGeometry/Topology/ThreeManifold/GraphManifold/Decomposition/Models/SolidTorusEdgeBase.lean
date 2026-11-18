@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Affine
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimOnlyCutGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCores
@@ -108,12 +109,6 @@ theorem frontier_cbase :
 
 abbrev Base1 : Type := (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
 
-theorem hasFDerivAt_coord (a b : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
-    HasFDerivAt (fun w : EuclideanSpace ℝ (Fin 1) => b + a * w 0)
-      (a • (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ)) v :=
-  (((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).hasFDerivAt).const_mul
-    a).const_add b
-
 theorem contMDiff_coord (a b : ℝ) :
     ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun c : Base1 => b + a * c.val 0) := by
   have h : ContDiff ℝ ∞ (fun w : EuclideanSpace ℝ (Fin 1) => b + a * w 0) :=
@@ -126,7 +121,7 @@ theorem mfderiv_coord_ne_zero {a : ℝ} (b : ℝ) (ha : a ≠ 0) (c : Base1) :
   rw [DifferentialGeometry.mfderiv_restrict_open (I := 𝓡 1) (J := 𝓘(ℝ, ℝ))
     (fun w : EuclideanSpace ℝ (Fin 1) => b + a * w 0)
     (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) c, mfderiv_eq_fderiv,
-    (hasFDerivAt_coord a b c.val).fderiv]
+    (DifferentialGeometry.Analysis.hasFDerivAt_const_add_mul_coord a b c.val).fderiv]
   intro h
   have h1 := congrArg (fun L => L (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) h
   have h2 : a * (EuclideanSpace.single (0 : Fin 1) (1 : ℝ) (0 : Fin 1)) = 0 := h1
