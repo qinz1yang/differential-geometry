@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiabi
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 
 @[expose] public section
 

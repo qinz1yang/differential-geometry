@@ -1,9 +1,14 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
-public import DifferentialGeometry.Geometry.Fibration.StageOneStep
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Fibration.StageCloudInputs
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
 
 @[expose] public section
 

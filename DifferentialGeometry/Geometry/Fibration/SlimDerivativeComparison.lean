@@ -4,9 +4,9 @@ public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
-public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
+public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 
 @[expose] public section
 

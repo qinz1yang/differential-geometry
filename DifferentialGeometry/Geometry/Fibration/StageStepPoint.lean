@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
-public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
+public import DifferentialGeometry.Analysis.InnerProductSpace.Orthogonal
 
 @[expose] public section
 

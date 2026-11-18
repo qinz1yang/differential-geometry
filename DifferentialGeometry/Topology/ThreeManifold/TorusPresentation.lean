@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeamSurface
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RestrictCarrier
 
 @[expose] public section
 

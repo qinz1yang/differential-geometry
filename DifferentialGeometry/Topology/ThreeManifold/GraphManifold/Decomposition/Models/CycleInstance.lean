@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalForm
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim

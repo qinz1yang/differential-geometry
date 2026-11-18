@@ -3,8 +3,10 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapQuotient
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
 public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 

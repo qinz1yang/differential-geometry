@@ -8,8 +8,9 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Connection.DualConnection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
 
 @[expose] public section
 

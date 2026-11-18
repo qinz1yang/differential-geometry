@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
+public import DifferentialGeometry.Geometry.Fibration.StageOneStep
 
 @[expose] public section
 

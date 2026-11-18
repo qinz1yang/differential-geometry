@@ -1,6 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
