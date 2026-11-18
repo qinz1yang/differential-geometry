@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section
@@ -20,61 +21,6 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.CheegerGromovCompactness
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff BigOperators
-
-section NormSquare
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-
-omit [CompleteSpace E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis)
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-    normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x) =
-      4 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i ^ 2 := by
-  exact
-    DifferentialGeometry.Geometry.Curvature.DimensionThree.normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
-      (I := I) g x basis horth A
-
-omit [CompleteSpace E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem sqrt_normSq0S_le_of_abs_orderedSectionalCurvaturesAt_le
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis)
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) {a : Real}
-    (ha : ∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis A i| ≤ a) :
-    Real.sqrt (normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x)) ≤
-      2 * Real.sqrt 3 * a := by
-  have hann : (0 : Real) ≤ a := le_trans (abs_nonneg _) (ha 0)
-  have hsq : ∀ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i ^ 2 ≤ a ^ 2 := by
-    intro i
-    have h1 := ha i
-    have h2 := abs_nonneg (orderedSectionalCurvaturesAt (I := I) x basis A i)
-    nlinarith [sq_abs (orderedSectionalCurvaturesAt (I := I) x basis A i)]
-  have hsum : ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i ^ 2 ≤ 3 * a ^ 2 := by
-    rw [Fin.sum_univ_three]
-    linarith [hsq 0, hsq 1, hsq 2]
-  have hexp := normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
-    (I := I) g x basis horth A
-  have hle : normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x) ≤ 12 * a ^ 2 := by
-    rw [hexp]
-    linarith
-  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have hsq12 : (12 : Real) * a ^ 2 = (2 * Real.sqrt 3 * a) ^ 2 := by
-    nlinarith [h3]
-  calc Real.sqrt (normSq0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x))
-      ≤ Real.sqrt (12 * a ^ 2) := Real.sqrt_le_sqrt hle
-    _ = 2 * Real.sqrt 3 * a := by
-        rw [hsq12]
-        exact Real.sqrt_sq (by positivity)
-
-end NormSquare
 
 section FlowForm
 

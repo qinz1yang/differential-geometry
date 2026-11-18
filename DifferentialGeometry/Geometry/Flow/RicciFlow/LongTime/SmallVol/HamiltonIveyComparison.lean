@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallLate
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 
 @[expose] public section
 

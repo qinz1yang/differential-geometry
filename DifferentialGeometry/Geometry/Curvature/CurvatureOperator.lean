@@ -147,3 +147,26 @@ theorem one_le_leastCurvatureOperatorEigenvalueAt_roundMetricSphereThree :
     (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) 1 Set.univ).mp hsec y (Set.mem_univ y)
 
 end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem curvatureOperatorLowerBoundAt_scaleMetric_smul_iff
+    {Q : ℝ} (hQ : 0 < Q) (g g' : SmoothRiemannianMetric I M) (x : M)
+    (A B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) (K : ℝ)
+    (hg : g' = scaleMetric (I := I) Q hQ g)
+    (hB : (B : Tensor04At (I := I) (M := M) x) = Q • (A : Tensor04At (I := I) (M := M) x)) :
+    curvatureOperatorLowerBoundAt (I := I) g' x B (Q⁻¹ * K) ↔
+      curvatureOperatorLowerBoundAt (I := I) g x A K := by
+  subst hg
+  have hBA : B = Q • A := Subtype.ext hB
+  rw [hBA, curvatureOperatorLowerBoundAt_scaleMetric, mul_inv_cancel_left₀ hQ.ne']
+
+end
+
+end DifferentialGeometry.Geometry.Curvature

@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
 public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
@@ -21,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open Bundle _root_.DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.DifferentialGeometry.Tensor0SBundle
 open Filter Set
 open DifferentialGeometry.Analysis
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -61,77 +62,6 @@ variable [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
 namespace Perelman
-
-omit [FiniteDimensional Real E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem algebraicCurvatureOperatorQuadraticEval_of_coe_smul
-    {x : M} {n : Nat} (Q : Real)
-    (A B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (hB : (B : Tensor04At (I := I) (M := M) x) = Q • (A : Tensor04At (I := I) (M := M) x))
-    (c : Fin n → Real) (v w : Fin n → TangentSpace I x) :
-    algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) B c v w =
-      Q * algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) A c v w := by
-  unfold algebraicCurvatureOperatorQuadraticEval
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro j _
-  have hval : tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
-      (v i) (w i) (w j) (v j) =
-      Q * tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-        (v i) (w i) (w j) (v j) := by
-    unfold tensor04StandardAt
-    rw [hB]
-    simp
-  rw [hval]
-  ring
-
-omit [FiniteDimensional Real E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem algebraicCurvatureIdentityQuadraticEval_scaleMetric
-    {x : M} {n : Nat} {Q : Real} (hQ : 0 < Q) (g : SmoothRiemannianMetric I M)
-    (c : Fin n → Real) (v w : Fin n → TangentSpace I x) :
-    algebraicCurvatureIdentityQuadraticEval (I := I) (M := M)
-        (scaleMetric (I := I) Q hQ g) c v w =
-      Q ^ 2 * algebraicCurvatureIdentityQuadraticEval (I := I) (M := M) g c v w := by
-  unfold algebraicCurvatureIdentityQuadraticEval
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro j _
-  simp only [scaleMetric_inner]
-  ring
-
-omit [FiniteDimensional Real E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem curvatureOperatorLowerBoundAt_scaleMetric_smul_iff
-    {Q : Real} (hQ : 0 < Q) (g g' : SmoothRiemannianMetric I M) (x : M)
-    (A B : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) (K : Real)
-    (hg : g' = scaleMetric (I := I) Q hQ g)
-    (hB : (B : Tensor04At (I := I) (M := M) x) = Q • (A : Tensor04At (I := I) (M := M) x)) :
-    curvatureOperatorLowerBoundAt (I := I) g' x B (Q⁻¹ * K) ↔
-      curvatureOperatorLowerBoundAt (I := I) g x A K := by
-  subst hg
-  have hkey : ∀ (n : Nat) (c : Fin n → Real) (v w : Fin n → TangentSpace I x),
-      algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) B c v w +
-          Q⁻¹ * K * algebraicCurvatureIdentityQuadraticEval (I := I) (M := M)
-            (scaleMetric (I := I) Q hQ g) c v w =
-        Q * (algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) A c v w +
-          K * algebraicCurvatureIdentityQuadraticEval (I := I) (M := M) g c v w) := by
-    intro n c v w
-    rw [algebraicCurvatureOperatorQuadraticEval_of_coe_smul Q A B hB,
-      algebraicCurvatureIdentityQuadraticEval_scaleMetric hQ g]
-    field_simp
-  constructor
-  · intro h n c v w
-    have hn := h n c v w
-    rw [hkey n c v w] at hn
-    nlinarith [hn, hQ]
-  · intro h n c v w
-    have hn := h n c v w
-    rw [hkey n c v w]
-    exact mul_nonneg (le_of_lt hQ) hn
 
 def PhiAlmostNonnegative {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (W : Set Real) (Phi : Real → Real) : Prop :=
