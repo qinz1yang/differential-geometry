@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 
@@ -527,7 +528,9 @@ theorem exists_lRegularizedMin_rm
   have hE (n : Nat) : IntegrableOn (fun s ↦
       (S.base.metric T).inner (alpha n s)
         (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) (Icc a b) :=
-    integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one (I := I) (S.base.metric T) (alpha n) (halpha n) a b
+    DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+      (I := I) (g := S.base.metric T) (gamma := alpha n) (a := a) (b := b)
+      (hgamma := (halpha n).contMDiffOn)
   have hkin (n : Nat) : IntervalIntegrable
       (lRegularizedSpeedSq S T (alpha n)) volume a b :=
     intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one (I := I) S hMet hSc T a b hab.le (alpha n)

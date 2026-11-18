@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Basic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 
 @[expose] public section
 
@@ -110,7 +111,7 @@ private theorem hasDerivAt_lEulerPair_variation_at_sq
       (chartRepAt (I := I) (F 0)
         (fun r : Real ↦ lVelocity (I := I) (F 0) r) s) s
     exact hA
-  rcases lRegularizedVar_regularity (I := I) S T s F hF with
+  rcases IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s F hF with
     ⟨_, _, hZraw⟩
   have hZ : DifferentiableAt Real
       (chartRepAt (I := I) (squareReparametrization gamma)
@@ -634,7 +635,7 @@ theorem differentiableAt_chartRepAt_lJacobiVelocity_variation_field
       (chartRepAt (I := I) (F 0)
         (fun r : Real ↦ lVelocity (I := I) (F 0) r) s) s
     exact hA
-  rcases lRegularizedVar_regularity (I := I) S T s F hF with ⟨_, _, hZraw⟩
+  rcases IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s F hF with ⟨_, _, hZraw⟩
   have hZ : DifferentiableAt Real
       (chartRepAt (I := I) (squareReparametrization gamma)
         (fun r : Real =>

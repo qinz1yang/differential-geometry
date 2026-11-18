@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.GlobalLowerSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 
@@ -85,13 +86,16 @@ theorem exists_lRegularizedMinC1
     refine ⟨C * (b - a), ?_⟩
     intro r hr
     obtain ⟨alpha, halpha, _ha, _hb, rfl⟩ := hr
-    have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (I := I) gRef alpha halpha a b
+    have hE := by
+      simpa only [lVelocity] using
+        DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+          (g := gRef) (gamma := alpha) (a := a) (b := b)
+          (hgamma := halpha.contMDiffOn)
     have href : IntervalIntegrable
         (fun s ↦ gRef.inner (alpha s) (lVelocity (I := I) alpha s)
           (lVelocity (I := I) alpha s)) volume a b := by
       apply IntegrableOn.intervalIntegrable
-      simpa only [uIcc_of_le hab] using hE
+      simpa only [uIcc_of_le hab, lVelocity] using hE
     have hLag := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T a b hab alpha
       halpha.contMDiffOn hreg
     have hkin : 0 ≤ ∫ s in a..b, (c / 2) *
@@ -112,8 +116,9 @@ theorem exists_lRegularizedMinC1
   have hE (n : Nat) : IntegrableOn
       (fun s ↦ gRef.inner (alpha n s) (lVelocity (I := I) (alpha n) s)
         (lVelocity (I := I) (alpha n) s)) (Icc a b) :=
-    integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (I := I) gRef (alpha n) (halpha n) a b
+    DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+      (I := I) (g := gRef) (gamma := alpha n) (a := a) (b := b)
+      (hgamma := (halpha n).contMDiffOn)
   have hLag (n : Nat) : IntervalIntegrable
       (lRegularizedLagrangian S T (alpha n)) volume a b :=
     intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T a b hab (alpha n)

@@ -145,66 +145,6 @@ private theorem lRegularized_accel_var
   rw [hsnd] at hraw
   linear_combination (norm := module) hraw
 
-omit [InnerProductSpace Real E] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem lRegularizedVar_regularity
-    (S : SolutionOn (I := I) (M := M) D) (T s : Real)
-    (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f) :
-    MDifferentiableAt 𝓘(Real, Real) I (fun r : Real ↦ f 0 r) s ∧
-      DifferentiableAt Real
-        (chartRepAt (I := I) (fun r : Real ↦ f 0 r)
-          (fun r : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u r) 0) s) s ∧
-      DifferentiableAt Real
-        (chartRepAt (I := I) (fun r : Real ↦ f 0 r)
-          (fun r : Real ↦ covDerivAlong (I := I)
-            (S.base.metric (T - s ^ 2)) (fun w : Real ↦ f 0 w)
-            (fun w : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u w) 0) r) s) s := by
-  have hcentral : MDifferentiableAt 𝓘(Real, Real) I
-      (fun r : Real ↦ f 0 r) s := by
-    have hincl : ContMDiff 𝓘(Real, Real)
-        (𝓘(Real, Real).prod 𝓘(Real, Real)) (8 : Nat)
-        (fun r : Real ↦ ((0 : Real), r)) :=
-      contMDiff_const.prodMk contMDiff_id
-    exact ((hf : ContMDiff _ _ _ _).comp hincl).mdifferentiableAt
-      (by norm_num)
-  have hYdiff : DifferentiableAt Real
-      (chartRepAt (I := I) (fun r : Real ↦ f 0 r)
-        (fun r : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u r) 0) s) s := by
-    simpa only [lVelocity, varFst] using
-      variationField_chartRep_differentiableAt (I := I) f hf s
-  have hswap : IsSmoothVariation (I := I)
-      (fun a b : Real ↦ f b a) := by
-    exact (hf : ContMDiff _ _ _ _).comp
-      (contMDiff_snd.prodMk contMDiff_fst)
-  have hVfstAll : ContMDiff
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) (I.prod 𝓘(Real, E)) (7 : Nat)
-      (fun q : Real × Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (f q.1 q.2) (varFst (I := I) f q.1 q.2) : TangentBundle I M)) := by
-    have hbase := velocity_totalSpace_contMDiff
-      (I := I) (M := M) (fun a b : Real ↦ f b a) hswap
-    have hcomp := hbase.comp
-      (contMDiff_snd.prodMk contMDiff_fst :
-        ContMDiff (𝓘(Real, Real).prod 𝓘(Real, Real))
-          (𝓘(Real, Real).prod 𝓘(Real, Real)) (7 : Nat)
-          (fun q : Real × Real ↦ (q.2, q.1)))
-    simpa only [Function.comp_def, varFst] using hcomp
-  have hVfst : ContMDiffAt
-      (𝓘(Real, Real).prod 𝓘(Real, Real)) (I.prod 𝓘(Real, E)) 2
-      (fun q : Real × Real ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (f q.1 q.2) (varFst (I := I) f q.1 q.2) : TangentBundle I M))
-      (0, s) := hVfstAll.contMDiffAt.of_le (by norm_num)
-  have hDYdiff : DifferentiableAt Real
-      (chartRepAt (I := I) (fun r : Real ↦ f 0 r)
-        (fun r : Real ↦ covDerivAlong (I := I)
-          (S.base.metric (T - s ^ 2)) (fun w : Real ↦ f 0 w)
-          (fun w : Real ↦ lVelocity (I := I) (fun u : Real ↦ f u w) 0) r) s) s := by
-    simpa only [lVelocity, varFst] using
-      cov_snd_diff_at (I := I) (S.base.metric (T - s ^ 2)) f
-        (varFst (I := I) f) 0 s hVfst
-  exact ⟨hcentral, hYdiff, hDYdiff⟩
-
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem lRegularized_du_deriv

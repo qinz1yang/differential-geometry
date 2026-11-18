@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 
@@ -60,8 +61,10 @@ theorem curveEnergy_le_two_mul_lRegularizedAction
   have hEint : IntervalIntegrable (fun r => (S.base.metric (-(a ^ 2))).inner (alpha r)
       (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (S.base.metric (-(a ^ 2))) alpha halpha a b
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := S.base.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc a b,
       (S.base.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤

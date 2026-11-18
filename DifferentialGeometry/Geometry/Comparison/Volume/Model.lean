@@ -1,17 +1,22 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
+public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 
 @[expose] public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
-open scoped ENNReal Topology
+open scoped ENNReal Topology _root_.Manifold
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Integral.Measure
 
 def euclideanUnitBallVolume (n : ℕ) : ℝ :=
   Real.sqrt Real.pi ^ n / Real.Gamma ((n : ℝ) / 2 + 1)
@@ -570,5 +575,91 @@ theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
     euclideanUnitBallVolume n * R ^ n ≤ modelVolume (-(q ^ 2)) n R :=
   euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
     (Nat.succ_le_of_lt hn) (neg_nonpos.mpr (sq_nonneg q)) hR
+
+
+section RoundProjectivePlaneVolume
+
+open scoped EuclideanSpace
+
+local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+
+local instance volumeMeasurableS2 : MeasurableSpace S2 := borel S2
+private local instance volumeBorelS2 : BorelSpace S2 := ⟨rfl⟩
+local instance volumeMeasurableRP : MeasurableSpace RealProjectivePlane :=
+  borel RealProjectivePlane
+private local instance volumeBorelRP : BorelSpace RealProjectivePlane := ⟨rfl⟩
+
+private theorem encard_realProjectivePlaneQuotientMap_fiber (y : RealProjectivePlane) :
+    {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞) := by
+  classical
+  revert y
+  refine Quotient.ind (motive := fun y : RealProjectivePlane =>
+    {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞)) fun x₀ => ?_
+  have hfix : x₀ ≠ realProjectivePlaneAntipodalHomeomorph x₀ :=
+    fun h => realProjectivePlaneAntipodalHomeomorph_fixed_point_free x₀ h.symm
+  have hset : {x : S2 | realProjectivePlaneQuotientMap x =
+      realProjectivePlaneQuotientMap x₀} =
+      {x₀, realProjectivePlaneAntipodalHomeomorph x₀} := by
+    ext x
+    rw [Set.mem_ofPred_eq, realProjectivePlaneQuotientMap_eq_iff]
+    constructor
+    · rintro (h | h)
+      · exact Or.inl h
+      · refine Or.inr (Subtype.ext ?_)
+        rw [realProjectivePlaneAntipodalHomeomorph_coe]
+        exact h
+    · rintro (h | h)
+      · exact Or.inl h
+      · refine Or.inr ?_
+        rw [h, realProjectivePlaneAntipodalHomeomorph_coe]
+  change {x : S2 | realProjectivePlaneQuotientMap x =
+    realProjectivePlaneQuotientMap x₀}.encard = (2 : ℕ∞)
+  rw [hset, Set.encard_insert_of_notMem (by simpa using hfix), Set.encard_singleton]
+  norm_num
+
+theorem riemannianVolumeMeasure_roundProjectiveMetric_univ_eq :
+    riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
+      (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ =
+      ENNReal.ofReal (2 * Real.pi) := by
+  have hmap : Measure.map realProjectivePlaneQuotientMap
+        (riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
+          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) =
+      (2 : ENNReal) • riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
+        (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :=
+    riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
+      (I := 𝓡 2) (M := S2) (N := RealProjectivePlane)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+      (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+      (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+      (localPullMetric_roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) 2
+      encard_realProjectivePlaneQuotientMap_fiber
+  have hqmeas : Measurable realProjectivePlaneQuotientMap :=
+    (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 3))
+      (n := 2)).contMDiff.continuous.measurable
+  have hmapuniv : Measure.map realProjectivePlaneQuotientMap
+        (riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
+          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) Set.univ =
+      riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
+        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ := by
+    rw [Measure.map_apply (f := realProjectivePlaneQuotientMap) hqmeas MeasurableSet.univ,
+      Set.preimage_univ]
+  have h := congrArg (fun m : Measure RealProjectivePlane => m Set.univ) hmap
+  rw [Measure.smul_apply, smul_eq_mul, hmapuniv,
+    riemannianVolumeMeasure_roundMetric_sphere_univ_eq] at h
+  have hnum : ENNReal.ofReal (4 * Real.pi) =
+      (2 : ENNReal) * ENNReal.ofReal (2 * Real.pi) := by
+    rw [show (2 : ENNReal) = ENNReal.ofReal (2 : ℝ) by norm_num,
+      ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
+    congr 1
+    ring
+  rw [hnum] at h
+  rw [mul_comm (2 : ENNReal) (ENNReal.ofReal (2 * Real.pi)),
+    mul_comm (2 : ENNReal)
+      (riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
+        (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ)] at h
+  exact ((ENNReal.mul_left_inj (by norm_num : (2 : ENNReal) ≠ 0)
+    (by norm_num : (2 : ENNReal) ≠ ⊤)).mp h).symm
+
+end RoundProjectivePlaneVolume
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

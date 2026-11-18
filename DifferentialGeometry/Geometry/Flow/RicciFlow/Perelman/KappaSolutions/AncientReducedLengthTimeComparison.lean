@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.EnergyComparison
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 
@@ -65,8 +66,10 @@ private theorem curveEnergy_le_length_mul_action
   have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-(a ^ 2))).inner (alpha r)
       (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (F.S.base.metric (-(a ^ 2))) alpha halpha a b
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc a b,
       (F.S.base.metric (-(a ^ 2))).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
@@ -153,8 +156,11 @@ theorem sqrt_redLength_le_of_backward_time_le
     apply mul_le_mul_of_nonneg_left _ (sub_nonneg.mpr hab)
     apply div_le_div_of_nonneg_right _ ha.le
     nlinarith only [hfull]
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric (-s)) alpha halpha a b
+  have hE := by
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-s)) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hdist := edistOf_le_budget (F.S.base.metric (-s)) hab halpha.contMDiffOn hE henergy
   have hreal : (riemannianEDistOf (F.S.base.metric (-s)) (alpha a) q).toReal ≤
       (b - a) * Real.sqrt (12 * b * A / a) := by
@@ -247,8 +253,11 @@ theorem redLength_le_of_backward_time_le
     have h := (curveEnergy_le_action F hF alpha halpha ha.le hab).trans
       (mul_le_mul_of_nonneg_left hfull (by norm_num : (0 : ℝ) ≤ 2))
     simpa only [ha2] using h.trans_eq (by ring)
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric (-s)) alpha halpha a b
+  have hE := by
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-s)) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hdist := edistOf_le_budget (F.S.base.metric (-s)) hab halpha.contMDiffOn hE henergy
   have hbudget : Real.sqrt (b - a) * Real.sqrt (4 * b * A) ≤ 2 * b * Real.sqrt A := by
     calc

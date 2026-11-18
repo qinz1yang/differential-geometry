@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 
 @[expose] public section
 
@@ -396,14 +397,14 @@ theorem lRegularizedAction_second_variation
       (chartRepAt (I := I) alpha Y s) s := by
     intro s _
     simpa only [alpha, Y] using
-      (lRegularizedVar_regularity (I := I) S T s f hf).2.1
+      (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.1
   have hZ : ∀ s ∈ Set.uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
         (fun r : Real ↦ covDerivAlong (I := I)
           (S.base.metric (T - s ^ 2)) alpha Y r) s) s := by
     intro s _
     simpa only [alpha, Y] using
-      (lRegularizedVar_regularity (I := I) S T s f hf).2.2
+      (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.2
   have hJcont : ContinuousOn J (Set.uIcc a b) := by
     simpa only [J, alpha, Y] using
       continuousOn_lRegularizedJacobiPair_variation (I := I) S hS T f hf a b x Z hgeo
@@ -443,7 +444,7 @@ theorem lRegularizedAction_second_variation
     have hYs : DifferentiableAt Real
         (chartRepAt (I := I) alpha Y s) s := by
       simpa only [alpha, Y] using
-        (lRegularizedVar_regularity (I := I) S T s f hf).2.1
+        (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.1
     have hinner := inner_deriv_at
       (I := I) (n := (8 : WithTop ENat)) (by norm_num)
       (S.base.metric (T - s ^ 2)) alpha Y Y s

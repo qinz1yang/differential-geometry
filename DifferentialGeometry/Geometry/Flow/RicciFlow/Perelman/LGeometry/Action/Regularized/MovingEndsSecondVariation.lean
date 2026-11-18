@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Variation.VelocityPairDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SecondVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 
 @[expose] public section
 
@@ -106,14 +107,14 @@ private theorem lRegularizedIndex_eq_boundary_sub_integral_variation
       (chartRepAt (I := I) alpha Y s) s := by
     intro s hs
     simpa only [alpha, Y] using
-      (lRegularizedVar_regularity (I := I) S T s f hf).2.1
+      (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.1
   have hZ : ∀ s ∈ uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) alpha
         (fun r ↦ covDerivAlong (I := I)
           (S.base.metric (T - s ^ 2)) alpha Y r) s) s := by
     intro s hs
     simpa only [alpha, Y] using
-      (lRegularizedVar_regularity (I := I) S T s f hf).2.2
+      (IsSmoothVariation.mdifferentiableAt_and_differentiableAt_chartRep_lVelocity_covDerivAlong (I := I) S T s f hf).2.2
   have hY2 : ContMDiff (modelWithCornersSelf Real Real) I.tangent 2
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))

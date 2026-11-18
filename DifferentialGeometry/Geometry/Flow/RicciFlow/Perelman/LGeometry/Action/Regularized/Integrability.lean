@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 public import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 
 @[expose] public section
@@ -139,26 +138,6 @@ theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
   convert htwice using 1
   funext s
   ring
-
-end
-
-section
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (g : SmoothRiemannianMetric I M) (alpha : Real → M)
-    (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
-    (a b : Real) :
-    IntegrableOn
-      (fun s ↦ g.inner (alpha s) (lVelocity (I := I) alpha s)
-        (lVelocity (I := I) alpha s)) (Icc a b) :=
-  Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn g halpha.contMDiffOn
 
 end
 

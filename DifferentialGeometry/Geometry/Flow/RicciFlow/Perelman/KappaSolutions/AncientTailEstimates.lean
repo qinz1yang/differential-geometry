@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 
@@ -145,8 +146,10 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
   have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-tau)).inner (alpha r)
       (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume c b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hcb]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (F.S.base.metric (-tau)) alpha halpha c b
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-tau)) (gamma := alpha) (a := c) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc c b,
       (F.S.base.metric (-tau)).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
@@ -209,8 +212,11 @@ theorem riemannianEDist_endpoint_le_exp_redLength_on_half_tail_of_ancient
   let c := b / 2
   have hb : 0 ≤ b := Real.sqrt_nonneg tau
   have hc : 0 ≤ c := by dsimp [c]; positivity
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric (-tau)) alpha halpha c b
+  have hE := by
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-tau)) (gamma := alpha) (a := c) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have henergy := curveEnergy_endpoint_le_exp_redLength_on_half_tail_of_ancient
     F hF alpha halpha p htau hgeo hcost hlength
   have hdist := edistOf_le_budget (F.S.base.metric (-tau)) hs.2 halpha.contMDiffOn
@@ -369,8 +375,10 @@ theorem curveEnergy_endpoint_le_exp_redLength_on_half_tail
   have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-tau)).inner (alpha r)
       (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume c b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hcb]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (F.S.base.metric (-tau)) alpha halpha c b
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-tau)) (gamma := alpha) (a := c) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc c b,
       (F.S.base.metric (-tau)).inner (alpha r)
         (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
@@ -433,8 +441,11 @@ theorem riemannianEDist_endpoint_le_exp_redLength_on_half_tail
   let c := b / 2
   have hb : 0 ≤ b := Real.sqrt_nonneg tau
   have hc : 0 ≤ c := by dsimp [c]; positivity
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric (-tau)) alpha halpha c b
+  have hE := by
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric (-tau)) (gamma := alpha) (a := c) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have henergy := curveEnergy_endpoint_le_exp_redLength_on_half_tail
     hF alpha halpha p htau hgeo hcost hlength
   have hdist := edistOf_le_budget (F.S.base.metric (-tau)) hs.2 halpha.contMDiffOn

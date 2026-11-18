@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveCompactness
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 
@@ -44,8 +45,11 @@ theorem curveEnergy_terminal_le_two_mul_action_of_ancient
     {a b : ℝ} (hab : a ≤ b) :
     curveEnergy (F.S.base.metric 0) alpha a b ≤ 2 * lRegularizedAction F.S 0 alpha a b := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric 0) alpha halpha a b
+  have hE := by
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric 0) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hEint : IntervalIntegrable (fun s => (F.S.base.metric 0).inner (alpha s)
       (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
@@ -79,8 +83,11 @@ theorem riemannianEDist_terminal_le_of_action_le
     (hA : lRegularizedAction F.S 0 alpha a b ≤ A) :
     riemannianEDistOf (F.S.base.metric 0) (alpha s) (alpha t) ≤
       ENNReal.ofReal (Real.sqrt (t-s) * Real.sqrt (2*A)) := by
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric 0) alpha halpha a b
+  have hE := by
+    simpa only [lVelocity] using
+      DifferentialGeometry.Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.base.metric 0) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have henergy := (curveEnergy_terminal_le_two_mul_action_of_ancient F hF alpha halpha
     (has.trans (hst.trans htb))).trans (mul_le_mul_of_nonneg_left hA (by norm_num))
   exact edistOf_le_budget (F.S.base.metric 0) hst halpha.contMDiffOn

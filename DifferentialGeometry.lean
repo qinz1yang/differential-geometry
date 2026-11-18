@@ -9181,6 +9181,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Curva
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ForceBounds
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.AffineParameter
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength

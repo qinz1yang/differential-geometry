@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.ConstantJacobian
 public import DifferentialGeometry.Geometry.Measure.ProductFubini
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Measure.Product
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
@@ -142,38 +143,6 @@ theorem map_realProjectivePlaneQuotientMap_riemannianVolumeMeasure :
     (localPullMetric_roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) 2
     encard_realProjectivePlaneQuotientMap_fiber
 
-theorem riemannianVolumeMeasure_roundProjectiveMetric_univ_eq :
-    riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
-      (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ =
-      ENNReal.ofReal (2 * Real.pi) := by
-  have hqmeas : Measurable realProjectivePlaneQuotientMap :=
-    (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 3))
-      (n := 2)).contMDiff.continuous.measurable
-  have hmapuniv : Measure.map realProjectivePlaneQuotientMap
-        (riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
-          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) Set.univ =
-      riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
-        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ := by
-    rw [Measure.map_apply (f := realProjectivePlaneQuotientMap) hqmeas MeasurableSet.univ,
-      Set.preimage_univ]
-  have h := congrArg (fun m : Measure RealProjectivePlane => m Set.univ)
-    map_realProjectivePlaneQuotientMap_riemannianVolumeMeasure
-  rw [Measure.smul_apply, smul_eq_mul, hmapuniv,
-    riemannianVolumeMeasure_roundMetric_sphere_univ_eq] at h
-  have hnum : ENNReal.ofReal (4 * Real.pi) =
-      (2 : ENNReal) * ENNReal.ofReal (2 * Real.pi) := by
-    rw [show (2 : ENNReal) = ENNReal.ofReal (2 : ℝ) by norm_num,
-      ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
-    congr 1
-    ring
-  rw [hnum] at h
-  rw [mul_comm (2 : ENNReal) (ENNReal.ofReal (2 * Real.pi)),
-    mul_comm (2 : ENNReal)
-      (riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
-        (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ)] at h
-  exact ((ENNReal.mul_left_inj (by norm_num : (2 : ENNReal) ≠ 0)
-    (by norm_num : (2 : ENNReal) ≠ ⊤)).mp h).symm
-
 theorem riemannianVolumeMeasure_scaleTwoRoundProjectiveMetric_univ_eq :
     riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
       (scaleMetric 2 (by norm_num)
@@ -182,7 +151,7 @@ theorem riemannianVolumeMeasure_scaleTwoRoundProjectiveMetric_univ_eq :
   rw [volume_scaleMetric (I := 𝓡 2) (M := RealProjectivePlane) 2 (by norm_num)
       (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
     finrank_euclideanSpace_fin, Measure.smul_apply, smul_eq_mul,
-    riemannianVolumeMeasure_roundProjectiveMetric_univ_eq,
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_roundProjectiveMetric_univ_eq,
     ← ENNReal.ofReal_pow (Real.sqrt_nonneg 2) 2, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
   congr 1
