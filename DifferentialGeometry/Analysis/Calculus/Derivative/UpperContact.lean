@@ -176,6 +176,36 @@ theorem slope_le_add_of_upper_bound
   have hhalf : variation + epsilon / 2 ≤ upper + epsilon := by linarith
   linarith
 
+theorem upper_right_slope_le_of_comparison {W f : ℝ → ℝ} {a b t L : ℝ}
+    (ht : t ∈ Ico a b) (heq : W t = f t)
+    (hcompare : ∀ h : ℝ, 0 < h → t + h ≤ b → W (t + h) ≤ f (t + h))
+    (hd : HasDerivWithinAt f L (Icc a b) t) :
+    ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t + h ≤ b →
+      (W (t + h) - W t) / h ≤ L + epsilon := by
+  intro epsilon hepsilon
+  have hevent := hd.limsup_slope_le (by linarith : L < L + epsilon)
+  obtain ⟨delta, hdelta, hclose⟩ := Metric.mem_nhdsWithin_iff.mp hevent
+  refine ⟨delta, hdelta, ?_⟩
+  intro h hh htb
+  have hball : t + h ∈ Metric.ball t delta := by
+    rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos hh.1]
+    exact hh.2
+  have hwindow : t + h ∈ Icc a b \ {t} := by
+    refine ⟨⟨?_, htb⟩, ?_⟩
+    · linarith [ht.1, hh.1]
+    · simp only [mem_singleton_iff]
+      linarith [hh.1]
+  have hslope : (f (t + h) - f t) / h < L + epsilon := by
+    have hc := hclose ⟨hball, hwindow⟩
+    change slope f t (t + h) < L + epsilon at hc
+    simpa only [slope, vsub_eq_sub, add_sub_cancel_left, smul_eq_mul,
+      div_eq_mul_inv, mul_comm] using hc
+  calc
+    (W (t + h) - W t) / h ≤ (f (t + h) - f t) / h := by
+      rw [heq]
+      exact div_le_div_of_nonneg_right (sub_le_sub_right (hcompare h hh.1 htb) _) hh.1.le
+    _ ≤ L + epsilon := hslope.le
+
 end DifferentialGeometry.Analysis
 
 end

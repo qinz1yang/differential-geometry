@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.Bounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.RadiusFree
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
@@ -989,23 +990,6 @@ private theorem wOmega_trace
       (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase).toSection x)
       (unitZeroSec (I := I) (M := M) x))
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem riemannianFiberNormSq_iteratedCovGrad_neg
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (W : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-        ((iteratedCovGrad (I := I) g r s j (-W)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-        ((iteratedCovGrad (I := I) g r s j W).toSection x) := by
-  rw [iteratedCovGrad_neg]
-  rw [show
-    ((-(iteratedCovGrad (I := I) g r s j W)).toSection x) =
-        -((iteratedCovGrad (I := I) g r s j W).toSection x) from by
-      rw [SmoothCcTensor.toSection_neg]
-      rfl]
-  exact riemannianFiberNormSq_neg_local' (I := I) g r (s + j) x _
-
 noncomputable def alphaOneC (Λ : ℝ) : ℝ :=
   Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5 * connectionDifferenceTwoC (E := E) Λ)
 
@@ -1063,8 +1047,8 @@ private theorem uniformOmegaTwo_of
           ((iteratedCovGrad (I := I) g₀ 0 3 2
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase)).toSection x) := by
           exact congrArg (fun z : ℝ => d ^ 5 * z)
-            (riemannianFiberNormSq_iteratedCovGrad_neg (I := I) g₀ 0 3 2
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase) x)
+            (riemannianFiberNormSq_iteratedCovGrad_neg (I := I) g₀ 2 x
+              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase))
     _ = d ^ 5 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + 2) x
           ((iteratedCovGrad (I := I) g₀ 1 2 2

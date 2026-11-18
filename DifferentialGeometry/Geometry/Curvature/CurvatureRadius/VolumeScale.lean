@@ -28,6 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def euclideanThreeUnitBallVolume : ℝ := 4 * Real.pi / 3
 
+theorem euclideanThreeUnitBallVolume_pos : 0 < euclideanThreeUnitBallVolume := by
+  unfold euclideanThreeUnitBallVolume
+  positivity
+
 def volumeCollapsedAtCurvatureScale (g : SmoothRiemannianMetric I M)
     (w : ℝ) (p : M) : Prop :=
   ∀ r : ℝ, 0 < r → curvatureRadius g p = ENNReal.ofReal r →

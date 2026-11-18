@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 
 @[expose] public section
 
@@ -17,20 +18,16 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem euclideanThreeUnitBallVolume_pos : 0 < Riemannian.euclideanThreeUnitBallVolume := by
-  unfold Riemannian.euclideanThreeUnitBallVolume
-  positivity
-
 def closedCounterexampleRatio (n : ℕ) : ℝ :=
   min (Riemannian.euclideanThreeUnitBallVolume / 4) (1 / (16 * (n : ℝ) ^ 4))
 
 theorem closedCounterexampleRatio_pos {n : ℕ} (hn : 1 ≤ n) : 0 < closedCounterexampleRatio n := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
-  exact lt_min (by have := euclideanThreeUnitBallVolume_pos; positivity) (by positivity)
+  exact lt_min (by have := Riemannian.euclideanThreeUnitBallVolume_pos; positivity) (by positivity)
 
 theorem closedCounterexampleRatio_lt_volume (n : ℕ) :
     closedCounterexampleRatio n < Riemannian.euclideanThreeUnitBallVolume := by
-  have := euclideanThreeUnitBallVolume_pos
+  have := Riemannian.euclideanThreeUnitBallVolume_pos
   exact (min_le_left _ _).trans_lt (by linarith)
 
 theorem closedCounterexampleRatio_mul_le {n : ℕ} (hn : 1 ≤ n) :
@@ -48,7 +45,7 @@ def boundaryCounterexampleRatio (δStar : ℝ) (n : ℕ) : ℝ :=
 theorem boundaryCounterexampleRatio_pos {δStar : ℝ} (hδ : 0 < δStar) {n : ℕ} (hn : 1 ≤ n) :
     0 < boundaryCounterexampleRatio δStar n := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
-  exact lt_min hδ (lt_min (by have := euclideanThreeUnitBallVolume_pos; positivity)
+  exact lt_min hδ (lt_min (by have := Riemannian.euclideanThreeUnitBallVolume_pos; positivity)
     (by positivity))
 
 theorem boundaryCounterexampleRatio_le (δStar : ℝ) (n : ℕ) :
@@ -57,7 +54,7 @@ theorem boundaryCounterexampleRatio_le (δStar : ℝ) (n : ℕ) :
 
 theorem boundaryCounterexampleRatio_lt_cap (δStar : ℝ) (n : ℕ) :
     boundaryCounterexampleRatio δStar n < boundaryVolumeCap := by
-  have := euclideanThreeUnitBallVolume_pos
+  have := Riemannian.euclideanThreeUnitBallVolume_pos
   unfold boundaryVolumeCap
   exact ((min_le_right _ _).trans (min_le_left _ _)).trans_lt (by linarith)
 

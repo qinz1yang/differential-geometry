@@ -20458,6 +20458,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothnessScalar
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramContinuity
+public import DifferentialGeometry.Geometry.Metric.Family.ChartGramMetricFamilySmoothOn
 public import DifferentialGeometry.Geometry.Metric.Family.ChartGramSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.ChartHeatRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartRegularity

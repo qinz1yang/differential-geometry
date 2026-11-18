@@ -201,7 +201,7 @@ theorem rfs_smooth_class_width_of_rampFamilyDeformation {a b : ℝ}
     have hd := (rfs_width_affine_comparison B).1 t ht'
       (Width.classWidth (B.family.metric t) ξ) t ht'
     simp only [affineComparison_self] at hd
-    apply upper_slope_of_comparison
+    apply DifferentialGeometry.Analysis.upper_right_slope_le_of_comparison
       (W := fun u => Width.classWidth (B.family.metric u) ξ)
       (f := fun v => affineComparison B.family t v (Width.classWidth (B.family.metric t) ξ))
       ht (by simp only [affineComparison_self]) ?_ hd

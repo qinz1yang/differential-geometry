@@ -104,7 +104,7 @@ private lemma riemPass_riemannianFiberNormSq
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i Y).toSection x) := by
         rw [hpass]
-        exact riemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g 2 4 i Y x
+        exact riemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g i x Y
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i X).toSection x) := hperm
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
