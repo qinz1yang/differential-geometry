@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+public import DifferentialGeometry.Geometry.Metric.Family.Gauge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
 import all Mathlib.Algebra.Group.Basic
@@ -65,7 +66,7 @@ theorem exists_uhlenbeck_isometry_on_closed_interval [I.Boundaryless] [SigmaComp
         (ricciSharp (I := I) (S.family.metric t) x (ι t x v)) (Icc c b) t) ∧
       ∀ t ∈ Icc c b, ∀ x v w,
         (S.family.metric t).inner x (ι t x v) (ι t x w) = h.inner x v w := by
-  apply exists_uhlenbeck_isometry_on_interval_of_hasDerivWithinAt ordConnected_Icc ht₀
+  apply DifferentialGeometry.exists_metric_freezing_isometry_of_hasDerivWithinAt_ricci ordConnected_Icc ht₀
     S.family.metric (solution_metricCLMSection_contMDiffOn_closed S hS hac hcb hslab hreg)
     (h := h) (ι₀ := ι₀) (hι₀ := hι₀) (h₀ := h₀)
   intro t ht x v w

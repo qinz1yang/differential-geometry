@@ -25,22 +25,12 @@ section NormCharacterization
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem innerProductSpaceable_iff_nonempty_innerProductSpace :
-    InnerProductSpaceable E ↔ Nonempty (InnerProductSpace ℝ E) :=
-  ⟨fun _ => nonempty_innerProductSpace ℝ E,
-    fun ⟨inst⟩ => inst.toInnerProductSpaceable⟩
-
 @[instance_reducible]
 noncomputable def innerProductSpaceOfInnerProductSpaceable (h : InnerProductSpaceable E) :
     InnerProductSpace ℝ E :=
   InnerProductSpace.ofNorm ℝ fun x y : E => h.parallelogram_identity x y
 
 end NormCharacterization
-
-theorem not_innerProductSpaceable_prod : ¬ InnerProductSpaceable (ℝ × ℝ) := by
-  intro h
-  have hp := h.parallelogram_identity ((1, 0) : ℝ × ℝ) ((0, 1) : ℝ × ℝ)
-  norm_num [Prod.norm_def] at hp
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]

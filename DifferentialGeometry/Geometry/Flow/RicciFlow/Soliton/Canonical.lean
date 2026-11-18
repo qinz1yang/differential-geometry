@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
+public import DifferentialGeometry.Geometry.Operator.GradientPullback
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.SelfSimilar
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Naturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.Completeness
@@ -855,7 +857,7 @@ theorem canonicalMetric_normGradSqFun
     dsimp [tau]
     exact mem_canonicalTimeDomain_iff.mp ht
   rw [normGradSqFun_def, normGradSqFun_def]
-  have hgrad := DifferentialGeometry.RicciFlow.gradientFun_pullback
+  have hgrad := DifferentialGeometry.Geometry.Operator.gradientFun_pullback_diffeomorph
     (I := I) (M := M) (N := M) (g := scaleMetric (I := I) tau hτ g)
     Phi (f : M → Real) x ((f.contMDiff (Phi x)).mdifferentiableAt (by simp))
   have hgrad' :
@@ -1001,7 +1003,7 @@ theorem canonicalMetric_metricRm04
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞)
       (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  rw [canonicalMetric, DifferentialGeometry.RicciFlow.metricRm04_pullback_eval]
+  rw [canonicalMetric, DifferentialGeometry.Geometry.Curvature.metricRm04_pullback_eval]
   rw [metricRm_scale]
   rfl
 

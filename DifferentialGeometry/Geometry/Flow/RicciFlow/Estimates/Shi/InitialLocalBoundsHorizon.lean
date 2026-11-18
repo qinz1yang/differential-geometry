@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConstantMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalBounds
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 
 @[expose] public section
 

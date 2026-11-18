@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundedPreimage
 
 @[expose] public section
 
@@ -94,17 +95,6 @@ theorem stage_rank_small_delta {Ξ Ω Cu e δ : ℝ} (hΩ : 1 ≤ Ω) (hΞ0 : 0 
     apply mul_le_mul_of_nonneg_left _ hΞ0
     linarith
   nlinarith
-
-theorem coframe_smul {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] (u : H →L[ℝ] E) {R m a : ℝ} (hR : 0 < R)
-    (Tm : Set H) (h : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖u w‖) :
-    ∀ w ∈ Tm, m * ‖w‖ ≤ (a * R) * ‖(R⁻¹ • u) w‖ := by
-  intro w hw
-  rw [smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
-  have hr : a * R * (R⁻¹ * ‖u w‖) = a * ‖u w‖ := by
-    field_simp
-  rw [hr]
-  exact h w hw
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

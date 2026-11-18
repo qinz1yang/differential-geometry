@@ -73,6 +73,15 @@ theorem one_le_bernsteinMaximumBound (c C eps T : Real) :
     1 ≤ bernsteinMaximumBound c C eps T :=
   DifferentialGeometry.Analysis.one_le_polynomialAbsorptionBound _ _ _ _
 
+theorem bernsteinMaximumBound_mono {c C C' eps eps' T T' : Real}
+    (hc : 0 < c) (hCC : C ≤ C') (hT : 0 ≤ T) (hTT : T ≤ T')
+    (heps : 0 ≤ eps) (heps' : eps ≤ eps') :
+    bernsteinMaximumBound c C eps T ≤ bernsteinMaximumBound c C' eps' T' := by
+  unfold bernsteinMaximumBound
+  apply DifferentialGeometry.Analysis.polynomialAbsorptionBound_mono hc le_rfl _ hCC
+  exact mul_le_mul (mul_le_mul_of_nonneg_left heps' (by norm_num)) hTT hT
+    (mul_nonneg (by norm_num) (heps.trans heps'))
+
 theorem bernstein_maximum_of_cutoff_of_initial_bound
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C η A : Real}

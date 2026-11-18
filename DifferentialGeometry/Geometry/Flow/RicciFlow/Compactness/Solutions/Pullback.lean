@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 
 @[expose] public section
 
@@ -181,31 +182,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem gradientFun_pullback
-    [SigmaCompactSpace M] [T2Space M]
-    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (f : N → ℝ) (y : M)
-    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Φ y)) :
-    gradientFun (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) (f ∘ (Φ : M → N)) y
-      = (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm
-          (gradientFun (I := I) g f (Φ y)) := by
-  let _ := (inferInstance : (SigmaCompactSpace M))
-  have he : mfderiv I I (Φ : M → N) y
-      = ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y :
-          TangentSpace I y →L[ℝ] TangentSpace I (Φ y))) :=
-    (Φ.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (x := y)).symm
-  apply (metricFlatEquiv (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) y).injective
-  ext w
-  rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq, inner_metricSharp,
-    Diffeomorph.pullbackMetric_inner, he, ContinuousLinearEquiv.coe_coe,
-    ContinuousLinearEquiv.apply_symm_apply, gradientFun_eq, inner_metricSharp]
-  change mvfderiv (I := I) (f ∘ (Φ : M → N)) y w =
-    mvfderiv (I := I) f (Φ y)
-      ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y) w)
-  rw [mvfderiv_comp_apply y hf (Φ.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) w]
-  simp only [he]
-  rfl
 
 def solutionOnPullback [hSigma : SigmaCompactSpace M] [T2Space M]
     {D : RealTimeInterval}
@@ -413,39 +389,6 @@ theorem ricciCont_pullback
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem metricRm04_pullback_eval
-    [T2Space M]
-    [T2Space N]
-    [IsManifold I 1 M]
-    [IsManifold I 1 N]
-    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M)
-    (slots : Fin 4 → TangentSpace I x) :
-    metricRm04 (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x slots
-      = metricRm04 (I := I) g (Φ x)
-          (fun q : Fin 4 => mfderiv I I (Φ : M → N) x (slots q)) := by
-  have hLHS : metricRm04 (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x
-        (vec4 (slots 0) (slots 1) (slots 2) (slots 3))
-      = metricRm04StandardAt (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x
-          (slots 0) (slots 1) (slots 2) (slots 3) := by
-    rw [metricRm04_apply, metricRm04StandardAt_apply]
-  have hRHS : metricRm04 (I := I) g (Φ x)
-        (vec4 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
-          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3)))
-      = metricRm04StandardAt (I := I) g (Φ x)
-          (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
-          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3)) := by
-    rw [metricRm04_apply, metricRm04StandardAt_apply]
-  have hpb := metricRm04Standard_pullback (I := I) g Φ x (slots 0) (slots 1) (slots 2) (slots 3)
-  rw [show vec4 (slots 0) (slots 1) (slots 2) (slots 3) = slots from by
-      funext i; fin_cases i <;> rfl] at hLHS
-  rw [show vec4 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
-          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3))
-        = (fun q : Fin 4 => mfderiv I I (Φ : M → N) x (slots q)) from by
-      funext i; fin_cases i <;> rfl] at hRHS
-  rw [hLHS, hpb, ← hRHS]
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem rm04Cont_pullback
     [SigmaCompactSpace M] [T2Space M]
     [T2Space N]
@@ -461,7 +404,7 @@ theorem rm04Cont_pullback
       (fun t x => S.base.rm04 t x) hS.rm04Cont Φ)
   intro t _ht x
   ext slots
-  exact (metricRm04_pullback_eval (I := I) (S.base.metric t) Φ x slots).symm
+  exact (DifferentialGeometry.Geometry.Curvature.metricRm04_pullback_eval (I := I) (S.base.metric t) Φ x slots).symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompleteSpace E] in

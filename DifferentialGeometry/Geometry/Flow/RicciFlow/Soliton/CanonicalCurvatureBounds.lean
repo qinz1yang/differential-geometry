@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 
 @[expose] public section
 
@@ -49,7 +50,7 @@ theorem canonicalMetric_riemannNormSq
     apply DifferentialGeometry.CheegerGromovCompactness.normSq0S_pullback_eval_of_orthonormal
       gt Phi x 4 basis hON
     intro slots
-    simpa only [metricRm04_apply] using metricRm04_pullback_eval gt Phi x slots
+    simpa only [metricRm04_apply] using DifferentialGeometry.Geometry.Curvature.metricRm04_pullback_eval gt Phi x slots
   change Tensor0SBundle.normSq0S (Diffeomorph.pullbackMetric gt Phi) x 4
       (metricRm04At (Diffeomorph.pullbackMetric gt Phi) x) = _
   rw [hpull]

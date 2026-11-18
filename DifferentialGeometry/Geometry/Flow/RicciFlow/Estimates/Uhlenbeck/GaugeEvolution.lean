@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.GaugeCovariance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+public import DifferentialGeometry.Geometry.Metric.Family.Gauge
 public import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
 
 @[expose] public section
@@ -196,10 +197,10 @@ private theorem exists_uhlenbeck_isometries_gauge
     apply RiemannianMetric.ext
     exact k₀
   obtain ⟨ι, hιinit, hιsmooth, hιinverse, hιderiv, hιmetric⟩ :=
-    exists_uhlenbeck_isometry_on_interval_of_hasDerivWithinAt
+    DifferentialGeometry.exists_metric_freezing_isometry_of_hasDerivWithinAt_ricci
       hJ ht₀ g hg hflow h ι₀ hι₀ h₀
   obtain ⟨κ, hκinit, hκsmooth, hκinverse, hκderiv, hκmetric⟩ :=
-    exists_uhlenbeck_isometry_on_interval_of_hasDerivWithinAt
+    DifferentialGeometry.exists_metric_freezing_isometry_of_hasDerivWithinAt_ricci
       hJ ht₀ g hg hflow k κ₀ hκ₀ k₀
   refine ⟨h', k', ι, κ, hh', hk', hιinit, hκinit, hιsmooth, hιinverse, hκsmooth, hκinverse,
     hιderiv, hκderiv, hιmetric, hκmetric, ?_⟩

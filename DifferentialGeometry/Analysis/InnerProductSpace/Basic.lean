@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.OfNorm
 
 @[expose] public section
 
@@ -30,5 +31,16 @@ theorem single_sub_smul (t u v ℓ : ℝ) :
   ext i
   fin_cases i
   simp [div_eq_inv_mul]
+
+theorem innerProductSpaceable_iff_nonempty_innerProductSpace
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    InnerProductSpaceable E ↔ Nonempty (InnerProductSpace ℝ E) :=
+  ⟨fun _ => nonempty_innerProductSpace ℝ E,
+    fun ⟨inst⟩ => inst.toInnerProductSpaceable⟩
+
+theorem not_innerProductSpaceable_prod : ¬ InnerProductSpaceable (ℝ × ℝ) := by
+  intro h
+  have hp := h.parallelogram_identity ((1, 0) : ℝ × ℝ) ((0, 1) : ℝ × ℝ)
+  norm_num [Prod.norm_def] at hp
 
 end DifferentialGeometry.Analysis

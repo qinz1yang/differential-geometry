@@ -22,21 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_bounded_preimage_line_fst :
-    ∀ v ∈ LinearMap.range (LinearMap.inl ℝ ℝ ℝ), ∃ w : ℝ × ℝ,
-      (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w = v ∧ |w.1| + |w.2| ≤ 2 * ‖v‖ ∧
-      ‖(LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w -
-        (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w‖ ≤ 0 * (|w.1| + |w.2|) := by
-  have hL : Module.finrank ℝ (LinearMap.range (LinearMap.inl ℝ ℝ ℝ)) = 1 := by
-    rw [LinearMap.finrank_range_of_inj LinearMap.inl_injective, Module.finrank_self]
-  refine DifferentialGeometry.Analysis.exists_bounded_preimage_line (e := 0) _ hL
-    (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ)
-    (fun w => ⟨w.1, rfl⟩) (fun w => |w.1| + |w.2|) (fun t w => ?_) ((1 : ℝ), (0 : ℝ)) (by simp) ?_
-    (by simp)
-  · simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, abs_mul]
-    ring
-  · norm_num [Prod.norm_def]
-
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

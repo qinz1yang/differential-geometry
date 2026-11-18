@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+public import DifferentialGeometry.Geometry.Metric.Family.Gauge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalRegularity
 import all Mathlib.Algebra.Group.Basic
@@ -52,7 +53,7 @@ theorem ricciSharp_family_contMDiffOn_closed
   intro p hp
   congr 1
   symm
-  apply metricGaugeVelocityWithin_eq_ricciSharp_of_hasDerivWithinAt S.base.metric
+  apply DifferentialGeometry.metricGaugeVelocityWithin_eq_ricciSharp_of_hasDerivWithinAt S.base.metric
     (uniqueDiffOn_Icc hcb p.1 hp.1) p.2 ((hg p hp).of_le (by simp))
   intro v w
   simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,

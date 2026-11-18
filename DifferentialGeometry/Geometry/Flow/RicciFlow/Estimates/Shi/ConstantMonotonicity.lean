@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
+public import DifferentialGeometry.Analysis.Estimates.PolynomialAbsorption
 
 @[expose] public section
 
@@ -52,22 +53,6 @@ private theorem sqrt_max_one_le (x : Real) :
     exact le_max_left _ _
   · rw [max_eq_right h]
     exact le_max_right _ _
-
-theorem polynomialAbsorptionBound_mono {a a' b b' c e e' : Real} (hc : 0 < c)
-    (ha : a ≤ a') (hb : b ≤ b') (he : e ≤ e') :
-    Analysis.polynomialAbsorptionBound a b c e ≤ Analysis.polynomialAbsorptionBound a' b' c e' := by
-  have hmono : ∀ u v : Real, u ≤ v → 4 * u / c ≤ 4 * v / c := by
-    intro u v huv
-    exact div_le_div_right_of_nonneg (by linarith) hc.le
-  have hinner : max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) ≤
-      max 1 (max (4 * a' / c) (max (4 * b' / c) (4 * e' / c))) :=
-    max_le_max le_rfl
-      (max_le_max (hmono a a' ha) (max_le_max (hmono b b' hb) (hmono e e' he)))
-  have h0 : (0 : Real) ≤ max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) :=
-    le_trans zero_le_one (le_max_left _ _)
-  unfold Analysis.polynomialAbsorptionBound
-  rw [pow_two, pow_two]
-  exact mul_self_le_mul_self h0 hinner
 
 theorem bernsteinSelfCoupledBound_mono {c C C' A A' B B' Dc Dc' kappa kappa' T T' : Real}
     (hc : 0 < c) (hCC : C ≤ C') (hT : 0 ≤ T) (hTT : T ≤ T')
@@ -412,15 +397,6 @@ theorem shiHigherBernsteinConst_mono_time (d m : ℕ) (Astar : Real) (hA : 0 ≤
     MonotoneOn (fun T => shiHigherBernsteinConst d m T Astar) (Set.Ici 0) := by
   intro θ hθ T hT hθT
   exact shiHigherBernsteinConst_mono d m hθ hθT hA le_rfl
-
-theorem bernsteinMaximumBound_mono {c C C' eps eps' T T' : Real}
-    (hc : 0 < c) (hCC : C ≤ C') (hT : 0 ≤ T) (hTT : T ≤ T')
-    (heps : 0 ≤ eps) (heps' : eps ≤ eps') :
-    bernsteinMaximumBound c C eps T ≤ bernsteinMaximumBound c C' eps' T' := by
-  unfold bernsteinMaximumBound
-  apply polynomialAbsorptionBound_mono hc le_rfl _ hCC
-  exact mul_le_mul (mul_le_mul_of_nonneg_left heps' (by norm_num)) hTT hT
-    (mul_nonneg (by norm_num) (heps.trans heps'))
 
 end ScalarMonotonicity
 

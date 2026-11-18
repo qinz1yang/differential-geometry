@@ -520,4 +520,36 @@ theorem metricRm04Standard_pullback
   rw [connectionRiemannCurvatureField_pullback_pushFwd
     (I := I) g Phi Xs Ys Zs x]
 
+omit [NeZero (Module.finrank ℝ E)] in
+theorem metricRm04_pullback_eval
+    [T2Space M]
+    [T2Space N]
+    [IsManifold I 1 M]
+    [IsManifold I 1 N]
+    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M)
+    (slots : Fin 4 → TangentSpace I x) :
+    metricRm04 (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x slots
+      = metricRm04 (I := I) g (Φ x)
+          (fun q : Fin 4 => mfderiv I I (Φ : M → N) x (slots q)) := by
+  have hLHS : metricRm04 (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x
+        (vec4 (slots 0) (slots 1) (slots 2) (slots 3))
+      = metricRm04StandardAt (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) x
+          (slots 0) (slots 1) (slots 2) (slots 3) := by
+    rw [metricRm04_apply, metricRm04StandardAt_apply]
+  have hRHS : metricRm04 (I := I) g (Φ x)
+        (vec4 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
+          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3)))
+      = metricRm04StandardAt (I := I) g (Φ x)
+          (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
+          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3)) := by
+    rw [metricRm04_apply, metricRm04StandardAt_apply]
+  have hpb := metricRm04Standard_pullback (I := I) g Φ x (slots 0) (slots 1) (slots 2) (slots 3)
+  rw [show vec4 (slots 0) (slots 1) (slots 2) (slots 3) = slots from by
+      funext i; fin_cases i <;> rfl] at hLHS
+  rw [show vec4 (mfderiv I I (Φ : M → N) x (slots 0)) (mfderiv I I (Φ : M → N) x (slots 1))
+          (mfderiv I I (Φ : M → N) x (slots 2)) (mfderiv I I (Φ : M → N) x (slots 3))
+        = (fun q : Fin 4 => mfderiv I I (Φ : M → N) x (slots q)) from by
+      funext i; fin_cases i <;> rfl] at hRHS
+  rw [hLHS, hpb, ← hRHS]
+
 end DifferentialGeometry.Geometry.Curvature

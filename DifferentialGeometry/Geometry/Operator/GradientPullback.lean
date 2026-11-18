@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
@@ -42,6 +43,34 @@ theorem normGradSqFun_pullback
   exact normGradSqFun_comp_of_pullback_inner (g.pullback φ hφ hinj) g
     (hφ.mdifferentiableAt (by simp))
     (SmoothRiemannianMetric.pullback_inner g φ hφ hinj x) hsurj hf
+
+theorem gradientFun_pullback_diffeomorph
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (f : N → ℝ) (y : M)
+    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (Φ y)) :
+    gradientFun (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) (f ∘ (Φ : M → N)) y
+      = (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y).symm
+          (gradientFun (I := I) g f (Φ y)) := by
+  let _ := (inferInstance : (SigmaCompactSpace M))
+  have he : mfderiv I I (Φ : M → N) y
+      = ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y :
+          TangentSpace I y →L[ℝ] TangentSpace I (Φ y))) :=
+    (Φ.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (x := y)).symm
+  apply (metricFlatEquiv (I := I) (Diffeomorph.pullbackMetric (I := I) g Φ) y).injective
+  ext w
+  rw [metricFlatEquiv_apply, metricFlatEquiv_apply, gradientFun_eq, inner_metricSharp,
+    Diffeomorph.pullbackMetric_inner, he, ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearEquiv.apply_symm_apply, gradientFun_eq, inner_metricSharp]
+  change mvfderiv (I := I) (f ∘ (Φ : M → N)) y w =
+    mvfderiv (I := I) f (Φ y)
+      ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y) w)
+  rw [mvfderiv_comp_apply y hf (Φ.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) w]
+  simp only [he]
+  rfl
 
 end
 

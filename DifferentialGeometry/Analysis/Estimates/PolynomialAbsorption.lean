@@ -91,4 +91,20 @@ theorem le_polynomialAbsorptionBound_of_quadratic_le {a b c d z : Real}
   calc z ≤ Z ^ 2 := hgoal
     _ = polynomialAbsorptionBound a b c d := by rw [hZdef, polynomialAbsorptionBound]
 
+theorem polynomialAbsorptionBound_mono {a a' b b' c e e' : Real} (hc : 0 < c)
+    (ha : a ≤ a') (hb : b ≤ b') (he : e ≤ e') :
+    polynomialAbsorptionBound a b c e ≤ polynomialAbsorptionBound a' b' c e' := by
+  have hmono : ∀ u v : Real, u ≤ v → 4 * u / c ≤ 4 * v / c := by
+    intro u v huv
+    exact div_le_div_of_nonneg_right (by linarith) hc.le
+  have hinner : max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) ≤
+      max 1 (max (4 * a' / c) (max (4 * b' / c) (4 * e' / c))) :=
+    max_le_max le_rfl
+      (max_le_max (hmono a a' ha) (max_le_max (hmono b b' hb) (hmono e e' he)))
+  have h0 : (0 : Real) ≤ max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) :=
+    le_trans zero_le_one (le_max_left _ _)
+  unfold polynomialAbsorptionBound
+  rw [pow_two, pow_two]
+  exact mul_self_le_mul_self h0 hinner
+
 end DifferentialGeometry.Analysis

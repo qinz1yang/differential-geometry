@@ -57,4 +57,30 @@ theorem exists_bounded_preimage_of_pairing_bound {V F : Type*} [AddCommGroup V] 
   have h := hlow w (hWmem w w.2)
   rwa [show P w = y from hw] at h
 
+theorem exists_bounded_preimage_line_fst :
+    ∀ v ∈ LinearMap.range (LinearMap.inl ℝ ℝ ℝ), ∃ w : ℝ × ℝ,
+      (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w = v ∧ |w.1| + |w.2| ≤ 2 * ‖v‖ ∧
+      ‖(LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w -
+        (LinearMap.inl ℝ ℝ ℝ ∘ₗ LinearMap.fst ℝ ℝ ℝ) w‖ ≤ 0 * (|w.1| + |w.2|) := by
+  rintro v ⟨x, rfl⟩
+  refine ⟨(x, 0), ?_, ?_, ?_⟩
+  · simp
+  · have hnorm : ‖((x, 0) : ℝ × ℝ)‖ = |x| := by
+      simp [Prod.norm_def, Real.norm_eq_abs]
+    change |x| + |(0 : ℝ)| ≤ 2 * ‖((x, 0) : ℝ × ℝ)‖
+    rw [abs_zero, add_zero, hnorm]
+    nlinarith [abs_nonneg x]
+  · simp
+
+theorem coframe_smul {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (u : H →L[ℝ] E) {R m a : ℝ} (hR : 0 < R)
+    (Tm : Set H) (h : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖u w‖) :
+    ∀ w ∈ Tm, m * ‖w‖ ≤ (a * R) * ‖(R⁻¹ • u) w‖ := by
+  intro w hw
+  rw [smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
+  have hr : a * R * (R⁻¹ * ‖u w‖) = a * ‖u w‖ := by
+    field_simp
+  rw [hr]
+  exact h w hw
+
 end DifferentialGeometry.Analysis

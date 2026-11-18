@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.Pullba
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Geometry.Operator.GradientPullback
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
 @[expose] public section
@@ -96,7 +97,7 @@ theorem lRegularizedAccel_pull
   have hscalar : SP.scalar t = S.scalar t ∘ (Phi : M → N) := by
     funext y
     exact scalar_pullback (I := I) S Phi t y
-  have hgrad := gradientFun_pullback (I := I) g Phi (S.scalar t) x
+  have hgrad := gradientFun_pullback_diffeomorph (I := I) g Phi (S.scalar t) x
     ((scalarSmoothOfSolution (I := I) S t).contMDiffAt.mdifferentiableAt (by simp))
   have hgradMap :
       mfderiv I I (Phi : M → N) x
