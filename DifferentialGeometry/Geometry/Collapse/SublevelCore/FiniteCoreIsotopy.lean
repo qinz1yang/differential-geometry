@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollar
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 
 @[expose] public section
 
@@ -31,87 +32,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [MetricSpace N] [ChartedSpace H N]
-
-omit [FiniteDimensional ℝ E] in
-theorem finite_core_enclosure {M : Type*} [MetricSpace M] [ChartedSpace H M]
-    (j : PartialDiffeomorph I I N M ∞) (q n : N) {R : ℝ} (hnR : dist q n + 3 ≤ R)
-    (hsrc : ball q R ⊆ j.source)
-    (hdistj : ∀ x ∈ ball q R, ∀ y ∈ ball q R, |dist (j x) (j y) - dist x y| < 1 / 10)
-    (hcov : ball (j q) (dist q n + 1) ⊆ (j : N → M) '' ball q R)
-    {η : M → ℝ} {e : ℝ} (he : e < 1 / 40) (hclose : ∀ x, |η x - dist (j n) x| < e)
-    {D : Set N} (hin : closedBall n (1 / 2) ⊆ interior D) (hout : D ⊆ ball n 2) :
-    {x | η x ≤ 1 / 8} ⊆ interior ((j : N → M) '' D) ∧ (j : N → M) '' D ⊆ {x | η x < 3} := by
-  have hqn : 0 ≤ dist q n := dist_nonneg
-  have hRpos : 0 < R := by linarith only [hqn, hnR]
-  have hqR : q ∈ ball q R := mem_ball_self hRpos
-  have hnR' : n ∈ ball q R := by rw [mem_ball, dist_comm]; linarith only [hnR]
-  have hqsrc : q ∈ j.source := hsrc hqR
-  have hnsrc : n ∈ j.source := hsrc hnR'
-  have hDR : D ⊆ ball q R := fun x hx => by
-    have h := hout hx
-    rw [mem_ball] at h ⊢
-    have htri := dist_triangle x n q
-    rw [dist_comm n q] at htri
-    linarith only [h, htri, hnR]
-  let q' : j.source := ⟨q, hqsrc⟩
-  let n' : j.source := ⟨n, hnsrc⟩
-  let j' : j.source → M := fun x => j x
-  let D' : Set j.source := {x | (x : N) ∈ D}
-  have hj' : IsOpenMap j' := by
-    intro U hU
-    have hval : IsOpen ((fun x : j.source => (x : N)) '' U) :=
-      j.open_source.isOpenMap_subtype_val U hU
-    have hsub : ((fun x : j.source => (x : N)) '' U) ⊆ j.source := by
-      rintro x ⟨y, hy, rfl⟩
-      exact y.2
-    have hIm := j.toOpenPartialHomeomorph.isOpen_image_of_subset_source hval hsub
-    have hEq : j.toOpenPartialHomeomorph '' ((fun x : j.source => (x : N)) '' U) =
-        j' '' U := by
-      ext y
-      constructor
-      · rintro ⟨x, ⟨z, hz, rfl⟩, hxz⟩
-        exact ⟨z, hz, by simpa [j'] using hxz⟩
-      · rintro ⟨z, hz, rfl⟩
-        exact ⟨(z : N), ⟨z, hz, rfl⟩, by simp [j']⟩
-    rw [hEq] at hIm
-    exact hIm
-  have hdist' : ∀ x ∈ ball q' R, ∀ y ∈ ball q' R,
-      |dist (j' x) (j' y) - dist x y| < 1 / 10 := by
-    intro x hx y hy
-    exact hdistj x (by simpa [Subtype.dist_eq, q'] using hx)
-      y (by simpa [Subtype.dist_eq, q'] using hy)
-  have hcov' : ball (j' q') (dist q' n' + 1) ⊆ j' '' ball q' R := by
-    intro y hy
-    have hyN : y ∈ ball (j q) (dist q n + 1) := by
-      simpa [Subtype.dist_eq, j', q', n'] using hy
-    obtain ⟨x, hxR, hjx⟩ := hcov hyN
-    exact ⟨⟨x, hsrc hxR⟩, by simpa [Subtype.dist_eq, q'] using hxR,
-      by simpa [j'] using hjx⟩
-  have hin' : closedBall n' (1 / 2) ⊆ interior D' := by
-    intro x hx
-    have hxN : (x : N) ∈ closedBall n (1 / 2) := by
-      simpa [Subtype.dist_eq, n'] using hx
-    have hxint : (x : N) ∈ interior D := hin hxN
-    have hpre : (fun y : j.source => (y : N)) ⁻¹' interior D = interior D' :=
-      j.open_source.isOpenMap_subtype_val.preimage_interior_eq_interior_preimage
-        continuous_subtype_val D
-    rw [← hpre]
-    exact hxint
-  have hout' : D' ⊆ ball n' 2 := by
-    intro x hx
-    simpa [Subtype.dist_eq, n'] using hout hx
-  have himg : j' '' D' = j '' D := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨x, hx, rfl⟩
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, hsrc (hDR hx)⟩, hx, rfl⟩
-  have hmain := DifferentialGeometry.Geometry.sublevel_subset_interior_image_of_distortion
-    j' hj' (by simpa [Subtype.dist_eq, q', n'] using hnR) hdist' hcov' he
-    (by simpa [j', n'] using hclose) hin' hout'
-  rw [himg] at hmain
-  exact hmain
 
 variable [I.Boundaryless] [IsManifold I ∞ N] [NeZero (Module.finrank ℝ E)]
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -195,7 +115,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
   have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
   have : ProperSpace (M i) := Manifold.properSpace_of_isRiemannianManifold I
   have hsrcball : ball q R ⊆ (j i).source := ball_subset_closedBall.trans hsrcR
-  obtain ⟨hAD, hDb⟩ := finite_core_enclosure (η := η i) (e := e i) (D := D)
+  obtain ⟨hAD, hDb⟩ := DifferentialGeometry.Geometry.FiniteSoul.finite_core_sublevel_enclosure (η := η i) (e := e i) (D := D)
     (j i) q n le_rfl hsrcball hdistR hcovR he hclose hin hout
   have hDR : D ⊆ ball q R := fun x hx => by
     have h := hout hx

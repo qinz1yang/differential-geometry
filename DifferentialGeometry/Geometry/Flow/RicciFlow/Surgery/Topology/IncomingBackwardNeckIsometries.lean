@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Geometry.Neck.NormalizedNeckDatum
+public import DifferentialGeometry.Geometry.Neck.BufferedRotation
+public import DifferentialGeometry.Geometry.Neck.Orientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
 public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension

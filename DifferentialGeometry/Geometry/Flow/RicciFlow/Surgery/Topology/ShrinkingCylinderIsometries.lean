@@ -63,11 +63,6 @@ theorem pullbackMetricCross_shrinkingCylinderMetric_bufferedCylinderRotation
   rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
   exact pullback_shrinkingCylinderMetric_bufferedCylinderRotation δ e t
 
-theorem image_bufferedCylinderRotation_neckClosedTest
-    (δ : ℝ) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) :
-    bufferedCylinderRotation δ e '' neckClosedTest δ = neckClosedTest δ :=
-  image_bufferedCylinderRotation_controlledCylinder δ e
-
 theorem pullback_shrinkingCylinderMetric_bufferedCylinderOrientation
     (δ σ : ℝ) (hσ : σ ^ 2 = 1) (t : Set.Iio (1 : ℝ)) :
     Diffeomorph.pullbackMetric ((shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ))
@@ -88,10 +83,5 @@ theorem pullbackMetricCross_shrinkingCylinderMetric_bufferedCylinderOrientation
         (shrinkingCylinderMetric t).restrictOpen (bufferedCylinder δ) := by
   rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
   exact pullback_shrinkingCylinderMetric_bufferedCylinderOrientation δ σ hσ t
-
-theorem image_bufferedCylinderOrientation_neckClosedTest
-    (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
-    bufferedCylinderOrientation δ σ hσ '' neckClosedTest δ = neckClosedTest δ :=
-  image_bufferedCylinderOrientation_controlledCylinder δ σ hσ
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

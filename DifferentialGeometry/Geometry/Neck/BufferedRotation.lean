@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
@@ -146,5 +147,10 @@ theorem image_bufferedCylinderRotation_height (δ : ℝ) (e : BufferedRotation.E
     change ((bufferedCylinderRotation δ e).symm q).val.2 ∈ S
     rw [bufferedCylinderRotation_symm_apply]
     exact hq
+
+theorem image_bufferedCylinderRotation_neckClosedTest
+    (δ : ℝ) (e : BufferedRotation.E3 ≃ₗᵢ[ℝ] BufferedRotation.E3) :
+    bufferedCylinderRotation δ e '' DifferentialGeometry.RicciFlow.Surgery.Topology.neckClosedTest δ = DifferentialGeometry.RicciFlow.Surgery.Topology.neckClosedTest δ :=
+  image_bufferedCylinderRotation_controlledCylinder δ e
 
 end DifferentialGeometry.Geometry.Neck

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
@@ -292,4 +293,10 @@ theorem oriented_map_of_retainedSide_false (d : normalizedDatum g x₀ δ k)
   simp only [bufferedCylinderOrientation_apply, retainedSign, hside, Bool.false_eq_true, ↓reduceIte]
 
 end normalizedDatum
+
+theorem image_bufferedCylinderOrientation_neckClosedTest
+    (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
+    bufferedCylinderOrientation δ σ hσ '' DifferentialGeometry.RicciFlow.Surgery.Topology.neckClosedTest δ = DifferentialGeometry.RicciFlow.Surgery.Topology.neckClosedTest δ :=
+  image_bufferedCylinderOrientation_controlledCylinder δ σ hσ
+
 end DifferentialGeometry.Geometry.Neck
