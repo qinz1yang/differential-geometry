@@ -344,7 +344,7 @@ theorem eventually_nonempty_localChartFamily
     have hpA : j ∈ closure
         {y | @isEdgePoint.{u, 0} (X i) ((mX i).rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'} :=
       by
-      obtain ⟨_, _, _, _, _, hmem, _⟩ := exists_physical_coarse_border_chart (X := X i)
+      obtain ⟨_, _, _, _, _, hmem, _⟩ := exists_coarse_border_chart_of_isEdgePoint (X := X i)
         (Λ := Real.toNNReal Λ) hρlip hρpos hΔ1 hτ hτsmall
         (by rw [Real.coe_toNNReal _ hΛ.le]; exact hΛ44)
         (by rw [Real.coe_toNNReal _ hΛ.le]; exact hend) hb'd hs'd hb'e hs'e hsb' hss' hbs j

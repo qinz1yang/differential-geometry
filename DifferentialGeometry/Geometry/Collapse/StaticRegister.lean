@@ -272,9 +272,6 @@ structure ClosedRegister (D : ClosedEarlyData) (T : ClosedThresholds D) where
   stage : ClosedStage D
   later : ClosedLater D T stage
 
-theorem exists_pos_lt {b : ℝ} (hb : 0 < b) : ∃ x, 0 < x ∧ x < b :=
-  ⟨b / 2, half_pos hb, half_lt_self hb⟩
-
 theorem closedC₃Bound_pos (D : ClosedEarlyData) : 0 < closedC₃Bound D := by
   have := D.P_pos
   unfold closedC₃Bound closedAdjustTolerance
@@ -310,12 +307,12 @@ theorem exists_closed_stage_step (D : ClosedEarlyData) (j : Fin 3) {c : ℝ} (hc
     ((D.Ξ_tendsto j).eventually (gt_mem_nhds (closedAccuracyBound_pos D hc))).and
       (Ioo_mem_nhdsGT (by positivity))
   obtain ⟨Γ, hΞ, hΓ⟩ := hev.exists
-  obtain ⟨Sig, hSig, hSigl⟩ := exists_pos_lt (closedSigmaBound_pos D j hΓ.1)
-  obtain ⟨e, he, hel⟩ := exists_pos_lt (closedErrorBound_pos D hΓ.1 hSig)
+  obtain ⟨Sig, hSig, hSigl⟩ := exists_between (closedSigmaBound_pos D j hΓ.1)
+  obtain ⟨e, he, hel⟩ := exists_between (closedErrorBound_pos D hΓ.1 hSig)
   exact ⟨Γ, Sig, e, hΓ.1, hΓ.2.le, hΞ, hSig, hSigl, he, hel⟩
 
 theorem exists_closedStage (D : ClosedEarlyData) : Nonempty (ClosedStage D) := by
-  obtain ⟨c₃, hc₃, hc₃l⟩ := exists_pos_lt (closedC₃Bound_pos D)
+  obtain ⟨c₃, hc₃, hc₃l⟩ := exists_between (closedC₃Bound_pos D)
   obtain ⟨Γ₃, S₃, e₃, hΓ₃, hΓ₃c, hΞ₃, hS₃, hS₃l, he₃, he₃l⟩ := exists_closed_stage_step D 2 hc₃
   have hc₂ := closedNextTargetBound_pos D hc₃ hS₃
   obtain ⟨Γ₂, S₂, e₂, hΓ₂, hΓ₂c, hΞ₂, hS₂, hS₂l, he₂, he₂l⟩ := exists_closed_stage_step D 1 hc₂
@@ -337,19 +334,19 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
     Nonempty (ClosedLater D T st) := by
   have hC := D.C_pos
   have he := st.e_pos
-  obtain ⟨θs, hθs, hθsl⟩ := exists_pos_lt (show 0 < st.e 2 / (10 * D.C 2) by
+  obtain ⟨θs, hθs, hθsl⟩ := exists_between (show 0 < st.e 2 / (10 * D.C 2) by
     have := hC 2; have := he 2; positivity)
-  obtain ⟨θe, hθe, hθel⟩ := exists_pos_lt (show 0 < min (st.e 1 / (10 * D.C 1)) (1 / 100) by
+  obtain ⟨θe, hθe, hθel⟩ := exists_between (show 0 < min (st.e 1 / (10 * D.C 1)) (1 / 100) by
     have := hC 1; have := he 1; exact lt_min (by positivity) (by norm_num))
-  obtain ⟨θ₂, hθ₂, hθ₂l⟩ := exists_pos_lt (show 0 < st.e 0 / (100 * D.C 0 ^ 2) by
+  obtain ⟨θ₂, hθ₂, hθ₂l⟩ := exists_between (show 0 < st.e 0 / (100 * D.C 0 ^ 2) by
     have := hC 0; have := he 0; positivity)
   have hcu := T.circleUp_pos st θs θe θ₂
-  obtain ⟨γ, hγ, hγl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 12 by positivity) hcu)
-  obtain ⟨E, hE, hEl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
-  obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
+  obtain ⟨γ, hγ, hγl⟩ := exists_between (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 12 by positivity) hcu)
+  obtain ⟨E, hE, hEl⟩ := exists_between (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
+  obtain ⟨δ, hδ, hδl⟩ := exists_between (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   let ci : ClosedCircleRequests := ⟨θs, θe, θ₂, γ, E, δ⟩
-  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.beta3UpperBound_pos
-  obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt
+  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_between T.beta3UpperBound_pos
+  obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_between
     (lt_min (T.β₂Up_pos st ci β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨Δ, hΔ⟩ := exists_gt_max (max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)))
   have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans hΔ.le)
@@ -357,20 +354,20 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
   have heu := T.errorsUp_pos st ci ex
   have hsu := T.sectionUp_pos st ci ex
   have hLpos : 0 < closedLongLength ex := by unfold closedLongLength; positivity
-  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt
+  obtain ⟨qe, hqe, hqel⟩ := exists_between
     (lt_min (lt_min (show 0 < θe ^ 2 / 10 ^ 8 by positivity)
       (show 0 < 1 / (1000 * closedLongLength ex) by positivity)) heu)
-  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt (lt_min (show 0 < θe / 100 by positivity) heu)
-  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
-  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
-  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt
+  obtain ⟨ve, hve, hvel⟩ := exists_between (lt_min (show 0 < θe / 100 by positivity) heu)
+  obtain ⟨e₀, he₀, he₀l⟩ := exists_between (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
+  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_between (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
+  obtain ⟨τ, hτ, hτl⟩ := exists_between
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
-  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
+  obtain ⟨μ, hμ, hμl⟩ := exists_between (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   have hW := T.borderParameterBound_pos st ci ex
-  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  obtain ⟨s, hs, hsl⟩ := exists_pos_lt
+  obtain ⟨b', hb', hb'l⟩ := exists_between (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
+  obtain ⟨s', hs', hs'l⟩ := exists_between (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
+  obtain ⟨s, hs, hsl⟩ := exists_between
     (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
       (T.endpointUp_pos st ci ex))
   let er : ClosedErrors := ⟨qe, ve, e₀, ε₀, τ, μ, b', s', s⟩
@@ -384,7 +381,7 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
     rw [hCρ]
     unfold closedScaleConstant
     positivity
-  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt (show 0 < min (T.scaleUp st ci ex er)
+  obtain ⟨Λ, hΛ, hΛl⟩ := exists_between (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
         (min (1 / 10 ^ 6 / (Cρ * Δ)) (min (st.e 0 / (1000 * D.C 0) / Δ)
           (min (1 / (100 * (2 * 10 ^ 6) * Δ)) (s' / (10 ^ 8 * Δ ^ 2))))))) by
@@ -393,12 +390,12 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
       (lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity) (by positivity)))))))
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
-  obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
+  obtain ⟨w, hw, hwl⟩ := exists_between (lt_min (T.wUp_pos st ci ex er Λ)
     (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
-  obtain ⟨b, hb, hbl⟩ := exists_pos_lt
+  obtain ⟨b, hb, hbl⟩ := exists_between
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
-  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt (lt_min (T.β₁Up_pos st ci ex er sc b) hβ₂)
+  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_between (lt_min (T.β₁Up_pos st ci ex er sc b) hβ₂)
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
   let sp : ClosedSplittings := ⟨b, β₁, T₀, T.splittingUpperScale st ci ex er sc b β₁ T₀⟩
   obtain ⟨α₀, hα₀⟩ := (tendsto_atTop.mp T.H_tendsto (400 * sp.V + 1)).exists_forall_of_atTop

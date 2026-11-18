@@ -33,7 +33,7 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
   set γc := la₀.circle.γc
   have hγc : 0 < γc := la₀.γc_pos
   have hcu := T.circleUp_pos st β₃ θs θe θ₂
-  obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt
+  obtain ⟨βc, hβc, hβcl⟩ := exists_between
     (lt_min (lt_min (div_pos hγc (by norm_num : (0 : ℝ) < 1000)) hcu)
       (div_pos hβ₂ (by norm_num : (0 : ℝ) < 3)))
   let ci : ClosedCircleParameters := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
@@ -50,32 +50,32 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
       (T.errorsUp st ci ex) :=
     lt_min (lt_min (div_pos (pow_pos hθe 2) (by norm_num))
       (div_pos one_pos (mul_pos (by norm_num) hLpos))) heu
-  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt hqb
-  obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt hqb
-  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt (lt_min (div_pos hθe (by norm_num : (0 : ℝ) < 100)) heu)
-  obtain ⟨ε, hε, hεl⟩ := exists_pos_lt heu
-  obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt heu
-  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt
+  obtain ⟨qe, hqe, hqel⟩ := exists_between hqb
+  obtain ⟨qs, hqs, hqsl⟩ := exists_between hqb
+  obtain ⟨ve, hve, hvel⟩ := exists_between (lt_min (div_pos hθe (by norm_num : (0 : ℝ) < 100)) heu)
+  obtain ⟨ε, hε, hεl⟩ := exists_between heu
+  obtain ⟨ζ, hζ, hζl⟩ := exists_between heu
+  obtain ⟨e₀, he₀, he₀l⟩ := exists_between
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
-  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
+  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_between (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
   let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
-  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt
+  obtain ⟨τ, hτ, hτl⟩ := exists_between
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (div_pos hβ₂ (mul_pos (by norm_num : (0 : ℝ) < 4) hΔpos)))
-  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt
+  obtain ⟨μ, hμ, hμl⟩ := exists_between
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.coarseBorderBound_pos st ci ex co bd
-  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt
+  obtain ⟨b', hb', hb'l⟩ := exists_between
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt
+  obtain ⟨s', hs', hs'l⟩ := exists_between
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   let wk : ClosedWeak := ⟨b', s'⟩
-  obtain ⟨s, hs, hsl⟩ := exists_pos_lt
+  obtain ⟨s, hs, hsl⟩ := exists_between
     (lt_min (mul_pos (by norm_num : (0 : ℝ) < 1 / 10 ^ 5) (lt_min hb' hs'))
       (T.endpointUp_pos st ci ex co bd wk))
-  obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt
+  obtain ⟨σ, hσ, hσl⟩ := exists_between
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
   let er : ClosedErrorParameters := ⟨co, bd, wk, s, σ⟩
   set Cρ := closedStaticScaleConstant D T st with hCρ
@@ -93,7 +93,7 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
       add_pos_of_pos_of_nonneg (add_pos one_pos hb)
         (div_nonneg (mul_nonneg hN hc) (le_of_lt hS))
     exact mul_pos (mul_pos (by norm_num) h1) h2
-  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt (show 0 < min (T.scaleUp st ci ex er)
+  obtain ⟨Λ, hΛ, hΛl⟩ := exists_between (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
         (min (1 / 10 ^ 6 / (Cρ * Δ)) (min (st.e 0 / (1000 * D.C 0) / Δ)
           (min (1 / (100 * (2 * 10 ^ 6) * Δ)) (s' / (10 ^ 8 * Δ ^ 2))))))) by
@@ -105,12 +105,12 @@ theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {
         (div_pos hs' (mul_pos (by norm_num) (pow_pos hΔpos 2)))))))))
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
-  obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
+  obtain ⟨w, hw, hwl⟩ := exists_between (lt_min (T.wUp_pos st ci ex er Λ)
     (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
-  obtain ⟨b, hb, hbl⟩ := exists_pos_lt
+  obtain ⟨b, hb, hbl⟩ := exists_between
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
-  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt
+  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_between
     (lt_min (T.β₁Up_pos st ci ex er sc b) (lt_min hβ₂ hζ))
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
   let sp : ClosedSplittings := ⟨b, β₁, T₀, T.volumeScale st ci ex er sc b β₁ T₀⟩

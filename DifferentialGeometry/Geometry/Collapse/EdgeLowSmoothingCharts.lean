@@ -297,7 +297,7 @@ theorem exists_edgeCharts_at_edge_points_with_low_collar_smoothing {β γ : ℝ}
     E H I M g hEnorm ρ hρpos J hJ hJE hsec hsecb hρ hρs
   refine ⟨F, hF0, hFL, fun p hp => ⟨(hcent p hp).1, ?_⟩⟩
   have hr : 0 < ρ p := hρpos p
-  have hpA : p ∈ A := (exists_physical_coarse_border_chart hρ hρpos hΔ1 hτ hτsmall hscale hend
+  have hpA : p ∈ A := (exists_coarse_border_chart_of_isEdgePoint hρ hρpos hΔ1 hτ hτsmall hscale hend
     hb'domain hs'domain hb'error hs'error hsb' hss' hbs p (hJE p hp)).choose_spec.2.2.2.2.1
   have hL := (hcent p hp).2.1
   obtain ⟨Y, mY, q, Fp, Qn, hQn, hQprops, hcl⟩ := (hcent p hp).2.2

@@ -198,23 +198,23 @@ theorem exists_closedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseTh
     (st : ClosedStage D) : Nonempty (ClosedRegisterChoices D T st) := by
   have hC := D.C_pos
   have he := st.e_pos
-  obtain ⟨θs, hθs, hθsl⟩ := exists_pos_lt (show 0 < st.e 2 / (10 * D.C 2) by
+  obtain ⟨θs, hθs, hθsl⟩ := exists_between (show 0 < st.e 2 / (10 * D.C 2) by
     have := hC 2; have := he 2; positivity)
-  obtain ⟨θe, hθe, hθel⟩ := exists_pos_lt
+  obtain ⟨θe, hθe, hθel⟩ := exists_between
     (show 0 < min (st.e 1 / (10 * D.C 1)) (1 / 100) by
       have := hC 1; have := he 1; exact lt_min (by positivity) (by norm_num))
-  obtain ⟨θ₂, hθ₂, hθ₂l⟩ := exists_pos_lt (show 0 < st.e 0 / (100 * D.C 0 ^ 2) by
+  obtain ⟨θ₂, hθ₂, hθ₂l⟩ := exists_between (show 0 < st.e 0 / (100 * D.C 0 ^ 2) by
     have := hC 0; have := he 0; positivity)
   have hcu := T.circleUp_pos st θs θe θ₂
-  obtain ⟨γ, hγ, hγl⟩ := exists_pos_lt
+  obtain ⟨γ, hγ, hγl⟩ := exists_between
     (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 12 by positivity) hcu)
-  obtain ⟨E, hE, hEl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
-  obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
-  obtain ⟨γc, hγc, hγcl⟩ := exists_pos_lt hcu
-  obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt (lt_min (show 0 < γc / 1000 by positivity) hcu)
+  obtain ⟨E, hE, hEl⟩ := exists_between (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
+  obtain ⟨δ, hδ, hδl⟩ := exists_between (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
+  obtain ⟨γc, hγc, hγcl⟩ := exists_between hcu
+  obtain ⟨βc, hβc, hβcl⟩ := exists_between (lt_min (show 0 < γc / 1000 by positivity) hcu)
   let ci : ClosedCircleParameters := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
-  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.threeSplittingExclusionBound_pos
-  obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt
+  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_between T.threeSplittingExclusionBound_pos
+  obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_between
     (lt_min (T.β₂Up_pos st ci β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨Δ, hΔ⟩ : ∃ x, max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)) < x :=
     ⟨_, lt_add_one _⟩
@@ -225,32 +225,32 @@ theorem exists_closedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseTh
   have hqb : 0 < min (min (θe ^ 2 / 10 ^ 8) (1 / (1000 * closedLongLength ex)))
       (T.errorsUp st ci ex) :=
     lt_min (lt_min (by positivity) (by positivity)) heu
-  obtain ⟨qe, hqe, hqel⟩ := exists_pos_lt hqb
-  obtain ⟨qs, hqs, hqsl⟩ := exists_pos_lt hqb
-  obtain ⟨ve, hve, hvel⟩ := exists_pos_lt (lt_min (show 0 < θe / 100 by positivity) heu)
-  obtain ⟨ε, hε, hεl⟩ := exists_pos_lt heu
-  obtain ⟨ζ, hζ, hζl⟩ := exists_pos_lt heu
-  obtain ⟨e₀, he₀, he₀l⟩ := exists_pos_lt
+  obtain ⟨qe, hqe, hqel⟩ := exists_between hqb
+  obtain ⟨qs, hqs, hqsl⟩ := exists_between hqb
+  obtain ⟨ve, hve, hvel⟩ := exists_between (lt_min (show 0 < θe / 100 by positivity) heu)
+  obtain ⟨ε, hε, hεl⟩ := exists_between heu
+  obtain ⟨ζ, hζ, hζl⟩ := exists_between heu
+  obtain ⟨e₀, he₀, he₀l⟩ := exists_between
     (lt_min (show (0 : ℝ) < 1 / 1000 by norm_num) heu)
-  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_pos_lt (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
+  obtain ⟨ε₀, hε₀, hε₀l⟩ := exists_between (lt_min (show (0 : ℝ) < 1 / 100 by norm_num) heu)
   let co : ClosedCoordErrors := ⟨qe, qs, ve, ε, ζ, e₀, ε₀⟩
   have hsu := T.sectionUp_pos st ci ex co
-  obtain ⟨τ, hτ, hτl⟩ := exists_pos_lt
+  obtain ⟨τ, hτ, hτl⟩ := exists_between
     (lt_min (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
       (show 0 < β₂ / (4 * Δ) by positivity))
-  obtain ⟨μ, hμ, hμl⟩ := exists_pos_lt
+  obtain ⟨μ, hμ, hμl⟩ := exists_between
     (lt_min (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num) hsu)
   let bd : ClosedBorder := ⟨τ, μ⟩
   have hW := T.coarseBorderBound_pos st ci ex co bd
-  obtain ⟨b', hb', hb'l⟩ := exists_pos_lt
+  obtain ⟨b', hb', hb'l⟩ := exists_between
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
-  obtain ⟨s', hs', hs'l⟩ := exists_pos_lt
+  obtain ⟨s', hs', hs'l⟩ := exists_between
     (lt_min hW (show (0 : ℝ) < 1 / 10 ^ 8 by norm_num))
   let wk : ClosedWeak := ⟨b', s'⟩
-  obtain ⟨s, hs, hsl⟩ := exists_pos_lt
+  obtain ⟨s, hs, hsl⟩ := exists_between
     (lt_min (show 0 < 1 / 10 ^ 5 * min b' s' by have := lt_min hb' hs'; positivity)
       (T.endpointUp_pos st ci ex co bd wk))
-  obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt
+  obtain ⟨σ, hσ, hσl⟩ := exists_between
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
   let er : ClosedErrorParameters := ⟨co, bd, wk, s, σ⟩
   set Cρ := closedCollapseScaleConstant D T st with hCρ
@@ -263,7 +263,7 @@ theorem exists_closedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseTh
     rw [hCρ]
     unfold closedCollapseScaleConstant
     positivity
-  obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt (show 0 < min (T.scaleUp st ci ex er)
+  obtain ⟨Λ, hΛ, hΛl⟩ := exists_between (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
         (min (1 / 10 ^ 6 / (Cρ * Δ)) (min (st.e 0 / (1000 * D.C 0) / Δ)
           (min (1 / (100 * (2 * 10 ^ 6) * Δ)) (s' / (10 ^ 8 * Δ ^ 2))))))) by
@@ -272,12 +272,12 @@ theorem exists_closedRegisterChoices (D : ClosedEarlyData) (T : ClosedCollapseTh
       (lt_min (by positivity) (lt_min (by positivity) (lt_min (by positivity) (by positivity)))))))
   simp only [lt_min_iff] at hΛl
   obtain ⟨hΛ1, hΛ2, hΛ3, hΛ4, hΛ5, hΛ6, hΛ7⟩ := hΛl
-  obtain ⟨w, hw, hwl⟩ := exists_pos_lt (lt_min (T.wUp_pos st ci ex er Λ)
+  obtain ⟨w, hw, hwl⟩ := exists_between (lt_min (T.wUp_pos st ci ex er Λ)
     (show 0 < Riemannian.euclideanThreeUnitBallVolume by unfold Riemannian.euclideanThreeUnitBallVolume; positivity))
   let sc : ClosedScales := ⟨Λ, w⟩
-  obtain ⟨b, hb, hbl⟩ := exists_pos_lt
+  obtain ⟨b, hb, hbl⟩ := exists_between
     (lt_min (T.splitUp_pos st ci ex er sc) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
-  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_pos_lt
+  obtain ⟨β₁, hβ₁, hβ₁l⟩ := exists_between
     (lt_min (T.β₁Up_pos st ci ex er sc b) (lt_min hβ₂ hζ))
   let T₀ := max (1600 * closedLongLength ex) (T.T₀Low st ci ex er sc b β₁)
   let sp : ClosedSplittings := ⟨b, β₁, T₀, T.volumeScale st ci ex er sc b β₁ T₀⟩

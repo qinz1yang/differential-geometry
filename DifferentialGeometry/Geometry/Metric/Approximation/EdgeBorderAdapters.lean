@@ -126,4 +126,102 @@ theorem coarse_border_of_physical_lipschitz_scale {p : X} {q : Y} {C b s : ℝ} 
   rw [hE] at h
   exact h
 
+theorem exists_coarse_border_chart_of_isEdgePoint {Δ τ b s b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x)
+    (hΔ : 1 ≤ Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000)
+    (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
+    (hend : (Λ : ℝ) < s' / (100000000 * Δ ^ 2))
+    (hb'domain : b' < 1 / (1000000 * Δ)) (hs'domain : s' < 1 / (1000000 * Δ))
+    (hb'error : b' < τ * Δ / 1000000000) (hs'error : s' < τ * Δ / 1000000000)
+    (hsb' : s < b' / 100000) (hss' : s < s' / 100000) (hbs : b < s / 100000) (p : X)
+    (hp : @isEdgePoint.{u, v} X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s) :
+    ∃ Q : X → WithLp 2 (ℝ × ℝ), Q p = 0 ∧
+      (∀ x ∈ ball p (200 * (Δ * ρ p)), ∀ y ∈ ball p (200 * (Δ * ρ p)),
+        |dist (Q x) (Q y) - dist x y| ≤ τ * (Δ * ρ p)) ∧
+      (∀ x ∈ ball p (200 * (Δ * ρ p)), 0 ≤ (Q x).snd) ∧
+      (∀ z : WithLp 2 (ℝ × ℝ), |z.fst| ≤ 100 * (Δ * ρ p) →
+        z.snd ∈ Icc 0 (100 * (Δ * ρ p)) →
+          ∃ x ∈ ball p (200 * (Δ * ρ p)), dist (Q x) z ≤ τ * (Δ * ρ p)) ∧
+      p ∈ closure {x | @isEdgePoint.{u, v} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x)))
+        x Δ b' s'} ∧
+      (∀ a ∈ closure {x | @isEdgePoint.{u, v} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x)))
+          x Δ b' s'} ∩ ball p (190 * (Δ * ρ p)), (Q a).snd ≤ τ * (Δ * ρ p)) ∧
+      (∀ t : ℝ, |t| ≤ 100 * (Δ * ρ p) →
+        ∃ a ∈ closure {x | @isEdgePoint.{u, v} X (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x)))
+          x Δ b' s'} ∩ ball p (190 * (Δ * ρ p)),
+          dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) := by
+  obtain ⟨Y, mY, q, C, hC, hCΔ, ⟨F⟩, ⟨G⟩⟩ := hp
+  obtain ⟨-, hpA, hS0, hSnn, hSd, hSc, hSb, hSbc⟩ :=
+    coarse_border_of_physical_lipschitz_scale (X := X) (Y := Y) (hC := hC) hρ hρpos F G hΔ hτ hτsmall
+      hscale hend hb'domain hs'domain hb'error hs'error hsb' hss' hbs hCΔ.le
+  have hc : 0 < ρ p := hρpos p
+  have hball : ∀ r : ℝ, ∀ x : X,
+      x ∈ @ball X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace p r ↔
+        x ∈ ball p (r * (ρ p)) := by
+    intro r x
+    change (ρ p)⁻¹ * dist x p < r ↔ dist x p < r * (ρ p)
+    rw [← div_eq_inv_mul, div_lt_iff₀ hc]
+  let S : X → WithLp 2 (ℝ × ℝ) :=
+    letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+    F.stripMap G
+  have hcnorm : ‖(ρ p)‖ = (ρ p) := Real.norm_of_nonneg hc.le
+  refine ⟨fun x => (ρ p) • S x, ?_, ?_, ?_, ?_, hpA, ?_, ?_⟩
+  · change (ρ p) • S p = 0
+    rw [show S p = 0 from hS0, smul_zero]
+  · intro x hx y hy
+    have hx' : x ∈ @ball X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace p
+        (200 * Δ) := (hball _ x).mpr (by rwa [mul_assoc])
+    have hy' : y ∈ @ball X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace p
+        (200 * Δ) := (hball _ y).mpr (by rwa [mul_assoc])
+    have h : |dist (S x) (S y) - (ρ p)⁻¹ * dist x y| ≤ τ * Δ := hSd x hx' y hy'
+    rw [dist_smul₀, hcnorm]
+    have hxy : dist x y = (ρ p) * ((ρ p)⁻¹ * dist x y) := by field_simp
+    rw [hxy, ← mul_sub, abs_mul, abs_of_pos hc]
+    calc (ρ p) * |dist (S x) (S y) - (ρ p)⁻¹ * dist x y| ≤ (ρ p) * (τ * Δ) :=
+          mul_le_mul_of_nonneg_left h hc.le
+      _ = τ * (Δ * (ρ p)) := by ring
+  · intro x _
+    change 0 ≤ ((ρ p) • S x).snd
+    rw [WithLp.smul_snd, smul_eq_mul]
+    exact mul_nonneg hc.le (hSnn x)
+  · intro z hz1 hz2
+    have hz1' : |((ρ p)⁻¹ • z).fst| ≤ 100 * Δ := by
+      rw [WithLp.smul_fst, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.mpr hc), ← div_eq_inv_mul,
+        div_le_iff₀ hc]
+      linarith
+    have hz2' : ((ρ p)⁻¹ • z).snd ∈ Icc 0 (100 * Δ) := by
+      rw [WithLp.smul_snd, smul_eq_mul]
+      refine ⟨mul_nonneg (inv_nonneg.mpr hc.le) hz2.1, ?_⟩
+      rw [← div_eq_inv_mul, div_le_iff₀ hc]
+      linarith [hz2.2]
+    obtain ⟨x, hx, hxz⟩ := hSc ((ρ p)⁻¹ • z) hz1' hz2'
+    refine ⟨x, by rw [← mul_assoc]; exact (hball _ x).mp hx, ?_⟩
+    have hzz : z = (ρ p) • ((ρ p)⁻¹ • z) := by rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul]
+    change dist ((ρ p) • S x) z ≤ τ * (Δ * (ρ p))
+    rw [hzz, dist_smul₀, hcnorm]
+    have h2 : (ρ p) * dist (S x) ((ρ p)⁻¹ • z) ≤ (ρ p) * (τ * Δ) := mul_le_mul_of_nonneg_left hxz.le hc.le
+    linarith
+  · rintro a ⟨haA, ha⟩
+    have ha' : a ∈ @ball X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).toPseudoMetricSpace p
+        (190 * Δ) := (hball _ a).mpr (by rwa [mul_assoc])
+    have h : (S a).snd ≤ τ * Δ := hSb a ⟨haA, ha'⟩
+    change ((ρ p) • S a).snd ≤ τ * (Δ * (ρ p))
+    rw [WithLp.smul_snd, smul_eq_mul]
+    have h2 := mul_le_mul_of_nonneg_left h hc.le
+    linarith
+  · intro t ht
+    have ht' : |t / (ρ p)| ≤ 100 * Δ := by
+      rw [abs_div, abs_of_pos hc, div_le_iff₀ hc]
+      linarith
+    obtain ⟨y0, ⟨hy0E, hy0⟩, hy0t⟩ := hSbc (t / (ρ p)) ht'
+    refine ⟨y0, ⟨subset_closure hy0E, by rw [← mul_assoc]; exact (hball _ y0).mp hy0⟩, ?_⟩
+    have htt : (WithLp.toLp 2 (t, (0 : ℝ)) : WithLp 2 (ℝ × ℝ)) =
+        (ρ p) • WithLp.toLp 2 (t / (ρ p), (0 : ℝ)) := by
+      rw [← WithLp.toLp_smul, Prod.smul_mk, smul_eq_mul, smul_zero, mul_div_cancel₀ t hc.ne']
+    have hy0t' : dist (S y0) (WithLp.toLp 2 (t / (ρ p), (0 : ℝ))) ≤ τ * Δ := le_of_lt hy0t
+    change dist ((ρ p) • S y0) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * (ρ p))
+    rw [htt, dist_smul₀, hcnorm]
+    have h2 := mul_le_mul_of_nonneg_left hy0t' hc.le
+    linarith
+
 end DifferentialGeometry.MetricGeometry
