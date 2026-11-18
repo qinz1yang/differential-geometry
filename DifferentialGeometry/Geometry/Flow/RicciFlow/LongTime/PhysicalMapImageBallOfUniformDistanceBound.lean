@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.FirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricLowerBoundBallImage
 
@@ -333,7 +334,7 @@ theorem eventually_not_mem_image_ball_of_escape_band {P : OrientedThreeStage.{u}
     exact ENNReal.ofReal_pos.mpr ha
   refine ⟨(S.slices i).time, fun t hTt hi' _ => ?_⟩
   have hanc := anchor_escape S H Φ i hT θ hθ0 f E ρ hρpos hE0 hanchor
-  have hcore := no_reentry_dyadic (X := fun t => (postStage F.observation t).Carrier)
+  have hcore := DifferentialGeometry.Analysis.Order.no_reentry_dyadic (X := fun t => (postStage F.observation t).Carrier)
     (S.slices i).time hT
     (fun t ht => smoothedPhysicalMap H (S.slices i).time hT θ f E t ht H.basepoint)
     (fun t => {y | ∃ hi : sold i' ≤ t, y ∈ mold i' t hi '' riemannianBallOf (Hold i').metric

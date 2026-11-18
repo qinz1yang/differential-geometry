@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 
@@ -329,7 +330,7 @@ theorem bounded_canonical_window_crossings_of_canonical_windows_and_crossing_exc
       (hage.trans (mul_le_mul_of_nonneg_left hau hQ.le)) hgrad hKell
       (hHIeq.trans_le hHI0)
       (by
-        have h := pow_mul_lt_ofReal hCb1 (2 * n₀ + 1) hmarginU
+        have h := DifferentialGeometry.Analysis.Estimates.ofReal_pow_mul_lt_ofReal hCb1 (2 * n₀ + 1) hmarginU
         refine lt_of_eq_of_lt ?_ h
         rw [pow_succ' (ENNReal.ofReal Cbuf) (2 * n₀), mul_assoc])
       (fun v _ _ hstay w haw hwt hvw hwtlt z hz hR => by
@@ -364,7 +365,7 @@ theorem bounded_canonical_window_crossings_of_canonical_windows_and_crossing_exc
       exact mul_le_mul_of_nonneg_left
         (sub_le_sub_left ((show (a : ℝ) ≤ u from hau).trans huv) _)
         (div_nonneg (by norm_num) hell.le)
-    exact h2.trans_lt (pow_mul_lt_ofReal hCb1 (2 * n₀) hy)
+    exact h2.trans_lt (DifferentialGeometry.Analysis.Estimates.ofReal_pow_mul_lt_ofReal hCb1 (2 * n₀) hy)
   by_cases hex : Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x)
   · obtain ⟨B⟩ := hex

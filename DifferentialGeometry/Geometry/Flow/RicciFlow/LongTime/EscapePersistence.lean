@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.FirstExit
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
 
 @[expose] public section
@@ -174,7 +176,7 @@ theorem escape_persistence {P : OrientedThreeStage.{u}} {g : P.Metric}
   subst hTdef
   refine ⟨(S.slices i).time, fun t hTt hi' _ => ?_⟩
   have hanc := anchor_escape S H Φ i hT θ hθ0 f E ρ hρpos hE0 hanchor
-  have hcore := no_reentry_dyadic (X := fun t => (postStage F.observation t).Carrier)
+  have hcore := DifferentialGeometry.Analysis.Order.no_reentry_dyadic (X := fun t => (postStage F.observation t).Carrier)
     (S.slices i).time hT
     (fun t ht => smoothedPhysicalMap H (S.slices i).time hT θ f E t ht H.basepoint)
     (fun t => {y | ∃ hi : sold i' ≤ t, y ∈ mold i' t hi '' riemannianBallOf (Hold i').metric
@@ -194,7 +196,7 @@ theorem escape_persistence {P : OrientedThreeStage.{u}} {g : P.Metric}
         (θ (t / dyadicTime (S.slices i).time (dyadicIndex (S.slices i).time t)))
         H.basepoint hbp
       rw [hqx] at hthn
-      exact thick_thin_false
+      exact DifferentialGeometry.Analysis.Estimates.false_of_exists_ofReal_le_of_forall_lt
         (fun y => curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y)
         (fun y r => ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) y r)
         wstar _ hthk hthn

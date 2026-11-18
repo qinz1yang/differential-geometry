@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrameSlotSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarMismatchExclusion
 
@@ -134,7 +135,7 @@ theorem r4Slot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hfinK : ∀ n, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n))
       ((seedTrace n).point ((Kh n).activeStage (t n)) ((Kh n).activeStage_mono (hat n))
         ((Kh n).activeStage_mono ((hts n).trans (hsT n)))) (y' n) ≠ ⊤ := fun n =>
-    ne_top_of_compR ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top (hcompR n) (hgateP n)
+    DifferentialGeometry.Analysis.Estimates.ne_top_of_le_add_of_add_le ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top (hcompR n) (hgateP n)
   have hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (j : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount)
         (hj : max 1 (c n * (aSeed n : ℝ) / c n) ≤

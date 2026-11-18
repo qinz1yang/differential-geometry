@@ -19,57 +19,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u v
 
-theorem no_reentry_dyadic {X : ℝ → Type v} (T : ℝ) (hT : 0 < T)
-    (x : ∀ t, T ≤ t → X t) (C0 C1 : ∀ t, Set (X t))
-    (hband : ∀ t (ht : T ≤ t), x t ht ∈ C1 t → x t ht ∈ C0 t)
-    (hdrift : ∀ r t (hr : T ≤ r) (ht : T ≤ t), r ≤ t → t ≤ 2 * r → x t ht ∈ C0 t → x r hr ∈ C1 r)
-    (hstart : x T le_rfl ∉ C1 T) : ∀ t (ht : T ≤ t), x t ht ∉ C1 t := by
-  intro t ht
-  let R : ℝ → ℝ → Prop := fun r s => T ≤ r ∧ T ≤ s ∧ r ≤ s ∧ s ≤ 2 * r
-  let C0' : Set ℝ := fun s => ∃ hs : T ≤ s, x s hs ∈ C0 s
-  let C1' : Set ℝ := fun s => ∃ hs : T ≤ s, x s hs ∈ C1 s
-  have hsub : C1' ⊆ C0' := by
-    rintro s ⟨hs, hmem⟩
-    exact ⟨hs, hband s hs hmem⟩
-  have hstep : ∀ {a b}, R a b → b ∈ C0' → a ∈ C1' := by
-    rintro a b ⟨ha, hb, hab, hba⟩ ⟨_, hmem⟩
-    exact ⟨ha, hdrift a b ha hb hab hba hmem⟩
-  have hx : T ∉ C1' := by
-    rintro ⟨hT', hmem⟩
-    have hp : hT' = le_rfl := Subsingleton.elim _ _
-    exact hstart (by simpa [hp] using hmem)
-  have hge : ∀ k : ℕ, T ≤ 2 ^ k * T := fun k =>
-    le_mul_of_one_le_left hT.le (one_le_pow₀ (by norm_num))
-  have hdy : ∀ k : ℕ, Relation.ReflTransGen R T (2 ^ k * T) := by
-    intro k
-    induction k with
-    | zero => simpa using (Relation.ReflTransGen.refl : Relation.ReflTransGen R T T)
-    | succ k ih =>
-      refine ih.tail ⟨hge k, hge (k + 1), ?_, ?_⟩
-      · rw [pow_succ]
-        nlinarith [pow_pos (by norm_num : (0 : ℝ) < 2) k, hT]
-      · rw [pow_succ]
-        nlinarith [pow_pos (by norm_num : (0 : ℝ) < 2) k, hT]
-  let k := dyadicIndex T t
-  have hk := dyadicIndex_mem hT ht
-  have hfinal : R (2 ^ k * T) t := by
-    refine ⟨hge k, ht, hk.1, ?_⟩
-    calc
-      t ≤ dyadicTime T (k + 1) := hk.2.le
-      _ = 2 * dyadicTime T k := dyadicTime_succ T k
-      _ = 2 * (2 ^ k * T) := rfl
-  have hpath : Relation.ReflTransGen R T t := (hdy k).tail hfinal
-  have hbarrier := DifferentialGeometry.Analysis.not_mem_of_reflTransGen_barrier
-    R C0' C1' hsub hstep hx hpath
-  intro hmem
-  exact hbarrier ⟨ht, hmem⟩
-
-theorem thick_thin_false {α : Type*} (cr : α → ENNReal) (vol : α → ℝ → ENNReal) (w : ℝ) (y : α)
-    (hk : ∃ r : ℝ, 0 < r ∧ cr y = ENNReal.ofReal r ∧ ENNReal.ofReal (w * r ^ 3) ≤ vol y r)
-    (hn : ∀ r : ℝ, 0 < r → cr y = ENNReal.ofReal r → vol y r < ENNReal.ofReal (w * r ^ 3)) : False := by
-  obtain ⟨r, hr, hcr, hv⟩ := hk
-  exact absurd (hn r hr hcr) (not_lt.mpr hv)
-
 theorem anchor_escape {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (S : LatePointSequence F) (H : FiniteVolumeHyperbolicModel.{u})
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id) (i : ℕ)

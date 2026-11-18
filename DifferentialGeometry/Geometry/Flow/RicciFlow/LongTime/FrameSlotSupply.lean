@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeRetainedEventWindowDriverResidualUniformRates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterScalarControl
@@ -200,11 +201,6 @@ def R4Slot {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry
       depthExtensionBlock (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y'
         (centerScalar (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y')
 
-theorem ne_top_of_compR {a b c d e : ℝ≥0∞} (hc : c ≠ ⊤) (he : e ≠ ⊤) (h1 : a ≤ b + c)
-    (h2 : b + d ≤ e) : a ≠ ⊤ :=
-  ne_top_of_le_ne_top
-    (ENNReal.add_ne_top.2 ⟨(ENNReal.add_ne_top.1 (ne_top_of_le_ne_top he h2)).1, hc⟩) h1
-
 theorem sepBound {R : ℕ → ℝ} (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (C : ℝ) (hC : 0 ≤ C) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ s : ℝ, ((n : ℝ) + 1) * R n ≤ s →
       2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < s := by
@@ -331,7 +327,7 @@ theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hfinK : ∀ n, riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (t n)) (t n))
       ((seedTrace n).point ((Kh n).activeStage (t n)) ((Kh n).activeStage_mono (hat n))
         ((Kh n).activeStage_mono ((hts n).trans (hsT n)))) (y' n) ≠ ⊤ := fun n =>
-    ne_top_of_compR ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top (hcompR n) (hgateP n)
+    DifferentialGeometry.Analysis.Estimates.ne_top_of_le_add_of_add_le ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top (hcompR n) (hgateP n)
   have hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
       ∀ (j : Fin ((F.tower.history (ind n)).rescale (c n) (hc n)).eventCount)
         (hj : max 1 (c n * (aSeed n : ℝ) / c n) ≤

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceContracts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothDistortion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
@@ -94,7 +95,7 @@ theorem event_crossing_bound (H : ObservedHistory.{u}) (e : Fin H.eventCount)
     riemannianEDistOf (H.stageMetric e.castSucc t) pm qm ≤
       riemannianEDistOf (H.stageMetric e.succ (H.time e.succ)) pp qp +
         ENNReal.ofReal ((8 / ℓ) * (H.time e.succ - t)) := by
-  refine le_add_of_smooth_of_terminal_approx
+  refine DifferentialGeometry.Analysis.Estimates.le_add_of_uniform_left_lipschitz_of_terminal_approx
     (f := fun t' => riemannianEDistOf (H.stageMetric e.castSucc t') pm qm)
     (div_nonneg (by norm_num) hℓ.le) ?_ ?_
   · intro t' ht'

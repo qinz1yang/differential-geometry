@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomyTwoSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomy
@@ -417,7 +418,7 @@ theorem ObservedHistory.capWindowPoint_or_scalar_bound_last_slab
       ((tr₁.restrictFirst hfn hjσ).point (Fin.last (K n).eventCount) le_rfl hjσ) hzj ?_
     intro w hw hzw hRw
     have H := e14 v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-      (hw.trans (le_of_eq (add_ofReal_div_add _ hL0
+      (hw.trans (le_of_eq (DifferentialGeometry.Analysis.Estimates.add_ofReal_div_add _ hL0
         (div_nonneg hDd.le (Real.sqrt_nonneg _))))) hzw hRw
     obtain ⟨u1, u2, u3, u4, u5⟩ := H
     exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>
@@ -469,7 +470,7 @@ theorem ObservedHistory.capWindowPoint_or_scalar_bound_last_slab
     ((tr₁.restrictFirst hfn hjσ).point j'.castSucc le_rfl hjσ) hzj ?_
   intro w hw hzw hRw
   have H := e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-    (hw.trans (le_of_eq (add_ofReal_div_add _ hL0
+    (hw.trans (le_of_eq (DifferentialGeometry.Analysis.Estimates.add_ofReal_div_add _ hL0
       (div_nonneg hDd.le (Real.sqrt_nonneg _))))) hzw hRw
   obtain ⟨u1, u2, u3, u4, u5⟩ := H
   exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>

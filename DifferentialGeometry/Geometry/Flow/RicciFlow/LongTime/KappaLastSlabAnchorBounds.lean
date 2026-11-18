@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabScalarComparison
 
@@ -130,7 +131,7 @@ theorem last_slab_scalar_le_mul_of_mem_ball {ε C1' C2' : ℝ} {Ctime' Ctime : �
     (ha₀ := fun n => (ha₀ n).le) (hpin := hpin_kernel K recordsF ha₀ hHI)
     (hRa := hRa_kernel aSeed R hRlt hRa1) (T₀X := fun _ => 0)
     (hT₀X := hT₀X_zero aSeed) (hOldX := hOldX_kernel K _)
-    (hdσ := hfin_ev_of_le_ofReal hdistσ)
+    (hdσ := DifferentialGeometry.Analysis.Estimates.eventually_ne_top_of_add_ofReal_le hdistσ)
     (hκd := hκd) (hvolK := hvolK) (ρs := fun n _ => (Real.sqrt (Q n))⁻¹)
     (hceil := fun n => by rw [hρQ n]; exact hRQ n)
     (hsepρ := fun B _ => Eventually.of_forall fun n i hi b _ _ => by

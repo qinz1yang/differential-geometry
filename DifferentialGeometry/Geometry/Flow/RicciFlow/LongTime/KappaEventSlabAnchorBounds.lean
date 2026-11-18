@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventIncomingSlabScalarComparison
 
@@ -121,7 +122,7 @@ theorem hanchor0_body {ε C1' C2' : ℝ} {Ctime' Ctime : ℝ≥0} (hεcone : ε 
     Tn aSeed haT hsT has pT seedTrace L hL hCg hgood hwin one_pos hsmall hclock a₀
     (fun n => (ha₀ n).le) (hpin_kernel K recordsF ha₀ hHI)
     (hRa_kernel aSeed R hRlt hRa1) (fun _ => 0) (hT₀X_zero aSeed) (hOldX_kernel K _)
-    (hfin_ev_of_le_ofReal hdistσ)
+    (DifferentialGeometry.Analysis.Estimates.eventually_ne_top_of_add_ofReal_le hdistσ)
     hκd hvolK (fun n _ => (Real.sqrt (Q n))⁻¹) (fun n => by rw [hρQ n]; exact hRQ n)
     (fun B _ => Eventually.of_forall fun n i hi b _ _ => by rw [hρQ n]; exact hscaleK n i hi b)
     (fun n e he => by

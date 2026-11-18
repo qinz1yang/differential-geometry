@@ -70,11 +70,6 @@ theorem hwinF_of_room_one {Kh : ℕ → ObservedHistory.{u}}
       (T := fun n => (Tn n : ℝ)) (s := fun n => (σ n : ℝ)) (r := fun _ => 1) (Q := R) (L := L)
       (Eventually.of_forall hRpos) (Eventually.of_forall hroom) hL)
 
-theorem hfin_ev_of_le_ofReal {d : ℕ → ℝ≥0∞} {a b : ℕ → ℝ}
-    (h : ∀ᶠ n in atTop, d n + ENNReal.ofReal (a n) ≤ ENNReal.ofReal (b n)) :
-    ∀ᶠ n in atTop, d n ≠ ⊤ :=
-  h.mono fun _ hn => (ENNReal.add_ne_top.1 (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hn)).1
-
 theorem hDm_ev_of_rad {p : ℕ → CutoffParameters}
     (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) :
     ∀ᶠ n in atTop, StandardCap.transitionEnd + 10 < (p n).modelRadius := by

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Analysis.Calculus.SeedSurvivalBudget
 public import DifferentialGeometry.Analysis.Calculus.UniformSeedWindowConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreConsequences
@@ -25,17 +26,6 @@ open scoped Manifold ContDiff ENNReal NNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem pow_mul_lt_ofReal {C : ℝ} (hC : 1 ≤ C) (k : ℕ) {y : ℝ≥0∞} {z : ℝ}
-    (h : y < ENNReal.ofReal z) :
-    ENNReal.ofReal C ^ k * y < ENNReal.ofReal (C ^ k * z) := by
-  have hC0 : 0 ≤ C := zero_le_one.trans hC
-  rw [ENNReal.ofReal_mul (pow_nonneg hC0 k), ENNReal.ofReal_pow hC0]
-  have h0 : ENNReal.ofReal C ^ k ≠ 0 :=
-    pow_ne_zero _ (ENNReal.ofReal_pos.mpr (zero_lt_one.trans_le hC)).ne'
-  have hinf : ENNReal.ofReal C ^ k ≠ ⊤ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
-  have h' := ENNReal.mul_lt_mul_left h0 hinf h
-  rwa [mul_comm y, mul_comm (ENNReal.ofReal z)] at h'
 
 theorem trace_window_of_crossing_control (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
@@ -342,7 +332,7 @@ theorem trace_window_of_crossing_control (P : OrientedThreeStage.{u}) (g : P.Met
       (hage.trans (mul_le_mul_of_nonneg_left hau hQ.le)) hgrad hKell
       (hHIeq.trans_le hHI0)
       (by
-        have h := pow_mul_lt_ofReal hCb1 (2 * n₀ + 1) hmarginU
+        have h := DifferentialGeometry.Analysis.Estimates.ofReal_pow_mul_lt_ofReal hCb1 (2 * n₀ + 1) hmarginU
         refine lt_of_eq_of_lt ?_ h
         rw [pow_succ' (ENNReal.ofReal Cbuf) (2 * n₀), mul_assoc])
       (fun v _ _ hstay w haw hwt hvw hwtlt z hz hR => by
@@ -377,7 +367,7 @@ theorem trace_window_of_crossing_control (P : OrientedThreeStage.{u}) (g : P.Met
       exact mul_le_mul_of_nonneg_left
         (sub_le_sub_left ((show (a : ℝ) ≤ u from hau).trans huv) _)
         (div_nonneg (by norm_num) hell.le)
-    exact h2.trans_lt (pow_mul_lt_ofReal hCb1 (2 * n₀) hy)
+    exact h2.trans_lt (DifferentialGeometry.Analysis.Estimates.ofReal_pow_mul_lt_ofReal hCb1 (2 * n₀) hy)
   by_cases hex : Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) x)
   · obtain ⟨B⟩ := hex

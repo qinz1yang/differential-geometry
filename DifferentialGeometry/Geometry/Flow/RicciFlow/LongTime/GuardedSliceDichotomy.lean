@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -22,12 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
-
-theorem add_ofReal_div_add (d : ENNReal) {a b r : ℝ}
-    (ha : 0 ≤ a / r) (hb : 0 ≤ b / r) :
-    (d + ENNReal.ofReal (a / r)) + ENNReal.ofReal (b / r) =
-      d + ENNReal.ofReal ((a + b) / r) := by
-  rw [add_assoc, ← ENNReal.ofReal_add ha hb, ← add_div]
 
 theorem ObservedHistory.capWindowPoint_or_scalar_bound_event_slab
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
@@ -326,7 +321,7 @@ theorem ObservedHistory.capWindowPoint_or_scalar_bound_event_slab
     ((tr₁.restrictFirst hfn hjσ).point j'.castSucc le_rfl hjσ) hzj ?_
   intro w hw hzw hRw
   have H := e13 j' v ht1 ht2 hv1 hv2 x₁ hx₁ hjσ (tr₁.restrictFirst hfn hjσ) h1 h2 w
-    (hw.trans (le_of_eq (add_ofReal_div_add _ hL0
+    (hw.trans (le_of_eq (DifferentialGeometry.Analysis.Estimates.add_ofReal_div_add _ hL0
       (div_nonneg hDd.le (Real.sqrt_nonneg _))))) hzw hRw
   obtain ⟨u1, u2, u3, u4, u5⟩ := H
   exact ⟨u1, u2, u3, u4, fun i first hf z hz Btr v' hv' hBv' hg hR =>

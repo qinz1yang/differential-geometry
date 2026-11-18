@@ -85,21 +85,6 @@ theorem edist_le_of_stage_bounds {i j : Fin (H.eventCount + 1)} (hij : i ≤ j)
           ring
   exact key _ i le_rfl hij rfl v le_rfl hiv hvs hvi
 
-theorem le_add_of_smooth_of_terminal_approx {f : ℝ → ℝ≥0∞} {X : ℝ≥0∞} {t τ Λ : ℝ}
-    (hΛ : 0 ≤ Λ)
-    (hsm : ∀ t' ∈ Ico t τ, f t ≤ f t' + ENNReal.ofReal (Λ * (t' - t)))
-    (hterm : ∀ δ : ℝ, 0 < δ → ∃ t' ∈ Ico t τ, f t' ≤ X + ENNReal.ofReal δ) :
-    f t ≤ X + ENNReal.ofReal (Λ * (τ - t)) := by
-  refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
-  obtain ⟨t', ht', hf⟩ := hterm ε (by exact_mod_cast hε)
-  have hmono : ENNReal.ofReal (Λ * (t' - t)) ≤ ENNReal.ofReal (Λ * (τ - t)) :=
-    ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (by linarith [ht'.2]) hΛ)
-  calc f t ≤ f t' + ENNReal.ofReal (Λ * (t' - t)) := hsm t' ht'
-    _ ≤ (X + ENNReal.ofReal ε) + ENNReal.ofReal (Λ * (τ - t)) := add_le_add hf hmono
-    _ = X + ENNReal.ofReal (Λ * (τ - t)) + ε := by
-      rw [ENNReal.ofReal_coe_nnreal]
-      ring
-
 theorem edist_trace_le_of_stage_bounds
     {T aSeed s v : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (hav : aSeed ≤ v)
     (hvs : v ≤ s) {p : (H.stageAt T).Carrier}

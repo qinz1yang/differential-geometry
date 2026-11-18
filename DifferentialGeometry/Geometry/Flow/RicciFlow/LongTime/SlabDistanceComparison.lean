@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.FirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
 
 @[expose] public section
@@ -17,52 +18,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem downward_bootstrap {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
-    (hclosed : IsClosed (Icc v0 v1 ∩ {v | Q v})) (h1 : Q v1)
-    (hstep : ∀ u ∈ Ioc v0 v1, (∀ v ∈ Icc u v1, Q v) →
-      ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Icc v0 v1, u - δ ≤ v → Q v) :
-    ∀ v ∈ Icc v0 v1, Q v := by
-  let G : Set ℝ := {u | v0 ≤ u ∧ u ≤ v1 ∧ ∀ v ∈ Icc u v1, Q v}
-  have hv1G : v1 ∈ G :=
-    ⟨hv01, le_rfl, fun v hv => by rw [le_antisymm hv.2 hv.1]; exact h1⟩
-  have hGsubI : G ⊆ Icc v0 v1 := fun u hu => ⟨hu.1, hu.2.1⟩
-  have hGclosed : IsClosed G := by
-    rw [← closure_subset_iff_isClosed]
-    intro x hx
-    have hxI : x ∈ Icc v0 v1 :=
-      closure_minimal hGsubI isClosed_Icc hx
-    have hsub : G ⊆ Icc v0 v1 ∩ {v | Q v} := by
-      intro u hu
-      exact ⟨⟨hu.1, hu.2.1⟩, hu.2.2 u ⟨le_rfl, hu.2.1⟩⟩
-    have hxq : Q x := by
-      have hxcl : x ∈ closure (Icc v0 v1 ∩ {v | Q v}) := closure_mono hsub hx
-      exact (hclosed.closure_subset hxcl).2
-    refine ⟨hxI.1, hxI.2, ?_⟩
-    intro y hy
-    rcases lt_or_eq_of_le hy.1 with hxy | rfl
-    · rw [mem_closure_iff] at hx
-      obtain ⟨u, ⟨huy, huG⟩⟩ := hx (Iio y) isOpen_Iio (by simpa using hxy)
-      exact huG.2.2 y ⟨huy.le, hy.2⟩
-    · exact hxq
-  have hGclosedI : IsClosed (G ∩ Icc v0 v1) := by
-    rw [inter_eq_left.mpr hGsubI]
-    exact hGclosed
-  have hv0G : v0 ∈ G := by
-    refine IsClosed.mem_of_ge_of_forall_exists_lt hGclosedI hv1G hv01 ?_
-    intro x hx
-    obtain ⟨δ, hδ, hδQ⟩ := hstep x hx.2 hx.1.2.2
-    refine ⟨max v0 (x - δ / 2), ?_, ?_⟩
-    · refine ⟨le_max_left _ _, ?_, ?_⟩
-      · exact max_le (hx.1.1.trans hx.2.2) (by linarith [hx.2.2])
-      · intro v hv
-        have hxδ : x - δ ≤ max v0 (x - δ / 2) := by
-          have : x - δ ≤ x - δ / 2 := by linarith
-          exact this.trans (le_max_right _ _)
-        exact hδQ v ⟨(le_max_left _ _).trans hv.1, hv.2⟩ (hxδ.trans hv.1)
-    · exact ⟨le_max_left _ _, max_lt hx.2.1 (by linarith)⟩
-  intro v hv
-  exact hv0G.2.2 v hv
 
 theorem edist_ne_top_component {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -196,7 +151,7 @@ theorem dist_boot_slab
         (fun z hz => hcar ⟨hv.1.trans hz.1, hz.2⟩) (fun z hz => hreg ⟨hv.1.trans_lt hz.1, hz.2⟩)
         (fun z hz => hcomplete z ⟨hv.1.trans hz.1, hz.2⟩) x y hy
         (fun v' hv' z w hz => hcover v' ⟨hv.1.trans_lt hv'.1, hv'.2⟩ (hall v' hv') z w hz)
-  exact downward_bootstrap hv01 Q
+  exact DifferentialGeometry.Analysis.Order.downward_bootstrap hv01 Q
     (hcQ.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) le_rfl hstep
 
 end DifferentialGeometry.RicciFlow.LongTime

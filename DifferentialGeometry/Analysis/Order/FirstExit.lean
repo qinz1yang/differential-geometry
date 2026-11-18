@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
+public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
+public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 public import Mathlib.Tactic
@@ -13,6 +16,10 @@ noncomputable section
 open Set
 
 namespace DifferentialGeometry.Analysis.Order
+
+open DifferentialGeometry.Analysis.Calculus
+
+universe v
 
 theorem first_exit_le_of_conditional_chain {α : Type*} [ConditionallyCompleteLinearOrder α]
     {f b : ℝ → α} {a σ : ℝ} {X : α} (ha : a ≤ σ)
@@ -59,5 +66,96 @@ theorem first_exit_le_of_conditional_chain {α : Type*} [ConditionallyCompleteLi
   refine hchain s hs fun s' hs' => hup s' ⟨?_, hs'.2⟩
   rw [hSeq]
   exact hs.1.trans_lt hs'.1
+
+theorem no_reentry_dyadic {X : ℝ → Type v} (T : ℝ) (hT : 0 < T)
+    (x : ∀ t, T ≤ t → X t) (C0 C1 : ∀ t, Set (X t))
+    (hband : ∀ t (ht : T ≤ t), x t ht ∈ C1 t → x t ht ∈ C0 t)
+    (hdrift : ∀ r t (hr : T ≤ r) (ht : T ≤ t), r ≤ t → t ≤ 2 * r → x t ht ∈ C0 t → x r hr ∈ C1 r)
+    (hstart : x T le_rfl ∉ C1 T) : ∀ t (ht : T ≤ t), x t ht ∉ C1 t := by
+  intro t ht
+  let R : ℝ → ℝ → Prop := fun r s => T ≤ r ∧ T ≤ s ∧ r ≤ s ∧ s ≤ 2 * r
+  let C0' : Set ℝ := fun s => ∃ hs : T ≤ s, x s hs ∈ C0 s
+  let C1' : Set ℝ := fun s => ∃ hs : T ≤ s, x s hs ∈ C1 s
+  have hsub : C1' ⊆ C0' := by
+    rintro s ⟨hs, hmem⟩
+    exact ⟨hs, hband s hs hmem⟩
+  have hstep : ∀ {a b}, R a b → b ∈ C0' → a ∈ C1' := by
+    rintro a b ⟨ha, hb, hab, hba⟩ ⟨_, hmem⟩
+    exact ⟨ha, hdrift a b ha hb hab hba hmem⟩
+  have hx : T ∉ C1' := by
+    rintro ⟨hT', hmem⟩
+    have hp : hT' = le_rfl := Subsingleton.elim _ _
+    exact hstart (by simpa [hp] using hmem)
+  have hge : ∀ k : ℕ, T ≤ 2 ^ k * T := fun k =>
+    le_mul_of_one_le_left hT.le (one_le_pow₀ (by norm_num))
+  have hdy : ∀ k : ℕ, Relation.ReflTransGen R T (2 ^ k * T) := by
+    intro k
+    induction k with
+    | zero => simpa using (Relation.ReflTransGen.refl : Relation.ReflTransGen R T T)
+    | succ k ih =>
+      refine ih.tail ⟨hge k, hge (k + 1), ?_, ?_⟩
+      · rw [pow_succ]
+        nlinarith [pow_pos (by norm_num : (0 : ℝ) < 2) k, hT]
+      · rw [pow_succ]
+        nlinarith [pow_pos (by norm_num : (0 : ℝ) < 2) k, hT]
+  let k := dyadicIndex T t
+  have hk := dyadicIndex_mem hT ht
+  have hfinal : R (2 ^ k * T) t := by
+    refine ⟨hge k, ht, hk.1, ?_⟩
+    calc
+      t ≤ dyadicTime T (k + 1) := hk.2.le
+      _ = 2 * dyadicTime T k := dyadicTime_succ T k
+      _ = 2 * (2 ^ k * T) := rfl
+  have hpath : Relation.ReflTransGen R T t := (hdy k).tail hfinal
+  have hbarrier := DifferentialGeometry.Analysis.not_mem_of_reflTransGen_barrier
+    R C0' C1' hsub hstep hx hpath
+  intro hmem
+  exact hbarrier ⟨ht, hmem⟩
+
+theorem downward_bootstrap {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
+    (hclosed : IsClosed (Icc v0 v1 ∩ {v | Q v})) (h1 : Q v1)
+    (hstep : ∀ u ∈ Ioc v0 v1, (∀ v ∈ Icc u v1, Q v) →
+      ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Icc v0 v1, u - δ ≤ v → Q v) :
+    ∀ v ∈ Icc v0 v1, Q v := by
+  let G : Set ℝ := {u | v0 ≤ u ∧ u ≤ v1 ∧ ∀ v ∈ Icc u v1, Q v}
+  have hv1G : v1 ∈ G :=
+    ⟨hv01, le_rfl, fun v hv => by rw [le_antisymm hv.2 hv.1]; exact h1⟩
+  have hGsubI : G ⊆ Icc v0 v1 := fun u hu => ⟨hu.1, hu.2.1⟩
+  have hGclosed : IsClosed G := by
+    rw [← closure_subset_iff_isClosed]
+    intro x hx
+    have hxI : x ∈ Icc v0 v1 :=
+      closure_minimal hGsubI isClosed_Icc hx
+    have hsub : G ⊆ Icc v0 v1 ∩ {v | Q v} := by
+      intro u hu
+      exact ⟨⟨hu.1, hu.2.1⟩, hu.2.2 u ⟨le_rfl, hu.2.1⟩⟩
+    have hxq : Q x := by
+      have hxcl : x ∈ closure (Icc v0 v1 ∩ {v | Q v}) := closure_mono hsub hx
+      exact (hclosed.closure_subset hxcl).2
+    refine ⟨hxI.1, hxI.2, ?_⟩
+    intro y hy
+    rcases lt_or_eq_of_le hy.1 with hxy | rfl
+    · rw [mem_closure_iff] at hx
+      obtain ⟨u, ⟨huy, huG⟩⟩ := hx (Iio y) isOpen_Iio (by simpa using hxy)
+      exact huG.2.2 y ⟨huy.le, hy.2⟩
+    · exact hxq
+  have hGclosedI : IsClosed (G ∩ Icc v0 v1) := by
+    rw [inter_eq_left.mpr hGsubI]
+    exact hGclosed
+  have hv0G : v0 ∈ G := by
+    refine IsClosed.mem_of_ge_of_forall_exists_lt hGclosedI hv1G hv01 ?_
+    intro x hx
+    obtain ⟨δ, hδ, hδQ⟩ := hstep x hx.2 hx.1.2.2
+    refine ⟨max v0 (x - δ / 2), ?_, ?_⟩
+    · refine ⟨le_max_left _ _, ?_, ?_⟩
+      · exact max_le (hx.1.1.trans hx.2.2) (by linarith [hx.2.2])
+      · intro v hv
+        have hxδ : x - δ ≤ max v0 (x - δ / 2) := by
+          have : x - δ ≤ x - δ / 2 := by linarith
+          exact this.trans (le_max_right _ _)
+        exact hδQ v ⟨(le_max_left _ _).trans hv.1, hv.2⟩ (hxδ.trans hv.1)
+    · exact ⟨le_max_left _ _, max_lt hx.2.1 (by linarith)⟩
+  intro v hv
+  exact hv0G.2.2 v hv
 
 end DifferentialGeometry.Analysis.Order
