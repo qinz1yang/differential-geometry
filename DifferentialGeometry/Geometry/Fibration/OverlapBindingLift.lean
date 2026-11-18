@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
 public import DifferentialGeometry.Geometry.Fibration.OverlapBinding
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
@@ -296,16 +297,16 @@ theorem slimFamily_exists_scaled_geodesic_offset (S : SlimFamily X g hmetric ρ 
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hxi
-    have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
+    have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
     linarith
   have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hy21
     exact mul_le_mul_of_nonneg_right
-      (num_outer hLpos.le hσs (by linarith)) hri.le
+      (Order.mul_le_div_of_mul_le_one hLpos.le hσs (by linarith)) hri.le
   exact ⟨y, w₀, hw₀, hgy, hy21, hdxy, hay, hxLi, hyLi, hxyi,
-    _root_.Metric.ball_subset_ball (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hxi,
-    _root_.Metric.ball_subset_ball (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hy21⟩
+    _root_.Metric.ball_subset_ball (Order.mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hxi,
+    _root_.Metric.ball_subset_ball (Order.mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hy21⟩
 
 theorem slimFamily_exists_scaled_geodesic_offset_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
@@ -344,7 +345,7 @@ theorem slimFamily_exists_scaled_geodesic_offset_bounds (S : SlimFamily X g hmet
     rw [h106, mem_ball]
     have hyi : dist y i < 21 * (1000000 * Δ) * ρ i := hy21
     have htri := dist_triangle y i j
-    have h24 := mul_le_mul_of_nonneg_right (num_outer hLpos.le hσs hσs24) hrj.le
+    have h24 := mul_le_mul_of_nonneg_right (Order.mul_le_div_of_mul_le_one hLpos.le hσs hσs24) hrj.le
     have hl := num_lift hLpos hri hij hyi hdij
     linarith
   have hxyj : 10 ^ 6 * Δ * ρ j < dist x y := by

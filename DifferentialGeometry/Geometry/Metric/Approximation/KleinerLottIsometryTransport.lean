@@ -115,3 +115,21 @@ theorem exists_finOne_split {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p
     _ he, fun x => rfl⟩
 
 end DifferentialGeometry.MetricGeometry.KleinerLottApprox
+
+namespace DifferentialGeometry.MetricGeometry.KleinerLottApprox
+
+theorem exists_of_basepoint_eq {X Y : Type*} {m : MetricSpace X} [MetricSpace Y]
+    {p p' : X} (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
+    ∃ f' : @KleinerLottApprox X Y m _ p' q δ,
+      @KleinerLottApprox.toFun X Y m _ p' q δ f' = @KleinerLottApprox.toFun X Y m _ p q δ f := by
+  subst h
+  exact ⟨f, rfl⟩
+
+theorem exists_kleinerLott_of_metric_eq {X Y : Type*} {m₁ m₂ : MetricSpace X} [MetricSpace Y]
+    (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m₁ _ p q δ) :
+    ∃ f' : @KleinerLottApprox X Y m₂ _ p q δ,
+      @KleinerLottApprox.toFun X Y m₂ _ p q δ f' = @KleinerLottApprox.toFun X Y m₁ _ p q δ f := by
+  subst h
+  exact ⟨f, rfl⟩
+
+end DifferentialGeometry.MetricGeometry.KleinerLottApprox

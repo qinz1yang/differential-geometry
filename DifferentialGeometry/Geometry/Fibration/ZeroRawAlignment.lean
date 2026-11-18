@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
 @[expose] public section
 
@@ -115,7 +116,7 @@ theorem zero_raw_alignment {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν a : 
   have hmetq : mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp) =
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).rescale (ρ p / ρ p)⁻¹ (inv_pos.mpr hc1) :=
     (MetricSpace.rescale_inv_ratio mX hrp hrp).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq F
+  obtain ⟨φ, hφ⟩ := KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq F
   have hcpt :
       @CompactSpace X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).toUniformSpace.toTopologicalSpace :=
     MetricSpace.rescale_compactSpace mX _ _

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
+public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
@@ -299,10 +301,6 @@ theorem budget {σ δ E L θ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hσ0 : 0 ≤
     nlinarith
   refine ⟨by linarith, by linarith, by nlinarith, by nlinarith⟩
 
-theorem mul_mul_le_mul_mul {k k' L ρ : ℝ} (hk : k ≤ k') (hL : 0 ≤ L) (hρ : 0 ≤ ρ) :
-    k * L * ρ ≤ k' * L * ρ :=
-  mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hk hL) hρ
-
 theorem num_far {L ρi ρj r δ : ℝ} (hL : 1000000 ≤ L) (hδ1 : δ < 1) (hri : 0 < ρi)
     (hji : ρj ≤ 101 / 100 * ρi) (hr1 : 10 * L - 2 * δ < r) : L * ρj < ρi * r := by
   have h1 : L * ρj ≤ L * (101 / 100 * ρi) := mul_le_mul_of_nonneg_left hji (by linarith)
@@ -310,11 +308,6 @@ theorem num_far {L ρi ρj r δ : ℝ} (hL : 1000000 ≤ L) (hδ1 : δ < 1) (hri
     have : 101 / 100 * L < r := by linarith
     nlinarith
   linarith
-
-theorem num_outer {L σ k : ℝ} (hL : 0 ≤ L) (hσ : 0 < σ) (hσk : σ * k ≤ 1) :
-    k * L ≤ L / σ := by
-  rw [le_div_iff₀ hσ]
-  nlinarith
 
 theorem num_lift {L ρi ρj a b : ℝ} (hL : 0 < L) (hri : 0 < ρi)
     (hij : ρi < 100 / 99 * ρj) (ha : a < 21 * L * ρi) (hb : b < 2 * L * ρi) :
@@ -325,16 +318,6 @@ theorem num_lift {L ρi ρj a b : ℝ} (hL : 0 < L) (hri : 0 < ρi)
 end Arithmetic
 
 section Reference
-
-theorem dist_le_fst_add_snd {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-    (x y : WithLp 2 (α × β)) : dist x y ≤ dist x.fst y.fst + dist x.snd y.snd := by
-  rw [WithLp.prod_dist_eq_add (by norm_num)]
-  have h2 : (2 : ENNReal).toReal = 2 := by norm_num
-  rw [h2]
-  have ha := dist_nonneg (x := x.fst) (y := y.fst)
-  have hb := dist_nonneg (x := x.snd) (y := y.snd)
-  rw [← Real.sqrt_eq_rpow, Real.rpow_two, Real.rpow_two, Real.sqrt_le_left (by positivity)]
-  nlinarith
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -459,13 +442,13 @@ theorem derivative (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {θ E δ : �
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hxi
     simpa only [one_mul] using
-      (mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le)
+      (Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le)
   have hσ24 : σs * 24 ≤ 1 := by linarith only [hσθ, hθ2]
   have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hy21
     exact mul_le_mul_of_nonneg_right
-      (num_outer hLpos.le hσs (by linarith only [hσ24, hσs])) hri.le
+      (Order.mul_le_div_of_mul_le_one hLpos.le hσs (by linarith only [hσ24, hσs])) hri.le
   have hxyi : 10 ^ 6 * Δ * ρ i < d := by
     rw [h106, hdeq]
     exact num_far hL6 hδ1 hri (by linarith only [hri]) hr1
@@ -475,7 +458,7 @@ theorem derivative (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {θ E δ : �
     rw [h106, mem_ball]
     have hyi : dist y i < 21 * (1000000 * Δ) * ρ i := hy21
     have htri := dist_triangle y i j
-    have h24 := mul_le_mul_of_nonneg_right (num_outer hLpos.le hσs hσ24) hrj.le
+    have h24 := mul_le_mul_of_nonneg_right (Order.mul_le_div_of_mul_le_one hLpos.le hσs hσ24) hrj.le
     have hl := num_lift hLpos hri hij hyi hdij
     exact htri.trans_lt (hl.trans_le h24)
   have hxyj : 10 ^ 6 * Δ * ρ j < d := by
@@ -487,9 +470,9 @@ theorem derivative (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {θ E δ : �
     field_simp [hri.ne', hrj.ne']
   rw [hrj'] at Tj
   have hRx := hRA x (_root_.Metric.ball_subset_ball
-    (mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (by norm_num) hLpos.le hri.le) hxi)
+    (Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (by norm_num) hLpos.le hri.le) hxi)
   have hRy := hRA y (_root_.Metric.ball_subset_ball
-    (mul_mul_le_mul_mul (k := 21) (k' := 30) (by norm_num) hLpos.le hri.le) hy21)
+    (Order.mul_mul_le_mul_mul (k := 21) (k' := 30) (by norm_num) hLpos.le hri.le) hy21)
   simp only [sgpRaw_of_mem S hj, sgpRaw_of_mem S hi] at hRx hRy hay
   set uix := (sgpSplitMap (S.centre i hi) x).fst
   set uiy := (sgpSplitMap (S.centre i hi) y).fst
@@ -660,7 +643,7 @@ theorem model_support (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ E vs :
   have hFx : |(F x).fst| < 89 / 10 * (100000 * Δ) + 1 := by
     rw [← sgpRaw_of_mem S hj]
     exact huj
-  have hd := dist_le_fst_add_snd (F x) (F j)
+  have hd := dist_toLp_le_add (F x) (F j)
   rw [hFj] at hd
   have hd1 : dist (F x).fst (WithLp.toLp 2 ((0 : ℝ), (S.centre j hj).z)).fst = |(F x).fst| := by
     rw [Real.dist_eq]
@@ -740,14 +723,14 @@ theorem slim_affine_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
       (by linarith) hRA (fun x hx => P.slim_value_sgpRaw hi hx) hxi hf
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
       refine _root_.Metric.ball_subset_ball ?_ hxi
-      have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
+      have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
         (by positivity) hri.le
       norm_num at this ⊢
       linarith
     have hxj' : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by norm_num; exact hxj
     have h := abs_mul_sub_add_lt_of_abs_sub_lt (div_pos (hρ j) hri) ha (P.slim_value_sgpRaw hj.1 hxj')
       (P.slim_value_sgpRaw hi hxL) (hRA x (_root_.Metric.ball_subset_ball (by
-        have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (L := 1000000 * Δ)
+        have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (L := 1000000 * Δ)
           (by norm_num) (by positivity) hri.le
         linarith) hxi))
     exact h.trans (slim_value_comparison hs2 hvs0 hvθ hEθ')

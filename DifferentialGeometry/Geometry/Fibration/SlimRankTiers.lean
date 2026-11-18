@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
@@ -175,7 +176,7 @@ theorem slim_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (h
   have hqL : q ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hq
-    have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
+    have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
     linarith
   have hsq : ∀ w : TangentSpace 𝓘(ℝ, E3) q, Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q w w) =
       (ρ i)⁻¹ * Real.sqrt (g.inner q w w) := by
@@ -199,7 +200,7 @@ theorem slim_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (h
       rw [h106]
       refine _root_.Metric.ball_subset_ball ?_ hy21
       exact mul_le_mul_of_nonneg_right
-        (num_outer hLpos.le hσs (by linarith)) hri.le
+        (Order.mul_le_div_of_mul_le_one hLpos.le hσs (by linarith)) hri.le
     have hxyi : 10 ^ 6 * Δ * ρ i < dist q y := by
       rw [h106, ← hd, hdeq]
       exact num_far hL6 (by norm_num) hri (by linarith) hr1

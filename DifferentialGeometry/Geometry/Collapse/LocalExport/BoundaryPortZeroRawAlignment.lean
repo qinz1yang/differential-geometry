@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
 @[expose] public section
 
@@ -113,7 +114,7 @@ theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 
   have hmetq : mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp) =
       (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).rescale (ρ p / ρ p)⁻¹ (inv_pos.mpr hc1) :=
     (MetricSpace.rescale_inv_ratio mX hrp hrp).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq F
+  obtain ⟨φ, hφ⟩ := KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq F
   have hcomp : @CompleteSpace X (mX.rescale (ρ p)⁻¹ (inv_pos.mpr hrp)).toUniformSpace :=
     (mX.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hrp)).mpr ‹CompleteSpace X›
   have hsig : @SigmaCompactSpace X

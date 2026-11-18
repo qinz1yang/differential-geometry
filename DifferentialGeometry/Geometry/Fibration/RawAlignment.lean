@@ -147,14 +147,6 @@ theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j :
   rw [hφ' x, hφ' pi] at hmain
   exact lt_of_le_of_lt hmain hbud
 
-theorem exists_kla_basepoint {X Y : Type*} [MetricSpace Y] {m : MetricSpace X} {p p' : X}
-    (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
-    ∃ f' : @KleinerLottApprox X Y m _ p' q δ, ∀ x,
-      @KleinerLottApprox.toFun X Y m _ p' q δ f' x =
-        @KleinerLottApprox.toFun X Y m _ p q δ f x := by
-  subst h
-  exact ⟨f, fun _ => rfl⟩
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -223,8 +215,8 @@ theorem exists_edge_split
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
-  exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
+  exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf]⟩
 
 theorem circleRaw_eq_fst_split
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 
 @[expose] public section
 
@@ -96,8 +97,8 @@ theorem exists_edgeRawCoord
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
-  exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
+  exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf]⟩
 
 theorem circleRawCoord_eq_of_mem_centres
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)

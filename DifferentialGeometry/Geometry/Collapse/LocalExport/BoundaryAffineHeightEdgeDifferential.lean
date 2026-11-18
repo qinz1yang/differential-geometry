@@ -149,13 +149,13 @@ theorem EdgeFamilyOn.exists_split_test
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, ?_, fun x hx => ?_, fun x y => ?_, fun x hx => ?_, ?_⟩
   · change C.coord j = 0
     have h0 := C.coord_center
     rw [hcen'] at h0
     exact h0
-  · rw [hf x]
+  · rw [hf]
     change |C.coord x - (C.split.toFun x).fst| < μ * Δ
     refine C.value x ?_
     rw [hcen']
@@ -176,7 +176,7 @@ theorem EdgeFamilyOn.exists_split_test
   · dsimp only
     intro x hx x' hx' hsep w hw hgeo
     have h := C.test x (by rw [hcen']; exact hx) x' (by rw [hcen']; exact hx') hsep w hw hgeo
-    rw [hf x, hf x']
+    rw [hf]
     exact h
 
 end EdgeTest

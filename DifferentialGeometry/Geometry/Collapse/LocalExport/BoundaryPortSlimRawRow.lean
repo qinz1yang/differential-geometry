@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
@@ -184,7 +185,7 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   have hmetq : mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio mX hri hrj).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
+  obtain ⟨φ, hφ⟩ := KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcomp : @CompleteSpace X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace :=
     (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr ‹CompleteSpace X›
   have hsig : @SigmaCompactSpace X

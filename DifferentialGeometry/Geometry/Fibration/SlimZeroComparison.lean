@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
@@ -326,14 +327,14 @@ theorem zero_derivative_comparison
   have hxLi : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hxi
-    have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
+    have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (by norm_num) hLpos.le hri.le
     linarith only [this]
   have hσ24 : σs * 24 ≤ 1 := by linarith only [hσθ, hθ2]
   have hyLi : y ∈ ball i (10 ^ 6 * Δ / σs * ρ i) := by
     rw [h106]
     refine _root_.Metric.ball_subset_ball ?_ hy21
     exact mul_le_mul_of_nonneg_right
-      (num_outer hLpos.le hσs (by linarith only [hσ24])) hri.le
+      (Order.mul_le_div_of_mul_le_one hLpos.le hσs (by linarith only [hσ24])) hri.le
   have hxyi : 10 ^ 6 * Δ * ρ i < dist x y := by
     rw [h106, ← hd, hdeq]
     exact num_far hL6 hδ1 hri (by linarith only [hri]) hr1
@@ -345,9 +346,9 @@ theorem zero_derivative_comparison
   rw [← hd] at Tz
   clear hZtest hgeo
   have hRx := hal x (_root_.Metric.ball_subset_ball
-    (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hxi)
+    (Order.mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hxi)
   have hRy := hal y (_root_.Metric.ball_subset_ball
-    (mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hy21)
+    (Order.mul_mul_le_mul_mul (by norm_num) hLpos.le hri.le) hy21)
   simp only [sgpRaw_of_mem P.slim hi] at hRx hRy hay
   obtain ⟨uix, huix⟩ : ∃ u, u = (sgpSplitMap (P.slim.centre i hi) x).fst := ⟨_, rfl⟩
   obtain ⟨uiy, huiy⟩ : ∃ u, u = (sgpSplitMap (P.slim.centre i hi) y).fst := ⟨_, rfl⟩
@@ -488,7 +489,7 @@ theorem zero_value_comparison
   rw [P.zero.zero_center k hk, dist_comm x k, dist_comm i k] at hd2
   have hx30 : x ∈ ball i (30 * (1000000 * Δ) * ρ i) := by
     refine _root_.Metric.ball_subset_ball ?_ hx
-    have h := mul_mul_le_mul_mul (k := 1) (k' := 30) (L := 1000000 * Δ) (by norm_num)
+    have h := Order.mul_mul_le_mul_mul (k := 1) (k' := 30) (L := 1000000 * Δ) (by norm_num)
       (by positivity) hri.le
     norm_num at h ⊢
     linarith only [h]
@@ -616,7 +617,7 @@ theorem zero_derivative_value_comparison_row {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ 
       hσθ hζ hζθ hζL hβref hi hk ha₀ hal hx h1 h2 h4 hdiff hρ1 hρ2 w
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
       refine _root_.Metric.ball_subset_ball ?_ hx
-      have := mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
+      have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 1) (L := 1000000 * Δ) (by norm_num)
         (by positivity) hri.le
       norm_num at this ⊢
       linarith only [this]

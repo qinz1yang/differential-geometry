@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTranspo
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 
 @[expose] public section
@@ -105,7 +106,7 @@ theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (
   have hmetq : metrics.2 =
       metrics.1.rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio m hri hrj).symm
-  obtain ⟨φ', hφ'⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
+  obtain ⟨φ', hφ'⟩ := KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcomp : @CompleteSpace M metrics.1.toUniformSpace :=
     (m.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc
   have hsig : @SigmaCompactSpace M
@@ -210,13 +211,13 @@ theorem EdgeFamilyOn.exists_split
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, ?_, fun x hx => ?_⟩
   · change C.coord j = 0
     have h0 := C.coord_center
     rw [hcen'] at h0
     exact h0
-  · rw [hf x]
+  · rw [hf]
     change |C.coord x - (C.split.toFun x).fst| < μ * Δ
     refine C.value x ?_
     rw [hcen']

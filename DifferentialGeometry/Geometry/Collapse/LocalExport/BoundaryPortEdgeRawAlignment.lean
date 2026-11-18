@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignmentApplications
@@ -80,7 +82,7 @@ theorem exists_kleinerLottApprox_edgeGraphCoordinate (F : EdgeFamilyOn X g hmetr
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kleinerLott_of_base_eq hcen' C.split
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, fun x => ?_⟩
   rw [hraw, hf]
   rfl
@@ -252,9 +254,11 @@ theorem increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     hΛ hLΛ hμ hτ i hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
   · obtain ⟨a, ha, hER⟩ := he j hj
-    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
+    exact ⟨a, ha, fun x hx y hy =>
+      DifferentialGeometry.Analysis.Order.abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
   · obtain ⟨a, ha, hER⟩ := hsl j hj
-    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
+    exact ⟨a, ha, fun x hx y hy =>
+      DifferentialGeometry.Analysis.Order.abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
 
 theorem edgeGraphCoordinate_self_increment {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

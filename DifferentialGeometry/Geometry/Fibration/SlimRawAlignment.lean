@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
@@ -42,13 +43,6 @@ theorem realProdIso_zero {Z : Type*} [MetricSpace Z] (z : Z) :
     realProdIso Z (WithLp.toLp 2 ((0 : ℝ), z)) = WithLp.toLp 2 ((0 : E1), z) := by
   change WithLp.toLp 2 (realFinOneIso 0, z) = WithLp.toLp 2 ((0 : E1), z)
   rw [map_zero]
-
-theorem exists_kleinerLott_of_metric_eq {X Y : Type*} {m₁ m₂ : MetricSpace X} [MetricSpace Y]
-    (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m₁ _ p q δ) :
-    ∃ f' : @KleinerLottApprox X Y m₂ _ p q δ,
-      @KleinerLottApprox.toFun X Y m₂ _ p q δ f' = @KleinerLottApprox.toFun X Y m₁ _ p q δ f := by
-  subst h
-  exact ⟨f, rfl⟩
 
 theorem coisometry_fin_one (Λ : E1 →L[ℝ] E1)
     (hΛ : Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ E1) :
@@ -281,7 +275,7 @@ theorem slim_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
   have hmetq : mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio mX hri hrj).symm
-  obtain ⟨φ, hφ⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
+  obtain ⟨φ, hφ⟩ := KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcpt :
       @CompactSpace X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace.toTopologicalSpace :=
     MetricSpace.rescale_compactSpace mX _ _

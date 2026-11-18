@@ -200,4 +200,14 @@ theorem realEuclideanOneIso_apply (x : ℝ) : realEuclideanOneIso x = !₂[x] :=
 
 end RealLine
 
+theorem dist_toLp_le_add {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    (x y : WithLp 2 (α × β)) : dist x y ≤ dist x.fst y.fst + dist x.snd y.snd := by
+  rw [WithLp.prod_dist_eq_add (by norm_num)]
+  have h2 : (2 : ENNReal).toReal = 2 := by norm_num
+  rw [h2]
+  have ha := dist_nonneg (x := x.fst) (y := y.fst)
+  have hb := dist_nonneg (x := x.snd) (y := y.snd)
+  rw [← Real.sqrt_eq_rpow, Real.rpow_two, Real.rpow_two, Real.sqrt_le_left (by positivity)]
+  nlinarith
+
 end DifferentialGeometry.MetricGeometry

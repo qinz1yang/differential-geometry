@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
 
 @[expose] public section
@@ -18,16 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem abs_increment_lt_of_affine {c a ux uy vx vy v0 E : ℝ}
-    (hx : |c * vx - a * ux - c * v0| < E) (hy : |c * vy - a * uy - c * v0| < E) :
-    |c * (vx - vy) - a * (ux - uy)| < 2 * E := by
-  have hsplit : c * (vx - vy) - a * (ux - uy) =
-      (c * vx - a * ux - c * v0) - (c * vy - a * uy - c * v0) := by ring
-  rw [hsplit]
-  calc _ ≤ |c * vx - a * ux - c * v0| + |c * vy - a * uy - c * v0| := abs_sub _ _
-    _ < E + E := add_lt_add hx hy
-    _ = 2 * E := by ring
 
 theorem rawAlignment_increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hE : 0 < E) :
@@ -56,9 +47,11 @@ theorem rawAlignment_increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
     hΛ hLΛ hμ hτ i hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
   · obtain ⟨a, ha, hER⟩ := he j hj
-    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
+    exact ⟨a, ha, fun x hx y hy =>
+      DifferentialGeometry.Analysis.Order.abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
   · obtain ⟨a, ha, hER⟩ := hsl j hj
-    exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
+    exact ⟨a, ha, fun x hx y hy =>
+      DifferentialGeometry.Analysis.Order.abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
 
 theorem self_increment {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

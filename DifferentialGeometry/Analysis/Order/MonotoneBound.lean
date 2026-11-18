@@ -36,4 +36,25 @@ theorem inv_sq_le_of_antitoneOn_of_ratio {ρ : ℝ → ℝ}
       _ ≤ Λ ^ 2 * (ρ σ ^ 2)⁻¹ :=
         mul_le_mul_of_nonneg_left (inv_anti₀ hs2 hsq) hΛpos.le
 
+theorem abs_increment_lt_of_affine {c a ux uy vx vy v0 E : ℝ}
+    (hx : |c * vx - a * ux - c * v0| < E) (hy : |c * vy - a * uy - c * v0| < E) :
+    |c * (vx - vy) - a * (ux - uy)| < 2 * E := by
+  have hsplit : c * (vx - vy) - a * (ux - uy) =
+      (c * vx - a * ux - c * v0) - (c * vy - a * uy - c * v0) := by ring
+  rw [hsplit]
+  calc _ ≤ |c * vx - a * ux - c * v0| + |c * vy - a * uy - c * v0| := abs_sub _ _
+    _ < E + E := add_lt_add hx hy
+    _ = 2 * E := by ring
+
+theorem mul_mul_le_mul_mul {k k' L ρ : ℝ} (hk : k ≤ k') (hL : 0 ≤ L) (hρ : 0 ≤ ρ) :
+    k * L * ρ ≤ k' * L * ρ :=
+  mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hk hL) hρ
+
+theorem mul_le_div_of_mul_le_one {L σ k : ℝ} (hL : 0 ≤ L) (hσ : 0 < σ) (hσk : σ * k ≤ 1) :
+    k * L ≤ L / σ := by
+  rw [le_div_iff₀ hσ]
+  calc k * L * σ = (σ * k) * L := by ring
+    _ ≤ 1 * L := mul_le_mul_of_nonneg_right hσk hL
+    _ = L := one_mul L
+
 end DifferentialGeometry.Analysis.Order

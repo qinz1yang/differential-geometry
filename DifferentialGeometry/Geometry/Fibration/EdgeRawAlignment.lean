@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
@@ -90,7 +91,7 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
   have hmetq : m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
       (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio m hri hrj).symm
-  obtain ⟨φ', hφ'⟩ := exists_kleinerLott_of_metric_eq hmetq φ₀
+  obtain ⟨φ', hφ'⟩ := KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ₀
   have hcpt :
       @CompactSpace M (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace.toTopologicalSpace :=
     MetricSpace.rescale_compactSpace m _ _
@@ -150,13 +151,6 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
   have h50 : 2 * (1 + 24 * ((1 : ℕ) : ℝ)) * τ = 50 * τ := by push_cast; ring
   rw [h50] at hmain
   exact hmain
-
-theorem exists_kleinerLott_of_base_eq {X Y : Type*} {m : MetricSpace X} [MetricSpace Y]
-    {p p' : X} (h : p = p') {q : Y} {δ : ℝ} (f : @KleinerLottApprox X Y m _ p q δ) :
-    ∃ f' : @KleinerLottApprox X Y m _ p' q δ,
-      @KleinerLottApprox.toFun X Y m _ p' q δ f' = @KleinerLottApprox.toFun X Y m _ p q δ f := by
-  subst h
-  exact ⟨f, rfl⟩
 
 theorem rawAlignment_parameters {Δ E H t : ℝ} (hΔ : 1 ≤ Δ) (hE : 0 < E) (hH : H = 600 * Δ)
     (ht : t = min (E / 100) (1 / (2 * (H + 1)))) :
@@ -229,7 +223,7 @@ theorem exists_kleinerLottApprox_fst_eq_egpRaw (F : EdgeFamily X g hmetric ρ h�
     (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   have hcen' : C.center = j := hcen
   let _ := C.instY
-  obtain ⟨f, hf⟩ := exists_kleinerLott_of_base_eq hcen' C.split
+  obtain ⟨f, hf⟩ := KleinerLottApprox.exists_of_basepoint_eq hcen' C.split
   refine ⟨C.Y, C.instY, C.q, f, fun x => ?_⟩
   rw [hraw, hf]
   rfl
