@@ -21771,6 +21771,7 @@ public import DifferentialGeometry.Geometry.Neck.DisjointBarrierRegion
 public import DifferentialGeometry.Geometry.Neck.DisjointSphereAnnulus
 public import DifferentialGeometry.Geometry.Neck.EndNeckCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
+public import DifferentialGeometry.Geometry.Neck.EndNeckPerturbation
 public import DifferentialGeometry.Geometry.Neck.ExpressionBounds
 public import DifferentialGeometry.Geometry.Neck.FiniteAlignment
 public import DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers

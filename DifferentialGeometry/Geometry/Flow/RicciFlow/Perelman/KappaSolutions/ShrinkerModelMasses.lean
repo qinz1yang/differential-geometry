@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonal
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Analysis.Integration.Measure.ExponentialTail
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -99,28 +100,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance modelMassMeasurableM : MeasurableSpace M := borel M
 private local instance modelMassBorelM : BorelSpace M := ⟨rfl⟩
 
-theorem normalizedShrinkerMass_prod_real
-    (h : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Measurable f)
-    {φ : ℝ → ℝ} (hφ : Measurable φ) :
-    normalizedShrinkerMass (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ)
-        (h.prod (euclideanMetric (E := ℝ))) (fun z => f z.1 + φ z.2) =
-      ENNReal.ofReal ((4 * Real.pi) ^ (-(Module.finrank ℝ (E × ℝ) : ℝ) / 2)) *
-        ((∫⁻ x, ENNReal.ofReal (Real.exp (-f x)) ∂riemannianVolumeMeasure (I := I) (M := M) h) *
-          ∫⁻ t, ENNReal.ofReal (Real.exp (-φ t)) ∂(volume : Measure ℝ)) := by
-  rw [normalizedShrinkerMass_eq_const_mul_lintegral]
-  have hsplit : (fun z : M × ℝ => ENNReal.ofReal (Real.exp (-(f z.1 + φ z.2))))
-      = fun z : M × ℝ =>
-          ENNReal.ofReal (Real.exp (-f z.1)) * ENNReal.ofReal (Real.exp (-φ z.2)) := by
-    funext z
-    rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
-    congr 1
-    ring_nf
-  rw [hsplit, DifferentialGeometry.Geometry.lintegral_riemannianVolumeMeasure_prod_real (h := h)
-      (A := fun x => ENNReal.ofReal (Real.exp (-f x)))
-      (B := fun t => ENNReal.ofReal (Real.exp (-φ t)))
-      (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hf.neg))
-      (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hφ.neg))]
-
 private theorem encard_realProjectivePlaneQuotientMap_fiber (y : RealProjectivePlane) :
     {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞) := by
   classical
@@ -208,63 +187,6 @@ theorem riemannianVolumeMeasure_scaleTwoRoundProjectiveMetric_univ_eq :
   rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
   congr 1
   ring_nf
-
-theorem normalizedShrinkerMass_roundThreeCylinderShrinker :
-    normalizedShrinkerMass (I := CylI) (M := S2 × ℝ)
-      roundThreeCylinderShrinkerMetric
-      (fun x : S2 × ℝ => roundThreeCylinderShrinkerPotential x) =
-    ENNReal.ofReal (2 * Real.exp (-1)) := by
-  have hpot : (fun z : S2 × ℝ => roundTwoSphereShrinkerPotential z.1 + gaussianPotential z.2) =
-      fun z : S2 × ℝ => roundThreeCylinderShrinkerPotential z := by
-    funext z
-    rw [roundThreeCylinderShrinkerPotential_apply, roundTwoSphereShrinkerPotential_apply,
-      gaussianPotential_apply, Real.norm_eq_abs, sq_abs]
-  rw [← hpot, roundThreeCylinderShrinkerMetric,
-    normalizedShrinkerMass_prod_real (I := 𝓡 2) (M := S2)
-      (h := roundTwoSphereShrinkerMetric)
-      (f := fun x => roundTwoSphereShrinkerPotential x) (φ := gaussianPotential)
-      (by
-        convert (measurable_const : Measurable (fun _ : S2 => (1 : ℝ))) using 1
-        funext x
-        exact roundTwoSphereShrinkerPotential_apply x)
-      (by
-        convert (measurable_id.pow_const 2).div_const (4 : ℝ) using 1
-        funext t
-        rw [gaussianPotential_apply, Real.norm_eq_abs, sq_abs]
-        rfl)]
-  rw [lintegral_congr (fun x => by rw [roundTwoSphereShrinkerPotential_apply]),
-    lintegral_const, riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq,
-    lintegral_congr (fun t => by rw [gaussianPotential_apply, Real.norm_eq_abs, sq_abs]),
-    lintegral_exp_neg_sq_div_four]
-  rw [show Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 by
-    simp [Module.finrank_prod]]
-  rw [← ENNReal.ofReal_mul (Real.exp_nonneg (-1)),
-    ← ENNReal.ofReal_mul (mul_nonneg (Real.exp_nonneg (-1)) (by positivity : (0:ℝ) ≤ 8 * Real.pi)),
-    ← ENNReal.ofReal_mul (Real.rpow_nonneg (by positivity : (0:ℝ) ≤ 4 * Real.pi) _)]
-  congr 1
-  have ha : (0 : ℝ) < 4 * Real.pi := by positivity
-  have h32 : (4 * Real.pi) ^ ((3 : ℝ) / 2) = 8 * Real.pi * Real.sqrt Real.pi := by
-    rw [show (3 : ℝ) / 2 = 1 + 1 / 2 by norm_num, Real.rpow_add ha, Real.rpow_one,
-      ← Real.sqrt_eq_rpow (4 * Real.pi), Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
-    rw [show Real.sqrt 4 = 2 by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq_eq_abs]
-      norm_num]
-    ring
-  rw [neg_div, Real.rpow_neg ha.le]
-  rw [show (4 * Real.pi) ^ ((↑(3:ℕ) : ℝ) / 2) = 8 * Real.pi * Real.sqrt Real.pi by
-    simpa only [Nat.cast_ofNat] using h32]
-  have hs : (0 : ℝ) < Real.sqrt Real.pi := Real.sqrt_pos.mpr Real.pi_pos
-  have hne : 8 * Real.pi * Real.sqrt Real.pi ≠ 0 :=
-    ne_of_gt (mul_pos (mul_pos (by norm_num) Real.pi_pos) hs)
-  calc
-    (8 * Real.pi * Real.sqrt Real.pi)⁻¹ *
-        (Real.exp (-1) * (8 * Real.pi) * (2 * Real.sqrt Real.pi)) =
-        (8 * Real.pi * Real.sqrt Real.pi)⁻¹ *
-          ((8 * Real.pi * Real.sqrt Real.pi) * (2 * Real.exp (-1))) := by
-      congr 1
-      ring
-    _ = 2 * Real.exp (-1) := by
-      rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
 
 theorem normalizedShrinkerMass_realProjectivePlaneProduct :
     normalizedShrinkerMass (I := CylI) (M := RealProjectivePlane × ℝ)

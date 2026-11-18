@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
 public import DifferentialGeometry.Topology.FundamentalGroup.SigmaFundamentalGroup
 import all Mathlib.Analysis.Normed.Group.Defs
@@ -14,20 +15,10 @@ import all Mathlib.Order.Notation
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.SphericalCutCapTransition
 open scoped Manifold ContDiff
 universe u
 namespace DifferentialGeometry.RicciFlow.Surgery
-
-theorem finiteConnectedSum_factor
-    (L : List (ConnectedClosedOrientedManifold.{u} 3)) (i : Fin L.length)
-    (x : (L.get i).Carrier) (y : (finiteConnectedSum L).Carrier) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (L.get i).Carrier x)
-      (FundamentalGroup (finiteConnectedSum L).Carrier y) := by
-  let xs := fun j : Fin L.length => chosenPoint (L.get j)
-  obtain ⟨e⟩ := fundamentalGroup_finiteConnectedSum_freeProduct L xs y
-  exact (DifferentialGeometry.GroupTheory.isFreeFactor_coprodI
-    (fun j : Fin L.length => FundamentalGroup (L.get j).Carrier (xs j)) i).congr
-      (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (xs i) x) e.symm
 
 theorem CutCapSumData.capComponent_freeFactor
     {M Q : ClosedOrientedManifold.{u} 3} {E : SphericalCutCapTransition M Q}
@@ -72,32 +63,6 @@ def componentFundamentalGroupEquiv (M : ClosedOrientedManifold.{u} 3)
   (DifferentialGeometry.Topology.fundamentalGroupSigmaEquiv (fun K => (M.component K).Carrier) K x).trans
     (fundamentalGroupMulEquivOfHomotopyEquiv M.componentUnionHomeomorph.toHomotopyEquiv
       (⟨K, x⟩ : Σ K, (M.component K).Carrier) x.val rfl)
-
-theorem retained_freeFactor
-    {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
-    (q : Q.Carrier) : ∃ p : M.Carrier,
-      DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup Q.Carrier q) (FundamentalGroup M.Carrier p) := by
-  let e : ClosedOrientedManifold.OrientedDiffeomorph E.capped
-      (ClosedOrientedManifold.sum Q E.discarded) :=
-    ⟨E.presentation, E.presentation_preservesOrientation⟩
-  let z := E.presentation.symm (Sum.inl q)
-  have hc : e.1.continuous.connectedComponentsMap (ConnectedComponents.mk z) =
-      ConnectedComponents.mk (Sum.inl q) := by
-    rw [Continuous.connectedComponentsMap_mk]
-    exact congrArg ConnectedComponents.mk (E.presentation.apply_symm_apply (Sum.inl q))
-  have hd : Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (E.capped.component (ConnectedComponents.mk z)).toClosedOrientedManifold
-      (Q.component (ConnectedComponents.mk q)).toClosedOrientedManifold) := by
-    refine ⟨(e.component (ConnectedComponents.mk z)).trans ?_⟩
-    rw [hc]
-    exact ClosedOrientedManifold.sumComponentInlOrientedDiffeomorph q
-  obtain ⟨D⟩ := hd
-  let y : (Q.component (ConnectedComponents.mk q)).Carrier := ⟨q, rfl⟩
-  let x := D.val.symm y
-  obtain ⟨p, hp⟩ := capComponent_freeFactor E (ConnectedComponents.mk z) x
-  let a := fundamentalGroupMulEquivOfHomotopyEquiv D.val.toHomeomorph.toHomotopyEquiv
-    x y (D.val.apply_symm_apply y)
-  exact ⟨p, hp.congr (a.trans (componentFundamentalGroupEquiv Q _ y)) (MulEquiv.refl _)⟩
 
 theorem finiteCutCapTrace_freeFactor (T : FiniteCutCapTrace.{u})
     (j : Fin (T.eventCount + 1)) (q : (T.stage j).Carrier) :

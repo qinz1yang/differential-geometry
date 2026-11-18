@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.DegreeGeometricHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
 
 @[expose] public section
 
@@ -29,7 +30,7 @@ theorem completed_history_freeFactor {P : OrientedThreeStage.{u}} {g : P.Metric}
       exact ⟨hinit.map.symm q, (DifferentialGeometry.GroupTheory.IsFreeFactor.refl _).congr (MulEquiv.refl _) e⟩
   | succ i ih =>
       obtain ⟨h⟩ := hc i
-      obtain ⟨p, hp⟩ := DifferentialGeometry.RicciFlow.Surgery.retained_freeFactor
+      obtain ⟨p, hp⟩ := DifferentialGeometry.Topology.SphericalCutCapTransition.retained_freeFactor
         (SphericalCutCapTransition.ofSmoothCutCapTransition (H.coreEvent i).transition h) q
       obtain ⟨p₀, h₀⟩ := ih p
       exact ⟨p₀, hp.trans h₀⟩
