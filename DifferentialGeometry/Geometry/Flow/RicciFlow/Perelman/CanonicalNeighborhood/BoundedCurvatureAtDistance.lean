@@ -98,9 +98,4 @@ theorem boundedAtDistance_and_terminalDerivativeBounds_iff_terminalDerivativeBou
   ⟨terminalDerivativeBoundShell_of_boundedAtDistance_and_terminalDerivativeBounds,
     bounded_curvature_at_distance_of_terminalDerivativeBoundShell⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Curvature.standardRmNormSq3_roundCylinder_scalar_one :
-    standardRmNormSq3 (standardRmDiag3 (1 / 2) (1 / 2) 0) = 1 := by
-  rw [standardRmNormSq3_diag]
-  norm_num [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

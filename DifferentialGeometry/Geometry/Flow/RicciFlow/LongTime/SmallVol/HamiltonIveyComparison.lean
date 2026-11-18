@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallLate
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 
 @[expose] public section
 
@@ -20,29 +21,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem metricScalar_eq_two_mul_sum_ordered {X : Type u} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
-    (g : SmoothRiemannianMetric ThreeModel X) (x : X)
-    (basis : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x))
-    (horth : OrthonormalBasisAt (I := ThreeModel) g x basis) :
-    metricScalarAt g x = 2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := ThreeModel) x basis
-      (metricAlgebraicCurvatureTensorAt g x) i := by
-  have h1 := traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt
-    (I := ThreeModel) g x basis horth
-  rw [← h1]
-  let A := metricAlgebraicCurvatureTensorAt g x
-  have hH := traceNormalizedCurvatureOperatorMatrixAt_isHermitian (I := ThreeModel) x basis A
-  have hperm : ∑ i : Fin 3, hH.eigenvalues i = ∑ i : Fin 3, hH.eigenvalues₀ i := by
-    unfold Matrix.IsHermitian.eigenvalues
-    let e : Fin 3 ≃ Fin 3 := Fintype.equivOfCardEq (Fintype.card_fin 3)
-    exact (e.symm.sum_comp hH.eigenvalues₀)
-  have htr : (traceNormalizedMetricCurvatureOperatorMatrixAt (I := ThreeModel) g x basis).trace =
-      ∑ i : Fin 3, hH.eigenvalues i :=
-    hH.trace_eq_sum_eigenvalues
-  rw [htr, hperm, traceNormalizedCurvatureOperatorMatrixAt_eigenvalues]
-  simp only [Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
-  rfl
 
 theorem sqrt_normSq_le_of_mem_fixedHamiltonIveyRegion {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]

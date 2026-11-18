@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Algebra.Order.Group.Unbundled.Int
 public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
 @[expose] public section
 
@@ -42,3 +43,21 @@ theorem tendsto_rpow_sub_seq {T t₀ γ : ℝ} (hγ : 0 < γ) :
   ring_nf
 
 end DifferentialGeometry.Analysis
+
+namespace Real.smoothAbs
+
+theorem deriv_lt_one {w x : ℝ} (hw : 0 < w) (hx : x < w) :
+    _root_.deriv (Real.smoothAbs w) x < 1 := by
+  rw [Real.smoothAbs.deriv]
+  have : 0 < Real.smoothTransition ((w - x) / (2 * w)) :=
+    Real.smoothTransition.pos_of_pos (div_pos (by linarith) (by positivity))
+  linarith
+
+theorem neg_one_lt_deriv {w x : ℝ} (hw : 0 < w) (hx : -w < x) :
+    -1 < _root_.deriv (Real.smoothAbs w) x := by
+  rw [Real.smoothAbs.deriv]
+  have : Real.smoothTransition ((w - x) / (2 * w)) < 1 :=
+    Real.smoothTransition.lt_one_of_lt_one (by rw [div_lt_one (by positivity)]; linarith)
+  linarith
+
+end Real.smoothAbs

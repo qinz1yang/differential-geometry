@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
 
 @[expose] public section
 
@@ -213,20 +215,6 @@ theorem HasDerivAt.neckRadius {a b : ℝ → ℝ} {a' b' t : ℝ} (ha : HasDeriv
   simp only [neckRadius_def]
   exact h.congr_deriv (by ring)
 
-theorem deriv_smoothAbs_lt_one {w x : ℝ} (hw : 0 < w) (hx : x < w) :
-    deriv (Real.smoothAbs w) x < 1 := by
-  rw [Real.smoothAbs.deriv]
-  have : 0 < Real.smoothTransition ((w - x) / (2 * w)) :=
-    Real.smoothTransition.pos_of_pos (div_pos (by linarith) (by positivity))
-  linarith
-
-theorem neg_one_lt_deriv_smoothAbs {w x : ℝ} (hw : 0 < w) (hx : -w < x) :
-    -1 < deriv (Real.smoothAbs w) x := by
-  rw [Real.smoothAbs.deriv]
-  have : Real.smoothTransition ((w - x) / (2 * w)) < 1 :=
-    Real.smoothTransition.lt_one_of_lt_one (by rw [div_lt_one (by positivity)]; linarith)
-  linarith
-
 def neckRatio (ε s τ : ℝ) : ℝ := 1 + (neckRadius ε s τ - s) / s
 
 theorem neckRatio_mul {s : ℝ} (hs : s ≠ 0) (τ : ℝ) : neckRatio ε s τ * s = neckRadius ε s τ := by
@@ -368,9 +356,6 @@ theorem contDiff_ballCutSq : ContDiff ℝ ∞ ballCutSq := by
       linarith [not_lt.mp hx]
     exact contDiff_ballCut.contDiffAt.comp x (Real.contDiffAt_sqrt hpos.ne')
 
-theorem contDiff_zoneBlend : ContDiff ℝ ∞ DifferentialGeometry.VectorField.collarTransition :=
-  (Real.smoothTransition.contDiff (n := ⊤)).comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
-
 def zoneHeight (s t : ℝ) : ℝ := (1 + t) * capCos s + DifferentialGeometry.VectorField.collarTransition t * (4 - 3 * capCos s)
 
 theorem zoneHeight_of_le {s t : ℝ} (ht : t ≤ 1 / 3) : zoneHeight s t = (1 + t) * capCos s := by
@@ -396,7 +381,7 @@ theorem contDiff_zoneHeight :
     ContDiff ℝ ∞ (fun p : ℝ × ℝ => zoneHeight p.1 p.2) := by
   unfold zoneHeight
   exact ((contDiff_const.add contDiff_snd).mul (contDiff_capCos.comp contDiff_fst)).add
-    ((contDiff_zoneBlend.comp contDiff_snd).mul
+    ((DifferentialGeometry.VectorField.contDiff_collarTransition.comp contDiff_snd).mul
       (contDiff_const.sub (contDiff_const.mul (contDiff_capCos.comp contDiff_fst))))
 
 def zoneHeightSq (σ t : ℝ) : ℝ := (1 + t) * capCosSq σ + DifferentialGeometry.VectorField.collarTransition t * (4 - 3 * capCosSq σ)
@@ -409,25 +394,22 @@ theorem contDiffAt_zoneHeightSq {σ t : ℝ} (hσ : σ ≠ -4) :
     ContDiffAt.comp (g := capCosSq) (σ, t) (contDiffAt_capCosSq hσ) contDiffAt_fst
   unfold zoneHeightSq
   exact ((contDiffAt_const.add contDiffAt_snd).mul hq).add
-    ((contDiff_zoneBlend.contDiffAt.comp _ contDiffAt_snd).mul
+    ((DifferentialGeometry.VectorField.contDiff_collarTransition.contDiffAt.comp _ contDiffAt_snd).mul
       (contDiffAt_const.sub (contDiffAt_const.mul hq)))
 
 theorem hasDerivAt_zoneHeight (s t : ℝ) :
     HasDerivAt (zoneHeight s) (capCos s + deriv DifferentialGeometry.VectorField.collarTransition t * (4 - 3 * capCos s)) t := by
   have hb : HasDerivAt DifferentialGeometry.VectorField.collarTransition (deriv DifferentialGeometry.VectorField.collarTransition t) t :=
-    (contDiff_zoneBlend.differentiable (by simp) t).hasDerivAt
+    (DifferentialGeometry.VectorField.contDiff_collarTransition.differentiable (by simp) t).hasDerivAt
   have h := (((hasDerivAt_id t).const_add 1).mul_const (capCos s)).fun_add
     (hb.mul_const (4 - 3 * capCos s))
   exact h.congr_deriv (by simp)
-
-theorem deriv_zoneBlend_nonneg (t : ℝ) : 0 ≤ deriv DifferentialGeometry.VectorField.collarTransition t :=
-  (DifferentialGeometry.VectorField.monotone_collarTransition).deriv_nonneg
 
 theorem deriv_zoneHeight_pos {s t : ℝ} (hs : |s| < 2) :
     0 < capCos s + deriv DifferentialGeometry.VectorField.collarTransition t * (4 - 3 * capCos s) := by
   have hq := capCos_pos hs
   have hq1 := capCos_le_one s
-  have hd := deriv_zoneBlend_nonneg t
+  have hd := DifferentialGeometry.VectorField.deriv_collarTransition_nonneg t
   nlinarith
 
 def zoneRatio (ε s u : ℝ) : ℝ :=
@@ -666,7 +648,7 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     nlinarith only [hapos, hcpos]
   · have hzone : ε / 4 ≤ 2 * ρ / ballDen (ρ ^ 2) h - (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1)) := by
       by_contra hlt
-      have := deriv_smoothAbs_lt_one (show 0 < ε / 4 by positivity) (not_le.mp hlt)
+      have := Real.smoothAbs.deriv_lt_one (show 0 < ε / 4 by positivity) (not_le.mp hlt)
       rw [← hX] at this
       linarith only [this, hX1]
     have hRtc : ballCutCentre ≤ Rt := ballCutSq_ge x
@@ -685,7 +667,7 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
       norm_num [ballCutCentre] at this
       linarith only [this, h2ρ]
     have hbcpos : 0 < bc := by
-      have := neg_one_lt_deriv_smoothAbs ballCutWidth_pos (show -ballCutWidth < R - ballCutCentre by
+      have := Real.smoothAbs.neg_one_lt_deriv ballCutWidth_pos (show -ballCutWidth < R - ballCutCentre by
         norm_num [ballCutWidth, ballCutCentre]
         linarith only [hρbig, hρR])
       rw [hbc]

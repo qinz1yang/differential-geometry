@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 
 @[expose] public section
@@ -101,7 +104,8 @@ theorem sqrt_normSq0S_le_of_sectional_lower_scalar_upper
   have htrace : metricScalarAt g x =
       2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt x basis A i := by
     have h := trace_traceNormalizedCurvatureOperatorMatrixAt g x basis horth
-    rw [traceNormalizedCurvatureOperatorMatrixAt, Matrix.trace_smul,
+    rw [DifferentialGeometry.Geometry.Curvature.traceNormalizedCurvatureOperatorMatrixAt,
+      Matrix.trace_smul,
       curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt] at h
     exact h.symm
   rw [Fin.sum_univ_three] at htrace
@@ -135,5 +139,137 @@ theorem sqrt_normSq0S_le_of_sectional_lower_scalar_upper
     _ = 2 * Real.sqrt 3 * U := by
       rw [hfactor]
       exact Real.sqrt_sq (by positivity)
+
+end DifferentialGeometry.Geometry.Curvature.DimensionThree
+
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
+
+section General
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [T2Space M]
+
+theorem sqrt_normSq0S_le_of_curvatureOperatorLowerBoundAt_scalar_upper
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {L Rb : ℝ}
+    (hL : 0 ≤ L) (hRb : 0 ≤ Rb)
+    (hlow : curvatureOperatorLowerBoundAt g x
+      (metricAlgebraicCurvatureTensorAt g x) L)
+    (hR : metricScalarAt g x ≤ Rb) :
+    Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤
+      2 * Real.sqrt 3 * (Rb / 2 + 2 * L) := by
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt g x hdim
+  let A := metricAlgebraicCurvatureTensorAt g x
+  have hmin := (curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le g basis horth
+    (A := A) (K := L)).mp hlow
+  have hanti := orderedSectionalCurvaturesAt_antitone x basis A
+  have hscal := metricScalarAt_eq_two_mul_sum_orderedSectional g x basis horth
+  rw [Fin.sum_univ_three] at hscal
+  let U : ℝ := Rb / 2 + 2 * L
+  have hU : 0 ≤ U := by dsimp [U]; positivity
+  have hlower (i : Fin 3) : -L ≤ orderedSectionalCurvaturesAt x basis A i := by
+    have hi := hanti (show i ≤ (2 : Fin 3) by fin_cases i <;> decide)
+    linarith
+  have heigen (i : Fin 3) : |orderedSectionalCurvaturesAt x basis A i| ≤ U := by
+    have hi : orderedSectionalCurvaturesAt x basis A i ≤
+        orderedSectionalCurvaturesAt x basis A 0 := hanti (Fin.zero_le i)
+    rw [abs_le]
+    dsimp only [U]
+    constructor <;> linarith [hlower i, hlower 1, hlower 2]
+  have hsquare (i : Fin 3) : orderedSectionalCurvaturesAt x basis A i ^ 2 ≤ U ^ 2 := by
+    have hi := heigen i
+    nlinarith [sq_abs (orderedSectionalCurvaturesAt x basis A i),
+      abs_nonneg (orderedSectionalCurvaturesAt x basis A i)]
+  have hnorm : normSq0S g x 4 (metricRm04At g x) ≤ 12 * U ^ 2 := by
+    change normSq0S g x 4 (A : Tensor04At (I := I) (M := M) x) ≤ _
+    rw [normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt g x basis horth A,
+      Fin.sum_univ_three]
+    linarith [hsquare 0, hsquare 1, hsquare 2]
+  have hthree : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hfactor : (12 : ℝ) * U ^ 2 = (2 * Real.sqrt 3 * U) ^ 2 := by
+    nlinarith [hthree]
+  calc
+    Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ Real.sqrt (12 * U ^ 2) :=
+      Real.sqrt_le_sqrt hnorm
+    _ = 2 * Real.sqrt 3 * U := by
+      rw [hfactor]
+      exact Real.sqrt_sq (by positivity)
+
+theorem sqrt_normSq0S_le_of_admissiblePinching {Phi : ℝ → ℝ}
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (hdim : Module.finrank ℝ (TangentSpace I x) = 3) {Mb : ℝ} (hM : 1 ≤ Mb)
+    (hlow : curvatureOperatorLowerBoundAt g x
+      (metricAlgebraicCurvatureTensorAt g x)
+      (Phi (metricScalarAt g x)))
+    (hR : metricScalarAt g x ≤ Mb) :
+    Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤
+      Real.sqrt 3 * (1 + 4 * Phi 1) * Mb := by
+  have hMpos : 0 < Mb := lt_of_lt_of_le one_pos hM
+  have hq : Phi Mb / Mb ≤ Phi 1 / 1 :=
+    hPhi.quotientAntitoneOn (Set.mem_Ioi.mpr one_pos) (Set.mem_Ioi.mpr hMpos) hM
+  have hPM : Phi Mb ≤ Phi 1 * Mb := by
+    rw [div_one, div_le_iff₀ hMpos] at hq
+    exact hq
+  have hPR : Phi (metricScalarAt g x) ≤ Phi 1 * Mb :=
+    (hPhi.mono hR).trans hPM
+  have hlow' : curvatureOperatorLowerBoundAt g x
+      (metricAlgebraicCurvatureTensorAt g x) (Phi 1 * Mb) := by
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt g x hdim
+    rw [curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le g basis horth] at hlow ⊢
+    linarith
+  have h := sqrt_normSq0S_le_of_curvatureOperatorLowerBoundAt_scalar_upper g x hdim
+    (by have := hPhi.pos 1; positivity) hMpos.le hlow' hR
+  have h3 : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg 3
+  calc Real.sqrt (normSq0S g x 4 (metricRm04At g x))
+      ≤ 2 * Real.sqrt 3 * (Mb / 2 + 2 * (Phi 1 * Mb)) := h
+    _ = Real.sqrt 3 * (1 + 4 * Phi 1) * Mb := by ring
+
+end General
+
+section ThreeModel
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M]
+
+theorem normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper
+    (g : SmoothRiemannianMetric ThreeModel M) (z : M) {κ Λ : ℝ}
+    (hκ : 0 ≤ κ) (hΛ : 0 ≤ Λ)
+    (hsec : SectionalBoundedBelowAt g z (-κ)) (hR : metricScalarAt g z ≤ Λ) :
+    normSq0S g z 4 (metricRm04At g z) ≤
+      (2 * Real.sqrt 3 * (Λ / 2 + 2 * κ)) ^ 2 := by
+  have hdim : Module.finrank ℝ (TangentSpace ThreeModel z) = 3 :=
+    finrank_euclideanSpace_fin
+  have hlow := (sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt hdim).mp hsec
+  have h := sqrt_normSq0S_le_of_curvatureOperatorLowerBoundAt_scalar_upper g z hdim
+    hκ hΛ hlow hR
+  by_cases h0 : 0 ≤ normSq0S g z 4 (metricRm04At g z)
+  · rw [← Real.sq_sqrt h0]
+    exact pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2
+  · have : 0 ≤ (2 * Real.sqrt 3 * (Λ / 2 + 2 * κ)) ^ 2 := sq_nonneg _
+    linarith [not_le.mp h0]
+
+theorem metricScalar_eq_two_mul_sum_ordered {X : Type*} [TopologicalSpace X]
+    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X]
+    (g : SmoothRiemannianMetric ThreeModel X) (x : X)
+    (basis : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x))
+    (horth : OrthonormalBasisAt (I := ThreeModel) g x basis) :
+    metricScalarAt g x = 2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := ThreeModel) x basis
+      (metricAlgebraicCurvatureTensorAt g x) i := by
+  have h := metricScalarAt_eq_two_mul_sum_orderedSectional (I := ThreeModel) (M := X)
+    g x basis horth
+  simpa only [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace] using h
+
+theorem _root_.DifferentialGeometry.Geometry.Curvature.standardRmNormSq3_roundCylinder_scalar_one :
+    standardRmNormSq3 (standardRmDiag3 (1 / 2) (1 / 2) 0) = 1 := by
+  rw [standardRmNormSq3_diag]
+  norm_num [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
+
+end ThreeModel
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

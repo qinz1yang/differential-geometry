@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 
 @[expose] public section
 
@@ -34,6 +35,6 @@ theorem slice_rm_bound_of_scalar {P : OrientedThreeStage.{u}} {g : P.Metric}
     positivity
   intro s v hv x Mb hM hR
   have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := finrank_euclideanSpace_fin
-  exact sqrt_normSq_le_of_pinching hPhi _ x hdim hM (hpin s v hv x) hR
+  exact sqrt_normSq0S_le_of_admissiblePinching hPhi _ x hdim hM (hpin s v hv x) hR
 
 end DifferentialGeometry.RicciFlow.LongTime

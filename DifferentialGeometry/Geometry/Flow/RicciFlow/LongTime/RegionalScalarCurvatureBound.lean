@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupDatum
 
@@ -216,7 +217,7 @@ theorem improved_rm_R :
   have hqr0 : q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
       (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0 :=
     riemannianBallOf_mono _ _ (by linarith) hq
-  have hRm := rm_normSq_le_of_sec _ q (κ := (r0 ^ 2)⁻¹)
+  have hRm := DimensionThree.normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper _ q (κ := (r0 ^ 2)⁻¹)
     (Λ := K₀ * (τ₀ / 2)⁻¹ * (r0 ^ 2)⁻¹) (by positivity) (by positivity) (hsec v hav hvt q hqr0) hR
   have hc : 0 ≤ 2 * Real.sqrt 3 * (K₀ * (τ₀ / 2)⁻¹ * (r0 ^ 2)⁻¹ / 2 + 2 * (r0 ^ 2)⁻¹) := by
     positivity

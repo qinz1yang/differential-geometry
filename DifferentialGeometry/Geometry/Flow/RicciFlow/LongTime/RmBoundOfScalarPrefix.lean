@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 
 @[expose] public section
 
@@ -41,7 +42,7 @@ theorem rm_of_scalar_prefix
   have hs := hsec s v hvs x r hr hrb hR
   have hlow :=
     (DimensionThree.sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt hdim).mp hs
-  have h := sqrt_normSq_le_of_lowerBound _ x hdim (L := (r ^ 2)⁻¹) (Rb := K / r ^ 2)
+  have h := DimensionThree.sqrt_normSq0S_le_of_curvatureOperatorLowerBoundAt_scalar_upper _ x hdim (L := (r ^ 2)⁻¹) (Rb := K / r ^ 2)
     (by positivity) (by positivity) hlow hR
   have he : 2 * Real.sqrt 3 * (K / r ^ 2 / 2 + 2 * (r ^ 2)⁻¹) =
       2 * Real.sqrt 3 * (K / 2 + 2) / r ^ 2 := by

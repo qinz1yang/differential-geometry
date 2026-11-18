@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannCurvatureBoundFromSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 
@@ -14,6 +16,7 @@ noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Riemannian.VolumeComparison
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
@@ -253,7 +256,7 @@ theorem window_volume_R (C₀ B₀ : ℝ) (hC₀ : 0 ≤ C₀) (hB₀ : 0 ≤ B�
       have h1 : 0 ≤ Real.sqrt ((s : ℝ) - a) := Real.sqrt_nonneg _
       have h2 : 0 ≤ Real.sqrt (C' / 3) := Real.sqrt_nonneg _
       nlinarith only [hdlt, hδr, hr0, mul_nonneg h2 h1]
-    exact rm_normSq_le_of_sec _ _ (by positivity) (le_max_right K 0) (hsec s has hst _ hin)
+    exact DimensionThree.normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper _ _ (by positivity) (le_max_right K 0) (hsec s has hst _ hin)
       ((hRfin s has hst _ hin).trans (le_max_left K 0))
   · intro q hq A v hav hvt
     have hd : riemannianEDistOf (H.stageMetric (H.activeStage top) top) x0 q <

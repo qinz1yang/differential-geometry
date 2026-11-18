@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 
@@ -288,7 +289,7 @@ theorem blowup_traced_R (H : ObservedHistory.{u}) {top a : Icc (0 : ℝ) H.horiz
     have hR := hscal s has' hst' _ hd
     have hs := hsec s (has.trans has') (hst'.trans hts) _
       (lt_of_lt_of_le hd (ENNReal.ofReal_le_ofReal hR0r.le))
-    refine (rm_normSq_le_of_sec _ _ (by positivity) (by positivity) hs hR).trans ?_
+    refine (DimensionThree.normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper _ _ (by positivity) (by positivity) hs hR).trans ?_
     have h3 : 0 ≤ 2 * Real.sqrt 3 := by positivity
     have hle : 2 * Real.sqrt 3 * (4 * Q / 2 + 2 * (r0 ^ 2)⁻¹) ≤ 8 * Real.sqrt 3 * Q := by
       have := mul_le_mul_of_nonneg_left

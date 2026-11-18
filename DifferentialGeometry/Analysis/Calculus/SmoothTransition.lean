@@ -286,3 +286,10 @@ theorem pos {ε : ℝ} (hε : 0 < ε) (x : ℝ) : 0 < smoothAbs ε x :=
 end smoothAbs
 
 end Real
+
+namespace DifferentialGeometry.VectorField
+
+theorem deriv_collarTransition_nonneg (t : ℝ) : 0 ≤ deriv collarTransition t :=
+  monotone_collarTransition.deriv_nonneg
+
+end DifferentialGeometry.VectorField

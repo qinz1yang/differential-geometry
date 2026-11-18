@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 @[expose] public section
@@ -87,5 +88,30 @@ theorem metricScalarAt_pos_of_sectionalCurvature_pos
     apply Finset.sum_pos'
     · exact fun k _ => hnonneg i k
     · exact ⟨j, Finset.mem_univ _, hoff i j (by simp [i, j])⟩
+
+end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Riemannian
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [T2Space M]
+
+theorem metricScalarAt_eq_two_mul_sum_orderedSectional
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
+    (horth : OrthonormalBasisAt (I := I) g x basis) :
+    metricScalarAt (I := I) (M := M) g x =
+      2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis
+        (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) i := by
+  rw [← traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt g x basis horth,
+    traceNormalizedMetricCurvatureOperatorMatrixAt,
+    traceNormalizedCurvatureOperatorMatrixAt_trace_eq_twice_sectionalSum,
+    ← curvatureOperatorMatrixAt_trace_eq_sectionalSum,
+    curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
 
 end DifferentialGeometry.Geometry.Riemannian

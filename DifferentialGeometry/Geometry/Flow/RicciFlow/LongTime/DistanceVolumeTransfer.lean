@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSetVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeTransferMargin
 
@@ -12,6 +13,7 @@ noncomputable section
 
 open Set Manifold MeasureTheory DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Riemannian.VolumeComparison
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
