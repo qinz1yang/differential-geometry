@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

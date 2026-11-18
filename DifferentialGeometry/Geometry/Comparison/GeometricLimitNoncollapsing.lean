@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 public import DifferentialGeometry.Topology.MetricSpace.NoncollapsedHausdorffDimension

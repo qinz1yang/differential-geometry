@@ -6727,7 +6727,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrient
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Applications
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
@@ -7467,7 +7466,6 @@ public import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.Applications
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
@@ -18392,7 +18390,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Spat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCollarFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegionComponentFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageComponentSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardCapCanonicalTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCapImmersion
@@ -29850,7 +29847,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixSeamRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesOne
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GraphManifoldPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar

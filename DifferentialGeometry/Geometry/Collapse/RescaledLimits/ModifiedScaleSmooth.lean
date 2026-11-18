@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LipschitzSmoothing
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedVolumeScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
