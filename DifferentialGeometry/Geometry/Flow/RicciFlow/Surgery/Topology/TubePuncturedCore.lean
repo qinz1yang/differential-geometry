@@ -120,7 +120,8 @@ theorem pairwise_disjoint_middleSphereCollar_range :
       (T.middleSphereCollar b (hopen b)).range := by
   intro a b hab
   rw [T.middleSphereCollar_range, T.middleSphereCollar_range]
-  exact (T.disjoint hab).mono (T.removedBand_subset_range a) (T.removedBand_subset_range b)
+  exact (T.disjoint hab).mono (Set.image_subset_range (T.tube a) _)
+    (Set.image_subset_range (T.tube b) _)
 
 theorem middleSphereCollar_zero_range (a : T.Index) :
     Set.range (fun y : Sphere 2 => (T.middleSphereCollar a (hopen a)).toFun (y, 0)) =

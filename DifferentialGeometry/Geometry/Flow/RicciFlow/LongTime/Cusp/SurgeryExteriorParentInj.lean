@@ -61,8 +61,9 @@ theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
     intro a b hab
     rw [Set.disjoint_left]
     intro y hya hyb
-    exact Set.disjoint_left.mp (T.disjoint hab) (T.removedBand_subset_range a (hrange a y hya))
-      (T.removedBand_subset_range b (hrange b y hyb))
+    exact Set.disjoint_left.mp (T.disjoint hab)
+      (Set.image_subset_range (T.tube a) _ (hrange a y hya))
+      (Set.image_subset_range (T.tube b) _ (hrange b y hyb))
   set A : Set ↥Oᶜ := (⋃ i, Set.range (e' i))ᶜ with hAdef
   set coreY : Set ↥Oᶜ := {y | y.1 ∈ T.core} with hcoreY
   have hcoreA : coreY ⊆ A := by

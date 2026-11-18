@@ -109,7 +109,7 @@ theorem coreFun_tube_one (a : T.Index) (z : TubeDomain) :
         have hzz : z' = z := (T.embedding a).injective hz'x
         exact hz (hzz ▸ hz')
       · exact (Set.disjoint_left.mp (T.disjoint h))
-          (T.removedBand_subset_range a' ha') (Set.mem_range_self z)
+          (Set.image_subset_range (T.tube a') _ ha') (Set.mem_range_self z)
     have hself : shrinkTube 1 z = z := by
       refine Prod.ext rfl (Subtype.ext ?_)
       have hle : z.2.1 ≤ -1 ∨ 1 ≤ z.2.1 := by
@@ -128,8 +128,8 @@ theorem coreFun_one_comp_coreFun (s : I) (x : M) :
   classical
   by_cases h : ∃ a, x ∈ T.removedBand a
   · obtain ⟨a, ha⟩ := h
-    set z := T.tubeCoord a x (T.removedBand_subset_range a ha) with hzdef
-    have hxz : T.tube a z = x := T.tube_tubeCoord a x (T.removedBand_subset_range a ha)
+    set z := T.tubeCoord a x (Set.image_subset_range (T.tube a) _ ha) with hzdef
+    have hxz : T.tube a z = x := T.tube_tubeCoord a x (Set.image_subset_range (T.tube a) _ ha)
     rw [← hxz]
     rw [T.coreFun_eq_of_mem_removedBand (p := (s, T.tube a z)) (by rw [hxz]; exact ha),
       T.tubeCoord_eq_of_eq_tube (x := T.tube a z) (mem_range_self z) rfl,

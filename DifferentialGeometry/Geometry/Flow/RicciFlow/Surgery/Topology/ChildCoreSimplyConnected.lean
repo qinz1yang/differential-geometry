@@ -228,7 +228,7 @@ theorem mk_coreFun (s : I) (x : M) :
     rw [T.coreFun_eq_of_mem_removedBand (p := (s, x)) ha]
     exact (T.mk_tube_eq_tubeComponent a _).trans
       (T.tubeComponent_eq_of_mem_range (ConnectedComponents.mk x) rfl
-        (T.removedBand_subset_range a ha))
+        (Set.image_subset_range (T.tube a) _ ha))
   · rw [T.coreFun_eq_self_of_not_mem (p := (s, x)) (fun a ha => hx ⟨a, ha⟩)]
 
 end TubeSystem

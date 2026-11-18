@@ -315,9 +315,6 @@ theorem eq_index_of_mem_range {a a' : T.Index} {x : M}
   by_contra hne
   exact Set.disjoint_left.mp (T.disjoint hne) ha ha'
 
-theorem removedBand_subset_range (a : T.Index) :
-    T.removedBand a ⊆ range (T.tube a) := image_subset_range _ _
-
 theorem middleSphere_subset_range (a : T.Index) :
     T.middleSphere a ⊆ range (T.tube a) := image_subset_range _ _
 
@@ -359,19 +356,19 @@ noncomputable def coreFun (T : TubeSystem M) (p : I × M) : M := by
   exact if h : ∃ a, p.2 ∈ T.removedBand a then
     T.tube (Classical.choose h)
       (shrinkTube p.1 (T.tubeCoord (Classical.choose h) p.2
-        ((T.removedBand_subset_range (Classical.choose h)) (Classical.choose_spec h))))
+        ((Set.image_subset_range (T.tube (Classical.choose h)) _) (Classical.choose_spec h))))
   else p.2
 
 theorem coreFun_eq_of_mem_removedBand {p : I × M} {a : T.Index}
     (h : p.2 ∈ T.removedBand a) :
     T.coreFun p = T.tube a
-      (shrinkTube p.1 (T.tubeCoord a p.2 (T.removedBand_subset_range a h))) := by
+      (shrinkTube p.1 (T.tubeCoord a p.2 (Set.image_subset_range (T.tube a) _ h))) := by
   classical
   have hex : ∃ a', p.2 ∈ T.removedBand a' := ⟨a, h⟩
   have hchoose : Classical.choose hex = a :=
     T.eq_index_of_mem_range
-      ((T.removedBand_subset_range (Classical.choose hex)) (Classical.choose_spec hex))
-      ((T.removedBand_subset_range a) h)
+      ((Set.image_subset_range (T.tube (Classical.choose hex)) _) (Classical.choose_spec hex))
+      ((Set.image_subset_range (T.tube a) _) h)
   obtain rfl : a = Classical.choose hex := hchoose.symm
   rw [coreFun, dite_eq_left hex]
 
@@ -383,7 +380,8 @@ theorem coreFun_eq_self_of_not_mem {p : I × M} (h : ∀ a, p.2 ∉ T.removedBan
 
 theorem coreFun_eq_self_of_not_mem_iUnion {p : I × M}
     (h : p.2 ∉ ⋃ a, range (T.tube a)) : T.coreFun p = p.2 := by
-  refine T.coreFun_eq_self_of_not_mem fun a ha => h (mem_iUnion.mpr ⟨a, T.removedBand_subset_range a ha⟩)
+  refine T.coreFun_eq_self_of_not_mem fun a ha =>
+    h (mem_iUnion.mpr ⟨a, Set.image_subset_range (T.tube a) _ ha⟩)
 
 theorem continuous_tubeTime : Continuous fun z : TubeDomain => z.2.1 :=
   continuous_subtype_val.comp continuous_snd
@@ -554,17 +552,17 @@ theorem coreFun_eq_expandTubeFun {a : T.Index} {p : I × M} (hp : p.2 ∈ T.punc
   · have hmem : p.2 ∈ T.removedBand a :=
       ⟨T.tubeCoord a p.2 ha, ⟨by linarith, hlt⟩, T.tube_tubeCoord a p.2 ha⟩
     rw [T.coreFun_eq_of_mem_removedBand hmem, T.expandTubeFun_eq a p ha,
-      T.tubeCoord_congr a p.2 (T.removedBand_subset_range a hmem) ha,
+      T.tubeCoord_congr a p.2 (Set.image_subset_range (T.tube a) _ hmem) ha,
       shrinkTube_eq_expandCoord_of_pos p.1 hpos]
   · have h1 : 1 ≤ (T.tubeCoord a p.2 ha).2.1 := hge
     have hnotmem : ∀ a', p.2 ∉ T.removedBand a' := by
       intro a' ha'
       have heq : a' = a :=
-        T.eq_index_of_mem_range (T.removedBand_subset_range a' ha') ha
+        T.eq_index_of_mem_range (Set.image_subset_range (T.tube a') _ ha') ha
       obtain ⟨z, hz, hzx⟩ := heq ▸ ha'
       have hzt : 1 ≤ z.2.1 := by
-        rw [← T.tubeCoord_eq_of_eq_tube (T.removedBand_subset_range a (heq ▸ ha')) hzx,
-          T.tubeCoord_congr a p.2 (T.removedBand_subset_range a (heq ▸ ha')) ha]
+        rw [← T.tubeCoord_eq_of_eq_tube (Set.image_subset_range (T.tube a) _ (heq ▸ ha')) hzx,
+          T.tubeCoord_congr a p.2 (Set.image_subset_range (T.tube a) _ (heq ▸ ha')) ha]
         exact h1
       exact absurd hz.2 (not_lt.2 hzt)
     rw [T.coreFun_eq_self_of_not_mem hnotmem, T.expandTubeFun_eq a p ha,
@@ -583,17 +581,17 @@ theorem coreFun_eq_compressTubeFun {a : T.Index} {p : I × M} (hp : p.2 ∈ T.pu
   · have hmem : p.2 ∈ T.removedBand a :=
       ⟨T.tubeCoord a p.2 ha, ⟨hlt, by linarith⟩, T.tube_tubeCoord a p.2 ha⟩
     rw [T.coreFun_eq_of_mem_removedBand hmem, T.compressTubeFun_eq a p ha,
-      T.tubeCoord_congr a p.2 (T.removedBand_subset_range a hmem) ha,
+      T.tubeCoord_congr a p.2 (Set.image_subset_range (T.tube a) _ hmem) ha,
       shrinkTube_eq_compressCoord_of_neg p.1 hneg]
   · have h1 : (T.tubeCoord a p.2 ha).2.1 ≤ -1 := hge
     have hnotmem : ∀ a', p.2 ∉ T.removedBand a' := by
       intro a' ha'
       have heq : a' = a :=
-        T.eq_index_of_mem_range (T.removedBand_subset_range a' ha') ha
+        T.eq_index_of_mem_range (Set.image_subset_range (T.tube a') _ ha') ha
       obtain ⟨z, hz, hzx⟩ := heq ▸ ha'
       have hzt : z.2.1 ≤ -1 := by
-        rw [← T.tubeCoord_eq_of_eq_tube (T.removedBand_subset_range a (heq ▸ ha')) hzx,
-          T.tubeCoord_congr a p.2 (T.removedBand_subset_range a (heq ▸ ha')) ha]
+        rw [← T.tubeCoord_eq_of_eq_tube (Set.image_subset_range (T.tube a) _ (heq ▸ ha')) hzx,
+          T.tubeCoord_congr a p.2 (Set.image_subset_range (T.tube a) _ (heq ▸ ha')) ha]
         exact h1
       exact absurd hz.1 (not_lt.2 hzt)
     rw [T.coreFun_eq_self_of_not_mem hnotmem, T.compressTubeFun_eq a p ha,
@@ -627,7 +625,7 @@ theorem coreFun_eq_self_of_mem_closure_compl
         have h2' : z'.2.1 < 1 := (show z'.2.1 < 1 from hz'.2)
         rw [hz'z] at h1' h2'
         rcases hz with h2 | h2 <;> rw [h2] at h1' h2' <;> linarith
-      · exact Set.disjoint_left.mp (T.disjoint heq) (T.removedBand_subset_range a' ha') hxa
+      · exact Set.disjoint_left.mp (T.disjoint heq) (Set.image_subset_range (T.tube a') _ ha') hxa
     exact T.coreFun_eq_self_of_not_mem hnotmem
   · exact T.coreFun_eq_self_of_not_mem_iUnion hx
 
@@ -787,10 +785,10 @@ theorem coreFun_mem_puncturedCore {p : I × M} (hp : p.2 ∈ T.puncturedCore) :
   classical
   by_cases h : ∃ a, p.2 ∈ T.removedBand a
   · obtain ⟨a, ha⟩ := h
-    set z := T.tubeCoord a p.2 (T.removedBand_subset_range a ha) with hzdef
+    set z := T.tubeCoord a p.2 (Set.image_subset_range (T.tube a) _ ha) with hzdef
     have hz0 : z.2.1 ≠ 0 := by
       rw [hzdef]
-      exact T.tubeCoord_snd_ne_zero hp (T.removedBand_subset_range a ha)
+      exact T.tubeCoord_snd_ne_zero hp (Set.image_subset_range (T.tube a) _ ha)
     rw [T.coreFun_eq_of_mem_removedBand ha, ← hzdef]
     intro hmem
     obtain ⟨b, hb⟩ := mem_iUnion.mp hmem
@@ -815,15 +813,15 @@ theorem coreFun_mem_core {p : I × M} (hp : p.2 ∈ T.puncturedCore) :
   classical
   by_cases h : ∃ a, p.2 ∈ T.removedBand a
   · obtain ⟨a, ha⟩ := h
-    set z := T.tubeCoord a p.2 (T.removedBand_subset_range a ha) with hzdef
+    set z := T.tubeCoord a p.2 (Set.image_subset_range (T.tube a) _ ha) with hzdef
     have hz0 : z.2.1 ≠ 0 := by
       rw [hzdef]
-      exact T.tubeCoord_snd_ne_zero hp (T.removedBand_subset_range a ha)
+      exact T.tubeCoord_snd_ne_zero hp (Set.image_subset_range (T.tube a) _ ha)
     rw [T.coreFun_eq_of_mem_removedBand (p := ((1 : I), p.2)) ha, ← hzdef]
     intro hcore
     obtain ⟨b, hb⟩ := mem_iUnion.mp hcore
     have hb_range : T.tube a (shrinkTube (1 : I) z) ∈ range (T.tube b) :=
-      T.removedBand_subset_range b hb
+      Set.image_subset_range (T.tube b) _ hb
     obtain ⟨z', hz', hz'x⟩ := hb
     have hba : b = a := T.eq_index_of_mem_range hb_range
       (Set.mem_range_self (shrinkTube (1 : I) z))
@@ -855,7 +853,7 @@ theorem coreFun_zero (p : I × M) : T.coreFun ((0 : I), p.2) = p.2 := by
   by_cases h : ∃ a, p.2 ∈ T.removedBand a
   · obtain ⟨a, ha⟩ := h
     rw [T.coreFun_eq_of_mem_removedBand (p := ((0 : I), p.2)) ha, shrinkTube_zero]
-    exact T.tube_tubeCoord a p.2 (T.removedBand_subset_range a ha)
+    exact T.tube_tubeCoord a p.2 (Set.image_subset_range (T.tube a) _ ha)
   · exact T.coreFun_eq_self_of_not_mem (p := ((0 : I), p.2)) fun a ha => h ⟨a, ha⟩
 
 end Assembly
