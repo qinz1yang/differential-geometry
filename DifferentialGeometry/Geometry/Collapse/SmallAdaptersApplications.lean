@@ -19,6 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 

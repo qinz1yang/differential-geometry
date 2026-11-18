@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
 public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.MetricSpace.RadialAnnularCutoff
-public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 
 @[expose] public section
@@ -14,6 +14,7 @@ open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 

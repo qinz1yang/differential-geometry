@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
 
 @[expose] public section
 

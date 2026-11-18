@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalizedSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
 public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 

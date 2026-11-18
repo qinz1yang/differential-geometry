@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Topology.MetricSpace.RadialAnnularCutoff
-public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.RadialConeData
@@ -20,6 +20,7 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 

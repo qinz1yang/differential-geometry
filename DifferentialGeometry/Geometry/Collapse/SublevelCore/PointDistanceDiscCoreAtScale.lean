@@ -30,6 +30,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Topology ContDiff Manifold NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

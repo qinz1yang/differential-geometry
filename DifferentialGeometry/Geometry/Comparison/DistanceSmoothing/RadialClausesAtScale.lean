@@ -18,7 +18,7 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
@@ -69,4 +69,4 @@ theorem core_clauses_of_radial_clauses_at_scale {X : Type*} [m : MetricSpace X]
     rw [Real.sq_sqrt hnn] at hsq
     exact hsq
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

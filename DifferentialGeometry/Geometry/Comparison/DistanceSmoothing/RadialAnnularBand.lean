@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 def radialSmoothingConeError (θ : ℝ) : ℝ :=
   min (1 / 600) ((1 - Real.cos (min (π / 4) (θ / 4))) / 1800)
@@ -128,4 +128,4 @@ theorem radialFunction_of_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : I
       simp only [map_zero, Real.sqrt_zero] at h
       linarith
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Measure
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 
 theorem torus_ricciBoundedBelow_zero (Hc : HyperbolicCusp) :
@@ -31,8 +31,8 @@ theorem torus_ricciBoundedBelow_zero (Hc : HyperbolicCusp) :
 
 theorem torus_ballVolume_cross (Hc : HyperbolicCusp) (x : Topology.Torus) {s b : ℝ}
     (hs : 0 < s) (hsb : s ≤ b) :
-    ballVolume Hc.torusMetric x b * ENNReal.ofReal (Real.pi * s ^ 2) ≤
-      ENNReal.ofReal (Real.pi * b ^ 2) * ballVolume Hc.torusMetric x s := by
+    DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x b * ENNReal.ofReal (Real.pi * s ^ 2) ≤
+      ENNReal.ofReal (Real.pi * b ^ 2) * DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x s := by
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
     ⟨by rw [finrank_torusModelSpace']; norm_num⟩
   have hRic : Riemannian.BonnetMyers.RicciBoundedBelow Hc.torusMetric
@@ -48,13 +48,13 @@ theorem torus_ballVolume_cross (Hc : HyperbolicCusp) (x : Topology.Torus) {s b :
     euclideanUnitBallVolume_two] using h
 
 theorem torus_ballVolume_le_pi_mul_sq (Hc : HyperbolicCusp) (x : Topology.Torus) (r : ℝ) :
-    ballVolume Hc.torusMetric x r ≤ ENNReal.ofReal (Real.pi * r ^ 2) := by
+    DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x r ≤ ENNReal.ofReal (Real.pi * r ^ 2) := by
   rcases le_or_gt r 0 with hr | hr
   · have hempty : riemannianBallOf Hc.torusMetric x r = ∅ := by
       ext y
       simp only [riemannianBallOf, mem_ofPred_eq, ENNReal.ofReal_of_nonpos hr, not_lt_zero,
         mem_empty_iff_false]
-    simp only [ballVolume, hempty, measure_empty, zero_le]
+    simp only [DifferentialGeometry.Geometry.Collapse.ballVolume, hempty, measure_empty, zero_le]
   · let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))) :=
       ⟨by rw [finrank_torusModelSpace']; norm_num⟩
     have hRic : Riemannian.BonnetMyers.RicciBoundedBelow Hc.torusMetric
@@ -70,12 +70,12 @@ theorem torus_ballVolume_le_pi_mul_sq (Hc : HyperbolicCusp) (x : Topology.Torus)
       euclideanUnitBallVolume_two] using h
 
 theorem torus_ballVolume_ne_top (Hc : HyperbolicCusp) (x : Topology.Torus) (r : ℝ) :
-    ballVolume Hc.torusMetric x r ≠ ⊤ :=
+    DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x r ≠ ⊤ :=
   ne_top_of_le_ne_top ENNReal.ofReal_ne_top (torus_ballVolume_le_pi_mul_sq Hc x r)
 
 theorem torus_area_ratio (Hc : HyperbolicCusp) (x : Topology.Torus) {s b : ℝ} (hs : 0 < s)
     (hsb : s ≤ b) :
-    let A : ℝ → ℝ := fun r => (ballVolume Hc.torusMetric x r).toReal
+    let A : ℝ → ℝ := fun r => (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x r).toReal
     A b / b ^ 2 ≤ A s / s ^ 2 ∧ A s / s ^ 2 ≤ Real.pi := by
   intro A
   have hb : 0 < b := hs.trans_le hsb
@@ -90,8 +90,8 @@ theorem torus_area_ratio (Hc : HyperbolicCusp) (x : Topology.Torus) {s b : ℝ} 
   · rw [div_le_div_iff₀ (pow_pos hb 2) (pow_pos hs 2)]
     have key : A b * s ^ 2 * Real.pi ≤ A s * b ^ 2 * Real.pi := by
       calc A b * s ^ 2 * Real.pi
-          = (ballVolume Hc.torusMetric x b).toReal * (Real.pi * s ^ 2) := by ring
-        _ ≤ Real.pi * b ^ 2 * (ballVolume Hc.torusMetric x s).toReal := hcross
+          = (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x b).toReal * (Real.pi * s ^ 2) := by ring
+        _ ≤ Real.pi * b ^ 2 * (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x s).toReal := hcross
         _ = A s * b ^ 2 * Real.pi := by ring
     exact le_of_mul_le_mul_right key Real.pi_pos
   · rw [div_le_iff₀ (pow_pos hs 2)]
@@ -99,9 +99,9 @@ theorem torus_area_ratio (Hc : HyperbolicCusp) (x : Topology.Torus) {s b : ℝ} 
 
 theorem torus_halfBall_div_cube_antitone (Hc : HyperbolicCusp) (x : Topology.Torus)
     {z₁ s b : ℝ} (hz₁ : 0 ≤ z₁) (hs : 0 < s) (hsb : s ≤ b) :
-    (∫ y in max (-b) (-z₁)..b, (ballVolume Hc.torusMetric x (Real.sqrt (b ^ 2 - y ^ 2))).toReal) /
+    (∫ y in max (-b) (-z₁)..b, (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x (Real.sqrt (b ^ 2 - y ^ 2))).toReal) /
         b ^ 3 ≤
-      (∫ y in max (-s) (-z₁)..s, (ballVolume Hc.torusMetric x (Real.sqrt (s ^ 2 - y ^ 2))).toReal) /
+      (∫ y in max (-s) (-z₁)..s, (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x (Real.sqrt (s ^ 2 - y ^ 2))).toReal) /
         s ^ 3 :=
   torus_halfBall_div_cube_antitone_of_area_ratio Hc x
     (fun _ _ hs' hsb' => (torus_area_ratio Hc x hs' hsb').1) hz₁ hs hsb
@@ -113,14 +113,14 @@ theorem torus_area_le_pi_mul_sq_of_dist_le (Hc : HyperbolicCusp) {D : ℝ}
   let x : Topology.Torus := ((1 : Circle), (1 : Circle))
   have hball (r : ℝ) (hr : |D| < r) :
       Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ =
-        ballVolume Hc.torusMetric x r := by
+        DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x r := by
     have hrpos : 0 < r := (abs_nonneg D).trans_lt hr
     have huniv : riemannianBallOf Hc.torusMetric x r = univ := by
       ext y
       simp only [riemannianBallOf, mem_ofPred_eq, mem_univ, iff_true]
       exact (hD x y).trans_lt ((ENNReal.ofReal_le_ofReal (le_abs_self D)).trans_lt
         ((ENNReal.ofReal_lt_ofReal_iff hrpos).2 hr))
-    rw [ballVolume, huniv]
+    rw [DifferentialGeometry.Geometry.Collapse.ballVolume, huniv]
   have hne : Integral.Measure.riemannianVolumeMeasure torusModel Topology.Torus Hc.torusMetric univ ≠ ⊤ := by
     rw [hball (|D| + 1) (by linarith)]
     exact torus_ballVolume_ne_top Hc x _
@@ -149,4 +149,4 @@ theorem torus_area_le_four_pi_mul_sq_of_dist_le_two_mul (Hc : HyperbolicCusp)
   rw [ENNReal.toReal_ofReal (by positivity)] at h
   linarith [h, show Real.pi * (2 * δ) ^ 2 = 4 * Real.pi * δ ^ 2 by ring]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Hyperbolic

@@ -20,6 +20,7 @@ open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Di
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

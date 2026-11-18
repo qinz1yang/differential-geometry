@@ -12,6 +12,7 @@ noncomputable section
 
 open Set Function _root_.Metric DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.BufferedMapsAtSca
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialClausesAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 public import DifferentialGeometry.Topology.Filter.AtTop
 
@@ -16,6 +16,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse

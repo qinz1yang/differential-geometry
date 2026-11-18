@@ -13,7 +13,7 @@ open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian Bundle.ContMDiffRiemannianMetric
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
@@ -27,4 +27,4 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

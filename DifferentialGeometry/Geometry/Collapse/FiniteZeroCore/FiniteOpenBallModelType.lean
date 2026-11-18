@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreTy
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialClausesAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
@@ -15,6 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Metric
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
