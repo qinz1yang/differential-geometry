@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.TameEstimates
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -60,9 +61,9 @@ theorem coreN_outer_uniform
                 (ccTensorBilinSymm (I := I) g T) δ₀)
           (x y : smoothCore (I := I) (M := M) g R),
           ‖deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
-                (realizeOfLE (I := I) (M := M) g hRQ hrealQ) x -
+                (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ) x -
               deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
-                (realizeOfLE (I := I) (M := M) g hRQ hrealQ) y‖ ≤
+                (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ) y‖ ≤
             Ctop * Q *
                 ‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
                   (((1 : ℕ) : ℝ) + 2)) - y.1.1‖ +
@@ -100,14 +101,14 @@ theorem coreN_outer_uniform
   have hxN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt hrealQ xQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
-          (realizeOfLE (I := I) (M := M) g hRQ hrealQ) x := by
+          (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ) x := by
     unfold deTurckRemainderOnSmoothCore
     apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g gBase 1
     rw [hxrep]
   have hyN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt hrealQ yQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
-          (realizeOfLE (I := I) (M := M) g hRQ hrealQ) y := by
+          (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ) y := by
     unfold deTurckRemainderOnSmoothCore
     apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g gBase 1
     rw [hyrep]
@@ -135,14 +136,14 @@ theorem deTurckRemainderOnLowerState_outer_uniform_bound
               gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) δ₀),
           Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g gBase hR hδ₀_lt
-            (realizeOfLE (I := I) (M := M) g hRQ hrealQ)) ∧
+            (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ)) ∧
           Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
-            (realizeOfLE (I := I) (M := M) g hRQ hrealQ)) ∧
+            (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ)) ∧
           ∀ u v : lowerState (I := I) (M := M) g 1 R,
             ‖deTurckRemainderOnLowerState (I := I) (M := M) g gBase hR hδ₀_lt
-                  (realizeOfLE (I := I) (M := M) g hRQ hrealQ) u -
+                  (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ) u -
                 deTurckRemainderOnLowerState (I := I) (M := M) g gBase hR hδ₀_lt
-                  (realizeOfLE (I := I) (M := M) g hRQ hrealQ) v‖ ≤
+                  (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ) v‖ ≤
               Ctop * Q *
                   ‖(u.1 : TensorHs (I := I) (M := M) g 0 2
                     (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
@@ -165,7 +166,7 @@ theorem deTurckRemainderOnLowerState_outer_uniform_bound
       hδ₀_nonneg hδ₀_lt
   refine ⟨ρ, Ctop, B0, B1, hρ, hCtop, hB0, hB1, ?_⟩
   intro g hEq hjet Q R hQ hQρ hR hRQ hrealQ
-  let hrealR := realizeOfLE (I := I) (M := M) g hRQ hrealQ
+  let hrealR := metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hRQ hrealQ
   let D : Set (lowerState (I := I) (M := M) g 1 R) :=
     smoothCore (I := I) (M := M) g R
   let F : D → TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) :=

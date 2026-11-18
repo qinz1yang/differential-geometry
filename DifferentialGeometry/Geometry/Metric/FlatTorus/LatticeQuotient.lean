@@ -184,6 +184,57 @@ theorem contMDiff_torPi (Λ : LatticePeriods) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (torPi Λ) :=
   (torPi_isLocalDiffeomorph Λ).contMDiff
 
+section
+
+variable (Λ : LatticePeriods) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
+
+theorem isOpen_torChartPre (p : Tor Λ) :
+    IsOpen (torPi Λ ⁻¹' (chartAt E3 p).source) :=
+  (chartAt E3 p).open_source.preimage (contMDiff_torPi Λ).continuous
+
+include hf0 hf in
+theorem torPi_inj_of_close {y y' : E3} (h : ‖y - y'‖ < f)
+    (he : torPi Λ y = torPi Λ y') : y = y' := by
+  obtain ⟨n, hn⟩ := torPi_eq_iff.mp he
+  by_cases h1 : n = 1
+  · subst h1
+    rw [LatticePeriods.latticeVec_one, add_zero] at hn
+    exact hn.symm
+  · exfalso
+    have h2 : f ≤ ‖LatticePeriods.latticeVec Λ n‖ := by
+      by_contra hlt0
+      have hlt := not_le.mp hlt0
+      apply h1
+      apply LatticePeriods.latticeVec_injective Λ
+      rw [LatticePeriods.latticeVec_one]
+      ext i
+      have hcoord := abs_toInts_mul_le_norm Λ n i
+      by_contra hne
+      have hz : (n.toInts i : ℤ) ≠ 0 := by
+        intro h0
+        apply hne
+        simp [LatticePeriods.latticeVec_apply, h0]
+      have hone : (1 : ℝ) ≤ |((n.toInts i : ℤ) : ℝ)| := by
+        exact_mod_cast Int.one_le_abs hz
+      have hfL := hf i
+      nlinarith [Λ.pos i]
+    have h3 : LatticePeriods.latticeVec Λ n = y' - y := by rw [hn]; abel
+    rw [h3, ← norm_neg, neg_sub] at h2
+    linarith
+
+include hf0 hf in
+theorem torPi_injOn_ball (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
+    InjOn (torPi Λ) (ball pt R) := by
+  intro y hy y' hy' he
+  rw [mem_ball, dist_eq_norm] at hy hy'
+  refine torPi_inj_of_close Λ hf0 hf ?_ he
+  calc ‖y - y'‖ = ‖(y - pt) - (y' - pt)‖ := by congr 1; abel
+    _ ≤ ‖y - pt‖ + ‖y' - pt‖ := norm_sub_le _ _
+    _ < f := by linarith
+
+end
+
+
 theorem exists_mem_closedBall_torPi_eq (Λ : LatticePeriods) (x : E3) :
     ∃ y ∈ closedBall (0 : E3) (Λ.L 0 + Λ.L 1 + Λ.L 2), torPi Λ y = torPi Λ x := by
   let m : Fin 3 → ℤ := fun i => -⌊x i / Λ.L i⌋

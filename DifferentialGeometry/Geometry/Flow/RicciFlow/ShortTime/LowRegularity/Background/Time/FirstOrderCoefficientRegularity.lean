@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.LowOrderCoefficientRegularity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -234,7 +235,7 @@ private theorem firstOrderCoefficient_core_pairing
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zeroBound (I := I) (M := M) g hδ0
+    gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0
   have hStop :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤ r0 := by
     have hrad := lowRadialH3_le (I := I) (M := M) g hρ
@@ -490,7 +491,7 @@ private theorem firstOrderCoefficient_core_affine
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zeroBound (I := I) (M := M) g hδ0
+    gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0
   have hS3 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤
         ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) T‖ := by

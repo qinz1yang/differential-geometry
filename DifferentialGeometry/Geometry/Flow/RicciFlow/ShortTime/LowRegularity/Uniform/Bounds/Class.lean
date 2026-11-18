@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
 public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -170,61 +171,7 @@ theorem lowRegularityMetricRealization (g₀ : SmoothRiemannianMetric I M) {δ C
           lowRegularityStateRadius Ctop B1 ρ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ :=
-  realizeOfLE (I := I) (M := M) g₀ (lowRegularityStateRadius_le_P hP) hreal
-
-omit [BoundarylessManifold I M] in
-theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
-    (hP : 0 < P) (hδ : δ ≤ 1)
-    (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
-          (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
-        gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    ∃ C : ℝ, 0 < C ∧
-      (∀ T : SmoothCcTensor g₀ 0 2,
-        gFibreOpBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T)
-          (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀
-            (((1 : ℕ) : ℝ) + 1) T‖)) ∧
-      P / 4 ≤ 1 / (2 * C) := by
-  let ν : SmoothCcTensor g₀ 0 2 → ℝ := fun T =>
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖
-  let B : SmoothCcTensor g₀ 0 2 → (x : M) →
-      TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-    fun T => ccTensorBilinSymm (I := I) g₀ T
-  have hν_nonneg : ∀ T : SmoothCcTensor g₀ 0 2, 0 ≤ ν T := fun T => norm_nonneg _
-  have hν_pos : ∀ T : SmoothCcTensor g₀ 0 2, T ≠ 0 → 0 < ν T := by
-    intro T hT
-    have hne : smoothCcToTensorHs (I := I) (M := M) g₀
-        (((1 : ℕ) : ℝ) + 1) T ≠ 0 := by
-      intro h
-      apply hT
-      apply smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
-      rw [h, smoothCcToTensorHs_zero]
-    exact norm_pos_iff.mpr hne
-  have hν_smul : ∀ (c : ℝ) (T : SmoothCcTensor g₀ 0 2), ν (c • T) = |c| * ν T := by
-    intro c T
-    calc
-      ν (c • T) = ‖smoothCcToTensorHs (I := I) (M := M) g₀
-          (((1 : ℕ) : ℝ) + 1) (c • T)‖ := rfl
-      _ = ‖c • smoothCcToTensorHs (I := I) (M := M) g₀
-          (((1 : ℕ) : ℝ) + 1) T‖ := by
-        rw [smoothCcToTensorHs_smul]
-      _ = |c| * ν T := by
-        rw [tensorHs_norm_smul]
-  have hB : ∀ (c : ℝ) (T : SmoothCcTensor g₀ 0 2) (x : M)
-      (v w : TangentSpace I x), B (c • T) x v w = c * B T x v w := by
-    intro c T x v w
-    simpa only [B] using ccTensorBilinSymm_smul (I := I) g₀ c T x v w
-  have hball : ∀ T : SmoothCcTensor g₀ 0 2, ν T ≤ P →
-      gFibreOpBound (I := I) (M := M) g₀ (B T) δ := by
-    intro T hT
-    exact hreal T hT
-  obtain ⟨C, hC, hbound, hrecip⟩ :=
-    DifferentialGeometry.Analysis.exists_linear_bound_of_ball_bound
-      (V := SmoothCcTensor g₀ 0 2) (ν := ν) hν_nonneg hν_pos hν_smul g₀
-      (B := B) hB hP hδ hball
-  exact ⟨C, hC, hbound, hrecip⟩
+  metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ (lowRegularityStateRadius_le_P hP) hreal
 
 def boundedDeTurckRemainderOnLowerState (g₀ g_bg : SmoothRiemannianMetric I M) {δ Ctop B1 ρ P : ℝ}
     (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
@@ -626,7 +573,7 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
           lowRegularityOuterRadius Ctop ρ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ := by
-    refine realizeOfLE (I := I) (M := M) g₀ ?_ hreal
+    refine metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ ?_ hreal
     have := lowRegularityOuterRadius_le_P (Ctop := Ctop) (ρ := ρ) (P := P)
     linarith
   obtain ⟨hcont0, _hcorecont0, hbound0⟩ :=

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
@@ -76,20 +77,6 @@ section Chart
 variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
 
 include hf0 hf in
-theorem torPi_inj_of_close {y y' : E3} (h : ‖y - y'‖ < f)
-    (he : DifferentialGeometry.FlatTorus.torPi Λ y = DifferentialGeometry.FlatTorus.torPi Λ y') : y = y' := by
-  obtain ⟨n, hn⟩ := DifferentialGeometry.FlatTorus.torPi_eq_iff.mp he
-  by_cases h1 : n = 1
-  · subst h1
-    rw [DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec_one, add_zero] at hn
-    exact hn.symm
-  · exfalso
-    have h2 := DifferentialGeometry.FlatTorus.latticeVec_norm_ge Λ hf0 hf n h1
-    have h3 : DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec Λ n = y' - y := by rw [hn]; abel
-    rw [h3, ← norm_neg, neg_sub] at h2
-    linarith
-
-include hf0 hf in
 theorem torPi_image_ball (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     DifferentialGeometry.FlatTorus.torPi Λ '' ball pt R = ball (DifferentialGeometry.FlatTorus.torPi Λ pt) R := by
   ext x
@@ -105,19 +92,9 @@ theorem torPi_image_ball (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     exact ⟨y, by rwa [mem_ball, dist_eq_norm, norm_sub_rev], hy⟩
 
 include hf0 hf in
-theorem torPi_injOn_ball (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
-    InjOn (DifferentialGeometry.FlatTorus.torPi Λ) (ball pt R) := by
-  intro y hy y' hy' he
-  rw [mem_ball, dist_eq_norm] at hy hy'
-  refine torPi_inj_of_close Λ hf0 hf ?_ he
-  calc ‖y - y'‖ = ‖(y - pt) - (y' - pt)‖ := by congr 1; abel
-    _ ≤ ‖y - pt‖ + ‖y' - pt‖ := norm_sub_le _ _
-    _ < f := by linarith
-
-include hf0 hf in
 def torusChart (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     PartialDiffeomorph I3 I3 E3 (DifferentialGeometry.FlatTorus.Tor Λ) ∞ where
-  toPartialEquiv := (torPi_injOn_ball Λ hf0 hf pt hRf).toPartialEquiv (DifferentialGeometry.FlatTorus.torPi Λ) (ball pt R)
+  toPartialEquiv := (DifferentialGeometry.FlatTorus.torPi_injOn_ball Λ hf0 hf pt hRf).toPartialEquiv (DifferentialGeometry.FlatTorus.torPi Λ) (ball pt R)
   open_source := isOpen_ball
   open_target := (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).isOpenMap _ isOpen_ball
   contMDiffOn_toFun := (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).contMDiffOn
@@ -143,7 +120,7 @@ def torusChart (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     have hmem : Φ.symm x ∈ Φ.source := Φ.map_target hx.1
     have h1 : DifferentialGeometry.FlatTorus.torPi Λ (Φ.symm x) = x := by
       rw [heq hmem]; exact Φ.apply_symm_apply hx.1
-    have h2 : ((torPi_injOn_ball Λ hf0 hf pt hRf).toPartialEquiv (DifferentialGeometry.FlatTorus.torPi Λ)
+    have h2 : ((DifferentialGeometry.FlatTorus.torPi_injOn_ball Λ hf0 hf pt hRf).toPartialEquiv (DifferentialGeometry.FlatTorus.torPi Λ)
         (ball pt R)).symm (DifferentialGeometry.FlatTorus.torPi Λ (Φ.symm x)) = Φ.symm x :=
       PartialEquiv.left_inv _ hy'
     rw [h1] at h2
@@ -214,7 +191,7 @@ theorem klSmall (p : DifferentialGeometry.FlatTorus.Tor Λ) {R δ : ℝ} (hR : 0
     exact h.choose_spec
   have hbase : lift (DifferentialGeometry.FlatTorus.torPi Λ pt) = pt := by
     have h := hlift (DifferentialGeometry.FlatTorus.torPi Λ pt) (by rw [dist_self]; positivity)
-    refine torPi_inj_of_close Λ hf0 hf ?_ h.1
+    refine DifferentialGeometry.FlatTorus.torPi_inj_of_close Λ hf0 hf ?_ h.1
     have := h.2
     rw [norm_sub_rev] at this
     linarith
@@ -264,7 +241,7 @@ theorem klSmall (p : DifferentialGeometry.FlatTorus.Tor Λ) {R δ : ℝ} (hR : 0
       rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hR.le]
     obtain ⟨h1, h2⟩ := hlift (DifferentialGeometry.FlatTorus.torPi Λ (pt + R • z)) (by rw [hxd]; exact hRz)
     have hl : lift (DifferentialGeometry.FlatTorus.torPi Λ (pt + R • z)) = pt + R • z := by
-      refine torPi_inj_of_close Λ hf0 hf ?_ h1
+      refine DifferentialGeometry.FlatTorus.torPi_inj_of_close Λ hf0 hf ?_ h1
       have e : lift (DifferentialGeometry.FlatTorus.torPi Λ (pt + R • z)) - (pt + R • z) =
           -(pt - lift (DifferentialGeometry.FlatTorus.torPi Λ (pt + R • z))) - R • z := by abel
       rw [e]

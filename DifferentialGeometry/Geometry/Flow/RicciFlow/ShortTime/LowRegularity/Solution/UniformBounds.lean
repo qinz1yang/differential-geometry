@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.MetricPerturbationRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.DenseTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderClass
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -121,7 +122,7 @@ theorem exists_uniform_low_regularity_bound_parameters
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) RD.threshold :=
-    realizeOfLE (I := I) (M := M) g hQP hreal
+    metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hQP hreal
   obtain ⟨hcont0, hcore0, htame0⟩ :=
     houter g hEq hjet hQpos.le hQρ hSpos hSQ hrealQ
   have hcore' : Continuous

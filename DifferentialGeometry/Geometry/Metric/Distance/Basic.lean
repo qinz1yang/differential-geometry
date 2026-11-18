@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
 @[expose] public section
 
@@ -47,6 +48,24 @@ theorem edistOf_iInf
   refine lintegral_congr fun t => ?_
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   congr 2
+
+section
+
+variable [FiniteDimensional ℝ E] [T2Space M]
+
+theorem riemannianEDistOf_restrictOpen_self_le (g : SmoothRiemannianMetric I M)
+    {U V : TopologicalSpace.Opens M} (hUV : (U : Set M) ⊆ V) (x : U) :
+    riemannianEDistOf (g.restrictOpen U) x x ≤
+      riemannianEDistOf (g.restrictOpen V) ⟨x.1, hUV x.2⟩ ⟨x.1, hUV x.2⟩ := by
+  rw [riemannianEDistOf_self]
+  exact zero_le
+
+end
+
+theorem riemannianEDistOf_eq_top_of_isEmpty_path (g : SmoothRiemannianMetric I M)
+    {x y : M} (h : IsEmpty (Path x y)) : riemannianEDistOf g x y = ⊤ := by
+  rw [edistOf_iInf]
+  exact le_antisymm le_top (le_iInf fun γ => (h.false γ).elim)
 
 theorem riemannianEDistOf_comm
     (g : SmoothRiemannianMetric I M) (x y : M) :

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DerivativePairingBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -594,7 +595,7 @@ noncomputable def radialLowerScaleActionCoefficients
     (lowRadial_symm (I := I) (M := M) g ρ T)
     (lt_of_le_of_lt hδ_le (by norm_num))
     (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-    (zeroBound (I := I) (M := M) g hδ0)
+    (gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0)
 
 theorem radialLowerScaleActionCoefficients_apply_self
     (g : SmoothRiemannianMetric I M)
@@ -609,7 +610,7 @@ theorem radialLowerScaleActionCoefficients_apply_self
         (lowerScaleActionCoefficients (I := I) (M := M) g g S
           (lt_of_le_of_lt hδ_le (by norm_num))
           (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-          (zeroBound (I := I) (M := M) g hδ0)).zeroOrderCoefficient S =
+          (gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0)).zeroOrderCoefficient S =
       (radialLowerScaleActionCoefficients (I := I) (M := M)
         g hρ hδ0 hδ_le hreal T).firstOrderAction (I := I) (M := M) S := by
   dsimp only
@@ -619,7 +620,7 @@ theorem radialLowerScaleActionCoefficients_apply_self
       (lowRadial_symm (I := I) (M := M) g ρ T)
       (lt_of_le_of_lt hδ_le (by norm_num))
       (hreal _ (lowRadial_norm (I := I) (M := M) g hρ T))
-      (zeroBound (I := I) (M := M) g hδ0)
+      (gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0)
 
 theorem exists_radialLowerScaleActionCoefficients_lipschitz_on_hs_three_ball
     (hDim : Module.finrank ℝ E = 3)
@@ -701,7 +702,7 @@ theorem exists_radialLowerScaleActionCoefficients_lipschitz_on_hs_three_ball
       (ccTensorBilinSymm (I := I) g V) δ := hreal V hVρ
   have hZδ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ :=
-    zeroBound (I := I) (M := M) g hδ0
+    gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0
   have hS2 : covariantJetNormSq (I := I) (M := M) g 2 S ≤ R2 ^ 2 := by
     refine (hjet2 S).trans ?_
     exact pow_le_pow_left₀

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderPairing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerScaleBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Equivalence
 
 @[expose] public section
 
@@ -160,7 +161,7 @@ theorem radialFirstOrderActionSecondToFirstOrder_pairing_bound
     simpa only [D, ccToHsLin_apply] using h
   have hrad₂ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T₀ - U₀)‖ ≤ D := by
-    rw [ccTensorToHs_sub]
+    rw [DifferentialGeometry.Analysis.Spectral.ccTensorToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU₂ :
       covariantJetNormSq (I := I) (M := M) g 2 (T₀ - U₀) ≤ D₂ ^ 2 := by
@@ -184,7 +185,7 @@ theorem radialFirstOrderActionSecondToFirstOrder_pairing_bound
   have hrad₃ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T₀ - U₀)‖ ≤
         L * D := by
-    rw [ccTensorToHs_sub]
+    rw [DifferentialGeometry.Analysis.Spectral.ccTensorToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :

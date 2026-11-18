@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderCoefficientRegularity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -275,7 +276,7 @@ theorem deTurckSmoothRemainder_sub_eq_combined_actions
         deTurckSmoothRemainder (I := I) g g
           (0 : SmoothCcTensor g 0 2)
           (lt_of_le_of_lt hδ_le (by norm_num))
-          (zeroBound (I := I) (M := M) g hδ0) =
+          (gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0) =
       F.secondOrderAction (I := I) (M := M) S + F.firstOrderAction (I := I) (M := M) S := by
   exact (lowCoreBackground_split (I := I) (M := M)
     g g hρ hδ0 hδ_le hreal T).trans
@@ -469,7 +470,7 @@ theorem deTurckSmoothRemainder_background_sub_eq_combined_actions
         deTurckSmoothRemainder (I := I) g gB
           (0 : SmoothCcTensor g 0 2)
           (lt_of_le_of_lt hδ_le (by norm_num))
-          (zeroBound (I := I) (M := M) g hδ0) =
+          (gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0) =
       F.secondOrderAction (I := I) (M := M) S + F.firstOrderAction (I := I) (M := M) S := by
   exact (lowCoreBackground_split (I := I) (M := M)
     g gB hρ hδ0 hδ_le hreal T).trans
@@ -920,7 +921,7 @@ private theorem c0bg_aff
   have hZδ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) δ :=
-    zeroBound (I := I) (M := M) g hδ0
+    gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0
   have hS2 : covariantJetNormSq (I := I) (M := M) g 2 S ≤ R2 ^ 2 := by
     refine (hjet2 S).trans ?_
     exact pow_le_pow_left₀
@@ -1105,7 +1106,7 @@ private theorem c0bg_pair
       (ccTensorBilinSymm (I := I) g V) δ := hreal V hVρ
   have hZδ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ :=
-    zeroBound (I := I) (M := M) g hδ0
+    gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg (I := I) (M := M) g hδ0
   have hS2 : covariantJetNormSq (I := I) (M := M) g 2 S ≤ R2 ^ 2 := by
     refine (hjet2 S).trans ?_
     exact pow_le_pow_left₀

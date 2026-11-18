@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -126,10 +127,6 @@ theorem torChartDeriv_eq (p : DifferentialGeometry.FlatTorus.Tor Λ) {z : E3}
   simp only [torChartDeriv, hz, ↓reduceDIte]
   rfl
 
-theorem isOpen_torChartPre (p : DifferentialGeometry.FlatTorus.Tor Λ) :
-    IsOpen (DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source) :=
-  (chartAt E3 p).open_source.preimage (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).continuous
-
 theorem continuousOn_torChartDeriv (p : DifferentialGeometry.FlatTorus.Tor Λ) :
     ContinuousOn (fun z => (torChartDeriv Λ p z : E3 →L[ℝ] E3))
       (DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source) := by
@@ -137,7 +134,7 @@ theorem continuousOn_torChartDeriv (p : DifferentialGeometry.FlatTorus.Tor Λ) :
       (DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source) :=
     (contMDiffOn_extChartAt).comp (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).contMDiffOn (fun _ hz => hz)
   have hd := (contMDiffOn_iff_contDiffOn.mp hφ).continuousOn_fderiv_of_isOpen
-    (isOpen_torChartPre Λ p) (by simp)
+    (DifferentialGeometry.FlatTorus.isOpen_torChartPre Λ p) (by simp)
   exact hd.congr fun z hz => torChartDeriv_eq Λ p hz
 
 def torOrientationVal (y : DifferentialGeometry.FlatTorus.Tor Λ) : Orientation ℝ E3 (Fin (Module.finrank ℝ E3)) :=
@@ -180,12 +177,12 @@ def torSmoothOrientation : SmoothOrientation 𝓘(ℝ, E3) (DifferentialGeometry
       (continuousOn_torChartDeriv Λ p)).comp
       (continuousOn_id.prodMk continuousOn_const)
       (fun z hz => ⟨hz, mem_univ e3Orientation⟩)
-    have hGx := (hG.continuousAt ((isOpen_torChartPre Λ p).mem_nhds hxO))
+    have hGx := (hG.continuousAt ((DifferentialGeometry.FlatTorus.isOpen_torChartPre Λ p).mem_nhds hxO))
       ((isOpen_discrete {o₁}).mem_nhds rfl)
     have hW : {z | Orientation.map (Fin (Module.finrank ℝ E3))
         (torChartDeriv Λ p z).toLinearEquiv e3Orientation = o₁} ∩
         DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source ∈ 𝓝 (torLift Λ x) :=
-      Filter.inter_mem hGx ((isOpen_torChartPre Λ p).mem_nhds hxO)
+      Filter.inter_mem hGx ((DifferentialGeometry.FlatTorus.isOpen_torChartPre Λ p).mem_nhds hxO)
     have himg := (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).isOpenMap.image_mem_nhds hW
     rw [hxtπ] at himg
     filter_upwards [(continuous_subtype_val.tendsto ⟨x, hx⟩) himg] with y hy

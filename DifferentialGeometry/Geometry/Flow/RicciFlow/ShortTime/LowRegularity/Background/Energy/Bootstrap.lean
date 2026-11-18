@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.AllOrderMassBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DirectJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.AllOrderMassBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -174,7 +175,7 @@ theorem exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution 
   have hthreshold : K.threshold ≤ 1 :=
     hK.threshold_le_third.trans (by norm_num)
   obtain ⟨C, hC_pos, hCraw, hcap⟩ :=
-    realize_h2_bound (I := I) (M := M) g K.realize_pos hthreshold hK.metric_realization
+    exists_gFibreOpBound_const_of_ball_realization (I := I) (M := M) g K.realize_pos hthreshold hK.metric_realization
   have horder : (((1 : ℕ) : ℝ) + 1) = (2 : ℝ) := by norm_num
   rw [horder] at hCraw
   have hC : ∀ S : SmoothCcTensor g 0 2,

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Analysis.Estimates.UniformScaling
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
 
@@ -42,24 +43,6 @@ theorem not_scaleMetric_inner_self_le_standardEuclideanMetric :
   rw [hscaled, hbase, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hle
   exact absurd hle (by norm_num)
 
-section
-
-variable [FiniteDimensional ℝ E] [T2Space M]
-
-theorem riemannianEDistOf_restrictOpen_self_le (g : SmoothRiemannianMetric I M)
-    {U V : TopologicalSpace.Opens M} (hUV : (U : Set M) ⊆ V) (x : U) :
-    riemannianEDistOf (g.restrictOpen U) x x ≤
-      riemannianEDistOf (g.restrictOpen V) ⟨x.1, hUV x.2⟩ ⟨x.1, hUV x.2⟩ := by
-  rw [riemannianEDistOf_self]
-  exact zero_le
-
-end
-
-theorem riemannianEDistOf_eq_top_of_isEmpty_path (g : SmoothRiemannianMetric I M)
-    {x y : M} (h : IsEmpty (Path x y)) : riemannianEDistOf g x y = ⊤ := by
-  rw [edistOf_iInf]
-  exact le_antisymm le_top (le_iInf fun γ => (h.false γ).elim)
-
 def puncturedLineNeg : ↥puncturedRealLineOpen :=
   ⟨-1, by exact (by norm_num : (-1 : ℝ) ≠ 0)⟩
 
@@ -92,7 +75,7 @@ theorem not_riemannianEDistOf_restrictOpen_le_puncturedLine :
   intro hbad
   have htop : riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen)
       puncturedLineNeg puncturedLinePos = ⊤ :=
-    riemannianEDistOf_eq_top_of_isEmpty_path _ puncturedLineOpen_isEmpty_path
+    DifferentialGeometry.riemannianEDistOf_eq_top_of_isEmpty_path _ puncturedLineOpen_isEmpty_path
   have hbase : riemannianEDistOf (standardEuclideanMetric ℝ) (-1 : ℝ) 1 =
       ENNReal.ofReal 2 := by
     rw [riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq]

@@ -449,6 +449,21 @@ theorem gFibreOpBound_ccTensorBilinSymm_zero (g : SmoothRiemannianMetric I M) :
   rw [ccTensorBilinSymm_zero_apply]
   simp only [abs_zero, zero_mul, le_refl]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+theorem gFibreOpBound_ccTensorBilinSymm_zero_of_nonneg
+    (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
+    gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g
+        (0 : SmoothCcTensor g 0 2)) δ := by
+  intro x u v
+  refine
+    (gFibreOpBound_ccTensorBilinSymm_zero
+      (I := I) (M := M) g x u v).trans ?_
+  simp only [zero_mul]
+  exact mul_nonneg
+    (mul_nonneg hδ (Real.sqrt_nonneg _))
+    (Real.sqrt_nonneg _)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem gFibreOpBound_ccTensorBilinSymm_smul (g : SmoothRiemannianMetric I M)

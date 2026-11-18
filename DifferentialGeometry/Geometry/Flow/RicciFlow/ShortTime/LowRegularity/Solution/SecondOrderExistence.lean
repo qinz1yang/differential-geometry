@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleComp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.MetricSmallness
 public import DifferentialGeometry.Analysis.Integration.Lp.Isometry
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.Actions
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
@@ -547,7 +548,7 @@ theorem exists_compatible_second_order_solution_with_contraction
   have hPcap : P ≤ Rcap := min_le_right _ _
   have hPpos : 0 < P :=
     lt_min (lt_min (lt_min hρ hρN) (div_pos h1c hL1)) hRcap
-  have hrealP := realizeOfLE (I := I) (M := M) g
+  have hrealP := metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g
     (show P ≤ Pr from
       hPρ.trans (hρ_le.trans (hρL_le.trans (min_le_right _ _)))) hrealPr
   obtain ⟨Ctop, B0, B1, D, ρout, hCtop, hB1, hρout, hB0, hcont, htame,

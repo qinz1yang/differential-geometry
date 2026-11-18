@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.UniformBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ private theorem exists_lowRealize_at
   · refine ⟨hdelta.le, hdeltathird,
       hdeltathird.trans_lt (by norm_num), hradius, ?_⟩
     intro g hEq hjet T hT
-    obtain ⟨C, hC, hlin, hCP⟩ := realize_h2_bound (I := I) (M := M) g
+    obtain ⟨C, hC, hlin, hCP⟩ := exists_gFibreOpBound_const_of_ball_realization (I := I) (M := M) g
       hD0.radius_pos (hD0.threshold_le_third.trans (by norm_num))
       (hD0.realize g hEq hjet)
     have hCP2 : C * D0.radius ≤ 2 := by
@@ -146,7 +147,7 @@ theorem exists_lowBounds_at
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
           gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T) RD.threshold :=
-      realizeOfLE (I := I) (M := M) g hQP hreal
+      metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g hQP hreal
     obtain ⟨hcont0, hcore0, htame0⟩ :=
       houter g hEq hjet hQpos.le hQrho hSpos hSQ hrealQ
     have hcore' : Continuous

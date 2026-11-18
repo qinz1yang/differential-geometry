@@ -200,6 +200,24 @@ omit [BoundarylessManifold I M] in
     tensorL2Coeff_smul]
 
 omit [BoundarylessManifold I M] in
+private theorem ccToHs_neg
+    (g : SmoothRiemannianMetric I M) (σ : ℝ)
+    (T : SmoothCcTensor g 0 2) :
+    ccTensorToHs (I := I) (M := M) g 2 σ (-T) =
+      -ccTensorToHs (I := I) (M := M) g 2 σ T := by
+  rw [show -T = (-1 : ℝ) • T by simp, ccTensorToHs_smul]
+  simp
+
+omit [BoundarylessManifold I M] in
+theorem ccTensorToHs_sub
+    (g : SmoothRiemannianMetric I M) (σ : ℝ)
+    (T U : SmoothCcTensor g 0 2) :
+    ccTensorToHs (I := I) (M := M) g 2 σ (T - U) =
+      ccTensorToHs (I := I) (M := M) g 2 σ T -
+        ccTensorToHs (I := I) (M := M) g 2 σ U := by
+  rw [sub_eq_add_neg, ccTensorToHs_add, ccToHs_neg, sub_eq_add_neg]
+
+omit [BoundarylessManifold I M] in
 theorem ccToHs_norm_sq
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s) :

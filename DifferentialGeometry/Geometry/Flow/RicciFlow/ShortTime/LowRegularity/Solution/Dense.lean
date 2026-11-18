@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.TameEstimates
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
 
@@ -67,19 +68,6 @@ private theorem realize_at_thr
     (mul_le_mul_of_nonneg_right hdelta (Real.sqrt_nonneg _))
     (Real.sqrt_nonneg _)
 
-omit [BoundarylessManifold I M] in
-theorem realizeOfLE
-    (g₀ : SmoothRiemannianMetric I M) {δ R Q : ℝ} (hRQ : R ≤ Q)
-    (hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-        metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ :=
-  fun T hT => hrealQ T (hT.trans hRQ)
-
 def deTurckRemainderOnLowerState
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 < R)
     (hδ : δ < 1)
@@ -108,9 +96,9 @@ theorem deTurckRemainderOnSmoothCore_outer_bound
               (ccTensorBilinSymm (I := I) g₀ T) δ₀)
         (x y : smoothCore (I := I) (M := M) g₀ R),
         ‖deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
-              (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) x -
+              (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ) x -
             deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
-              (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) y‖ ≤
+              (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ) y‖ ≤
           Ctop * Q *
               ‖(x.1.1 : TensorHs (I := I) (M := M) g₀ 0 2
                 (((1 : ℕ) : ℝ) + 2)) - y.1.1‖ +
@@ -148,14 +136,14 @@ theorem deTurckRemainderOnSmoothCore_outer_bound
   have hxN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt hrealQ xQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
-          (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) x := by
+          (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ) x := by
     unfold deTurckRemainderOnSmoothCore
     apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g₀ g_bg (1 : ℕ)
     rw [hxrep]
   have hyN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt hrealQ yQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
-          (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) y := by
+          (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ) y := by
     unfold deTurckRemainderOnSmoothCore
     apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g₀ g_bg (1 : ℕ)
     rw [hyrep]
@@ -178,14 +166,14 @@ theorem deTurckRemainderOnLowerState_outer_bound
             metricCauchySchwarzBound (I := I) (M := M) g₀
               (ccTensorBilinSymm (I := I) g₀ T) δ₀),
         Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ₀_lt
-          (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ)) ∧
+          (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ)) ∧
         Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
-          (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ)) ∧
+          (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ)) ∧
         ∀ u v : lowerState (I := I) (M := M) g₀ 1 R,
           ‖deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ₀_lt
-                (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) u -
+                (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ) u -
               deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ₀_lt
-                (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) v‖ ≤
+                (metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ) v‖ ≤
             Ctop * Q *
                 ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
                   (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
@@ -207,7 +195,7 @@ theorem deTurckRemainderOnLowerState_outer_bound
     deTurckRemainderOnSmoothCore_outer_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
   refine ⟨ρ, Ctop, B0, B1, hρ, hCtop, hB0, hB1, ?_⟩
   intro Q R hQ hQρ hR hRQ hrealQ
-  let hrealR := realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ
+  let hrealR := metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ
   let D : Set (lowerState (I := I) (M := M) g₀ 1 R) :=
     smoothCore (I := I) (M := M) g₀ R
   let F : D → TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ) :=
@@ -383,7 +371,7 @@ theorem exists_lowRegularity_partial_solution
         mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       _ = 1 / 32 := by field_simp [ne_of_gt hB1Q1]
       _ ≤ 1 / 16 := by norm_num
-  let hrealR := realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ
+  let hrealR := metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ hRQ hrealQ
   let Nfun : lowerState (I := I) (M := M) g₀ 1 R →
       TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ) :=
     deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hθlt hrealR
