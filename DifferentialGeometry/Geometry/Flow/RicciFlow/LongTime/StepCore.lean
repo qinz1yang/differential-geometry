@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
@@ -163,7 +164,7 @@ theorem step_core
           (∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * R), f (E (1, p)) = φ (e p)) := by
   classical
   have hcb : ∀ r : ℝ, IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
-    fun r => isCompact_closedBall H r
+    fun r => FiniteVolumeHyperbolicModel.isCompact_closedBall H r
   have hbo : ∀ r : ℝ, IsOpen (riemannianBallOf H.metric H.basepoint r) :=
     isOpen_riemannianBallOf H
   have hsub : ∀ r r' : ℝ, 0 ≤ r → r < r' → riemannianClosedBallOf H.metric H.basepoint r ⊆

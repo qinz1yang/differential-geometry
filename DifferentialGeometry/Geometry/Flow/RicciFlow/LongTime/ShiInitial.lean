@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -61,31 +62,6 @@ theorem exists_initCurv [BoundarylessManifold (𝓡 3) X] (j : ℕ) (A : ℝ) (h
 
 end Init
 
-section Ref
-
-variable (H : FiniteVolumeHyperbolicModel.{u})
-
-theorem exists_refCurv (ρ : ℝ) (j : ℕ) :
-    ∃ A : ℝ, 0 ≤ A ∧ ∀ z : H.Carrier, riemannianEDistOf H.metric H.basepoint z ≤ ENNReal.ofReal ρ →
-      ∀ s ≤ j, curvDerivNorm s H.metric z ≤ A := by
-  have hK := isCompact_closedBall H ρ
-  have hb : ∀ s : ℕ, ∃ C : ℝ, ∀ z ∈ {x : H.Carrier | riemannianEDistOf H.metric H.basepoint x ≤
-      ENNReal.ofReal ρ}, ‖curvDerivNorm s H.metric z‖ ≤ C := fun s => by
-    have hcont : Continuous (fun z => curvDerivNorm s H.metric z) := by
-      have : (fun z => curvDerivNorm s H.metric z) = curvatureDerivativeNorm H.metric s :=
-        funext fun z => (curvatureDerivativeNorm_eq_curvDerivNorm H.metric s z).symm
-      rw [this]; exact continuous_curvatureDerivativeNorm H.metric s
-    exact hK.exists_bound_of_continuousOn hcont.continuousOn
-  choose C hC using hb
-  refine ⟨∑ s ∈ Finset.range (j + 1), max (C s) 0, Finset.sum_nonneg fun _ _ => le_max_right _ _, ?_⟩
-  intro z hz s hs
-  have h1 : curvDerivNorm s H.metric z ≤ C s := (le_abs_self _).trans (by simpa using hC s z hz)
-  exact h1.trans ((le_max_left _ _).trans
-    (Finset.single_le_sum (f := fun s => max (C s) 0) (fun _ _ => le_max_right _ _)
-      (Finset.mem_range.2 (Nat.lt_succ_of_le hs))))
-
-end Ref
-
 section Ball
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
@@ -103,7 +79,7 @@ theorem isCompact_closedBall_scaled {R ρ : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
   have hKc : IsCompact {y : ballU H R | riemannianEDistOf H.metric H.basepoint (y : H.Carrier) ≤
       ENNReal.ofReal (2 * R - ρ / 2)} := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert isCompact_closedBall H (2 * R - ρ / 2) using 1
+    convert FiniteVolumeHyperbolicModel.isCompact_closedBall H (2 * R - ρ / 2) using 1
     ext y
     constructor
     · rintro ⟨z, hz, rfl⟩; exact hz

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
@@ -51,27 +52,6 @@ theorem exists_metric_pullbackGerm_and_derivNorm_lt {P : OrientedThreeStage.{u}}
   rw [key]
   exact herr
 
-theorem exists_orthonormal_pair_model (H : FiniteVolumeHyperbolicModel.{u})
-    (y : H.Carrier) :
-    ∃ u v : TangentSpace (𝓡 3) y, H.metric.inner y u u = 1 ∧ H.metric.inner y v v = 1 ∧
-      H.metric.inner y u v = 0 := by
-  let v : TangentSpace (𝓡 3) y := EuclideanSpace.single 0 1
-  let w : TangentSpace (𝓡 3) y := EuclideanSpace.single 1 1
-  have hli : LinearIndependent ℝ ![v, w] := by
-    have h := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.linearIndependent
-    have hinj : Function.Injective (![0, 1] : Fin 2 → Fin 3) := by decide
-    have h2 := h.comp (![0, 1] : Fin 2 → Fin 3) hinj
-    have heq : (![v, w] : Fin 2 → TangentSpace (𝓡 3) y) =
-        (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis ∘ (![0, 1] : Fin 2 → Fin 3) := by
-      funext i
-      fin_cases i
-      · exact (EuclideanSpace.basisFun_apply (Fin 3) ℝ 0).symm
-      · exact (EuclideanSpace.basisFun_apply (Fin 3) ℝ 1).symm
-    rw [heq]
-    exact h2
-  obtain ⟨u, q, hu, hq, huq, -⟩ := DifferentialGeometry.Geometry.exists_orthonormal_pair_sectional_quotient H.metric y v w hli
-  exact ⟨u, q, hu, hq, huq⟩
-
 theorem not_sectionalBoundedBelow_neg_one_eighth {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t → ∀ i : Fin B.count,
@@ -99,7 +79,7 @@ theorem not_sectionalBoundedBelow_neg_one_eighth {P : OrientedThreeStage.{u}} {g
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     y hy2 hk
-  obtain ⟨u, v, hu, hv, huv⟩ := exists_orthonormal_pair_model (B.model i) y
+  obtain ⟨u, v, hu, hv, huv⟩ := FiniteVolumeHyperbolicModel.exists_orthonormal_pair (B.model i) y
   have href : ∀ a b : TangentSpace (𝓡 3) y,
       metricRm04StandardAt (B.model i).metric y a b b a =
         -(1 / 4 : ℝ) * ((B.model i).metric.inner y a a * (B.model i).metric.inner y b b -

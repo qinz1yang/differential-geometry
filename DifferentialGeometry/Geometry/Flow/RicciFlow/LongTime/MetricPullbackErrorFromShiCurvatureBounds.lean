@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetsU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -78,7 +79,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
         exact lt_of_le_of_lt hy (ENNReal.ofReal_lt_ofReal_iff
           (by linarith only [hℓR, hR]) |>.2 (by linarith only [hℓ]))
     rw [himg]
-    exact isCompact_closedBall H (2 * R - ℓ)
+    exact FiniteVolumeHyperbolicModel.isCompact_closedBall H (2 * R - ℓ)
   let V : Set U := {x | (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ℓ / 2)}
   have hV : IsOpen V := (DifferentialGeometry.RicciFlow.LongTime.isOpen_riemannianBallOf H (2 * R - ℓ / 2)).preimage continuous_subtype_val
   have hKV : Kc ⊆ V := by

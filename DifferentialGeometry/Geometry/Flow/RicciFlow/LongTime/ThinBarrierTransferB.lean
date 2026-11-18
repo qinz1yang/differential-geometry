@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -233,7 +234,7 @@ theorem hUp (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (
       ext a b
       simp only [localPullInner_apply, scaleMetric_inner, smul_apply, smul_eq_mul])
     y hy2 hk
-  obtain ⟨u, v, hu, hv, huv⟩ := exists_orthonormal_pair_model (Hm) y
+  obtain ⟨u, v, hu, hv, huv⟩ := FiniteVolumeHyperbolicModel.exists_orthonormal_pair (Hm) y
   have href : ∀ a b : TangentSpace (𝓡 3) y,
       metricRm04StandardAt (Hm).metric y a b b a =
         -(1 / 4 : ℝ) * ((Hm).metric.inner y a a * (Hm).metric.inner y b b -

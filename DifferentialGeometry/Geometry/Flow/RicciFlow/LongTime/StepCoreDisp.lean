@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCore
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ theorem step_core_disp
       (y : H.Carrier), X y = 0 → scaledExp H.metric hE' X t y = y :=
     withS99% H as hE', fun X t y hy => scaledExp_zero_field H.metric hE' X t hy
   have hcb : ∀ r : ℝ, IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
-    fun r => isCompact_closedBall H r
+    fun r => FiniteVolumeHyperbolicModel.isCompact_closedBall H r
   have hbo : ∀ r : ℝ, IsOpen (riemannianBallOf H.metric H.basepoint r) :=
     isOpen_riemannianBallOf H
   have hsub : ∀ r r' : ℝ, 0 ≤ r → r < r' → riemannianClosedBallOf H.metric H.basepoint r ⊆

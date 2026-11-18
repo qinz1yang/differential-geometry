@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -51,7 +52,8 @@ theorem hShi_gen (H : FiniteVolumeHyperbolicModel.{u}) {R ρ : ℝ} (M : ℕ) (h
             KShi ^ 2 := by
   classical
   have := sigmaCompact_ballU H R
-  choose Aref hAref0 hAref using fun j : ℕ => exists_refCurv H (2 * R) j
+  choose Aref hAref0 hAref using fun j : ℕ =>
+    FiniteVolumeHyperbolicModel.exists_curvDerivNorm_bound_on_ball H (2 * R) j
   choose Cs hCs hCspec using fun j : ℕ =>
     exists_initCurv (X := ballU H R) j (Aref j) (hAref0 j)
   obtain ⟨B, hB1, hBspec⟩ := exists_uniform_initial_curvature_derivative_bound_on_compact_ball.{u, 0, 0}

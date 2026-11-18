@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetsU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : Fi
     exact div_le_self hR.le this
   have hKc : IsCompact Kc := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert isCompact_closedBall H (2 * R - ℓ) using 1
+    convert FiniteVolumeHyperbolicModel.isCompact_closedBall H (2 * R - ℓ) using 1
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩; exact hx

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchMono
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -151,7 +152,7 @@ theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metri
     advertised_ball := fun i t ht => by
       simpa only [one_mul] using hball' i t ht 1 (by norm_num)
     exhausts := fun i S hS => by
-      obtain ⟨R, hR, hSR⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_ball_of_isCompact hS
+      obtain ⟨R, hR, hSR⟩ := FiniteVolumeHyperbolicModel.exists_ball_of_isCompact hS
       obtain ⟨T1, hT1⟩ := hαdec i R⁻¹ (inv_pos.mpr hR)
       refine ⟨max s₀ T1, fun t ht => hSR.trans ?_⟩
       have hts : s₀ ≤ t := (le_max_left _ _).trans ht

@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -159,7 +161,7 @@ theorem exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding {P : Orien
   obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv hsH hD (hUp hsH hD)
     (hLow hsH hD (hC0 hsH hD))
   obtain ⟨T₂, -, hT₂⟩ := accuracy_inv_large hD (max R 8)
-  obtain ⟨v, hv, hvol⟩ := exists_uniform_ball_volume H R (ρ := c₀ / 2) (by positivity)
+  obtain ⟨v, hv, hvol⟩ := FiniteVolumeHyperbolicModel.exists_uniform_ball_volume H R (ρ := c₀ / 2) (by positivity)
   refine ⟨2 / 3 * v / 27, by positivity, max T₁ T₂, fun t ht hTt y hy => ?_⟩
   have hn := hT₂ t ((le_max_right _ _).trans hTt)
   have hn8 : (8 : ℝ) ≤ (αH t)⁻¹ := (le_max_right _ _).trans hn

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepTruncation
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
@@ -12,26 +13,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
-
-theorem exists_ball_of_isCompact {H : FiniteVolumeHyperbolicModel.{u}} {S : Set H.Carrier}
-    (hS : IsCompact S) : ∃ R : ℝ, 0 < R ∧ S ⊆ riemannianBallOf H.metric H.basepoint R := by
-  let B : ℕ → Set H.Carrier := fun n => riemannianBallOf H.metric H.basepoint (n : ℝ)
-  have hcover : S ⊆ ⋃ n, B n := by
-    intro x _
-    have hfin : riemannianEDistOf H.metric H.basepoint x ≠ ⊤ :=
-      riemannianEDistOf_ne_top H.metric H.basepoint x
-    obtain ⟨n, hn⟩ := exists_nat_gt (riemannianEDistOf H.metric H.basepoint x).toReal
-    refine mem_iUnion.mpr ⟨n, ?_⟩
-    change riemannianEDistOf H.metric H.basepoint x < ENNReal.ofReal (n : ℝ)
-    have hq : (0 : ℝ) < n := lt_of_le_of_lt ENNReal.toReal_nonneg hn
-    rw [← ENNReal.ofReal_toReal hfin]
-    exact (ENNReal.ofReal_lt_ofReal_iff hq).mpr hn
-  have hmono : Monotone B := fun m n h =>
-    riemannianBallOf_mono _ _ (Nat.cast_le.mpr h)
-  obtain ⟨n, hn⟩ := hS.elim_directed_cover B
-    (fun n => Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (n : ℝ)) hcover hmono.directed_le
-  refine ⟨(n : ℝ) + 1, by positivity, hn.trans ?_⟩
-  exact riemannianBallOf_mono _ _ (by linarith)
 
 open DifferentialGeometry.RicciFlow.LongTime in
 theorem exists_deepStart {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -47,7 +28,7 @@ theorem exists_deepStart {P : OrientedThreeStage.{u}} {g : P.Metric}
     deepenTruncation (E.truncation i) (hclosed i) hb
   have hball : ∀ i, ∃ R : ℝ, 0 < R ∧ range (D i).inclusion ⊆
       riemannianBallOf (cores.model i).metric (cores.model i).basepoint R := fun i =>
-    exists_ball_of_isCompact (isCompact_range (D i).inclusion.continuous)
+    FiniteVolumeHyperbolicModel.exists_ball_of_isCompact (isCompact_range (D i).inclusion.continuous)
   choose R hRpos hRball using hball
   let R₀ : ℝ := ∑ i, R i
   have hR₀ : ∀ i, R i ≤ R₀ := fun i =>

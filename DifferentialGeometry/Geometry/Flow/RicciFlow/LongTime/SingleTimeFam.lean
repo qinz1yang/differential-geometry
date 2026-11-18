@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
+public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

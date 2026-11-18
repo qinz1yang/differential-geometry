@@ -1,7 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowAux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeCurv
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Measure.VolumeComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -172,7 +174,7 @@ theorem hlow_single {P : OrientedThreeStage.{u}} {g : P.Metric}
           ENNReal.ofReal (w * r ^ 3) ≤
             ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (q y) r := by
   obtain ⟨c₀, hc₀, hLow⟩ := hLow_single H
-  obtain ⟨v, hv, hvol⟩ := exists_uniform_ball_volume H R (ρ := c₀ / 2) (by positivity)
+  obtain ⟨v, hv, hvol⟩ := FiniteVolumeHyperbolicModel.exists_uniform_ball_volume H R (ρ := c₀ / 2) (by positivity)
   refine ⟨2 / 3 * v / 27, by positivity, fun δ hδ hδ1 hRδ s hs q hsm hinj hck y hy => ?_⟩
   let U : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
