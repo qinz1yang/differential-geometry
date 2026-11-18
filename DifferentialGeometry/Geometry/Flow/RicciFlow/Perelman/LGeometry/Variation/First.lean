@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Join
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.MovingMetric
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
@@ -441,34 +442,6 @@ theorem lPair_contDiffOn
   exact (contMDiffAt_iff_contDiffAt.mp hscalar).contDiffWithinAt
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [SigmaCompactSpace M] in
-theorem lScalar_var_deriv
-    (S : SolutionOn (I := I) (M := M) D) (T tau : Real)
-    (f : Real → Real → M)
-    (hf : MDifferentiableAt 𝓘(Real, Real) I (fun u : Real => f u tau) 0) :
-    HasDerivAt (fun u : Real => S.scalar (T - tau) (f u tau))
-      ((S.base.metric (T - tau)).inner (f 0 tau)
-        (gradientFun (I := I) (S.base.metric (T - tau))
-          (S.scalar (T - tau)) (f 0 tau))
-        (lVelocity (I := I) (fun u : Real => f u tau) 0)) 0 := by
-  have hRsm : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (S.scalar (T - tau)) := by
-    change ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun x : M => metricScalarAt (I := I) (M := M)
-        (S.base.metric (T - tau)) x)
-    exact metricScalar_smooth (I := I) (M := M) (S.base.metric (T - tau))
-  have hR : MDifferentiableAt I 𝓘(Real, Real)
-      (S.scalar (T - tau)) (f 0 tau) :=
-    hRsm.contMDiffAt.mdifferentiableAt (by simp)
-  have hraw :=
-    DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
-      I (S.scalar (T - tau)) (fun u : Real => f u tau) 0 hR hf
-  apply hraw.congr_deriv
-  convert (inner_gradientFun (I := I) (S.base.metric (T - tau))
-    (S.scalar (T - tau)) (f 0 tau)
-    (lVelocity (I := I) (fun u : Real => f u tau) 0)).symm using 1 ; rfl
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [T2Space M] [SigmaCompactSpace M] in
 theorem lSpeedSq_var_deriv
     (S : SolutionOn (I := I) (M := M) D) (T tau : Real)
@@ -515,7 +488,7 @@ theorem lDensity_deriv
   have hf0 : MDifferentiableAt 𝓘(Real, Real) I
       (fun u : Real => f u tau) 0 :=
     hslice.contMDiffAt.mdifferentiableAt (by norm_num)
-  have hscalar := lScalar_var_deriv S T tau f hf0
+  have hscalar := SolutionOn.scalar_var_deriv S T tau f hf0
   have hspeed : HasDerivAt
       (fun u : Real => lSpeedSq S T (fun s : Real => f u s) tau)
       (2 * (S.base.metric (T - tau)).inner (f 0 tau)
@@ -745,7 +718,7 @@ theorem lGrad_contOn
       simpa only [dScalar] using TwoParameterDerivative.hasDerivAt_slice_fst
         (fun u s : Real => scalar (u, s)) 0 tau hscalarAt
     exact hslice.unique (by
-      simpa only [scalar] using lScalar_var_deriv S T tau f (hfSlice tau))
+      simpa only [scalar] using SolutionOn.scalar_var_deriv S T tau f (hfSlice tau))
   have hGcont : ContinuousOn G (Set.uIcc a b) := by
     have hraw : ContinuousOn
         (fun tau : Real => Real.sqrt tau * dScalar tau) (Set.uIcc a b) :=
@@ -1566,7 +1539,7 @@ theorem lEuler_var_c1
       exact (hfp : ContMDiff _ _ (8 : ℕ) _).comp
         (contMDiff_id.prodMk contMDiff_const)
     have hscalarGeom :=
-      lScalar_var_deriv S T p.2 fp
+      SolutionOn.scalar_var_deriv S T p.2 fp
         (hfpSlice.mdifferentiableAt (by norm_num))
     rw [hfp0, hYshift p.2] at hscalarGeom
     have hdScalarEq :

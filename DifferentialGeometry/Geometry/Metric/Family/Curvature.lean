@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
+public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Metric.Defs
 
 @[expose] public section
 
@@ -250,6 +253,33 @@ theorem isLeviCivita_regular
         (I := I) (S.base.metric (t : Real))
 
 omit [SigmaCompactSpace M] in
+theorem rm04_output_skew_regular
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
+    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
+    (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+        (S.family.connection (t : Real)) (Rm13 (t : Real)))
+    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+      (x : M),
+      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
+        (S.family.metric (t : Real)) x
+        (Rm13 (t : Real) x) (Rm04 (t : Real) x)) :
+    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+      DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x) := by
+  intro t x
+  exact DifferentialGeometry.Geometry.Connection.riemannTensorOutputSkew_of_metricCompatible
+    (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
+    (contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real))
+    (DifferentialGeometry.Geometry.Connection.metricCompatible_of_isLeviCivita
+      (I := I) (isLeviCivita_regular (I := I) S t))
+    (Rm04 (t : Real))
+    (rm04RealizesLower (I := I) (S.family.metric (t : Real))
+      (S.family.connection (t : Real)) (Rm13 (t : Real)) (Rm04 (t : Real))
+      (hRm13 t) (hLower t))
+
+omit [SigmaCompactSpace M] in
 @[simp] theorem ricci_eq {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     S.ricci = S.base.ricci := by
@@ -331,6 +361,39 @@ omit [SigmaCompactSpace M] [T2Space M] in
     S.toMetricEvolutionData.family = S.family := by
   rfl
 
+
+omit [CompleteSpace E] [IsManifold I 1 M] [SigmaCompactSpace M] in
+theorem scalar_var_deriv
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (T tau : Real)
+    (f : Real → Real → M)
+    (hf : MDifferentiableAt 𝓘(Real, Real) I (fun u : Real => f u tau) 0) :
+    HasDerivAt (fun u : Real =>
+        @DifferentialGeometry.RicciFlow.SolutionOn.scalar E _ _ _ H _ I M _ _ _ (IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide))
+          (FiniteDimensional.complete Real E) D S (T - tau) (f u tau))
+      ((S.base.metric (T - tau)).inner (f 0 tau)
+        (gradientFun (I := I) (S.base.metric (T - tau))
+          (@DifferentialGeometry.RicciFlow.SolutionOn.scalar E _ _ _ H _ I M _ _ _ (IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide))
+            (FiniteDimensional.complete Real E) D S (T - tau)) (f 0 tau))
+        (DifferentialGeometry.RicciFlow.Perelman.lVelocity (I := I) (fun u : Real => f u tau) 0)) 0 := by
+  have hRsm : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
+      (S.scalar (T - tau)) := by
+    change ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
+      (fun x : M => metricScalarAt (I := I) (M := M)
+        (S.base.metric (T - tau)) x)
+    exact metricScalar_smooth (I := I) (M := M)
+      (completeSpaceE := FiniteDimensional.complete Real E) (S.base.metric (T - tau))
+  have hR : MDifferentiableAt I 𝓘(Real, Real)
+      (S.scalar (T - tau)) (f 0 tau) :=
+    hRsm.contMDiffAt.mdifferentiableAt (by simp)
+  have hraw :=
+    DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
+      I (S.scalar (T - tau)) (fun u : Real => f u tau) 0 hR hf
+  apply hraw.congr_deriv
+  convert (inner_gradientFun (I := I) (S.base.metric (T - tau))
+    (S.scalar (T - tau)) (f 0 tau)
+    (DifferentialGeometry.RicciFlow.Perelman.lVelocity (I := I) (fun u : Real => f u tau) 0)).symm using 1 ; rfl
+
 end SolutionOn
 
 def ricciNorm
@@ -410,5 +473,74 @@ theorem solution_isMetricCompatible
   simpa [SolutionFamily.connection, SolutionOn.family_connection, metricCov] using
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) (S.base.metric t)
+
+end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.RicciFlow
+
+open Bundle DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff BigOperators
+
+noncomputable section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M] [SigmaCompactSpace M]
+
+omit [SigmaCompactSpace M] in
+theorem laplacianAt_inner0S_eq_inner_roughLap_flowG_of_flat
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    {s : ℕ} {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    {t : Real} {x : M}
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (nablaA : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (s + 1))
+    (nabla2A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (s + 2))
+    (B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (nablaB : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (s + 1))
+    (nabla2B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (s + 2))
+    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      s (S.base.connection t) A nablaA)
+    (h2A : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (s + 1) (S.base.connection t) nablaA nabla2A)
+    (hB : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      s (S.base.connection t) B nablaB)
+    (h2B : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (s + 1) (S.base.connection t) nablaB nabla2B)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis gInv)
+    (hBflat1 : nablaB x = 0)
+    (hBflat2 : metricTrace0S2TensorInBasis (I := I) basis gInv (nabla2B x) = 0) :
+    laplacianAt (I := I) (flowG (I := I) S) t
+        (fun y : M => inner0S (I := I) (S.base.metric t) y s (A y) (B y)) x =
+      inner0S (I := I) (S.base.metric t) x s
+        (metricTrace0S2TensorInBasis (I := I) basis gInv (nabla2A x)) (B x) := by
+  classical
+  have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
+      ((flowG (I := I) S).connection t) (∞ : WithTop ℕ∞) := by
+    simpa [flowG, SolutionFamily.connection] using
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
+        (I := I) (S.base.metric t))
+  simpa [flowG] using
+    laplacianAt_inner0S_eq_inner_roughLap_of_flat (I := I)
+      (G := flowG (I := I) S) (t := t) (x := x)
+      A nablaA nabla2A B nablaB nabla2B
+      (by simpa [flowG] using hA) (by simpa [flowG] using h2A)
+      (by simpa [flowG] using hB) (by simpa [flowG] using h2B)
+      hcov basis gInv (by simpa [flowG] using hinv)
+      hBflat1 (by simpa [flowG] using hBflat2)
+
+end
 
 end DifferentialGeometry.RicciFlow

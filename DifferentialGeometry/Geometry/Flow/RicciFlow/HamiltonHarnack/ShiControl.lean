@@ -319,7 +319,7 @@ private theorem hamilton_rm_components_symm
     solution_rm04LowersRm13At (I := I) S (tau : Real) y
   have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hOutput := rm04OutputSkew_regular
+  have hOutput := SolutionOn.rm04_output_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hPair := rm04PairSymm_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x

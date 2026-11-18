@@ -809,6 +809,43 @@ theorem metricInverseInBasis_of_orthonormal
   intro i j
   constructor <;> simp [hON, identityInvMetric, diagonalInvMetric]
 
+theorem normSq0S_one_eq_sum_orthonormal
+    {x : M} {n : Nat}
+    (g : SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    (horth : ∀ i j,
+      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+    (A : Tensor0SSpace 1 I x) :
+    normSq0S (I := I) g x 1 A =
+      ∑ a : Fin n, (A (fun _ : Fin 1 => basis a)) ^ 2 := by
+  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
+  rw [normSq0S_identity_eq_sum_sq (I := I) g x 1 basis hinv A,
+    sum_fin_one_fun]
+  rfl
+
+theorem normSq0S_two_eq_sum_orthonormal
+    {x : M} {n : Nat}
+    (g : SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    (horth : ∀ i j,
+      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+    (A : Tensor0SSpace 2 I x) :
+    normSq0S (I := I) g x 2 A =
+      ∑ a : Fin n, ∑ b : Fin n,
+        (A (vec2 (I := I) (basis a) (basis b))) ^ 2 := by
+  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
+  rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv A,
+    sum_fin_two_fun]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro b _
+  congr 1
+  rw [component0S_apply]
+  congr 1
+  funext i
+  fin_cases i <;> rfl
+
 private theorem sqrt_prod {α : Type*} (s : Finset α) (f : α -> Real)
     (hf : ∀ a ∈ s, 0 <= f a) :
     Real.sqrt (∏ a ∈ s, f a) = ∏ a ∈ s, Real.sqrt (f a) := by

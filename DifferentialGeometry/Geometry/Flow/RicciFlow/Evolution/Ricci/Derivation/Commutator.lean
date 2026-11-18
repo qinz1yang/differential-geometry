@@ -1015,7 +1015,7 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
     RicciContractedCommutatorsInFrame
       (I := I) S Rm04 gInv frame nabla2Ric := by
   have hOutput :=
-    rm04OutputSkew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hFirst :=
     rm04FirstBianchi_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=

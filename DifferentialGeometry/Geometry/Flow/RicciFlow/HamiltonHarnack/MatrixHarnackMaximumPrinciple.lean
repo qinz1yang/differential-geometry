@@ -1959,7 +1959,7 @@ private theorem hamilton_test_carrier_eventually_ne_zero
     exact hp (congrArg Prod.snd hzero)
   · have hUTensorNe : U_tensor t x ≠ 0 := by
       rw [← hU_tensor t x]
-      exact harnackTwoForm_toTensor0S_ne_zero (I := I) hUzero
+      exact HamiltonHarnackTwoForm.toTensor0S_ne_zero (I := I) hUzero
     have hnear := tensor0S_family_eventually_ne_zero
       (I := I) t x U_tensor hUjoint hUTensorNe
     filter_upwards [hnear] with p hp
@@ -2987,7 +2987,7 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_pos_of_lower_bound
           U.toTensor0S :=
       mul_pos (div_pos hpsi (by norm_num))
         ((tensor0SMetricData (I := I) (S.base.metric clock.time) x 2).inner_pos_of_ne_zero
-          (harnackTwoForm_toTensor0S_ne_zero (I := I) hU))
+          (HamiltonHarnackTwoForm.toTensor0S_ne_zero (I := I) hU))
     have hsecond : 0 <= coefficient *
         normSq0S (I := I) (S.base.metric clock.time) x 1 W :=
       mul_nonneg hcoefficient.le

@@ -8337,7 +8337,7 @@ theorem differentiatedRicciIdentityComponents_of_solution
           (metricCov_smooth (I := I) (M := M) g)
           (metricNabla2Ric (I := I) (M := M) g)))
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04
+    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
       (fun tau => rm13OfSolution (I := I) S (tau : Real))
       (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
   have hNablaSymm : NablaRmSymmAt (I := I)
@@ -8382,7 +8382,7 @@ theorem gradientRicciIdentityComponents_of_solution
             (Fin.cons (basis f) (Fin.cons (basis d)
               (fun r => basis (slots r)))))) := by
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04
+    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
       (fun tau => rm13OfSolution (I := I) S (tau : Real))
       (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact tensorGradientRicciIdentityComponents_of_orthonormalBasis
@@ -8447,7 +8447,7 @@ private theorem differentiatedHamiltonPIdentityComponents_of_solution
           (metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
           (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)))))
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04
+    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
       (fun tau => rm13OfSolution (I := I) S (tau : Real))
       (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
   have hNablaSymm : NablaRmSymmAt (I := I)
@@ -8491,7 +8491,7 @@ private theorem gradientHamiltonPIdentityComponents_of_solution
             (Fin.cons (basis f) (Fin.cons (basis d)
               (fun r => basis (slots r)))))) := by
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04
+    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
       (fun tau => rm13OfSolution (I := I) S (tau : Real))
       (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact tensorGradientRicciIdentityComponents_of_orthonormalBasis
@@ -8523,7 +8523,7 @@ private theorem curvatureSecondDerivativeCommutatorComponents_of_solution
         (Fin.cons (basis a) (Fin.cons (basis b)
           (fun r => basis (slots r))))) := by
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
-    rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04
+    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
       (fun tau => rm13OfSolution (I := I) S (tau : Real))
       (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact covariantTensorSecondDerivativeCommutatorComponents_of_orthonormalBasis
@@ -9129,7 +9129,7 @@ private theorem hamilton_rm_components_symm_of_solution
     solution_rm04LowersRm13At (I := I) S (tau : Real) y
   have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hOutput := rm04OutputSkew_regular
+  have hOutput := SolutionOn.rm04_output_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hPair := rm04PairSymm_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x

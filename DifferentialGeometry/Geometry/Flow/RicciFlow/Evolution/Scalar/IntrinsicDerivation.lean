@@ -460,7 +460,7 @@ private theorem coordScalarRmTrace_center
   have hOutput :
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I)
         (S.base.rm04 (t : Real) x₀) :=
-    rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x₀
+    SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x₀
   have hFirst :
       DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I)
         (S.base.rm04 (t : Real) x₀) :=

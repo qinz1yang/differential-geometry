@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 @[expose] public section
 
@@ -397,6 +398,33 @@ theorem continuousOn_eval_vec2
     (fun _ => continuous_const)
 
 end tensor0SFamilyContinuousOnSet
+
+theorem tensor0SFamily_chartBasis_eval_continuousOn
+    {s : Nat} {K : Set Real}
+    {A : (t : Real) → (x : M) → Tensor0SSpace s I x}
+    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) s K A)
+    (alpha : M) (idx : Fin s → Fin (Module.finrank Real E)) :
+    ContinuousOn
+      (fun q : {t : Real // t ∈ K} × M =>
+        A q.1.1 q.2
+          (fun k => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha (idx k) q.2))
+      {q : {t : Real // t ∈ K} × M |
+        q.2 ∈ (trivializationAt E (TangentSpace I) alpha).baseSet} := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  let P := {q : {t : Real // t ∈ K} × M //
+    q.2 ∈ (trivializationAt E (TangentSpace I) alpha).baseSet}
+  have hslot : ∀ k : Fin s, Continuous
+      (fun p : P =>
+        Bundle.TotalSpace.mk' E p.1.2
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) alpha (idx k) p.1.2)) := by
+    intro k
+    exact (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) alpha (idx k)).continuousOn.comp_continuous
+      (continuous_snd.comp continuous_subtype_val) (fun p => p.2)
+  exact hA.eval_continuous
+    (P := P) (τ := fun p => p.1.1.1) (b := fun p => p.1.2)
+    (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
+    (fun p => p.1.1.2)
+    (continuous_snd.comp continuous_subtype_val) hslot
 
 theorem tensor0SFamily_quadCont
     {K : Set Real}

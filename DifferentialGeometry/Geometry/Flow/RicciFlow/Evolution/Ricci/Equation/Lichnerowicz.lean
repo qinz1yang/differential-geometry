@@ -478,7 +478,7 @@ theorem ricciLichnerowiczSpecializesInFrame_lc
     RicciLichnerowiczSpecializesInFrame
       (I := I) S Rm04 gInv frame roughLapRic := by
   have hOutput :=
-    rm04OutputSkew_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
     rm04PairSymm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=

@@ -68,7 +68,7 @@ theorem hasDerivAt_lRegularizedLagrangian
       contMDiff_id.prodMk contMDiff_const
     exact ((hf : ContMDiff _ _ (8 : Nat) _).comp hincl).contMDiffAt.mdifferentiableAt
       (by norm_num)
-  have hscalar := lScalar_var_deriv S (T - s ^ 2 + s) s f hslice
+  have hscalar := SolutionOn.scalar_var_deriv S (T - s ^ 2 + s) s f hslice
   have hscalar' : HasDerivAt
       (fun u : Real ↦ S.scalar (T - s ^ 2) (f u s))
       ((S.base.metric (T - s ^ 2)).inner (f 0 s)

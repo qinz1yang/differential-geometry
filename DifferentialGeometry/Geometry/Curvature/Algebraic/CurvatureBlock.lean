@@ -130,6 +130,19 @@ theorem toTensor0S_injective {x : M} :
   rw [toSkewBilinear_toTensor0S, toSkewBilinear_toTensor0S]
   exact congrArg (fun T : Tensor0SSpace 2 I x => T ![u, v]) h
 
+omit [FiniteDimensional Real E] in
+theorem toTensor0S_ne_zero
+    {x : M} {U : HamiltonHarnackTwoForm (TangentSpace I x)}
+    (hU : U ≠ 0) :
+    U.toTensor0S ≠ 0 := by
+  intro hzero
+  apply hU
+  apply toTensor0S_injective (I := I)
+  rw [hzero]
+  have h := toTensor0S_smul
+    (I := I) (M := M) (x := x) 0 U
+  simpa using h.symm
+
 def component {Idx : Type*} {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (U : HamiltonHarnackTwoForm (TangentSpace I x))

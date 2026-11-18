@@ -637,7 +637,7 @@ theorem coordCommAt
       rm04PairSymm_regular (I := I) S S.base.rm13 S.base.rm04
         hRm13 hLower
     have hOutput :=
-      rm04OutputSkew_regular (I := I) S S.base.rm13 S.base.rm04
+      SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
         hRm13 hLower
     have hFirst :=
       rm04FirstBianchi_regular (I := I) S S.base.rm13 S.base.rm04

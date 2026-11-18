@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.Operator.Family.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.BochnerIdentity
 public import DifferentialGeometry.Geometry.TensorField.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 import all DifferentialGeometry.Geometry.Operator.Family.Basic
 
 @[expose] public section
@@ -1262,6 +1263,25 @@ theorem laplacianAt_inner0S_eq_inner_roughLap_of_flat
       simp only [Finset.sum_add_distrib]
       rw [hsumA, hcross1, hcross2, hsumB, hB2zero]
       simp [g]
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+theorem inner0S_product_contMDiff
+    {p q : Nat}
+    (g : SmoothRiemannianMetric I M)
+    (T : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + q))
+    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
+    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q) :
+    ContMDiff I 𝓘(Real, Real) ∞ (fun y : M =>
+      inner0S (I := I) g y (p + q) (T y) ((A y).product (B y))) := by
+  have heq :
+      (fun y : M => inner0S (I := I) g y (p + q)
+        (T y) ((A y).product (B y))) =
+        fun y : M => inner0S (I := I) g y (p + q) (T y)
+          (tensor0SFieldProduct ∞ A B y) := by
+    funext y
+    rw [tensor0SFieldProduct_apply (I := I)]
+  rw [heq]
+  exact contMDiff_inner0S (I := I) g T (tensor0SFieldProduct ∞ A B)
 
 end
 

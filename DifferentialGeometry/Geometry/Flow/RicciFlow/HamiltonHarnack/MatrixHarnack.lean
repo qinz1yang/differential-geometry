@@ -17,6 +17,10 @@ public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
 public import DifferentialGeometry.Geometry.TensorField.Derivative
 public import DifferentialGeometry.Geometry.Operator.Gradient.FamilyContinuity
 public import DifferentialGeometry.Geometry.TensorField.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureBlock
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 
 @[expose] public section
@@ -45,33 +49,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
-
-theorem tensor0SFamily_chartBasis_eval_continuousOn
-    {s : Nat} {K : Set Real}
-    {A : (t : Real) → (x : M) → Tensor0SSpace s I x}
-    (hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) s K A)
-    (alpha : M) (idx : Fin s → Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun q : {t : Real // t ∈ K} × M =>
-        A q.1.1 q.2
-          (fun k => chartBasisVecFiber (I := I) alpha (idx k) q.2))
-      {q : {t : Real // t ∈ K} × M |
-        q.2 ∈ (trivializationAt E (TangentSpace I) alpha).baseSet} := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  let P := {q : {t : Real // t ∈ K} × M //
-    q.2 ∈ (trivializationAt E (TangentSpace I) alpha).baseSet}
-  have hslot : ∀ k : Fin s, Continuous
-      (fun p : P =>
-        Bundle.TotalSpace.mk' E p.1.2
-          (chartBasisVecFiber (I := I) alpha (idx k) p.1.2)) := by
-    intro k
-    exact (chartBasisVec_contMDiffOn (I := I) alpha (idx k)).continuousOn.comp_continuous
-      (continuous_snd.comp continuous_subtype_val) (fun p => p.2)
-  exact hA.eval_continuous
-    (P := P) (τ := fun p => p.1.1.1) (b := fun p => p.1.2)
-    (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
-    (fun p => p.1.1.2)
-    (continuous_snd.comp continuous_subtype_val) hslot
 
 theorem chartInvGramMatrix_family_comp_continuous
     {D : RealTimeInterval}
@@ -213,19 +190,6 @@ theorem harnackCarrierNormSq_continuous
     harnackCarrier_second_continuous
   exact hq2.add hq1
 
-omit [FiniteDimensional Real E] in
-theorem harnackTwoForm_toTensor0S_ne_zero
-    {x : M} {U : HamiltonHarnackTwoForm (TangentSpace I x)}
-    (hU : U ≠ 0) :
-    U.toTensor0S ≠ 0 := by
-  intro hzero
-  apply hU
-  apply HamiltonHarnackTwoForm.toTensor0S_injective (I := I)
-  rw [hzero]
-  have h := HamiltonHarnackTwoForm.toTensor0S_smul
-    (I := I) (M := M) (x := x) 0 U
-  simpa using h.symm
-
 theorem harnackCarrierNormSq_pos
     (g : SmoothRiemannianMetric I M)
     (p : HarnackCarrierTotal (E := E) (I := I) (M := M))
@@ -241,7 +205,7 @@ theorem harnackCarrierNormSq_pos
       ((tensor0SMetricData (I := I) g p.proj 1).inner_pos_of_ne_zero hsecond)
   · exact add_pos_of_pos_of_nonneg
       ((tensor0SMetricData (I := I) g p.proj 2).inner_pos_of_ne_zero
-        (harnackTwoForm_toTensor0S_ne_zero (I := I) hfirst))
+        (HamiltonHarnackTwoForm.toTensor0S_ne_zero (I := I) hfirst))
       (normSq0S_nonneg (I := I) g p.proj 1 p.2.2)
 
 theorem harnackCarrierNormSq_smul
@@ -1737,7 +1701,7 @@ private theorem hamilton_rm_components_symm
     solution_rm04LowersRm13At (I := I) S (tau : Real) y
   have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hOutput := rm04OutputSkew_regular
+  have hOutput := SolutionOn.rm04_output_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hPair := rm04PairSymm_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
@@ -2039,25 +2003,6 @@ noncomputable def inner0SProductFixedHeatAt
       inner0S (I := I) (G.metric t) x (p + q) T
         ((tensor0SCurry (I := I) (M := M) p x nablaA (basis e)).product
           (tensor0SCurry (I := I) (M := M) q x nablaB (basis e)))
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem inner0S_product_contMDiff
-    {p q : Nat}
-    (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ (p + q))
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q) :
-    ContMDiff I 𝓘(Real, Real) ∞ (fun y : M =>
-      inner0S (I := I) g y (p + q) (T y) ((A y).product (B y))) := by
-  have heq :
-      (fun y : M => inner0S (I := I) g y (p + q)
-        (T y) ((A y).product (B y))) =
-        fun y : M => inner0S (I := I) g y (p + q) (T y)
-          (tensor0SFieldProduct ∞ A B y) := by
-    funext y
-    rw [tensor0SFieldProduct_apply (I := I)]
-  rw [heq]
-  exact contMDiff_inner0S (I := I) g T (tensor0SFieldProduct ∞ A B)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem inner0S_product_time_deriv_sub_laplacianAt_of_fixed_heats
@@ -3718,45 +3663,6 @@ theorem hamilton_harnack_block_exact_evolution_of_tensor_test_jet
           exact hMcomponent a b
         rw [hPfun, hMfun]
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem normSq0S_one_eq_sum_orthonormal
-    {x : M} {n : Nat}
-    (g : SmoothRiemannianMetric I M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SSpace 1 I x) :
-    normSq0S (I := I) g x 1 A =
-      ∑ a : Fin n, (A (fun _ : Fin 1 => basis a)) ^ 2 := by
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x 1 basis hinv A,
-    sum_fin_one_fun]
-  rfl
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem normSq0S_two_eq_sum_orthonormal
-    {x : M} {n : Nat}
-    (g : SmoothRiemannianMetric I M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SSpace 2 I x) :
-    normSq0S (I := I) g x 2 A =
-      ∑ a : Fin n, ∑ b : Fin n,
-        (A (vec2 (I := I) (basis a) (basis b))) ^ 2 := by
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv A,
-    sum_fin_two_fun]
-  apply Finset.sum_congr rfl
-  intro a _
-  apply Finset.sum_congr rfl
-  intro b _
-  congr 1
-  rw [component0S_apply]
-  congr 1
-  funext i
-  fin_cases i <;> rfl
-
 omit [FiniteDimensional Real E] in
 def tensor0SOneFormToStrongDual {x : M}
     (W : Tensor0SSpace 1 I x) : StrongDual Real (TangentSpace I x) :=
@@ -4640,7 +4546,7 @@ theorem hamilton_perturbed_harnack_exact_rhs_pos_of_null
       exact add_pos_of_pos_of_nonneg (mul_pos hWcoefficient hW2pos)
         (mul_nonneg hUcoefficient.le hU2)
     · have hUtensor : U.toTensor0S ≠ 0 :=
-        harnackTwoForm_toTensor0S_ne_zero (I := I) hUz
+        HamiltonHarnackTwoForm.toTensor0S_ne_zero (I := I) hUz
       have hUnorm : normSq0S (I := I) (S.base.metric clock.time) x 2
           U.toTensor0S = U2 := by
         calc
