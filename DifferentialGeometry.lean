@@ -21805,6 +21805,7 @@ public import DifferentialGeometry.Geometry.Neck.Chart
 public import DifferentialGeometry.Geometry.Neck.ChartAxis
 public import DifferentialGeometry.Geometry.Neck.ChartHeight
 public import DifferentialGeometry.Geometry.Neck.CollarBallCapture
+public import DifferentialGeometry.Geometry.Neck.CollarBallSubsetImage
 public import DifferentialGeometry.Geometry.Neck.CollarBandDiameter
 public import DifferentialGeometry.Geometry.Neck.CollarGraphBand
 public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
@@ -22668,6 +22669,7 @@ public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 public import DifferentialGeometry.Topology.Compactness.FrontierSurvival
 public import DifferentialGeometry.Topology.Compactness.GuardWindow
 public import DifferentialGeometry.Topology.Compactness.ImageConvergence
+public import DifferentialGeometry.Topology.Compactness.Interval
 public import DifferentialGeometry.Topology.Compactness.LevelSet
 public import DifferentialGeometry.Topology.Compactness.LocallyBounded
 public import DifferentialGeometry.Topology.Compactness.LocallyFinite
@@ -25531,6 +25533,7 @@ public import DifferentialGeometry.Topology.MetricSpace.HopfRinow
 public import DifferentialGeometry.Topology.MetricSpace.InfDist
 public import DifferentialGeometry.Topology.MetricSpace.InjectivePath
 public import DifferentialGeometry.Topology.MetricSpace.InteriorAlongIsometry
+public import DifferentialGeometry.Topology.MetricSpace.IntervalGrid
 public import DifferentialGeometry.Topology.MetricSpace.IntervalProductDimension
 public import DifferentialGeometry.Topology.MetricSpace.IntervalRecognition
 public import DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
@@ -31166,6 +31169,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationNatura
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationRealization
 public import DifferentialGeometry.Topology.ThreeManifold.LoopClass
 public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+public import DifferentialGeometry.Topology.ThreeManifold.MinimizingArmExistence
 public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.Compactness.TubeLemma
 public import DifferentialGeometry.Topology.Connected.RealLine
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Topology.Covering.Deck
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
 
 @[expose] public section
 
@@ -140,37 +142,6 @@ theorem injective_fderiv_of_diffeomorph {E : Type*} [NormedAddCommGroup E] [Norm
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at h1 h2
   rw [← h1, ← h2, hvw]
 
-theorem injective_convex_of_triangular {L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)}
-    (h10 : L (1, 0) = (1, 0)) (hpos : 0 < (L (0, 1)).2) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    Function.Injective ((1 - t) • ContinuousLinearMap.id ℝ (ℝ × ℝ) + t • L) := by
-  rw [injective_iff_map_eq_zero]
-  intro v hv
-  have hv' : v = v.1 • ((1 : ℝ), (0 : ℝ)) + v.2 • ((0 : ℝ), (1 : ℝ)) :=
-    Prod.ext (by simp) (by simp)
-  have hLv : L v = v.1 • ((1 : ℝ), (0 : ℝ)) + v.2 • L (0, 1) := by
-    rw [hv', map_add, map_smul, map_smul, h10]
-    simp
-  simp only [add_apply, smul_apply, ContinuousLinearMap.id_apply, hLv] at hv
-  have h2 := congrArg Prod.snd hv
-  have h1 := congrArg Prod.fst hv
-  simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, Prod.snd_zero, mul_zero, zero_add] at h2
-  simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul, Prod.fst_zero, mul_one] at h1
-  have hc : 0 < (1 - t) + t * (L (0, 1)).2 := by
-    rcases eq_or_lt_of_le ht.1 with h | h
-    · rw [← h]
-      norm_num
-    · nlinarith [mul_pos h hpos, ht.2]
-  have hv2 : v.2 = 0 := by
-    have : v.2 * ((1 - t) + t * (L (0, 1)).2) = 0 := by linear_combination h2
-    rcases mul_eq_zero.mp this with h | h
-    · exact h
-    · linarith
-  have hv1 : v.1 = 0 := by
-    rw [hv2] at h1
-    simp only [zero_mul, add_zero] at h1
-    linear_combination h1
-  exact Prod.ext hv1 hv2
-
 theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     (hfix : ∀ z, φ (alphaCircle z) = alphaCircle z) :
     ∃ Φ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),
@@ -256,7 +227,7 @@ theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     simp only at h7
     linarith [hy₀.1]
   exact ⟨Φ, hlift, hdeck', hzero, fun x t ht =>
-    injective_convex_of_triangular (h10 x) (hpos x) ht⟩
+    DifferentialGeometry.Analysis.injective_convex_of_triangular (h10 x) (hpos x) ht⟩
 
 theorem int_eq_zero_of_abs_lt_one {n : ℤ} (h : |(n : ℝ)| < 1) : n = 0 := by
   rw [abs_lt] at h
@@ -275,13 +246,6 @@ theorem lift_eq_self_of_convex {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (h�
   intro p hp
   exact congrFun he ⟨p, hp⟩
 
-theorem lift_eq_self_of_translate {Φ : ℝ × ℝ → ℝ × ℝ}
-    (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n))
-    {p : ℝ × ℝ} (m n : ℤ) (h : Φ (p.1 - m, p.2 - n) = (p.1 - m, p.2 - n)) : Φ p = p := by
-  have h' := hdeck (p.1 - m, p.2 - n) m n
-  simp only [sub_add_cancel, h] at h'
-  exact h'
-
 theorem lift_eq_self_of_band {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (hΦ : Continuous Φ)
     (hlift : ∀ p, ψ (torusCover p) = torusCover (Φ p))
     (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n))
@@ -294,7 +258,7 @@ theorem lift_eq_self_of_band {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (hΦ 
     simp [abs_lt]
   have h := lift_eq_self_of_convex hΦ hlift hC (fun q hq => hband q ((hmem q).mp hq))
     ((hmem (0, 0)).mpr (by simpa using hδ)) hΦ0
-  refine lift_eq_self_of_translate hdeck k 0 (h _ ((hmem _).mpr ?_))
+  refine DifferentialGeometry.Topology.Covering.lift_eq_self_of_translate hdeck k 0 (h _ ((hmem _).mpr ?_))
   simpa using hp
 
 theorem torusCover_fract (x y : ℝ) : torusCover (Int.fract x, y) = torusCover (x, y) := by
@@ -377,7 +341,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
       rw [show ((p.1, 0) : ℝ × ℝ) = p from Prod.ext rfl hp.symm] at h0
       exact h0
     · exact lift_eq_self_of_band Φ₁.continuous hlift₁ hdeck₁ (hzero₁ 0) hψ₁band hk
-    · refine lift_eq_self_of_translate hdeck₁ k 0 ?_
+    · refine DifferentialGeometry.Topology.Covering.lift_eq_self_of_translate hdeck₁ k 0 ?_
       simpa using hΦ₁B _ hk
   have hK₂ : IsCompact (Icc (1 / 5 : ℝ) (4 / 5) ×ˢ ({0} : Set ℝ)) :=
     isCompact_Icc.prod isCompact_singleton

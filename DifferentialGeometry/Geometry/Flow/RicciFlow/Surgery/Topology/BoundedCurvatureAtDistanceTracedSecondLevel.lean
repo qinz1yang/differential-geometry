@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+public import DifferentialGeometry.Topology.Compactness.Interval
+public import DifferentialGeometry.Topology.MetricSpace.IntervalGrid
 
 @[expose] public section
 
@@ -50,27 +52,6 @@ theorem exists_nat_pos_div_lt {T ρ : ℝ} (hρ : 0 < ρ) :
   rw [div_lt_iff₀ hNpos]
   rw [div_lt_iff₀ hρ] at hN
   linarith
-
-theorem isCompact_image_Iic_of_continuous {X : Type*} [TopologicalSpace X] {rho : ℝ}
-    (g : C(Ico 0 rho, X)) (T : Ico 0 rho) :
-    IsCompact (g '' {s : Ico 0 rho | (s : ℝ) ≤ T}) := by
-  let f : Icc (0 : ℝ) (T : ℝ) → X := fun u =>
-    g ⟨u.1, ⟨u.2.1, u.2.2.trans_lt T.2.2⟩⟩
-  have hf : Continuous f :=
-    g.continuous.comp (continuous_subtype_val.subtype_mk _)
-  have hc : CompactSpace (Icc (0 : ℝ) (T : ℝ)) :=
-    isCompact_iff_compactSpace.mp
-      (by simpa using (isCompact_Icc : IsCompact (Icc (0 : ℝ) (T : ℝ))))
-  let : CompactSpace (Icc (0 : ℝ) (T : ℝ)) := hc
-  have himage : g '' {s : Ico 0 rho | (s : ℝ) ≤ T} = f '' univ := by
-    ext x
-    constructor
-    · rintro ⟨s, hs, rfl⟩
-      exact ⟨⟨s.1, ⟨s.2.1, hs⟩⟩, mem_univ _, rfl⟩
-    · rintro ⟨u, -, rfl⟩
-      exact ⟨⟨u.1, ⟨u.2.1, u.2.2.trans_lt T.2.2⟩⟩, u.2.2, rfl⟩
-  rw [himage]
-  exact (isCompact_univ : IsCompact (univ : Set (Icc (0 : ℝ) (T : ℝ)))).image hf
 
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain
     (H : RetainedCoreHistory.{u}) {T : ℝ}
@@ -155,26 +136,6 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     have := (abs_lt.mp hyX).2
     nlinarith
 
-theorem ray_chain_edist_lt {rho T : ℝ} {N : ℕ} (hN : 0 < N) (hT : 0 ≤ T)
-    {ρ : ℝ} (hNT : T / N < ρ) (sk : ℕ → Ico 0 rho)
-    (hsk : ∀ k, (sk k : ℝ) = min (k * T / N) T) (k : ℕ) (hk : k < N) :
-    edist (sk k) (sk (k + 1)) < ENNReal.ofReal ρ := by
-  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
-  have h1 : (k : ℝ) * T / N ≤ T := by
-    rw [div_le_iff₀ hNr]
-    have : (k : ℝ) ≤ N := by exact_mod_cast hk.le
-    nlinarith
-  have h2 : ((k + 1 : ℕ) : ℝ) * T / N ≤ T := by
-    rw [div_le_iff₀ hNr]
-    have : ((k + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hk
-    nlinarith
-  rw [edist_dist, Subtype.dist_eq, Real.dist_eq, hsk, hsk, min_eq_left h1, min_eq_left h2]
-  have heq : (k : ℝ) * T / N - ((k + 1 : ℕ) : ℝ) * T / N = -(T / N) := by
-    push_cast
-    ring
-  rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-  exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt (by positivity) hNT)).mpr hNT
-
 theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -255,7 +216,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
   have hskN : sk N = times m := Subtype.ext (by
     rw [hsk, mul_div_cancel_left₀ _ hNr.ne', min_self])
   have hskle (k : ℕ) : (sk k : ℝ) ≤ times m := by rw [hsk]; exact min_le_right _ _
-  have hKset := isCompact_image_Iic_of_continuous g (times m)
+  have hKset := DifferentialGeometry.Topology.isCompact_image_Iic_of_continuous g (times m)
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
@@ -272,7 +233,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
     refine (Filter.eventually_all_finset _).mpr fun k hk => ?_
     refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg]
-    exact ray_chain_edist_lt hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
+    exact DifferentialGeometry.Topology.ray_chain_edist_lt hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
   have hD' := (hD.comp hf.tendsto_atTop).eventually_gt_atTop
       (2 * StandardCap.transitionEnd + Real.sqrt (8 * (secondLevelTraceConstant K C2 Kc *
         metricScalarAt Pl.metric (g (times m)))) *

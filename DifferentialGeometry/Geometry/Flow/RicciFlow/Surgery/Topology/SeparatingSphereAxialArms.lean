@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
+public import DifferentialGeometry.Topology.ThreeManifold.MinimizingArmExistence
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 
 @[expose] public section
 

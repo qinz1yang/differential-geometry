@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceTracedSecondLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainTraceWithMembership
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedBuffer
+public import DifferentialGeometry.Topology.Compactness.Interval
+public import DifferentialGeometry.Topology.MetricSpace.IntervalGrid
 
 @[expose] public section
 
@@ -218,7 +220,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_co
   have hskN : sk N = times m := Subtype.ext (by
     rw [hsk, mul_div_cancel_left₀ _ hNr.ne', min_self])
   have hskle (k : ℕ) : (sk k : ℝ) ≤ times m := by rw [hsk]; exact min_le_right _ _
-  have hKset := isCompact_image_Iic_of_continuous g (times m)
+  have hKset := DifferentialGeometry.Topology.isCompact_image_Iic_of_continuous g (times m)
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
@@ -235,7 +237,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_co
     refine (Filter.eventually_all_finset _).mpr fun k hk => ?_
     refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg]
-    exact ray_chain_edist_lt hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
+    exact DifferentialGeometry.Topology.ray_chain_edist_lt hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
   have hrho0 : 0 < rho := by
     have h := s0.2.2
     rw [hs0] at h

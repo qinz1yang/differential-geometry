@@ -28,6 +28,13 @@ noncomputable def deckMulEquivFundamentalGroup
 
 end IsCoveringMap
 
+theorem lift_eq_self_of_translate {Φ : ℝ × ℝ → ℝ × ℝ}
+    (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n))
+    {p : ℝ × ℝ} (m n : ℤ) (h : Φ (p.1 - m, p.2 - n) = (p.1 - m, p.2 - n)) : Φ p = p := by
+  have h' := hdeck (p.1 - m, p.2 - n) m n
+  simp only [sub_add_cancel, h] at h'
+  exact h'
+
 end DifferentialGeometry.Topology.Covering
 
 namespace DifferentialGeometry.Topology
