@@ -25,12 +25,11 @@ namespace DifferentialGeometry.Geometry
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_ball_eq_univ_of_compact_metric
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
-    [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
-    [CompactSpace N] [Nonempty N] [ConnectedSpace N]
+    [RiemannianBundle (fun x : N => TangentSpace I x)]
+    [CompactSpace N] [Nonempty N]
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g) (n : N) (T : ℝ) :
     ∃ R : ℝ, T < R ∧ 0 < R ∧ (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | dist n y / R ≤ ρ} = Set.univ) ∧
       ∀ ρ : ℝ, 1 / 5 ≤ ρ → Metric.ball n (ρ * R) = Set.univ := by

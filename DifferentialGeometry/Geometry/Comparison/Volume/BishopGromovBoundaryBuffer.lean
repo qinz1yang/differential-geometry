@@ -257,7 +257,7 @@ theorem ballVolume_pos_of_pos [SigmaCompactSpace N] (h : SmoothRiemannianMetric 
     (Integral.Measure.riemannianVolumeMeasure I N h) ⟨p, hp⟩
 
 theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [CompleteSpace E]
+    [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
