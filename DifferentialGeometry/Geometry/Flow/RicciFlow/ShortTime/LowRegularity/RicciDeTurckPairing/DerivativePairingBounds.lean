@@ -19,7 +19,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_smul
   covariantJetNormSq_add_le covariantJetNormSq_sum_six_le reindexCoefficientInputSlots_sub)
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -712,7 +712,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_smul
   covariantJetNormSq_add_le covariantJetNormSq_nonneg covariantJetNormSq_smul
   covariantJetNormSq_sub_le)
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
@@ -1216,7 +1216,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_add_le)
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_smul covariantJetNormSq_add_le)
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -1368,7 +1368,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_smul
   covariantJetNormSq_nonneg covariantJetNormSq_smul covariantJetNormSq_sum_four_le)
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.CometricRaise
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 
@@ -305,7 +306,9 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
           (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation (F - PbT)) by
       simpa only [LT, F, PbT] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie]
-    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation (F - PbT)]
+    rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
+      covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
+        Geometry.Connection.connectionDifferenceLowOrderPermutation (F - PbT)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (F - PbT) =
           covariantJetNormSq (I := I) (M := M) g 2 (F + -PbT) := by
@@ -332,7 +335,9 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
             (-lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB)) by
       simpa only [LT, LU] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_difference (I := I) (M := M) g gT gU gB T U hTtie hUtie]
-    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation,
+    rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
+      covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
+        Geometry.Connection.connectionDifferenceLowOrderPermutation,
       covariantJetNormSq_neg (I := I) (M := M) g 2]
     exact hPbD
   simpa only [LT, LU, N] using And.intro hLT hLD
@@ -710,7 +715,9 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
           (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
             (CovFix - Pb)) by
       exact deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gm gBase P htie]
-    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation (CovFix - Pb)]
+    rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
+      covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
+        Geometry.Connection.connectionDifferenceLowOrderPermutation (CovFix - Pb)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (CovFix - Pb) =
           covariantJetNormSq (I := I) (M := M) g 2 (CovFix + -Pb) := by
@@ -1113,7 +1120,7 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
         Tb ^ 2 := by
     intro σ
     rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
-      covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
+      covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htraceBdd U gU hUtie hUHsb
   have hTrD : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
@@ -1130,7 +1137,7 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
       rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gT σ,
         deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
         reindexCoefficientInputSlots_sub (I := I) (M := M)]
-    rw [heq, covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
+    rw [heq, covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     simpa only [N] using
       htracePair T U gT gU hTtie hUtie hTHst hUHst
   have hPsiRaw := hpsi gT gU T U hT hU hTtie hUtie

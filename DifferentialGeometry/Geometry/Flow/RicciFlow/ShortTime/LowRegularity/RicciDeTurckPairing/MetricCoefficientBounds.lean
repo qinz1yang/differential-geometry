@@ -21,7 +21,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq covariantJetNormSq_smul
   covariantJetNormSq_add_le covariantJetNormSq_mono covariantJetNormSq_neg
   covariantJetNormSq_nonneg covariantJetNormSq_slotExtend_le
   exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound

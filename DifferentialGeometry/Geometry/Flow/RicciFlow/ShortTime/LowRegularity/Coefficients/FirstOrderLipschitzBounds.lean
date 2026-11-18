@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.C
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.CometricRaise
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
@@ -2484,33 +2485,6 @@ theorem covariantJetNormSq_add_le
           ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem covariantJetNormSq_smul
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
-    (c : ℝ) (S : SmoothCcTensor g r s) :
-    covariantJetNormSq (I := I) (M := M) g m (c • S) =
-      c ^ 2 * covariantJetNormSq (I := I) (M := M) g m S := by
-  unfold covariantJetNormSq
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro q _
-  rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs,
-    mul_pow, sq_abs]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem covariantJetNormSq_two_reindexCoefficientInputSlots
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (S : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :
-    covariantJetNormSq (I := I) (M := M) g 2
-        (reindexCoefficientInputSlots (I := I) (M := M) g r s S ρ) =
-      covariantJetNormSq (I := I) (M := M) g 2 S := by
-  unfold covariantJetNormSq
-  apply Finset.sum_congr rfl
-  intro q _
-  rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
-    norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
-
 omit [I.Boundaryless] in
 private theorem correctionPk3_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -2623,7 +2597,7 @@ private theorem correctionPhi_h2
     (reindexCoefficientInputSlots (I := I) (M := M) g 5 3
       (cometricDoubleTraceField (I := I) g 3) σ)
     (correctionPk3 (I := I) (M := M) g P)
-  rw [covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g
+  rw [covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g
     (cometricDoubleTraceField (I := I) g 3) σ] at hraw
   calc
     covariantJetNormSq (I := I) (M := M) g 2
@@ -2691,15 +2665,15 @@ private theorem four_h2
   have hR₁ :
       covariantJetNormSq (I := I) (M := M) g 2 R₁ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm0231
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm0231
   have hR₂ :
       covariantJetNormSq (I := I) (M := M) g 2 R₂ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm0321
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm0321
   have hR₃ :
       covariantJetNormSq (I := I) (M := M) g 2 R₃ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgumentDoubleTransposition
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgumentDoubleTransposition
   have h12 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂) ≤
         4 * covariantJetNormSq (I := I) (M := M) g 2 P := by
@@ -3157,7 +3131,7 @@ private theorem slots_h2
           (slotExtend (I := I) (M := M) g 1 2 Ψ)) ≤
       9 * covariantJetNormSq (I := I) (M := M) g 2 Ψ := by
   have h := insert_h2 (I := I) (M := M) hDim g Ψ
-  rw [covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)] at h
+  rw [covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)] at h
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -3297,7 +3271,7 @@ theorem liePiece_pair
         rw [← hHsq]
         ring
   rw [liePiece_sub (I := I) (M := M) g gT gU σ ρ ΨT ΨU,
-    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
   change covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤ _
   calc
     covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤
@@ -3385,16 +3359,6 @@ private theorem perturb_h2_eq
         (Equiv.swap (0 : Fin 2) 1)
         (ccTensor02Symm (I := I) (M := M) g D)
     _ = covariantJetNormSq (I := I) (M := M) g 2 D := by rw [hD]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem covariantJetNormSq_neg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
-    (S : SmoothCcTensor g r s) :
-    covariantJetNormSq (I := I) (M := M) g m (-S) =
-      covariantJetNormSq (I := I) (M := M) g m S := by
-  simpa only [neg_one_smul, neg_one_sq, one_mul] using
-    covariantJetNormSq_smul (I := I) (M := M) g m (-1 : ℝ) S
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -4619,36 +4583,16 @@ theorem fullSlot_pair_h1
 end RicciDeTurckLowOrder
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
-theorem covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection
-    (g : SmoothRiemannianMetric I M)
-    (ρ : Equiv.Perm (Fin 3)) (S : SmoothCcTensor g 0 3) :
-    covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g ρ S)) =
-      covariantJetNormSq (I := I) (M := M) g 2 S := by
-  calc
-    covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g ρ S)) =
-      covariantJetNormSq (I := I) (M := M) g 2
-        (domDomCongrSection (I := I) g ρ S) := by
-          unfold covariantJetNormSq
-          apply Finset.sum_congr rfl
-          intro q _
-          rw [norm_iteratedCovGrad_cometricRaiseSlot0Field_eq
-            (I := I) (M := M) g 1
-            (domDomCongrSection (I := I) g ρ S) q]
-    _ = covariantJetNormSq (I := I) (M := M) g 2 S :=
-      covariantJetNormSq_domDomCongrSection (I := I) (M := M) g ρ S
-
-omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_h2
     (g gm : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2
         (psiLeft (I := I) (M := M) g gm) =
       covariantJetNormSq (I := I) (M := M) g 2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g) := by
-  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation _
+  unfold psiLeft
+  rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
+    covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
+      Geometry.Connection.connectionDifferenceLowOrderPermutation]
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_sub_h2
@@ -4667,7 +4611,9 @@ private theorem psiLeft_sub_h2
           deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gU g)) by
     simp only [psiLeft]
     rw [domDomCongrSection_sub, raise_sub]]
-  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation _
+  rw [covariantJetNormSq_cometricRaiseSlot0Field (I := I) (M := M) g 1 2,
+    covariantJetNormSq_domDomCongrSection (I := I) (M := M) g
+      Geometry.Connection.connectionDifferenceLowOrderPermutation]
 
 private theorem psi_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -5381,7 +5327,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
         Tb ^ 2 := by
     intro σ
     rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
-      covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
+      covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htraceBdd U gU hUtie hUHsb
   have hTrD : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
@@ -5398,7 +5344,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gT σ,
         deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
         reindex_sub_c1 (I := I) (M := M) g 4 2]
-    rw [heq, covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
+    rw [heq, covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htracePair T U gT gU hTtie hUtie hTHst hUHst
   have hCT :
       covariantJetNormSq (I := I) (M := M) g 2 CT ≤

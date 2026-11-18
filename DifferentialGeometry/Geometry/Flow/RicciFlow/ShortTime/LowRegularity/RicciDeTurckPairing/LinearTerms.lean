@@ -3019,7 +3019,7 @@ theorem ricciConnectionDifferenceDerivativeCoefficient_apply
       operatorFieldApply (I := I) (M := M) g 3 2
         (ricciConnectionDifferenceDerivativeCoefficient (I := I) (M := M) g gm W)
         (covGrad (I := I) (M := M) g 0 2 P) := by
-  have hsymmInput := operatorFieldApply_ccInputSlotSymm (I := I) (M := M) g
+  have hsymmInput := DifferentialGeometry.Analysis.Spectral.operatorFieldApply_ccInputSlotSymm (I := I) (M := M) g
     (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W
   have haa := ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply (I := I) (M := M) g gm P W hP htie
   have hda := RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm P

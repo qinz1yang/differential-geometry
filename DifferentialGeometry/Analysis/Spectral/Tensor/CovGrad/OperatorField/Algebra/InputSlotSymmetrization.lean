@@ -283,6 +283,44 @@ theorem exists_ccInputSlotSymm_covariantJetNormSq_two_le
       simp only [K]
       ring
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] [CompleteSpace E] in
+private theorem ccSwap_app
+    (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
+    operatorFieldApply (I := I) (M := M) g 2 2
+        (ccInputSlotSwapField (I := I) (M := M) g) W =
+      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) W := by
+  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
+  rw [domDomCongrSection_unitModel]
+  refine ContinuousMultilinearMap.ext fun v => ?_
+  rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
+    ccSlotSwapField_toSection]
+  change Tensor0SSpace.toModel
+      (slotSwapFib (I := I) (M := M) x
+        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
+          W.toSection x) (unitTensor (I := I) (M := M) x))) v =
+    (ContinuousMultilinearMap.domDomCongr
+      (Equiv.swap (0 : Fin 2) 1)
+      (unitModel (I := I) (M := M) g 2 W x)) v
+  rw [slotSwapFib_apply, Tensor0SSpace.toModel_ofModel,
+    ContinuousMultilinearMap.domDomCongr_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] [CompleteSpace E] in
+theorem operatorFieldApply_ccInputSlotSymm
+    (g : SmoothRiemannianMetric I M) (C : SmoothCcTensor g 2 2)
+    (W : SmoothCcTensor g 0 2) :
+    operatorFieldApply (I := I) (M := M) g 2 2
+        (ccInputSlotSymm (I := I) (M := M) g C) W =
+      operatorFieldApply (I := I) (M := M) g 2 2 C
+        (ccTensor02Symm (I := I) (M := M) g W) := by
+  unfold ccInputSlotSymm
+  rw [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, ← operatorFieldApply_assoc,
+    ccSwap_app (I := I) (M := M) g W]
+  unfold ccTensor02Symm
+  rw [operatorFieldApplication_smul_right, operatorFieldApplication_add_right]
+
 end Spectral
 end Analysis
 end DifferentialGeometry
