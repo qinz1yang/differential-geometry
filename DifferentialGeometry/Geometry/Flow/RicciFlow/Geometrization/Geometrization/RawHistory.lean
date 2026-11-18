@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.ObservedHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ObservedHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SmoothReconstruction
 
 @[expose] public section

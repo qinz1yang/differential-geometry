@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ObservedHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.OrientedReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 
 @[expose] public section
 

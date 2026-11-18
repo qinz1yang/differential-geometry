@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShiftReducedDriverResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
 
 @[expose] public section

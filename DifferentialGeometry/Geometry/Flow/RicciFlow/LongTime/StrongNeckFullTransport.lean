@@ -1,7 +1,6 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckParabolicTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckPullbackTransport
