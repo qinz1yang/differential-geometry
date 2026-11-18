@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallAnchorInputs
 
 @[expose] public section
@@ -195,7 +196,7 @@ theorem hlocal_of_pickedBall_top {β : ℝ} {s t : ℕ → ℝ}
     riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (y n))),
     fun w hw => hw, fun x hx hqx => hwit x hx ((le_max_left _ _).trans_lt hqx),
-    fun i first hf z _ B v hv _ hRv => le_two_mul_coe_mul_sq
+    fun i first hf z _ B v hv _ hRv => DifferentialGeometry.Analysis.Estimates.le_two_mul_coe_mul_sq
       (hslab n i (Fin.castSucc_lt_last i) _ v hv (hq2.trans_lt hRv)),
     fun x _ v hv _ hRv => hderG n x v hv ((le_max_right _ _).trans_lt hRv),
     fun x hx v hv hvw hRv ξ => hgrad x hx v hv hvw ((le_max_left _ _).trans_lt hRv) ξ,

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallWindowSeed
 
 @[expose] public section
@@ -23,20 +24,6 @@ universe u
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 section Arith
-
-theorem le_add_coe_mul_sq {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ) * b ^ 2) :
-    a ≤ ((C + C' : ℝ≥0) : ℝ) * b ^ 2 := by
-  have hb := sq_nonneg b
-  have hC := C'.coe_nonneg
-  push_cast
-  nlinarith
-
-theorem le_add_coe_mul_sq' {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C' : ℝ) * b ^ 2) :
-    a ≤ ((C + C' : ℝ≥0) : ℝ) * b ^ 2 := by
-  have hb := sq_nonneg b
-  have hC := C.coe_nonneg
-  push_cast
-  nlinarith
 
 theorem selectionSchedule_no {β : ℝ} (hβ : β ≤ 1 / 2) {p : ℕ → CutoffParameters}
     {D θcap : ℕ → ℝ} {δb : ℕ → ℝ}
@@ -620,9 +607,9 @@ theorem topAnchorInputs_of_hgood_local_no {β : ℝ} (hβ0 : 0 < β) (hβ : β �
       (pickedBallKappa_top_seq_of_hkappa hjt htj hσ hyG hRn hR hκ.le hkappa))
     (fun Rad => (hderE_of_slabSel (β := β) (yG := yG) hslabSel Rad).mono
       fun _ h i first hf z hz B v hv hvw hRv =>
-        le_add_coe_mul_sq (h i first hf z hz B v hv hvw hRv))
+        DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (h i first hf z hz B v hv hvw hRv))
     (fun Rad => (eventually_abs_scalar_derivWithin_le_of_canonical_control_at_top K hgood hjt htj hσ hyG hRn hR hβ0 hwin hL hseedTop
-      Rad).mono fun _ h x hx v hv hvw hRv => le_add_coe_mul_sq' (h x hx v hv hvw hRv))
+      Rad).mono fun _ h x hx v hv hvw hRv => DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq' (h x hx v hv hvw hRv))
   refine hradii.congr fun n => ?_
   rw [hRn n]
 

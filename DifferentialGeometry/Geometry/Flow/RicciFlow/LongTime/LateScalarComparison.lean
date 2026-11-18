@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalScalarComparison
 
@@ -21,9 +22,6 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem coe_max_one (C : ℝ≥0) : ((max C 1 : ℝ≥0) : ℝ) = max (C : ℝ) 1 := by
-  rw [NNReal.coe_max, NNReal.coe_one]
 
 theorem local_scalar_comparison_on_terminal_slab :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
@@ -109,10 +107,10 @@ theorem local_scalar_comparison_on_terminal_slab :
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
     have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact abs_le_maxOne_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
+    rw [NNReal.coe_max, NNReal.coe_one] at hc
+    exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
   · intro x hx v hv hvw hqv _
-    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv)
+    exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hder x hx v hv hvw hqv)
   · intro x hx v hv hvw hqv _
     exact hgrad x hx v hv hvw hqv
   · intro T hT hTs hTt hTw _ _ z hz _

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
 
@@ -52,7 +53,7 @@ theorem PrescribedCuspMeridianTop.velocity_transported
       cores.map M.model t ht' ((M.exterior.truncation M.model).cuspMap M.port
         (loopLift M.loop s, halfZero)) := congrFun (M.transported_eq_comp t ht) s
   refine ⟨hagree.trans (heq_of_eq heq.symm), hsp, ?_⟩
-  exact DifferentialGeometry.RicciFlow.LongTime.sqrt_mul_sqrt_lt_of_lt_div (metric_inner_self_nonneg _ _ _)
+  exact DifferentialGeometry.Analysis.Estimates.sqrt_mul_sqrt_lt_of_lt_div (metric_inner_self_nonneg _ _ _)
     (cores.accuracy_pos t ht') htpos hsp
 
 theorem PrescribedCuspMeridianTop.eventually_velocity_small

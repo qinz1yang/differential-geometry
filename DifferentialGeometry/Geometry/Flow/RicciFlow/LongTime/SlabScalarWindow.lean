@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.LocalPropagation
@@ -42,7 +43,7 @@ theorem scalar_le_two_mul_of_localDeriv (K : RetainedCoreHistory.{u})
     rw [abs_sub_comm]
     exact abs_of_nonneg (by linarith [hr.2])
   rw [Real.dist_eq, Real.dist_eq, hrv] at hd
-  refine le_two_mul_of_abs_inv_max_sub_le hM hy hd ?_
+  refine DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hy hd ?_
   have hCM : (0 : ℝ) ≤ Ctime * M := mul_nonneg Ctime.coe_nonneg hM.le
   calc (Ctime : ℝ) * M * (v - r) ≤ Ctime * M * (v - s) :=
         mul_le_mul_of_nonneg_left (by linarith [hr.1]) hCM

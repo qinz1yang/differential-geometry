@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
 
 @[expose] public section
@@ -108,19 +109,19 @@ theorem local_scalar_comparison_with_explicit_guard_of_short_time_lower_bound :
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
     have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact abs_le_maxOne_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
+    rw [NNReal.coe_max, NNReal.coe_one] at hc
+    exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hslabs j first hf z hz B v hv hvw hc hqv)
   · intro x hx v hv hvw hqv hg
     have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
-    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv hc)
+    rw [NNReal.coe_max, NNReal.coe_one] at hc
+    exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hder x hx v hv hvw hqv hc)
   · intro x hx v hv hvw hqv hg
     have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
+    rw [NNReal.coe_max, NNReal.coe_one] at hc
     exact hgrad x hx v hv hvw hqv hc
   · intro T hT hTs hTt hTw _ _ z hz hg _ hyy b hb hbρ hball
     have hc := mul_max_le_cstar_of_guard hC0 hg
-    rw [coe_max_one] at hc
+    rw [NNReal.coe_max, NNReal.coe_one] at hc
     exact hnc T hT hTs hTt hTw z hz hc _ hyy b hb hbρ hball
 
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_window_local_starG_ev

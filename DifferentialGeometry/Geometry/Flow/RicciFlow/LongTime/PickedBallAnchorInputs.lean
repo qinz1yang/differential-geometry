@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopSliceScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTerminalSlabDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
@@ -26,13 +27,6 @@ universe u
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 section TopLocal
-
-theorem le_two_mul_coe_mul_sq {C : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ) * b ^ 2) :
-    a ≤ ((2 * C : ℝ≥0) : ℝ) * b ^ 2 := by
-  have hb := sq_nonneg b
-  have hC := C.coe_nonneg
-  push_cast
-  nlinarith
 
 theorem pickedBallWitness_top_of_hgood {Cg : ℝ} (K : ℕ → RetainedCoreHistory.{u})
     {Tn aSeed σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -205,7 +199,7 @@ theorem localAnchorInputs_of_pickedBall {β : ℝ} {K : ℕ → RetainedCoreHist
     riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
     fun w hw => hw, fun x hx hqx => hwit x hx ((le_max_left _ _).trans_lt hqx),
-    fun i first hf z _ B v hv _ hRv => le_two_mul_coe_mul_sq
+    fun i first hf z _ B v hv _ hRv => DifferentialGeometry.Analysis.Estimates.le_two_mul_coe_mul_sq
       (hslab n i (Fin.castSucc_lt_last i) _ v hv (hq2.trans_lt hRv)),
     fun x _ v hv _ hRv => hderG n x v hv ((le_max_right _ _).trans_lt hRv),
     fun x hx v hv hvw hRv ξ => hgrad x hx v hv hvw ((le_max_left _ _).trans_lt hRv) ξ,

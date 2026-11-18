@@ -1,6 +1,9 @@
 module
 
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
@@ -8,6 +11,8 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 namespace DifferentialGeometry.Analysis.Estimates
+
+open scoped NNReal
 
 theorem le_mul_of_inv_sq_and_two_mul_sq_le {Q r δ ρ Cb s : ℝ} (hr : 0 < r)
     (hδ : 0 < δ) (hρ : 0 < ρ) (hQ : Q ≤ (r ^ 2)⁻¹) (hδρ : δ * ρ ≤ r)
@@ -59,5 +64,62 @@ theorem abs_le_of_differential_clause {V : Type*} (q : V → ℝ) (f h : V → �
   calc |f u| ≤ |f u - h u| + |h u| := h1
     _ ≤ θ' * q u + C * q u := add_le_add (hle u) (hh u)
     _ ≤ (C + θ) * q u := by linarith
+
+theorem sqrt_mul_sqrt_lt_of_lt_div {Q a t : ℝ} (hQ : 0 ≤ Q) (ha : 0 < a) (ht : 0 < t)
+    (h : Q < a ^ 2 / t) : Real.sqrt Q * Real.sqrt t < a := by
+  rw [← Real.sqrt_mul hQ, Real.sqrt_lt' ha]
+  exact (lt_div_iff₀ ht).mp h
+
+theorem le_add_coe_mul_sq {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ) * b ^ 2) :
+    a ≤ ((C + C' : ℝ≥0) : ℝ) * b ^ 2 := by
+  have hb := sq_nonneg b
+  have hC := C'.coe_nonneg
+  push_cast
+  nlinarith
+
+theorem le_add_coe_mul_sq' {C C' : ℝ≥0} {a b : ℝ} (h : a ≤ (C' : ℝ) * b ^ 2) :
+    a ≤ ((C + C' : ℝ≥0) : ℝ) * b ^ 2 := by
+  have hb := sq_nonneg b
+  have hC := C.coe_nonneg
+  push_cast
+  nlinarith
+
+theorem abs_le_max_one_coe_mul_sq {d R : ℝ} {C : ℝ≥0} (h : |d| ≤ C * R ^ 2) :
+    |d| ≤ ((max C 1 : ℝ≥0) : ℝ) * R ^ 2 :=
+  h.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left C 1) (sq_nonneg R))
+
+theorem le_two_mul_coe_mul_sq {C : ℝ≥0} {a b : ℝ} (h : a ≤ (C : ℝ) * b ^ 2) :
+    a ≤ ((2 * C : ℝ≥0) : ℝ) * b ^ 2 := by
+  have hb := sq_nonneg b
+  have hC := C.coe_nonneg
+  push_cast
+  nlinarith
+
+theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
+    (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
+    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
+  rw [max_eq_left hRt] at hrec
+  have hlow := (abs_le.mp hrec).1
+  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
+    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
+    nlinarith only [htime]
+  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
+  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith only [hlow, hhalf, htwo]
+  exact (le_max_right M R).trans
+    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
+
+theorem natCast_add_one_le_add (n N : ℕ) : (n : ℝ) + 1 ≤ ((n + N : ℕ) : ℝ) + 1 := by
+  have : (n : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right n N
+  linarith
+
+theorem one_div_natCast_add_add_one_le (n N : ℕ) :
+    1 / (((n + N : ℕ) : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
+  one_div_le_one_div_of_le (by positivity) (natCast_add_one_le_add n N)
+
+theorem natCast_add_one_mul_max_le_add (n N : ℕ) (q : ℝ) :
+    ((n : ℝ) + 1) * max ((n : ℝ) + 1) q ≤
+      (((n + N : ℕ) : ℝ) + 1) * max (((n + N : ℕ) : ℝ) + 1) q :=
+  mul_le_mul (natCast_add_one_le_add n N) (max_le_max (natCast_add_one_le_add n N) le_rfl)
+    ((by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)) (by positivity)
 
 end DifferentialGeometry.Analysis.Estimates

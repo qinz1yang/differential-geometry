@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 
@@ -386,15 +387,15 @@ theorem block_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     hC2 (qK := fun n => qK (n + (N₀ + N₁))) (T₀K := fun n => T₀K (n + (N₀ + N₁)))
     (recordsK := fun n => recordsK (n + (N₀ + N₁)))
     (fun n => hcanK (n + (N₀ + N₁)))
-    (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))
-    (fun n => (shiftLe n (N₀ + N₁)).trans (hrad (n + (N₀ + N₁))))
+    (fun n => (hacc (n + (N₀ + N₁))).trans (DifferentialGeometry.Analysis.Estimates.one_div_natCast_add_add_one_le n (N₀ + N₁)))
+    (fun n => (DifferentialGeometry.Analysis.Estimates.natCast_add_one_le_add n (N₀ + N₁)).trans (hrad (n + (N₀ + N₁))))
     (fun n => le_trans (by omega) (hord (n + (N₀ + N₁))))
     (fun T hT => (Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 (hT₀K T hT))
     (pF := fun n => pF (n + (N₀ + N₁))) (fun n => recordsFK (n + (N₀ + N₁)))
-    (fun n i hi => (hδFK (n + (N₀ + N₁)) i hi).trans (shiftInv n (N₀ + N₁)))
+    (fun n i hi => (hδFK (n + (N₀ + N₁)) i hi).trans (DifferentialGeometry.Analysis.Estimates.one_div_natCast_add_add_one_le n (N₀ + N₁)))
     hphi (Q := fun n => Q (n + (N₀ + N₁))) (a₀K := fun n => a₀K (n + (N₀ + N₁)))
     (fun n => hHIK (n + (N₀ + N₁)))
-    (fun n i hi b => (shiftScale n (N₀ + N₁) (Q (n + (N₀ + N₁)))).trans
+    (fun n i hi b => (DifferentialGeometry.Analysis.Estimates.natCast_add_one_mul_max_le_add n (N₀ + N₁) (Q (n + (N₀ + N₁)))).trans
       (hscaleK (n + (N₀ + N₁)) i hi b))
     ((Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 hbirthAK) (fun n => hpinchK (n + (N₀ + N₁)))
     (fun n => Tn (n + (N₀ + N₁))) (fun n => aSeed (n + (N₀ + N₁))) (fun n => haT (n + (N₀ + N₁)))
@@ -411,7 +412,7 @@ theorem block_of_tail {K : ℕ → RetainedCoreHistory.{u}}
   exact j10Blk_of_shift (N₀ + N₁) (block_of_residual (fun n => recordsK (n + (N₀ + N₁)))
     (fun T hT C hC => (Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 (hsep T hT C hC))
     (fun n => hcanK (n + (N₀ + N₁)))
-    (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))
+    (fun n => (hacc (n + (N₀ + N₁))).trans (DifferentialGeometry.Analysis.Estimates.one_div_natCast_add_add_one_le n (N₀ + N₁)))
     (fun n => le_trans (by omega) (hord (n + (N₀ + N₁))))
     (fun n => hRdef (n + (N₀ + N₁))) (fun n => hRpos (n + (N₀ + N₁)))
     (hRlim.comp (tendsto_add_atTop_nat (N₀ + N₁)))

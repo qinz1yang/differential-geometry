@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
@@ -1282,10 +1283,10 @@ theorem topAnchorInputs_guarded {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
       (pickedBallKappa_top_seq_of_hkappa hjt htj hσ hyG hRn hR hκ.le hkappa))
     (fun Rad => (hderE_of_slabSel (β := β) (yG := yG) hslabSel Rad).mono
       fun _ h i first hf z hz B v hv hvw hRv =>
-        le_add_coe_mul_sq (le_add_coe_mul_sq (h i first hf z hz B v hv hvw hRv)))
+        DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (h i first hf z hz B v hv hvw hRv)))
     (fun Rad => (picked_ball_time_deriv_on_guard_eventually (β := β) K hgood hC20 hjt htj hσ hyG hRn hR hβ0 hRt' hwin hL hsmall
       hclock hRr ha₁ hpin hCg hCt hCtg Rad).mono fun _ h x hx v hv hvw hRv hg =>
-        le_add_coe_mul_sq (le_add_coe_mul_sq' (h x hx v hv hvw hRv hg)))
+        DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq' (h x hx v hv hvw hRv hg)))
   refine hradii.congr fun n => ?_
   rw [hRn n]
 

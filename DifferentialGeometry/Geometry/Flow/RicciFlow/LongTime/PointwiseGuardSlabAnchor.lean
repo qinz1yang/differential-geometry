@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
 
@@ -947,10 +948,10 @@ theorem topAnchorInputsGuarded_of_hgood {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤
       (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl) (y := yG) hslabSel Rad).mono
       fun _ h j first hf z hz B v hv hvw hRv =>
-        le_add_coe_mul_sq (le_add_coe_mul_sq (h j first hf z hz B v hv hvw hRv)))
+        DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (h j first hf z hz B v hv hvw hRv)))
     (fun Rad => (eventually_scalar_derivWithin_bound_on_terminal_slab K hgood htl htK hσ hyG hRn hR hβ0 hwin hL hseedG
       Rad).mono fun _ h x hx v hv hvw hRv hg =>
-        le_add_coe_mul_sq (le_add_coe_mul_sq' (h x hx v hv hvw hRv hg)))
+        DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq' (h x hx v hv hvw hRv hg)))
   refine hradii.congr fun n => ?_
   rw [hRn n]
 

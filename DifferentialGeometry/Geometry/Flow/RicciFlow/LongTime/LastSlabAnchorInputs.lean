@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
 
@@ -608,9 +609,9 @@ theorem topAnchorInputs_of_hgood_no {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 /
       (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
         ((htl n).trans (htK n)) le_rfl) (y := yG) hslabSel Rad).mono
       fun _ h j first hf z hz B v hv hvw hRv =>
-        le_add_coe_mul_sq (h j first hf z hz B v hv hvw hRv))
+        DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq (h j first hf z hz B v hv hvw hRv))
     (fun Rad => (hderT_seq_of_hgood K hgood htl htK hσ hyG hRn hR hβ0 hwin hL hseedTop
-      Rad).mono fun _ h x hx v hv hvw hRv => le_add_coe_mul_sq' (h x hx v hv hvw hRv))
+      Rad).mono fun _ h x hx v hv hvw hRv => DifferentialGeometry.Analysis.Estimates.le_add_coe_mul_sq' (h x hx v hv hvw hRv))
   refine hradii.congr fun n => ?_
   rw [hRn n]
 

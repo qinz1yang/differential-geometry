@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
 public import DifferentialGeometry.Geometry.Metric.Distance.BallContainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
@@ -21,19 +22,6 @@ universe u
 
 section WindowScal
 
-theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
-    (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
-    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
-  rw [max_eq_left hRt] at hrec
-  have hlow := (abs_le.mp hrec).1
-  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith only [htime]
-  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith only [hlow, hhalf, htwo]
-  exact (le_max_right M R).trans
-    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
-
 theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound (H : ObservedHistory.{u})
     (j : Fin H.eventCount) {Ctime : ℝ≥0} {qcan : ℝ}
     (hder : (H.event j).incoming.DerivativeBoundBefore Ctime qcan (H.time j.succ))
@@ -48,7 +36,7 @@ theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound (H : ObservedHistor
     rw [abs_sub_comm]
     exact abs_of_nonneg (sub_nonneg.mpr hsv)
   rw [Real.dist_eq, Real.dist_eq, hsv'] at hd
-  exact le_two_mul_of_abs_inv_max_sub_le hM hy hd hbud
+  exact DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hy hd hbud
 
 theorem ObservedHistory.windowScal_of_pickedTop (H : ObservedHistory.{u})
     {a₀ : ℝ} (ha₀ : 0 ≤ a₀)

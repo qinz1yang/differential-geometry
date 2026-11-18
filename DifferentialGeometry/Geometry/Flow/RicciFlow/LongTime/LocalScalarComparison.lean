@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
 
 @[expose] public section
@@ -27,10 +28,6 @@ theorem mul_max_le_cstar_of_guard {Rz q C t v : ℝ} (hC : 0 < C)
   have e : (t - v) * max Rz q * (2 * C) = 2 * C * max Rz q * (t - v) := by ring
   rw [e]
   exact h
-
-theorem abs_le_maxOne_mul_sq {d R : ℝ} {C : ℝ≥0} (h : |d| ≤ C * R ^ 2) :
-    |d| ≤ ((max C 1 : ℝ≥0) : ℝ) * R ^ 2 :=
-  h.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast le_max_left C 1) (sq_nonneg R))
 
 theorem local_scalar_comparison_of_short_time_lower_bound :
     ∀ (ε : ℝ), ε ≤ coneAccuracy → ∀ (κ C1 C2 : ℝ), 0 < κ → ∀ (Ctime Cgrad : ℝ≥0)
@@ -116,10 +113,10 @@ theorem local_scalar_comparison_of_short_time_lower_bound :
   refine hmain H hend G hG ht hts y q ρ hq hqy hΛ1 hΛ2 T₀ hT₀ records hcan hRrad hord hζ' U hUy hW
     ?_ ?_ ?_ hpinch hpinchG ?_ hρ hnot
   · intro j first hf z hz B v hv hvw hqv hg
-    exact abs_le_maxOne_mul_sq
+    exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq
       (hslabs j first hf z hz B v hv hvw (mul_max_le_cstar_of_guard hC0 hg) hqv)
   · intro x hx v hv hvw hqv _
-    exact abs_le_maxOne_mul_sq (hder x hx v hv hvw hqv)
+    exact DifferentialGeometry.Analysis.Estimates.abs_le_max_one_coe_mul_sq (hder x hx v hv hvw hqv)
   · intro x hx v hv hvw hqv _
     exact hgrad x hx v hv hvw hqv
   · intro T hT hTs hTt hTw _ _ z hz _

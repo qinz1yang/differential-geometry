@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowAvoidanceResidual
@@ -25,18 +26,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
-
-theorem shiftLe (n N : ℕ) : (n : ℝ) + 1 ≤ ((n + N : ℕ) : ℝ) + 1 := by
-  have : (n : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right n N
-  linarith
-
-theorem shiftInv (n N : ℕ) : 1 / (((n + N : ℕ) : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
-  one_div_le_one_div_of_le (by positivity) (shiftLe n N)
-
-theorem shiftScale (n N : ℕ) (q : ℝ) :
-    ((n : ℝ) + 1) * max ((n : ℝ) + 1) q ≤ (((n + N : ℕ) : ℝ) + 1) * max (((n + N : ℕ) : ℝ) + 1) q :=
-  mul_le_mul (shiftLe n N) (max_le_max (shiftLe n N) le_rfl)
-    ((by positivity : (0 : ℝ) ≤ (n : ℝ) + 1).trans (le_max_left _ _)) (by positivity)
 
 def depthExtensionBlock (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
     (yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ) : Prop :=
@@ -194,7 +183,7 @@ theorem residual_shift_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
     linarith
   · exact RetainedCoreHistory.capNot_mono ((K (n + N)).prefixAt (j n).castSucc) (Fin.last _)
       ((K (n + N)).prefixLateRecords (j n).castSucc (recordsK (n + N))) (yG n)
-      (shiftLe n N) (DifferentialGeometry.Analysis.Real.one_sub_inv_le_one_sub_inv_add n N) (h3 (n + N) (j n) (hjt n) (htj n) (yG n) (hyG n))
+      (DifferentialGeometry.Analysis.Estimates.natCast_add_one_le_add n N) (DifferentialGeometry.Analysis.Real.one_sub_inv_le_one_sub_inv_add n N) (h3 (n + N) (j n) (hjt n) (htj n) (yG n) (hyG n))
 
 theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
@@ -414,15 +403,15 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     hC2 (qK := fun n => qK (n + (N₀ + N₁))) (T₀K := fun n => T₀K (n + (N₀ + N₁)))
     (recordsK := fun n => recordsK (n + (N₀ + N₁)))
     (fun n => hcanK (n + (N₀ + N₁)))
-    (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))
-    (fun n => (shiftLe n (N₀ + N₁)).trans (hrad (n + (N₀ + N₁))))
+    (fun n => (hacc (n + (N₀ + N₁))).trans (DifferentialGeometry.Analysis.Estimates.one_div_natCast_add_add_one_le n (N₀ + N₁)))
+    (fun n => (DifferentialGeometry.Analysis.Estimates.natCast_add_one_le_add n (N₀ + N₁)).trans (hrad (n + (N₀ + N₁))))
     (fun n => le_trans (by omega) (hord (n + (N₀ + N₁))))
     (fun T hT => (Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 (hT₀K T hT))
     (pF := fun n => pF (n + (N₀ + N₁))) (fun n => recordsFK (n + (N₀ + N₁)))
-    (fun n i hi => (hδFK (n + (N₀ + N₁)) i hi).trans (shiftInv n (N₀ + N₁)))
+    (fun n i hi => (hδFK (n + (N₀ + N₁)) i hi).trans (DifferentialGeometry.Analysis.Estimates.one_div_natCast_add_add_one_le n (N₀ + N₁)))
     hphi (Q := fun n => Q (n + (N₀ + N₁))) (a₀K := fun n => a₀K (n + (N₀ + N₁)))
     (fun n => hHIK (n + (N₀ + N₁)))
-    (fun n i hi b => (shiftScale n (N₀ + N₁) (Q (n + (N₀ + N₁)))).trans
+    (fun n i hi b => (DifferentialGeometry.Analysis.Estimates.natCast_add_one_mul_max_le_add n (N₀ + N₁) (Q (n + (N₀ + N₁)))).trans
       (hscaleK (n + (N₀ + N₁)) i hi b))
     ((Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 hbirthAK) (fun n => hpinchK (n + (N₀ + N₁)))
     (fun n => Tn (n + (N₀ + N₁))) (fun n => aSeed (n + (N₀ + N₁))) (fun n => haT (n + (N₀ + N₁)))
@@ -433,15 +422,15 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (L := fun n => L (n + (N₀ + N₁))) (hL.comp (tendsto_add_atTop_nat (N₀ + N₁)))
     (fun n => hgoodK (n + (N₀ + N₁))) (fun n => hRdef (n + (N₀ + N₁)))
     (fun n => hRpos (n + (N₀ + N₁)))
-    (fun n => (shiftLe n (N₀ + N₁)).trans (hRr (n + (N₀ + N₁))))
+    (fun n => (DifferentialGeometry.Analysis.Estimates.natCast_add_one_le_add n (N₀ + N₁)).trans (hRr (n + (N₀ + N₁))))
     (fun n => hfinK (n + (N₀ + N₁))) hJ2
   exact j10Blk_of_shift (N₀ + N₁) (trace_depth_block_of_residual_estimate (fun n => recordsK (n + (N₀ + N₁)))
     (fun T hT C hC => (Filter.eventually_atTop_add_nat_iff (N₀ + N₁)).2 (hsep T hT C hC))
     (fun n => hcanK (n + (N₀ + N₁)))
-    (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))
+    (fun n => (hacc (n + (N₀ + N₁))).trans (DifferentialGeometry.Analysis.Estimates.one_div_natCast_add_add_one_le n (N₀ + N₁)))
     (fun n => le_trans (by omega) (hord (n + (N₀ + N₁))))
     (fun n => hRdef (n + (N₀ + N₁))) (fun n => hRpos (n + (N₀ + N₁)))
-    (fun n => (shiftLe n (N₀ + N₁)).trans (hRr (n + (N₀ + N₁))))
+    (fun n => (DifferentialGeometry.Analysis.Estimates.natCast_add_one_le_add n (N₀ + N₁)).trans (hRr (n + (N₀ + N₁))))
     (fun n => hev (n + (N₀ + N₁))) hJ)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Length
 
 @[expose] public section
@@ -15,11 +16,6 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
-
-theorem sqrt_mul_sqrt_lt_of_lt_div {Q a t : ℝ} (hQ : 0 ≤ Q) (ha : 0 < a) (ht : 0 < t)
-    (h : Q < a ^ 2 / t) : Real.sqrt Q * Real.sqrt t < a := by
-  rw [← Real.sqrt_mul hQ, Real.sqrt_lt' ha]
-  exact (lt_div_iff₀ ht).mp h
 
 theorem PrescribedCuspMeridian.velocity_transported (M : PrescribedCuspMeridian cores)
     (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ) :
@@ -55,7 +51,7 @@ theorem PrescribedCuspMeridian.velocity_transported (M : PrescribedCuspMeridian 
       cores.map M.model t ht' ((M.exterior.truncation M.model).cuspMap M.port
         (loopLift M.loop s, halfZero)) := congrFun (M.transported_eq_comp t ht) s
   refine ⟨hagree.trans (heq_of_eq heq.symm), hsp, ?_⟩
-  exact sqrt_mul_sqrt_lt_of_lt_div (metric_inner_self_nonneg _ _ _)
+  exact DifferentialGeometry.Analysis.Estimates.sqrt_mul_sqrt_lt_of_lt_div (metric_inner_self_nonneg _ _ _)
     (cores.accuracy_pos t ht') htpos hsp
 
 theorem PrescribedCuspMeridian.eventually_velocity_small (M : PrescribedCuspMeridian cores)
