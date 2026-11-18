@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapBarrier
 public import DifferentialGeometry.Geometry.Metric.Comparison.BoundaryDetour
 public import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
+public import DifferentialGeometry.Geometry.Neck.SphericalBarrier
 
 @[expose] public section
 

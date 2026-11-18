@@ -105,16 +105,6 @@ private theorem fiber_app_app_le
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem iteratedCovGrad_comp_normSq_eq
-    (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r (s + l) m
-        (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
-  rw [iteratedCovGrad_comp_norm_rs (I := I) (M := M) (r := r) g s l m S]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem iter_two_h1_le_jet_four
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

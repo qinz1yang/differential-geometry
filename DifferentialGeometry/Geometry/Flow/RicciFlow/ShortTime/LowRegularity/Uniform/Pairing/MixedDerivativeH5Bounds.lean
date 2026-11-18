@@ -25,6 +25,7 @@ open DifferentialGeometry.Analysis.Elliptic
   (integrable_riemannianFiberNormSq_toSection)
 open DifferentialGeometry.Analysis.Sobolev
   (iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero
+   iteratedCovGrad_comp_normSq_eq
    normSq_le_integral_of_pointwise_fiberNormSq_le_rs
    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq rsDomDomCongrSection
    rsDomDomCongrSection_toSection tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
