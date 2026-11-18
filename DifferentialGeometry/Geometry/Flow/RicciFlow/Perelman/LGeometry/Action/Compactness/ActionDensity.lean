@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.GeometricDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
@@ -30,32 +31,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
 variable {D : RealTimeInterval}
-
-omit [IsManifold I ∞ M] [CompactSpace M] in
-theorem exists_compact_chart_buffers
-    {m : Nat} (p : Fin m → M) (L : Fin m → Real)
-    (u : (i : Fin m) → timeH1 E (L i))
-    (htar : ∀ i (r : Icc (0 : Real) (L i)),
-      (u i).toFun r.1 ∈ (extChartAt I (p i)).target) :
-    ∃ K : Fin m → Set E,
-      (∀ i, IsCompact (K i)) ∧
-      (∀ i, K i ⊆ (extChartAt I (p i)).target) ∧
-      (∀ i (r : Icc (0 : Real) (L i)),
-        (u i).toFun r.1 ∈ interior (K i)) := by
-  classical
-  have hchoice (i : Fin m) : ∃ K : Set E,
-      IsCompact K ∧ IsClosed K ∧
-      (u i).toFun '' Icc (0 : Real) (L i) ⊆ interior K ∧
-      K ⊆ (extChartAt I (p i)).target := by
-    apply exists_compact_closed_between
-    · exact isCompact_Icc.image_of_continuousOn (u i).continuousOn_toFun
-    · exact isOpen_extChartAt_target (I := I) (p i)
-    · rintro _ ⟨r, hr, rfl⟩
-      exact htar i ⟨r, hr⟩
-  choose K hKc _ hinto hKtar using hchoice
-  refine ⟨K, hKc, hKtar, ?_⟩
-  intro i r
-  exact hinto i ⟨r.1, r.2, rfl⟩
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E] in
 theorem eventually_forall_mem_of_tendstoUniformly_of_isCompact_range

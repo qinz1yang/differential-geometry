@@ -500,7 +500,7 @@ theorem lRegularizedIndex_piecewise_nonneg
         (Icc c b) := hf1u.contMDiffOn
     obtain ⟨eta, m, t, p, v, heta0, heta1, htmono, htfirst, htlast,
         _hc, hsrc, hrep⟩ :=
-      exists_chartH1_join (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_chartH1_join (E := E) (H := H) (I := I) (M := M)
         a c b hac hcb (f0 u) (f1 u)
         hf0on hf1on (hnode u)
     obtain ⟨alpha, _w, halpha, halphaa, halphab, _hsrcAlpha,

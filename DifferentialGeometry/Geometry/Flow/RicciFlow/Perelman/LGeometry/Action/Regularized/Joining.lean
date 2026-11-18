@@ -33,7 +33,7 @@ theorem exists_lRegularizedAction_join_lt_on_carrier
       lRegularizedAction S T γ a b <
         lRegularizedAction S T α a c + lRegularizedAction S T β c b + ε := by
   obtain ⟨η, m, t, p, u, hhead, htail, htmono, hta, htb, _, hsrc, hrep⟩ :=
-    exists_chartH1_join (I := I) a c b hac hcb α β hα hβ hnode
+    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_chartH1_join (I := I) a c b hac hcb α β hα hβ hnode
   obtain ⟨δ, hδ, hδa, hδb, hlimit⟩ :=
     exists_lRegAction_c1_approx_on_carrier S hMet hSc T a b t htmono hta htb
       p η u hsrc hrep hback

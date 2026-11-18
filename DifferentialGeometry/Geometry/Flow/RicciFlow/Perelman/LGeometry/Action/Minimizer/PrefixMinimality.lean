@@ -56,7 +56,7 @@ theorem lRegularized_prefix_min
     exact ⟨hac.le.trans hs.1, hs.2⟩)
   obtain ⟨eta, m, t, p, u, hetaDelta, hetaGamma, htmono, ht0, htlast,
       _hc, hsrc, hrep⟩ :=
-    exists_chartH1_join (I := I) a c b hac hcb delta gamma
+    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_chartH1_join (I := I) a c b hac hcb delta gamma
       hdelta hgammaTail hdc
   obtain ⟨alpha, _w, halpha, halphaa, halphab, _hsrcAlpha, _hrepAlpha,
       _hw, _huniform, haction⟩ :=
@@ -149,7 +149,7 @@ theorem lRegularizedCostC1_eq_on
     exact ⟨hac.le.trans hs.1, hs.2⟩)
   obtain ⟨eta, m, t, p, u, hetaHead, hetaTail, htmono, ht0, htlast,
       _hc, hsrc, hrep⟩ :=
-    exists_chartH1_join (I := I) a c b hac hcb gamma gamma
+    DifferentialGeometry.Analysis.Parabolic.TimeSobolev.exists_chartH1_join (I := I) a c b hac hcb gamma gamma
       hgammaHead hgammaTail rfl
   have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
     hS.smoothMetric
