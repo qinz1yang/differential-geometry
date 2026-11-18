@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
 public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 import all Mathlib.Algebra.Group.Basic
@@ -37,7 +38,6 @@ namespace DifferentialGeometry.Topology.Manifold.Attachment
 abbrev RadialManifold.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : RadialManifold.E3) 1
 private abbrev Retained (B : ℝ) := S2 × Ico (0 : ℝ) B
-abbrev RadialManifold.IR := (𝓡 2).prod (𝓡∂ 1)
 def RadialManifold.radialBall (L B : ℝ) : Opens RadialManifold.E3 :=
   ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
 abbrev RadialManifold.CapAdjunction {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
@@ -183,7 +183,7 @@ theorem isSmoothEmbedding_radialCapAttachment_cap {L B : ℝ} (hL : 0 < L) (hB :
 theorem isSmoothEmbedding_radialCapAttachment_retained {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := radialCapAttachmentChartedSpace hL hB
-    IsSmoothEmbedding RadialManifold.IR (𝓡 3) ∞
+    IsSmoothEmbedding ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞
       (adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB)) := by
   let := halfClosedIntervalChartedSpace hB
   apply smoothEmbedding_into_attachment hL hB

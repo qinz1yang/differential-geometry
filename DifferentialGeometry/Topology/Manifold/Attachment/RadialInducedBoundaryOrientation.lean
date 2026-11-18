@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialBoundaryOrientation
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
@@ -43,25 +44,22 @@ private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (Euclidean
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
-abbrev RadialInducedBoundaryOrientation.E1 := EuclideanSpace ℝ (Fin 1)
-abbrev ER := RadialInducedBoundaryOrientation.E2 × RadialInducedBoundaryOrientation.E1
-abbrev RadialInducedBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev RadialInducedBoundaryOrientation.Collar (B : ℝ) := RadialInducedBoundaryOrientation.S2 × Ico (0 : ℝ) B
 def RadialInducedBoundaryOrientation.b2 : Basis (Fin 2) ℝ RadialInducedBoundaryOrientation.E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
 def RadialInducedBoundaryOrientation.i2 : Fin 2 ≃ Fin (Module.finrank ℝ RadialInducedBoundaryOrientation.E2) := finCongr (by simp)
 def i3 : Fin 3 ≃ Fin (Module.finrank ℝ RadialInducedBoundaryOrientation.E3) := finCongr (by simp)
-def iR : Fin 3 ≃ Fin (Module.finrank ℝ ER) := finCongr (by simp [ER, RadialInducedBoundaryOrientation.E2, RadialInducedBoundaryOrientation.E1])
+def iR : Fin 3 ≃ Fin (Module.finrank ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace) := finCongr (by simp [ProductHalfSpaceBoundary.ProductEuclideanSpace, ProductHalfSpaceBoundary.EuclideanSpace1])
 def collarDerivative {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
-    RadialInducedBoundaryOrientation.Collar B → ER ≃L[ℝ] RadialInducedBoundaryOrientation.E3 := by
+    RadialInducedBoundaryOrientation.Collar B → ProductHalfSpaceBoundary.ProductEuclideanSpace ≃L[ℝ] RadialInducedBoundaryOrientation.E3 := by
   let := halfClosedIntervalChartedSpace hB
-  exact differentialEquivOfBijective RadialInducedBoundaryOrientation.IR (𝓡 3) (radialCollarOrientationMap L B)
+  exact differentialEquivOfBijective ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) (radialCollarOrientationMap L B)
     (radialCollarOrientationMap_mfderiv_bijective hL hB)
 
 def radialCollarTangentOrientationThree {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     (o : Orientation ℝ RadialInducedBoundaryOrientation.E3 (Fin 3)) :
     letI := halfClosedIntervalChartedSpace hB
-    RadialInducedBoundaryOrientation.Collar B → Orientation ℝ ER (Fin 3) := by
+    RadialInducedBoundaryOrientation.Collar B → Orientation ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace (Fin 3) := by
   let := halfClosedIntervalChartedSpace hB
   exact fun q => Orientation.map (Fin 3) (collarDerivative hL hB q).symm.toLinearEquiv o
 
@@ -69,12 +67,12 @@ theorem radialCollarTangentOrientationThree_eq {L B : ℝ} (hL : 0 < L) (hB : 0 
     (o : Orientation ℝ RadialInducedBoundaryOrientation.E3 (Fin 3)) :
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
-    ∀ q : RadialInducedBoundaryOrientation.Collar B, Orientation.reindex ℝ ER iR (radialCollarTangentOrientationThree hL hB o q) =
+    ∀ q : RadialInducedBoundaryOrientation.Collar B, Orientation.reindex ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace iR (radialCollarTangentOrientationThree hL hB o q) =
       (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ RadialInducedBoundaryOrientation.E3 i3 o)).val q := by
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   intro q
-  change Orientation.reindex ℝ ER iR (Orientation.map (Fin 3) (collarDerivative hL hB q).symm.toLinearEquiv o) =
+  change Orientation.reindex ℝ ProductHalfSpaceBoundary.ProductEuclideanSpace iR (Orientation.map (Fin 3) (collarDerivative hL hB q).symm.toLinearEquiv o) =
     tangentOrientationEquiv (collarDerivative hL hB q).symm.toLinearEquiv (Orientation.reindex ℝ RadialInducedBoundaryOrientation.E3 i3 o)
   induction o using Module.Ray.ind
   rfl
@@ -82,7 +80,7 @@ theorem radialCollarTangentOrientationThree_eq {L B : ℝ} (hL : 0 < L) (hB : 0 
 theorem retainedFaceInclusion_contMDiff {B : ℝ} (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := retainedFaceChartedSpace hB
-    ContMDiff (𝓡 2) RadialInducedBoundaryOrientation.IR ∞ (Subtype.val : retainedFace B → RadialInducedBoundaryOrientation.Collar B) := by
+    ContMDiff (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ (Subtype.val : retainedFace B → RadialInducedBoundaryOrientation.Collar B) := by
   let := halfClosedIntervalChartedSpace hB
   let := retainedFaceChartedSpace hB
   let z : Ico (0 : ℝ) B := ⟨0, le_rfl, hB⟩
@@ -101,7 +99,7 @@ def retainedFaceIntrinsicFrame {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
-    retainedFace B → (ℝ × RadialInducedBoundaryOrientation.E2) ≃ₗ[ℝ] ER := by
+    retainedFace B → (ℝ × RadialInducedBoundaryOrientation.E2) ≃ₗ[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := by
   let := halfClosedIntervalChartedSpace hB
   let := retainedFaceChartedSpace hB
   let := retainedFace_isManifold hB
@@ -111,10 +109,10 @@ def retainedFaceIntrinsicFrame {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
 private def faceInclusionDerivative {B : ℝ} (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := retainedFaceChartedSpace hB
-    retainedFace B → RadialInducedBoundaryOrientation.E2 →L[ℝ] ER := by
+    retainedFace B → RadialInducedBoundaryOrientation.E2 →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := by
   let := halfClosedIntervalChartedSpace hB
   let := retainedFaceChartedSpace hB
-  exact fun q => mfderiv (𝓡 2) RadialInducedBoundaryOrientation.IR (Subtype.val : retainedFace B → RadialInducedBoundaryOrientation.Collar B) q
+  exact fun q => mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (Subtype.val : retainedFace B → RadialInducedBoundaryOrientation.Collar B) q
 private def faceAmbientDerivative {L B : ℝ} (hB : 0 < B) :
     letI := retainedFaceChartedSpace hB
     retainedFace B → RadialInducedBoundaryOrientation.E2 →L[ℝ] RadialInducedBoundaryOrientation.E3 := by
@@ -124,7 +122,7 @@ private theorem face_inclusion_chain {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := retainedFaceChartedSpace hB
     ∀ q : retainedFace B, faceAmbientDerivative (L := L) hB q =
-      (collarDerivative hL hB q.val : ER →L[ℝ] RadialInducedBoundaryOrientation.E3).comp (faceInclusionDerivative hB q) := by
+      (collarDerivative hL hB q.val : ProductHalfSpaceBoundary.ProductEuclideanSpace →L[ℝ] RadialInducedBoundaryOrientation.E3).comp (faceInclusionDerivative hB q) := by
   let := halfClosedIntervalChartedSpace hB
   let := retainedFaceChartedSpace hB
   intro q
@@ -136,9 +134,9 @@ theorem retainedFaceIntrinsicFrame_apply {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := retainedFaceChartedSpace hB
     letI := retainedFace_isManifold hB
     ∀ q : retainedFace B, ∀ t : ℝ, ∀ v : RadialInducedBoundaryOrientation.E2,
-      let D : RadialInducedBoundaryOrientation.E2 →L[ℝ] ER := mfderiv (𝓡 2) RadialInducedBoundaryOrientation.IR (Subtype.val : retainedFace B → RadialInducedBoundaryOrientation.Collar B) q
+      let D : RadialInducedBoundaryOrientation.E2 →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (Subtype.val : retainedFace B → RadialInducedBoundaryOrientation.Collar B) q
       retainedFaceIntrinsicFrame hL hB q (t,v) =
-        t • (differentialEquivOfBijective RadialInducedBoundaryOrientation.IR (𝓡 3) (radialCollarOrientationMap L B)
+        t • (differentialEquivOfBijective ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) (radialCollarOrientationMap L B)
           (radialCollarOrientationMap_mfderiv_bijective hL hB) q.val).symm (retainedFaceOutwardNormal B q) + D v := by
   let := halfClosedIntervalChartedSpace hB
   let := retainedFaceChartedSpace hB

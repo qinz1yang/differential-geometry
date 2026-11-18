@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
@@ -53,7 +54,6 @@ abbrev RadialEmbedding.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E1 := EuclideanSpace ℝ (Fin 1)
 abbrev RadialEmbedding.S2 := Metric.sphere (0 : RadialEmbedding.E3) 1
-abbrev RadialEmbedding.IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev RadialEmbedding.Retained (B : ℝ) := RadialEmbedding.S2 × Ico (0 : ℝ) B
 def RadialEmbedding.radialBall (L B : ℝ) : Opens RadialEmbedding.E3 :=
@@ -98,7 +98,7 @@ theorem retainedRadialMap_eq_attachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
 
 theorem retainedCylinder_boundary_eq {B : ℝ} (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
-    RadialEmbedding.IR.boundary (RadialEmbedding.Retained B) = {q | q.2.val = 0} := by
+    ProductHalfSpaceBoundary.SphereHalfSpaceModel.boundary (RadialEmbedding.Retained B) = {q | q.2.val = 0} := by
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
   let : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) B) := halfClosedInterval_isManifold hB
   rw [ModelWithCorners.boundary_of_boundaryless_left, halfClosedInterval_boundary_eq hB]
@@ -211,11 +211,11 @@ private def normalEquiv : ((E2 × E1) × Unit) ≃L[ℝ] RadialEmbedding.E3 :=
 
 theorem isSmoothEmbedding_retainedRadialMap {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
-    IsSmoothEmbedding RadialEmbedding.IR (𝓡 3) ∞ (retainedRadialMap (B := B) hL) := by
+    IsSmoothEmbedding ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞ (retainedRadialMap (B := B) hL) := by
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
   let : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) B) := halfClosedInterval_isManifold hB
   refine ⟨?_, ?_⟩
-  · suffices h : IsImmersionOfComplement Unit RadialEmbedding.IR (𝓡 3) ∞
+  · suffices h : IsImmersionOfComplement Unit ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞
         (retainedRadialMap (B := B) hL) from h.isImmersion
     intro q
     have hBall : Nonempty (RadialEmbedding.radialBall L B) := ⟨⟨0, by simpa [RadialEmbedding.radialBall] using add_pos hL hB⟩⟩
@@ -232,9 +232,9 @@ theorem isSmoothEmbedding_retainedRadialMap {L B : ℝ} (hL : 0 < L) (hB : 0 < B
       (chart_mem_maximalAtlas _) (restrictedChart_mem_maximalAtlas _ hBall e
         (ambientRadialChart_mem_maximalAtlas L q.1)) ?_
     intro z hz
-    let p : RadialEmbedding.Retained B := ((chartAt (ModelProd E2 (EuclideanHalfSpace 1)) q).extend RadialEmbedding.IR).symm z
-    have heq := ((chartAt (ModelProd E2 (EuclideanHalfSpace 1)) q).extend RadialEmbedding.IR).right_inv hz
-    have hcoords : extChartAt RadialEmbedding.IR q p =
+    let p : RadialEmbedding.Retained B := ((chartAt (ModelProd E2 (EuclideanHalfSpace 1)) q).extend ProductHalfSpaceBoundary.SphereHalfSpaceModel).symm z
+    have heq := ((chartAt (ModelProd E2 (EuclideanHalfSpace 1)) q).extend ProductHalfSpaceBoundary.SphereHalfSpaceModel).right_inv hz
+    have hcoords : extChartAt ProductHalfSpaceBoundary.SphereHalfSpaceModel q p =
         ((chartAt E2 q.1) p.1, (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm p.2.val) := by
       apply Prod.ext
       · rfl
