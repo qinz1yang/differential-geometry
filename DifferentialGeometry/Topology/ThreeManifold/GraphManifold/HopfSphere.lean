@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 
 @[expose] public section
 
@@ -252,9 +253,6 @@ def hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ 1) (w : C
         hopfLowerRadius_sq (sphereTwoHeight_lt_one hb).le]
       ring)
 
-theorem circle_coe_mul_conj (w : Circle) : (w : ℂ) * conj (w : ℂ) = 1 := by
-  rw [Complex.mul_conj, Circle.normSq_coe, Complex.ofReal_one]
-
 theorem hopfMap_hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ -1)
     (w : Circle) : hopfMap (hopfUpperPoint b hb w) = b := by
   have ht := neg_one_lt_sphereTwoHeight hb
@@ -269,7 +267,7 @@ theorem hopfMap_hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
     simp only [Complex.real_smul, map_mul, Complex.conj_ofReal, Complex.conj_conj]
     push_cast
     linear_combination (sphereTwoPlane b * (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ)) *
-      (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ))⁻¹) * circle_coe_mul_conj w +
+      (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ))⁻¹) * Circle.coe_mul_conj w +
       sphereTwoPlane b * hinv
   · rw [sphereTwoHeight_hopfMap, cliffordHeight, hopfUpperPoint, sphereFirst_sphereOfPair,
       sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
@@ -290,7 +288,7 @@ theorem hopfMap_hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
     simp only [Complex.real_smul, map_mul, Complex.conj_ofReal]
     push_cast
     linear_combination (sphereTwoPlane b * (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ)) *
-      (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ))⁻¹) * circle_coe_mul_conj w +
+      (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ))⁻¹) * Circle.coe_mul_conj w +
       sphereTwoPlane b * hinv
   · rw [sphereTwoHeight_hopfMap, cliffordHeight, hopfLowerPoint, sphereFirst_sphereOfPair,
       sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
@@ -394,7 +392,7 @@ theorem hopfMap_eq_of_circle {p q : SphereCarrier.{u}} (w : Circle)
     hopfMap p = hopfMap q := by
   apply sphereTwoLift_ext
   · rw [sphereTwoPlane_hopfMap, sphereTwoPlane_hopfMap, hopfPlane, hopfPlane, h₁, h₂, map_mul]
-    linear_combination (-2 * sphereFirst p * conj (sphereSecond p)) * circle_coe_mul_conj w
+    linear_combination (-2 * sphereFirst p * conj (sphereSecond p)) * Circle.coe_mul_conj w
   · rw [sphereTwoHeight_hopfMap, sphereTwoHeight_hopfMap, cliffordHeight, cliffordHeight, h₁, h₂,
       norm_mul, norm_mul, Circle.norm_coe, one_mul, one_mul]
 

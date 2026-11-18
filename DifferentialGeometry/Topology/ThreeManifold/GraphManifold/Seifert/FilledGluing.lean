@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Combinatorics.FinTwo
+import DifferentialGeometry.Topology.Manifold.InteriorConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -360,9 +361,6 @@ theorem planarCenter_one : planarCenter 3 (1 : Fin 3) = 3 / 2 := by simp [planar
 
 theorem planarRadius_one : planarRadius (1 : Fin 3) = 1 / 2 := by simp [planarRadius]
 
-theorem fin_three_cases (j : Fin 3) : j = 0 ∨ j = 1 ∨ j = 2 := by
-  fin_cases j <;> simp
-
 theorem productCollar_one_target {a : productSet.{u} 3}
     (ha : ‖a.val.1.down - ((3 / 2 : ℝ) : ℂ)‖ = 1 / 2) :
     a ∈ (productCollar.{u} 3 (Or.inr rfl) 1).target := by
@@ -624,11 +622,6 @@ theorem cut_external_disjoint :
 def filledPieces : Fin 2 → TopologicalSpace.Opens FilledCut.{u} :=
   ![⟨range Sum.inl, isOpen_range_inl⟩, ⟨range Sum.inr, isOpen_range_inr⟩]
 
-theorem isConnected_interior_of_connected {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [ConnectedSpace M] :
-    IsConnected ((𝓡∂ 3).interior M) :=
-  ⟨Manifold.dense_manifold_interior.nonempty, Manifold.isPreconnected_manifold_interior⟩
-
 theorem filledPieceInterior_zero :
     ((c.filledCutCarrier.{u}.pieceInterior (filledPieces 0) :
       Set c.filledCutCarrier.{u}.Carrier)) = Sum.inl '' (𝓡∂ 3).interior (productSet.{u} 3) := by
@@ -680,12 +673,12 @@ abbrev filledComponents : c.filledCutCarrier.{u}.Components where
       change IsConnected (c.filledCutCarrier.{u}.pieceInterior (filledPieces 0) :
         Set c.filledCutCarrier.{u}.Carrier)
       rw [filledPieceInterior_zero]
-      exact isConnected_interior_of_connected.image _ continuous_inl.continuousOn
+      exact ModelWithCorners.isConnected_interior.image _ continuous_inl.continuousOn
     · apply isConnected_iff_connectedSpace.mp
       change IsConnected (c.filledCutCarrier.{u}.pieceInterior (filledPieces 1) :
         Set c.filledCutCarrier.{u}.Carrier)
       rw [filledPieceInterior_one]
-      exact isConnected_interior_of_connected.image _ continuous_inr.continuousOn
+      exact ModelWithCorners.isConnected_interior.image _ continuous_inr.continuousOn
 
 def outerSet : Set (PlaneLift.{u} × Circle) := {x | 1 / 2 < ‖x.1.down - ((3 / 2 : ℝ) : ℂ)‖}
 
@@ -730,7 +723,7 @@ theorem far_of_mem_target {j : Fin 3} (hj : j ≠ 1) {x : productSet.{u} 3}
   have hb := norm_sub_real_bounds x.val.1.down (3 / 2)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
   have h2 := norm_add_three_halves_ge x.val.1.down
-  rcases fin_three_cases j with rfl | rfl | rfl
+  rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl
   · rw [show planarSign (0 : Fin 3) = -1 by simp [planarSign],
       show planarCenter 3 (0 : Fin 3) = 0 by simp [planarCenter],
       show planarRadius (0 : Fin 3) = 3 by simp [planarRadius], Complex.ofReal_zero,

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
@@ -253,7 +254,12 @@ theorem coneChart_tubeMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ σ
   refine Prod.ext (ULift.ext (σ.conePoint_tubeMap c p)) ?_
   change (linearTorusMap c.chartMatrix
     (unitOf (σ.tubeMap.{u} c p).1.down, (σ.tubeMap.{u} c p).2)).2 = _
-  rw [tubeMap_fst, tubeMap_snd, mul_comm, unitOf_circle_mul' _ (mul_ne_zero (by norm_num) hω),
+  rw [tubeMap_fst, tubeMap_snd, mul_comm,
+    show unitOf ((Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) *
+        (3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p))) =
+      Circle.exp (2 * Real.pi * c.a * p 2) *
+        unitOf (3 * Hyperbolic.coneDisc σ.vertexOne (logPoint p)) from
+      Complex.unitOf_circle_mul _ (mul_ne_zero (by norm_num) hω),
     unitOf_three_mul hω]
   simp only [linearTorusMap, ConeFilling.chartMatrix, Matrix.of_apply, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]

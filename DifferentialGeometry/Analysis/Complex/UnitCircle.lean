@@ -2,8 +2,13 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
+
+open scoped ComplexConjugate
 
 noncomputable section
 
@@ -39,4 +44,63 @@ theorem unitOf_mul {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
     rw [Circle.coe_mul, ← smul_mul_smul_comm, norm_smul_unitOf, norm_smul_unitOf]
   rw [h, unitOf_smul (mul_pos (norm_pos_iff.mpr ha) (norm_pos_iff.mpr hb))]
 
+theorem unitOf_one : Complex.unitOf (1 : ℂ) = 1 := by
+  simpa using unitOf_smul (r := 1) one_pos (1 : Circle)
+
+theorem unitOf_pow {a : ℂ} (ha : a ≠ 0) (n : ℕ) :
+    Complex.unitOf (a ^ n) = Complex.unitOf a ^ n := by
+  induction n with
+  | zero => rw [pow_zero, pow_zero, unitOf_one]
+  | succ n ih => rw [pow_succ, unitOf_mul (pow_ne_zero n ha) ha, ih, pow_succ]
+
+theorem unitOf_inv {a : ℂ} (ha : a ≠ 0) : Complex.unitOf a⁻¹ = (Complex.unitOf a)⁻¹ := by
+  refine eq_inv_of_mul_eq_one_left ?_
+  rw [← unitOf_mul (inv_ne_zero ha) ha, inv_mul_cancel₀ ha, unitOf_one]
+
+theorem unitOf_div {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    Complex.unitOf (a / b) = Complex.unitOf a * (Complex.unitOf b)⁻¹ := by
+  rw [div_eq_mul_inv, unitOf_mul ha (inv_ne_zero hb), unitOf_inv hb]
+
+theorem norm_mul_unitOf (z : ℂ) : ((‖z‖ : ℝ) : ℂ) * (Complex.unitOf z : ℂ) = z := by
+  rw [← Complex.real_smul]
+  exact norm_smul_unitOf z
+
+theorem conj_div_norm_eq_unitOf_inv {η : ℂ} (hη : η ≠ 0) :
+    conj η / (‖η‖ : ℂ) = (((Complex.unitOf η)⁻¹ : Circle) : ℂ) := by
+  rw [Circle.coe_inv_eq_conj]
+  have h := norm_mul_unitOf η
+  have hn : ((‖η‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (norm_pos_iff.mpr hη).ne'
+  calc conj η / ((‖η‖ : ℝ) : ℂ) =
+        conj (((‖η‖ : ℝ) : ℂ) * (Complex.unitOf η : ℂ)) / ((‖η‖ : ℝ) : ℂ) := by rw [h]
+    _ = conj (Complex.unitOf η : ℂ) := by
+      rw [map_mul, Complex.conj_ofReal]
+      field_simp
+
+theorem unitOf_conj_of_ne_zero {w : ℂ} (hw : w ≠ 0) :
+    Complex.unitOf (conj w) = (Complex.unitOf w)⁻¹ := by
+  apply Circle.ext
+  rw [Circle.coe_inv_eq_conj, coe_unitOf hw, coe_unitOf ((map_ne_zero _).mpr hw)]
+  rw [Complex.real_smul, Complex.real_smul, map_mul, Complex.conj_ofReal, Complex.norm_conj]
+
+theorem unitOf_circle_mul (u : Circle) {w : ℂ} (hw : w ≠ 0) :
+    Complex.unitOf ((u : ℂ) * w) = u * Complex.unitOf w := by
+  apply Circle.ext
+  rw [Circle.coe_mul, coe_unitOf (mul_ne_zero (Circle.coe_ne_zero u) hw), coe_unitOf hw]
+  rw [norm_mul, Circle.norm_coe, one_mul, Complex.real_smul, Complex.real_smul]
+  ring
+
+theorem unitOf_eq_exp_arg {w : ℂ} (hw : w ≠ 0) :
+    Complex.unitOf w = Circle.exp (Complex.arg w) := by
+  have h := Complex.norm_mul_exp_arg_mul_I w
+  conv_lhs => rw [← h]
+  rw [← Circle.coe_exp, ← Complex.real_smul]
+  exact unitOf_smul (norm_pos_iff.mpr hw) _
+
 end Complex
+
+namespace Circle
+
+theorem coe_mul_conj (w : Circle) : (w : ℂ) * conj (w : ℂ) = 1 := by
+  rw [Complex.mul_conj, Circle.normSq_coe, Complex.ofReal_one]
+
+end Circle

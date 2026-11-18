@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryDomain
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPhase
 import all Mathlib.Algebra.CharZero.Defs
@@ -112,7 +113,8 @@ theorem kTwo_mul : n.k₂ * n.p₂ = n.q₂ := by
 
 theorem circle_exp_arg_zpow {w : ℂ} (hw : w ≠ 0) (n : ℤ) :
     unitOf w ^ n = Circle.exp (n * arg w) := by
-  rw [unitOf_eq_exp_arg hw, Circle.exp_intCast_mul]
+  rw [show unitOf w = Circle.exp (Complex.arg w) from Complex.unitOf_eq_exp_arg hw,
+    Circle.exp_intCast_mul]
 
 include hθ₁ hθ₂ in
 theorem liftT_eq_seamFwd_tubeOne (hb₁ : (n.p₁ : ℤ) * n.b₁ - n.a₁ * n.q₁ = 1)

@@ -584,7 +584,7 @@ def productPort : Fin 3 ≃ c.filledPresentation.{u}.OwnedSide 0 where
   toFun := c.productPortFun
   invFun := c.productPortInv
   left_inv j := by
-    rcases fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
   right_inv s := by
     rcases s with ⟨m | m | e, h⟩
     · change (1 : Fin 2) = 0 at h
@@ -605,7 +605,7 @@ def filledProductPiece : ProductFibredPiece c.filledPresentation.{u} 0 3 where
   collar_eq j p hp := by
     apply Subtype.ext
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
-    rcases fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
 
 def solidPort : Fin 1 ≃ c.filledPresentation.{u}.OwnedSide 1 where
   toFun _ := ⟨.inl 0, rfl⟩
@@ -697,7 +697,7 @@ def portEquiv (hp : 2 ≤ c.p) :
       subst hm
       rfl
   right_inv j := by
-    rcases fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
 
 theorem fillingSlope_oneConeData (hp : 2 ≤ c.p)
     (m : Fin (oneConeData c.p c.q hp c.gcd_eq_one).fillingCount) :

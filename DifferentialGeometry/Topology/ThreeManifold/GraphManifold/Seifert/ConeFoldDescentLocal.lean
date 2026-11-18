@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTube
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
 public import DifferentialGeometry.Analysis.Calculus.LogLift
 
@@ -50,7 +51,7 @@ private theorem linearTorusMap_inv (A : Matrix (Fin 2) (Fin 2) ℤ) (x : Torus) 
 private theorem unitOf_conj' (w : ℂ) : unitOf (conj w) = (unitOf w)⁻¹ := by
   by_cases hw : w = 0
   · simp [hw, unitOf]
-  · exact unitOf_conj hw
+  · exact Complex.unitOf_conj_of_ne_zero hw
 
 namespace ConeFilling
 

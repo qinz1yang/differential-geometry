@@ -2168,7 +2168,7 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
     · rfl
   have hpolar : z = (r : ℂ) * (unitOf z : ℂ) := by
     rw [← hzn]
-    exact (coe_norm_mul_unitOf z).symm
+    exact (Complex.norm_mul_unitOf z).symm
   have hinv : (((unitOf z)⁻¹ : Circle) : ℂ) * z = (r : ℂ) := by
     calc
       _ = (((unitOf z)⁻¹ : Circle) : ℂ) * ((r : ℂ) * (unitOf z : ℂ)) :=
@@ -2193,7 +2193,9 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
     rfl
   · change normalOuterTubePhase q z * y.2 =
       unitOf (s.1 - (3 / 2 : ℂ)) ^ (-q) * s.2
-    rw [hbase, unitOf_div hden hz, hunit, hs]
+    rw [hbase, show unitOf (((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) / z) =
+        unitOf ((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) * (unitOf z)⁻¹ from
+      Complex.unitOf_div hden hz, hunit, hs]
     dsimp only [normalOuterTubePhase, Prod.snd]
     rw [mul_comm (unitOf _) ((unitOf y.1 * y.2 ^ (-a))⁻¹)]
     exact (normalOuterShear_cancel (unitOf y.1) y.2

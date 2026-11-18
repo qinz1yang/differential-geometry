@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Homeomorph.Quotient
+import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -1193,7 +1194,7 @@ theorem SeifertBlock.exists_innerNormalAnnulusProduct {W : CompactCarrier.{u}} {
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))) :
     Nonempty ((planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), W.model⟯ W.Carrier) := by
   obtain ⟨X⟩ := B.exists_normalFillingTrivializations
-  rcases ConeFilling.fin_three_cases (B.port (.inr (normalFillingIndex q))) with hp | hp | hp
+  rcases Fin.eq_zero_or_eq_one_or_eq_two (B.port (.inr (normalFillingIndex q))) with hp | hp | hp
   · exact (hport hp).elim
   · exact ⟨(ElementaryPresentation.sectionCappingAnnulusProductDiffeomorph q).trans
       (X.innerModelDiffeomorph hp hlin)⟩
@@ -2335,7 +2336,7 @@ theorem SeifertBlock.exists_normalAnnulusProduct {W : CompactCarrier.{u}} {q : �
         (B.presentation.pairing.matching (B.seam (normalFillingIndex q))))) :
     Nonempty ((planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), W.model⟯ W.Carrier) := by
   obtain ⟨X⟩ := B.exists_normalFillingTrivializations
-  rcases ConeFilling.fin_three_cases (B.port (.inr (normalFillingIndex q))) with hp | hp | hp
+  rcases Fin.eq_zero_or_eq_one_or_eq_two (B.port (.inr (normalFillingIndex q))) with hp | hp | hp
   · exact ⟨ElementaryPresentation.outerCappingAnnulusProductDiffeomorph.trans
       (X.outerModelDiffeomorph hp hlin).symm⟩
   · exact ⟨(ElementaryPresentation.sectionCappingAnnulusProductDiffeomorph q).trans

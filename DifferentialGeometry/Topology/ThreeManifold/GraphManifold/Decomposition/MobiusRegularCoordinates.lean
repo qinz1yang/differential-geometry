@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 public import DifferentialGeometry.Analysis.Complex.PolarCoordinates
 
@@ -162,7 +163,8 @@ theorem mobiusRegularRadius_height {u : ℂ} (hu : u ≠ 0) :
 
 theorem mobiusRegularAnnulusPoint_height {u : ℂ} (hu : u ≠ 0) :
     mobiusRegularAnnulusPoint (unitOf u) (mobiusRegularHeight u) = u := by
-  rw [mobiusRegularAnnulusPoint, mobiusRegularRadius_height hu, coe_norm_mul_unitOf]
+  rw [mobiusRegularAnnulusPoint, mobiusRegularRadius_height hu,
+    show ((‖u‖ : ℝ) : ℂ) * (unitOf u : ℂ) = u from Complex.norm_mul_unitOf u]
 
 theorem unitOf_mobiusRegularAnnulusPoint (v : Circle) (y : ℝ) :
     unitOf (mobiusRegularAnnulusPoint v y) = v :=
@@ -176,7 +178,8 @@ theorem mobiusRegularHeight_annulusPoint (v : Circle) (y : ℝ) :
 
 theorem mobiusRegularHeight_inv {u : ℂ} (hu : u ≠ 0) :
     mobiusRegularHeight u⁻¹ = -mobiusRegularHeight u := by
-  rw [mobiusRegularHeight, mobiusRegularHeight, norm_inv, unitOf_inv hu,
+  rw [mobiusRegularHeight, mobiusRegularHeight, norm_inv,
+    show unitOf u⁻¹ = (unitOf u)⁻¹ from Complex.unitOf_inv hu,
     mobiusRegularRadialScale_inv, inv_inv]
   ring
 

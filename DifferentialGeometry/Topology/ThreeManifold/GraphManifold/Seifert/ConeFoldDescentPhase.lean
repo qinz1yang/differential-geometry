@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
@@ -32,18 +33,6 @@ theorem circleExp_int_mul_arg {w : ℂ} (hw : w ≠ 0) (q : ℤ) :
   rw [h1, ← Complex.exp_int_mul]
   congr 1
   push_cast
-  ring
-
-theorem unitOf_conj {w : ℂ} (hw : w ≠ 0) : unitOf (conj w) = (unitOf w)⁻¹ := by
-  apply Circle.ext
-  rw [Circle.coe_inv_eq_conj, coe_unitOf hw, coe_unitOf ((map_ne_zero _).mpr hw)]
-  rw [Complex.real_smul, Complex.real_smul, map_mul, Complex.conj_ofReal, Complex.norm_conj]
-
-theorem unitOf_circle_mul' (u : Circle) {w : ℂ} (hw : w ≠ 0) :
-    unitOf ((u : ℂ) * w) = u * unitOf w := by
-  apply Circle.ext
-  rw [Circle.coe_mul, coe_unitOf (mul_ne_zero (Circle.coe_ne_zero u) hw), coe_unitOf hw]
-  rw [norm_mul, Circle.norm_coe, one_mul, Complex.real_smul, Complex.real_smul]
   ring
 
 namespace ConeShape
@@ -277,7 +266,10 @@ theorem foldPhase_refl_one (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
     · exact sub_eq_zero.mp h
     · exact absurd h hne
   rw [σ.foldPhase_eq_unitOf q hz' hv' hfar', σ.foldPhase_eq_unitOf q hz hv hfar,
-    σ.coneDisc_vertexOne_refl_one, unitOf_conj hω, inv_zpow]
+    σ.coneDisc_vertexOne_refl_one,
+    show unitOf (conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+        (unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne z))⁻¹ from
+      Complex.unitOf_conj_of_ne_zero hω, inv_zpow]
 
 theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne)
     (hfar : z ∈ σ.foldFar) (hfar' : σ.refl 2 z ∈ σ.foldFar) :
@@ -314,7 +306,13 @@ theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
     rw [Circle.coe_exp]
     push_cast
     ring_nf
-  rw [he, unitOf_circle_mul' _ ((map_ne_zero _).mpr hω), unitOf_conj hω, mul_zpow, inv_zpow,
+  rw [he, show unitOf (((Circle.exp (2 * σ.θ₁) : Circle) : ℂ) *
+        conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+      Circle.exp (2 * σ.θ₁) * unitOf (conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) from
+      Complex.unitOf_circle_mul _ ((map_ne_zero _).mpr hω),
+    show unitOf (conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+      (unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne z))⁻¹ from
+      Complex.unitOf_conj_of_ne_zero hω, mul_zpow, inv_zpow,
     ← Circle.exp_zsmul, zsmul_eq_mul]
 
 end ConeShape

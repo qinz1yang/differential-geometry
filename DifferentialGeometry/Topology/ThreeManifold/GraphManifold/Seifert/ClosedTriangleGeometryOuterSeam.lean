@@ -263,19 +263,6 @@ theorem isLocalDiffeomorphAt_outerBwd {y : ℂ × Circle} (hy0 : y.1 ≠ 0) (hy 
     IsLocalDiffeomorphAt PlaneCircleModel PlaneCircleModel ∞ (outerBwd P p q a b) y :=
   (outerPartial hP hdet).isLocalDiffeomorphAt PlaneCircleModel PlaneCircleModel ∞ ⟨hy0, hy⟩
 
-theorem conj_div_norm_eq_unitOf_inv {η : ℂ} (hη : η ≠ 0) :
-    conj η / (‖η‖ : ℂ) = (((unitOf η)⁻¹ : Circle) : ℂ) := by
-  rw [Circle.coe_inv_eq_conj]
-  have h : ((‖η‖ : ℝ) : ℂ) * (unitOf η : ℂ) = η := by
-    have := norm_smul_unitOf η
-    rwa [Complex.real_smul] at this
-  have hn : ((‖η‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (norm_pos_iff.mpr hη).ne'
-  calc conj η / ((‖η‖ : ℝ) : ℂ) =
-        conj (((‖η‖ : ℝ) : ℂ) * (unitOf η : ℂ)) / ((‖η‖ : ℝ) : ℂ) := by rw [h]
-    _ = conj (unitOf η : ℂ) := by
-      rw [map_mul, Complex.conj_ofReal]
-      field_simp
-
 theorem circle_exp_pow (n : ℤ) (t : ℝ) : Circle.exp t ^ n = Circle.exp (n * t) := by
   rw [← Circle.exp_intCast_mul]
 
@@ -322,7 +309,8 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
       rw [hz, Circle.exp_zero, mul_one, hpi, inv_pow, ← zpow_natCast, ← zpow_neg]
     rw [hnorm, key]
     unfold compactOuterGerm
-    rw [conj_div_norm_eq_unitOf_inv hη, ← Circle.coe_pow, Circle.coe_mul, Circle.coe_exp]
+    rw [show conj η / (‖η‖ : ℂ) = (((unitOf η)⁻¹ : Circle) : ℂ) from
+        Complex.conj_div_norm_eq_unitOf_inv hη, ← Circle.coe_pow, Circle.coe_mul, Circle.coe_exp]
     have he : Complex.exp ((-Real.pi : ℝ) * Complex.I) = -1 := by
       rw [Complex.ofReal_neg, neg_mul, Complex.exp_neg, Complex.exp_pi_mul_I]
       norm_num

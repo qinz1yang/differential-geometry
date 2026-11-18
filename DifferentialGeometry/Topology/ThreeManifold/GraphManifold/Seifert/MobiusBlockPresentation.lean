@@ -1,9 +1,10 @@
 module
 
 import DifferentialGeometry.Analysis.Complex.UnitCircle
+import DifferentialGeometry.Topology.Manifold.InteriorConnected
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-import DifferentialGeometry.Topology.Manifold.Sum
+public import DifferentialGeometry.Topology.Manifold.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
@@ -97,30 +98,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
-
-theorem unitOf_one : unitOf (1 : ℂ) = 1 := by
-  have h := unitOf_circle 1
-  rwa [Circle.coe_one] at h
-
-theorem unitOf_pow {a : ℂ} (ha : a ≠ 0) (n : ℕ) : unitOf (a ^ n) = unitOf a ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, unitOf_one]
-  | succ n ih => rw [pow_succ, show unitOf (a ^ n * a) = unitOf (a ^ n) * unitOf a from
-      Complex.unitOf_mul (pow_ne_zero n ha) ha, ih, pow_succ]
-
-theorem unitOf_inv {a : ℂ} (ha : a ≠ 0) : unitOf a⁻¹ = (unitOf a)⁻¹ := by
-  refine eq_inv_of_mul_eq_one_left ?_
-  rw [← show unitOf (a⁻¹ * a) = unitOf a⁻¹ * unitOf a from
-      Complex.unitOf_mul (inv_ne_zero ha) ha, inv_mul_cancel₀ ha, unitOf_one]
-
-theorem unitOf_div {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
-    unitOf (a / b) = unitOf a * (unitOf b)⁻¹ := by
-  rw [div_eq_mul_inv, show unitOf (a * b⁻¹) = unitOf a * unitOf b⁻¹ from
-      Complex.unitOf_mul ha (inv_ne_zero hb), unitOf_inv hb]
-
-theorem coe_norm_mul_unitOf (z : ℂ) : ((‖z‖ : ℝ) : ℂ) * (unitOf z : ℂ) = z := by
-  rw [← Complex.real_smul]
-  exact norm_smul_unitOf z
 
 theorem sq_norm_eq_mul_conj (z : ℂ) : ((‖z‖ : ℝ) : ℂ) ^ 2 = z * conj z := by
   rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -240,7 +217,8 @@ theorem holeChartPoint_solidPair {q : ℂ × ℂ} (hq : coneSumP q ≠ 0) (w κ 
     have hκ' : (κ : ℂ) ^ 4 = (w : ℂ) * (unitOf (coneSumP q) : ℂ) := by
       have h := congrArg (fun c : Circle => (c : ℂ)) hκ
       simpa only [Circle.coe_pow, Circle.coe_mul] using h
-    have hU := coe_norm_mul_unitOf (coneSumP q)
+    have hU : ((‖coneSumP q‖ : ℝ) : ℂ) * (unitOf (coneSumP q) : ℂ) = coneSumP q :=
+      Complex.norm_mul_unitOf _
     rw [mul_pow, hκ']
     push_cast
     field_simp
@@ -259,7 +237,9 @@ theorem holeChartPoint_coneSum {p : ℂ × ℂ} (h2 : p.2 ≠ 0) (hab : p.1 ^ 2 
   have hcb : conj p.2 ≠ 0 := (map_ne_zero _).mpr h2
   have hu : (((unitOf (holeChartPoint p).2)⁻¹ : Circle) : ℂ) =
       ((‖(holeChartPoint p).2‖ : ℝ) : ℂ) / (holeChartPoint p).2 := by
-    have hU' := coe_norm_mul_unitOf (holeChartPoint p).2
+    have hU' : ((‖(holeChartPoint p).2‖ : ℝ) : ℂ) * (unitOf (holeChartPoint p).2 : ℂ) =
+        (holeChartPoint p).2 :=
+      Complex.norm_mul_unitOf _
     have hU : (unitOf (holeChartPoint p).2 : ℂ) ≠ 0 := Circle.coe_ne_zero _
     rw [Circle.coe_inv, eq_div_iff hc]
     calc ((unitOf (holeChartPoint p).2 : ℂ))⁻¹ * (holeChartPoint p).2
@@ -316,11 +296,14 @@ theorem exists_lensUnit_of_ratio {p p' : ℂ × ℂ} (hn : ‖p.1‖ ^ 2 + ‖p.
   have he' : (e : ℂ) * (unitOf p.2 : ℂ) = unitOf p'.2 := by
     rw [← Circle.coe_mul, he, inv_mul_cancel_right]
   have he2 : p'.2 = (e : ℂ) * p.2 := by
-    calc p'.2 = ((‖p'.2‖ : ℝ) : ℂ) * (unitOf p'.2 : ℂ) := (coe_norm_mul_unitOf _).symm
+    calc p'.2 = ((‖p'.2‖ : ℝ) : ℂ) * (unitOf p'.2 : ℂ) := (Complex.norm_mul_unitOf _).symm
       _ = (e : ℂ) * (((‖p.2‖ : ℝ) : ℂ) * (unitOf p.2 : ℂ)) := by rw [← he', hρ]; ring
-      _ = (e : ℂ) * p.2 := by rw [coe_norm_mul_unitOf]
+      _ = (e : ℂ) * p.2 := by
+        rw [show ((‖p.2‖ : ℝ) : ℂ) * (unitOf p.2 : ℂ) = p.2 from Complex.norm_mul_unitOf _]
   have he4 : e ^ 4 = 1 := by
-    rw [he, mul_pow, inv_pow, ← unitOf_pow h2', ← unitOf_pow h2, hq, mul_inv_cancel]
+    rw [he, mul_pow, inv_pow,
+      ← show unitOf (p'.2 ^ 4) = unitOf p'.2 ^ 4 from Complex.unitOf_pow h2' 4,
+      ← show unitOf (p.2 ^ 4) = unitOf p.2 ^ 4 from Complex.unitOf_pow h2 4, hq, mul_inv_cancel]
   have he1 : p'.1 = ((e⁻¹ : Circle) : ℂ) * p.1 := by
     have h : p'.1 = p.1 / conj p.2 * conj p'.2 := by rw [hr, div_mul_cancel₀ _ hc']
     rw [h, he2, map_mul, ← Circle.coe_inv_eq_conj]
@@ -951,7 +934,10 @@ def mobiusSeam (j : Fin 3) (hj : j.val ≠ 0) :
             (unitOf (mobiusBundleBase y - planarCenter 3 j))⁻¹)⁻¹ : Circle) : ℂ))
       rw [← Circle.coe_pow, ← Circle.coe_mul, circle_sq_mul_inv_inv,
         show (1 / 2 + (4 * ‖mobiusBundleBase y - planarCenter 3 j‖ - 2) / 4 : ℝ) =
-          ‖mobiusBundleBase y - planarCenter 3 j‖ by ring, coe_norm_mul_unitOf]
+          ‖mobiusBundleBase y - planarCenter 3 j‖ by ring,
+        show ((‖mobiusBundleBase y - planarCenter 3 j‖ : ℝ) : ℂ) *
+            (unitOf (mobiusBundleBase y - planarCenter 3 j) : ℂ) =
+          mobiusBundleBase y - planarCenter 3 j from Complex.norm_mul_unitOf _]
       ring
     · exact (mobiusBundleFibre_eq_unitOf y h1 h2).symm
   open_source := ThreeManifold.isOpen_signedCollarSource
@@ -1375,31 +1361,18 @@ def mobiusReconstruction : Quotient mobiusGluing.{u}.setoid ≃ₜ mobiusBundleS
 theorem mobiusReconstruction_mk (x : MobiusCut.{u}) :
     mobiusReconstruction (Quotient.mk _ x) = mobiusFold x := rfl
 
-theorem isInteriorPoint_inl_iff {M M' : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [TopologicalSpace M']
-    [ChartedSpace (EuclideanHalfSpace 3) M'] (a : M) :
-    (𝓡∂ 3).IsInteriorPoint (Sum.inl a : M ⊕ M') ↔ (𝓡∂ 3).IsInteriorPoint a :=
-  ⟨fun h => ModelWithCorners.isInteriorPoint_disjointUnion_left h rfl,
-    ModelWithCorners.interiorPoint_inl a⟩
-
-theorem isInteriorPoint_inr_iff {M M' : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [TopologicalSpace M']
-    [ChartedSpace (EuclideanHalfSpace 3) M'] (b : M') :
-    (𝓡∂ 3).IsInteriorPoint (Sum.inr b : M ⊕ M') ↔ (𝓡∂ 3).IsInteriorPoint b :=
-  ⟨fun h => ModelWithCorners.isInteriorPoint_disjointUnion_right h rfl,
-    ModelWithCorners.interiorPoint_inr b⟩
-
 theorem isInteriorPoint_solidInto_iff (i : Fin 2) (b : solidSet.{u}) :
     (𝓡∂ 3).IsInteriorPoint (solidInto i b) ↔ (𝓡∂ 3).IsInteriorPoint b := by
-  rw [solidInto_apply, isInteriorPoint_inr_iff]
+  rw [solidInto_apply, ModelWithCorners.isInteriorPoint_inr_iff]
   fin_cases i
-  · exact isInteriorPoint_inl_iff b
-  · exact isInteriorPoint_inr_iff b
+  · exact ModelWithCorners.isInteriorPoint_inl_iff b
+  · exact ModelWithCorners.isInteriorPoint_inr_iff b
 
 theorem isBoundaryPoint_inl_iff (a : productSet.{u} 3) :
     (𝓡∂ 3).IsBoundaryPoint (Sum.inl a : MobiusCut.{u}) ↔ (𝓡∂ 3).IsBoundaryPoint a := by
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint,
-    ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, isInteriorPoint_inl_iff]
+    ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint,
+    ModelWithCorners.isInteriorPoint_inl_iff]
 
 theorem isBoundaryPoint_solidInto_iff (i : Fin 2) (b : solidSet.{u}) :
     (𝓡∂ 3).IsBoundaryPoint (solidInto i b) ↔ (𝓡∂ 3).IsBoundaryPoint b := by
@@ -1548,9 +1521,9 @@ theorem pieceInterior_pants :
   ext x
   constructor
   · rintro ⟨⟨a, rfl⟩, hx⟩
-    exact ⟨a, (isInteriorPoint_inl_iff a).mp hx, rfl⟩
+    exact ⟨a, (ModelWithCorners.isInteriorPoint_inl_iff a).mp hx, rfl⟩
   · rintro ⟨a, ha, rfl⟩
-    exact ⟨⟨a, rfl⟩, (isInteriorPoint_inl_iff a).mpr ha⟩
+    exact ⟨⟨a, rfl⟩, (ModelWithCorners.isInteriorPoint_inl_iff a).mpr ha⟩
 
 theorem pieceInterior_solid (i : Fin 2) :
     ((mobiusCutCarrier.{u}.pieceInterior (solidPieceOpen i) : Set MobiusCut.{u})) =
@@ -1617,18 +1590,18 @@ abbrev mobiusComponents : mobiusCutCarrier.{u}.Components where
     · apply isConnected_iff_connectedSpace.mp
       change IsConnected (mobiusCutCarrier.{u}.pieceInterior pantsPieceOpen : Set MobiusCut.{u})
       rw [pieceInterior_pants]
-      exact ConeFilling.isConnected_interior_of_connected.image _ continuous_inl.continuousOn
+      exact ModelWithCorners.isConnected_interior.image _ continuous_inl.continuousOn
     · apply isConnected_iff_connectedSpace.mp
       change IsConnected (mobiusCutCarrier.{u}.pieceInterior (solidPieceOpen 0) :
         Set MobiusCut.{u})
       rw [pieceInterior_solid]
-      exact ConeFilling.isConnected_interior_of_connected.image _
+      exact ModelWithCorners.isConnected_interior.image _
         (contMDiff_solidInto 0).continuous.continuousOn
     · apply isConnected_iff_connectedSpace.mp
       change IsConnected (mobiusCutCarrier.{u}.pieceInterior (solidPieceOpen 1) :
         Set MobiusCut.{u})
       rw [pieceInterior_solid]
-      exact ConeFilling.isConnected_interior_of_connected.image _
+      exact ModelWithCorners.isConnected_interior.image _
         (contMDiff_solidInto 1).continuous.continuousOn
 
 open Classical in
@@ -1929,7 +1902,8 @@ theorem mobiusFold_mem_interiorImage (x : mobiusCutCarrier.{u}.interior) :
   obtain ⟨x, hx⟩ := x
   change (𝓡∂ 3).IsInteriorPoint x at hx
   rcases mobiusCut_cases x with ⟨a, rfl⟩ | ⟨i, b, rfl⟩
-  · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp ((isInteriorPoint_inl_iff a).mp hx)
+  · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp
+      ((ModelWithCorners.isInteriorPoint_inl_iff a).mp hx)
     obtain ⟨h1, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp ha
     change mobiusPantsFold a ∈ mobiusInteriorImage.{u}
     refine ⟨?_, ?_, ?_⟩ <;> rw [mobiusBundleBase_mobiusPantsFold]
@@ -1996,7 +1970,7 @@ def mobiusInteriorBackward (y : mobiusInteriorImage.{u}) : mobiusCutCarrier.{u}.
     ⟨solidInto 1 (solidNegOf y.val),
       (isInteriorPoint_solidInto_iff 1 _).mpr (solidNegOf_interior h2)⟩
   else
-    ⟨Sum.inl (pantsOf y.val), (isInteriorPoint_inl_iff _).mpr (pantsOf_interior y.2.1
+    ⟨Sum.inl (pantsOf y.val), (ModelWithCorners.isInteriorPoint_inl_iff _).mpr (pantsOf_interior y.2.1
       (far_of_interiorImage y h1 h2).1 (far_of_interiorImage y h1 h2).2)⟩
 
 open Classical in
@@ -2064,7 +2038,7 @@ def mobiusInteriorDiffeomorph :
     change (mobiusInteriorBackward (mobiusInteriorForward ⟨x, hx⟩)).val = x
     rcases mobiusCut_cases x with ⟨a, rfl⟩ | ⟨i, b, rfl⟩
     · have ha := (ConeFilling.productSet_isInteriorPoint_iff a).mp
-        ((isInteriorPoint_inl_iff a).mp hx')
+        ((ModelWithCorners.isInteriorPoint_inl_iff a).mp hx')
       obtain ⟨-, h2, h3⟩ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp ha
       have e : mobiusBundleBase (mobiusFold (Sum.inl a : MobiusCut.{u})) = a.val.1.down :=
         mobiusBundleBase_mobiusPantsFold a
@@ -2597,12 +2571,6 @@ theorem holeShear_of_near_one {ζ : ℂ} (h : ‖ζ - 3 / 2‖ ≤ 3 / 4) :
   norm_num at h3
   rw [holeShear, holeAngle, holeCutoff_eq_zero (by linarith), zero_mul, Circle.exp_zero, mul_one]
 
-theorem unitOf_eq_exp_arg {w : ℂ} (hw : w ≠ 0) : unitOf w = Circle.exp (Complex.arg w) := by
-  have h := Complex.norm_mul_exp_arg_mul_I w
-  conv_lhs => rw [← h]
-  rw [← Circle.coe_exp]
-  exact unitOf_ofReal_mul (norm_pos_iff.mpr hw) _
-
 theorem holeShear_of_near_two {ζ : ℂ} (h : ‖ζ + 3 / 2‖ ≤ 3 / 4) : holeShear ζ = 1 := by
   have h3 := norm_sub_le (3 / 2 - ζ) (-(ζ + 3 / 2))
   rw [show 3 / 2 - ζ - -(ζ + 3 / 2) = 3 by ring, norm_neg] at h3
@@ -2614,8 +2582,10 @@ theorem holeShear_of_near_two {ζ : ℂ} (h : ‖ζ + 3 / 2‖ ≤ 3 / 4) : hole
   have hpi : circleI ^ 2 = Circle.exp Real.pi :=
     Circle.ext (by rw [circleI_sq_coe, Circle.coe_exp, Complex.exp_pi_mul_I])
   rw [holeShear, holeAngle, holeCutoff_eq_one h, one_mul,
-    show ζ - 3 / 2 = -(3 / 2 - ζ) by ring, unitOf_neg hw, unitOf_eq_exp_arg hw, hpi,
-    ← Circle.exp_add, ← Circle.exp_add]
+    show ζ - 3 / 2 = -(3 / 2 - ζ) by ring, unitOf_neg hw,
+    show unitOf (3 / 2 - ζ) = Circle.exp (Complex.arg (3 / 2 - ζ)) from
+      Complex.unitOf_eq_exp_arg hw,
+    hpi, ← Circle.exp_add, ← Circle.exp_add]
   convert Circle.exp_two_pi using 2
   ring
 

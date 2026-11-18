@@ -27,6 +27,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.Landau
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
 public import DifferentialGeometry.Analysis.Asymptotics.MultiplicativeComparison
+public import DifferentialGeometry.Analysis.Asymptotics.PeriodicBounds
 public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
 public import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
 public import DifferentialGeometry.Analysis.Asymptotics.RadiusSequence
@@ -774,7 +775,6 @@ public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PeriodicLevelArc
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
@@ -1769,6 +1769,7 @@ public import DifferentialGeometry.Analysis.Estimates.Bernstein
 public import DifferentialGeometry.Analysis.Estimates.Bilinear
 public import DifferentialGeometry.Analysis.Estimates.BilinearFormStability
 public import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
+public import DifferentialGeometry.Analysis.Estimates.Continuity
 public import DifferentialGeometry.Analysis.Estimates.ConvolutionBound
 public import DifferentialGeometry.Analysis.Estimates.Determinant
 public import DifferentialGeometry.Analysis.Estimates.DiscreteConvolution
@@ -3179,6 +3180,7 @@ public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Absorption
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Composition
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.FirstOrder
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
@@ -5029,6 +5031,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathOrderSplitting
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderBound
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderTameBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Basic
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Core
@@ -6268,7 +6271,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalMod
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolation
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RegisterBinding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RowConsequences
@@ -6554,10 +6556,8 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
 public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.Applications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarComparison
@@ -6637,7 +6637,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandBinding
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointDirections
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FiniteSurfaceApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraph
@@ -6646,7 +6645,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProj
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
@@ -7614,7 +7612,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCor
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardFieldApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactSublevelType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
@@ -9722,6 +9719,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Exter
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Mixed
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Parallel
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.SelfAdjoint
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Subbundle
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
@@ -10713,6 +10711,7 @@ public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
 public import DifferentialGeometry.Geometry.DifferentialForm.Pullback
 public import DifferentialGeometry.Geometry.DifferentialForm.ZeroForm
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Geometry.Euclidean.PlaneRotation
@@ -12151,7 +12150,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariationReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicGaugeLocalExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReparametrizationExistence
@@ -20299,6 +20297,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderFreeGroupCla
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderModelEvolution
 public import DifferentialGeometry.Geometry.Metric.Cylinder.IsometryExtension
 public import DifferentialGeometry.Geometry.Metric.Cylinder.Line
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderConnection
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Cylinder.TangentFraming
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
@@ -22379,6 +22378,7 @@ public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 public import DifferentialGeometry.Topology.Algebra.Group.AmalgamatedProduct
 public import DifferentialGeometry.Topology.Algebra.Group.Bezout
 public import DifferentialGeometry.Topology.Algebra.Group.BezoutShift
+public import DifferentialGeometry.Topology.Algebra.Group.ClosedTriangleCentralExtension
 public import DifferentialGeometry.Topology.Algebra.Group.Commutative
 public import DifferentialGeometry.Topology.Algebra.Group.CommutatorContraction
 public import DifferentialGeometry.Topology.Algebra.Group.Conjugacy
@@ -29001,6 +29001,7 @@ public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Topology.Sequences.UniformConvergence
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
 public import DifferentialGeometry.Topology.Sets.Basic
+public import DifferentialGeometry.Topology.Sets.Disjoint
 public import DifferentialGeometry.Topology.Sets.Image
 public import DifferentialGeometry.Topology.Sets.InteriorClosure
 public import DifferentialGeometry.Topology.Sets.RegularClosed
@@ -31680,11 +31681,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Asymptotics.PeriodicBounds
-public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Parallel
-public import DifferentialGeometry.Topology.Sets.Disjoint
-public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffEstimate
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderTameBounds
-public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderConnection
-public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
-public import DifferentialGeometry.Topology.Algebra.Group.ClosedTriangleCentralExtension

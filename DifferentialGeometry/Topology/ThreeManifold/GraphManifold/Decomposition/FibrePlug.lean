@@ -270,7 +270,7 @@ def plugHostPort : Fin 3 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).Ow
   toFun := plugHostPortFun OC hOC hδ hδ1 hs hex hpatch O ho
   invFun := plugHostPortInv OC hOC hδ hδ1 hs hex hpatch O ho
   left_inv j := by
-    rcases ConeFilling.fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
   right_inv s := by
     rcases s with ⟨m | m | e, h⟩
     · change (1 : Fin 2) = 0 at h
@@ -303,7 +303,7 @@ def plugHost : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)
   collar_eq j p hp := by
     apply Subtype.ext
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
-    rcases ConeFilling.fin_three_cases j with rfl | rfl | rfl <;> rfl
+    rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl <;> rfl
 
 def plugSolid : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho) ⟨1, by
   change 1 < 2; decide⟩ 1 where

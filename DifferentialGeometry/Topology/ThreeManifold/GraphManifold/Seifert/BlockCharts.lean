@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+import DifferentialGeometry.Topology.Manifold.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
@@ -1158,11 +1159,12 @@ theorem mobiusChartProductRegion_iff (y : mobiusBundleCarrier.{u}.Carrier) :
     change mobiusPantsFold a = y at he
     rw [← he, mobiusBundleBase_mobiusPantsFold]
     exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.planarFunction_three_neg_iff _).mp
-      ((ConeFilling.productSet_isInteriorPoint_iff a).mp ((isInteriorPoint_inl_iff a).mp hi))
+      ((ConeFilling.productSet_isInteriorPoint_iff a).mp
+        ((ModelWithCorners.isInteriorPoint_inl_iff a).mp hi))
   · rintro ⟨h0, h1, h2⟩
     refine ⟨⟨Sum.inl (pantsOf y), ?_, ?_⟩, ?_⟩
     · exact ⟨pantsOf y, rfl⟩
-    · exact (isInteriorPoint_inl_iff (pantsOf y)).mpr (pantsOf_interior h0 h1 h2)
+    · exact (ModelWithCorners.isInteriorPoint_inl_iff (pantsOf y)).mpr (pantsOf_interior h0 h1 h2)
     · exact mobiusPantsFold_pantsOf (mem_planarModel_of_far h1 h2)
 
 theorem mobiusChartCover (y : mobiusBundleCarrier.{u}.Carrier)

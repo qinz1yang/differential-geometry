@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
@@ -45,3 +47,21 @@ theorem bijective_mfderiv_sumElim {E H : Type*} [NormedAddCommGroup E] [NormedSp
 end ContMDiff
 
 end DifferentialGeometry.Topology.Manifold
+
+namespace ModelWithCorners
+
+theorem isInteriorPoint_inl_iff {M M' : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanHalfSpace 3) M] [TopologicalSpace M']
+    [ChartedSpace (EuclideanHalfSpace 3) M'] (a : M) :
+    (𝓡∂ 3).IsInteriorPoint (Sum.inl a : M ⊕ M') ↔ (𝓡∂ 3).IsInteriorPoint a :=
+  ⟨fun h => ModelWithCorners.isInteriorPoint_disjointUnion_left h rfl,
+    ModelWithCorners.interiorPoint_inl a⟩
+
+theorem isInteriorPoint_inr_iff {M M' : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanHalfSpace 3) M] [TopologicalSpace M']
+    [ChartedSpace (EuclideanHalfSpace 3) M'] (b : M') :
+    (𝓡∂ 3).IsInteriorPoint (Sum.inr b : M ⊕ M') ↔ (𝓡∂ 3).IsInteriorPoint b :=
+  ⟨fun h => ModelWithCorners.isInteriorPoint_disjointUnion_right h rfl,
+    ModelWithCorners.interiorPoint_inr b⟩
+
+end ModelWithCorners
