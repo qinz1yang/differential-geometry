@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublev
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -43,13 +44,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
-
-theorem eventually_atTop_of_eventually_add_nat {P : ℕ → Prop} (i₀ : ℕ)
-    (h : ∀ᶠ k in atTop, P (k + i₀)) : ∀ᶠ i in atTop, P i := by
-  obtain ⟨K, hK⟩ := eventually_atTop.mp h
-  refine eventually_atTop.mpr ⟨K + i₀, fun i hi => ?_⟩
-  have h' := hK (i - i₀) (by omega)
-  rwa [Nat.sub_add_cancel (by omega : i₀ ≤ i)] at h'
 
 theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
@@ -202,9 +196,9 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     exact hk
   obtain ⟨T₁, hT₁, hfin⟩ := hstep
   obtain ⟨Ψb, hΨbs, hΨbt⟩ := hcore ((T₀ + T₁) / 2) (by linarith)
-  refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+  refine (Filter.eventually_atTop_add_nat_iff (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
     ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
-      Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) ?_
+      Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) i₀).mp ?_
   filter_upwards [hfin] with k hk
   intro ρ hρ
   obtain ⟨Ψ, hΨs, hΨt⟩ := hk ρ hρ ((T₀ + T₁) / 2) ⟨by linarith, by linarith⟩

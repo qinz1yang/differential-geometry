@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationNumerics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -196,12 +197,12 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation_without_protected_co
           (ρs (m + N) (t (m + N)) ^ 2)⁻¹))⁻¹ ^ 2)⁻¹) (t (m + N))
       rw [hmax]
       exact h) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n =>
+  exact ⟨Q, hQ, (Filter.eventually_atTop_add_nat_iff (P := fun n =>
     ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
         (yG n)
         (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
       ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
-        Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) N hev⟩
+        Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) N).mp hev⟩
 
 end ObservedHistory
 

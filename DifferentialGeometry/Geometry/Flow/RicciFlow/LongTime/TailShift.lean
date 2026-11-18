@@ -65,13 +65,13 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
   obtain ⟨Cst, hsurv, hext⟩ := h
   refine ⟨Cst, fun A T Q hA hT hQ hCQ => ?_, fun σs hσs Tstar M hTs hM hDE hcur => ?_⟩
   · obtain ⟨Kc, hKc, hev⟩ := hsurv A T Q hA hT hQ hCQ
-    exact ⟨Kc, hKc, eventually_atTop_of_eventually_add_nat (P := fun n =>
+    exact ⟨Kc, hKc, (Filter.eventually_atTop_add_nat_iff (P := fun n =>
       (∀ z ∈ riemannianBallOf ((K n).toHistory.stageMetric
           ((K n).toHistory.activeStage (σ n)) (σ n)) (yK n) (A / Real.sqrt (R n)),
         metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
           z ≤ Q * R n) →
       (K n).toHistory.isTracedRegion (σ n) (yK n) (A / Real.sqrt (R n)) (T / R n) (Kc * R n))
-      N hev⟩
+      N).mp hev⟩
   · have hge : ∀ i, N ≤ σs (i + N) := fun i => le_trans (Nat.le_add_left N i) (hσs.id_le (i + N))
     obtain ⟨σs', hσs'⟩ : ∃ f : ℕ → ℕ, ∀ i, f i = σs (i + N) - N := ⟨_, fun _ => rfl⟩
     have hidx : ∀ i, σs' i + N = σs (i + N) := fun i => by
@@ -124,9 +124,9 @@ theorem j10Blk_of_shift {K : ℕ → RetainedCoreHistory.{u}}
     intro A hA
     obtain ⟨Kc, hKc, hev⟩ := hfin A hA
     refine ⟨Kc, hKc, ?_⟩
-    refine eventually_atTop_of_eventually_add_nat (P := fun i => (K (σs i)).toHistory.isTracedRegion (σ (σs i))
+    refine (Filter.eventually_atTop_add_nat_iff (P := fun i => (K (σs i)).toHistory.isTracedRegion (σ (σs i))
       (yK (σs i)) (A / Real.sqrt (R (σs i)))
-      ((Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) / R (σs i)) (Kc * R (σs i))) N ?_
+      ((Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1))) / R (σs i)) (Kc * R (σs i))) N).mp ?_
     exact hev.mono fun i hi => keyT A _ Kc _ _ (hidx i) hi
 
 def pointwiseCapWindowAvoidanceResidual (K : ℕ → RetainedCoreHistory.{u})

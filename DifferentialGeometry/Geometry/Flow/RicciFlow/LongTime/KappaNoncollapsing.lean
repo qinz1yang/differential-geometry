@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -111,7 +112,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.e
   have hA0 : (0 : ℝ) < A := lt_trans zero_lt_one hA
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (add_pos hA0 (by norm_num))
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
+  have hprep : ∀ᶠ n : ℕ in atTop, _ := (Filter.eventually_nat_add_one_ge Tf).mono fun n hn =>
     DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) hA0
       (hn.trans (hk n)) (h2r n) (hvolo n)
       ((le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)) (hRρ n)

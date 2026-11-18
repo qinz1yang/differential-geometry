@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -147,14 +148,14 @@ theorem local_volume_lower_bound_of_fresh_kappa_seed {P : OrientedThreeStage.{u}
     intro A' hA'
     obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh A' hA'
     refine ⟨κ, hκ, fun n => Tf / c n, ?_, ?_⟩
-    · filter_upwards [RetainedCoreHistory.eventually_nat_add_one_ge Tf] with n hn
+    · filter_upwards [Filter.eventually_nat_add_one_ge Tf] with n hn
       have hTf : Tf ≤ (Tno n : ℝ) := hn.trans (hk n)
       change Tf / c n ≤ ((Tno n : ℝ) / c n)
       exact div_le_div_of_nonneg_right hTf (hc n).le
     · intro n
       exact DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc n
   obtain ⟨-, -, Tf, -⟩ := hfresh (A + 3) (by linarith)
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
+  have hprep : ∀ᶠ n : ℕ in atTop, _ := (Filter.eventually_nat_add_one_ge Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
@@ -300,7 +301,7 @@ theorem local_volume_lower_bound_including_horizon_of_fresh_kappa_seed {P : Orie
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
   obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
   have hsupK := DifferentialGeometry.RicciFlow.LongTime.fresh_rescale_adapter hsup ind c hc
-  have hprep : ∀ᶠ n : ℕ in atTop, _ := (RetainedCoreHistory.eventually_nat_add_one_ge Tf).mono fun n hn =>
+  have hprep : ∀ᶠ n : ℕ in atTop, _ := (Filter.eventually_nat_add_one_ge Tf).mono fun n hn =>
     _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.freshK_prep hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
       (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)

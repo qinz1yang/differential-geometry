@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionOrCapWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -23,16 +24,9 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem eventually_nat_add_one_ge (c : ℝ) :
-    ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := by
-  obtain ⟨N, hN⟩ := exists_nat_ge c
-  filter_upwards [eventually_ge_atTop N] with n hn
-  have : (N : ℝ) ≤ n := by exact_mod_cast hn
-  linarith
-
 private theorem eventually_one_div_nat_add_one_le {c : ℝ} (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ c := by
-  filter_upwards [eventually_nat_add_one_ge (1 / c)] with n hn
+  filter_upwards [Filter.eventually_nat_add_one_ge (1 / c)] with n hn
   rw [div_le_iff₀ (by positivity)]
   rw [div_le_iff₀ hc] at hn
   linarith
@@ -77,9 +71,9 @@ private theorem exists_birth_persistence_inputs_eventually
     exact ⟨(hHI _ I).1 x, (hHI _ I).2 x⟩
   intro Rw ζ₀ δ₀ Cbirth m₀ hζ₀ hδ₀ hC
   filter_upwards [eventually_one_div_nat_add_one_le hδ₀,
-    eventually_one_div_nat_add_one_le hζ₀, eventually_nat_add_one_ge Rw,
-    eventually_ge_atTop m₀, eventually_nat_add_one_ge (1 / Cbirth),
-    eventually_nat_add_one_ge (1 / a₀)] with n hδ hζ hR hm hCb ha
+    eventually_one_div_nat_add_one_le hζ₀, Filter.eventually_nat_add_one_ge Rw,
+    eventually_ge_atTop m₀, Filter.eventually_nat_add_one_ge (1 / Cbirth),
+    Filter.eventually_nat_add_one_ge (1 / a₀)] with n hδ hζ hR hm hCb ha
   obtain ⟨hacc, hD, hrad, hord, hdel⟩ := hpar n
   have hq0 : 0 < q n := lt_of_lt_of_le (by positivity) (hq n)
   refine ⟨hdel.trans hδ, hR.trans (hD.trans hrad), le_trans hm (by omega), hacc.trans hζ,
@@ -156,8 +150,8 @@ theorem eventually_scalar_le_on_normalized_ball_at_birth (A : ℝ) (hA : 0 < A) 
     (Real.tendsto_sqrt_atTop.comp hRlim).const_mul_atTop hρ
   refine ⟨Q, hQ, ?_⟩
   filter_upwards [hRlim.eventually_ge_atTop Λ, hRt.eventually_ge_atTop Λ,
-    hRsq.eventually_ge_atTop Λ, eventually_nat_add_one_ge Rrad,
-    eventually_nat_add_one_ge Dcap, eventually_one_div_nat_add_one_le hζ₀]
+    hRsq.eventually_ge_atTop Λ, Filter.eventually_nat_add_one_ge Rrad,
+    Filter.eventually_nat_add_one_ge Dcap, eventually_one_div_nat_add_one_le hζ₀]
     with n hRn hRtn hρn hRrad hDcap hacc
   have hmetric : (H n).toHistory.stageMetric ((H n).toHistory.activeStage (t n)) (t n) =
       (H n).initialMetric ((H n).toHistory.activeStage (t n)) := by
@@ -249,7 +243,7 @@ theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_on_ball
     linarith [hθcap n]
   refine ⟨8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * Q, by positivity, ?_⟩
   filter_upwards [hev Rrad ζ₀ δ₀ Cbirth m₀ hζ₀ hδ₀ hCb,
-    eventually_nat_add_one_ge Dcap, hθev, hRt.eventually_ge_atTop T]
+    Filter.eventually_nat_add_one_ge Dcap, hθev, hRt.eventually_ge_atTop T]
     with n hn hDn hθn hRtn hball
   obtain ⟨hδn, hRn, hmn, hζn, hbirthscale⟩ := hn
   have hR0 : 0 < R n := birth_scalar_pos n (hq n)

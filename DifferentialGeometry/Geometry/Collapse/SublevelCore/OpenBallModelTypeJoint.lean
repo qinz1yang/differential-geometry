@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+public import DifferentialGeometry.Topology.Filter.AtTop
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -129,9 +130,9 @@ theorem exists_scale_eventually_open_ball_model_type_joint {mdim : ℕ}
       rw [hp, hr] at h
       linarith
     refine ⟨10 * D + 1, by positivity, fun R hR => ?_⟩
-    refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+    refine (Filter.eventually_atTop_add_nat_iff (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
-        Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) ?_
+        Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) i₀).mp ?_
     filter_upwards [hupk] with k hk
     intro ρ hρ
     have : Nonempty N := ⟨n⟩

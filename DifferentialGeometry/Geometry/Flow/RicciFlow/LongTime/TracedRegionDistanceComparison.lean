@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -170,7 +171,7 @@ theorem neckScale_gt_two_mul_max_of_smallNominalRadius {K : ℕ → RetainedCore
     (htime.and (hRpos.and hsel4)))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   intro T hT C hC
-  refine DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat N ?_
+  refine (Filter.eventually_atTop_add_nat_iff N).mp ?_
   exact neck_scale_separation_of_small_at_terminal_time (K := fun n => K (n + N)) (j := fun n => j (n + N))
     (T₀ := fun n => T₀ (n + N)) (p := fun n => p (n + N)) (fun n => recordsK (n + N))
     (s := fun n => s (n + N)) (t := fun n => t (n + N)) (Tn := fun n => Tn (n + N))

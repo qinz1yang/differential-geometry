@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalRadiusSeparatedIncomingSlabScalarComparison
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -559,12 +560,12 @@ theorem incomingBall_scalarComparison_of_parabolicNoncollapsing_noCapWindow_and_
           (ρs (m + N) (t (m + N)) ^ 2)⁻¹))⁻¹ ^ 2)⁻¹) (t (m + N))
       rw [hmax]
       exact h) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := fun n =>
+  exact ⟨Q, hQ, (Filter.eventually_atTop_add_nat_iff (P := fun n =>
     ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n))
         (yG n)
         (A / Real.sqrt ((G n).flow.scalar (t n) (yG n))),
       (G n).flow.scalar (t n) z ≤
-        Q * (G n).flow.scalar (t n) (yG n)) N hev⟩
+        Q * (G n).flow.scalar (t n) (yG n)) N).mp hev⟩
 
 end ObservedHistory
 

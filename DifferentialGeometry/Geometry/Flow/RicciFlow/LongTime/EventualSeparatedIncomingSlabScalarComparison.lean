@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparationConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparatedIncomingSlabScalarComparison
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -193,12 +194,12 @@ theorem incoming_slab_scalar_comparison_of_fresh_separation
     fun T hT => hsh.eventually (hwinF T hT)) (hgate := hsh.eventually hgate) (hsepT := fun m i hi
     b hl hage => (hN (m + N) (Nat.le_add_left N m) i hi b hl hage).1) (hsep4 := fun m i hi b hl
     hage => (hN (m + N) (Nat.le_add_left N m) i hi b hl hage).2) A hA
-  exact ⟨Q, hQ, DifferentialGeometry.Geometry.Collapse.eventually_atTop_of_eventually_add_nat (P := (fun n =>
+  exact ⟨Q, hQ, (Filter.eventually_atTop_add_nat_iff (P := (fun n =>
         ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n))
             (yG n)
             (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
           ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
-            Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) N hev⟩
+            Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) N).mp hev⟩
 
 theorem incoming_slab_scalar_comparison_of_fresh_separation_with_small_scalar_relative_to_neck
     {ε C1' C2' : ℝ} {Ctime' : ℝ≥0} (hεcone : ε ≤ coneAccuracy) (hC20 : 0 ≤ C2')

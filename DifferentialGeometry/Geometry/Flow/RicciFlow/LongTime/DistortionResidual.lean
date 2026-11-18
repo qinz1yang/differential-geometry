@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
 public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -102,6 +103,6 @@ theorem hdistQ_of_traced_sep {K : ℕ → RetainedCoreHistory.{u}}
     (fun T' _ => (tendsto_add_atTop_nat N).eventually (hT₀ T')) id strictMono_id D T Kc hD hT
     hKc (by rw [hmap]; exact (tendsto_add_atTop_nat N).eventually htrDT)
   rw [hmap] at key
-  exact Geometry.Collapse.eventually_atTop_of_eventually_add_nat N key
+  exact (Filter.eventually_atTop_add_nat_iff N).mp key
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

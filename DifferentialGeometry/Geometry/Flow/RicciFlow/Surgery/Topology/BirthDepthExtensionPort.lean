@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthWindowAnchorBoundPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
+public import DifferentialGeometry.Topology.Filter.AtTop
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (RetainedCoreHistory.exists_birth_persistence_inputs_eventually RetainedCoreHistory.eventually_one_div_nat_add_one_le)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (eventually_nat_add_one_ge)
 
 universe u
 
@@ -95,7 +95,7 @@ private theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_along_tra
     linarith [hθcap n]
   refine ⟨8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * Q, by positivity, ?_⟩
   filter_upwards [hev Rrad ζ₀ δ₀ Cbirth m₀ hζ₀ hδ₀ hCb,
-    RetainedCoreHistory.eventually_nat_add_one_ge Dcap, hθev] with n hn hDn hθn
+    Filter.eventually_nat_add_one_ge Dcap, hθev] with n hn hDn hθn
   obtain ⟨hδn, hRn, hmn, hζn, hbirthscale⟩ := hn
   intro uu huu hscal
   have hR0 : 0 < R n := (lt_of_lt_of_le (by positivity) (hq n).1).trans (hq n).2
