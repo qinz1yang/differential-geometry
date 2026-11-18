@@ -22,10 +22,10 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1bT : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance BallNeckReparameterization.ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_ASML1bT : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance BallNeckReparameterization.ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
 theorem inner_stereoNorth_symm_south (x : EuclideanSpace ℝ (Fin 2)) :

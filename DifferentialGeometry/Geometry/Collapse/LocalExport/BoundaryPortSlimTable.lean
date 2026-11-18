@@ -30,7 +30,7 @@ section GenericAxis
 
 variable {τ : Type*} [Fintype τ]
 
-def blockAxisCLM_BPS (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
+def blockAxisCLM (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun z => (z t).fst 0
       map_add' := fun z w => by simp
@@ -41,11 +41,11 @@ def blockAxisCLM_BPS (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :
           _ ≤ ‖z‖ := PiLp.norm_apply_le _ _)
 
 theorem block_axis_clm_apply (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
-    blockAxisCLM_BPS t z = (z t).fst 0 :=
+    blockAxisCLM t z = (z t).fst 0 :=
   rfl
 
 theorem norm_block_axis_clm_apply_le (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
-    ‖blockAxisCLM_BPS t z‖ ≤ ‖z‖ := by
+    ‖blockAxisCLM t z‖ ≤ ‖z‖ := by
   rw [block_axis_clm_apply]
   calc ‖(z t).fst 0‖ ≤ ‖(z t).fst‖ := PiLp.norm_apply_le _ 0
     _ ≤ ‖z t‖ := WithLp.norm_fst_le _ _
@@ -98,13 +98,13 @@ def slimStageOwn (a : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag => ℝ
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.slim.centres then
-    blockAxisCLM_BPS (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩)) else 0
+    blockAxisCLM (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩)) else 0
 
 theorem slimStageOwn_of_mem {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.slim.centres)) :
-    S.slimStageOwn a = blockAxisCLM_BPS (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩)) := by
+    S.slimStageOwn a = blockAxisCLM (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩)) := by
   unfold slimStageOwn
   rw [dite_eq_left ha]
 

@@ -724,18 +724,18 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
     (i : ℕ) (ΛB : ℝ)
     (hBsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-        ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2)
+        ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2)
     (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + i) x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
           (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-          (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+          (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤
       10 * ΛB ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by
   rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 3 1 (2 + i)
     (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-    (cometricDoubleTraceCastG0 (I := I) g₀ g₁) x]
+    (cometricDoubleTraceCast (I := I) g₀ g₁) x]
   refine le_trans (riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g₀ 3 1 (2 + i) x _ _) ?_
   have h1 :
@@ -749,7 +749,7 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
       (I := I) (M := M) g₀ g₁ P htie i x
   have h2 :
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-          ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤
+          ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤
         ΛB ^ 2 :=
     hBsup x
   calc
@@ -757,7 +757,7 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
           ((iteratedCovGrad (I := I) g₀ 1 2 i
             (raisedKoszul (I := I) g₀ g₁)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-          ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x)
+          ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x)
       ≤ (10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0
           (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x)) *
@@ -781,10 +781,10 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_normSq_le
     (i : ℕ) (ΛB : ℝ)
     (hBsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-        ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2) :
+        ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2) :
     ‖ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
         (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
+        (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2 ≤
       10 * ΛB ^ 2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
   have hpt := ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
     (I := I) (M := M) g₀ g₁ P htie i ΛB hBsup
@@ -800,7 +800,7 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_normSq_le
     (I := I) (M := M) g₀ 3 (2 + i)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
       (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁))
+      (cometricDoubleTraceCast (I := I) g₀ g₁))
     _ hF_int hpt
   refine le_trans key ?_
   rw [MeasureTheory.integral_const_mul]
@@ -1093,7 +1093,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
   obtain ⟨hAsup, hAsum⟩ := hAfeed g₁ P hδ_le hδ htie hPball
   obtain ⟨hBsup, hBsum⟩ := hBfeed g₁ P hδ_le hδ htie hPball
   set K1 : SmoothCcTensor g₀ 1 2 := raisedKoszul (I := I) g₀ g₁ with hK1_def
-  set W1 : SmoothCcTensor g₀ 3 1 := cometricDoubleTraceCastG0 (I := I) g₀ g₁ with hW1_def
+  set W1 : SmoothCcTensor g₀ 3 1 := cometricDoubleTraceCast (I := I) g₀ g₁ with hW1_def
   have hP2sup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 2) x
         ((iteratedCovGrad (I := I) g₀ 0 2 2 P).toSection x) ≤

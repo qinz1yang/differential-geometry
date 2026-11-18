@@ -57,10 +57,10 @@ private theorem cometricCastG0_sup_and_jetL2_bound
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-            ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ Λ ^ 2) ∧
+            ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤ Λ ^ 2) ∧
         ∀ (i : ℕ), i ≤ a + 1 →
           ∑ l ∈ Finset.range (i + 1),
-              ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤ F
+              ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2 ≤ F
                 i := by
   classical
   set Φ : SmoothCcTensor g₀ 3 1 := cometricDoubleTraceField (I := I) g₀ 1 with hΦ_def
@@ -124,7 +124,7 @@ private theorem cometricCastG0_sup_and_jetL2_bound
       set W : SmoothCcTensor g₀ 3 3 :=
         endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
         with hW_def
-      have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
+      have hid : cometricDoubleTraceCast (I := I) g₀ g₁ =
           Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
         have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
         rw [← hΦ_def, ← hW_def] at h
@@ -296,12 +296,12 @@ private theorem cometricCastG0_sup_and_jetL2_bound
       refine ⟨fun x => (hem.false x).elim, ?_⟩
       intro i hi
       have hz : ∀ l : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ = 0 := by
+          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ = 0 := by
         intro l
         rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
           MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
       have hsum0 : (∑ l ∈ Finset.range (i + 1),
-          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2) =
+          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2) =
             0 := by
         apply Finset.sum_eq_zero
         intro l _
@@ -878,7 +878,7 @@ private theorem cometricCastG0_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothR
         ∀ n : ℕ, n ≤ 1 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x
             ((iteratedCovGrad (I := I) g₀ 3 1 n
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤ Λ n := by
+              (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤ Λ n := by
   classical
   obtain ⟨C_base, hC_base_nn, hC_base⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
@@ -947,13 +947,13 @@ private theorem cometricCastG0_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothR
           refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg fr)
           rw [hGw_def]
           exact mul_le_mul_of_nonneg_left hgrid (hC_base_nn l)
-  have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
+  have hid : cometricDoubleTraceCast (I := I) g₀ g₁ =
       Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W33 := by
     have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
     rw [← hΦ_def, ← hW33_def] at h
     exact h
   have hsplit : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x
-      ((iteratedCovGrad (I := I) g₀ 3 1 n (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+      ((iteratedCovGrad (I := I) g₀ 3 1 n (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤
       2 * riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x
           ((iteratedCovGrad (I := I) g₀ 3 1 n Φ).toSection x)
         + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x
@@ -1075,20 +1075,20 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
   obtain ⟨hCsup, hCsum⟩ := hCgen g₁ P hδ_le hδ htie hPball
   obtain ⟨hXlow, hXsum⟩ := hXgen g₁ P htie hδ_le hδ0 hδ hPball
   have hform : deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg =
-      operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+      operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁)
         (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) := rfl
   refine ⟨?_, ?_⟩
   · intro n hn x
     rw [hform]
     refine le_trans (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
       (M := M) g₀ 3 1
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+      (cometricDoubleTraceCast (I := I) g₀ g₁)
         (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) n x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) n)
     have hkn : ∀ i' ∈ Finset.range (n + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i') x
             ((iteratedCovGrad (I := I) g₀ 3 1 i'
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)
+              (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x)
           * ∑ l ∈ Finset.range (n + 1 - i'),
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
                 ((iteratedCovGrad (I := I) g₀ 0 3 l
@@ -1125,20 +1125,20 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
         rw [Real.sq_sqrt (hΛX_nn 0)]
         have h := hXlow 0 (by omega) x
         simpa only [iteratedCovGrad_zero] using h
-      obtain ⟨hgrid_int, hgrid_bound⟩ := hCT q (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+      obtain ⟨hgrid_int, hgrid_bound⟩ := hCT q (cometricDoubleTraceCast (I := I) g₀ g₁)
         (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) ΛCsup (Real.sqrt (ΛX 0)) hΛCsup_nn
         (Real.sqrt_nonneg _) hCsup hX0
       rw [hform]
       have hkey := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀
         0 (1 + q)
         (iteratedCovGrad (I := I) g₀ 0 1 q
-          (operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+          (operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁)
             (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)))
         (fun x => diagonalGridGrowthFactor (E := E) q *
           ∑ n ∈ Finset.range (q + 1),
             riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + n) x
                 ((iteratedCovGrad (I := I) g₀ 3 1 n
-                  (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)
+                  (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x)
               * ∑ l ∈ Finset.range (q + 1 - n),
                   riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
                     ((iteratedCovGrad (I := I) g₀ 0 3 l
@@ -1146,7 +1146,7 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
         (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) q))
         (fun x => DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
           (M := M) g₀ 3 1
-          (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+          (cometricDoubleTraceCast (I := I) g₀ g₁)
             (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) q x)
       refine le_trans hkey ?_
       rw [MeasureTheory.integral_const_mul]
@@ -1156,7 +1156,7 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
       have h1 : (Real.sqrt (ΛX 0)) ^ 2 = ΛX 0 := Real.sq_sqrt (hΛX_nn 0)
       rw [h1]
       have e1 : ΛX 0 * (∑ n ∈ Finset.range (q + 1),
-          ‖iteratedCovGrad (I := I) g₀ 3 1 n (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2) ≤
+          ‖iteratedCovGrad (I := I) g₀ 3 1 n (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2) ≤
           ΛX 0 * FC q := mul_le_mul_of_nonneg_left (hCsum q hq_le) (hΛX_nn 0)
       have e2 : ΛCsup ^ 2 * (∑ l ∈ Finset.range (q + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 3 l (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)‖ ^
@@ -2134,7 +2134,7 @@ private theorem wOmega_L2_topsep
   obtain ⟨hCsup, hCsum⟩ := hCgen g₁ P hδ_le hδ htie hPball
   obtain ⟨hXlow, hXsum⟩ := hXgen g₁ P htie hδ_le hδ0 hδ hPball
   have hc0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-      ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ ΛClow 0 := by
+      ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤ ΛClow 0 := by
     intro x
     have h := hClow g₁ P htie hδ_le hδ0 hδ hPball 0 (by norm_num) x
     simpa only [iteratedCovGrad_zero] using h
@@ -2152,17 +2152,17 @@ private theorem wOmega_L2_topsep
       (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ 0 (3 + n)
       (iteratedCovGrad (I := I) g₀ 0 3 n (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg))
-  obtain ⟨htri_int, htri_bd⟩ := hCT n (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+  obtain ⟨htri_int, htri_bd⟩ := hCT n (cometricDoubleTraceCast (I := I) g₀ g₁)
     (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) ΛCsup (Real.sqrt (ΛX 0)) hΛCsup_nn
       (Real.sqrt_nonneg _)
     hCsup hX0
   have hwform : deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+      ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁)
         (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) := by
     rw [show deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg =
-        operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+        operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁)
           (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) from rfl]
-    exact (operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+    exact (operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁)
       (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)).symm
   have hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + n) x
@@ -2174,7 +2174,7 @@ private theorem wOmega_L2_topsep
           + (2 * ((n : ℝ) * diagonalGridGrowthFactor (E := E) n)) *
             ∑ i ∈ Finset.range (n + 1),
               riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
-                  ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCastG0
+                  ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCast
                     (I := I) g₀ g₁)).toSection x)
                 * ∑ l ∈ Finset.range (n + 1 - i),
                     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
@@ -2182,19 +2182,19 @@ private theorem wOmega_L2_topsep
                         (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)).toSection x) := by
     intro x
     rw [hwform, iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (I := I) (M := M) g₀ 0 3 1
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁) (connectionDifferenceLoweredCcDiff (I := I)
+      (cometricDoubleTraceCast (I := I) g₀ g₁) (connectionDifferenceLoweredCcDiff (I := I)
         (M := M) g₀ g₁ g_bg) n]
     refine le_trans (riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 (1 + n) x _ _) ?_
     have hcorner : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + n) x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 (3 + n) (1 + n)
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁) n n)
+          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁) n n)
           (iteratedCovGrad (I := I) g₀ 0 3 n
             (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤
         ΛClow 0 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
           ((iteratedCovGrad (I := I) g₀ 0 3 n (connectionDifferenceLoweredCcDiff (I := I)
             (M := M) g₀ g₁ g_bg)).toSection x) := by
       refine le_trans (riemannianFiberNormSq_operatorFieldComposition_operatorFieldApplicationLeibnizPsi_diag_le (I := I) (M := M) g₀ 0 3 1
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁) n
+        (cometricDoubleTraceCast (I := I) g₀ g₁) n
         (iteratedCovGrad (I := I) g₀ 0 3 n (connectionDifferenceLoweredCcDiff (I := I)
           (M := M) g₀ g₁ g_bg)) x) ?_
       exact mul_le_mul_of_nonneg_right (hc0 x)
@@ -2202,28 +2202,28 @@ private theorem wOmega_L2_topsep
     have hlower : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + n) x
         ((∑ k ∈ Finset.range n,
           ccOperatorFieldComp (I := I) (M := M) g₀ 0 (3 + k) (1 + n)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCastG0
+            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 3 1 (cometricDoubleTraceCast
               (I := I) g₀ g₁) n k)
             (iteratedCovGrad (I := I) g₀ 0 3 k
               (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤
         ((n : ℝ) * diagonalGridGrowthFactor (E := E) n) *
           ∑ i ∈ Finset.range (n + 1),
             riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
-                ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCastG0
+                ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCast
                   (I := I) g₀ g₁)).toSection x)
               * ∑ l ∈ Finset.range (n + 1 - i),
                   riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
                     ((iteratedCovGrad (I := I) g₀ 0 3 l
                       (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)).toSection x) := by
       refine le_trans (riemannianFiberNormSq_operatorFieldComposition_argLower_le (I := I) (M := M) g₀ 0 3 1
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁) (connectionDifferenceLoweredCcDiff (I := I)
+        (cometricDoubleTraceCast (I := I) g₀ g₁) (connectionDifferenceLoweredCcDiff (I := I)
           (M := M) g₀ g₁ g_bg) n x) ?_
       refine mul_le_mul_of_nonneg_left ?_
         (mul_nonneg (Nat.cast_nonneg n) (operatorFieldApplicationGdiag_nonneg (E := E) n))
       exact sum_antidiagonal_mul_le_triangular_sum
         (fun i => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
           ((iteratedCovGrad (I := I) g₀ 3 1 i
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x))
+            (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x))
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 3 l
             (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)).toSection x))
@@ -2241,7 +2241,7 @@ private theorem wOmega_L2_topsep
         + (2 * ((n : ℝ) * diagonalGridGrowthFactor (E := E) n)) *
           ∑ i ∈ Finset.range (n + 1),
             riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
-                ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCastG0
+                ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCast
                   (I := I) g₀ g₁)).toSection x)
               * ∑ l ∈ Finset.range (n + 1 - i),
                   riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
@@ -2263,7 +2263,7 @@ private theorem wOmega_L2_topsep
   rw [hwxi_eq] at hbridge
   have hgrid_ballU : (∫ x, (∑ i ∈ Finset.range (n + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
-            ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCastG0
+            ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCast
               (I := I) g₀ g₁)).toSection x)
           * ∑ l ∈ Finset.range (n + 1 - i),
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
@@ -2275,7 +2275,7 @@ private theorem wOmega_L2_topsep
     refine mul_le_mul_of_nonneg_left ?_ (hCT_nn n)
     rw [Real.sq_sqrt (hΛX_nn 0)]
     have e1 : ΛX 0 * (∑ i ∈ Finset.range (n + 1),
-        ‖iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2) ≤
+        ‖iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2) ≤
         ΛX 0 * FC n := mul_le_mul_of_nonneg_left (hCsum n hn) (hΛX_nn 0)
     have e2 : ΛCsup ^ 2 * (∑ l ∈ Finset.range (n + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 3 l (connectionDifferenceLoweredCcDiff (I := I)
@@ -2294,7 +2294,7 @@ private theorem wOmega_L2_topsep
   have hc2 : (2 * ((n : ℝ) * diagonalGridGrowthFactor (E := E) n)) *
         (∫ x, (∑ i ∈ Finset.range (n + 1),
           riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
-              ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCastG0
+              ((iteratedCovGrad (I := I) g₀ 3 1 i (cometricDoubleTraceCast
                 (I := I) g₀ g₁)).toSection x)
             * ∑ l ∈ Finset.range (n + 1 - i),
                 riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x

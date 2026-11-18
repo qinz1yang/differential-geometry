@@ -1118,7 +1118,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
   exact (grid_rs_bound (I := I) (M := M) g r₁ r₂ s₁ s₂ k).2
     S T ΛS ΛT hΛS hΛT hSsup hTsup
 
-noncomputable def cometricDoubleTraceCastG0 (g₀ g₁ : SmoothRiemannianMetric I M) :
+noncomputable def cometricDoubleTraceCast (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 3 1 where
   toSection :=
     (DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
@@ -1129,7 +1129,7 @@ noncomputable def cometricDoubleTraceCastG0 (g₀ g₁ : SmoothRiemannianMetric 
 
 abbrev cometricCastG0 (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 3 1 :=
-  cometricDoubleTraceCastG0 (I := I) g₀ g₁
+  cometricDoubleTraceCast (I := I) g₀ g₁
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1139,7 +1139,7 @@ theorem ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceC
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciFirstOrderKoszulCoeff
         (I := I) g₀ g₁ =
       ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁) := by
+        (cometricDoubleTraceCast (I := I) g₀ g₁) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -1347,11 +1347,11 @@ omit [I.Boundaryless] in
 private lemma cometricCastG0_sub_doubleTrace_clm
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀
+        (cometricDoubleTraceCast (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀
           1).toSection x) =
       cometricDoubleTraceFib (I := I) g₁ 1 x - cometricDoubleTraceFib (I := I) g₀ 1 x := by
   rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-  have hcast : (cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x
+  have hcast : (cometricDoubleTraceCast (I := I) g₀ g₁).toSection x
       = (cometricDoubleTraceField (I := I) g₁ 1).toSection x := rfl
   rw [hcast, cometricDoubleTraceField_toSection, cometricDoubleTraceField_toSection]
 
@@ -1359,14 +1359,14 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 omit [I.Boundaryless] in
 theorem cometricDoubleTraceCast_eq_add_operatorFieldComp
     (g₀ g₁ : SmoothRiemannianMetric I M) :
-    cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
+    cometricDoubleTraceCast (I := I) g₀ g₁ =
       cometricDoubleTraceField (I := I) g₀ 1 +
         ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1
           (cometricDoubleTraceField (I := I) g₀ 1)
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) := by
   classical
-  have hsub : cometricDoubleTraceCastG0 (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀ 1 =
+  have hsub : cometricDoubleTraceCast (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀ 1 =
       ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1
         (cometricDoubleTraceField (I := I) g₀ 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
@@ -1378,7 +1378,7 @@ theorem cometricDoubleTraceCast_eq_add_operatorFieldComp
     apply Tensor0SSpace.toModel_injective
     refine ContinuousMultilinearMap.ext (fun m => ?_)
     beta_reduce
-    have hL : ((cometricDoubleTraceCastG0 (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀ 1).toSection x) w =
+    have hL : ((cometricDoubleTraceCast (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀ 1).toSection x) w =
         ((cometricDoubleTraceFib (I := I) g₁ 1 x - cometricDoubleTraceFib (I := I) g₀ 1 x) w) :=
       congrArg (fun L : Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x => L w)
         (cometricCastG0_sub_doubleTrace_clm (I := I) g₀ g₁ x)
@@ -1407,10 +1407,10 @@ theorem cometricDoubleTraceField_order0sup_jetL2_ballUniform
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-            ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ Λ ^ 2) ∧
+            ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤ Λ ^ 2) ∧
         ∀ (i : ℕ), i ≤ a →
           ∑ l ∈ Finset.range (i + 1),
-              ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤ F
+              ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2 ≤ F
                 i := by
   classical
   set Φ : SmoothCcTensor g₀ 3 1 := cometricDoubleTraceField (I := I) g₀ 1 with hΦ_def
@@ -1474,7 +1474,7 @@ theorem cometricDoubleTraceField_order0sup_jetL2_ballUniform
       set W : SmoothCcTensor g₀ 3 3 :=
         endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
         with hW_def
-      have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ =
+      have hid : cometricDoubleTraceCast (I := I) g₀ g₁ =
           Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W := by
         have h := cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
         rw [← hΦ_def, ← hW_def] at h
@@ -1646,12 +1646,12 @@ theorem cometricDoubleTraceField_order0sup_jetL2_ballUniform
       refine ⟨fun x => (hem.false x).elim, ?_⟩
       intro i hi
       have hz : ∀ l : ℕ,
-          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ = 0 := by
+          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ = 0 := by
         intro l
         rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
           MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
       have hsum0 : (∑ l ∈ Finset.range (i + 1),
-          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2) =
+          ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2) =
             0 := by
         apply Finset.sum_eq_zero
         intro l _
@@ -1694,14 +1694,14 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_ballUniform
   obtain ⟨hgrid_int, hgrid_bound⟩ :=
     (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
       (I := I) (M := M) g₀ 1 3 2 1 i).choose_spec.2
-      (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) ΛA ΛB hΛA hΛB hΦsup
+      (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCast (I := I) g₀ g₁) ΛA ΛB hΛA hΛB hΦsup
         hWsup
   rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast (I := I) (M := M)
     g₀ g₁]
   have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 3 (2 + i)
     (iteratedCovGrad (I := I) g₀ 3 2 i
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁)))
+        (cometricDoubleTraceCast (I := I) g₀ g₁)))
     (fun x => diagonalGridGrowthFactor (E := E) i *
       ∑ n ∈ Finset.range (i + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
@@ -1709,12 +1709,12 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_ballUniform
           * ∑ l ∈ Finset.range (i + 1 - n),
               riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + l) x
                 ((iteratedCovGrad (I := I) g₀ 3 1 l
-                  (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x))
+                  (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x))
     (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) i))
     (fun x =>
       riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀
-      i 3 1 2 (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) x)
+      i 3 1 2 (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCast (I := I) g₀ g₁) x)
   refine le_trans key ?_
   rw [MeasureTheory.integral_const_mul]
   have hAnn : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
@@ -1729,7 +1729,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_ballUniform
               * ∑ l ∈ Finset.range (i + 1 - n),
                   riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + l) x
                     ((iteratedCovGrad (I := I) g₀ 3 1 l
-                      (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x))
+                      (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x))
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)
       ≤ diagonalGridGrowthFactor (E := E) i *
           ((exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
@@ -1737,7 +1737,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_ballUniform
             (ΛB ^ 2 * ∑ n ∈ Finset.range (i + 1),
                 ‖iteratedCovGrad (I := I) g₀ 1 2 n (raisedKoszul (I := I) g₀ g₁)‖ ^ 2
               + ΛA ^ 2 * ∑ l ∈ Finset.range (i + 1),
-                ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^
+                ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^
                   2)) :=
         mul_le_mul_of_nonneg_left hgrid_bound hAnn
     _ ≤ diagonalGridGrowthFactor (E := E) i *

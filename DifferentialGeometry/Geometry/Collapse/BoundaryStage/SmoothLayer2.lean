@@ -605,7 +605,7 @@ theorem boundary_rows_of_decomposition74b_of_assembler
     X.stages.circle_range (remB := dec.slim.remainder) X.stages.cut_C₁
     (by rw [X.stages.cut_C₁]; exact hsat)
   have hM1 : zeroCuspComplement X.zc.zero X.zc.cusp = C.zeroDomainCuspCoreInteriorComplement :=
-    regionM1_eq X.zc
+    zeroCuspComplement_eq X.zc
   have hS : X.stages.cut.slimSet = dec.slim.piece :=
     BoundaryStageChainWithBounds.cut_slimSet_eq X.stages
   have hE : X.stages.cut.edgeSet = dec.slim.edgePiece :=
@@ -622,7 +622,7 @@ variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ
 
 namespace BoundaryStageSlot
 
-theorem stage_step_iso_V3_BGR (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+theorem boundaryBlockCLM_adjust_eq_zero_of_eq_zero (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
     (hcusp : ∀ (r : ℝ), 0 < r →
       1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -704,7 +704,7 @@ theorem adjustment_step (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
       (20 * rd < Bscale.rho p → boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i z = 0 →
         boundaryBlockCLM (M := M) (Bscale := Bscale) (F := F) i (Φ.adjust st sl.map z) = 0) :=
   ⟨stage_value (DP := DP) sl hΞ hsg hψ p z hloc hz,
-    stage_step_iso_V3_BGR (DP := DP) hmap hcusp sl hΞ hsg hSgΞ hψ hrd hprem hΛ hΔ hΛΔ i p z
+    boundaryBlockCLM_adjust_eq_zero_of_eq_zero (DP := DP) hmap hcusp sl hΞ hsg hSgΞ hψ hrd hprem hΛ hΔ hΛΔ i p z
       hloc hz⟩
 
 end BoundaryStageSlot

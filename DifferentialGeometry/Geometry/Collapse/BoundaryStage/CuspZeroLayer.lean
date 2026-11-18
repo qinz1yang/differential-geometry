@@ -226,7 +226,7 @@ theorem g₁_error_lt_of_augmentedPlane (C : Chain DP.toAugmentedData Kj Ξ Sg e
   · obtain ⟨q, rfl, hq⟩ := interior_of_cutoff_zero C hmap hcore hz
     have hx : Φ.stageProj 0 (Φ.stageMap q.val) ∈ Φ.stageCloud 0 := ⟨q, hq, rfl⟩
     have hr := stageRadius_bounds DP hsg.le hq
-    have h := adjust_sub_le_stageProj_V2_BAUGD (C.slot 0) hx
+    have h := norm_adjust_sub_self_le_stageRadius (C.slot 0) hx
       (lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
         (mul_pos hsg (Bscale.rho_pos q.val))) hr.1)
       (hB.1.2.1 _)
@@ -237,7 +237,7 @@ theorem g₁_error_lt_of_augmentedPlane (C : Chain DP.toAugmentedData Kj Ξ Sg e
     calc _ ≤ Ξ 0 * (5 / 3 * (Sg 0 * Bscale.rho q)) := h.trans h2
       _ = (5 / 3 * Ξ 0 * Sg 0) * Bscale.rho q := by ring
       _ < c 0 * Bscale.rho q := mul_lt_mul_of_pos_right hv hρ
-  · rw [norm_adjust_sub_self_V2_BAUGD (C.slot 0) hz]
+  · rw [norm_adjust_sub_self_eq_zero_of_notMem_tsupport (C.slot 0) hz]
     exact mul_pos (lt_trans (mul_pos (mul_pos (by norm_num) hΞ) hsg) hv) hρ
 
 theorem g₂_error_lt_of_augmentedPlane (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
@@ -281,7 +281,7 @@ theorem g₂_error_lt_of_augmentedPlane (C : Chain DP.toAugmentedData Kj Ξ Sg e
           ‖C.g₁ q.val - Φ.stageMap q.val‖ := norm_add_le _ _
       _ < c 1 * Bscale.rho q := stage_value_error_lt_V2_BAUGD hΞ1.le hc0.le hρ hv1
         hstep hwx he1
-  · rw [norm_adjust_sub_self_add_V2_BAUGD (C.slot 1) hz]
+  · rw [norm_adjust_sub_self_add_of_notMem_tsupport (C.slot 1) hz]
     have hle : c 0 ≤ c 1 :=
       (le_add_of_nonneg_right (add_nonneg
         (le_of_lt (mul_pos (mul_pos (by norm_num) hΞ1) hsg1))
@@ -335,7 +335,7 @@ theorem E_error_lt (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
           ‖C.g₂ q.val - Φ.stageMap q.val‖ := norm_add_le _ _
       _ < c 2 * Bscale.rho q := stage_value_error_lt_V2_BAUGD hΞ2.le hc1.le hρ hv2
         hstep hwx he2
-  · rw [norm_adjust_sub_self_add_V2_BAUGD (C.slot 2) hz]
+  · rw [norm_adjust_sub_self_add_of_notMem_tsupport (C.slot 2) hz]
     have hle : c 1 ≤ c 2 :=
       (le_add_of_nonneg_right (add_nonneg
         (le_of_lt (mul_pos (mul_pos (by norm_num) hΞ2) hsg2))
@@ -356,7 +356,7 @@ theorem contDiffAt_adjust_zero
     have hx : Φ.stageProj 0 (Φ.stageMap q.val) ∈ Φ.stageCloud 0 := ⟨q, hq, rfl⟩
     have hr := stageRadius_bounds DP (hN.1 0).2.1.le hq
     rw [← hmap]
-    exact adjust_contDiffAt_of_stageProj_V2_BAUGD (C.slot 0) hx
+    exact contDiffAt_adjust_of_stageProj_mem_stageCloud (C.slot 0) hx
       (lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
         (mul_pos (hN.1 0).2.1 (Bscale.rho_pos q.val))) hr.1)
       hB.1.1.contDiffAt

@@ -152,13 +152,13 @@ theorem map_deriv (σ : StageSlot D st Kj Ξs (Sg st) cws) {x : BA}
     rw [(StageSlot.stageCloud_eq_empty_of_inactive hc he).1] at hx
     exact absurd hx (Set.notMem_empty x)
 
-theorem stage_value_V3_BAUGD_active_eq (O : CloudManifold (gafStageDim st) Kj Ξs cws (Φ.stageCloud st)
+theorem adjust_active_eq_adjustmentMap (O : CloudManifold (gafStageDim st) Kj Ξs cws (Φ.stageCloud st)
     (Φ.stageCloudEnlarged st) (D.stageRadius st (Sg st)) (D.stagePlane st)) :
     Φ.adjust st (StageSlot.map (StageSlot.active O :
       StageSlot D st Kj Ξs (Sg st) cws)) =
       adjustmentMap (Φ.stageQ st) (fun y => (Φ.stageQ st).starProjection (O.ambient y)) (Φ.cutoff st) := rfl
 
-theorem stage_value_V3_BAUGD_inactive (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
+theorem norm_adjust_inactive_sub_self_le (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
     (p : W.Carrier) (z : BA) (hcore : Φ.stageCore st = ∅) (henl : Φ.stageEnlargement st = ∅) :
     ‖Φ.adjust st (StageSlot.map (StageSlot.inactive hcore henl :
       StageSlot D st Kj Ξs (Sg st) cws)) z - z‖ ≤
@@ -209,12 +209,12 @@ structure BoundaryStageGeometryOfBufferedDecomposition
   edgePiece_eq : dec.slim.edgePiece = dec.bases.edgeParent ∩ C.stageMap 1 ⁻¹' (ιedge '' cut.C₂) ∩
     {p | C.heightRatio p ≤ 4 * Δ}
 
-theorem norm_adjust_sub_self_V2_BAUGD {st : Fin 3} {Ξs sgs cws : ℝ}
+theorem norm_adjust_sub_self_eq_zero_of_notMem_tsupport {st : Fin 3} {Ξs sgs cws : ℝ}
     (σ : StageSlot D st Kj Ξs sgs cws) {a : BA}
     (ha : a ∉ tsupport (Φ.cutoff st)) : ‖Φ.adjust st (StageSlot.map σ) a - a‖ = 0 := by
   rw [adjust_eq_of_notMem st (StageSlot.map σ) ha, sub_self, norm_zero]
 
-theorem norm_adjust_sub_self_add_V2_BAUGD {st : Fin 3} {Ξs sgs cws : ℝ}
+theorem norm_adjust_sub_self_add_of_notMem_tsupport {st : Fin 3} {Ξs sgs cws : ℝ}
     (σ : StageSlot D st Kj Ξs sgs cws) {a c : BA}
     (ha : a ∉ tsupport (Φ.cutoff st)) :
     ‖Φ.adjust st (StageSlot.map σ) a - a + (a - c)‖ = ‖a - c‖ := by
@@ -250,7 +250,7 @@ variable {D : AugmentedData P M Bscale F Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 �
   {bcut bder κ : ℝ} {C : Chain D Kj Ξ Sg eg c cw bcut bder κ}
   {dec : BoundaryDecompositionSourceBufferedFive C}
 
-theorem regionM1_eq (zc : BoundaryZeroCuspExitOfBufferedDecomposition C dec) :
+theorem zeroCuspComplement_eq (zc : BoundaryZeroCuspExitOfBufferedDecomposition C dec) :
     zeroCuspComplement zc.zero zc.cusp = C.zeroDomainCuspCoreInteriorComplement := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
   have h1 : (⋃ i, range (zc.zero.piece i).map) = ⋃ k, C.actualZeroDomain k := by

@@ -64,7 +64,7 @@ private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric
         (j : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + j) x
             ((iteratedCovGrad (I := I) g₀ 3 1 j
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+              (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤
           C j * Combinatorics.antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (j + 1) := by
@@ -251,12 +251,12 @@ private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ l 0 3 1
-    (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+    (cometricDoubleTraceCast (I := I) g₀ g₁)
     (palatiniXiFix (I := I) (M := M) g₀ g_bg) x) ?_
   have hcell : ∀ i' ∈ Finset.range (l + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i') x
           ((iteratedCovGrad (I := I) g₀ 3 1 i'
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) *
+            (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) *
         ∑ l' ∈ Finset.range (l + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l') x
             ((iteratedCovGrad (I := I) g₀ 0 3 l'
@@ -267,7 +267,7 @@ private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M
     rw [Finset.mem_range] at hi'
     have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i') x
         ((iteratedCovGrad (I := I) g₀ 3 1 i'
-          (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+          (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤
         Cg i' * Combinatorics.antidiagonalTupleGridWindow b (l + 1) := by
       refine le_trans (hCg g₁ P htie hδ_le hδ0 hbound i' x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCg_nn i')
@@ -286,7 +286,7 @@ private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + l') x _
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i') x
             ((iteratedCovGrad (I := I) g₀ 3 1 i'
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) *
+              (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) *
           ∑ l' ∈ Finset.range (l + 1 - i'),
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l') x
               ((iteratedCovGrad (I := I) g₀ 0 3 l'

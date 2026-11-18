@@ -50,7 +50,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
         (l : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + l) x
             ((iteratedCovGrad (I := I) g₀ 3 1 l
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+              (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤
           Kw l * Combinatorics.boundedFactorGridWindow
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) l (l + 1) := by
@@ -112,7 +112,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
         _ ≤ fr ^ 2 * (C q * Combinatorics.boundedFactorGrid bP l q) :=
             mul_le_mul_of_nonneg_left h2 (sq_nonneg fr)
         _ = fr ^ 2 * C q * Combinatorics.boundedFactorGrid bP l q := by ring
-    have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ = Φ + ccOperatorFieldComp (I := I) (M := M)
+    have hid : cometricDoubleTraceCast (I := I) g₀ g₁ = Φ + ccOperatorFieldComp (I := I) (M := M)
       g₀ 3 3 1 Φ W := by
       rw [hΦ_def, hW_def]
       exact cometricDoubleTraceCast_eq_add_operatorFieldComp (I := I) g₀ g₁
@@ -256,7 +256,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                 (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) -
               ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
                 (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-                (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
+                (cometricDoubleTraceCast (I := I) g₀ g₁)‖ ^ 2 ≤
             Kc i * (1 + ∑ j ∈ Finset.range (i + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) +
               Kleak * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
@@ -280,33 +280,33 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
       (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) -
           ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
             (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁) =
+            (cometricDoubleTraceCast (I := I) g₀ g₁) =
           ∑ k ∈ Finset.range i,
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
               (iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                (cometricDoubleTraceCastG0 (I := I) g₀ g₁)) := by
+                (cometricDoubleTraceCast (I := I) g₀ g₁)) := by
       have hsum : iteratedCovGrad (I := I) g₀ 3 2 i
             (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) =
           (∑ k ∈ Finset.range i,
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
-              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCastG0 (I := I) g₀ g₁)))
+              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCast (I := I) g₀ g₁)))
                 +
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
               (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁) := by
+              (cometricDoubleTraceCast (I := I) g₀ g₁) := by
         rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCast (I := I) g₀
           g₁,
           iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁) i,
+            (cometricDoubleTraceCast (I := I) g₀ g₁) i,
           Finset.sum_range_succ' (fun k =>
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + k) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i k)
-              (iteratedCovGrad (I := I) g₀ 3 1 k (cometricDoubleTraceCastG0 (I := I) g₀ g₁))) i]
+              (iteratedCovGrad (I := I) g₀ 3 1 k (cometricDoubleTraceCast (I := I) g₀ g₁))) i]
         congr 1
         rw [operatorFieldApplicationLeibnizPsi_zero_right_eq (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i,
-          iteratedCovGrad_zero (I := I) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)]
+          iteratedCovGrad_zero (I := I) g₀ 3 1 (cometricDoubleTraceCast (I := I) g₀ g₁)]
       rw [hsum]; abel
     rw [hdiff]
     by_cases hMne : Nonempty M
@@ -345,7 +345,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                 ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
                   (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
                   (iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                    (cometricDoubleTraceCastG0 (I := I) g₀ g₁))).toSection x) ≤
+                    (cometricDoubleTraceCast (I := I) g₀ g₁))).toSection x) ≤
             C * Combinatorics.boundedFactorGridWindow
               (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) i (i + 2) := by
@@ -356,14 +356,14 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
           fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
         refine le_trans (riemannianFiberNormSq_operatorFieldComposition_coeffLower_le (I := I) (M := M) g₀ 3
           1 2
-          (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) i x) ?_
+          (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCast (I := I) g₀ g₁) i x) ?_
         have hsumcell : (∑ k ∈ Finset.range i,
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + (i - (k + 1))) x
                   ((iteratedCovGrad (I := I) g₀ 1 2 (i - (k + 1))
                     (raisedKoszul (I := I) g₀ g₁)).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (k + 1)) x
                   ((iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                    (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)) ≤
+                    (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x)) ≤
             (∑ k ∈ Finset.range i, 10 * Kw (k + 1)) *
               Combinatorics.boundedFactorGridWindow bP i (i + 2) := by
           rw [Finset.sum_mul]
@@ -391,7 +391,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                     (raisedKoszul (I := I) g₀ g₁)).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (k + 1)) x
                   ((iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                    (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)
+                    (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x)
               ≤ (10 * bP (i - k)) *
                   (Kw (k + 1) * Combinatorics.boundedFactorGridWindow bP (k + 1) (k + 2)) := by
                 refine mul_le_mul hRK hCG
@@ -409,7 +409,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                       (raisedKoszul (I := I) g₀ g₁)).toSection x) *
                   riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (k + 1)) x
                     ((iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                      (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)
+                      (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x)
             ≤ (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
                 ((∑ k ∈ Finset.range i, 10 * Kw (k + 1)) *
                   Combinatorics.boundedFactorGridWindow bP i (i + 2)) := by
@@ -439,7 +439,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + (j + 1))
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) (j + 1)
                 (k + 1))
-              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCastG0 (I := I) g₀ g₁)))
+              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCast (I := I) g₀ g₁)))
           _ hint hpt
         refine le_trans hkey ?_
         rw [MeasureTheory.integral_const_mul]
@@ -459,7 +459,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
       have hz : ‖∑ k ∈ Finset.range i,
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
-              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCastG0 (I := I) g₀ g₁))‖
+              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCast (I := I) g₀ g₁))‖
                 = 0 := by
         rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
           MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
@@ -511,13 +511,13 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + i) x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
             (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+            (cometricDoubleTraceCast (I := I) g₀ g₁)).toSection x) ≤
         10 * ΛB ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by
     intro x
     rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 3 1 (2 + i)
       (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁) x]
+      (cometricDoubleTraceCast (I := I) g₀ g₁) x]
     refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 3 1
       (2 + i) x _ _) ?_
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
@@ -526,11 +526,11 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) :=
       CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ P htie i x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-        ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2 := hBsup x
+        ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2 := hBsup x
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
           ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-          ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x)
+          ((cometricDoubleTraceCast (I := I) g₀ g₁).toSection x)
         ≤ (10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x)) * ΛB ^ 2 := by
           refine mul_le_mul h1 h2
@@ -542,7 +542,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by ring
   refine ⟨ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
       (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁), hheadpt, ?_, ?_⟩
+      (cometricDoubleTraceCast (I := I) g₀ g₁), hheadpt, ?_, ?_⟩
   · have hF_int : MeasureTheory.Integrable
         (fun x => 10 * ΛB ^ 2 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
@@ -554,7 +554,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
       g₀ 3 (2 + i)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
         (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁))
+        (cometricDoubleTraceCast (I := I) g₀ g₁))
       _ hF_int hheadpt
     refine le_trans key ?_
     rw [MeasureTheory.integral_const_mul]

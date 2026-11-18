@@ -370,7 +370,7 @@ theorem markerCore7_subset_actualSlots_stageCore
       markerStage (M := M) (Bscale := Bscale) (F := F) m' =
         markerStage (M := M) (Bscale := Bscale) (F := F) m} from rfl)
 
-theorem adjust_sub_le_stageProj_V2_BAUGD {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
+theorem norm_adjust_sub_self_le_stageRadius {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
     {Ξ sg cw : ℝ} (σ : StageSlot D st Kj Ξ sg cw) {z : BA}
     (hx : Φ.stageProj st z ∈ Φ.stageCloud st)
     (hr : 0 < D.stageRadius st sg (Φ.stageProj st z))
@@ -382,7 +382,7 @@ theorem adjust_sub_le_stageProj_V2_BAUGD {D : AugmentedData P M Bscale F Φ} {st
   have h := adjust_sub_le σ hx rfl hz hψ
   rwa [sub_self, norm_zero, add_zero] at h
 
-theorem adjust_contDiffAt_of_stageProj_V2_BAUGD {D : AugmentedData P M Bscale F Φ} {st : Fin 3}
+theorem contDiffAt_adjust_of_stageProj_mem_stageCloud {D : AugmentedData P M Bscale F Φ} {st : Fin 3}
     {Kj : ℕ} {Ξ sg cw : ℝ} (σ : StageSlot D st Kj Ξ sg cw) {z : BA}
     (hx : Φ.stageProj st z ∈ Φ.stageCloud st)
     (hr : 0 < D.stageRadius st sg (Φ.stageProj st z))
@@ -746,7 +746,7 @@ theorem cut_M₂_M₃_eq (G : BoundaryStageGeometryOfBufferedDecomposition zc) :
     G.cut.M₂ = dec.slim.M₂ ∧ G.cut.M₃ = dec.slim.remainder := by
   have hM2 : G.cut.M₂ = dec.slim.M₂ := by
     unfold CutChoice.M₂
-    rw [regionM1_eq zc, cut_slimSet_eq G]
+    rw [zeroCuspComplement_eq zc, cut_slimSet_eq G]
     rfl
   refine ⟨hM2, ?_⟩
   unfold CutChoice.M₃
@@ -763,7 +763,7 @@ variable {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ
 
 namespace BoundaryStageSlot
 
-theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier} {z : BA}
+theorem stageRadius_bounds {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier} {z : BA}
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
       Φ.stageProj st (Φ.stageMap p) ∈ Φ.stageCloud st)
     (hz0 : z ∈ tsupport (Φ.cutoff st)) :
@@ -777,7 +777,7 @@ theorem stage_radius_bounds_V3_BGR {st : Fin 3} (hsg : 0 < Sg st) {p : W.Carrier
   rw [hq] at hc
   exact hc
 
-theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
+theorem norm_adjust_active_sub_self_le {st : Fin 3} {Ξs cws : ℝ}
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
     (p : W.Carrier) (z : BA)
     (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
@@ -855,10 +855,10 @@ theorem stage_value {st : Fin 3} {Ξs cws : ℝ}
     ‖Φ.adjust st sl.map z - z‖ ≤
         ‖z - Φ.stageMap p‖ + Ξs * (5 / 3 * (Sg st * Bscale.rho p)) := by
   cases sl with
-  | inactive hcore henl => exact stage_value_V3_BAUGD_inactive hΞ hsg p z hcore henl
+  | inactive hcore henl => exact norm_adjust_inactive_sub_self_le hΞ hsg p z hcore henl
   | active O =>
-    rw [stage_value_V3_BAUGD_active_eq O]
-    exact stage_value_V3_BAUGD_active hΞ hsg hψ p z hloc hz O
+    rw [adjust_active_eq_adjustmentMap O]
+    exact norm_adjust_active_sub_self_le hΞ hsg hψ p z hloc hz O
 
 theorem stage_zero_step {st : Fin 3} {Ξs cws : ℝ}
     (sl : StageSlot DP.toAugmentedData st Kj Ξs (Sg st) cws)

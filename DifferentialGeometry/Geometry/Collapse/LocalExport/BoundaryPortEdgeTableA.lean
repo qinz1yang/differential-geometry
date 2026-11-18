@@ -90,14 +90,14 @@ def edgeStageOwn (a : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag => ℝ
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.edgeB.centres then
-    DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩))) else 0
+    DifferentialGeometry.Geometry.Collapse.blockAxisCLM (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩))) else 0
 
 theorem edgeStageOwn_of_mem {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.edgeB.centres)) :
     S.edgeStageOwn a =
-      DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩))) := by
+      DifferentialGeometry.Geometry.Collapse.blockAxisCLM (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩))) := by
   unfold edgeStageOwn
   rw [dite_eq_left ha]
 

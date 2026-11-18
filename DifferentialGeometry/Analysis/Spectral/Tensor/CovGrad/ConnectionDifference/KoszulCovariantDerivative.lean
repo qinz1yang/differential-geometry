@@ -150,7 +150,7 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem covGrad02_unitModel_eval_eq_leibnizDefect
+theorem covGrad_unitModel_eval_eq_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (v : TangentSpace I x)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -209,7 +209,7 @@ private lemma unitEvalSection_eval_eq_ccTensorBilin
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
+theorem covGrad_unitModel_eval_eq_metricCovariantDerivative_sub
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
       smoothCcTensorBilinForm (I := I) g₀ S b u w =
@@ -225,7 +225,7 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
         - metricCovDeriv (I := I) g₁' (leviCivitaConnection (I := I) g₀)
           (fun b => X b) (fun b => Y b) (fun b => Z b) x := by
   classical
-  rw [covGrad02_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x (X x) Y Z]
+  rw [covGrad_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x (X x) Y Z]
   have hfun : bilinEvalFn (I := I) (M := M) (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z =
       fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b) := by
     funext b
@@ -284,7 +284,7 @@ theorem covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub
           (fun b => X b) (fun b => Y b) (fun b => Z b) x
         - metricDiffCovDeriv (I := I) g₁' g₀
           (fun b => X b) (fun b => Y b) (fun b => Z b) x := by
-  rw [covGrad02_unitModel_eval_eq_metricCovDeriv_sub (I := I) (M := M) g₀ g₁ g₁' S hbil X Y Z x]
+  rw [covGrad_unitModel_eval_eq_metricCovariantDerivative_sub (I := I) (M := M) g₀ g₁ g₁' S hbil X Y Z x]
   rw [metricDiffCovDeriv_eq_metricCovDeriv (I := I) g₁ g₀
         (Y := fun b => Y b) (Z := fun b => Z b) Y.mdifferentiableAt Z.mdifferentiableAt,
       metricDiffCovDeriv_eq_metricCovDeriv (I := I) g₁' g₀
@@ -337,9 +337,9 @@ theorem covGrad_domDomCongrSection_swap_eval
     congr 1
     funext k
     fin_cases k <;> simp [Equiv.swap_apply_left, Equiv.swap_apply_right]
-  rw [covGrad02_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀
+  rw [covGrad_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀
         (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x v Y Z,
-      covGrad02_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x v Z Y]
+      covGrad_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x v Z Y]
   have hbil : bilinEvalFn (I := I) (M := M)
         (unitEvalSection (I := I) (M := M) g₀ 2
           (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S)) Y Z =

@@ -32,10 +32,10 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W₀ W₁ : CompactCarrier.{u}}
 
-local instance diskCharts_OCX : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance CarrierCrossKind.diskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_OCX : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance CarrierCrossKind.diskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 theorem isSmoothEmbedding_comp_carrier_cross_disk
