@@ -36,6 +36,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.RicciFlow.Evolution.Volume
+open DifferentialGeometry.Geometry.Metric.Volume
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.L2

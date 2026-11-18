@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
 public import DifferentialGeometry.Geometry.Metric.BallComparison
@@ -18,6 +18,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Topology.Morse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

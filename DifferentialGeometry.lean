@@ -7470,7 +7470,6 @@ public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryThresholdVal
 public import DifferentialGeometry.Geometry.Collapse.PointSoulSphereOuter
 public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoffApplications
 public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
-public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.Applications
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
@@ -7662,7 +7661,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardFieldApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
@@ -7695,7 +7693,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceD
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadiusApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlowApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevelLipschitz
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
@@ -8963,6 +8960,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldCollar
 public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
 public import DifferentialGeometry.Geometry.Comparison.Soul.Point
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
+public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.Soul.RadialFieldPatch
@@ -11819,7 +11817,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Viscosity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WSpan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WeakEquation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.Geometric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
@@ -21256,6 +21253,7 @@ public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBound
 public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothExtension
 public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
 public import DifferentialGeometry.Geometry.Metric.VelocityComposition
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 public import DifferentialGeometry.Geometry.Metric.Volume.Comparison
 public import DifferentialGeometry.Geometry.Metric.Volume.DeficitRealization
 public import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
@@ -22155,6 +22153,7 @@ public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.SurfaceCommutator
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceAlgebra
+public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceDivergence
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationFormula
@@ -25789,6 +25788,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
 public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
 public import DifferentialGeometry.Topology.Morse.RegularLevel.LocalTransport
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticCap
 public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticFamily
 public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField

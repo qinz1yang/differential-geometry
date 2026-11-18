@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 @[expose] public section
@@ -21,6 +22,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Evolution.Volume
+open DifferentialGeometry.Geometry.Metric.Volume
 open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

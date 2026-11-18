@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.ConnectionTrace
+public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceDivergence
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationFormula
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 
 @[expose] public section
 
@@ -19,6 +20,7 @@ namespace Volume
 
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Volume
 open scoped BigOperators Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,38 +33,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-abbrev volumeTraceFrame :
-    Fin (Module.finrank Real E) → (x : M) → TangentSpace I x :=
-  fun i x => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x
-
-abbrev volumeTraceInvMetricComponents
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M) :
-    M → Fin (Module.finrank Real E) → Fin (Module.finrank Real E) → Real :=
-  fun x i j => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) i j
-
-abbrev scalarCurvatureFromRicciInVolumeFrame
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (Ric : DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real) :
-    Real → M → Real :=
-  fun t =>
-    DifferentialGeometry.Geometry.Curvature.scalarCurvatureFromRicciTraceInFrame (I := I) (Ric t)
-      (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric t))
-      (volumeTraceFrame (I := I) (M := M))
-
-theorem scalarCurvatureFromRicciInVolumeFrame_realizes
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (Ric : DifferentialGeometry.RicciFlow.RicciTensorField (I := I) (M := M) Real)
-      (t : Real) :
-    DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceInFrame (I := I)
-      (scalarCurvatureFromRicciInVolumeFrame (I := I) (M := M) G Ric t)
-      (Ric t)
-      (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric t))
-      (volumeTraceFrame (I := I) (M := M)) :=
-  DifferentialGeometry.Geometry.Curvature.scalarCurvatureFromRicciTraceInFrame_realizes
-    (I := I) (M := M) (Ric t)
-    (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric t))
-    (volumeTraceFrame (I := I) (M := M))
-
 private theorem chartGramMatrix_inv_symm
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank Real E)) :
@@ -72,26 +42,6 @@ private theorem chartGramMatrix_inv_symm
       ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹).IsHermitian :=
     (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
   simpa [star_trivial] using hHerm.apply i j
-
-theorem scalar_trace_eq_volume_trace_components
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (Ric : DifferentialGeometry.Geometry.Curvature.RawTwoTensorField (I := I) (M := M))
-    (scalar : M → Real)
-    (hScalar : DifferentialGeometry.Geometry.Curvature.scalarRealizesRicciTraceInFrame (I := I)
-      scalar Ric
-      (volumeTraceInvMetricComponents (I := I) (M := M) g)
-      (volumeTraceFrame (I := I) (M := M))) (x : M) :
-    scalar x =
-      ∑ i : Fin (Module.finrank Real E),
-        ∑ j : Fin (Module.finrank Real E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹) i j *
-            Ric x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x) := by
-  simpa [volumeTraceInvMetricComponents, volumeTraceFrame] using
-    DifferentialGeometry.Geometry.Curvature.scalar_eq_trace (I := I) scalar Ric
-      (volumeTraceInvMetricComponents (I := I) (M := M) g)
-      (volumeTraceFrame (I := I) (M := M)) hScalar x
 
 theorem traceTimeDerivMetricAt_eq_neg_two_scalar
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
@@ -198,8 +148,10 @@ theorem traceTimeDerivMetricAt_eq_neg_two_scalar_of_metricDeriv
     traceTimeDerivMetricAt (I := I) G t x = (-2 : Real) * scalar t x := by
   exact traceTimeDerivMetricAt_eq_neg_two_scalar (I := I) G Ric scalar
     (fun X Y => (hEq x X Y).deriv)
-    (scalar_trace_eq_volume_trace_components
-      (I := I) (M := M) (G.metric t) (Ric t) (scalar t) hScalar x)
+    (DifferentialGeometry.Geometry.Curvature.scalar_eq_trace
+      (I := I) (M := M) (scalar t) (Ric t)
+      (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric t))
+      (volumeTraceFrame (I := I) (M := M)) hScalar x)
 
 theorem volume_variation_ricciFlow_at
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -278,7 +230,10 @@ theorem volume_variation_ricciFlow_at_of_metricDeriv_canonicalScalar
     (I := I) (M := M) G Ric
     (scalarCurvatureFromRicciInVolumeFrame (I := I) (M := M) G Ric)
     hEq
-    (scalarCurvatureFromRicciInVolumeFrame_realizes (I := I) (M := M) G Ric t₀)
+    (DifferentialGeometry.Geometry.Curvature.scalarCurvatureFromRicciTraceInFrame_realizes
+      (I := I) (M := M) (Ric t₀)
+      (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric t₀))
+      (volumeTraceFrame (I := I) (M := M)))
     hg hf
 
 theorem total_volume_variation_ricciFlow_at_of_metricDeriv

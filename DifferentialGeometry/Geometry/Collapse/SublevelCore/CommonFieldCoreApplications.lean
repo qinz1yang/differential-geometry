@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
 
@@ -16,6 +16,7 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

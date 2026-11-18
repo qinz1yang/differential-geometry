@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Topology.Homotopy.Equiv
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -57,6 +57,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Topology.Morse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

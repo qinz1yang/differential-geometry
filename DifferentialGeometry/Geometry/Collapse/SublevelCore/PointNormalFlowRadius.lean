@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
+public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport

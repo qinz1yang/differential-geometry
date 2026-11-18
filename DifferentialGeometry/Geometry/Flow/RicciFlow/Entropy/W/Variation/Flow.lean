@@ -23,6 +23,7 @@ open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Evolution.Volume
+open DifferentialGeometry.Geometry.Metric.Volume
 open scoped Manifold ContDiff BigOperators
 
 universe u uE uH

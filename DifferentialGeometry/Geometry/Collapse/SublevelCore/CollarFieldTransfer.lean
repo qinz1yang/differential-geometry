@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 
 @[expose] public section
@@ -13,6 +13,7 @@ open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Geometry.Collapse
 

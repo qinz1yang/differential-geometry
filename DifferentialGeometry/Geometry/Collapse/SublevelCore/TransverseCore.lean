@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransfer
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
@@ -21,6 +21,7 @@ open DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

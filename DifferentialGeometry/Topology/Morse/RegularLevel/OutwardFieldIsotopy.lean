@@ -16,7 +16,7 @@ noncomputable section
 open Set Function Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Morse
 
 section Manifold
 
@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-theorem hasDerivAt_comp_of_hasMFDerivAt {γ : ℝ → M} {f : M → ℝ} {t : ℝ}
+private theorem hasDerivAt_comp_of_hasMFDerivAt {γ : ℝ → M} {f : M → ℝ} {t : ℝ}
     {w : TangentSpace I (γ t)}
     (hγ : HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight w))
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (γ t)) :
@@ -535,4 +535,4 @@ theorem exists_isotopy_of_collar_field {η : M → ℝ} (hη : Continuous η)
 
 end Band
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Morse
