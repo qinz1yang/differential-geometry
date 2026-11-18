@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ReverseMetricSlot
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LinearTerms
 public import DifferentialGeometry.Geometry.Operator.Tensor.CometricRaise
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.SlotExtension
@@ -4366,7 +4367,7 @@ theorem metricComparisonSlotInsertion_eq
     rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
       ccTensorBilin_zero]
     ring
-  have hrev := RicciDeTurckLowOrder.fullRev_sub (I := I) (M := M)
+  have hrev := DifferentialGeometry.Analysis.Spectral.reverseMetricSlot_sub (I := I) (M := M)
     g gm g P (0 : SmoothCcTensor g 0 2) htie hzero
   rw [sub_zero] at hrev
   have hfull :

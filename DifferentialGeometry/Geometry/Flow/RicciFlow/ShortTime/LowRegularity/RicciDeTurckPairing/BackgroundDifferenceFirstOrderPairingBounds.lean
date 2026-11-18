@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ReverseMetricSlot
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivativeBackgroundDifference
@@ -305,7 +306,7 @@ theorem metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_tw
     change ccTensor02Symm (I := I) (M := M) g (T - U) = T - U
     rw [ccTensor02Symm_sub, hTs, hUs]
   rw [← slotInsertEndoCc_sub,
-    RicciDeTurckLowOrder.fullRev_sub (I := I) (M := M)
+    DifferentialGeometry.Analysis.Spectral.reverseMetricSlot_sub (I := I) (M := M)
       g gT gU T U hTtie hUtie]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
