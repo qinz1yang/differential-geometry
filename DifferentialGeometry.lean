@@ -351,6 +351,7 @@ public import DifferentialGeometry.Analysis.Calculus.EndpointDerivative
 public import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
 public import DifferentialGeometry.Analysis.Calculus.EscapeRadius
 public import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
+public import DifferentialGeometry.Analysis.Calculus.Estimates.IntegralBounds
 public import DifferentialGeometry.Analysis.Calculus.Estimates.SumProductPerturbation
 public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
 public import DifferentialGeometry.Analysis.Calculus.EventualDomination
@@ -2745,6 +2746,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.RayleighMinimizer
 public import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvectorUniqueness
 public import DifferentialGeometry.Analysis.LinearAlgebra.Splitting
 public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
+public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Analysis.Matrix.AdjugateRank
 public import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
 public import DifferentialGeometry.Analysis.Matrix.BoundedTorsion
@@ -10683,6 +10685,7 @@ public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTr
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.OffDiagonalCurvatureCore
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.SlotSplitBound
+public import DifferentialGeometry.Geometry.Curvature.SectionalBoundedBelowStandard
 public import DifferentialGeometry.Geometry.Curvature.SectionalBounds
 public import DifferentialGeometry.Geometry.Curvature.SectionalContraction
 public import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
@@ -24803,6 +24806,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurve
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneCurveCoordinates
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChartAxis
+public import DifferentialGeometry.Topology.Manifold.OneManifold.RegularValue
 public import DifferentialGeometry.Topology.Manifold.OneManifold.SegmentHalfChartComponents
 public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 public import DifferentialGeometry.Topology.Manifold.OneManifold.UnitCircleCompactDomain

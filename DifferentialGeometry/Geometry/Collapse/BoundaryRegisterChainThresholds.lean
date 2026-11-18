@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterSmallParameterBounds
+public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
 
@@ -82,10 +83,10 @@ theorem exists_boundaryChainE_register (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj
       ηc_pos := hηc
       θt_pos := hθt
       ϑ₀_pos := div_pos (lt_min (hegpos 0) (lt_min (hegpos 1) (hegpos 2))) hP0
-      η₁_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₁ β₂ Δ) one_pos
-      η₀₁_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₀ β₂ Δ) one_pos
-      θs_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hθs β₂ Δ) one_pos
-      η₀₂_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₀ β₂ Δ) one_pos }
+      η₁_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hη₁ β₂ Δ) one_pos
+      η₀₁_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hη₀ β₂ Δ) one_pos
+      θs_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hθs β₂ Δ) one_pos
+      η₀₂_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hη₀ β₂ Δ) one_pos }
   refine ⟨Ξ, Γ, Sg, eg, c, cw, χ, hval, fun j => rfl, le_rfl, ?_⟩
   intro Θ E V R K A θ W _ g δn n B oM hθ0 hθ S hsep
   have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith only [E.one_hundred_million_lt_delta]⟩

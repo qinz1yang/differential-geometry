@@ -219,13 +219,4 @@ structure BoundaryStandingSequence (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ) wh
   der : ∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
 
 attribute [local instance] BoundaryStandingSequence.conn
-
-theorem dite_mem_of_both {P : Prop} [Decidable P] {f : P → ℝ} {c : ℝ} (R : ℝ → Prop)
-    (hf : ∀ h, R (f h)) (hc : R c) : R (if h : P then f h else c) := by
-  by_cases h : P
-  · rw [dite_eq_left h]
-    exact hf h
-  · rw [dite_eq_right h]
-    exact hc
-
 end DifferentialGeometry.Geometry.Collapse

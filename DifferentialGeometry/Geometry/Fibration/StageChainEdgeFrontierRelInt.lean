@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRegular
+public import DifferentialGeometry.Topology.Manifold.OneManifold.RegularValue
+public import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocal
 
 @[expose] public section
 
@@ -88,7 +90,7 @@ theorem exists_frontier_point_above
     exact hxN
   have hb₀ : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun cc => hh (C.edgeValB cc)) Uo :=
     hhN.contMDiffOn.comp hval.contMDiffOn (fun cc hcc => hcc)
-  obtain ⟨U', hc₀U', hU'U, hreg'⟩ := exists_nhds_mfderiv_ne_zero hc₀U hb₀ hdb
+  obtain ⟨U', hc₀U', hU'U, hreg'⟩ := DifferentialGeometry.Topology.Manifold.exists_nhds_mfderiv_ne_zero hc₀U hb₀ hdb
   have hproj := C.edgeProj_contMDiff A
   have hO₁ : IsOpen (Subtype.val '' (C.edgeProj ⁻¹' (U' : Set C.edgeBaseOpens)) :
       Set X) :=
@@ -116,7 +118,10 @@ theorem exists_frontier_point_above
     C.edge_proj_submersion A p₁
   have hdF : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => hh (C.edgeBlockProj y)) p₁.1 ≠ 0 :=
     mfderiv_ne_zero_of_comp_eq_of_surjective C hFcomp hsubm (hreg' _ hp₁U)
-  have hcl := StageChainWithPlanes.mem_closure_neg_of_mfderiv_ne_zero (I := 𝓘(ℝ, E3)) hdF hpF0
+  have hcl : p₁.1 ∈ closure {y | hh (C.edgeBlockProj y) < 0} := by
+    simpa only [hpF0] using
+      (DifferentialGeometry.Topology.Ehresmann.mem_closure_neg_of_mfderiv_ne_zero
+        (I := 𝓘(ℝ, E3)) (h := fun y => hh (C.edgeBlockProj y)) hdF)
   have hW : IsOpen {y : X | C.edgeBlockProj y ∈ N} :=
     hN.preimage C.toStageChainWithPlanes.continuous_edgeBlockProj
   have hpM : p₁.1 ∈ edgeCarrier C K₃ := (hdef p₁.1 hpN).mpr hpF0.ge

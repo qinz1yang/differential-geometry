@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
+public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
 
 @[expose] public section
@@ -73,10 +74,10 @@ theorem exists_chainThresholds_chainE (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj)
       ηc_pos := hηc
       θt_pos := hθt
       ϑ₀_pos := one_pos
-      η₁_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₁ β₂ Δ) one_pos
-      η₀₁_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₀₁ β₂ Δ) one_pos
-      θs_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hθs β₂ Δ) one_pos
-      η₀₂_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₀₂ β₂ Δ) one_pos }
+      η₁_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hη₁ β₂ Δ) one_pos
+      η₀₁_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hη₀₁ β₂ Δ) one_pos
+      θs_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hθs β₂ Δ) one_pos
+      η₀₂_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hη₀₂ β₂ Δ) one_pos }
   refine ⟨Ξ, c, Γ, Sg, cw, χ, hc2, fun {Θ} E {V} R {X} _ _ _ _ {g hmetric ρ hρ K} P x₀ => ?_⟩
   have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith [E.one_hundred_million_lt_delta]⟩
   have e1 : χ.η₁ E.β₂ E.Δ = η₁ E.β₂ E.Δ hC := dite_eq_left hC

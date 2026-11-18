@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
 public import DifferentialGeometry.Topology.Manifold.Submersion.Descent
+public import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocal
 
 @[expose] public section
 
@@ -145,19 +146,6 @@ theorem edge_descended_mfderiv (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
   rw [← h1]
   exact hchain
 
-theorem mem_closure_neg_of_mfderiv_ne_zero {EX HX : Type*} [NormedAddCommGroup EX]
-    [NormedSpace ℝ EX] [TopologicalSpace HX] {I : ModelWithCorners ℝ EX HX} [I.Boundaryless]
-    {M : Type*} [TopologicalSpace M] [ChartedSpace HX M] {f : M → ℝ} {x : M}
-    (hf : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (h0 : f x = 0) : x ∈ closure {y | f y < 0} := by
-  have hne : mfderiv I 𝓘(ℝ, ℝ) (-f) x ≠ 0 := by
-    rw [mfderiv_neg]
-    exact neg_ne_zero.mpr hf
-  have h := mem_closure_pos_of_mfderiv_ne_zero (I := I) hne
-  refine closure_mono (fun y hy => ?_) h
-  change (-f) x < (-f) y at hy
-  change f y < 0
-  simpa only [Pi.neg_apply, h0, neg_zero, neg_pos] using hy
-
 theorem edge_regular_face_base (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasis Ĉ.toChain) (M₂ : Set X)
     {N : Set (BlockSpace (fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²))} (hN : IsOpen N)
@@ -181,9 +169,13 @@ theorem edge_regular_face_base (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
     rfl
   refine ⟨hdb, ?_⟩
   have hval := Ĉ.contMDiff_edgeValB A
-  have hcl := mem_closure_neg_of_mfderiv_ne_zero (I := 𝓡 1) hdb (by
+  have hx0 : hh (Ĉ.edgeValB (Ĉ.edgeProj x₁)) = 0 := by
     rw [Ĉ.edgeValB_edgeProj x₁]
-    exact hzero)
+    exact hzero
+  have hcl : Ĉ.edgeProj x₁ ∈ closure {cc | hh (Ĉ.edgeValB cc) < 0} := by
+    simpa only [hx0] using
+      (DifferentialGeometry.Topology.Ehresmann.mem_closure_neg_of_mfderiv_ne_zero
+        (I := 𝓡 1) (h := fun cc => hh (Ĉ.edgeValB cc)) hdb)
   have hO : IsOpen (Ĉ.edgeValB ⁻¹' N) := hN.preimage hval.continuous
   refine closure_mono ?_ (hO.closure_inter ⟨hcl, hx₁N⟩)
   rintro cc ⟨hcc, hccN⟩ ⟨w, ⟨hwM, -⟩, hw⟩
@@ -230,7 +222,10 @@ theorem edge_regular_face_fibre (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
         (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj z v) = 0 := congrArg (fun Lm => Lm v) hc0
     rw [hv] at h1
     exact h1
-  have hcl := mem_closure_neg_of_mfderiv_ne_zero (I := 𝓘(ℝ, E3)) hFne' hzF
+  have hcl : z.1 ∈ closure {y | F y < 0} := by
+    simpa only [hzF] using
+      (DifferentialGeometry.Topology.Ehresmann.mem_closure_neg_of_mfderiv_ne_zero
+        (I := 𝓘(ℝ, E3)) (h := F) hFne')
   have hO : IsOpen (Ĉ.edgeBlockProj ⁻¹' N) := hN.preimage Ĉ.continuous_edgeBlockProj
   refine closure_mono ?_ (hO.closure_inter ⟨hcl, hzN⟩)
   rintro y ⟨hy1, hyN⟩ hyM

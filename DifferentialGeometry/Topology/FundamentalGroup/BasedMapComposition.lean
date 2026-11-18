@@ -115,4 +115,18 @@ theorem injective_fundamentalGroup_map_of_comp_right {T Y Z : Type*}
   obtain ⟨b', rfl⟩ := hf b
   rw [hgf hab]
 
+
+theorem surjective_fundamentalGroup_map_of_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
+    (h : Function.Surjective (FundamentalGroup.map (g.comp f) x)) :
+    Function.Surjective (FundamentalGroup.map g (f x)) := by
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
+  exact Function.Surjective.of_comp h
+
+theorem surjective_fundamentalGroup_map_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
+    (hf : Function.Surjective (FundamentalGroup.map f x))
+    (hg : Function.Surjective (FundamentalGroup.map g (f x))) :
+    Function.Surjective (FundamentalGroup.map (g.comp f) x) := by
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
+  exact hg.comp hf
+
 end DifferentialGeometry.Topology

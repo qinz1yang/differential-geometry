@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
 public import DifferentialGeometry.Topology.Algebra.Group.Commutative
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.PushoutI
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 
 @[expose] public section
 
@@ -32,19 +33,6 @@ private theorem mapOfEq_rfl (f : C(X, Y)) (x : X) :
   ext p
   rw [FundamentalGroup.mapOfEq_apply]
   exact Path.Homotopic.Quotient.cast_rfl_rfl _
-
-theorem surjective_fundamentalGroup_map_of_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
-    (h : Function.Surjective (FundamentalGroup.map (g.comp f) x)) :
-    Function.Surjective (FundamentalGroup.map g (f x)) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at h
-  exact Function.Surjective.of_comp h
-
-theorem surjective_fundamentalGroup_map_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
-    (hf : Function.Surjective (FundamentalGroup.map f x))
-    (hg : Function.Surjective (FundamentalGroup.map g (f x))) :
-    Function.Surjective (FundamentalGroup.map (g.comp f) x) := by
-  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  exact hg.comp hf
 
 theorem surjective_fundamentalGroup_map_of_comp_eq (s : C(X, Y)) (f : C(Y, Z)) (p : C(X, Z))
     (h : f.comp s = p) (x : X) (hf : Function.Injective (FundamentalGroup.map f (s x)))
@@ -586,12 +574,12 @@ theorem surjective_seamAmalgamation (h : G.IsSeparating j)
     change Function.Surjective (FundamentalGroup.mapOfEq (interToLeft _ _)
       (rfl : interToLeft _ _ (G.seamTorusIn j _ hinter.ge torusBase) = _))
     rw [mapOfEq_rfl]
-    exact surjective_fundamentalGroup_map_of_comp _ _ _ hl
+    exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp _ _ _ hl
   | true =>
     change Function.Surjective (FundamentalGroup.mapOfEq (interToRight _ _)
       (rfl : interToRight _ _ (G.seamTorusIn j _ hinter.ge torusBase) = _))
     rw [mapOfEq_rfl]
-    exact surjective_fundamentalGroup_map_of_comp _ _ _ hr
+    exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp _ _ _ hr
 
 theorem mul_comm_of_surjective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSeparating j)
     (hl : Function.Surjective (FundamentalGroup.map (G.seamTorusToLeft j) torusBase))
@@ -620,7 +608,7 @@ theorem surjective_seamTorus_of_twoSolidTori (hext : G.externalCount = 0)
   · rw [G.leftPortTorus_eq j PL]
     exact PL.surjective_map_portMap torusBase
   · rw [G.rightPortTorus_eq j PR]
-    exact surjective_fundamentalGroup_map_comp _ _ _
+    exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ _
       (PiecewiseLinear.surjective_fundamentalGroup_map_homeomorph _ torusBase) (PR.surjective_map_portMap _)
 
 theorem mul_comm_of_twoSolidTori [ConnectedSpace W.Carrier] (hext : G.externalCount = 0)

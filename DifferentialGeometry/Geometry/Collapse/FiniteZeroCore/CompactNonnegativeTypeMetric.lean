@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
+public import DifferentialGeometry.Geometry.Curvature.SectionalBoundedBelowStandard
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 public import DifferentialGeometry.Geometry.Curvature.SectionalBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
@@ -23,21 +24,10 @@ open DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-theorem sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) {κ : ℝ} (hκ : 0 ≤ κ)
-    (h : ∀ (x : M) (X Y : TangentSpace I x), metricRm04StandardAt g x X Y Y X =
-      κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y)) :
-    SectionalBoundedBelow g 0 := by
-  simpa only [min_eq_right hκ] using
-    sectionalBoundedBelow_of_metricRm04StandardAt_eq_mul_gram (g := g) (κ := κ) h
-
 theorem exists_sectionalBoundedBelow_zero_sphericalSpaceForm (G : SphericalSpaceFormGroup) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) G.manifold.Carrier, SectionalBoundedBelow g 0 :=
   ⟨DifferentialGeometry.Geometry.sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G),
-    sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
+    DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
       (DifferentialGeometry.Geometry.sphericalMetric_sectional_one _ x X Y).trans (one_mul _).symm)⟩
 
 theorem exists_nonneg_metric_dihedral74 :

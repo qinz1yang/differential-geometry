@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
+public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented
 
@@ -139,37 +140,37 @@ theorem exists_bdryThresholdsAugmented_of_parameter_bounds (K : ℕ) (hK : 10 �
   let DP : BdryParamsZero → ℝ := fun p => if hc : C8 p then δ' p hc else 1
   let LZ : BdryParamsZero → ℝ := fun p => if hc : C8 p then Λ' p hc else 1
   have hERpos : ∀ p, 0 < ER p := fun p => by
-    refine dite_mem_of_both (fun x => 0 < x) (fun hc => hεr p hc) ?_
+    refine DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (fun hc => hεr p hc) ?_
     split_ifs with h
     · exact lt_min (by norm_num) (half_pos h)
     · norm_num
   have hERlt : ∀ p, ER p < 1 / 4 := fun p => by
-    refine dite_mem_of_both (fun x => x < 1 / 4) (fun hc => hεr4 p hc) ?_
+    refine DifferentialGeometry.Analysis.dite_mem_of_both (fun x => x < 1 / 4) (fun hc => hεr4 p hc) ?_
     split_ifs
     · exact (min_le_left _ _).trans_lt (by norm_num)
     · norm_num
   have hERcap : ∀ p : BdryParamsZero, 0 < p.cap → ER p < p.cap := fun p hcap => by
-    refine dite_mem_of_both (fun x => x < p.cap) (fun hc => hεrcap p hc) ?_
+    refine DifferentialGeometry.Analysis.dite_mem_of_both (fun x => x < p.cap) (fun hc => hεrcap p hc) ?_
     show (if 0 < p.cap then min (1 / 8) (p.cap / 2) else 1 / 8) < p.cap
     rw [ite_eq_left hcap]
     exact (min_le_right _ _).trans_lt (half_lt_self hcap)
-  have hB0pos : ∀ γ, 0 < B0 γ := fun γ => dite_mem_of_both (fun x => 0 < x) (hβ₀ γ) ha₂
-  have hB0le : ∀ γ, B0 γ ≤ a₂ := fun γ => dite_mem_of_both (fun x => x ≤ a₂) (hβ₀a γ) le_rfl
-  have hS0pos : ∀ p, 0 < S0 p := fun p => dite_mem_of_both (fun x => 0 < x) (hσ₀ p) one_pos
-  have hD0pos : ∀ p, 0 < D0 p := fun p => dite_mem_of_both (fun x => 0 < x) (hΔ₀ p) one_pos
-  have hT0pos : ∀ p, 0 < T0 p := fun p => dite_mem_of_both (fun x => 0 < x) (hτ₀ p) one_pos
-  have hBCpos : ∀ p, 0 < BC p := fun p => dite_mem_of_both (fun x => 0 < x) (hbc₀ p) one_pos
-  have hA0pos : ∀ p, 0 < A0 p := fun p => dite_mem_of_both (fun x => 0 < x) (ha₀ p) one_pos
-  have hB1pos : ∀ p, 0 < B1 p := fun p => dite_mem_of_both (fun x => 0 < x) (hb₁ p) one_pos
-  have hW0pos : ∀ p, 0 < W0 p := fun p => dite_mem_of_both (fun x => 0 < x) (hw₀ p) one_pos
-  have hBDpos : ∀ p, 0 < BD p := fun p => dite_mem_of_both (fun x => 0 < x) (hbd₀ p) one_pos
-  have hBZpos : ∀ p, 0 < BZ p := fun p => dite_mem_of_both (fun x => 0 < x) (hb₀ p) one_pos
-  have hDPpos : ∀ p, 0 < DP p := fun p => dite_mem_of_both (fun x => 0 < x) (hδ' p) one_pos
-  have hLZpos : ∀ p, 0 < LZ p := fun p => dite_mem_of_both (fun x => 0 < x) (hΛ' p) one_pos
-  have hSEpos : ∀ p, 0 < SE p := fun p => dite_mem_of_both (fun x => 0 < x) (hσE p) one_pos
-  have hHEpos : ∀ p, 0 < HE p := fun p => dite_mem_of_both (fun x => 0 < x) (hηE p) one_pos
-  have hSSpos : ∀ p, 0 < SS p := fun p => dite_mem_of_both (fun x => 0 < x) (hσS p) one_pos
-  have hHSpos : ∀ p, 0 < HS p := fun p => dite_mem_of_both (fun x => 0 < x) (hηS p) one_pos
+  have hB0pos : ∀ γ, 0 < B0 γ := fun γ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hβ₀ γ) ha₂
+  have hB0le : ∀ γ, B0 γ ≤ a₂ := fun γ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => x ≤ a₂) (hβ₀a γ) le_rfl
+  have hS0pos : ∀ p, 0 < S0 p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hσ₀ p) one_pos
+  have hD0pos : ∀ p, 0 < D0 p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hΔ₀ p) one_pos
+  have hT0pos : ∀ p, 0 < T0 p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hτ₀ p) one_pos
+  have hBCpos : ∀ p, 0 < BC p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hbc₀ p) one_pos
+  have hA0pos : ∀ p, 0 < A0 p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (ha₀ p) one_pos
+  have hB1pos : ∀ p, 0 < B1 p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hb₁ p) one_pos
+  have hW0pos : ∀ p, 0 < W0 p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hw₀ p) one_pos
+  have hBDpos : ∀ p, 0 < BD p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hbd₀ p) one_pos
+  have hBZpos : ∀ p, 0 < BZ p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hb₀ p) one_pos
+  have hDPpos : ∀ p, 0 < DP p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hδ' p) one_pos
+  have hLZpos : ∀ p, 0 < LZ p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hΛ' p) one_pos
+  have hSEpos : ∀ p, 0 < SE p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hσE p) one_pos
+  have hHEpos : ∀ p, 0 < HE p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hηE p) one_pos
+  have hSSpos : ∀ p, 0 < SS p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hσS p) one_pos
+  have hHSpos : ∀ p, 0 < HS p := fun p => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (hηS p) one_pos
   let Θ : BoundaryStratumThresholds :=
     ⟨⟨δStar, a₂, B0, S0, D0, T0, BC, A0, B1, W0, BD, BZ, ER, DP, LZ, hδStar, ha₂,
       hB0pos, hB0le, hS0pos, hD0pos, hT0pos, hBCpos, hA0pos, hB1pos, hW0pos, hBDpos, hBZpos,

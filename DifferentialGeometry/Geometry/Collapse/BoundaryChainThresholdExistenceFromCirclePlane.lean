@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence
+public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
 
@@ -192,14 +193,14 @@ theorem exists_validBoundaryChainThresholds_of_circlePort
       ηc_pos := hηc
       θt_pos := hθt
       ϑ₀_pos := div_pos (lt_min (heg 0) (lt_min (heg 1) (heg 2))) hP0
-      η₁_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (fun h => hη₁ Δ h.2.2) one_pos
+      η₁_pos := fun β₂ Δ => DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (fun h => hη₁ Δ h.2.2) one_pos
       η₀₁_pos := fun β₂ Δ =>
-        dite_mem_of_both (fun x => 0 < x) (fun h => hη₀₁ β₂ h.1 h.2.1 Δ h.2.2) one_pos
+        DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (fun h => hη₀₁ β₂ h.1 h.2.1 Δ h.2.2) one_pos
       θs_pos := fun β₂ Δ =>
-        dite_mem_of_both (fun x => 0 < x) (fun h => hθs β₂ h.1 h.2.1 Δ h.2.2)
+        DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x) (fun h => hθs β₂ h.1 h.2.1 Δ h.2.2)
           one_pos
       η₀₂_pos := fun β₂ Δ =>
-        dite_mem_of_both (fun x => 0 < x)
+        DifferentialGeometry.Analysis.dite_mem_of_both (fun x => 0 < x)
           (fun h => hη₀₂ β₂ h.1 h.2.1 Δ h.2.2) one_pos }
   refine ⟨χ, rfl, fun j => rfl, ?_⟩
   intro β₂ hβ₂ hβ₂1 Δ hΔ K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _
