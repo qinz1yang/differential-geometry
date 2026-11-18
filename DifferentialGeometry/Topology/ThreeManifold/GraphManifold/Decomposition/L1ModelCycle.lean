@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
+public import DifferentialGeometry.Topology.Attachment.ClosedCellBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
 public import DifferentialGeometry.Analysis.Combinatorics.FinRotate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelPieces
@@ -111,19 +112,13 @@ def modelHandle (len : ℕ) (ε : ℝ) (k : Fin len) (q : ClosedCell 2 × Icc (0
     SphereCarrier.{u} :=
   zoneSphere.{u} len ε (modelBase k) ((q.1 : ModelPlane), (q.2 : ℝ))
 
-theorem closedCell_mem_ball (x : ClosedCell 3) :
-    (x : EuclideanSpace ℝ (Fin 3)) ∈ ball (0 : EuclideanSpace ℝ (Fin 3)) (6 / 5) := by
-  rw [mem_ball_zero_iff]
-  have : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
-  linarith
-
 theorem modelBall_smooth (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len) :
     ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (modelBall.{u} len ε k) := by
   intro x
   set C := modelBallChart.{u} hlen hε hε' k
   have hx : (x : EuclideanSpace ℝ (Fin 3)) ∈ C.source := by
     rw [modelBallChart_source]
-    exact closedCell_mem_ball x
+    exact closedCell_three_mem_ball x
   have hC := C.contMDiffOn.contMDiffAt (C.open_source.mem_nhds hx)
   have hval := (DifferentialGeometry.Topology.Handle.closedCellInclusion_contMDiff 2).contMDiffAt
     (x := x)
@@ -139,7 +134,7 @@ theorem modelBall_mfderiv (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) 
   set C := modelBallChart.{u} hlen hε hε' k
   have hx : (x : EuclideanSpace ℝ (Fin 3)) ∈ C.source := by
     rw [modelBallChart_source]
-    exact closedCell_mem_ball x
+    exact closedCell_three_mem_ball x
   have hC := C.contMDiffOn.contMDiffAt (C.open_source.mem_nhds hx)
   have hval := DifferentialGeometry.Topology.Handle.closedCellInclusion_contMDiff 2
   have heq : modelBall.{u} len ε k = C ∘ fun v : ClosedCell 3 => (v : EuclideanSpace ℝ (Fin 3)) := by
@@ -152,8 +147,8 @@ theorem modelBall_mfderiv (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) 
 
 theorem modelBall_injective (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len) :
     Injective (modelBall.{u} len ε k) := fun x x' h =>
-  Subtype.ext (ballSphere_injOn hε hε' hlen (modelBase k) (closedCell_mem_ball x)
-    (closedCell_mem_ball x') h)
+  Subtype.ext (ballSphere_injOn hε hε' hlen (modelBase k) (closedCell_three_mem_ball x)
+    (closedCell_three_mem_ball x') h)
 
 def handleInclusion (q : ClosedCell 2 × Icc (0 : ℝ) 1) : ModelSpace :=
   ((q.1 : ModelPlane), (q.2 : ℝ))

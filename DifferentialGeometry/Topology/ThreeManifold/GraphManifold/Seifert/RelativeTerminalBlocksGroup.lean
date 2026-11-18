@@ -129,7 +129,7 @@ theorem relativeSelectedGroupDiffeomorph_oriented :
       (T.contMDiff_restrictAlongMap G.set G.selected G.selected_internal hext)
       (T.mfderiv_restrictAlongMap_bijective G.set G.selected G.selected_internal hext)
       W.orientation x
-  apply preservesOrientation_of_comp (G.relativeSelectedGroupDiffeomorph hext hk) F
+  apply DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp (G.relativeSelectedGroupDiffeomorph hext hk) F
     (U.cutMap ∘ Subtype.val) (oM := C.orientation)
     (oN := (componentCarrier U.cutCarrier U.components (Fin.last G.setᶜ.card)).orientation)
     (O := W.orientation)

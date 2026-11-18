@@ -22440,6 +22440,7 @@ public import DifferentialGeometry.Topology.Attachment.CappingComponents
 public import DifferentialGeometry.Topology.Attachment.CellExtension
 public import DifferentialGeometry.Topology.Attachment.ChartMap
 public import DifferentialGeometry.Topology.Attachment.ClosedCell
+public import DifferentialGeometry.Topology.Attachment.ClosedCellBall
 public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
 public import DifferentialGeometry.Topology.Attachment.ClosedCellRetract
 public import DifferentialGeometry.Topology.Attachment.ClosedCoverGluing
@@ -25138,6 +25139,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceC
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 public import DifferentialGeometry.Topology.Manifold.SmoothBilinearEigenpair
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Collars
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusTwist
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
@@ -305,22 +306,6 @@ end Assembly
 
 section Unwrap
 
-theorem injective_mfderiv_of_leftInverse {EM HM M EN HN N : Type*} [NormedAddCommGroup EM]
-    [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
-    [ChartedSpace HM M] [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
-    {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
-    {f : M → N} {g : N → M} {x : M} (hf : MDifferentiableAt I J f x)
-    (hg : MDifferentiableAt J I g (f x)) (hgf : g ∘ f =ᶠ[𝓝 x] id) :
-    Function.Injective (mfderiv I J f x) := by
-  intro v w h
-  have h1 := mfderiv_comp x hg hf
-  rw [hgf.mfderiv_eq, mfderiv_id] at h1
-  have hv := DFunLike.congr_fun h1 v
-  have hw := DFunLike.congr_fun h1 w
-  change v = mfderiv J I g (f x) (mfderiv I J f x v) at hv
-  change w = mfderiv J I g (f x) (mfderiv I J f x w) at hw
-  rw [hv, hw, h]
-
 def unwrapA (p : Circle × unitInterval) : annulusSurface.{u}.Carrier :=
   annMk (unwrap p.1 p.2) (unwrap_mem_annulus p.1 p.2)
 
@@ -399,7 +384,7 @@ theorem injective_mfderiv_unwrapA (p : Circle × unitInterval) :
       (2 * ‖(1 / 2 + 5 / 2 * q.2) • (q.1 : ℂ)‖ - 1) / 5) = q
     rw [unitOf_smul hq, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hq.le]
     exact Prod.ext rfl (by ring)
-  have hinj2 := injective_mfderiv_of_leftInverse ((hh2.mdifferentiable (by simp)) (κ p)) hr2 hinv
+  have hinj2 := DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse ((hh2.mdifferentiable (by simp)) (κ p)) hr2 hinv
   have hinjκ : Function.Injective (mfderiv ((𝓡 1).prod (𝓡∂ 1)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) κ p) := by
     have hm : mfderiv ((𝓡 1).prod (𝓡∂ 1)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) κ p =
         (mfderiv (𝓡 1) (𝓡 1) id p.1).prodMap
@@ -517,7 +502,7 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
         ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
       have := (hsec0 ▸ hG).comp (pullSndU y₀) hsec
       exact this.mdifferentiableAt (by simp)
-    refine injective_mfderiv_of_leftInverse hf hH ?_
+    refine DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse hf hH ?_
     filter_upwards [hev_sec, eventually_assembled_A hU0 hU1 h] with q h1 h2
     change G (sec (pullSndU (assembled τu q))) = q
     rw [h1]
@@ -543,7 +528,7 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
         ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
       have := (hsec0 ▸ hG).comp (pullSndU y₀) hsec
       exact this.mdifferentiableAt (by simp)
-    refine injective_mfderiv_of_leftInverse hf hH ?_
+    refine DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse hf hH ?_
     filter_upwards [hev_sec, eventually_assembled_B (τu := τu) h'] with q h1 h2
     change G (sec (pullSndU (assembled τu q))) = q
     rw [h1]

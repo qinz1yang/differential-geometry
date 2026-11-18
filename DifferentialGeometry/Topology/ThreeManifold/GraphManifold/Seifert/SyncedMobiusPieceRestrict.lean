@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundlePieces
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Collars
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -231,7 +232,7 @@ private theorem frontier_range_mobius_subset :
 include hι hc hcol hint in
 theorem nonempty_mobiusAtlas :
     Nonempty (SmoothBoundaryAtlas (SurfaceModel.model B.kind) 2 (range ι)) :=
-  exists_smoothBoundaryAtlas_of_collars (fun _ : Unit => c) (fun _ q => by rw [hc]; norm_num)
+  DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_smoothBoundaryAtlas_of_collars (fun _ : Unit => c) (fun _ q => by rw [hc]; norm_num)
     (fun i j hij => absurd (Subsingleton.elim i j) hij)
     (closure_interior_range_mobius M hι c hc b σ hcol hint)
     (fun x hx => mem_iUnion.mpr ⟨(), frontier_range_mobius_subset M hι c b σ hcol hint hx⟩)

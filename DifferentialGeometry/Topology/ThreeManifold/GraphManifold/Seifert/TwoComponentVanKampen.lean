@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
 public import DifferentialGeometry.Analysis.Convex.Combination
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+public import DifferentialGeometry.Topology.Sets.Basic
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 
 @[expose] public section
@@ -109,13 +110,6 @@ def homFunctor (f : G →* H) : ULift.{u} (SingleObj G) ⥤ ULift.{u} (SingleObj
   map_comp g h := f.map_mul h g
 
 end HomFunctor
-
-theorem mem_right_of_not_mem_left {X : Type u} {U V : Set X} (hc : U ∪ V = Set.univ) {x : X}
-    (h : x ∉ U) : x ∈ V := by
-  have hx : x ∈ U ∪ V := by
-    rw [hc]
-    trivial
-  exact hx.resolve_left h
 
 structure TwoComponentCover {X : Type u} [TopologicalSpace X] (U V : Set X) where
   left_connected : PathConnectedSpace U

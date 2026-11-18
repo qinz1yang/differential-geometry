@@ -74,6 +74,22 @@ theorem bijective_mfderiv_of_leftInverse {E H M F G N : Type*} [NormedAddCommGro
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim'
     (f := (mfderiv I J f x : TangentSpace I x →ₗ[ℝ] TangentSpace J (f x)))).mp hinj⟩
 
+theorem injective_mfderiv_of_leftInverse {EM HM M EN HN N : Type*} [NormedAddCommGroup EM]
+    [NormedSpace ℝ EM] [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
+    [ChartedSpace HM M] [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
+    {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
+    {f : M → N} {g : N → M} {x : M} (hf : MDifferentiableAt I J f x)
+    (hg : MDifferentiableAt J I g (f x)) (hgf : g ∘ f =ᶠ[𝓝 x] id) :
+    Function.Injective (mfderiv I J f x) := by
+  intro v w h
+  have h1 := mfderiv_comp x hg hf
+  rw [hgf.mfderiv_eq, mfderiv_id] at h1
+  have hv := DFunLike.congr_fun h1 v
+  have hw := DFunLike.congr_fun h1 w
+  change v = mfderiv J I g (f x) (mfderiv I J f x v) at hv
+  change w = mfderiv J I g (f x) (mfderiv I J f x w) at hw
+  rw [hv, hw, h]
+
 section BijectiveMFDeriv
 
 variable {E F H H' M N : Type*}

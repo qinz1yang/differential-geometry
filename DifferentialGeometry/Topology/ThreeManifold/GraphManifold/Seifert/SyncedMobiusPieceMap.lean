@@ -7,6 +7,7 @@ public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceRestrict
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -202,7 +203,7 @@ theorem bijective_mfderiv_χ₀ (x : mobiusBundleSet.{u}) :
     change (D.χ₀ y).val = (D.Ψ (s y)).val
     rw [D.χ₀_eq_of_chart (hchart y hy)]
   have hsinj : Injective (mfderiv (𝓡∂ 3) (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) s x) := by
-    refine MobiusCover.injective_mfderiv_of_leftInverse hsd
+    refine DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_leftInverse hsd
       (MobiusModelChart.contMDiff_chart.mdifferentiableAt (by simp)) ?_
     filter_upwards [hV.mem_nhds hx] with y hy
     exact hchart y hy

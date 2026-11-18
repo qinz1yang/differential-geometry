@@ -61,4 +61,13 @@ theorem compl_interior_subset_closure_interior {X : Type*} [TopologicalSpace X] 
     exact (eq_empty_iff_forall_notMem.mp hN0) q ⟨hq, hq'⟩
   exact hp (mem_interior.mpr ⟨N, hNP, hN, hpN⟩)
 
+universe u
+
+theorem mem_right_of_not_mem_left {X : Type u} {U V : Set X} (hc : U ∪ V = Set.univ) {x : X}
+    (h : x ∉ U) : x ∈ V := by
+  have hx : x ∈ U ∪ V := by
+    rw [hc]
+    trivial
+  exact hx.resolve_left h
+
 end DifferentialGeometry.Topology

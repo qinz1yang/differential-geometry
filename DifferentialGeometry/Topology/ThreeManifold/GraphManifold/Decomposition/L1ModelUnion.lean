@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
+public import DifferentialGeometry.Topology.Attachment.ClosedCellBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycleSets
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
@@ -287,7 +288,7 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
         isOpen_ball.inter ((isOpen_lt continuous_const continuous_norm).inter
           (isOpen_lt (continuous_norm.add continuous_const) continuous_ballMargin))
       have hxO' : (x : EuclideanSpace ℝ (Fin 3)) ∈ O' :=
-        ⟨closedCell_mem_ball x, by rw [heq]; norm_num, hmargin⟩
+        ⟨closedCell_three_mem_ball x, by rw [heq]; norm_num, hmargin⟩
       refine ⟨(modelBallChart.{u} hlen hε hε' j).toOpenPartialHomeomorph '' O',
         (modelBallChart.{u} hlen hε hε' j).toOpenPartialHomeomorph.isOpen_image_of_subset_source hO'
           (by

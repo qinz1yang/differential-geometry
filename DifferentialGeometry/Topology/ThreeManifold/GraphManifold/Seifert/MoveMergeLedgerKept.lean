@@ -148,7 +148,7 @@ theorem contractAlongKeptDiffeomorph_oriented {i : Fin T.components.count} (hi :
   change D.preservesOrientation
     (componentCarrier T.cutCarrier T.components i).orientation
     (componentCarrier U.cutCarrier U.components j).orientation
-  apply preservesOrientation_of_comp D (T.cutMap ∘ Subtype.val) (U.cutMap ∘ Subtype.val)
+  apply DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp D (T.cutMap ∘ Subtype.val) (U.cutMap ∘ Subtype.val)
     (oM := (componentCarrier T.cutCarrier T.components i).orientation)
     (oN := (componentCarrier U.cutCarrier U.components j).orientation)
     (O := W.orientation)

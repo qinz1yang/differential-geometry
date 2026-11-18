@@ -1551,7 +1551,7 @@ theorem selfSeamOnePieceDiffeomorph_preservesOrientation :
     exact ⟨(Manifold.differentialEquivOfBijective CarrierModel.withBoundary.model
       (NoCuts.carrier Q).model A.fold A.mfderiv_fold_bijective q).toLinearEquiv,
       fun v => rfl, A.orientation_map_cutOrientation q⟩
-  exact preservesOrientation_of_comp (E.selfSeamOnePieceDiffeomorph hj hc3 hl hr)
+  exact DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp (E.selfSeamOnePieceDiffeomorph hj hc3 hl hr)
     G.map (A.fold ∘ Subtype.val)
     (fun q => (A.contMDiff_fold.comp contMDiff_subtype_val).mdifferentiableAt (by simp))
     (fun q => rfl) _ _ (NoCuts.carrier Q).orientation hG (hA.restrict A.contMDiff_fold _)
