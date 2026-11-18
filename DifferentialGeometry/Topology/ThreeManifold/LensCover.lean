@@ -189,6 +189,14 @@ theorem lensCover_surjective : Surjective (lensCover p q hpq) := by
 def lensAct (k : ZMod p) (x : LensSphere) : LensSphere :=
   circlePairAct (ZMod.toCircle k) (ZMod.toCircle ((q : ZMod p) * k)) x
 
+theorem cliffordHeight_lensAct (k : ZMod p) (x : LensSphere) :
+    cliffordHeight (lensAct p q k x) = cliffordHeight x :=
+  cliffordHeight_circlePairAct _ _ x
+
+theorem lensAct_mem_complement_iff (k : ZMod p) (x : LensSphere) :
+    0 ≤ cliffordHeight (lensAct p q k x) ↔ 0 ≤ cliffordHeight x := by
+  rw [cliffordHeight_lensAct]
+
 theorem sphereDiffeo_sphereDownPoint (k : ZMod p) (x : LensSphere) :
     Geometry.sphereDiffeo (n := 3) (ThreeManifold.lensSpaceFormAction p q (Multiplicative.ofAdd k))
       (sphereDownPoint x) = sphereDownPoint (lensAct p q k x) := by

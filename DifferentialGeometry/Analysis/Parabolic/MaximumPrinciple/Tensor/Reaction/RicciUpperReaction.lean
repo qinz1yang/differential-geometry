@@ -105,4 +105,84 @@ theorem ricciUpperBoundReactAt_eq_two_mul_of_ricciDiag
     show (2 : Fin 3) ≠ 1 by decide]
   ring
 
+theorem ricciUpperBoundReactAt_eq_neg_shiftNAt
+    (g : SmoothRiemannianMetric I M) {x : M}
+    (A : Tensor02At (I := I) (M := M) x) (v : TangentSpace I x) :
+    ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) =
+      -shiftNAt (I := I) (M := M) (1 / 2) 0 g x (-A) (vec2 (I := I) v v) := by
+  have hscalar :
+      shiftScalar3At (I := I) (M := M) (1 / 2) g (-A) =
+        2 * metricTracePair0SAt (I := I) g A := by
+    unfold shiftScalar3At
+    rw [metricTracePair0SAt_neg (I := I) g A]
+    field_simp
+    ring
+  have hshift :
+      shiftRic3At (I := I) (M := M) (1 / 2) g (-A) =
+        metricTracePair0SAt (I := I) g A • metricTensorField (I := I) g x - A := by
+    unfold shiftRic3At
+    rw [hscalar]
+    have hsc :
+        (1 / 2 * (2 * metricTracePair0SAt (I := I) g A)) =
+          metricTracePair0SAt (I := I) g A := by
+      ring
+    rw [hsc]
+    rw [sub_eq_add_neg, add_comm]
+  unfold ricciUpperBoundReactAt shiftNAt
+  rw [hshift]
+  let trA : Real := metricTracePair0SAt (I := I) g A
+  let Ric : Tensor02At (I := I) (M := M) x := trA • metricTensorField (I := I) g x - A
+  let P : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    inner0S (I := I) g x 2 Ric Ric • metricTensorField (I := I) g x
+  let Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    metricTracePair0SAt (I := I) g Ric • Ric
+  let R : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
+    ricciReaction3At (I := I) (M := M) g Ric
+  let Y : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x := P - Q
+  calc
+    (P - Q - R) (vec2 (I := I) v v)
+        = (P - Q) (vec2 (I := I) v v) - R (vec2 (I := I) v v) :=
+          Tensor0SSpace.sub_apply 2 x (P - Q) R (vec2 (I := I) v v)
+    _ = (P (vec2 (I := I) v v) - Q (vec2 (I := I) v v)) - R (vec2 (I := I) v v) := by
+          rw [show (P - Q) (vec2 (I := I) v v) = P (vec2 (I := I) v v) - Q (vec2 (I := I) v v) from
+            Tensor0SSpace.sub_apply 2 x P Q (vec2 (I := I) v v)]
+    _ = -(R (vec2 (I := I) v v) - (P (vec2 (I := I) v v) - Q (vec2 (I := I) v v))) := by
+          ring
+    _ = -(R (vec2 (I := I) v v) - ((2 : Real) * (1 / 2)) * (P (vec2 (I := I) v v) - Q (vec2
+      (I := I) v v))) := by
+          ring_nf
+    _ = -((R - ((2 : Real) * (1 / 2)) • Y) (vec2 (I := I) v v)) := by
+          congr 1
+
+theorem ricciUpperBoundReactAt_add_smul_metric
+    (g : SmoothRiemannianMetric I M) {x : M}
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (A : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
+    ricciUpperBoundReactAt (I := I) g (A + c • metricTensorField (I := I) g x)
+        (vec2 (I := I) v v) =
+      ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) := by
+  have h1 := ricciUpperBoundReactAt_eq_neg_shiftNAt (I := I) g (A + c • metricTensorField
+    (I := I) g x) v
+  have h2 := ricciUpperBoundReactAt_eq_neg_shiftNAt (I := I) g A v
+  have hneg :
+      -(A + c • metricTensorField (I := I) g x) =
+        -A + (-c) • metricTensorField (I := I) g x := by
+    rw [neg_add]
+    rw [neg_smul]
+  have hshift' :
+      shiftNAt (I := I) (M := M) (1 / 2) 0 g x (-A + (-c) • metricTensorField (I := I) g x)
+          (vec2 (I := I) v v) =
+        shiftNAt (I := I) (M := M) (1 / 2) 0 g x (-A) (vec2 (I := I) v v) := by
+    have h := shiftNAt_add_g_quad (I := I) (M := M) (delta := 1 / 2) (c := -c) (t := 0) (g := g)
+      (by norm_num : (1 : Real) - 3 * (1 / 2) ≠ 0) hdim (-A) v
+    have hzero :
+        ((-c) / (1 - 3 * (1 / 2))) * (2 * (1 / 2) - 1) *
+            ((3 : Real) • shiftRic3At (I := I) (M := M) (1 / 2) g (-A) -
+              metricTracePair0SAt (I := I) g (shiftRic3At (I := I) (M := M) (1 / 2) g (-A)) •
+                metricTensorField (I := I) g x) (vec2 (I := I) v v) = 0 := by
+      norm_num
+    linarith
+  rw [h1, h2, hneg]
+  exact congrArg Neg.neg hshift'
+
 end DifferentialGeometry.Analysis.Parabolic

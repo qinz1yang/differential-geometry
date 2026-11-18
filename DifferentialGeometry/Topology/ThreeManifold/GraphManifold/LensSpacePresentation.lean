@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
+public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 
 @[expose] public section
 
@@ -46,17 +47,9 @@ section Lens
 
 variable (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
 
-theorem cliffordHeight_lensAct (k : ZMod p) (x : LensSphere) :
-    cliffordHeight (lensAct p q k x) = cliffordHeight x :=
-  cliffordHeight_circlePairAct _ _ x
-
 theorem lensAct_mem_solidTorusSet_iff (k : ZMod p) (x : LensSphere) :
     lensAct p q k x ∈ solidTorusSet.{0} ↔ x ∈ solidTorusSet.{0} := by
   change cliffordHeight _ ≤ 0 ↔ cliffordHeight _ ≤ 0
-  rw [cliffordHeight_lensAct]
-
-theorem lensAct_mem_complement_iff (k : ZMod p) (x : LensSphere) :
-    0 ≤ cliffordHeight (lensAct p q k x) ↔ 0 ≤ cliffordHeight x := by
   rw [cliffordHeight_lensAct]
 
 theorem image_lensCover_solidTorusSet :

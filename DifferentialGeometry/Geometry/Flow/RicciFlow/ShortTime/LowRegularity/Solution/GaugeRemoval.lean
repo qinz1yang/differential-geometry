@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.CenteredInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.MovingMfderivContinuity
 
@@ -200,20 +200,12 @@ theorem ricci_gauge_of_dt
         ricci_gfam_continuous_on
           (I := I) g_DT T Φ_fam x v w hC2 hΦorbit hΦtotal
       have h0mem : (0 : ℝ) ∈ Set.Ico (0 : ℝ) T := ⟨le_rfl, hT⟩
-      have hricIoo : ContinuousWithinAt
-          (fun s : ℝ => ricciTensor (I := I)
-            (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w)
-          (Set.Ioo 0 T) 0 :=
-        (hric.continuousWithinAt h0mem).mono Set.Ioo_subset_Ico_self
-      have hricIoi : ContinuousWithinAt
-          (fun s : ℝ => ricciTensor (I := I)
-            (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) x v w)
-          (Set.Ioi 0) 0 :=
-        hricIoo.mono_of_mem_nhdsWithin (Ioo_mem_nhdsGT hT)
-      exact ricci_flow_pde_at_zero
-        (I := I) (fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s))
-        hT x v w hcont (hricIoi.const_mul (-2 : ℝ))
-        (fun s hs => hinterior s hs x v w)
+      exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt hT
+        ((hcont.continuousWithinAt h0mem).mono_of_mem_nhdsWithin (Ico_mem_nhdsGE hT))
+        (((hric.const_mul (-2 : ℝ)).continuousWithinAt h0mem).mono_of_mem_nhdsWithin
+          (Ico_mem_nhdsGE hT))
+        ((hric.mono Set.Ioo_subset_Ico_self).const_mul (-2 : ℝ))
+        (fun s hs => (hinterior s hs x v w).mono (fun y hy => le_of_lt hy.1))
     · exact hinterior t ⟨hpos, ht.2⟩ x v w
 
 end DifferentialGeometry.RicciFlow

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 
 @[expose] public section
 
@@ -135,10 +135,13 @@ theorem ricci_flow_short_time_existence
       · obtain ⟨h_cont, h_ric_cont⟩ :=
           conjugating_flow_pullback_metric_continuousOn_and_ricci_continuousWithinAt (I := I) g_DT T hT0 Φ_fam
             h_gramOnE0_T h_C2_T hΦ_orbit hΦ_total x v w
+        have hric := ricci_gfam_continuous_on (I := I) g_DT T Φ_fam x v w h_C2_T hΦ_orbit hΦ_total
         subst_vars
-        exact DifferentialGeometry.RicciFlow.ricci_flow_pde_at_zero
-          (I := I) (fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)) hT0 x v w
-          h_cont h_ric_cont (fun s hs => h_interior s hs x v w)
+        exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt hT0
+          ((h_cont.continuousWithinAt ⟨le_rfl, hT0⟩).mono_of_mem_nhdsWithin (Ico_mem_nhdsGE hT0))
+          (continuousWithinAt_Ioi_iff_Ici.mp h_ric_cont)
+          ((hric.mono Set.Ioo_subset_Ico_self).const_mul (-2 : ℝ))
+          (fun s hs => (h_interior s hs x v w).mono (fun y hy => le_of_lt hy.1))
       · exact h_interior t ⟨h0, ht.2⟩ x v w
   exact h_construct
 

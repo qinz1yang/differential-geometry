@@ -186,44 +186,6 @@ theorem wall_image_aux {S : Set ℂ} (hS : IsPreconnected S) (hsub : S ⊆ σ.tr
         from ⟨h₀.2.le, le_of_not_gt h⟩)
     exact hb w hw hwb
 
-omit D in
-theorem outerGerm_smul_vertexOne {t : ℝ} (ht : 0 < t) :
-    compactOuterGerm σ.p₃ ((t : ℂ) * σ.vertexOne) =
-      ((7 / 2 - ‖(t : ℂ) * σ.vertexOne‖ ^ σ.p₃ / 2 : ℝ) : ℂ) := by
-  have hpos : 0 < t * Real.sin σ.θ₂ := mul_pos ht σ.sin_θ₂_pos
-  have hz : (t : ℂ) * σ.vertexOne = ((t * Real.sin σ.θ₂ : ℝ) : ℂ) * exp ((σ.θ₃ : ℂ) * I) := by
-    rw [Geometry.Euclidean.EuclidShape.vertexOne]; push_cast; ring
-  have hn : ‖(t : ℂ) * σ.vertexOne‖ = t * Real.sin σ.θ₂ := by
-    rw [hz, norm_mul, Complex.norm_real, Real.norm_of_nonneg hpos.le, Complex.norm_exp_ofReal_mul_I,
-      mul_one]
-  have hc : conj ((t : ℂ) * σ.vertexOne) / ‖(t : ℂ) * σ.vertexOne‖ = exp (-((σ.θ₃ : ℂ) * I)) := by
-    rw [hn, hz, map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
-    have hne : ((t * Real.sin σ.θ₂ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hpos.ne'
-    rw [mul_div_cancel_left₀ _ hne]
-    congr 1
-    simp [map_mul, conj_ofReal, conj_I]
-  have hp : exp (-((σ.θ₃ : ℂ) * I)) ^ σ.p₃ = -1 := by
-    rw [← Complex.exp_nat_mul, show (σ.p₃ : ℂ) * -((σ.θ₃ : ℂ) * I) =
-      -(((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, σ.θ₃_mul, Complex.exp_neg,
-      Complex.exp_pi_mul_I]
-    norm_num
-  unfold compactOuterGerm
-  rw [hc, hp]
-  ring
-
-omit D in
-theorem outerGerm_smul_vertexTwo {t : ℝ} (ht : 0 < t) :
-    compactOuterGerm σ.p₃ ((t : ℂ) * σ.vertexTwo) =
-      -((7 / 2 - ‖(t : ℂ) * σ.vertexTwo‖ ^ σ.p₃ / 2 : ℝ) : ℂ) := by
-  have hpos : 0 < t * Real.sin σ.θ₁ := mul_pos ht σ.sin_θ₁_pos
-  have hz : (t : ℂ) * σ.vertexTwo = ((t * Real.sin σ.θ₁ : ℝ) : ℂ) := by
-    rw [Geometry.Euclidean.EuclidShape.vertexTwo]; push_cast; ring
-  have hc : conj ((t : ℂ) * σ.vertexTwo) / ‖(t : ℂ) * σ.vertexTwo‖ = 1 := by
-    rw [hz, Complex.conj_ofReal, Complex.norm_real, Real.norm_of_nonneg hpos.le]
-    exact div_self (by exact_mod_cast hpos.ne')
-  unfold compactOuterGerm
-  rw [hc, one_pow, mul_one]
-
 theorem re_f_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) : 3 / 2 < (D.f z).re ∧ (D.f z).re < 7 / 2 := by
   have hz' : z ∈ (σ.toCompactShape).foldWall 1 := by

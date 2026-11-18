@@ -1,0 +1,143 @@
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+
+open DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.RicciFlow
+
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
+    DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.RicciFlow.DeTurck
+open DifferentialGeometry.Analysis.Spectral.MetricRealization
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (ccTensor02Symm domDomCongrSection)
+
+variable
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [CompactSpace M]
+      [I.Boundaryless] [T2Space M]
+
+private theorem rawTensorConnLapSmooth_ccTensor02Symm
+    (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) :
+    rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S) =
+      ccTensor02Symm (I := I) (M := M) g₀ (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
+  have hhalf : ∀ W : SmoothCcTensor g₀ 0 2,
+      (1 / 2 : ℝ) • W + (1 / 2 : ℝ) • W = W := fun W => by
+    rw [← add_smul, show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num, one_smul]
+  have hzero : rawTensorConnLapSmooth (I := I) g₀ 0 2 (0 : SmoothCcTensor g₀ 0 2) = 0 := by
+    have h := rawTensorConnLapSmooth_sub (I := I) (M := M) g₀ 0 2 S S
+    rwa [sub_self, sub_self] at h
+  have hadd : ∀ A B : SmoothCcTensor g₀ 0 2,
+      rawTensorConnLapSmooth (I := I) g₀ 0 2 (A + B) =
+        rawTensorConnLapSmooth (I := I) g₀ 0 2 A +
+          rawTensorConnLapSmooth (I := I) g₀ 0 2 B := by
+    intro A B
+    have hAB : A + B = A - (0 - B) := by rw [zero_sub, sub_neg_eq_add]
+    rw [hAB, rawTensorConnLapSmooth_sub (I := I) (M := M) g₀ 0 2 A (0 - B),
+      rawTensorConnLapSmooth_sub (I := I) (M := M) g₀ 0 2 0 B, hzero, zero_sub, sub_neg_eq_add]
+  have hLV : rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S) +
+      rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S) =
+      rawTensorConnLapSmooth (I := I) g₀ 0 2 S +
+        domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
+          (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
+    rw [← hadd, ccTensor02Symm, hhalf, hadd,
+      rawTensorConnLapSmooth_domDomCongrSection (I := I) (M := M) g₀
+        (Equiv.swap (0 : Fin 2) 1) S]
+  have hgoal : ccTensor02Symm (I := I) (M := M) g₀ (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) =
+      (1 / 2 : ℝ) • (rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S)
+        +
+        rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S)) := by
+    rw [ccTensor02Symm, ← hLV]
+  rw [hgoal, smul_add, hhalf]
+
+theorem deTurckRicci_solution_with_jointRegularity
+    (g₀ g_bg : SmoothRiemannianMetric I M) :
+    ∃ T : ℝ, ∃ g_DT : ℝ → SmoothRiemannianMetric I M,
+      QuasiLinear.IsQuasilinearMetricParabolicSolution (I := I)
+        (deTurckRicciRHS (I := I) g_bg) g₀ T g_DT ∧
+      JointChartGramSmooth (I := I) T g_DT := by
+  have ha_super : 2 * Module.finrank ℝ E + 10 ≤ 4 * Module.finrank ℝ E + 10 := by omega
+  have hRepr : ∀ (S : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
+      (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
+        (ccTensorBilinSymm (I := I) g₀ S) δ)
+      (x : M) (v w : TangentSpace I x),
+      ccTensorBilinSymm (I := I) g₀
+          (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
+              (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
+              (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ) +
+            rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
+        deTurckRicciRHS (I := I) g_bg
+          (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ) x v w := by
+    intro S δ hδ_lt hδ x v w
+    have hlap : ccTensorBilinSymm (I := I) g₀
+        (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
+        ccTensorBilinSymm (I := I) g₀
+          (rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S)) x v
+            w := by
+      rw [rawTensorConnLapSmooth_ccTensor02Symm (I := I) (M := M) g₀ S,
+        ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀
+          (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w]
+    rw [RicciLinearization.ccTensorBilinSymm_add (I := I) g₀
+        (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
+          (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
+          (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ))
+        (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w,
+      hlap,
+      ← RicciLinearization.ccTensorBilinSymm_add (I := I) g₀
+        (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
+          (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
+          (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ))
+        (rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S)) x v w]
+    set gDT := tensorSectionRealizeMetric (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
+      (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ) with hgDT_def
+    set R : SmoothCcTensor g₀ 0 2 :=
+      { toSection := (deTurckRHSSection (I := I) g_bg gDT).toSection
+        hasCompactSupport := (deTurckRHSSection (I := I) g_bg gDT).hasCompactSupport }
+      with hR_def
+    have hsum_eq : deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
+        (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
+        (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ) +
+        rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S) = R := by
+      rw [deTurckSmoothRemainder, sub_add_cancel]
+    rw [hsum_eq,
+      ccTensorBilinSymm_toSection_congr R (deTurckRHSSectionBackground (I := I) g_bg gDT)
+        (by rw [hR_def, deTurckRHSSectionBackground_toSection]) x v w]
+    have hreal : gDT = tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ :=
+      tensorSectionRealizeMetric_ccTensor02Symm_eq (I := I) g₀ S hδ_lt hδ hδ_lt
+        (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ)
+    rw [← hreal]
+    exact deTurckRHSSection_ccTensorBilinSymm_eq_deTurckRicciRHS (I := I) g_bg gDT x v w
+  obtain ⟨C₁, C₂, hMix⟩ :=
+    deTurckSobolevNHa2Symm_mixed_lipschitz_pointwise (I := I) (M := M)
+      (g₀ := g₀) (g_bg := g_bg) (4 * Module.finrank ℝ E + 10) ha_super
+  exact QuasiLinear.quasilinear_metric_short_time_existence_of_nemytskii (I := I)
+    (deTurckRicciRHS (I := I) g_bg) g₀ (4 * Module.finrank ℝ E + 10) rfl
+    (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg (4 * Module.finrank ℝ E + 10))
+    (fun S {δ} hδ_lt hδ => deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg
+      (ccTensor02Symm (I := I) (M := M) g₀ S) hδ_lt
+        (gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ S hδ))
+    (deTurckSobolevNHa2Symm_lipschitzWith_lipConst (I := I) (M := M) (g₀ := g₀) (g_bg := g_bg)
+      (4 * Module.finrank ℝ E + 10) ha_super)
+    C₁ C₂ hMix
+    hRepr
+    (deTurckRicci_forcingBootstrap_symm (C₁ := C₁) (C₂ := C₂) (hMix := hMix)
+      (I := I) (M := M) g₀ g_bg
+      (4 * Module.finrank ℝ E + 10) (by omega))
+
+end DifferentialGeometry.RicciFlow
