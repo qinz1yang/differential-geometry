@@ -10196,6 +10196,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartGramRegul
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelTrace
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.FamilyRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartCurvatureSmoothness
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField

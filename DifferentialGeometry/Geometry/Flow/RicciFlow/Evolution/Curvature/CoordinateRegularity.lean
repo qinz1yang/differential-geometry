@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.C
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoordRiemann
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.FamilyRegularity
 
 @[expose] public section
 
