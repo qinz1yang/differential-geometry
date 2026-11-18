@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorLeftBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorParent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorSlice
+public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 
 @[expose] public section
 
@@ -160,7 +161,7 @@ theorem hresLeft {L : LateCutFamily F K slices}
       uC vv hcrossUV x
     have hk1 : (FundamentalGroup.map uC x).ker =
         (FundamentalGroup.map (portLoopRegionMap E i q s.1 s.2) x).ker :=
-      ker_comp_image cs (E.region s.1) OPᶜ hOPc.symm _ uC (fun z => rfl) x
+      fundamentalGroup_ker_comp_image_eq cs (E.region s.1) OPᶜ hOPc.symm _ uC (fun z => rfl) x
     obtain ⟨Θ, hΘ⟩ := exists_ambient_stage E N Fs Ls hFL J U D hJo hJstart hJord hUo hSU hUd
       hJh hst s.1 τ.1 hsJ hτJ hs2.le j.succ hq1 hq2
     let gh : (H.stage j.succ).Carrier ≃ₜ (postStage T τ.1).Carrier := Θ.trans cτ.symm
@@ -205,7 +206,7 @@ theorem hresLeft {L : LateCutFamily F K slices}
       rw [gh.image_compl, hgOQ, compl_compl]
     have hk2 : (FundamentalGroup.map (portLoopRegionMap E i q τ.1 τ.2) x).ker =
         (FundamentalGroup.map vv x).ker := by
-      refine ker_comp_image gh OQᶜ (E.region τ.1) hgOQc vv
+      refine fundamentalGroup_ker_comp_image_eq gh OQᶜ (E.region τ.1) hgOQc vv
         (portLoopRegionMap E i q τ.1 τ.2) (fun z => ?_) x
       obtain ⟨c, hc⟩ := hczr z
       have := hg3 i c

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Succ
 
 @[expose] public section
 
@@ -39,15 +40,6 @@ theorem defectJet_eq_field {D : RealTimeInterval} (S : SolutionOn (I := I) (M :=
   simp only [defectJet, defectJetField, this]
   rfl
 
-theorem metricCovDeriv_succ_apply [IsManifold I 2 M]
-    (g h : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
-    metricCovDeriv (I := I) g h (j + 1) x =
-      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (leviCivitaConnection (I := I) h) (metricCovDeriv (I := I) g h j) x := by
-  have : metricCovDeriv (I := I) g h (j + 1) x =
-      metricCovDerivStep (I := I) h j (metricCovDeriv (I := I) g h j) x := rfl
-  rw [this, metricCovDerivStep_apply]
-
 theorem nablaRicField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
     (g h : SmoothRiemannianMetric I M) (p : ℕ) (x : M) :
     nablaRicField g h (p + 1) x =
@@ -67,7 +59,7 @@ theorem defectJetField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
         (leviCivitaConnection (I := I) h) (defectJetField g h j r) x := by
   have e1 : defectJetField g h (j + 1) r x =
       metricCovDeriv (I := I) g h (j + 1) x + (2 * r) • nablaRicField g h (j + 1) x := rfl
-  rw [e1, metricCovDeriv_succ_apply, nablaRicField_succ_apply]
+  rw [e1, DifferentialGeometry.CheegerGromovCompactness.metricCovDeriv_succ_apply, nablaRicField_succ_apply]
   unfold defectJetField
   rw [totalNabla0SFun_add, totalNabla0SFun_smul]
 

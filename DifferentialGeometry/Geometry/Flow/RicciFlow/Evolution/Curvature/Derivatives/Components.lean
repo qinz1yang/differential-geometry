@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
+public import DifferentialGeometry.Analysis.FiniteSum.ProdDelta
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
 public import DifferentialGeometry.Analysis.Parabolic.Reaction
 
@@ -78,19 +79,6 @@ def multiNormRaised {r : ℕ}
   ∑ m : Fin r → Idx, ∑ n : Fin r → Idx,
     (∏ s : Fin r, gInv (m s) (n s)) * A m * A n
 
-omit [Fintype Idx] in
-theorem prod_delta_eq {r : ℕ} (m n : Fin r → Idx) :
-    (∏ s : Fin r, (if m s = n s then (1 : Real) else 0)) =
-      (if m = n then 1 else 0) := by
-  classical
-  by_cases h : m = n
-  · subst h
-    simp
-  · rw [ite_eq_right h]
-    obtain ⟨s, hs⟩ := Function.ne_iff.mp h
-    refine Finset.prod_eq_zero (Finset.mem_univ s) ?_
-    rw [ite_eq_right hs]
-
 theorem multiNormInFrame_eq_compNormSqMulti {r : ℕ}
     (gInv : Idx → Idx → Real)
     (A : (Fin r → Idx) → Real)
@@ -110,7 +98,7 @@ theorem multiNormInFrame_eq_compNormSqMulti {r : ℕ}
           ∏ s : Fin r, (if m s = n s then (1 : Real) else 0) := by
         refine Finset.prod_congr rfl fun s _ => ?_
         rw [horth (m s) (n s)]
-      rw [this, prod_delta_eq, ite_eq_right (fun h => hn h.symm)]
+      rw [this, DifferentialGeometry.Analysis.prod_delta_eq, ite_eq_right (fun h => hn h.symm)]
     rw [hprod]; ring
   · intro h; exact absurd (Finset.mem_univ m) h
 

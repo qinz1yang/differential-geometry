@@ -13,17 +13,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem ker_comp_image {A B X : Type*} [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalSpace X] (e : A ≃ₜ B) (SA : Set A) (SB : Set B) (h : e '' SA = SB)
-    (f : C(X, SA)) (f' : C(X, SB)) (hf : ∀ y, (f' y).1 = e (f y).1) (x : X) :
-    (FundamentalGroup.map f' x).ker = (FundamentalGroup.map f x).ker := by
-  let k : SA ≃ₜ SB := (e.image SA).trans (Homeomorph.setCongr h)
-  have : f' = (k : C(SA, SB)).comp f := by
-    ext y
-    exact hf y
-  rw [this]
-  exact kernel_comp_homeomorph k f x
-
 theorem agrees_cast {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
     {Hm : Type*} [TopologicalSpace Hm] {T₀ : ℝ}
     {m : ∀ t : ℝ, T₀ ≤ t → Hm → (postStage T t).Carrier} {N : ℕ} {J : Set ℝ} {U : Set Hm}

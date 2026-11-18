@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabLimitMetricEquation
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRm04Limit
 
 @[expose] public section
@@ -183,7 +184,7 @@ theorem IsSlabLimit.isSolutionOn_of_spatialJets
         (fun q : ℝ × L.space.M => chartGramMatrix (I := Topology.Manifold.ThreeSpaceModel) (g q.1) p q.2 i j)
         (Icc (-delta) 0 ×ˢ (trivializationAt ThreeSpace (TangentSpace Topology.Manifold.ThreeSpaceModel) p).baseSet) := by
     intro p i j
-    have hmodel := chartGram_contDiffOn_of_spatialJets g p (by linarith : -delta < 0)
+    have hmodel := chartGramPi_contDiffOn_of_spatialJets g p (by linarith : -delta < 0)
       (isOpen_extChartAt_target (I := Topology.Manifold.ThreeSpaceModel) p) Subset.rfl (hjets p)
       hpde
     exact slabGram_model_to_manifold g (Icc (-delta) 0) p i j

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Real.CosineInterpolation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutBuffer
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapNoShortcut
 
@@ -23,16 +24,6 @@ universe u
 namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-
-theorem hasDerivAt_radialParam (A R t : ℝ) :
-    HasDerivAt (fun t : ℝ => A + (1 - Real.cos (Real.pi * t)) / 2 * (R - A))
-      (Real.pi * Real.sin (Real.pi * t) / 2 * (R - A)) t := by
-  have h1 : HasDerivAt (fun t : ℝ => Real.cos (Real.pi * t))
-      (-Real.sin (Real.pi * t) * (Real.pi * 1)) t :=
-    (Real.hasDerivAt_cos (Real.pi * t)).comp t ((hasDerivAt_id t).const_mul Real.pi)
-  have h2 := (((h1.const_sub 1).div_const 2).mul_const (R - A)).const_add A
-  convert h2 using 1
-  ring
 
 theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
@@ -94,7 +85,7 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
   let η : ℝ → standardCapWindow D := fun t => ⟨p t, hpmem t⟩
   have hpderiv (t : ℝ) : HasDerivAt p
       ((Real.pi * Real.sin (Real.pi * t) / 2 * (Rs - A)) • e) t :=
-    (hasDerivAt_radialParam A Rs t).smul_const e
+    (DifferentialGeometry.Analysis.hasDerivAt_radialParam A Rs t).smul_const e
   have hpsmooth : ContDiff ℝ ∞ p := by
     have hc : ContDiff ℝ ∞ (fun t : ℝ => Real.cos (Real.pi * t)) :=
       Real.contDiff_cos.comp (contDiff_const.mul contDiff_id)

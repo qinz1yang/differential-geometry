@@ -86,6 +86,17 @@ theorem kernel_comp_homeomorph (e : X ≃ₜ Y) (c : C(T, X)) (x : T) :
     (FundamentalGroup.map ((e : C(X, Y)).comp c) x).ker = (FundamentalGroup.map c x).ker :=
   composite_kernel c (e : C(X, Y)) x (fundamentalGroup_map_homeomorph_injective e (c x))
 
+theorem fundamentalGroup_ker_comp_image_eq {A B X : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    [TopologicalSpace X] (e : A ≃ₜ B) (SA : Set A) (SB : Set B) (h : e '' SA = SB)
+    (f : C(X, SA)) (f' : C(X, SB)) (hf : ∀ y, (f' y).1 = e (f y).1) (x : X) :
+    (FundamentalGroup.map f' x).ker = (FundamentalGroup.map f x).ker := by
+  let k : SA ≃ₜ SB := (e.image SA).trans (Homeomorph.setCongr h)
+  have : f' = (k : C(SA, SB)).comp f := by
+    ext y
+    exact hf y
+  rw [this]
+  exact kernel_comp_homeomorph k f x
+
 theorem kernel_transport_homeomorph {Ma Mb : Type*} [TopologicalSpace Ma] [TopologicalSpace Mb]
     (Fa : X ≃ₜ Ma) (Fb : X ≃ₜ Mb) (c : C(T, X)) (x : T) :
     (FundamentalGroup.map ((Fa : C(X, Ma)).comp c) x).ker =

@@ -15,21 +15,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u v w
 
-section Generic
-
-theorem exists_partialDiffeomorph_of_open_embeddings
-    {X : Type u} {M : Type v} {N : Type w}
-    [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [Nonempty X]
-    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
-    (f : X → M) (g : X → N)
-    (hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f) (hg : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ g)
-    (hfi : Function.Injective f) (hgi : Function.Injective g) :
-    ∃ ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) M N ∞,
-      ψ.source = range f ∧ ψ.target = range g ∧ ∀ x, ψ (f x) = g x := by
-  exact DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_open_embeddings f g hf hg hfi hgi
-end Generic
-
 section Window
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -94,7 +79,8 @@ theorem exists_window_partialDiffeomorph
       ψ.target = range (windowEmbed T N Fs Ls hFL J hJh hst t₂ h₂) ∧
       ∀ w, ψ (windowEmbed T N Fs Ls hFL J hJh hst t₁ h₁ w) =
         windowEmbed T N Fs Ls hFL J hJh hst t₂ h₂ w :=
-  exists_partialDiffeomorph_of_open_embeddings _ _
+  DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_open_embeddings
+    (I := 𝓡 3) _ _
     (windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst t₁ h₁)
     (windowEmbed_isLocalDiffeomorph T N Fs Ls hFL J hJh hst t₂ h₂)
     (windowEmbed_injective T N Fs Ls hFL J hJh hst t₁ h₁)

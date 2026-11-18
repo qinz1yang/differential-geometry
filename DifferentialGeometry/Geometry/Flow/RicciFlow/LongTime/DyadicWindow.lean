@@ -102,25 +102,4 @@ theorem dyadic_window {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, fun _ p hp => hfs0 p hp, fun s hs =>
     ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2.1⟩⟩
 
-theorem flow_transition_bijective_and_intertwines {M M' N : Type*} [Nonempty M'] (f : M → N) (φ : M' → N)
-    (U' : Set M') (e : M ≃ M') (Ψ : ℝ → ℝ → M → M) (D C : Set M)
-    (hf : ∀ x ∈ D, f x ∈ φ '' U')
-    (hΨid : ∀ s y, Ψ s s y = y) (hΨgrp : ∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y)
-    (hΨC : ∀ s t y, y ∉ C → Ψ s t y = y)
-    (hΨ1 : ∀ x ∈ D, Ψ 0 1 x = e.symm (Function.invFunOn φ U' (f x))) :
-    (∀ p, Ψ 0 0 p = p) ∧
-    (∀ μ, Function.Bijective (fun p => Ψ μ 0 p)) ∧
-    (∀ μ p, p ∉ C → Ψ μ 0 p = p) ∧
-    ∀ p, Ψ 1 0 p ∈ D → f (Ψ 1 0 p) = φ (e p) := by
-  refine ⟨fun p => hΨid 0 p, fun μ => ?_, fun μ p hp => hΨC μ 0 p hp, fun p hp => ?_⟩
-  · refine ⟨fun x y hxy => ?_, fun y => ⟨Ψ 0 μ y, ?_⟩⟩
-    · have h := congrArg (Ψ 0 μ) hxy
-      simp only [hΨgrp, hΨid] at h
-      exact h
-    · simp only [hΨgrp, hΨid]
-  · have h1 : Ψ 0 1 (Ψ 1 0 p) = p := by rw [hΨgrp, hΨid]
-    rw [hΨ1 _ hp, Equiv.symm_apply_eq] at h1
-    rw [← h1]
-    exact (Function.invFunOn_eq (hf _ hp)).symm
-
 end DifferentialGeometry.RicciFlow.LongTime

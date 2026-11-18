@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Maps.WholeFiberFactorization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
@@ -99,7 +100,7 @@ theorem isotopy (H : FiniteVolumeHyperbolicModel.{u})
   refine ⟨ε₀, hε₀, fun Ψ W C ρ N f φ U' e hΨ hid hgrp hC hCρ hW hjets hloc hf hΨ1 => ?_⟩
   have : Nonempty H.Carrier := ⟨H.basepoint⟩
   obtain ⟨h0, hbij, hsupp, hend⟩ :=
-    flow_transition_bijective_and_intertwines f φ U' e Ψ D C hf hid hgrp hC hΨ1
+    DifferentialGeometry.Topology.groupoid_transition_bijective_and_intertwines f φ U' e Ψ D C hf hid hgrp hC hΨ1
   have hE : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : ℝ × H.Carrier => Ψ q.1 0 q.2) := by
     have hm : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) ∞

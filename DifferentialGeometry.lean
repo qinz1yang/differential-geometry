@@ -826,6 +826,7 @@ public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
 public import DifferentialGeometry.Analysis.Calculus.RadialStretch
 public import DifferentialGeometry.Analysis.Calculus.RadialVectorField
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+public import DifferentialGeometry.Analysis.Calculus.Real.CosineInterpolation
 public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Real.InverseOnePlusSquare
 public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
@@ -1827,6 +1828,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 public import DifferentialGeometry.Analysis.FiniteSum.Basic
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
+public import DifferentialGeometry.Analysis.FiniteSum.ProdDelta
 public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.FiniteSum.WeightedSum
@@ -20081,6 +20083,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.SecondConnectionChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Succ
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
@@ -21628,6 +21631,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnn
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativeArea
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativePasting
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Transport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchArea
