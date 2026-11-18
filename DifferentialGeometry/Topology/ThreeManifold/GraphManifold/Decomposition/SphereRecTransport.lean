@@ -71,11 +71,6 @@ theorem collar_mem_zeroSphere_iff {p : ClosureSphere.{u} × ℝ} (hp : p ∈ S.c
 
 end SphereSeam
 
-theorem cutSideSign_mul (j : Fin 2) (s : ℝ) :
-    sideSign j * s = if j.val = 0 then s else -s := by
-  unfold sideSign
-  split_ifs <;> ring
-
 theorem cutSideSign_mul_self (j : Fin 2) : sideSign j * sideSign j = 1 := by
   unfold sideSign
   split_ifs <;> norm_num
@@ -373,7 +368,7 @@ theorem sideLift_collar (j : Fin 2) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 �
       split_ifs at h <;> linarith
     have hfold : X.fold (X.B.sphere (Fin.cast X.h2.symm j) (z, halfSpacePoint s hs0)) =
         S.collar (z, sideSign j * s) := by
-      rw [X.spheres j z s hs0 hs1, cutSideSign_mul]
+      rw [X.spheres j z s hs0 hs1, sideSign_mul]
     rw [X.sideLift_of_notMem j hnot, ← hfold, X.cutInverse_fold]
     rw [← X.fold_mem_zeroSphere_iff, hfold]
     exact hnot

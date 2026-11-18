@@ -59,7 +59,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_perturbation_contDiff
     (h : ChartMetricPerturbation E) (i a b : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h a b)) :=
-  partialDeriv_contDiff_of_contDiff (h.smooth a b) i
+  partialDeriv_contDiff_of_contDiff (h.contDiff a b) i
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_perturbation_differentiableAt
@@ -91,7 +91,7 @@ lemma partialDeriv_partialDeriv_perturbation_swap
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h a b)) y := by
   classical
-  have hsmooth : ContDiff ℝ ∞ (h a b) := h.smooth a b
+  have hsmooth : ContDiff ℝ ∞ (h a b) := h.contDiff a b
   have hcontDiffAt : ContDiffAt ℝ ∞ (h a b) y := hsmooth.contDiffAt
   have hsymm2 : IsSymmSndFDerivAt ℝ (h a b) y := by
     refine ContDiffAt.isSymmSndFDerivAt hcontDiffAt ?_

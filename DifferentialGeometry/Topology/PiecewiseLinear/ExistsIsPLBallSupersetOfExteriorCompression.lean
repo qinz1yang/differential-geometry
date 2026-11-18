@@ -21,17 +21,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem IsPreconnected.subset_interior_of_disjoint_frontier {X : Type*} [TopologicalSpace X]
-    {s t : Set X} (hs : IsPreconnected s) (hst : Disjoint s (frontier t))
-    (hmeet : (s ∩ interior t).Nonempty) : s ⊆ interior t := by
-  refine hs.subset_left_of_subset_union isOpen_interior isClosed_closure.isOpen_compl
-    (disjoint_compl_right.mono_left (interior_subset.trans subset_closure)) ?_ hmeet
-  intro y hy
-  by_cases hyt : y ∈ closure t
-  · by_contra hyi
-    exact disjoint_left.mp hst hy ⟨hyt, fun h => hyi (Or.inl h)⟩
-  · exact Or.inr hyt
-
 section General
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -451,19 +440,19 @@ theorem exists_isPLBall_superset_of_exterior_compression
     have hbN : b ∉ interior N := fun h => disjoint_left.mp hNintR (interior_subset h) hbR
     have hcover : A ∪ B ⊆ interior N ∪ interior R.space := by
       rcases hab with haA | haB <;> rcases hbb with hbA | hbB
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
           (hpieceN A hAsub) ⟨a, haA, haN⟩ hbA)).elim
       · exact union_subset
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
             (hpieceN A hAsub) ⟨a, haA, haN⟩).trans subset_union_left)
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
             (hpieceR B hBsub) ⟨b, hbB, hbR⟩).trans subset_union_right)
       · exact union_subset
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
             (hpieceR A hAsub) ⟨b, hbA, hbR⟩).trans subset_union_right)
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
             (hpieceN B hBsub) ⟨a, haB, haN⟩).trans subset_union_left)
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
           (hpieceN B hBsub) ⟨a, haB, haN⟩ hbB)).elim
     apply Filter.mem_of_superset hC
     intro z hz

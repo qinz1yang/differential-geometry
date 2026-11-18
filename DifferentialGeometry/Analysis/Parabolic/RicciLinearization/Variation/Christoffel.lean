@@ -31,8 +31,8 @@ instance : Add (ChartMetricPerturbation E) :=
   ⟨fun h₁ h₂ =>
     { toFun := fun i j y => h₁ i j y + h₂ i j y
       symmetric := fun i j y => by
-        simp only [ChartMetricPerturbation.symm h₁ i j y, ChartMetricPerturbation.symm h₂ i j y]
-      contDiff := fun i j => (h₁.smooth i j).add (h₂.smooth i j) }⟩
+        simp only [ChartMetricPerturbation.symmetric h₁ i j y, ChartMetricPerturbation.symmetric h₂ i j y]
+      contDiff := fun i j => (h₁.contDiff i j).add (h₂.contDiff i j) }⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] protected lemma add_apply (h₁ h₂ : ChartMetricPerturbation E)
@@ -43,8 +43,8 @@ instance : SMul ℝ (ChartMetricPerturbation E) :=
   ⟨fun c h =>
     { toFun := fun i j y => c • h i j y
       symmetric := fun i j y => by
-        simp only [ChartMetricPerturbation.symm h i j y]
-      contDiff := fun i j => (h.smooth i j).const_smul c }⟩
+        simp only [ChartMetricPerturbation.symmetric h i j y]
+      contDiff := fun i j => (h.contDiff i j).const_smul c }⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] protected lemma smul_apply (c : ℝ) (h : ChartMetricPerturbation E)
@@ -185,7 +185,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_perturbation_contDiff
     (h : ChartMetricPerturbation E) (i a b : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h a b)) :=
-  partialDeriv_contDiff_of_contDiff (h.smooth a b) i
+  partialDeriv_contDiff_of_contDiff (h.contDiff a b) i
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

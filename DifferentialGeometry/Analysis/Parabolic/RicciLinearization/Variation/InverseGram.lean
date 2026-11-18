@@ -49,22 +49,14 @@ instance : CoeFun (ChartMetricPerturbation E)
   ⟨ChartMetricPerturbation.toFun⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-protected lemma symm (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
-    h i j y = h j i y := h.symmetric i j y
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma symm_fun (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) :
-    h i j = h j i := funext (h.symm i j)
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma smooth (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (h i j) := h.contDiff i j
+    h i j = h j i := funext (h.symmetric i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma differentiableAt (h : ChartMetricPerturbation E)
     (i j : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentiableAt ℝ (h i j) y :=
-  ((h.smooth i j).differentiable (by simp)).differentiableAt
+  ((h.contDiff i j).differentiable (by simp)).differentiableAt
 
 instance : Zero (ChartMetricPerturbation E) :=
   ⟨{ toFun := fun _ _ _ => 0
@@ -189,7 +181,7 @@ lemma invGramPerturbation_symm (g : SmoothRiemannianMetric I M) (α : M)
   refine Finset.sum_congr rfl (fun a _ => ?_)
   refine Finset.sum_congr rfl (fun b _ => ?_)
   rw [chartInvGramOnE_symm (I := I) g α l b y,
-    chartInvGramOnE_symm (I := I) g α a m y, h.symm b a y]
+    chartInvGramOnE_symm (I := I) g α a m y, h.symmetric b a y]
   ring
 
 end InvGramPerturbation

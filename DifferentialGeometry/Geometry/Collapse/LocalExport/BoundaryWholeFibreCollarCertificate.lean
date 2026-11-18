@@ -142,7 +142,7 @@ theorem saturated_frontier_fibre_subset {Bs : Bases C.toChain}
     rw [Set.disjoint_left]
     intro x hxZ hxfr
     exact hZF ⟨x, hxZ, hfr hxfr⟩
-  exact hpA (DifferentialGeometry.Topology.PiecewiseLinear.IsPreconnected.subset_interior_of_disjoint_frontier
+  exact hpA (DifferentialGeometry.Topology.subset_interior_of_isPreconnected_of_disjoint_frontier
     hZ hdisj ⟨q, ⟨hq, hpq⟩, hqI⟩ ⟨hp, rfl⟩)
 
 theorem stageMap_saturated_on_of_defining {Bs : Bases C.toChain}

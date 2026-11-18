@@ -316,18 +316,6 @@ structure IsSmoothSolutionOn
               (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x +
           2 * ricciGradSq (I := I) S t x
 
-namespace IsSmoothSolutionOn
-
-omit [SigmaCompactSpace M] in
-theorem scalarCont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    ScalarContinuousOn (I := I) (M := M) S :=
-  hS.scalarContinuousOn
-
-end IsSmoothSolutionOn
-
 section RicciNormAssembly
 
 variable {Idx : Type*} [Fintype Idx]

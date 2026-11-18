@@ -163,21 +163,21 @@ theorem exists_ball_pair_of_interior_essential_disk
       exact hbR
     have hcover : A ∪ B ⊆ interior N ∪ R.spaceᶜ := by
       rcases hab with haA | haB <;> rcases hbb with hbA | hbB
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
           (hpieceN A hAsub) ⟨a, haA, haN⟩ hbA)).elim
       · refine union_subset
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
             (hpieceN A hAsub) ⟨a, haA, haN⟩).trans subset_union_left) ?_
         rw [← hintc]
-        exact (IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+        exact (subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
           (hpieceR B hBsub) ⟨b, hbB, hbR'⟩).trans subset_union_right
       · refine union_subset ?_
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
             (hpieceN B hBsub) ⟨a, haB, haN⟩).trans subset_union_left)
         rw [← hintc]
-        exact (IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+        exact (subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
           (hpieceR A hAsub) ⟨b, hbA, hbR'⟩).trans subset_union_right
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
           (hpieceN B hBsub) ⟨a, haB, haN⟩ hbB)).elim
     intro hycl
     obtain ⟨z, hzC, hzR, hzN⟩ := mem_closure_iff_nhds.mp hycl C hC
