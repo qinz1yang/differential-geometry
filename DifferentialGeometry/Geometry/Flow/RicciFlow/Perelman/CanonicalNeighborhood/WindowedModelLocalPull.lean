@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtens
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
 
 @[expose] public section
 

@@ -20248,6 +20248,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonT
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction

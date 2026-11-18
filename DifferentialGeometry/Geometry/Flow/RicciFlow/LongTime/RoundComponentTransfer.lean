@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeCompone
 public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
 
 @[expose] public section
 
