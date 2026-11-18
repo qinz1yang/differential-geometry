@@ -467,3 +467,13 @@ theorem nonempty_tangentOrientationSection_standardCapWindow (D : ℝ) :
   exact ⟨oE.restrictOpen (standardCapWindow D)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.Geometry.Neck
+
+theorem mem_neckBuffer_iff {δ : ℝ}
+    {z : DifferentialGeometry.RicciFlow.Surgery.Topology.NeckCylinder} :
+    z ∈ DifferentialGeometry.RicciFlow.Surgery.Topology.neckBuffer δ ↔
+      -δ⁻¹ - 1 < z.2 ∧ z.2 < δ⁻¹ + 1 :=
+  Iff.rfl
+
+end DifferentialGeometry.Geometry.Neck

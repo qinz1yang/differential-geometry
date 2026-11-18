@@ -32,6 +32,18 @@ theorem mem_image_interior_preimage_val_iff {M : Type*} [TopologicalSpace M] {A 
     rw [mem_interior]
     refine ⟨Subtype.val ⁻¹' O, fun z hz => hOA ⟨hz, z.2⟩, hO.preimage continuous_subtype_val, hxO⟩
 
+theorem mem_image_interior_inter_iff_of_mem_interior {M : Type*} [TopologicalSpace M] {M₂ X' : Set M}
+    {x : M} (hx : x ∈ interior M₂) :
+    x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (M₂ ∩ X') : Set M₂) ↔ x ∈ interior X' := by
+  rw [mem_image_interior_preimage_val_iff]
+  constructor
+  · rintro ⟨-, O, hO, hxO, hOA⟩
+    refine mem_interior.mpr ⟨O ∩ interior M₂, fun y hy => (hOA ⟨hy.1,
+      interior_subset hy.2⟩).2, hO.inter isOpen_interior, hxO, hx⟩
+  · intro hxX
+    exact ⟨interior_subset hx, interior X', isOpen_interior, hxX,
+      fun y hy => ⟨hy.2, interior_subset hy.1⟩⟩
+
 theorem frontier_preimage_eq_preimage_relative_frontier {M Y : Type*} [TopologicalSpace M]
     [TopologicalSpace Y] [T2Space Y] (f : M → Y) (B D K : Set Y) (Z : Set M)
     (hfc : Continuous f) (hUo : IsOpen (f ⁻¹' B)) (hKB : K ⊆ B) (hDB : D ⊆ B)

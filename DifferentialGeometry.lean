@@ -19283,6 +19283,7 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.OpenSubtype
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Subtype
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components

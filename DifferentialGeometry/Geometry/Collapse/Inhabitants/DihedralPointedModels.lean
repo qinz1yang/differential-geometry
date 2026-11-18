@@ -6,6 +6,8 @@ public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
 public import DifferentialGeometry.Topology.Order.NonnegativeSubsequence
+public import DifferentialGeometry.Topology.Sequences.NestedSubsequence
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
 
@@ -21,20 +23,6 @@ open scoped Topology Manifold ContDiff
 open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem dihedralSphereAlignment
-    (x y : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    ∃ A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3),
-      sphereDiffeo (n := 2) A x = y := by
-  let A := Submodule.reflection (ℝ ∙ ((x : EuclideanSpace ℝ (Fin 3)) -
-    (y : EuclideanSpace ℝ (Fin 3))))ᗮ
-  refine ⟨A, ?_⟩
-  apply Subtype.ext
-  apply Submodule.reflection_sub
-  have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using x.property
-  have hy : ‖(y : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-    simpa only [Metric.mem_sphere, dist_zero_right] using y.property
-  exact hx.trans hy.symm
 universe u
 def dihedralInteriorPartial (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (s : ℝ) (hs : 0 < s) (hsL : s < L)
@@ -172,7 +160,7 @@ theorem dihedralCanonicalFrames (L : ℝ) (hL : 0 < L)
         (dihedralEndProjection (sphereCylinderRechartDiffeomorph
           (σ, if b then L - dihedralAxis L x else dihedralAxis L x))) = x := by
   obtain ⟨p, hp, _ht, ha⟩ := exists_dihedralCanonicalLift x
-  obtain ⟨A, hA⟩ := dihedralSphereAlignment σ p.1
+  obtain ⟨A, hA⟩ := DifferentialGeometry.Geometry.Metric.exists_linearIsometry_sphereDiffeo_eq σ p.1
   have hdiv : dihedralAxis L x / (2 * L) = p.2 := by
     rw [ha L]
     field_simp
@@ -201,36 +189,6 @@ theorem dihedralCanonicalFrames (L : ℝ) (hL : 0 < L)
     · rw [sub_sub_cancel, hdiv]
       exact hpres
 
-theorem dihedralFiniteBranch (f g : ℕ → ℝ) (c : ℝ)
-    (ht : Tendsto (fun i => min (f i) (g i)) atTop (nhds c)) :
-    ∃ b : Bool, ∃ k : ℕ → ℕ, StrictMono k ∧
-      (∀ i, (if b then g (k i) else f (k i)) = min (f (k i)) (g (k i))) ∧
-      Tendsto (fun i => if b then g (k i) else f (k i)) atTop (nhds c) := by
-  by_cases hf : ∃ᶠ i in atTop, f i ≤ g i
-  · obtain ⟨k, hk, hkg⟩ := extraction_of_frequently_atTop hf
-    refine ⟨false, k, hk, ?_, ?_⟩
-    · intro i
-      exact (min_eq_left (hkg i)).symm
-    · have heq : (fun i => f (k i)) = (fun i => min (f (k i)) (g (k i))) := by
-        funext i
-        exact (min_eq_left (hkg i)).symm
-      change Tendsto (fun i => f (k i)) atTop (nhds c)
-      rw [heq]
-      exact ht.comp hk.tendsto_atTop
-  · have hg : ∀ᶠ i in atTop, g i ≤ f i := by
-      filter_upwards [not_frequently.mp hf] with i hi
-      exact le_of_lt (lt_of_not_ge hi)
-    obtain ⟨k, hk, hkg⟩ := extraction_of_frequently_atTop hg.frequently
-    refine ⟨true, k, hk, ?_, ?_⟩
-    · intro i
-      exact (min_eq_right (hkg i)).symm
-    · have heq : (fun i => g (k i)) = (fun i => min (f (k i)) (g (k i))) := by
-        funext i
-        exact (min_eq_right (hkg i)).symm
-      change Tendsto (fun i => g (k i)) atTop (nhds c)
-      rw [heq]
-      exact ht.comp hk.tendsto_atTop
-
 theorem dihedralMovingPointClassification (L : ℕ → ℝ) (hL : ∀ i, 0 < L i)
     (z : ℕ → (connectedSum projectiveThreeSpaceLift.{u}
       projectiveThreeSpaceLift.{u}).Carrier) :
@@ -243,7 +201,7 @@ theorem dihedralMovingPointClassification (L : ℕ → ℝ) (hL : ∀ i, 0 < L i
   obtain ⟨k, hk, hd | hf⟩ := dihedralMarginSubsequence L hL z
   · exact ⟨k, hk, Or.inl hd⟩
   · obtain ⟨c, hc, ht⟩ := hf
-    obtain ⟨b, q, hq, _heq, hb⟩ := dihedralFiniteBranch
+    obtain ⟨b, q, hq, _heq, hb⟩ := DifferentialGeometry.Topology.Sequences.tendsto_min_subsequence
       (fun i => dihedralAxis (L (k i)) (z (k i)))
       (fun i => L (k i) - dihedralAxis (L (k i)) (z (k i))) c ht
     exact ⟨k ∘ q, hk.comp hq, Or.inr ⟨b, c, hc, hb⟩⟩

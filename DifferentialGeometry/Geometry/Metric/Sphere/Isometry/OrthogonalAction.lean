@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
@@ -76,5 +77,27 @@ theorem pullbackMetric_round_eq (e : E ≃ₗᵢ[ℝ] E) :
   unfold Diffeomorph.pullbackMetric
   congr 1
 
+namespace Metric
+
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+
+theorem exists_linearIsometry_sphereDiffeo_eq
+    (x y : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
+    ∃ A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3),
+      sphereDiffeo (n := 2) A x = y := by
+  let A := Submodule.reflection (ℝ ∙ ((x : EuclideanSpace ℝ (Fin 3)) -
+    (y : EuclideanSpace ℝ (Fin 3))))ᗮ
+  refine ⟨A, ?_⟩
+  apply Subtype.ext
+  apply Submodule.reflection_sub
+  have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
+    simpa only [mem_sphere, dist_zero_right] using x.property
+  have hy : ‖(y : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
+    simpa only [mem_sphere, dist_zero_right] using y.property
+  exact hx.trans hy.symm
+
+end Metric
+
 end Geometry
+
 end DifferentialGeometry

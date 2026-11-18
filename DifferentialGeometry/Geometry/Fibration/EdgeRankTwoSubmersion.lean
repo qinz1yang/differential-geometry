@@ -93,7 +93,7 @@ theorem edge_coord_height_surj (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) 
       (Ĉ.toChain.E x.1)) / ρ k.1| < 4 * Δ
     rw [abs_div, abs_of_pos hrk, div_lt_iff₀ hrk]
     rw [gafStageQ_edgeVector L.toLocalChartAtlas k (Ĉ.toChain.E x.1)] at hu
-    exact lt_of_le_of_lt (abs_proj_zero_le_norm _) hu
+    exact lt_of_le_of_lt (EuclideanSpace.abs_proj_zero_le_norm _) hu
   obtain ⟨-, -, -, hsurj, -⟩ := Ĉ.toChain.edge_vertical_rank (Ĉ.rough.cw_nonneg 0)
     (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε hγc hγc1 hβc1 hk x.1 hball
     (by linarith [hη]) (by linarith [ht]) hga hx

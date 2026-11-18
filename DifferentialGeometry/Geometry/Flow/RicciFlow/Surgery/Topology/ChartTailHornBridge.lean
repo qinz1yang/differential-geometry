@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeIndexBridge
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 
 @[expose] public section
 
@@ -28,26 +29,6 @@ theorem NormalizedNeck.scale_eq_of_center_eq {g : SmoothRiemannianMetric ThreeMo
     (N₂ : NormalizedNeck g δ₂ k₂)
     (h : N₁.center = N₂.center) : N₁.scale = N₂.scale := by
   rw [N₁.scale_scalar, N₂.scale_scalar, h]
-
-theorem NormalizedNeck.scale_ratio_of_common_point {g : SmoothRiemannianMetric ThreeModel M}
-    {δ₁ δ₂ : ℝ} {k₁ k₂ : ℕ} (N₁ : NormalizedNeck g δ₁ k₁)
-    (N₂ : NormalizedNeck g δ₂ k₂)
-    (hk₁ : 2 ≤ k₁) (hk₂ : 2 ≤ k₂) (hd₁ : δ₁ ≤ 1 / 2) (hd₂ : δ₂ ≤ 1 / 2)
-    {x₁ : neckBuffer δ₁} {x₂ : neckBuffer δ₂} (hx₁ : x₁ ∈ neckClosedTest δ₁)
-    (hx₂ : x₂ ∈ neckClosedTest δ₂) (hcommon : N₁.chart x₁ = N₂.chart x₂)
-    (hsmall : 4323 * max δ₁ δ₂ ≤ 1 / 2) :
-    |N₁.scale / N₂.scale - 1| ≤ 17292 * max δ₁ δ₂ := by
-  have e₁ := N₁.abs_scalar_ratio_sub_one_le hk₁ hd₁ x₁ hx₁
-  have e₂ := N₂.abs_scalar_ratio_sub_one_le hk₂ hd₂ x₂ hx₂
-  rw [hcommon] at e₁
-  have h₁ : |metricScalarAt g (N₂.chart x₂) / N₁.scale - 1| ≤ 4323 * max δ₁ δ₂ :=
-    e₁.trans (mul_le_mul_of_nonneg_left (le_max_left δ₁ δ₂) (by norm_num))
-  have h₂ : |metricScalarAt g (N₂.chart x₂) / N₂.scale - 1| ≤ 4323 * max δ₁ δ₂ :=
-    e₂.trans (mul_le_mul_of_nonneg_left (le_max_right δ₁ δ₂) (by norm_num))
-  have h := Geometry.Neck.abs_ratio_sub_one_le_of_common_normalization (metricScalarAt g (N₂.chart x₂))
-    N₁.scale N₂.scale (4323 * max δ₁ δ₂) N₁.scale_pos N₂.scale_pos hsmall h₁ h₂
-  have h4 : 4 * (4323 * max δ₁ δ₂) = 17292 * max δ₁ δ₂ := by ring
-  linarith only [h, h4]
 
 local instance instPreconnectedSpaceSphereTwo : PreconnectedSpace (Sphere 2) :=
   Subtype.preconnectedSpace (isPreconnected_sphere (E := EuclideanSpace ℝ (Fin 3))
@@ -119,7 +100,7 @@ theorem GeometricCutoffRecord.nominalRadius_ratio_of_common_point
     (hsmall : 4323 * max (G.delta α) (G.delta β) ≤ 1 / 2) :
     |(G.nominalRadius ⟨β⟩ / G.nominalRadius ⟨α⟩) ^ 2 - 1| ≤
       17292 * max (G.delta α) (G.delta β) := by
-  have h := NormalizedNeck.scale_ratio_of_common_point (G.neck α) (G.neck β) hk hk' hd hd'
+  have h := DifferentialGeometry.Geometry.Neck.scale_ratio_of_common_point (G.neck α) (G.neck β) hk hk' hd hd'
     hxα hxβ hcommon hsmall
   rw [G.scale_eq α, G.scale_eq β] at h
   have hα : G.nominalRadius ⟨α⟩ ≠ 0 := ne_of_gt (G.nominal_pos ⟨α⟩)
@@ -165,17 +146,17 @@ theorem neckChartSide_nonempty_of
   cases s
   · refine ⟨(neck α).chart ⟨(Topology.SphericalCapping.sphereNorth, -(2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩,
       ⟨⟨(Topology.SphericalCapping.sphereNorth, -(2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩, ?_, rfl⟩⟩
-    · rw [mem_neckBuffer_iff]
+    · rw [DifferentialGeometry.Geometry.Neck.mem_neckBuffer_iff]
       constructor <;> linarith
-    · rw [mem_neckBuffer_iff]
+    · rw [DifferentialGeometry.Geometry.Neck.mem_neckBuffer_iff]
       constructor <;> linarith
     · change -(2 + ((δ α)⁻¹ + 1)) / 2 < -2
       linarith
   · refine ⟨(neck α).chart ⟨(Topology.SphericalCapping.sphereNorth, (2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩,
       ⟨⟨(Topology.SphericalCapping.sphereNorth, (2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩, ?_, rfl⟩⟩
-    · rw [mem_neckBuffer_iff]
+    · rw [DifferentialGeometry.Geometry.Neck.mem_neckBuffer_iff]
       constructor <;> linarith
-    · rw [mem_neckBuffer_iff]
+    · rw [DifferentialGeometry.Geometry.Neck.mem_neckBuffer_iff]
       constructor <;> linarith
     · change 2 < (2 + ((δ α)⁻¹ + 1)) / 2
       linarith

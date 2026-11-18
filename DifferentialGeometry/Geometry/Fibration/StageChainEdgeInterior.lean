@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
 @[expose] public section
@@ -30,23 +31,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-
-theorem abs_proj_zero_le_norm (v : ℝ²) : |EuclideanSpace.proj (0 : Fin 2) v| ≤ ‖v‖ := by
-  have h := PiLp.norm_apply_le v (0 : Fin 2)
-  rw [Real.norm_eq_abs] at h
-  exact h
-
-theorem mem_relInterior_iff_of_mem_interior {M : Type*} [TopologicalSpace M] {M₂ X' : Set M}
-    {x : M} (hx : x ∈ interior M₂) :
-    x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (M₂ ∩ X') : Set M₂) ↔ x ∈ interior X' := by
-  rw [DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff]
-  constructor
-  · rintro ⟨-, O, hO, hxO, hOA⟩
-    refine mem_interior.mpr ⟨O ∩ interior M₂, fun y hy => (hOA ⟨hy.1,
-      interior_subset hy.2⟩).2, hO.inter isOpen_interior, hxO, hx⟩
-  · intro hxX
-    exact ⟨interior_subset hx, interior X', isOpen_interior, hxX,
-      fun y hy => ⟨hy.2, interior_subset hy.1⟩⟩
 
 namespace StageChainWithPlanes
 
@@ -87,7 +71,7 @@ theorem height_lt_of_mem_interior
   have hg : |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero
       ⟨k.1, (Set.Finite.mem_toFinset _).mpr hk⟩ (Ĉ.toChain.E x)) / ρ k.1| < 4 * Δ := by
     rw [abs_div, abs_of_pos hrk, div_lt_iff₀ hrk]
-    have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : GlobalBlockIndex
+    have h1 := EuclideanSpace.abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : GlobalBlockIndex
       L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x))
     rw [hmk] at hu
     exact lt_of_le_of_lt h1 hu

@@ -3,6 +3,7 @@ module
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Data.Rat.Encodable
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Topology.Sequences
 public import Mathlib.Tactic
 
 @[expose] public section
@@ -195,5 +196,39 @@ theorem exists_strictMono_diagonal_of_nested (sigma tau : ℕ → ℕ → ℕ)
   have hfactor := congrFun (sigma_factor q n) (q + n)
   rw [hstep q] at hfactor
   simpa only [d, rho, nestedTailFactor, Function.comp_apply] using hfactor
+
+namespace Topology.Sequences
+
+theorem tendsto_min_subsequence (f g : ℕ → ℝ) (c : ℝ)
+    (ht : Tendsto (fun i => min (f i) (g i)) atTop (nhds c)) :
+    ∃ b : Bool, ∃ k : ℕ → ℕ, StrictMono k ∧
+      (∀ i, (if b then g (k i) else f (k i)) = min (f (k i)) (g (k i))) ∧
+      Tendsto (fun i => if b then g (k i) else f (k i)) atTop (nhds c) := by
+  by_cases hf : ∃ᶠ i in atTop, f i ≤ g i
+  · obtain ⟨k, hk, hkg⟩ := extraction_of_frequently_atTop hf
+    refine ⟨false, k, hk, ?_, ?_⟩
+    · intro i
+      exact (min_eq_left (hkg i)).symm
+    · have heq : (fun i => f (k i)) = (fun i => min (f (k i)) (g (k i))) := by
+        funext i
+        exact (min_eq_left (hkg i)).symm
+      change Tendsto (fun i => f (k i)) atTop (nhds c)
+      rw [heq]
+      exact ht.comp hk.tendsto_atTop
+  · have hg : ∀ᶠ i in atTop, g i ≤ f i := by
+      filter_upwards [not_frequently.mp hf] with i hi
+      exact le_of_lt (lt_of_not_ge hi)
+    obtain ⟨k, hk, hkg⟩ := extraction_of_frequently_atTop hg.frequently
+    refine ⟨true, k, hk, ?_, ?_⟩
+    · intro i
+      exact (min_eq_right (hkg i)).symm
+    · have heq : (fun i => g (k i)) = (fun i => min (f (k i)) (g (k i))) := by
+        funext i
+        exact (min_eq_right (hkg i)).symm
+      change Tendsto (fun i => g (k i)) atTop (nhds c)
+      rw [heq]
+      exact ht.comp hk.tendsto_atTop
+
+end Topology.Sequences
 
 end DifferentialGeometry

@@ -71,7 +71,7 @@ theorem edgeFibre_disk
         (.inr (.inr (.inl k))) w) := rfl
   have ha : |a| < 4 * Δ := by
     rw [ha_eq, abs_mul, abs_inv, abs_of_pos hrk, inv_mul_lt_iff₀ hrk]
-    exact (abs_proj_zero_le_norm _).trans_lt (by linarith only [hu])
+    exact (EuclideanSpace.abs_proj_zero_le_norm _).trans_lt (by linarith only [hu])
   obtain ⟨φ, hφ, hr, hb'⟩ := Ĉ.toChain.whole_disk (Ĉ.rough.cw_nonneg 0)
     (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 hk ha
   have hiff : ∀ x : X, EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily

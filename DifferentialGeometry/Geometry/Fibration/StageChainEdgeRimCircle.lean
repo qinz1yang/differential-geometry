@@ -69,7 +69,7 @@ theorem rim_localization
   have hrk := hρ k.1
   refine ⟨k, hball, by linarith, by linarith, ?_⟩
   rw [abs_div, abs_of_pos hrk, div_lt_iff₀ hrk]
-  have h1 := abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : GlobalBlockIndex
+  have h1 := EuclideanSpace.abs_proj_zero_le_norm (blockVectorCLM (V := fun _ : GlobalBlockIndex
     L.toLocalChartFamily L.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E p))
   rw [hmk] at hu
   exact lt_of_le_of_lt h1 hu

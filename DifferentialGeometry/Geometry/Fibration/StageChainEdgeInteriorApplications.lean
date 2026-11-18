@@ -144,7 +144,7 @@ omit [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
 private theorem mem_relInterior_iff_of_interior_eq_fdc03
     {A B C : Set X} {x : X} (hx : x ∈ interior A) (hBC : interior B = C) :
     (x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (A ∩ B) : Set A) ↔ x ∈ C) := by
-  exact (mem_relInterior_iff_of_mem_interior hx).trans
+  exact (DifferentialGeometry.Topology.mem_image_interior_inter_iff_of_mem_interior hx).trans
     (Iff.of_eq (congrArg (fun U : Set X => x ∈ U) hBC))
 
 theorem relative_removal

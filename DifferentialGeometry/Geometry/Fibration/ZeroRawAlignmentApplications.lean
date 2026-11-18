@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
@@ -51,12 +52,6 @@ local instance instMetricCZ'' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem single_zero_eq_toLp_const (t : ℝ) :
-    EuclideanSpace.single (0 : Fin 1) t = WithLp.toLp 2 (Function.const (Fin 1) t) := by
-  ext a
-  fin_cases a
-  simp
 
 theorem abs_fst_le_of_kla {X Y : Type} [mX : MetricSpace X] [MetricSpace Y] {r : ℝ}
     (hr : 0 < r) {p : X} {q : Y} {ε H : ℝ}
@@ -128,7 +123,7 @@ theorem exists_circle_zero_distance_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (h
   rw [hF x, hF i, sub_self, mul_zero, div_self hri.ne', one_smul, one_smul] at hmain
   have hz : WithLp.toLp 2 (Function.const (Fin 1) (0 : ℝ)) = (0 : E1) := rfl
   rw [hz, sub_zero] at hmain
-  rw [circleRaw_eq_fst_split P' hi, single_zero_eq_toLp_const]
+  rw [circleRaw_eq_fst_split P' hi, EuclideanSpace.single_zero_eq_toLp_const]
   exact hmain
 
 theorem zero_supplier {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)

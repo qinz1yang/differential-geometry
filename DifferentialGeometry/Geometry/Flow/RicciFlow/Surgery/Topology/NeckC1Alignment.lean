@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Subtype
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
 
 @[expose] public section
@@ -72,18 +74,6 @@ theorem neckOverlapC1Bound_mono {g : SmoothRiemannianMetric ThreeModel M} {δ₁
   refine ⟨hσ, fun x hx => (h0 x hx).trans hCC, fun x hx V => ?_⟩
   exact (h1 x hx V).trans (mul_le_mul_of_nonneg_right hCC (Real.sqrt_nonneg _))
 
-theorem mfderiv_subtypeVal_comp_opens {δ : ℝ} (Φ : NeckCylinder → NeckCylinder)
-    (hΦ : ∀ x : neckBuffer δ, MDifferentiableAt NeckCylinderModel NeckCylinderModel Φ x.1)
-    (x : neckBuffer δ) (V : TangentSpace NeckCylinderModel x) :
-    mfderiv NeckCylinderModel NeckCylinderModel (Φ ∘ Subtype.val) x V =
-      mfderiv NeckCylinderModel NeckCylinderModel Φ x.1 V := by
-  have hval : MDifferentiableAt NeckCylinderModel NeckCylinderModel
-      (Subtype.val : neckBuffer δ → NeckCylinder) x :=
-    (hasMFDerivAt_subtype_val (I := NeckCylinderModel) (neckBuffer δ) x).mdifferentiableAt
-  have hcomp := mfderiv_comp_apply (x := x) (f := (Subtype.val : neckBuffer δ → NeckCylinder))
-    (g := Φ) (hΦ x) hval V
-  simpa only [mfderiv_subtype_val_apply] using hcomp
-
 theorem cylinderAxialAlignment_axialDiffeomorph {δ : ℝ} (A : Set (neckBuffer δ))
     (a σ : ℝ) (hσ : σ ^ 2 = 1) :
     cylinderAxialAlignment (roundCylinderMetric.restrictOpen (neckBuffer δ)) A
@@ -111,7 +101,7 @@ theorem cylinderAxialAlignment_axialDiffeomorph {δ : ℝ} (A : Set (neckBuffer 
     have hmf : (mfderiv NeckCylinderModel NeckCylinderModel
         ((Geometry.Metric.cylinderAxialDiffeomorph (I := 𝓡 2) a σ hσ) ∘ Subtype.val) x V).2 =
         σ * V.2 := by
-      rw [mfderiv_subtypeVal_comp_opens _ hd x V]
+      rw [DifferentialGeometry.mfderiv_subtypeVal_comp_opens _ hd x V]
       exact congrArg Prod.snd
         (Geometry.Metric.cylinderAxialDiffeomorph_mfderiv (I := 𝓡 2) a σ hσ x.1 V)
     rw [hmf]
@@ -164,7 +154,7 @@ theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
     have hmf : (mfderiv NeckCylinderModel NeckCylinderModel
         ((Cylinder.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) x V).2 =
         c₀ * V.2 :=
-      (congrArg Prod.snd (mfderiv_subtypeVal_comp_opens _ hd x V)).trans
+      (congrArg Prod.snd (DifferentialGeometry.mfderiv_subtypeVal_comp_opens _ hd x V)).trans
         (congrArg Prod.snd
           (Cylinder.cylinderAxialScale_mfderiv c₀ hc₀ x.1 V))
     have hV : |V.2| ≤ Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
@@ -250,7 +240,7 @@ theorem NormalizedNeck.normalizedMetric_inner_ratio_sub_one_le
         / N₂.normalizedMetric.inner x₂ V₂ W₂ - 1| ≤ 17292 * max δ₁ δ₂ := by
   have hhom := NormalizedNeck.normalizedMetric_inner_of_common_chart N₁ N₂ hcommon
     V₁ W₁ V₂ W₂ hV hW
-  have hratio := NormalizedNeck.scale_ratio_of_common_point N₁ N₂ hk₁ hk₂ hd₁ hd₂
+  have hratio := DifferentialGeometry.Geometry.Neck.scale_ratio_of_common_point N₁ N₂ hk₁ hk₂ hd₁ hd₂
     hx₁ hx₂ hcommon.symm hsmall
   rw [hhom]
   have hinner₁ : N₁.normalizedMetric.inner x₁ V₁ W₁ ≠ 0 := by
@@ -272,7 +262,7 @@ theorem NormalizedNeck.abs_sqrt_scale_ratio_sub_one_le
     (hcommon : N₁.chart x₁ = N₂.chart x₂)
     (hsmall : 4323 * max δ₁ δ₂ ≤ 1 / 2) :
     |Real.sqrt (N₁.scale / N₂.scale) - 1| ≤ 17292 * max δ₁ δ₂ := by
-  have hratio := NormalizedNeck.scale_ratio_of_common_point N₁ N₂ hk₁ hk₂ hd₁ hd₂
+  have hratio := DifferentialGeometry.Geometry.Neck.scale_ratio_of_common_point N₁ N₂ hk₁ hk₂ hd₁ hd₂
     hx₁ hx₂ hcommon hsmall
   have hpos : 0 ≤ Real.sqrt (N₁.scale / N₂.scale) := Real.sqrt_nonneg _
   have hsq : Real.sqrt (N₁.scale / N₂.scale) * Real.sqrt (N₁.scale / N₂.scale) =

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Geometry.Neck.StaticCap
+public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
 
 @[expose] public section
@@ -174,5 +176,26 @@ theorem cylindricalChart.scale_ratio_of_metricCloseOn
     (C₁.scalar_comparison_of_metricCloseOn g ε hsmall h₁ y hy₁)
   convert h using 1
   ring
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology in
+theorem scale_ratio_of_common_point {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+    [IsManifold ThreeModel ∞ X] [T2Space X] {g : SmoothRiemannianMetric ThreeModel X}
+    {δ₁ δ₂ : ℝ} {k₁ k₂ : ℕ} (N₁ : NormalizedNeck g δ₁ k₁) (N₂ : NormalizedNeck g δ₂ k₂)
+    (hk₁ : 2 ≤ k₁) (hk₂ : 2 ≤ k₂) (hd₁ : δ₁ ≤ 1 / 2) (hd₂ : δ₂ ≤ 1 / 2)
+    {x₁ : neckBuffer δ₁} {x₂ : neckBuffer δ₂} (hx₁ : x₁ ∈ neckClosedTest δ₁)
+    (hx₂ : x₂ ∈ neckClosedTest δ₂) (hcommon : N₁.chart x₁ = N₂.chart x₂)
+    (hsmall : 4323 * max δ₁ δ₂ ≤ 1 / 2) :
+    |N₁.scale / N₂.scale - 1| ≤ 17292 * max δ₁ δ₂ := by
+  have e₁ := N₁.abs_scalar_ratio_sub_one_le hk₁ hd₁ x₁ hx₁
+  have e₂ := N₂.abs_scalar_ratio_sub_one_le hk₂ hd₂ x₂ hx₂
+  rw [hcommon] at e₁
+  have h₁ : |metricScalarAt g (N₂.chart x₂) / N₁.scale - 1| ≤ 4323 * max δ₁ δ₂ :=
+    e₁.trans (mul_le_mul_of_nonneg_left (le_max_left δ₁ δ₂) (by norm_num))
+  have h₂ : |metricScalarAt g (N₂.chart x₂) / N₂.scale - 1| ≤ 4323 * max δ₁ δ₂ :=
+    e₂.trans (mul_le_mul_of_nonneg_left (le_max_right δ₁ δ₂) (by norm_num))
+  have h := abs_ratio_sub_one_le_of_common_normalization (metricScalarAt g (N₂.chart x₂))
+    N₁.scale N₂.scale (4323 * max δ₁ δ₂) N₁.scale_pos N₂.scale_pos hsmall h₁ h₂
+  have h4 : 4 * (4323 * max δ₁ δ₂) = 17292 * max δ₁ δ₂ := by ring
+  linarith only [h, h4]
 
 end DifferentialGeometry.Geometry.Neck

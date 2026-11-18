@@ -141,7 +141,7 @@ theorem edgeBase_mem_patch (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ
       ‖blockVectorCLM (V := fun _ : GlobalBlockIndex L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl k))) w‖ := by
     rw [Real.norm_eq_abs]
-    exact abs_proj_zero_le_norm _
+    exact EuclideanSpace.abs_proj_zero_le_norm _
   have h2 : 4 * Δ * ρ k.1 < 11 / 2 * Δ * ρ k.1 := by nlinarith only [hΔ0, hrk]
   linarith only [hax, hu, h2]
 

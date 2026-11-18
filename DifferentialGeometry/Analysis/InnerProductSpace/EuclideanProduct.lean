@@ -76,6 +76,18 @@ theorem abs_mul_sub_proj_zero_sub_mul_le_of_norm_single_le {s r ri ε : ℝ}
   rw [he]
   exact h
 
+theorem abs_proj_zero_le_norm (v : EuclideanSpace ℝ (Fin 2)) :
+    |EuclideanSpace.proj (0 : Fin 2) v| ≤ ‖v‖ := by
+  have h := PiLp.norm_apply_le v (0 : Fin 2)
+  rw [Real.norm_eq_abs] at h
+  exact h
+
+theorem single_zero_eq_toLp_const (t : ℝ) :
+    EuclideanSpace.single (0 : Fin 1) t = WithLp.toLp 2 (Function.const (Fin 1) t) := by
+  ext a
+  fin_cases a
+  simp
+
 end EuclideanSpace
 
 namespace IsometryEquiv

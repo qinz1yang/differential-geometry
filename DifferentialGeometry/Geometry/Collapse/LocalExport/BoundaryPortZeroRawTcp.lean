@@ -100,7 +100,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
   rw [hF x, hF i, sub_self, mul_zero, div_self hri.ne', one_smul, one_smul] at hmain
   have hz : WithLp.toLp 2 (Function.const (Fin 1) (0 : ℝ)) = (0 : E1) := rfl
   rw [hz, sub_zero] at hmain
-  rw [circleRawCoord_eq_of_mem_centres P' hi, single_zero_eq_toLp_const]
+  rw [circleRawCoord_eq_of_mem_centres P' hi, EuclideanSpace.single_zero_eq_toLp_const]
   exact hmain
 
 end DifferentialGeometry.Geometry.Collapse

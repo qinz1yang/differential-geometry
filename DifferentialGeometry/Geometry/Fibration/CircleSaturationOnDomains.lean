@@ -113,7 +113,7 @@ theorem hint_given {cadj : ℝ}
   by_cases hint : x ∈ interior (Ĉ.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier)
   · have h2 := hx
     rw [hA'] at h2
-    have hxI := (mem_relInterior_iff_of_mem_interior hint).mp h2
+    have hxI := (mem_image_interior_inter_iff_of_mem_interior hint).mp h2
     refine Ĉ.toStageChainWithPlanes.height_lt_of_mem_interior hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 ?_ hxI
     rintro y ⟨hyV, j, hj1, hj2⟩
     have hyT : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
 
 @[expose] public section
@@ -14,9 +15,6 @@ open Set Function
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem mem_neckBuffer_iff {δ : ℝ} {z : NeckCylinder} :
-    z ∈ neckBuffer δ ↔ -δ⁻¹ - 1 < z.2 ∧ z.2 < δ⁻¹ + 1 := Iff.rfl
 
 private theorem inv_add_one_le_two_iff {δ : ℝ} (hδ : 0 < δ) :
     δ⁻¹ + 1 ≤ 2 ↔ 1 ≤ δ := by
@@ -32,7 +30,7 @@ theorem exists_neckBuffer_two_lt_abs_snd {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) 
     ∃ z : NeckCylinder, z ∈ neckBuffer δ ∧ 2 < |z.2| := by
   have hinv : 1 < δ⁻¹ := (one_lt_inv₀ h0).mpr h1
   refine ⟨(Topology.SphericalCapping.sphereNorth, (2 + (δ⁻¹ + 1)) / 2), ?_, ?_⟩
-  · rw [mem_neckBuffer_iff]
+  · rw [DifferentialGeometry.Geometry.Neck.mem_neckBuffer_iff]
     constructor <;> linarith
   · rw [abs_of_pos (show (0 : ℝ) < (2 + (δ⁻¹ + 1)) / 2 by linarith)]
     linarith
@@ -186,7 +184,7 @@ theorem exists_chartCentral_disjoint_not_chartTail_disjoint :
     simp only [bridgeTestChart, ite_eq_left hz1, ite_eq_left hz2] at hzx
     norm_num at hzx
   · let z₀ : neckBuffer (1 / 2) := ⟨(Topology.SphericalCapping.sphereNorth, 5 / 2), by
-      rw [mem_neckBuffer_iff]
+      rw [DifferentialGeometry.Geometry.Neck.mem_neckBuffer_iff]
       constructor <;> norm_num⟩
     have hzt : z₀ ∈ {z : neckBuffer (1 / 2) | 2 < |z.1.2|} := by
       change 2 < |z₀.1.2|
