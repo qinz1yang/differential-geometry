@@ -7741,7 +7741,6 @@ public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkPunctured
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreBoundaryTypes
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreTypes
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
