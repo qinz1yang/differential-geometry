@@ -9,6 +9,24 @@ open Filter Metric Set
 
 namespace DifferentialGeometry.Topology
 
+theorem eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
+    {A F : Type*} [PseudoMetricSpace F]
+    (f : A → F) (v : Nat → A → F) (K : Set F)
+    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
+    (hv : TendstoUniformly v f atTop) :
+    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
+  obtain ⟨δ, hδ, hthick⟩ :=
+    hfc.exists_thickening_subset_open isOpen_interior (by
+      rintro _ ⟨r, rfl⟩
+      exact hfK r)
+  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
+  filter_upwards [hclose] with n hn
+  intro r
+  apply interior_subset
+  apply hthick
+  exact Metric.mem_thickening_iff.mpr
+    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
+
 theorem exists_isCompact_mapsTo_of_tendstoUniformlyOn
     {X F : Type*} [PseudoMetricSpace F] [LocallyCompactSpace F]
     {S : Set F} (hS : IsCompact S) {U : Set F} (hU : IsOpen U) (hSU : S ⊆ U)

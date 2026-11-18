@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.FlatEndpoints
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.GeometricDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.StrongConvergence
@@ -31,91 +34,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
 variable {D : RealTimeInterval}
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E] in
-theorem eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
-    {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
-    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
-    (hv : TendstoUniformly v f atTop) :
-    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
-  obtain ⟨δ, hδ, hthick⟩ :=
-    hfc.exists_thickening_subset_open isOpen_interior (by
-      rintro _ ⟨r, rfl⟩
-      exact hfK r)
-  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
-  filter_upwards [hclose] with n hn
-  intro r
-  apply interior_subset
-  apply hthick
-  exact Metric.mem_thickening_iff.mpr
-    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
-
-omit [FiniteDimensional ℝ E] in
-theorem timeH1_uniform
-    {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) :=
-    by simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    have h := continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-    rw [norm_zero] at h
-    exact h.congr' (Eventually.of_forall fun _ ↦ rfl)
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
-    _ = ε := by field_simp
-
-omit [FiniteDimensional ℝ E] in
-theorem tendsto_deriv_of_tendsto_timeH1
-    {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    Tendsto (fun n ↦ (v n).deriv) atTop (nhds u.deriv) := by
-  exact (((timeH1.timeDeriv E L).continuous.tendsto u).comp hv).congr'
-    (Eventually.of_forall fun _ ↦ rfl)
-
-theorem exists_contDiff_one_approximation_flat_at_endpoints
-    {L : Real} (hL : 0 ≤ L) (u : timeH1 E L) :
-    ∃ w : Nat → timeH1 E L, ∃ f : Nat → Real → E,
-      (∀ n, ContDiff Real 1 (f n)) ∧
-        (∀ n, EqOn (w n).toFun (f n) (Icc (0 : Real) L)) ∧
-        (∀ n, f n 0 = u.toFun 0) ∧ (∀ n, f n L = u.toFun L) ∧
-        (∀ n, f n =ᶠ[nhds (0 : Real)] fun _ ↦ u.toFun 0) ∧
-        (∀ n, f n =ᶠ[nhds L] fun _ ↦ u.toFun L) ∧
-        Tendsto w atTop (nhds u) := by
-  rcases hL.eq_or_lt with hL0 | hLpos
-  · subst L
-    refine ⟨fun _ ↦ u, fun _ _ ↦ u.toFun 0, fun _ ↦ contDiff_const, ?_,
-      fun _ ↦ rfl, fun _ ↦ rfl, ?_, ?_, tendsto_const_nhds⟩
-    · intro n r hr
-      have hr0 : r = 0 := le_antisymm hr.2 hr.1
-      subst r
-      rfl
-    · exact fun _ ↦ Eventually.of_forall fun _ ↦ rfl
-    · exact fun _ ↦ Eventually.of_forall fun _ ↦ rfl
-  · obtain ⟨w, f, hf, hwf, hf0, hfL, hfg0, hfgL, hw, _⟩ :=
-      exists_flat_dense hLpos u
-    exact ⟨w, f, hf, hwf, hf0, hfL, hfg0, hfgL, hw⟩
 
 omit [CompactSpace M] in
 theorem lAction_chart_lim
@@ -376,7 +294,7 @@ theorem lAction_c1_dense
     isCompact_range (uLim i).continuousOn_toFun.domRestrict
   have hev (i : Fin m) : ∀ᶠ n in atTop,
       ∀ r : Icc (0 : Real) (partitionIntervalLength t i), v i n r.1 ∈ K i :=
-    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
+    DifferentialGeometry.Topology.eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
       (fun r : Icc (0 : Real) (partitionIntervalLength t i) ↦ (uLim i).toFun r.1)
       (fun n r ↦ v i n r.1) (K i) (hfc i) (huLimInt i) (hvlim i)
   have hall : ∀ᶠ n in atTop, ∀ i,

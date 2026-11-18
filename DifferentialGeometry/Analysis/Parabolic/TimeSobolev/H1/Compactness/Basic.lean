@@ -65,6 +65,50 @@ theorem integral_uIoc_le (f : timeL2 X T) {a b : ℝ}
   rw [Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) hmono
 
+omit [CompleteSpace X] in
+theorem timeH1_uniform
+    {L : Real} (v : Nat → timeH1 X L) (u : timeH1 X L)
+    (hv : Tendsto v atTop (nhds u)) :
+    TendstoUniformly
+      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
+      (fun r ↦ u.toFun r.1) atTop := by
+  rw [Metric.tendstoUniformly_iff]
+  intro ε hε
+  let C : Real := 1 + Real.sqrt L
+  have hC : 0 < C := by
+    dsimp only [C]
+    positivity
+  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) :=
+    by simpa only [sub_self] using (tendsto_const_nhds.sub hv :
+      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
+  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
+    have h := continuous_norm.tendsto (0 : timeH1 X L) |>.comp hsub
+    rw [norm_zero] at h
+    exact h.congr' (Eventually.of_forall fun _ ↦ rfl)
+  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
+    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
+  filter_upwards [hsmall] with n hn
+  intro r
+  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
+    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
+    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
+    simpa only [neg_one_smul, sub_eq_add_neg] using
+      congrArg (u.toFun r.1 + ·) hneg
+  rw [dist_eq_norm, ← hfun]
+  calc
+    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
+      (u - v n).norm_toFun_le_norm r.2
+    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
+    _ = ε := by field_simp
+
+omit [CompleteSpace X] in
+theorem tendsto_deriv_of_tendsto_timeH1
+    {L : Real} (v : Nat → timeH1 X L) (u : timeH1 X L)
+    (hv : Tendsto v atTop (nhds u)) :
+    Tendsto (fun n ↦ (v n).deriv) atTop (nhds u.deriv) := by
+  exact (((timeH1.timeDeriv X L).continuous.tendsto u).comp hv).congr'
+    (Eventually.of_forall fun _ ↦ rfl)
+
 namespace timeH1
 
 omit [CompleteSpace X] in

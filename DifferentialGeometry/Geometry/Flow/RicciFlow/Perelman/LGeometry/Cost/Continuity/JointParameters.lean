@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyContinuity
 public import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
 public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
 @[expose] public section
 
@@ -769,7 +771,7 @@ theorem lCost_lt_param
       (u₀.continuousOn_toFun.comp continuous_subtype_val.continuousOn
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) c, (v n).toFun r.1 ∈ K :=
-    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
+    DifferentialGeometry.Topology.eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K hu₀Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord
   let J₀ : Set Real := (fun s : Real ↦ R - s ^ 2) '' Icc (0 : Real) b

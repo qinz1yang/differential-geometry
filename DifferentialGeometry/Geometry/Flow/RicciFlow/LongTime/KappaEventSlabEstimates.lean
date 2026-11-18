@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowMargin
 
@@ -63,10 +64,10 @@ theorem hwinF_of_room_one {Kh : ℕ → ObservedHistory.{u}}
     (hL : Tendsto L atTop atTop)
     (hroom : ∀ n, (Tn n : ℝ) - (1 : ℝ) ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
     ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ) - T / R n :=
-  DifferentialGeometry.RicciFlow.LongTime.eventually_window_of_margin
-    (t := fun n => (Tn n : ℝ)) (s := fun n => (σ n : ℝ)) (r := fun _ => 1) (Q := R)
-    (Eventually.of_forall hRpos)
-    (DifferentialGeometry.RicciFlow.LongTime.tendsto_margin_of_eventually_selection
+  (DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
+    (l := atTop) (t := fun n => (Tn n : ℝ)) (s := fun n => (σ n : ℝ))
+    (r := fun _ => 1) (Q := R) (Eventually.of_forall hRpos)).mp
+    (DifferentialGeometry.Analysis.tendsto_margin_of_eventually_selection
       (T := fun n => (Tn n : ℝ)) (s := fun n => (σ n : ℝ)) (r := fun _ => 1) (Q := R) (L := L)
       (Eventually.of_forall hRpos) (Eventually.of_forall hroom) hL)
 

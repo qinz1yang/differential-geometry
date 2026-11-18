@@ -18,25 +18,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem eventually_window_of_margin {t s r Q : ℕ → ℝ} (hQ : ∀ᶠ n in atTop, 0 < Q n)
-    (hmargin : Tendsto (fun n => Q n * (s n - (t n - r n ^ 2 / 2))) atTop atTop) :
-    ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, t n - r n ^ 2 / 2 ≤ s n - T / Q n :=
-  (DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
-    (l := atTop) (t := t) (s := s) (r := r) (Q := Q) hQ).mp hmargin
-
-theorem tendsto_margin_of_eventually_selection {T s r Q L : ℕ → ℝ}
-    (hQ : ∀ᶠ n in atTop, 0 < Q n)
-    (hsel : ∀ᶠ n in atTop, T n - r n ^ 2 / 2 ≤ s n - L n ^ 2 / Q n)
-    (hL : Tendsto L atTop atTop) :
-    Tendsto (fun n => Q n * (s n - (T n - r n ^ 2 / 2))) atTop atTop := by
-  have hL2 : Tendsto (fun n => L n ^ 2) atTop atTop :=
-    (tendsto_pow_atTop two_ne_zero).comp hL
-  refine tendsto_atTop_mono' atTop ?_ hL2
-  filter_upwards [hQ, hsel] with n hq hs
-  have h : L n ^ 2 / Q n ≤ s n - (T n - r n ^ 2 / 2) := by linarith
-  calc L n ^ 2 = Q n * (L n ^ 2 / Q n) := by field_simp
-    _ ≤ _ := mul_le_mul_of_nonneg_left h hq.le
-
 theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ Astar κ : ℝ} (hA₀ : 0 < A₀) (hA₀le : A₀ ≤ Astar)
     (hW : LocalKappaWindowAt F (fun _ => 0) Astar κ) (ind : ℕ → ℕ)
@@ -102,8 +83,9 @@ theorem tracedKappa_of_window_margin {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (inv_anti₀ hA₀ hA₀le)
       (pow_nonneg (hsmall n).1.le 3))).trans (hvol n))
     aSeed haT hclock seedTrace s hst y R
-    (eventually_window_of_margin (t := fun n => (t n : ℝ)) (s := fun n => (s n : ℝ))
-      hR hmargin) hdist
+    ((DifferentialGeometry.Analysis.tendsto_mul_margin_atTop_iff_forall_window
+      (l := atTop) (t := fun n => (t n : ℝ)) (s := fun n => (s n : ℝ))
+      (r := r) (Q := R) hR).mp hmargin) hdist
 
 theorem distance_bound_of_sublinear_error {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A₀ : ℝ} (ind : ℕ → ℕ)

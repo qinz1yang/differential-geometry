@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basepoint
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
 @[expose] public section
 
@@ -335,7 +338,7 @@ theorem lCost_lt_event
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) (b - c),
       (v n).toFun r.1 ∈ K :=
-    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
+    DifferentialGeometry.Topology.eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K
       hu0Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord

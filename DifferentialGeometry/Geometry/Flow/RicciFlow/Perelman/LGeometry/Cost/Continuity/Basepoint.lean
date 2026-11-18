@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
 public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
 @[expose] public section
 
@@ -38,15 +41,6 @@ private theorem rampDown_add {L : Real} (hL : 0 < L) (z w : E) :
 private def rampDownLM (L : Real) (hL : 0 < L) :
     E →ₗ[Real] timeH1 E L :=
   timeH1.rampDownLinearMap L hL
-
-omit [NeZero (Module.finrank Real E)] in
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
-    (v : Nat → timeH1 E b) (u : timeH1 E b)
-    (hv : Tendsto v atTop (nhds u)) :
-    Tendsto (fun n ↦ h.symm ▸ v n) atTop (nhds (h.symm ▸ u)) := by
-  subst b
-  exact hv
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem rampDown_tendsto {L : Real} (hL : 0 < L)
@@ -443,7 +437,7 @@ theorem lCost_lt_x_event
       (u₀.continuousOn_toFun.comp continuous_subtype_val.continuousOn
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) c, (v n).toFun r.1 ∈ K :=
-    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
+    DifferentialGeometry.Topology.eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K hu₀Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hqSource.and hvK)

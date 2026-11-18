@@ -4051,6 +4051,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Affine
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Agmon
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.FlatDerivative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.FlatEndpoints
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent

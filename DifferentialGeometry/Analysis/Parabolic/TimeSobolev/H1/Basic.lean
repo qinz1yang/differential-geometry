@@ -575,6 +575,14 @@ theorem inner_def [InnerProductSpace ℝ X] (u w : timeH1 X T) :
 
 end timeH1
 
+omit [CompleteSpace X] in
+theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
+    (v : Nat → timeH1 X b) (u : timeH1 X b)
+    (hv : Tendsto v atTop (nhds u)) :
+    Tendsto (fun n ↦ h.symm ▸ v n) atTop (nhds (h.symm ▸ u)) := by
+  subst b
+  exact hv
+
 theorem exists_timeH1_of_scalar_representatives
     {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [CompleteSpace X] [TopologicalSpace.SeparableSpace X]
