@@ -147,7 +147,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_approxim
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   intro outer
   obtain ⟨target, middle, htarget, hmiddle, harmpair⟩ :=
-    Geometry.Neck.FiniteHorn.finiteHorn_common_arms_of_endRay_dist_lt_sum g H hsave outer
+    Geometry.Neck.common_arms_of_endRay_dist_lt_sum g H hsave outer
   obtain ⟨d, hd, hsub⟩ := Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay g H
   obtain ⟨delta, hdelta, hball⟩ := Geometry.Neck.FiniteHorn.finiteHorn_ball_subset_subend g H target
   let D : ℝ := min d delta

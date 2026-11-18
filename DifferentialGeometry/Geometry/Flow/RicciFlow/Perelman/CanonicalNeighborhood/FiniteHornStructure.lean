@@ -1234,7 +1234,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialExitPosit
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   obtain ⟨D, hD, hmono⟩ := finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum g H
     (endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop H ray d hd hzero hlarge)
-  obtain ⟨rho, hrho, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨rho, hrho, hrays⟩ := Geometry.Neck.FiniteHorn.exists_intrinsic_endRay_near_endpoint g H
   let T : ℝ := min ray.length D / 2
   have hT : 0 < T := half_pos (lt_min ray.length_pos hD)
   have hTlen : T ≤ ray.length :=

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarUpperBound
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
+public import DifferentialGeometry.Geometry.Curvature.RicciBounds
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
@@ -190,32 +191,6 @@ theorem terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_ricciNonnega
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.Geometry.Curvature
-
-open scoped BigOperators
-
-theorem ricciEigenScalar3_le_half_scalar_add_of_sectional_lower_bounds {l1 l2 l3 K : ℝ}
-    (h12 : -K ≤ sec12Ric3 l1 l2 l3) (h13 : -K ≤ sec13Ric3 l1 l2 l3)
-    (h23 : -K ≤ sec23Ric3 l1 l2 l3) :
-    l1 ≤ ricciEigenScalar3 l1 l2 l3 / 2 + K ∧
-      l2 ≤ ricciEigenScalar3 l1 l2 l3 / 2 + K ∧
-      l3 ≤ ricciEigenScalar3 l1 l2 l3 / 2 + K := by
-  have h1 : l1 = sec12Ric3 l1 l2 l3 + sec13Ric3 l1 l2 l3 := by
-    unfold sec12Ric3 sec13Ric3
-    ring
-  have h2 : l2 = sec12Ric3 l1 l2 l3 + sec23Ric3 l1 l2 l3 := by
-    unfold sec12Ric3 sec23Ric3
-    ring
-  have h3 : l3 = sec13Ric3 l1 l2 l3 + sec23Ric3 l1 l2 l3 := by
-    unfold sec13Ric3 sec23Ric3
-    ring
-  have hscal : ricciEigenScalar3 l1 l2 l3 / 2 =
-      sec12Ric3 l1 l2 l3 + sec13Ric3 l1 l2 l3 + sec23Ric3 l1 l2 l3 := by
-    unfold ricciEigenScalar3 sec12Ric3 sec13Ric3 sec23Ric3
-    ring
-  refine ⟨?_, ?_, ?_⟩ <;> linarith
-
-end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

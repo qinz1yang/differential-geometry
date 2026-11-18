@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadialLevel
 
 @[expose] public section
 
@@ -103,12 +104,6 @@ def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale (g : Smo
   sSup {R : ℝ | R ≤ ray.length ∧
     ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i}
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_set_bddAbove (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
-    BddAbove {R : ℝ | R ≤ ray.length ∧
-      ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i} :=
-  ⟨ray.length, fun _ hR => hR.1⟩
-
 private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
     ∃ R ∈ {R : ℝ | R ≤ ray.length ∧
@@ -122,13 +117,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_pos_
     exact hball x (lt_of_lt_of_le hx (by
       have := min_le_left delta ray.length
       linarith))
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_set_nonempty (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
-    {R : ℝ | R ≤ ray.length ∧
-      ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
-        x ∈ H.subend i}.Nonempty :=
-  (exists_pos_mem_raySubendScale g H ray i).imp (fun _ hR => hR.1)
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_nonempty (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (i : ℕ) : (H.subend i).Nonempty := by

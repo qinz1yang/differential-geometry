@@ -173,7 +173,7 @@ theorem finite_horn_end_angle_monotone :
       H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
           (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
-  obtain ⟨H₁, hH₁, hcmp⟩ := Geometry.Comparison.exists_finiteHorn_arm_comparison_depth (W := W)
+  obtain ⟨H₁, hH₁, hcmp⟩ := Geometry.Neck.exists_finiteHorn_arm_comparison_depth (W := W)
   obtain ⟨H₂, hH₂, happ⟩ := Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
   refine ⟨max H₁ H₂, lt_max_of_lt_left hH₁, ?_⟩
   intro g H hdepth
@@ -212,7 +212,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_end_angl
     ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
-  obtain ⟨inner, hcmp⟩ := Geometry.Neck.FiniteHorn.finiteHorn_arm_comparison_of_endRay_dist_lt_sum g H hsave
+  obtain ⟨inner, hcmp⟩ := Geometry.Neck.FiniteHorn.arm_comparison_of_endRay_dist_lt_sum g H hsave
   obtain ⟨d, hd, hlocal⟩ :=
     Geometry.Neck.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum g H hsave inner
   have hfull : ∀ a b : Geometry.EndRay H.endpoint,
