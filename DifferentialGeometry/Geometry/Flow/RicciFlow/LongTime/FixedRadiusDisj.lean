@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
 public import DifferentialGeometry.Topology.Separation.NormalClosureSeparation
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 @[expose] public section
 
