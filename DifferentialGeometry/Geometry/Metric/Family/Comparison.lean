@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
@@ -251,5 +253,133 @@ theorem riemannianEDistOf_exp_bounds_of_abs_ricciTensor_le
         Real.exp_zero, ENNReal.ofReal_one, one_mul]
 
 end
+
+section FamilyComparison
+
+theorem metric_equiv_Icc_on_of_abs_ricciTensor_le
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    (g : Real → SmoothRiemannianMetric I M) (B : Set M)
+    {a b K : Real}
+    (hpde : ∀ t ∈ Set.Icc a b, ∀ x : M,
+      ∀ v w : TangentSpace I x,
+        HasDerivWithinAt (fun s : Real ↦ (g s).inner x v w)
+          ((-2 : Real) * ricciTensor (I := I) (g t) x v w)
+          (Set.Icc a b) t)
+    (hric : ∀ t ∈ Set.Icc a b, ∀ x ∈ B,
+      ∀ v : TangentSpace I x,
+        |ricciTensor (I := I) (g t) x v v| ≤
+          K * (g t).inner x v v) :
+    ∀ s ∈ Set.Icc a b, ∀ x ∈ B,
+      ∀ v : TangentSpace I x,
+        Real.exp (-(2 * K * (s - a))) * (g a).inner x v v ≤
+            (g s).inner x v v ∧
+          (g s).inner x v v ≤
+            Real.exp (2 * K * (s - a)) * (g a).inner x v v := by
+  intro s hs x hxB v
+  rcases eq_or_ne v 0 with rfl | hv
+  · simp
+  have hpos : ∀ t : Real, 0 < (g t).inner x v v :=
+    fun t ↦ (g t).pos x v hv
+  have hsub : Set.Icc a s ⊆ Set.Icc a b :=
+    fun _ ht ↦ ⟨ht.1, ht.2.trans hs.2⟩
+  have hderiv : ∀ t ∈ Set.Icc a s,
+      HasDerivWithinAt
+        (fun r : Real ↦ Real.log ((g r).inner x v v))
+        ((-2 : Real) * ricciTensor (I := I) (g t) x v v /
+          (g t).inner x v v)
+        (Set.Icc a s) t := by
+    intro t ht
+    exact ((hpde t (hsub ht) x v v).mono hsub).log (hpos t).ne'
+  have hbound : ∀ t ∈ Set.Icc a s,
+      ‖(-2 : Real) * ricciTensor (I := I) (g t) x v v /
+          (g t).inner x v v‖ ≤ 2 * K := by
+    intro t ht
+    have hden := hpos t
+    have hricT := hric t (hsub ht) x hxB v
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos hden, div_le_iff₀ hden]
+    rw [abs_mul]
+    norm_num
+    nlinarith
+  have hmvt := (convex_Icc a s).norm_image_sub_le_of_norm_hasDerivWithin_le
+    hderiv hbound (Set.left_mem_Icc.mpr hs.1) (Set.right_mem_Icc.mpr hs.1)
+  have hlog :
+      |Real.log ((g s).inner x v v) - Real.log ((g a).inner x v v)| ≤
+        2 * K * (s - a) := by
+    rw [Real.norm_eq_abs, Real.norm_eq_abs,
+      abs_of_nonneg (sub_nonneg.mpr hs.1)] at hmvt
+    exact hmvt
+  exact CheegerGromovCompactness.exp_bounds_of_abs_log_sub_le (hpos a) (hpos s) hlog
+
+end FamilyComparison
+
+section FamilyComparisonIco
+
+theorem exists_metric_equiv_Ico_of_ricciTensor_bound
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [BoundarylessManifold I M] [T2Space M]
+    (g_fam : ℝ → SmoothRiemannianMetric I M) {α omega : ℝ} (hαω : α < omega)
+    {K : ℝ} (hK : 0 ≤ K)
+    (hpde : ∀ t ∈ Set.Ico α omega, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt (fun s : ℝ => (g_fam s).inner x v w)
+        ((-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v w) (Set.Ici α) t)
+    (hric : ∀ t ∈ Set.Ico α omega, ∀ x : M, ∀ v : TangentSpace I x,
+      |ricciTensor (I := I) (g_fam t) x v v| ≤ K * (g_fam t).inner x v v) :
+    ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ t₁ ∈ Set.Ico α omega, ∀ s ∈ Set.Ico t₁ omega,
+      ∀ x : M, ∀ v : TangentSpace I x,
+        Λ⁻¹ * (g_fam α).inner x v v ≤ (g_fam s).inner x v v ∧
+          (g_fam s).inner x v v ≤ Λ * (g_fam α).inner x v v := by
+  have hexp_arg : 0 ≤ 2 * K * (omega - α) :=
+    mul_nonneg (mul_nonneg (by norm_num) hK) (by linarith)
+  refine ⟨Real.exp (2 * K * (omega - α)), ?_, α, ⟨le_refl α, hαω⟩, ?_⟩
+  · rw [← Real.exp_zero]; exact Real.exp_le_exp.mpr hexp_arg
+  intro s hs x v
+  rcases eq_or_ne v 0 with rfl | hv
+  · have h0α : (g_fam α).inner x (0 : TangentSpace I x) 0 = 0 := by
+      rw [((g_fam α).inner x).map_zero, zero_apply]
+    have h0s : (g_fam s).inner x (0 : TangentSpace I x) 0 = 0 := by
+      rw [((g_fam s).inner x).map_zero, zero_apply]
+    rw [h0α, h0s, mul_zero, mul_zero]
+    exact ⟨le_refl 0, le_refl 0⟩
+  have hpos : ∀ t ∈ Set.Icc α s, 0 < (g_fam t).inner x v v :=
+    fun t _ => (g_fam t).pos x v hv
+  have hcont : ContinuousOn (fun t : ℝ => (g_fam t).inner x v v) (Set.Icc α s) := by
+    intro t ht
+    exact ((hpde t ⟨ht.1, lt_of_le_of_lt ht.2 hs.2⟩ x v v).continuousWithinAt).mono
+      Set.Icc_subset_Ici_self
+  have hderiv : ∀ t ∈ Set.Ioo α s,
+      HasDerivAt (fun t : ℝ => (g_fam t).inner x v v)
+        ((-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v) t := by
+    intro t ht
+    exact (hpde t ⟨ht.1.le, lt_trans ht.2 hs.2⟩ x v v).hasDerivAt
+      (Ici_mem_nhds ht.1)
+  have hbound : ∀ t ∈ Set.Ioo α s,
+      |(-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v| ≤
+        (2 * K) * (g_fam t).inner x v v := by
+    intro t ht
+    have hric_t := hric t ⟨ht.1.le, lt_trans ht.2 hs.2⟩ x v
+    have hfy : 0 < (g_fam t).inner x v v := (g_fam t).pos x v hv
+    have habs : |(-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v|
+        = 2 * |ricciTensor (I := I) (g_fam t) x v v| := by rw [abs_mul]; norm_num
+    rw [habs]
+    nlinarith [hric_t, hfy.le]
+  obtain ⟨hlo, hhi⟩ :=
+    DifferentialGeometry.Analysis.ODE.exp_neg_mul_le_of_abs_deriv_le_mul
+      (u := fun t : ℝ => (g_fam t).inner x v v)
+      (u' := fun t : ℝ => (-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v)
+      hs.1 (mul_nonneg (by norm_num) hK) hpos hcont hderiv hbound
+      (Set.right_mem_Icc.mpr hs.1)
+  have hfα_nn : 0 ≤ (g_fam α).inner x v v := (hpos α (Set.left_mem_Icc.mpr hs.1)).le
+  have hle_exp : 2 * K * (s - α) ≤ 2 * K * (omega - α) :=
+    mul_le_mul_of_nonneg_left (by linarith [hs.2]) (mul_nonneg (by norm_num) hK)
+  refine ⟨?_, ?_⟩
+  · rw [← Real.exp_neg]
+    exact le_trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hle_exp)) hfα_nn) hlo
+  · exact le_trans hhi (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hle_exp) hfα_nn)
+
+end FamilyComparisonIco
 
 end DifferentialGeometry

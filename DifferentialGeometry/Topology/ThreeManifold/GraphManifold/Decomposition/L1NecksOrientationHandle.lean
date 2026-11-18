@@ -255,7 +255,7 @@ theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : 
     rw [neckDiffEquiv_apply, hDv, hsymm, hιv]
   refine ⟨Ψ qs, ?_⟩
   rw [hpres, neckPreservesAt_iff hqs, hNev.self_of_nhds]
-  refine (Orientation.orientationMap_eq_iff_det_pos DifferentialGeometry.Topology.ThreeManifold.GraphManifold.finrank_neckSpace _).trans (iff_congr Iff.rfl ?_)
+  refine (Orientation.orientationMap_eq_iff_det_pos Real.fact_finrank_euclideanTwoProd.out _).trans (iff_congr Iff.rfl ?_)
   rw [hdet]
   have hpos : 0 < P 0 ^ 2 * deriv T (δ / 2) := by
     have := hTd (δ / 2) hτs.le hτsδ.le

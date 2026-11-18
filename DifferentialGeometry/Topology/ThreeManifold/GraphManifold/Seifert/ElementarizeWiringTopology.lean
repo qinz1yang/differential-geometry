@@ -100,7 +100,7 @@ theorem eq_top_of_portHeight
     rw [hu]
     exact D.level_zero_pos
   have hnhds : K '' univ ∈ 𝓝 (K (p, r)) :=
-    image_mem_nhds_of_mfderiv_injective hKU (isInteriorPoint_torus_prod_Icc p hr0 hr1)
+    DifferentialGeometry.Topology.Manifold.image_mem_nhds_of_mfderiv_injective hKU (isInteriorPoint_torus_prod_Icc p hr0 hr1)
       (isInteriorPoint_of_portHeight_pos F D hpos) hinj (by simp [EuclideanSpace]) univ_mem
   obtain ⟨γ, hγ, hγ0, w, hw, hγu⟩ := exists_levelPath F D _ hu
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t ∈ K '' univ := by

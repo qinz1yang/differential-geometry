@@ -66,7 +66,7 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Neck.Cylinder)
       (hf := contDiff_hornHeightProfile delta) x, deriv_hornHeightProfile delta]
     ring
   rw [conformalCylinderMetric,
-    metricScalarAt_conformalMetric_three _ _ _ Topology.ThreeManifold.GraphManifold.finrank_neckSpace x,
+    metricScalarAt_conformalMetric_three _ _ _ Real.fact_finrank_euclideanTwoProd.out x,
     metricScalarAt_roundCylinderModel_eq_one x, hlap, hgrad]
   simp only [hornHeightProfile]
   ring_nf

@@ -225,7 +225,7 @@ private theorem metricUniformEquivalentOn_of_initial_movingRicci_bound
   refine ⟨hexp, ?_⟩
   intro x hx v
   have hpde := metricPDE_Icc S hS hslab hreg
-  have hh := metricEquiv_Icc_on S.base.metric U hpde
+  have hh := metric_equiv_Icc_on_of_abs_ricciTensor_le S.base.metric U hpde
     (fun t ht x hx v => ricci_quadratic_form_bound_of_movingRicci S t x (hRic t ht x hx) v)
     t ht x hx v
   have htime : t ≤ T := ht.2.trans hθT

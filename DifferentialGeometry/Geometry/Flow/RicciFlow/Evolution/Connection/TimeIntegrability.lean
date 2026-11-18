@@ -133,7 +133,7 @@ theorem intervalIntegrable_connectionVariationSpeed_pairing_of_curvature_bound
     subst y
     exact ricci_quadratic_form_bound_of_solution_curvature_bound S x z (hcurv0 s hs)
   have hpde := metricPDE_Icc S hS hcarrier (fun _ h => hregular ⟨h.1, h.2.le⟩)
-  have hequiv := metricEquiv_Icc_on (fun s => S.base.metric s) {x} hpde hric
+  have hequiv := metric_equiv_Icc_on_of_abs_ricciTensor_le (fun s => S.base.metric s) {x} hpde hric
   have hsqrt {a b c : ℝ} (h : a ≤ Real.exp (2 * c) * b) :
       Real.sqrt a ≤ Real.exp c * Real.sqrt b := by
     have hrw : Real.exp (2 * c) * b = Real.exp c ^ 2 * b := by

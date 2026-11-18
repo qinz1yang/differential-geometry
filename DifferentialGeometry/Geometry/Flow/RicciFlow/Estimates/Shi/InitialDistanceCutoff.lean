@@ -512,7 +512,7 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
   have hpde := metricPDE_Icc (I := I) S hS hslab
     (fun _ h => hreg ⟨h.1, h.2.le⟩)
   have hequiv :=
-    metricEquiv_Icc_on (I := I) (fun s => S.base.metric s) ball hpde hricQuad
+    metric_equiv_Icc_on_of_abs_ricciTensor_le (I := I) (fun s => S.base.metric s) ball hpde hricQuad
   have hcompare : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ ball,
       ∀ v : TangentSpace I y,
         (S.base.metric 0).inner y v v ≤

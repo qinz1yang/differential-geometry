@@ -120,7 +120,7 @@ theorem hell_of_solution
       ∀ x : M, ∀ v : TangentSpace I x,
         Λ⁻¹ * (S.base.metric alpha).inner x v v ≤ (S.base.metric s).inner x v v ∧
           (S.base.metric s).inner x v v ≤ Λ * (S.base.metric alpha).inner x v v :=
-  metricEquiv_of_ricBound (fun t => S.base.metric t) hαω hK
+  exists_metric_equiv_Ico_of_ricciTensor_bound (fun t => S.base.metric t) hαω hK
     (ricciFlowPDE_Ici_of_solution hS) hric
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]

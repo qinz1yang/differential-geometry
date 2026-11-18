@@ -44,7 +44,7 @@ theorem standard_uniform_exterior_volume_comparison
     have hq := S.val.ricci_quadratic_bound (by positivity : 0 ≤ 100 * K) x hrm v
     change |ricciTensor (S.val.metric s) x v v| ≤ _ at hq
     exact hq.trans_eq (by ring)
-  have hmetric := metricEquiv_Icc_on S.val.metric A
+  have hmetric := metric_equiv_Icc_on_of_abs_ricciTensor_le S.val.metric A
     (fun s hs x v w => (S.val.equation s (hdom hs) x v w).mono Icc_subset_Ici_self) hRic
   have hquad : ∀ x ∈ A, ∀ v : TangentSpace (𝓡 3) x,
       Geometry.Neck.StandardCap.metric.inner x v v ≤ Real.exp (1800 * K * T) * (S.val.metric t).inner x v v := by

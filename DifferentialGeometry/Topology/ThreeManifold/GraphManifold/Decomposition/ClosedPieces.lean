@@ -44,7 +44,7 @@ theorem isOpen_range_of_boundary_eq_empty (h : (𝓡∂ 3).boundary P.Piece = �
   have hq := P.isInteriorPoint_of_boundary_eq_empty h q
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := rfl
-  have hn := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective P.smooth hq (P.isInteriorPoint_map hq)
+  have hn := DifferentialGeometry.Topology.Manifold.image_mem_nhds_of_mfderiv_injective P.smooth hq (P.isInteriorPoint_map hq)
     (P.mfderiv_bijective q).1 hdim Filter.univ_mem
   rwa [image_univ] at hn
 

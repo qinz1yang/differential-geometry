@@ -233,7 +233,7 @@ private theorem PartialStandardSolution.exists_positive_volume_of_terminal_regul
       |ricciTensor (S.metric s) z v v| ≤ (9 * K) * (S.metric s).inner z v v := by
     intro s hs z hz v
     exact S.ricci_quadratic_bound hK z (hbound z (hBU hz) s ⟨hs.1, hs.2.trans_lt ht.2⟩) v
-  have heq := metricEquiv_Icc_on S.metric B
+  have heq := metric_equiv_Icc_on_of_abs_ricciTensor_le S.metric B
     (fun s hs z v w => (S.equation s (hdom hs) z v w).mono
       (fun q hq => ha.1.trans hq.1)) hRic
   have hquad : ∀ z ∈ B, ∀ v : TangentSpace (𝓡 3) z,

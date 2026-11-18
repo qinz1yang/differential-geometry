@@ -70,6 +70,11 @@ namespace DifferentialGeometry.Analysis
 theorem finrank_real_prod_real : Module.finrank ℝ (ℝ × ℝ) = 2 := by
   rw [Module.finrank_prod, Module.finrank_self]
 
+theorem finrank_torus_line :
+    Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+  simp [Module.finrank_prod]
+
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -132,9 +133,6 @@ def NeckPreservesAt {W : CompactCarrier.{u}}
     (∀ v, L v = mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model N q v) ∧
     Orientation.map (Fin 3) L neckSpaceOrientation = W.orientation.orientation (N q)
 
-theorem finrank_neckSpace : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by
-  simp
-
 def neckDiffEquiv {W : CompactCarrier.{u}}
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞) {q : EuclideanSpace ℝ (Fin 2) × ℝ}
@@ -237,7 +235,7 @@ theorem neckPreservesAt_flipNeck_iff {W : CompactCarrier.{u}}
     rw [map_zero]
   rw [hp', neckPreservesAt_iff hp]
   have hcard : Fintype.card (Fin 3) = Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := by
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.finrank_neckSpace, Fintype.card_fin]
+    rw [Real.fact_finrank_euclideanTwoProd.out, Fintype.card_fin]
   by_cases hdet : 0 < LinearMap.det F.toLinearMap
   · have hmap : Orientation.map (Fin 3) (neckFlipEquiv F).toLinearEquiv neckSpaceOrientation =
         neckSpaceOrientation := by

@@ -34,7 +34,7 @@ theorem exists_mem_inter_interior_range {E' H : Type*} [NormedAddCommGroup E'] [
     (hf.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv (hbij y).2 hyint
   have hdim' : Module.finrank ℝ E' = Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
     rw [hdim, finrank_euclideanSpace_fin]
-  have hnhds := DifferentialGeometry.Topology.ThreeManifold.Seifert.image_mem_nhds_of_mfderiv_injective hf hyint hint (hbij y).1 hdim'
+  have hnhds := DifferentialGeometry.Topology.Manifold.image_mem_nhds_of_mfderiv_injective hf hyint hint (hbij y).1 hdim'
     Filter.univ_mem
   rw [image_univ] at hnhds
   exact ⟨f y, hyU, mem_interior_iff_mem_nhds.mpr hnhds⟩

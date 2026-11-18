@@ -24661,6 +24661,7 @@ public import DifferentialGeometry.Topology.Manifold.HomotopySphereSmoothStructu
 public import DifferentialGeometry.Topology.Manifold.HypersurfaceOrientation
 public import DifferentialGeometry.Topology.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.Immersion.Convergence
+public import DifferentialGeometry.Topology.Manifold.Immersion.OpenImage
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 public import DifferentialGeometry.Topology.Manifold.ImmersionDiffeomorph
