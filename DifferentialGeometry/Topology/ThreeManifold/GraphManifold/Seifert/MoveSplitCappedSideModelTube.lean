@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 public import DifferentialGeometry.Analysis.Complex.Inversion
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
@@ -318,7 +319,7 @@ theorem stripLevel_exp (l : Fin 3) {R : ℝ} (hR : 2 ≤ R) (s : Bool) {h : ℝ}
 
 theorem exp_zpow_eq_tubeFibre (e : ℤ) (s : Bool) (h : ℝ) :
     Circle.exp (sgnR s * hostTheta h) ^ e = tubeFibre e s h := by
-  rw [circleExp_zpow, tubeFibre, sgnR]
+  rw [DifferentialGeometry.Analysis.Circle.exp_zpow, tubeFibre, sgnR]
   congr 1
   ring
 

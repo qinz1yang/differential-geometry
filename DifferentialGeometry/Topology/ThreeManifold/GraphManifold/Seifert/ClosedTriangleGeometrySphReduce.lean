@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphRel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphSurj
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -242,7 +243,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
     (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))^[k] x) with hz
   have hne : (𝒦).σ.rotOne z ≠ 0 := by
     rw [hrot]
-    exact circle_pow_mul_ne_zero _ _ h
+    exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   by_cases hs : 0 ≤ arg ((𝒦).σ.rotOne z)
   · exact ⟨_, hr, Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discOne_sector _ hd' hs
         (by linarith only [hk1, hk2, hs, hθ, hθ', Real.pi_pos]),
@@ -276,7 +277,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
     (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂))^[k] x) with hz
   have hne : (𝒦).σ.rotTwo z ≠ 0 := by
     rw [hrot]
-    exact circle_pow_mul_ne_zero _ _ h
+    exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
   by_cases hs : arg ((𝒦).σ.rotTwo z) ≤ (𝒦).σ.θ₂
   · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discTwo_sector _ hd' hk1 hs,
@@ -320,7 +321,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ L.di
   set z := planeOf ((screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift)^[k] x) with hz
   have hne : z ≠ 0 := by
     rw [hrot]
-    exact circle_pow_mul_ne_zero _ _ h
+    exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
   by_cases hs : 0 ≤ arg z
   · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨L.discThree_sector _ hd' hs

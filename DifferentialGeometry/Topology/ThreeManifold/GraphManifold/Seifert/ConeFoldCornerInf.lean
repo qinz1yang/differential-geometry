@@ -125,11 +125,6 @@ theorem contDiffAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     (reCLM.contDiff.contDiffAt.comp z hb) (imCLM.contDiff.contDiffAt.comp z hb)
     (by linarith [σ.outerModulus_pos z, σ.bridgeOne_re_neg hz.1])
 
-theorem eventually_im_pos {z : ℂ} (hz : 0 < z.im) :
-    ∀ᶠ t : ℝ in 𝓝 0, 0 < (z + t).im := by
-  simp only [add_im, ofReal_im, add_zero]
-  exact Eventually.of_forall fun _ => hz
-
 theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (fun t : ℝ => σ.angleZeroInf (z + t)) D 0 := by
   set K := σ.constK

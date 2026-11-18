@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -25,10 +26,6 @@ theorem canon_of_oplus_sph {t τ τ' : ℝ} (ht : 0 ≤ t) (hτ : 0 ≤ τ)
 theorem im_exp_mul_conj_eq_neg_sph (θ : ℝ) (w : ℂ) :
     (exp ((θ : ℂ) * I) * conj w).im = -(exp (-((θ : ℂ) * I)) * w).im := by
   rw [← CompactShape.conj_exp_neg_sph θ, ← map_mul, Complex.conj_im]
-
-theorem one_le_normSq_one_add_sph {a : ℂ} (h : 0 ≤ a.re) : 1 ≤ Complex.normSq (1 + a) := by
-  rw [Complex.normSq_apply, add_re, add_im, one_re, one_im, zero_add]
-  nlinarith [sq_nonneg a.im]
 
 namespace CompactShape
 
@@ -374,7 +371,7 @@ theorem rotOne_ne_zero_sph {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
 
 theorem one_le_normSq_rotTwo_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     1 ≤ Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) := by
-  refine one_le_normSq_one_add_sph ?_
+  refine DifferentialGeometry.Analysis.Complex.one_le_normSq_one_add_of_re_nonneg ?_
   rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
   exact mul_nonneg (tOneTwo_pos_sph hs).le (re_rotTwo_nonneg_sph hs hz)
 

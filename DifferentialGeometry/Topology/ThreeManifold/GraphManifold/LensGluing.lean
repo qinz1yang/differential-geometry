@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 public import Mathlib.Data.Int.Star
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -204,17 +205,6 @@ end DifferentialGeometry.Topology.ThreeManifold.TwistedCover
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem lensMatching_pow_alg (p : ℕ) (x v : Circle) (b : ℤ) :
-    (x * v ^ b) ^ p = x ^ (p : ℤ) * (v ^ p) ^ b := by
-  rw [mul_pow, ← zpow_natCast (v ^ b), ← zpow_mul, mul_comm b, zpow_mul]
-  simp only [zpow_natCast]
-
-theorem lensMatching_first_alg (p : ℕ) (q : ℤ) (x v : Circle) {a b : ℤ}
-    (h : a * p + b * q = 1) : x ^ (-q) * (v ^ p) ^ a * (x * v ^ b) ^ q = v := by
-  rw [← zpow_natCast v p, ← zpow_mul, mul_zpow, ← zpow_mul, mul_comm (x ^ (-q)), mul_assoc,
-    ← mul_assoc (x ^ (-q)) (x ^ q), ← zpow_add, neg_add_cancel, zpow_zero, one_mul, ← zpow_add,
-    show (p : ℤ) * a + b * q = 1 by linarith, zpow_one]
-
 section Lens
 
 variable (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
@@ -251,11 +241,11 @@ theorem lensRight_seamMap_lensMatching (t : Torus) {s : ℝ} (h₁ : -1 ≤ s) (
       (lensLeftCover p q hpq).seamMap (t, s) := by
   have hu : (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
       (lensMatching p q hpq t).2 := by
-    rw [lensMatching_apply, lensMatching_pow_alg, DifferentialGeometry.Circle.circleRootOf_pow]
+    rw [lensMatching_apply, DifferentialGeometry.Analysis.Circle.mul_zpow_pow, DifferentialGeometry.Circle.circleRootOf_pow]
   rw [TwistedCover.seamMap_eq_cover _ (y := (lensMatching p q hpq t, -s)) hu]
   have hv : (lensMatching p q hpq t).1 * (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
       Circle.circleRootOf p t.2 := by
-    have h := lensMatching_first_alg p q t.1 (Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
+    have h := DifferentialGeometry.Analysis.Circle.zpow_mul_zpow_eq_of_bezout p q t.1 (Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
     rw [DifferentialGeometry.Circle.circleRootOf_pow] at h
     exact h
   change lensCover p q hpq (sphereSwap (cliffordSeamMap (((lensMatching p q hpq t).1 *

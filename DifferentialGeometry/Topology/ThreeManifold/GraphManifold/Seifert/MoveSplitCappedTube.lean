@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -22,15 +23,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-theorem circleExp_zpow (a : ℝ) (n : ℤ) : Circle.exp a ^ n = Circle.exp (n * a) := by
-  apply Circle.ext
-  rw [Circle.coe_zpow, Circle.coe_exp, Circle.coe_exp, ← Complex.exp_int_mul]
-  push_cast
-  ring_nf
-
 theorem tubeFibre_zpow {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bool) (h : ℝ) :
     tubeFibre e s h ^ e = Circle.exp ((if s then 1 else -1) * hostTheta h) := by
-  rw [tubeFibre, circleExp_zpow]
+  rw [tubeFibre, DifferentialGeometry.Analysis.Circle.exp_zpow]
   congr 1
   have : (e : ℝ) * e = 1 := by rcases he with rfl | rfl <;> norm_num
   calc (e : ℝ) * (e * (if s then 1 else -1) * hostTheta h) =
@@ -39,7 +34,7 @@ theorem tubeFibre_zpow {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bool) (h : ℝ) :
 
 theorem tubeFibre_zpow_d (e d : ℤ) (s : Bool) (h : ℝ) :
     tubeFibre e s h ^ d = Circle.exp (e * d * (if s then 1 else -1) * hostTheta h) := by
-  rw [tubeFibre, circleExp_zpow]
+  rw [tubeFibre, DifferentialGeometry.Analysis.Circle.exp_zpow]
   congr 1
   ring
 

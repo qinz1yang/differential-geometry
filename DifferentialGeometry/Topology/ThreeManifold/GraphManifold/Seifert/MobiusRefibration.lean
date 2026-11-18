@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -500,27 +501,6 @@ theorem circleI_pow_four : circleI ^ 4 = 1 := by
   rw [Circle.coe_pow, coe_circleI, Circle.coe_one]
   exact Complex.I_pow_four
 
-theorem exists_circle_sq_eq {k : ℂ} (hk : ‖k‖ = 1) : ∃ κ : Circle, (κ : ℂ) ^ 2 = k := by
-  refine ⟨Circle.exp (Complex.arg k / 2), ?_⟩
-  have h := Complex.norm_mul_exp_arg_mul_I k
-  rw [hk, Complex.ofReal_one, one_mul] at h
-  rw [Circle.coe_exp, ← Complex.exp_nat_mul]
-  convert h using 2
-  push_cast
-  ring
-
-theorem exists_scalar_of_cross {a b c d : ℂ} (hab : a ≠ 0 ∨ b ≠ 0) (h : c * b = a * d) :
-    ∃ k, c = k * a ∧ d = k * b := by
-  by_cases ha : a = 0
-  · have hb : b ≠ 0 := hab.resolve_left (not_not.mpr ha)
-    refine ⟨d / b, ?_, by field_simp⟩
-    rw [ha, zero_mul] at h
-    rw [ha, mul_zero]
-    exact (mul_eq_zero.mp h).resolve_right hb
-  · refine ⟨c / a, by field_simp, ?_⟩
-    field_simp
-    linear_combination -h
-
 theorem exists_rotate_of_bundleBasePoint_eq {p q : ℂ × ℂ}
     (hpn : ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 = 1) (hqn : ‖q.1‖ ^ 2 + ‖q.2‖ ^ 2 = 1)
     (hp : p.1 ^ 2 - p.2 ^ 2 ≠ 0) (hq : q.1 ^ 2 - q.2 ^ 2 ≠ 0)
@@ -532,13 +512,13 @@ theorem exists_rotate_of_bundleBasePoint_eq {p q : ℂ × ℂ}
     by_contra hcon
     rw [not_or, not_not, not_not] at hcon
     exact hp (by rw [hcon.1, hcon.2, sub_zero])
-  obtain ⟨k, hk1, hk2⟩ := exists_scalar_of_cross hp0 hc
+  obtain ⟨k, hk1, hk2⟩ := DifferentialGeometry.Analysis.Complex.exists_mul_eq_of_cross_eq hp0 hc
   have hnorm : ‖k‖ = 1 := by
     have e1 : ‖q.1‖ ^ 2 = ‖k‖ * ‖p.1‖ ^ 2 := by rw [← norm_pow, hk1, norm_mul, norm_pow]
     have e2 : ‖q.2‖ ^ 2 = ‖k‖ * ‖p.2‖ ^ 2 := by rw [← norm_pow, hk2, norm_mul, norm_pow]
     have h3 : ‖k‖ * (‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) = 1 := by rw [mul_add, ← e1, ← e2, hqn]
     rwa [hpn, mul_one] at h3
-  obtain ⟨κ, hκ⟩ := exists_circle_sq_eq hnorm
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one hnorm
   have hs1 : q.1 = κ * p.1 ∨ q.1 = -(κ * p.1) :=
     sq_eq_sq_iff_eq_or_eq_neg.mp (by rw [hk1, mul_pow, hκ])
   have hs2 : q.2 = κ * p.2 ∨ q.2 = -(κ * p.2) :=
@@ -879,7 +859,7 @@ theorem eq_or_eq_neg_of_modelPoint_eq {p q : ℂ × ℂ}
     by_contra hcon
     rw [not_or, not_not, not_not] at hcon
     exact hp (by rw [hcon.1, hcon.2]; ring)
-  obtain ⟨k, hk1, hk2⟩ := exists_scalar_of_cross hp0 hc
+  obtain ⟨k, hk1, hk2⟩ := DifferentialGeometry.Analysis.Complex.exists_mul_eq_of_cross_eq hp0 hc
   have hk : ‖k‖ ^ 2 = 1 := by
     have h3 : ‖k‖ ^ 2 * (‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) = 1 := by
       rw [← hqn, hk1, hk2, norm_mul, norm_mul, mul_pow, mul_pow, mul_add]
@@ -1026,7 +1006,7 @@ theorem exists_mobiusBundle_base_fibre (ζ μ : ℂ) (hζ : ‖ζ‖ ≤ 3) (h1 
     intro h0
     rw [h0, norm_zero] at hn
     exact zero_ne_one hn
-  obtain ⟨ν, hν⟩ := exists_circle_sq_eq (k := μ / mobiusBundleFibre y)
+  obtain ⟨ν, hν⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one (k := μ / mobiusBundleFibre y)
     (by rw [norm_div, hμ, hn, div_one])
   refine ⟨mobiusBundleRotate ν y, by rw [mobiusBundleBase_rotate, hy], ?_⟩
   rw [mobiusBundleFibre_rotate, hν, div_mul_cancel₀ _ hne]
@@ -1096,7 +1076,7 @@ theorem exists_sphere_modelPoint (z u : ℂ) (hz : ‖z‖ = 1) (hu : u ≠ 0)
   have hr2 : r ^ 2 * (‖u - 1‖ ^ 2 + ‖u + 1‖ ^ 2) = 1 := by
     rw [hrdef, inv_pow, Real.sq_sqrt hsum.le, inv_mul_cancel₀ hsum.ne']
   have hun : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
-  obtain ⟨κ, hκ⟩ := exists_circle_sq_eq (k := -z * conj u / ‖u‖) (by
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one (k := -z * conj u / ‖u‖) (by
     rw [norm_div, norm_mul, norm_neg, hz, Complex.norm_conj, one_mul, Complex.norm_real,
       Real.norm_of_nonneg (norm_nonneg _), div_self hun])
   obtain ⟨c, hcdef⟩ : ∃ c : ℂ, c = (r : ℂ) * κ := ⟨_, rfl⟩

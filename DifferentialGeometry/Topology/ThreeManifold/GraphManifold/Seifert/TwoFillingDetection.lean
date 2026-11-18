@@ -13,6 +13,7 @@ public import DifferentialGeometry.Topology.VanKampen.SeamGluing
 public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all DifferentialGeometry.Topology.VanKampen.SeamGluing
 
 @[expose] public section
@@ -254,7 +255,7 @@ theorem pantsRetraction_comp_pantsCircle (j : Fin 3) (hj : j.val ≠ 0) :
   change planarRetractionVector 3 j (planarCircleMap 3 j t) /
     (‖planarRetractionVector 3 j (planarCircleMap 3 j t)‖ : ℂ) = t
   rw [h]
-  exact circleNormalize_real_mul ha (Circle.norm_coe t)
+  exact DifferentialGeometry.Analysis.Complex.mul_div_norm_of_pos_of_norm_eq_one ha (Circle.norm_coe t)
 
 def pantsLeft : Set PantsPlane := {x | x.1.re < 1 / 2}
 

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypMoves
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -318,7 +319,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 K hd k
   rw [← hrot] at hk1 hk2
   have hne : K.σ.rotOne (hb (K.screwOne^[k] x)) ≠ 0 := by
-    rw [hrot]; exact circle_pow_mul_ne_zero _ _ h
+    rw [hrot]; exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   by_cases hs : 0 ≤ arg (K.σ.rotOne (hb (K.screwOne^[k] x)))
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discOne K.hσ hd' hne
     exact ⟨_, hr, Or.inr (Or.inr (Or.inr (Or.inl
@@ -353,7 +354,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 K hd k
   rw [← hrot] at hk1 hk2
   have hne : K.σ.rotTwo (hb (K.screwTwo^[k] x)) ≠ 0 := by
-    rw [hrot]; exact circle_pow_mul_ne_zero _ _ h
+    rw [hrot]; exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
   by_cases hs : arg (K.σ.rotTwo (hb (K.screwTwo^[k] x))) ≤ K.σ.θ₂
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discTwo K.hσ hd' hne
@@ -386,7 +387,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 K hd k
   rw [← hrot] at hk1 hk2
   have hne : hb (K.screwThree^[k] x) ≠ 0 := by
-    rw [hrot]; exact circle_pow_mul_ne_zero _ _ h
+    rw [hrot]; exact DifferentialGeometry.Analysis.Complex.circle_pow_mul_ne_zero _ _ h
   refine ⟨_, hr, ?_⟩
   by_cases hs : 0 ≤ arg (hb (K.screwThree^[k] x))
   · obtain ⟨n0, n1, n2⟩ := ne_vertices_of_discThree K.hσ hd' hne

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -143,8 +144,6 @@ theorem not_core_of_wall {z : ℂ} (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ R
   · exact absurd hw h0.ne'
   · exact absurd hw h1.ne'
   · exact absurd hw h2.ne'
-
-theorem neg_conj_im (u : ℂ) : (-conj u).im = u.im := by simp
 
 theorem norm_neg_conj_add (u : ℂ) : ‖-conj u + 3 / 2‖ = ‖u - 3 / 2‖ := by
   rw [show -conj u + 3 / 2 = conj (-(u - 3 / 2)) by simp [map_ofNat]; ring, Complex.norm_conj,
@@ -357,7 +356,7 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     · intro z hz
       obtain ⟨h3, him, hh⟩ := hF4 z hz
       refine ⟨by simp only [hfdef]; rw [norm_neg, Complex.norm_conj]; exact h3, by
-        simp only [hfdef]; rw [neg_conj_im]; exact him, fun _ => ?_⟩
+        simp only [hfdef]; rw [DifferentialGeometry.Analysis.Complex.im_neg_conj]; exact him, fun _ => ?_⟩
       simp only [hfdef]
       rw [norm_neg_conj_add]
       exact hh

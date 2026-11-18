@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShapeAngles
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -39,7 +40,7 @@ theorem det_fderiv_coneApexTwo_pos (hθ : 0 < σ.θ₂) {q : ℕ} (hq : q ≠ 0)
   rw [det_fderiv_of_hasDerivAt (σ.hasDerivAt_coneApexTwo hθ q hz)]
   apply normSq_pos.2
   have h1 : Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 := coneDisc_ne_zero hv hz hzv
-  have h2 : σ.vertexTwo - conj σ.vertexTwo ≠ 0 := sub_conj_self_ne hv
+  have h2 : σ.vertexTwo - conj σ.vertexTwo ≠ 0 := DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos hv
   have h3 := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   have hq' : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hq
   exact neg_ne_zero.2 (div_ne_zero (mul_ne_zero (mul_ne_zero hq' (pow_ne_zero _ h1))
@@ -379,7 +380,7 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     · intro z hz
       obtain ⟨h3, him⟩ := hF4 z hz
       refine ⟨by simp only [hfdef]; rw [norm_neg, Complex.norm_conj]; exact h3, by
-        simp only [hfdef]; rw [neg_conj_im]; exact him, fun h => absurd h hθ.ne'⟩
+        simp only [hfdef]; rw [DifferentialGeometry.Analysis.Complex.im_neg_conj]; exact him, fun h => absurd h hθ.ne'⟩
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]

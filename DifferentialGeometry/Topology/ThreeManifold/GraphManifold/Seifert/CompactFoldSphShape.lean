@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Spherical.TriangleArithmetic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -58,21 +59,12 @@ theorem one_add_conj_mul_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
   rw [mul_div_assoc', add_div' _ _ _ h]
   ring_nf
 
-theorem norm_one_add_div_conj_sph {c : ℂ} (h : 1 + conj c ≠ 0) :
-    ‖(1 + c) / (1 + conj c)‖ = 1 := by
-  have e : 1 + conj c = conj (1 + c) := by simp
-  have h' : 1 + c ≠ 0 := by
-    intro h0
-    apply h
-    rw [e, h0, map_zero]
-  rw [e, norm_div, Complex.norm_conj, div_self (norm_ne_zero_iff.2 h')]
-
 theorem norm_sphMoeb_comp {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a * b ≠ 0)
     (h3 : 1 + conj b * z ≠ 0) :
     ‖sphMoeb (sphMoeb a b) (sphMoeb a z)‖ = ‖sphMoeb b z‖ := by
   rw [Complex.sphMoeb_comp h1 h2 h3, norm_mul]
   have e : conj (a * conj b) = conj a * b := by simp
-  rw [← e, norm_one_add_div_conj_sph (by rw [e]; exact h2), mul_one]
+  rw [← e, DifferentialGeometry.Analysis.Complex.norm_one_add_div_one_add_conj (by rw [e]; exact h2), mul_one]
 
 theorem sphMoeb_mul_unit {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
     sphMoeb (u * c) (u * w) = u * sphMoeb c w := by

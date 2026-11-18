@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
 @[expose] public section
 
@@ -18,32 +20,6 @@ open scoped Manifold ContDiff Topology ComplexConjugate unitInterval
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section BasepointChange
-
-theorem changeBasepoint_refl {X : Type*} [TopologicalSpace X] {x : X}
-    (g : FundamentalGroup X x) : fundamentalGroupChangeBasepoint (Path.refl x) g = g := by
-  rw [fundamentalGroupChangeBasepoint_apply]
-  change ((Path.Homotopic.Quotient.mk (Path.refl x)).trans g).trans
-    (Path.Homotopic.Quotient.mk (Path.refl x)).symm = g
-  rw [← Path.Homotopic.Quotient.mk_symm, Path.refl_symm, Path.Homotopic.Quotient.mk_refl,
-    Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_refl]
-
-theorem changeBasepoint_trans {X : Type*} [TopologicalSpace X] {z m n : X} (β : Path z m)
-    (γ : Path m n) (g : FundamentalGroup X n) :
-    fundamentalGroupChangeBasepoint (β.trans γ) g =
-      fundamentalGroupChangeBasepoint β (fundamentalGroupChangeBasepoint γ g) := by
-  simp only [fundamentalGroupChangeBasepoint_apply]
-  change ((Path.Homotopic.Quotient.mk (β.trans γ)).trans g).trans
-      (Path.Homotopic.Quotient.mk (β.trans γ)).symm =
-    ((Path.Homotopic.Quotient.mk β).trans (((Path.Homotopic.Quotient.mk γ).trans g).trans
-      (Path.Homotopic.Quotient.mk γ).symm)).trans (Path.Homotopic.Quotient.mk β).symm
-  rw [← Path.Homotopic.Quotient.mk_symm, Path.trans_symm, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
-    Path.Homotopic.Quotient.mk_symm]
-  simp only [Path.Homotopic.Quotient.trans_assoc]
-
-end BasepointChange
 
 section TopologicalGroup
 variable {Y K : Type*} [TopologicalSpace Y] [TopologicalSpace K] [Group K]
@@ -131,7 +107,11 @@ theorem torusMapMatrix_torusFst : torusMapMatrix torusFst = !![1, 0; 0, 0] := by
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   have hA : torusAut torusFst g = FundamentalGroup.map torusFst torusBase g := by
     rw [torusAut_eq torusFst (Path.refl torusBase)]
-    exact changeBasepoint_refl _
+    change fundamentalGroupChangeBasepoint (Path.refl torusBase)
+        (FundamentalGroup.map torusFst torusBase g) = FundamentalGroup.map torusFst torusBase g
+    exact (DFunLike.congr_fun
+      (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl torusBase)
+      (FundamentalGroup.map torusFst torusBase g)).trans (MulEquiv.refl_apply _)
   rw [torusMapMatrix_mulVec, hA]
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map torusFst torusBase g) =
@@ -157,7 +137,11 @@ theorem torusMapMatrix_torusSwap : torusMapMatrix torusSwap = !![0, 1; 1, 0] := 
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
   have hA : torusAut torusSwap g = FundamentalGroup.map torusSwap torusBase g := by
     rw [torusAut_eq torusSwap (Path.refl torusBase)]
-    exact changeBasepoint_refl _
+    change fundamentalGroupChangeBasepoint (Path.refl torusBase)
+        (FundamentalGroup.map torusSwap torusBase g) = FundamentalGroup.map torusSwap torusBase g
+    exact (DFunLike.congr_fun
+      (DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint_refl torusBase)
+      (FundamentalGroup.map torusSwap torusBase g)).trans (MulEquiv.refl_apply _)
   rw [torusMapMatrix_mulVec, hA]
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map torusSwap torusBase g) =
@@ -239,11 +223,6 @@ theorem coe_circleNormalize {X : Type*} [TopologicalSpace X] (V : X → ℂ) (hV
     (circleNormalize V hV h0 x : ℂ) = V x / (‖V x‖ : ℂ) :=
   rfl
 
-theorem circleNormalize_real_mul {z : ℂ} {a : ℝ} (ha : 0 < a) (hz : ‖z‖ = 1) :
-    (a : ℂ) * z / (‖(a : ℂ) * z‖ : ℂ) = z := by
-  rw [norm_mul, Complex.norm_real, hz, mul_one, Real.norm_of_nonneg ha.le,
-    mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.2 ha.ne')]
-
 end CircleDegree
 
 section Pants
@@ -315,7 +294,7 @@ theorem circleDegree_retraction_outer (B : PlanarBase.{u} k) (hk : 2 ≤ k) {j j
     rw [Circle.coe_inv_eq_conj]
     simp only [Set.Icc.coe_zero, zero_mul, Complex.ofReal_zero, sub_zero, map_mul]
     rw [show (conj (3 : ℂ)) = ((3 : ℝ) : ℂ) by rw [map_ofNat]; norm_num]
-    exact circleNormalize_real_mul (by norm_num) (by simp)
+    exact DifferentialGeometry.Analysis.Complex.mul_div_norm_of_pos_of_norm_eq_one (by norm_num) (by simp)
   · apply Circle.coe_injective
     rw [ContinuousMap.comp_apply, coe_boundaryRetraction_boundaryCircle, hV]
     rfl

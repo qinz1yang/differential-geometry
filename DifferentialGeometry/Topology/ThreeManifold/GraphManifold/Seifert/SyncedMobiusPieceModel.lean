@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
@@ -579,7 +580,7 @@ private theorem contMDiff_coords : ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (
 theorem contMDiff_chart :
     ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) (𝓡∂ 3) ∞ chart.{u} := by
   refine (mobiusBundleAtlas.contMDiff_iff_subtype_val _).mpr fun p₀ => ?_
-  obtain ⟨κ, hκ⟩ := exists_circle_sq_eq (k := -((p₀.1.1 : ℂ) * conj (p₀.2 : ℂ))) (by
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one (k := -((p₀.1.1 : ℂ) * conj (p₀.2 : ℂ))) (by
     rw [norm_neg, norm_mul, Complex.norm_conj, Circle.norm_coe, Circle.norm_coe, one_mul])
   set m : (Circle × unitInterval) × Circle → ℂ :=
     fun p => (κ : ℂ) + -((p.1.1 : ℂ) * conj (p.2 : ℂ)) * conj (κ : ℂ) with hmdef

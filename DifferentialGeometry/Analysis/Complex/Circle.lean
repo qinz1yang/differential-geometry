@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped Topology
+
 namespace DifferentialGeometry.Analysis
 
 theorem circle_mul_add_ne_zero {a b : ℂ} (h : ‖a‖ ≠ ‖b‖) (t : Circle) :
@@ -106,5 +108,82 @@ theorem sq_add_one_eq {v : ℂ} (hv : ‖v‖ = 1) : v ^ 2 + 1 = (2 * v.re) • 
 
 theorem norm_real_mul_circle {r : ℝ} (hr : 0 ≤ r) (u : Circle) : ‖(r : ℂ) * (u : ℂ)‖ = r := by
   rw [norm_mul, Complex.norm_real, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
+
+
+theorem Circle.mul_zpow_pow (p : ℕ) (x v : Circle) (b : ℤ) :
+    (x * v ^ b) ^ p = x ^ (p : ℤ) * (v ^ p) ^ b := by
+  rw [mul_pow, ← zpow_natCast (v ^ b), ← zpow_mul, mul_comm b, zpow_mul]
+  simp only [zpow_natCast]
+
+theorem Circle.zpow_mul_zpow_eq_of_bezout (p : ℕ) (q : ℤ) (x v : Circle) {a b : ℤ}
+    (h : a * p + b * q = 1) : x ^ (-q) * (v ^ p) ^ a * (x * v ^ b) ^ q = v := by
+  rw [← zpow_natCast v p, ← zpow_mul, mul_zpow, ← zpow_mul, mul_comm (x ^ (-q)), mul_assoc,
+    ← mul_assoc (x ^ (-q)) (x ^ q), ← zpow_add, neg_add_cancel, zpow_zero, one_mul, ← zpow_add,
+    show (p : ℤ) * a + b * q = 1 by linarith, zpow_one]
+
+theorem Circle.exp_zpow (a : ℝ) (n : ℤ) : Circle.exp a ^ n = Circle.exp (n * a) := by
+  apply Circle.ext
+  rw [Circle.coe_zpow, Circle.coe_exp, Circle.coe_exp, ← Complex.exp_int_mul]
+  push_cast
+  ring_nf
+
+theorem Complex.circle_pow_mul_ne_zero (a : ℝ) (k : ℕ) {w : ℂ} (hw : w ≠ 0) :
+    (Circle.exp a : ℂ) ^ k * w ≠ 0 :=
+  mul_ne_zero (pow_ne_zero _ (Circle.coe_ne_zero _)) hw
+
+theorem Complex.norm_one_add_div_one_add_conj {c : ℂ} (h : 1 + starRingEnd ℂ c ≠ 0) :
+    ‖(1 + c) / (1 + starRingEnd ℂ c)‖ = 1 := by
+  have e : 1 + starRingEnd ℂ c = starRingEnd ℂ (1 + c) := by simp
+  have h' : 1 + c ≠ 0 := by
+    intro h0
+    apply h
+    rw [e, h0, map_zero]
+  rw [e, norm_div, Complex.norm_conj, div_self (norm_ne_zero_iff.2 h')]
+
+theorem Complex.one_le_normSq_one_add_of_re_nonneg {a : ℂ} (h : 0 ≤ a.re) :
+    1 ≤ Complex.normSq (1 + a) := by
+  rw [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.one_re, Complex.one_im,
+    zero_add]
+  nlinarith [sq_nonneg a.im]
+
+theorem Complex.sub_conj_ne_zero_of_im_pos {v : ℂ} (hv : 0 < v.im) :
+    v - starRingEnd ℂ v ≠ 0 := by
+  intro h
+  have := congrArg Complex.im h
+  simp at this
+  linarith
+
+theorem Complex.eventually_im_add_ofReal_pos {z : ℂ} (hz : 0 < z.im) :
+    ∀ᶠ t : ℝ in 𝓝 0, 0 < (z + t).im := by
+  simpa using hz
+
+theorem Complex.im_neg_conj (u : ℂ) : (-starRingEnd ℂ u).im = u.im := by simp
+
+theorem Complex.exists_circle_sq_eq_of_norm_eq_one {k : ℂ} (hk : ‖k‖ = 1) :
+    ∃ κ : Circle, (κ : ℂ) ^ 2 = k := by
+  refine ⟨Circle.exp (Complex.arg k / 2), ?_⟩
+  have h := Complex.norm_mul_exp_arg_mul_I k
+  rw [hk, Complex.ofReal_one, one_mul] at h
+  rw [Circle.coe_exp, ← Complex.exp_nat_mul]
+  convert h using 2
+  push_cast
+  ring
+
+theorem Complex.exists_mul_eq_of_cross_eq {a b c d : ℂ} (hab : a ≠ 0 ∨ b ≠ 0)
+    (h : c * b = a * d) : ∃ k, c = k * a ∧ d = k * b := by
+  by_cases ha : a = 0
+  · have hb : b ≠ 0 := hab.resolve_left (not_not.mpr ha)
+    refine ⟨d / b, ?_, by field_simp⟩
+    rw [ha, zero_mul] at h
+    rw [ha, mul_zero]
+    exact (mul_eq_zero.mp h).resolve_right hb
+  · refine ⟨c / a, by field_simp, ?_⟩
+    field_simp
+    linear_combination -h
+
+theorem Complex.mul_div_norm_of_pos_of_norm_eq_one {z : ℂ} {a : ℝ} (ha : 0 < a)
+    (hz : ‖z‖ = 1) : (a : ℂ) * z / (‖(a : ℂ) * z‖ : ℂ) = z := by
+  rw [norm_mul, Complex.norm_real, hz, mul_one, Real.norm_of_nonneg ha.le,
+    mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.2 ha.ne')]
 
 end DifferentialGeometry.Analysis

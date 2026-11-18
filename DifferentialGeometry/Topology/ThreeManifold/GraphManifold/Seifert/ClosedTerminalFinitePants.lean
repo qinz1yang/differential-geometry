@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.Homotopy.RadialAnnulus
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -40,7 +41,7 @@ def radialSphereHomeomorph (hr : 0 < r) :
     change conj (c + (r : ℂ) * conj (t : ℂ) - c) /
       (‖conj (c + (r : ℂ) * conj (t : ℂ) - c)‖ : ℂ) = t
     rw [add_sub_cancel_left, map_mul, Complex.conj_ofReal, Complex.conj_conj]
-    exact circleNormalize_real_mul hr (Circle.norm_coe t)
+    exact DifferentialGeometry.Analysis.Complex.mul_div_norm_of_pos_of_norm_eq_one hr (Circle.norm_coe t)
   right_inv z := by
     apply Subtype.ext
     change c + (r : ℂ) * conj (conj (z.1 - c) / (‖conj (z.1 - c)‖ : ℂ)) = z.1
@@ -90,7 +91,7 @@ theorem radialAnnulusDirection_circle (hr : 0 < r) (hS : Metric.sphere c r ⊆ K
   change conj (c + (r : ℂ) * conj (t : ℂ) - c) /
     (‖conj (c + (r : ℂ) * conj (t : ℂ) - c)‖ : ℂ) = t
   rw [add_sub_cancel_left, map_mul, Complex.conj_ofReal, Complex.conj_conj]
-  exact circleNormalize_real_mul hr (Circle.norm_coe t)
+  exact DifferentialGeometry.Analysis.Complex.mul_div_norm_of_pos_of_norm_eq_one hr (Circle.norm_coe t)
 
 def radialAnnulusHomotopy (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
     (hK : Convex ℝ K) :

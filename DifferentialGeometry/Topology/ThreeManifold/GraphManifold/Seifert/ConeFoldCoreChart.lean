@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -229,7 +230,7 @@ theorem hasDerivAt_coreMap {z : ℂ} (hz : 0 < z.im) :
   have hd : ((σ.rightFoot : ℂ) - σ.leftFoot) ≠ 0 := by
     rw [← Complex.ofReal_sub, σ.rightFoot_sub_leftFoot]; norm_num
   apply mul_ne_zero
-  · exact div_ne_zero (sub_conj_self_ne coreHyp_im_pos)
+  · exact div_ne_zero (DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos coreHyp_im_pos)
       (pow_ne_zero 2 (Geometry.Hyperbolic.sub_conj_ne_zero coreHyp_im_pos hY))
   · exact div_ne_zero (mul_ne_zero hk hd) (pow_ne_zero 2 (σ.rightFoot_sub_ne hz))
 
@@ -244,7 +245,7 @@ theorem hasDerivAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) :
     rw [← Complex.ofReal_sub, σ.rightFoot_sub_leftFoot]; norm_num
   apply mul_ne_zero
   · exact div_ne_zero (mul_ne_zero hk hd) (pow_ne_zero 2 (σ.add_chartScale_ne hζ))
-  · exact div_ne_zero (sub_conj_self_ne coreHyp_im_pos)
+  · exact div_ne_zero (DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos coreHyp_im_pos)
       (pow_ne_zero 2 (one_sub_ne_of_norm_lt hw))
 
 theorem contDiffAt_coreMap {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.coreMap z := by

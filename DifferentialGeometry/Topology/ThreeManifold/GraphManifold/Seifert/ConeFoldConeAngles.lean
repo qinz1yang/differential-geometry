@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -26,17 +27,11 @@ theorem one_sub_ne_of_norm_lt {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
   rw [this] at h
   simp at h
 
-theorem sub_conj_self_ne {v : ℂ} (hv : 0 < v.im) : v - conj v ≠ 0 := by
-  intro h
-  have := congrArg Complex.im h
-  simp at this
-  linarith
-
 theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 1) (t : ℝ) :
     Geometry.Hyperbolic.coneDisc v (circleCurve v ω₀ t) = ω₀ * exp ((t : ℂ) * I) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
   have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_I_sph]; exact hω)
-  have hvv := sub_conj_self_ne hv
+  have hvv := DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos hv
   have e1 : circleCurve v ω₀ t - v = (v - conj v) * w / (1 - w) := by
     rw [circleCurve, ← hwdef]
     field_simp
