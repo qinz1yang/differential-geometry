@@ -55,28 +55,6 @@ theorem deTurck_metric_slot_hasDerivWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem deTurck_pushforward_slot_hasDerivWithinAt
-    (g_bg : SmoothRiemannianMetric I M)
-    (g_DT : ℝ → SmoothRiemannianMetric I M)
-    (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (t : ℝ) (x : M) (v w : TangentSpace I x)
-    (hv_raw : RawVariationalIdentity (I := I) (g_DT t)
-      (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v)
-    (hw_raw : RawVariationalIdentity (I := I) (g_DT t)
-      (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x w) :
-    HasDerivWithinAt
-      (fun s : ℝ => (g_DT t).inner (Φ_fam t x)
-        (mfderiv I I (Φ_fam s : M → M) x v)
-        (mfderiv I I (Φ_fam s : M → M) x w))
-      (- lieDerivMetric (I := I) (g_DT t)
-          (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t :=
-  (hasDerivAt_metric_inner_of_rawVariationalIdentity (I := I) (g_DT t)
-    (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w hv_raw hw_raw).hasDerivWithinAt
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
 theorem deTurck_pullback_eval_value_hasDerivWithinAt
     (g_bg : SmoothRiemannianMetric I M)
     (g_DT : ℝ → SmoothRiemannianMetric I M)

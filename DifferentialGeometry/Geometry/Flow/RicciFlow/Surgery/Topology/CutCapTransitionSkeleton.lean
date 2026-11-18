@@ -164,13 +164,6 @@ def vacuousCutCapTopology (M : Type*) [TopologicalSpace M] :
   capping := emptyTubeCapping (M ⊕ PEmpty)
   presentation := Homeomorph.refl _
 
-theorem not_isEmpty_index_and_isEmpty_discarded {M Q D N : Type*} [TopologicalSpace M]
-    [TopologicalSpace Q] [TopologicalSpace D] [TopologicalSpace N]
-    (E : CutCapTopology M Q D N) (h₁ : IsEmpty E.tubes.Index) (h₂ : IsEmpty D) : False := by
-  rcases E.nontrivial with h | h
-  · exact h₁.false h.some
-  · exact h₂.false h.some
-
 abbrev FourSpace := EuclideanSpace ℝ (Fin 4)
 
 def snocR {n : ℕ} (f : Fin n → ℝ) (a : ℝ) : Fin (n + 1) → ℝ :=

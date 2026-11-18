@@ -32,7 +32,7 @@ theorem rawGraphPresentation_of_cyclicAffineCover
       0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearEquiv.toLinearMap)
     (hcyclic : IsCyclic (affineLinearHom.comp G.subtype).range) :
     Nonempty (RawGraphPresentation W) := by
-  obtain ⟨Q, d, _hdo⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hboundary
+  obtain ⟨Q, d, _hdo⟩ := exists_closedModel_of_boundary_eq_empty W hboundary
   have hp' : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (d ∘ p) := by
     intro x
     exact (hp x).comp (𝓡 3) Q.Carrier (d.isLocalDiffeomorph (p x))

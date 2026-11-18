@@ -196,15 +196,12 @@ theorem fiberValue_cover {x : LensSphere} (hx : sphereSecond x ≠ 0) :
     T.fiberValue (T.cover x) = twistFiberValue p x :=
   T.descend_cover (twistFiberValue_lensTwist hx)
 
-theorem eventually_sphereSecond_ne_zero {x : LensSphere} (hx : sphereSecond x ≠ 0) :
-    ∀ᶠ y in 𝓝 x, sphereSecond y ≠ 0 :=
-  (isOpen_ne_fun contMDiff_sphereSecond.continuous continuous_const).mem_nhds hx
-
 theorem contMDiffAt_discValue {w : W} (hw : w ∈ T.pieceSet) :
     ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ) ∞ T.discValue w := by
   have hx := T.sphereSecond_lift_ne_zero hw
   have h := T.contMDiffAt_descend (f := twistDiscValue e)
-    ((eventually_sphereSecond_ne_zero hx).mono fun y hy j => twistDiscValue_lensTwist hy j)
+    ((contMDiff_sphereSecond.continuous.continuousAt.eventually_ne hx).mono fun y hy j =>
+      twistDiscValue_lensTwist hy j)
     (contMDiffAt_twistDiscValue e hx)
   rwa [T.cover_lift] at h
 
@@ -212,7 +209,8 @@ theorem contMDiffAt_fiberValue {w : W} (hw : w ∈ T.pieceSet) :
     ContMDiffAt (𝓡 3) (𝓡 1) ∞ T.fiberValue w := by
   have hx := T.sphereSecond_lift_ne_zero hw
   have h := T.contMDiffAt_descend (f := twistFiberValue p)
-    ((eventually_sphereSecond_ne_zero hx).mono fun y hy j => twistFiberValue_lensTwist hy j)
+    ((contMDiff_sphereSecond.continuous.continuousAt.eventually_ne hx).mono fun y hy j =>
+      twistFiberValue_lensTwist hy j)
     (contMDiffAt_twistFiberValue p hx)
   rwa [T.cover_lift] at h
 

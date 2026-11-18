@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit

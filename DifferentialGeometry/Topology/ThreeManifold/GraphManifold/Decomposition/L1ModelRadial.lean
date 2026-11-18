@@ -171,13 +171,4 @@ theorem injective_fderiv_modelGraphMap {φ : ModelSpace → ℝ} {φ' : ModelSpa
     rfl
   · exact absurd h hφ0
 
-theorem isLocalDiffeomorphOn_of_injective_fderiv {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f : E → E} {S : Set E} (hS : IsOpen S)
-    (hf : ContDiffOn ℝ ∞ f S) (hd : ∀ x ∈ S, Injective (fderiv ℝ f x)) :
-    IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f S := by
-  apply hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hS (by simp)
-  intro x hx
-  rw [mfderiv_eq_fderiv]
-  exact ContinuousLinearMap.isInvertible_of_injective (hd x hx)
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

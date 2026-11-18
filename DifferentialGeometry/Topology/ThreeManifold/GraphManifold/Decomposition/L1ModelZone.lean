@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelProfile
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelRadial
 
@@ -274,8 +275,8 @@ theorem injective_fderiv_zoneChartMap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : 
 
 theorem isLocalDiffeomorphOn_zoneChartMap (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) :
     IsLocalDiffeomorphOn 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ModelSpace) ∞ (zoneChartMap ε c) zoneDomain :=
-  isLocalDiffeomorphOn_of_injective_fderiv isOpen_zoneDomain (contDiffOn_zoneChartMap hε hε' c)
-    (fun _ hy => injective_fderiv_zoneChartMap hε hε' c hy)
+  DifferentialGeometry.Analysis.isLocalDiffeomorphOn_of_injective_fderiv rfl isOpen_zoneDomain
+    (contDiffOn_zoneChartMap hε hε' c) (fun _ hy => injective_fderiv_zoneChartMap hε hε' c hy)
 
 theorem zoneChartMap_neck (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) {z : ModelPlane} {τ : ℝ}
     (hz : ‖z‖ < 13 / 10) (hτ : -1 / 4 < τ) (hτ' : τ ≤ 1 / 3) :

@@ -139,11 +139,6 @@ theorem vertexOne_im_pos : 0 < σ.vertexOne.im := by
   rw [vertexOne_im]
   positivity
 
-theorem exp_mul_I_eq (θ : ℝ) : exp ((θ : ℂ) * I) = ⟨Real.cos θ, Real.sin θ⟩ := by
-  apply Complex.ext
-  · simp [Complex.exp_ofReal_mul_I_re]
-  · simp [Complex.exp_ofReal_mul_I_im]
-
 theorem vertexOne_eq : σ.vertexOne = (σ.centre : ℂ) + exp ((σ.θ₁ : ℂ) * I) / 4 := by
   apply Complex.ext
   · simp only [vertexOne, add_re, ofReal_re, div_ofNat_re, Complex.exp_ofReal_mul_I_re]
@@ -354,12 +349,6 @@ theorem cos_half_sum_pos : 0 < Real.cos ((σ.θ₁ + σ.θ₂) / 2) := by
   apply Real.cos_pos_of_mem_Ioo
   constructor <;> linarith [σ.θ₁_pos, σ.θ₂_nonneg, σ.sum_lt]
 
-theorem ofReal_cos_eq_exp (x : ℝ) :
-    (Real.cos x : ℂ) = (exp (x * I) + (exp (x * I))⁻¹) / 2 := by
-  rw [Complex.ofReal_cos, Complex.cos, ← Complex.exp_neg]
-  congr 3
-  ring
-
 theorem coneDisc_vertexOne_vertexTwo (h : 0 < σ.θ₂) :
     Geometry.Hyperbolic.coneDisc σ.vertexOne σ.vertexTwo =
       ((Real.cos ((σ.θ₁ + σ.θ₂) / 2) / Real.cos ((σ.θ₁ - σ.θ₂) / 2) : ℝ) : ℂ) *
@@ -392,9 +381,11 @@ theorem coneDisc_vertexOne_vertexTwo (h : 0 < σ.θ₂) :
     push_cast
     ring
   have hp : (Real.cos ((σ.θ₁ + σ.θ₂) / 2) : ℂ) = (E * F + (E * F)⁻¹) / 2 := by
-    rw [ofReal_cos_eq_exp, hEF]
+    rw [Complex.ofReal_cos, eq_div_iff two_ne_zero, mul_comm, Complex.two_cos, neg_mul,
+      Complex.exp_neg, hEF]
   have hm : (Real.cos ((σ.θ₁ - σ.θ₂) / 2) : ℂ) = (E * F⁻¹ + (E * F⁻¹)⁻¹) / 2 := by
-    rw [ofReal_cos_eq_exp, hEF']
+    rw [Complex.ofReal_cos, eq_div_iff two_ne_zero, mul_comm, Complex.two_cos, neg_mul,
+      Complex.exp_neg, hEF']
   have hm0 : (E * F⁻¹ + (E * F⁻¹)⁻¹) / 2 ≠ 0 := by
     rw [← hm]
     exact Complex.ofReal_ne_zero.2 σ.cos_half_diff_pos.ne'

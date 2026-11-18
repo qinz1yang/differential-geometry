@@ -29689,6 +29689,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierCircleCut
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierModelRange
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ComponentTransport
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ConnectedSum
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum

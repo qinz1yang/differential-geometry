@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Algebra.Module.Defs
@@ -38,7 +38,7 @@ theorem exists_sphericalSpaceForm_diffeomorph_of_sphericalStructure
     (G : GeometricStructure W.model W.Carrier) (hG : G.model = .spherical) :
     ∃ H : SphericalSpaceFormGroup,
       Nonempty (W.Carrier ≃ₘ⟮W.model, 𝓡 3⟯ H.manifold.Carrier) := by
-  obtain ⟨Q, e, -⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hboundary
+  obtain ⟨Q, e, -⟩ := ThreeManifold.exists_closedModel_of_boundary_eq_empty W hboundary
   let S := G.pullback e.symm
   have hA : HasThurstonAtlas S.metric .spherical := (show S.model = .spherical from hG) ▸ S.atlas
   obtain ⟨H, ⟨f⟩⟩ :=

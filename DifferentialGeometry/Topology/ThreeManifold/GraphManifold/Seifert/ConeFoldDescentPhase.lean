@@ -286,7 +286,7 @@ theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
       simp only [wallSide]
       have hre : σ.vertexOne.re = σ.centre + Real.cos σ.θ₁ / 4 := by
         rw [h1]
-        simp [exp_mul_I_eq]
+        simp
       have him : σ.vertexOne.im = Real.sin σ.θ₁ / 4 := rfl
       rw [hre, him]
       nlinarith [Real.sin_sq_add_cos_sq σ.θ₁]

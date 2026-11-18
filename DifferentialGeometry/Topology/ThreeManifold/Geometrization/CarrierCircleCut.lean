@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -33,7 +33,7 @@ theorem exists_circleCut_of_boundary_eq_empty (W : CompactCarrier.{u}) [Connecte
       ∀ a b u v : ℝ, 0 < b → b * (v - u) ≤ 1 →
         ∃ d : PartialDiffeomorph (IF.prod 𝓘(ℝ, ℝ)) W.model (F × ℝ) W.Carrier ∞,
           d.source = univ ×ˢ Ioo u v ∧ (d : F × ℝ → W.Carrier) = fun q => Ψ (q.1, a + b * q.2) := by
-  obtain ⟨Q, e, -⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hW
+  obtain ⟨Q, e, -⟩ := exists_closedModel_of_boundary_eq_empty W hW
   have hp' : ContMDiff (𝓡 3) (𝓡 1) ∞ (p ∘ e.symm) := hp.comp e.symm.contMDiff
   have hsub' : ∀ y, Surjective (mfderiv (𝓡 3) (𝓡 1) (p ∘ e.symm) y) := by
     intro y

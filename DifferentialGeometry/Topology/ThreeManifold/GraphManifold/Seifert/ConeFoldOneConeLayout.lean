@@ -414,8 +414,8 @@ theorem rotRe_mul (z : ℂ) :
   simp only [mul_re, mul_im, ofReal_re, ofReal_im, mul_zero, sub_zero, zero_add, sub_re, sub_im,
     conj_re, conj_im] at h0 h1
   have e : exp (-(σ.θ₁ * I)) = ⟨Real.cos σ.θ₁, -Real.sin σ.θ₁⟩ := by
-    rw [show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring, exp_mul_I_eq,
-      Real.cos_neg, Real.sin_neg]
+    rw [show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
+      Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg, Complex.mk_eq_add_mul_I]
   have hL : (exp (-(σ.θ₁ * I)) * σ.discOne z).re =
       Real.cos σ.θ₁ * (σ.discOne z).re + Real.sin σ.θ₁ * (σ.discOne z).im := by
     rw [e, mul_re]

@@ -109,7 +109,7 @@ theorem rawGraphPresentation_of_sphericalProduct
     (hboundary : W.model.boundary W.Carrier = ∅)
     (G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier)
     (hG : G.model = .sphericalProduct) : Nonempty (RawGraphPresentation W) := by
-  obtain ⟨Q, e, hOrientation⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hboundary
+  obtain ⟨Q, e, hOrientation⟩ := exists_closedModel_of_boundary_eq_empty W hboundary
   let H := G.pullback e.symm
   have hH : H.model = .sphericalProduct := hG
   obtain ⟨Γ, ⟨pr⟩, hClass⟩ :=

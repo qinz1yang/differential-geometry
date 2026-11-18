@@ -74,7 +74,7 @@ theorem nonempty_rawGraphPresentation_of_torusCoordinates
     (hboundary : W.model.boundary W.Carrier = ∅)
     (e : W.Carrier ≃ₘ⟮W.model, torusModel.prod (𝓡 1)⟯ (Torus × Circle)) :
     Nonempty (RawGraphPresentation W) := by
-  obtain ⟨Q, d, hd⟩ := GraphManifold.exists_closedModel_of_boundary_eq_empty W hboundary
+  obtain ⟨Q, d, hd⟩ := exists_closedModel_of_boundary_eq_empty W hboundary
   obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_closedTorusCoordinates Q (d.symm.trans e)
   exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G d.symm
 
