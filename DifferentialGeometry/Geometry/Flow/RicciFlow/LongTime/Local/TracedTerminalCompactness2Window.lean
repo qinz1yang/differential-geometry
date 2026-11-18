@@ -174,7 +174,7 @@ theorem
     (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
     (x (phi i)) (R + r)
   have hKU : ∀ y ∈ K, y.val ∈ U (phi i) := fun y hy =>
-    hU (phi i) y (DifferentialGeometry.riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr hrho hy)
+    hU (phi i) y (DifferentialGeometry.riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hRr hrho hy)
   let Fv : V → (G (phi i)).terminalRegularOpen := fun z => F.map i z.val
   have hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fv := by
     apply DifferentialGeometry.isLocalDiffeomorph_restrict_open V

@@ -74,7 +74,7 @@ theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
     have hcpt : IsCompact (riemannianClosedBallOf E.outputMetric q ((ρ + r) / 2)) :=
       (isClosed_le (continuous_riemannianEDist E.outputMetric q) continuous_const).isCompact
     have hsub : riemannianClosedBallOf E.outputMetric q ((ρ + r) / 2) ⊆ F.target :=
-      (riemannianClosedBallOf_subset_riemannianBallOf E.outputMetric q hRr hr).trans htarget
+      (riemannianClosedBallOf_subset_riemannianBallOf_of_lt E.outputMetric q hRr hr).trans htarget
     rw [← hcenter]
     exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
       E.outputMetric E.terminal.metric F.symm q hρ hρR hcpt hsub
@@ -104,7 +104,7 @@ theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
     have hρR : ρ < (ρ + r) / 2 := by linarith
     have hRr : (ρ + r) / 2 < r := by linarith
     exact E.isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer p' q hc' hρ0 hρR
-      ((riemannianClosedBallOf_subset_riemannianBallOf E.outputMetric q hRr hr).trans hball)
+      ((riemannianClosedBallOf_subset_riemannianBallOf_of_lt E.outputMetric q hRr hr).trans hball)
 
 theorem reg_of_outgoing (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
     {x : (N.stageAt u).Carrier}

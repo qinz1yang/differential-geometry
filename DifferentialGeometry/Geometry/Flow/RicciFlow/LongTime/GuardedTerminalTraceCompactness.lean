@@ -211,7 +211,7 @@ theorem
       (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) (R + r), y.val ∈ U' := by
     intro y hy
     refine ⟨hU n y
-      (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr (hR.trans hRrho) hy), ?_⟩
+      (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hRr (hR.trans hRrho) hy), ?_⟩
     rw [← hRtop n y]
     exact hn.2.1 y hy
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)

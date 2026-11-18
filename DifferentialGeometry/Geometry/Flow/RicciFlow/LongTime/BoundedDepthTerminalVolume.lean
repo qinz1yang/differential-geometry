@@ -175,7 +175,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth
     exact riemannianClosedBallOf_subset_of_add_radius_le _ hr.le hb.le le_rfl hy
   have hrho : 0 < rho := hr.trans (hrR.trans hRrho)
   have hyU : ∀ z ∈ riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n)), z.val ∈ U n :=
-    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf _ _ hbr hrho (hsub hz))
+    fun z hz => hU n z (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hbr hrho (hsub hz))
   have hcompact : IsCompact (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) :=
     hn.1.of_isClosed_subset
       (Geometry.Metric.isClosed_riemannianClosedBallOf (L n).metric y _) hsub
@@ -223,7 +223,7 @@ theorem RetainedCoreHistory.normalized_terminal_volume_of_fixed_depth
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (U n) (x n) y
-    (hU n y (riemannianClosedBallOf_subset_riemannianBallOf _ _ (hrR.trans hRrho) hrho hy))
+    (hU n y (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ (hrR.trans hRrho) hrho hy))
     hQp hr.le
     (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (fun t ht hts hct => htested n t ht hts (hwn.trans hct))

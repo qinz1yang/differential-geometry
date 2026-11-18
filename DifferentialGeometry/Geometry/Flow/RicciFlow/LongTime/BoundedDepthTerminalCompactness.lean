@@ -196,7 +196,7 @@ theorem exists_terminal_derivative_bounds_of_fixed_depth
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (U n)
     (fun y hy => hU n y
-      (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr (hR.trans hRrho) hy))
+      (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hRr (hR.trans hRrho) hy))
     (fun j hf hl z hz A t ht hct => hderiv n j first hle hf hl z hz A t ht (hwn.trans hct))
     (fun y hy t ht hct => hfinal n y hy t ht (hwn.trans hct))
     (fun j _ hj => RetainedCoreHistory.phiAlmostNonnegative_mono (hpinch n j hj)

@@ -26,11 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {X : Type*} [TopologicalSpace X] {I : ModelWithCorners ℝ E X}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold I ∞ M]
 
-theorem riemannianClosedBallOf_subset_riemannianBallOf (g : SmoothRiemannianMetric I M)
-    (x : M) {c ρ : ℝ} (hc : c < ρ) (hρ : 0 < ρ) :
-    riemannianClosedBallOf (I := I) g x c ⊆ riemannianBallOf (I := I) g x ρ :=
-  fun _ hy => hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr hc)
-
 end DifferentialGeometry
 
 end
@@ -199,7 +194,7 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (U n)
     (fun y hy => hU n y
-      (riemannianClosedBallOf_subset_riemannianBallOf _ _ hRr (hR.trans hRrho) hy))
+      (riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hRr (hR.trans hRrho) hy))
     (fun j hf hl => hderiv n j first hle hf hl) (hfinal n)
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
 
