@@ -19,11 +19,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1b3M : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmooth_ASML1b3M : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskSmooth
 
 def handleProfileMix (P₀ P₁ : ℝ → ℝ) (b s : ℝ) : ℝ := (1 - b) * P₀ s + b * P₁ s
 

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.Boundar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Support.Invariant
@@ -125,27 +126,6 @@ attribute [local instance] interiorCharted interiorManifold
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
 
-theorem ofReal_le_distanceToBoundary_of_image_ball_BDFB
-    (g : SmoothRiemannianMetric W.model W.Carrier)
-    (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {j : W.pieceInterior ⊤} {R : ℝ} :
-    letI := inducedMetricSpace ĝ
-    Subtype.val '' Metric.ball j R = riemannianBallOf g j.val R →
-    ENNReal.ofReal R ≤ distanceToBoundary W g j.val := by
-  let _ := inducedMetricSpace ĝ
-  intro hball
-  unfold distanceToBoundary
-  refine le_iInf fun q => ?_
-  by_contra hlt
-  push Not at hlt
-  have hq : (q : W.Carrier) ∈ riemannianBallOf g j.val R := hlt
-  rw [← hball] at hq
-  obtain ⟨y, -, hy⟩ := hq
-  have hyI : (y : W.Carrier) ∈ W.model.interior W.Carrier := by
-    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
-    exact y.2
-  rw [hy, ← W.model.compl_boundary] at hyI
-  exact hyI q.2
-
 theorem four_lt_distanceToBoundary_of_transport
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) {j x : W.pieceInterior ⊤}
@@ -160,7 +140,7 @@ theorem four_lt_distanceToBoundary_of_transport
   intro hball hdist hj hx
   have hxr : dist x j < r := hx
   have hr : 0 < r := lt_of_le_of_lt dist_nonneg hxr
-  have hR := ofReal_le_distanceToBoundary_of_image_ball_BDFB g ĝ hball
+  have hR := ofReal_le_distanceToBoundary_of_image_ball (g := g) ĝ hball
   have hrc : ENNReal.ofReal (r + 4) ≤ distanceToBoundary W g j.val := by
     by_cases h2 : r ≤ 2
     · exact le_of_lt (lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by linarith)) hj)

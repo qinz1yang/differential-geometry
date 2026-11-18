@@ -24,11 +24,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASMNRM3 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmooth_ASMNRM3 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskSmooth
 
 def iccHalfMap (b : Bool) (t : Icc (0 : ℝ) 1) : Icc (0 : ℝ) 1 :=
   ⟨((t : ℝ) + cond b 0 1) / 2, by

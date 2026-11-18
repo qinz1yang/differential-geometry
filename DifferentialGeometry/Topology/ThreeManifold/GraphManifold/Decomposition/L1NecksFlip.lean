@@ -58,11 +58,8 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1eF : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
-
-local instance ballSmooth_ASML1eF : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballSmooth
 
 def neckFlipEquiv (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) :
     (EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) :=

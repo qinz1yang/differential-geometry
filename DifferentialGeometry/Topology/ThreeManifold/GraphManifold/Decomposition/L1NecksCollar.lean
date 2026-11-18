@@ -29,12 +29,11 @@ attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphMani
 
 attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskSmooth
 
-local instance diskChartsSucc_ASML1e3 :
-    ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+local instance : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
+  inferInstanceAs (ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2))
 
-local instance diskSmoothSucc : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+local instance : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
+  inferInstanceAs (IsManifold (𝓡∂ 2) ∞ (ClosedCell 2))
 
 local instance iccCharts : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Icc (0 : ℝ) 1) :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 1) (Icc (0 : ℝ) 1))

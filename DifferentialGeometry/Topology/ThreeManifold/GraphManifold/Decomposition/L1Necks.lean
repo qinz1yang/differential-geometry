@@ -19,17 +19,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1e3N : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ballSmooth
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskCharts
+attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.diskSmooth
 
-local instance ballSmooth_ASML1e3N : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
+local instance : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
+  inferInstanceAs (ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2))
 
-local instance diskCharts_ASML1e3N : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance diskSmooth_ASML1e3N : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
+local instance : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
+  inferInstanceAs (IsManifold (𝓡∂ 2) ∞ (ClosedCell 2))
 
 theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C : BallHandleCycle W)
     (hprod : C.RimProduct) (hint : ∀ k, range (C.ball k).map ⊆ (W.interior : Set W.Carrier)) :
