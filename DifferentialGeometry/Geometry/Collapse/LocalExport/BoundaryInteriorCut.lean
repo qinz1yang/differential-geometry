@@ -139,7 +139,7 @@ private theorem completion_cut_metric_transfer_BDRY1
     ∀ (q : W.pieceInterior ⊤) (r : ℝ), riemannianBallOf g₁ q.val r ⊆ U →
       ballVolume h₁ q r = ballVolume g₁ q.val r := by
   refine ⟨fun x hx κ => ?_, fun x hx k => ?_, fun q r hball => ?_⟩
-  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen g₁ h₁
+  · have h := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen g₁ h₁
       (interiorInclusion W).symm U.isOpen hsrc hiso hx (κ := κ)
     exact Eq.ndrec
       (motive := fun y => SectionalBoundedBelowAt h₁ y κ ↔ SectionalBoundedBelowAt g₁ x.val κ)

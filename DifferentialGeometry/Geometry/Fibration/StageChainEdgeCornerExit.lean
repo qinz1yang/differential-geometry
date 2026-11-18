@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ImplicitFunction
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
 
 @[expose] public section
 

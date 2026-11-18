@@ -111,7 +111,7 @@ theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : OrientedTh
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
+  · have h := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 

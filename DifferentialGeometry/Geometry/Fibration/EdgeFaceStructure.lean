@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeBlockProjection
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
 
 @[expose] public section
 
@@ -145,7 +146,7 @@ theorem edge_frontier_H
     refine ⟨x, ⟨hxT, ?_⟩, rfl⟩
     obtain ⟨hyM, N, hN, hyN, hh, hhN, hdef, F, hF, hFne, hFeq⟩ :=
       C.edge_face_data hεr K₃ D₃ hD hKs hKF hDreg hdD hyF
-    have hzero := eq_zero_of_mem_frontier_of_descended
+    have hzero := DifferentialGeometry.Topology.Ehresmann.eq_zero_of_mem_frontier_of_descended
       C.toStageChainWithPlanes.continuous_edgeBlockProj hN hhN.continuousOn hdef hyF hyM hyN
     obtain ⟨-, hcl⟩ := C.toStageChainWithPlanes.edge_regular_face_base A _ hN hhN hdef hFeq x hyN hFne
       hzero
@@ -158,7 +159,7 @@ theorem edge_frontier_H
       hproj.continuous hcpt hxf
     obtain ⟨hx₁M, N, hN, hx₁N, hh, hhN, hdef, F, hF, hFne, hFeq⟩ :=
       C.edge_face_data hεr K₃ D₃ hD hKs hKF hDreg hdD hx₁F
-    have hzero := eq_zero_of_mem_frontier_of_descended
+    have hzero := DifferentialGeometry.Topology.Ehresmann.eq_zero_of_mem_frontier_of_descended
       C.toStageChainWithPlanes.continuous_edgeBlockProj hN hhN.continuousOn hdef hx₁F hx₁M hx₁N
     obtain ⟨hdb, -⟩ := C.toStageChainWithPlanes.edge_regular_face_base A _ hN hhN hdef hFeq x₁ hx₁N
       hFne hzero

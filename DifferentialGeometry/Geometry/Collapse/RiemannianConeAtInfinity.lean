@@ -23,6 +23,7 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 
 @[expose] public section
 
@@ -46,21 +47,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem properSpace_of_riemannianEDistOf_eq {M : Type*} [MetricSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M] (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b : M, riemannianEDistOf (I := I) g a b = ENNReal.ofReal (dist a b)) :
-    ProperSpace M := by
-  have hg : RiemannianMetricComplete (I := I) g :=
-    (riemannianMetricComplete_iff_completeSpace hmetric).mpr inferInstance
-  refine ProperSpace.of_isCompact_closedBall_of_le 0 fun p r hr => ?_
-  have heq : Metric.closedBall p r = riemannianClosedBallOf g p r := by
-    ext y
-    rw [Metric.mem_closedBall, dist_comm]
-    change dist p y ≤ r ↔ riemannianEDistOf (I := I) g p y ≤ ENNReal.ofReal r
-    rw [hmetric, ENNReal.ofReal_le_ofReal_iff hr]
-  rw [heq]
-  exact hg.closedEBall_isCompact p r
 
 theorem fourPointComparison_zero_univ_of_sectional_nonneg {M : Type*} [MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]

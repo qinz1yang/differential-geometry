@@ -37,6 +37,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 
 @[expose] public section
 
@@ -64,17 +65,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
-
-theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen (g₁ : SmoothRiemannianMetric I N)
-    (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
-    (hS : IsOpen S) (hSs : S ⊆ Φ.source)
-    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
-      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
-    {x : N} (hx : x ∈ S) {κ : ℝ} :
-    SectionalBoundedBelowAt g₁ x κ ↔ SectionalBoundedBelowAt h₁ (Φ x) κ :=
-  sectionalBoundedBelowAt_iff_of_isometricOn g₁ h₁
-    (DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ S hS)
-    (DifferentialGeometry.Geometry.Metric.restrict_isometry g₁ h₁ Φ hS hiso) ⟨hSs hx, hx⟩
 
 end OpenIsometry
 
@@ -164,9 +154,9 @@ theorem sectionalBoundedBelowAt_completion_iff
   obtain ⟨hsrc, hiso⟩ := completion_isometric_region W g ĝ heq
   have hx' : x.val ∈ (regionFive W g : Set W.Carrier) := hx
   have hΦx := interiorInclusion_symm_val W x
-  have h1 := sectionalBoundedBelowAt_iff_of_isometricOnOpen g ĝ
+  have h1 := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen g ĝ
     (interiorInclusion W).symm (regionFive W g).isOpen hsrc hiso hx' (κ := κ)
-  have h2 := sectionalBoundedBelowAt_iff_of_isometricOnOpen (normalizedCenterMetric g ρ hρ)
+  have h2 := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen (normalizedCenterMetric g ρ hρ)
     (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion W).symm
     (regionFive W g).isOpen hsrc
     (scaleMetric_isometricOn g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))) hx' (κ := κ)

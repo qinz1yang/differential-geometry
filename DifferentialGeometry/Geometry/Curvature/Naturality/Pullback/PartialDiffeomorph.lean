@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -179,3 +181,42 @@ theorem metricScalarAt_eq_of_isometryOn
   exact h1.symm.trans h2
 
 end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
+
+theorem sectionalBoundedBelowAt_iff_of_isometricOnOpen (g₁ : SmoothRiemannianMetric I N)
+    (h₁ : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {S : Set N}
+    (hS : IsOpen S) (hSs : S ⊆ Φ.source)
+    (hiso : ∀ x ∈ S, ∀ v w : TangentSpace I x,
+      g₁.inner x v w = h₁.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w))
+    {x : N} (hx : x ∈ S) {κ : ℝ} :
+    SectionalBoundedBelowAt g₁ x κ ↔ SectionalBoundedBelowAt h₁ (Φ x) κ := by
+  let S' : TopologicalSpace.Opens N := ⟨S, hS⟩
+  have hrm := metricRm04StandardAt_eq_of_partialDiffeomorph_restriction Φ S' hSs g₁ h₁
+    (fun y v w => hiso y.val y.property v w) ⟨x, hx⟩
+  have hloc : IsLocalDiffeomorphAt I J ∞ Φ x :=
+    PartialDiffeomorph.isLocalDiffeomorphAt I J ∞ Φ (x := x) (hSs hx)
+  let e := hloc.mfderivToContinuousLinearEquiv (by simp)
+  have he : ∀ v, e v = mfderiv I J Φ x v := fun _ => rfl
+  constructor
+  · intro hs a b
+    obtain ⟨v, rfl⟩ := e.surjective a
+    obtain ⟨w, rfl⟩ := e.surjective b
+    simp only [he]
+    rw [← hiso x hx v v, ← hiso x hx w w, ← hiso x hx v w, ← hrm v w w v]
+    exact hs v w
+  · intro hs v w
+    rw [hiso x hx v v, hiso x hx w w, hiso x hx v w, hrm v w w v]
+    exact hs _ _
+
+end DifferentialGeometry.CheegerGromovCompactness

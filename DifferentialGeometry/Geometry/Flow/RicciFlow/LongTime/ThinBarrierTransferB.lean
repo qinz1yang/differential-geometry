@@ -155,7 +155,7 @@ theorem bufferedMap_pullbackGerm (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (�
     ext a b
     rw [hiso w hwO a b, localPullInner_apply, hev.mfderiv_eq, hΦ w hwU]
     rfl
-  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
+  · have h := CheegerGromovCompactness.sectionalBoundedBelowAt_iff_of_isometricOnOpen q gb Φ O.isOpen
       (fun _ hx => hx.1) hiso hzO (κ := κ)
     rwa [hΦ z hz] at h
 

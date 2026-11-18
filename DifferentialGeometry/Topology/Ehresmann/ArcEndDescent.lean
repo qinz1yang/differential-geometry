@@ -23,6 +23,23 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 
 end DefiningFunction
 
+section Frontier
+
+theorem eq_zero_of_mem_frontier_of_descended {Y B : Type*} [TopologicalSpace Y]
+    [TopologicalSpace B] {pr : Y → B} (hpr : Continuous pr) {M₂ : Set Y} {N : Set B}
+    (hN : IsOpen N) {hh : B → ℝ} (hhc : ContinuousOn hh N)
+    (hdef : ∀ y, pr y ∈ N → (y ∈ M₂ ↔ 0 ≤ hh (pr y))) {y : Y} (hy : y ∈ frontier M₂)
+    (hyM : y ∈ M₂) (hyN : pr y ∈ N) : hh (pr y) = 0 := by
+  refine le_antisymm ?_ ((hdef y hyN).mp hyM)
+  by_contra hpos
+  push Not at hpos
+  have hO : IsOpen (pr ⁻¹' (N ∩ hh ⁻¹' Ioi 0)) :=
+    (hhc.isOpen_inter_preimage hN isOpen_Ioi).preimage hpr
+  have hsub : pr ⁻¹' (N ∩ hh ⁻¹' Ioi 0) ⊆ M₂ := fun z hz => (hdef z hz.1).mpr (le_of_lt hz.2)
+  exact hy.2 (mem_interior.mpr ⟨_, hsub, hO, ⟨hyN, hpos⟩⟩)
+
+end Frontier
+
 section ArcEnds
 
 variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]

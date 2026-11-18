@@ -8739,6 +8739,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSe
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MinimizingRay
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
 public import DifferentialGeometry.Geometry.Comparison.HoroballMain
 public import DifferentialGeometry.Geometry.Comparison.HyperbolicInterpolation
