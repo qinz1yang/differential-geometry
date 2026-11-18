@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellChart
 public import DifferentialGeometry.Topology.Attachment.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

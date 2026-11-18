@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingStripCharts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierCircleCut
 public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutSystem
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
