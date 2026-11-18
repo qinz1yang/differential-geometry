@@ -195,7 +195,7 @@ theorem circle_zero_derivative_comparison
     mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x with hgdef
   have hfv : ∀ v, f v = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply]
+    rw [hfdef, smul_apply, EuclideanSpace.smulRight_single_apply]
     ext m
     have hm : m = 0 := Subsingleton.elim _ _
     subst m

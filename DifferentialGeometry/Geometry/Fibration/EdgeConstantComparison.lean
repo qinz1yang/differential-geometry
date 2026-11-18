@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalCompari
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
@@ -543,13 +544,6 @@ theorem edge_component_saturation
   exact ⟨hσc, w₀, hw₀, by linarith only [hown, hγ0, hE0],
     by linarith only [href, hσc]⟩
 
-theorem smulRight_single_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (L : V →L[ℝ] ℝ) (v : V) :
-    L.smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) v = EuclideanSpace.single 0 (L v) := by
-  ext k
-  fin_cases k
-  simp
-
 theorem edge_derivative_comparison
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edge.centres)
@@ -598,7 +592,7 @@ theorem edge_derivative_comparison
     mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x
   have hfv : ∀ v, f v = (ρ j / ρ i) • EuclideanSpace.single 0
       (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply]
+    rw [hfdef, smul_apply, EuclideanSpace.smulRight_single_apply]
   have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.edge.coord j) x :=
     ((EdgeFamily.contMDiffOn_coord P.edge hj).contMDiffAt (isOpen_ball.mem_nhds hx100)
       ).mdifferentiableAt (by simp)

@@ -151,7 +151,7 @@ theorem exists_zero_difference_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E�
     (a := EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k x))
     (a' := EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k y))
     (by rw [one_smul]; exact hal x hx) (by rw [one_smul]; exact hal y hy)
-  rw [one_smul, single_zero_sub, ← mul_sub] at h
+  rw [one_smul, EuclideanSpace.single_zero_sub, ← mul_sub] at h
   exact h
 
 end DifferentialGeometry.Geometry.Collapse

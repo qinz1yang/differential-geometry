@@ -103,6 +103,20 @@ theorem single_zero_eq_toLp_const (t : ℝ) :
   fin_cases a
   simp
 
+theorem smulRight_single_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L : V →L[ℝ] ℝ) (v : V) :
+    L.smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) v = EuclideanSpace.single 0 (L v) := by
+  ext k
+  fin_cases k
+  simp
+
+theorem single_zero_sub (a b : ℝ) :
+    EuclideanSpace.single (0 : Fin 1) a - EuclideanSpace.single 0 b =
+      EuclideanSpace.single 0 (a - b) := by
+  ext m
+  fin_cases m
+  simp
+
 end EuclideanSpace
 
 namespace IsometryEquiv

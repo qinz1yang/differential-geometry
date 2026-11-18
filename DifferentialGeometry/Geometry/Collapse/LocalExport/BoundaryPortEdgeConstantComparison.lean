@@ -535,7 +535,7 @@ theorem edgeRaw_derivative_comparison
     mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x with hgdef
   have hfv : ∀ v, f v = (ρ j / ρ i) • EuclideanSpace.single 0
       (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply]
+    rw [hfdef, smul_apply, EuclideanSpace.smulRight_single_apply]
   have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.edgeB.coord j) x :=
     ((EdgeFamilyOn.contMDiffOn_coord P.edgeB hj).contMDiffAt (isOpen_ball.mem_nhds hx100)
       ).mdifferentiableAt (by simp)

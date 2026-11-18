@@ -304,7 +304,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
   set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
     mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x with hgdef
   have hfv : ∀ v, f v = EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) t x v) := fun v => by
-    rw [hfdef, smulRight_single_apply]
+    rw [hfdef, EuclideanSpace.smulRight_single_apply]
   have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ i * Real.sqrt (g.inner x v v) :=
     fun v => abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 hdiff hlip v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
@@ -559,7 +559,7 @@ theorem exists_height_raw_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < �
     hno ℝ Ai.Y _ Ai.instY (0 : ℝ) Ai.a βc (β 2) hβc hβ2σ φ Ai.split
   refine ⟨A, hA, fun z hz => ?_⟩
   have hmain := hal z hz
-  rw [hφ z, hφ i, div_self hri.ne', one_smul, one_smul, sub_right_comm, single_zero_sub]
+  rw [hφ z, hφ i, div_self hri.ne', one_smul, one_smul, sub_right_comm, EuclideanSpace.single_zero_sub]
     at hmain
   rw [circleRawCoord_eq_of_mem_centres P hi]
   exact hmain

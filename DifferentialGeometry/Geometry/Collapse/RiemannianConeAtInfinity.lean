@@ -24,6 +24,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 
 @[expose] public section
 
@@ -47,29 +48,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem fourPointComparison_zero_univ_of_sectional_nonneg {M : Type*} [MetricSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
-    (hsec : ∀ y, SectionalBoundedBelowAt g y 0) :
-    fourPointComparison 0 (univ : Set M) := by
-  intro z _ a _ b _ c _ hax hbx hcx
-  let R := 1 + dist a z + dist b z + dist c z
-  have hz : z ∈ ball z R := by
-    simp only [mem_ball, dist_self, R]
-    positivity
-  have ha : a ∈ ball z R := by
-    simp only [mem_ball, R]
-    linarith [dist_nonneg (x := b) (y := z), dist_nonneg (x := c) (y := z)]
-  have hb : b ∈ ball z R := by
-    simp only [mem_ball, R]
-    linarith [dist_nonneg (x := a) (y := z), dist_nonneg (x := c) (y := z)]
-  have hc : c ∈ ball z R := by
-    simp only [mem_ball, R]
-    linarith [dist_nonneg (x := a) (y := z), dist_nonneg (x := b) (y := z)]
-  exact fourPointComparison_of_sectional_lower_bound_on_eight_ball g hmetric z le_rfl
-    (fun y _ => by rw [neg_zero]; exact hsec y) z hz a ha b hb c hc hax hbx hcx
 
 theorem exists_cone_at_infinity_package_of_sectional_nonneg {M : Type u} [mM : MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]

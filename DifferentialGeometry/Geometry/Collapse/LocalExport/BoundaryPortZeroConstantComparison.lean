@@ -159,7 +159,7 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
     mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn i hi) x with hgdef
   have hfv : ∀ v, f v = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply]
+    rw [hfdef, smul_apply, EuclideanSpace.smulRight_single_apply]
     ext m
     have hm : m = (0 : Fin 1) := Subsingleton.elim _ _
     subst m

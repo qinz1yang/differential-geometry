@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZero
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 
@@ -51,13 +52,6 @@ local instance instMetricCZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace 
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem single_zero_sub (a b : ℝ) :
-    EuclideanSpace.single (0 : Fin 1) a - EuclideanSpace.single 0 b =
-      EuclideanSpace.single 0 (a - b) := by
-  ext m
-  fin_cases m
-  simp
-
 theorem zero_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -94,9 +88,9 @@ theorem zero_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : �
     ((ρ i)⁻¹ * dist k i))
     (a := EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k x))
     (a' := EuclideanSpace.single 0 ((ρ i)⁻¹ * dist k y))
-    (by rw [one_smul, sub_right_comm, single_zero_sub, ← mul_sub]; exact hal x hx)
-    (by rw [one_smul, sub_right_comm, single_zero_sub, ← mul_sub]; exact hal y hy)
-  rw [one_smul, single_zero_sub, ← mul_sub] at h
+    (by rw [one_smul, sub_right_comm, EuclideanSpace.single_zero_sub, ← mul_sub]; exact hal x hx)
+    (by rw [one_smul, sub_right_comm, EuclideanSpace.single_zero_sub, ← mul_sub]; exact hal y hy)
+  rw [one_smul, EuclideanSpace.single_zero_sub, ← mul_sub] at h
   exact h
 
 end DifferentialGeometry.Geometry.Collapse

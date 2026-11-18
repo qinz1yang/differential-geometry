@@ -410,7 +410,7 @@ theorem slim_chart_derivative_comparison
     mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x with hgdef
   have hfv : ∀ v, f v = (ρ j / ρ i) • EuclideanSpace.single 0
       (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x v) := fun v => by
-    rw [hfdef, smul_apply, smulRight_single_apply]
+    rw [hfdef, smul_apply, EuclideanSpace.smulRight_single_apply]
   have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x v| ≤
       (1 + σs) * (ρ j)⁻¹ * Real.sqrt (g.inner x v v) := fun v =>
     (P.slim.centre j hj).abs_mvfderiv_le hσs.le hxL v
