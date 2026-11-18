@@ -71,7 +71,7 @@ theorem passive_eq_solid (k : {k : Fin σ.toTorus.components.count //
   obtain ⟨hcore, hne⟩ := passive_core D hC k q
   rcases D.image t q' with ⟨w, hw⟩ | ⟨y, hy, hycore, hyq⟩
   · rw [hw, SplitTube.coreMap_of_mem K hcore] at he
-    exact absurd he (SplitTube.coreInclusion_ne_cap_of_forall_ne K ⟨_, hcore⟩ hne _ w)
+    exact absurd he (K.coreInclusion_ne_cap_of_forall_ne ⟨_, hcore⟩ hne _ w)
   · rw [hyq] at he
     have hcut := SplitTube.coreMap_injOn K hcore hycore he
     have hxy : passivePt D hC q ≠ y := by

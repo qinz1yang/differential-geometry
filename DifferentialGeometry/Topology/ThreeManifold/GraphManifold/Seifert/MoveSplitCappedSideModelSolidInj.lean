@@ -140,7 +140,7 @@ theorem coreMap_liftMap_ne_cap {t : Bool} {q : ℂ × Circle} (hq : E.sideDom h 
     (hlev : 1 < |E.sideLevel h t q|) (c : (E.splitSeamTube j b h hlin).Boundary)
     (w : ClosedCell 3) : coreMap K ((E.splitCharts h hlin).liftMap t q) ≠ K.cap c w := by
   rw [coreMap_of_mem K (liftMap_mem_core hq hlev)]
-  exact coreInclusion_ne_cap_of_forall_ne K _ (fun c' z => liftMap_ne_boundarySphere hq hlev c' z)
+  exact K.coreInclusion_ne_cap_of_forall_ne _ (fun c' z => liftMap_ne_boundarySphere hq hlev c' z)
     c w
 
 theorem coreMap_liftMap_ne_tubeMap {t : Bool} {q : ℂ × Circle} (hq : E.sideDom h t q)

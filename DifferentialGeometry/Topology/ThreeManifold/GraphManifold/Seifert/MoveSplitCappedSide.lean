@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarTwist
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -121,19 +122,6 @@ theorem isInteriorPoint_of_forall_ne (x : T.core)
     obtain ⟨b, z, hz⟩ := mem_iUnion.mp hb
     exact absurd (congrArg Subtype.val hz) (hx b z)
 
-theorem coreInclusion_ne_cap_of_forall_ne (x : T.core)
-    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) (b : T.Boundary) (w : ClosedCell 3) :
-    K.coreInclusion x ≠ K.cap b w := by
-  intro h
-  let _ := K.coreCharts
-  let _ := K.coreSmooth
-  have hmem : K.coreInclusion x ∈ range K.coreInclusion ∩ range (K.cap b) :=
-    ⟨⟨x, rfl⟩, ⟨w, h.symm⟩⟩
-  rw [K.core_cap_intersection b] at hmem
-  obtain ⟨z, hz⟩ := hmem
-  have := congrArg Subtype.val (K.core_embedding.isEmbedding.injective hz)
-  exact hx b z this
-
 end CoreMap
 
 namespace SplitCharts
@@ -197,7 +185,7 @@ theorem coreMap_tubeMap_ne_cap {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3)
     (b : C.tubeSystem.Boundary) (w : ClosedCell 3) :
     coreMap K (C.tubeMap q) ≠ K.cap b w := by
   rw [coreMap_of_mem K (C.tubeMap_mem_core h1.le h3)]
-  exact coreInclusion_ne_cap_of_forall_ne K _
+  exact K.coreInclusion_ne_cap_of_forall_ne _
     (fun b' z => C.tubeMap_ne_boundarySphere h1 h3 b' z) b w
 
 theorem sgnR_ne_zero (t : Bool) : sgnR t ≠ 0 := by

@@ -29,41 +29,6 @@ theorem hasDerivAt_sphCanonF {τ : ℝ} {f : ℝ → ℝ} {f' t : ℝ} (hf : Has
   field_simp
   ring
 
-theorem hasDerivAt_negHalfArg_curve_sph {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ}
-    {γ : ℝ → ℂ} {z V : ℂ} {κ w' : ℝ} (hγ : HasDerivAt γ V 0) (hγ0 : γ 0 = z) (hA0 : 0 < A z)
-    (hA : ∀ᶠ t in 𝓝 (0 : ℝ), A (γ t) = A z)
-    (hB : HasDerivAt (fun t => B (γ t)) (W z * κ) 0)
-    (hW : HasDerivAt (fun t => W (γ t)) w' 0) (hP : ContDiffAt ℝ ∞ P z)
-    {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
-    (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
-      W u ^ 2 * P u)
-    (hpos : 0 < A z - ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
-    HasDerivAt (fun t => negHalfArg (A (γ t))
-        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
-        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
-      (if W z = 0 then -(w' * Real.sqrt (P z) / (2 * |b - a| * A z))
-        else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
-  have hc : ContinuousAt γ 0 := hγ.continuousAt
-  have hev : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ s := by
-    rw [ContinuousAt, hγ0] at hc
-    exact hc (hs.mem_nhds hz)
-  have hPd : DifferentiableAt ℝ (fun t => P (γ t)) 0 := by
-    have hP' : DifferentiableAt ℝ P (γ 0) := by
-      rw [hγ0]
-      exact hP.differentiableAt (by simp)
-    exact hP'.comp 0 hγ.differentiableAt
-  have hB' : HasDerivAt (fun t => B (γ t)) ((fun t => W (γ t)) 0 * κ) 0 := by
-    simpa only [hγ0] using hB
-  have h := hasDerivAt_negHalfArg_twoCircle' (a := a) (b := b) (A₀ := A z)
-    (B := fun t => B (γ t)) (w := fun t => W (γ t)) (P := fun t => P (γ t))
-    hab hA0 hB' hW hPd (hev.mono fun t ht => hPs _ ht)
-    (by filter_upwards [hev, hA] with t ht ht'; rw [← ht']; exact hH _ ht)
-    (by simpa only [hγ0] using hpos)
-  simp only [hγ0] at h
-  refine h.congr_of_eventuallyEq ?_
-  filter_upwards [hA] with t ht
-  rw [ht]
-
 theorem exists_hasDerivAt_canonF_sphCirc {a b z : ℂ} {τ : ℝ} (hτ : 0 ≤ τ)
     (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a * b ≠ 0) (h3 : 1 + conj b * z ≠ 0)
     (h0 : sphMoeb b z ≠ 0) :
@@ -376,7 +341,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
     ring
   have hW : HasDerivAt (fun t => σ.wallSide 0 (sphCirc 0 z t)) (z * I).im 0 :=
     hasDerivAt_im_curve_sph hγ
-  have h := hasDerivAt_negHalfArg_curve_sph (a := 0) (b := -(3 / 2)) (by norm_num)
+  have h := Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := 0) (b := -(3 / 2)) (by norm_num)
     (A := σ.sphModThree) (B := σ.sphModTwo) (W := σ.wallSide 0) (P := σ.sphCofBridgeZero) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeZero hs hz) isOpen_sphDomZero hz
     (fun u hu => sphCofBridgeZero_pos hs hu) (fun u hu => heron_sphBridgeZero hs hu)
@@ -562,7 +527,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
       ((1 + conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * sphMoeb σ.vertexTwo z) ^ 2 *
         (sphMoeb σ.vertexTwo z * I)).im 0 :=
     hasDerivAt_im_curve_sph hγ
-  have h := hasDerivAt_negHalfArg_curve_sph (a := -(3 / 2)) (b := 0) (by norm_num)
+  have h := Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := -(3 / 2)) (b := 0) (by norm_num)
     (A := σ.sphModTwo) (B := σ.sphModThree) (W := σ.wallSide 0) (P := σ.sphCofBridgeZero) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeZero hs hz) isOpen_sphDomZero hz
     (fun u hu => sphCofBridgeZero_pos hs hu)
@@ -808,7 +773,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
       (fderiv ℝ σ.rotTwo z ((1 + conj σ.vertexOne * σ.vertexOne) /
         (1 - conj σ.vertexOne * sphMoeb σ.vertexOne z) ^ 2 * (sphMoeb σ.vertexOne z * I))).im 0 :=
     hasDerivAt_im_curve_sph hR2
-  have h := hasDerivAt_negHalfArg_curve_sph (a := 3 / 2) (b := -(3 / 2)) (by norm_num)
+  have h := Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := 3 / 2) (b := -(3 / 2)) (by norm_num)
     (A := σ.sphModOne) (B := σ.sphModTwo) (W := σ.sphSideTwo) (P := σ.sphCofBridgeTwo) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeTwo hs hz) (isOpen_sphDomTwo hs) hz
     (fun u hu => sphCofBridgeTwo_pos hs hu) (fun u hu => heron_sphBridgeTwo hs hu)

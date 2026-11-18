@@ -148,6 +148,24 @@ structure SphericalCapping (M N : ClosedOrientedManifold.{u} 3)
         (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
           (Fin.cons z.1 (Fin.cons (e v) (Fin.cons (e w) ![]))) < 0
 
+namespace SphericalCapping
+
+theorem coreInclusion_ne_cap_of_forall_ne {M N : ClosedOrientedManifold.{u} 3}
+    {T : SphericalTubeSystem M} (K : SphericalCapping M N T) (x : T.core)
+    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) (b : T.Boundary) (w : ClosedCell 3) :
+    K.coreInclusion x ≠ K.cap b w := by
+  intro h
+  let _ := K.coreCharts
+  let _ := K.coreSmooth
+  have hmem : K.coreInclusion x ∈ range K.coreInclusion ∩ range (K.cap b) :=
+    ⟨⟨x, rfl⟩, ⟨w, h.symm⟩⟩
+  rw [K.core_cap_intersection b] at hmem
+  obtain ⟨z, hz⟩ := hmem
+  have := congrArg Subtype.val (K.core_embedding.isEmbedding.injective hz)
+  exact hx b z this
+
+end SphericalCapping
+
 structure SphericalCutCapTransition (M Q : ClosedOrientedManifold.{u} 3) where
   source_nonempty : Nonempty M.Carrier
   tubes : SphericalTubeSystem M

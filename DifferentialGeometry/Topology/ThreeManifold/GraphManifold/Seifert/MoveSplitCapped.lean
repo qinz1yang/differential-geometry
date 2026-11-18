@@ -448,7 +448,7 @@ theorem seamPoint_of_pieceMap_eq_solid (D : E.SideData h K a δ₂) (hC : E.Capp
   obtain ⟨hcore, hne⟩ := pieceMap_core hC k q
   rcases D.image t q' with ⟨w, hw⟩ | ⟨y, hy, hycore, hyq⟩
   · rw [hw, SplitTube.coreMap_of_mem K hcore] at he
-    exact absurd he (SplitTube.coreInclusion_ne_cap_of_forall_ne K ⟨_, hcore⟩ hne _ w)
+    exact absurd he (K.coreInclusion_ne_cap_of_forall_ne ⟨_, hcore⟩ hne _ w)
   · rw [hyq] at he
     have hcut := SplitTube.coreMap_injOn K hcore hycore he
     have hy' : ((E.piece k.1).trivialization q).val ≠ y := by
