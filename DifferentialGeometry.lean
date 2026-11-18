@@ -4138,6 +4138,7 @@ public import DifferentialGeometry.Analysis.Real.SquareDensity
 public import DifferentialGeometry.Analysis.Real.StereographicHeight
 public import DifferentialGeometry.Analysis.Real.TimeRatio
 public import DifferentialGeometry.Analysis.Real.TrigBounds
+public import DifferentialGeometry.Analysis.Real.UnitInterval
 public import DifferentialGeometry.Analysis.Recurrence.TwoIndex
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Bounds.SecondJet
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Bounds.Value

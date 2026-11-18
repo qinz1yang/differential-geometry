@@ -259,7 +259,7 @@ theorem exists_nonseparatingPlacement (W : CompactCarrier.{u})
     exact Drill.not_mem_closedTube_of_mem_interior hinj₁ hr₁ hB₁ hz
   let ψ₁ := φ₁'.trans O₁.symm
   have hψ₁ : ∀ p ∈ φ₁'.source, ψ₁ p = η₁ (φ₁' p) := fun p hp =>
-    RelativeDrill.symm_apply_of_mem_target O₁ hO₁ (hint₁ _ (hI₁ (φ₁'.map_source hp)))
+    PartialDiffeomorph.symm_apply_of_mem_target O₁ hO₁ (hint₁ _ (hI₁ (φ₁'.map_source hp)))
   have h3ψ₁ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ ψ₁.source :=
     fun p hp => ⟨h3₁ hp, hint₁ _ (hI₁ (φ₁'.map_source (h3₁ hp)))⟩
   have htgt₁ : ∀ y ∈ ψ₁.target, ∃ z ∈ L₁.model.interior L₁.Carrier, η₁ z = y :=

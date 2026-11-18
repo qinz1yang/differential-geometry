@@ -59,6 +59,13 @@ theorem image_inter_of_subset_source (Φ : PartialDiffeomorph I J M N ∞) {s t 
     injOn_of_subset_source Φ (Set.union_subset hs ht)
       (Or.inr hx) (Or.inl hy) hxy
 
+theorem symm_apply_of_mem_target {η : N → M} (O : PartialDiffeomorph I J M N ∞)
+    (hO : ∀ x, x ∈ O.source → η (O x) = x) {y : N} (hy : y ∈ O.target) : O.symm y = η y := by
+  have h := hO (O.symm y) (O.map_target hy)
+  have hr : O.toPartialEquiv (O.symm.toPartialEquiv y) = y := O.toPartialEquiv.right_inv hy
+  rw [hr] at h
+  exact h.symm
+
 section PullbackTransition
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} {n : ℕ} [NeZero n]

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.UnitInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches
 public import Mathlib.Algebra.Order.Star.Real
@@ -135,15 +136,11 @@ open TwoConeFold
 variable {σ : CompactShape} {D : σ.FoldData} (hσ : σ.curv = .hyperbolic)
 include hσ
 
-omit hσ in
-theorem one_sub_sideTan_sq_pos {t : ℝ} (h0 : 0 < t) (h1 : t < 1) : 0 < 1 - t ^ 2 := by
-  nlinarith
-
 theorem im_rotOne_pos {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 1 z) :
     0 < (σ.rotOne z).im := by
   have e := HypFold.rotOne_im_mul_normSq hσ hz
   have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)
-  have ht := one_sub_sideTan_sq_pos (HypFold.sideOneThree_pos hσ)
+  have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideOneThree_pos hσ)
     (HypFold.sideOneThree_lt_one hσ)
   by_contra hn
   rw [not_lt] at hn
@@ -161,7 +158,7 @@ theorem im_rot_rotTwo_neg {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 0 z)
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im < 0 := by
   have e := HypFold.rotTwo_rot_im_mul_normSq hσ z
   have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
-  have ht := one_sub_sideTan_sq_pos (HypFold.sideTwoThree_pos hσ)
+  have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideTwoThree_pos hσ)
     (HypFold.sideTwoThree_lt_one hσ)
   by_contra hn
   rw [not_lt] at hn
@@ -181,7 +178,7 @@ theorem im_rot_rotOne_neg {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 2 z)
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le, norm_one] at this
     nlinarith [norm_nonneg (σ.rotTwo z)]
   have hp := HypFold.normSq_pos_of_ne hne
-  have ht := one_sub_sideTan_sq_pos hs0 hs1
+  have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo hs0 hs1
   by_contra hn
   rw [not_lt] at hn
   nlinarith [mul_pos ht h2]

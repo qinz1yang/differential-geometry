@@ -26,6 +26,17 @@ variable {E F G H K L M P N : Type*}
   [TopologicalSpace P] [ChartedSpace K P]
   [TopologicalSpace N] [ChartedSpace L N]
 
+theorem contMDiffAt_of_comp_at
+    (e : PartialDiffeomorph I J M P ∞) (f : P → N) {x : M} (hx : x ∈ e.source)
+    (hf : ContMDiffAt I Z ∞ (f ∘ e) x) : ContMDiffAt J Z ∞ f (e x) := by
+  have he : e.symm (e x) = x := e.toOpenPartialHomeomorph.left_inv hx
+  have hs := e.symm.contMDiffOn.contMDiffAt
+    (e.open_target.mem_nhds (e.map_source hx))
+  have hcomp := (he ▸ hf).comp (e x) hs
+  refine hcomp.congr_of_eventuallyEq ?_
+  filter_upwards [e.open_target.mem_nhds (e.map_source hx)] with y hy
+  exact congrArg f (e.toOpenPartialHomeomorph.right_inv hy).symm
+
 theorem contMDiffAt_of_comp_of_contMDiffOn
     (e : PartialDiffeomorph I J M P ∞) (f : P → N)
     (hf : ContMDiffOn I Z ∞ (f ∘ e) e.source) {x : P} (hx : x ∈ e.target) :

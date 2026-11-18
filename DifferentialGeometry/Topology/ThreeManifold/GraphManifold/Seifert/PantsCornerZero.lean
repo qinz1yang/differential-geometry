@@ -211,7 +211,7 @@ private theorem det_fderiv_polar {A : ℂ → ℝ} {R : ℝ → ℝ} {c w : ℂ}
     convert h using 1
     simp only [Complex.ofReal_zero, add_zero, zero_mul]
     ring
-  rw [det_fderiv_eq_of_partials hFd hx hy]
+  rw [DifferentialGeometry.Geometry.complex_fderiv_det_eq_of_partials hFd hx hy]
   exact polar_partials_det _ _ _ _ _
 
 private theorem det_fderiv_neg_inv_pos {z : ℂ} (hz : z ≠ 0) :
@@ -235,7 +235,7 @@ private theorem det_fderiv_neg_inv_pos {z : ℂ} (hz : z ≠ 0) :
     simpa using (((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const Complex.I).const_add z)
   have hx := hd'.comp (0 : ℝ) hl1
   have hy := hd''.comp (0 : ℝ) hlI
-  rw [det_fderiv_eq_of_partials (hd.differentiableAt.restrictScalars ℝ) hx hy]
+  rw [DifferentialGeometry.Geometry.complex_fderiv_det_eq_of_partials (hd.differentiableAt.restrictScalars ℝ) hx hy]
   simp only [mul_one, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero,
     zero_sub]
   have : 0 < Complex.normSq c := Complex.normSq_pos.2 hc0

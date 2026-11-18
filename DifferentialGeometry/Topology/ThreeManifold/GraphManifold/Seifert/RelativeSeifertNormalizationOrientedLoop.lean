@@ -124,9 +124,9 @@ theorem loopDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifol
     rw [hgW y' hy']
   obtain ⟨hi, hj, hpos⟩ := E.capping.core_positive y hint
   have hval : MDifferentiableAt (𝓡∂ 3) (𝓡 3) (Subtype.val : E.tubes.core → M.Carrier) y :=
-    mdifferentiableAt_of_bijective hi
+    mdifferentiableAt_of_mfderiv_injective hi.injective
   have hjd : MDifferentiableAt (𝓡∂ 3) (𝓡 3) E.capping.coreInclusion y :=
-    mdifferentiableAt_of_bijective hj
+    mdifferentiableAt_of_mfderiv_injective hj.injective
   have hKd : MDifferentiableAt (𝓡 3) (𝓡 3) K y.val := K.mdifferentiable (by simp) _
   have hgd : MDifferentiableAt (𝓡∂ 3) (𝓡 3) g y := by
     have h1 := hjd.congr_of_eventuallyEq hjg.symm

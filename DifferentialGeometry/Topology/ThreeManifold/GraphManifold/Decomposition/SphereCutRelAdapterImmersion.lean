@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterDrill
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
 public import DifferentialGeometry.Topology.Embedding.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.Immersion
@@ -52,17 +53,17 @@ theorem isSmoothEmbedding_comp_of_partialInverses {C L₁ L₂ : CompactCarrier.
       have hev : O₁.symm ∘ η₂ =ᶠ[𝓝 x] η₁ ∘ η₂ := by
         filter_upwards [hη₂.contMDiff.continuous.continuousAt.preimage_mem_nhds
           (O₁.open_target.mem_nhds hxt)] with z hz
-        exact RelativeDrill.symm_apply_of_mem_target O₁ hO₁ hz
+        exact PartialDiffeomorph.symm_apply_of_mem_target O₁ hO₁ hz
       exact (DifferentialGeometry.Topology.Manifold.isImmersionAtOfComplement_partialDiffeomorph_comp O₁.symm (h₂ x)
         hη₂.contMDiff.continuous.continuousAt hxt).congr_of_eventuallyEq hev
     · have hxt : x ∈ O₂.target := by
         rw [hO₂t]
         exact hx
-      have hsx : O₂.symm x = η₂ x := RelativeDrill.symm_apply_of_mem_target O₂ hO₂ hxt
+      have hsx : O₂.symm x = η₂ x := PartialDiffeomorph.symm_apply_of_mem_target O₂ hO₂ hxt
       have hev : η₁ ∘ O₂.symm =ᶠ[𝓝 x] η₁ ∘ η₂ := by
         filter_upwards [O₂.open_target.mem_nhds hxt] with z hz
         change η₁ (O₂.symm z) = η₁ (η₂ z)
-        rw [RelativeDrill.symm_apply_of_mem_target O₂ hO₂ hz]
+        rw [PartialDiffeomorph.symm_apply_of_mem_target O₂ hO₂ hz]
       have h₁x := h₁ (η₂ x)
       rw [← hsx] at h₁x
       exact (DifferentialGeometry.Topology.Manifold.isImmersionAtOfComplement_comp_partialDiffeomorph O₂.symm hxt

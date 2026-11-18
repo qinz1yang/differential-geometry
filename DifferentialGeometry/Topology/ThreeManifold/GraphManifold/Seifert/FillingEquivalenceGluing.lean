@@ -65,14 +65,14 @@ theorem fillingContMDiff_of_cutMap_seams (T : TorusPresentation W) (f : W.Carrie
             Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
       obtain ⟨t, ht⟩ := he
       rw [ht]
-      exact smoothAt_of_partial_comp (T.seam k) f
+      exact PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
         (by rw [T.seam_source]; exact ⟨by norm_num, by norm_num⟩) (hseam k t)
     · obtain ⟨r, t, ht⟩ := mem_iUnion.mp hb
       have ht' : T.cutMap x = T.external.collar r (t, halfZero) := by
         rw [← ht]
         exact T.marked_collar r (t, halfZero) (zero_mem_halfCollarSource t)
       rw [ht']
-      apply smoothAt_of_partial_comp (T.external.collar r) f
+      apply PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
         (by rw [T.external.source_eq]; exact zero_mem_halfCollarSource t)
       have h := hcut.comp_contMDiffOn (T.cutExternal.collar r).contMDiffOn
       have he : EqOn (f ∘ T.external.collar r)

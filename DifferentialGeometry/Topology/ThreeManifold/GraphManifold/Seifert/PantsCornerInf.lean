@@ -334,7 +334,7 @@ theorem det_fderiv_cornerInf_ne_zero {z : ℂ} (hz : 0 < z.im) : (fderiv ℝ cor
     ring
   have hdiff : DifferentiableAt ℝ cornerInf z :=
     (contDiffAt_cornerInf hz).differentiableAt (by simp)
-  rw [det_fderiv_eq_of_partials hdiff hx hy, polar_partials_det]
+  rw [DifferentialGeometry.Geometry.complex_fderiv_det_eq_of_partials hdiff hx hy, polar_partials_det]
   have : 0 < foldRho z.im * R * a := by
     have := foldRho_pos hz
     positivity

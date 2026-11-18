@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
 import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
@@ -396,17 +397,6 @@ variable {E F G : Type*}
   {M N P : Type*} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P]
   [ChartedSpace H M] [ChartedSpace H' N] [ChartedSpace H'' P]
 
-theorem smoothAt_of_partial_comp (e : PartialDiffeomorph I J M N ∞)
-    (f : N → P) {x : M} (hx : x ∈ e.source)
-    (hf : ContMDiffAt I K ∞ (f ∘ e) x) : ContMDiffAt J K ∞ f (e x) := by
-  have he : e.symm (e x) = x := e.symm_apply_apply hx
-  have hs := e.symm.contMDiffOn.contMDiffAt
-    (e.open_target.mem_nhds (e.map_source hx))
-  have hcomp := (he ▸ hf).comp (e x) hs
-  refine hcomp.congr_of_eventuallyEq ?_
-  filter_upwards [e.open_target.mem_nhds (e.map_source hx)] with y hy
-  exact congrArg f (e.apply_symm_apply hy).symm
-
 variable [Nonempty H] [IsManifold I ∞ M]
 
 def disjointOpensDiffeomorph (U V : TopologicalSpace.Opens M)
@@ -541,14 +531,14 @@ theorem contMDiff_of_cutMap_seams (T : TorusPresentation W) (f : W.Carrier → W
             Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
       obtain ⟨t, ht⟩ := he
       rw [ht]
-      exact smoothAt_of_partial_comp (T.seam k) f
+      exact PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
         (by rw [T.seam_source]; exact ⟨by norm_num, by norm_num⟩) (hseam k t)
     · obtain ⟨r, t, ht⟩ := mem_iUnion.mp hb
       have ht' : T.cutMap x = T.external.collar r (t, halfZero) := by
         rw [← ht]
         exact T.marked_collar r (t, halfZero) (zero_mem_halfCollarSource t)
       rw [ht']
-      apply smoothAt_of_partial_comp (T.external.collar r) f
+      apply PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
         (by rw [T.external.source_eq]; exact zero_mem_halfCollarSource t)
       have h := hcut.comp_contMDiffOn (T.cutExternal.collar r).contMDiffOn
       have he : EqOn (f ∘ T.external.collar r)
@@ -2079,14 +2069,14 @@ theorem contMDiff_of_cutMap_seams_half (T : TorusPresentation W) (f : W.Carrier 
             Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
       obtain ⟨t, ht⟩ := he
       rw [ht]
-      exact smoothAt_of_partial_comp (T.seam k) f
+      exact PartialDiffeomorph.contMDiffAt_of_comp_at (T.seam k) f
         (by rw [T.seam_source]; exact ⟨by norm_num, by norm_num⟩) (hseam k t)
     · obtain ⟨r, t, ht⟩ := mem_iUnion.mp hb
       have ht' : T.cutMap x = T.external.collar r (t, halfZero) := by
         rw [← ht]
         exact T.marked_collar r (t, halfZero) (zero_mem_halfCollarSource t)
       rw [ht']
-      apply smoothAt_of_partial_comp (T.external.collar r) f
+      apply PartialDiffeomorph.contMDiffAt_of_comp_at (T.external.collar r) f
         (by rw [T.external.source_eq]; exact zero_mem_halfCollarSource t)
       have h := hcut.comp_contMDiffOn (T.cutExternal.collar r).contMDiffOn
       have he : EqOn (f ∘ T.external.collar r)
@@ -2123,7 +2113,7 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_smooth :
 theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_seam_smooth (t : Torus) :
     ContMDiffAt (𝓡∂ 3) W.model ∞ (X.outerModelHomeomorph hport hlin).symm
       (outerFillingSignedModel q (t, 0)) := by
-  apply smoothAt_of_partial_comp (outerFillingSignedModel q)
+  apply PartialDiffeomorph.contMDiffAt_of_comp_at (outerFillingSignedModel q)
     (X.outerModelHomeomorph hport hlin).symm
     (by rw [outerFillingSignedModel_source]; exact ⟨by norm_num, by norm_num⟩)
   have hx : X.outerBasisParam (t, 0) ∈
@@ -2223,7 +2213,7 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_cap_smooth
     (y : ℂ × Circle) (hy : ‖y.1‖ < 1) :
     ContMDiffAt (𝓡∂ 3) W.model ∞ (X.outerModelHomeomorph hport hlin).symm
       (normalOuterTubeAtlas q 0 y) := by
-  apply smoothAt_of_partial_comp (normalOuterTubeAtlas q 0)
+  apply PartialDiffeomorph.contMDiffAt_of_comp_at (normalOuterTubeAtlas q 0)
     (X.outerModelHomeomorph hport hlin).symm
     (by rw [normalOuterTubeAtlas_source]; exact lt_trans hy (by norm_num))
   have hg : ContMDiff PlaneCircleModel W.model ∞

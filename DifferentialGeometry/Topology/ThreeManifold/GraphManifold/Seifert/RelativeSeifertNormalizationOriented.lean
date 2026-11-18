@@ -48,15 +48,6 @@ theorem capComponentBallChart_ne_core {M Q : ClosedOrientedManifold.{u} 3}
   exact Set.disjoint_left.mp (E.capping.disjoint_capBallChart_closedBall_core b)
     ⟨z, hz, rfl⟩ ⟨y, h1.symm⟩
 
-theorem mdifferentiableAt_of_bijective {X Y : Type*} [TopologicalSpace X]
-    [ChartedSpace (EuclideanHalfSpace 3) X] [TopologicalSpace Y] [ChartedSpace E3 Y]
-    {f : X → Y} {x : X} (h : Function.Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
-    MDifferentiableAt (𝓡∂ 3) (𝓡 3) f x := by
-  by_contra hf
-  rw [mfderiv_zero_of_not_mdifferentiableAt hf] at h
-  have h1 : (EuclideanSpace.single 0 1 : E3) ≠ 0 := by simp
-  exact h1 (h.1 (by simp : (0 : E3 →L[ℝ] E3) (EuclideanSpace.single 0 1) = (0 : E3 →L[ℝ] E3) 0))
-
 theorem exists_interior_core_mem {M Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M Q) (b : E.tubes.Boundary) :
     let _ := E.capping.coreCharts
@@ -128,9 +119,9 @@ theorem mergeDiffeomorph_preservesOrientation {M : ConnectedClosedOrientedManifo
     rw [hgW y' hy']
   obtain ⟨hi, hj, hpos⟩ := E.capping.core_positive y hint
   have hval : MDifferentiableAt (𝓡∂ 3) (𝓡 3) (Subtype.val : E.tubes.core → M.Carrier) y :=
-    mdifferentiableAt_of_bijective hi
+    mdifferentiableAt_of_mfderiv_injective hi.injective
   have hjd : MDifferentiableAt (𝓡∂ 3) (𝓡 3) E.capping.coreInclusion y :=
-    mdifferentiableAt_of_bijective hj
+    mdifferentiableAt_of_mfderiv_injective hj.injective
   have hKd : MDifferentiableAt (𝓡 3) (𝓡 3) K y.val := K.mdifferentiable (by simp) _
   have hgd : MDifferentiableAt (𝓡∂ 3) (𝓡 3) g y := by
     have h1 := hjd.congr_of_eventuallyEq hjg.symm

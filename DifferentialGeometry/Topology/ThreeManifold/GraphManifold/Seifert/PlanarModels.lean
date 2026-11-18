@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Norm
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Real.NonnegSquare
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
@@ -397,13 +398,9 @@ theorem verticalSign_sq (z : ℂ) : verticalSign z ^ 2 = 1 := by
   unfold verticalSign
   split_ifs <;> norm_num
 
-theorem re_sq_le_of_norm_le {z : ℂ} (hz : ‖z‖ ≤ 3) : z.re ^ 2 + z.im ^ 2 ≤ 9 := by
-  have h := Complex.sq_norm z
-  rw [Complex.normSq_apply] at h
-  nlinarith [norm_nonneg z]
-
 theorem norm_verticalPoint {z : ℂ} (hz : ‖z‖ ≤ 3) : ‖verticalPoint z‖ = 3 := by
-  have h := re_sq_le_of_norm_le hz
+  have h := Complex.re_sq_add_im_sq_le_of_mem_closedBall
+    (by rw [Metric.mem_closedBall, dist_zero_right]; exact hz)
   have hs : √(9 - z.re ^ 2) ^ 2 = 9 - z.re ^ 2 := Real.sq_sqrt (by nlinarith)
   have hsq : ‖verticalPoint z‖ ^ 2 = 3 ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
@@ -421,7 +418,8 @@ theorem verticalPoint_mem_range {z : ℂ} (hz : ‖z‖ ≤ 3) :
 theorem segment_verticalPoint_subset {k : ℕ} {z : ℂ} (hz : z ∈ planarModel k) :
     segment ℝ z (verticalPoint z) ⊆ planarModel k := by
   rintro w ⟨a, b, ha, hb, hab, rfl⟩
-  have h9 := re_sq_le_of_norm_le hz.1
+  have h9 := Complex.re_sq_add_im_sq_le_of_mem_closedBall
+    (by rw [Metric.mem_closedBall, dist_zero_right]; exact hz.1)
   have hm0 : 0 ≤ 9 - z.re ^ 2 := by nlinarith
   have hs : √(9 - z.re ^ 2) ^ 2 = 9 - z.re ^ 2 := Real.sq_sqrt hm0
   have hs0 := Real.sqrt_nonneg (9 - z.re ^ 2)

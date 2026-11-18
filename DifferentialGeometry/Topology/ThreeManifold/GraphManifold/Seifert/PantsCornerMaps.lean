@@ -83,16 +83,6 @@ theorem foldMap_of_not_lens {z : ℂ} (h0 : ¬ 3 / 5 < heightOne z.re z.im)
     foldMap z = cornerInf z := by
   simp only [foldMap, h0, h1, h, ↓reduceIte]
 
-theorem det_fderiv_eq_of_partials {F : ℂ → ℂ} {z Dx Dy : ℂ} (hF : DifferentiableAt ℝ F z)
-    (hx : HasDerivAt (fun t : ℝ => F (z + t)) Dx 0)
-    (hy : HasDerivAt (fun t : ℝ => F (z + t * Complex.I)) Dy 0) :
-    (fderiv ℝ F z).det = Dx.re * Dy.im - Dy.re * Dx.im := by
-  rw [ContinuousLinearMap.det, Geometry.complex_linearMap_det]
-  change (fderiv ℝ F z 1).re * (fderiv ℝ F z Complex.I).im -
-    (fderiv ℝ F z Complex.I).re * (fderiv ℝ F z 1).im = _
-  rw [DifferentialGeometry.Analysis.fderiv_apply_one_of_hasDerivAt hF hx,
-    DifferentialGeometry.Analysis.fderiv_apply_I_of_hasDerivAt hF hy]
-
 theorem polar_partials_det (ρ ρ' a b A : ℝ) :
     ((ρ : ℂ) * a * Complex.I * Complex.exp (Complex.I * A)).re *
         ((((ρ' : ℂ) + Complex.I * ρ * b) * Complex.exp (Complex.I * A))).im -

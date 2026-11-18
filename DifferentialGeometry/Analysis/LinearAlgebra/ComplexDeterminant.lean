@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Directional
+public import Mathlib.Analysis.InnerProductSpace.NormDet
 public import Mathlib.LinearAlgebra.Complex.Determinant
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -28,6 +30,17 @@ theorem injective_of_det_ne_zero {f : ℂ →L[ℝ] ℂ} (h : f.det ≠ 0) : Fun
 
 theorem injective_of_det_pos {f : ℂ →L[ℝ] ℂ} (h : 0 < f.det) : Function.Injective f :=
   injective_of_det_ne_zero h.ne'
+
+theorem complex_fderiv_det_eq_of_partials {F : ℂ → ℂ} {z Dx Dy : ℂ}
+    (hF : DifferentiableAt ℝ F z)
+    (hx : HasDerivAt (fun t : ℝ => F (z + t)) Dx 0)
+    (hy : HasDerivAt (fun t : ℝ => F (z + t * Complex.I)) Dy 0) :
+    (fderiv ℝ F z).det = Dx.re * Dy.im - Dy.re * Dx.im := by
+  rw [ContinuousLinearMap.det, complex_linearMap_det]
+  change (fderiv ℝ F z 1).re * (fderiv ℝ F z Complex.I).im -
+    (fderiv ℝ F z Complex.I).re * (fderiv ℝ F z 1).im = _
+  rw [DifferentialGeometry.Analysis.fderiv_apply_one_of_hasDerivAt hF hx,
+    DifferentialGeometry.Analysis.fderiv_apply_I_of_hasDerivAt hF hy]
 
 end DifferentialGeometry.Geometry
 

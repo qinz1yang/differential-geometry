@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.UnitInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypMoves
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypSurj
@@ -63,7 +64,7 @@ theorem wallSide_one_nonneg_of {z : ℂ} (hz : ‖z‖ < 1) (h : 0 ≤ (σ.rotOn
     0 ≤ σ.wallSide 1 z := by
   have e := HypFold.rotOne_im_mul_normSq hσ hz
   have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)
-  have ht := one_sub_sideTan_sq_pos (HypFold.sideOneThree_pos hσ) (HypFold.sideOneThree_lt_one hσ)
+  have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideOneThree_pos hσ) (HypFold.sideOneThree_lt_one hσ)
   have h1 : 0 ≤ (σ.rotOne z).im * normSq (1 - conj σ.vertexOne * z) := mul_nonneg h hp.le
   rw [e] at h1
   exact (mul_nonneg_iff_of_pos_left ht).mp h1
@@ -77,7 +78,7 @@ theorem wallSide_zero_nonneg_of_rotTwo {z : ℂ} (hz : ‖z‖ < 1)
     (h : (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im ≤ 0) : 0 ≤ σ.wallSide 0 z := by
   have e := HypFold.rotTwo_rot_im_mul_normSq hσ z
   have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
-  have ht := one_sub_sideTan_sq_pos (HypFold.sideTwoThree_pos hσ) (HypFold.sideTwoThree_lt_one hσ)
+  have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideTwoThree_pos hσ) (HypFold.sideTwoThree_lt_one hσ)
   have h1 : (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg h hp.le
   rw [e] at h1
@@ -86,7 +87,7 @@ theorem wallSide_zero_nonneg_of_rotTwo {z : ℂ} (hz : ‖z‖ < 1)
 theorem wallSide_two_nonneg_of_rotOne {z : ℂ} (hz : ‖z‖ < 1)
     (h : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im ≤ 0) : 0 ≤ σ.wallSide 2 z := by
   have e := HypFold.rotOne_rot_im_mul_normSq hσ hz
-  have ht := one_sub_sideTan_sq_pos (HypFold.sideOneTwo_pos hσ) (HypFold.sideOneTwo_lt_one hσ)
+  have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideOneTwo_pos hσ) (HypFold.sideOneTwo_lt_one hσ)
   apply wallSide_two_nonneg_of_rotTwo hσ hz
   have h1 : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *
       normSq (1 - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z) ≤ 0 :=

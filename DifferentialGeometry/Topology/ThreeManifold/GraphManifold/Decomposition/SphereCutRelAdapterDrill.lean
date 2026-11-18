@@ -86,19 +86,4 @@ theorem exists_relativeRawAmbientExcision (W : CompactCarrier.{u}) [ConnectedSpa
       hbij ho ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η
       hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L haW ρ hρ p hp
 
-namespace RelativeDrill
-
-theorem symm_apply_of_mem_target {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
-    {E F H H' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
-    [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
-    {J : ModelWithCorners ℝ F H'} [ChartedSpace H M] [ChartedSpace H' N]
-    {η : N → M} (O : PartialDiffeomorph I J M N ∞) (hO : ∀ x, x ∈ O.source → η (O x) = x)
-    {y : N} (hy : y ∈ O.target) : O.symm y = η y := by
-  have h := hO (O.symm y) (O.map_target hy)
-  have hr : O.toPartialEquiv (O.symm.toPartialEquiv y) = y := O.toPartialEquiv.right_inv hy
-  rw [hr] at h
-  exact h.symm
-
-end RelativeDrill
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
