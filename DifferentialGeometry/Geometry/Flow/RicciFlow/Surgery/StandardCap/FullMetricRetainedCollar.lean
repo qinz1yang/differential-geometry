@@ -75,7 +75,7 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 
 theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace RetTensorGE3 RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -83,11 +83,11 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
     let Ψ := retainedCoreDomainMap f R U hRet
     ∀ (q : RetTensorS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹)
-      (v z : TangentSpace ProductHalfSpaceBoundary.IR (κ q)),
-      gRet.inner (Φ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) z) =
-        g.inner (Ψ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) z) := by
+      (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel (κ q)),
+      gRet.inner (Φ (κ q)) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ (κ q) v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ (κ q) z) =
+        g.inner (Ψ (κ q)) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ (κ q) v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ (κ q) z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
   let : ChartedSpace RetTensorGE3 RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let hB := (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
@@ -96,36 +96,36 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
   let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
   let Ψ := retainedCoreDomainMap f R U hRet
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  have hκ : ContMDiff ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR ∞ κ := finiteRetainedCollarCoreMap_contMDiff I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
-  have hΦ : ContMDiff ProductHalfSpaceBoundary.IR (𝓡 3) ∞ Φ := (finiteRetainedCoreInclusion_isSmoothEmbedding I Fact.out transitionEnd_pos hδ f hf hdisj hs R).contMDiff
-  have hΨ : ContMDiff ProductHalfSpaceBoundary.IR I ∞ Ψ := (retainedCoreDomainMap_isSmoothEmbedding I Fact.out hδ f hf hdisj hs R U hRet).contMDiff
+  have hκ : ContMDiff ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ κ := finiteRetainedCollarCoreMap_contMDiff I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
+  have hΦ : ContMDiff ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞ Φ := (finiteRetainedCoreInclusion_isSmoothEmbedding I Fact.out transitionEnd_pos hδ f hf hdisj hs R).contMDiff
+  have hΨ : ContMDiff ProductHalfSpaceBoundary.SphereHalfSpaceModel I ∞ Ψ := (retainedCoreDomainMap_isSmoothEmbedding I Fact.out hδ f hf hdisj hs R U hRet).contMDiff
   change ∀ (q : RetTensorS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹)
-    (v z : TangentSpace ProductHalfSpaceBoundary.IR (κ q)),
-    gRet.inner (Φ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) z) =
-      g.inner (Ψ (κ q)) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) z)
+    (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel (κ q)),
+    gRet.inner (Φ (κ q)) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ (κ q) v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ (κ q) z) =
+      g.inner (Ψ (κ q)) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ (κ q) v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ (κ q) z)
   intro q v z
-  have hb : Surjective (mfderiv ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR κ q) :=
+  have hb : Surjective (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel κ q) :=
     (finiteRetainedCollarCoreMap_mfderiv_bijective I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB
       (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le q).2
   obtain ⟨v₀, hv⟩ := hb v
   obtain ⟨z₀, hz⟩ := hb z
-  have hΦd (u : TangentSpace ProductHalfSpaceBoundary.IR q) :
-      mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) (Φ ∘ κ) q u =
-        mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ (κ q) (mfderiv ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR κ q u) :=
+  have hΦd (u : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel q) :
+      mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) (Φ ∘ κ) q u =
+        mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ (κ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel κ q u) :=
     congrArg (fun A : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) →L[ℝ] RetTensorGE3 => A u)
       (mfderiv_comp q (hΦ.mdifferentiableAt (by simp)) (hκ.mdifferentiableAt (by simp)))
-  have hΨd (u : TangentSpace ProductHalfSpaceBoundary.IR q) :
-      mfderiv ProductHalfSpaceBoundary.IR I (Ψ ∘ κ) q u =
-        mfderiv ProductHalfSpaceBoundary.IR I Ψ (κ q) (mfderiv ProductHalfSpaceBoundary.IR ProductHalfSpaceBoundary.IR κ q u) :=
+  have hΨd (u : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel q) :
+      mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I (Ψ ∘ κ) q u =
+        mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ (κ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel κ q u) :=
     congrArg (fun A : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) →L[ℝ] E => A u)
       (mfderiv_comp q (hΨ.mdifferentiableAt (by simp)) (hκ.mdifferentiableAt (by simp)))
   have h :
       gRet.inner (Φ (κ q))
-        (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) (Φ ∘ κ) q v₀)
-        (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) (Φ ∘ κ) q z₀) =
+        (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) (Φ ∘ κ) q v₀)
+        (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) (Φ ∘ κ) q z₀) =
       g.inner (Ψ (κ q))
-        (mfderiv ProductHalfSpaceBoundary.IR I (Ψ ∘ κ) q v₀)
-        (mfderiv ProductHalfSpaceBoundary.IR I (Ψ ∘ κ) q z₀) :=
+        (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I (Ψ ∘ κ) q v₀)
+        (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I (Ψ ∘ κ) q z₀) :=
     finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b q v₀ z₀
   simpa only [hΦd, hΨd, hv, hz] using h
 end DifferentialGeometry.RicciFlow.StandardCap

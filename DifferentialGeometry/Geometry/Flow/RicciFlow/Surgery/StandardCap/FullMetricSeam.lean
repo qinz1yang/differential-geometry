@@ -175,12 +175,12 @@ theorem finiteFullPreparedMetric_collar_comparison (b : SeamB) :
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
     let Ψ := retainedCoreDomainMap f R U hRet ∘ (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
-    (∀ (q : SeamS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v : TangentSpace ProductHalfSpaceBoundary.IR q),
-      gRet.inner (Φ q) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ q v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ q v) ≤
-        g.inner (Ψ q) (mfderiv ProductHalfSpaceBoundary.IR I Ψ q v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ q v)) ∧
-    (∀ (q : SeamS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v : TangentSpace ProductHalfSpaceBoundary.IR q),
-      g.inner (Ψ q) (mfderiv ProductHalfSpaceBoundary.IR I Ψ q v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ q v) ≤
-        gRet.inner (Φ q) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ q v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ q v)) := by
+    (∀ (q : SeamS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel q),
+      gRet.inner (Φ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ q v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ q v) ≤
+        g.inner (Ψ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ q v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ q v)) ∧
+    (∀ (q : SeamS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹) (v : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel q),
+      g.inner (Ψ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ q v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ q v) ≤
+        gRet.inner (Φ q) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ q v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ q v)) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace SeamGE3 SeamQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ SeamQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs

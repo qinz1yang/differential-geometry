@@ -73,17 +73,17 @@ variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b
 theorem finiteFullPreparedMetric_retainedCore_interior (p : retainedCore f R)
     (hp : p.val.val ∈ interior (cutCore f)) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace FullCoreTensorGE3 FullCoreTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullCoreTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
     let Ψ := retainedCoreDomainMap f R U hRet
-    ∀ (v z : TangentSpace ProductHalfSpaceBoundary.IR p),
-      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p z) =
-        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p z) := by
+    ∀ (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
   let : ChartedSpace FullCoreTensorGE3 FullCoreTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullCoreTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -91,38 +91,38 @@ theorem finiteFullPreparedMetric_retainedCore_interior (p : retainedCore f R)
   let Ψ := retainedCoreDomainMap f R U hRet
   dsimp only
   intro v z
-  have hd : mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p =
+  have hd : mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p =
       (mfderiv I (𝓡 3) (finiteCoreInteriorMap transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj)
-        (⟨p.val.val, hp⟩ : coreInteriorDomain f)).comp (mfderiv ProductHalfSpaceBoundary.IR I Ψ p) :=
+        (⟨p.val.val, hp⟩ : coreInteriorDomain f)).comp (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p) :=
     finiteRetainedCoreInclusion_mfderiv_interior I Fact.out transitionEnd_pos hδ f hf hdisj hs R U hRet p hp
-  change gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p z) =
-    g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p z)
+  change gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+    g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z)
   rw [hd]
   exact finiteFullPreparedMetric_original_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-    ⟨p.val.val, hp⟩ p.property (mfderiv ProductHalfSpaceBoundary.IR I Ψ p v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p z)
+    ⟨p.val.val, hp⟩ p.property (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z)
 
 theorem finiteFullPreparedMetric_retainedCore_inner :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
     let : ChartedSpace FullCoreTensorGE3 FullCoreTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ FullCoreTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
     let Ψ := retainedCoreDomainMap f R U hRet
-    ∀ (p : retainedCore f R) (v z : TangentSpace ProductHalfSpaceBoundary.IR p),
-      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p z) =
-        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p z) := by
+    ∀ (p : retainedCore f R) (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ProductHalfSpaceBoundary.IH (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
   let : ChartedSpace FullCoreTensorGE3 FullCoreTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullCoreTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
   let Ψ := retainedCoreDomainMap f R U hRet
   let metricAgreement (p : retainedCore f R) : Prop :=
-    ∀ (v z : TangentSpace ProductHalfSpaceBoundary.IR p),
-      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.IR (𝓡 3) Φ p z) =
-        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p v) (mfderiv ProductHalfSpaceBoundary.IR I Ψ p z)
+    ∀ (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z)
   change ∀ p, metricAgreement p
   intro p
   by_cases hp : p.val.val ∈ interior (cutCore f)
