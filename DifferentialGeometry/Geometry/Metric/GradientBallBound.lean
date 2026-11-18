@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle DifferentialGeometry MeasureTheory
+open _root_.Bundle DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff ENNReal _root_.Topology
 

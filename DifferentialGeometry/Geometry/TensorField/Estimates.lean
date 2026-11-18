@@ -20,7 +20,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def traceNormSq_le)
 open DifferentialGeometry.Geometry.Metric

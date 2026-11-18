@@ -17,7 +17,7 @@ namespace Geometry
 namespace Riemannian
 namespace VolumeComparison
 
-open Bundle MeasureTheory _root_.Metric Set
+open _root_.Bundle MeasureTheory _root_.Metric Set
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates

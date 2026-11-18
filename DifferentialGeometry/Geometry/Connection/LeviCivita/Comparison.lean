@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

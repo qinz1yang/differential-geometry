@@ -25,7 +25,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-open Bundle Filter Manifold Set TopologicalSpace
+open _root_.Bundle Filter Manifold Set TopologicalSpace
 open scoped _root_.Topology Manifold ContDiff
 
 variable {E F H G M N : Type*}

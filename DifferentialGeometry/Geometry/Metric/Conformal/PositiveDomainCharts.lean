@@ -104,7 +104,7 @@ end DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
 
 namespace DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
 
-open Bundle _root_.Manifold Set Filter
+open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus.Hadamard DifferentialGeometry.Geometry.Metric.PositiveDomainCharts

@@ -17,7 +17,7 @@ open scoped _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 
 open scoped Manifold ContDiff
 

@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Dim3Reaction

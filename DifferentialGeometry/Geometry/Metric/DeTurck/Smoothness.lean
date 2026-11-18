@@ -162,7 +162,7 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Metric.DeTurck
 
-open Bundle DifferentialGeometry.Geometry.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff

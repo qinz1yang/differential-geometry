@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

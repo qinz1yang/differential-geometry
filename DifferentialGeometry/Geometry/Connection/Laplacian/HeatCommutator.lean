@@ -926,7 +926,7 @@ theorem uhlenbeck_heat_covariantDerivative_commutator_one
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Operator
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

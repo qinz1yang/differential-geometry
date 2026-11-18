@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

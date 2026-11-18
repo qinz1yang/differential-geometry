@@ -31,7 +31,7 @@ end Matrix
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle Tensor0SBundle
+open _root_.Bundle Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
 

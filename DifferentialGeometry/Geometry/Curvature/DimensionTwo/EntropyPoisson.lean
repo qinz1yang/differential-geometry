@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Bundle Filter MeasureTheory
+open _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

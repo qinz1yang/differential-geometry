@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

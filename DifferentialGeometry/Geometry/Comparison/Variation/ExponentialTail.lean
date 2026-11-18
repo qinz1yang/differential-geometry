@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped ContDiff Manifold _root_.Topology
 

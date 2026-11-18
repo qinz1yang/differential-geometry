@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
 
 variable {A E F H G M N : Type*}

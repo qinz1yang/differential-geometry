@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.TensorMetric (reLower reLowerPair)

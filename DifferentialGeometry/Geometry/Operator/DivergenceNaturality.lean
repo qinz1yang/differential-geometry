@@ -19,7 +19,7 @@ import all Mathlib.Topology.Metrizable.Basic
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle Curvature Connection
+open _root_.Bundle Curvature Connection
 open scoped Manifold ContDiff
 
 noncomputable section

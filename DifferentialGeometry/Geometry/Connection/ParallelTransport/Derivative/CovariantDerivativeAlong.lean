@@ -1304,7 +1304,7 @@ end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-open Set Filter Manifold Bundle
+open Set Filter Manifold _root_.Bundle
 open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1359,7 +1359,7 @@ end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 namespace DifferentialGeometry.Geometry
 
-open Set Function Filter Manifold Bundle
+open Set Function Filter Manifold _root_.Bundle
 open scoped _root_.Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 

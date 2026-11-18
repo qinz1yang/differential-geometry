@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology Matrix
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature

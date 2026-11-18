@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.CInfConvergence
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator

@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open Bundle Manifold
+open _root_.Bundle Manifold
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

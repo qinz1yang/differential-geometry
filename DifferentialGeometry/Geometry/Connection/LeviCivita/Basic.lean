@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -22,7 +22,7 @@ variable {X : Type*} [MetricSpace X] [ProperSpace X]
 
 end ProperMetric
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow

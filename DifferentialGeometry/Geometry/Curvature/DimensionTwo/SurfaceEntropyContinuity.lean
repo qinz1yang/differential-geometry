@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle MeasureTheory
+open _root_.Bundle MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates

@@ -70,7 +70,7 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
   have hv1 : fderiv ℝ f (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.fst hv
   have hv2 : v 2 - fderiv ℝ θ (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.snd hv
   have hdz : logPointDeriv p₀ v = 0 :=
-    injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
+    Seifert.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
   obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hdz
   rw [hdz, map_zero, sub_zero] at hv2
   ext i

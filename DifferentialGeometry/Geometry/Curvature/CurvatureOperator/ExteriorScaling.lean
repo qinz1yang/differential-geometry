@@ -37,7 +37,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_smul
 end exteriorPower
 
 namespace DifferentialGeometry.Geometry.Curvature
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

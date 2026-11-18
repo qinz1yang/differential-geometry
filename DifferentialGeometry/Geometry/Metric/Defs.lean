@@ -197,7 +197,7 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Set Function Filter Manifold Bundle
+open Set Function Filter Manifold _root_.Bundle
 open scoped _root_.Topology Manifold ContDiff
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Surgery.Topology

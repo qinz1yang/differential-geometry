@@ -26,7 +26,7 @@ namespace Geometry
 namespace Riemannian
 namespace Geodesic
 
-open Bundle Manifold Set TopologicalSpace
+open _root_.Bundle Manifold Set TopologicalSpace
 open scoped Manifold _root_.Topology ContDiff
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem

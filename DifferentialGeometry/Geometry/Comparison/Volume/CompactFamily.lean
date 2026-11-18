@@ -22,7 +22,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Integral.Measure
-open Bundle _root_.Manifold Matrix MeasureTheory _root_.Metric Set
+open _root_.Bundle _root_.Manifold Matrix MeasureTheory _root_.Metric Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH

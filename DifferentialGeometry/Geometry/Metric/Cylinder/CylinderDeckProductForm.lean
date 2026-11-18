@@ -53,7 +53,7 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry
 open scoped _root_.Manifold ContDiff
 

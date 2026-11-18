@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

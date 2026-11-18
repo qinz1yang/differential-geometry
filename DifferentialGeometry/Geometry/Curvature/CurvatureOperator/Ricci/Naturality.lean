@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 open _root_.VectorField

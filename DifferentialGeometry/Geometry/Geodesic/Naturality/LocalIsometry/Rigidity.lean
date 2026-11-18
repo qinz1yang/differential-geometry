@@ -16,7 +16,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
 
-open Bundle Filter _root_.Manifold Set TopologicalSpace
+open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace
 open scoped _root_.Topology _root_.Manifold ContDiff
 open Geodesic Exponential
 

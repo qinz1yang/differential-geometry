@@ -8,7 +8,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators

@@ -196,7 +196,7 @@ end DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped Manifold ContDiff Topology InnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

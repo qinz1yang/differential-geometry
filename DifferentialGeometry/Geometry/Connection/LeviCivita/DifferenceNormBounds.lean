@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 

@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry

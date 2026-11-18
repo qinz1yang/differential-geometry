@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff BigOperators Topology
 

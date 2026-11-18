@@ -176,7 +176,7 @@ end DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle MeasureTheory Set
+open _root_.Bundle MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

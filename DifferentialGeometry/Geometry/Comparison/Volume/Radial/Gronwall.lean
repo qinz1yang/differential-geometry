@@ -1616,7 +1616,7 @@ theorem exists_ode_rm04
     exact hJacobian0 x w hx₁ hw₁
   exact hODE x w hx₀ hw₀ hK hVb hb hlaunch hKbound hRm hJacobian0'
 
-open Bundle in
+open _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

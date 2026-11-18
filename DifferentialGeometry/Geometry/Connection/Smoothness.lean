@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
+open _root_.Bundle
 open CovariantDerivative
 open scoped Manifold ContDiff
 

@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open Bundle Manifold
+open _root_.Bundle Manifold
 open scoped ContDiff Manifold _root_.Topology
 
 universe u uE uH

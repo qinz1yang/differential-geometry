@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

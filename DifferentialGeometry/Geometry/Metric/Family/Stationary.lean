@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open Bundle Manifold MeasureTheory Set Filter
+open _root_.Bundle Manifold MeasureTheory Set Filter
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Tensor0SBundle

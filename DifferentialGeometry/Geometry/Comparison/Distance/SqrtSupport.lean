@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle _root_.Manifold Set Filter
+open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

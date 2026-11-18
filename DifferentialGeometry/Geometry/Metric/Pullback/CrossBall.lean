@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle _root_.Manifold MeasureTheory Set
+open _root_.Bundle _root_.Manifold MeasureTheory Set
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

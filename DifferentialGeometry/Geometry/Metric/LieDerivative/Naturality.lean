@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.RicciFlow.Pullback
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 open DifferentialGeometry.RicciFlow.DeTurck

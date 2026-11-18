@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle
+open _root_.Bundle
 open Connection (leviCivitaConnection)
 open scoped Manifold ContDiff BigOperators
 

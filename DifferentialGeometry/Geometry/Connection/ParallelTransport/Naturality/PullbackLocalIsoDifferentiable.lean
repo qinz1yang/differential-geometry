@@ -24,7 +24,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-open Bundle Filter _root_.Manifold Set TopologicalSpace
+open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace
 open scoped _root_.Topology _root_.Manifold ContDiff
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
@@ -192,7 +192,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
-open Bundle Filter Set TopologicalSpace
+open _root_.Bundle Filter Set TopologicalSpace
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E F H G M N : Type*}

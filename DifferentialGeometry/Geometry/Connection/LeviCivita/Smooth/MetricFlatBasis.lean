@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Connection
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology

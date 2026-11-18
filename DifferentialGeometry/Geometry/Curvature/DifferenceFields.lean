@@ -23,7 +23,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMetric
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators

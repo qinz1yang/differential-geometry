@@ -46,7 +46,7 @@ end
 
 section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry
+open _root_.Bundle Manifold MeasureTheory Set Filter DifferentialGeometry
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 

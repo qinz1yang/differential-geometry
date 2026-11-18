@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry.Integral.Measure
 

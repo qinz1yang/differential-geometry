@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 

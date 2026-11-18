@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff

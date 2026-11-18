@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology Matrix
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open NormalCoordinates Exponential Variation
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

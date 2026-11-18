@@ -1298,7 +1298,7 @@ end
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open Set Filter Function Manifold Bundle
+open Set Filter Function Manifold _root_.Bundle
 open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

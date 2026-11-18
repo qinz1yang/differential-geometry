@@ -13,7 +13,7 @@ namespace Geometry
 namespace Riemannian
 namespace Geodesic
 
-open Bundle Filter Manifold Set
+open _root_.Bundle Filter Manifold Set
 open scoped _root_.Topology Manifold ContDiff
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

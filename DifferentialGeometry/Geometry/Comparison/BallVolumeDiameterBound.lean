@@ -67,7 +67,7 @@ private local instance packingBorel : BorelSpace M := ⟨rfl⟩
 
 section
 
-open Bundle
+open _root_.Bundle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

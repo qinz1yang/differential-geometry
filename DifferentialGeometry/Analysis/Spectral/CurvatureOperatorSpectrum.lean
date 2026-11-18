@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpe
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

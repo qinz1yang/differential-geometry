@@ -25,7 +25,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorMetric (reLower reLowerPair)
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow

@@ -28,7 +28,7 @@ open _root_.Bundle _root_.Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open scoped _root_.Manifold ContDiff _root_.Topology ENNReal Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

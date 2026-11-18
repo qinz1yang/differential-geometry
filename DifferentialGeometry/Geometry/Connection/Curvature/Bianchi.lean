@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Manifold Set FiberBundle NormedSpace
+open _root_.Bundle Manifold Set FiberBundle NormedSpace
 open scoped Manifold Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

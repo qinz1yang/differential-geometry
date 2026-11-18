@@ -66,7 +66,7 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle Manifold
+open _root_.Bundle Manifold
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -101,7 +101,7 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Set Filter Bundle
+open Set Filter _root_.Bundle
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Operator

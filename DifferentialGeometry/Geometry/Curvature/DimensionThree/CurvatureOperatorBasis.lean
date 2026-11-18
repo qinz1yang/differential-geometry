@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators

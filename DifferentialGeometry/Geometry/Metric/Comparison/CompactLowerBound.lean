@@ -50,7 +50,7 @@ theorem metric_lower_bound_of_compact [CompactSpace M]
 
 namespace Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

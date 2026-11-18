@@ -32,7 +32,7 @@ namespace Geometry
 namespace Riemannian
 namespace Geodesic
 
-open Bundle Filter Manifold Set TopologicalSpace
+open _root_.Bundle Filter Manifold Set TopologicalSpace
 open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature.DimensionThree (three_bivector_quadratic_realized)
 open scoped Manifold ContDiff
 

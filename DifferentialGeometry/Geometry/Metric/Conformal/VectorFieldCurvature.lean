@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle CovariantDerivative
+open _root_.Bundle CovariantDerivative
 open Connection Curvature Operator
 open scoped Manifold ContDiff
 

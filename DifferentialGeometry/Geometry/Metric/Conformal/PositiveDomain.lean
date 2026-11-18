@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter _root_.Manifold Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open scoped Bundle _root_.Manifold ContDiff _root_.Topology
+open scoped _root_.Bundle _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]

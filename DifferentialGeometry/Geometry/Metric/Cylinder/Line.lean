@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle Manifold Set
+open _root_.Bundle Manifold Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

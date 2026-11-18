@@ -18,7 +18,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle _root_.Manifold Filter Set
+open _root_.Bundle _root_.Manifold Filter Set
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

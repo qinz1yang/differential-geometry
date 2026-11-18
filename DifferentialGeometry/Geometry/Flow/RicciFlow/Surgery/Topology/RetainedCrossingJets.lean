@@ -71,7 +71,7 @@ theorem TerminalLimitMetric.tendsto_curvDerivNormSq (L : G.TerminalLimitMetric) 
       (𝓝 (curvDerivNormSq k L.metric x)) := by
   have hgram := chartGramMatrix_joint_contMDiffOn L.extendedMetric (Icc a s)
     (L.extendedMetric_jointContMDiffOn le_rfl G.lt)
-  have h := normSq0S_jointContMDiffOn L.extendedMetric
+  have h := Tensor0SBundle.normSq0S_jointContMDiffOn L.extendedMetric
     (fun t z => nablaKRm04Field
       (solutionOfMetric (D := RealTimeInterval.univ 0) L.extendedMetric) t k z)
     hgram (fun x₀ K _ ht => nablaKRmChartJoint L.extendedMetric x₀ (hgram x₀) k K ht)

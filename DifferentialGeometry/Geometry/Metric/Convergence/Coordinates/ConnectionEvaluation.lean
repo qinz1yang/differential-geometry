@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Filter
+open _root_.Bundle Filter
 open scoped _root_.Topology Manifold ContDiff BigOperators
 open DifferentialGeometry.Geometry.Operator
 

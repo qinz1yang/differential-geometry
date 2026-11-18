@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor.Coordinates
-open Bundle Manifold Set
+open _root_.Bundle Manifold Set
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

@@ -20,7 +20,7 @@ namespace Riemannian
 namespace NormalCoordinates
 
 open _root_.Bundle
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

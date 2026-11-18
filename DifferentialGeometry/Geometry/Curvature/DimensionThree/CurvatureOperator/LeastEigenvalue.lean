@@ -15,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle Tensor0SBundle
+open _root_.Bundle Tensor0SBundle
 open DifferentialGeometry.Tensor.LinearAlgebra
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators

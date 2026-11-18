@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle Filter Set DifferentialGeometry.Integral.Measure
+open _root_.Bundle Filter Set DifferentialGeometry.Integral.Measure
   DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff _root_.Topology
 

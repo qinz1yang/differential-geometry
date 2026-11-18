@@ -36,7 +36,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle Manifold Set
+open _root_.Bundle Manifold Set
 open scoped Manifold _root_.Topology ContDiff
 open _root_.VectorField
 
