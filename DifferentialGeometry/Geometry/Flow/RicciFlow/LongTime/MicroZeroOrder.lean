@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
+public import DifferentialGeometry.Geometry.Curvature.ScalarLevel
 
 @[expose] public section
 
@@ -20,16 +21,6 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
-
-theorem exists_level_point {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ c : ℝ} (hρ : 0 < ρ)
-    {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
-    (h₁ : metricScalarAt g y₁ ≤ c) (h₂ : c ≤ metricScalarAt g y₂) :
-    ∃ z ∈ riemannianBallOf g p ρ, metricScalarAt g z = c := by
-  have hpc := isPathConnected_riemannianBallOf (I := ThreeModel) g p hρ
-  have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  exact hpc.isConnected.isPreconnected.intermediate_value hy₁ hy₂ hcont.continuousOn ⟨h₁, h₂⟩
 
 theorem micro_zero_order_of_kernel (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hZ1 : ∀ w : ℝ, 0 < w → ∃ D : ℝ, 1 ≤ D ∧
@@ -78,7 +69,7 @@ theorem micro_zero_order_of_kernel (Hp : DifferentialGeometry.RicciFlow.LongTime
     have hy₀' : y₀ ∈ riemannianBallOf s.metric p ρ := by
       change riemannianEDistOf s.metric p y₀ < ENNReal.ofReal ρ
       exact lt_of_lt_of_le hy₀ (ENNReal.ofReal_le_ofReal (by linarith))
-    obtain ⟨z, hz, hRz⟩ := exists_level_point s.metric p hρ hy₀' hq hRy₀ hq'.le
+    obtain ⟨z, hz, hRz⟩ := exists_metricScalarAt_eq_of_lt_of_ge s.metric p hρ hy₀' hq hRy₀ hq'.le
     have hrad : ρ ≤ Hp.parameters.neckRadius s.time := by simpa using hsc s hs2 ρ hmic
     have hthr : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ ≤ metricScalarAt s.metric z := by
       rw [hRz]

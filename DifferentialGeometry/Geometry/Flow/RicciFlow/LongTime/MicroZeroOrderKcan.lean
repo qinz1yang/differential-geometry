@@ -137,7 +137,7 @@ theorem exists_metricScalarAt_le_div_sq_of_ballVolume_lower_bound_and_sectional_
     have hy₀' : y₀ ∈ riemannianBallOf s.metric p ρ := by
       change riemannianEDistOf s.metric p y₀ < ENNReal.ofReal ρ
       exact lt_of_lt_of_le hy₀ (ENNReal.ofReal_le_ofReal (by linarith))
-    obtain ⟨z, hz, hRz⟩ := exists_level_point s.metric p hρ hy₀' hq hRy₀ hq'.le
+    obtain ⟨z, hz, hRz⟩ := exists_metricScalarAt_eq_of_lt_of_ge s.metric p hρ hy₀' hq hRy₀ hq'.le
     have hρc : ρ ≤ c * Hp.parameters.neckRadius s.time := hsc s hs2 ρ hmic
     have hrad : ρ ≤ Hp.parameters.neckRadius s.time := by
       have := Hp.parameters.neckRadius_pos s.time hs0

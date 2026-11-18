@@ -108,6 +108,18 @@ def vec2 {x : M} (X Y : TangentSpace I x) : Fin 2 -> TangentSpace I x :=
 def vec3 {x : M} (X Y Z : TangentSpace I x) : Fin 3 -> TangentSpace I x :=
   fun i => if i = 0 then X else if i = 1 then Y else Z
 
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
+theorem vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
+    Function.update (vec3 (I := I) p q r) 0 z = vec3 (I := I) z q r := by
+  funext a
+  fin_cases a <;> simp [vec3, Function.update]
+
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
+theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
+    Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
+  funext a
+  fin_cases a <;> simp [vec3, Function.update]
+
 def vec4 {x : M} (W X Y Z : TangentSpace I x) : Fin 4 -> TangentSpace I x :=
   fun i => if i = 0 then W else if i = 1 then X else if i = 2 then Y else Z
 

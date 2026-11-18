@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 
 @[expose] public section
 
@@ -170,20 +171,6 @@ theorem nablaRicciNormBoundOn_nablaRicci
     _ = Real.sqrt ((Module.finrank Real E : Real) ^ 5) *
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y) :=
         Real.sqrt_mul (by positivity) _
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-theorem vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
-    Function.update (vec3 (I := I) p q r) 0 z = vec3 (I := I) z q r := by
-  funext a
-  fin_cases a <;> simp [vec3, Function.update]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
-    Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
-  funext a
-  fin_cases a <;> simp [vec3, Function.update]
 
 def koszulRicciCovector {y : M}
     (NRy : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 y)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Adapte
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeAndHorizonSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
+public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 
 @[expose] public section
 
@@ -323,11 +324,6 @@ theorem eventually_forall_exists_cap_tube_neck_chart {P : OrientedThreeStage.{u}
   obtain ⟨Cs, hCs, h⟩ := ObservedHistory.left_localized_bad_at_of_records F hε hε'
   exact ⟨Cs, hCs, fun C1 C2 h1 h2 => h C1 C2 h1 h2 (hrec_of_hrec6 F hrec6)⟩
 
-theorem tendsto_of_late {x : ℕ → ℝ} (h : ∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ x k) :
-    Tendsto x atTop atTop :=
-  tendsto_atTop_mono h ((tendsto_atTop_add_const_right atTop 1
-    tendsto_natCast_atTop_atTop).atTop_div_const two_pos)
-
 theorem hrec6'_of_hrec6 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (hrec6 : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -349,7 +345,7 @@ theorem hrec6'_of_hrec6 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate' εcap Rcap mcap hεcap
-  exact hrec6 ind c hc i (tendsto_of_late hlate') εcap Rcap mcap hεcap
+  exact hrec6 ind c hc i (DifferentialGeometry.Analysis.Calculus.tendsto_atTop_of_half_succ_le hlate') εcap Rcap mcap hεcap
 
 theorem hcompat_of_decay {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (ind : ℕ → ℕ) (c : ℕ → ℝ)
@@ -435,7 +431,7 @@ theorem six_lt_neck_scale_of_lateLinkedRecordsSupply_of_linear_time_lower_bound 
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate' εcap Rcap mcap hεcap
-  have hlate := tendsto_of_late hlate'
+  have hlate := DifferentialGeometry.Analysis.Calculus.tendsto_atTop_of_half_succ_le hlate'
   obtain ⟨T, hT⟩ := hP5L Rcap εcap mcap hεcap
   have hΛ : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
   obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp

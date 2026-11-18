@@ -2,6 +2,10 @@ module
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.AtTopBot.Group
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Order.Filter.AtTopBot.Field
 
 @[expose] public section
 
@@ -39,5 +43,11 @@ theorem eventually_two_mul_max_lt_succ_mul
   · have h1 : 2 * C * R n < ((n : ℝ) + 1) * R n :=
       mul_lt_mul_of_pos_right h2C hRpos
     linarith
+
+theorem tendsto_atTop_of_half_succ_le {x : ℕ → ℝ}
+    (h : ∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ x k) :
+    Tendsto x atTop atTop :=
+  tendsto_atTop_mono h ((tendsto_atTop_add_const_right atTop (1 : ℝ)
+    tendsto_natCast_atTop_atTop).atTop_div_const two_pos)
 
 end DifferentialGeometry.Analysis.Calculus

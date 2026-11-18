@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarLevel
+public import DifferentialGeometry.Geometry.Curvature.ScalarLevel
 
 @[expose] public section
 

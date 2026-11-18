@@ -10651,6 +10651,7 @@ public import DifferentialGeometry.Geometry.Curvature.ScalarDistance
 public import DifferentialGeometry.Geometry.Curvature.ScalarGradientNorm
 public import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
 public import DifferentialGeometry.Geometry.Curvature.ScalarLaplacianRicciTerms
+public import DifferentialGeometry.Geometry.Curvature.ScalarLevel
 public import DifferentialGeometry.Geometry.Curvature.ScalarLowerBound
 public import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
 public import DifferentialGeometry.Geometry.Curvature.ScalarPointPicking
@@ -20376,6 +20377,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.BallBuffer
 public import DifferentialGeometry.Geometry.Metric.Distance.BallContainment
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Geometry.Metric.Distance.Chain
 public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
 public import DifferentialGeometry.Geometry.Metric.Distance.Closure
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactImage

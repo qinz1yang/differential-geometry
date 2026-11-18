@@ -42,22 +42,6 @@ theorem scalar_neg_of_defect (g : SmoothRiemannianMetric ThreeModel M) (p : M)
 
 end Static
 
-theorem exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (p y : M) {r c : ℝ} (hr : 0 < r)
-    (hy : y ∈ riemannianBallOf g p r) (hp : metricScalarAt g p < c)
-    (hyc : c ≤ metricScalarAt g y) :
-    ∃ z ∈ riemannianBallOf g p r, metricScalarAt g z = c ∧ z ∈ connectedComponent p := by
-  have hpc := isPathConnected_riemannianBallOf (I := ThreeModel) g p hr
-  have hpm : p ∈ riemannianBallOf g p r := by
-    change riemannianEDistOf g p p < ENNReal.ofReal r
-    rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr hr
-  have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  have := hpc.isConnected.isPreconnected.intermediate_value hpm hy hcont.continuousOn
-    ⟨hp.le, hyc⟩
-  obtain ⟨z, hz, hzc⟩ := this
-  exact ⟨z, hz, hzc, hpc.isConnected.isPreconnected.subset_connectedComponent hpm hz⟩
-
 theorem seed_of_witness {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (s : RegularSlice F.observation)
     (z : s.stage.Carrier) (W : Geometry.Neck.SpatialCanonicalWitness s.metric ε C1 C2 z) {κ b : ℝ}

@@ -175,7 +175,8 @@ theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_eventTime
         (σ n : ℝ) - T / R n < (K n).time i.succ →
         2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < ((recK n i hi).static b).neck.scale := by
     intro T _ C hC
-    filter_upwards [two_max_lt_birth hRr hC] with n hn i hi b _
+    filter_upwards [DifferentialGeometry.Analysis.Calculus.eventually_two_mul_max_lt_succ_mul
+      (A := 3 / ((1 : ℝ) / 100) ^ 2) (by norm_num) hC hRr] with n hn i hi b _
     refine hn.trans_le (le_trans ?_ (hbirthK n i hi b))
     exact mul_le_mul (le_max_left _ _) ((hRρ n).trans (le_max_right _ _)) (hRpos n).le
       ((hn1 n).trans (le_max_left _ _))

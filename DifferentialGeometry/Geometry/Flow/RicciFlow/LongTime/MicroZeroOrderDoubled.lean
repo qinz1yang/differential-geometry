@@ -121,7 +121,7 @@ theorem micro_zero_order_doubled (Hp : DifferentialGeometry.RicciFlow.LongTime.A
     have hy₀' : y₀ ∈ riemannianBallOf s.metric p (2 * ρ) := by
       change riemannianEDistOf s.metric p y₀ < ENNReal.ofReal (2 * ρ)
       exact lt_of_lt_of_le hy₀ (ENNReal.ofReal_le_ofReal (by linarith))
-    obtain ⟨z, hz, hRz⟩ := exists_level_point s.metric p h2ρ hy₀' hq hRy₀ hq'.le
+    obtain ⟨z, hz, hRz⟩ := exists_metricScalarAt_eq_of_lt_of_ge s.metric p h2ρ hy₀' hq hRy₀ hq'.le
     have hρc : ρ ≤ c * Hp.parameters.neckRadius s.time := hsc s hs2 ρ hmic
     have hanti : Hp.parameters.neckRadius s.time ≤ Hp.parameters.neckRadius 0 :=
       Hp.radius_antitone (mem_Ici.mpr le_rfl) (mem_Ici.mpr hs0) hs0

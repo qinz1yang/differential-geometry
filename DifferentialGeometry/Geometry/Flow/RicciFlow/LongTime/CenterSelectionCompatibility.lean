@@ -233,7 +233,7 @@ theorem hcenE_sel {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro k
     have h := hcompat_of_selection hcan hder ind c hc σ y R hRdef hRr hsel k
     rwa [hi k] at h
-  have hrecEv := hrec6_of_selection hP5L hδq ind c hc i (tendsto_of_late hlate)
+  have hrecEv := hrec6_of_selection hP5L hδq ind c hc i (DifferentialGeometry.Analysis.Calculus.tendsto_atTop_of_half_succ_le hlate)
     (Eventually.of_forall hselK) (min (min (1 / 2) ε₀) εcap) Rcap (max mcap 2)
     (lt_min (lt_min (by norm_num) hε₀) hεcap)
   have haσ : ∀ᶠ k in atTop, aSeed k < σ k := by

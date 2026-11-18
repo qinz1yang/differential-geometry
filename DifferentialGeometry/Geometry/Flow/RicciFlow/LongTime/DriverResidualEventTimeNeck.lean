@@ -48,13 +48,6 @@ def thetaJ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry
     (hnotδ.{u} hε hε' Ctd) (hnotm.{u} hε hε' Ctd)
     (hnotPack_spec.{u} hε hε' Ctd).2.1 (hnotPack_spec.{u} hε hε' Ctd).2.2.2.2.2.1)
 
-theorem two_max_lt_birth {R : ℕ → ℝ} (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {C : ℝ}
-    (hC : 0 ≤ C) :
-    ∀ᶠ n : ℕ in atTop, 2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < ((n : ℝ) + 1) * R n := by
-  have hA : (0 : ℝ) < 3 / ((1 : ℝ) / 100) ^ 2 := by norm_num
-  exact DifferentialGeometry.Analysis.Calculus.eventually_two_mul_max_lt_succ_mul
-    (A := 3 / ((1 : ℝ) / 100) ^ 2) hA hC hRr
-
 theorem timeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_timeDerivativeDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
@@ -205,7 +198,8 @@ theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedT
         (σ n : ℝ) - T / R n < (K n).time i.succ →
         2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < ((recK n i hi).static b).neck.scale := by
     intro T _ C hC
-    filter_upwards [two_max_lt_birth hRr hC] with n hn i hi b _
+    filter_upwards [DifferentialGeometry.Analysis.Calculus.eventually_two_mul_max_lt_succ_mul
+      (A := 3 / ((1 : ℝ) / 100) ^ 2) (by norm_num) hC hRr] with n hn i hi b _
     refine hn.trans_le (le_trans ?_ (hbirthK n i hi b))
     exact mul_le_mul (le_max_left _ _) ((hRρ n).trans (le_max_right _ _)) (hRpos n).le
       ((hn1 n).trans (le_max_left _ _))
