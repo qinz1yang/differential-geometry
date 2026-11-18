@@ -160,10 +160,10 @@ theorem exists_uniform_forward_uniqueness_cutoff_energy_bound_on_Ioo
     (norm_sq_cross_curvature_le (I := I) (g₁ t) (g₂ t) x hC (heq x)).trans
       (mul_le_mul_of_nonneg_left (hR₂ t htime x) (by positivity))
   have hRic₁ (x : M) : normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x) ≤ Λric :=
-    (ricciSq_le_rm04 (I := I) (g₁ t) (g₁ t) x).trans
+    (ricciSq_le_riemannCurvature04At (I := I) (g₁ t) (g₁ t) x).trans
       (mul_le_mul_of_nonneg_left (hR₁ t htime x) (pow_nonneg hn 4))
   have hRic₂ (x : M) : normSq0S (I := I) (g₂ t) x 2 (metricRicciAt (I := I) (g₂ t) x) ≤ BRic2 :=
-    (ricciSq_le_rm04 (I := I) (g₂ t) (g₂ t) x).trans
+    (ricciSq_le_riemannCurvature04At (I := I) (g₂ t) (g₂ t) x).trans
       (mul_le_mul_of_nonneg_left (hR₂ t htime x) (pow_nonneg hn 4))
   have hD_Ric (x : M) : normSq0S (I := I) (g₂ t) x 3
       (metricNabla0S (I := I) (g₂ t)

@@ -758,7 +758,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       hlap M S hS t (RealTimeInterval.regular_subset _ hreg) x
     have hric : normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) ≤
         (Module.finrank ℝ E : ℝ) ^ 4 * nablaKRm04NormSqIntrinsic (I := I) S 0 t x :=
-      ricciSq_le_rm04 (I := I) (S.base.metric t) (S.base.metric t) x
+      ricciSq_le_riemannCurvature04At (I := I) (S.base.metric t) (S.base.metric t) x
     have hroot2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) ≤
         Q ^ 2 * (C2 * K0) := by
       have h1 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) ≤

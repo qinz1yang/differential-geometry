@@ -33,7 +33,7 @@ theorem abs_derivWithin_scalar_le_jets {P : OrientedThreeStage.{u}} {D : RealTim
   have hd := (scalar_curvature_evolution S hS ⟨t, ht⟩ x).hasDerivAt (D.regular_mem_nhds ht)
   rw [hd.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic t)]
   have hlap := Perelman.CanonicalNeighborhood.abs_laplacian_scalar_le_second_curvature S t x
-  have hric := ricciSq_le_rm04 (I := ThreeModel) (S.base.metric t) (S.base.metric t) x
+  have hric := ricciSq_le_riemannCurvature04At (I := ThreeModel) (S.base.metric t) (S.base.metric t) x
   have hric0 := Tensor0SBundle.normSq0S_nonneg (I := ThreeModel) (S.family.metric t) x 2
     (S.ricci t x)
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hlap hric

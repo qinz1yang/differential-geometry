@@ -92,7 +92,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
     have hh := K.rm_bound y hy
     rw [hscalar, mul_one] at hh
     exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
-  have hric := ricciSq_le_rm04 (L.S.base.metric 0) (L.S.base.metric 0) y
+  have hric := ricciSq_le_riemannCurvature04At (L.S.base.metric 0) (L.S.base.metric 0) y
   change normSq0S (L.S.base.metric 0) y 2 (metricRicciAt (L.S.base.metric 0) y) ≤
     (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
       normSq0S (L.S.base.metric 0) y 4 (metricRm04At (L.S.base.metric 0) y) at hric

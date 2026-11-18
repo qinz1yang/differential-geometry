@@ -116,7 +116,7 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
   have hric : normSq0S (I := Topology.Manifold.ThreeSpaceModel) (F.S.family.metric t) x 2 (F.S.ricci t x) ≤
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
         nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
-    ricciSq_le_rm04 (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) (F.S.base.metric t) x
+    ricciSq_le_riemannCurvature04At (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) (F.S.base.metric t) x
   simp only [Topology.Manifold.finrank_threeSpace_eq_three, Nat.cast_ofNat] at hric
   have hnn0 : (0 : ℝ) ≤ nablaKRm04NormSqIntrinsic (I := Topology.Manifold.ThreeSpaceModel) F.S 0 t x :=
     normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _

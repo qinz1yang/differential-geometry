@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Conn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Regularity
 public import DifferentialGeometry.Geometry.Curvature.Components.Trace
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
 public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGramRegularity
@@ -243,23 +244,6 @@ theorem rm04SlabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
       (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t)) x) hgramN
     (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem ricciSq_le_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) ≤
-      (Module.finrank Real E : Real) ^ 4 *
-        normSq0S (I := I) g₁ x 4
-          (CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
-            (metricCov_smooth (I := I) g₂) x) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv := onFrame_inv (I := I) g₁ basis hON
-  have htr := traceNormSq_le (I := I) (s := 2) g₁ x
-    ((CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
-      (metricCov_smooth (I := I) g₂) x).domDomCongr Geometry.Curvature.curvatureRicciContractionSlots)
-  rw [normSq0S_domDomCongr (I := I) g₁ x basis hinv Geometry.Curvature.curvatureRicciContractionSlots _] at htr
-  rw [metricRicci_eq_trace_cross (I := I) g₁ g₂ x]
-  exact htr
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciSlabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -275,7 +259,7 @@ theorem ricciSlabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
   obtain ⟨B, hB0, hB⟩ := rm04SlabSup (I := I) g₁ g₁ g₂ hgram₁ hgram₁ hgram₂
   have hpow : (0 : Real) ≤ (Module.finrank Real E : Real) ^ 4 := by positivity
   refine ⟨(Module.finrank Real E : Real) ^ 4 * B, mul_nonneg hpow hB0, fun t ht x => ?_⟩
-  exact (ricciSq_le_rm04 (I := I) (g₁ t) (g₂ t) x).trans
+  exact (ricciSq_le_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x).trans
     (mul_le_mul_of_nonneg_left (hB t ht x) hpow)
 
 omit [NeZero (Module.finrank ℝ E)] in

@@ -108,7 +108,7 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
   have h0 := Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 0 hr)
   have hlap := abs_laplacian_scalar_le_second_curvature P r x
-  have hric := ricciSq_le_rm04 (I := Topology.Manifold.ThreeSpaceModel) (P.base.metric r) (P.base.metric r) x
+  have hric := ricciSq_le_riemannCurvature04At (I := Topology.Manifold.ThreeSpaceModel) (P.base.metric r) (P.base.metric r) x
   have hric0 := normSq0S_nonneg (I := Topology.Manifold.ThreeSpaceModel) (P.family.metric r) x 2 (P.ricci r x)
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim] at hlap hric

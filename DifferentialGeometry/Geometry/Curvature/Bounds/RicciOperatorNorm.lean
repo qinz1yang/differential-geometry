@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.QuadraticForm
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+public import DifferentialGeometry.Geometry.Curvature.Components.Trace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 
 @[expose] public section
 
@@ -16,7 +19,8 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Connection
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -318,5 +322,35 @@ theorem exists_ricci_bound
     (I := I) g (metricRicciAt (I := I) (M := M) g x) hunit v
   rw [metricRicciAt_apply_eq_ricciTensor (I := I) g x v v] at hall
   exact hall
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
+open scoped _root_.Manifold ContDiff BigOperators
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem ricciSq_le_riemannCurvature04At (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+    normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) ≤
+      (Module.finrank Real E : Real) ^ 4 *
+        normSq0S (I := I) g₁ x 4
+          (CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
+            (metricCov_smooth (I := I) g₂) x) := by
+  classical
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
+  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
+  have htr := DifferentialGeometry.TensorMetric.traceNormSq_le (I := I) (s := 2) g₁ x
+    ((CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
+      (metricCov_smooth (I := I) g₂) x).domDomCongr Geometry.Curvature.curvatureRicciContractionSlots)
+  rw [normSq0S_domDomCongr (I := I) g₁ x basis hinv Geometry.Curvature.curvatureRicciContractionSlots _] at htr
+  rw [metricRicci_eq_trace_cross (I := I) g₁ g₂ x]
+  exact htr
 
 end DifferentialGeometry.Geometry.Curvature

@@ -367,7 +367,7 @@ theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
     have hh := K.rm_bound y hy
     rw [hscalar, mul_one] at hh
     exact Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hh
-  have hric := ricciSq_le_rm04 (Sm.base.metric 0) (Sm.base.metric 0) y
+  have hric := ricciSq_le_riemannCurvature04At (Sm.base.metric 0) (Sm.base.metric 0) y
   change normSq0S (Sm.base.metric 0) y 2 (metricRicciAt (Sm.base.metric 0) y) ≤
     (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
       normSq0S (Sm.base.metric 0) y 4 (metricRm04At (Sm.base.metric 0) y) at hric
