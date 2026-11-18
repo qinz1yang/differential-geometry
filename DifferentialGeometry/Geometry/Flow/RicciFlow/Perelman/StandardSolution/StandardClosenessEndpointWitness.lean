@@ -315,7 +315,7 @@ theorem exists_uniform_orientedWitness_of_standard_close_endpoint {δ : ℝ} (h�
   let z₀ : standardCapWindow D := ⟨p.2, show ‖p.2‖ < D + 1 by linarith⟩
   have hzψ : Tendsto (fun n => z (φ (ρ n))) atTop (𝓝 z₀) :=
     tendsto_subtype_rng.mpr (((continuous_snd.tendsto p).comp hlim).comp hρ.tendsto_atTop)
-  have hcloseψ := eventually_forall_metricDerivNorm_lt_of_tendsto
+  have hcloseψ := DifferentialGeometry.Geometry.Metric.eventually_forall_metricDerivNorm_lt_of_tendsto
     (g := fun n τ => (S (φ (ρ n))).base.metric τ)
     (h := fun n τ => ((Q (φ (ρ n))).val.metric τ).restrictOpen (standardCapWindow D))
     (A := fun n => Icc 0 (T (φ (ρ n)))) (N := fun n => φ (ρ n))

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
+public import DifferentialGeometry.Analysis.Calculus.CalculusBackground
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
 @[expose] public section
@@ -33,22 +34,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-theorem lipschitzWith_of_norm_sub_le
-    {X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y]
-    {D : Set X} {C : ℝ} (hC : 0 ≤ C) (F : D → Y)
-    (hF : ∀ x y : D, ‖F x - F y‖ ≤ C * ‖(x : X) - (y : X)‖) :
-    LipschitzWith ⟨C, hC⟩ F := by
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  have hcoe : ((⟨C, hC⟩ : NNReal) : ℝ) = C := rfl
-  calc
-    dist (F x) (F y) = ‖F x - F y‖ := dist_eq_norm _ _
-    _ ≤ C * ‖(x : X) - (y : X)‖ := hF x y
-    _ = ((⟨C, hC⟩ : NNReal) : ℝ) * ‖(x : X) - (y : X)‖ :=
-      congrArg (fun a : ℝ => a * ‖(x : X) - (y : X)‖) hcoe.symm
-    _ = ((⟨C, hC⟩ : NNReal) : ℝ) * dist x y := by
-      rw [Subtype.dist_eq, dist_eq_norm]
 
 private theorem secondOrderActionFourthToSecondOrderOnDenseCore_pairing
     (g : SmoothRiemannianMetric I M)
@@ -148,7 +133,7 @@ private theorem secondOrderActionFourthToSecondOrder_extension_lipschitz
       (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
       (LowerScaleTime.secondOrderActionFourthToSecondOrderOnDenseCore (I := I) (M := M)
         g hρ hδ0 hδ_le hreal) ?_
-  exact lipschitzWith_of_norm_sub_le
+  exact DifferentialGeometry.Analysis.Calculus.lipschitzWith_of_norm_sub_le
     (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
     (Y := TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
@@ -182,7 +167,7 @@ private theorem secondOrderActionThirdToFirstOrder_extension_lipschitz
       (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
       (LowerScaleTime.secondOrderActionThirdToFirstOrderOnDenseCore (I := I) (M := M)
         g hρ hδ0 hδ_le hreal) ?_
-  exact lipschitzWith_of_norm_sub_le
+  exact DifferentialGeometry.Analysis.Calculus.lipschitzWith_of_norm_sub_le
     (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
     (Y := TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))
@@ -217,7 +202,7 @@ private theorem secondOrderActionFourthToSecondOrder_extension_core
     LowerScaleTime.secondOrderActionFourthToSecondOrderOnDenseCore (I := I) (M := M)
       g hρ hδ0 hδ_le hreal
   have hF : LipschitzWith ⟨C, hC⟩ F :=
-    lipschitzWith_of_norm_sub_le
+    DifferentialGeometry.Analysis.Calculus.lipschitzWith_of_norm_sub_le
       (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
       (Y := TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
         TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
@@ -268,7 +253,7 @@ private theorem secondOrderActionThirdToFirstOrder_extension_core
     LowerScaleTime.secondOrderActionThirdToFirstOrderOnDenseCore (I := I) (M := M)
       g hρ hδ0 hδ_le hreal
   have hF : LipschitzWith ⟨C, hC⟩ F :=
-    lipschitzWith_of_norm_sub_le
+    DifferentialGeometry.Analysis.Calculus.lipschitzWith_of_norm_sub_le
       (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
       (Y := TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
         TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))

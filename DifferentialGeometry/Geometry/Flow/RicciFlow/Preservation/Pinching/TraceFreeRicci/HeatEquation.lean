@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 @[expose] public section
 
@@ -31,46 +32,6 @@ def scalarCurvatureSqLaplacian
     (scalar scalarLap gradScalarNormSq : Real -> M -> Real) :
     Real -> M -> Real :=
   fun t x => 2 * scalar t x * scalarLap t x + 2 * gradScalarNormSq t x
-
-omit [Module.Finite ℝ E] in
-theorem scalar_curvature_sq_laplacian_apply
-    [FiniteDimensional Real E]
-    [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (t : Real) {f : M -> Real} {x : M}
-    (hf_all : forall y : M, MDifferentiableAt I 𝓘(Real, Real) f y)
-    (hf_x : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hgrad : MDiffAt (T% fun y : M =>
-      DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric t) f y) x)
-    (hfg : MDiffAt (T% (f • fun y : M =>
-      DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric t) f y)) x) :
-    DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (fun y : M => f y ^ 2) x =
-      2 * f x * DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t f x +
-        2 * (G.metric t).inner x
-          (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t f x)
-          (DifferentialGeometry.Geometry.Curvature.gradientAt (I := I) G t f x) := by
-  have hhalf :=
-    DifferentialGeometry.Geometry.Operator.half_laplacian_mul_self
-      (I := I) (G.connection t) (G.metric t) (f := f) (x := x)
-      hf_all hf_x hgrad hfg
-  unfold DifferentialGeometry.Geometry.Curvature.laplacianAt
-    DifferentialGeometry.Geometry.Curvature.gradientAt
-  have hpow :
-      (fun y : M => f y ^ 2) = fun y : M => f y * f y := by
-    funext y
-    ring
-  rw [hpow]
-  have hmain :
-      DifferentialGeometry.Geometry.Operator.laplacian (I := I) (G.connection t) (G.metric t)
-          (fun y : M => f y * f y) x =
-        2 * (f x * DifferentialGeometry.Geometry.Operator.laplacian (I := I) (G.connection t)
-          (G.metric t) f x +
-          (G.metric t).inner x
-            (DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric t) f x)
-            (DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (G.metric t) f x)) := by
-    linarith
-  rw [hmain]
-  ring
 
 omit [Module.Finite ℝ E] in
 theorem scalar_curvature_sq_laplacian_realizes
@@ -104,7 +65,7 @@ theorem scalar_curvature_sq_laplacian_realizes
         x := by
     simpa [DifferentialGeometry.Geometry.Curvature.heatOperator] using hscalarLap t ht x
   have hsq :=
-    scalar_curvature_sq_laplacian_apply (I := I) G t (f := scalar t) (x := x)
+    laplacianAt_sq (I := I) G t (f := scalar t) (x := x)
       (hdf t) (hdf t x) (hgrad t x) (hfg t x)
   calc
     scalarCurvatureSqLaplacian scalar scalarLap gradScalarNormSq t x =

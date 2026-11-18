@@ -37,23 +37,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-omit [I.Boundaryless] in
-theorem operatorFieldApplicationPerIdxL2 (g₀ : SmoothRiemannianMetric I M) (b₀ s₀ q : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g₀ b₀ s₀) (W : SmoothCcTensor g₀ 0 b₀) (Λ : ℕ → ℝ),
-        (∀ (i : ℕ) (x : M),
-          riemannianFiberNormSq (I := I) (M := M) g₀ b₀ (s₀ + i) x
-            ((iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ).toSection x) ≤ Λ i ^ 2) →
-        ‖iteratedCovGrad (I := I) g₀ 0 s₀ q
-            (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)‖ ^ 2 ≤
-          C * ∑ i ∈ Finset.range (q + 1), Λ i ^ 2 *
-            ∑ l ∈ Finset.range (q + 1 - i),
-              ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2 := by
-  refine ⟨operatorFieldApplicationGdiag (E := E) q, operatorFieldApplicationGdiag_nonneg (E := E) q, ?_⟩
-  intro Φ W Λ hsup
-  exact app_jet_sq_le (I := I) (M := M) g₀ b₀ s₀ q Φ W (fun i => Λ i ^ 2)
-    (fun i _ => sq_nonneg (Λ i)) (fun i _ x => hsup i x)
-
 private theorem c2SupJet (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ Ks : ℕ → ℝ, (∀ i, 0 ≤ Ks i) ∧

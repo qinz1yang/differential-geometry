@@ -209,12 +209,12 @@ theorem lowerScaleFirstOrderAction_lipschitz
       lowerScaleFirstOrderActionSecondToFirstOrderSpace (I := I) (M := M) g :=
     LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
   have hFHi : LipschitzWith ⟨C, hC⟩ FHi :=
-    lipschitzWith_of_norm_sub_le hC FHi
+    DifferentialGeometry.Analysis.Calculus.lipschitzWith_of_norm_sub_le hC FHi
       (highCorePair (I := I) (M := M) g FHi _
         (LowerScaleTime.firstOrderActionThirdToSecondOrderOnDenseCore_apply (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal) hHiPair)
   have hFLo : LipschitzWith ⟨C, hC⟩ FLo :=
-    lipschitzWith_of_norm_sub_le hC FLo
+    DifferentialGeometry.Analysis.Calculus.lipschitzWith_of_norm_sub_le hC FLo
       (highCorePair (I := I) (M := M) g FLo _
         (LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore_apply (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal) hLoPair)

@@ -102,6 +102,22 @@ private theorem fderiv_convolution_of_compact_left
 
 end DerivativeConvolution
 
+theorem lipschitzWith_of_norm_sub_le
+    {X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y]
+    {D : Set X} {C : ℝ} (hC : 0 ≤ C) (F : D → Y)
+    (hF : ∀ x y : D, ‖F x - F y‖ ≤ C * ‖(x : X) - (y : X)‖) :
+    LipschitzWith ⟨C, hC⟩ F := by
+  apply LipschitzWith.of_dist_le_mul
+  intro x y
+  have hcoe : ((⟨C, hC⟩ : NNReal) : ℝ) = C := rfl
+  calc
+    dist (F x) (F y) = ‖F x - F y‖ := dist_eq_norm _ _
+    _ ≤ C * ‖(x : X) - (y : X)‖ := hF x y
+    _ = ((⟨C, hC⟩ : NNReal) : ℝ) * ‖(x : X) - (y : X)‖ :=
+      congrArg (fun a : ℝ => a * ‖(x : X) - (y : X)‖) hcoe.symm
+    _ = ((⟨C, hC⟩ : NNReal) : ℝ) * dist x y := by
+      rw [Subtype.dist_eq, dist_eq_norm]
+
 variable {d m n : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "F" => EuclideanSpace ℝ (Fin m)

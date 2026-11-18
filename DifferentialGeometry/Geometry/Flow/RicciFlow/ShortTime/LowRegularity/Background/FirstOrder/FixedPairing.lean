@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Symmetry
 
 @[expose] public section
 
@@ -179,16 +180,18 @@ private theorem lowTerm_symm
     simpa only [zero_smul] using
       (ccTensor02Symm_smul (I := I) (M := M) g (0 : ℝ)
         (0 : SmoothCcTensor g 0 2))
-  have hsT :=
-    ccTensor02Symm_smoothRem (I := I) (M := M) g gBase T hδ hT hTsymm
-  change ccTensor02Symm (I := I) (M := M) g
-      (deTurckSmoothRemainder (I := I) g gBase T hδ hT) = _ at hsT
-  have hsZ :=
-    ccTensor02Symm_smoothRem (I := I) (M := M) g gBase
-      (0 : SmoothCcTensor g 0 2) hδ hZ hzero
-  change ccTensor02Symm (I := I) (M := M) g
-      (deTurckSmoothRemainder (I := I) g gBase
-        (0 : SmoothCcTensor g 0 2) hδ hZ) = _ at hsZ
+  have hsT : ccTensor02Symm (I := I) (M := M) g
+      (deTurckSmoothRemainder (I := I) g gBase T hδ hT) =
+      deTurckSmoothRemainder (I := I) g gBase T hδ hT := by
+    have hrem := ccTensor02Symm_deTurckSmoothRemainder_of_ccTensor02Symm
+      (I := I) (M := M) g gBase T hδ (by simpa only [hTsymm] using hT)
+    simpa only [hTsymm] using hrem
+  have hsZ : ccTensor02Symm (I := I) (M := M) g
+      (deTurckSmoothRemainder (I := I) g gBase (0 : SmoothCcTensor g 0 2) hδ hZ) =
+      deTurckSmoothRemainder (I := I) g gBase (0 : SmoothCcTensor g 0 2) hδ hZ := by
+    have hrem := ccTensor02Symm_deTurckSmoothRemainder_of_ccTensor02Symm
+      (I := I) (M := M) g gBase (0 : SmoothCcTensor g 0 2) hδ (by simpa only [hzero] using hZ)
+    simpa only [hzero] using hrem
   rw [← hsplitT]
   change ccTensor02Symm (I := I) (M := M) g
       (deTurckSmoothRemainder (I := I) g gBase T hδ hT -

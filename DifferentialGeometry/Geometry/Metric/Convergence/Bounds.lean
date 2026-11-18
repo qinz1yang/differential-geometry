@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 
 @[expose] public section
 
@@ -143,5 +145,59 @@ theorem limit_metric_data (h : SmoothRiemannianMetric I M) (k : ℕ → SmoothRi
         ≤ C * ∑ q ∈ Finset.range 3, metricDerivNorm q (k j) kInf h x := h1
       _ ≤ C * ((3 : ℕ) * (ε / (3 * C))) := mul_le_mul_of_nonneg_left h2 hC0.le
       _ = ε := by field_simp; ring
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+section Scalar
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [SigmaCompactSpace M]
+
+theorem tendsto_metricScalarAt_of_metricDerivNormSupOn
+    {g : ℕ → SmoothRiemannianMetric I M} {g₀ R : SmoothRiemannianMetric I M}
+    (hconv : ∀ K : Set M, IsCompact K → ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop,
+      metricDerivNormSupOn K 2 (g n) g₀ R < e)
+    {x : ℕ → M} {x₀ : M} (hx : Tendsto x atTop (𝓝 x₀)) :
+    Tendsto (fun n => metricScalarAt (g n) (x n)) atTop (𝓝 (metricScalarAt g₀ x₀)) := by
+  let _ : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
+  obtain ⟨K, hK, hKx⟩ := exists_compact_mem_nhds x₀
+  have hcp : MetricCPConvergenceOn K 2 g g₀ R := fun e he =>
+    eventually_atTop.mp (hconv K hK e he)
+  exact (hcp.tendstoUniformlyOn_metricScalarAt hK).tendsto_comp
+    (metricScalar_smooth g₀).continuous.continuousWithinAt
+    (tendsto_nhdsWithin_iff.mpr ⟨hx, hx.eventually_mem hKx⟩)
+
+end Scalar
+
+end DifferentialGeometry.CheegerGromovCompactness
+
+namespace DifferentialGeometry.Geometry.Metric
+
+section Accuracy
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem eventually_forall_metricDerivNorm_lt_of_tendsto
+    {g h : ℕ → ℝ → SmoothRiemannianMetric I M} {R : SmoothRiemannianMetric I M}
+    {A : ℕ → Set ℝ} {N : ℕ → ℕ} {ε : ℕ → ℝ}
+    (hN : Tendsto N atTop atTop) (hε : Tendsto ε atTop (𝓝 0))
+    (hclose : ∀ n, ∀ τ ∈ A n, ∀ i ≤ N n, ∀ v : M,
+      metricDerivNorm i (g n τ) (h n τ) R v < ε n) :
+    ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ A n, ∀ i ≤ p, ∀ v : M,
+      metricDerivNorm i (g n τ) (h n τ) R v < e := by
+  intro p e he
+  filter_upwards [eventually_forall_lt_of_tendsto_atTop_of_tendsto_zero
+    (α := ℝ × M) (P := fun n a => a.1 ∈ A n)
+    (f := fun n a i => metricDerivNorm i (g n a.1) (h n a.1) R a.2)
+    hN hε (fun n a ha i hi => hclose n a.1 ha i hi a.2) p e he] with n hn τ hτ i hi v
+  exact hn (τ, v) hτ i hi
+
+end Accuracy
 
 end DifferentialGeometry.Geometry.Metric

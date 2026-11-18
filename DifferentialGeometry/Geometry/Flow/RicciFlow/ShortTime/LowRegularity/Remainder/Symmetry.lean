@@ -48,18 +48,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [SigmaCompactSpace M] in
-theorem ccTensor02Symm_smoothRem (g₀ g_bg : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hT : ccTensor02Symm (I := I) (M := M) g₀ T = T) :
-    ccTensor02Symm (I := I) (M := M) g₀
-        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) =
-      deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ :=
-  ccTensor02Symm_of_swap (I := I) (M := M) g₀
-    (swap_smoothRem (I := I) (M := M) g₀ g_bg T hδ_lt hδ
-      (swap_of_ccTensor02Symm (I := I) (M := M) g₀ hT))
-
 omit [BoundarylessManifold I M] in
 theorem smoothN_eq_embed (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
@@ -78,8 +66,10 @@ theorem symmHs_smoothN (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
         (deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ) =
       deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ := by
   rw [smoothN_eq_embed (I := I) (M := M) g₀ g_bg a T hδ_lt hδ]
-  exact symmHs_smoothCc_eq_self (I := I) (M := M) g₀ hσ _
-    (ccTensor02Symm_smoothRem (I := I) (M := M) g₀ g_bg T hδ_lt hδ hT)
+  have hrem := ccTensor02Symm_deTurckSmoothRemainder_of_ccTensor02Symm
+    (I := I) (M := M) g₀ g_bg T hδ_lt (by simpa only [hT] using hδ)
+  simp only [hT] at hrem
+  exact symmHs_smoothCc_eq_self (I := I) (M := M) g₀ hσ _ hrem
 
 theorem symmHs_deTurckRemainderOnSmoothCore (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hδ : δ < 1)
