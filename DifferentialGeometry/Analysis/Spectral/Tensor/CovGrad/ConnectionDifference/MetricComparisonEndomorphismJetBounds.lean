@@ -334,6 +334,49 @@ theorem metricComparisonEndomorphismField_inner_eq
           (g0FlatCLM (I := I) g x v) w from rfl]
   rw [cotangentToDual_g0FlatCLM]
 
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem sharpFlatEndoCc_eq_endoSlotZeroCcTensor
+    (g₀ g₁ : SmoothRiemannianMetric I M) :
+    sharpFlatEndoCc (I := I) g₀ g₁ =
+      endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  apply ContinuousLinearMap.ext
+  intro om
+  apply cotangentToDualLinear_injective (I := I) (x := x)
+  apply LinearMap.ext
+  intro w
+  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
+  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) om =
+      slotInsertEndoFib (I := I) (M := M) 1 0 x
+        (metricComparisonEndomorphism (I := I) g₀ g₁ x) om from rfl]
+  rw [cotangent_slot_apply (I := I) (M := M) x
+    (metricComparisonEndomorphism (I := I) g₀ g₁ x) om w]
+  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+        (sharpFlatEndoCc (I := I) g₀ g₁).toSection x) om =
+      g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₁ x om) from rfl]
+  rw [cotangentToDual_g0FlatCLM]
+  rw [show cotangentToDual (I := I) om (metricComparisonEndomorphism (I := I) g₀ g₁ x w) =
+      g₁.inner x (inverseMetricSharpFib (I := I) g₁ x om)
+        (metricComparisonEndomorphism (I := I) g₀ g₁ x w) from by
+    rw [← cotangentToDualLinear_apply]
+    exact (inverseMetricSharpFib_inner (I := I) g₁ x om
+      (metricComparisonEndomorphism (I := I) g₀ g₁ x w)).symm]
+  rw [show metricComparisonEndomorphism (I := I) g₀ g₁ x w =
+      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w) from by
+    rw [metricComparisonEndomorphism_apply]]
+  rw [g₁.symm x (inverseMetricSharpFib (I := I) g₁ x om)
+    (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w))]
+  rw [inverseMetricSharpFib_inner (I := I) g₁ x (g0FlatCLM (I := I) g₀ x w)
+    (inverseMetricSharpFib (I := I) g₁ x om)]
+  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+  rw [g₀.symm x w (inverseMetricSharpFib (I := I) g₁ x om)]
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma fullRaisedEndo_comp_recovery (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
