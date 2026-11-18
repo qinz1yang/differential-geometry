@@ -547,7 +547,7 @@ theorem circle_native_mvfderiv (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     DifferentiableAt.comp_mdifferentiableAt (g := (C.toChain.slot 0).map)
       (f := fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) hmap hFv
   have e1 := mvfderiv_comp_val W _ q hhd u
-  have e2 := mvfderiv_apply_congr_of_eventuallyEq hev u
+  have e2 := DifferentialGeometry.Analysis.mvfderiv_congr hev u
   have e3 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hin u
   have e4 := mvfderiv_comp_apply_of_differentiableAt hFv hmap u
   have e5 := mvfderiv_comp_val W _ q hFd u
@@ -576,7 +576,7 @@ theorem circleKappa_mvfderiv_eq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
   have f2 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hFv u
-  have f3 := mvfderiv_apply_congr_of_eventuallyEq (S.circleKappa_boundaryOriginalMap_eventuallyEq j hq hη) u
+  have f3 := DifferentialGeometry.Analysis.mvfderiv_congr (S.circleKappa_boundaryOriginalMap_eventuallyEq j hq hη) u
   have f4 := congrArg (fun f => mvfderiv (𝓡 3) f q u) (S.circleEta_eq_cgpCircleCoord j)
   exact (congrArg (S.circleKappa j) f1).symm.trans (f2.symm.trans (f3.trans f4))
 
@@ -696,7 +696,7 @@ theorem native_mvfderiv (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedS
     (κ.comp ((actualSlots S).stageProj st)).hasFDerivAt.comp _
       (hda.hasFDerivAt.comp _ ((actualSlots S).stageProj st).hasFDerivAt)
   have e1 := mvfderiv_comp_val W _ q hhd u
-  have e2 := mvfderiv_apply_congr_of_eventuallyEq hev u
+  have e2 := DifferentialGeometry.Analysis.mvfderiv_congr hev u
   have e3 := mvfderiv_comp_apply_of_differentiableAt hgv hΨ.differentiableAt u
   have e5 := mvfderiv_comp_val W _ q hgd u
   have e4 := hΨ.fderiv
@@ -811,7 +811,7 @@ theorem slimKappa_mvfderiv_eq (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
   have f2 := mvfderiv_clm_comp_BDFB (S.slimKappa j) hFv u
-  have f3 := mvfderiv_apply_congr_of_eventuallyEq
+  have f3 := DifferentialGeometry.Analysis.mvfderiv_congr
     (S.slimKappa_boundaryOriginalMap_eventuallyEq j hq hη hΔ.le) u
   exact (congrArg (S.slimKappa j) f1).symm.trans (f2.symm.trans f3)
 

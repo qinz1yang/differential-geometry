@@ -8,6 +8,7 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 public import DifferentialGeometry.Geometry.Bundle.Equiv
 public import DifferentialGeometry.Geometry.Bundle.Frame
+public import Mathlib.Analysis.Normed.Lp.ProdLp
 
 @[expose] public section
 
@@ -864,3 +865,32 @@ theorem Bundle.Trivialization.contMDiffOn_symmL_section
     rw [Bundle.Trivialization.symmL_apply e hx w, Bundle.Trivialization.apply_mk_symm e hx w])
 
 end TrivializationSymmL
+
+section SmulSection
+
+variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
+  [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace HM M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+namespace DifferentialGeometry.Geometry.Bundle
+
+theorem contMDiff_smul_section {R ζ : M → ℝ} {η : M → V} {U : Set M} (hU : IsOpen U)
+    (hη : ContMDiffOn I 𝓘(ℝ, V) ∞ η U) (hζ : ContMDiff I 𝓘(ℝ) ∞ ζ)
+    (hR : ContMDiff I 𝓘(ℝ) ∞ R) (hsupp : tsupport ζ ⊆ U) :
+    ContMDiff I 𝓘(ℝ, WithLp 2 (V × ℝ)) ∞
+      (fun p => WithLp.toLp 2 ((R p * ζ p) • η p, R p * ζ p)) := by
+  have hmark : ContMDiff I 𝓘(ℝ) ∞ fun p => R p * ζ p := hR.smul hζ
+  have hvec : ContMDiff I 𝓘(ℝ, V) ∞ fun p => (R p * ζ p) • η p := by
+    intro p
+    by_cases hp : p ∈ tsupport ζ
+    · exact ContMDiffAt.smul (hmark p) ((hη).contMDiffAt (hU.mem_nhds (hsupp hp)))
+    · have hev : (fun q => (R q * ζ q) • η q) =ᶠ[𝓝 p] fun _ => (0 : V) := by
+        filter_upwards [(isClosed_tsupport ζ).isOpen_compl.mem_nhds hp] with q hq
+        rw [image_eq_zero_of_notMem_tsupport hq, mul_zero, zero_smul]
+      exact contMDiffAt_const.congr_of_eventuallyEq hev
+  exact ((WithLp.prodContinuousLinearEquiv 2 ℝ V ℝ).symm :
+    (V × ℝ) →L[ℝ] WithLp 2 (V × ℝ)).contMDiff.comp (hvec.prodMk_space hmark)
+
+end DifferentialGeometry.Geometry.Bundle
+
+end SmulSection

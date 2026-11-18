@@ -26,15 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-theorem mvfderiv_congr_nhds {E HM M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace HM] {I : ModelWithCorners ℝ E HM} [TopologicalSpace M] [ChartedSpace HM M]
-    {f g : M → ℝ} {x : M} (h : f =ᶠ[𝓝 x] g) : mvfderiv I f x = mvfderiv I g x := by
-  refine ContinuousLinearMap.ext fun V => ?_
-  rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv I f x V,
-    DifferentialGeometry.mvfderiv_real_eq_mfderiv I g x V,
-    Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) h]
-  rfl
-
 namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

@@ -211,7 +211,7 @@ theorem circleStageModel_value_derivative_comparison {eg : ℝ}
   · rw [hmodel, S.blockRestrict_stageTags_zero]
     exact h.1
   · intro w
-    have hderiv := mvfderiv_apply_congr_of_eventuallyEq (I := 𝓘(ℝ, E3))
+    have hderiv := DifferentialGeometry.Analysis.mvfderiv_congr (Iint := 𝓘(ℝ, E3))
       (f := fun y : W.pieceInterior ⊤ => blockRestrict (S.stageTags 0)
         (S.interiorMapOn y)) (f' := S.interiorMapOn)
       (Filter.Eventually.of_forall (fun y =>

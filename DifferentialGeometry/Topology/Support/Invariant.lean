@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 
@@ -27,5 +29,15 @@ theorem notMem_tsupport_of_invariant {H : Type*} [NormedAddCommGroup H] [NormedS
     rw [← hf w, ← hf (w + (z - P z)), map_add, hd, add_zero]
   rw [h1]
   exact hw
+
+theorem tsupport_smul_prod_subset {M : Type*} [TopologicalSpace M] {V : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] (R ζ : M → ℝ) (η : M → V) :
+    tsupport (fun p => WithLp.toLp 2 ((R p * ζ p) • η p, R p * ζ p)) ⊆ tsupport ζ := by
+  refine closure_mono fun p hp => ?_
+  rw [mem_support] at hp ⊢
+  intro h0
+  apply hp
+  rw [h0, mul_zero, zero_smul]
+  rfl
 
 end DifferentialGeometry.Topology

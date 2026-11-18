@@ -501,7 +501,7 @@ theorem exists_slimIntervalFun {Bs : Bases C.toChain}
       rw [hVeq _ hq, hπ q]
     obtain ⟨hsm2, hreg2⟩ := hreg p hpX3 hpP
     have hreg3 : mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 := by
-      rw [mvfderiv_congr_nhds hheq]
+      rw [DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq hheq]
       exact mvfderiv_ne_zero_iff.mpr hreg2
     refine ⟨hsm2.congr_of_eventuallyEq hheq, hreg3, fun hT => ?_⟩
     have hΩy : (actualSlots S).stageProj 2 (C.toChain.stageMap 1 p) ∈ Ω₀ :=

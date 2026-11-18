@@ -36,13 +36,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem mfderiv_eventually_mul_ne_zero {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
-    {F r a : M → ℝ} {y : M} (hev : F =ᶠ[𝓝 y] fun z => r z * a z)
-    (hr : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y) (ha : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) a y)
-    (h0 : r y = 0) (hapos : a y ≠ 0) (hreg : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) r y ≠ 0) :
-    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F y ≠ 0 := by
-  exact mfderiv_mul_ne_zero_of_eventually_eq_mul hev hr ha h0 hapos hreg
-
 private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
     [TopologicalSpace M] [ChartedSpace E3 M] {F u v : M → ℝ} {y : M} {q R : ℝ}
     (hev : F =ᶠ[𝓝 y] fun z => (u z / v z - q) * (R⁻¹ * v z))
@@ -57,7 +50,7 @@ private theorem mfderiv_eventually_ratio_mul_ne_zero_BGR {M : Type*}
     (contMDiffAt_const.mul (hv y)).mdifferentiableAt (by decide)
   have hr0 : u y / v y - q = 0 := by
     rw [hface, mul_div_assoc, div_self hvpos.ne', mul_one, sub_self]
-  exact mfderiv_eventually_mul_ne_zero hev hrd hbd hr0
+  exact DifferentialGeometry.Analysis.mfderiv_mul_ne_zero_of_eventually_eq_mul hev hrd hbd hr0
     (mul_pos (inv_pos.mpr hR) hvpos).ne' hreg
 
 private theorem marker_band_lt_BGR {d R m : ℝ} (hδ : d < 1 / 1000) (hR : 0 < R)

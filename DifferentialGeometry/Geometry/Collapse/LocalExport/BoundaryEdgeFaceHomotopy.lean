@@ -358,7 +358,7 @@ theorem homotopy_face (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc 
       C.toChain.heightRatio z.val - δ) q := hT0.sub contMDiffAt_const
   obtain ⟨hη41, -, hrimt⟩ := C.edge_trace hc hC j ha hθ hδ0 hδ hq hfib hrim.le
   obtain ⟨h39, h41⟩ := hrimt hrim
-  have hdH := mvfderiv_congr_nhds (I := 𝓡 3) (edgeH0_eventuallyEq S hΔ0 (by linarith only [h39, hΔ0]))
+  have hdH := DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq (I := 𝓡 3) (edgeH0_eventuallyEq S hΔ0 (by linarith only [h39, hΔ0]))
   refine surjective_mfderiv_pair ((contMDiffAt_const.mul hηc).add (contMDiffAt_const.mul hgc))
     ((contMDiffAt_const.mul hHc).add (contMDiffAt_const.mul hTc)) fun y => ?_
   obtain ⟨v, hv1, hv2⟩ := C.homotopy_face_pair hc hC hε0 hε hγc hγc1 hβc1 j hθ hq.1 hη41 h39

@@ -18,6 +18,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
+public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 
 @[expose] public section
@@ -1069,9 +1070,21 @@ theorem circleRow_value_bound {j : W.pieceInterior ⊤}
     rw [dite_eq_left (show j ∈ F.circle.centres from hj)]
     rfl
   intro y hy
-  rw [hrow, heta]
-  exact lt_of_le_of_lt (DifferentialGeometry.Geometry.Collapse.BoundarySupply.abs_sub_proj_le_norm _ _)
-    ((Classical.choose_spec (hcircle j hj' i hmeet)).2.1 y hy)
+  have hle : |(P.height i y - P.height i j) / Bscale.rho j -
+      circleRow P M Bscale F (h := hcircle) j i
+        (circleEta M Bscale F j y - circleEta M Bscale F j j)| ≤
+      ‖EuclideanSpace.single 0 ((P.height i y - P.height i j) / Bscale.rho j) -
+        (Classical.choose (hcircle j hj' i hmeet))
+          (circleEta M Bscale F j y - circleEta M Bscale F j j)‖ := by
+    rw [hrow]
+    have h := PiLp.norm_apply_le (EuclideanSpace.single 0
+      ((P.height i y - P.height i j) / Bscale.rho j) -
+      (Classical.choose (hcircle j hj' i hmeet))
+        (circleEta M Bscale F j y - circleEta M Bscale F j j)) (0 : Fin 1)
+    rw [Real.norm_eq_abs] at h
+    convert h using 2
+    simp
+  exact lt_of_le_of_lt hle (by simpa [heta] using (Classical.choose_spec (hcircle j hj' i hmeet)).2.1 y hy)
 
 theorem edgeRow_value_and_deriv_bounds {j : W.pieceInterior ⊤}
     (hj : j ∈ stageCentres M Bscale F 1)
@@ -1510,7 +1523,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall g M.metric
       (r := 200 * Bscale.rho j.1) (by positivity)
       (by linarith only [hKr, hrj, hpos]) (by linarith only [hKr, hrj, hpos]) htr'.1 htr'.2
-      ((tsupport_blockSlot_subset (fun _ => Bscale.rho j.1) (F.circle.cutoff j.1)
+      ((DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => Bscale.rho j.1) (F.circle.cutoff j.1)
         (F.circle.coord j.1)).trans hsupp) ?_
     exact DifferentialGeometry.Analysis.contMDiff_block_slot isOpen_ball
       (F.circle.contMDiffOn_coord hj) (F.circle.contMDiff_cutoff j.1 hj) contMDiff_const hsupp
@@ -1528,7 +1541,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall g M.metric
       (r := 10 ^ 6 * Δ * Bscale.rho j.1) (by positivity)
       (by linarith only [hKr, hrj, hpos]) (by linarith only [hKr, hrj, hpos]) htr'.1 htr'.2
-      ((tsupport_blockSlot_subset (fun _ => Bscale.rho j.1) (F.slim.cutoff j.1)
+      ((DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => Bscale.rho j.1) (F.slim.cutoff j.1)
         (fun x => planeAxis ((F.slim.centre j.1 hj).coord x))).trans hS) ?_
     exact DifferentialGeometry.Analysis.contMDiff_block_slot isOpen_ball
       (hplane.comp_contMDiffOn (F.slim.centre j.1 hj).contMDiffOn_coord)
@@ -1547,7 +1560,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall g M.metric
       (r := 100 * Δ * Bscale.rho j.1) (by positivity)
       (by linarith only [hKr, hrj, hpos]) (by linarith only [hKr, hrj, hpos]) htr'.1 htr'.2
-      ((tsupport_blockSlot_subset (fun _ => Bscale.rho j.1) (F.edgeB.cutoff j.1)
+      ((DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => Bscale.rho j.1) (F.edgeB.cutoff j.1)
         (fun x => planeAxis (F.edgeB.coord j.1 x))).trans hS) ?_
     exact DifferentialGeometry.Analysis.contMDiff_block_slot isOpen_ball
       (hplane.comp_contMDiffOn (F.edgeB.contMDiffOn_coord hj))
@@ -1580,7 +1593,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall g M.metric
       (r := (F.zero.zero i.1 hi).radius) hr
       (by linarith only [hr]) (by linarith only [hr]) hI.1 hI.2
-      ((tsupport_blockSlot_subset (fun _ => (F.zero.zero i.1 hi).radius)
+      ((DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => (F.zero.zero i.1 hi).radius)
         (fun x => Calculus.annularCutoff Calculus.cutoffProfile
           ((F.zero.zero i.1 hi).radial x))
         (fun x => planeAxis ((F.zero.zero i.1 hi).radial x))).trans hball) ?_
@@ -1597,7 +1610,7 @@ theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 /
       · intro x hx
         have h : ENNReal.ofReal 10 < distanceToBoundary W g x :=
           F.tsupport_edgeBMarker_subset_region hΛ hΔ hμ hτ hΔΛ
-            ((tsupport_blockSlot_subset (fun y : W.pieceInterior ⊤ => Bscale.rho y)
+            ((DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun y : W.pieceInterior ⊤ => Bscale.rho y)
               F.edgeBMarker
               (fun y => planeAxis (F.edgeBHeight y))) hx)
         exact h.le

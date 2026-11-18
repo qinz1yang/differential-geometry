@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalD
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Support.Invariant
 
 @[expose] public section
 
@@ -37,18 +38,6 @@ section Generic
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem mvfderiv_apply_congr_of_eventuallyEq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
-    {x : M} (h : f =ᶠ[𝓝 x] f') (v : TangentSpace I x) :
-    mvfderiv I f x v = mvfderiv I f' x v := by
-  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv_eq]
-  rfl
-
-theorem mvfderiv_eq_zero_of_eventuallyEq_zero {F : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] {f : M → F} {x : M} (h : f =ᶠ[𝓝 x] fun _ => 0) (v : TangentSpace I x) :
-    mvfderiv I f x v = 0 := by
-  rw [mvfderiv_apply_congr_of_eventuallyEq h, DifferentialGeometry.Analysis.mvfderiv_apply, mfderiv_const]
-  rfl
-
 theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) {f : M → F} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
@@ -56,18 +45,6 @@ theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace
   have h := L.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
   rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
   exact congrArg (fun T => T v) h.mfderiv
-
-theorem mvfderiv_blockSpace_apply {κ : Type*} [Fintype κ]
-    {F : M → BlockSpace (fun _ : κ => ℝ²)} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) F x) (v : TangentSpace I x)
-    (i : κ) : mvfderiv I F x v i = mvfderiv I (fun y => F y i) x v := by
-  let pr : BlockSpace (fun _ : κ => ℝ²) →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
-    PiLp.proj 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ)) i
-  have h := pr.hasFDerivAt.hasMFDerivAt.comp x hF.hasMFDerivAt
-  have hfun : (pr ∘ F) = fun y => F y i := rfl
-  rw [hfun] at h
-  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv]
-  rfl
 
 theorem norm_planeBlockEmbed_sq_le (z : ℝ × ℝ) :
     ‖planeBlockEmbed z‖ ^ 2 ≤ 2 * ‖z‖ ^ 2 := by
@@ -79,15 +56,6 @@ theorem norm_planeBlockEmbed_sq_le (z : ℝ × ℝ) :
   have h2' := pow_le_pow_left₀ (abs_nonneg _) h2 2
   rw [sq_abs] at h1' h2'
   linarith
-
-theorem norm_toLp_zero_prod (r : ℝ) :
-    ‖(WithLp.toLp 2 ((0 : ℝ²), r) : WithLp 2 (ℝ² × ℝ))‖ = |r| := by
-  rw [WithLp.prod_norm_eq_of_L2]
-  have h1 : (WithLp.toLp 2 ((0 : ℝ²), r) : WithLp 2 (ℝ² × ℝ)).fst = 0 := rfl
-  have h2 : (WithLp.toLp 2 ((0 : ℝ²), r) : WithLp 2 (ℝ² × ℝ)).snd = r := rfl
-  rw [h1, h2, norm_zero, Real.norm_eq_abs, sq_abs]
-  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_add]
-  exact Real.sqrt_sq_eq_abs r
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
@@ -119,12 +87,12 @@ theorem norm_mvfderiv_boundaryAugmentedMap_le {n : WithTop ℕ∞} (hn : n ≠ 0
   have hinl : ∀ i, mvfderiv I (boundaryAugmentedMap Fint Bk) x v (Sum.inl i) =
       mvfderiv I Fint x v i := by
     intro i
-    rw [mvfderiv_blockSpace_apply hAd, mvfderiv_blockSpace_apply hFd]
+    rw [DifferentialGeometry.Analysis.mvfderiv_piLp_apply hAd, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hFd]
     rfl
   have hinr : ∀ b, mvfderiv I (boundaryAugmentedMap Fint Bk) x v (Sum.inr b) =
       planeBlockEmbed (mvfderiv I (Bk b) x v) := by
     intro b
-    rw [mvfderiv_blockSpace_apply hAd]
+    rw [DifferentialGeometry.Analysis.mvfderiv_piLp_apply hAd]
     exact mvfderiv_clm_comp_BDFB planeBlockEmbed (hBd b) v
   have ha0 : 0 ≤ a := (norm_nonneg _).trans ha
   have hs0 : 0 ≤ ∑ b, ‖mvfderiv I (Bk b) x v‖ := Finset.sum_nonneg fun b _ => norm_nonneg _
@@ -239,7 +207,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
     have hrj := S.rho_pos j.1
     have hxs : x ∈ Metric.ball j.1 (200 * S.rho j.1) :=
       S.family.circle.tsupport_subset_ball j.1 hj
-        (tsupport_blockSlot_subset (fun _ => S.rho j.1) (S.family.circle.cutoff j.1)
+        (DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => S.rho j.1) (S.family.circle.cutoff j.1)
           (S.family.circle.coord j.1) hx)
     exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
@@ -254,7 +222,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
       (S.family.slim.tsupport_cutoff_subset j.1).trans
         (closedBall_subset_ball (by nlinarith))
     have hxs : x ∈ Metric.ball j.1 (10 ^ 6 * Δ * S.rho j.1) :=
-      hS (tsupport_blockSlot_subset (fun _ => S.rho j.1) (S.family.slim.cutoff j.1)
+      hS (DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => S.rho j.1) (S.family.slim.cutoff j.1)
         (fun y => planeAxis ((S.family.slim.centre j.1 hj).coord y)) hx)
     exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
@@ -268,7 +236,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
     have hpos := mul_pos hΔ hrj
     have hS := (S.family.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
     have hxs : x ∈ Metric.ball j.1 (100 * Δ * S.rho j.1) :=
-      hS (tsupport_blockSlot_subset (fun _ => S.rho j.1) (S.family.edgeB.cutoff j.1)
+      hS (DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => S.rho j.1) (S.family.edgeB.cutoff j.1)
         (fun y => planeAxis (S.family.edgeB.coord j.1 y)) hx)
     exact four_lt_distanceToBoundary_of_transport g S.completion.metric
       (by nlinarith) (by nlinarith) htr.1 htr.2 hj1 hxs
@@ -291,7 +259,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
       rw [Metric.mem_ball]
       nlinarith
     have hxs : x ∈ Metric.ball i.1 (S.family.zero.zero i.1 hi).radius :=
-      hball (tsupport_blockSlot_subset (fun _ => (S.family.zero.zero i.1 hi).radius)
+      hball (DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun _ => (S.family.zero.zero i.1 hi).radius)
         (fun y => Calculus.annularCutoff Calculus.cutoffProfile
           ((S.family.zero.zero i.1 hi).radial y))
         (fun y => planeAxis ((S.family.zero.zero i.1 hi).radial y)) hx)
@@ -301,7 +269,7 @@ theorem four_lt_distanceToBoundary_of_mem_tsupport_slot (hΛ : 0 ≤ Λ) (hΔ : 
     · exact absurd rfl ht
     · have h : ENNReal.ofReal 10 < distanceToBoundary W g x :=
         S.family.tsupport_edgeBMarker_subset_region hΛ hΔ hμ hτ hΔΛ
-          ((tsupport_blockSlot_subset (fun y : W.pieceInterior ⊤ => S.rho y)
+          ((DifferentialGeometry.Topology.tsupport_smul_prod_subset (fun y : W.pieceInterior ⊤ => S.rho y)
             S.family.edgeBMarker
             (fun y => planeAxis (S.family.edgeBHeight y))) hx)
       exact lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩) h
@@ -336,12 +304,14 @@ theorem norm_mvfderiv_interiorMapW_le_of_lt_four (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p).mdifferentiableAt (by simp)
   have hcomp : ∀ t, mvfderiv W.model S.interiorMapW p v t =
       mvfderiv W.model (S.intSlotW t) p v := fun t =>
-    mvfderiv_blockSpace_apply hF v t
+    DifferentialGeometry.Analysis.mvfderiv_piLp_apply hF v t
   have hzero : ∀ t, t ≠ S.scaleTag → mvfderiv W.model S.interiorMapW p v t = 0 := by
     intro t ht
     rw [hcomp]
-    exact mvfderiv_eq_zero_of_eventuallyEq_zero
-      (S.intSlotW_eventuallyEq_zero hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he ht hp) v
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply,
+      (S.intSlotW_eventuallyEq_zero hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he ht hp).mfderiv_eq,
+      mfderiv_const]
+    rfl
   let L0 : ℝ →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
     ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm : (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)).comp
       (ContinuousLinearMap.inr ℝ ℝ² ℝ)
@@ -360,9 +330,12 @@ theorem norm_mvfderiv_interiorMapW_le_of_lt_four (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     exact mvfderiv_clm_comp_BDFB L0 hρd v
   have hsq : ‖mvfderiv W.model S.interiorMapW p v‖ ^ 2 =
       |mvfderiv W.model S.rho p v| ^ 2 := by
+    have hnorm : ‖(WithLp.toLp 2 ((0 : ℝ²), mvfderiv W.model S.rho p v) :
+        WithLp 2 (ℝ² × ℝ))‖ = |mvfderiv W.model S.rho p v| := by
+      rw [WithLp.prod_norm_eq_of_L2]
+      simp [Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
     rw [PiLp.norm_sq_eq_of_L2, Finset.sum_eq_single S.scaleTag
-      (fun t _ ht => by rw [hzero t ht, norm_zero]; ring) (by simp), hscale,
-      norm_toLp_zero_prod]
+      (fun t _ ht => by rw [hzero t ht, norm_zero]; ring) (by simp), hscale, hnorm]
   have hnorm : ‖mvfderiv W.model S.interiorMapW p v‖ = |mvfderiv W.model S.rho p v| :=
     (pow_left_inj₀ (norm_nonneg _) (abs_nonneg _) two_ne_zero).mp hsq
   rw [hnorm]

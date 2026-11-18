@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -193,19 +194,10 @@ theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollar W g K
     C * ρ p + C * ρ p ≤ 1)))
   exact absurd (hsep.trans_lt hfin) (lt_irrefl _)
 
-theorem mvfderiv_congr_of_eventuallyEq {F G : W.Carrier → ℝ × ℝ} {x : W.Carrier}
-    (h : F =ᶠ[𝓝 x] G) (u : TangentSpace W.model x) :
-    mvfderiv W.model F x u = mvfderiv W.model G x u := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := W.model) (I' := 𝓘(ℝ, ℝ × ℝ)) h
-  have hx : F x = G x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
-
 theorem mvfderiv_eq_zero_of_not_mem_tsupport {F : W.Carrier → ℝ × ℝ} {x : W.Carrier}
     (hx : x ∉ tsupport F) (u : TangentSpace W.model x) : mvfderiv W.model F x u = 0 := by
   have hev : F =ᶠ[𝓝 x] fun _ => 0 := notMem_tsupport_iff_eventuallyEq.mp hx
-  rw [mvfderiv_congr_of_eventuallyEq hev u, mvfderiv_const]
+  rw [DifferentialGeometry.Analysis.mvfderiv_congr hev u, mvfderiv_const]
   rfl
 
 theorem norm_mvfderiv_block_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
@@ -236,7 +228,7 @@ theorem norm_mvfderiv_block_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε �
             (mfderiv W.model 𝓘(ℝ, ℝ) (P.height b) ((P.cusp.collar b).toFun p) u) :=
         mvfderiv_comp_apply _ hBd hηd u
       rw [mvfderiv_eq_fderiv] at h2
-      rw [mvfderiv_congr_of_eventuallyEq hev u]
+      rw [DifferentialGeometry.Analysis.mvfderiv_congr hev u]
       exact h2
     rw [hval]
     have hd := ((P.cusp.collar b).smooth_height_differential_bounds_of_contract (by linarith [P.threshold])

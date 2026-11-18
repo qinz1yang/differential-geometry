@@ -52,7 +52,7 @@ theorem mvfderiv_smul_block (W : CompactCarrier.{0})
   set w := mfderiv (𝓡 3) W.model Subtype.val x u with hw
   have hblock : mvfderiv W.model (P.block b) x.val w =
       fderiv ℝ boundaryBlock (P.height b x) (mvfderiv W.model (P.height b) x.val w) := by
-    rw [BoundaryCollar.mvfderiv_congr_of_eventuallyEq hev w]
+    rw [DifferentialGeometry.Analysis.mvfderiv_congr hev w]
     exact DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd (differentiable_boundaryBlock _).hasFDerivAt w
   have hBdv : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ × ℝ)
       (fun y : W.pieceInterior ⊤ => P.block b y) x :=

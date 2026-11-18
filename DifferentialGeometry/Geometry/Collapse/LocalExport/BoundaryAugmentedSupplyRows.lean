@@ -63,14 +63,6 @@ theorem norm_slimRow_le_one (j : W.pieceInterior ⊤) (i : Fin S.boundaryCollar.
   · rw [norm_zero]
     exact zero_le_one
 
-theorem abs_sub_proj_le_norm (U : ℝ) (v : EuclideanSpace ℝ (Fin 1)) :
-    |U - (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ) v| ≤
-      ‖EuclideanSpace.single 0 U - v‖ := by
-  have h := PiLp.norm_apply_le (EuclideanSpace.single 0 U - v) 0
-  rw [Real.norm_eq_abs] at h
-  convert h using 2
-  simp
-
 theorem circleRow_value_bound {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 0)
     {i : Fin S.boundaryCollar.cusp.count} (hi : i ∈ S.boundaryList 0 j) :
     letI := inducedMetricSpace S.completion.metric
@@ -96,9 +88,21 @@ theorem circleRow_value_bound {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentr
     rw [dite_eq_left (show j ∈ S.family.circle.centres from hj)]
     rfl
   intro y hy
-  rw [hrow, heta]
-  exact lt_of_le_of_lt (abs_sub_proj_le_norm _ _)
-    ((Classical.choose_spec (S.ba_spec.1 j hj' i hmeet)).2.1 y hy)
+  have hle : |(S.boundaryCollar.height i y - S.boundaryCollar.height i j) / S.rho j -
+      S.circleRow j i (S.circleEta j y - S.circleEta j j)| ≤
+      ‖EuclideanSpace.single 0
+        ((S.boundaryCollar.height i y - S.boundaryCollar.height i j) / S.rho j) -
+        (Classical.choose (S.ba_spec.1 j hj' i hmeet))
+          (S.circleEta j y - S.circleEta j j)‖ := by
+    rw [hrow]
+    have h := PiLp.norm_apply_le (EuclideanSpace.single 0
+      ((S.boundaryCollar.height i y - S.boundaryCollar.height i j) / S.rho j) -
+      (Classical.choose (S.ba_spec.1 j hj' i hmeet))
+        (S.circleEta j y - S.circleEta j j)) (0 : Fin 1)
+    rw [Real.norm_eq_abs] at h
+    convert h using 2
+    simp
+  exact lt_of_le_of_lt hle (by simpa [heta] using (Classical.choose_spec (S.ba_spec.1 j hj' i hmeet)).2.1 y hy)
 
 theorem circleRow_deriv_bound {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 0)
     {i : Fin S.boundaryCollar.cusp.count} (hi : i ∈ S.boundaryList 0 j) :
