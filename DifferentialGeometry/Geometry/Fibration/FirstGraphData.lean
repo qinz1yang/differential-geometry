@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Topology.FiniteSet
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
@@ -28,38 +29,6 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Card
-
-theorem card_filter_toFinset_eq_ncard {Y : Type*} {s : Set Y} (hs : s.Finite)
-    (p : (y : Y) → y ∈ s → Prop) [∀ y h, Decidable (p y h)] :
-    ((Finset.univ : Finset hs.toFinset).filter
-        (fun j => p j.1 ((Set.Finite.mem_toFinset _).mp j.2))).card =
-      {y | ∃ h : y ∈ s, p y h}.ncard := by
-  have hset : {y | ∃ h : y ∈ s, p y h} = ↑(((Finset.univ : Finset hs.toFinset).filter
-      (fun j => p j.1 ((Set.Finite.mem_toFinset _).mp j.2))).map
-        (Function.Embedding.subtype _)) := by
-    ext y
-    simp only [Set.mem_ofPred_eq, Finset.coe_map, Set.mem_image, Finset.mem_coe,
-      Finset.mem_filter, Finset.mem_univ, true_and, Function.Embedding.coe_subtype]
-    constructor
-    · rintro ⟨h, hp⟩
-      exact ⟨⟨y, (Set.Finite.mem_toFinset _).mpr h⟩, hp, rfl⟩
-    · rintro ⟨⟨y', hy'⟩, hp, rfl⟩
-      exact ⟨_, hp⟩
-  rw [hset, Set.ncard_coe_finset, Finset.card_map]
-
-theorem card_filter_toFinset_eq_ncard' {Y : Type*} {s : Set Y} (hs : s.Finite)
-    (p : Y → Prop) [DecidablePred p] :
-    ((Finset.univ : Finset hs.toFinset).filter (fun j => p j.1)).card =
-      {y | y ∈ s ∧ p y}.ncard := by
-  have h := card_filter_toFinset_eq_ncard hs (fun y _ => p y)
-  have hset : {y | ∃ _ : y ∈ s, p y} = {y | y ∈ s ∧ p y} := by
-    ext y
-    simp only [Set.mem_ofPred_eq, exists_prop]
-  rw [hset] at h
-  exact h
-
-end Card
 
 section Listed
 
@@ -131,18 +100,18 @@ theorem tcpListed_card
     Subtype.ext ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
   have hcSc : (Sc.card : ℝ) = {j | j ∈ L.circle.centres ∧
       (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSc, card_filter_toFinset_eq_ncard' L.circle.finite_centres
+    rw [hSc, Set.Finite.card_filter_toFinset_eq_ncard_pred L.circle.finite_centres
       (fun j => (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSs : (Ss.card : ℝ) = {j | j ∈ L.slim.centres ∧
       (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSs, card_filter_toFinset_eq_ncard' L.slim.finite_centres
+    rw [hSs, Set.Finite.card_filter_toFinset_eq_ncard_pred L.slim.finite_centres
       (fun j => (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSe : ((tcpListedEdges L i).card : ℝ) = {j | j ∈ L.edge.centres ∧
       (tsupport (L.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [tcpListedEdges, card_filter_toFinset_eq_ncard' L.edge.finite_centres
+    rw [tcpListedEdges, Set.Finite.card_filter_toFinset_eq_ncard_pred L.edge.finite_centres
       (fun j => (tsupport (L.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSz : (Sz.card : ℝ) = (zeroMeetingList Z i 10).ncard := by
-    rw [hSz, card_filter_toFinset_eq_ncard Z.finite_centres
+    rw [hSz, Set.Finite.card_filter_toFinset_eq_ncard Z.finite_centres
       (fun k hk => (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty)]
     rfl

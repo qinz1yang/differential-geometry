@@ -114,18 +114,18 @@ theorem card_listedBlockTags_add_card_listedEdgeTags_le
     Subtype.ext ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
   have hcSc : (Sc.card : ℝ) = {j | j ∈ L.circle.centres ∧
       (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSc, card_filter_toFinset_eq_ncard' L.circle.finite_centres
+    rw [hSc, Set.Finite.card_filter_toFinset_eq_ncard_pred L.circle.finite_centres
       (fun j => (tsupport (L.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSs : (Ss.card : ℝ) = {j | j ∈ L.slim.centres ∧
       (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [hSs, card_filter_toFinset_eq_ncard' L.slim.finite_centres
+    rw [hSs, Set.Finite.card_filter_toFinset_eq_ncard_pred L.slim.finite_centres
       (fun j => (tsupport (L.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSe : ((listedEdgeTags L i).card : ℝ) = {j | j ∈ L.edgeB.centres ∧
       (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty}.ncard := by
-    rw [listedEdgeTags, card_filter_toFinset_eq_ncard' L.edgeB.finite_centres
+    rw [listedEdgeTags, Set.Finite.card_filter_toFinset_eq_ncard_pred L.edgeB.finite_centres
       (fun j => (tsupport (L.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty)]
   have hcSz : (Sz.card : ℝ) = (zeroMeetingListOn Z i 10).ncard := by
-    rw [hSz, card_filter_toFinset_eq_ncard Z.finite_centres
+    rw [hSz, Set.Finite.card_filter_toFinset_eq_ncard Z.finite_centres
       (fun k hk => (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((Z.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty)]
     rfl

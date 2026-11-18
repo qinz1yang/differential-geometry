@@ -41,7 +41,7 @@ theorem fderiv_sgpFullGraph_own (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a z : ℝ) :
     fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a z (.inr (.inl i)) =
       sgpBlockEmbed (WithLp.toLp 2 (z, (0 : ℝ))) := by
-  have hfd := fderiv_orthogonalBlocks_apply_component (sgpFullTag L Z i sgn c zsgn zc) (a := a)
+  have hfd := fderiv_orthogonalBlocks_real_apply (sgpFullTag L Z i sgn c zsgn zc) (a := a)
     (fun t => (contDiff_sgpFullTag L Z i sgn c zsgn zc t).differentiable (by simp) _) z
     (.inr (.inl i))
   change fderiv ℝ (orthogonalBlocks (sgpFullTag L Z i sgn c zsgn zc)) a z (.inr (.inl i)) = _

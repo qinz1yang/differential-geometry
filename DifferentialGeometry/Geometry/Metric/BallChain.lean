@@ -5,6 +5,8 @@ public import Mathlib.Topology.MetricSpace.Basic
 public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
 
 @[expose] public section
 
@@ -295,5 +297,62 @@ theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain_restrictOpen
     exact riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
       g U (pU k) w (by simpa only [hpU k hk] using hU k hk) hamb
   simpa only [hpU0] using hmain k hk w hwU
+
+
+namespace BallChain
+
+theorem riemannianEDistOf_le_sum_range_of_chain {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (g : SmoothRiemannianMetric I M) {p : ℕ → M} {r : ℕ → Real}
+    (hchain : ∀ k : ℕ, riemannianEDistOf (I := I) g (p k) (p (k + 1)) ≤
+      ENNReal.ofReal (r k)) :
+    ∀ n : ℕ, riemannianEDistOf (I := I) g (p 0) (p n) ≤
+      ∑ k ∈ Finset.range n, ENNReal.ofReal (r k) := by
+  intro n
+  induction n with
+  | zero => simp [riemannianEDistOf_self]
+  | succ n ih =>
+    calc riemannianEDistOf (I := I) g (p 0) (p (n + 1))
+        ≤ riemannianEDistOf (I := I) g (p 0) (p n) +
+            riemannianEDistOf (I := I) g (p n) (p (n + 1)) :=
+          riemannianEDistOf_triangle (I := I) g (p 0) (p n) (p (n + 1))
+      _ ≤ (∑ k ∈ Finset.range n, ENNReal.ofReal (r k)) + ENNReal.ofReal (r n) :=
+          add_le_add ih (hchain n)
+      _ = ∑ k ∈ Finset.range (n + 1), ENNReal.ofReal (r k) := by
+          rw [Finset.sum_range_succ]
+
+theorem riemannianEDistOf_lt_geomSeries_of_chain {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (g : SmoothRiemannianMetric I M) {p : ℕ → M} {Q D : Real} (hD : 1 < D) (hQ : 0 < Q)
+    (hchain : ∀ k : ℕ, riemannianEDistOf (I := I) g (p k) (p (k + 1)) ≤
+      ENNReal.ofReal (1 / Real.sqrt (D ^ k * Q))) :
+    ∀ n : ℕ, riemannianEDistOf (I := I) g (p 0) (p n) <
+      ENNReal.ofReal (1 / Real.sqrt Q * (1 - 1 / Real.sqrt D)⁻¹) := by
+  have hDpos : 0 < D := lt_trans zero_lt_one hD
+  have htermpos : ∀ k : ℕ, 0 ≤ 1 / Real.sqrt (D ^ k * Q) := by
+    intro k
+    rw [one_div]
+    exact (inv_pos.2 (Real.sqrt_pos.2 (mul_pos (pow_pos hDpos k) hQ))).le
+  have hgeom : 0 < 1 / Real.sqrt Q * (1 - 1 / Real.sqrt D)⁻¹ := by
+    have h1 : 0 < 1 / Real.sqrt Q := by
+      rw [one_div]
+      exact inv_pos.2 (Real.sqrt_pos.2 hQ)
+    have h2 : 0 < 1 - 1 / Real.sqrt D := by
+      have hlt : 1 / Real.sqrt D < 1 := by
+        rw [one_div, inv_lt_one₀ (Real.sqrt_pos.2 hDpos)]
+        simpa [Real.sqrt_one] using
+          Real.sqrt_lt_sqrt (by norm_num : (0 : Real) ≤ 1) hD
+      linarith
+    exact mul_pos h1 (inv_pos.2 h2)
+  intro n
+  refine lt_of_le_of_lt
+    (riemannianEDistOf_le_sum_range_of_chain (I := I) g hchain n) ?_
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun k _ => htermpos k)]
+  exact (ENNReal.ofReal_lt_ofReal_iff hgeom).2
+    (DifferentialGeometry.Analysis.Calculus.Sequences.sum_range_one_div_sqrt_mul_lt hD hQ n)
+
+end BallChain
 
 end DifferentialGeometry.Geometry.Metric

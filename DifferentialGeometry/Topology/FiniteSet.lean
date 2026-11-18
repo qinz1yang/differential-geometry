@@ -27,5 +27,35 @@ theorem ncard_subtype_le_of_imp {Y : Type*} {S : Set Y} (hS : S.Finite) {p : Y �
   have hiS := (Set.Finite.mem_toFinset _).mp i.2
   exact ⟨hiS, hpq i.1 hiS hi⟩
 
+
+theorem card_filter_toFinset_eq_ncard {Y : Type*} {s : Set Y} (hs : s.Finite)
+    (p : (y : Y) → y ∈ s → Prop) [∀ y h, Decidable (p y h)] :
+    ((Finset.univ : Finset hs.toFinset).filter
+        (fun j => p j.1 ((Set.Finite.mem_toFinset _).mp j.2))).card =
+      {y | ∃ h : y ∈ s, p y h}.ncard := by
+  have hset : {y | ∃ h : y ∈ s, p y h} = ↑(((Finset.univ : Finset hs.toFinset).filter
+      (fun j => p j.1 ((Set.Finite.mem_toFinset _).mp j.2))).map
+        (Function.Embedding.subtype _)) := by
+    ext y
+    simp only [Set.mem_ofPred_eq, Finset.coe_map, Set.mem_image, Finset.mem_coe,
+      Finset.mem_filter, Finset.mem_univ, true_and, Function.Embedding.coe_subtype]
+    constructor
+    · rintro ⟨h, hp⟩
+      exact ⟨⟨y, (Set.Finite.mem_toFinset _).mpr h⟩, hp, rfl⟩
+    · rintro ⟨⟨y', hy'⟩, hp, rfl⟩
+      exact ⟨_, hp⟩
+  rw [hset, Set.ncard_coe_finset, Finset.card_map]
+
+theorem card_filter_toFinset_eq_ncard_pred {Y : Type*} {s : Set Y} (hs : s.Finite)
+    (p : Y → Prop) [DecidablePred p] :
+    ((Finset.univ : Finset hs.toFinset).filter (fun j => p j.1)).card =
+      {y | y ∈ s ∧ p y}.ncard := by
+  have h := card_filter_toFinset_eq_ncard hs (fun y _ => p y)
+  have hset : {y | ∃ _ : y ∈ s, p y} = {y | y ∈ s ∧ p y} := by
+    ext y
+    simp only [Set.mem_ofPred_eq, exists_prop]
+  rw [hset] at h
+  exact h
+
 end Finite
 end Set

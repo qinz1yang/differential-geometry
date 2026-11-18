@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicScalarComparison
 public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
+public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
@@ -22,60 +23,6 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-section Chain
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem riemannianEDistOf_le_sum_range_of_chain (g : SmoothRiemannianMetric I M) {p : ℕ → M}
-    {r : ℕ → Real}
-    (hchain : ∀ k : ℕ, riemannianEDistOf (I := I) g (p k) (p (k + 1)) ≤
-      ENNReal.ofReal (r k)) :
-    ∀ n : ℕ, riemannianEDistOf (I := I) g (p 0) (p n) ≤
-      ∑ k ∈ Finset.range n, ENNReal.ofReal (r k) := by
-  intro n
-  induction n with
-  | zero => simp [riemannianEDistOf_self]
-  | succ n ih =>
-    calc riemannianEDistOf (I := I) g (p 0) (p (n + 1))
-        ≤ riemannianEDistOf (I := I) g (p 0) (p n) +
-            riemannianEDistOf (I := I) g (p n) (p (n + 1)) :=
-          riemannianEDistOf_triangle (I := I) g (p 0) (p n) (p (n + 1))
-      _ ≤ (∑ k ∈ Finset.range n, ENNReal.ofReal (r k)) + ENNReal.ofReal (r n) :=
-          add_le_add ih (hchain n)
-      _ = ∑ k ∈ Finset.range (n + 1), ENNReal.ofReal (r k) := by
-          rw [Finset.sum_range_succ]
-
-theorem riemannianEDistOf_lt_geomSeries_of_chain (g : SmoothRiemannianMetric I M)
-    {p : ℕ → M} {Q D : Real} (hD : 1 < D) (hQ : 0 < Q)
-    (hchain : ∀ k : ℕ, riemannianEDistOf (I := I) g (p k) (p (k + 1)) ≤
-      ENNReal.ofReal (1 / Real.sqrt (D ^ k * Q))) :
-    ∀ n : ℕ, riemannianEDistOf (I := I) g (p 0) (p n) <
-      ENNReal.ofReal (1 / Real.sqrt Q * (1 - 1 / Real.sqrt D)⁻¹) := by
-  have hDpos : 0 < D := lt_trans zero_lt_one hD
-  have htermpos : ∀ k : ℕ, 0 ≤ 1 / Real.sqrt (D ^ k * Q) := by
-    intro k
-    rw [one_div]
-    exact (inv_pos.2 (Real.sqrt_pos.2 (mul_pos (pow_pos hDpos k) hQ))).le
-  have hgeom : 0 < 1 / Real.sqrt Q * (1 - 1 / Real.sqrt D)⁻¹ := by
-    have h1 : 0 < 1 / Real.sqrt Q := by
-      rw [one_div]
-      exact inv_pos.2 (Real.sqrt_pos.2 hQ)
-    have h2 : 0 < 1 - 1 / Real.sqrt D := by
-      have hlt : 1 / Real.sqrt D < 1 := by
-        rw [one_div, inv_lt_one₀ (Real.sqrt_pos.2 hDpos)]
-        simpa [Real.sqrt_one] using
-          Real.sqrt_lt_sqrt (by norm_num : (0 : Real) ≤ 1) hD
-      linarith
-    exact mul_pos h1 (inv_pos.2 h2)
-  intro n
-  refine lt_of_le_of_lt
-    (riemannianEDistOf_le_sum_range_of_chain (I := I) g hchain n) ?_
-  rw [← ENNReal.ofReal_sum_of_nonneg (fun k _ => htermpos k)]
-  exact (ENNReal.ofReal_lt_ofReal_iff hgeom).2 (DifferentialGeometry.Analysis.Calculus.Sequences.sum_range_one_div_sqrt_mul_lt hD hQ n)
-
-end Chain
 
 end DifferentialGeometry.Geometry.Neck
 
@@ -151,7 +98,7 @@ theorem riemannianEDistOf_lt_geomSeries_of_modelCurvatureBound_chain {kappa : Re
   intro eps heps hle sigma hsigma Phi hPhi X i t ht x hx p hp0 hchain n
   have hQpos : 0 < (X.term i).S.scalar t x := lt_of_lt_of_le (by norm_num) hx
   have hD1 : (1 : Real) < max D₀ 2 := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
-  have hmain := riemannianEDistOf_lt_geomSeries_of_chain (I := Topology.Manifold.ThreeSpaceModel)
+  have hmain := DifferentialGeometry.Geometry.Metric.BallChain.riemannianEDistOf_lt_geomSeries_of_chain (I := Topology.Manifold.ThreeSpaceModel)
     ((X.term i).S.base.metric t) (p := p) (Q := (X.term i).S.scalar t x)
     (D := max D₀ 2) hD1 hQpos hchain n
   rwa [hp0] at hmain

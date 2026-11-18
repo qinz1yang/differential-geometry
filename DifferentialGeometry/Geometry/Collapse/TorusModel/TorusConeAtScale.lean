@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusBallChart
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallChart
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
@@ -121,13 +121,13 @@ theorem torAtSmall (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ
       have : 0 ≤ ((1 / 60 : ℝ) ^ 2 * ((s * r)⁻¹) ^ 2) := by positivity
       linarith)
   obtain ⟨pt, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p
-  obtain ⟨φ⟩ := klSmall Λ hf0 hf (DifferentialGeometry.FlatTorus.torPi Λ pt) hsr0 hδ hδ1 hsr
+  obtain ⟨φ⟩ := DifferentialGeometry.FlatTorus.nonempty_kleinerLottApprox_smallBall Λ hf0 hf (DifferentialGeometry.FlatTorus.torPi Λ pt) hsr0 hδ hδ1 hsr
   have hF := exists_buffered_radial_cutoff_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr0 φ (RadialConeData.ofInnerProductSpace E3) hbuf hε hε1 hδ2 he he1
   have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (DifferentialGeometry.FlatTorus.Tor Λ) E3 ∞,
       Ψ.source = Metric.ball (DifferentialGeometry.FlatTorus.torPi Λ pt) (ρ' * (s * r)) ∧ Ψ.target = univ := by
     intro ρ' hρ'
-    refine exists_ballDiffeo Λ hf0 hf pt (mul_pos (by linarith [hρ'.1]) hsr0) ?_
+    refine DifferentialGeometry.FlatTorus.exists_ball_partialDiffeomorph Λ hf0 hf pt (mul_pos (by linarith [hρ'.1]) hsr0) ?_
     nlinarith [hρ'.2]
   have : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   unfold radialConeWitnessAt

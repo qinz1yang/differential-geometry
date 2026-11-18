@@ -139,6 +139,25 @@ theorem fderiv_orthogonalBlocks_apply [Finite κ] {φ : ∀ t, E → W t}
   rw [h.fderiv]
   rfl
 
+
+theorem fderiv_orthogonalBlocks_real_apply {κ : Type*} [Finite κ] {W : κ → Type*}
+    [∀ t, NormedAddCommGroup (W t)] [∀ t, InnerProductSpace ℝ (W t)] (f : ∀ t, ℝ → W t)
+    {a : ℝ} (hf : ∀ t, DifferentiableAt ℝ (f t) a) (h : ℝ) (t : κ) :
+    fderiv ℝ (orthogonalBlocks f) a h t = fderiv ℝ (f t) a h := by
+  have : Fintype κ := Fintype.ofFinite κ
+  have hW : DifferentiableAt ℝ (orthogonalBlocks f) a := by
+    have hfun : orthogonalBlocks f =
+        (PiLp.continuousLinearEquiv 2 ℝ W).symm ∘ fun y i => f i y := rfl
+    rw [hfun]
+    exact (PiLp.continuousLinearEquiv 2 ℝ W).symm.differentiableAt.comp a
+      (differentiableAt_pi.mpr hf)
+  let P : PiLp 2 W →L[ℝ] W t :=
+    (ContinuousLinearMap.proj t).comp (PiLp.continuousLinearEquiv 2 ℝ W).toContinuousLinearMap
+  have hD : fderiv ℝ (f t) a = P.comp (fderiv ℝ (orthogonalBlocks f) a) :=
+    (P.hasFDerivAt.comp a hW.hasFDerivAt).fderiv
+  rw [hD]
+  rfl
+
 theorem orthogonalBlocks_approximation_le {G : M → PiLp 2 W} {x : M}
     (hG : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) G x) {φ : ∀ t, Ep → W t}
     (hφ : ∀ t, Differentiable ℝ (φ t)) (η : M → Ep) (R : ℝ) (A : Finset κ) {b : ℝ}

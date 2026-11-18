@@ -20499,6 +20499,7 @@ public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
 public import DifferentialGeometry.Geometry.Metric.FirstVariation
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallChart
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallVolume
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.CircleCentres
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature

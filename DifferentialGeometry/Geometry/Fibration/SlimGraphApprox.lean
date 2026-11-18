@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
@@ -27,34 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 section Kernel
-
-theorem fderiv_orthogonalBlocks_apply_component {ι : Type*} [Finite ι] {F : ι → Type*}
-    [∀ t, NormedAddCommGroup (F t)] [∀ t, InnerProductSpace ℝ (F t)] (f : ∀ t, ℝ → F t)
-    {a : ℝ} (hf : ∀ t, DifferentiableAt ℝ (f t) a) (h : ℝ) (t : ι) :
-    fderiv ℝ (orthogonalBlocks f) a h t = fderiv ℝ (f t) a h := by
-  have : Fintype ι := Fintype.ofFinite ι
-  have hW : DifferentiableAt ℝ (orthogonalBlocks f) a := by
-    have hfun : orthogonalBlocks f =
-        (PiLp.continuousLinearEquiv 2 ℝ F).symm ∘ fun y i => f i y := rfl
-    rw [hfun]
-    exact (PiLp.continuousLinearEquiv 2 ℝ F).symm.differentiableAt.comp a
-      (differentiableAt_pi.mpr hf)
-  let P : PiLp 2 F →L[ℝ] F t :=
-    (ContinuousLinearMap.proj t).comp (PiLp.continuousLinearEquiv 2 ℝ F).toContinuousLinearMap
-  have hD : fderiv ℝ (f t) a = P.comp (fderiv ℝ (orthogonalBlocks f) a) :=
-    (P.hasFDerivAt.comp a hW.hasFDerivAt).fderiv
-  rw [hD]
-  rfl
-
-theorem fderiv_affine_comp_apply_real {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {W : ℝ → E} {σ c a : ℝ} (hW : DifferentiableAt ℝ W (σ * a + c)) (h : ℝ) :
-    fderiv ℝ (fun y => W (σ * y + c)) a h = fderiv ℝ W (σ * a + c) (σ * h) := by
-  have haff : HasFDerivAt (fun y : ℝ => σ * y + c) (σ • ContinuousLinearMap.id ℝ ℝ) a :=
-    ((hasFDerivAt_id a).const_smul σ).add_const c
-  have hD := (hW.hasFDerivAt.comp a haff).fderiv
-  change fderiv ℝ (W ∘ fun y : ℝ => σ * y + c) a h = _
-  rw [hD, ContinuousLinearMap.comp_apply, smul_apply,
-    ContinuousLinearMap.id_apply, smul_eq_mul]
 
 variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
@@ -622,7 +596,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
       simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
-      rw [fderiv_affine_comp_apply_real (hWd _)] at hd
+      rw [DifferentialGeometry.Analysis.fderiv_real_affine_comp_apply (hWd _)] at hd
       rw [hmodel, hd]
       by_cases hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)
       · obtain ⟨hv, hder⟩ := hslim j.1 hjl hxj
@@ -670,7 +644,7 @@ theorem tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ <
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
       simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
-      rw [fderiv_affine_comp_apply_real (hWd _)] at hd
+      rw [DifferentialGeometry.Analysis.fderiv_real_affine_comp_apply (hWd _)] at hd
       rw [hmodel, hd]
       exact blockMap_zeroModelBlock_approximation Q Z i k hs0 hrad hθ1 w hν hv hder (hdv _ (hzsgn k.1))
     · have hx :
@@ -732,7 +706,7 @@ theorem approx (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 /
     exact (htag t).1
   · refine norm_le_of_tagWeight Q.toLocalChartFamily Z i _ (fun t => ?_) huniq le_rfl
     have hcomp := mvfderiv_cgpProjMap_slim_zero_apply Q.toLocalChartFamily Z hΔ0 he x w t
-    have hfd := fderiv_orthogonalBlocks_apply_component
+    have hfd := DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_real_apply
       (sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc)
       (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
       (fun t => (contDiff_sgpFullTag Q.toLocalChartFamily Z i sgn c zsgn zc t).differentiable

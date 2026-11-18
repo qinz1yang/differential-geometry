@@ -545,7 +545,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
       simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
-      rw [fderiv_affine_comp_apply_real (hWd _)] at hd
+      rw [fderiv_real_affine_comp_apply (hWd _)] at hd
       rw [hmodel, hd]
       by_cases hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)
       · obtain ⟨hv, hder⟩ := hslim j.1 hjl hxj
@@ -594,7 +594,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
       simp only [LinearIsometry.coe_toContinuousLinearMap] at hd
-      rw [fderiv_affine_comp_apply_real (hWd _)] at hd
+      rw [fderiv_real_affine_comp_apply (hWd _)] at hd
       rw [hmodel, hd]
       exact slim_graph_approx_zero_tag Q Z i k hs0 hrad hθ1 w hν hv hder (hdv _ (hzsgn k.1))
     · have hx :
@@ -656,7 +656,7 @@ theorem graph_approximation (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * 
     exact (htag t).1
   · refine norm_le_of_active_block_weight Q Z i _ (fun t => ?_) huniq le_rfl
     have hcomp := mvfderiv_stage_projection_apply Q Z hΔ0 he x w t
-    have hfd := fderiv_orthogonalBlocks_apply_component
+    have hfd := fderiv_orthogonalBlocks_real_apply
       (fullTag Q Z i sgn c zsgn zc)
       (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
       (fun t => (cont_diff_slim_full_tag Q Z i sgn c zsgn zc t).differentiable

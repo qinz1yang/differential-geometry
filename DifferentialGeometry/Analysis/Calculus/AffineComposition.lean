@@ -238,6 +238,17 @@ theorem iteratedFDeriv_affine_comp_le {F : Type*} [NormedAddCommGroup F] [Normed
   · rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
     simpa using hb2
 
+
+theorem fderiv_real_affine_comp_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {W : ℝ → E} {σ c a : ℝ} (hW : DifferentiableAt ℝ W (σ * a + c)) (h : ℝ) :
+    fderiv ℝ (fun y => W (σ * y + c)) a h = fderiv ℝ W (σ * a + c) (σ * h) := by
+  have haff : HasFDerivAt (fun y : ℝ => σ * y + c) (σ • ContinuousLinearMap.id ℝ ℝ) a :=
+    ((hasFDerivAt_id a).const_smul σ).add_const c
+  have hD := (hW.hasFDerivAt.comp a haff).fderiv
+  change fderiv ℝ (W ∘ fun y : ℝ => σ * y + c) a h = _
+  rw [hD, ContinuousLinearMap.comp_apply, smul_apply,
+    ContinuousLinearMap.id_apply, smul_eq_mul]
+
 theorem norm_fderiv_affine_comp_le {E F' G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedAddCommGroup G] [NormedSpace ℝ G]
     {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ} (hB : 0 ≤ B)
