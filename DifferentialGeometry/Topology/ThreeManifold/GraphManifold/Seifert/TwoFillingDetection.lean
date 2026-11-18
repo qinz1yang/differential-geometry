@@ -14,6 +14,7 @@ public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 import all DifferentialGeometry.Topology.VanKampen.SeamGluing
 
 @[expose] public section
@@ -427,11 +428,6 @@ def pantsStripBot : ↥(pantsLeft ∩ pantsRight) :=
   ⟨pantsBot, show (-(3 * Complex.I)).re < 1 / 2 by simp,
     show -(1 / 2) < (-(3 * Complex.I)).re by simp⟩
 
-theorem re_mul_exp_mul_I (c : ℂ) (θ : ℝ) :
-    (c * Complex.exp (θ * Complex.I)).re = c.re * Real.cos θ - c.im * Real.sin θ := by
-  rw [Complex.exp_mul_I]
-  simp [Complex.mul_re, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
-
 def pantsArcValue (c : ℂ) (s : I) : ℂ := c * Complex.exp ((Real.pi * s : ℝ) * Complex.I)
 
 theorem continuous_pantsArcValue (c : ℂ) : Continuous (pantsArcValue c) := by
@@ -439,17 +435,17 @@ theorem continuous_pantsArcValue (c : ℂ) : Continuous (pantsArcValue c) := by
   fun_prop
 
 theorem norm_pantsArcValue (c : ℂ) (s : I) : ‖pantsArcValue c s‖ = ‖c‖ :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph _ _
+  Complex.norm_mul_exp_I _ _
 
 theorem re_pantsArcValue_top (s : I) : (pantsArcValue (3 * Complex.I) s).re < 1 / 2 := by
-  rw [pantsArcValue, re_mul_exp_mul_I]
+  rw [pantsArcValue, DifferentialGeometry.Analysis.re_mul_exp_mul_I]
   have := DifferentialGeometry.Topology.sin_mul_pi_nonneg s
   simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im]
   norm_num
   linarith
 
 theorem re_pantsArcValue_bot (s : I) : -(1 / 2) < (pantsArcValue (-(3 * Complex.I)) s).re := by
-  rw [pantsArcValue, re_mul_exp_mul_I]
+  rw [pantsArcValue, DifferentialGeometry.Analysis.re_mul_exp_mul_I]
   have := DifferentialGeometry.Topology.sin_mul_pi_nonneg s
   simp only [Complex.neg_re, Complex.neg_im, Complex.mul_re, Complex.mul_im, Complex.I_re,
     Complex.I_im]

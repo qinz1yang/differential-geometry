@@ -85,7 +85,7 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   refine ⟨_, ?_, h'⟩
   have hτ0' := coneStep_nonneg a b ϖ
   have hτ1' := coneStep_le_one a b ϖ
-  have hτ' := deriv_coneStep_nonneg hab ϖ
+  have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hc1 := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0.le hϖ1.le
@@ -136,7 +136,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   refine ⟨_, ?_, h'⟩
   have hτ0' := coneStep_nonneg a b ϖ
   have hτ1' := coneStep_le_one a b ϖ
-  have hτ' := deriv_coneStep_nonneg hab ϖ
+  have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hc1 := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have h1 : deriv (timeCutoff a b) ϖ * ((3 - compactProfileSlope * canonForm τ ϖ) -
@@ -146,7 +146,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
       apply mul_nonpos_of_nonneg_of_nonpos hτ'
       unfold compactProfileSlope
       linarith [hc1.1]
-    · rw [deriv_coneStep_eq_zero_of_lt hab hdb, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hdb, zero_mul]
   have h2 : 0 < (p : ℝ) * ϖ ^ (p - 1) / 2 := by positivity
   have h3 : 0 < compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2) := by
     have : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
@@ -288,7 +288,7 @@ theorem hasDerivAt_lensCoord_hcircOne {z : ℂ} (hz : ‖z‖ < 1) :
       Complex.normSq_eq_norm_sq (exp _), _root_.Complex.norm_exp_ofReal_mul_I]
     ring
   rw [e]
-  exact (((hasDerivAt_im_rot_circle _ _).const_mul 2).div_const _).neg
+  exact (((Complex.hasDerivAt_im_mul_rot _ _).const_mul 2).div_const _).neg
 
 theorem hasDerivAt_lensCoord_hcircTwo {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt (fun t => lensCoord σ (hcirc σ.vertexTwo z t))
@@ -300,7 +300,7 @@ theorem hasDerivAt_lensCoord_hcircTwo {z : ℂ} (hz : ‖z‖ < 1) :
       _root_.Complex.norm_exp_ofReal_mul_I]
     ring
   rw [e]
-  have := ((hasDerivAt_im_rot_circle 1 (σ.rotTwo z)).const_mul 2).div_const
+  have := ((Complex.hasDerivAt_im_mul_rot 1 (σ.rotTwo z)).const_mul 2).div_const
     (1 - normSq (σ.rotTwo z))
   rwa [one_mul] at this
 
@@ -919,13 +919,13 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
   rcases hside with ⟨h0', h1'⟩ | hh | hh
-  · apply mul_nonneg (deriv_coneStep_nonneg hwlt _)
+  · apply mul_nonneg (Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hwlt _)
     have := CompactShape.θ₃_pos σ
     have e : σ.wallSide 0 z * c₁ - -σ.wallSide 1 z * c₀ =
         σ.wallSide 0 z * c₁ + σ.wallSide 1 z * c₀ := by ring
     rw [e]
     positivity
-  · rw [deriv_coneStep_eq_zero_of_lt hwlt hh, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hwlt hh, zero_mul]
   · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt hh, zero_mul]
 
 theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
@@ -960,7 +960,7 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
           (fun t => nuThree σ w δ (hcirc 0 z t)) *
           (fun t => angleOneAtThree σ (hcirc 0 z t))) := by
       funext t
-      have : ‖hcirc 0 z t‖ = ‖z‖ := by rw [hcirc_zero_left, norm_mul_exp_I_sph]
+      have : ‖hcirc 0 z t‖ = ‖z‖ := by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
       simp only [angleCornerThree, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, this, hτ₀]
     rw [e]
     convert hh using 1
@@ -1009,7 +1009,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
   have hΘd : DifferentiableAt ℝ (angleCornerThree σ a b w δ) z :=
     (contDiffAt_angleCornerThree h a b w δ hz1 hz0 hψ hpos1 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
-    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
+    Eventually.of_forall fun t => by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
   have hm0 : diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz hm0

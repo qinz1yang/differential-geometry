@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.Deriv.Mobius
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
@@ -20,13 +21,6 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-theorem hasDerivAt_im_rot_circle (c φ : ℂ) :
-    HasDerivAt (fun t : ℝ => (c * (φ * exp ((t : ℂ) * I))).im) (c * φ).re 0 := by
-  have h := hasDerivAt_im_curve_sph ((hasDerivAt_rot_sph φ).const_mul c)
-  refine h.congr_deriv ?_
-  simp [mul_im, I_re, I_im, mul_re]
-  ring
 
 theorem hcirc_zero_left (z : ℂ) (t : ℝ) : hcirc 0 z t = z * exp ((t : ℂ) * I) := by
   simp [hcirc, mobInv, Complex.diskMoebius]
@@ -236,7 +230,7 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ domOneThree σ)
       funext t
       rw [hcirc_zero_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
     rw [e]
-    exact (hasDerivAt_im_rot_circle _ z).neg
+    exact (Complex.hasDerivAt_im_mul_rot _ z).neg
   have h' := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve (a := 0) (b := 3 / 2)
     (by norm_num) (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) (A := modThree σ)
     (B := modOne σ) (W := σ.wallSide 1) (P := cofBridgeOne σ) hA0
@@ -300,7 +294,7 @@ theorem exists_hasDerivAt_angleZeroAtThree {z : ℂ} (hz : z ∈ domZeroThree σ
       rw [hcirc_zero_left, one_mul]
       rfl
     rw [e]
-    have := hasDerivAt_im_rot_circle 1 z
+    have := Complex.hasDerivAt_im_mul_rot 1 z
     rwa [one_mul] at this
   have h' := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := 0) (b := -(3 / 2))
     (by norm_num) (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1)
@@ -367,7 +361,7 @@ theorem exists_hasDerivAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ domOneTwo σ)
       funext t
       rw [sideTwo, rotTwo_hcirc h hz1, one_mul]
     rw [e]
-    have := hasDerivAt_im_rot_circle 1 (σ.rotTwo z)
+    have := Complex.hasDerivAt_im_mul_rot 1 (σ.rotTwo z)
     rwa [one_mul] at this
   have h' := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve (a := -(3 / 2)) (b := 3 / 2)
     (by norm_num) (hasDerivAt_hcirc hv2 hz1) (hcirc_zero hv2 hz1)
@@ -519,7 +513,7 @@ theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ domOneThree σ)
       funext t
       rw [rotOne_hcirc h hz1, one_mul]
     rw [e]
-    have := hasDerivAt_im_rot_circle 1 (σ.rotOne z)
+    have := Complex.hasDerivAt_im_mul_rot 1 (σ.rotOne z)
     rwa [one_mul] at this
   have hPc : ContDiffAt ℝ ∞ (fun u => cofBridgeOne σ u * gOne σ u ^ 2) z :=
     (contDiffAt_cofBridgeOne h hz).mul ((contDiffAt_gOne z).pow 2)
@@ -591,7 +585,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ domZeroThree σ)
       funext t
       rw [rotTwo_hcirc h hz1]
     rw [e]
-    exact (hasDerivAt_im_rot_circle _ _).neg
+    exact (Complex.hasDerivAt_im_mul_rot _ _).neg
   have hPc : ContDiffAt ℝ ∞ (fun u => cofBridgeZero σ u * gZero σ u ^ 2) z :=
     (contDiffAt_cofBridgeZero h hz).mul ((contDiffAt_gZero z).pow 2)
   have h' := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := -(3 / 2)) (b := 0)
@@ -676,7 +670,7 @@ theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ domOneTwo σ)
       funext t
       rw [rotOne_hcirc h hz1]
     rw [e]
-    exact (hasDerivAt_im_rot_circle _ _).neg
+    exact (Complex.hasDerivAt_im_mul_rot _ _).neg
   have hPc : ContDiffAt ℝ ∞ (fun u => cofBridgeTwo σ u * gTwo σ u ^ 2) z :=
     (contDiffAt_cofBridgeTwo h hz).mul ((contDiffAt_gTwo h hz1).pow 2)
   have h' := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := 3 / 2) (b := -(3 / 2))

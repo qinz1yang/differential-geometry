@@ -266,7 +266,7 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
   have hτ1 : τ₀ ≤ 1 := coneStep_le_one a b (σ.etaOne z)
   have hl0 := coneStep_nonneg φa φb (discAngle (σ.discOne z))
   have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
-  have hl' := deriv_coneStep_nonneg hφ (discAngle (σ.discOne z))
+  have hl' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hφ (discAngle (σ.discOne z))
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hbr : (1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
       Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z)) * d₂ < 0 := by
@@ -449,7 +449,7 @@ theorem cornerConeC_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z 
     (hl : |discAngle (σ.discOne z)| ≤ φa) :
     σ.cornerConeC p a b φa φb (σ.refl 1 z) = conj (σ.cornerConeC p a b φa φb z) := by
   rw [cornerConeC, cornerConeC, σ.angleConeC_refl_one p hφ z hl, σ.etaOne_refl_one, map_add,
-    map_mul, Complex.conj_ofReal, exp_two_pi_sub_mul_I]
+    map_mul, Complex.conj_ofReal, Complex.exp_two_pi_sub_mul_I]
   simp [map_neg, map_div₀, map_ofNat]
 
 theorem angleConeC_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {a b φa φb : ℝ}

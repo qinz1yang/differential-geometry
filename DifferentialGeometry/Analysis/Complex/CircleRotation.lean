@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Analysis.Complex.Isometry
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 @[expose] public section
 
@@ -39,6 +42,11 @@ theorem exp_neg_two_pi_div_nat_pow {p : ℕ} (hp : 0 < p) :
   rw [h]
   exact Complex.exp_int_mul_two_pi_mul_I (-1)
 
+theorem re_mul_exp_mul_I (c : ℂ) (θ : ℝ) :
+    (c * exp (θ * I)).re = c.re * Real.cos θ - c.im * Real.sin θ := by
+  rw [Complex.exp_mul_I]
+  simp [Complex.mul_re, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+
 end DifferentialGeometry.Analysis
 
 namespace Complex
@@ -58,5 +66,29 @@ theorem exp_neg_ofReal_mul_I_eq_conj (θ : ℝ) :
   rw [← Complex.exp_conj]
   congr 1
   simp
+
+theorem exp_two_pi_sub_mul_I (θ : ℝ) :
+    exp (((2 * Real.pi - θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
+  rw [← Complex.exp_conj]
+  have : conj ((θ : ℂ) * I) = -((θ : ℂ) * I) := by simp
+  rw [this, show (((2 * Real.pi - θ : ℝ) : ℂ) * I) = -((θ : ℂ) * I) + 2 * Real.pi * I by
+    push_cast; ring, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+
+theorem norm_mul_exp_I (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = ‖ζ‖ := by
+  rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
+
+theorem hasDerivAt_im_mul_rot (c φ : ℂ) :
+    HasDerivAt (fun t : ℝ => (c * (φ * exp ((t : ℂ) * I))).im) (c * φ).re 0 := by
+  have he : HasDerivAt (fun t : ℝ => exp ((t : ℂ) * I)) I 0 := by
+    have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := Complex.ofRealCLM.hasDerivAt
+    have h2 : HasDerivAt (fun t : ℝ => (t : ℂ) * I) I 0 := by
+      simpa using h1.mul_const I
+    simpa using h2.cexp
+  have h : HasDerivAt (fun t : ℝ => c * (φ * exp ((t : ℂ) * I))) (c * (φ * I)) 0 :=
+    (he.const_mul φ).const_mul c
+  have him := Complex.imCLM.hasFDerivAt.comp_hasDerivAt 0 h
+  refine him.congr_deriv ?_
+  simp [mul_im, I_re, I_im, mul_re]
+  ring
 
 end Complex

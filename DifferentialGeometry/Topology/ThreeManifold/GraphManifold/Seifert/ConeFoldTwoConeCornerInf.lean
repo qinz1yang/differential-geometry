@@ -259,7 +259,7 @@ theorem cornerInfC_refl_one {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν 
     σ.cornerInfC ν Y₁ Y₂ (σ.refl 1 z) = conj (σ.cornerInfC ν Y₁ Y₂ z) := by
   rw [cornerInfC, cornerInfC, angleInfC, angleInfC, σ.refl_one_im, hν, hν', angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
 theorem etaTwo_eq_of_cone (hθ : 0 < σ.θ₂) : σ.etaTwo = σ.etaTwoC :=
   funext fun z => by simp [etaTwo, hθ.ne', etaTwoC]

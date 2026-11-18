@@ -106,6 +106,14 @@ theorem deriv_timeCutoff_eq_zero_of_lt {a b : ℝ} (hab : a < b) {t : ℝ} (ht :
   rw [h.deriv_eq]
   simp
 
+theorem deriv_timeCutoff_eq_zero_of_gt {a b : ℝ} (hab : a < b) {t : ℝ} (ht : b < t) :
+    deriv (timeCutoff a b) t = 0 := by
+  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 1 := by
+    filter_upwards [Ioi_mem_nhds ht] with s hs
+    exact timeCutoff_eq_one_of_le hab (le_of_lt hs)
+  rw [h.deriv_eq]
+  simp
+
 theorem timeCutoff_deriv_mul_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
     (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (timeCutoff β β') x * y := by
   rcases h with h | h | h
@@ -136,6 +144,11 @@ theorem backwardTimeCutoff_eq_zero (b : ℝ) {a : ℝ} (hab : a < b) :
 theorem timeCutoffDeriv_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
     0 ≤ timeCutoffDeriv a b t := by
   exact div_nonneg Real.smoothTransition.monotone.deriv_nonneg (sub_pos.mpr hab).le
+
+theorem deriv_timeCutoff_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
+    0 ≤ deriv (timeCutoff a b) t := by
+  rw [(hasDerivAt_timeCutoff a b t).deriv]
+  exact timeCutoffDeriv_nonneg hab t
 
 theorem backwardTimeCutoffDeriv_nonpos {a b : ℝ} (hab : a < b) (t : ℝ) :
     backwardTimeCutoffDeriv a b t ≤ 0 := by

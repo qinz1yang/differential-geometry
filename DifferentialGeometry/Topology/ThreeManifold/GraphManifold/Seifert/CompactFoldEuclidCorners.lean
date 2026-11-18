@@ -54,7 +54,7 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   refine ⟨_, ?_, h'⟩
   have hτ0 := coneStep_nonneg a b d
   have hτ1 := coneStep_le_one a b d
-  have hτ' := deriv_coneStep_nonneg hab d
+  have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab d
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have h1 : 0 ≤ deriv (timeCutoff a b) d *
       (3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀) - d ^ p / 2) := by
@@ -63,7 +63,7 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
       apply mul_nonneg hτ'
       unfold Geometry.Euclidean.EuclidShape.profileSlope
       nlinarith
-    · rw [deriv_coneStep_eq_zero_of_lt hab hdb, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hdb, zero_mul]
   have h2 : 0 < (p : ℝ) * d ^ (p - 1) / 2 := by positivity
   have h3 : (0 : ℝ) < Geometry.Euclidean.EuclidShape.profileSlope := by unfold Geometry.Euclidean.EuclidShape.profileSlope; norm_num
   have := convex_comb_pos hτ0 hτ1 h2 h3
@@ -108,7 +108,7 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   refine ⟨_, ?_, h'⟩
   have hτ0 := coneStep_nonneg a b d
   have hτ1 := coneStep_le_one a b d
-  have hτ' := deriv_coneStep_nonneg hab d
+  have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab d
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have h1 : deriv (timeCutoff a b) d * ((3 - Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀)) -
       (7 / 2 - d ^ p / 2)) ≤ 0 := by
@@ -117,7 +117,7 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
       apply mul_nonpos_of_nonneg_of_nonpos hτ'
       unfold Geometry.Euclidean.EuclidShape.profileSlope
       nlinarith
-    · rw [deriv_coneStep_eq_zero_of_lt hab hdb, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hdb, zero_mul]
   have h2 : 0 < (p : ℝ) * d ^ (p - 1) / 2 := by positivity
   have h3 : (0 : ℝ) < Geometry.Euclidean.EuclidShape.profileSlope := by unfold Geometry.Euclidean.EuclidShape.profileSlope; norm_num
   have := convex_comb_pos hτ0 hτ1 h2 h3
@@ -216,8 +216,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_le
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos {β β' : ℝ} (hβ : β < β') {x y : ℝ}
     (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (timeCutoff β β') x * y ≤ 0 := by
   rcases h with h | h | h
-  · exact mul_nonpos_of_nonneg_of_nonpos (deriv_coneStep_nonneg hβ x) h
-  · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
+  · exact mul_nonpos_of_nonneg_of_nonpos (Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hβ x) h
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hβ h, zero_mul]
   · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDerivAt_angleCornerOne_circ {a b β β' : ℝ} (hβ : β < β')
@@ -683,7 +683,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
   rcases hside with ⟨h0', h1'⟩ | h | h
-  · apply mul_nonneg (deriv_coneStep_nonneg hwlt _)
+  · apply mul_nonneg (Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hwlt _)
     have hn2 : 0 < ‖z - σ.vertexTwo‖ := norm_pos_iff.2 (sub_ne_zero.2 h2)
     have hn1 : 0 < ‖z - σ.vertexOne‖ := norm_pos_iff.2 (sub_ne_zero.2 h1)
     have := σ.θ₃_pos
@@ -695,7 +695,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
           Real.sin σ.θ₂ * σ.wallSide 1 z / ‖z - σ.vertexOne‖ := by ring
     rw [e]
     positivity
-  · rw [deriv_coneStep_eq_zero_of_lt hwlt h, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hwlt h, zero_mul]
   · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt h, zero_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDerivAt_angleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)

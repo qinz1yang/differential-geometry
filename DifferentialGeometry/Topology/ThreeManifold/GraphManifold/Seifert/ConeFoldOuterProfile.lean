@@ -35,17 +35,6 @@ theorem hasDerivAt_coneStep (a b t : ℝ) :
     HasDerivAt (timeCutoff a b) (deriv (timeCutoff a b) t) t :=
   ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).differentiable (by simp) t).hasDerivAt
 
-theorem deriv_coneStep_nonneg (hab : a < b) (t : ℝ) : 0 ≤ deriv (timeCutoff a b) t :=
-  (Analysis.Parabolic.Energy.monotone_timeCutoff hab).deriv_nonneg
-
-theorem deriv_coneStep_eq_zero_of_lt (hab : a < b) {t : ℝ} (ht : b < t) :
-    deriv (timeCutoff a b) t = 0 := by
-  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 1 := by
-    filter_upwards [Ioi_mem_nhds ht] with s hs
-    exact coneStep_eq_one hab (le_of_lt hs)
-  rw [h.deriv_eq]
-  simp
-
 theorem convex_comb_pos {t p q : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) (hp : 0 < p) (hq : 0 < q) :
     0 < (1 - t) * p + t * q := by
   rcases lt_or_eq_of_le h1 with h | h
@@ -133,7 +122,7 @@ theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 �
     (hY : Y₁ < Y₂) (hY₂ : Y₂ < Real.sqrt K) {y : ℝ} (hy : 0 ≤ y) :
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (outerReparam K Y₁ Y₂) D y := by
   have hτ := hasDerivAt_coneStep Y₁ Y₂ y
-  have hτ0 := deriv_coneStep_nonneg hY y
+  have hτ0 := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hY y
   have ht := hasDerivAt_outerTarget K Y₂ hy
   have hd := (((hasDerivAt_const y (1 : ℝ)).sub hτ).mul (hasDerivAt_id' y)).add (hτ.mul ht)
   refine ⟨_, ?_, hd⟩
@@ -147,7 +136,7 @@ theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 �
   have hm : 0 ≤ deriv (timeCutoff Y₁ Y₂) y * (outerTarget K Y₂ y - y) := by
     rcases le_or_gt y Y₂ with h | h
     · exact mul_nonneg hτ0 (by linarith [le_outerTarget hK hY₂0 hY₂ hy h])
-    · rw [deriv_coneStep_eq_zero_of_lt hY h, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hY h, zero_mul]
   simp only [Pi.sub_apply]
   nlinarith
 

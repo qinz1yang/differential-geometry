@@ -131,7 +131,7 @@ theorem cornerInfW_refl_one {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν 
     σ.cornerInfW ν Y₁ Y₂ (σ.refl 1 z) = conj (σ.cornerInfW ν Y₁ Y₂ z) := by
   rw [cornerInfW, cornerInfW, angleInfW, angleInfW, σ.refl_one_im, hν, hν', angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
 theorem blendWeight_nonneg (z : ℂ) : 0 ≤ σ.blendWeight z := coneStep_nonneg _ _ _
 
@@ -204,7 +204,7 @@ theorem exists_hasDerivAt_blendWeight {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.v
   have hs := hasDerivAt_coneStep (-1 / 2) (1 / 2) (σ.blendFn z)
   have hc := hs.comp_of_eq (0 : ℝ) hDd (by simp)
   have hn : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff (-1 / 2) (1 / 2)) (σ.blendFn z) :=
-    deriv_coneStep_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _
+    Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _
   exact ⟨_, mul_nonneg hn hD.le, hc⟩
 
 end ConeShape

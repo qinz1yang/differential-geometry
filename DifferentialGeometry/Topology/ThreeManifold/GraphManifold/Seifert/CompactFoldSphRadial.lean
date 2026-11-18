@@ -78,7 +78,7 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   refine ⟨_, ?_, h'⟩
   have hs0 := coneStep_nonneg a b x
   have hs1 := coneStep_le_one a b x
-  have hs' := deriv_coneStep_nonneg hab x
+  have hs' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab x
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hFg := sphCanonF_ge hτ0 hτ1 hx.le
   have h1 : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff a b) x *
@@ -88,7 +88,7 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
       apply mul_nonneg hs'
       unfold compactProfileSlope
       nlinarith
-    · rw [deriv_coneStep_eq_zero_of_lt hab hxb, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hxb, zero_mul]
   have h2 : 0 < (p : ℝ) * x ^ (p - 1) / 2 := by positivity
   have h3 : 0 < compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2) := by
     unfold compactProfileSlope
@@ -134,7 +134,7 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   refine ⟨_, ?_, h'⟩
   have hs0 := coneStep_nonneg a b x
   have hs1 := coneStep_le_one a b x
-  have hs' := deriv_coneStep_nonneg hab x
+  have hs' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab x
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hFg := sphCanonF_ge hτ0 hτ1 hx.le
   have h1 : deriv (Analysis.Parabolic.Energy.timeCutoff a b) x * ((3 - compactProfileSlope * sphCanonF τ x) -
@@ -144,7 +144,7 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
       apply mul_nonpos_of_nonneg_of_nonpos hs'
       unfold compactProfileSlope
       nlinarith
-    · rw [deriv_coneStep_eq_zero_of_lt hab hxb, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hxb, zero_mul]
   have h2 : 0 < (p : ℝ) * x ^ (p - 1) / 2 := by positivity
   have h3 : 0 < compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2) := by
     unfold compactProfileSlope

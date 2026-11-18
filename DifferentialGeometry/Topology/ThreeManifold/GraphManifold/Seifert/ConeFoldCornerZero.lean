@@ -660,7 +660,7 @@ theorem exists_hasDerivAt_angleHole (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < 
   have h := (hν.mul h₀).add (((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hν).mul h₂)
   refine ⟨_, ?_, h⟩
   simp only [Function.comp_apply, horoCurve_zero, Pi.sub_apply, mul_one]
-  have hn := deriv_coneStep_nonneg hab (horoX z)
+  have hn := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab (horoX z)
   have h0 := coneStep_nonneg a b (horoX z)
   have h1 := coneStep_le_one a b (horoX z)
   have hc : Analysis.Parabolic.Energy.timeCutoff a b (horoX z) * d₀ + (1 - Analysis.Parabolic.Energy.timeCutoff a b (horoX z)) * d₂ < 0 := by
@@ -782,7 +782,7 @@ theorem cornerZero_refl_two (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {z : 
     coneStep_eq_zero hab hX', hγ, e1]
   simp only [zero_mul, sub_zero, one_mul, zero_add, map_add, map_mul, Complex.conj_ofReal,
     map_div₀, map_ofNat]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
 end ConeShape
 

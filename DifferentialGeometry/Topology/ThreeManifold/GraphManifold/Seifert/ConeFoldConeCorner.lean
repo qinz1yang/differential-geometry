@@ -41,7 +41,7 @@ theorem discAngle_mul_exp {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) 
     rw [e, re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
   have him : (w * exp ((t : ℂ) * I)).im = ‖w‖ * Real.sin (discAngle w + t) := by
     rw [e, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-  rw [discAngle, norm_mul_exp_I_sph, hre, him,
+  rw [discAngle, Complex.norm_mul_exp_I, hre, him,
     DifferentialGeometry.Geometry.Euclidean.halfArg_mul_cos_mul_sin hS ht1 ht2]
 
 theorem halfArg_polar_self {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) :
@@ -71,7 +71,7 @@ theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : �
     (hτ.mul hG)
   have hτ0 := coneStep_nonneg a b η
   have hτ1 := coneStep_le_one a b η
-  have hτ' := deriv_coneStep_nonneg hab η
+  have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab η
   have h' : HasDerivAt (coneRadial p a b y₁ K)
       (deriv (Analysis.Parabolic.Energy.timeCutoff a b) η * (coneProfile K η - ϖ ^ p / 2) +
         ((1 - Analysis.Parabolic.Energy.timeCutoff a b η) * ((p : ℝ) * ϖ ^ (p - 1) * (2 * y₁ / (η + y₁) ^ 2) / 2) +
@@ -306,7 +306,7 @@ theorem exists_hasDerivAt_angleCone (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤ p
   have hτ1 : τ₀ ≤ 1 := coneStep_le_one a b (σ.etaOne z)
   have hl0 := coneStep_nonneg φa φb (discAngle (σ.discOne z))
   have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
-  have hl' := deriv_coneStep_nonneg hφ (discAngle (σ.discOne z))
+  have hl' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hφ (discAngle (σ.discOne z))
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hbr : (1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
       Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z)) * d₂ < 0 := by

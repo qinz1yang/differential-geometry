@@ -43,7 +43,7 @@ theorem mob_hcirc (t : ℝ) : Complex.diskMoebius v (hcirc v z t) = Complex.disk
     (one_add_conj_mul_ne_zero hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t))
 
 theorem norm_mob_hcirc (t : ℝ) : ‖Complex.diskMoebius v (hcirc v z t)‖ = ‖Complex.diskMoebius v z‖ := by
-  rw [mob_hcirc hv hz, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
+  rw [mob_hcirc hv hz, Complex.norm_mul_exp_I]
 
 theorem norm_mob_hcirc_other {a : ℂ} (ha : ‖a‖ < 1) (t : ℝ) :
     ‖Complex.diskMoebius a (hcirc v z t)‖ = ‖Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z * exp ((t : ℂ) * I))‖ := by

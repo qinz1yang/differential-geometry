@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 
 @[expose] public section
@@ -13,12 +14,6 @@ open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-
-theorem norm_mul_exp_I_sph (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = ‖ζ‖ := by
-  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
-
 
 def sphCirc (a z : ℂ) (t : ℝ) : ℂ := sphMoebInv a (sphMoeb a z * exp ((t : ℂ) * I))
 
@@ -75,7 +70,7 @@ theorem eventually_sphMoeb_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
 theorem eventually_norm_sphMoeb_sphCirc {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     ∀ᶠ t in 𝓝 (0 : ℝ), ‖sphMoeb a (sphCirc a z t)‖ = ‖sphMoeb a z‖ := by
   filter_upwards [eventually_sphMoeb_sphCirc h] with t ht
-  rw [ht, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
+  rw [ht, Complex.norm_mul_exp_I]
 
 theorem eventually_ne_sphCirc {a z b : ℂ} (h : 1 + conj a * z ≠ 0) (hb : 1 + conj b * z ≠ 0) :
     ∀ᶠ t in 𝓝 (0 : ℝ), 1 + conj b * sphCirc a z t ≠ 0 := by

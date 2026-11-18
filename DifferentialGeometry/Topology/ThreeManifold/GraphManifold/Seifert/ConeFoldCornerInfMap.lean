@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 
@@ -43,7 +44,7 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
     have hl : HasDerivAt (fun t : ℝ => (z + t).re) 1 0 := by
       simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.re
     exact (h.comp_of_eq (0 : ℝ) hl (by simp)).congr_deriv (mul_one _)
-  have hN := deriv_coneStep_nonneg hx z.re
+  have hN := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hx z.re
   have h := (((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hν).mul had).add (hν.mul hbd)
   refine ⟨_, ?_, h⟩
   have hm1 := σ.angleZeroInf_mem hz.1
@@ -146,13 +147,6 @@ theorem angleOneInf_refl_one (z : ℂ) :
   rw [angleOneInf, angleOneInf, σ.bridgeOne_refl_one, σ.refl_one_im, conj_re, conj_im,
     negHalfArg_neg]
 
-theorem exp_two_pi_sub_mul_I (θ : ℝ) :
-    exp (((2 * Real.pi - θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
-  rw [← Complex.exp_conj]
-  have : conj ((θ : ℂ) * I) = -((θ : ℂ) * I) := by simp
-  rw [this, show (((2 * Real.pi - θ : ℝ) : ℂ) * I) = -((θ : ℂ) * I) + 2 * Real.pi * I by
-    push_cast; ring, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
-
 theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 0 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
   have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
@@ -173,7 +167,7 @@ theorem cornerInf_refl_one (P : InfParams) {z : ℂ} (hx1 : P.x₂ ≤ z.re)
   rw [cornerInf, cornerInf, angleInf, angleInf, σ.refl_one_im, e3, coneStep_eq_one P.x_lt hx1,
     coneStep_eq_one P.x_lt hx2, angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
 theorem angleZeroInf_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     0 ≤ σ.angleZeroInf z := by

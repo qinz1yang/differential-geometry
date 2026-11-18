@@ -88,7 +88,7 @@ theorem cornerCone_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z :
     (hl : |discAngle (σ.discOne z)| ≤ φa) :
     σ.cornerCone p a b φa φb (σ.refl 1 z) = conj (σ.cornerCone p a b φa φb z) := by
   rw [cornerCone, cornerCone, σ.angleCone_refl_one p hφ z hl, σ.etaOne_refl_one, map_add,
-    map_mul, Complex.conj_ofReal, exp_two_pi_sub_mul_I]
+    map_mul, Complex.conj_ofReal, Complex.exp_two_pi_sub_mul_I]
   simp [map_neg, map_div₀, map_ofNat]
 
 theorem angleCone_refl_two (hθ : σ.θ₂ = 0) {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {a b φa φb : ℝ}

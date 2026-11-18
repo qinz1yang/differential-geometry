@@ -97,12 +97,12 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
   rcases hside with ⟨h0', h1'⟩ | h | h
-  · apply mul_nonneg (deriv_coneStep_nonneg hwlt _)
+  · apply mul_nonneg (Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hwlt _)
     have := σ.θ₃_pos
     have := tTwoThree_pos_sph hs
     have := tOneThree_pos_sph hs
     positivity
-  · rw [deriv_coneStep_eq_zero_of_lt hwlt h, zero_mul]
+  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hwlt h, zero_mul]
   · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hwlt h, zero_mul]
 
 theorem contDiffAt_sphAngleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ σ.sphDomOne)
@@ -146,7 +146,7 @@ theorem exists_hasDerivAt_sphAngleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)
         ((((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hν).mul h₀).add (hν.mul h₁)))
     have hn : ∀ t, ‖sphCirc 0 z t‖ = ‖z‖ := by
       intro t
-      rw [sphCirc_center_zero, norm_mul_exp_I_sph]
+      rw [sphCirc_center_zero, Complex.norm_mul_exp_I]
     have e : (fun t => σ.sphAngleCornerThree a b w δ (sphCirc 0 z t)) =
         (fun _ => 1 - τ₀) * ((fun _ => Real.pi) -
           fun t => (σ.p₃ : ℝ) * discAngle (sphCirc 0 z t)) +
@@ -199,7 +199,7 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
     (contDiffAt_sphAngleCornerThree hs a b w δ hz1 hz0 hψ hpos1 hpos0).differentiableAt
       (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖sphCirc 0 z t‖ = ‖z‖ := Eventually.of_forall fun t => by
-    rw [sphCirc_center_zero, norm_mul_exp_I_sph]
+    rw [sphCirc_center_zero, Complex.norm_mul_exp_I]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * z‖) ‖z‖ 0 := by
     have h := HasDerivAt.norm_ray z 0
     simp only [sub_zero] at h

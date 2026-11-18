@@ -30,7 +30,7 @@ theorem one_sub_ne_of_norm_lt {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
 theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 1) (t : ℝ) :
     Geometry.Hyperbolic.coneDisc v (circleCurve v ω₀ t) = ω₀ * exp ((t : ℂ) * I) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
-  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_I_sph]; exact hω)
+  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, Complex.norm_mul_exp_I]; exact hω)
   have hvv := DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos hv
   have e1 : circleCurve v ω₀ t - v = (v - conj v) * w / (1 - w) := by
     rw [circleCurve, ← hwdef]
@@ -55,7 +55,7 @@ theorem circleCurve_im_mul {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) (t : ℝ) :
     (circleCurve v ω₀ t).im * normSq (1 - ω₀ * exp ((t : ℂ) * I)) =
       v.im * (1 - normSq (ω₀ * exp ((t : ℂ) * I))) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
-  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, norm_mul_exp_I_sph]; exact hω)
+  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, Complex.norm_mul_exp_I]; exact hω)
   have hn : normSq (1 - w) ≠ 0 := normSq_eq_zero.not.2 h1
   rw [circleCurve, ← hwdef, div_im]
   field_simp
@@ -66,9 +66,9 @@ theorem circleCurve_im_pos {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 
     0 < (circleCurve v ω₀ t).im := by
   have h := circleCurve_im_mul (v := v) hω t
   have hn : 0 < normSq (1 - ω₀ * exp ((t : ℂ) * I)) :=
-    normSq_pos.2 (DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [norm_mul_exp_I_sph]; exact hω))
+    normSq_pos.2 (DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [Complex.norm_mul_exp_I]; exact hω))
   have hlt : normSq (ω₀ * exp ((t : ℂ) * I)) < 1 := by
-    rw [← Complex.sq_norm, norm_mul_exp_I_sph]
+    rw [← Complex.sq_norm, Complex.norm_mul_exp_I]
     nlinarith [norm_nonneg ω₀]
   have : 0 < v.im * (1 - normSq (ω₀ * exp ((t : ℂ) * I))) := mul_pos hv (by linarith)
   rw [← h] at this
@@ -93,7 +93,7 @@ theorem continuous_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) : Continu
     continuous_const.mul (Complex.continuous_exp.comp
       (Complex.continuous_ofReal.mul continuous_const))
   exact (continuous_const.sub (continuous_const.mul hc)).div (continuous_const.sub hc)
-    (fun t => DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [norm_mul_exp_I_sph]; exact hω))
+    (fun t => DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [Complex.norm_mul_exp_I]; exact hω))
 
 namespace ConeShape
 
@@ -127,7 +127,7 @@ theorem etaOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
   have hv := σ.vertexOne_im_pos
   have hω := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
   simp only [etaOne, Geometry.Hyperbolic.coneHeight]
-  rw [coneDisc_circleCurve hv hω, norm_mul_exp_I_sph]
+  rw [coneDisc_circleCurve hv hω, Complex.norm_mul_exp_I]
 
 theorem wallOne_circleCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
     σ.wallOne (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) t) =

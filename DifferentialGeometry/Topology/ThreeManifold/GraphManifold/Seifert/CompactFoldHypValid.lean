@@ -162,7 +162,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
   have hΘd : DifferentiableAt ℝ (angleOneAtThree σ) z :=
     (contDiffAt_angleOneAtThree h hz (hpos_one_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
-    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
+    Eventually.of_forall fun t => by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
   have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
@@ -224,7 +224,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have hΘd : DifferentiableAt ℝ (angleZeroAtThree σ) z :=
     (contDiffAt_angleZeroAtThree h hz (hpos_zero_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
-    Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
+    Eventually.of_forall fun t => by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
   have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
