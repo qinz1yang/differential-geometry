@@ -1052,6 +1052,7 @@ public import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
 public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
 public import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
+public import DifferentialGeometry.Analysis.Calculus.WhitneyExtension
 public import DifferentialGeometry.Analysis.Calculus.Young
 public import DifferentialGeometry.Analysis.Calculus.ZeroSet
 public import DifferentialGeometry.Analysis.Combinatorics.Bezout
@@ -1881,6 +1882,10 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Multipl
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Noninjective
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Weighted
 public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Compactness
+public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Extension
+public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.C1Sard
+public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.SubmanifoldCoarea
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitali
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.HausdorffComparison
@@ -1893,8 +1898,11 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.Steine
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerSymmetry
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerVolume
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.C1Approximation
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Extension
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.TangentSpace
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Basic
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
@@ -31737,6 +31745,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Density.InfiniteSet
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.ContentDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.DensityBounds
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.DensityComparison
+public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.EilenbergInequality
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.LebesgueEquality
 public import DifferentialGeometry.Analysis.Integration.Measure.Compactness.Prokhorov
 public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Lebesgue
