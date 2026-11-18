@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.FiniteZeroModelClassification
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreBoundaryTypes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.DiscCoreTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceSoulTypes
@@ -180,12 +181,12 @@ theorem discCore_types_with_boundary :
     · left
       refine ⟨exists_puncturedRP3_embedding_discCore_of_antipodal_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT, ?_⟩
-      obtain ⟨j⟩ := nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
+      obtain ⟨j⟩ := DifferentialGeometry.Topology.VectorBundle.nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
       exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans j.symm⟩
     · right
       refine ⟨exists_mobiusBundleSet_diffeomorph_discCore_of_klein_unit_map.{u} e hd ν hν hνS hνinj
         hνsurj hνneg hνloc T hT, ?_⟩
-      obtain ⟨j⟩ := nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
+      obtain ⟨j⟩ := DifferentialGeometry.Topology.VectorBundle.nonempty_homeomorph_unitSphere_of_unit_map ν hν.continuous hνS hνinj hνsurj
       exact ⟨(sphereBundleTransportHomeomorph e.toHomeomorph T hT).symm.trans j.symm⟩
 
 end DifferentialGeometry.Geometry.Collapse.ZeroModel

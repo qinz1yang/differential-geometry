@@ -71,6 +71,14 @@ theorem exists_pos_forall_mem_nhds_prod {X Y : Type*} [TopologicalSpace X] [Topo
     exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨z, hzt, rfl⟩)
   exact hcz.trans hGz.le
 
+theorem exists_pos_bounds_of_continuous {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (f : Y → ℝ)
+    (hf : Continuous f) (hpos : ∀ p, 0 < f p) : ∃ m M : ℝ, 0 < m ∧ ∀ p, m ≤ f p ∧ f p ≤ M := by
+  rcases isEmpty_or_nonempty Y with hY | hY
+  · exact ⟨1, 1, one_pos, fun p => (IsEmpty.false p).elim⟩
+  · obtain ⟨p₀, -, hmin⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuousOn
+    obtain ⟨p₁, -, hmax⟩ := isCompact_univ.exists_isMaxOn univ_nonempty hf.continuousOn
+    exact ⟨f p₀, f p₁, hpos p₀, fun p => ⟨hmin (mem_univ p), hmax (mem_univ p)⟩⟩
+
 end Continuous
 end Topology
 end DifferentialGeometry

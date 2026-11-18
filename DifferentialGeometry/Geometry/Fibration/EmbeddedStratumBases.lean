@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernel
 public import DifferentialGeometry.Geometry.Fibration.AdjustedMapApproximation
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
 
 @[expose] public section
 
@@ -21,19 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem smoothPatch_of_bijOn_ball {H E' : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] (V : Set H) (u : H →L[ℝ] E') (R : ℝ)
-    (φ : E' → H) (r : ℝ) (hbij : BijOn (R⁻¹ • u) V (ball (0 : E') r))
-    (hφ : ContDiffOn ℝ ∞ φ (ball (0 : E') r)) (hinv : InvOn φ (R⁻¹ • u) V (ball (0 : E') r))
-    (hproper : ∀ K ⊆ ball (0 : E') r, IsCompact K → IsCompact (V ∩ (R⁻¹ • u) ⁻¹' K)) :
-    ((R⁻¹ • u) '' V = ball (0 : E') r ∧
-      (∀ K ⊆ ball (0 : E') r, IsCompact K → IsCompact (V ∩ (R⁻¹ • u) ⁻¹' K)) ∧
-      ContDiffOn ℝ ∞ φ (ball (0 : E') r) ∧ InvOn φ (R⁻¹ • u) V (ball (0 : E') r)) ∧
-    ∀ b ∈ ball (0 : E') r, ∃! w, w ∈ V ∧ (R⁻¹ • u) w = b :=
-  ⟨⟨hbij.image_eq, hproper, hφ, hinv⟩, fun _ hb =>
-    (hbij.surjOn hb).elim fun w hw => ⟨w, ⟨hw.1, hw.2⟩, fun _ hw' =>
-      hbij.injOn hw'.1 hw.1 (hw'.2.trans hw.2.symm)⟩⟩
 
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -81,7 +69,7 @@ theorem circlePatch_smoothCoveringBall (B : StageBases C R)
         (C.circlePatch j) (ball (0 : ℝ²) (11 / 2 * 1))) ∧
     ∀ y ∈ ball (0 : ℝ²) (11 / 2 * 1), ∃! w, w ∈ C.circlePatch j ∧
       ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) w = y :=
-  smoothPatch_of_bijOn_ball _ _ _ _ _ (B.circle.spec.patch j).1 (B.circle.spec.patch j).2.1
+  DifferentialGeometry.Topology.Manifold.smoothPatch_of_bijOn_ball _ _ _ _ _ (B.circle.spec.patch j).1 (B.circle.spec.patch j).2.1
     (B.circle.spec.patch j).2.2.1 (B.circle.spec.proper j)
 
 theorem edgePatch_smoothCoveringBall (B : StageBases C R) (j : P.edge.finite_centres.toFinset) :
@@ -95,7 +83,7 @@ theorem edgePatch_smoothCoveringBall (B : StageBases C R) (j : P.edge.finite_cen
         (C.edgePatch j) (ball (0 : ℝ) (11 / 2 * Δ))) ∧
     ∀ y ∈ ball (0 : ℝ) (11 / 2 * Δ), ∃! w, w ∈ C.edgePatch j ∧
       ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) w = y :=
-  smoothPatch_of_bijOn_ball _ _ _ _ _ (B.edge.spec.patch j).1 (B.edge.spec.patch j).2.1
+  DifferentialGeometry.Topology.Manifold.smoothPatch_of_bijOn_ball _ _ _ _ _ (B.edge.spec.patch j).1 (B.edge.spec.patch j).2.1
     (B.edge.spec.patch j).2.2.1 (B.edge.spec.proper j)
 
 theorem slimPatch_smoothCoveringBall (B : StageBases C R) (j : P.slim.finite_centres.toFinset) :
@@ -109,7 +97,7 @@ theorem slimPatch_smoothCoveringBall (B : StageBases C R) (j : P.slim.finite_cen
         (C.slimPatch j) (ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)))) ∧
     ∀ y ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ)), ∃! w, w ∈ C.slimPatch j ∧
       ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w = y :=
-  smoothPatch_of_bijOn_ball _ _ _ _ _ (B.slim.spec.patch j).1 (B.slim.spec.patch j).2.1
+  DifferentialGeometry.Topology.Manifold.smoothPatch_of_bijOn_ball _ _ _ _ _ (B.slim.spec.patch j).1 (B.slim.spec.patch j).2.1
     (B.slim.spec.patch j).2.2.1 (B.slim.spec.proper j)
 
 theorem stageQ_eq_iff_stageMap_eq (B : StageBases C R) {st : Fin 3} {p p' : X}

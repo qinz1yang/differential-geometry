@@ -64,6 +64,31 @@ theorem coverage_witness (f : KleinerLottApprox p q δ)
   obtain ⟨z, ⟨x, hx, rfl⟩, hz⟩ := (Metric.infDist_lt_iff f.image_nonempty).mp h
   exact ⟨x, hx, hz⟩
 
+theorem nonempty_of_le {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    {p : X} {q : Y} {δ δ' : ℝ} (f : KleinerLottApprox p q δ) (h3 : 3 * δ ≤ δ') (h1 : δ' < 1) :
+    Nonempty (KleinerLottApprox p q δ') := by
+  have hδ := f.error_pos
+  have hinv : δ'⁻¹ ≤ δ⁻¹ := inv_anti₀ hδ (by linarith)
+  have hball : ball p δ'⁻¹ ⊆ ball p δ⁻¹ := _root_.Metric.ball_subset_ball hinv
+  refine Nonempty.intro
+    { error_pos := by linarith
+      error_lt_one := h1
+      toFun := f.toFun
+      basepoint := f.basepoint
+      distortion := fun x hx x' hx' => ?_
+      coverage := fun y hy => ?_ }
+  · have h := f.distortion x (hball hx) x' (hball hx')
+    linarith
+  · have hy' : dist y q < δ⁻¹ - δ := by linarith
+    obtain ⟨x, hx, hxy⟩ := f.coverage_witness y hy'
+    have hrad := (abs_le.mp (f.radial_error x hx)).1
+    have htri := dist_triangle (f.toFun x) y q
+    rw [dist_comm (f.toFun x) y] at htri
+    have hxp : x ∈ ball p δ'⁻¹ := by
+      rw [mem_ball]
+      linarith
+    exact (infDist_le_dist_of_mem (Set.mem_image_of_mem f.toFun hxp)).trans (by linarith)
+
 theorem witness_error (f : KleinerLottApprox p q δ) {ι : Type*} (y : ι → Y)
     (hy : ∀ i, dist (y i) q < δ⁻¹ - δ) :
     ∃ x : ι → X, (∀ i, x i ∈ Metric.ball p δ⁻¹) ∧

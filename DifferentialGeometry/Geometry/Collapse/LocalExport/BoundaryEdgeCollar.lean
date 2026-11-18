@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section
 
@@ -79,7 +80,7 @@ theorem EdgeFamilyOn.collar_plane
     exact ⟨Φ⟩
   rw [MetricSpace.rescale_inv_ratio mX (hρ j) (hρ x)] at hΦ
   obtain ⟨Φ'⟩ := hΦ
-  exact @KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
+  exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
 theorem EdgeFamilyOn.collar_two_stratum

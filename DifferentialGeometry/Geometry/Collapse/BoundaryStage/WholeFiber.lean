@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
 
 @[expose] public section
 
@@ -157,7 +158,7 @@ theorem rim_eq_circleFibre_of_mem_source (h0 : Φ.stageTags 0 = Finset.univ)
     rw [hrf, hrd]
     exact circleFibre_subset_rim (C := C) (Bs := Bs) h0 hy hp hT
   rw [← hrd, ← hrf]
-  exact (circle_range_eq_boundary hf hd hsub).symm
+  exact (DifferentialGeometry.Topology.Manifold.OneManifold.circle_range_eq_cellBoundary_range hf hd hsub).symm
 
 theorem diskRim_of_rim_subset_source (h0 : Φ.stageTags 0 = Finset.univ)
     (hrim : ∀ y ∈ Bs.base 1, ∀ p ∈ Bs.fibre 1 y, C.heightRatio p = 4 * Δ → p ∈ Bs.source 0) :

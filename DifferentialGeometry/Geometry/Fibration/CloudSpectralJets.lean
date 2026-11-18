@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
 public import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem first_cloud_spectral_inputs
           scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg y ≤
             (5 / 3) * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x := by
   obtain ⟨hc, -⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ hμ hτ hΔΛ he ∅
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_bounds_of_continuous ρ P.contMDiff_scale.continuous hρ
   obtain ⟨hr, -, hmc⟩ := first_cloud_scale P.toLocalChartFamily P.zero hsg.le hLsg
   have hsub : cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ⊆
       range (cgpGlobalMap P.toLocalChartFamily P.zero) := image_subset_range _ _

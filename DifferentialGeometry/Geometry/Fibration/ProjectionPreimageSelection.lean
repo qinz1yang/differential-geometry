@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.UrysohnsLemma
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
+public import DifferentialGeometry.Topology.PartitionOfUnity
 
 @[expose] public section
 
@@ -26,19 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-theorem gate {M H : Type*} [TopologicalSpace M] [CompactSpace M]
-    [NormedAddCommGroup H] (F : M → H) (hF : Continuous F) (A : Set M)
-    (hA : IsOpen A) (T : Set H) (hT : IsClosed T) (hloc : ∀ p, F p ∈ T → p ∈ A) :
-    ∃ G : H → ℝ, Continuous G ∧ T ⊆ {z | (1 / 2 : ℝ) ≤ G z} ∧ ∀ p ∉ A, G (F p) = 0 := by
-  have hK : IsClosed (F '' Aᶜ) := (hA.isClosed_compl.isCompact.image hF).isClosed
-  have hd : Disjoint (F '' Aᶜ) T := by
-    rw [Set.disjoint_left]
-    rintro _ ⟨p, hp, rfl⟩ hpT
-    exact hp (hloc p hpT)
-  obtain ⟨G, hG0, hG1, -⟩ := exists_continuous_zero_one_of_isClosed hK hT hd
-  refine ⟨G, G.continuous, fun z hz => ?_, fun p hp => hG0 ⟨p, hp, rfl⟩⟩
-  have h1 : G z = 1 := hG1 hz
-  exact (by rw [h1]; norm_num : (1 / 2 : ℝ) ≤ G z)
 
 namespace StageChain
 
@@ -126,7 +114,7 @@ theorem cutoff_gate_stability (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3)
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hF := C.continuous_globalMap
   have hρc : Continuous ρ := P.lipschitz_scale.continuous
-  obtain ⟨G, hG, hgate, hout⟩ := gate (cgpGlobalMap P.toLocalChartFamily P.zero) hF A
+  obtain ⟨G, hG, hgate, hout⟩ := DifferentialGeometry.Topology.exists_continuous_gate (cgpGlobalMap P.toLocalChartFamily P.zero) hF A
     hA (closure (_root_.Function.support ψ ∩ O)) isClosed_closure
     (fun p hp => hloc0 p (closure_mono inter_subset_left hp))
   exact cutoff_gate_tube O hO (cgpGlobalMap P.toLocalChartFamily P.zero) hFO hF ρ hρc hρ A hA G ψ

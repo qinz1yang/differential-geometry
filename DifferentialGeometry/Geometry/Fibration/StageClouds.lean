@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
 @[expose] public section
 
@@ -130,7 +131,7 @@ theorem stage_inputs
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   obtain ⟨-, hc⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ0 hμ hτ hΔΛ he
     (gafStageTags P.toLocalChartFamily P.zero st)
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_bounds_of_continuous ρ P.contMDiff_scale.continuous hρ
   have hL' : 0 ≤ 128 * εa⁻¹ := by positivity
   refine ⟨gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le st,
     (isCompact_range hc).totallyBounded.subset (image_subset_range _ _),

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section
 
@@ -21,30 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem KleinerLottApprox.nonempty_of_le {X Y : Type*} [MetricSpace X] [MetricSpace Y]
-    {p : X} {q : Y} {δ δ' : ℝ} (f : KleinerLottApprox p q δ) (h3 : 3 * δ ≤ δ') (h1 : δ' < 1) :
-    Nonempty (KleinerLottApprox p q δ') := by
-  have hδ := f.error_pos
-  have hinv : δ'⁻¹ ≤ δ⁻¹ := inv_anti₀ hδ (by linarith)
-  have hball : ball p δ'⁻¹ ⊆ ball p δ⁻¹ := _root_.Metric.ball_subset_ball hinv
-  refine Nonempty.intro
-    { error_pos := by linarith
-      error_lt_one := h1
-      toFun := f.toFun
-      basepoint := f.basepoint
-      distortion := fun x hx x' hx' => ?_
-      coverage := fun y hy => ?_ }
-  · have h := f.distortion x (hball hx) x' (hball hx')
-    linarith
-  · have hy' : dist y q < δ⁻¹ - δ := by linarith
-    obtain ⟨x, hx, hxy⟩ := f.coverage_witness y hy'
-    have hrad := (abs_le.mp (f.radial_error x hx)).1
-    have htri := dist_triangle (f.toFun x) y q
-    rw [dist_comm (f.toFun x) y] at htri
-    have hxp : x ∈ ball p δ'⁻¹ := by
-      rw [mem_ball]
-      linarith
-    exact (infDist_le_dist_of_mem (Set.mem_image_of_mem f.toFun hxp)).trans (by linarith)
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -101,7 +78,7 @@ theorem EdgeFamily.collar_plane
     exact ⟨Φ⟩
   rw [MetricSpace.rescale_inv_ratio mX (hρ j) (hρ x)] at hΦ
   obtain ⟨Φ'⟩ := hΦ
-  exact @KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
+  exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.nonempty_of_le X (WithLp 2 (ℝ × ℝ))
     (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρ x))) _ x _ βc (β 2) Φ' h3βc hβ2
 
 theorem EdgeFamily.collar_two_stratum

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
 public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
@@ -93,7 +94,7 @@ theorem stageCloud_totallyBounded_and_radius_comparable (D : BoundaryAugmentedDa
   have hcont : Continuous fun q : W.Carrier => Φ.stageProj st (S.boundaryOriginalMap q) :=
     (Φ.stageProj st).continuous.comp
       (S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).continuous
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds S.rho S.scale_spec.1.continuous S.rho_pos
+  obtain ⟨m, M, hm, hmM⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_bounds_of_continuous S.rho S.scale_spec.1.continuous S.rho_pos
   refine ⟨Set.image_mono hsub, (isCompact_range hcont).totallyBounded.subset ?_,
     ⟨sgs st * m, sgs st * M, mul_pos hsg hm,
       fun x _ => mul_le_mul_of_nonneg_left (hmM _).1 hsg.le,

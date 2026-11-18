@@ -39,7 +39,7 @@ theorem isLocalDiffeomorphAt_of_hasMFDerivAt_equiv
 
 end DifferentialGeometry.Topology.Manifold
 
-open Manifold Set Topology
+open Manifold Set Metric Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -109,3 +109,20 @@ theorem exists_partialDiffeomorph_of_contDiffAt {f : E → F} {p : E}
   refine ⟨Φ, ⟨hp, mem_interior_iff_mem_nhds.mpr hs⟩, rfl⟩
 
 end DifferentialGeometry.Manifold
+
+namespace DifferentialGeometry.Topology.Manifold
+
+theorem smoothPatch_of_bijOn_ball {H E' : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] (V : Set H) (u : H →L[ℝ] E') (R : ℝ)
+    (φ : E' → H) (r : ℝ) (hbij : BijOn (R⁻¹ • u) V (ball (0 : E') r))
+    (hφ : ContDiffOn ℝ ∞ φ (ball (0 : E') r)) (hinv : InvOn φ (R⁻¹ • u) V (ball (0 : E') r))
+    (hproper : ∀ K ⊆ ball (0 : E') r, IsCompact K → IsCompact (V ∩ (R⁻¹ • u) ⁻¹' K)) :
+    ((R⁻¹ • u) '' V = ball (0 : E') r ∧
+      (∀ K ⊆ ball (0 : E') r, IsCompact K → IsCompact (V ∩ (R⁻¹ • u) ⁻¹' K)) ∧
+      ContDiffOn ℝ ∞ φ (ball (0 : E') r) ∧ InvOn φ (R⁻¹ • u) V (ball (0 : E') r)) ∧
+    ∀ b ∈ ball (0 : E') r, ∃! w, w ∈ V ∧ (R⁻¹ • u) w = b :=
+  ⟨⟨hbij.image_eq, hproper, hφ, hinv⟩, fun _ hb =>
+    (hbij.surjOn hb).elim fun w hw => ⟨w, ⟨hw.1, hw.2⟩, fun _ hw' =>
+      hbij.injOn hw'.1 hw.1 (hw'.2.trans hw.2.symm)⟩⟩
+
+end DifferentialGeometry.Topology.Manifold

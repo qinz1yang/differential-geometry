@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Topology.VectorBundle.Compactness
@@ -11,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter
+open Bundle Set Filter Function
 open scoped Topology
 
 namespace DifferentialGeometry.Topology.VectorBundle
@@ -68,5 +69,35 @@ theorem circleLineBundle_closedDisc_compact_and_radius_proper :
       (isCompact_closedDiscBundle (B := Circle) (F := ℝ) (V := Bundle.Trivial Circle ℝ) 2)
   · simpa only [Real.norm_eq_abs] using
       (isProperMap_fiberRadius (B := Circle) (F := ℝ) (V := Bundle.Trivial Circle ℝ))
+
+end DifferentialGeometry.Topology.VectorBundle
+
+namespace DifferentialGeometry.Topology.VectorBundle
+
+section Boundary
+
+variable {B : Type*} [TopologicalSpace B]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {V : B → Type*} [TopologicalSpace (TotalSpace F V)]
+  [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
+  [FiberBundle F V] [VectorBundle ℝ F V]
+  {N : Type*} [TopologicalSpace N]
+
+omit [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ b, InnerProductSpace ℝ (V b)]
+  [FiberBundle F V] [VectorBundle ℝ F V] in
+theorem nonempty_homeomorph_unitSphere_of_unit_map [T2Space (TotalSpace F V)] {X : Type*}
+    [TopologicalSpace X] [CompactSpace X] (ν : X → TotalSpace F V) (hν : Continuous ν)
+    (hνS : ∀ p, ‖(ν p).2‖ = 1) (hνinj : Injective ν)
+    (hνsurj : ∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ p, ν p = z) :
+    Nonempty (X ≃ₜ {z : TotalSpace F V // ‖z.2‖ = 1}) := by
+  let g : X → {z : TotalSpace F V // ‖z.2‖ = 1} := fun p => ⟨ν p, hνS p⟩
+  have hginj : Injective g := fun p q h => hνinj (congrArg Subtype.val h)
+  have hgsurj : Surjective g := by
+    rintro ⟨z, hz⟩
+    obtain ⟨p, hp⟩ := hνsurj z hz
+    exact ⟨p, Subtype.ext hp⟩
+  exact ⟨(hν.subtype_mk hνS).homeoOfEquivCompactToT2 (f := Equiv.ofBijective g ⟨hginj, hgsurj⟩)⟩
+
+end Boundary
 
 end DifferentialGeometry.Topology.VectorBundle

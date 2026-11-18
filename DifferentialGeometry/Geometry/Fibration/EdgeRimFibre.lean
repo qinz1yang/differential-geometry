@@ -34,27 +34,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem circle_range_eq_boundary {Y : Type*} [TopologicalSpace Y] {f : Circle → Y}
-    {d : CellBoundary 2 → Y} (hf : Topology.IsEmbedding f) (hd : Topology.IsEmbedding d)
-    (hsub : range f ⊆ range d) : range f = range d := by
-  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 1)) (CellBoundary 2) :=
-    DifferentialGeometry.Topology.Handle.cellBoundaryChartedSpace 2
-  have hconn : ConnectedSpace (CellBoundary 2) := by
-    have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
-      rw [← Module.finrank_eq_rank', finrank_euclideanSpace_fin]
-      norm_num
-    have h : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
-      isConnected_sphere hrank 0 zero_le_one
-    have h' : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ = 1} := by
-      convert h using 1
-      ext x
-      simp
-    exact isConnected_iff_connectedSpace.mp h'
-  let _ := hconn
-  exact DifferentialGeometry.Topology.Manifold.OneManifold.range_eq_of_range_subset_of_isEmbedding
-    (F := EuclideanSpace ℝ (Fin 1)) (P := Circle) (Q := CellBoundary 2)
-    hf.continuous hf.injective hd hsub
-
 namespace StageChain
 
 theorem edgeRim_data_eq_of_E_eq {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
@@ -139,7 +118,7 @@ theorem rim_at_height_eq_whole_circle_fibre (C : StageChainWithAdjustmentBound P
     exact ⟨hp, ht.trans hT⟩
   have hdemb : Topology.IsEmbedding (φ ∘ cellBoundaryInclusion 2) :=
     hφ.isEmbedding.comp ((show Isometry (cellBoundaryInclusion 2) from fun _ _ => rfl).isEmbedding)
-  have hkern := circle_range_eq_boundary hf.isEmbedding hdemb (by
+  have hkern := DifferentialGeometry.Topology.Manifold.OneManifold.circle_range_eq_cellBoundary_range hf.isEmbedding hdemb (by
     intro y hy
     exact hbd.symm ▸ hfibE y hy)
   exact hbd.symm.trans (hkern.symm.trans hrf)

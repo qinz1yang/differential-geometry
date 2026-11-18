@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 public import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
 public import DifferentialGeometry.Geometry.Metric.LargeCloudCoverBindings
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 
 @[expose] public section
 
@@ -72,14 +73,6 @@ theorem exists_cloud_cover_of_scale_ratio (S St : Set H) (hSSt : S ⊆ St) (hS :
       nlinarith
 
 end Generic
-
-theorem exists_pos_bounds {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] (f : Y → ℝ)
-    (hf : Continuous f) (hpos : ∀ p, 0 < f p) : ∃ m M : ℝ, 0 < m ∧ ∀ p, m ≤ f p ∧ f p ≤ M := by
-  rcases isEmpty_or_nonempty Y with hY | hY
-  · exact ⟨1, 1, one_pos, fun p => (IsEmpty.false p).elim⟩
-  · obtain ⟨p₀, -, hmin⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuousOn
-    obtain ⟨p₁, -, hmax⟩ := isCompact_univ.exists_isMaxOn univ_nonempty hf.continuousOn
-    exact ⟨f p₀, f p₁, hpos p₀, fun p => ⟨hmin (mem_univ p), hmax (mem_univ p)⟩⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -166,7 +159,7 @@ theorem exists_finite_circle_cloud_cover
             δc * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x ∧
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
   obtain ⟨hc, -⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ hμ hτ hΔΛ he ∅
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_bounds_of_continuous ρ P.contMDiff_scale.continuous hρ
   obtain ⟨hr, -, hmc⟩ := first_cloud_scale P.toLocalChartFamily P.zero hsg.le hbsg
   have hsub : cgpGlobalMap P.toLocalChartFamily P.zero '' circleCloudSet P.toLocalChartFamily P.zero 7 ⊆
       range (cgpGlobalMap P.toLocalChartFamily P.zero) := image_subset_range _ _
@@ -233,7 +226,7 @@ theorem exists_finite_edge_cloud_cover
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
   obtain ⟨-, hc⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ0 hμ hτ hΔΛ he
     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_bounds_of_continuous ρ P.contMDiff_scale.continuous hρ
   have hsub := image_mono (f := cgpProjMap P.toLocalChartFamily P.zero
     (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) (edgeCloudSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
@@ -298,7 +291,7 @@ theorem exists_finite_slim_cloud_cover
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
   obtain ⟨-, hc⟩ := continuous_cgpGlobalMap_and_cgpProjMap P hΛ hΔ0 hμ hτ hΔΛ he
     (cgpSlimProjectionTags P.toLocalChartFamily P.zero)
-  obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds ρ P.contMDiff_scale.continuous hρ
+  obtain ⟨m, M, hm, hmM⟩ := DifferentialGeometry.Topology.Continuous.exists_pos_bounds_of_continuous ρ P.contMDiff_scale.continuous hρ
   have hsub := image_mono (f := cgpProjMap P.toLocalChartFamily P.zero
     (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) (slimCloudSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
