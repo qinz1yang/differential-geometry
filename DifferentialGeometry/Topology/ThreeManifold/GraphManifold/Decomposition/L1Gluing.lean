@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.ProductBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
 
@@ -153,7 +154,7 @@ theorem eq_of_neck_mem_handle {k j : Fin len} {b : Bool} {q : EuclideanSpace ℝ
     change N.handle j q₁ ∈ (N.neck k b).target
     rw [hq₁]
     exact hT
-  obtain ⟨s, hsO, hs0, hs1⟩ := BallHandleCycle.exists_mem_Ioo_of_isOpen hO hq₁O
+  obtain ⟨s, hsO, hs0, hs1⟩ := DifferentialGeometry.Topology.exists_mem_Ioo_of_isOpen_prod_Icc hO hq₁O
   have hpieces := N.neck_pieces k b ⟨hsO, Or.inr (Set.mem_iUnion.mpr ⟨j, ⟨_, rfl⟩⟩)⟩
   rcases hpieces with hr | hH
   · rcases N.handle_mem_ball_end hr with he | he

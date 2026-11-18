@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
@@ -391,12 +392,6 @@ theorem roundMetric_inverseStereo (p v w : ModelCoordinates) :
   unfold stereoDenom
   ring
 
-theorem unitCylinderMetric_inner_apply (y : SpatialNeckCylinder)
-    (V W : TangentSpace SpatialNeckCylinderModel y) :
-    unitCylinderMetric.inner y V W =
-      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 V.1 W.1 + V.2 * W.2 :=
-  rfl
-
 def cylinderParam (p : ModelCoordinates) : SpatialNeckCylinder := (inverseStereo p, p 2)
 
 theorem contMDiff_cylinderParam :
@@ -427,7 +422,19 @@ theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
   have h2' (u : ModelCoordinates) :
       (mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p u).2 = u 2 := by
     rw [hprod]; exact hlin u
-  rw [unitCylinderMetric_inner_apply, h1, h1, h2', h2']
+  let V' : EuclideanSpace ℝ (Fin 2) × ℝ :=
+    mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p v
+  let W' : EuclideanSpace ℝ (Fin 2) × ℝ :=
+    mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p w
+  have hmain := unitCylinderMetric_inner (cylinderParam p).1 (cylinderParam p).2
+    V'.1 W'.1 V'.2 W'.2
+  change unitCylinderMetric.inner ((cylinderParam p).1, (cylinderParam p).2)
+    (V'.1, V'.2) (W'.1, W'.2) =
+    (2 / stereoDenom p) ^ 2 * (v 0 * w 0 + v 1 * w 1) + v 2 * w 2
+  rw [hmain]
+  rw [show V'.1 = mfderiv (𝓡 3) (𝓡 2) inverseStereo p v from h1 v,
+    show W'.1 = mfderiv (𝓡 3) (𝓡 2) inverseStereo p w from h1 w,
+    show V'.2 = v 2 from h2' v, show W'.2 = w 2 from h2' w]
   exact congrArg (· + v 2 * w 2) (roundMetric_inverseStereo p v w)
 
 def stereoProjAmbient (u : EuclideanSpace ℝ (Fin 3)) (t : ℝ) : ModelCoordinates :=

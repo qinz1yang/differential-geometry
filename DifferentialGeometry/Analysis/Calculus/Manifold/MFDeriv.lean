@@ -205,4 +205,12 @@ theorem bijective_mfderiv_of_injective {E F H G M N : Type*}
 
 end General
 
+theorem mfderiv_neg_real_apply (x w : ℝ) :
+    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun y : ℝ => -y) x w = -w := by
+  rw [mfderiv_eq_fderiv]
+  change fderiv ℝ (fun y : ℝ => -y) x w = -w
+  have h : HasFDerivAt (fun y : ℝ => -y) (-ContinuousLinearMap.id ℝ ℝ) x := (hasFDerivAt_id x).neg
+  rw [h.fderiv]
+  rfl
+
 end DifferentialGeometry.Analysis

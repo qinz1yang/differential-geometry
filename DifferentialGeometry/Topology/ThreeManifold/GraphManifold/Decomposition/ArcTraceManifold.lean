@@ -49,22 +49,6 @@ theorem CircleRegion.defining_mfderiv_surjective {l : Fin R.definingCount} {c : 
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (R.defining l) c) :=
   DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_of_ne_zero (R.defining_regular l c hc)
 
-theorem exists_restrict_sliceChart_pos {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
-    (Φ : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) M (EuclideanHalfSpace 1 × ℝ) ∞)
-    (U : Set M) (hU : IsOpen U) {x : M} (hxΦ : x ∈ Φ.source) (hxU : x ∈ U)
-    (hx0 : 0 < (Φ x).1.1 0) :
-    ∃ Ψ : PartialDiffeomorph (𝓡 2) ((𝓡∂ 1).prod 𝓘(ℝ, ℝ)) M (EuclideanHalfSpace 1 × ℝ) ∞,
-      x ∈ Ψ.source ∧ Ψ.source ⊆ Φ.source ∩ U ∧ (∀ y, Ψ y = Φ y) ∧
-      ∀ y ∈ Ψ.source, 0 < (Ψ y).1.1 0 := by
-  have hcont : Continuous fun q : EuclideanHalfSpace 1 × ℝ => q.1.1 0 :=
-    (PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0).comp (continuous_subtype_val.comp continuous_fst)
-  have hV : IsOpen (Φ.source ∩ Φ ⁻¹' {q | 0 < q.1.1 0}) :=
-    Φ.toOpenPartialHomeomorph.continuousOn.isOpen_inter_preimage Φ.open_source
-      (isOpen_lt continuous_const hcont)
-  refine ⟨DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ _ (hV.inter hU),
-    ⟨hxΦ, ⟨hxΦ, hx0⟩, hxU⟩, fun y hy => ⟨hy.1, hy.2.2⟩, fun y => rfl, fun y hy => hy.2.1.2⟩
-
 theorem CircleRegion.isOpen_others_neg (S : Finset (Fin R.definingCount)) :
     IsOpen {y : R.Base | ∀ l, l ∉ S → R.defining l y < 0} := by
   have : {y : R.Base | ∀ l, l ∉ S → R.defining l y < 0} =
@@ -127,7 +111,7 @@ theorem CircleRegion.exists_traceChart (x : R.Base) (hx : x ∈ R.traceSet i) :
         exact ⟨hli.symm, Ne.symm hl'.1⟩
       have := Finset.card_le_card hsub
       omega
-    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := exists_restrict_sliceChart_pos Φ U
+    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := DifferentialGeometry.Topology.Manifold.exists_restrict_sliceChart_pos Φ U
       (R.isOpen_others_neg {i, l}) hxΦ hxU (by rw [hΦx]; norm_num)
     refine ⟨(Ψ, 1), zero_le_one, hxΨ, fun y hy => ?_, ?_, hΨpos⟩
     · have hyU := (hΨsub hy).2
@@ -156,7 +140,7 @@ theorem CircleRegion.exists_traceChart (x : R.Base) (hx : x ∈ R.traceSet i) :
       intro l' hl'
       rw [Finset.mem_singleton] at hl'
       exact lt_of_le_of_ne (R.defining_nonpos hx.1 l') fun h0 => hbd ⟨l', hl', h0⟩
-    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := exists_restrict_sliceChart_pos Φ U
+    obtain ⟨Ψ, hxΨ, hΨsub, hΨeq, hΨpos⟩ := DifferentialGeometry.Topology.Manifold.exists_restrict_sliceChart_pos Φ U
       (R.isOpen_others_neg {i}) hxΦ hxU (hΦpos x hxΦ)
     refine ⟨(Ψ, 0), le_rfl, hxΨ, fun y hy => ?_, ?_, hΨpos⟩
     · have hyU := (hΨsub hy).2

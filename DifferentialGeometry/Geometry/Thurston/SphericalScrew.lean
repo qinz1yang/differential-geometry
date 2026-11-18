@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Quaternion
+public import DifferentialGeometry.Analysis.InnerProductSpace.Quaternion
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
 
 @[expose] public section
@@ -38,13 +39,8 @@ def s3Quat : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] Quaternion ℝ where
 
 def s3FibreUnit (t : ℝ) : Quaternion ℝ := ⟨Real.cos t, 0, 0, -Real.sin t⟩
 
-theorem mem_unitary_of_normSq {a : Quaternion ℝ} (h : Quaternion.normSq a = 1) :
-    a ∈ unitary (Quaternion ℝ) :=
-  Unitary.mem_iff.mpr ⟨by rw [Quaternion.star_mul_self, h]; rfl,
-    by rw [Quaternion.self_mul_star, h]; rfl⟩
-
 theorem s3FibreUnit_mem (t : ℝ) : s3FibreUnit t ∈ unitary (Quaternion ℝ) :=
-  mem_unitary_of_normSq (by
+  DifferentialGeometry.Analysis.mem_unitary_of_normSq (by
     rw [Quaternion.normSq_def']
     simp only [s3FibreUnit]
     linear_combination Real.cos_sq_add_sin_sq t)
@@ -324,7 +320,7 @@ private theorem sum_sq_of_norm {n : EuclideanSpace ℝ (Fin 3)} (hn : ‖n‖ = 
 
 def axisQuat (n : EuclideanSpace ℝ (Fin 3)) (hn : ‖n‖ = 1) (θ : ℝ) : unitary (Quaternion ℝ) :=
   ⟨⟨Real.cos (θ / 2), Real.sin (θ / 2) * n 0, Real.sin (θ / 2) * n 1, Real.sin (θ / 2) * n 2⟩,
-    mem_unitary_of_normSq (by
+    DifferentialGeometry.Analysis.mem_unitary_of_normSq (by
       rw [Quaternion.normSq_def']
       linear_combination Real.sin (θ / 2) ^ 2 * sum_sq_of_norm hn +
         Real.cos_sq_add_sin_sq (θ / 2))⟩

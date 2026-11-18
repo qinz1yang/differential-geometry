@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
+public import DifferentialGeometry.Topology.Subtype.Interior
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
@@ -17,21 +18,6 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
-
-theorem subtypeVal_mem_interior_preimage_iff {Y : Type*} [TopologicalSpace Y] {O : Set Y} (hO : IsOpen O)
-    {S A : Set Y} {p : O} :
-    (p : Y) ∈ Subtype.val '' interior (Subtype.val ⁻¹' A : Set S) ↔
-      p ∈ Subtype.val '' interior
-        (Subtype.val ⁻¹' (Subtype.val ⁻¹' A : Set O) : Set (Subtype.val ⁻¹' S : Set O)) := by
-  rw [mem_image_interior_preimage_val_iff, mem_image_interior_preimage_val_iff]
-  constructor
-  · rintro ⟨hpS, O', hO', hpO', hO'A⟩
-    exact ⟨hpS, Subtype.val ⁻¹' O', hO'.preimage continuous_subtype_val, hpO',
-      fun q hq => hO'A ⟨hq.1, hq.2⟩⟩
-  · rintro ⟨hpS, O'', hO'', hpO'', hO''A⟩
-    refine ⟨hpS, Subtype.val '' O'', hO.isOpenMap_subtype_val _ hO'', ⟨p, hpO'', rfl⟩, ?_⟩
-    rintro _ ⟨⟨q, hq, rfl⟩, hqS⟩
-    exact hO''A ⟨hq, hqS⟩
 
 theorem relInterior_circleTube (W : CompactCarrier.{u}) (R : CircleBundle W)
     (hcl : IsClosedMap R.proj) (hop : IsOpenMap R.proj) (c₀ : R.Base) {T res : R.domain → ℝ}

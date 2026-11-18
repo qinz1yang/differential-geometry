@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
@@ -47,19 +48,6 @@ theorem bijective_mfderiv_cellVal (y : ClosedCell 3) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) y) :=
   DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isImmersionAt (𝓡∂ 3) (𝓡 3) _ y
     (isSmoothEmbedding_cellVal.isImmersion.isImmersionAt y) rfl
-
-theorem bijective_of_comp_eq {E F G' : Type*} [AddCommGroup E] [AddCommGroup F] [AddCommGroup G']
-    [Module ℝ E] [Module ℝ F] [Module ℝ G'] (A : F →ₗ[ℝ] G') (V : E →ₗ[ℝ] F) (P : E →ₗ[ℝ] G')
-    (h : A ∘ₗ V = P) (hV : Bijective V) (hP : Bijective P) : Bijective A := by
-  refine ⟨fun x x' hxx' => ?_, fun z => ?_⟩
-  · obtain ⟨u, rfl⟩ := hV.2 x
-    obtain ⟨u', rfl⟩ := hV.2 x'
-    have h1 : P u = P u' := by
-      rw [← h]
-      exact hxx'
-    rw [hP.1 h1]
-  · obtain ⟨u, rfl⟩ := hP.2 z
-    exact ⟨V u, by rw [← h]; rfl⟩
 
 variable {W : CompactCarrier.{u}} (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
 
@@ -250,7 +238,7 @@ theorem exists_ballGerm
       ((N.symm.isLocalDiffeomorphAt W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
         (hGP y hy).1).isInvertible_mfderiv (by simp)).bijective.comp
         (bijective_mfderiv_ballCell B e y)
-    exact bijective_of_comp_eq (fderiv ℝ G y.val).toLinearMap
+    exact LinearMap.bijective_of_comp_eq (fderiv ℝ G y.val).toLinearMap
       (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) y).toLinearMap
       _ (congrArg ContinuousLinearMap.toLinearMap (hderiv y hy)) (bijective_mfderiv_cellVal y) hP
   have hloc : IsLocalDiffeomorphOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))

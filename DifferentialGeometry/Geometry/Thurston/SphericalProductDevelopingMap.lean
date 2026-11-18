@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.MetricScalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
@@ -74,26 +75,10 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
   [T2Space M] [CompactSpace M] [ConnectedSpace M]
 
-theorem metricScalarAt_roundMetric_two (x : SpatialNeckSphere) :
-    metricScalarAt (roundMetric (E := E3) (n := 2)) x = 2 := by
-  let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2))) := ⟨by simp⟩
-  have hsec : ∀ u v : TangentSpace (𝓡 2) x,
-      metricRm04StandardAt (roundMetric (E := E3) (n := 2)) x u v v u =
-        1 * ((roundMetric (E := E3) (n := 2)).inner x u u *
-            (roundMetric (E := E3) (n := 2)).inner x v v -
-          ((roundMetric (E := E3) (n := 2)).inner x u v) ^ 2) := by
-    intro u v
-    simpa only [one_mul, pow_two] using roundMetric_sec_value (E := E3) (n := 2) x u v
-  have h := Riemannian.metricScalarAt_of_constant_sectional
-    (I := 𝓡 2) (M := SpatialNeckSphere) (roundMetric (E := E3) (n := 2)) x 1 hsec
-  rw [finrank_euclideanSpace_fin, mul_one] at h
-  rw [h]
-  norm_num
-
 theorem metricScalarAt_sphericalProductModelMetric (p : SpatialNeckCylinder) :
     metricScalarAt sphericalProductModelMetric p = 2 := by
   rw [sphericalProductModelMetric_eq_prod, metricScalarAt_productMetric,
-    metricScalarAt_roundMetric_two, metricScalarAt_eq_zero_of_finrank_le_one _ (by simp)]
+    roundSphereTwo_metricScalarAt, metricScalarAt_eq_zero_of_finrank_le_one _ (by simp)]
   norm_num
 
 omit [CompactSpace M] [ConnectedSpace M] in

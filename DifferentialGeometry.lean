@@ -2083,6 +2083,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormConti
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormPerturbation
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormTrace
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuarterTurnRigidity
+public import DifferentialGeometry.Analysis.InnerProductSpace.Quaternion
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjection
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialProjectionManifold
 public import DifferentialGeometry.Analysis.InnerProductSpace.RadialScaling
@@ -29411,6 +29412,7 @@ public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Topology.StandardModelChartedSpace
 public import DifferentialGeometry.Topology.Sublevel
 public import DifferentialGeometry.Topology.Subtype
+public import DifferentialGeometry.Topology.Subtype.Interior
 public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePieces
 public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap

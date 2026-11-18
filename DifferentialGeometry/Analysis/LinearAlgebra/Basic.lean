@@ -35,3 +35,21 @@ theorem adjoint_single {m : ℕ}
   nlinarith
 
 end DifferentialGeometry.Analysis
+
+namespace LinearMap
+
+theorem bijective_of_comp_eq {E F G' : Type*} [AddCommGroup E] [AddCommGroup F] [AddCommGroup G']
+    [Module ℝ E] [Module ℝ F] [Module ℝ G'] (A : F →ₗ[ℝ] G') (V : E →ₗ[ℝ] F) (P : E →ₗ[ℝ] G')
+    (h : A ∘ₗ V = P) (hV : Function.Bijective V) (hP : Function.Bijective P) :
+    Function.Bijective A := by
+  refine ⟨fun x x' hxx' => ?_, fun z => ?_⟩
+  · obtain ⟨u, rfl⟩ := hV.2 x
+    obtain ⟨u', rfl⟩ := hV.2 x'
+    have h1 : P u = P u' := by
+      rw [← h]
+      exact hxx'
+    rw [hP.1 h1]
+  · obtain ⟨u, rfl⟩ := hP.2 z
+    exact ⟨V u, by rw [← h]; rfl⟩
+
+end LinearMap

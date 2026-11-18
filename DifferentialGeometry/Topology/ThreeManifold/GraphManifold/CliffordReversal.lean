@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 public import Mathlib.RingTheory.TotallySplit
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -93,14 +94,6 @@ theorem contMDiff_seamReflection :
     ContMDiff signedCollarModel signedCollarModel ∞ seamReflection :=
   contMDiff_fst.prodMk contMDiff_snd.neg
 
-theorem mfderiv_neg_real_apply (x w : ℝ) :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun y : ℝ => -y) x w = -w := by
-  rw [mfderiv_eq_fderiv]
-  change fderiv ℝ (fun y : ℝ => -y) x w = -w
-  have h : HasFDerivAt (fun y : ℝ => -y) (-ContinuousLinearMap.id ℝ ℝ) x := (hasFDerivAt_id x).neg
-  rw [h.fderiv]
-  rfl
-
 theorem mfderiv_seamReflection_apply (y : Torus × ℝ) (w : TangentSpace signedCollarModel y) :
     mfderiv signedCollarModel signedCollarModel seamReflection y w = (w.1, -w.2) := by
   have h : seamReflection = Prod.map id (fun s : ℝ => -s) := rfl
@@ -108,7 +101,7 @@ theorem mfderiv_seamReflection_apply (y : Torus × ℝ) (w : TangentSpace signed
     ((contDiff_neg.contMDiff (n := ∞)).mdifferentiableAt (by decide))]
   change (mfderiv torusModel torusModel id y.1 w.1,
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => -s) y.2 w.2) = (w.1, -w.2)
-  rw [mfderiv_id, mfderiv_neg_real_apply]
+  rw [mfderiv_id, DifferentialGeometry.Analysis.mfderiv_neg_real_apply]
   rfl
 
 def halfCollarHeight (q : Torus × EuclideanHalfSpace 1) : Torus × ℝ := (q.1, q.2.val 0)
