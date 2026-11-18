@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Restriction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricPinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ParabolicOfSpatialAncient
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
@@ -16,79 +17,6 @@ open Set Filter TopologicalSpace
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
-
-namespace DifferentialGeometry.RicciFlow
-
-universe u uE uH
-variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-open DifferentialGeometry.CheegerGromovCompactness (curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference) in
-theorem curvatureOperator_nonnegative_of_local_pinching_limit
-    {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
-    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M} {h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n)}
-    {f : ℕ → ℕ} (hf : StrictMono f) {V : ℕ → Opens P.M} (hV : Monotone V)
-    (hcover : ∀ x : P.M, ∃ k, x ∈ V k) {N : ℕ → ℕ}
-    {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph I I ∞ (φ k j hj)}
-    {G : ℝ → SmoothRiemannianMetric I P.M} {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
-    (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
-      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-        metricDerivNormSupOn K p
-          (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
-          ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
-    {Q : ℕ → ℝ} (hQ : Tendsto Q atTop atTop) {Phi : ℝ → ℝ}
-    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (hpinch : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, ∀ x : W k n,
-      curvatureOperatorLowerBoundAt (h k n t) x (metricAlgebraicCurvatureTensorAt (h k n t) x)
-        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q n) Phi (metricScalarAt (h k n t) x))) :
-    ∀ t ≤ 0, ∀ x : P.M,
-      metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  intro t ht x
-  obtain ⟨k, hxk⟩ := hcover x
-  obtain ⟨l, hl⟩ := exists_nat_ge (-t)
-  set n := max k l
-  have hxn : x ∈ V n := hV (le_max_left k l) hxk
-  have htn : t ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0 := by
-    refine ⟨?_, ht⟩
-    have hh : (l : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (le_max_right k l)
-    push_cast
-    linarith
-  let _ : SigmaCompactSpace (V n) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I (V n).isOpen)
-  have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
-  obtain ⟨i0, hi0⟩ := eventually_atTop.mp
-    ((hψ.tendsto_atTop.eventually (eventually_ge_atTop (N n))).and
-      ((hQ.comp hfψ).eventually (eventually_gt_atTop (0 : ℝ))))
-  let seq : ℕ → SmoothRiemannianMetric I (V n) := fun i =>
-    localPullMetric (h n (f (ψ (i + i0))) t) (φ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-      (hφ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1)
-  have hconvU : MetricCInfConvergenceOnCompacts seq ((G t).restrictOpen (V n))
-      (P.metric.restrictOpen (V n)) := by
-    intro K hK p η hη
-    obtain ⟨j₀, hj₀⟩ := hconv n K hK p η hη
-    refine ⟨j₀, fun i hi => ?_⟩
-    obtain ⟨hi', hb⟩ := hj₀ (i + i0) (by omega)
-    exact hb t htn
-  have hpinchU : ∀ᶠ i in atTop, ∀ y : V n,
-      curvatureOperatorLowerBoundAt (seq i) y (metricAlgebraicCurvatureTensorAt (seq i) y)
-        (DifferentialGeometry.Analysis.rescalePinchingFunction (Q (f (ψ (i + i0)))) Phi (metricScalarAt (seq i) y)) := by
-    filter_upwards [(hfψ.comp (tendsto_add_atTop_nat i0)).eventually (hpinch n)] with i hi y
-    have h1 := hi t htn (φ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1 y)
-    rw [curvatureOperatorLowerBoundAt_localPullMetric_iff, metricScalarAt_localPull]
-    exact h1
-  have hnonneg := DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference seq
-    ((G t).restrictOpen (V n)) (P.metric.restrictOpen (V n)) hconvU hPhi
-    (fun i => Q (f (ψ (i + i0)))) (fun i => (hi0 (i + i0) (by omega)).2)
-    ((hQ.comp hfψ).comp (tendsto_add_atTop_nat i0)) hpinchU ⟨x, hxn⟩
-  exact (metricAlgebraicCurvatureTensorAt_restrictOpen_mem_curvatureOperatorNonnegativeCone_iff
-    (G t) (V n) ⟨x, hxn⟩).mp hnonneg
-
-end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 

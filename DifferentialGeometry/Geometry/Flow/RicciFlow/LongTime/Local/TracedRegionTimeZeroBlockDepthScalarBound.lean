@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricFamilyShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
@@ -164,7 +166,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
       have h1 := hb 0 ⟨neg_nonpos.mpr (hβτ k).le, le_rfl⟩
       rw [hG0 k] at h1
       exact h1
-  have hcone := curvatureOperator_nonnegative_of_local_pinching_limit
+  have hcone := CheegerGromovCompactness.curvatureOperator_nonnegative_of_local_pinching_limit
     (h := fun k n _ => h k n 0) (G := fun _ => P.metric) hf hVmono hVcover hψ₁
     (fun k K' hK' p η hη => (hconv0 k K' hK' p η hη).imp fun _ hj i hi =>
       (hj i hi).imp fun _ hb _ _ => hb) hRlim hPhi

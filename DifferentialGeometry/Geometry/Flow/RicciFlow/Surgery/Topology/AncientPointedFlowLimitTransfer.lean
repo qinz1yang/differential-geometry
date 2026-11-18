@@ -1,12 +1,14 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricFamilyShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBoundedCurvature
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Topology.Connected.MonotoneCover
 public import DifferentialGeometry.Analysis.Pinching.Admissible
@@ -474,81 +476,6 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     (fun _ _ => trivial)
   exact ⟨Φ.symm p, hφp, hKin_sub _ hpKin, ⟨nk3⟩⟩
 
-theorem exists_spatialNeck_window_edist_le :
-    ∃ D : ℝ, 0 < D ∧ ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M) {eps : ℝ} {p : M}
-      (nk : SpatialNeck g eps p), ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹,
-        riemannianEDistOf g p (nk.map y) ≤
-          ENNReal.ofReal ((D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g p)) := by
-  obtain ⟨D, hD, hsh⟩ := Geometry.Metric.exists_transverse_shortcuts_uniform_in_manifold.{v}
-  refine ⟨D, hD, ?_⟩
-  intro M _ _ _ g eps p nk y hy
-  obtain ⟨σ, z⟩ := y
-  have hz : z ∈ Ioo (-eps⁻¹) eps⁻¹ := hy.2
-  have heps0 : 0 < eps := nk.eps_pos
-  have heps1 : eps ≤ 1 := by linarith [nk.eps_small]
-  set Q := metricScalarAt g p
-  have hQ : 0 < Q := nk.Q_pos
-  let sg := scaleMetric Q hQ g
-  let U : Set Cylinder := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹
-  have hlevel : ∀ w : Sphere 2, ((w, (0 : ℝ)) : Cylinder) ∈ U :=
-    fun w => ⟨trivial, neg_neg_of_pos (inv_pos.mpr heps0), inv_pos.mpr heps0⟩
-  obtain ⟨gamma, hstart, hend, hgamma, -, hlen⟩ := hsh M nk.cylinder
-    (fun _ => nk.cylinder.metric 0) (fun _ => sg) nk.map U {0} ⌈eps⁻¹⌉₊ eps 0
-    nk.comparison rfl heps0.le heps1 (mem_singleton 0) nk.domain hlevel nk.center σ
-  have h1 : riemannianEDistOf sg (nk.map (nk.center, 0)) (nk.map (σ, 0)) ≤ ENNReal.ofReal D := by
-    have hd := edistOf_le_metricPathELength sg (by norm_num : (0 : ℝ) ≤ 1) hgamma
-    rw [hstart, hend] at hd
-    exact hd.trans hlen
-  have hzlt : |z| < eps⁻¹ := abs_lt.mpr ⟨hz.1, hz.2⟩
-  have hslab : univ ×ˢ Icc (-|z|) |z| ⊆ U := fun w hw =>
-    ⟨trivial, by linarith [hw.2.1], by linarith [hw.2.2]⟩
-  have h2 := Geometry.Neck.collar_axial_edist_le nk.cylinder (fun _ => sg) nk.map nk.comparison rfl heps0.le
-    (mem_singleton 0) nk.domain hslab σ ⟨neg_abs_le z, le_abs_self z⟩
-  have hzabs : |z| ≤ eps⁻¹ := hzlt.le
-  have hsq : Real.sqrt (1 + eps) ≤ 2 := by
-    rw [Real.sqrt_le_left (by norm_num)]
-    linarith
-  have h2' : riemannianEDistOf sg (nk.map (σ, 0)) (nk.map (σ, z)) ≤
-      ENNReal.ofReal (2 * eps⁻¹) := by
-    rw [DifferentialGeometry.riemannianEDistOf_comm]
-    exact h2.trans (ENNReal.ofReal_le_ofReal (mul_le_mul hsq hzabs (abs_nonneg z)
-      (by norm_num)))
-  have htri := (DifferentialGeometry.riemannianEDistOf_triangle sg (nk.map (nk.center, 0))
-    (nk.map (σ, 0))
-    (nk.map (σ, z))).trans (add_le_add h1 h2')
-  rw [← ENNReal.ofReal_add hD.le (by positivity), nk.center_eq] at htri
-  change riemannianEDistOf (scaleMetric Q hQ g) p (nk.map (σ, z)) ≤ _ at htri
-  rw [edistOf_scale] at htri
-  have hs : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  rw [ENNReal.ofReal_div_of_pos hs, ENNReal.le_div_iff_mul_le (Or.inl (by simpa using hs))
-    (Or.inl ENNReal.ofReal_ne_top), mul_comm]
-  exact htri
-
-theorem eventually_metricDerivNorm_swap_le {M : Type v} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
-    {gs : ℕ → SmoothRiemannianMetric ThreeSpaceModel M} {g gRef : SmoothRiemannianMetric ThreeSpaceModel M}
-    (hconv : CheegerGromovCompactness.MetricCInfConvergenceOnCompacts gs g gRef)
-    {K : Set M} (hK : IsCompact K) (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ i in atTop, ∀ x ∈ K, ∀ q : ℕ, q ≤ p →
-      CheegerGromovCompactness.metricDerivNorm q g (gs i) (gs i) x ≤ ε := by
-  let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
-  obtain ⟨u, hu, hKu, hcl⟩ := exists_isOpen_superset_and_isCompact_closure hK
-  obtain ⟨δ, hδ, hδ1, hdim, hbudget⟩ :=
-    CheegerGromovCompactness.exists_metric_reference_change_delta (E := ThreeSpace) p hε
-  obtain ⟨N, hN⟩ := (hconv.change_reference g) (closure u) hcl p δ hδ
-  filter_upwards [eventually_ge_atTop N] with n hn x hx q hq
-  apply CheegerGromovCompactness.metric_deriv_norm_reference_change_le hu g (gs n) g p hδ.le
-    hδ1.le hdim hbudget
-  · intro y _ r _
-    rw [CheegerGromovCompactness.metricDerivNorm_self]
-    exact hδ.le
-  · intro y hy r hr
-    exact (CheegerGromovCompactness.derivNorm_le_sup hcl hr (gs n) g g (subset_closure hy)).trans
-      (hN n hn).le
-  · exact hKu hx
-  · exact hq
-
 section PointedWitnessTransfer
 
 open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
@@ -582,30 +509,6 @@ theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold
     refine (ENNReal.lt_ofReal_iff_toReal_lt hne).mpr ?_
     push_cast
     linarith
-
-theorem metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
-    {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
-    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
-    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} {V : ℕ → Opens P.M}
-    {N : ℕ → ℕ} {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
-    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (φ k j hj)}
-    {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M} {ψ : ℕ → ℕ}
-    (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
-      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-        metricDerivNormSupOn K p
-          (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
-          ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
-    (k : ℕ) {s : ℝ} (hs : s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0) :
-    MetricCInfConvergenceOnCompacts (fun i => if hi : N k ≤ ψ i then
-        localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi)
-      else (G s).restrictOpen (V k))
-      ((G s).restrictOpen (V k)) (P.metric.restrictOpen (V k)) := by
-  intro K hK p η hη
-  obtain ⟨j₀, hj₀⟩ := hconv k K hK p η hη
-  refine ⟨j₀, fun i hi => ?_⟩
-  obtain ⟨hi', hb⟩ := hj₀ i hi
-  simp only [dite_eq_left hi']
-  exact hb s hs
 
 end PointedWitnessTransfer
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.RelativeNeckPath
+public import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCylinder
 
 @[expose] public section
