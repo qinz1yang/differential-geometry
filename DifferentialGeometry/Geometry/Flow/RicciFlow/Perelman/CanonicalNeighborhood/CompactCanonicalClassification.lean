@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundComponentCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapClassification
+public import DifferentialGeometry.Geometry.Neck.CompactCapClassification
 
 @[expose] public section
 
@@ -22,7 +22,7 @@ theorem exists_compact_canonical_poincareStandard_tolerance :
         (S : SolutionOn (I := Manifold.ThreeSpaceModel) (M := M.Carrier) D) (C1 C2 t : ℝ)
         (W : ∀ x : M.Carrier, CanonicalWitness S eps C1 C2 x t),
         (∀ x, (W x).capTubeHasNeckChart eps) → isPoincareStandard M.Carrier := by
-  obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}
+  obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M D S C1 C2 t W hchart
   apply hclass eps heps M (S.base.metric t)
@@ -41,7 +41,7 @@ theorem exists_compact_component_canonical_poincareStandard_tolerance :
         (W : ∀ x : (M.component c).Carrier, CanonicalWitness S eps C1 C2 x.val t),
         (∀ x, (W x).capTubeHasNeckChart eps) →
           isPoincareStandard (M.component c).Carrier := by
-  obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}
+  obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M D S c C1 C2 t W hchart
   let U := M.componentOpen c

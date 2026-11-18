@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.AmbientSpatialCap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapClassification
+public import DifferentialGeometry.Geometry.Neck.CompactCapClassification
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -48,7 +48,7 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
           ∃ (j : J) (y : standardCapWindow D), ‖y.val‖ ≤ StandardCap.transitionEnd ∧
             Phi n j y = x) →
       ∀ᶠ n in atTop, isPoincareStandard (M n).Carrier := by
-  obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}
+  obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
   refine ⟨min eta (1 / 22), lt_min heta (by norm_num), ?_⟩
   intro eps heps hsmall D r hr hfit hdepth N hN J _ M T S time C1 C2 g q hq Phi
     hconv hPhi hinj hmetric hcover

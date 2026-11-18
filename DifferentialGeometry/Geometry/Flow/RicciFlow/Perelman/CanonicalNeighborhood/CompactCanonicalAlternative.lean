@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactClassification
+public import DifferentialGeometry.Geometry.Neck.CompactClassification
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 

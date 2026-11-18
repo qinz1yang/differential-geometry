@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
+public import DifferentialGeometry.Geometry.Neck.CompactCapClassification
 
 @[expose] public section
 
@@ -100,7 +101,7 @@ theorem exists_component_poincareStandard_tolerance_of_spatial_neighborhoods :
       (∀ x : G.terminalRegularOpen, ConnectedComponents.mk x.val = c →
         R < metricScalarAt g.metric x) →
       isPoincareStandard (P.toClosedOrientedManifold.component c).Carrier := by
-  obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}
+  obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps P a s G g q0 q R C hq0 hqR hderiv c hspatial hterminal
   obtain ⟨Phi, hPhi, hpinch⟩ :=

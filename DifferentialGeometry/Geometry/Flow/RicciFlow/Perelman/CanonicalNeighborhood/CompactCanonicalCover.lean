@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapTruncation
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapCover
+public import DifferentialGeometry.Geometry.Neck.CompactCapCover
 public import DifferentialGeometry.Geometry.Neck.SpatialRestriction
 
 @[expose] public section

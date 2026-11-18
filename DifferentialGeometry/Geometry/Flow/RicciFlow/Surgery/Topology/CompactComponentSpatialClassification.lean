@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSpatialCanonicalAlternatives
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactCapClassification
+public import DifferentialGeometry.Geometry.Neck.CompactCapClassification
 public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 
@@ -288,7 +288,7 @@ theorem exists_compact_component_spatial_poincareStandard_tolerance :
         (W : ∀ x : (M.component c).Carrier, Neck.SpatialCanonicalWitness g eps C1 C2 x.val),
         (∀ x, (W x).capTubeHasNeckChart eps) →
           isPoincareStandard (M.component c).Carrier := by
-  obtain ⟨eta, heta, hclass⟩ := exists_compact_spatial_poincareStandard_tolerance.{u}
+  obtain ⟨eta, heta, hclass⟩ := Geometry.Neck.exists_compact_spatial_poincareStandard_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M g c C1 C2 W hchart
   let U := M.componentOpen c
