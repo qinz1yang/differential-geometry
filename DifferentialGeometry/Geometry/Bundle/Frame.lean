@@ -45,3 +45,11 @@ theorem IsLocalFrameOn.exists_contMDiffSection_eqOn_nhd
     (hs : IsLocalFrameOn I F n s u) (hu : IsOpen u) (hp : p ∈ u) :
     ∃ (s' : ι → Cₛ^n⟮I; F, V⟯), ∀ᶠ x in 𝓝 p, ∀ i, s' i x = s i x :=
   _root_.exists_contMDiffSection_eqOn_nhd (fun i => hs.contMDiffOn i) hu hp
+
+theorem mdiffAt_of_isLocalFrameOn
+    [IsManifold I 1 M]
+    (frame : ι → (x : M) → TangentSpace I x)
+    (hframe : IsLocalFrameOn I E 1 frame u)
+    (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : ι) :
+    MDiffAt (T% (frame i)) x :=
+  (hframe.contMDiffAt hu hx i).mdifferentiableAt one_ne_zero

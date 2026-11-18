@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
 
@@ -336,7 +337,7 @@ theorem rank_one_reference_side (A : ℝ² →L[ℝ] ℝ¹)
     (ht : ‖v - (1 / 400 : ℝ) • (Wz - Wx)‖ < γ) :
     (G - 2 * E₀) / 400 - γ ≤ A v 0 := by
   have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
-  have hd := norm_sub_sub_lt_of_affine A hz hx
+  have hd := DifferentialGeometry.Analysis.norm_sub_sub_lt_of_affine A hz hx
   have h0 := PiLp.norm_apply_le (s • (EuclideanSpace.single 0 Uz - EuclideanSpace.single 0 Ux) -
     A (Wz - Wx) : ℝ¹) 0
   have hc0 : (s • (EuclideanSpace.single 0 Uz - EuclideanSpace.single 0 Ux) - A (Wz - Wx) : ℝ¹) 0 =

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
@@ -156,98 +157,6 @@ private structure ScaledDistanceSupport
       parabolicOperatorWithDrift
         (I := I) (flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y)) rho t x
-
-omit [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] in
-theorem exists_calabi_coefficient_of_ricci_quadratic_bound
-    (g : SmoothRiemannianMetric I M)
-    {Λ : Real}
-    (hΛ : 0 ≤ Λ)
-    (hricQuad : ∀ y : M, ∀ v : TangentSpace I y,
-      |ricciTensor (I := I) g y v v| ≤
-        Λ * g.inner y v v) :
-    let dNat : Nat := Module.finrank Real E
-    let d : Real := (dNat : Real)
-    let nNat : Nat := dNat - 1
-    let n : Real := (nNat : Real)
-    ∃ q : Real,
-      0 ≤ q ∧
-      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
-        (I := I) g (-(n * q ^ 2)) ∧
-      n * q = Real.sqrt ((d - 1) * Λ) := by
-  dsimp only
-  let dNat : Nat := Module.finrank Real E
-  let d : Real := (dNat : Real)
-  let nNat : Nat := dNat - 1
-  let n : Real := (nNat : Real)
-  have hdNat_pos : 0 < dNat := by
-    exact Nat.pos_of_ne_zero (NeZero.ne _)
-  have hdNat_one : 1 ≤ dNat := hdNat_pos
-  have hdn : d - 1 = n := by
-    dsimp only [d, n, nNat]
-    rw [Nat.cast_sub hdNat_one]
-    norm_num
-  let q : Real :=
-    if nNat = 0 then 0 else Real.sqrt (Λ / n)
-  have hq : 0 ≤ q := by
-    dsimp only [q]
-    split_ifs
-    · exact le_rfl
-    · exact Real.sqrt_nonneg _
-  have hRicLower :
-      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
-        (I := I) g (-(n * q ^ 2)) := by
-    by_cases hn0 : nNat = 0
-    · have hd1 : dNat = 1 := by omega
-      simpa only [q, hn0, ite_eq_left, zero_pow, zero_mul, mul_zero, neg_zero,
-        n, nNat, hd1, Nat.cast_zero] using
-        (Geometry.Riemannian.BonnetMyers.ricciLower_dim1
-          (I := I) g hd1)
-    · have hnNat_pos : 0 < nNat := Nat.pos_of_ne_zero hn0
-      have hn : 0 < n := by
-        dsimp only [n]
-        exact_mod_cast hnNat_pos
-      have hq_sq : q ^ 2 = Λ / n := by
-        dsimp only [q]
-        rw [ite_eq_right hn0, Real.sq_sqrt (div_nonneg hΛ hn.le)]
-      intro y v
-      have habs := hricQuad y v
-      have hneg :
-          -(Λ * g.inner y v v) ≤
-            ricciTensor (I := I) g y v v :=
-        neg_le_of_abs_le habs
-      rw [hq_sq]
-      have hcoeff : n * (Λ / n) = Λ := by
-        field_simp
-      rw [hcoeff]
-      simpa only [neg_mul] using hneg
-  have hnq :
-      n * q = Real.sqrt ((d - 1) * Λ) := by
-    by_cases hn0 : nNat = 0
-    · simp only [q, hn0, ite_eq_left, n, Nat.cast_zero, zero_mul, mul_zero,
-        hdn, Real.sqrt_zero]
-    · rw [hdn]
-      have hnNat_pos : 0 < nNat := Nat.pos_of_ne_zero hn0
-      have hn : 0 < n := by
-        dsimp only [n]
-        exact_mod_cast hnNat_pos
-      have hq_def : q = Real.sqrt (Λ / n) := by
-        simp only [q, hn0, ite_false]
-      have hq_nonneg : 0 ≤ q := hq
-      have hq_sq : q ^ 2 = Λ / n := by
-        rw [hq_def, Real.sq_sqrt (div_nonneg hΛ hn.le)]
-      have hright_sq :
-          (Real.sqrt (n * Λ)) ^ 2 = n * Λ :=
-        Real.sq_sqrt (mul_nonneg hn.le hΛ)
-      have hleft_nonneg : 0 ≤ n * q := mul_nonneg hn.le hq_nonneg
-      have hright_nonneg :
-          0 ≤ Real.sqrt (n * Λ) := Real.sqrt_nonneg _
-      have hscale : n * q ^ 2 = Λ := by
-        rw [hq_sq]
-        field_simp
-      have hleft_sq : (n * q) ^ 2 = n * Λ := by
-        nlinarith
-      nlinarith
-  exact ⟨q, hq, hRicLower, hnq⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -852,7 +761,7 @@ private theorem exists_scaled_distance_support_of_ricci_bound
       Manifold.riemannianEDist I O x ≠ (⊤ : ENNReal) := by
     simpa only [riemannianEDistOf] using hfinite
   obtain ⟨q, hq, hRicLower, hnq⟩ :=
-    exists_calabi_coefficient_of_ricci_quadratic_bound
+    DifferentialGeometry.exists_calabi_coefficient_of_abs_ricci_le
       (I := I) (S.base.metric t) hΛ (hricQuad t ht)
   have hr : r = (Manifold.riemannianEDist I O x).toReal := by
     simp only [r, riemannianEDistOf]

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.MetricFamilyTimeShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CubicBarrier
+public import DifferentialGeometry.Analysis.Parabolic.BlowupRate
 
 @[expose] public section
 
@@ -32,22 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-omit [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem cubic_heat_subsolution_le_curvatureNormSqBarrier
-    [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
-    (u : Real -> M -> Real)
-    (hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 T hT0) G
-      (fun t x => c0 * Real.sqrt (u t x)) u)
-    (hinit : ∀ x : M, u 0 x ≤ Q0 ^ 2) :
-    ∀ t : Real, t ∈ Set.Icc 0 T -> ∀ x : M,
-      u t x ≤ DifferentialGeometry.Analysis.Parabolic.cubicBarrier c0 Q0 t := by
-  have hTspan' : T ≤ cubicDoublingTime c0 Q0 := hTspan
-  have hmain := heat_subsolution_le_of_cubic_reaction (I := I) G hc0 hQ0 hT0 hTspan' u hsub hinit
-  intro t ht x
-  exact hmain t ht x
 omit [SigmaCompactSpace M] in
 theorem curvature_norm_sq_doubling
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -82,7 +67,7 @@ theorem curvature_norm_sq_doubling
       nablaKRm04NormSqIntrinsic (I := I) S 0 (0 + t0) x ≤ Q0 ^ 2 := by
     intro x
     simpa using hQ x
-  have hle := cubic_heat_subsolution_le_curvatureNormSqBarrier
+  have hle := cubic_heat_subsolution_le_curvature_norm_sq_barrier
     (I := I) (flowG (I := I) (S.timeShift t0)) hc0 hQ0 hT0 hTspan
     (fun s x => nablaKRm04NormSqIntrinsic (I := I) S 0 (s + t0) x) hshift hinit
   intro s hs x

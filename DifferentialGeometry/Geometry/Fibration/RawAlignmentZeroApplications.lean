@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZero
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
 

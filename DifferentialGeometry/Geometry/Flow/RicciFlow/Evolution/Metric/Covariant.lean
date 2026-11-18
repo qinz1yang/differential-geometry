@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
+public import DifferentialGeometry.Geometry.Bundle.Frame
 
 @[expose] public section
 
@@ -66,8 +67,8 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
           metricCompInFrame (I := I) S frame t x a p) := by
   classical
   subst hg
-  have ha := mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx a
-  have hb := mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx b
+  have ha := _root_.mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx a
+  have hb := _root_.mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx b
   have hmetric :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) hmc (frame d x) ha hb

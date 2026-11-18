@@ -63,4 +63,18 @@ theorem abs_bilinear_le_of_surjective_comparison
   abs_bilinear_le_of_surjective_comparison_of_weight T hT hC
     (fun _ => norm_nonneg _) hc B hB u w
 
+
+theorem norm_sub_sub_lt_of_affine {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (A : F →L[ℝ] G) {s E : ℝ} {a a' c : G} {u u' : F}
+    (h : ‖s • a - A u - c‖ < E) (h' : ‖s • a' - A u' - c‖ < E) :
+    ‖s • (a - a') - A (u - u')‖ < 2 * E := by
+  have heq : s • (a - a') - A (u - u') = (s • a - A u - c) - (s • a' - A u' - c) := by
+    rw [smul_sub, map_sub]
+    abel
+  rw [heq]
+  calc ‖(s • a - A u - c) - (s • a' - A u' - c)‖ ≤ ‖s • a - A u - c‖ + ‖s • a' - A u' - c‖ :=
+        norm_sub_le _ _
+    _ < E + E := add_lt_add h h'
+    _ = 2 * E := by ring
+
 end DifferentialGeometry.Analysis

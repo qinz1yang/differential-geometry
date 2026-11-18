@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
 

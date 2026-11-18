@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
 
@@ -11,6 +12,7 @@ noncomputable section
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -19,19 +21,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem norm_sub_sub_lt_of_affine {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] (A : F →L[ℝ] G) {s E : ℝ} {a a' c : G} {u u' : F}
-    (h : ‖s • a - A u - c‖ < E) (h' : ‖s • a' - A u' - c‖ < E) :
-    ‖s • (a - a') - A (u - u')‖ < 2 * E := by
-  have heq : s • (a - a') - A (u - u') = (s • a - A u - c) - (s • a' - A u' - c) := by
-    rw [smul_sub, map_sub]
-    abel
-  rw [heq]
-  calc ‖(s • a - A u - c) - (s • a' - A u' - c)‖ ≤ ‖s • a - A u - c‖ + ‖s • a' - A u' - c‖ :=
-        norm_sub_le _ _
-    _ < E + E := add_lt_add h h'
-    _ = 2 * E := by ring
 
 theorem circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧

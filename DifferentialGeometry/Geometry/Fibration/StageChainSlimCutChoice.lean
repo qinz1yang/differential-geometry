@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 
 @[expose] public section
 
@@ -20,40 +21,6 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 namespace SmoothCompactOneDomain
 
 variable {Bs : Set H} (D : SmoothCompactOneDomain Bs)
-
-theorem subset_closure_relInterior :
-    D.carrier ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs)) := by
-  have hrel : ∀ x, (∃ G : Set H, IsOpen G ∧ x ∈ G ∧ G ∩ Bs ⊆ D.carrier) → x ∈ Bs →
-      x ∈ Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs) := by
-    rintro x ⟨G, hG, hxG, hGC⟩ hxB
-    exact mem_image_interior_preimage_val_iff.mpr ⟨hxB, G, hG, hxG, hGC⟩
-  have harc : ∀ k, D.arc k '' Ioo 0 1 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' D.carrier : Set Bs) := by
-    intro k x hx
-    obtain ⟨G, hG, hGB⟩ := D.arc_interior_relOpen k
-    have hxG : x ∈ G ∩ Bs := by rw [hGB]; exact hx
-    refine hrel x ⟨G, hG, hxG.1, fun y hy => ?_⟩ hxG.2
-    rw [hGB] at hy
-    rw [D.carrier_eq]
-    obtain ⟨t, ht, rfl⟩ := hy
-    exact Or.inl (mem_iUnion.mpr ⟨k, ⟨t, Ioo_subset_Icc_self ht, rfl⟩⟩)
-  intro x hx
-  rw [D.carrier_eq] at hx
-  rcases hx with hx | hx
-  · obtain ⟨k, t, ht, rfl⟩ := mem_iUnion.mp hx
-    have hcl : D.arc k '' Icc 0 1 ⊆ closure (D.arc k '' Ioo 0 1) := by
-      have h1 : D.arc k '' closure (Ioo (0 : ℝ) 1) ⊆ closure (D.arc k '' Ioo 0 1) :=
-        ContinuousOn.image_closure
-          (by rw [closure_Ioo zero_ne_one]; exact (D.arc_smooth k).continuousOn)
-      rwa [closure_Ioo zero_ne_one] at h1
-    exact closure_mono (harc k) (hcl ⟨t, ht, rfl⟩)
-  · obtain ⟨j, hj⟩ := mem_iUnion.mp hx
-    obtain ⟨G, hG, hGB⟩ := D.loop_relOpen j
-    have hmem : x ∈ G ∩ Bs := by rw [hGB]; exact hj
-    refine subset_closure (hrel x ⟨G, hG, hmem.1, fun y hy => ?_⟩ hmem.2)
-    rw [hGB] at hy
-    rw [D.carrier_eq]
-    exact Or.inr (mem_iUnion.mpr ⟨j, hy⟩)
 
 end SmoothCompactOneDomain
 

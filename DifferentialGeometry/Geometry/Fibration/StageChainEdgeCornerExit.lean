@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ImplicitFunction
 
 @[expose] public section
 
@@ -28,17 +29,6 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem exists_nonneg_gt_near {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] {F T : M → ℝ} {x : M}
-    (hF : ContMDiffAt I 𝓘(ℝ, ℝ) 1 F x) (hT : ContMDiffAt I 𝓘(ℝ, ℝ) 1 T x)
-    (hs : Surjective (fun v : TangentSpace I x =>
-      (mfderiv I 𝓘(ℝ, ℝ) F x v, mfderiv I 𝓘(ℝ, ℝ) T x v)))
-    (hF0 : 0 ≤ F x) {O : Set M} (hO : O ∈ 𝓝 x) : ∃ y ∈ O, 0 ≤ F y ∧ T x < T y := by
-  obtain ⟨y, hyO, hyF, hyT⟩ :=
-    exists_ge_and_gt_of_surjective_mfderiv_prod (I := I) hF hT hs hO
-  exact ⟨y, hyO, hF0.trans hyF, hyT⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

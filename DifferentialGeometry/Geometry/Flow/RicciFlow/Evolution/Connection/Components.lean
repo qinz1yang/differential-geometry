@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+public import DifferentialGeometry.Geometry.Bundle.Frame
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Koszul
 
 @[expose] public section
@@ -178,15 +179,6 @@ def finiteDifferenceKoszulRHSInFrame
     metricCovDerivCompInFrameAtBase (I := I) S frame base var x j i l -
       metricCovDerivCompInFrameAtBase (I := I) S frame base var x l i j
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [Fintype Idx] [DecidableEq Idx] in
-theorem mdiffAt_of_isLocalFrameOn
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
-    MDiffAt (T% (frame i)) x :=
-  (hframe.contMDiffAt hu hx i).mdifferentiableAt one_ne_zero
-
 omit [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionDiffVectorInFrame_symm
@@ -200,9 +192,9 @@ private theorem connectionDiffVectorInFrame_symm
     connectionDiffVectorInFrame (I := I) S frame base var x i j =
       connectionDiffVectorInFrame (I := I) S frame base var x j i := by
   have hfi : MDiffAt (T% (frame i)) x :=
-    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx i
+    _root_.mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx i
   have hfj : MDiffAt (T% (frame j)) x :=
-    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx j
+    _root_.mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx j
   have hvar_torsion :=
     DifferentialGeometry.Geometry.Connection.torsion_free_apply
       (I := I) (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩).2 (hX := hfi) (hY := hfj)
@@ -262,9 +254,9 @@ theorem metricCovDerivCompInFrameAtBase_eq_connectionDiff
         (S.family.metric var).inner x (frame a x)
           (connectionDiffVectorInFrame (I := I) S frame base var x d b) := by
   have hfa : MDiffAt (T% (frame a)) x :=
-    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx a
+    _root_.mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx a
   have hfb : MDiffAt (T% (frame b)) x :=
-    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx b
+    _root_.mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx b
   have hmc :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩).1

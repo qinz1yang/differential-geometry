@@ -640,6 +640,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.ExponentialFactor
 public import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ImplicitFunction
 public import DifferentialGeometry.Analysis.Calculus.Manifold.InverseGramBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.LinearEquiv
 public import DifferentialGeometry.Analysis.Calculus.Manifold.LipschitzApproximation
@@ -3240,6 +3241,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.SelfCoupled
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TimeTruncation
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
+public import DifferentialGeometry.Analysis.Parabolic.BlowupRate
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.ChartRegularity
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.LipschitzRegularity
 public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.PullbackRegularity
