@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+public import DifferentialGeometry.Topology.Maps.Extension
 
 @[expose] public section
 
@@ -38,7 +41,7 @@ theorem circle_chart_section (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σ
       3 / 4 * ρ j.1 ≤ ρ (secE b) ∧ ρ (secE b) ≤ 5 / 4 * ρ j.1 := by
   have hj : j.1 ∈ P.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
   obtain ⟨sec, hsc, hs⟩ := circle_section P.toLocalChartFamily hΛ hbud hj
-  obtain ⟨secE, hcont, heq⟩ := exists_ball_extension j.1 sec hsc
+  obtain ⟨secE, hcont, heq⟩ := DifferentialGeometry.Topology.exists_continuousOn_extension j.1 sec hsc
   refine ⟨secE, hcont, fun b hb => ?_⟩
   rw [heq b hb]
   exact hs ⟨b, hb⟩
@@ -70,7 +73,7 @@ theorem circle_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
     rfl
   have hπT : ∀ y, gafCircleVector P.toLocalChartAtlas j
       (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily j.1 hj q) y) = y :=
-    clm_fderiv_of_left_inverse _ ((hΦs.differentiable (by simp)) _) hown
+    DifferentialGeometry.Analysis.leftInverse_fderiv _ hown ((hΦs.differentiable (by simp)) _)
   have hT : ∀ y, ‖fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily j.1 hj q) y‖ ≤
       gafGraphOmega * ‖y‖ := fun y =>
     ((fderiv ℝ Φ _).le_opNorm y).trans (mul_le_mul_of_nonneg_right
@@ -220,7 +223,7 @@ theorem circle_chart_one_sheet (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg
     rw [(C.test0.1 _ (hcloud a ha)).1, finrank_euclideanSpace_fin]
     rfl
   have hgraph := fun a (ha : a ∈ ball (0 : ℝ²) (11 / 2 * 1)) =>
-    Collapse.hgraph O (gafCircleVector P.toLocalChartAtlas j) ⟨_, hcloud a ha⟩ (hm a ha)
+    CloudManifold.exists_orthogonalGraph_representation O (gafCircleVector P.toLocalChartAtlas j) ⟨_, hcloud a ha⟩ (hm a ha)
       (R.eps_lt_margin 0).2 (hdim a ha)
   have hMW : ∀ w ∈ markedPatch O.zeroSet (gafCircleVector P.toLocalChartAtlas j)
       (gafCircleMarker P.toLocalChartAtlas j) (ρ j.1) 1, ∃ (y : BlockSpace (fun _ : GlobalBlockIndex

@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+public import DifferentialGeometry.Topology.Maps.Extension
 
 @[expose] public section
 
@@ -145,8 +148,8 @@ theorem slim_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   have hπT : ∀ y, axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)
       (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc)
         ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q) y) = y :=
-    clm_fderiv_of_left_inverse _ ((contDiff_sgpFullGraph P.toLocalChartFamily P.zero j sgn cc
-      zsgn zc).differentiable (by simp) _) (slimCoord_sgpFullGraph j sgn cc zsgn zc)
+    DifferentialGeometry.Analysis.leftInverse_fderiv _ (slimCoord_sgpFullGraph j sgn cc zsgn zc)
+      ((contDiff_sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc).differentiable (by simp) _)
   have hT : ∀ y, ‖fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc)
       ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q) y‖ ≤
       gafGraphOmega * ‖y‖ := fun y =>
@@ -197,7 +200,7 @@ theorem slim_section (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   have hbud : Λ * (10 ^ 6 * Δ) ≤ 1 / 4 := by
     simpa only [show (10 : ℝ) ^ 6 = 1000000 by norm_num] using C.small
   obtain ⟨sec, hsc, hs⟩ := Collapse.slim_section P.toLocalChartFamily (by linarith only [hΔ]) hΛ hbud hj
-  obtain ⟨secE, hcont, heq⟩ := exists_ball_extension j.1 sec hsc
+  obtain ⟨secE, hcont, heq⟩ := DifferentialGeometry.Topology.exists_continuousOn_extension j.1 sec hsc
   refine ⟨secE, hcont, fun b hb => ?_⟩
   rw [heq b hb]
   exact hs ⟨b, hb⟩
@@ -289,7 +292,7 @@ theorem slim_hgraph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
       (cgpSlimProjectionTags P.toLocalChartFamily P.zero) p)) = Module.finrank ℝ ℝ := by
     rw [(C.test2.1 _ hcl7).1, Module.finrank_self]
     rfl
-  exact hgraph O (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+  exact CloudManifold.exists_orthogonalGraph_representation O (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
     ⟨_, hcl7⟩ hm (R.eps_lt_margin 2).2 hdim
 
 theorem slimPatch_near_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)

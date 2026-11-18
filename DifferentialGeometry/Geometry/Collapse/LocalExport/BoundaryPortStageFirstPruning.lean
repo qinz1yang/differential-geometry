@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSegmentLocalization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
@@ -118,7 +119,7 @@ theorem first_prune_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     blockRestrict (firstStageKeepTags L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z)
         x w) =
       mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) x w :=
-  clm_mvfderiv_eq_of_eventuallyEq _
+  clm_mvfderiv_eq_of_eventually_eq _
     (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
       first_prune_global_map L Z hΔ hΛ hsmall hΛ200 hy) w
 

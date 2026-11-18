@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.BlockCoordinate
 
 @[expose] public section
 
@@ -37,21 +38,6 @@ theorem augmentedPrune_eq_self_of_mem_boundary
     (hv : v ∈ (augmentedBoundarySubmodule : Submodule ℝ (BlockSpace (fun _ : ι ⊕ κ => ℝ²)))) :
     augmentedPrune Kint v = v :=
   augmentedPrune_eq_self_of_proj_eq_zero Kint (PiLp.ext fun i => hv i)
-
-theorem fderiv_apply_block_eq_zero {τ : Type*} [Finite τ]
-    {Φ : E → BlockSpace (fun _ : τ => ℝ²)} (t : τ) (h : ∀ u, Φ u t = 0) {z : E}
-    (hΦ : DifferentiableAt ℝ Φ z) (v : E) : fderiv ℝ Φ z v t = 0 := by
-  classical
-  have := Fintype.ofFinite τ
-  have hfix : ∀ u, blockRestrict (Finset.univ.erase t) (Φ u) = Φ u := fun u =>
-    PiLp.ext fun i => by
-      rw [blockRestrict_apply]
-      by_cases hi : i = t
-      · subst hi
-        rw [ite_eq_right (Finset.notMem_erase i Finset.univ), h u]
-      · rw [ite_eq_left (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)]
-  have h1 := clm_fderiv_of_fixed (blockRestrict (Finset.univ.erase t)) hfix hΦ v
-  rw [← h1, blockRestrict_apply, ite_eq_right (Finset.notMem_erase t Finset.univ)]
 
 theorem range_fderiv_augmented_le_ker_marker
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))

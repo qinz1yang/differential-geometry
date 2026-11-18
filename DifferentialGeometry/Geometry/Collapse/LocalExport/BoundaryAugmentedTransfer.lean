@@ -42,21 +42,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 private theorem fromTangentSpace_apply {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (x v : G) : NormedSpace.fromTangentSpace (𝕜 := ℝ) x v = v := rfl
 
-theorem leftInverse_fderiv (P : F →L[ℝ] E) {Φ : E → F} (hP : ∀ u, P (Φ u) = u) {u : E}
-    (hΦ : DifferentiableAt ℝ Φ u) (v : E) : P (fderiv ℝ Φ u v) = v := by
-  have h := ContinuousLinearMap.comp_fderiv_eq_id_of_comp_eq_id P hP hΦ
-  exact congrArg (fun L : E →L[ℝ] E => L v) h
-
-theorem clm_fderiv_of_fixed (L : F →L[ℝ] F) {Φ : E → F} (hfix : ∀ u, L (Φ u) = Φ u) {u : E}
-    (hΦ : DifferentiableAt ℝ Φ u) (v : E) : L (fderiv ℝ Φ u v) = fderiv ℝ Φ u v := by
-  have _ := hΦ
-  have heq : (fun y => L (Φ y)) =ᶠ[𝓝 u] Φ := Filter.Eventually.of_forall hfix
-  have h := DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq
-    (I := 𝓘(ℝ, E)) (M := E) L heq v
-  rw [mvfderiv_eq_fderiv] at h
-  change L ((fderiv ℝ Φ u) v) = (fderiv ℝ Φ u) v at h
-  exact h
-
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
 
 theorem augDeriv_injective (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
@@ -122,17 +107,6 @@ theorem blockRestrict_disjSum_augDeriv (s : Finset ι)
 
 end Restrict
 
-section Normal
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-
-theorem norm_orthogonal_starProjection_le (K : Submodule ℝ H) [K.HasOrthogonalProjection]
-    (y w : H) (hw : w ∈ K) : ‖Kᗮ.starProjection y‖ ≤ ‖y - w‖ := by
-  rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_minimal]
-  exact ciInf_le ⟨0, fun _ ⟨_, hz⟩ => hz ▸ norm_nonneg _⟩ (⟨w, hw⟩ : K)
-
-end Normal
-
 section Functionals
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι κ : Type*} [Fintype ι]
@@ -193,8 +167,16 @@ theorem augmented_plane_dimension
   rw [fderiv_augmented_pruned Kint hint hb]
   refine ⟨finrank_range_augDeriv Pc _ (leftInverse_fderiv Pc hPc hint) _, ?_⟩
   rintro _ ⟨v, rfl⟩
-  exact blockRestrict_disjSum_augDeriv s _
-    (clm_fderiv_of_fixed (blockRestrict s) hQ hint) _ v
+  have hfix : ∀ v, blockRestrict s (fderiv ℝ (Kint ∘ Φint) z v) =
+      fderiv ℝ (Kint ∘ Φint) z v := fun v => by
+    have h := DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq
+      (I := 𝓘(ℝ, E)) (M := E) (blockRestrict s) (f := fun y => (Kint ∘ Φint) y)
+      (x := z) (Filter.Eventually.of_forall hQ) v
+    rw [mvfderiv_eq_fderiv] at h
+    change blockRestrict s ((fderiv ℝ (Kint ∘ Φint) z) v) =
+      (fderiv ℝ (Kint ∘ Φint) z) v at h
+    exact h
+  exact blockRestrict_disjSum_augDeriv s _ hfix _ v
 
 end Dimension
 

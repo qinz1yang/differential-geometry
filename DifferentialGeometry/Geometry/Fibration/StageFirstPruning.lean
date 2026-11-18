@@ -25,20 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Generic
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem clm_mvfderiv_eq_of_eventuallyEq (A : F →L[ℝ] F) {f : M → F} {x : M}
-    (h : (fun y => A (f y)) =ᶠ[𝓝 x] f) (v : TangentSpace I x) :
-    A (mvfderiv I f x v) = mvfderiv I f x v :=
-  DifferentialGeometry.Analysis.clm_mvfderiv_eq_of_eventually_eq A h v
-
-end Generic
-
 section Family
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

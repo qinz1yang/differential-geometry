@@ -43,4 +43,12 @@ theorem norm_le_fderiv_apply_of_left_inverse
     ‖z‖ = ‖P (fderiv ℝ Φ a z)‖ := congrArg norm hz
     _ ≤ ‖fderiv ℝ Φ a z‖ := hP _
 
+theorem leftInverse_fderiv
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (P : F →L[ℝ] E) {Φ : E → F} (hP : ∀ u, P (Φ u) = u) {u : E}
+    (hΦ : DifferentiableAt ℝ Φ u) (v : E) : P (fderiv ℝ Φ u v) = v := by
+  have h := ContinuousLinearMap.comp_fderiv_eq_id_of_comp_eq_id P hP hΦ
+  exact congrArg (fun L : E →L[ℝ] E => L v) h
+
 end DifferentialGeometry.Analysis

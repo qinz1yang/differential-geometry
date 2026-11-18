@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferTable
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -40,7 +41,7 @@ theorem norm_starProjection_le_of_augDeriv
     (huniq : ∀ b₁ b₂, y (Sum.inr b₁) - c • planeBlockEmbed (Tb b₁ z) ≠ 0 →
       y (Sum.inr b₂) - c • planeBlockEmbed (Tb b₂ z) ≠ 0 → b₁ = b₂) :
     ‖Kᗮ.starProjection y‖ ≤ e₁ + e₂ := by
-  refine (norm_orthogonal_starProjection_le K y _ hK).trans ?_
+  refine (Submodule.norm_orthogonal_starProjection_le K y _ hK).trans ?_
   set d := y - c • augDeriv Tint Tb z with hd
   have hdint : augIntProjCLM d = augIntProjCLM y - c • Tint z := by
     rw [hd, map_sub, map_smul, ← ContinuousLinearMap.comp_apply augIntProjCLM,
@@ -58,16 +59,6 @@ theorem norm_starProjection_le_of_augDeriv
   · push Not at hex
     rw [norm_eq_proj_of_slots_zero d hex, hdint]
     linarith
-
-omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
-theorem norm_sub_smul_le_of_inv_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {ρ e N : ℝ} (hρ : 0 < ρ) (D T : F) (h : ‖ρ⁻¹ • D - T‖ ≤ e * (ρ⁻¹ * N)) :
-    ‖D - ρ • T‖ ≤ e * N := by
-  have hsplit : D - ρ • T = ρ • (ρ⁻¹ • D - T) := by
-    rw [smul_sub, smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]
-  rw [hsplit, norm_smul, Real.norm_of_nonneg hρ.le]
-  calc ρ * ‖ρ⁻¹ • D - T‖ ≤ ρ * (e * (ρ⁻¹ * N)) := mul_le_mul_of_nonneg_left h hρ.le
-    _ = e * N := by field_simp
 
 end Kernel
 

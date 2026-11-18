@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.BlockLocality
 public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 
 @[expose] public section
 
@@ -90,7 +91,7 @@ theorem keep_projMap_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     blockRestrict (firstKeepTags L Z (ρ (cgpMarkerCentre L a)))
         (mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (gafStageTags L Z st)) x w) =
       mvfderiv 𝓘(ℝ, E3) (cgpProjMap L Z (gafStageTags L Z st)) x w :=
-  clm_mvfderiv_eq_of_eventuallyEq _
+  clm_mvfderiv_eq_of_eventually_eq _
     (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
       keep_projMap L Z hΔ hΛ hsmall a st hy) w
 

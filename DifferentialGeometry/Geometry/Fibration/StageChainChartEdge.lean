@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+public import DifferentialGeometry.Topology.Maps.Extension
 
 @[expose] public section
 
@@ -55,17 +58,6 @@ theorem edge_ball_sub {Δ : ℝ} (hΔ : 1 ≤ Δ) : ∀ a ∈ ball (0 : ℝ) (11
   rw [abs_le] at hy
   constructor <;> linarith
 
-theorem exists_set_extension {E Y : Type*} [TopologicalSpace E] [TopologicalSpace Y]
-    {U : Set E} (y₀ : Y) (sec : U → Y) (hsec : Continuous sec) :
-    ∃ secE : E → Y, ContinuousOn secE U ∧ ∀ b (hb : b ∈ U), secE b = sec ⟨b, hb⟩ := by
-  classical
-  refine ⟨fun b => if hb : b ∈ U then sec ⟨b, hb⟩ else y₀, ?_, fun b hb => ?_⟩
-  · rw [continuousOn_iff_continuous_domRestrict]
-    convert hsec using 1
-    funext b
-    exact dite_eq_left b.2
-  · exact dite_eq_left hb
-
 theorem markedPatch_one_sheet {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
@@ -104,7 +96,7 @@ theorem markedPatch_one_sheet {H E : Type*} [NormedAddCommGroup H] [InnerProduct
     linarith [O.eps_le]
   refine one_sheet O.zeroSet u hu v hv hR hΩ hS he hε0 hε Φ convex_univ (fun b _ => hΦd b)
     (fun b _ => hΦb b) x (fun a => r (x a)) (fun a => 3 * ε⁻¹ * r (x a)) (fun a ha => ?_)
-    (fun a ha => hgraph O u ⟨x a, hxS a ha⟩ (hm a ha) hεm (hdim a ha))
+    (fun a ha => CloudManifold.exists_orthogonalGraph_representation O u ⟨x a, hxS a ha⟩ (hm a ha) hεm (hdim a ha))
     (fun w hw => ?_) f F' sec ρM B6 hc hsmall hsmall' hcont hsec herr hρ hplat
   · have hr : 0 ≤ r (x a) := (O.radius_pos _ (hxS a ha)).le
     refine ⟨mem_univ a, hxv a ha, hxr a ha, ?_⟩
@@ -128,7 +120,7 @@ theorem edge_section (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g h
         3 / 4 * ρ j.1 ≤ ρ (secE y) ∧ ρ (secE y) ≤ 5 / 4 * ρ j.1 := by
   have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
   obtain ⟨sec, hsc, hs⟩ := P.exists_edge_section hj
-  obtain ⟨secE, hcont, heq⟩ := exists_set_extension j.1 sec hsc
+  obtain ⟨secE, hcont, heq⟩ := DifferentialGeometry.Topology.exists_continuousOn_extension j.1 sec hsc
   refine ⟨secE, hcont, fun y hy => ?_⟩
   have hmem : y ∈ Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) := by
     rw [abs_le] at hy
@@ -213,7 +205,7 @@ theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero))])
   exact DifferentialGeometry.Analysis.retained_coordinate_of_pp_line (C.plane 1 x) hL _ hpr _
-    (clm_fderiv_of_left_inverse _ ((hΦs.differentiable (by simp)) _) hown)
+    (DifferentialGeometry.Analysis.leftInverse_fderiv _ hown ((hΦs.differentiable (by simp)) _))
     (fun y => ((fderiv ℝ _ _).le_opNorm y).trans (mul_le_mul_of_nonneg_right
       ((hΦbd _).1.trans egpGraphConst_le_gafGraphOmega) (norm_nonneg y)))
     _ _ hw₀ (hnormal w₀ hw₀u) hr one_le_gafGraphOmega (os_small R 1)

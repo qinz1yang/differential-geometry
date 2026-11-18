@@ -287,6 +287,20 @@ theorem graph_unique_iff {O : CloudManifold k K ε cw S T r P} {x : S} {t : P x}
   rw [h]
   exact ((O.graph_mem x t ht).2).2
 
+theorem exists_orthogonalGraph_representation {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (O : CloudManifold k K ε cw S T r P) (u : H →L[ℝ] E) (x : S) {m : ℝ} (hm : ∀ v ∈ P x, m * ‖v‖ ≤ ‖u v‖)
+    (hεm : ε / 3 < m) (hdim : Module.finrank ℝ (P x) = Module.finrank ℝ E) :
+    ∃ (R₀ m' sl : ℝ) (L : Submodule ℝ H) (g : L → Lᗮ), (∀ v' ∈ L, m' * ‖v'‖ ≤ ‖u v'‖) ∧
+      sl < m' ∧ Module.finrank ℝ L = Module.finrank ℝ E ∧ ContDiffOn ℝ ∞ g (ball 0 R₀) ∧
+      (∀ t ∈ ball (0 : L) R₀, ‖fderiv ℝ g t‖ ≤ sl) ∧
+      O.zeroSet ∩ ball (x : H) (3 * ε⁻¹ * r x) =
+        {z | ∃ t ∈ ball (0 : L) R₀, z = (x : H) + orthogonalCoordinateSum L (t, g t)} ∩
+          ball (x : H) (3 * ε⁻¹ * r x) := by
+  have hr : 0 < r x := O.radius_pos x x.2
+  refine ⟨4 * ε⁻¹ * r x, m, ε / 3, P x, O.g x, hm, hεm, hdim, O.graph_smooth x,
+    fun t ht => norm_fderiv_le_of_iteratedFDeriv_one (O.g x) hr
+      (O.graph_jets x t ht 1 (by omega)), O.graph_eq x⟩
+
 theorem section_orth (O : CloudManifold k K ε cw S T r P) (Q : Submodule ℝ H)
     (hSQ : ∀ x ∈ S, x ∈ Q) (hPQ : ∀ x ∈ S, P x ≤ Q) :
     ∀ z ∈ cloudTube ε r O.I,

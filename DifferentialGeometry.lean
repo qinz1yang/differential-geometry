@@ -359,6 +359,7 @@ public import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
 public import DifferentialGeometry.Analysis.Calculus.ExponentialSmallness
 public import DifferentialGeometry.Analysis.Calculus.Extrema
 public import DifferentialGeometry.Analysis.Calculus.ExtremeValue
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.BlockCoordinate
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
@@ -25333,6 +25334,7 @@ public import DifferentialGeometry.Topology.Maps.CompactEmbedding
 public import DifferentialGeometry.Topology.Maps.CompactFullPreimage
 public import DifferentialGeometry.Topology.Maps.CompactModification
 public import DifferentialGeometry.Topology.Maps.CompactRelativeRemoval
+public import DifferentialGeometry.Topology.Maps.Extension
 public import DifferentialGeometry.Topology.Maps.FibreSaturation
 public import DifferentialGeometry.Topology.Maps.FiniteFiber
 public import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods

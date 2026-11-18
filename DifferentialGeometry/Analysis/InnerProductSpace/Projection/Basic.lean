@@ -22,4 +22,16 @@ theorem orthogonalProjectionOnto_graph {H : Type*} [NormedAddCommGroup H]
   change L.starProjection ((t : H) + (n : H)) = (t : H)
   exact Submodule.eq_starProjection_of_mem_orthogonal' t.2 n.2 rfl
 
+
 end DifferentialGeometry.Analysis
+
+namespace Submodule
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+theorem norm_orthogonal_starProjection_le (K : Submodule ℝ H) [K.HasOrthogonalProjection]
+    (y w : H) (hw : w ∈ K) : ‖Kᗮ.starProjection y‖ ≤ ‖y - w‖ := by
+  rw [Submodule.starProjection_orthogonal_val, Submodule.starProjection_minimal]
+  exact ciInf_le ⟨0, fun _ ⟨_, hz⟩ => hz ▸ norm_nonneg _⟩ (⟨w, hw⟩ : K)
+
+end Submodule

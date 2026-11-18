@@ -50,4 +50,13 @@ theorem marker_ratio_bounds_of_perturbation (u : H →L[ℝ] W) (v : H →L[ℝ]
     mul_le_mul_of_nonneg_left hv1 (by linarith)
   nlinarith
 
+theorem norm_sub_smul_le_of_inv_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {ρ e N : ℝ} (hρ : 0 < ρ) (D T : F) (h : ‖ρ⁻¹ • D - T‖ ≤ e * (ρ⁻¹ * N)) :
+    ‖D - ρ • T‖ ≤ e * N := by
+  have hsplit : D - ρ • T = ρ • (ρ⁻¹ • D - T) := by
+    rw [smul_sub, smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]
+  rw [hsplit, norm_smul, Real.norm_of_nonneg hρ.le]
+  calc ρ * ‖ρ⁻¹ • D - T‖ ≤ ρ * (e * (ρ⁻¹ * N)) := mul_le_mul_of_nonneg_left h hρ.le
+    _ = e * N := by field_simp
+
 end DifferentialGeometry.Analysis
