@@ -44,7 +44,7 @@ theorem exists_blockSteps_byPointCollarAcc (Dstar : ℝ) (hDstar : 0 < Dstar) (c
     exists_prepared_closed_birth_class_before_quality_with_distance_scalars_with_reserve_quality
       Dstar εReserve hDstar hεReserve Cdist fixed recenter prepareClass
       C.epsilon C.C1 C.C2 C.C1s C.C2s C.Cs C.tauMin C.Cbirth C.Ctime C.Cgrad C.epsilon_pos
-      ⟨C.C1_ge_one, C.C2_ge_one, C.C1s_ge_one, C.C2s_ge_one, C.tauMin_pos, hεs⟩ analytic P g
+      ⟨C.C1_ge_one, C.C2_ge_one, C.C1spatial_ge_one, C.C2spatial_ge_one, C.tauMin_pos, hεs⟩ analytic P g
   obtain ⟨pBase, δb, ρb, εClass, κClass, κ, qcan, qs, Qbirth, Qall,
     hDReserve, hεReserveBound, hmReserve, hscaleReserve, hStrong,
     hfixed, hrc, hδb, hρb, hεClass, hεClass11, hκClass, hκ,

@@ -54,7 +54,7 @@ structure RowsRegionLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
   regionM1_eq : zeroCuspComplement Rw.zero Rw.cusp = zeroCuspComplement A.zero A.cusp
   regionM2_eq : slimExcisedRegion Rw.slim = D.M₂
   regionM3_eq : edgeExcisedRegion Rw.slim Rw.edge = D.M₃
-  region_M3 : Rw.circle.region = D.M₃
+  circle_region_eq_edgeExcisedRegion : Rw.circle.region = D.M₃
 
 structure RowsDecompositionLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
     (Rw : Rows W E) : Prop where

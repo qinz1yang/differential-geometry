@@ -108,8 +108,8 @@ theorem exists_closedBirthConstants_strong_accuracy
     epsilon_small := hε100
     C1_ge_one := hC1
     C2_ge_one := hC2
-    C1s_ge_one := hC1s
-    C2s_ge_one := hC2s
+    C1spatial_ge_one := hC1s
+    C2spatial_ge_one := hC2s
     Cs_ge_one := hCs
     tauMin_pos := hτmin
     Cbirth_ge_one := hCbirth

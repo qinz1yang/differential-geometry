@@ -24,8 +24,8 @@ structure ClosedBirthConstants where
   epsilon_small : epsilon < 1 / 100
   C1_ge_one : 1 ≤ C1
   C2_ge_one : 1 ≤ C2
-  C1s_ge_one : 1 ≤ C1s
-  C2s_ge_one : 1 ≤ C2s
+  C1spatial_ge_one : 1 ≤ C1s
+  C2spatial_ge_one : 1 ≤ C2s
   Cs_ge_one : 1 ≤ Cs
   tauMin_pos : 0 < tauMin
   Cbirth_ge_one : 1 ≤ Cbirth

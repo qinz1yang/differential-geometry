@@ -137,7 +137,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     linarith only [h1, h2, h3]
   have hstr : 1 ≤ C.C1 ∧ 1 ≤ C.C2 ∧ 1 ≤ C.C1s ∧ 1 ≤ C.C2s ∧ 0 < C.tauMin ∧
       C.epsilon ≤ εStrong.{u} :=
-    ⟨C.C1_ge_one, C.C2_ge_one, C.C1s_ge_one, C.C2s_ge_one, C.tauMin_pos,
+    ⟨C.C1_ge_one, C.C2_ge_one, C.C1spatial_ge_one, C.C2spatial_ge_one, C.tauMin_pos,
       L.prepared.epsilon_strong⟩
   obtain ⟨pNew, δNew, ρNew, εNew, stepTail0⟩ :=
     exists_prepared_two_overlap_extension_with_closed_seam_with_native_certificate_with_reserve_quality

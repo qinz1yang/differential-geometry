@@ -62,8 +62,8 @@ def coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc) (h1 : εc 
   epsilon_small := h1
   C1_ge_one := one_le_first_ceiling.{u} Γf
   C2_ge_one := one_le_second_ceiling.{u} Γf
-  C1s_ge_one := Γf.C1s_ge_one
-  C2s_ge_one := Γf.C2s_ge_one
+  C1spatial_ge_one := Γf.C1spatial_ge_one
+  C2spatial_ge_one := Γf.C2spatial_ge_one
   Cs_ge_one := Γf.Cs_ge_one
   tauMin_pos := Γf.tauMin_pos
   Cbirth_ge_one := Γf.Cbirth_ge_one

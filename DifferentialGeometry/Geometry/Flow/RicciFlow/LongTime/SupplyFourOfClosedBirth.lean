@@ -19,7 +19,7 @@ theorem canonicalConstantsSupply_of_closedBirthConstants
     CanonicalConstantsSupply C.epsilon (max C.C1s C.Cbirth)
       (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) :=
   canonicalConstantsSupply_of_closedBirth (Cgrad := (C.Cgrad : ℝ))
-    C.epsilon_pos C.epsilon_small C.C1s_ge_one C.C2s_ge_one
+    C.epsilon_pos C.epsilon_small C.C1spatial_ge_one C.C2spatial_ge_one
 
 theorem canonicalConstantsSupply_cone_of_closedBirthConstants
     (C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :

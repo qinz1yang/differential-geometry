@@ -45,7 +45,7 @@ theorem exists_stronglyCanonicalFull_of_preparedSpatialChain {pBase : CutoffPara
   have hA := fun m => native_strongFull_of_classFull (S.state m).nativeStage
     (S.state m).nativeMetric _ C.epsilon (hB m) C.epsilon_pos hεs C.C1 C.C2 C.C1s C.C2s
     (S.state m).prepared.qcan (S.state m).prepared.qs C.tauMin C.Ctime C.Cgrad
-    (S.state m).prepared.kappa C.C1_ge_one C.C2_ge_one C.C1s_ge_one C.C2s_ge_one
+    (S.state m).prepared.kappa C.C1_ge_one C.C2_ge_one C.C1spatial_ge_one C.C2spatial_ge_one
     (S.state m).prepared.qcan_pos (S.state m).prepared.qcan_le_qs C.tauMin_pos
     (S.state m).prepared.kappa_pos
   choose C1hOf C2hOf qhOf δmaxOf ρmaxOf εcapOf DcapOf mcapOf hC1h hC2h hqh hδ hρ hεc hD hX

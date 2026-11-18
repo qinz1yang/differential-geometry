@@ -219,14 +219,14 @@ theorem alpha_pow_n (n : ℕ) [NeZero n] :
     simpa using Quaternion.coeComplex_coe (-1 : ℝ)
   exact hpow.trans hlast
 
-def jValue_X127 : QH := ⟨0, 0, 1, 0⟩
+def jQuaternion : QH := ⟨0, 0, 1, 0⟩
 
 def jUnit : UQ :=
-  ⟨jValue_X127, by
+  ⟨jQuaternion, by
     rw [Unitary.mem_iff]
-    have hnormSq : Quaternion.normSq jValue_X127 = 1 := by
+    have hnormSq : Quaternion.normSq jQuaternion = 1 := by
       rw [Quaternion.normSq_def']
-      norm_num [jValue_X127]
+      norm_num [jQuaternion]
     exact ⟨by rw [Quaternion.star_mul_self, hnormSq]; rfl,
       by rw [Quaternion.self_mul_star, hnormSq]; rfl⟩⟩
 
@@ -234,8 +234,8 @@ theorem jUnit_sq (n : ℕ) [NeZero n] :
     jUnit * jUnit = alpha n ^ n := by
   apply Subtype.ext
   calc
-    jValue_X127 * jValue_X127 = -1 := by
-      apply Quaternion.ext <;> norm_num [jValue_X127]
+    jQuaternion * jQuaternion = -1 := by
+      apply Quaternion.ext <;> norm_num [jQuaternion]
     _ = ((alpha n ^ n : UQ) : QH) := (alpha_pow_n n).symm
 
 theorem alpha_pow_eq_character_n (n : ℕ) [NeZero n] :
@@ -280,15 +280,15 @@ theorem alpha_pow_eq_character_n (n : ℕ) [NeZero n] :
       simpa using characterQ_natCast n n
 
 private theorem j_conj_complex_X127 (z : ℂ) :
-    jValue_X127 * (z : QH) * star jValue_X127 = (star z : QH) := by
-  apply Quaternion.ext <;> simp [jValue_X127, Quaternion.coeComplex]
+    jQuaternion * (z : QH) * star jQuaternion = (star z : QH) := by
+  apply Quaternion.ext <;> simp [jQuaternion, Quaternion.coeComplex]
 
 theorem j_conj_character (n : ℕ) [NeZero n] (i : ZMod (2 * n)) :
     jUnit * characterQ n i * jUnit⁻¹ =
       characterQ n (-i) := by
   apply Subtype.ext
-  change jValue_X127 * ((characterComplex n i : ℂˣ) : QH) *
-      star jValue_X127 = ((characterComplex n (-i) : ℂˣ) : QH)
+  change jQuaternion * ((characterComplex n i : ℂˣ) : QH) *
+      star jQuaternion = ((characterComplex n (-i) : ℂˣ) : QH)
   rw [j_conj_complex_X127, characterComplex_neg]
   have hnormSq : Complex.normSq ((characterComplex n i : ℂˣ) : ℂ) = 1 := by
     calc

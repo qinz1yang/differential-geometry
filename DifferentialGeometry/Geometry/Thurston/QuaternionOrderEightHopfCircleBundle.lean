@@ -91,20 +91,20 @@ theorem quaternionEightHom_eq_prismHom_two (q : QuaternionGroup 2) :
       rw [characterQ_two_val, pow_succ, pow_two]
       apply Quaternion.ext <;> norm_num
   · change quaternionEightValue (.xa i) = (value 2 (.xa i) : Quaternion ℝ)
-    change _ = jValue_X127 * (characterQ 2 i : Quaternion ℝ)
+    change _ = jQuaternion * (characterQ 2 i : Quaternion ℝ)
     fin_cases i
-    · change (⟨0, 0, 1, 0⟩ : Quaternion ℝ) = jValue_X127 * (characterQ 2 (0 : ℕ) : Quaternion ℝ)
+    · change (⟨0, 0, 1, 0⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (0 : ℕ) : Quaternion ℝ)
       rw [characterQ_two_val]
-      apply Quaternion.ext <;> norm_num [jValue_X127]
-    · change (⟨0, 0, 0, -1⟩ : Quaternion ℝ) = jValue_X127 * (characterQ 2 (1 : ℕ) : Quaternion ℝ)
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+    · change (⟨0, 0, 0, -1⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (1 : ℕ) : Quaternion ℝ)
       rw [characterQ_two_val]
-      apply Quaternion.ext <;> norm_num [jValue_X127]
-    · change (⟨0, 0, -1, 0⟩ : Quaternion ℝ) = jValue_X127 * (characterQ 2 (2 : ℕ) : Quaternion ℝ)
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+    · change (⟨0, 0, -1, 0⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (2 : ℕ) : Quaternion ℝ)
       rw [characterQ_two_val, pow_two]
-      apply Quaternion.ext <;> norm_num [jValue_X127]
-    · change (⟨0, 0, 0, 1⟩ : Quaternion ℝ) = jValue_X127 * (characterQ 2 (3 : ℕ) : Quaternion ℝ)
+      apply Quaternion.ext <;> norm_num [jQuaternion]
+    · change (⟨0, 0, 0, 1⟩ : Quaternion ℝ) = jQuaternion * (characterQ 2 (3 : ℕ) : Quaternion ℝ)
       rw [characterQ_two_val, pow_succ, pow_two]
-      apply Quaternion.ext <;> norm_num [jValue_X127]
+      apply Quaternion.ext <;> norm_num [jQuaternion]
 
 theorem quaternionEightHom_range_eq : quaternionEightHom.range = (hom 2).range := by
   ext x
