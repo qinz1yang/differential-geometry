@@ -482,7 +482,7 @@ theorem conjPair_tubeTwo_reflect {x : ModelCoordinates} (hd : hb x ∈ discTwo K
   have hβ := K.betaTwo_conj hd
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
-  have hθp := FlatDatum.p_inv_eq K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)
+  have hθp := Real.eq_pi_div_of_mul_eq_pi K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)
   have hsum : K.sTwo (reflectMap K.c₀ x) = -K.sTwo x + K.k₂ := by
     simp only [sTwo, hb_reflectMap, reflectMap_two, ← hz, hβ, c₀]
     field_simp
@@ -919,7 +919,7 @@ theorem screwThree_rotThreeInv (x : ModelCoordinates) : K.screwThree (K.rotThree
   apply modelCoordinates_ext
   · rw [planeOf_screwThree, rotThreeInv, planeOf_ofPlane, ← mul_assoc, ← Circle.coe_mul,
       ← Circle.exp_add]
-    have hθ := FlatDatum.p_inv_eq K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)
+    have hθ := Real.eq_pi_div_of_mul_eq_pi K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)
     rw [show -2 * Real.pi / K.σ.p₃ + 2 * K.σ.θ₃ = 0 by rw [hθ]; ring, Circle.exp_zero,
       Circle.coe_one, one_mul]
   · rw [two_screwThree, rotThreeInv, ofPlane_apply_two]

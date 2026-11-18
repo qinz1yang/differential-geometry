@@ -22,9 +22,6 @@ def sphMoebInv (a w : ℂ) : ℂ := (w + a) / (1 - conj a * w)
 theorem sphMoeb_zero (w : ℂ) : sphMoeb 0 w = w := by
   simp [sphMoeb]
 
-theorem sphMoeb_self (a : ℂ) : sphMoeb a a = 0 := by
-  simp [sphMoeb]
-
 theorem sphMoeb_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) : sphMoeb a (sphMoebInv a w) = w := by
   have ha := one_add_conj_mul_self_ne_sph a
   unfold sphMoeb sphMoebInv
@@ -75,17 +72,9 @@ theorem sphMoeb_mul_unit {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
   rw [e]
   ring
 
-theorem norm_eq_one_of_conj_mul_sph {u : ℂ} (hu : conj u * u = 1) : ‖u‖ = 1 := by
-  have h := congrArg Complex.re hu
-  rw [← Complex.normSq_eq_conj_mul_self] at h
-  simp only [ofReal_re, one_re] at h
-  have h0 : 0 ≤ ‖u‖ := norm_nonneg u
-  have : ‖u‖ ^ 2 = 1 := by rw [Complex.sq_norm]; exact h
-  nlinarith
-
 theorem norm_sphMoeb_mul_unit {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
     ‖sphMoeb (u * c) (u * w)‖ = ‖sphMoeb c w‖ := by
-  rw [sphMoeb_mul_unit hu, norm_mul, norm_eq_one_of_conj_mul_sph hu, one_mul]
+  rw [sphMoeb_mul_unit hu, norm_mul, Complex.norm_eq_one_of_conj_mul_self hu, one_mul]
 
 theorem sphMoeb_conj (c w : ℂ) : sphMoeb (conj c) (conj w) = conj (sphMoeb c w) := by
   simp [sphMoeb, map_div₀]

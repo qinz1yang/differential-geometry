@@ -263,9 +263,6 @@ theorem isLocalDiffeomorphAt_outerBwd {y : ℂ × Circle} (hy0 : y.1 ≠ 0) (hy 
     IsLocalDiffeomorphAt PlaneCircleModel PlaneCircleModel ∞ (outerBwd P p q a b) y :=
   (outerPartial hP hdet).isLocalDiffeomorphAt PlaneCircleModel PlaneCircleModel ∞ ⟨hy0, hy⟩
 
-theorem circle_exp_pow (n : ℤ) (t : ℝ) : Circle.exp t ^ n = Circle.exp (n * t) := by
-  rw [← Circle.exp_intCast_mul]
-
 include hdet in
 theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (s : ℝ) :
     outerFwd P p q a b ((Circle.exp (Real.pi / P) : ℂ) * η *
@@ -297,7 +294,7 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
         (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) ^ (-p) *
           Circle.exp (2 * Real.pi * (P * s)) ^ a =
         Circle.exp (-Real.pi) * (unitOf η)⁻¹ ^ P := by
-      rw [hu, mul_zpow, mul_zpow, circle_exp_pow, circle_exp_pow, circle_exp_pow, hpP,
+      rw [hu, mul_zpow, mul_zpow, ← Circle.exp_intCast_mul, ← Circle.exp_intCast_mul, ← Circle.exp_intCast_mul, hpP,
         mul_assoc (_ * _), ← Circle.exp_add]
       have hz : ((-(P : ℤ) : ℤ) : ℝ) * (2 * Real.pi * (a * s)) +
           ((a : ℤ) : ℝ) * (2 * Real.pi * (P * s)) = 0 := by
@@ -319,7 +316,7 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
   · change unitOf ((Circle.exp (Real.pi / P) : ℂ) * η *
         (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) ^ (-q) *
       Circle.exp (2 * Real.pi * (P * s)) ^ b = _
-    rw [hu, mul_zpow, mul_zpow, circle_exp_pow, circle_exp_pow, circle_exp_pow]
+    rw [hu, mul_zpow, mul_zpow, ← Circle.exp_intCast_mul, ← Circle.exp_intCast_mul, ← Circle.exp_intCast_mul]
     have hdet' : (P : ℝ) * b - a * q = 1 := by
       rw [hpP] at hdet
       exact_mod_cast hdet

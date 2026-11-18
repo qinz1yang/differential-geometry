@@ -131,11 +131,11 @@ section Screws
 
 theorem apexOne_screwOne (x : ModelCoordinates) :
     CompactShape.sphApexOne K.σ (hb (K.screwOne x)) = CompactShape.sphApexOne K.σ (hb x) := by
-  simp only [CompactShape.sphApexOne, K.rotOne_screwOne, mul_pow, circle_exp_pow_eq_one K.p₁_pos, one_mul]
+  simp only [CompactShape.sphApexOne, K.rotOne_screwOne, mul_pow, Complex.circle_exp_pow_eq_one K.p₁_pos, one_mul]
 
 theorem apexTwo_screwTwo (x : ModelCoordinates) :
     CompactShape.sphApexTwo K.σ (hb (K.screwTwo x)) = CompactShape.sphApexTwo K.σ (hb x) := by
-  simp only [CompactShape.sphApexTwo, K.rotTwo_screwTwo, mul_pow, circle_exp_pow_eq_one K.p₂_pos, one_mul]
+  simp only [CompactShape.sphApexTwo, K.rotTwo_screwTwo, mul_pow, Complex.circle_exp_pow_eq_one K.p₂_pos, one_mul]
 
 theorem sOne_screwOne (x : ModelCoordinates) :
     K.sOne (K.screwOne x) = K.sOne x - K.q₁ / K.σ.p₁ := by
@@ -183,23 +183,23 @@ theorem tubeThree_screwThree (x : ModelCoordinates) :
 
 theorem screwOne_mem_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) :
     hb (K.screwOne x) ∈ discOne K.D :=
-  ⟨Complex.norm_poincareDisk_lt_one _, by rw [K.rotOne_screwOne, norm_circle_mul]; exact hd.2⟩
+  ⟨Complex.norm_poincareDisk_lt_one _, by rw [K.rotOne_screwOne, ThreeManifold.norm_circle_mul]; exact hd.2⟩
 
 theorem screwTwo_mem_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     hb (K.screwTwo x) ∈ discTwo K.D :=
-  ⟨Complex.norm_poincareDisk_lt_one _, by rw [K.rotTwo_screwTwo, norm_circle_mul]; exact hd.2⟩
+  ⟨Complex.norm_poincareDisk_lt_one _, by rw [K.rotTwo_screwTwo, ThreeManifold.norm_circle_mul]; exact hd.2⟩
 
 theorem screwThree_mem_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) :
     hb (K.screwThree x) ∈ discThree K.D := by
   change ‖hb (K.screwThree x)‖ < _
-  rw [K.hb_screwThree, norm_circle_mul]
+  rw [K.hb_screwThree, ThreeManifold.norm_circle_mul]
   exact hd
 
 theorem conj_hb_screwThree (x : ModelCoordinates) :
     conj (hb (K.screwThree x)) = K.σ.refl 1 (hb x) := by
   rw [K.hb_screwThree, map_mul, ← Circle.coe_inv_eq_conj, ← Circle.exp_neg]
   change _ = exp (2 * (K.σ.θ₃ : ℂ) * I) * conj (hb x)
-  rw [Circle.coe_exp, FlatDatum.p_inv_eq K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)]
+  rw [Circle.coe_exp, Real.eq_pi_div_of_mul_eq_pi K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)]
   congr 2
   push_cast
   ring
@@ -255,7 +255,7 @@ theorem rotTwo_conj_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
       exp (2 * (K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo (K.σ.refl 2 z)) :=
     HypFold.rotTwo_refl_zero K.hσ _
   rw [h0, HypFold.rotTwo_refl_two K.hσ hz, Complex.conj_conj, Circle.coe_exp,
-    FlatDatum.p_inv_eq K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)]
+    Real.eq_pi_div_of_mul_eq_pi K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)]
   congr 2
   push_cast
   ring

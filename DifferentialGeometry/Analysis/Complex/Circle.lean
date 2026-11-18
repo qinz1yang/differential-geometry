@@ -195,3 +195,24 @@ theorem Complex.mul_div_norm_of_pos_of_norm_eq_one {z : ℂ} {a : ℝ} (ha : 0 <
     mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.2 ha.ne')]
 
 end DifferentialGeometry.Analysis
+
+namespace Complex
+
+open scoped ComplexConjugate
+
+theorem circle_exp_pow_eq_one {p : ℕ} (hp : 0 < p) :
+    (Circle.exp (-2 * Real.pi / p) : ℂ) ^ p = 1 := by
+  rw [← Circle.coe_pow, ← zpow_natCast, ← Circle.exp_intCast_mul]
+  have hp0 : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
+  rw [show (((p : ℤ) : ℝ)) * (-2 * Real.pi / p) = -(2 * Real.pi) by push_cast; field_simp,
+    Circle.exp_neg, Circle.exp_two_pi, inv_one, Circle.coe_one]
+
+theorem norm_eq_one_of_conj_mul_self {u : ℂ} (hu : conj u * u = 1) : ‖u‖ = 1 := by
+  have h := congrArg Complex.re hu
+  rw [← Complex.normSq_eq_conj_mul_self] at h
+  simp only [ofReal_re, one_re] at h
+  have h0 : 0 ≤ ‖u‖ := norm_nonneg u
+  have : ‖u‖ ^ 2 = 1 := by rw [Complex.sq_norm]; exact h
+  nlinarith
+
+end Complex

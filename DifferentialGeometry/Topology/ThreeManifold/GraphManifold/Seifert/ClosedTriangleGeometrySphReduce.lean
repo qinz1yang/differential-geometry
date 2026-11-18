@@ -235,7 +235,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
       Or.inl (eq_vertexOne_of_rotOne C hc h3 hχ D L hd h)⟩
   have hθ := (𝒦).σ.θ₁_pos
   have hθ' := (𝒦).σ.θ₁_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -(𝒦).σ.θ₁) (𝒦).p₁_pos (𝒦).θ₁_mul
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := -(𝒦).σ.θ₁) (𝒦).p₁_pos (𝒦).θ₁_mul
     (by linarith only [hθ, hθ', Real.pi_pos]) (by linarith only [hθ, hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 hχ D L hd k
   rw [← hrot] at hk1 hk2
@@ -252,7 +252,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
     refine ⟨_, hr.trans (foldRel_screwThree_discOne C hc h3 hχ D L hd'), ?_⟩
     have hd'' := L.refl_one_mem_discOne hd'
     have hrr := CompactShape.rotOne_refl_one_sph (𝒦).hσ z
-    have ha := arg_conj_of_neg hs'
+    have ha := Complex.arg_conj_of_neg hs'
     have hne' : (𝒦).σ.rotOne ((𝒦).σ.refl 1 z) ≠ 0 := by
       rw [hrr, map_ne_zero]
       exact hne
@@ -269,7 +269,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ L.disc
       Or.inr (Or.inl (eq_vertexTwo_of_rotTwo C hc h3 hχ D L hd h))⟩
   have hθ := (𝒦).σ.θ₂_pos
   have hθ' := (𝒦).σ.θ₂_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) (𝒦).p₂_pos (𝒦).θ₂_mul
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := 0) (𝒦).p₂_pos (𝒦).θ₂_mul
     (by linarith only [Real.pi_pos]) (by linarith only [hθ, hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 hχ D L hd k
   rw [← hrot] at hk1 hk2
@@ -314,7 +314,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ L.di
       Or.inr (Or.inr (Or.inl h))⟩
   have hθ := (𝒦).σ.θ₃_pos
   have hθ' := (𝒦).σ.θ₃_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -(𝒦).σ.θ₃) (𝒦).p₃_pos (𝒦).θ₃_mul
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := -(𝒦).σ.θ₃) (𝒦).p₃_pos (𝒦).θ₃_mul
     (by linarith only [hθ, hθ', Real.pi_pos]) (by linarith only [hθ, hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 hχ D L hd k
   rw [← hrot] at hk1 hk2
@@ -328,7 +328,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ L.di
         (by linarith only [hk1, hk2, hs, hθ, hθ', Real.pi_pos]),
       ne_vertices_of_discThree C hc h3 hχ D L hd' hne⟩)))
   · have hs' : arg z < 0 := not_le.mp hs
-    have ha := arg_conj_of_neg hs'
+    have ha := Complex.arg_conj_of_neg hs'
     have hd'' := L.conj_mem_discThree hd'
     exact Or.inr (Or.inr (Or.inr (Or.inr ⟨L.discThree_sector _ hd''
       (by rw [ha]; linarith only [hk1, hk2, hs', hθ, hθ', Real.pi_pos])

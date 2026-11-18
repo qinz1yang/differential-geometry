@@ -95,21 +95,17 @@ theorem pairCof_pos_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
   unfold sphPairCof
   positivity
 
-theorem norm_sphMoeb_real_conj (t : ℝ) (ζ : ℂ) : ‖sphMoeb t (conj ζ)‖ = ‖sphMoeb t ζ‖ := by
-  conv_lhs => rw [← Complex.conj_ofReal]
-  rw [sphMoeb_conj, Complex.norm_conj]
-
 theorem pairNum_conj_sph (t : ℝ) (ζ : ℂ) : sphPairNum t (conj ζ) = sphPairNum t ζ := by
-  rw [sphPairNum, sphPairNum, norm_sphMoeb_real_conj, Complex.conj_re]
+  rw [sphPairNum, sphPairNum, Complex.norm_sphMoeb_ofReal_conj, Complex.conj_re]
 
 theorem pairQ_conj_sph (t : ℝ) (ζ : ℂ) : sphPairQ t (conj ζ) = sphPairQ t ζ := by
-  rw [sphPairQ, sphPairQ, norm_sphMoeb_real_conj, Complex.conj_re, Complex.norm_conj,
+  rw [sphPairQ, sphPairQ, Complex.norm_sphMoeb_ofReal_conj, Complex.conj_re, Complex.norm_conj,
       pairNum_conj_sph,
     normSq_one_add_real_sph, normSq_one_add_real_sph, Complex.conj_re, Complex.conj_im]
   ring
 
 theorem pairCof_conj_sph (t a b : ℝ) (ζ : ℂ) : sphPairCof t a b (conj ζ) = sphPairCof t a b ζ := by
-  rw [sphPairCof, sphPairCof, pairQ_conj_sph, Complex.norm_conj, norm_sphMoeb_real_conj]
+  rw [sphPairCof, sphPairCof, pairQ_conj_sph, Complex.norm_conj, Complex.norm_sphMoeb_ofReal_conj]
 
 theorem contDiffAt_pairCof_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hζ : ζ ∈ sphPairDom t)
     :
@@ -199,10 +195,6 @@ theorem sphCofZero_refl_zero (z : ℂ) : σ.sphCofZero (σ.refl 0 z) = σ.sphCof
 
 theorem sphCofOne_refl_one (z : ℂ) : σ.sphCofOne (σ.refl 1 z) = σ.sphCofOne z := by
   rw [sphCofOne, sphCofOne, exp_neg_mul_refl_one_sph, pairCof_conj_sph]
-
-theorem twoCircle_congr {a b A B w P A' B' w' P' : ℝ} (hA : A' = A) (hB : B' = B)
-    (hw : w' = -w) (hP : P' = P) : twoCircle a b A' B' w' P' = conj (twoCircle a b A B w P) := by
-  rw [hA, hB, hw, hP, twoCircle_neg]
 
 section Spherical
 
@@ -503,8 +495,8 @@ include hs
 theorem sphBridgeOne_refl_one (z : ℂ) : σ.sphBridgeOne (σ.refl 1 z) = conj (σ.sphBridgeOne z) := by
   have h0 := sphCanon_refl_one_zero hs z
   have h2 := sphCanon_refl_one_two (σ := σ) z
-  rw [sphBridgeOne, sphBridgeOne]
-  apply twoCircle_congr
+  rw [sphBridgeOne, sphBridgeOne, ← twoCircle_neg]
+  congr 1
   · rw [sphModThree, sphModThree, h2]
   · rw [sphModOne, sphModOne, h0]
   · exact wallSide_refl_one_sph z
@@ -515,11 +507,10 @@ theorem sphBridgeZero_refl_zero (z : ℂ) :
     σ.sphBridgeZero (σ.refl 0 z) = conj (σ.sphBridgeZero z) := by
   have h1 := sphCanon_refl_zero_one hs z
   have h2 := sphCanon_refl_zero_two (σ := σ) z
-  rw [sphBridgeZero, sphBridgeZero]
-  apply twoCircle_congr
+  rw [sphBridgeZero, sphBridgeZero, ← twoCircle_neg]
+  congr 1
   · rw [sphModThree, sphModThree, h2]
   · rw [sphModTwo, sphModTwo, h1]
-  · exact Complex.conj_im z
   · rw [sphCofBridgeZero, sphCofBridgeZero, sphModThree, sphModThree, sphModTwo, sphModTwo, h1,
       h2, sphCofZero_refl_zero]
 
@@ -536,8 +527,8 @@ theorem sphBridgeTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     σ.sphBridgeTwo (σ.refl 2 z) = conj (σ.sphBridgeTwo z) := by
   have h0 := sphCanon_refl_two_zero hs hz h1
   have h1' := sphCanon_refl_two_one hs hz
-  rw [sphBridgeTwo, sphBridgeTwo]
-  apply twoCircle_congr
+  rw [sphBridgeTwo, sphBridgeTwo, ← twoCircle_neg]
+  congr 1
   · rw [sphModOne, sphModOne, h0]
   · rw [sphModTwo, sphModTwo, h1']
   · exact sphSideTwo_refl_two hs hz

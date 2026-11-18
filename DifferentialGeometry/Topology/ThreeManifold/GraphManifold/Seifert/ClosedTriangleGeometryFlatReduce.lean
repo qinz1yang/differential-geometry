@@ -62,81 +62,6 @@ namespace ClosedTriangle
 
 open TwoConeFold
 
-section Angles
-
-theorem im_nonpos_of_arg_nonpos {x : ℂ} (h : arg x ≤ 0) : x.im ≤ 0 := by
-  rcases h.lt_or_eq with h | h
-  · exact (arg_neg_iff.mp h).le
-  · exact (arg_eq_zero_iff.mp h).2.le
-
-
-theorem arg_real_mul_exp {r β : ℝ} (hr : 0 < r) (h1 : -Real.pi < β) (h2 : β ≤ Real.pi) :
-    arg ((r : ℂ) * exp (β * I)) = β := by
-  rw [arg_real_mul _ hr, exp_mul_I, arg_cos_add_sin_mul_I ⟨h1, h2⟩]
-
-theorem exists_rot_window {θ a : ℝ} {p : ℕ} (hp : 0 < p) (hθ : θ * p = Real.pi)
-    (ha : -Real.pi < a) (ha2 : a + 2 * θ ≤ Real.pi) {w : ℂ} (hw : w ≠ 0) :
-    ∃ k : ℕ, a ≤ arg ((Circle.exp (-2 * Real.pi / p) : ℂ) ^ k * w) ∧
-      arg ((Circle.exp (-2 * Real.pi / p) : ℂ) ^ k * w) < a + 2 * θ := by
-  have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
-  have hθp : θ = Real.pi / p := by rw [← hθ, mul_div_cancel_right₀ _ hp0]
-  have hθ0 : 0 < θ := by rw [hθp]; exact div_pos Real.pi_pos (by exact_mod_cast hp)
-  set n : ℤ := ⌊(arg w - a) / (2 * θ)⌋ with hn
-  set β : ℝ := arg w - 2 * n * θ with hβ
-  have hfl := Int.floor_le ((arg w - a) / (2 * θ))
-  have hlt := Int.lt_floor_add_one ((arg w - a) / (2 * θ))
-  rw [← hn] at hfl hlt
-  have h2θ : 0 < 2 * θ := by linarith only [hθ0]
-  have hb1 : a ≤ β := by
-    rw [le_div_iff₀ h2θ] at hfl
-    rw [hβ]; nlinarith only [hfl]
-  have hb2 : β < a + 2 * θ := by
-    rw [div_lt_iff₀ h2θ] at hlt
-    rw [hβ]; nlinarith only [hlt, h2θ]
-  refine ⟨(n % p).toNat, ?_⟩
-  have hmod : ((n % p).toNat : ℤ) = n % p := Int.toNat_of_nonneg (Int.emod_nonneg _
-    (by exact_mod_cast hp.ne'))
-  have hdecomp : n = n % p + p * (n / p) := by
-    have := Int.mul_ediv_add_emod n p
-    linarith only [this]
-  have hkey : ((Circle.exp (-2 * Real.pi / p) : ℂ) ^ (n % p).toNat * w) =
-      (‖w‖ : ℂ) * exp (β * I) := by
-    rw [← Circle.coe_pow, ← zpow_natCast, circle_exp_pow, Circle.coe_exp]
-    conv_lhs => rw [← norm_mul_exp_arg_mul_I w]
-    rw [mul_left_comm, ← Complex.exp_add]
-    congr 1
-    have hj : (((n % p).toNat : ℤ) : ℝ) * (-2 * Real.pi / p) + arg w =
-        β + ((n / p : ℤ) : ℝ) * (2 * Real.pi) := by
-      rw [hmod, hβ, hθp]
-      have : ((n : ℤ) : ℝ) = ((n % p : ℤ) : ℝ) + p * ((n / p : ℤ) : ℝ) := by
-        conv_lhs => rw [hdecomp]
-        push_cast
-        ring
-      rw [this]
-      field_simp
-      ring
-    rw [← add_mul, ← ofReal_add, hj, ofReal_add, add_mul, Complex.exp_add]
-    rw [show (((((n / p : ℤ) : ℝ) * (2 * Real.pi) : ℝ)) : ℂ) * I =
-      ((n / p : ℤ) : ℂ) * (2 * Real.pi * I) by push_cast; ring, Complex.exp_int_mul_two_pi_mul_I,
-      mul_one]
-  rw [hkey, arg_real_mul_exp (norm_pos_iff.mpr hw) (by linarith only [ha, hb1])
-    (by linarith only [hb2, ha2])]
-  exact ⟨hb1, hb2⟩
-
-theorem im_rot_nonpos_of_arg_le {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
-    (h0 : 0 ≤ arg w) (h1 : arg w ≤ θ) : (exp (-((θ : ℂ) * I)) * w).im ≤ 0 := by
-  by_cases hw : w = 0
-  · rw [hw, mul_zero, zero_im]
-  have hexp : exp (-((θ : ℂ) * I)) = exp (((-θ : ℝ) : ℂ) * I) := by
-    congr 1; push_cast; ring
-  rw [hexp]
-  apply im_nonpos_of_arg_nonpos
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.arg_exp_mul_of_mem hw (by linarith only [hθ0, hθ, Real.pi_pos, h0])
-    (by linarith only [h1, hθ, Real.pi_pos])]
-  linarith only [h1]
-
-end Angles
-
 section SectorsT
 
 variable {σ : Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
@@ -153,7 +78,7 @@ theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h0 : 0 ≤ arg
     exact arg_nonneg_iff.mp h0
   · change 0 ≤ σ.wallSide 2 z
     rw [σ.wallSide_two_eq_rotOne]
-    linarith only [im_rot_nonpos_of_arg_le σ.θ₁_pos σ.θ₁_le h0 h1]
+    linarith only [Complex.im_rot_nonpos_of_arg_le σ.θ₁_pos σ.θ₁_le h0 h1]
 
 theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg (σ.rotTwo z))
     (h1 : arg (σ.rotTwo z) ≤ σ.θ₂) : z ∈ σ.triangle := by
@@ -161,7 +86,7 @@ theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg
   fin_cases i
   · change 0 ≤ σ.wallSide 0 z
     rw [σ.wallSide_zero_eq_rotTwo]
-    linarith only [im_rot_nonpos_of_arg_le σ.θ₂_pos σ.θ₂_le h0 h1]
+    linarith only [Complex.im_rot_nonpos_of_arg_le σ.θ₂_pos σ.θ₂_le h0 h1]
   · have := wallSide_one_of_mem_discTwo D hd
     change 0 ≤ σ.wallSide 1 z
     linarith only [this, rhoZero_pos (σ := σ)]
@@ -174,17 +99,14 @@ theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤
   · exact arg_nonneg_iff.mp h0
   · change 0 ≤ σ.wallSide 1 z
     rw [σ.wallSide_one_eq_rotThree]
-    linarith only [im_rot_nonpos_of_arg_le σ.θ₃_pos σ.θ₃_le h0 h1]
+    linarith only [Complex.im_rot_nonpos_of_arg_le σ.θ₃_pos σ.θ₃_le h0 h1]
   · have := wallSide_two_of_mem_discThree D hd
     change 0 ≤ σ.wallSide 2 z
     linarith only [this, rhoZero_pos (σ := σ)]
 
-theorem arg_conj_of_neg {w : ℂ} (h : arg w < 0) : arg (conj w) = -arg w := by
-  rw [arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' (by linarith only [Real.pi_pos, h, h']))]
-
 theorem refl_one_mem_triangle {z : ℂ} (hd : z ∈ discOne D) (h0 : -σ.θ₁ ≤ arg (σ.rotOne z))
     (h1 : arg (σ.rotOne z) < 0) : σ.refl 1 z ∈ σ.triangle := by
-  have ha := arg_conj_of_neg h1
+  have ha := Complex.arg_conj_of_neg h1
   apply mem_triangle_of_discOne D (refl_one_mem_discOne D hd)
   · rw [σ.rotOne_refl_one, ha]; linarith only [h1]
   · rw [σ.rotOne_refl_one, ha]; linarith only [h0]
@@ -216,7 +138,7 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
 
 theorem conj_mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D)
     (h0 : -σ.θ₃ ≤ arg z) (h1 : arg z < 0) : conj z ∈ σ.triangle := by
-  have ha := arg_conj_of_neg h1
+  have ha := Complex.arg_conj_of_neg h1
   apply mem_triangle_of_discThree D (conj_mem_discThree D hd)
   · rw [ha]; linarith only [h1]
   · rw [ha]; linarith only [h0]
@@ -343,7 +265,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : planeOf x ∈ discOn
       Or.inl ((Geometry.Euclidean.EuclidShape.rotOne_eq_zero_iff K.σ).1 h)⟩
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos K.σ.θ₁_mul
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := -K.σ.θ₁) K.p₁_pos K.σ.θ₁_mul
     (by linarith only [K.σ.θ₁_le, Real.pi_pos]) (by linarith only [K.σ.θ₁_le, Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 K hd k
   rw [← hrot] at hk1 hk2
@@ -373,7 +295,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTw
       Or.inr (Or.inl ((Geometry.Euclidean.EuclidShape.rotTwo_eq_zero_iff K.σ).1 h))⟩
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos K.σ.θ₂_mul
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := 0) K.p₂_pos K.σ.θ₂_mul
     (by linarith only [Real.pi_pos]) (by linarith only [K.σ.θ₂_le, Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 K hd k
   rw [← hrot] at hk1 hk2
@@ -403,7 +325,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : planeOf x ∈ disc
       Or.inr (Or.inr (Or.inl h))⟩
   have hθ := K.σ.θ₃_pos
   have hθ' := K.σ.θ₃_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₃) K.p₃_pos K.σ.θ₃_mul
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := -K.σ.θ₃) K.p₃_pos K.σ.θ₃_mul
     (by linarith only [K.σ.θ₃_le, Real.pi_pos]) (by linarith only [K.σ.θ₃_le, Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 K hd k
   rw [← hrot] at hk1 hk2

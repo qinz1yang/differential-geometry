@@ -121,7 +121,7 @@ theorem mem_triangle_of_discOne {z : ℂ} (hd : z ∈ discOne D) (h0 : 0 ≤ arg
     exact le_trans h3 (le_of_lt (wallSide_zero_of_mem_discOne hσ hd))
   · exact wallSide_one_nonneg_of hσ hd.1 (arg_nonneg_iff.mp h0)
   · exact wallSide_two_nonneg_of_rotOne hσ hd.1
-      (im_rot_nonpos_of_arg_le σ.θ₁_pos σ.θ₁_le h0 h1)
+      (Complex.im_rot_nonpos_of_arg_le σ.θ₁_pos σ.θ₁_le h0 h1)
 
 theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg (σ.rotTwo z))
     (h1 : arg (σ.rotTwo z) ≤ σ.θ₂) : z ∈ σ.triangle := by
@@ -129,7 +129,7 @@ theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg
   refine ⟨mem_plane_of_norm hσ hd.1, fun i => ?_⟩
   fin_cases i
   · exact wallSide_zero_nonneg_of_rotTwo hσ hd.1
-      (im_rot_nonpos_of_arg_le σ.θ₂_pos σ.θ₂_le h0 h1)
+      (Complex.im_rot_nonpos_of_arg_le σ.θ₂_pos σ.θ₂_le h0 h1)
   · change 0 ≤ σ.wallSide 1 z
     have h3 : (0 : ℝ) ≤ 3 * rhoZero σ := mul_nonneg (by norm_num) hρ.le
     exact le_trans h3 (le_of_lt (wallSide_one_of_mem_discTwo hσ hd))
@@ -141,14 +141,14 @@ theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤
   refine ⟨mem_plane_of_norm hσ (norm_lt_one_of_mem_discThree D hd), fun i => ?_⟩
   fin_cases i
   · exact arg_nonneg_iff.mp h0
-  · exact wallSide_one_nonneg_of_three (im_rot_nonpos_of_arg_le σ.θ₃_pos σ.θ₃_le h0 h1)
+  · exact wallSide_one_nonneg_of_three (Complex.im_rot_nonpos_of_arg_le σ.θ₃_pos σ.θ₃_le h0 h1)
   · change 0 ≤ σ.wallSide 2 z
     have h3 : (0 : ℝ) ≤ 3 * rhoZero σ := mul_nonneg (by norm_num) hρ.le
     exact le_trans h3 (le_of_lt (wallSide_two_of_mem_discThree hσ hd))
 
 theorem refl_one_mem_triangle {z : ℂ} (hd : z ∈ discOne D) (h0 : -σ.θ₁ ≤ arg (σ.rotOne z))
     (h1 : arg (σ.rotOne z) < 0) : σ.refl 1 z ∈ σ.triangle := by
-  have ha := arg_conj_of_neg h1
+  have ha := Complex.arg_conj_of_neg h1
   apply mem_triangle_of_discOne hσ (refl_one_mem_discOne hσ hd)
   · rw [HypFold.rotOne_refl_one hσ, ha]; linarith only [h1]
   · rw [HypFold.rotOne_refl_one hσ, ha]; linarith only [h0]
@@ -179,7 +179,7 @@ theorem conj_mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D)
 
 theorem conj_mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D)
     (h0 : -σ.θ₃ ≤ arg z) (h1 : arg z < 0) : conj z ∈ σ.triangle := by
-  have ha := arg_conj_of_neg h1
+  have ha := Complex.arg_conj_of_neg h1
   apply mem_triangle_of_discThree hσ (conj_mem_discThree hd)
   · rw [ha]; linarith only [h1]
   · rw [ha]; linarith only [h0]
@@ -315,7 +315,7 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
     exact DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotOne_ne_zero K.hσ hd.1 hne h
   have hθ := K.σ.θ₁_pos
   have hθ' := K.σ.θ₁_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₁) K.p₁_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ)
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := -K.σ.θ₁) K.p₁_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph K.σ)
     (by linarith only [hθ', Real.pi_pos]) (by linarith only [hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwOne C hc h3 K hd k
   rw [← hrot] at hk1 hk2
@@ -350,7 +350,7 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
     exact HypFold.rotTwo_ne_zero_of_ne K.hσ hd.1 hne h
   have hθ := K.σ.θ₂_pos
   have hθ' := K.σ.θ₂_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := 0) K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := 0) K.p₂_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ)
     (by linarith only [Real.pi_pos]) (by linarith only [hθ']) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwTwo C hc h3 K hd k
   rw [← hrot] at hk1 hk2
@@ -383,7 +383,7 @@ theorem exists_reduced_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree
       Or.inr (Or.inr (Or.inl h))⟩
   have hθ := K.σ.θ₃_pos
   have hθ' := K.σ.θ₃_le
-  obtain ⟨k, hk1, hk2⟩ := exists_rot_window (a := -K.σ.θ₃) K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)
+  obtain ⟨k, hk1, hk2⟩ := Complex.exists_rot_window (a := -K.σ.θ₃) K.p₃_pos (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul K.σ)
     (by linarith only [hθ', Real.pi_pos]) (by linarith only [hθ', Real.pi_pos]) h
   obtain ⟨hr, hd', hrot⟩ := iterate_screwThree C hc h3 K hd k
   rw [← hrot] at hk1 hk2

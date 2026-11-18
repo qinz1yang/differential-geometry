@@ -157,22 +157,6 @@ theorem rotThreeInv_deck (n : ℤ) (x : ModelCoordinates) :
 
 end Deck
 
-end FlatDatum
-
-theorem circle_exp_pow_eq_one {p : ℕ} (hp : 0 < p) :
-    (Circle.exp (-2 * Real.pi / p) : ℂ) ^ p = 1 := by
-  rw [← Circle.coe_pow, ← zpow_natCast, circle_exp_pow]
-  have hp0 : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne'
-  rw [show (((p : ℤ) : ℝ)) * (-2 * Real.pi / p) = -(2 * Real.pi) by push_cast; field_simp,
-    Circle.exp_neg, Circle.exp_two_pi, inv_one, Circle.coe_one]
-
-theorem norm_circle_mul (a : ℝ) (w : ℂ) : ‖(Circle.exp a : ℂ) * w‖ = ‖w‖ := by
-  rw [norm_mul, Circle.norm_coe, one_mul]
-
-namespace FlatDatum
-
-variable (K : FlatDatum)
-
 section Screws
 
 theorem coe_pOne : ((K.pOne : ℕ) : ℝ) = K.σ.p₁ := rfl
@@ -211,12 +195,12 @@ theorem rotTwo_screwTwo (x : ModelCoordinates) : K.σ.rotTwo (planeOf (K.screwTw
 theorem apexOne_screwOne (x : ModelCoordinates) :
     K.σ.apexOne (planeOf (K.screwOne x)) = K.σ.apexOne (planeOf x) := by
   rw [Euclidean.EuclidShape.apexOne, Euclidean.EuclidShape.apexOne, K.rotOne_screwOne, mul_pow,
-    circle_exp_pow_eq_one K.p₁_pos, one_mul]
+    Complex.circle_exp_pow_eq_one K.p₁_pos, one_mul]
 
 theorem apexTwo_screwTwo (x : ModelCoordinates) :
     K.σ.apexTwo (planeOf (K.screwTwo x)) = K.σ.apexTwo (planeOf x) := by
   rw [Euclidean.EuclidShape.apexTwo, Euclidean.EuclidShape.apexTwo, K.rotTwo_screwTwo, mul_pow,
-    circle_exp_pow_eq_one K.p₂_pos, one_mul]
+    Complex.circle_exp_pow_eq_one K.p₂_pos, one_mul]
 
 theorem sOne_screwOne (x : ModelCoordinates) :
     K.sOne (K.screwOne x) = K.sOne x - K.q₁ / K.σ.p₁ := by
@@ -303,26 +287,26 @@ theorem tubeThree_screwThree (x : ModelCoordinates) :
 theorem screwOne_mem_discOne {x : ModelCoordinates} (hd : planeOf x ∈ discOne K.D) :
     planeOf (K.screwOne x) ∈ discOne K.D := by
   change ‖planeOf (K.screwOne x) - K.σ.vertexOne‖ < _
-  rw [K.planeOf_screwOne, add_sub_cancel_left, norm_circle_mul]
+  rw [K.planeOf_screwOne, add_sub_cancel_left, ThreeManifold.norm_circle_mul]
   exact hd
 
 theorem screwTwo_mem_discTwo {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     planeOf (K.screwTwo x) ∈ discTwo K.D := by
   change ‖planeOf (K.screwTwo x) - K.σ.vertexTwo‖ < _
-  rw [K.planeOf_screwTwo, add_sub_cancel_left, norm_circle_mul]
+  rw [K.planeOf_screwTwo, add_sub_cancel_left, ThreeManifold.norm_circle_mul]
   exact hd
 
 theorem screwThree_mem_discThree {x : ModelCoordinates} (hd : planeOf x ∈ discThree K.D) :
     planeOf (K.screwThree x) ∈ discThree K.D := by
   change ‖planeOf (K.screwThree x)‖ < _
-  rw [K.planeOf_screwThree, norm_circle_mul]
+  rw [K.planeOf_screwThree, ThreeManifold.norm_circle_mul]
   exact hd
 
 theorem conj_planeOf_screwThree (x : ModelCoordinates) :
     conj (planeOf (K.screwThree x)) = K.σ.refl 1 (planeOf x) := by
   rw [K.planeOf_screwThree, map_mul, ← Circle.coe_inv_eq_conj, ← Circle.exp_neg]
   change _ = exp (2 * (K.σ.θ₃ : ℂ) * I) * conj (planeOf x)
-  rw [Circle.coe_exp, p_inv_eq K.p₃_pos K.σ.θ₃_mul]
+  rw [Circle.coe_exp, Real.eq_pi_div_of_mul_eq_pi K.p₃_pos K.σ.θ₃_mul]
   congr 2
   push_cast
   ring
@@ -370,7 +354,7 @@ theorem conj_refl_two (z : ℂ) : conj (K.σ.refl 2 z) =
     K.σ.vertexTwo + (Circle.exp (2 * Real.pi / K.σ.p₂) : ℂ) * (z - K.σ.vertexTwo) := by
   change conj (K.σ.vertexTwo + exp (-(2 * (K.σ.θ₂ : ℂ) * I)) * conj (z - K.σ.vertexTwo)) = _
   rw [map_add, map_mul, Complex.conj_conj, (show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _), ← Complex.exp_conj,
-    Circle.coe_exp, p_inv_eq K.p₂_pos K.σ.θ₂_mul]
+    Circle.coe_exp, Real.eq_pi_div_of_mul_eq_pi K.p₂_pos K.σ.θ₂_mul]
   congr 3
   simp only [map_neg, map_mul, conj_ofReal, conj_I, map_ofNat]
   push_cast

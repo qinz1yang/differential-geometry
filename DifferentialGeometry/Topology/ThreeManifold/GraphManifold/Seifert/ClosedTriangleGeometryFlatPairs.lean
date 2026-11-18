@@ -359,7 +359,7 @@ theorem planeOf_screwOne_of_wallTwo {x : ModelCoordinates}
     rw [hu, ← mul_assoc, hE, one_mul]
   have hω : (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) =
       exp (-((K.σ.θ₁ : ℂ) * I)) * exp (-((K.σ.θ₁ : ℂ) * I)) := by
-    rw [Circle.coe_exp, ← Complex.exp_add, FlatDatum.p_inv_eq K.p₁_pos K.σ.θ₁_mul]
+    rw [Circle.coe_exp, ← Complex.exp_add, Real.eq_pi_div_of_mul_eq_pi K.p₁_pos K.σ.θ₁_mul]
     congr 1
     push_cast
     ring

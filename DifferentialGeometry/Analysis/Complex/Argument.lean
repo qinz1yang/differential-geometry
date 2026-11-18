@@ -415,6 +415,82 @@ theorem mem_slitPlane_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ)
   rw [DifferentialGeometry.Analysis.circleExp_neg_mul_real_mul]
   exact mul_ne_zero (by exact_mod_cast hρ.ne') (Circle.coe_ne_zero _)
 
+theorem arg_real_mul_exp {r β : ℝ} (hr : 0 < r) (h1 : -Real.pi < β) (h2 : β ≤ Real.pi) :
+    arg ((r : ℂ) * exp (β * I)) = β := by
+  rw [arg_real_mul _ hr, exp_mul_I, arg_cos_add_sin_mul_I ⟨h1, h2⟩]
+
+theorem exists_rot_window {θ a : ℝ} {p : ℕ} (hp : 0 < p) (hθ : θ * p = Real.pi)
+    (ha : -Real.pi < a) (ha2 : a + 2 * θ ≤ Real.pi) {w : ℂ} (hw : w ≠ 0) :
+    ∃ k : ℕ, a ≤ arg ((Circle.exp (-2 * Real.pi / p) : ℂ) ^ k * w) ∧
+      arg ((Circle.exp (-2 * Real.pi / p) : ℂ) ^ k * w) < a + 2 * θ := by
+  have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne'
+  have hθp : θ = Real.pi / p := by rw [← hθ, mul_div_cancel_right₀ _ hp0]
+  have hθ0 : 0 < θ := by rw [hθp]; exact div_pos Real.pi_pos (by exact_mod_cast hp)
+  set n : ℤ := ⌊(arg w - a) / (2 * θ)⌋ with hn
+  set β : ℝ := arg w - 2 * n * θ with hβ
+  have hfl := Int.floor_le ((arg w - a) / (2 * θ))
+  have hlt := Int.lt_floor_add_one ((arg w - a) / (2 * θ))
+  rw [← hn] at hfl hlt
+  have h2θ : 0 < 2 * θ := by linarith only [hθ0]
+  have hb1 : a ≤ β := by
+    rw [le_div_iff₀ h2θ] at hfl
+    rw [hβ]; nlinarith only [hfl]
+  have hb2 : β < a + 2 * θ := by
+    rw [div_lt_iff₀ h2θ] at hlt
+    rw [hβ]; nlinarith only [hlt, h2θ]
+  refine ⟨(n % p).toNat, ?_⟩
+  have hmod : ((n % p).toNat : ℤ) = n % p := Int.toNat_of_nonneg (Int.emod_nonneg _
+    (by exact_mod_cast hp.ne'))
+  have hdecomp : n = n % p + p * (n / p) := by
+    have := Int.mul_ediv_add_emod n p
+    linarith only [this]
+  have hkey : ((Circle.exp (-2 * Real.pi / p) : ℂ) ^ (n % p).toNat * w) =
+      (‖w‖ : ℂ) * exp (β * I) := by
+    rw [← Circle.coe_pow, ← zpow_natCast, ← Circle.exp_intCast_mul, Circle.coe_exp]
+    conv_lhs => rw [← norm_mul_exp_arg_mul_I w]
+    rw [mul_left_comm, ← Complex.exp_add]
+    congr 1
+    have hj : (((n % p).toNat : ℤ) : ℝ) * (-2 * Real.pi / p) + arg w =
+        β + ((n / p : ℤ) : ℝ) * (2 * Real.pi) := by
+      rw [hmod, hβ, hθp]
+      have : ((n : ℤ) : ℝ) = ((n % p : ℤ) : ℝ) + p * ((n / p : ℤ) : ℝ) := by
+        conv_lhs => rw [hdecomp]
+        push_cast
+        ring
+      rw [this]
+      field_simp
+      ring
+    rw [← add_mul, ← ofReal_add, hj, ofReal_add, add_mul, Complex.exp_add]
+    rw [show (((((n / p : ℤ) : ℝ) * (2 * Real.pi) : ℝ)) : ℂ) * I =
+      ((n / p : ℤ) : ℂ) * (2 * Real.pi * I) by push_cast; ring, Complex.exp_int_mul_two_pi_mul_I,
+      mul_one]
+  rw [hkey, arg_real_mul_exp (norm_pos_iff.mpr hw) (by linarith only [ha, hb1])
+    (by linarith only [hb2, ha2])]
+  exact ⟨hb1, hb2⟩
+
+theorem im_nonpos_of_arg_nonpos {x : ℂ} (h : arg x ≤ 0) : x.im ≤ 0 := by
+  rcases h.lt_or_eq with h | h
+  · exact (arg_neg_iff.mp h).le
+  · exact (arg_eq_zero_iff.mp h).2.le
+
+theorem im_rot_nonpos_of_arg_le {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
+    (h0 : 0 ≤ arg w) (h1 : arg w ≤ θ) : (exp (-((θ : ℂ) * I)) * w).im ≤ 0 := by
+  have hexp : exp (-((θ : ℂ) * I)) = exp (((-θ : ℝ) : ℂ) * I) := by
+    congr 1; push_cast; ring
+  rw [hexp, mul_im, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, ← norm_mul_cos_arg w,
+    ← norm_mul_sin_arg w]
+  have e : Real.cos (-θ) * (‖w‖ * Real.sin (arg w)) + Real.sin (-θ) * (‖w‖ * Real.cos (arg w)) =
+      ‖w‖ * Real.sin (arg w - θ) := by
+    rw [Real.sin_sub, Real.cos_neg, Real.sin_neg]
+    ring1
+  rw [e]
+  exact mul_nonpos_of_nonneg_of_nonpos (norm_nonneg _)
+    (Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith only [h1])
+      (by linarith only [hθ0, hθ, Real.pi_pos, h0]))
+
+theorem arg_conj_of_neg {w : ℂ} (h : arg w < 0) : arg (conj w) = -arg w := by
+  rw [arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' (by linarith only [Real.pi_pos, h, h']))]
+
 end Complex
 
 end

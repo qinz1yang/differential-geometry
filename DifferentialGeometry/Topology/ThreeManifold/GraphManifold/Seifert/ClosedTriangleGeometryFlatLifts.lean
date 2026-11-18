@@ -509,16 +509,13 @@ theorem betaOne_refl_one {z : ℂ} (hd : z ∈ discOne K.D) :
   field_simp
   ring
 
-theorem p_inv_eq {p : ℕ} (hp : 0 < p) {θ : ℝ} (hθ : θ * p = Real.pi) : θ = Real.pi / p := by
-  rw [← hθ, mul_div_cancel_right₀ _ (by exact_mod_cast hp.ne')]
-
 theorem conjPair_tubeTwo_reflect {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     conjPair (K.tubeTwo (reflectMap K.c₀ x)) = K.tubeTwo x := by
   set z := planeOf x with hz
   have hβ := K.betaTwo_conj hd
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
-  have hθp := p_inv_eq K.p₂_pos K.σ.θ₂_mul
+  have hθp := Real.eq_pi_div_of_mul_eq_pi K.p₂_pos K.σ.θ₂_mul
   have hsum : K.sTwo (reflectMap K.c₀ x) = -K.sTwo x + K.k₂ := by
     simp only [sTwo, planeOf_reflectMap, reflectMap_two, ← hz, hβ, c₀]
     field_simp
@@ -789,7 +786,7 @@ theorem screwThree_rotThreeInv (x : ModelCoordinates) : K.screwThree (K.rotThree
     change (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) *
       (exp (2 * (K.σ.θ₃ : ℂ) * I) * conj (conj (planeOf x))) = planeOf x
     rw [Complex.conj_conj, Circle.coe_exp, ← mul_assoc, ← Complex.exp_add]
-    have hθ := p_inv_eq K.p₃_pos K.σ.θ₃_mul
+    have hθ := Real.eq_pi_div_of_mul_eq_pi K.p₃_pos K.σ.θ₃_mul
     have : ((-2 * Real.pi / K.σ.p₃ : ℝ) : ℂ) * I + 2 * (K.σ.θ₃ : ℂ) * I = 0 := by
       rw [hθ]
       push_cast

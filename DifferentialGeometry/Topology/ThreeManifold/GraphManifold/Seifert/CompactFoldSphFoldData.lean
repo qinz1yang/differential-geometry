@@ -23,19 +23,6 @@ section Spherical
 variable (hs : σ.curv = .spherical)
 include hs
 
-omit hs in
-theorem sphMoebInv_near {a : ℂ} {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ z : ℂ, 1 + conj a * z ≠ 0 → ‖sphMoeb a z‖ < δ → ‖z - a‖ < ε := by
-  have hc : ContinuousAt (sphMoebInv a) 0 :=
-    (continuousAt_id.add continuousAt_const).div
-      (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)) (by simp)
-  obtain ⟨δ, hδ, hδε⟩ := Metric.continuousAt_iff.1 hc ε hε
-  refine ⟨δ, hδ, fun z hz hq => ?_⟩
-  have h := hδε (x := sphMoeb a z) (by rwa [dist_zero_right])
-  rw [sphMoebInv_sphMoeb hz, dist_eq_norm] at h
-  have e : sphMoebInv a 0 = a := by simp [sphMoebInv]
-  rwa [e] at h
-
 theorem chartOne_of_apexDisc {z : ℂ} {ρ : ℝ} (hz : z ∈ σ.apexDisc σ.vertexOne ρ) :
     1 + conj σ.vertexOne * z ≠ 0 ∧ ‖σ.rotOne z‖ < ρ := by
   obtain ⟨h1, h2⟩ := hz
@@ -76,7 +63,7 @@ theorem exists_sphApexRadius :
     rw [h0, wallSide_zero_zero_sph] at this
     exact lt_irrefl 0 this
   obtain ⟨ε₁, hε₁, hb₁⟩ := Metric.isOpen_iff.1 O1 _ m1
-  obtain ⟨δ₁, hδ₁, hn₁⟩ := sphMoebInv_near (a := σ.vertexOne) hε₁
+  obtain ⟨δ₁, hδ₁, hn₁⟩ := Complex.exists_norm_sub_lt_of_norm_sphMoeb_lt (a := σ.vertexOne) hε₁
   have hv2A := vertexTwo_mem_sphPieceApexTwo hs
   set O2 : Set ℂ := σ.sphPieceApexTwo ∩ ({z : ℂ | z ≠ 0} ∩ {z | r < ‖σ.rotTwo z - c‖})
   have O2o : IsOpen O2 := (isOpen_sphPieceApexTwo hs).inter O1
@@ -87,7 +74,7 @@ theorem exists_sphApexRadius :
     rw [h0, wallSide_one_zero_sph] at this
     exact lt_irrefl 0 this
   obtain ⟨ε₂, hε₂, hb₂⟩ := Metric.isOpen_iff.1 O2o _ m2
-  obtain ⟨δ₂, hδ₂, hn₂⟩ := sphMoebInv_near (a := σ.vertexTwo) hε₂
+  obtain ⟨δ₂, hδ₂, hn₂⟩ := Complex.exists_norm_sub_lt_of_norm_sphMoeb_lt (a := σ.vertexTwo) hε₂
   set O3 : Set ℂ := {z | 1 + conj σ.vertexOne * z ≠ 0 ∧ σ.sphGermRadius < ‖σ.rotOne z‖ ∧
     1 + σ.vertexTwo * z ≠ 0 ∧ σ.sphGermRadius < ‖σ.rotTwo z‖} ∩ {z | r < ‖σ.rotTwo z - c‖}
   have O3o : IsOpen O3 := by

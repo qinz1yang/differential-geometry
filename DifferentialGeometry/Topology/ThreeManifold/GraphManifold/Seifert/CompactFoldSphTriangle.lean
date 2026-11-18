@@ -191,7 +191,7 @@ theorem conj_exp_neg_sph (θ : ℝ) : conj (exp (-((θ : ℂ) * I))) = exp ((θ 
   rw [← Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.conj_conj]
 
 theorem norm_exp_neg_two_mul_sph (θ : ℝ) : ‖exp (-(2 * (θ : ℂ) * I))‖ = 1 :=
-  norm_eq_one_of_conj_mul_sph (conj_exp_neg_two_mul_ofReal_mul_I_mul_self θ)
+  Complex.norm_eq_one_of_conj_mul_self (conj_exp_neg_two_mul_ofReal_mul_I_mul_self θ)
 
 theorem one_add_vertexTwo_mul_self_ne_sph : 1 + σ.vertexTwo * σ.vertexTwo ≠ 0 := by
   have := one_add_conj_mul_self_ne_sph σ.vertexTwo

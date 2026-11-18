@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Int.Star
 public import Mathlib.Data.Rat.Star
@@ -58,6 +59,10 @@ namespace Real
 theorem pos_of_mul_eq_pos {D S S' A b n : ℝ} (hn : 0 < n)
     (h : D * n = S * S' * A * b) (hpos : 0 < S * S' * A * b) : 0 < D :=
   (mul_pos_iff_of_pos_right hn).1 (h ▸ hpos)
+
+theorem eq_pi_div_of_mul_eq_pi {p : ℕ} (hp : 0 < p) {θ : ℝ} (hθ : θ * p = Real.pi) :
+    θ = Real.pi / p := by
+  rw [← hθ, mul_div_cancel_right₀ _ (by exact_mod_cast hp.ne')]
 
 end Real
 

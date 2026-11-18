@@ -23,6 +23,15 @@ namespace Complex
 
 def sphMoeb (a z : ℂ) : ℂ := (z - a) / (1 + conj a * z)
 
+theorem sphMoeb_self (a : ℂ) : sphMoeb a a = 0 := by
+  simp [sphMoeb]
+
+theorem norm_sphMoeb_ofReal_conj (t : ℝ) (ζ : ℂ) :
+    ‖sphMoeb t (conj ζ)‖ = ‖sphMoeb t ζ‖ := by
+  rw [← Complex.norm_conj (sphMoeb t ζ)]
+  congr 1
+  simp [sphMoeb, map_div₀]
+
 theorem one_add_conj_mul_self_ne_sph (a : ℂ) : 1 + conj a * a ≠ 0 := by
   rw [← Complex.normSq_eq_conj_mul_self]
   have := Complex.normSq_nonneg a
@@ -243,5 +252,31 @@ theorem hasDerivAt_norm_sphMoeb_rot {b ζ : ℂ} (h1 : 1 + conj b * ζ ≠ 0)
   rw [hD, hN] at hND
   field_simp
   linear_combination (2 * Y) * (hND.trans hAB)
+
+theorem exists_norm_sub_lt_of_norm_sphMoeb_lt {a : ℂ} {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ z : ℂ, 1 + conj a * z ≠ 0 → ‖sphMoeb a z‖ < δ → ‖z - a‖ < ε := by
+  refine ⟨min (1 / (2 * (1 + ‖a‖))) (ε / (2 * (1 + ‖a‖ ^ 2))),
+    lt_min (by positivity) (by positivity), fun z hz hq => ?_⟩
+  have hm0 : 0 ≤ ‖sphMoeb a z‖ := norm_nonneg _
+  have hr0 : 0 ≤ ‖z - a‖ := norm_nonneg _
+  have hma : ‖sphMoeb a z‖ * (2 * (1 + ‖a‖)) < 1 :=
+    (lt_div_iff₀ (by positivity)).1 (lt_of_lt_of_le hq (min_le_left _ _))
+  have hmc : ‖sphMoeb a z‖ * (2 * (1 + ‖a‖ ^ 2)) < ε :=
+    (lt_div_iff₀ (by positivity)).1 (lt_of_lt_of_le hq (min_le_right _ _))
+  have hmA : ‖sphMoeb a z‖ * ‖a‖ ≤ 1 / 2 := by nlinarith [norm_nonneg a]
+  have hkey : z - a = sphMoeb a z * (1 + conj a * z) := (div_mul_cancel₀ (z - a) hz).symm
+  have h1 : ‖1 + conj a * a‖ ≤ 1 + ‖a‖ ^ 2 :=
+    calc ‖1 + conj a * a‖ ≤ ‖(1 : ℂ)‖ + ‖conj a * a‖ := norm_add_le _ _
+      _ = 1 + ‖a‖ ^ 2 := by rw [norm_one, norm_mul, Complex.norm_conj, sq]
+  have h2 : ‖conj a * (z - a)‖ = ‖a‖ * ‖z - a‖ := by rw [norm_mul, Complex.norm_conj]
+  have h3 : ‖1 + conj a * z‖ ≤ 1 + ‖a‖ ^ 2 + ‖a‖ * ‖z - a‖ :=
+    calc ‖1 + conj a * z‖ = ‖1 + conj a * a + conj a * (z - a)‖ := by congr 1; ring
+      _ ≤ ‖1 + conj a * a‖ + ‖conj a * (z - a)‖ := norm_add_le _ _
+      _ ≤ 1 + ‖a‖ ^ 2 + ‖a‖ * ‖z - a‖ := by rw [h2]; linarith [h1]
+  have hr : ‖z - a‖ ≤ ‖sphMoeb a z‖ * (1 + ‖a‖ ^ 2 + ‖a‖ * ‖z - a‖) :=
+    calc ‖z - a‖ = ‖sphMoeb a z * (1 + conj a * z)‖ := by rw [← hkey]
+      _ = ‖sphMoeb a z‖ * ‖1 + conj a * z‖ := norm_mul _ _
+      _ ≤ _ := mul_le_mul_of_nonneg_left h3 hm0
+  nlinarith [mul_le_mul_of_nonneg_right hmA hr0]
 
 end Complex

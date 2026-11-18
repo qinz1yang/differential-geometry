@@ -392,7 +392,7 @@ theorem conjPair_tubeTwo_reflect {x : ModelCoordinates}
   have hβ := K.betaTwo_conj hre hz
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
-  have hθp := FlatDatum.p_inv_eq K.p₂_pos K.θ₂_mul
+  have hθp := Real.eq_pi_div_of_mul_eq_pi K.p₂_pos K.θ₂_mul
   have hsum : K.sTwo (reflectMap K.c₀ x) = -K.sTwo x + K.k₂ := by
     simp only [sTwo, planeOf_reflectMap, reflectMap_two, ← hzdef, hβ, c₀]
     field_simp
