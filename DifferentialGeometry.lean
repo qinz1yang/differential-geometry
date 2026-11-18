@@ -16949,7 +16949,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckPro
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.PointedRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCollarRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.AllScales
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.BelowScaleVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
@@ -18053,7 +18052,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCoreHalfSpaceModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutNeckPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
@@ -22366,7 +22364,6 @@ public import DifferentialGeometry.Geometry.TensorField.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 public import DifferentialGeometry.Geometry.TensorField.Tensoriality
 public import DifferentialGeometry.Geometry.Thurston.Atlas
-public import DifferentialGeometry.Geometry.Thurston.CentralDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import DifferentialGeometry.Geometry.Thurston.CyclicFibre
 public import DifferentialGeometry.Geometry.Thurston.CyclicRaw
@@ -22382,7 +22379,6 @@ public import DifferentialGeometry.Geometry.Thurston.GeometricStructureTransport
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
-public import DifferentialGeometry.Geometry.Thurston.InvariantAxisRecognition
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
@@ -22398,8 +22394,6 @@ public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
 public import DifferentialGeometry.Geometry.Thurston.NonemptyGeometricPresentation
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationProof
 public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
-public import DifferentialGeometry.Geometry.Thurston.OrderSixDeckRecognition
-public import DifferentialGeometry.Geometry.Thurston.OrderThreeDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
@@ -22422,7 +22416,6 @@ public import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
 public import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
 public import DifferentialGeometry.Geometry.Thurston.Regressions
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
-public import DifferentialGeometry.Geometry.Thurston.SixElementDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfIsometries
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
