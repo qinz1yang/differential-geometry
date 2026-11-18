@@ -1901,6 +1901,8 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.Steine
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.C1Approximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Extension
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.TangentialDifferential
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.TangentSpace
@@ -31738,9 +31740,12 @@ public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Forms
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LocalEquality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuality
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.IntegerSeries
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Mass
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.AffinePushforward
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Constancy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
