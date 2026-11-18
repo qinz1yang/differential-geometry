@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
 public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
+public import DifferentialGeometry.Topology.Order.Semicontinuity
 
 @[expose] public section
 
@@ -16,31 +17,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-theorem lowerSemicontinuous_positive_affine_map
-    {X : Type*} [TopologicalSpace X]
-    (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
-    (c d : X → ℝ) (hc : Continuous c) (hd : Continuous d) (hcpos : ∀ x, 0 < c x) :
-    LowerSemicontinuous (fun x => WithTop.map (fun y : ℝ => c x * y + d x) (f x)) := by
-  rw [lowerSemicontinuous_iff_isClosed_preimage]
-  intro bound
-  cases bound using WithTop.recTopCoe with
-  | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
-  | coe bound =>
-    have hepi : IsClosed {z : X × WithTop ℝ | f z.1 ≤ z.2} :=
-      lowerSemicontinuous_iff_isClosed_epigraph.mp hf
-    have hbound : Continuous (fun x => (bound - d x) / c x) :=
-      (continuous_const.sub hd).div hc (fun x => (hcpos x).ne')
-    convert hepi.preimage (continuous_id.prodMk (WithTop.continuous_coe.comp hbound)) using 1
-    ext x
-    change WithTop.map (fun y : ℝ => c x * y + d x) (f x) ≤ (bound : WithTop ℝ) ↔
-      f x ≤ (((bound - d x) / c x : ℝ) : WithTop ℝ)
-    cases f x using WithTop.recTopCoe with
-    | top => simp only [WithTop.map_top, WithTop.not_top_le_coe]
-    | coe y =>
-      simp only [WithTop.map_coe, WithTop.coe_le_coe]
-      rw [le_div_iff₀ (hcpos x)]
-      constructor <;> intro h <;> nlinarith only [h]
 
 theorem physicalWeightedCost_exists_min_at_clock
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -180,7 +156,7 @@ theorem physicalWeightedCost_exists_min_at_clock
         ((hKdist.div_const r).sub continuous_const)
         (fun z => (hKarg z).trans_lt hθ)
     have hKlsc : LowerSemicontinuous (fun z : K => W z.val) := by
-      have hh := lowerSemicontinuous_positive_affine_map
+      have hh := DifferentialGeometry.Topology.lowerSemicontinuous_positive_affine_map
         (fun z : K => cost z.val) (hcost.comp continuous_subtype_val)
         (fun z : K => phi (arg z.val) * (2 * v))
         (fun z : K => phi (arg z.val) * (2 * r * v))

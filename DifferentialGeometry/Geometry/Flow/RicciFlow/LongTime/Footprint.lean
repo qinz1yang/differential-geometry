@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCutScaleProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
+public import DifferentialGeometry.Analysis.Order.Approximation
 
 @[expose] public section
 
@@ -23,20 +24,6 @@ universe u
 namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-
-theorem exists_slab_seq (hlt : a < s) :
-    ∃ v : ℕ → ℝ, (∀ n, v n ∈ Ioo a s) ∧ Tendsto v atTop (𝓝 s) := by
-  have hsa : 0 < s - a := sub_pos.mpr hlt
-  refine ⟨fun n => s - (s - a) / ((n : ℝ) + 2), fun n => ⟨?_, ?_⟩, ?_⟩
-  · have h2 : (1 : ℝ) < (n : ℝ) + 2 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-    have := div_lt_self hsa h2
-    linarith
-  · have : 0 < (s - a) / ((n : ℝ) + 2) := div_pos hsa (by positivity)
-    linarith
-  · have h : Tendsto (fun n : ℕ => (s - a) / ((n : ℝ) + 2)) atTop (𝓝 0) :=
-      tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
-    have h' := (tendsto_const_nhds (x := s)).sub h
-    rwa [sub_zero] at h'
 
 theorem eventually_footprint_of_terminalBall (E : MetricCutCapEvent P Q a s)
     (p : E.incoming.terminalRegularOpen) {q : Q.Carrier} (hcross : E.RegularCrossing p.val q)
@@ -94,7 +81,7 @@ theorem nonempty_footprintData_of_terminalBall {E : MetricCutCapEvent P Q a s}
     have h2 : 0 ≤ 3 * ((ηout / 2)⁻¹ + 7) * Real.sqrt C2 :=
       mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (Real.sqrt_nonneg C2)
     linarith
-  obtain ⟨v, hv, hvt⟩ := exists_slab_seq E.incoming.lt
+  obtain ⟨v, hv, hvt⟩ := DifferentialGeometry.Analysis.exists_slab_seq E.incoming.lt
   let U : Opens P.Carrier := ⟨Subtype.val '' riemannianBallOf E.terminal.metric p R,
     E.incoming.terminalRegularOpen.isOpen.isOpenMap_subtype_val _
       (isOpen_lt (continuous_riemannianEDist E.terminal.metric p) continuous_const)⟩

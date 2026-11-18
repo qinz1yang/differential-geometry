@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
-public import DifferentialGeometry.Analysis.Order.Monotone
 
 @[expose] public section
 
@@ -178,13 +177,5 @@ theorem closed_of_native_slabs (J K : RetainedCoreHistory.{u}) (b : ℝ)
             W.capTubeHasNeckChart ε :=
   closed_of_native_overlap J K b hqs hQall hzero hBirth
     (fun tK htop hbirth => canonical_strict_of_slabs hev hfin tK htop hbirth) hshift
-
-theorem threshold_of_antitone {ρ : ℝ → ℝ} {Q r E : ℝ} (hE : 0 ≤ E)
-    (hanti : AntitoneOn ρ (Ici 0)) (hρpos : ∀ t : ℝ, 0 ≤ t → 0 < ρ t) (hρE : ρ E = r)
-    (hQ : Q ≤ (r ^ 2)⁻¹) : ∀ t : ℝ, E ≤ t → Q ≤ (ρ t ^ 2)⁻¹ := by
-  intro t ht
-  have hQ' : Q ≤ (ρ E ^ 2)⁻¹ := by simpa [hρE] using hQ
-  exact hQ'.trans (DifferentialGeometry.Analysis.Order.monotoneOn_inv_sq_of_antitoneOn
-    hanti hρpos (mem_Ici.mpr hE) (mem_Ici.mpr (hE.trans ht)) ht)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -66,3 +66,32 @@ theorem LowerSemicontinuousAt.mul_continuousAt_of_pos
   filter_upwards [hf c hcf, hg.eventually (Ioi_mem_nhds hpos),
     hcg.eventually (Ioi_mem_nhds hacg)] with y hfy hgy hcy
   exact hcy.trans (mul_lt_mul_of_pos_right hfy hgy)
+
+namespace DifferentialGeometry.Topology
+
+theorem lowerSemicontinuous_positive_affine_map
+    {X : Type*} [TopologicalSpace X]
+    (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
+    (c d : X → ℝ) (hc : Continuous c) (hd : Continuous d) (hcpos : ∀ x, 0 < c x) :
+    LowerSemicontinuous (fun x => WithTop.map (fun y : ℝ => c x * y + d x) (f x)) := by
+  rw [lowerSemicontinuous_iff_isClosed_preimage]
+  intro bound
+  cases bound using WithTop.recTopCoe with
+  | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
+  | coe bound =>
+    have hepi : IsClosed {z : X × WithTop ℝ | f z.1 ≤ z.2} :=
+      lowerSemicontinuous_iff_isClosed_epigraph.mp hf
+    have hbound : Continuous (fun x => (bound - d x) / c x) :=
+      (continuous_const.sub hd).div hc (fun x => (hcpos x).ne')
+    convert hepi.preimage (continuous_id.prodMk (WithTop.continuous_coe.comp hbound)) using 1
+    ext x
+    change WithTop.map (fun y : ℝ => c x * y + d x) (f x) ≤ (bound : WithTop ℝ) ↔
+      f x ≤ (((bound - d x) / c x : ℝ) : WithTop ℝ)
+    cases f x using WithTop.recTopCoe with
+    | top => simp only [WithTop.map_top, WithTop.not_top_le_coe]
+    | coe y =>
+      simp only [WithTop.map_coe, WithTop.coe_le_coe]
+      rw [le_div_iff₀ (hcpos x)]
+      constructor <;> intro h <;> nlinarith only [h]
+
+end DifferentialGeometry.Topology

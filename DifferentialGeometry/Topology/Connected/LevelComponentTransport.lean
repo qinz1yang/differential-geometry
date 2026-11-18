@@ -4,10 +4,15 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
 open Set
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
@@ -87,5 +92,26 @@ theorem image_connectedComponentIn_superlevel_inter_level
       connectedComponentIn_mono p (fun z hz => ht.1.trans (show t ≤ h z from hz)) hyC
     rw [connectedComponentIn_eq hyCa, ← connectedComponentIn_eq hzC]
     exact mem_connectedComponentIn hxlevel.ge
+
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature in
+theorem exists_level_point_between {M : Type*} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ a b c : ℝ} (hρ : 0 < ρ)
+    {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
+    (h₁ : metricScalarAt g y₁ ≤ a) (h₂ : b ≤ metricScalarAt g y₂) (hac : a ≤ c)
+    (hcb : c ≤ b) :
+    ∃ z ∈ riemannianBallOf g p ρ, metricScalarAt g z = c ∧ z ∈ connectedComponent p := by
+  have hSigma_keep : SigmaCompactSpace M := ‹SigmaCompactSpace M›
+  have hpc := isPathConnected_riemannianBallOf (I := ThreeModel) g p hρ
+  have hpre := hpc.isConnected.isPreconnected
+  have hpm : p ∈ riemannianBallOf g p ρ := by
+    change riemannianEDistOf g p p < ENNReal.ofReal ρ
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr hρ
+  have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
+  obtain ⟨z, hz, hzc⟩ := hpre.intermediate_value hy₁ hy₂ hcont.continuousOn
+    ⟨(h₁.trans hac), (hcb.trans h₂)⟩
+  exact ⟨z, hz, hzc, hpre.subset_connectedComponent hpm hz⟩
 
 end DifferentialGeometry.Topology

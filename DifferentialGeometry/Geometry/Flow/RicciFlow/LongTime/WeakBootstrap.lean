@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedRestrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
+public import DifferentialGeometry.Analysis.Order.FirstFailure
 
 @[expose] public section
 
@@ -32,8 +33,12 @@ theorem weak_bootstrap (K : ObservedHistory.{u}) (j0 : Fin (K.eventCount + 1)) {
     (himprove : ∀ s ∈ Icc t (2 * t), (∀ r ∈ Icc t s, WeakAt K j0 J B η r) →
       WeakAt K j0 J B (η / 2) s) :
     ∀ s ∈ Icc t (2 * t), WeakAt K j0 J B (η / 2) s := by
-  refine first_failure_bootstrap (by linarith) (fun s => WeakAt K j0 J B (η / 2) s)
-    (fun s => WeakAt K j0 J B η s) h0 (fun s hs => weak_of_strong K j0 J B hη s hs) ?_ hopen
+  refine DifferentialGeometry.Analysis.forall_mem_Icc_of_completeOrder_bootstrap
+    (by linarith) (fun s => WeakAt K j0 J B (η / 2) s)
+    (fun s => WeakAt K j0 J B η s) h0 (fun s hs => weak_of_strong K j0 J B hη s hs) ?_
+    (fun s hs hst => by
+      obtain ⟨ε, hε, hW⟩ := hopen s hs hst
+      exact ⟨s + ε, by linarith, hW⟩)
     himprove
   intro s hs hW
   have hs0 : s ∈ Icc (0 : ℝ) K.horizon := ⟨by linarith [hs.1], by linarith [hs.2]⟩

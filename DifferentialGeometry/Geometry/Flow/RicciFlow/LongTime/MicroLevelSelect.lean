@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+public import DifferentialGeometry.Topology.Connected.LevelComponentTransport
 
 @[expose] public section
 
@@ -16,25 +17,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_level_point_between {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric ThreeModel M) (p : M) {ρ a b c : ℝ} (hρ : 0 < ρ)
-    {y₁ y₂ : M} (hy₁ : y₁ ∈ riemannianBallOf g p ρ) (hy₂ : y₂ ∈ riemannianBallOf g p ρ)
-    (h₁ : metricScalarAt g y₁ ≤ a) (h₂ : b ≤ metricScalarAt g y₂) (hac : a ≤ c)
-    (hcb : c ≤ b) :
-    ∃ z ∈ riemannianBallOf g p ρ, metricScalarAt g z = c ∧ z ∈ connectedComponent p := by
-  have hSigma_keep : SigmaCompactSpace M := ‹SigmaCompactSpace M›
-  have hpc := isPathConnected_riemannianBallOf (I := ThreeModel) g p hρ
-  have hpre := hpc.isConnected.isPreconnected
-  have hpm : p ∈ riemannianBallOf g p ρ := by
-    change riemannianEDistOf g p p < ENNReal.ofReal ρ
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hρ
-  have hcont : Continuous (metricScalarAt g) := (metricScalar_smooth g).continuous
-  obtain ⟨z, hz, hzc⟩ := hpre.intermediate_value hy₁ hy₂ hcont.continuousOn
-    ⟨(h₁.trans hac), (hcb.trans h₂)⟩
-  exact ⟨z, hz, hzc, hpre.subset_connectedComponent hpm hz⟩
-
 theorem slice_level_point {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) (p : s.stage.Carrier) {ρ a b c : ℝ} (hρ : 0 < ρ)
@@ -44,6 +26,6 @@ theorem slice_level_point {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hcb : c ≤ b) :
     ∃ z ∈ riemannianBallOf s.metric p ρ, metricScalarAt s.metric z = c ∧
       z ∈ connectedComponent p :=
-  exists_level_point_between s.metric p hρ hy₁ hy₂ h₁ h₂ hac hcb
+  DifferentialGeometry.Topology.exists_level_point_between s.metric p hρ hy₁ hy₂ h₁ h₂ hac hcb
 
 end DifferentialGeometry.RicciFlow.LongTime

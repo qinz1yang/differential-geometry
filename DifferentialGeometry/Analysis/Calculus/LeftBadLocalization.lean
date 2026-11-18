@@ -106,4 +106,69 @@ theorem LeftLocalizedBadAt.exists_rerun_parameters {T : Type u} {X : T → Type 
   have hh := (lt_div_iff₀ hR).mp hhalf
   exact ⟨t, z, by linarith, hs, hb, by linarith, by linarith, hd⟩
 
+
+theorem localized_left_bad_sequence {T : ℕ → Type u} {X : ∀ n, T n → Type v}
+    {time : ∀ n, T n → ℝ} {Bad : ∀ n t, X n t → Prop}
+    {scalar : ∀ n t, X n t → ℝ} {seedDistance : ∀ n t, X n t → ℝ≥0∞}
+    {a σ R L : ℕ → ℝ} {D0 : ℕ → ℝ≥0∞}
+    (h : ∀ n, LeftLocalizedBadAt (time n) (Bad n) (scalar n) (seedDistance n)
+      (σ n) (R n) (L n) (D0 n))
+    (ha : ∀ n, a n < σ n) (hR : ∀ n, 0 < R n) (hL : ∀ n, 0 < L n) :
+    ∃ (t : ∀ n, T n) (z : ∀ n, X n (t n)),
+      (∀ n, a n < time n (t n) ∧ time n (t n) < σ n ∧ Bad n (t n) (z n) ∧
+        R n / 2 ≤ scalar n (t n) (z n) ∧
+        σ n - time n (t n) ≤ L n ^ 2 / (2 * R n) ∧
+        seedDistance n (t n) (z n) ≤
+          D0 n + ENNReal.ofReal (L n / (4 * Real.sqrt (R n)))) ∧
+      Tendsto (fun n => R n * (σ n - time n (t n))) atTop (𝓝 0) ∧
+      Tendsto (fun n => scalar n (t n) (z n) / R n) atTop (𝓝 1) := by
+  let Extra : ∀ n (t : T n), X n t → Prop := fun n t z =>
+    R n / 2 ≤ scalar n t z ∧
+    σ n - time n t ≤ L n ^ 2 / (2 * R n) ∧
+    seedDistance n t z ≤ D0 n + ENNReal.ofReal (L n / (4 * Real.sqrt (R n))) ∧
+    R n * (σ n - time n t) ≤ 1 / ((n : ℝ) + 1) ∧
+    |scalar n t z / R n - 1| ≤ 1 / ((n : ℝ) + 1)
+  have hExtra : ∀ n, ∀ ε > 0,
+      ∃ (t : T n) (z : X n t), σ n - ε < time n t ∧ time n t < σ n ∧
+        Bad n t z ∧ Extra n t z := by
+    intro n ε hε
+    have hr := hR n
+    have hl := hL n
+    let δ := min ε (min (σ n - a n)
+      (min (L n ^ 2 / (2 * R n)) ((1 / ((n : ℝ) + 1)) / R n)))
+    have hδ : 0 < δ :=
+      lt_min hε (lt_min (sub_pos.mpr (ha n)) (lt_min (by positivity) (by positivity)))
+    have hε' : 0 < min (1 / 2 : ℝ) (1 / ((n : ℝ) + 1)) :=
+      lt_min (by norm_num) (by positivity)
+    obtain ⟨t, z, ht, hs, hb, hq, hd⟩ := h n δ hδ _ hε'
+    have hδε : δ ≤ ε := min_le_left _ _
+    have hd1 : δ ≤ σ n - a n := (min_le_right _ _).trans (min_le_left _ _)
+    have hdY : δ ≤ min (L n ^ 2 / (2 * R n)) ((1 / ((n : ℝ) + 1)) / R n) :=
+      (min_le_right _ _).trans (min_le_right _ _)
+    have hd2 : δ ≤ L n ^ 2 / (2 * R n) := hdY.trans (min_le_left _ _)
+    have hd3 : δ ≤ (1 / ((n : ℝ) + 1)) / R n := hdY.trans (min_le_right _ _)
+    have hq1 := hq.trans_le (min_le_left _ _)
+    have hq2 := hq.le.trans (min_le_right _ _)
+    have hhalf : (1 / 2 : ℝ) < scalar n t z / R n := by
+      have := (abs_lt.mp hq1).1
+      linarith
+    have hh := (lt_div_iff₀ hr).mp hhalf
+    have hgap : σ n - time n t < (1 / ((n : ℝ) + 1)) / R n := by linarith
+    have hbudget := (lt_div_iff₀ hr).mp hgap
+    have hlow : a n < time n t := by linarith
+    exact ⟨t, z, by linarith, hs, hb, by linarith, by linarith, hd, by nlinarith, hq2⟩
+  obtain ⟨t, z, hmain, hlim⟩ :=
+    DifferentialGeometry.Analysis.Calculus.exists_seq_tendsto_mul_sub_of_left_accumulation_with_extra
+      (Extra := Extra) hExtra ha hR
+  have hratio_abs : ∀ n, |scalar n (t n) (z n) / R n - 1| ≤ 1 / ((n : ℝ) + 1) :=
+    fun n => (hmain n).2.2.2.2.2.2.2
+  refine ⟨t, z, fun n => ⟨(hmain n).1, (hmain n).2.1, (hmain n).2.2.1,
+    (hmain n).2.2.2.1, (hmain n).2.2.2.2.1, (hmain n).2.2.2.2.2.1⟩, hlim, ?_⟩
+  have habs := squeeze_zero (fun n => abs_nonneg _) hratio_abs
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  apply Metric.tendsto_nhds.mpr
+  intro ε₀ hε₀
+  filter_upwards [habs.eventually (eventually_lt_nhds hε₀)] with n hn
+  rwa [Real.dist_eq]
+
 end DifferentialGeometry.Analysis.Calculus

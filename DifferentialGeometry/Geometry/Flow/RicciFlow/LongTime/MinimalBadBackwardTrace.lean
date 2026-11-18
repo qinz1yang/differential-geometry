@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryGuardWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionMonotonicity
-public import DifferentialGeometry.Analysis.Order.MinimalBad
+public import DifferentialGeometry.Analysis.Order.WellFounded
 
 @[expose] public section
 
@@ -22,21 +22,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem minimal_bad_induction {ι : Type*} (time radius : ι → ℝ) (D G : ι → Prop)
-    {ρ θ : ℝ} (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
-    (htime : ∀ i, D i → 0 ≤ time i) (hfloor : ∀ i, D i → ρ ≤ radius i)
-    (hstep : ∀ i, D i →
-      (∀ j, time j ≤ time i → 0 ≤ radius j → radius j ≤ θ * radius i → D j → G j) → G i) :
-    ∀ i, D i → G i := by
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨i0, hDi0, hGi0⟩ := hcon
-  obtain ⟨i, ⟨hDi, hGi⟩, hmin⟩ :=
-    DifferentialGeometry.Analysis.Order.exists_bad_without_smaller_predecessor
-      time radius {i | D i ∧ ¬ G i} ⟨i0, hDi0, hGi0⟩ hρ hθ hθ1
-      (fun i hi => htime i hi.1) (fun i hi => hfloor i hi.1)
-  exact hGi (hstep i hDi fun j hj hr hrj hDj => by_contra fun hGj => hmin j hj hr hrj ⟨hDj, hGj⟩)
-
 theorem minimal_bad_history (H : ObservedHistory.{u})
     (D G : ∀ v : Icc (0 : ℝ) H.horizon, (H.stageAt v).Carrier → ℝ → Prop) {ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) (hfloor : ∀ v y r, D v y r → ρ ≤ r)
@@ -44,7 +29,7 @@ theorem minimal_bad_history (H : ObservedHistory.{u})
       (∀ (w : Icc (0 : ℝ) H.horizon) (z : (H.stageAt w).Carrier) (r' : ℝ), (w : ℝ) ≤ v →
         0 ≤ r' → r' ≤ θ * r → D w z r' → G w z r') → G v y r) :
     ∀ v y r, D v y r → G v y r := fun v y r hD =>
-  minimal_bad_induction (ι := Σ v : Icc (0 : ℝ) H.horizon, (H.stageAt v).Carrier × ℝ)
+  DifferentialGeometry.Analysis.minimal_bad_induction (ι := Σ v : Icc (0 : ℝ) H.horizon, (H.stageAt v).Carrier × ℝ)
     (fun i => (i.1 : ℝ)) (fun i => i.2.2) (fun i => D i.1 i.2.1 i.2.2)
     (fun i => G i.1 i.2.1 i.2.2) hρ hθ hθ1 (fun i _ => i.1.2.1) (fun _ hi => hfloor _ _ _ hi)
     (fun _ hi hIH => hstep _ _ _ hi fun w z r' hw hr' hrr hD' => hIH ⟨w, z, r'⟩ hw hr' hrr hD')

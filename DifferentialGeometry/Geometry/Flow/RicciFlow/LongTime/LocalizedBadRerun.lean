@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadSequence
+public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
 
 @[expose] public section
@@ -207,7 +208,7 @@ theorem rerun_data_of_localized {Kh : ℕ → ObservedHistory.{u}} {ε C1 C2 : �
   have hLpos : ∀ k, 0 < L (φ k) := fun k => (hN (φ k) (hφN k)).2
   have ha : ∀ k, max (aSeed (φ k) : ℝ) (lo (φ k)) < σ (φ k) := fun k =>
     max_lt (Subtype.coe_lt_coe.mpr (haσ k)) (hlo (φ k))
-  obtain ⟨t, z, hfact, hA, hρ⟩ := localized_left_bad_sequence
+  obtain ⟨t, z, hfact, hA, hρ⟩ := DifferentialGeometry.Analysis.Calculus.localized_left_bad_sequence
     (a := fun k => max (aSeed (φ k) : ℝ) (lo (φ k)))
     (fun k => hloc (φ k) (haσ k) (hLpos k)) ha (fun k => hRpos (φ k)) hLpos
   have has' : ∀ k, aSeed (φ k) ≤ t k := fun k =>
