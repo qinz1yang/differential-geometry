@@ -18,7 +18,7 @@ theorem rawGraphPresentation_sphereSummand_of_isPrime
     {M P : ConnectedClosedOrientedManifold.{u} 3} (hM : DifferentialGeometry.Topology.ThreeManifold.IsPrime M)
     (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P) :
     Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
-  rawGraphPresentation_of_sphere_summand_of_isPrime
+  nonempty_rawGraphPresentation_of_sphereSummand_of_isPrime
     standardThreeSphereLiftRawGraphPresentation hM G S
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
