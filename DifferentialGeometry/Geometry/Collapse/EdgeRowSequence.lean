@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderQuotientDerivatives
 public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
@@ -554,12 +554,12 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
   have hh0 : 0 < 20 * Real.sqrt τ := by positivity
   have hh1 : 20 * Real.sqrt τ < 1 / 100 := by linarith only [hsqτ]
   have hlam : 100 * Δ * (Λ : ℝ) < 1 / 100 := by linarith only [hΛ]
-  have h284 := eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le hr2 G hGnorm hGsec g hmetric
+  have h284 := eventually_abs_mvfderiv_coarseBorder_quotient_le hr2 G hGnorm hGsec g hmetric
     hK2 q j hexh hconv hdist hcover e heq hΔ0 hτ.le (by linarith only [hτ1]) hκs hκsΔ hh0 hh1 Q A hQp
     hQdist hheight hQcover hpA hborder hbordercover hsec hhgt hAc F ρ hε hρ hρp hlam hρs OF hOF
     hCO hFs hFgrad hquot (fun y => Δ * FS (Θ.symm y).2) hGgrad (1 / 10 ^ 5) hc (1 / 10 ^ 5)
     (by norm_num)
-  have hcore := eventually_mem_edgeSmoothingCore q j hdist e heq hΔ0 (by linarith only [hτ1] : τ ≤ 1 / 4) hh1
+  have hcore := eventually_mem_coarseBorder_smoothingCore q j hdist e heq hΔ0 (by linarith only [hτ1] : τ ≤ 1 / 4) hh1
     Q A hQp hQdist hheight hpA hborder hbordercover hhgt
   let Ω : TopologicalSpace.Opens N :=
     ⟨Θ '' edgeModelCylinder s₀ Δ, Θ.toHomeomorph.isOpenMap _ (edgeModelCylinder s₀ Δ).isOpen⟩

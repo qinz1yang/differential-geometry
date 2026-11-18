@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderQuotientDerivatives
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

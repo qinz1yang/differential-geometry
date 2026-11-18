@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import DifferentialGeometry.Geometry.Metric.Approximation.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
-public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge

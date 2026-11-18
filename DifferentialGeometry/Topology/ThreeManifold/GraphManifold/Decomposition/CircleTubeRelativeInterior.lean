@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Topology.Subtype.Interior
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -39,7 +39,7 @@ theorem relInterior_circleTube (W : CompactCarrier.{u}) (R : CircleBundle W)
   have hf : MDifferentiableAt W.model (𝓡 2) R.proj x₀ :=
     (R.proj_smooth x₀).mdifferentiableAt (by simp)
   obtain ⟨U, hU, hc₀U, hrel⟩ :=
-    DifferentialGeometry.Geometry.Collapse.EdgeDisk.relInterior_of_wholeCornerTube
+    DifferentialGeometry.Topology.Ehresmann.relInterior_of_wholeCornerTube
       (I := W.model) (IB := 𝓡 2) (f := R.proj) (c₀ := c₀) (T := T) (h := res)
       (Tb := Tb) (hb := hb) (x₀ := x₀) hEB
       R.proj.continuous hcl hop hc₀ hTb hhb hdesc hcen hx₀ hf hrank hN hfib

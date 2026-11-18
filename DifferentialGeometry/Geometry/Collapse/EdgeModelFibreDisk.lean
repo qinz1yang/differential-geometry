@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.AffineInterpolationBundleTrivialization
 public import DifferentialGeometry.Geometry.Manifold.Submersion.Criteria
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.Lift
@@ -28,6 +28,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Manifold.RegularLevel DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 section Cylinder
 
@@ -336,9 +337,9 @@ theorem edgeModelCylinder_disk_bundle
     letI := regularSublevelChartedSpace (Ψ := fun y : Y => (u y).1)
       (B := fun y => 4 * Δ - (u y).2) hF (contDiff_fst.contMDiff.comp hu)
       ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
-      (fun y hy hB => edgeInterp_source_regular (by omega) j hj hu hval hrow henc y
+      (fun y hy hB => affineInterp_source_regular (by omega) j hj hu hval hrow henc y
         (by rw [hy]; exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB)
-      (fun y hy hB => edgeInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
+      (fun y hy hB => affineInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
         (by rw [hy]; exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB)
     let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
     Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
@@ -367,11 +368,11 @@ theorem edgeModelCylinder_disk_bundle
   let _ := regularSublevelChartedSpace (Ψ := fun y : Y => (u y).1)
     (B := fun y => 4 * Δ - (u y).2) hF (contDiff_fst.contMDiff.comp hu)
     ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
-    (fun y hy hB => edgeInterp_source_regular (by omega) j hj hu hval hrow henc y
+    (fun y hy hB => affineInterp_source_regular (by omega) j hj hu hval hrow henc y
       (hy.symm ▸ hβ0) hB)
-    (fun y hy hB => edgeInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
+    (fun y hy hB => affineInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
       (hy.symm ▸ hβ0) hB)
-  obtain ⟨⟨e₀⟩, hΘ, hbd⟩ := edgeInterp_disk_bundle hr hF j hj
+  obtain ⟨⟨e₀⟩, hΘ, hbd⟩ := affineInterp_disk_bundle hr hF j hj
     (edgeModelCylinder_contMDiff_map hW hW9 hh Δ) hu hval hrow hpair hQ hQw henc hprop ha₀ h0 hb₀
   obtain ⟨⟨e₁⟩, -, -, -⟩ := edgeModelCylinder_fibre_closedCell hF hW hW9 hh h4 hb hrange hΔ
   let φ := e₁.trans e₀

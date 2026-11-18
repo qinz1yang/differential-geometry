@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderQuotientDerivatives
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor
@@ -111,7 +111,7 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le_thousandth [∀ i
       ∀ X : TangentSpace I x,
         |mvfderiv I (fun y => F i (j i y) / ρ i (j i y)) x X - mvfderiv I GN x X| ≤
           1 / 1000 * Real.sqrt (G.inner x X X) := by
-  filter_upwards [eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le hr G hGnorm hGsec g
+  filter_upwards [eventually_abs_mvfderiv_coarseBorder_quotient_le hr G hGnorm hGsec g
     hmetric hK q j hexh hconv hdist hcover Φ hΦq hΔ hτ hτ4 hk hkΔ hh hh1 Q A hQp hQdist hheight
     hQcover hpA hborder hbordercover hsec hhgt hAc F ρ hε hρ hρp hlam hρs O hO hCO hFs hFgrad
     hquot GN hGgrad (1 / 10 ^ 5) hhτ (1 / 10 ^ 5) (by norm_num)] with i hi

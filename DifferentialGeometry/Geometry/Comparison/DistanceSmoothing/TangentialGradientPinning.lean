@@ -23,7 +23,7 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,7 +43,7 @@ private theorem sqrt_le_third {A ι : ℝ} (hι : 0 < ι) (hA : A ≤ ι ^ 2 / 9
 
 universe uE uH u v
 
-theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
+theorem exists_tangential_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∀ Δ : ℝ, 0 < Δ → ∃ b₀ : ℝ, 0 < b₀ ∧
       ∀ σ θ b : ℝ, 0 ≤ σ → σ ≤ σ₀ → θ ≤ σ₀ → 0 < b → b < b₀ →
       ∀ (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -170,7 +170,7 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     (by linarith only [hσ, heb0]) (by linarith only [hσ, heb0])
     (DifferentialGeometry.Geometry.Operator.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
   have h4 : (4 * b)⁻¹ = b⁻¹ / 4 := by rw [mul_inv]; ring
-  obtain ⟨α', hα'⟩ := exists_recentered_product_approx α y (δ := 4 * b)
+  obtain ⟨α', hα'⟩ := DifferentialGeometry.Geometry.Collapse.exists_recentered_product_approx α y (δ := 4 * b)
     (by linarith only [hb]) (by linarith only [hbone])
     (by rw [h4]; linarith only [hyp, hbinv, hbone, hΔ])
   have hsec' : ∀ z ∈ ball y (4 * b)⁻¹, SectionalBoundedBelowAt g z (-(4 * b) ^ 2) := by
@@ -238,4 +238,4 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
           (h3.trans (mul_le_mul_of_nonneg_right hk3 hX))
     _ = ι * Real.sqrt (g.inner y X X) := by ring
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
-public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoStability
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
@@ -300,7 +300,7 @@ theorem exists_edge_full_collar_parameters {β γ : ℝ} (hβ : 0 < β) (hβγ :
   have hι : 0 < γ / 1000 := by positivity
   obtain ⟨Δ₁, hΔ₁, hX⟩ := exists_edge_reference_chart_parameters_uniform.{uE, uH, uM}
     hβ hβγ hγ hγ1 hι
-  obtain ⟨σ₀, hσ₀, hpin⟩ := exists_edge_tangential_pinning.{uE, uH, uM, uY} hι
+  obtain ⟨σ₀, hσ₀, hpin⟩ := exists_tangential_gradient_pinning.{uE, uH, uM, uY} hι
   set θ : ℝ := min σ₀ 1 with hθdef
   have hθpos : 0 < θ := lt_min hσ₀ one_pos
   have hθ1 : θ ≤ 1 := min_le_right _ _

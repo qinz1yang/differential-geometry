@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
 
 @[expose] public section
@@ -14,6 +14,7 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -45,7 +46,7 @@ theorem exists_pinned_edge_tangential_coordinate (g : SmoothRiemannianMetric I M
           intrinsicGeodesic g hEnorm y v (dist y a) = a →
           ∀ X : TangentSpace I y,
             |mvfderiv (I := I) f y X - g.inner y v X| ≤ ι * Real.sqrt (g.inner y X X) := by
-  obtain ⟨σ₀, hσ₀hpin⟩ := exists_edge_tangential_pinning hι
+  obtain ⟨σ₀, hσ₀hpin⟩ := exists_tangential_gradient_pinning hι
   let σ : ℝ := min σ₀ (1 / 2)
   have hσs : 0 < σ ∧ σ ≤ σ₀ ∧ σ < 1 :=
     ⟨lt_min hσ₀hpin.1 one_half_pos, min_le_left _ _, (min_le_right _ _).trans_lt one_half_lt_one⟩

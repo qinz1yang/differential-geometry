@@ -16,6 +16,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
   DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -142,7 +143,7 @@ theorem edgeSourceSlab_disk_bundle_of_model
     exact (hJt y).mpr ⟨⟨x, hx⟩, hxy⟩
   have hreg : ∀ y : O, f y = 0 → 0 ≤ 4 * Δ - H y →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : O => f y) y) :=
-    fun y hy hB => edgeInterp_source_regular (by omega) J hJs hu hval' hrow' henc' y
+    fun y hy hB => affineInterp_source_regular (by omega) J hJs hu hval' hrow' henc' y
       (by
         change f y = 0 at hy
         rw [show (u y).1 = f y from rfl, hy]
@@ -150,7 +151,7 @@ theorem edgeSourceSlab_disk_bundle_of_model
   have hregb : ∀ y : O, f y = 0 → 4 * Δ - H y = 0 →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
         (fun y : O => ((f y, 4 * Δ - H y) : ℝ × ℝ)) y) :=
-    fun y hy hB => edgeInterp_source_regular_boundary (by omega) J hJs hu hval' hpair' henc' y
+    fun y hy hB => affineInterp_source_regular_boundary (by omega) J hJs hu hval' hpair' henc' y
       (by
         rw [show (u y).1 = f y from rfl, hy]
         exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB

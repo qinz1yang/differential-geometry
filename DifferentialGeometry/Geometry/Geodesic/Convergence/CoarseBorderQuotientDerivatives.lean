@@ -27,7 +27,7 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
@@ -49,7 +49,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ N]
   [∀ i, IsManifold I ∞ (M i)] in
-theorem eventually_mem_edgeSmoothingCore {K : ℕ} (q : N)
+theorem eventually_mem_coarseBorder_smoothingCore {K : ℕ} (q : N)
     (j : ∀ i, PartialDiffeomorph I I N (M i) K)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε)
@@ -100,7 +100,7 @@ theorem eventually_mem_edgeSmoothingCore {K : ℕ} (q : N)
   · nlinarith
   · nlinarith
 
-theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le [∀ i, CompleteSpace (M i)]
+theorem eventually_abs_mvfderiv_coarseBorder_quotient_le [∀ i, CompleteSpace (M i)]
     [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
     [CompleteSpace N] {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -166,7 +166,7 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le [∀ i, CompleteS
       ∀ X : TangentSpace I x,
         |mvfderiv I (fun y => F i (j i y) / ρ i (j i y)) x X - mvfderiv I GN x X| ≤
           (ε + 100 * Δ * Λ + εN + c + ε') * Real.sqrt (G.inner x X X) := by
-  have hcore := eventually_mem_edgeSmoothingCore q j hdist Φ hΦq hΔ hτ4 hh1 Q A hQp hQdist
+  have hcore := eventually_mem_coarseBorder_smoothingCore q j hdist Φ hΦq hΔ hτ4 hh1 Q A hQp hQdist
     hheight hpA hborder hbordercover hhgt
   have hρpos : ∀ i, ∀ y ∈ ball (j i q) (100 * Δ), ρ i y ≠ 0 := by
     intro i y hy
@@ -211,4 +211,4 @@ theorem eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le [∀ i, CompleteS
 
 end Row
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Riemannian.Geodesic

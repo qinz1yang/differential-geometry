@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInterior
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerOpen
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
@@ -14,7 +14,7 @@ noncomputable section
 
 open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open DifferentialGeometry.Geometry.Collapse.EdgeDisk
+open DifferentialGeometry.Topology.Ehresmann
 open Manifold
 open scoped Manifold ContDiff Topology
 

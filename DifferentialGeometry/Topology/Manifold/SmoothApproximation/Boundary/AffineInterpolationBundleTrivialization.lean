@@ -15,7 +15,7 @@ noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.Manifold.RegularLevel DifferentialGeometry.Topology.Manifold.SmoothApproximation
 open DifferentialGeometry.Topology.Manifold
@@ -51,7 +51,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem edgeInterp_model_regular {r : ℕ} (j : PartialDiffeomorph I I M Y r) {u₀ : M → ℝ × ℝ}
+theorem affineInterp_model_regular {r : ℕ} (j : PartialDiffeomorph I I M Y r) {u₀ : M → ℝ × ℝ}
     (hu₀ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u₀) {u : Y → ℝ × ℝ} {b e δ : ℝ} (hb : 0 < b)
     (hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ δ ∧ |(u (j x)).2 - (u₀ x).2| ≤ δ)
     (hrow : ∀ x, |(u₀ x).1| ≤ b + δ → (u₀ x).2 ≤ e + δ → ∃ X : TangentSpace I x,
@@ -67,7 +67,7 @@ theorem edgeInterp_model_regular {r : ℕ} (j : PartialDiffeomorph I I M Y r) {u
     ((hu₀ x).mdifferentiableAt (by simp)).hasMFDerivAt X hX'
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem edgeInterp_model_regular_boundary {r : ℕ} (j : PartialDiffeomorph I I M Y r)
+theorem affineInterp_model_regular_boundary {r : ℕ} (j : PartialDiffeomorph I I M Y r)
     {u₀ : M → ℝ × ℝ} (hu₀ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u₀) {u : Y → ℝ × ℝ} {b e δ : ℝ}
     (hb : 0 < b) (hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ δ ∧ |(u (j x)).2 - (u₀ x).2| ≤ δ)
     (hpair : ∀ x, |(u₀ x).1| ≤ b + δ → |(u₀ x).2 - e| ≤ δ → ∃ X₁ X₂ : TangentSpace I x,
@@ -92,7 +92,7 @@ theorem edgeInterp_model_regular_boundary {r : ℕ} (j : PartialDiffeomorph I I 
     ((hu₀ x).mdifferentiableAt (by simp)).hasMFDerivAt X₁ X₂ hdet
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem edgeInterp_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
+theorem affineInterp_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {u₀ : M → ℝ × ℝ} {u : Y → ℝ × ℝ}
     (hu : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u) {b e δ : ℝ}
     (hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ δ ∧ |(u (j x)).2 - (u₀ x).2| ≤ δ)
@@ -128,7 +128,7 @@ theorem edgeInterp_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomor
   rwa [hjy] at h
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem edgeInterp_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
+theorem affineInterp_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {u₀ : M → ℝ × ℝ} {u : Y → ℝ × ℝ}
     (hu : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u) {b e δ : ℝ}
     (hval : ∀ x, |(u (j x)).1 - (u₀ x).1| ≤ δ ∧ |(u (j x)).2 - (u₀ x).2| ≤ δ)
@@ -177,7 +177,7 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {Y : Type} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [T2Space Y] [SigmaCompactSpace Y]
 
-theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
+theorem affineInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
     (j : PartialDiffeomorph I I M Y r) (hj : j.source = univ)
     {u₀ : M → ℝ × ℝ} (hu₀ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ u₀)
@@ -202,14 +202,14 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
     letI := regularSublevelChartedSpace (Ψ := fun x : M => (u₀ x).1)
       (B := fun x => e - (u₀ x).2) hdim (contDiff_fst.contMDiff.comp hu₀)
       ((contDiff_const.sub contDiff_snd).contMDiff.comp hu₀)
-      (edgeInterp_model_regular j hu₀ (by linarith [h0.1, h0.2]) hval hrow)
-      (edgeInterp_model_regular_boundary j hu₀ (by linarith [h0.1, h0.2]) hval hpair)
+      (affineInterp_model_regular j hu₀ (by linarith [h0.1, h0.2]) hval hrow)
+      (affineInterp_model_regular_boundary j hu₀ (by linarith [h0.1, h0.2]) hval hpair)
     letI := regularSublevelChartedSpace (Ψ := fun y : Y => (u y).1)
       (B := fun y => e - (u y).2) hdim (contDiff_fst.contMDiff.comp hu)
       ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
-      (fun y hy hB => edgeInterp_source_regular (by omega) j hj hu hval hrow henc y
+      (fun y hy hB => affineInterp_source_regular (by omega) j hj hu hval hrow henc y
         (by rw [hy]; exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB)
-      (fun y hy hB => edgeInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
+      (fun y hy hB => affineInterp_source_regular_boundary (by omega) j hj hu hval hpair henc y
         (by rw [hy]; exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB)
     let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
     Nonempty ({x : M // (u₀ x).1 = 0 ∧ 0 ≤ e - (u₀ x).2} ≃ₘ⟮𝓡∂ (d + 1), 𝓡∂ (d + 1)⟯
@@ -321,20 +321,20 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
       0 ≤ (fun y : ℝ × ℝ => e - y.2) (F (0, x))} := isCompact_iff_compactSpace.mp hS
   obtain ⟨⟨e₁⟩, hΘ, -⟩ := bundle_trivial_over_interval hr hdim j hj hu hF hF0 hφ hβ hF1
     htrans htransb hQ hencl henc0 (Diffeomorph.refl _ _ _)
-    (edgeInterp_source_regular hr1 j hj hu hval hrow henc)
-    (edgeInterp_source_regular_boundary hr1 j hj hu hval hpair henc) hprop ha₀ h0 hb₀
+    (affineInterp_source_regular hr1 j hj hu hval hrow henc)
+    (affineInterp_source_regular_boundary hr1 j hj hu hval hpair henc) hprop ha₀ h0 hb₀
   obtain ⟨e₀⟩ := nonempty_diffeomorph_regularSublevel_of_eq hdim
     (Ψ := fun x => (u₀ x).1) (B := fun x => e - (u₀ x).2)
     (Ψ' := fun x => (fun y : ℝ × ℝ => y.1) (F (0, x)))
     (B' := fun x => (fun y : ℝ × ℝ => e - y.2) (F (0, x)))
     (contDiff_fst.contMDiff.comp hu₀) ((contDiff_const.sub contDiff_snd).contMDiff.comp hu₀)
     (hφ.contMDiff.comp hF0) (hβ.contMDiff.comp hF0)
-    (edgeInterp_model_regular j hu₀ hb hval hrow)
-    (edgeInterp_model_regular_boundary j hu₀ hb hval hpair)
+    (affineInterp_model_regular j hu₀ hb hval hrow)
+    (affineInterp_model_regular_boundary j hu₀ hb hval hpair)
     (htrans 0 (left_mem_Icc.2 zero_le_one)) (htransb 0 (left_mem_Icc.2 zero_le_one))
     (funext fun x => by simp [hFdef]) (funext fun x => by simp [hFdef])
-  have hregS := edgeInterp_source_regular hr1 j hj hu hval hrow henc
-  have hregbS := edgeInterp_source_regular_boundary hr1 j hj hu hval hpair henc
+  have hregS := affineInterp_source_regular hr1 j hj hu hval hrow henc
+  have hregbS := affineInterp_source_regular_boundary hr1 j hj hu hval hpair henc
   have hPs : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => (u y).1) := contDiff_fst.contMDiff.comp hu
   have hBs : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => e - (u y).2) :=
     (contDiff_const.sub contDiff_snd).contMDiff.comp hu
@@ -347,8 +347,8 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
   let _ := regularSublevelChartedSpace (Ψ := fun x : M => (u₀ x).1)
     (B := fun x => e - (u₀ x).2) hdim (contDiff_fst.contMDiff.comp hu₀)
     ((contDiff_const.sub contDiff_snd).contMDiff.comp hu₀)
-    (edgeInterp_model_regular j hu₀ hb hval hrow)
-    (edgeInterp_model_regular_boundary j hu₀ hb hval hpair)
+    (affineInterp_model_regular j hu₀ hb hval hrow)
+    (affineInterp_model_regular_boundary j hu₀ hb hval hpair)
   let _ := regularSublevelChartedSpace (Ψ := fun y : Y => (u y).1)
     (B := fun y => e - (u y).2) hdim hPs hBs hreg0 hregb0
   refine ⟨⟨e₀.trans e₁⟩, hΘ, fun y => ?_⟩
@@ -359,4 +359,4 @@ theorem edgeInterp_disk_bundle {r : ℕ} (hr : 3 ≤ r) {d : ℕ}
 
 end Main
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation

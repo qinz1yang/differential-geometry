@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.MetricGeometry
 
@@ -89,7 +90,7 @@ theorem exists_edge_prescribed_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
             Real.sqrt (g.inner y (ρ x • gradFun g (fun z => F z / ρ z) y - w)
               (ρ x • gradFun g (fun z => F z / ρ z) y - w)) < ι := by
   have hι4 : 0 < ι / 8 := by positivity
-  have hpin' := exists_edge_tangential_pinning.{uE, uH, uM, uY} hι4
+  have hpin' := exists_tangential_gradient_pinning.{uE, uH, uM, uY} hι4
   obtain ⟨σ₀, hσ₀, hpin⟩ := hpin'
   set θ : ℝ := min σ₀ 1 with hθdef
   have hθpos : 0 < θ := lt_min hσ₀ one_pos

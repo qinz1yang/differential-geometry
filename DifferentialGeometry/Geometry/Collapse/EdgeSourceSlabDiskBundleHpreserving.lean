@@ -17,6 +17,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
   DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
@@ -157,11 +158,11 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
     exact (hJt y).mpr ⟨⟨x, hx⟩, hxy⟩
   have hregI : ∀ y : O, f y ∈ Ioo (-β) β → 0 ≤ 4 * Δ - H y →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) (fun y : O => f y) y) :=
-    fun y hy hB => edgeInterp_source_regular (by omega) J hJs hu hval' hrow' henc' y hy hB
+    fun y hy hB => affineInterp_source_regular (by omega) J hJs hu hval' hrow' henc' y hy hB
   have hregbI : ∀ y : O, f y ∈ Ioo (-β) β → 4 * Δ - H y = 0 →
       Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
         (fun y : O => ((f y, 4 * Δ - H y) : ℝ × ℝ)) y) :=
-    fun y hy hB => edgeInterp_source_regular_boundary (by omega) J hJs hu hval' hpair' henc' y hy
+    fun y hy hB => affineInterp_source_regular_boundary (by omega) J hJs hu hval' hpair' henc' y hy
       hB
   have hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => f y) :=
     contDiff_fst.contMDiff.comp hu

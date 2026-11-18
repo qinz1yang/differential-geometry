@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelGradientClauseApplications
+public import DifferentialGeometry.Geometry.Comparison.Splitting.GradientClause
 public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescale
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
@@ -18,6 +18,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Comparison
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -213,7 +214,7 @@ theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
     haveI := hcR
     edgeRowModelSurface_of_rescaled o hk' κΔ hnR hsecΔ κ hΔ hκΔ hm0 Θ hεm hεm1 s₀ q hδ hδε hq0
       hqnn hqdist hqdense hμ hμ1
-  have hB7 := edgeModel_gradient_clause_of_rescaled_carrier G hk2 hGnorm κ κΔ hk2 hκnorm e ψ hm Θ he
+  have hB7 := gradient_clause_of_rescaled_product G hk2 hGnorm κ κΔ hk2 hκnorm e ψ hm Θ he
     hpull hΔ hκΔ htrans s₀ (div_nonneg hεm.le (by norm_num)) hOFo hOF hFs hgrad
   rw [hψw] at hB7
   refine ⟨s₀, FS, h, Wh, b, hψw, hhdef, ⟨hWo, hW9, hWs, h4, hb, hbr, hQ, hGN, hdir⟩, hB7, fun x => ?_⟩
