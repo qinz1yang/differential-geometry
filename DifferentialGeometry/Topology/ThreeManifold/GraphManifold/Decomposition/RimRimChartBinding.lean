@@ -516,18 +516,18 @@ theorem PreparedGraphManifoldRows.exists_endRimChart (Pr : PreparedGraphManifold
     have hT2c : IsCompact (Pr.rows.circle.tube K2) := Pr.rows.circle.isCompact_tube hK2c
     have hsub1 : χ.target ⊆ Pr.rows.circle.tube K2 := by
       rw [htarget]
-      apply Pr.rows.circle.tube_mono_GSAFE
+      apply Pr.rows.circle.tube_mono
       rintro _ ⟨v, hv, rfl⟩
       exact ⟨v, ⟨⟨(abs_lt.mp hv.1).1.le, (abs_lt.mp hv.1).2.le⟩,
         ⟨(abs_lt.mp hv.2).1.le, (abs_lt.mp hv.2).2.le⟩⟩, (hκv v).symm⟩
     have hsub2 : Pr.rows.circle.tube K2 ⊆ safe.corner e := by
-      apply Pr.rows.circle.tube_mono_GSAFE
+      apply Pr.rows.circle.tube_mono
       rintro _ ⟨v, hv, rfl⟩
       exact (hκbox v (hbox2 v hv).1 (hbox2 v hv).2).2
     exact (closure_minimal hsub1 hT2c.isClosed).trans hsub2
   have hraw : χ.target ⊆ Pr.rows.labelledTubes.tube e := by
     rw [htarget]
-    apply Pr.rows.circle.tube_mono_GSAFE
+    apply Pr.rows.circle.tube_mono
     rintro _ ⟨v, hv, rfl⟩
     have h := hκsrc v (h23 v hv)
     rwa [Pr.rows.labelledTubes.chart_source e] at h

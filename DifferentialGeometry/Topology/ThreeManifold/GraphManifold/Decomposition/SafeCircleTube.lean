@@ -26,7 +26,7 @@ namespace CircleBundle
 
 variable (R : CircleBundle W)
 
-theorem tube_mono_GSAFE {V V' : Set R.Base} (h : V ⊆ V') : R.tube V ⊆ R.tube V' :=
+theorem tube_mono {V V' : Set R.Base} (h : V ⊆ V') : R.tube V ⊆ R.tube V' :=
   image_mono (preimage_mono h)
 
 theorem tube_disjoint {V V' : Set R.Base} (h : Disjoint V V') :
@@ -145,7 +145,7 @@ theorem exists_tube_closure_subset (c : R.Base) {O : Set W.Carrier} (hO : IsOpen
   · exact interior_subset.trans (hKsub.trans fun x hx => hx.1.2)
   · have hKtube : IsCompact (R.tube K) := R.isCompact_tube hK
     have hclK : closure (R.tube (interior K)) ⊆ R.tube K :=
-      closure_minimal (R.tube_mono_GSAFE interior_subset) hKtube.isClosed
+      closure_minimal (R.tube_mono interior_subset) hKtube.isClosed
     refine hclK.trans ?_
     rintro x ⟨y, hy, rfl⟩
     have hyV₁ : R.proj y ∈ V₁ := (hKsub hy).1.1

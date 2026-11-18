@@ -121,7 +121,7 @@ theorem mem_interior_cbase_of_neg {U : Set Rw.circle.Base} (hU : IsOpen U)
 
 theorem tube_interior_subset_interior_region :
     Rw.circle.tube (interior Rw.circle.cbase) ⊆ interior Rw.circle.region :=
-  interior_maximal (Rw.circle.tube_mono_GSAFE interior_subset)
+  interior_maximal (Rw.circle.tube_mono interior_subset)
     (Rw.circle.isOpen_tube isOpen_interior)
 
 theorem residualFn_neg_subset_interior (F : Rw.slim.ResidualFace) {x : W.Carrier}

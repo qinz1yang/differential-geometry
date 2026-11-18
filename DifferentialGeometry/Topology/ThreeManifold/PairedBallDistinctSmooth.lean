@@ -29,7 +29,7 @@ namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
 abbrev PairedBallDistinctSmooth.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev PairedBallDistinctSmooth.collarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PairedBallDistinctSmooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {V : Type v} {E : Type w} [Finite E]
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -96,7 +96,7 @@ theorem exists_smooth_distinct_merge_of_representatives
       let _ := Qcharts
       IsManifold (𝓡∂ 3) ∞ (Quot (seamRel N endpoint chart hdisj s a)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
-        IsLocalDiffeomorph PairedBallDistinctSmooth.collarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
+        IsLocalDiffeomorph PairedBallDistinctSmooth.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
           (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
@@ -141,7 +141,7 @@ theorem exists_smooth_distinct_merge_of_representatives
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp_right
       (split.isInducing.continuousAt_iff.mpr (hcore x).contMDiffAt.continuousAt)
       (hsplit _) (hcore x)
-  have hseam' : IsLocalDiffeomorph PairedBallDistinctSmooth.collarModel (𝓡∂ 3) ∞ (H ∘ seamChart N endpoint chart hdisj s a) := by
+  have hseam' : IsLocalDiffeomorph PairedBallDistinctSmooth.CollarModel (𝓡∂ 3) ∞ (H ∘ seamChart N endpoint chart hdisj s a) := by
     intro x
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp_right
       (split.isInducing.continuousAt_iff.mpr (hseam x).contMDiffAt.continuousAt)
@@ -231,7 +231,7 @@ theorem exists_smooth_distinct_merge_of_factor_representatives
       let _ := Qcharts
       IsManifold (𝓡∂ 3) ∞ (Quot (seamRel N endpoint chart hdisj s a)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
-        IsLocalDiffeomorph PairedBallDistinctSmooth.collarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
+        IsLocalDiffeomorph PairedBallDistinctSmooth.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
           (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
@@ -325,7 +325,7 @@ theorem exists_smooth_distinct_merge_atlas
       let _ := Qcharts
       IsManifold (𝓡∂ 3) ∞ (Quot (seamRel N endpoint chart hdisj s a)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
-        IsLocalDiffeomorph PairedBallDistinctSmooth.collarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
+        IsLocalDiffeomorph PairedBallDistinctSmooth.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
           (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
@@ -509,7 +509,7 @@ theorem exists_smooth_merge_homeomorph
       let _ := Qcharts
       IsManifold (𝓡∂ 3) ∞ (Quot (seamRel N endpoint chart hdisj s a)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ (seamCoreInclusion N endpoint chart hdisj s a) ∧
-        IsLocalDiffeomorph PairedBallDistinctSmooth.collarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
+        IsLocalDiffeomorph PairedBallDistinctSmooth.CollarModel (𝓡∂ 3) ∞ (seamChart N endpoint chart hdisj s a) ∧
         ∃ diff : Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (Quot (seamRel N endpoint chart hdisj s a))
           (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
             (fun e t => (mergeFlag N endpoint chart s a b e t).fst)

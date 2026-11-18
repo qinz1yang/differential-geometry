@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w u' v'
 abbrev PairedBallQuotientSmooth.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev PairedBallQuotientSmooth.collarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PairedBallQuotientSmooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
@@ -132,7 +132,7 @@ include hJ in
 theorem exists_smooth_quotient_step_atlas
     (hhcore : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞
       (H ∘ seamCoreInclusion N endpoint chart hdisj s (a s)))
-    (hhseam : IsLocalDiffeomorph PairedBallQuotientSmooth.collarModel (𝓡∂ 3) ∞
+    (hhseam : IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel (𝓡∂ 3) ∞
       (H ∘ seamChart N endpoint chart hdisj s (a s)))
     (hrad : ∀ (e : {e // e ≠ s}) (b : Bool) (z : sphere (0 : PairedBallQuotientSmooth.E3) 1)
       (r : ℝ) (hr : r ∈ Icc 1 2),
@@ -141,7 +141,7 @@ theorem exists_smooth_quotient_step_atlas
       ⟨endpoint' e b, radialPoint N' endpoint' chart' hdisj' e b z r hr⟩)
     (htargetcore : IsLocalDiffeomorph (𝓡∂ 3) I ∞
       (allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val)))
-    (htargetseam : ∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.collarModel I ∞
+    (htargetseam : ∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞
       (allSeamChart N' endpoint' chart' hdisj' (fun e => a e.val) e)) :
     ∃ C : ChartedSpace K
       (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y)),
@@ -149,7 +149,7 @@ theorem exists_smooth_quotient_step_atlas
       IsManifold I ∞
         (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y)) ∧
       IsLocalDiffeomorph (𝓡∂ 3) I ∞ (allCoreInclusion N endpoint chart hdisj a) ∧
-      (∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.collarModel I ∞ (allSeamChart N endpoint chart hdisj a e)) ∧
+      (∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞ (allSeamChart N endpoint chart hdisj a e)) ∧
       ∃ D : Diffeomorph I I
         (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (a e) x y))
         (Quot (fun x y => ∃ e : {e // e ≠ s},
@@ -184,14 +184,14 @@ theorem exists_smooth_quotient_step_atlas
       funext x
       exact (hJ x.val).symm
     rwa [heq] at h
-  have hseam : ∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.collarModel I ∞
+  have hseam : ∀ e, IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel I ∞
       (J ∘ allSeamChart N endpoint chart hdisj a e) := by
     intro e
     by_cases he : e = s
     · subst e
       let g : SelfAttachment.directSeamDomain → allCore N' endpoint' chart' hdisj' :=
         fun p => ⟨H (seamChart N endpoint chart hdisj s (a s) p), hseammem p⟩
-      have hg : IsLocalDiffeomorph PairedBallQuotientSmooth.collarModel (𝓡∂ 3) ∞ g := fun p =>
+      have hg : IsLocalDiffeomorph PairedBallQuotientSmooth.CollarModel (𝓡∂ 3) ∞ g := fun p =>
         DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hseammem (hhseam p)
       have h := DifferentialGeometry.isLocalDiffeomorph_comp htargetcore hg
       have heq : allCoreInclusion N' endpoint' chart' hdisj' (fun e => a e.val) ∘ g =

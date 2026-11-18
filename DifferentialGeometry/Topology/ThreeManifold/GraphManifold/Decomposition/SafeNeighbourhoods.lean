@@ -90,8 +90,8 @@ theorem exists_safeNeighbourhoods (Rw : Rows W E) :
     have hDD : Disjoint (D (pt e)) (D (pt e')) :=
       hDdisj (mem_range_self e) (mem_range_self e') hpt
     exact (Rw.circle.tube_disjoint hDD).mono
-      ((hVcl e).trans (inter_subset_right.trans (Rw.circle.tube_mono_GSAFE inter_subset_left)))
-      ((hVcl e').trans (inter_subset_right.trans (Rw.circle.tube_mono_GSAFE inter_subset_left)))
+      ((hVcl e).trans (inter_subset_right.trans (Rw.circle.tube_mono inter_subset_left)))
+      ((hVcl e').trans (inter_subset_right.trans (Rw.circle.tube_mono inter_subset_left)))
   · intro e i
     refine Set.disjoint_left.2 fun x hx hxi => ?_
     exact (hVcl e hx).1 (Or.inr (mem_iUnion.2 ⟨i, subset_closure hxi⟩))

@@ -87,7 +87,7 @@ theorem fibre_disjoint {c c' : R.Base} (h : c ≠ c') : Disjoint (R.fibre c) (R.
 
 theorem fibre_subset_tube {c : R.Base} {V : Set R.Base} (hc : c ∈ V) :
     R.fibre c ⊆ R.tube V :=
-  R.tube_mono_GSAFE (singleton_subset_iff.2 hc)
+  R.tube_mono (singleton_subset_iff.2 hc)
 
 theorem mem_cbase_of_mem_fibre_region {c : R.Base} {x : W.Carrier} (hx : x ∈ R.fibre c)
     (hxr : x ∈ R.region) : c ∈ R.cbase := by
@@ -99,7 +99,7 @@ theorem mem_cbase_of_mem_fibre_region {c : R.Base} {x : W.Carrier} (hx : x ∈ R
   exact hy ▸ hy'
 
 theorem fibre_subset_region {c : R.Base} (hc : c ∈ R.cbase) : R.fibre c ⊆ R.region :=
-  R.tube_mono_GSAFE (singleton_subset_iff.2 hc)
+  R.tube_mono (singleton_subset_iff.2 hc)
 
 end CircleBundle
 
@@ -297,7 +297,7 @@ theorem notMem_interior_cbase {c : Rw.circle.Base} {x : W.Carrier}
     c ∉ interior Rw.circle.cbase := by
   intro hint
   have hsub : Rw.circle.tube (interior Rw.circle.cbase) ⊆ slimExcisedRegion Rw.slim :=
-    (Rw.circle.tube_mono_GSAFE interior_subset).trans Rw.region_subset_slimExcisedRegion
+    (Rw.circle.tube_mono interior_subset).trans Rw.region_subset_slimExcisedRegion
   have hxi : x ∈ interior (slimExcisedRegion Rw.slim) :=
     interior_maximal hsub (Rw.circle.isOpen_tube isOpen_interior)
       (Rw.circle.fibre_subset_tube hint hx)
@@ -330,7 +330,7 @@ theorem baseTrace_vertical_subset_frontier (C : Rw.edge.EdgeBaseComponent) :
     exact Rw.circle.fibre_subset_tube hint
   have hdiskV : Rw.edge.disk c₂ ∩ Rw.circle.tube (interior Rw.circle.cbase) ⊆ Rw.edge.rim c₂ := by
     rintro x ⟨hxd, hxV⟩
-    have hxr : x ∈ Rw.circle.region := Rw.circle.tube_mono_GSAFE interior_subset hxV
+    have hxr : x ∈ Rw.circle.region := Rw.circle.tube_mono interior_subset hxV
     have hxv : x ∈ Rw.edge.vertical := by
       rw [← Rw.junctions.edge_region]
       exact ⟨Rw.edge.disk_subset_edgePiece hc₂' hxd, hxr⟩

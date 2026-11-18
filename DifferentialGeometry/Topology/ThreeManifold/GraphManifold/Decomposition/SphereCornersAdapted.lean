@@ -228,7 +228,7 @@ theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
   have h := tube_circCornerChartW_image (circEndSide e) (circEndEnd e)
     (circClosedSquare_subset (show (9 / 4 : ℝ) < 5 / 2 by norm_num))
   rw [← h]
-  refine sphereCircleBundle.tube_mono_GSAFE ?_
+  refine sphereCircleBundle.tube_mono ?_
   rintro _ ⟨v, hv, rfl⟩
   exact (circCornerChartW (circEndSide e) (circEndEnd e)).map_source
     (by rw [circCornerChartW_source]; exact circClosedSquare_subset (by norm_num) hv)
