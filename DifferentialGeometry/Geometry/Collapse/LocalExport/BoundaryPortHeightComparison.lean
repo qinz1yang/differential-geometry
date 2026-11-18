@@ -115,9 +115,9 @@ theorem EdgeFamilyOn.collar_height
       ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))
       _ _ _ _ _ Φ planeSwap (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) rfl
     obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_finOne_split Φs
-    obtain ⟨φ'', hφ''⟩ := exists_kla_transport hmetq φ'
+    obtain ⟨φ'', hφ''⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_kleinerLott_of_metric_eq hmetq φ'
     refine ⟨φ'', fun z => ?_⟩
-    rw [hφ'' z, hφ' z]
+    rw [congrFun hφ'' z, hφ' z]
     congr 1
     change (@KleinerLottApprox.toFun X _
       ((mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).rescale (ρ p / ρ j)⁻¹ (inv_pos.mpr (div_pos hrp hrj)))

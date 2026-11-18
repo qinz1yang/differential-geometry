@@ -103,7 +103,7 @@ theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν 
   have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
       mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
     MetricSpace.rescale_inv_ratio mX hri hrj
-  obtain ⟨φ', hφ'⟩ := exists_kla_transport hm.symm φ
+  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_kleinerLott_of_metric_eq hm.symm φ
   have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
     rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
     simpa only [mul_comm] using hd
@@ -130,7 +130,7 @@ theorem pair_complete {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν 
     have hε₂1 : ε₂ ≤ 1 := by
       linarith only [hε₂, min_le_right σ₀ (1 / 1000)]
     linarith only [hψx, hxR, hε₂1])
-  rw [hφ' x, hφ' pi] at hmain
+  rw [congrFun hφ' x, congrFun hφ' pi] at hmain
   exact lt_of_le_of_lt hmain hbud
 
 section Region

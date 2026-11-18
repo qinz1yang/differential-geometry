@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspZeroLayer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainPlacement
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
 public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates

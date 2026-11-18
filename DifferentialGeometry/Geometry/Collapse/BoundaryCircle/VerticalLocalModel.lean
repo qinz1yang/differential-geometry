@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleF
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 

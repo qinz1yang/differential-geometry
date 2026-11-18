@@ -181,7 +181,7 @@ theorem globalBlockMap_ownCircle_eq
   refine ⟨?_, fun w => ?_⟩
   · rw [hf.eq_of_nhds, smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG]
     exact scaledCutoffBlock_one_eq h8
-  · rw [mvfderiv_apply_congr hf w, DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hφ w]
+  · rw [mvfderiv_congr hf w, DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hφ w]
     change (ρ j)⁻¹ • (ρ j • fderiv ℝ G (η x) (mvfderiv 𝓘(ℝ, E3) η x w)) = _
     rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq h8]
 

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 
@@ -146,7 +147,7 @@ theorem surjective_faceFun_height_of_plane {Bs : Bases C.toChain}
       (mvfderiv W.model (C.toChain.stageMap 1) p).prod
         (mvfderiv W.model C.toChain.heightRatio p) :=
     ContinuousLinearMap.ext fun v =>
-      DifferentialGeometry.Geometry.Collapse.mvfderiv_pair hf hTd v
+      DifferentialGeometry.Analysis.mvfderiv_pair hf hTd v
   have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
       BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
         (Fin P.cusp.count) × ℝ =>

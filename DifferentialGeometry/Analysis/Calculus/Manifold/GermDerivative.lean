@@ -184,6 +184,39 @@ theorem mvfderiv_component_apply (χ : M → EuclideanSpace ℝ (Fin 2)) {y : M}
 end Component
 
 
+theorem mfderiv_comp_prodMap_id_apply {EZ ES EN : Type*} [NormedAddCommGroup EZ]
+    [NormedSpace ℝ EZ] [NormedAddCommGroup ES] [NormedSpace ℝ ES] [NormedAddCommGroup EN]
+    [NormedSpace ℝ EN] {HZ HS HN : Type*} [TopologicalSpace HZ] [TopologicalSpace HS]
+    [TopologicalSpace HN] {IZ : ModelWithCorners ℝ EZ HZ} {IS : ModelWithCorners ℝ ES HS}
+    {IN : ModelWithCorners ℝ EN HN} {Z S N : Type*} [TopologicalSpace Z] [ChartedSpace HZ Z]
+    [TopologicalSpace S] [ChartedSpace HS S] [TopologicalSpace N] [ChartedSpace HN N]
+    (Ψ : ℝ × Z → N) (φ : S → Z) (q : ℝ × S)
+    (hΨ : MDifferentiableAt (𝓘(ℝ, ℝ).prod IZ) IN Ψ (q.1, φ q.2))
+    (hφ : MDifferentiableAt IS IZ φ q.2) (v : TangentSpace (𝓘(ℝ, ℝ).prod IS) q) :
+    mfderiv (𝓘(ℝ, ℝ).prod IS) IN (fun q : ℝ × S => Ψ (q.1, φ q.2)) q v =
+      mfderiv (𝓘(ℝ, ℝ).prod IZ) IN Ψ (q.1, φ q.2) (v.1, mfderiv IS IZ φ q.2 v.2) := by
+  have hf : (fun q : ℝ × S => Ψ (q.1, φ q.2)) = Ψ ∘ Prod.map id φ := rfl
+  rw [hf, mfderiv_comp q hΨ (mdifferentiableAt_id.prodMap' hφ),
+    mfderiv_prodMap mdifferentiableAt_id hφ, mfderiv_id]
+  rfl
+
+theorem mvfderiv_pair {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {T : M → ℝ} {x : M}
+    (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T x)
+    (v : TangentSpace I x) :
+    mvfderiv I (fun z => (f z, T z)) x v = (mvfderiv I f x v, mvfderiv I T x v) := by
+  have hP : MDifferentiableAt I 𝓘(ℝ, F × ℝ) (fun z => (f z, T z)) x := hf.prodMk_space hT
+  have h1 := mvfderiv_clm_comp (Iint := I) (ContinuousLinearMap.fst ℝ F ℝ) hP v
+  have h2 := mvfderiv_clm_comp (Iint := I) (ContinuousLinearMap.snd ℝ F ℝ) hP v
+  exact Prod.ext h1.symm h2.symm
+
+theorem mvfderiv_real_sub_const (c x v : ℝ) :
+    mvfderiv (I := 𝓘(ℝ, ℝ)) (fun y : ℝ => y - c) x v = v := by
+  simp only [mvfderiv, mfderiv_eq_fderiv, ContinuousLinearMap.coe_comp,
+    ContinuousLinearEquiv.coe_coe, fderiv_sub_const, fderiv_fun_id]
+  rfl
+
 end DifferentialGeometry.Analysis
 
 

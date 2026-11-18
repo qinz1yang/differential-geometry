@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingOrientation
 
 @[expose] public section
@@ -140,7 +141,7 @@ theorem SlimSurfaceFactor.product_mfderiv_carrier {P : SlimProductModel c K}
   let slimZeroManifold := splittingFactor_isManifold_one P.G hk P.enorm P.e
   let Ψ := splittingProductDiffeomorph P.G hk P.enorm P.e
   have hf := Q.product_eq_carrier hK
-  have hd := mfderiv_comp_prodMap_id_apply Ψ (Q.zeroCarrier P) (0, s)
+  have hd := DifferentialGeometry.Analysis.mfderiv_comp_prodMap_id_apply Ψ (Q.zeroCarrier P) (0, s)
     (Ψ.contMDiff.mdifferentiableAt (by simp) (x := (0, Q.zeroCarrier P s)))
     ((Q.zeroCarrier_contMDiff hK).mdifferentiableAt one_ne_zero (x := s)) v
   exact (congrArg (fun f => mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3) f (0, s) v) hf).trans hd

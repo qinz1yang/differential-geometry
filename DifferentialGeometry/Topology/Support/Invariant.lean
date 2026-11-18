@@ -49,4 +49,16 @@ theorem extend_val_restrict_eq {Y : Type*} {S : Set Y} {f : Y → ℝ}
     by_contra h
     exact hp (hf p (Ne.symm h))
 
+theorem le_of_mem_tsupport {Y : Type*} [TopologicalSpace Y] {f : Y → ℝ} {u : Y → ℝ} {c : ℝ}
+    {x : Y} (hx : x ∈ tsupport f) (hu : ContinuousAt u x) (hf : ∀ y, f y ≠ 0 → u y < c) :
+    u x ≤ c := by
+  by_contra h
+  rw [not_le] at h
+  have hev : ∀ᶠ y in 𝓝 x, c < u y := hu.eventually (lt_mem_nhds h)
+  have h0 : f =ᶠ[𝓝 x] 0 := by
+    filter_upwards [hev] with y hy
+    by_contra hne
+    exact absurd (hf y hne) (not_lt.mpr hy.le)
+  exact (notMem_tsupport_iff_eventuallyEq.mpr h0) hx
+
 end DifferentialGeometry.Topology

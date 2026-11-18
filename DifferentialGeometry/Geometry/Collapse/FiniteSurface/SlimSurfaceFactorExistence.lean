@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFact
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -47,22 +48,6 @@ def surfaceMetricReindex {S : Type*} [TopologicalSpace S] [ChartedSpace E2 S]
       have h : ((K - 2 + 1 : ℕ) : ℕ∞ω) = ((K - 1 : ℕ) : ℕ∞ω) := by
         rw [show K - 2 + 1 = K - 1 by omega]
       exact h ▸ κ.contMDiff }
-
-theorem mfderiv_comp_prodMap_id_apply {EZ ES EN : Type*} [NormedAddCommGroup EZ]
-    [NormedSpace ℝ EZ] [NormedAddCommGroup ES] [NormedSpace ℝ ES] [NormedAddCommGroup EN]
-    [NormedSpace ℝ EN] {HZ HS HN : Type*} [TopologicalSpace HZ] [TopologicalSpace HS]
-    [TopologicalSpace HN] {IZ : ModelWithCorners ℝ EZ HZ} {IS : ModelWithCorners ℝ ES HS}
-    {IN : ModelWithCorners ℝ EN HN} {Z S N : Type*} [TopologicalSpace Z] [ChartedSpace HZ Z]
-    [TopologicalSpace S] [ChartedSpace HS S] [TopologicalSpace N] [ChartedSpace HN N]
-    (Ψ : ℝ × Z → N) (φ : S → Z) (q : ℝ × S)
-    (hΨ : MDifferentiableAt (𝓘(ℝ, ℝ).prod IZ) IN Ψ (q.1, φ q.2))
-    (hφ : MDifferentiableAt IS IZ φ q.2) (v : TangentSpace (𝓘(ℝ, ℝ).prod IS) q) :
-    mfderiv (𝓘(ℝ, ℝ).prod IS) IN (fun q : ℝ × S => Ψ (q.1, φ q.2)) q v =
-      mfderiv (𝓘(ℝ, ℝ).prod IZ) IN Ψ (q.1, φ q.2) (v.1, mfderiv IS IZ φ q.2 v.2) := by
-  have hf : (fun q : ℝ × S => Ψ (q.1, φ q.2)) = Ψ ∘ Prod.map id φ := rfl
-  rw [hf, mfderiv_comp q hΨ (mdifferentiableAt_id.prodMap' hφ),
-    mfderiv_prodMap mdifferentiableAt_id hφ, mfderiv_id]
-  rfl
 
 theorem carrier_product_fields {EZ : Type*} [NormedAddCommGroup EZ] [NormedSpace ℝ EZ]
     {N Z S W : Type*} [MetricSpace N] [ChartedSpace E3 N] [TopologicalSpace Z]
@@ -117,8 +102,8 @@ theorem carrier_product_fields {EZ : Type*} [NormedAddCommGroup EZ] [NormedSpace
       (hΨ _).mdifferentiableAt hn
     have hφq : MDifferentiableAt (𝓡 2) 𝓘(ℝ, EZ) φ q.2 := (hφ q.2).mdifferentiableAt hn
     rw [congrFun hfun q, hfun,
-      mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq v,
-      mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq w, hΨmet, ← hκ]
+      DifferentialGeometry.Analysis.mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq v,
+      DifferentialGeometry.Analysis.mfderiv_comp_prodMap_id_apply Ψ φ q hΨq hφq w, hΨmet, ← hκ]
 
 theorem nonempty_slimSurfaceFactor {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M}
     {hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g} {Δ σ : ℝ}

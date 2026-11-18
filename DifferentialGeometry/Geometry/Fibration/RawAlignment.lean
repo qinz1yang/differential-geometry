@@ -31,14 +31,6 @@ private theorem realProdFinOneIsometry_apply_fst (z : WithLp 2 (ℝ × Y)) :
 
 end RealLine
 
-theorem exists_kla_transport {X Y : Type*} [MetricSpace Y] {m₁ m₂ : MetricSpace X}
-    (h : m₁ = m₂) {p : X} {q : Y} {δ : ℝ} (φ : @KleinerLottApprox X Y m₁ _ p q δ) :
-    ∃ φ' : @KleinerLottApprox X Y m₂ _ p q δ, ∀ x,
-      @KleinerLottApprox.toFun X Y m₂ _ p q δ φ' x =
-        @KleinerLottApprox.toFun X Y m₁ _ p q δ φ x := by
-  subst h
-  exact ⟨φ, fun _ => rfl⟩
-
 theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j : ℕ}
     (hj : 1 ≤ j) (hj2 : j ≤ 2) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∀ C : ℝ, 0 ≤ C → ∃ η : ℝ, 0 < η ∧
@@ -117,7 +109,7 @@ theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j :
   have hm : (mX.rescale ri⁻¹ (inv_pos.mpr hri)).rescale (rj / ri)⁻¹ (inv_pos.mpr hs) =
       mX.rescale rj⁻¹ (inv_pos.mpr hrj) :=
     MetricSpace.rescale_inv_ratio mX hri hrj
-  obtain ⟨φ', hφ'⟩ := exists_kla_transport hm.symm φ
+  obtain ⟨φ', hφ'⟩ := DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_kleinerLott_of_metric_eq hm.symm φ
   have hdR : @dist X (mX.rescale ri⁻¹ (inv_pos.mpr hri)).toDist pi pj ≤ C := by
     rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hri]
     linarith
@@ -144,7 +136,7 @@ theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j :
   have hmain := hal x hxτ (by
     have : ε₂ ≤ 1 := by have := min_le_right σ₀ (1 / 1000); linarith
     linarith)
-  rw [hφ' x, hφ' pi] at hmain
+  rw [congrFun hφ' x, congrFun hφ' pi] at hmain
   exact lt_of_le_of_lt hmain hbud
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

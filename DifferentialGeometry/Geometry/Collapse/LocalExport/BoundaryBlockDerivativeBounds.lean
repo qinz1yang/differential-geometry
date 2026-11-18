@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 @[expose] public section
@@ -74,12 +75,12 @@ theorem circle_block_derivative_bound
     ((circleCutoffBump.contDiff (n := 1)).differentiable (by simp) (η x)).hasFDerivAt
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
       cgpProfileBound * (2 / ρ j * Real.sqrt (g.inner x v v)) := by
-    rw [mvfderiv_apply_congr (circleFamilyOn_cutoff_eventuallyEq L hj hxb) v,
+    rw [mvfderiv_congr (circleFamilyOn_cutoff_eventuallyEq L hj hxb) v,
       DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hψd v, ← Real.norm_eq_abs]
     exact ((fderiv ℝ (circleCutoffBump : ℝ² → ℝ) (η x)).le_opNorm _).trans
       (mul_le_mul (hψ _) hη (norm_nonneg _) (by linarith))
   have hC : ‖η x‖ ≤ 9 :=
-    le_of_mem_tsupport (u := fun y => ‖η y‖) hx hηd.continuousAt.norm
+    DifferentialGeometry.Topology.le_of_mem_tsupport (u := fun y => ‖η y‖) hx hηd.continuousAt.norm
       (fun y hy => (L.circle.coord_lt_of_cutoff_ne_zero j hj y hy).2)
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ 2 * Real.sqrt (g.inner x v v) := by
     calc ρ j * ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ ρ j * (2 / ρ j * Real.sqrt (g.inner x v v)) :=
@@ -138,13 +139,13 @@ theorem slim_block_derivative_bound
     exact hd.hasDerivAt.comp (u x) ((hasDerivAt_id' (u x)).div_const (10 ^ 5 * Δ))
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff j) x v| ≤
       cgpProfileBound * (1 / (10 ^ 5 * Δ)) * ((1 + σs) / ρ j * ν) := by
-    rw [mvfderiv_apply_congr (slimFamilyOn_cutoff_eventuallyEq L hj hxb) v,
+    rw [mvfderiv_congr (slimFamilyOn_cutoff_eventuallyEq L hj hxb) v,
       mvfderiv_comp_hasDerivAt hud hφd v, abs_mul, abs_mul, abs_of_pos (one_div_pos.mpr hc0)]
     exact mul_le_mul (mul_le_mul_of_nonneg_right (hφ _) (one_div_pos.mpr hc0).le) hu
       (abs_nonneg _) (by positivity)
   have hC : ‖planeAxis (u x)‖ ≤ 89 * 10 ^ 4 * Δ := by
     rw [norm_planeAxis]
-    refine le_of_mem_tsupport (u := fun y => |u y|) hx hud.continuousAt.abs fun y hy => ?_
+    refine DifferentialGeometry.Topology.le_of_mem_tsupport (u := fun y => |u y|) hx hud.continuousAt.abs fun y hy => ?_
     rw [slimFamilyOn_cutoff_eq L hj] at hy
     exact slimCentreOn_abs_coord_lt_of_cutoff_ne_zero _ hy
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ ≤ (1 + σs) * ν := by
@@ -274,9 +275,9 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
       ρ j * |mvfderiv 𝓘(ℝ, E3) (F.cutoff j) x v| ≤
         cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by
     intro h0
-    rw [mvfderiv_apply_congr h0 v, mvfderiv_const]
+    rw [mvfderiv_congr h0 v, mvfderiv_const]
     simpa using hK
-  rw [mvfderiv_apply_congr heq v]
+  rw [mvfderiv_congr heq v]
   by_cases hcx : 9 * Δ < |u x|
   · have hA0 : (fun y => edgeCoordinateProfile (u y / Δ)) =ᶠ[𝓝 x] fun _ => 0 := by
       have hcc : ContinuousAt u x := hud.continuousAt
@@ -294,7 +295,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
         fun _ => (0 : ℝ) := by
       filter_upwards [hA0] with y hy
       rw [hy, zero_mul]
-    rw [mvfderiv_apply_congr h0 v, mvfderiv_const]
+    rw [mvfderiv_congr h0 v, mvfderiv_const]
     simpa using hK
   rw [not_lt] at hcx
   by_cases h9 : 9 < t x / Δ
@@ -303,7 +304,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
       filter_upwards [htc.continuousAt.eventually (lt_mem_nhds h9)] with y hy
       rw [show edgeHeightProfile (t y / Δ) = 0 from
         descendingIntervalProfile_zero (by norm_num) hy.le, mul_zero]
-    rw [mvfderiv_apply_congr h0 v, mvfderiv_const]
+    rw [mvfderiv_congr h0 v, mvfderiv_const]
     simpa using hK
   rw [not_lt] at h9
   by_cases h8 : t x / Δ < 8
@@ -312,7 +313,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
       filter_upwards [htc.continuousAt.eventually (gt_mem_nhds h8)] with y hy
       rw [show edgeHeightProfile (t y / Δ) = 1 from
         descendingIntervalProfile_one (by norm_num) hy.le, mul_one]
-    rw [mvfderiv_apply_congr h1 v]
+    rw [mvfderiv_congr h1 v]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (fun y => edgeCoordinateProfile (u y / Δ)) x v|
         ≤ ρ j * (cgpProfileBound / Δ * ((1 + σc) / ρ j * ν)) :=
           mul_le_mul_of_nonneg_left (hA.trans (mul_le_mul_of_nonneg_left hu (by positivity)))
@@ -423,7 +424,7 @@ theorem edgeFamilyOn_block_budget {β : ℕ → ℝ}
   have hb := F.cutoff_deriv_budget hΔ hσc hγc hρc hj hxb v
   have hC : ‖planeAxis (F.coord j x)‖ ≤ 9 * Δ := by
     rw [norm_planeAxis]
-    exact le_of_mem_tsupport (u := fun y => |F.coord j y|) hx hud.continuousAt.abs
+    exact DifferentialGeometry.Topology.le_of_mem_tsupport (u := fun y => |F.coord j y|) hx hud.continuousAt.abs
       fun y hy => (F.mem_of_cutoff_ne_zero hΔ hy).2.2.1
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
@@ -507,7 +508,7 @@ theorem edgeMarker_block_derivative_bound
             mul_le_mul_of_nonneg_left hbi (by positivity)
         _ = (1 + 100 * Δ * Λ) * Kb * ν := (mul_assoc _ _ _).symm
     · have h0 := notMem_tsupport_iff_eventuallyEq.mp hi
-      rw [mvfderiv_apply_congr h0 v, mvfderiv_zero]
+      rw [mvfderiv_congr h0 v, mvfderiv_zero]
       simp
   have hS : ρ x * |mvfderiv 𝓘(ℝ, E3) (edgeCutoffSum L) x v| ≤ n * ((1 + 100 * Δ * Λ) * Kb * ν) := by
     rw [hSv]

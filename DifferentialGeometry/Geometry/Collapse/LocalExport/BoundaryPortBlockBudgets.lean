@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 
 @[expose] public section
 

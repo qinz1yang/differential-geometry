@@ -33,4 +33,9 @@ theorem abs_row_sub_div_le {m : ℕ}
   rw [he]
   exact abs_row_apply_le A hA _
 
+theorem abs_euclid_one_sub_le (u w : EuclideanSpace ℝ (Fin 2)) : |u 1 - w 1| ≤ ‖u - w‖ := by
+  have h := PiLp.norm_apply_le (u - w) 1
+  rw [Real.norm_eq_abs] at h
+  exact h
+
 end DifferentialGeometry.Analysis

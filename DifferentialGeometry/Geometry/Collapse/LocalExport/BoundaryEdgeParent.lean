@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEE
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -27,17 +28,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem mvfderiv_pair {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {T : M → ℝ} {x : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T x)
-    (v : TangentSpace I x) :
-    mvfderiv I (fun z => (f z, T z)) x v = (mvfderiv I f x v, mvfderiv I T x v) := by
-  have hP : MDifferentiableAt I 𝓘(ℝ, F × ℝ) (fun z => (f z, T z)) x := hf.prodMk_space hT
-  have h1 := mvfderiv_clm_comp_BDFB (I := I) (ContinuousLinearMap.fst ℝ F ℝ) hP v
-  have h2 := mvfderiv_clm_comp_BDFB (I := I) (ContinuousLinearMap.snd ℝ F ℝ) hP v
-  exact Prod.ext h1.symm h2.symm
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
