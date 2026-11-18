@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.SmallParameter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -271,21 +272,12 @@ theorem eq_of_f_eq {z w : ℂ} (hz : z ∈ σ.triangle \ {0}) (hw : w ∈ σ.tri
     (h : D.f z = D.f w) : z = w :=
   D.bijOn_f.injOn hz hw h
 
-theorem small_param {R r c : ℝ} (hR : 0 < R) (hr : 0 < r) (hc : 0 < c) (p : ℕ) (hp : 1 ≤ p) :
-    ∃ a : ℝ, 0 < a ∧ a < R ∧ a ≤ r ∧ a ^ p ≤ c := by
-  set a := min (min (R / 2) (1 / 2)) (min c r) with ha
-  have ha0 : 0 < a := lt_min (lt_min (by linarith) (by norm_num)) (lt_min hc hr)
-  have ha1 : a ≤ 1 / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
-  have hpow : a ^ p ≤ a := pow_le_of_le_one ha0.le (by linarith) (by omega)
-  exact ⟨a, ha0, lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _)) (by linarith),
-    le_trans (min_le_right _ _) (min_le_right _ _),
-    le_trans hpow (le_trans (min_le_right _ _) (min_le_left _ _))⟩
-
 theorem exists_ray_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanOne)
     (hu : (D.f ((r : ℂ) * exp ((σ.θ₃ : ℂ) * I))).re ≤ u) (hu7 : u < 7 / 2) :
     ∃ t : ℝ, 0 < t ∧ t ≤ r ∧ (D.f ((t : ℂ) * exp ((σ.θ₃ : ℂ) * I))).re = u := by
-  obtain ⟨a, ha0, haR, har, hap⟩ := small_param (D.apexRadius_pos 2) hr0
-    (by linarith : 0 < 7 - 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
+  obtain ⟨a, ha0, haR, har, hap⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_lt_and_pow_le (D.apexRadius_pos 2) hr0
+      (by linarith : 0 < 7 - 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
   set γ : ℝ → ℂ := fun t => (t : ℂ) * exp ((σ.θ₃ : ℂ) * I) with hγ
   have hmem : ∀ t ∈ Icc a r, γ t ∈ σ.triangle \ {0} := fun t ht =>
     ⟨σ.ray_mem_triangle (by linarith [ht.1]) (by linarith [ht.2]),
@@ -304,8 +296,9 @@ theorem exists_ray_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanOne)
 theorem exists_real_eq {r u : ℝ} (hr0 : 0 < r) (hr : r ≤ σ.sideTanTwo)
     (hu : u ≤ (D.f (r : ℂ)).re) (hu7 : -(7 / 2) < u) :
     ∃ x : ℝ, 0 < x ∧ x ≤ r ∧ (D.f (x : ℂ)).re = u := by
-  obtain ⟨a, ha0, haR, har, hap⟩ := small_param (D.apexRadius_pos 2) hr0
-    (by linarith : 0 < 7 + 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
+  obtain ⟨a, ha0, haR, har, hap⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_lt_and_pow_le (D.apexRadius_pos 2) hr0
+      (by linarith : 0 < 7 + 2 * u) σ.p₃ (by have := σ.two_le_p₃; omega)
   have hmem : ∀ x ∈ Icc a r, (x : ℂ) ∈ σ.triangle \ {0} := fun x hx =>
     ⟨σ.real_mem_triangle (by linarith [hx.1]) (by linarith [hx.2]),
       ofReal_ne_zero.2 (by linarith [hx.1])⟩

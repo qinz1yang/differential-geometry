@@ -193,7 +193,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : σ.IsAbsorbSeam j b)
     ⟨h.2.2 ▸ σ.piece (σ.hostPiece j b) (σ.hostPiece_not_mem_frozen h.1 b)⟩
   obtain ⟨nn, hnn⟩ : ∃ nn, (P.port nn).val = σ.toTorus.pairSide j !b :=
     ⟨P.port.symm ⟨_, σ.sidePiece_pairSide j !b⟩, by rw [P.port.apply_symm_apply]⟩
-  obtain ⟨nf, hne⟩ := exists_ne_fin_two nn
+  obtain ⟨nf, hne⟩ := exists_ne nn
   have hs₁ne : (P.port nf).val ≠ σ.toTorus.pairSide j !b := fun e =>
     hne (P.port.injective (Subtype.ext (e.trans hnn.symm)))
   obtain ⟨Λ, δ, hδ0, hδ1, hΛs, hΛf, hΛn, hΛc⟩ := exists_annulus_longCollar P hne

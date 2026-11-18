@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.Unimodular
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedStandard
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
@@ -411,8 +412,8 @@ def splitCharts (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) :
   e₀ := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1
   e₁ := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 1 0
   d := (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 1 1
-  he₀ := (units_entries_of_zero _ (crossUnit_zero E h)).2
-  he₁ := (units_entries_of_zero _ (crossUnit_zero E h)).1
+  he₀ := (DifferentialGeometry.Analysis.Matrix.units_entries_of_zero_top_left _ (crossUnit_zero E h)).2
+  he₁ := (DifferentialGeometry.Analysis.Matrix.units_entries_of_zero_top_left _ (crossUnit_zero E h)).1
   δ := min ((E.splitData h).δ / 2) (1 / 2)
   hδ := lt_min (half_pos (E.splitData h).hδ) (by norm_num)
   hδ1 := min_le_right _ _

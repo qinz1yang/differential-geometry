@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Torus.Chart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 public import DifferentialGeometry.Topology.Connected.Sublevel
@@ -69,16 +70,8 @@ theorem exists_levelPath (F : CircleFibration C U) (D : BaseMorseData F.base) (y
 
 section Piece
 
-variable (F : CircleFibration C U) (D : BaseMorseData F.base)
-
-theorem isInteriorPoint_torus_Icc {ℓ : ℝ} [Fact (0 < ℓ)] (p : Torus) {r : Icc (0 : ℝ) ℓ}
-    (h0 : 0 < r.1)
-    (h1 : r.1 < ℓ) : (torusModel.prod (𝓡∂ 1)).IsInteriorPoint (p, r) := by
-  change (p, r) ∈ (torusModel.prod (𝓡∂ 1)).interior (Torus × Icc (0 : ℝ) ℓ)
-  rw [ModelWithCorners.interior_prod]
-  exact ⟨BoundarylessManifold.isInteriorPoint, Icc_isInteriorPoint_interior ⟨h0, h1⟩⟩
-
-variable {F D} {ℓ : ℝ} [Fact (0 < ℓ)] {K : Torus × Icc (0 : ℝ) ℓ → U}
+variable {F : CircleFibration C U} {D : BaseMorseData F.base} {ℓ : ℝ} [Fact (0 < ℓ)]
+  {K : Torus × Icc (0 : ℝ) ℓ → U}
 
 theorem isInteriorPoint_of_mem_Ioo
     (hK : ContMDiff (torusModel.prod (𝓡∂ 1)) C.model ∞ (fun q => (K q).val))
@@ -86,8 +79,8 @@ theorem isInteriorPoint_of_mem_Ioo
     (p : Torus) {r : Icc (0 : ℝ) ℓ} (h0 : 0 < r.1) (h1 : r.1 < ℓ) :
     C.model.IsInteriorPoint (K (p, r)).val := by
   have h := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hK
-    (isInteriorPoint_torus_Icc p h0 h1) (hKb _)
-  exact (h.isInteriorPoint_iff (by simp)).mp (isInteriorPoint_torus_Icc p h0 h1)
+    (isInteriorPoint_torus_prod_Icc p h0 h1) (hKb _)
+  exact (h.isInteriorPoint_iff (by simp)).mp (isInteriorPoint_torus_prod_Icc p h0 h1)
 
 theorem eq_top_of_portHeight
     (hK : ContMDiff (torusModel.prod (𝓡∂ 1)) C.model ∞ (fun q => (K q).val))
@@ -107,7 +100,7 @@ theorem eq_top_of_portHeight
     rw [hu]
     exact D.level_zero_pos
   have hnhds : K '' univ ∈ 𝓝 (K (p, r)) :=
-    image_mem_nhds_of_mfderiv_injective hKU (isInteriorPoint_torus_Icc p hr0 hr1)
+    image_mem_nhds_of_mfderiv_injective hKU (isInteriorPoint_torus_prod_Icc p hr0 hr1)
       (isInteriorPoint_of_portHeight_pos F D hpos) hinj (by simp [EuclideanSpace]) univ_mem
   obtain ⟨γ, hγ, hγ0, w, hw, hγu⟩ := exists_levelPath F D _ hu
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t ∈ K '' univ := by

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabClassification
 
@@ -44,11 +45,8 @@ theorem isLocalDiffeomorphAt_opensVal (z : N') :
 
 end OpensVal
 
-theorem finrank_real_prod_real : Module.finrank ℝ (ℝ × ℝ) = 2 := by
-  rw [Module.finrank_prod, Module.finrank_self]
-
 abbrev mobiusSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℝ × ℝ) 2 (slabSet mobiusHeight 0 2) :=
-  slabAtlas finrank_real_prod_real contMDiff_mobiusHeight zero_lt_two
+  slabAtlas DifferentialGeometry.Analysis.finrank_real_prod_real contMDiff_mobiusHeight zero_lt_two
     mobiusHeight_regular_endpoints
 
 abbrev negPantsSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℂ) 2 (slabSet negPantsHeight (-1) 0) :=

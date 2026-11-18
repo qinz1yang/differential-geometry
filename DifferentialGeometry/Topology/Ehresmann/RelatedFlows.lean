@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
 @[expose] public section
 
@@ -222,5 +223,15 @@ theorem compactSupportFlowDiffeomorph_map_of_mfderiv_eq
     (hZ.of_le (by norm_num)) hrel x t
 
 end CompactSupportRelatedFlow
+
+theorem compactSupportFlowDiffeomorph_eq_compactSupportFlow {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] (v : (x : M) → TangentSpace I x)
+    (hv : ContMDiff I I.tangent ∞ (fun x : M ↦ (⟨x, v x⟩ : TangentBundle I M)))
+    (hsupp : IsCompact (tsupport v)) (t : ℝ) (x : M) :
+    compactSupportFlowDiffeomorph v hv hsupp t x =
+      Diffeomorph.compactSupportFlow v hv hsupp t x :=
+  rfl
 
 end DifferentialGeometry.Topology.Ehresmann

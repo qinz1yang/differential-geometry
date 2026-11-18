@@ -402,11 +402,6 @@ theorem continuous_collarCoord :
     Continuous fun q : Torus × EuclideanHalfSpace 1 => q.2.val 0 :=
   (EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)
 
-theorem exists_ne_fin_two (n : Fin 2) : ∃ m : Fin 2, m ≠ n := by
-  fin_cases n
-  · exact ⟨1, by decide⟩
-  · exact ⟨0, by decide⟩
-
 theorem seamSign_mem_signedCollarSource (b : Bool) (t : Torus) {u : ℝ} (h1 : 9 < u)
     (h2 : u < 11) : (t, seamSign b * (u - 10)) ∈ signedCollarSource := by
   change -1 < seamSign b * (u - 10) ∧ seamSign b * (u - 10) < 1
@@ -430,7 +425,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : E.IsAbsorbSeam j b)
     ⟨h.2 ▸ E.piece (E.hostPiece j b)⟩
   obtain ⟨nn, hnn⟩ : ∃ nn, (P.port nn).val = E.toTorus.pairSide j !b :=
     ⟨P.port.symm ⟨_, E.sidePiece_pairSide j !b⟩, by rw [P.port.apply_symm_apply]⟩
-  obtain ⟨nf, hne⟩ := exists_ne_fin_two nn
+  obtain ⟨nf, hne⟩ := exists_ne nn
   have hs₁ne : (P.port nf).val ≠ E.toTorus.pairSide j !b := fun e =>
     hne (P.port.injective (Subtype.ext (e.trans hnn.symm)))
   obtain ⟨Λ, δ, hδ0, hδ1, hΛs, hΛf, hΛn, hΛc⟩ := exists_annulus_longCollar P hne

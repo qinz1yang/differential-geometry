@@ -65,6 +65,13 @@ theorem finrank_eq_one_of_finrank_prod_eq_three
 
 end Module
 
+namespace DifferentialGeometry.Analysis
+
+theorem finrank_real_prod_real : Module.finrank ℝ (ℝ × ℝ) = 2 := by
+  rw [Module.finrank_prod, Module.finrank_self]
+
+end DifferentialGeometry.Analysis
+
 namespace DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 theorem not_forall_finrank_eq_of_finrank_ne_two :

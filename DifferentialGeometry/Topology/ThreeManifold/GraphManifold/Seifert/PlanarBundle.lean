@@ -340,9 +340,6 @@ theorem four_mul_gridH {n : ℕ} (hn : 0 < n) : ((4 * n : ℕ) : ℝ) * gridH n 
   field_simp
   ring
 
-theorem sq_le_sq_of_nonneg_of_le {y A : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ A) : y ^ 2 ≤ A ^ 2 :=
-  pow_le_pow_left₀ h0 h1 2
-
 private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 / 8) {N : ℤ}
     (hN' : (N : ℝ) * h = 1 / 2) (g i j : ℤ)
     (hne : (planarBox ((i + 3 / 4) * h - h / 2) ((i + 3 / 4) * h) ((j + 3 / 4) * h - h / 2)
@@ -362,8 +359,8 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
           have : j ≤ N - 2 := by omega
           exact_mod_cast this
         have h0 : (0 : ℝ) ≤ j := by exact_mod_cast hj
-        have h2 := sq_le_sq_of_nonneg_of_le (y := (j + 3 / 4) * h + h - 0) (A := 1 / 2 - h / 4)
-          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
+        have h2 := pow_le_pow_left₀ (a := (j + 3 / 4) * h + h - 0) (b := 1 / 2 - h / 4)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh]) 2
         nlinarith
   rcases le_or_gt j (-2) with hj2 | hj2
   · refine contractibleSpace_planarBox_inter_holeOut_below ?_ ?_ hne
@@ -378,8 +375,8 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
           have : -N ≤ j := by omega
           exact_mod_cast this
         have h0 : (j : ℝ) ≤ -2 := by exact_mod_cast hj2
-        have h2 := sq_le_sq_of_nonneg_of_le (y := -((j + 3 / 4) * h - h / 2)) (A := 1 / 2 - h / 4)
-          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
+        have h2 := pow_le_pow_left₀ (a := -((j + 3 / 4) * h - h / 2)) (b := 1 / 2 - h / 4)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh]) 2
         nlinarith
   have hjm : j = -1 := by omega
   subst hjm
@@ -396,8 +393,8 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
           have : i ≤ g + N - 1 := by omega
           exact_mod_cast this
         have h0 : (g : ℝ) ≤ i := by exact_mod_cast hi
-        have h2 := sq_le_sq_of_nonneg_of_le (y := (i + 3 / 4) * h - g * h) (A := 1 / 2 - h / 4)
-          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
+        have h2 := pow_le_pow_left₀ (a := (i + 3 / 4) * h - g * h) (b := 1 / 2 - h / 4)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh]) 2
         push_cast
         nlinarith
   · refine contractibleSpace_planarBox_inter_holeOut_left ?_ ?_ hne
@@ -416,8 +413,8 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
         have h0 : (i : ℝ) ≤ g - 1 := by
           have : i ≤ g - 1 := by omega
           exact_mod_cast this
-        have h2 := sq_le_sq_of_nonneg_of_le (y := g * h - ((i + 3 / 4) * h - h / 2)) (A := 1 / 2 - h / 4)
-          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh])
+        have h2 := pow_le_pow_left₀ (a := g * h - ((i + 3 / 4) * h - h / 2)) (b := 1 / 2 - h / 4)
+          (by nlinarith only [h0, hh]) (by nlinarith only [h1, hN', hh]) 2
         push_cast
         nlinarith
 

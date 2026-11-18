@@ -503,16 +503,6 @@ theorem collarFlowZ_apply {R : ℝ} (hR : 0 < R) {θ : Circle} {s t : ℝ} (hs :
       rfl)
   exact (heq ht).symm
 
-theorem compactSupportFlowDiffeomorph_eq_compactSupportFlow {E H M : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] (v : (x : M) → TangentSpace I x)
-    (hv : ContMDiff I I.tangent ∞ (fun x : M ↦ (⟨x, v x⟩ : TangentBundle I M)))
-    (hsupp : IsCompact (tsupport v)) (t : ℝ) (x : M) :
-    DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph v hv hsupp t x =
-      Diffeomorph.compactSupportFlow v hv hsupp t x :=
-  rfl
-
 theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (θ, s) ∈ c.source) :
     IsCompact (collarMap F c ⁻¹' (univ ×ˢ Icc (-(R / 2)) (R / 2))) := by
   have hA : univ ×ˢ Icc (-(R / 2)) (R / 2) ⊆ c.source := by

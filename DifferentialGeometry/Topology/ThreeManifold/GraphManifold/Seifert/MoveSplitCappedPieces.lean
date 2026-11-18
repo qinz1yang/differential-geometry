@@ -232,10 +232,6 @@ theorem liftPort_injective (K : ConnectedComponents N.Carrier) : Injective (P.li
   subst h2
   rfl
 
-theorem mem_componentOpen {K : ConnectedComponents N.Carrier} {y : N.Carrier}
-    (hy : ConnectedComponents.mk y = K) : y ∈ (N.componentOpen K : Set N.Carrier) :=
-  hy
-
 def compPoint (K : ConnectedComponents N.Carrier) {y : N.Carrier}
     (hy : ConnectedComponents.mk y = K) : (N.component K).Carrier :=
   ⟨y, hy⟩
@@ -244,7 +240,7 @@ theorem seam_target_subset (K : ConnectedComponents N.Carrier)
     (c : {c : P.Seam // P.seamComp c = K}) :
     (P.seam c.1).target ⊆ (N.componentOpen K : Set N.Carrier) := by
   intro y hy
-  exact mem_componentOpen ((P.mk_seam_target c.1 hy).trans c.2)
+  exact (ClosedOrientedManifold.mem_componentSet N K y).mpr ((P.mk_seam_target c.1 hy).trans c.2)
 
 theorem seam_mem (K : ConnectedComponents N.Carrier) (c : {c : P.Seam // P.seamComp c = K})
     {p : Torus × ℝ} (hp : p ∈ (P.seam c.1).source) : P.seam c.1 p ∈ N.componentOpen K :=
