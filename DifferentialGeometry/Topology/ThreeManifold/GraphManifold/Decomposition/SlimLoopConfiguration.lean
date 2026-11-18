@@ -109,7 +109,7 @@ def slimLoopSlimCut : SlimCutPieces slimLoopDecompositionGeometry slimLoopCutCho
 theorem slimRegionM1_c : zeroCuspComplement (W := slimWc) slimZero slimCusps = univ := slim_zeroCuspComplement_eq_univ
 
 theorem relativeInteriorUniv_c : relInterior (univ : Set slimWc.Carrier) univ = univ :=
-  relativeInteriorUniv _
+  relInterior_univ _
 
 theorem slimLoopCutChoice_excisedRegion_eq_empty : slimLoopCutChoice.M₂ = ∅ := by
   change zeroCuspComplement (W := slimWc) slimZero slimCusps \ relInterior (zeroCuspComplement (W := slimWc) slimZero

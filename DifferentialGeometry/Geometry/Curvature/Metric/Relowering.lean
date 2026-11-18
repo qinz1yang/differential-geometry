@@ -26,7 +26,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorMetric (reLower reLowerPair)
+open DifferentialGeometry.TensorMetric (reLower reLowerPair sharpFlat)
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
@@ -287,5 +287,34 @@ theorem lapComm_reLower_eq (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
   rw [lapComm_reLower (I := I) g₁ g₂ T, lapCommRem_reLower (I := I) g₁ g₂ T]
 
 end LapComm
+
+
+omit [SigmaCompactSpace M] in
+theorem mixLow_eq_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
+    (X Y Z W : TangentSpace I x) :
+    metricRm04At (I := I) g₂ x
+        (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z
+          (sharpFlat (I := I) g₁ g₂ x W)) =
+      g₁.inner x
+        (DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g₂) x X Y Z)
+        W := by
+  set V : TangentSpace I x :=
+    DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g₂) x X Y Z with hV
+  set S : TangentSpace I x := sharpFlat (I := I) g₁ g₂ x W with hSdef
+  have hflat : tangentFlatEquiv (I := I) g₂ x S = tangentFlatEquiv (I := I) g₁ x W := by
+    rw [hSdef]
+    change tangentFlatEquiv (I := I) g₂ x
+      ((tangentFlatEquiv (I := I) g₂ x).symm
+        ((tangentFlatEquiv (I := I) g₁ x) W)) = _
+    exact (tangentFlatEquiv (I := I) g₂ x).apply_symm_apply _
+  calc metricRm04At (I := I) g₂ x
+        (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z S)
+      = g₂.inner x V S := metricRm04At_inner (I := I) g₂ x X Y Z S
+    _ = g₂.inner x S V := g₂.symm x V S
+    _ = tangentFlatEquiv (I := I) g₂ x S V :=
+        (tangentFlatEquiv_apply (I := I) g₂ x S V).symm
+    _ = tangentFlatEquiv (I := I) g₁ x W V := by rw [hflat]
+    _ = g₁.inner x W V := tangentFlatEquiv_apply (I := I) g₁ x W V
+    _ = g₁.inner x V W := g₁.symm x W V
 
 end DifferentialGeometry.Geometry.Curvature

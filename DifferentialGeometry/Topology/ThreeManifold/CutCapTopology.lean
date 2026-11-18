@@ -7,6 +7,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 @[expose] public section
 
@@ -18,6 +19,21 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev TubeDomain := Sphere 2 × Icc (-2 : ℝ) 2
+
+theorem exists_boundaryBijection_of_boundarySliceCorrespondence
+    (e : DifferentialGeometry.Topology.ClosedCell 3 → TubeDomain) (he : Continuous e)
+    {b : Icc (-2 : ℝ) 2}
+    (hbd : ∀ z : Sphere 2, e (DifferentialGeometry.Topology.sphereToClosedCell z) = (z, b)) :
+    ∃ φ : DifferentialGeometry.Topology.ClosedCell 3 → Sphere 2,
+      Continuous φ ∧
+        Function.Bijective (φ ∘ DifferentialGeometry.Topology.sphereToClosedCell) := by
+  refine ⟨fun x => (e x).1, continuous_fst.comp he, ?_, ?_⟩
+  · intro z z' h
+    simp only [Function.comp_apply] at h
+    rw [hbd z, hbd z'] at h
+    exact h
+  · intro w
+    exact ⟨w, by simp only [Function.comp_apply, hbd w]⟩
 
 structure TubeSystem (M : Type*) [TopologicalSpace M] where
   Index : Type

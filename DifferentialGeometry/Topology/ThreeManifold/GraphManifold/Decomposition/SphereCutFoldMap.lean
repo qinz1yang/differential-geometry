@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
+public import DifferentialGeometry.Analysis.Normed.Sphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -38,7 +39,7 @@ theorem foldShell_subset_closedBall : foldShell ⊆ Metric.closedBall 0 2 := fun
 theorem smul_mem_foldShell (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ}
     (hr : 1 ≤ r) (hr2 : r ≤ 2) : r • (z : EuclideanSpace ℝ (Fin 3)) ∈ foldShell := by
   change 1 ≤ ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ ∧ ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ ≤ 2
-  rw [norm_smul_sphere z (by linarith)]
+  rw [DifferentialGeometry.Analysis.norm_smul_of_mem_unitSphere z (by linarith)]
   exact ⟨hr, hr2⟩
 
 theorem shellPolar_of_ne {y : EuclideanSpace ℝ (Fin 3)} (hy : y ≠ 0) :
@@ -456,7 +457,7 @@ theorem foldMap_eq_coreFold {x : X.Q.Carrier}
     obtain ⟨z, r, hr1, hr2, rfl⟩ := exists_smul_of_mem_foldShell hy
     have hr : 3 / 2 < r := by
       by_contra h
-      exact hx ⟨_, by rw [mem_closedBall_zero_iff, norm_smul_sphere z (by linarith)]; linarith, rfl⟩
+      exact hx ⟨_, by rw [mem_closedBall_zero_iff, DifferentialGeometry.Analysis.norm_smul_of_mem_unitSphere z (by linarith)]; linarith, rfl⟩
     unfold foldMap
     rw [X.foldLift_smul j a z hr1 hr2, smoothStretch_of_ge a _ _ (by linarith),
       X.shellChart_smul j z hr1 hr2, X.coreFold_core]
@@ -596,7 +597,7 @@ theorem exists_coreFold_point :
   have hB := foldShell_subset_closedBall hmem
   refine ⟨X.shellChart j ((2 : ℝ) • (z₀ : EuclideanSpace ℝ (Fin 3))),
     X.shellChart_image_subset DQ j ⟨_, hB, rfl⟩, ?_, ?_⟩
-  · rw [X.shellChart_mem_image_closedBall_iff j hB (by norm_num), norm_smul_sphere z₀ (by norm_num)]
+  · rw [X.shellChart_mem_image_closedBall_iff j hB (by norm_num), DifferentialGeometry.Analysis.norm_smul_of_mem_unitSphere z₀ (by norm_num)]
     norm_num
   · refine ⟨_, (X.shellChart_smul j z₀ one_le_two le_rfl).symm, ?_⟩
     have hs := X.shellBase_pos j

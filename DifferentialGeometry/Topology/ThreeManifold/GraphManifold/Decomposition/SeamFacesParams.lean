@@ -23,16 +23,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.boundaryCharts
 attribute [local instance] DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.boundarySmooth
 
-theorem isSmoothEmbedding_of_interior (W : CompactCarrier.{u}) {ES HS : Type*}
-    [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES]
-    [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless] {S : Type*}
-    [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] {g : S → W.Carrier}
-    (hg : ContMDiff IS W.model ∞ g) (hemb : IsEmbedding g)
-    (hmf : ∀ z, Injective (mfderiv IS W.model g z)) (hint : ∀ z, g z ∈ W.interior) :
-    IsSmoothEmbedding IS W.model ∞ g :=
-  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior
-    (by simp) hg hemb hmf hint
-
 theorem isSmoothEmbedding_coe_of_boundary_opens
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] (U : TopologicalSpace.Opens (BoundaryManifold (𝓡∂ 3) M))

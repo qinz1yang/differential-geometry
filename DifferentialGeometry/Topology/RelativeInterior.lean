@@ -80,4 +80,12 @@ theorem isClosed_diff_relInt {X : Type*} [TopologicalSpace X] {A : Set X} (hA : 
   rw [heq]
   exact hA.isClosedEmbedding_subtypeVal.isClosedMap _ isOpen_interior.isClosed_compl
 
+
+theorem relInterior_univ (X : Type*) [TopologicalSpace X] :
+    relInterior (univ : Set X) univ = univ := by
+  unfold relInterior
+  rw [preimage_univ, interior_univ]
+  refine eq_univ_of_univ_subset fun x hx => ?_
+  exact ⟨⟨x, mem_univ x⟩, mem_univ _, rfl⟩
+
 end DifferentialGeometry.Topology

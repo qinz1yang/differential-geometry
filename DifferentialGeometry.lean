@@ -2858,6 +2858,7 @@ public import DifferentialGeometry.Analysis.Normed.Operator.Surjective
 public import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
 public import DifferentialGeometry.Analysis.Normed.QuadraticForm.Polarization
 public import DifferentialGeometry.Analysis.Normed.Smul
+public import DifferentialGeometry.Analysis.Normed.Sphere
 public import DifferentialGeometry.Analysis.Normed.SquaredTriangle
 public import DifferentialGeometry.Analysis.Normed.Tensor.Comparison
 public import DifferentialGeometry.Analysis.Normed.Tensor.HilbertSchmidt
@@ -21797,6 +21798,7 @@ public import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
 public import DifferentialGeometry.Geometry.Neck.GraphControlledRegion
 public import DifferentialGeometry.Geometry.Neck.HalfBandVolume
+public import DifferentialGeometry.Geometry.Neck.HighOrderDatum
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
 public import DifferentialGeometry.Geometry.Neck.InsertionMetric

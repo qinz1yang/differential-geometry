@@ -307,13 +307,6 @@ theorem slimPieces_union : slimPieces.union = univ := by
   refine eq_univ_of_univ_subset fun x hx => mem_iUnion.2 ⟨(0 : Fin 1), ?_⟩
   exact (wholePiece_range sphereTwoTimesCircleLift).symm ▸ mem_univ x
 
-theorem relativeInteriorUniv (X : Type*) [TopologicalSpace X] :
-    Topology.relInterior (univ : Set X) univ = univ := by
-  unfold Topology.relInterior
-  rw [preimage_univ, interior_univ]
-  refine eq_univ_of_univ_subset fun x hx => ?_
-  exact ⟨⟨x, mem_univ x⟩, mem_univ _, rfl⟩
-
 theorem configurationSlimExcisedRegion_eq_empty (b : Bool) : slimExcisedRegion (configurationSlim b) = ∅ := by
   cases b
   · change slimExcisedRegion zeroSlim = ∅
@@ -321,7 +314,7 @@ theorem configurationSlimExcisedRegion_eq_empty (b : Bool) : slimExcisedRegion (
     rw [zeroCuspComplement_zeroDomains_eq_empty, empty_sdiff]
   · change slimExcisedRegion slimPieces = ∅
     unfold slimExcisedRegion
-    rw [slim_zeroCuspComplement_eq_univ, slimPieces_union, relativeInteriorUniv, sdiff_self]
+    rw [slim_zeroCuspComplement_eq_univ, slimPieces_union, relInterior_univ, sdiff_self]
 
 theorem configurationEdgeExcisedRegion_eq_empty (b : Bool) :
     edgeExcisedRegion (configurationSlim b) (configurationEdgeBundle b) = ∅ := by

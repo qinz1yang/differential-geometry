@@ -1,6 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Neck.HighOrderDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordWithRadialCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitRecentering

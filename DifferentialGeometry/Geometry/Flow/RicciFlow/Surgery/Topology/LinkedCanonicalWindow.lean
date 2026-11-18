@@ -50,14 +50,6 @@ theorem recenteringMap_congr {x₀ x₀' : M} {j k : ℕ} (d : normalizedDatum g
   unfold recenteringMap
   rw [hmap]
 
-theorem exists_highOrder_of_heq_lowerOrder {x x' : M} {j K : ℕ} (hx : x = x')
-    (Dh : normalizedDatum g x δ K) (hjK : j ≤ K) (d : normalizedDatum g x' δ j)
-    (hd : HEq d (Dh.lowerOrder hjK)) :
-    ∃ dH : normalizedDatum g x' δ K, dH.map = d.map ∧ dH.retainedSide = d.retainedSide := by
-  subst hx
-  cases eq_of_heq hd
-  exact ⟨Dh, rfl, rfl⟩
-
 end DifferentialGeometry.Geometry.Neck.normalizedDatum
 
 namespace DifferentialGeometry.RicciFlow.StandardCap.CanonicalStaticInsertionWitness

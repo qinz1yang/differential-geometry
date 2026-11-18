@@ -68,7 +68,7 @@ theorem radialSharedParam_embedding : IsSmoothEmbedding torusModel carrier.model
   have he := (radialSharedParam_smooth.continuous.isClosedEmbedding hi).isEmbedding
   have hincl : IsSmoothEmbedding torusModel signedCollarModel ∞
       (fun t : Torus => (t, (0 : ℝ))) := Manifold.isSmoothEmbedding_prodMk_const _
-  apply isSmoothEmbedding_of_interior carrier radialSharedParam_smooth he
+  apply DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior (by simp) radialSharedParam_smooth he
   · intro t
     change Injective (mfderiv torusModel (𝓡∂ 3)
       (fun t : Torus => radialSharedCollar (t, 0)) t)

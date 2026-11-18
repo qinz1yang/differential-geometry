@@ -12,6 +12,7 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 
 @[expose] public section
 
@@ -497,21 +498,6 @@ theorem not_continuous_extension_collarFilling
 def ClosedCellBoundaryBijectionFree : Prop :=
   ¬ ∃ φ : DifferentialGeometry.Topology.ClosedCell 3 → Sphere 2,
       Continuous φ ∧ Function.Bijective (φ ∘ DifferentialGeometry.Topology.sphereToClosedCell)
-
-theorem exists_boundaryBijection_of_boundarySliceCorrespondence
-    (e : DifferentialGeometry.Topology.ClosedCell 3 → TubeDomain) (he : Continuous e)
-    {b : Icc (-2 : ℝ) 2}
-    (hbd : ∀ z : Sphere 2, e (DifferentialGeometry.Topology.sphereToClosedCell z) = (z, b)) :
-    ∃ φ : DifferentialGeometry.Topology.ClosedCell 3 → Sphere 2,
-      Continuous φ ∧
-        Function.Bijective (φ ∘ DifferentialGeometry.Topology.sphereToClosedCell) := by
-  refine ⟨fun x => (e x).1, continuous_fst.comp he, ?_, ?_⟩
-  · intro z z' h
-    simp only [Function.comp_apply] at h
-    rw [hbd z, hbd z'] at h
-    exact h
-  · intro w
-    exact ⟨w, by simp only [Function.comp_apply, hbd w]⟩
 
 theorem not_exists_smoothEmbedding_of_boundarySliceCorrespondence
     (h : ClosedCellBoundaryBijectionFree) :

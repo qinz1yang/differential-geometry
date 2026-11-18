@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.Normed.Sphere
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
@@ -113,10 +114,6 @@ theorem shellDir_smul {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
       EuclideanSpace ℝ (Fin 3)) = x := by
   change ‖x‖ • (‖x‖⁻¹ • x) = x
   rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
-
-theorem norm_smul_sphere (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ}
-    (hr : 0 ≤ r) : ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ = r := by
-  rw [norm_smul, Real.norm_of_nonneg hr, norm_eq_of_mem_sphere z, mul_one]
 
 theorem exists_capCollar_height_mem {T : Set Q.Carrier} (hT : IsOpen T)
     (hcap : range (K.cap i) ⊆ T) :
@@ -475,7 +472,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
   · intro y hy
     exact hφI y hy.1
   · intro z r hr hr2
-    have hn : ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ = r := norm_smul_sphere z (by linarith)
+    have hn : ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ = r := DifferentialGeometry.Analysis.norm_smul_of_mem_unitSphere z (by linarith)
     change φ (Hm (r • (z : EuclideanSpace ℝ (Fin 3)))) = _
     rw [hHm, ite_eq_right (by rw [hn]; linarith), hF,
       shellCoord_smul K i φ _ _ hb z (by linarith : (0 : ℝ) < r)]
