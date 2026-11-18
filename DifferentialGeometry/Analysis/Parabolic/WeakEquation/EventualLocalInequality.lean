@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis
 
 open Filter Set MeasureTheory
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiniteDimensional ℝ X] [MeasurableSpace X]

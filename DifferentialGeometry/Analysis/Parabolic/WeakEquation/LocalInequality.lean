@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis
 
 open Filter Set MeasureTheory
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 private theorem integrable_mul_of_locallyIntegrableOn
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
