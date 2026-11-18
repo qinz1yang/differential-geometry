@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Comparison.Hessian
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
@@ -243,15 +245,6 @@ def InitialDistanceFlowLaplacianBound
     laplacianAt (I := I) (flowG (I := I) S) t rho x ≤
       Clap + Cconn * Theta t x
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-theorem hessianComparisonConstant_zero (g : SmoothRiemannianMetric I M)
-    (rho : M → Real) (x : M) (Y : TangentSpace I x) :
-    (2 / rho x + Real.sqrt (-(0 : Real))) * g.inner x Y Y =
-      2 * g.inner x Y Y / rho x := by
-  rw [neg_zero, Real.sqrt_zero]
-  ring
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
   [T2Space M] in
 theorem initialDistanceFlowLaplacianBound_zero_iff
@@ -277,20 +270,12 @@ theorem initialDistanceFlowLaplacianBound_zero_iff
   constructor
   · intro h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq hhess
     refine h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq fun Y => ?_
-    rw [hessianComparisonConstant_zero (I := I) (S.base.metric 0) rho x Y]
+    rw [DifferentialGeometry.Geometry.Comparison.hessianComparisonConstant_zero (I := I) (S.base.metric 0) rho x Y]
     exact hhess Y
   · intro h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq hhess
     refine h t ht x hxB rho U hU hxU hrhoOn hr₁rho hvalue hupper hgradEq fun Y => ?_
-    rw [← hessianComparisonConstant_zero (I := I) (S.base.metric 0) rho x Y]
+    rw [← DifferentialGeometry.Geometry.Comparison.hessianComparisonConstant_zero (I := I) (S.base.metric 0) rho x Y]
     exact hhess Y
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
-  [T2Space M] in
-theorem sectionalBoundedBelow_zero_of_mem_cone (g : SmoothRiemannianMetric I M)
-    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M)) :
-    SectionalBoundedBelow (I := I) g 0 := fun y =>
-  (sectionalBoundedBelowAt_zero_iff (I := I) g y).mpr (hsec y)
 
 structure ShiInitialDistanceCutoff
     {D : RealTimeInterval}
@@ -977,7 +962,7 @@ theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
         (ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta) :=
   exists_shiInitialDistanceCutoff_of_solution (I := I) S hS p hT hslab hreg
     hball le_rfl
-    (fun y _ => sectionalBoundedBelow_zero_of_mem_cone (I := I)
+    (fun y _ => DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_mem_cone (I := I)
       (S.base.metric 0) hsec y)
     hcurv hr₁ hr₁₂ hr₂R hClap hCconn hTheta hlap
 

@@ -133,27 +133,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 variable [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
-omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-omit [SigmaCompactSpace M] in
-theorem exists_initialC
-    [Module.Finite ℝ E]
-    [CompactSpace M]
-    (g gRef : SmoothRiemannianMetric I M) :
-    ∃ initialC : Nat → Real, (∀ r : Nat, 0 ≤ initialC r) ∧
-      ∀ r : Nat, ∀ x : M,
-        metricCovDerivNorm (I := I) r g gRef x ≤ initialC r := by
-  have hb : ∀ r : Nat, ∃ C : Real, ∀ x : M,
-      metricCovDerivNorm (I := I) r g gRef x ≤ C := by
-    intro r
-    obtain ⟨C, hC⟩ := metricCovDerivNorm_bddOn (I := I) isCompact_univ r g gRef
-    exact ⟨C, fun x => hC x (Set.mem_univ x)⟩
-  choose C hC using hb
-  refine ⟨fun r => max (C r) 0, fun r => le_max_right _ _, ?_⟩
-  intro r x
-  exact le_trans (hC r x) (le_max_left _ _)
-
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in

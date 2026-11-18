@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
 
 @[expose] public section
 

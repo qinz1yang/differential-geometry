@@ -78,6 +78,27 @@ theorem metricCovDerivNorm_bddOn {K : Set M} (hK : IsCompact K)
     ((metricCovDerivNorm_cont (I := I) a h gRef).continuousOn)
   exact ⟨metricCovDerivNorm (I := I) a h gRef z₀, fun z hz => hmax hz⟩
 
+section InitialBound
+
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
+theorem exists_metricCovDerivNorm_bound
+    [Module.Finite ℝ E] [CompactSpace M]
+    (g gRef : SmoothRiemannianMetric I M) :
+    ∃ initialC : Nat → Real, (∀ r : Nat, 0 ≤ initialC r) ∧
+      ∀ r : Nat, ∀ x : M,
+        metricCovDerivNorm (I := I) r g gRef x ≤ initialC r := by
+  have hb : ∀ r : Nat, ∃ C : Real, ∀ x : M,
+      metricCovDerivNorm (I := I) r g gRef x ≤ C := by
+    intro r
+    obtain ⟨C, hC⟩ := metricCovDerivNorm_bddOn (I := I) isCompact_univ r g gRef
+    exact ⟨C, fun x => hC x (Set.mem_univ x)⟩
+  choose C hC using hb
+  refine ⟨fun r => max (C r) 0, fun r => le_max_right _ _, ?_⟩
+  intro r x
+  exact le_trans (hC r x) (le_max_left _ _)
+
+end InitialBound
+
 omit [SigmaCompactSpace M] in
 theorem cov_bdd_of_eventual {K : Set M} (hK : IsCompact K)
     (a : ℕ) (gSeq : ℕ → SmoothRiemannianMetric I M)

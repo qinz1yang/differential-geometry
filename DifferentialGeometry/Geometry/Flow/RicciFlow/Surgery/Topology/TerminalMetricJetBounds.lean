@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.MovingShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegularCurvatureDerivatives
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -70,7 +71,7 @@ theorem IncomingSlab.metric_jet_bounds_of_curvature_derivative_tail
   obtain ⟨KShi, hKShi, hShiOf⟩ :=
     exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
       (I := ThreeModel) (M := P.Carrier) N A
-  obtain ⟨initialC, hinitC, hinit⟩ := exists_initialC (G.flow.base.metric c) gRef
+  obtain ⟨initialC, hinitC, hinit⟩ := exists_metricCovDerivNorm_bound (G.flow.base.metric c) gRef
   have heqW : ∀ ψ ∈ Ico c s,
       MetricUniformEquivalentOnWindow U c ψ gRef gSeq (fun _ => B) := by
     intro ψ hψ i t ht

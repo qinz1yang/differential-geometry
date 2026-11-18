@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -123,7 +124,7 @@ theorem covTailBoundSolution
         exact ⟨lt_of_lt_of_le hAlphaT2 ht.1, lt_of_le_of_lt ht.2 hPsi.2⟩)
       (fun _ p hp V x0 => solutionTowerSwap_regularity (I := I) gRef S hS q hDreg p hp V x0)) i x
   obtain ⟨initialC, hinitC0, hinit⟩ :=
-    exists_initialC (I := I) (S.base.metric t2) gRef
+    exists_metricCovDerivNorm_bound (I := I) (S.base.metric t2) gRef
   have htime : forall t : Real, t ∈ Set.Ico t2 omega ->
       |t - t2| <= omega - t2 := by
     intro t ht

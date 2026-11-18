@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
 
 @[expose] public section
@@ -238,54 +239,6 @@ private theorem chartJet0_le_of_equiv
   rw [hred]
   exact chartGramEntry_le_of_equiv gRef g hC0 hM0 α₀ hequiv hgRef i j hx
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem ric_quad_le_of_realizes
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (Rm04sec : Tensor04Section (I := I) (M := M))
-    (hreal : rm04RealizesConnection (I := I) g (metricCov (I := I) (M := M) g) Rm04sec)
-    {C : ℝ} (hnorm : Tensor0SBundle.normSq0S (I := I) g x 4 (Rm04sec x) ≤ C)
-    (v : TangentSpace I x) :
-    |ricciTensor (I := I) g x v v|
-      ≤ ((Module.finrank ℝ (TangentSpace I x) : ℝ) ^ 2 * Real.sqrt C) * g.inner x v v := by
-  classical
-  have hB : rm04RealizesConnection (I := I) g (metricCov (I := I) (M := M) g)
-      (metricRm04 (I := I) (M := M) g) := by
-    simpa [metricRm04, metricCov] using
-      rm04Section_realizes (I := I) (M := M) g
-        (metricCov (I := I) (M := M) g) (metricCov_smooth (I := I) (M := M) g)
-  have hRm : Rm04sec x = metricRm04At (I := I) (M := M) g x := by
-    rw [← metricRm04_apply]
-    exact eq_of_realizes (I := I) g (metricCov (I := I) (M := M) g) hreal hB x
-  have hnorm' : Tensor0SBundle.normSq0S (I := I) g x 4
-      (metricRm04At (I := I) (M := M) g x) ≤ C := by
-    simpa only [hRm] using hnorm
-  have hbase := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
-    (I := I) (M := M) (g := g) x v
-  have hsqrt : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
-      (metricRm04At (I := I) (M := M) g x)) ≤ Real.sqrt C :=
-    Real.sqrt_le_sqrt hnorm'
-  have hcoef : (Module.finrank ℝ E : ℝ) *
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
-        (metricRm04At (I := I) (M := M) g x)) ≤
-      (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C := by
-    by_cases hn0 : Module.finrank ℝ E = 0
-    · simp [hn0]
-    · have hn1 : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
-        exact_mod_cast Nat.succ_le_of_lt (Nat.pos_of_ne_zero hn0)
-      have hn2 : (Module.finrank ℝ E : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by
-        nlinarith [hn1, sq_nonneg ((Module.finrank ℝ E : ℝ) - 1)]
-      calc
-        (Module.finrank ℝ E : ℝ) *
-            Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
-              (metricRm04At (I := I) (M := M) g x))
-            ≤ (Module.finrank ℝ E : ℝ) * Real.sqrt C :=
-          mul_le_mul_of_nonneg_left hsqrt (Nat.cast_nonneg _)
-        _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt C :=
-          mul_le_mul_of_nonneg_right hn2 (Real.sqrt_nonneg _)
-  rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
-  exact hbase.trans (mul_le_mul_of_nonneg_right hcoef
-    (DifferentialGeometry.metric_inner_self_nonneg g x v))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [SigmaCompactSpace M] in
 theorem chartGram_smooth_of_solution
@@ -358,25 +311,6 @@ theorem chartGram_cont_of_solution
   rw [Tensor0SBundle.metricTensorField_apply]
   simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, SolutionOn.family]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem ric_quad_le_of_solution
-    {alpha omega : ℝ} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen alpha omega hαω)}
-    {Rm04 : ℝ → Tensor04Section (I := I) (M := M)}
-    (hRm : ∀ t ∈ Set.Ico alpha omega,
-      rm04RealizesConnection (I := I) (S.base.metric t)
-        (metricCov (I := I) (M := M) (S.base.metric t)) (Rm04 t))
-    {K' : ℝ}
-    (hbound : ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
-      normSq0S (I := I) (S.base.metric t) x 4 ((Rm04 t) x) ≤ K') :
-    ∀ t ∈ Set.Ico alpha omega, ∀ x : M, ∀ v : TangentSpace I x,
-      |ricciTensor (I := I) (S.base.metric t) x v v|
-        ≤ ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K') * (S.base.metric t).inner x v v := by
-  intro t ht x v
-  have h := ric_quad_le_of_realizes (I := I) (S.base.metric t) x (Rm04 t) (hRm t ht)
-    (hbound t x ht.1 ht.2) v
-  rwa [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at h
-
 omit [SigmaCompactSpace M] in
 theorem movingShi_of_solution
     {alpha omega : ℝ} {hαω : alpha < omega}
@@ -445,7 +379,7 @@ theorem shiCovBound_of_solution
         change t ∈ Set.Ioo alpha omega
         exact ⟨lt_of_lt_of_le hαt₂ ht.1, lt_of_le_of_lt ht.2 hψ.2⟩)
       (fun _ p hp V x₀ => solutionTowerSwap_regularity (I := I) gRef S _hS q hDreg p hp V x₀)) i x
-  obtain ⟨initialC, hinitC0, hinit⟩ := exists_initialC (I := I) (S.base.metric t₂) gRef
+  obtain ⟨initialC, hinitC0, hinit⟩ := exists_metricCovDerivNorm_bound (I := I) (S.base.metric t₂) gRef
   have htime : ∀ t ∈ Set.Ico t₂ omega, |t - t₂| ≤ omega - t₂ := by
     intro t ht
     rw [abs_of_nonneg (sub_nonneg.mpr ht.1)]

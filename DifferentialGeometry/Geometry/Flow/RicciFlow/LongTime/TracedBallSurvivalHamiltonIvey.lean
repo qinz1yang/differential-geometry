@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -95,7 +96,7 @@ theorem survives_of_traced_ball (H : ObservedHistory.{u})
     have hlowS := (curvatureOperatorLowerBoundAt_localPullMetric_iff
       (H.stageMetric (H.activeStage τI) τ) (f Jτ) (hf Jτ) q _).mpr hlowg
     have hP0 := (hPhi.pos (metricScalarAt (H.stageMetric (H.activeStage τI) τ) (f Jτ q))).le
-    have hric := DifferentialGeometry.RicciFlow.LongTime.ricci_lower_of_curvatureOperatorLowerBound _ q hP0 hlowS v
+    have hric := DifferentialGeometry.Geometry.Riemannian.ricci_lower_of_curvatureOperatorLowerBound _ q hP0 hlowS v
     have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
     rw [hfin] at hric
     have h1 := hRm τ hτI q

@@ -5,6 +5,10 @@ public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 public import DifferentialGeometry.Analysis.ODE.JacobiComparison
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 @[expose] public section
 
@@ -278,6 +282,16 @@ theorem sectionalBoundedBelowAt_zero_iff {E : Type*} [NormedAddCommGroup E]
   · intro h v w
     simpa using h v w
 
+theorem sectionalBoundedBelow_zero_of_mem_cone {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace Real E] [FiniteDimensional Real E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners Real E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [IsManifold I 1 M]
+    (g : SmoothRiemannianMetric I M)
+    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
+      tensor04SectionalNonnegativeCone (I := I) (M := M)) :
+    SectionalBoundedBelow (I := I) g 0 := fun y =>
+  (sectionalBoundedBelowAt_zero_iff (I := I) g y).mpr (hsec y)
+
 theorem ricci_lower_of_sectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace Real E] [FiniteDimensional Real E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners Real E H} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
@@ -321,6 +335,38 @@ theorem ricci_lower_of_sectionalBoundedBelowAt {E : Type*} [NormedAddCommGroup E
     ring
   rw [hsum]
   exact Finset.sum_le_sum fun i _ => hterm i
+
+theorem ricci_lower_of_curvatureOperatorLowerBound {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric I M) (q : M) {K : ℝ} (hK : 0 ≤ K)
+    (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K)
+    (v : TangentSpace I q) :
+    -((Module.finrank ℝ E : ℝ) * K) * g.inner q v v ≤ ricciTensor g q v v := by
+  classical
+  have hsec (u w : TangentSpace I q) :
+      -K * (g.inner q u u * g.inner q w w - g.inner q u w * g.inner q w u) ≤
+        metricRm04StandardAt g q u w w u := by
+    have h := hRm 1 (fun _ => 1) (fun _ => u) (fun _ => w)
+    simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
+      Fin.sum_univ_one, one_mul, metricAlgebraicCurvatureTensorAt_coe] at h
+    simp only [metricRm04StandardAt]
+    linarith
+  obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g q
+  rw [ricciTensor_eq_orthonormal_trace g q v v B hB]
+  calc -((Module.finrank ℝ E : ℝ) * K) * g.inner q v v
+        = ∑ _i : Fin (Module.finrank ℝ E), -K * g.inner q v v := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [g.symm q _ (B i),
+        ← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
+      have h1 := hsec (B i) v
+      have hBi : g.inner q (B i) (B i) = 1 := by rw [hB i i]; exact ite_eq_left rfl
+      rw [hBi, g.symm q v (B i)] at h1
+      nlinarith [mul_nonneg hK (sq_nonneg (g.inner q (B i) v))]
 
 theorem ricciLower_of_sectionalBoundedBelow {E : Type*} [NormedAddCommGroup E]
     [NormedSpace Real E] [FiniteDimensional Real E] {H : Type*} [TopologicalSpace H]

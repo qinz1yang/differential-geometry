@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.FirstDerivativeLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialConnectionDifference
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Analysis.Integration.WeightedIntegral
 
 @[expose] public section
@@ -32,16 +33,6 @@ private theorem exists_mem_Icc_sSup_image_eq {f : Real → Real} {t : Real}
   refine ⟨s, hs, IsGreatest.csSup_eq ⟨⟨s, hs, rfl⟩, ?_⟩⟩
   rintro y ⟨z, hz, rfl⟩
   exact hmax hz
-
-theorem intervalIntegral_sqrt_le_two_mul_sqrt_mul_sSup
-    {v : Real → Real} {t : Real} (ht : 0 < t)
-    (hbdd : BddAbove ((fun s => Real.sqrt (s * v s)) '' Set.Icc 0 t))
-    (hint : IntervalIntegrable (fun s => Real.sqrt (v s)) MeasureTheory.volume 0 t) :
-    (∫ s in (0 : Real)..t, Real.sqrt (v s)) ≤
-      2 * Real.sqrt t * sSup ((fun s => Real.sqrt (s * v s)) '' Set.Icc 0 t) := by
-  simpa only [sub_zero] using
-    (DifferentialGeometry.Analysis.intervalIntegral_sqrt_le_two_mul_sqrt_mul_sSup
-      (v := v) (a := 0) (b := t) ht (by simpa only [sub_zero] using hbdd) hint)
 
 end Scalar
 
@@ -431,7 +422,7 @@ theorem exists_shiFirstDerivative_local_nablaRmSupWeight_of_solution_of_sectiona
             C / Real.sqrt t :=
   exists_shiFirstDerivative_local_nablaRmSupWeight_of_solution (I := I) S hS
     (a := a) (r₂ := r₂) p halpha hT hTomega ha hball le_rfl
-    (fun y _ => sectionalBoundedBelow_zero_of_mem_cone (I := I)
+    (fun y _ => DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_mem_cone (I := I)
       (S.base.metric 0) hsec y)
     hu hr₁ hr₁₂ hr₂R hClap hCconn hlap
 

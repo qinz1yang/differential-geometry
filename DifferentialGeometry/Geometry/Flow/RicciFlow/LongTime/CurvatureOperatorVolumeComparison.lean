@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCanonicalWitness
 public import DifferentialGeometry.Geometry.Comparison.Volume.KcoreUnscaledVolume
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
@@ -26,44 +27,6 @@ open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-section RicciLower
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem ricci_lower_of_curvatureOperatorLowerBound (g : SmoothRiemannianMetric I M) (q : M)
-    {K : ℝ} (hK : 0 ≤ K)
-    (hRm : curvatureOperatorLowerBoundAt g q (metricAlgebraicCurvatureTensorAt g q) K)
-    (v : TangentSpace I q) :
-    -((Module.finrank ℝ E : ℝ) * K) * g.inner q v v ≤ ricciTensor g q v v := by
-  classical
-  have hsec (u w : TangentSpace I q) :
-      -K * (g.inner q u u * g.inner q w w - g.inner q u w * g.inner q w u) ≤
-        metricRm04StandardAt g q u w w u := by
-    have h := hRm 1 (fun _ => 1) (fun _ => u) (fun _ => w)
-    simp only [algebraicCurvatureOperatorQuadraticEval, algebraicCurvatureIdentityQuadraticEval,
-      Fin.sum_univ_one, one_mul, metricAlgebraicCurvatureTensorAt_coe] at h
-    simp only [metricRm04StandardAt]
-    linarith
-  obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g q
-  rw [ricciTensor_eq_orthonormal_trace g q v v B hB]
-  calc -((Module.finrank ℝ E : ℝ) * K) * g.inner q v v
-        = ∑ _i : Fin (Module.finrank ℝ E), -K * g.inner q v v := by
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
-    _ ≤ _ := by
-      apply Finset.sum_le_sum
-      intro i _
-      rw [g.symm q _ (B i),
-        ← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp]
-      have h1 := hsec (B i) v
-      have hBi : g.inner q (B i) (B i) = 1 := by rw [hB i i]; exact ite_eq_left rfl
-      rw [hBi, g.symm q v (B i)] at h1
-      nlinarith [mul_nonneg hK (sq_nonneg (g.inner q (B i) v))]
-
-end RicciLower
 
 section OneSlice
 
