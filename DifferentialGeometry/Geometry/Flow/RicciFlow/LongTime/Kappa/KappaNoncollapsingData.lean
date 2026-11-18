@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaDataSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaUREBlock
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.LowActionRegularMinimizerBlock
 
 @[expose] public section
 

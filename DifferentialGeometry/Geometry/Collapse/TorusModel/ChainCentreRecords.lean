@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageSlot
 public import DifferentialGeometry.Geometry.Fibration.StageChainBases
 public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
-public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
 public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
 
 @[expose] public section

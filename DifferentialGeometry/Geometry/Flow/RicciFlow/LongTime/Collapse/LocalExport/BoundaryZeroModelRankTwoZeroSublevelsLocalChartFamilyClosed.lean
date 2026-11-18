@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsZeroSublevelTypesProducer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.EventuallyLocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
 
 @[expose] public section

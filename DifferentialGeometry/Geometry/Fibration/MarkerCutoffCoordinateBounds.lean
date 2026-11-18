@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
 public import DifferentialGeometry.Geometry.Fibration.SlimEdgeAxisMarkerBounds
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 

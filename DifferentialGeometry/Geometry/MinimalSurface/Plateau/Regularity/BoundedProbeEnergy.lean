@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyPower
 public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ProbeMorrey
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocalWeakGradientPowerBound
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 
 @[expose] public section

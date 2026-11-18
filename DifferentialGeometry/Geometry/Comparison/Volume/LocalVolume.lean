@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
 public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
 public import DifferentialGeometry.Geometry.Comparison.HausdorffDimension
-public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
+public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
 
 @[expose] public section

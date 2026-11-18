@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SlimArcFreeEnds
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
+public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 

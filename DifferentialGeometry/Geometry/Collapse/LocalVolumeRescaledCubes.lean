@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
-public import DifferentialGeometry.Geometry.Comparison.LocalVolumePackets
+public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

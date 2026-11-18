@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Approximation.LocalityPortHGI
+public import DifferentialGeometry.Geometry.Metric.Approximation.MetricApproximationLocality
 public import DifferentialGeometry.Geometry.Metric.Distance.Closure
 
 @[expose] public section

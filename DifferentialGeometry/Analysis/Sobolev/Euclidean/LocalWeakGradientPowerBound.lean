@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakGradientLowerSemicontinuity
 
 @[expose] public section
 

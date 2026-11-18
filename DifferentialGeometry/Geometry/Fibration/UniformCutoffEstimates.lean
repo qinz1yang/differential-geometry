@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+public import DifferentialGeometry.Geometry.Metric.UniformCutoff
 
 @[expose] public section
 

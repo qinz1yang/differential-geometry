@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
-public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+public import DifferentialGeometry.Geometry.Metric.UniformCutoff
 
 @[expose] public section
 
