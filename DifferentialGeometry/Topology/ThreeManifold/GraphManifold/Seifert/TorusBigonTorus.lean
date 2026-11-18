@@ -223,15 +223,6 @@ theorem torus_push_level (hlift : ∀ t, f (cexp t) = torusCover (γ t))
 
 end Core
 
-theorem ncard_add_two_of_forall_iff {S S' : Set Circle} (hS : S.Finite) {a b : Circle}
-    (hab : a ≠ b) (ha : a ∈ S) (hb : b ∈ S) (h : ∀ z, z ∈ S' ↔ z ∈ S ∧ z ≠ a ∧ z ≠ b) :
-    S'.ncard + 2 = S.ncard := by
-  have hS' : S' = S \ {a, b} := by
-    ext z
-    rw [h, Set.mem_sdiff, mem_insert_iff, mem_singleton_iff, not_or]
-  rw [hS', ← ncard_pair hab]
-  exact ncard_sdiff_add_ncard_of_subset (insert_subset ha (singleton_subset_iff.mpr hb)) hS
-
 theorem eventuallyEq_of_not_mem_support {Q : TDiff} {C : Set Torus} (hC : IsCompact C)
     (hQ : ∀ p ∉ C, Q p = p) {f : Circle → Torus} (hf : Continuous f) {z : Circle}
     (hz : f z ∉ C) : (fun w => Q (f w)) =ᶠ[𝓝 z] f := by

@@ -3,6 +3,10 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonHeight
 public import DifferentialGeometry.Analysis.Calculus.Crossing.UpperArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelative
+public import DifferentialGeometry.Analysis.Combinatorics.FiniteSet
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
+public import DifferentialGeometry.Topology.Order.NhdsIoo
+public import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
 
 @[expose] public section
 
@@ -171,7 +175,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     push Not at hle
     have hlt : deriv g a < 0 := lt_of_le_of_ne hle (htr' a hcross_a)
     have hn : HasDerivAt (fun u => -g u) (-deriv g a) a := (hHd a).neg
-    obtain ⟨u, hu, hu'⟩ := ((eventually_lt_right_of_hasDerivAt_pos hn (by linarith only [hlt])).and
+    obtain ⟨u, hu, hu'⟩ := ((hn.eventually_lt_right_of_pos (by linarith only [hlt])).and
       (Ioo_mem_nhdsGT hab.lt)).exists
     have := (hab.between u hu').1
     linarith only [this, hu]
@@ -179,15 +183,15 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     by_contra hle
     push Not at hle
     have hpos : 0 < deriv g b := lt_of_le_of_ne hle (Ne.symm (htr' b hcross_b))
-    obtain ⟨u, hu, hu'⟩ := ((eventually_lt_left_of_hasDerivAt_pos (hHd b) hpos).and
+    obtain ⟨u, hu, hu'⟩ := (((hHd b).eventually_lt_left_of_pos hpos).and
       (Ioo_mem_nhdsLT hab.lt)).exists
     have := (hab.between u hu').1
     rw [hab.same] at hu
     linarith only [this, hu]
-  have hgl : ∀ᶠ u in 𝓝[<] a, g u < g a := eventually_lt_left_of_hasDerivAt_pos (hHd a) hdpos
+  have hgl : ∀ᶠ u in 𝓝[<] a, g u < g a := (hHd a).eventually_lt_left_of_pos hdpos
   have hgr : ∀ᶠ u in 𝓝[>] b, g u < g b := by
     have hn : HasDerivAt (fun u => -g u) (-deriv g b) b := (hHd b).neg
-    filter_upwards [eventually_lt_right_of_hasDerivAt_pos hn (by linarith only [hdneg])] with u hu
+    filter_upwards [hn.eventually_lt_right_of_pos (by linarith only [hdneg])] with u hu
     linarith only [hu]
   have hl : ∀ᶠ u in 𝓝[<] a, (γ u).2 < c := by
     filter_upwards [hgl] with u hu
@@ -315,7 +319,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
         simp only at ht
         linarith only [ht, hcdef]
       have hd := htr t (k - i) hk'
-      obtain ⟨u, hu, hu'⟩ := exists_lt_of_hasDerivAt_ne
+      obtain ⟨u, hu, hu'⟩ := HasDerivAt.exists_lt_of_ne
         ((hγs.snd.differentiable (by simp) t).hasDerivAt) hd hδ
       refine ⟨u, hu, ?_⟩
       change c < (Ψ (u, i)).2
@@ -378,8 +382,8 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
   obtain ⟨T, hTo, hDT, hTinj⟩ := hinjD.exists_isOpen_superset hbig.isCompact_region
     (fun _ _ => continuous_torusCover.continuousAt)
     (fun z _ => ⟨ball z (1 / 2), ball_mem_nhds z (by norm_num), injOn_torusCover_ball z⟩)
-  obtain ⟨δ₁, hδ₁, hδ₁P⟩ := exists_Ioo_of_eventually_nhdsLT hl
-  obtain ⟨δ₂, hδ₂, hδ₂P⟩ := exists_Ioo_of_eventually_nhdsGT hr
+  obtain ⟨δ₁, hδ₁, hδ₁P⟩ := DifferentialGeometry.Topology.exists_Ioo_of_eventually_nhdsLT hl
+  obtain ⟨δ₂, hδ₂, hδ₂P⟩ := DifferentialGeometry.Topology.exists_Ioo_of_eventually_nhdsGT hr
   set ε := min δ₁ δ₂ / 2
   have hε : 0 < ε := half_pos (lt_min hδ₁ hδ₂)
   set F : Set (ℝ × ℝ) := {p | ∃ n : ℤ, p.2 = n} ∩
@@ -535,10 +539,10 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
   have hγo : ContDiff ℝ ∞ γo := hΦc.comp (contDiff_const.prodMk contDiff_id)
   have hxo : ContDiff ℝ ∞ (fun t => (γo t).1) := hγo.fst
   have hdγo (t : ℝ) : HasDerivAt γo (fderiv ℝ Φ (0, t) (0, 1)) t :=
-    hasDerivAt_diffeomorph_vertical Φ 0 t
+    DifferentialGeometry.Analysis.Diffeomorph.hasDerivAt_prod_snd Φ 0 t
   have hdγo1 (t : ℝ) : (deriv γo t).1 = deriv (fun u => (γo u).1) t := by
     rw [(hdγo t).deriv]
-    exact ((hasDerivAt_fst_comp (hdγo t)).deriv).symm
+    exact ((DifferentialGeometry.Analysis.HasDerivAt.fst_comp (hdγo t)).deriv).symm
   have hcrossA : ∀ t (k : ℤ), (γA t).2 = (ζ : ℝ) * θ + k → ∃ j : ℤ, (γo t).1 = θ + j := by
     intro t k hk
     refine ⟨ζ * k, ?_⟩
@@ -587,7 +591,19 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
   have himm (t : ℝ) : deriv γo t ≠ 0 := by
     rw [(hdγo t).deriv]
     intro h0
-    have := fderiv_injective_of_diffeomorph Φ (0, t) (h0.trans (map_zero _).symm)
+    have hinj : Function.Injective (fderiv ℝ Φ (0, t)) := by
+      have hm : (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) Φ (0, t)).IsInvertible :=
+        Φ.isInvertible_mfderiv (n := ∞) (by simp)
+      intro u v huv
+      have h' : (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) Φ (0, t))
+            ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (0, t)).symm u) =
+          (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) Φ (0, t))
+            ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (0, t)).symm v) := by
+        rw [mfderiv_eq_fderiv (𝕜 := ℝ) (f := Φ) (x := (0, t))]
+        change (fderiv ℝ Φ (0, t)) u = (fderiv ℝ Φ (0, t)) v
+        exact huv
+      exact hm.injective h'
+    have := hinj (h0.trans (map_zero _).symm)
     simp at this
   set No : Set (ℝ × ℝ) := A ⁻¹' N with hNodef
   have hNoo : IsOpen No := hNo.preimage A.continuous
@@ -679,7 +695,7 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
     have h4' : j < 1 := by exact_mod_cast h4
     omega
   refine ⟨Q, hQ, ⟨C, hCc, hQC, fun x hx => ?_, hCcross⟩, fun w => ?_,
-    ncard_add_two_of_forall_iff hfin h12 h1 h2 hiff⟩
+    DifferentialGeometry.Analysis.Set.ncard_add_two_of_diff_pair hfin h12 h1 h2 hiff⟩
   · exact torusCover_not_mem_image_of_int hNo2 (k := 0) (by simp) (hCN hx)
   · exact fun hw => ((hiff w).mp hw).1
 

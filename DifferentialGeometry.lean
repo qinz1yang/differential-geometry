@@ -370,6 +370,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Identity
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
@@ -1058,6 +1059,7 @@ public import DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
 public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 public import DifferentialGeometry.Analysis.Combinatorics.FinRotate
 public import DifferentialGeometry.Analysis.Combinatorics.FiniteChain
+public import DifferentialGeometry.Analysis.Combinatorics.FiniteSet
 public import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
 public import DifferentialGeometry.Analysis.Complex.Argument
@@ -25924,6 +25926,7 @@ public import DifferentialGeometry.Topology.Order.LocalBounds
 public import DifferentialGeometry.Topology.Order.LocalExtrema
 public import DifferentialGeometry.Topology.Order.MonotoneEndpoint
 public import DifferentialGeometry.Topology.Order.MonotoneLimit
+public import DifferentialGeometry.Topology.Order.NhdsIoo
 public import DifferentialGeometry.Topology.Order.NonnegativeSubsequence
 public import DifferentialGeometry.Topology.Order.PeriodicHomeomorph
 public import DifferentialGeometry.Topology.Order.ProperLevelSet
