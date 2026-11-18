@@ -6579,7 +6579,6 @@ public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplications
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverSelection
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleMaximalSelection
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBounds
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
@@ -7464,7 +7463,6 @@ public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoffApplicat
 public import DifferentialGeometry.Geometry.Collapse.RadialFunctionBand
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
-public import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.Applications
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
@@ -8422,6 +8420,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialA
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneTests
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneValueCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescale
@@ -9395,6 +9394,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMee
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparisonApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.CrossModelNoncollapse
+public import DifferentialGeometry.Geometry.Comparison.Volume.CurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
 public import DifferentialGeometry.Geometry.Comparison.Volume.CylinderTranslationSlab

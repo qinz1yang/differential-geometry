@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.CurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls

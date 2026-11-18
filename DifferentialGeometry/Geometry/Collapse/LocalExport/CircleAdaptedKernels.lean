@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
-public import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -41,6 +41,7 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 

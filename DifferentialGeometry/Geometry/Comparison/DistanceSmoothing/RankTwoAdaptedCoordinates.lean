@@ -22,7 +22,7 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 private def pairedCoordinates {M : Type*} (f : Fin 2 → M → ℝ) :
     M → EuclideanSpace ℝ (Fin 2) :=
@@ -491,4 +491,4 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     exact (htest x hx z (_root_.Metric.ball_subset_ball (by linarith only [hR4]) hz)
       hxz w hw hwz).trans_lt (herror.trans (by linarith only [hγ]))
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

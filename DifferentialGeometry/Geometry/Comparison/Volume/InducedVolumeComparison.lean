@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.CurvatureScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Measure.BallVolumeFiniteness
@@ -33,7 +33,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
   (modelVolume euclideanUnitBallVolume collapseBallVolume_eq_comparison
    localBishopGromov_cross_sectional_three localBishopGromov_relative_ratios_sectional_three
-   sectionalThree_volume_upper_at_modified_scale sectionalThree_volume_lower_at_modified_scale)
+   sectionalThree_volume_upper_at_modified_scale sectionalThree_volume_lower_at_modified_scale
+   ballVolume_ratio_at_curvature_scale sectional_lower_on_ball_of_le_curvatureRadius)
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.MetricGeometry

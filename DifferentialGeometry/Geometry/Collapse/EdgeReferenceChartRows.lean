@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-public import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
 
 @[expose] public section
 
@@ -21,6 +21,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse

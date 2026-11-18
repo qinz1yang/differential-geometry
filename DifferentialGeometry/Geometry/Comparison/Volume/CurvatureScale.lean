@@ -15,7 +15,7 @@ open DifferentialGeometry.Integral.Measure
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -60,7 +60,7 @@ theorem ballVolume_ratio_at_curvature_scale [I.Boundaryless]
     (ha : 0 < a) (haR : a ≤ R)
     (hscale : ENNReal.ofReal R ≤ curvatureRadius g p) :
     ENNReal.ofReal (Real.exp (-4) * (a / (2 * R)) ^ 3) *
-        ballVolume g p R ≤ ballVolume g p a := by
+        DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p a := by
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hR : 0 < R := ha.trans_le haR
   have hRic : ∀ y ∈ riemannianBallOf g p R,
@@ -80,7 +80,7 @@ theorem ballVolume_ratio_at_curvature_scale [I.Boundaryless]
   have hexp : -(2 / R * (2 : ℝ) * R) = -4 := by
     field_simp
     ring
-  simpa only [hdim, Nat.reduceSub, Nat.cast_ofNat, hexp, ballVolume] using h
+  simpa only [hdim, Nat.reduceSub, Nat.cast_ofNat, hexp, DifferentialGeometry.Geometry.Collapse.ballVolume] using h
 
 omit [CompleteSpace E] in
 theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
@@ -89,8 +89,8 @@ theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
     (hg : RiemannianMetricComplete g) (p : M) {a R ε : ℝ}
     (ha : 0 < a) (haR : a ≤ R)
     (hscale : ENNReal.ofReal R ≤ curvatureRadius g p)
-    (hsmall : ballVolume g p a ≤ ENNReal.ofReal (ε * a ^ 3)) :
-    ballVolume g p R ≤ ENNReal.ofReal (8 * Real.exp 4 * ε * R ^ 3) := by
+    (hsmall : DifferentialGeometry.Geometry.Collapse.ballVolume g p a ≤ ENNReal.ofReal (ε * a ^ 3)) :
+    DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ ENNReal.ofReal (8 * Real.exp 4 * ε * R ^ 3) := by
   have hR : 0 < R := ha.trans_le haR
   let c := Real.exp (-4) * (a / (2 * R)) ^ 3
   have hc : 0 < c := by dsimp only [c]; positivity
@@ -107,9 +107,9 @@ theorem ballVolume_le_of_small_ball_at_curvature_scale [I.Boundaryless]
   apply (ENNReal.mul_le_mul_iff_right
     (ENNReal.ofReal_pos.mpr hc).ne' ENNReal.ofReal_ne_top).mp
   calc
-    ENNReal.ofReal c * ballVolume g p R ≤ ballVolume g p a := hratio
+    ENNReal.ofReal c * DifferentialGeometry.Geometry.Collapse.ballVolume g p R ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p a := hratio
     _ ≤ ENNReal.ofReal (ε * a ^ 3) := hsmall
     _ = ENNReal.ofReal c * ENNReal.ofReal (8 * Real.exp 4 * ε * R ^ 3) := by
       rw [← ENNReal.ofReal_mul hc.le, hfactor]
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

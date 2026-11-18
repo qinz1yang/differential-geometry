@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
-public import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
@@ -40,6 +40,7 @@ open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
