@@ -24,40 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem covDerivAlong_congr_germ (g : SmoothRiemannianMetric I M)
-    (gamma eta : ℝ → M)
-    (V : ∀ s, TangentSpace I (gamma s)) (W : ∀ s, TangentSpace I (eta s)) (t : ℝ)
-    (hcurve : gamma =ᶠ[𝓝 t] eta)
-    (hfield : (fun s => (V s : E)) =ᶠ[𝓝 t] (fun s => (W s : E))) :
-    (covDerivAlong g gamma V t : E) = (covDerivAlong g eta W t : E) := by
-  let rep (p q : M) (v : E) : E :=
-    (trivializationAt E (TangentSpace I) p).continuousLinearMapAt ℝ q
-      (show TangentSpace I q from v)
-  let out (p : M) (v : E) : E :=
-    (trivializationAt E (TangentSpace I) p).symmL ℝ p v
-  let conn (p : M) (u v w : E) : E := Geodesic.chartChristoffelContraction g p u v w
-  have hpoint : gamma t = eta t := hcurve.eq_of_nhds
-  have hrep : chartRepAt (I := I) gamma V t =ᶠ[𝓝 t]
-      chartRepAt (I := I) eta W t := by
-    filter_upwards [hcurve, hfield] with s hs hVs
-    change rep (gamma t) (gamma s) (V s) = rep (eta t) (eta s) (W s)
-    exact (congrArg₂ (fun p q => rep p q (V s : E)) hpoint hs).trans
-      (congrArg (rep (eta t) (eta s)) hVs)
-  have hchart : chartCurve (I := I) (gamma t) gamma =ᶠ[𝓝 t]
-      chartCurve (I := I) (eta t) eta := by
-    filter_upwards [hcurve] with s hs
-    exact congrArg₂ (fun p q => extChartAt I p q) hpoint hs
-  change out (gamma t) (deriv (chartRepAt (I := I) gamma V t) t +
-      conn (gamma t) (deriv (chartCurve (I := I) (gamma t) gamma) t)
-        (chartRepAt (I := I) gamma V t t) (chartCurve (I := I) (gamma t) gamma t)) =
-    out (eta t) (deriv (chartRepAt (I := I) eta W t) t +
-      conn (eta t) (deriv (chartCurve (I := I) (eta t) eta) t)
-        (chartRepAt (I := I) eta W t t) (chartCurve (I := I) (eta t) eta t))
-  rw [hrep.deriv_eq, hrep.eq_of_nhds, hchart.deriv_eq, hchart.eq_of_nhds]
-  exact congrArg (fun p => out p (deriv (chartRepAt (I := I) eta W t) t +
-    conn p (deriv (chartCurve (I := I) (eta t) eta) t)
-      (chartRepAt (I := I) eta W t t) (chartCurve (I := I) (eta t) eta t))) hpoint
-
 theorem diskLocalTension_congr_germ (g : SmoothRiemannianMetric I M)
     (F G : ℂ → M) (z : ℂ) (h : F =ᶠ[𝓝 z] G) :
     (diskLocalTension g F z : E) = (diskLocalTension g G z : E) := by
@@ -74,7 +40,7 @@ theorem diskLocalTension_congr_germ (g : SmoothRiemannianMetric I M)
         (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 : E) =
       (covDerivAlong g (fun t : ℝ => G (z + t • v))
         (fun t => mfderiv 𝓘(ℝ, ℂ) I G (z + t • v) v) 0 : E) := by
-    apply covDerivAlong_congr_germ
+    apply covDerivAlong_congr_curve
     · exact h.comp_tendsto (hline v)
     · exact (hd v).comp_tendsto (hline v)
   change _ + _ = _ + _

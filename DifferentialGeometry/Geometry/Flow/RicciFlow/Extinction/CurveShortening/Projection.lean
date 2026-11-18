@@ -986,19 +986,6 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
     exact add_le_add le_rfl hfinal
   exact hstep1.trans hstep2
 
-omit hT2 hCompact hNonempty hBoundary in
-theorem exp_increment_le (k h delta : ℝ) (hk : 0 ≤ k) (hh : 0 ≤ h) (hdelta : h ≤ delta) :
-    Real.exp (k * h) - 1 ≤ k * Real.exp (k * delta) * h := by
-  have htan := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-(k * h)))
-    (Real.exp_pos (k * h)).le
-  have hexp : Real.exp (-(k * h)) * Real.exp (k * h) = 1 := by
-    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-  rw [hexp] at htan
-  have hmono : Real.exp (k * h) ≤ Real.exp (k * delta) :=
-    Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hdelta hk)
-  have hmul := mul_le_mul_of_nonneg_left hmono (mul_nonneg hk hh)
-  nlinarith
-
 theorem rfs_csf_projected_ramp_pointwise (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
     (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))

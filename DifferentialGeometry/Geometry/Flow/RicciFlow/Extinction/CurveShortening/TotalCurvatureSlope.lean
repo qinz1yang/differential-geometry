@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLengthEvolution
+public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
 
 @[expose] public section
@@ -25,7 +26,7 @@ private theorem exp_sub_one_div_mul_le (k L ε : ℝ) (hk : 0 ≤ k) (hL : 0 ≤
     lt_of_lt_of_le hh.2 (min_le_right _ _)
   have hh0 : 0 < h := hh.1
   have hinc : Real.exp (k * h) - 1 ≤ k * Real.exp (k * h) * h :=
-    exp_increment_le k h h hk hh0.le le_rfl
+    DifferentialGeometry.Analysis.exp_increment_le k h h hk hh0.le le_rfl
   have hexp : Real.exp (k * h) ≤ Real.exp k :=
     Real.exp_le_exp.mpr (mul_le_of_le_one_right hk hh1.le)
   have h1 : (Real.exp (k * h) - 1) / h * L ≤ k * Real.exp (k * h) * L := by

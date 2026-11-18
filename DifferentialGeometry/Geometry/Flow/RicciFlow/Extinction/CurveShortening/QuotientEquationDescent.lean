@@ -162,7 +162,7 @@ theorem IsSolutionOn.of_surjective_localPullMetric
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   have : CompleteSpace F := FiniteDimensional.complete ℝ F
   exact IsSolutionOn.of_surjective_localPullMetric_of_metricFamilySmoothOn hS f hf hsurj g
-    (MetricFamilySmoothOn.of_surjective_localPullMetric f hf hsurj hS.smoothMetric hpull)
+    (metricFamilySmoothOn_of_surjective_localPullMetric f hf hsurj hS.smoothMetric hpull)
     (fun s _ => hpull s)
 
 end DifferentialGeometry.RicciFlow

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductIntegralBounds
+public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
 
 @[expose] public section
 
@@ -151,7 +152,7 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
     have hts : 0 ≤ t - s := sub_nonneg.mpr hst
     have hLsnn : 0 ≤ loopFamilyLeastArea B.family.metric γ s := (hpart1 s hs).1
     have hLAs : loopFamilyLeastArea B.family.metric γ s ≤ A := (hpart1 s hs).2
-    have hInc := exp_increment_le (2 * B.B₀) (t - s) d hB0' hts
+    have hInc := DifferentialGeometry.Analysis.exp_increment_le (2 * B.B₀) (t - s) d hB0' hts
       (by rw [hd]; linarith [ht.2, hs.1])
     have hExpLe : Real.exp (2 * B.B₀ * (t - s)) ≤ Real.exp (2 * B.B₀ * d) := by
       rw [Real.exp_le_exp, hd]

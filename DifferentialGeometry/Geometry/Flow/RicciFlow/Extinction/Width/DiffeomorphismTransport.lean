@@ -353,12 +353,13 @@ theorem covDerivAlong_straightLine_natCross [I.Boundaryless] [T2Space Q] [T2Spac
       (fun t : ℝ => (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Φ (F w)) (z + t • v) v : E)) := by
     filter_upwards [hline.eventually hnear] with t ht
     exact congrArg (fun x => (x : E)) (mfderiv_compDiffeomorph_straightLine Φ ht).symm
-  have hcongr := covDerivAlong_congr_germ (Diffeomorph.pullbackMetricCross g Φ.symm)
-    (fun t : ℝ => Φ (F (z + t • v))) (fun t : ℝ => Φ (F (z + t • v)))
-    (fun t : ℝ => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F (z + t • v))
+  have hcongr := covDerivAlong_congr_curve (g := Diffeomorph.pullbackMetricCross g Φ.symm)
+    (γ := fun t : ℝ => Φ (F (z + t • v)))
+    (γ' := fun t : ℝ => Φ (F (z + t • v)))
+    (V := fun t : ℝ => mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (F (z + t • v))
       (mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v))
-    (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Φ (F w)) (z + t • v) v)
-    0 (by filter_upwards with t; rfl) hfield
+    (V' := fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun w => Φ (F w)) (z + t • v) v)
+    (t := 0) (by filter_upwards with t; rfl) hfield
   exact hcongr.symm.trans hnat
 
 private noncomputable def straightLineTension (g : SmoothRiemannianMetric I Q)

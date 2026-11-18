@@ -29,7 +29,7 @@ theorem exists_exp_mul_sub_one_lt (k : ℝ) (hk : 0 ≤ k) {θ : ℝ} (hθ : 0 <
     linarith
   rwa [abs_of_nonneg h2] at h1
 
-private theorem exp_increment_le (k h delta : ℝ) (hk : 0 ≤ k) (hh : 0 ≤ h) (hdelta : h ≤ delta) :
+theorem exp_increment_le (k h delta : ℝ) (hk : 0 ≤ k) (hh : 0 ≤ h) (hdelta : h ≤ delta) :
     Real.exp (k * h) - 1 ≤ k * Real.exp (k * delta) * h := by
   have htan := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-(k * h)))
     (Real.exp_pos (k * h)).le
