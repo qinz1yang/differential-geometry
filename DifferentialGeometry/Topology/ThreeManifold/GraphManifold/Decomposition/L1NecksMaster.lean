@@ -35,27 +35,13 @@ local instance : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) 
 local instance : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
   inferInstanceAs (IsManifold (𝓡∂ 2) ∞ (ClosedCell 2))
 
-theorem contMDiffAt_diskClamp_master {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w‖ < 1) :
-    ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) (𝓡∂ 2) ∞ diskClamp w := by
-  have hev : (Subtype.val ∘ diskClamp : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))
-      =ᶠ[𝓝 w] id := by
-    filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hw] with v hv
-    exact diskClamp_val (le_of_lt hv)
-  apply (ContMDiffAt.iff_comp_isImmersionAt
-    ((DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
-      1).isImmersion.isImmersionAt (diskClamp w))).mpr
-  refine ⟨?_, ?_⟩
-  · exact (Topology.IsInducing.subtypeVal.continuousAt_iff).mpr
-      (continuousAt_id.congr hev.symm)
-  · exact hev.contMDiffAt_iff.mpr contMDiffAt_id
-
 def handleRead_master (p : EuclideanSpace ℝ (Fin 2) × ℝ) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
   (diskClamp p.1, projIcc (0 : ℝ) 1 zero_le_one p.2)
 
 theorem contMDiffAt_handleRead_master {p : EuclideanSpace ℝ (Fin 2) × ℝ} (hp1 : ‖p.1‖ < 1)
     (hp2 : p.2 ∈ Ioo (0 : ℝ) 1) :
     ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ((𝓡∂ 2).prod (𝓡∂ 1)) ∞ handleRead_master p :=
-  ((contMDiffAt_diskClamp_master hp1).comp p contDiff_fst.contMDiff.contMDiffAt).prodMk
+  ((contMDiffAt_diskClamp hp1).comp p contDiff_fst.contMDiff.contMDiffAt).prodMk
     ((contMDiffOn_projIcc.contMDiffAt (Icc_mem_nhds hp2.1 hp2.2)).comp p
       contDiff_snd.contMDiff.contMDiffAt)
 

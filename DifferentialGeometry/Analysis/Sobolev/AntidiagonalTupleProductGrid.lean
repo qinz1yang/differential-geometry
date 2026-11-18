@@ -128,9 +128,6 @@ theorem antidiagonalTupleGrid_convolution_closure
   ⟨fun i => (antidiagonalTupleGridCoefficientSum A B i).1, fun i => (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB i).1,
     antidiagonalTupleGrid_convolution_bound b hb a A hA B hB hbase hstep⟩
 
-lemma antidiagonalTupleGridCount_nonneg (i : ℕ) : 0 ≤ compositionGridCount i :=
-  Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
-
 noncomputable def antidiagonalTupleGridWindow (b : ℕ → ℝ) (w : ℕ) : ℝ :=
   ∑ k ∈ Finset.range w, compositionGrid b k
 
@@ -162,7 +159,7 @@ noncomputable def antidiagonalTupleGridWindowMulConst (a c : ℕ) : ℝ :=
 lemma antidiagonalTupleGridWindowMulConst_nonneg (a c : ℕ) :
     0 ≤ antidiagonalTupleGridWindowMulConst a c :=
   Finset.sum_nonneg (fun j _ => Finset.sum_nonneg (fun k _ =>
-    mul_nonneg (antidiagonalTupleGridCount_nonneg j) (antidiagonalTupleGridCount_nonneg k)))
+    mul_nonneg (compositionGridCount_nonneg j) (compositionGridCount_nonneg k)))
 
 theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (a c : ℕ) :
     antidiagonalTupleGridWindow b (a + 1) * antidiagonalTupleGridWindow b (c + 1) ≤
@@ -178,8 +175,8 @@ theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
         refine Finset.sum_le_sum (fun j hj => Finset.sum_le_sum (fun k hk => ?_))
         refine le_trans (compositionGrid_mul_le b hb j k) ?_
         refine mul_le_mul_of_nonneg_left ?_
-          (mul_nonneg (antidiagonalTupleGridCount_nonneg j)
-            (antidiagonalTupleGridCount_nonneg k))
+          (mul_nonneg (compositionGridCount_nonneg j)
+            (compositionGridCount_nonneg k))
         refine antidiagonalTupleGrid_le_window b hb ?_
         rw [Finset.mem_range] at hj hk
         omega
@@ -193,7 +190,7 @@ noncomputable def antidiagonalTupleGridWindowShiftConstant (Λ : ℝ) (k : ℕ) 
 
 lemma antidiagonalTupleGridWindowShiftConstant_nonneg {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (k : ℕ) : 0 ≤ antidiagonalTupleGridWindowShiftConstant Λ k :=
   Finset.sum_nonneg (fun m _ => mul_nonneg (pow_nonneg hΛ0 m)
-    (antidiagonalTupleGridCount_nonneg m))
+    (compositionGridCount_nonneg m))
 
 private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {n m : ℕ} (hn : n ≤ m) (hm : 1 ≤ m)
@@ -323,7 +320,7 @@ theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b 
   refine Finset.sum_le_sum (fun m hm => ?_)
   have hmk : m ≤ k := by have := Finset.mem_range.mp hm; omega
   have hcoef_nn : (0 : ℝ) ≤ Λ ^ m * compositionGridCount m :=
-    mul_nonneg (pow_nonneg hΛ0 m) (antidiagonalTupleGridCount_nonneg m)
+    mul_nonneg (pow_nonneg hΛ0 m) (compositionGridCount_nonneg m)
   rcases Nat.eq_zero_or_pos m with hm0 | hm1
   · subst hm0
     rw [antidiagonalTupleGrid_zero, pow_zero, one_mul]

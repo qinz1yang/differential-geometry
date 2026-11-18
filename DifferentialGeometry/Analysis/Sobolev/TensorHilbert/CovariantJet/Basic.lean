@@ -329,16 +329,4 @@ theorem covariantJetNormSq_sum_six_le
       _ ≤ 6 * (6 * K) := by nlinarith [hpoint]
   nlinarith [hbound, hK]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r (s + 1) j
-        (covGrad (I := I) (M := M) g r s S)‖ ^ 2) ≤
-      ∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g r s j S‖ ^ 2 := by
-  exact sum_iteratedCovGrad_covGrad_le_four_jet (I := I) (M := M) g r s S
-
 end DifferentialGeometry.Analysis.Sobolev

@@ -312,7 +312,7 @@ theorem uniform_joint_zero_witnesses_withCarrier
         fun x y => Metric.exists_metric_segment_of_approximate_midpoints
           (DifferentialGeometry.Geometry.FiniteComparison.approximate_midpoints_finite G hn hGnorm)
           x y
-      obtain ⟨Hb, hHb, hsecM⟩ := @exists_curvature_scale_along_of_eventual (fun j => X (a j))
+      obtain ⟨Hb, hHb, hsecM⟩ := @DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual (fun j => X (a j))
         (fun j => (mX (a j)).rescale ((z j).1.2)⁻¹ (inv_pos.mpr (z j).2.1))
         (fun j => (inferInstance : ChartedSpace E3 (X (a j))))
         (fun j => (inferInstance : IsManifold I3 ∞ (X (a j))))

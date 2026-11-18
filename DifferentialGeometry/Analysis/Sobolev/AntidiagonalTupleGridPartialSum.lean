@@ -62,7 +62,7 @@ def antidiagonalTuplePairCount (m1 m2 : ℕ) : ℝ :=
 
 lemma antidiagonalTuplePairCount_nonneg (m1 m2 : ℕ) : 0 ≤ antidiagonalTuplePairCount m1 m2 :=
   Finset.sum_nonneg fun k1 _ => Finset.sum_nonneg fun k2 _ =>
-    mul_nonneg (antidiagonalTupleGridCount_nonneg k1) (antidiagonalTupleGridCount_nonneg k2)
+    mul_nonneg (compositionGridCount_nonneg k1) (compositionGridCount_nonneg k2)
 
 lemma antidiagonalTupleGridPartialSum_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3 : ℕ)
     (h3 : m1 + m2 ≤ m3 + 1) :
@@ -83,7 +83,7 @@ lemma antidiagonalTupleGridPartialSum_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 �
         refine Finset.sum_le_sum fun k2 hk2 => ?_
         refine le_trans (compositionGrid_mul_le b hb k1 k2) ?_
         refine mul_le_mul_of_nonneg_left ?_
-          (mul_nonneg (antidiagonalTupleGridCount_nonneg k1) (antidiagonalTupleGridCount_nonneg k2))
+          (mul_nonneg (compositionGridCount_nonneg k1) (compositionGridCount_nonneg k2))
         refine antidiagonalTupleGrid_le_partialSum b hb ?_
         rw [Finset.mem_range] at hk1 hk2
         omega

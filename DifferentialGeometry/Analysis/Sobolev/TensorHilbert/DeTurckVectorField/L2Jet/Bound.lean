@@ -1807,8 +1807,8 @@ lemma sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window (b : ℕ →
           Combinatorics.compositionGridCount (k + 1)) *
           Combinatorics.antidiagonalTupleGridWindow b (j + 2) :=
         mul_le_mul_of_nonneg_left h3
-          (mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg _)
-            (Combinatorics.antidiagonalTupleGridCount_nonneg _))
+          (mul_nonneg (Combinatorics.compositionGridCount_nonneg _)
+            (Combinatorics.compositionGridCount_nonneg _))
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
@@ -1837,8 +1837,8 @@ private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
         Combinatorics.compositionGridCount (k + 1)),
     fun j => mul_nonneg (mul_nonneg (by norm_num) (hKc0_nn j))
       (Finset.sum_nonneg fun k _ =>
-        mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg _)
-          (Combinatorics.antidiagonalTupleGridCount_nonneg _)), ?_⟩
+        mul_nonneg (Combinatorics.compositionGridCount_nonneg _)
+          (Combinatorics.compositionGridCount_nonneg _)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound j x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def

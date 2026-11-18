@@ -114,7 +114,7 @@ omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [T2Space M] [SigmaCompactSpace M] in
 lemma antidiagonalTupleGridWindowShiftConstant_nonneg {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (k : ℕ) : 0 ≤ antidiagonalTupleGridWindowShiftConstant Λ k :=
   Finset.sum_nonneg (fun m _ => mul_nonneg (pow_nonneg hΛ0 m)
-    (Combinatorics.antidiagonalTupleGridCount_nonneg m))
+    (Combinatorics.compositionGridCount_nonneg m))
 
 theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {k : ℕ} (hk : 1 ≤ k) :

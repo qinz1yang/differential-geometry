@@ -315,7 +315,7 @@ theorem top_ker_grad_h3_uniform
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 4 3 j DΦ‖ ^ 2) ≤
         (Cjet * y) ^ 2 :=
-    (sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
+    (sum_iteratedCovGrad_covGrad_le_four_jet
       (I := I) (M := M) g 4 2 Φ).trans hΦjet
   have hjet1 := hjet 1 (by norm_num)
   have hjet2 := hjet 2 (by norm_num)

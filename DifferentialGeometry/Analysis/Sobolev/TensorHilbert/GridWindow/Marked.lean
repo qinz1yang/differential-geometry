@@ -862,7 +862,7 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
   set CT : ℕ → ℝ := fun n => ∑ k ∈ Finset.range (n + 2),
     Combinatorics.compositionGridCount k with hCT_def
   have hCT_nn : ∀ n, 0 ≤ CT n := fun n =>
-    Finset.sum_nonneg (fun k _ => Combinatorics.antidiagonalTupleGridCount_nonneg k)
+    Finset.sum_nonneg (fun k _ => Combinatorics.compositionGridCount_nonneg k)
   refine ⟨fun n => ((n : ℝ) + 1) * (((n : ℝ) + 1) * (CT n * Kmon (n + 1))), fun n => by
     have := hCT_nn n; have := hKmon_nn (n + 1); positivity, ?_⟩
   intro P Λ₀ Λ₁ hΛ₀0 hΛ₀1 hΛ₁0 hsup hcap r c X K hK hX n
@@ -975,7 +975,7 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
           simp only [hCT_def]
           exact Finset.sum_le_sum_of_subset_of_nonneg
             (fun z hz => Finset.mem_range.mpr (by rw [Finset.mem_range] at hz; omega))
-            (fun k _ _ => Combinatorics.antidiagonalTupleGridCount_nonneg k)
+            (fun k _ _ => Combinatorics.compositionGridCount_nonneg k)
   have h1 : ∀ cc w : ℕ, cc + w ≤ n →
       (∫ x, b x (cc + 1) * Combinatorics.markGrid (b x) 1 w ∂μ) ≤
         ((n : ℝ) + 1) * (CT n * Cmon) := by

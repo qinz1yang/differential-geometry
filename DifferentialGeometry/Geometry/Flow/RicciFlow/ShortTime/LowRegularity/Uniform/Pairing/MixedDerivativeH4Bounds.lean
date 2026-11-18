@@ -418,7 +418,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 4 3 j A11‖ ^ 2) ≤
           (CB * y) ^ 2 := by
-    have hshift := sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
+    have hshift := sum_iteratedCovGrad_covGrad_le_four_jet
       (I := I) (M := M) g 4 2 B
     simpa only [A11] using hshift.trans hBjet
   have hA11riemannianFiberNormSq : ∀ p : M,

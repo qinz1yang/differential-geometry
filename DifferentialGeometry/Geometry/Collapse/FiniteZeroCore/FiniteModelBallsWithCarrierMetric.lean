@@ -184,7 +184,7 @@ theorem finite_model_ball_type_all_scales_withCarrierMetric
   have instNTangentT2_LPA02 : T2Space (TangentBundle I3 N) := inferInstance
   obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
-  obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
     hcone, ?_⟩
   by_cases hc : CompactSpace N

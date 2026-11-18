@@ -797,7 +797,7 @@ private lemma sum_antidiagonalTuple_card_eq_antidiagonalTupleGridCount (j : ℕ)
 
 lemma tGridCount_nonneg (j : ℕ) : 0 ≤ tGridCount j := by
   rw [show tGridCount j = Combinatorics.compositionGridCount j from rfl]
-  exact Combinatorics.antidiagonalTupleGridCount_nonneg j
+  exact Combinatorics.compositionGridCount_nonneg j
 
 lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
     Combinatorics.compositionGrid b j * Combinatorics.compositionGrid b k ≤

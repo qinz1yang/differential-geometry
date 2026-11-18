@@ -55,8 +55,8 @@ lemma mulConst_mono {a c a' c' : ℕ} (ha : a ≤ a') (hc : c ≤ c') :
       antidiagonalTupleGridWindowMulConst a' c' := by
   have hnn : ∀ j k : ℕ, (0 : ℝ) ≤
       Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k :=
-    fun j k => mul_nonneg (antidiagonalTupleGridCount_nonneg j)
-      (antidiagonalTupleGridCount_nonneg k)
+    fun j k => mul_nonneg (compositionGridCount_nonneg j)
+      (compositionGridCount_nonneg k)
   rw [antidiagonalTupleGridWindowMulConst, antidiagonalTupleGridWindowMulConst]
   have h1 : (∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
         Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k) ≤

@@ -118,7 +118,7 @@ theorem finite_model_ball_type_all_scales
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
   obtain ⟨C, mC, o, ⟨Hc⟩, -, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ m + 10) G hRiem hsecG q
-  obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   have h3 : ∃ (Ns : Type) (tNs : TopologicalSpace Ns) (cNs : ChartedSpace E3 Ns)
       (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₃ : ℝ, ∀ R : ℝ, R₃ ≤ R →
       ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) Ns ∞,
@@ -288,7 +288,7 @@ theorem finite_joint_zero_compactness
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hcone,
       Ns, tNs, cNs, hNs, hhom, R₃, h3'⟩ :=
     finite_model_ball_type_all_scales K hK hr hv A g hmetric p hvol hcurv hη hL hsec
-  obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
+  obtain ⟨Hb, hHb, hsecM⟩ := DifferentialGeometry.Geometry.Riemannian.exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   obtain ⟨R₁, hR₁, h12⟩ := exists_scale_eventually_cone_radial_witnesses
     (M := fun i => X (φ i)) (fun i => g (φ i)) (fun i => hmetric (φ i)) hGH Hc hcone Hb hHb
     hsecM hδ hδ1 hε hε1 he he1

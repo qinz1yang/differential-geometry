@@ -406,7 +406,7 @@ private theorem clCovMk (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
   classical
   obtain ⟨C, hC_nn, hC⟩ := clExact (I := I) (M := M) g₀ hδ₀
   refine ⟨fun i => C i * Combinatorics.compositionGridCount (i + 1), fun i =>
-    mul_nonneg (hC_nn i) (Combinatorics.antidiagonalTupleGridCount_nonneg _), ?_⟩
+    mul_nonneg (hC_nn i) (Combinatorics.compositionGridCount_nonneg _), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0
   refine hasMarkedGridWindow_of_antidiagonalTupleGrid_bound (I := I) (M := M) g₀ P hP0 _ hC_nn (fun i x => ?_)
   rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 3 3 i
