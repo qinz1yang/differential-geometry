@@ -70,6 +70,12 @@ theorem derivWithin_Icc_eq_derivWithin_Iic {G : Type*} [NormedAddCommGroup G]
     filter_upwards [eventually_gt_nhds hlt] with x hx
     exact propext ⟨fun h => h.2, fun h => ⟨le_of_lt hx, h⟩⟩
 
+theorem derivWithin_Icc_eq_deriv_of_mem_Ico {F : ℝ → ℝ} {a b t₀ : ℝ}
+    (ht₀ : t₀ ∈ Ico a b) (hd : DifferentiableAt ℝ F t₀) :
+    derivWithin F (Icc a b) t₀ = deriv F t₀ := by
+  have hab : a < b := lt_of_le_of_lt ht₀.1 ht₀.2
+  exact hd.derivWithin ((uniqueDiffOn_Icc hab) t₀ ⟨ht₀.1, ht₀.2.le⟩)
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

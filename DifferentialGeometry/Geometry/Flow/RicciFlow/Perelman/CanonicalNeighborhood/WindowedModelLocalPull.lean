@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
+public import DifferentialGeometry.Geometry.Metric.BallComparison
 
 @[expose] public section
 
@@ -217,16 +218,6 @@ def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.tr
     rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
     exact C.close a b hab s hs (Ψ y) hy
 
-omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.riemannianClosedBallOf_pullbackMetricCross_symm
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P) (Ψ : L ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ P) (p : P) (r : ℝ) :
-    riemannianClosedBallOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
-        (Ψ.symm p) r = Ψ ⁻¹' riemannianClosedBallOf g p r := by
-  ext y
-  change riemannianEDistOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
-      (Ψ.symm p) y ≤ _ ↔ riemannianEDistOf g p (Ψ y) ≤ _
-  rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross, Diffeomorph.apply_symm_apply]
-
 private theorem _root_.DifferentialGeometry.Geometry.Neck.preservesTangentOrientationAt_comp {A B C : Type*} [TopologicalSpace A]
     [ChartedSpace ThreeSpace A] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ A] [TopologicalSpace B] [ChartedSpace ThreeSpace B]
     [IsManifold Topology.Manifold.ThreeSpaceModel ∞ B] [TopologicalSpace C] [ChartedSpace ThreeSpace C] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ C]
@@ -314,7 +305,7 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
     refine ⟨?_, ?_⟩ <;> dsimp only [parabolicTime] <;> linarith
   have hballs : ∀ r, riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint r =
       Ψ ⁻¹' riemannianClosedBallOf (P.S.base.metric 0) P.basepoint r := fun r =>
-    riemannianClosedBallOf_pullbackMetricCross_symm (P.S.base.metric 0) Ψ P.basepoint r
+    DifferentialGeometry.Geometry.Metric.riemannianClosedBallOf_pullbackMetricCross_symm (P.S.base.metric 0) Ψ P.basepoint r
   have hGsrc : ∀ y, y ∈ G.source ↔ Ψ y ∈ W.embedding.source := by
     exact (by
       intro y

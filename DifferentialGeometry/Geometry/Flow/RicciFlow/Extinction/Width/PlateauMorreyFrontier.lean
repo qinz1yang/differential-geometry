@@ -267,8 +267,8 @@ theorem transportedAreaFirstVariation_refl
     simp only [SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds hreg, derivWithin_of_mem_nhds hreg,
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ z),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ z)]
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ z),
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ z)]
     · rfl
   have hfun : (fun z : ℂ => DifferentialGeometry.Geometry.Measure.diskExtension
         (u.metricVariationDensity W.family.metric D.regular t₀) z) =

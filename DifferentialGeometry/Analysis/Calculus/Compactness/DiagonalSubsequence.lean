@@ -81,5 +81,10 @@ theorem exists_strictMono_ge_of_le (N : ℕ → ℕ) :
   obtain ⟨η, hη, hηN⟩ := exists_strictMono_ge N
   exact ⟨η, hη, fun m n hmn => (hηN m).trans (hη.monotone hmn)⟩
 
+theorem exists_strictMono_le_comp_of_tendsto_atTop {Tno : ℕ → ℝ}
+    (h : Tendsto Tno atTop atTop) (Θ : ℕ → ℝ) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, Θ n ≤ Tno (φ n) :=
+  Filter.extraction_forall_of_eventually (fun n => h.eventually_ge_atTop (Θ n))
+
 end CheegerGromovCompactness
 end DifferentialGeometry

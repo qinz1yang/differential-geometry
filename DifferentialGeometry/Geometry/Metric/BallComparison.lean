@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Homeomorph.SublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
 public import DifferentialGeometry.Topology.Manifold.OpenGraphStraightening
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
+public import DifferentialGeometry.Topology.Manifold.Background
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -738,5 +740,28 @@ theorem exists_open_distance_ball_diffeomorph_symm {m : ℕ} (hdim : Module.finr
       rwa [hJy] at h2
 
 end Riemannian
+
+section PullbackClosedBall
+
+variable {P : Type*} [TopologicalSpace P]
+  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace P]
+  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ P]
+  {L : Type*} [TopologicalSpace L]
+  [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace L]
+  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ L] [T2Space L]
+
+theorem riemannianClosedBallOf_pullbackMetricCross_symm
+    (g : SmoothRiemannianMetric DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel P)
+    (Ψ : L ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ P)
+    (p : P) (r : ℝ) :
+    riemannianClosedBallOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
+        (Ψ.symm p) r = Ψ ⁻¹' riemannianClosedBallOf g p r := by
+  ext y
+  change riemannianEDistOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
+      (Ψ.symm p) y ≤ _ ↔ riemannianEDistOf g p (Ψ y) ≤ _
+  rw [DifferentialGeometry.Geometry.Metric.riemannianEDistOf_pullbackMetricCross,
+    Ψ.apply_symm_apply]
+
+end PullbackClosedBall
 
 end DifferentialGeometry.Geometry.Metric

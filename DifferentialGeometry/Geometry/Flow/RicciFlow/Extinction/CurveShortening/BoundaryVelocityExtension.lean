@@ -137,8 +137,8 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
         derivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ ⟨z, hz⟩),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ ⟨z, hz⟩)]
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ ⟨z, hz⟩),
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ ⟨z, hz⟩)]
     · rfl
   refine ⟨?_, ?_⟩
   · rw [hvel]

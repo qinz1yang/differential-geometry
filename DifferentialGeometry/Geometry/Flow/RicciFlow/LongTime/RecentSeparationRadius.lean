@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
+public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
 @[expose] public section
 
@@ -15,10 +16,6 @@ open scoped NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem exists_subseq_ge {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop) (Θ : ℕ → ℝ) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, Θ n ≤ Tno (φ n) :=
-  Filter.extraction_forall_of_eventually (fun n => h.eventually_ge_atTop (Θ n))
 
 theorem nominal_le_ceiling_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
@@ -164,7 +161,7 @@ theorem j6_on_tail_of_recent {Ho : ℕ → RetainedCoreHistory.{u}} {q : CutoffP
     rw [div_le_one (by positivity)]
     linarith
   choose Tr _hTr0 hTrp using fun n => hrecent (η n) (hηpos n)
-  obtain ⟨φ, hφ, hφT⟩ := exists_subseq_ge hTno (fun n => max (Tr n) (2 * Tδ))
+  obtain ⟨φ, hφ, hφT⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_le_comp_of_tendsto_atTop hTno (fun n => max (Tr n) (2 * Tδ))
   refine ⟨φ, hφ, ?_⟩
   intro n i hi b
   rw [← max_assoc, max_self]

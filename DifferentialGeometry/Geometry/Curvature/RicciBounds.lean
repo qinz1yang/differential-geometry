@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 @[expose] public section
 
@@ -183,6 +185,36 @@ theorem sqrt_normSq0S_rm_le_of_defect (g : SmoothRiemannianMetric (𝓡 3) X)
     _ = 189 / t := by ring
 
 end RicciBounds
+
+theorem scalar_le_neg_of_quad_defect
+    {P : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.{u}}
+    (g : P.Metric) (q : P.Carrier) {c η : ℝ} (hc : 0 < c)
+    (hdef : ∀ V : TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel q,
+      |2 * c * ricciTensor g q V V + g.inner q V V| ≤ η * g.inner q V V) :
+    metricScalarAt g q ≤ -(3 / (2 * c)) * (1 - η) := by
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel q) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace = 3
+    simp [DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace]
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt g q hdim
+  have hON : ∀ i j, g.inner q (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
+    intro i j
+    rw [horth i j]
+    rfl
+  rw [metricScalarAt_eq_orthonormal_trace g q basis hON]
+  have hi : ∀ i : Fin 3, ricciTensor g q (basis i) (basis i) ≤ -(1 - η) / (2 * c) := by
+    intro i
+    have h1 := hdef (basis i)
+    have h2 : g.inner q (basis i) (basis i) = 1 := by rw [hON i i]; simp
+    rw [h2, mul_one] at h1
+    have h3 := (abs_le.mp h1).2
+    rw [le_div_iff₀ (by positivity)]
+    nlinarith
+  calc ∑ i : Fin 3, ricciTensor g q (basis i) (basis i)
+      ≤ ∑ _i : Fin 3, -(1 - η) / (2 * c) := Finset.sum_le_sum fun i _ => hi i
+    _ = -(3 / (2 * c)) * (1 - η) := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast
+      ring
 
 theorem ricciEigenScalar3_le_half_scalar_add_of_sectional_lower_bounds {l1 l2 l3 K : ℝ}
     (h12 : -K ≤ sec12Ric3 l1 l2 l3) (h13 : -K ≤ sec13Ric3 l1 l2 l3)

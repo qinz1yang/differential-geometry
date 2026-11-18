@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
+public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
 @[expose] public section
 
@@ -52,7 +53,7 @@ theorem birth_on_tail_of_recent {Ho : ℕ → RetainedCoreHistory.{u}} {q : Cuto
     rw [heq, div_le_one (by positivity)]
     linarith [hM1 n]
   choose Tr _hTr0 hTrp using fun n => hrecent (η n) (hηpos n)
-  obtain ⟨φ, hφ, hφT⟩ := exists_subseq_ge hTno (fun n => max (Tr n) (2 * Tδ))
+  obtain ⟨φ, hφ, hφT⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_le_comp_of_tendsto_atTop hTno (fun n => max (Tr n) (2 * Tδ))
   refine ⟨φ, hφ, ?_⟩
   intro n i hi b
   have hk := hφT n

@@ -379,8 +379,8 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (Ioo_mem_nhds ht₀.1 ht₀.2),
         derivWithin_of_mem_nhds (Ioo_mem_nhds ht₀.1 ht₀.2),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₁ ⟨z, hz⟩),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₂ ⟨z, hz⟩)]
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₁ ⟨z, hz⟩),
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₂ ⟨z, hz⟩)]
     · rfl
   refine rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
     W t₀ ht₀Ico gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin Phi hPhi hid

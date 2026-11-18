@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Order.FirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 
 @[expose] public section
 
@@ -18,12 +19,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem edist_ne_top_component {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x y : M) (hy : y ∈ connectedComponent x) :
-    riemannianEDistOf g x y ≠ ⊤ :=
-  DifferentialGeometry.riemannianEDistOf_ne_top_of_mem_connectedComponent g x y hy
 
 theorem continuousOn_dist_component
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -103,7 +98,7 @@ theorem dist_boot_slab
     apply hRic v hv z w
     rcases hz with hz | hz
     · exact hz.trans_le (ENNReal.ofReal_le_ofReal (by linarith [hd0 v]))
-    · have hfin := edist_ne_top_component (S.base.metric v) x y hy
+    · have hfin := DifferentialGeometry.riemannianEDistOf_ne_top_of_mem_connectedComponent (S.base.metric v) x y hy
       have h1 : riemannianEDistOf (S.base.metric v) x z ≤
           riemannianEDistOf (S.base.metric v) x y + riemannianEDistOf (S.base.metric v) y z :=
         riemannianEDistOf_triangle _ x y z

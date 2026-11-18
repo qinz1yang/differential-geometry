@@ -95,8 +95,8 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (hTopen.mem_nhds ht₀T),
         derivWithin_of_mem_nhds (hTopen.mem_nhds ht₀T),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ ⟨z, hz⟩),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ ⟨z, hz⟩)]
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ ⟨z, hz⟩),
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ ⟨z, hz⟩)]
     · rfl
   have hvel : u.isotopyVelocity Phi (Icc a b) t₀ hid =
       u.isotopyVelocity Phi T t₀ hid := by

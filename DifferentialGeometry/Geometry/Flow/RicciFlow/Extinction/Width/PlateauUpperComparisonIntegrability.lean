@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskAreaMetricFirstVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonAttainment
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
 
 @[expose] public section
 
@@ -21,12 +22,6 @@ open Surgery.Topology CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-
-theorem derivWithin_Icc_eq_deriv_of_mem_Ico {F : ℝ → ℝ} {a b t₀ : ℝ}
-    (ht₀ : t₀ ∈ Ico a b) (hd : DifferentiableAt ℝ F t₀) :
-    derivWithin F (Icc a b) t₀ = deriv F t₀ := by
-  have hab : a < b := lt_of_le_of_lt ht₀.1 ht₀.2
-  exact hd.derivWithin ((uniqueDiffOn_Icc hab) t₀ ⟨ht₀.1, ht₀.2.le⟩)
 
 variable [hT2 : T2Space Q] [hCompact : CompactSpace Q] [hSigma : SigmaCompactSpace Q]
   [hBoundary : I.Boundaryless]
@@ -61,8 +56,8 @@ theorem SmoothDisk.integrableOn_diskExtension_metricVariationDensity
     simp only [SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds hreg, derivWithin_of_mem_nhds hreg,
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ z),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ z)]
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ z),
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ z)]
     · rfl
   refine hInt.congr_fun ?_ measurableSet_closedBall
   intro z hz

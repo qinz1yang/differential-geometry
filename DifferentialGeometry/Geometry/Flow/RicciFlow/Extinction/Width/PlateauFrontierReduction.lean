@@ -173,8 +173,8 @@ theorem transported_area_first_variation_of_isOpen_isotopy
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (hTopen.mem_nhds ht₀T),
         derivWithin_of_mem_nhds (hTopen.mem_nhds ht₀T),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₁ ⟨z, hz⟩),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₂ ⟨z, hz⟩)]
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₁ ⟨z, hz⟩),
+        DifferentialGeometry.Analysis.derivWithin_Icc_eq_deriv_of_mem_Ico ht₀Ico (hdiff₂ ⟨z, hz⟩)]
     · rfl
   refine ⟨?_, ?_⟩
   · rw [hvel]
