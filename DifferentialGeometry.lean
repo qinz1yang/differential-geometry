@@ -8895,6 +8895,7 @@ public import DifferentialGeometry.Geometry.Comparison.ScalarLevel
 public import DifferentialGeometry.Geometry.Comparison.ScalarNormalizedRadius
 public import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundPointwise
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Comparison.SectionalZeroScale
 public import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
@@ -21767,6 +21768,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVa
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyAreaVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyNormalVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyStabilityInequality
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow

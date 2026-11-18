@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
 public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteOrderNorm
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
@@ -74,5 +75,18 @@ theorem metricCkENormOn_localPullMetric_le_of_mapsTo
       (localPullMetric gRef f hf) ≤ metricCkENormOn L p gk gInf gRef := by
   rw [metricCkENormOn_localPullMetric]
   exact metricCkENormOn_mono_set hKL.image_subset p gk gInf gRef
+
+theorem metricDerivNorm_localPullMetric_scale {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {Hm : Type*} [TopologicalSpace Hm] {I : ModelWithCorners ℝ E Hm}
+    {Hn : Type*} [TopologicalSpace Hn] {J : ModelWithCorners ℝ F Hn}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace Hm M] [IsManifold I ∞ M] [T2Space M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace Hn N] [IsManifold J ∞ N] [T2Space N]
+    (A : M → N) (hA : IsLocalDiffeomorph I J ∞ A) (G C : SmoothRiemannianMetric J N)
+    {κ : ℝ} (hκ : 0 < κ) (q : ℕ) (x : M) :
+    metricDerivNorm q (localPullMetric (scaleMetric κ hκ G) A hA)
+        (localPullMetric (scaleMetric κ hκ C) A hA) (localPullMetric (scaleMetric κ hκ C) A hA) x =
+      Real.sqrt (κ⁻¹ ^ q) * metricDerivNorm q G C C (A x) := by
+  rw [metricDerivNorm_localPullMetric, metricDerivNorm_scale_all]
 
 end DifferentialGeometry.CheegerGromovCompactness

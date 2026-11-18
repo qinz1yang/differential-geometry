@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+public import DifferentialGeometry.Topology.DenseEmbedding
 
 @[expose] public section
 
@@ -54,13 +55,6 @@ theorem isOpen_image_cutInterior {M : ConnectedClosedOrientedManifold.{u} 3}
     (D.reconstructionAtlas.interiorImage.isOpen.isOpenMap_subtype_val _
       (D.reconstructionAtlas.interiorDiffeomorph.toHomeomorph.isOpenMap _
         (hO.preimage continuous_subtype_val)))
-
-theorem not_mem_open_of_disjoint_dense {A Z : Type*} [TopologicalSpace A] [TopologicalSpace Z]
-    {S : Set A} (hS : Dense S) {f : A → Z} (hf : Continuous f) {U : Set Z} (hU : IsOpen U)
-    (hd : Disjoint U (f '' S)) (a : A) : f a ∉ U := by
-  intro ha
-  obtain ⟨x, hxU, hxS⟩ := hS.inter_open_nonempty (f ⁻¹' U) (hU.preimage hf) ⟨a, ha⟩
-  exact Set.disjoint_left.mp hd hxU ⟨x, hxS, rfl⟩
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 

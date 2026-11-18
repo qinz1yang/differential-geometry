@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
+public import DifferentialGeometry.Geometry.Metric.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -74,19 +75,6 @@ theorem ricci_survivor_chart (K : ObservedHistory.{u}) (i : Fin K.eventCount)
   rw [hmf, e] at h3
   exact h3.symm
 
-theorem ricci_restrict {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [BoundarylessManifold ThreeModel M]
-    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M) (x : U)
-    (v : TangentSpace ThreeModel (x : M)) :
-    ricciTensor (g.restrictOpen U) x v v = ricciTensor g (x : M) v v ∧
-      (g.restrictOpen U).inner x v v = g.inner (x : M) v v := by
-  refine ⟨?_, SmoothRiemannianMetric.restrictOpen_inner g U x v v⟩
-  have h := ricciTensor_restrictOpen (I := ThreeModel) g U x v v
-  refine h.trans ?_
-  exact congrArg₂ (fun a b => ricciTensor g (x : M) a b)
-    (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
-    (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
-
 theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
     {pr : CutoffParameters} (R : GeometricCutoffRecord K i pr) {Λ η t : ℝ} (hΛ : 1 ≤ Λ)
     (hKΛ : 2 * (9 * 189) < Λ ^ 2) (hδ : ∀ j, R.delta j ≤ 1 / 8646) (hη : η ≤ 1) (ht0 : 0 < t)
@@ -132,7 +120,7 @@ theorem weak_closed_event (K : ObservedHistory.{u}) {i : Fin K.eventCount}
         ((K.event i).incoming.flow.base.metric t').inner z w w| ≤
         η * ((K.event i).incoming.flow.base.metric t').inner z w w := by
       simpa only [DefectAt, ObservedHistory.stageMetric_castSucc_apply] using hd'
-    obtain ⟨e1, e2⟩ := ricci_restrict ((K.event i).incoming.flow.base.metric t')
+    obtain ⟨e1, e2⟩ := DifferentialGeometry.Geometry.Curvature.ricci_restrict ((K.event i).incoming.flow.base.metric t')
       (K.event i).incoming.terminalRegularOpen ⟨z, h⟩ w
     rw [e1, e2]
     exact hd''

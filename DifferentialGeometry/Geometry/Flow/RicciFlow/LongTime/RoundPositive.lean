@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundPointwise
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 public import DifferentialGeometry.Geometry.Curvature.CanonicalCurvaturePerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalScalingTransport
@@ -28,15 +29,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem sectionalBoundedBelowAt_of_secLower {c : ℝ} (h : SecLower g c U)
-    {y : M} (hy : y ∈ U) : SectionalBoundedBelowAt g y c := by
-  intro v w
-  have hv : vec4 (I := Topology.Manifold.ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
-    funext i
-    fin_cases i <;> rfl
-  simpa only [metricRm04StandardAt_apply, hv] using h y hy v w
 
 omit [SigmaCompactSpace M] in
 theorem spatialRound_secLower (D : Geometry.Neck.SpatialRoundComponent g eps x U)

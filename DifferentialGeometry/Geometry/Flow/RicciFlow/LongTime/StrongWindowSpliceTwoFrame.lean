@@ -72,7 +72,7 @@ private theorem s16h_frame_close {ε δ uc lam η : ℝ} {hlam : lam ≠ 0}
     (hcl : metricDerivNorm m G C C (cylinderAxialAffineInto ε δ uc lam hlam W hW x) ≤ η) :
     metricDerivNorm m T Cyl Cyl x ≤ Real.sqrt (κ⁻¹ ^ m) * η := by
   subst hT hC
-  rw [metricDerivNorm_frame]
+  rw [metricDerivNorm_localPullMetric_scale]
   exact mul_le_mul_of_nonneg_left hcl (Real.sqrt_nonneg _)
 
 private theorem s16h_small_arith {η δ₂ K κ a b : ℝ} {p : ℕ} (hη : 0 < η) (hK : 0 < K)

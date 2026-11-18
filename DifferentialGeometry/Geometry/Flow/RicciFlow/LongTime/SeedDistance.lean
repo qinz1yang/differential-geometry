@@ -22,11 +22,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem seed_eps_real {d η' : ℝ} (hd0 : 0 ≤ d) (hη' : 0 < η') :
-    Real.sqrt ((1 - min (1 / 2) (η' / (2 * (d + 1))))⁻¹) * d < d + η' :=
-  DifferentialGeometry.Analysis.sqrt_inv_sub_mul_lt_add_of_le hd0 hη'
-    (lt_min (by norm_num) (by positivity)) (min_le_left _ _) (min_le_right _ _)
-
 theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier}
     {o' y : Q.Carrier} (hco : E.RegularCrossing o o') (hcp : E.RegularCrossing p' y) {r d : ℝ}
     (hd0 : 0 ≤ d) (hd : riemannianEDistOf (I := ThreeModel) E.outputMetric o' y = ENNReal.ofReal d)
@@ -59,7 +54,8 @@ theorem eventually_seedDist_le (E : MetricCutCapEvent P Q a s) {o p' : P.Carrier
   set L := Real.sqrt ((1 - ε)⁻¹) with hLdef
   have hL0 : 0 < L := Real.sqrt_pos.mpr (inv_pos.mpr (by linarith))
   have hL2 : L ^ 2 = (1 - ε)⁻¹ := Real.sq_sqrt (inv_nonneg.mpr (by linarith))
-  have hLd : L * d < d + η' := seed_eps_real hd0 hη'0
+  have hLd : L * d < d + η' :=
+    DifferentialGeometry.Analysis.sqrt_inv_sub_mul_lt_add_of_le hd0 hη'0 hε0 hε1 (min_le_right _ _)
   obtain ⟨t0, ht0, hq⟩ := E.terminal.exists_compact_relative_quad_bound hK hε0
   filter_upwards [Ioo_mem_nhdsLT ht0.2,
     E.terminal.eventually_riemannianBallOf_subset_image_closedBall ⟨o, ho⟩ hr0 hK] with t ht hsub

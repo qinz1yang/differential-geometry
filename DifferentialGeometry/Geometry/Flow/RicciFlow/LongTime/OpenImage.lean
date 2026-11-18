@@ -22,17 +22,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem openImage {M D : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    [TopologicalSpace D] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) D] [IsManifold (𝓡 3) ∞ D]
-    (Θ : ℝ × M → D) (U : Opens (ℝ × M)) (hΘ : ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ∞ Θ U)
-    {σ1 : ℝ} {x1 : M} (hx : (σ1, x1) ∈ U)
-    (hinj : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x => Θ (σ1, x)) x1))
-    {V : Set M} (hV : V ∈ 𝓝 x1) :
-    ∀ᶠ q in 𝓝 (σ1, x1), ∃ x ∈ V, (σ1, x) ∈ U ∧ Θ (σ1, x) = Θ q := by
-  exact DifferentialGeometry.Geometry.exists_mem_slice_image_of_injective_mfderiv
-    (I := 𝓡 3) Θ U hΘ hx hinj hV
-
 section Patch
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}

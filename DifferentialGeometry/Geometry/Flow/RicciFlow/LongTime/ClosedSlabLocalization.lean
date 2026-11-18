@@ -169,7 +169,8 @@ theorem closedSlab_eventually_edist_le (S : P.ClosedSlab u σ) (o y : P.Carrier)
   set L := Real.sqrt ((1 - ε)⁻¹) with hLdef
   have hL0 : 0 < L := Real.sqrt_pos.mpr (inv_pos.mpr (by linarith))
   have hL2 : L ^ 2 = (1 - ε)⁻¹ := Real.sq_sqrt (inv_nonneg.mpr (by linarith))
-  have hLd : L * d < d + η := MetricCutCapEvent.seed_eps_real hd0 hη
+  have hLd : L * d < d + η :=
+    DifferentialGeometry.Analysis.sqrt_inv_sub_mul_lt_add_of_le hd0 hη hε0 hε1 (min_le_right _ _)
   filter_upwards [S.closedSlab_eventually_comparison 0 hε0] with t ⟨C⟩
   have hR : 0 < d + η := by positivity
   have hlower : ∀ z ∈ riemannianClosedBallOf (I := ThreeModel) (S.flow.base.metric t) o (d + η),

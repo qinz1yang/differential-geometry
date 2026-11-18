@@ -2,6 +2,11 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
 @[expose] public section
 
@@ -105,5 +110,25 @@ theorem RiemannianMetricComplete.restrictOpen
   change IsComplete (Set.range (Subtype.val : U → M))
   rw [Subtype.range_coe_subtype]
   exact hU.isComplete
+
+
+namespace Geometry.Curvature
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem ricci_restrict {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M] [BoundarylessManifold ThreeModel M]
+    (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M) (x : U)
+    (v : TangentSpace ThreeModel (x : M)) :
+    ricciTensor (g.restrictOpen U) x v v = ricciTensor g (x : M) v v ∧
+      (g.restrictOpen U).inner x v v = g.inner (x : M) v v := by
+  refine ⟨?_, SmoothRiemannianMetric.restrictOpen_inner g U x v v⟩
+  have h := ricciTensor_restrictOpen (I := ThreeModel) g U x v v
+  refine h.trans ?_
+  exact congrArg₂ (fun a b => ricciTensor g (x : M) a b)
+    (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
+    (mfderiv_subtype_val_apply (I := ThreeModel) U x v)
+
+end Geometry.Curvature
 
 end DifferentialGeometry

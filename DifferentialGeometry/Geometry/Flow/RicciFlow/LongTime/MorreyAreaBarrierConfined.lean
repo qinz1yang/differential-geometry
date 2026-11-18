@@ -110,7 +110,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf
     fun w X Y => hder _ X Y
   obtain ⟨v, Q, φ, hv, -, hext, hφ, hm, hdeg, htr, hA, hAq, hweak, hvq, hextA, hconfA, hharmA,
       hbound⟩ :=
-    IsMorreyDisk.exists_ambient_window_bound_deg (E := EuclideanSpace ℝ (Fin 3)) hdim U G Gw
+    IsMorreyDisk.exists_ambient_window_bound (E := EuclideanSpace ℝ (Fin 3)) hdim U G Gw
       (t := t₀) (c := H.scalarShift) hsm hMor hloc' hderiv hR
   have hut : DiskWeakJordanTrace (γ t₀ ht₀) (ι.comp v) :=
     DiskWeakJordanTrace.map (φ := Subtype.val)

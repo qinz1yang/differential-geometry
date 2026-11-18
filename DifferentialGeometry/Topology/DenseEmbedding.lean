@@ -23,3 +23,14 @@ theorem IsDenseInducing.isOpen_range (hf : IsDenseInducing f) : IsOpen (range f)
 
 theorem IsDenseEmbedding.isOpenEmbedding (hf : IsDenseEmbedding f) : IsOpenEmbedding f :=
   ⟨hf.isEmbedding, hf.isDenseInducing.isOpen_range⟩
+
+namespace DifferentialGeometry.Topology
+
+theorem not_mem_open_of_disjoint_dense {A Z : Type*} [TopologicalSpace A] [TopologicalSpace Z]
+    {S : Set A} (hS : Dense S) {f : A → Z} (hf : Continuous f) {U : Set Z} (hU : IsOpen U)
+    (hd : Disjoint U (f '' S)) (a : A) : f a ∉ U := by
+  intro ha
+  obtain ⟨x, hxU, hxS⟩ := hS.inter_open_nonempty (f ⁻¹' U) (hU.preimage hf) ⟨a, ha⟩
+  exact Set.disjoint_left.mp hd hxU ⟨x, hxS, rfl⟩
+
+end DifferentialGeometry.Topology
