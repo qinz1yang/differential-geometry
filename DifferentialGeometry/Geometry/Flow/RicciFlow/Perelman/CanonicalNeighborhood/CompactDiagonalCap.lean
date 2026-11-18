@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardDiagonalCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExteriorBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapGluing
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalProjectiveSlice
 
 @[expose] public section
@@ -342,7 +342,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_projective_presentati
       (Phi.partialDiffeomorph i).source := hUB.trans (interior_subset.trans hBi)
   have hL0 : 0 ≤ L := (abs_nonneg p.2).trans hpL.le
   have hL1 : 0 < L + 1 := add_pos_of_nonneg_of_pos hL0 zero_lt_one
-  obtain ⟨e, heSlab, pr, hpr, D, hD, heG⟩ := Neck.exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
+  obtain ⟨e, heSlab, pr, hpr, D, hD, heG⟩ := DifferentialGeometry.Topology.ThreeManifold.exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
     d (Phi.partialDiffeomorph i) hL1 hsource G hG hGo
   have htransport (z : Neck.Cylinder) :
       cap'.tubeMap z = Phi.map i (d (cylinderDiagonalQuotientMap (z.1, L + z.2))) := by

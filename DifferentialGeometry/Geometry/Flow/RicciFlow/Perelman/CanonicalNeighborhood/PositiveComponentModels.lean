@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import DifferentialGeometry.Geometry.Neck.PositiveComponent
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -92,17 +93,6 @@ theorem hasPositiveSecLowerBound_roundMetricSphereThree :
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ :=
   ⟨1, one_pos, secLower_roundMetricSphereThree⟩
 
-noncomputable def realProjectiveThreePresentation :
-    ProjectivePresentation RealProjectiveThreeSpace :=
-  let D := realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 4))
-  { quotient := realProjectiveSpaceQuotientMap (E := EuclideanSpace ℝ (Fin 4))
-    smooth := D.contMDiff
-    onto := realProjectiveSpaceQuotientMap_surjective
-    fibers := fun a b => realProjectiveSpaceQuotientMap_eq_iff (x := a) (y := b)
-    local_diffeo := fun a => by
-      rw [← D.mfderivToContinuousLinearEquiv_coe (by simp) a]
-      exact (D.mfderivToContinuousLinearEquiv (by simp) a).bijective }
-
 noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
     (e : Diffeomorph (𝓡 3) ThreeSpaceModel D.Q M ∞) :
@@ -140,41 +130,4 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.non
 end DifferentialGeometry.Geometry.Neck
 
 end
-
-section
-set_option autoImplicit false
-
-noncomputable section
-
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.Manifold
-
-variable {Z M : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-
-def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M) :
-    ProjectivePresentation M where
-  quotient := e ∘ pr.quotient
-  smooth := e.contMDiff.comp pr.smooth
-  onto := e.surjective.comp pr.onto
-  fibers := fun a b => e.injective.eq_iff.trans (pr.fibers a b)
-  local_diffeo := by
-    intro a
-    rw [mfderiv_comp a (e.contMDiff.mdifferentiable (by simp) _)
-      (pr.smooth.mdifferentiable (by simp) a)]
-    exact (e.mfderivToContinuousLinearEquiv (by simp) (pr.quotient a)).bijective.comp (pr.local_diffeo a)
-
-@[simp] theorem ProjectivePresentation.map_quotient (pr : ProjectivePresentation Z)
-    (e : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M) (a : Sphere 3) :
-    (pr.map e).quotient a = e (pr.quotient a) := rfl
-
-end DifferentialGeometry.Geometry.Neck
-
-end
-
 end
