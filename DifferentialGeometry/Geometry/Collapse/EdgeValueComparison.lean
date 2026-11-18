@@ -70,19 +70,6 @@ theorem abs_edgeValueQuotient_sub_model_le {Δ μ τ h l d b r F G ρ : ℝ}
           exact abs_add_le _ _
     _ ≤ (2 * μ + 2 * τ + h + 20 * l) * Δ := by linarith
 
-theorem abs_edgeValueProfile_sub_le {Δ η G : ℝ} (hΔ : 0 < Δ) :
-    |Δ * edgeSublevelProfile (η / Δ) - Δ * edgeSublevelProfile (G / Δ)| ≤ 4 * |η - G|
- := by
-  have hp := lipschitzWith_edgeSublevelProfile.dist_le_mul (η / Δ) (G / Δ)
-  simp only [Real.dist_eq, NNReal.coe_ofNat] at hp
-  rw [← mul_sub, abs_mul, abs_of_pos hΔ]
-  have hd : |η / Δ - G / Δ| = |η - G| / Δ := by
-    rw [← sub_div, abs_div, abs_of_pos hΔ]
-  rw [hd] at hp
-  have hm := mul_le_mul_of_nonneg_left hp hΔ.le
-  have he : Δ * (4 * (|η - G| / Δ)) = 4 * |η - G| := by field_simp
-  exact hm.trans_eq he
-
 theorem eventually_edgeValueComparison
     {N : Type*} [metricN : MetricSpace N] {M : ℕ → Type*}
     [metricSequence : ∀ i, MetricSpace (M i)]
@@ -182,8 +169,17 @@ theorem eventually_edgeValueComparison
   have hηstrict : |F i (j i x) / ρ i (j i x) - G x| < Δ / 1000 := by
     have hb := mul_lt_mul_of_pos_right hbudget hΔ
     linarith only [hη, hb]
-  have hprofile := abs_edgeValueProfile_sub_le (η := F i (j i x) / ρ i (j i x))
-    (G := G x) hΔ
+  have hprofile : |Δ * edgeSublevelProfile ((F i (j i x) / ρ i (j i x)) / Δ) -
+      Δ * edgeSublevelProfile (G x / Δ)| ≤ 4 * |F i (j i x) / ρ i (j i x) - G x| := by
+    have hp := lipschitzWith_edgeSublevelProfile.dist_le_mul
+      ((F i (j i x) / ρ i (j i x)) / Δ) (G x / Δ)
+    simp only [Real.dist_eq, NNReal.coe_ofNat] at hp
+    rw [← mul_sub, abs_mul, abs_of_pos hΔ]
+    rw [← sub_div, abs_div, abs_of_pos hΔ] at hp
+    have hm := mul_le_mul_of_nonneg_left hp hΔ.le
+    have he : Δ * (4 * (|F i (j i x) / ρ i (j i x) - G x| / Δ)) =
+        4 * |F i (j i x) / ρ i (j i x) - G x| := by field_simp
+    exact hm.trans_eq he
   have hHstrict : |Δ * edgeSublevelProfile ((F i (j i x) / ρ i (j i x)) / Δ) -
       Δ * edgeSublevelProfile (G x / Δ)| < Δ / 100 := by
     linarith only [hprofile, hηstrict, hΔ]

@@ -10108,6 +10108,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelFormula
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelTensor
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
+public import DifferentialGeometry.Geometry.Coordinates.DiskPreimage
 public import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
 public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
 public import DifferentialGeometry.Geometry.Coordinates.Fields.LocalScalarRegularity

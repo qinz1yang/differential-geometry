@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
+public import DifferentialGeometry.Geometry.Coordinates.DiskPreimage
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 @[expose] public section
@@ -45,7 +45,7 @@ theorem circleFiber_local_model_circle (g : SmoothRiemannianMetric I M) (hEnorm 
       {x // f x = z}) := by
   intro f
   obtain ⟨hf, hsub, -, -, hfib, -⟩ :=
-    circleFiber_local_model g hEnorm hη hrank hlip hp h102 h2
+    diskPreimageMap_local_model g hEnorm hη hrank hlip hp h102 h2
   have hdim' : Module.finrank ℝ E = Module.finrank ℝ ℝ² + 1 := by
     rw [hdim, finrank_euclideanSpace_fin]
   exact OneManifold.nonempty_circle_diffeomorph_regularFiber f z hf (fun x _ => hsub x) hdim'

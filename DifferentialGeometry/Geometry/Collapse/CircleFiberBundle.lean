@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
+public import DifferentialGeometry.Geometry.Coordinates.DiskPreimage
 public import DifferentialGeometry.Topology.Manifold.Cutoff
 public import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
 
@@ -80,7 +80,7 @@ theorem fiberBundle_of_rank_two_coordinates (g : SmoothRiemannianMetric I M)
         (∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧
         (∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9) := by
   obtain ⟨h102, h2⟩ := circleFiberBundle_enclosures F hβ hres hclose
-  exact ⟨h102, h2, circleFiber_local_model g hEnorm hη hrank hlip hq h102 h2,
+  exact ⟨h102, h2, diskPreimageMap_local_model g hEnorm hη hrank hlip hq h102 h2,
     exists_contMDiff_cutoff_of_enclosure isOpen_ball hη (soul_isCompact_closedBall g hEnorm q 102)
       (closedBall_subset_ball (by norm_num))
       (fun x hx hx100 => ball_subset_closedBall (h102 x hx hx100)) (by norm_num) (by norm_num)

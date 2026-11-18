@@ -108,6 +108,18 @@ theorem torCentres_ncard_le (hR : 0 < R) (x : DifferentialGeometry.FlatTorus.Tor
   change (DifferentialGeometry.FlatTorus.torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 ^ 2 at h
   simpa only [pow_two] using h
 
+include hL0 hL1 in
+theorem torCentres_dist_ge (hR : 0 < R) {j j' : DifferentialGeometry.FlatTorus.Tor Λ} (hj : j ∈ DifferentialGeometry.FlatTorus.torCentres Λ R N)
+    (hj' : j' ∈ DifferentialGeometry.FlatTorus.torCentres Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
+  rcases hj with ⟨⟨a, b⟩, ⟨ha, hb⟩, hj⟩
+  rcases hj' with ⟨⟨a', b'⟩, ⟨ha', hb'⟩, hj'⟩
+  have hab : ¬ (a = a' ∧ b = b') := by
+    rintro ⟨rfl, rfl⟩
+    exact hne (hj.symm.trans hj')
+  rw [← hj, ← hj']
+  exact DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep
+    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1 ha hb ha' hb' hab
+
 end Count
 
 end DifferentialGeometry.FlatTorus

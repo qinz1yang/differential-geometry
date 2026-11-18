@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -72,7 +73,8 @@ theorem compactCarrier_curvatureScale_finite_lipschitz (W : DifferentialGeometry
   have hfin : ∀ p : W.Carrier, curvatureRadius g p ≠ ⊤ :=
     fun p htop => hneg ((curvatureRadius_eq_top_iff p).mp htop)
   obtain ⟨ρ, hρ, hfloor⟩ := exists_pos_le_curvatureRadius g
-  refine ⟨hfin, ⟨ρ, hρ, fun p => ?_⟩, abs_toReal_curvatureRadius_sub_le g hfin,
+  refine ⟨hfin, ⟨ρ, hρ, fun p => ?_⟩,
+    fun p q => by simpa only [one_mul] using abs_curvatureScale_sub_le g hfin zero_le_one p q,
     fun p => sectionalBoundedBelowAt_of_curvatureRadius_ne_top g (hfin p)⟩
   have h := ENNReal.toReal_mono (hfin p) (hfloor p)
   rwa [ENNReal.toReal_ofReal hρ.le] at h

@@ -424,7 +424,7 @@ theorem exists_circleChart_with_tests :
     linarith
   obtain ⟨h102, h2⟩ := circleFiberBundle_enclosures F hβsmall hres' hclose'
   obtain ⟨-, -, hprop, hsurj, hfib, htriv⟩ :=
-    circleFiber_local_model g hEnorm hη hrank hlip2 hq h102 h2
+    diskPreimageMap_local_model g hEnorm hη hrank hlip2 hq h102 h2
   refine ⟨{ center := q
             coord := η
             contMDiffOn_coord := hη

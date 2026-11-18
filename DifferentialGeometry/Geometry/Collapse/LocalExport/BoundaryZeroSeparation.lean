@@ -61,7 +61,7 @@ theorem BoundaryCollarWithProductOrSeparation.zeroBall_curvature_bounds
       _ ≤ ENNReal.ofReal (n * ρ) :=
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hVn.le hρ.le)
       _ < curvatureRadius g z := hscale
-  have hlower := sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin _ hxR v w
+  have hlower := Riemannian.sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin _ hxR v w
   have hκ : 1 / 8 ≤ (((curvatureRadius g z).toReal) ^ 2)⁻¹ := by
     nlinarith
   have hRp : 0 < (curvatureRadius g z).toReal :=

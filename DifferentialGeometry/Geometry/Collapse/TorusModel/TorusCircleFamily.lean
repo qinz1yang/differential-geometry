@@ -88,18 +88,6 @@ theorem torL2_le_half : Λ.L 2 ≤ R / 2 := by
   have h : R * β 2 ≤ R * (1 / 10 ^ 7) := mul_le_mul_of_nonneg_left hβ2s hR.le
   linarith
 
-include hL0 hL1 in
-theorem torCentres_dist_ge (hR : 0 < R) {j j' : DifferentialGeometry.FlatTorus.Tor Λ} (hj : j ∈ DifferentialGeometry.FlatTorus.torCentres Λ R N)
-    (hj' : j' ∈ DifferentialGeometry.FlatTorus.torCentres Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
-  rcases hj with ⟨⟨a, b⟩, ⟨ha, hb⟩, hj⟩
-  rcases hj' with ⟨⟨a', b'⟩, ⟨ha', hb'⟩, hj'⟩
-  have hab : ¬ (a = a' ∧ b = b') := by
-    rintro ⟨rfl, rfl⟩
-    exact hne (hj.symm.trans hj')
-  rw [← hj, ← hj']
-  exact DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep
-    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1 ha hb ha' hb' hab
-
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 in
 def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
     CircleFamily 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (fun _ => R) (fun _ => hR) β where
@@ -110,7 +98,7 @@ def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
     exact subset_univ _
   disjoint_centres := fun j hj j' hj' hne => by
     refine Set.disjoint_left.mpr fun x hx hx' => ?_
-    have h := torCentres_dist_ge Λ N hL0 hL1 hR hj hj' hne
+    have h := DifferentialGeometry.FlatTorus.torCentres_dist_ge Λ N hL0 hL1 hR hj hj' hne
     have h1 : dist x j < R / 3 := mem_ball.mp hx
     have h2 : dist x j' < R / 3 := mem_ball.mp hx'
     have h3 := dist_triangle_left j j' x

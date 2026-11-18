@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
+public import DifferentialGeometry.Geometry.Coordinates.DiskPreimage
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
 @[expose] public section
@@ -119,10 +119,10 @@ def CircleChart.ofLocalModel (g : SmoothRiemannianMetric I M) (hEnorm : IsMetric
   coord_center := hp
   enclosure := h102
   zero_enclosure := h2
-  isProperMap := (circleFiber_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.1
-  surjective := (circleFiber_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.2.1
-  fibres := (circleFiber_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.2.2.1
-  trivial := (circleFiber_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.2.2.2
+  isProperMap := (diskPreimageMap_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.1
+  surjective := (diskPreimageMap_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.2.1
+  fibres := (diskPreimageMap_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.2.2.1
+  trivial := (diskPreimageMap_local_model g hEnorm hη hrank hlip hp h102 h2).2.2.2.2.2
 
 theorem CircleChart.ofLocalModel_center (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {p : M} {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball p 200))
