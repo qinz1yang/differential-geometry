@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteEnd
+public import DifferentialGeometry.Geometry.Neck.PuncturedConeEnd
 public import DifferentialGeometry.Analysis.Asymptotics.RayProductBound
 import all Mathlib.Data.Nat.Find
 

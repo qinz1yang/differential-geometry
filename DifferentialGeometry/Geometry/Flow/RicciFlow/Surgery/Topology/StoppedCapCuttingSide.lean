@@ -7,7 +7,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreGeometry
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticSlabCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+public import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
 
 @[expose] public section
 

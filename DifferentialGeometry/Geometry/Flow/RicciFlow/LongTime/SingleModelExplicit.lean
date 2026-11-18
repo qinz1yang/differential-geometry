@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlphaCkErr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceInBall
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
 

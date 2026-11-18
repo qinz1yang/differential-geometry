@@ -7679,7 +7679,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannianApplica
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
@@ -7711,7 +7710,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlo
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadiusApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlowApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevelLipschitz
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
@@ -13236,7 +13234,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NoSheetCoincidence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NoTransverseEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NoTransverseTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NormStabilityRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressibleOffCountable
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PeripheralReduction
@@ -14366,7 +14363,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MappedTimeJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MemberOfDrift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCutCapPresentationInvariants
@@ -14839,7 +14835,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichoto
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyTwoSlabLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceEscapeLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceInBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceScalarBound
@@ -15524,7 +15519,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarPointSeparatingNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarPointSeparatingNeckFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FarSpatialNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornAnnulusCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornApproximatePair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornArmSubsequence
@@ -15772,7 +15766,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckOpenSubset
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckWitnessConversion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundComponentVolume
@@ -16895,18 +16888,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Appro
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.AncientCylindricalChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CompactComplementaryComponents
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.InjectivityRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckProductFactor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.PointedRay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCollarRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticQuarterBand
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticSlabCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.AllScales
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.BelowScaleVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
@@ -17871,7 +17858,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Back
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BallRecognition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthAnchorDistancePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthDepthExtensionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
@@ -18283,7 +18269,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEventOn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPull
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPullCompact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckC1Alignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
@@ -18392,7 +18377,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Spat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCollarFilling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegionComponentFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageComponentSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardCapCanonicalTransport
