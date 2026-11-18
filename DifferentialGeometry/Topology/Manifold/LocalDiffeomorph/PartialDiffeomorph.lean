@@ -201,4 +201,36 @@ theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       (hU.inter hV) (hne.mono (subset_inter hKU hKV)) (hUi.mono inter_subset_left)
   exact ⟨φ, hsrc.symm ▸ subset_inter hKU hKV, hφ⟩
 
+theorem isLocalDiffeomorphAt_of_partialDiffeomorph_comp_eq {E E' E'' H H' H'' X M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+    [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
+    [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace M] [ChartedSpace H' M]
+    [TopologicalSpace N] [ChartedSpace H'' N]
+    (map : M → N) (A : PartialDiffeomorph I J X M ∞)
+    (c : PartialDiffeomorph I K X N ∞) {p : X} (hpA : p ∈ A.source) (hpc : p ∈ c.source)
+    (heq : ∀ q ∈ A.source ∩ c.source, map (A q) = c q) :
+    IsLocalDiffeomorphAt J K ∞ map (A p) := by
+  have e : (A.symm.toPartialEquiv : M → X) (A.toPartialEquiv p) = p := A.left_inv hpA
+  have h1 : IsLocalDiffeomorphAt J I ∞ A.symm (A p) :=
+    A.symm.isLocalDiffeomorphAt _ _ _ (A.map_source hpA)
+  have h2 : IsLocalDiffeomorphAt I K ∞ c (A.symm (A p)) := by
+    rw [e]
+    exact c.isLocalDiffeomorphAt _ _ _ hpc
+  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (h1.comp _ _ h2)
+  have hopen : IsOpen (A.target ∩ A.symm ⁻¹' c.source) :=
+    A.toOpenPartialHomeomorph.isOpen_inter_preimage_symm c.open_source
+  have hmem : A p ∈ A.target ∩ A.symm ⁻¹' c.source := by
+    refine ⟨A.map_source hpA, ?_⟩
+    change (A.symm.toPartialEquiv : M → X) (A.toPartialEquiv p) ∈ c.source
+    rw [e]
+    exact hpc
+  filter_upwards [hopen.mem_nhds hmem] with y hy
+  have e' : (A.toPartialEquiv : X → M) (A.symm.toPartialEquiv y) = y := A.right_inv hy.1
+  have h := heq (A.symm y) ⟨A.map_target hy.1, hy.2⟩
+  change map ((A.toPartialEquiv : X → M) (A.symm.toPartialEquiv y)) = _ at h
+  rw [e'] at h
+  exact h
+
 end DifferentialGeometry

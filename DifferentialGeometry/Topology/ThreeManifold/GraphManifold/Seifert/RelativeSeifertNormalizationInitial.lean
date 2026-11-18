@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBranch
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMixedRefinement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -62,7 +63,7 @@ theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u
       exact hδi i hi
     · simp only [δ', hi, dite_false]
       exact one_pos
-  obtain ⟨m, hm, hmle⟩ := Wiring.exists_pos_le_of_finite δ' hδ'
+  obtain ⟨m, hm, hmle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δ' hδ'
   let δ : ℝ := min m 1
   have hδ : 0 < δ := lt_min hm one_pos
   have hδ1 : δ ≤ 1 := min_le_right _ _

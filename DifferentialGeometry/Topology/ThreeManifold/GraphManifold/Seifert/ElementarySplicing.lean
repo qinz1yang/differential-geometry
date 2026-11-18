@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ theorem exists_pieceRefinement_of_components (G : RawGraphPresentation W)
       Nonempty (((G.toTorusPresentation.reparam fun _ => Diffeomorph.refl torusModel Torus ∞).shrink
         hδ hδ1).PieceRefinement) := by
   choose δ₀ hδ₀ hR using h
-  obtain ⟨m, hm, hmle⟩ := exists_pos_le_of_finite δ₀ hδ₀
+  obtain ⟨m, hm, hmle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δ₀ hδ₀
   exact ⟨min m 1, lt_min hm one_pos, min_le_right _ _,
     ⟨TorusPresentation.PieceRefinement.ofComponents _ fun i =>
       (hR i (min m 1) (lt_min hm one_pos) (min_le_right _ _)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.Connected.ClosedCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationPorts
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -327,7 +328,7 @@ theorem exists_rawFaces {W : CompactCarrier.{u}} (T : TorusPresentation W)
                   (∀ j, G.pairing.matching (e (.inl j)) = T.pairing.matching j) ∧
                   (∀ i j, G.pairing.matching (e (.inr ⟨i, j⟩)) = (R i).pairing.matching j) := by
   choose port ψ ε hε Φ hΦ hzero hagree using fun i => exists_rawFacesLocalData T i (R i)
-  obtain ⟨m, hm, hmle⟩ := Wiring.exists_pos_le_of_finite ε hε
+  obtain ⟨m, hm, hmle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite ε hε
   let δ := min m 1
   have hδ : 0 < δ := lt_min hm one_pos
   have hδ1 : δ ≤ 1 := min_le_right m 1

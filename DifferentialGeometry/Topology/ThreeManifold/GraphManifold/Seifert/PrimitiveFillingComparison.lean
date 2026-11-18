@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalencePieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingGerms
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 @[expose] public section
 
@@ -175,7 +176,7 @@ theorem exists_primitiveFillingComparison_of_mappingClassLinear
     exact SolidTorusPiece.exists_comparison_germ_of_mappingClassLinear hT (B.solid m)
       (B'.solid m) _ (B.correction_preserves_meridian B' ψ hslope m)
   choose δ hδ f hf using hext
-  obtain ⟨ε, hε, hbounds⟩ := exists_primitiveFilling_common_width δ₀ δ hδ₀ hδ
+  obtain ⟨ε, hε, hbounds⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_one_and_le_of_finite δ₀ δ hδ₀ hδ
   have hε₀ : ε ≤ δ₀ := hbounds.2.1
   have hεm : ∀ m, ε ≤ δ m := hbounds.2.2
   have hε1 : ε ≤ 1 := hε₀.trans hδ₀1
@@ -258,7 +259,7 @@ theorem exists_primitiveFillingComparison_of_linearCorrection
     rw [← hlinear m] at hf
     exact hf
   choose δ hδ f hf using hext
-  obtain ⟨ε, hε, hbounds⟩ := exists_primitiveFilling_common_width δ₀ δ hδ₀ hδ
+  obtain ⟨ε, hε, hbounds⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_one_and_le_of_finite δ₀ δ hδ₀ hδ
   have hε₀ : ε ≤ δ₀ := hbounds.2.1
   have hεm : ∀ m, ε ≤ δ m := hbounds.2.2
   have hε1 : ε ≤ 1 := hε₀.trans hδ₀1

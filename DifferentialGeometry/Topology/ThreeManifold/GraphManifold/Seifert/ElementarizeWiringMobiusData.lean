@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 @[expose] public section
 
@@ -340,9 +341,9 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
     fun s q => by
       have h := hKb s q
       rwa [DifferentialGeometry.mfderiv_subtypeVal_comp (K s) q] at h
-  obtain ⟨mP, hmP, hmPle⟩ := exists_pos_le_of_finite δP hδP
-  obtain ⟨mM, hmM, hmMle⟩ := exists_pos_le_of_finite δM hδM
-  obtain ⟨mK, hmK, hmKle⟩ := exists_pos_le_of_finite δK hδK
+  obtain ⟨mP, hmP, hmPle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δP hδP
+  obtain ⟨mM, hmM, hmMle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δM hδM
+  obtain ⟨mK, hmK, hmKle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δK hδK
   set δ₀ := min (min (1 / 16) (D.level 0 / 10)) (min (min mP mM) mK) with hδ₀
   have hδP' : ∀ j, δ₀ ≤ δP j := fun j =>
     ((min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _))).trans (hmPle j)

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusSystem
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringRefinement
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -530,7 +531,7 @@ theorem external_local (e : T.OwnedSide i) (t : Torus) :
   have hca : ∀ q ∈ halfCollarSource, (c q).val =
       ((T.reparam fun _ => Diffeomorph.refl torusModel Torus ∞).shrink hδ hδ1).sideCollar
         e.val q := fun q hq => TorusPresentation.pieceCollar_apply _ _ _ hq
-  refine isLocalDiffeomorphAt_of_comp_eq (collarPieceMap (D.level 0) (Wd.K e))
+  refine DifferentialGeometry.isLocalDiffeomorphAt_of_partialDiffeomorph_comp_eq (collarPieceMap (D.level 0) (Wd.K e))
     (trivCollar (S := (planarBase.{u} 2 (Or.inl rfl)).surface)
       (((planarBase.{u} 2 (Or.inl rfl)).shrink (WiringData.eta_pos_of D hδ)
         (Wd.eta_le hδ0)).collar 0)

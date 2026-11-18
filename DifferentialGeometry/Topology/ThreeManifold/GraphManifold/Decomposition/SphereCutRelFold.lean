@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -88,7 +89,7 @@ theorem isLocalDiffeomorphAt_capFold {x : X.Q.Carrier} (hx : x ∈ X.capCompleme
       have hsrcE : (t, halfZero) ∈ (E.collar (Fin.cast X.hn i)).source := by
         rw [E.source_eq]
         exact zero_mem_halfCollarSource t
-      have h := DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.isLocalDiffeomorphAt_of_comp_eq X.capFold
+      have h := DifferentialGeometry.isLocalDiffeomorphAt_of_partialDiffeomorph_comp_eq X.capFold
         (X.capping.retained.collar i) (E.collar (Fin.cast X.hn i)) hsrc hsrcE (by
           rintro q ⟨hq, -⟩
           rw [X.capping.retained.source_eq] at hq

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
@@ -227,7 +228,7 @@ theorem ballVolume_eq_of_isometricOn [CompactSpace N] [J.Boundaryless]
     (fun x hx v => (hmetric x (hball hx) v v).symm)
   unfold ballVolume
   rw [← himage]
-  exact (riemannianVolumeMeasure_image_eq_of_isometricOn h g Φ hmetric
+  exact (Integral.Measure.riemannianVolumeMeasure_image_eq_of_isometricOn h g Φ hmetric
     (isOpen_lt (continuous_riemannianEDist h p) continuous_const) hball).symm
 
 end Isometric
@@ -255,9 +256,16 @@ theorem ballVolume_pos_of_pos [SigmaCompactSpace N] (h : SmoothRiemannianMetric 
   exact (isOpen_lt (continuous_riemannianEDist h p) continuous_const).measure_pos
     (Integral.Measure.riemannianVolumeMeasure I N h) ⟨p, hp⟩
 
-theorem ballVolume_mono (h : SmoothRiemannianMetric I N) (p : N) {r r' : ℝ} (hrr' : r ≤ r') :
-    ballVolume h p r ≤ ballVolume h p r' :=
-  measure_mono (riemannianBallOf_mono h p hrr')
+theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (p : M) {a ρ : ℝ} (h : a ≤ ρ) :
+    ballVolume g p a ≤ ballVolume g p ρ := by
+  apply MeasureTheory.measure_mono
+  intro q hq
+  exact lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h)
 
 end Compact
 

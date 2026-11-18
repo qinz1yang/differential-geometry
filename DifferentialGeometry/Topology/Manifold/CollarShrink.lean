@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -71,7 +72,7 @@ theorem exists_shrink_half_collars_avoiding_compact {E : Type*} [NormedAddCommGr
       ∀ i p, p ∈ halfCollarSource → shrinkHalfCollar hδ (c i) p ∉ K := by
   choose ε hε hav using fun i => fibreCollar_avoid_width (c i) (hc i) (hb i) hK hKI
   obtain ⟨m, hm, hme⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.exists_pos_le_of_finite ε hε
+    DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite ε hε
   let δ := min m 1
   have hδ : 0 < δ := lt_min hm one_pos
   have hδ1 : δ ≤ 1 := min_le_right _ _

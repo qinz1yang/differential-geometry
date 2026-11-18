@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
 
 @[expose] public section
@@ -23,18 +24,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [CompleteSpace E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M) (p : M) {a ρ : ℝ} (h : a ≤ ρ) :
-    Geometry.Collapse.ballVolume g p a ≤ Geometry.Collapse.ballVolume g p ρ := by
-  have hComplete_keep : CompleteSpace E := ‹CompleteSpace E›
-  apply MeasureTheory.measure_mono
-  intro q hq
-  exact lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal h)
 
 theorem LateCutFamily.thin_collapse {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {slices : ℕ → RegularSlice F.observation}
@@ -111,7 +100,7 @@ theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨-, hva, -⟩ := LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L j c i p a ha hraD
   have hlow : ENNReal.ofReal (v * a ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p a := by
     rw [hva]; exact hseedvol
-  have hmono := ballVolume_mono (L.metric j c i) p harρ
+  have hmono := Geometry.Collapse.ballVolume_mono (L.metric j c i) p harρ
   have hchain := hlow.trans (hmono.trans hupper)
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at hchain
   exact trigger_numeric hv ha hw'pos hw₁ hw'₁ hρpos hρ5 hchain
