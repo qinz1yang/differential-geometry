@@ -32,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
 
-private theorem _root_.SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
+private theorem SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
     IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun y : Sphere 2 => nk.map (y,t)) := by
   have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isSmoothEmbedding_slice
@@ -41,7 +41,7 @@ private theorem _root_.SpatialNeck.slice_isSmoothEmbedding (nk : SpatialNeck g e
   exact (fun (_ : T2Space M) => h) inferInstance
 
 omit [T2Space M] in
-private theorem _root_.SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
+private theorem SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-eps⁻¹) eps⁻¹) :
     ∃ c : SmoothTwoSidedCollar SphereModel ThreeSpaceModel (fun y : Sphere 2 => nk.map (y,t)),
       c.radius < 1 ∧ ∀ q : Sphere 2 × symmetricOpenInterval c.radius,

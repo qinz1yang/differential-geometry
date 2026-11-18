@@ -16,6 +16,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 public import DifferentialGeometry.Topology.Manifold.SliceEmbedding
 public import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
 public import DifferentialGeometry.Geometry.Neck.SphericalBarrier
+import all DifferentialGeometry.Geometry.Neck.SphericalBarrier
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
