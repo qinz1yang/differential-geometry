@@ -160,7 +160,7 @@ theorem exists_tracedKappa_le
       exact hball
     have h := hn x hx' v hvt hv' tr (Real.sqrt (R n) * r'') (mul_pos (hsR n) hr0) hϱ hball'
     have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-    exact (Geometry.Collapse.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+    exact (Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 theorem exists_tracedKappa_of_kseq
     (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,

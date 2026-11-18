@@ -132,7 +132,7 @@ theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
   have hO := (RetainedCoreHistory.le_ballVolume_castRescale_iff hc).mp hb
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have e3 : Real.sqrt Ro * (ϱ / Real.sqrt Ro) = ϱ := mul_div_cancel₀ ϱ hsRo.ne'
-  have h := (le_ballVolume_scaleMetric_iff hdim Ro hRo
+  have h := (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hdim Ro hRo
     (g := K.toHistory.stageMetric (K.toHistory.activeStage v) v) (w := κ)
     (t := ϱ / Real.sqrt Ro)).mpr hO
   rwa [e3] at h

@@ -250,8 +250,8 @@ theorem spatialNeck_ball_volume_lt {M : Type*} [TopologicalSpace M]
   have hρpos : 0 < ρ := by positivity
   have hsρ : Real.sqrt Q * ρ = 30 := by rw [hρ]; field_simp
   have hdimM : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hscale := ballVolume_scaleMetric hdimM Q nk.Q_pos g p ρ
-  rw [hsρ] at hscale
+  have hscale := DifferentialGeometry.Geometry.Riemannian.ballVolume_scaleMetric_finrank Q nk.Q_pos g p ρ
+  rw [hdimM, hsρ] at hscale
   have hepspos := nk.eps_pos
   have hinv : (100 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) hepspos]; linarith

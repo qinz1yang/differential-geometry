@@ -46,7 +46,7 @@ theorem eventually_riemannianBall_volume_ge_of_parabolic_rm_control {H : ℕ →
   have hr : r₀ = Real.sqrt (R n) * (r₀ / Real.sqrt (R n)) := (mul_div_cancel₀ _ hsR.ne').symm
   rw [hr] at h
   have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-  exact (Geometry.Collapse.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+  exact (Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 theorem hseed_of_tracedKappa {Hs : ℕ → ObservedHistory.{u}}
     {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon} {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier}

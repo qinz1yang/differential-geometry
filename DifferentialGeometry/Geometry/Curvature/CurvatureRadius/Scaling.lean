@@ -31,31 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [CompleteSpace E] in
-theorem ballVolume_scaleMetric (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
-    (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
-    ballVolume (scaleMetric c hc g) p (Real.sqrt c * r) =
-      ENNReal.ofReal (Real.sqrt c) ^ 3 * ballVolume g p r := by
-  rw [DifferentialGeometry.Geometry.Riemannian.ballVolume_scaleMetric_finrank, hdim]
-
-private theorem ofReal_mul_sqrt_mul_pow_three (c : ℝ) (hc : 0 < c) (w t : ℝ) :
-    ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) =
-      ENNReal.ofReal (Real.sqrt c) ^ 3 * ENNReal.ofReal (w * t ^ 3) := by
-  rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg c), ← ENNReal.ofReal_mul (by positivity)]
-  congr 1
-  ring
-
-omit [CompleteSpace E] in
-theorem le_ballVolume_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {p : M} {w t : ℝ} :
-    ENNReal.ofReal (w * (Real.sqrt c * t) ^ 3) ≤
-        ballVolume (scaleMetric c hc g) p (Real.sqrt c * t) ↔
-      ENNReal.ofReal (w * t ^ 3) ≤ ballVolume g p t := by
-  rw [ballVolume_scaleMetric hdim, ofReal_mul_sqrt_mul_pow_three c hc]
-  exact ENNReal.mul_le_mul_iff_right
-    (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne')
-    (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-
 private theorem forall_pos_iff_of_mul {s : ℝ} (hs : 0 < s) {P Q : ℝ → Prop}
     (h : ∀ t : ℝ, 0 < t → (P (s * t) ↔ Q t)) :
     (∀ r : ℝ, 0 < r → P r) ↔ ∀ t : ℝ, 0 < t → Q t := by

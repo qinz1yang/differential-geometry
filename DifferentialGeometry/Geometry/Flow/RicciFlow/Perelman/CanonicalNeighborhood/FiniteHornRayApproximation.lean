@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornApproximatePair
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornApproximatePair
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
 public import DifferentialGeometry.Geometry.Geodesic.Completion
 
 @[expose] public section
@@ -168,7 +169,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_appr
   classical
   intro outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ :=
-    Geometry.Neck.FiniteHorn.finiteHorn_approximate_pair_of_endRay_dist_lt_sum g H hsave outer
+    Geometry.Neck.FiniteHorn.approximate_pair_of_endRay_dist_lt_sum g H hsave outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo hia hib hid
   let ray : Fin 2 → Geometry.EndRay H.endpoint := ![a, b]

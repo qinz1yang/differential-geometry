@@ -42,7 +42,7 @@ theorem le_ballVolume_castRescale_iff {H : RetainedCoreHistory.{u}}
     rw [Real.sqrt_inv, div_eq_mul_inv, mul_comm]
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hradius]
-  refine (le_ballVolume_scaleMetric_iff hdim c⁻¹ (inv_pos.mpr hc)
+  refine (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hdim c⁻¹ (inv_pos.mpr hc)
     (g := H.toHistory.stageMetric
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc v)) v)
     (p := H.castRescale hc v p) (w := κ) (t := r)).trans ?_

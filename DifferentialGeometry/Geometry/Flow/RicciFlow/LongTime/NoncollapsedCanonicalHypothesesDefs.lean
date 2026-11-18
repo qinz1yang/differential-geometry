@@ -199,7 +199,7 @@ def ofTracedKappa (N : CanonicalCurvatureHypotheses H) {κ : ℝ} (hκ : 0 < κ)
       linarith
     have h := hn x hx v hvt hv tr (ϱ / Real.sqrt (R n)) (div_pos hϱ0 hsR) hr hball
     have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-    have hconv := (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).2 h
+    have hconv := (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).2 h
     rwa [mul_div_cancel₀ _ hsR.ne'] at hconv
 
 end NoncollapsedCanonicalHypotheses

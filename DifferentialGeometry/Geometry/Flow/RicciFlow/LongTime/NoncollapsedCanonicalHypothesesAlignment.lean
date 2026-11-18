@@ -68,7 +68,7 @@ theorem exists_tracedKappa (d : NoncollapsedCanonicalHypotheses H t y R hR) :
       exact hball
     have h := hn x hx' v hvt hv' tr (Real.sqrt (R n) * r'') (mul_pos (hsR n) hr0) hϱ hball'
     have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-    exact (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+    exact (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 theorem eventually_localKappa_base (d : NoncollapsedCanonicalHypotheses H t y R hR) (A : ℝ) :
     ∀ᶠ n in atTop,
@@ -98,7 +98,7 @@ theorem eventually_localKappa_base (d : NoncollapsedCanonicalHypotheses H t y R 
     (Real.sqrt (R n) * ρ') (mul_pos hsR hρ0) hϱ hball'
   rw [hpt] at h
   have hfin : Module.finrank ℝ ThreeSpace = 3 := by simp
-  exact (le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
+  exact (DifferentialGeometry.Geometry.Riemannian.le_ballVolume_scaleMetric_iff hfin (R n) (hR n)).1 h
 
 end NoncollapsedCanonicalHypotheses
 

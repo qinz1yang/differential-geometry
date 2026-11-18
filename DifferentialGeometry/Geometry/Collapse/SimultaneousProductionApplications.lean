@@ -87,8 +87,8 @@ theorem normalizedCenterMetric_noncollapse (g : SmoothRiemannianMetric I M)
   have hs : sqrt ((ρ ^ 2)⁻¹) = ρ⁻¹ := by
     rw [sqrt_inv, sqrt_sq_eq_abs, abs_of_pos hρ]
   have he : sqrt ((ρ ^ 2)⁻¹) * ρ = 1 := by rw [hs, inv_mul_cancel₀ hρ.ne']
-  have hv := ballVolume_scaleMetric hdim (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
-  rw [he] at hv
+  have hv := ballVolume_scaleMetric_finrank (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
+  rw [hdim, he] at hv
   have hid : (ballVolume (normalizedCenterMetric g ρ hρ) p 1).toReal =
       (ballVolume g p ρ).toReal / ρ ^ 3 := by
     unfold normalizedCenterMetric
@@ -125,8 +125,8 @@ theorem normalizedCenterMetric_joint_data (g : SmoothRiemannianMetric I M)
   have hs : sqrt ((ρ ^ 2)⁻¹) = ρ⁻¹ := by
     rw [sqrt_inv, sqrt_sq_eq_abs, abs_of_pos hρ]
   have he : sqrt ((ρ ^ 2)⁻¹) * ρ = 1 := by rw [hs, inv_mul_cancel₀ hρ.ne']
-  have hv := ballVolume_scaleMetric hdim (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
-  rw [he] at hv
+  have hv := ballVolume_scaleMetric_finrank (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
+  rw [hdim, he] at hv
   have hvolnorm : (ballVolume (normalizedCenterMetric g ρ hρ) p 1).toReal =
       (ballVolume g p ρ).toReal / ρ ^ 3 := by
     unfold normalizedCenterMetric

@@ -107,8 +107,8 @@ theorem hcore :
     exact ENNReal.ofReal_le_ofReal hback
   · have hsqrt' : Real.sqrt (r⁻¹ ^ 2) * (r * s) = s := by
       rw [← mul_assoc, hsqrt, one_mul]
-    have hscale := ballVolume_scaleMetric hdim (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) gU y (r * s)
-    rw [hsqrt', Real.sqrt_sq (inv_pos.mpr hr).le] at hscale
+    have hscale := ballVolume_scaleMetric_finrank (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) gU y (r * s)
+    rw [hdim, hsqrt', Real.sqrt_sq (inv_pos.mpr hr).le] at hscale
     have hback : ENNReal.ofReal ((1 - ε) * modelVolume (-(r ^ 2)⁻¹) 3 (r * s)) ≤
         ballVolume gU y (r * s) := by
       apply (ENNReal.mul_le_mul_iff_right
