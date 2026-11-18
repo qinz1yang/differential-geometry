@@ -86,7 +86,7 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
   have hY := hasDerivAt_sphSideTwo_sphCirc hs hv2
   have hsw : HasDerivAt (fun t => σ.sphLensSwitch β β' (sphCirc σ.vertexTwo z t))
       (deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re) 0 := by
-    have h := (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexTwo z 0))).comp
+    have h := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv β β' (σ.sphSideTwo (sphCirc σ.vertexTwo z 0))).comp
       (0 : ℝ) hY
     rw [sphCirc_zero hv2'] at h
     exact h
@@ -137,12 +137,12 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
       (1 - σ.sphLensSwitch β β' z) * d₂) + (sw' * σ.sphAngleZeroAtTwo z +
         σ.sphLensSwitch β β' z * d₀)) := by
     have hb : 0 < (1 - σ.sphLensSwitch β β' z) * d₂ + σ.sphLensSwitch β β' z * d₀ :=
-      convex_comb_pos hs0 hs1 hd₂ hd₀
+      Analysis.Real.convex_comb_pos hs0 hs1 hd₂ hd₀
     have hx : 0 ≤ sw' * (σ.sphAngleZeroAtTwo z - σ.sphAngleTwoAtTwo z) :=
       mul_nonneg hsw' (by linarith)
     have hin : 0 < ((0 - sw') * σ.sphAngleTwoAtTwo z + (1 - σ.sphLensSwitch β β' z) * d₂) +
         (sw' * σ.sphAngleZeroAtTwo z + σ.sphLensSwitch β β' z * d₀) := by nlinarith
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
     linarith
   exact ⟨_, hD, hΘγ⟩
 

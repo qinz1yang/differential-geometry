@@ -57,6 +57,10 @@ theorem hasDerivAt_timeCutoff (a b t : ℝ) :
   simpa only [timeCutoff, timeCutoffDeriv, div_eq_mul_inv, one_mul] using!
     houter.comp t hinner
 
+theorem hasDerivAt_timeCutoff_deriv (a b t : ℝ) :
+    HasDerivAt (timeCutoff a b) (deriv (timeCutoff a b) t) t :=
+  ((contDiff_timeCutoff a b).differentiable (by simp) t).hasDerivAt
+
 theorem contDiff_backwardTimeCutoff (a b : ℝ) :
     ContDiff ℝ ∞ (backwardTimeCutoff a b) :=
   contDiff_const.sub (contDiff_timeCutoff a b)

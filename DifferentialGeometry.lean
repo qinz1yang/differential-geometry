@@ -4209,6 +4209,7 @@ public import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
+public import DifferentialGeometry.Analysis.Real.Convex
 public import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
 public import DifferentialGeometry.Analysis.Real.EscapeRadius
 public import DifferentialGeometry.Analysis.Real.FiniteMin

@@ -147,7 +147,7 @@ private theorem affineProfileMix_pos {P₀ P₁ : ℝ → ℝ} {b : ℝ} (hb : b
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s)
     (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s) :
     ∀ s, 0 ≤ s → s ≤ 1 → 0 < (1 - b) * P₀ s + b * P₁ s := fun s hs hs' =>
-  Topology.ThreeManifold.Seifert.convex_comb_pos hb.1 hb.2 (hP₀pos s hs hs') (hP₁pos s hs hs')
+  DifferentialGeometry.Analysis.Real.convex_comb_pos hb.1 hb.2 (hP₀pos s hs hs') (hP₁pos s hs hs')
 
 private theorem affineProfileMix_deriv_pos {P₀ P₁ : ℝ → ℝ} {b : ℝ} (hb : b ∈ Icc 0 1)
     (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁)
@@ -171,7 +171,7 @@ private theorem affineProfileMix_deriv_pos {P₀ P₁ : ℝ → ℝ} {b : ℝ} (
         b * deriv (fun r : ℝ => r * P₁ (r ^ 2)) r) r :=
     (hd0.const_mul (1 - b)).add (hd1.const_mul b)
   rw [e, hsum.deriv]
-  exact Topology.ThreeManifold.Seifert.convex_comb_pos hb.1 hb.2 (hP₀mono r hr hr') (hP₁mono r hr hr')
+  exact DifferentialGeometry.Analysis.Real.convex_comb_pos hb.1 hb.2 (hP₀mono r hr hr') (hP₁mono r hr hr')
 
 private theorem contDiff_radialProfileCylinder
     (rot : ℝ → E₂ ≃ₗᵢ[ℝ] E₂)

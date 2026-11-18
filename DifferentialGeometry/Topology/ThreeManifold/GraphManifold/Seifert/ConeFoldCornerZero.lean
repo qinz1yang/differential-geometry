@@ -656,7 +656,7 @@ theorem exists_hasDerivAt_angleHole (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < 
       funext fun t => horoX_horoCurve hz.1 t
     rw [e]
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add (horoX z)
-  have hν := (hasDerivAt_coneStep a b (horoX (horoCurve z 0))).comp (0 : ℝ) hX
+  have hν := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b (horoX (horoCurve z 0))).comp (0 : ℝ) hX
   have h := (hν.mul h₀).add (((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hν).mul h₂)
   refine ⟨_, ?_, h⟩
   simp only [Function.comp_apply, horoCurve_zero, Pi.sub_apply, mul_one]

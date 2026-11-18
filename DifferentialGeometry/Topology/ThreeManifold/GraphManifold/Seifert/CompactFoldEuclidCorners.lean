@@ -30,14 +30,14 @@ theorem innerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hr₀ : r₀ < 1) (hd : 0 
     unfold Geometry.Euclidean.EuclidShape.profileSlope
     nlinarith
   have hp : 0 < d ^ p / 2 := by positivity
-  have := convex_comb_pos hτ0 hτ1 hp hR
+  have := Analysis.Real.convex_comb_pos hτ0 hτ1 hp hR
   unfold innerRadial
   linarith [show (1 - timeCutoff a b d) * d ^ p / 2 = (1 - timeCutoff a b d) * (d ^ p / 2) by ring]
 
 theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ} (hab : a < b)
     (hb : b ≤ 1) (hr₀ : r₀ < 1) (hd : 0 < d) :
     ∃ S' : ℝ, 0 < S' ∧ HasDerivAt (innerRadial p a b r₀) S' d := by
-  have hτ := hasDerivAt_coneStep a b d
+  have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b d
   have h := (((hasDerivAt_const d (1 : ℝ)).sub hτ).mul ((hasDerivAt_pow p d).div_const 2)).add
     (hτ.mul ((hasDerivAt_const d (3 / 2 : ℝ)).add
       (((hasDerivAt_id' d).sub_const r₀).const_mul Geometry.Euclidean.EuclidShape.profileSlope)))
@@ -66,7 +66,7 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
     · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hdb, zero_mul]
   have h2 : 0 < (p : ℝ) * d ^ (p - 1) / 2 := by positivity
   have h3 : (0 : ℝ) < Geometry.Euclidean.EuclidShape.profileSlope := by unfold Geometry.Euclidean.EuclidShape.profileSlope; norm_num
-  have := convex_comb_pos hτ0 hτ1 h2 h3
+  have := Analysis.Real.convex_comb_pos hτ0 hτ1 h2 h3
   linarith
 
 def outerRadial (p : ℕ) (a b r₀ d : ℝ) : ℝ :=
@@ -82,7 +82,7 @@ theorem outerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hb : b ≤ 1
   · have hτ0 := coneStep_nonneg a b d
     have hτ1 := coneStep_le_one a b d
     have hd1 : d ^ p ≤ 1 := pow_le_one₀ hd0 (by linarith)
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < 7 / 2 - d ^ p / 2) hR
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < 7 / 2 - d ^ p / 2) hR
     unfold outerRadial
     linarith
   · unfold outerRadial
@@ -92,7 +92,7 @@ theorem outerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hb : b ≤ 1
 theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ} (hab : a < b)
     (hb : b ≤ 1 / 5) (hr₀ : r₀ < 1) (hd : 0 < d) :
     ∃ S' : ℝ, S' < 0 ∧ HasDerivAt (outerRadial p a b r₀) S' d := by
-  have hτ := hasDerivAt_coneStep a b d
+  have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b d
   have h := (((hasDerivAt_const d (1 : ℝ)).sub hτ).mul ((hasDerivAt_const d (7 / 2 : ℝ)).sub
     ((hasDerivAt_pow p d).div_const 2))).add (hτ.mul ((hasDerivAt_const d (3 : ℝ)).sub
       (((hasDerivAt_id' d).sub_const r₀).const_mul Geometry.Euclidean.EuclidShape.profileSlope)))
@@ -120,7 +120,7 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
     · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hab hdb, zero_mul]
   have h2 : 0 < (p : ℝ) * d ^ (p - 1) / 2 := by positivity
   have h3 : (0 : ℝ) < Geometry.Euclidean.EuclidShape.profileSlope := by unfold Geometry.Euclidean.EuclidShape.profileSlope; norm_num
-  have := convex_comb_pos hτ0 hτ1 h2 h3
+  have := Analysis.Real.convex_comb_pos hτ0 hτ1 h2 h3
   linarith
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -209,7 +209,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_le
       (deriv (timeCutoff β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)) 0 := by
   have hW := σ.hasDerivAt_wallSide_two_curve (hasDerivAt_circ σ.vertexOne z)
   rw [σ.wall_deriv_one_two z] at hW
-  have h := (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexOne z 0))).comp (0 : ℝ) hW
+  have h := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv β β' (σ.wallSide 2 (circ σ.vertexOne z 0))).comp (0 : ℝ) hW
   rw [circ_zero] at h
   exact h
 
@@ -264,13 +264,13 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
       σ.lensSwitch β β' z * d₁) + ((0 - sw') * σ.angleTwoAtOne z +
         (1 - σ.lensSwitch β β' z) * d₂)) := by
     have hb : 0 < σ.lensSwitch β β' z * d₁ + (1 - σ.lensSwitch β β' z) * d₂ := by
-      have := convex_comb_pos hs0 hs1 hd₂ hd₁
+      have := Analysis.Real.convex_comb_pos hs0 hs1 hd₂ hd₁
       linarith
     have hx : 0 ≤ sw' * (σ.angleOneAtOne z - σ.angleTwoAtOne z) :=
       mul_nonneg_of_nonpos_of_nonpos hsw' (by linarith)
     have hin : 0 < (sw' * σ.angleOneAtOne z + σ.lensSwitch β β' z * d₁) +
         ((0 - sw') * σ.angleTwoAtOne z + (1 - σ.lensSwitch β β' z) * d₂) := by nlinarith
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₁ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₁ * 1) hin
     linarith
   exact ⟨_, hD, hΘγ⟩
 
@@ -439,7 +439,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_le
       (deriv (timeCutoff β β') (σ.wallSide 2 z) * (σ.rotTwo z).re) 0 := by
   have hW := σ.hasDerivAt_wallSide_two_curve (hasDerivAt_circ σ.vertexTwo z)
   rw [σ.wall_deriv_two_two z] at hW
-  have h := (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexTwo z 0))).comp (0 : ℝ) hW
+  have h := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv β β' (σ.wallSide 2 (circ σ.vertexTwo z 0))).comp (0 : ℝ) hW
   rw [circ_zero] at h
   exact h
 
@@ -489,13 +489,13 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
       (1 - σ.lensSwitch β β' z) * d₂) + (sw' * σ.angleZeroAtTwo z +
         σ.lensSwitch β β' z * d₀)) := by
     have hb : 0 < (1 - σ.lensSwitch β β' z) * d₂ + σ.lensSwitch β β' z * d₀ := by
-      have := convex_comb_pos hs0 hs1 hd₂ hd₀
+      have := Analysis.Real.convex_comb_pos hs0 hs1 hd₂ hd₀
       linarith
     have hx : 0 ≤ sw' * (σ.angleZeroAtTwo z - σ.angleTwoAtTwo z) :=
       mul_nonneg hsw' (by linarith)
     have hin : 0 < ((0 - sw') * σ.angleTwoAtTwo z + (1 - σ.lensSwitch β β' z) * d₂) +
         (sw' * σ.angleZeroAtTwo z + σ.lensSwitch β β' z * d₀) := by nlinarith
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
     linarith
   exact ⟨_, hD, hΘγ⟩
 
@@ -678,7 +678,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     have h := ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add
       ((hc1.sub hc0).const_mul (w / δ))
     exact h
-  have hN := (hasDerivAt_coneStep (-w) w (σ.blendThree w δ (circ 0 z 0))).comp (0 : ℝ) hB
+  have hN := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv (-w) w (σ.blendThree w δ (circ 0 z 0))).comp (0 : ℝ) hB
   rw [circ_zero] at hN
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
@@ -744,12 +744,12 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   have hD : (1 - τ₀) * (0 - σ.p₃ * 1) + τ₀ * (((0 - ν') * σ.angleZeroAtThree z +
       (1 - σ.nuThree w δ z) * d₀) + (ν' * σ.angleOneAtThree z + σ.nuThree w δ z * d₁)) < 0 := by
     have hb : 0 < (1 - σ.nuThree w δ z) * -d₀ + σ.nuThree w δ z * -d₁ :=
-      convex_comb_pos hs0 hs1 (by linarith) (by linarith)
+      Analysis.Real.convex_comb_pos hs0 hs1 (by linarith) (by linarith)
     have hx : ν' * (σ.angleOneAtThree z - σ.angleZeroAtThree z) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hν' (by linarith)
     have hin : 0 < -(((0 - ν') * σ.angleZeroAtThree z + (1 - σ.nuThree w δ z) * d₀) +
         (ν' * σ.angleOneAtThree z + σ.nuThree w δ z * d₁)) := by nlinarith
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
     linarith
   exact ⟨_, hD, hΘγ⟩
 

@@ -241,7 +241,7 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_angleTwoConeC hθ hz2
   have hφd := σ.hasDerivAt_discAngle_circle hz1
   set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b (σ.etaOne z) with hτ₀
-  have hlam := (hasDerivAt_coneStep φa φb (discAngle (σ.discOne
+  have hlam := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv φa φb (discAngle (σ.discOne
     (circleCurve σ.vertexOne (Geometry.Hyperbolic.coneDisc σ.vertexOne z) 0)))).comp (0 : ℝ) hφd
   have h := ((hasDerivAt_const (0 : ℝ) (1 - τ₀)).mul ((hasDerivAt_const (0 : ℝ) Real.pi).sub
     (hφd.const_mul (p : ℝ)))).add ((hasDerivAt_const (0 : ℝ) τ₀).mul
@@ -270,7 +270,7 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hbr : (1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
       Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z)) * d₂ < 0 := by
-    have := convex_comb_pos hl0 hl1 (neg_pos.2 hd₁) (neg_pos.2 hd₂)
+    have := Analysis.Real.convex_comb_pos hl0 hl1 (neg_pos.2 hd₁) (neg_pos.2 hd₂)
     linarith
   have hlo : deriv (Analysis.Parabolic.Energy.timeCutoff φa φb) (discAngle (σ.discOne z)) *
       (σ.angleTwoConeC z - σ.angleOneCone z) ≤ 0 :=
@@ -365,7 +365,7 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
       div_pos (by linarith) (by linarith)
     have hG : 0 < coneProfile σ.constK (σ.etaOne z) := by
       have := half_le_coneProfile hK (σ.etaOne z); linarith
-    have := convex_comb_pos hτ0 hτ1 (by positivity : 0 <
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by positivity : 0 <
       ((σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im)) ^ p / 2) hG
     simpa [coneRadial, mul_div_assoc] using this
   have : coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) * S' * D * bN < 0 := by

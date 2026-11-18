@@ -40,7 +40,7 @@ theorem handleProfileMix_one (hP₀1 : P₀ 1 = 1) (hP₁1 : P₁ 1 = 1) (b : �
 theorem handleProfileMix_pos {b : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
     (hP₀pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₀ s) (hP₁pos : ∀ s, 0 ≤ s → s ≤ 1 → 0 < P₁ s) :
     ∀ s, 0 ≤ s → s ≤ 1 → 0 < handleProfileMix P₀ P₁ b s := fun s hs hs' =>
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_comb_pos hb0 hb1 (hP₀pos s hs hs') (hP₁pos s hs hs')
+  DifferentialGeometry.Analysis.Real.convex_comb_pos hb0 hb1 (hP₀pos s hs hs') (hP₁pos s hs hs')
 
 theorem handleProfileMix_mono (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff ℝ ∞ P₁) {b : ℝ}
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
@@ -62,7 +62,7 @@ theorem handleProfileMix_mono (hP₀ : ContDiff ℝ ∞ P₀) (hP₁ : ContDiff 
         b * deriv (fun r : ℝ => r * P₁ (r ^ 2)) r) r :=
     (hd0.const_mul (1 - b)).add (hd1.const_mul b)
   rw [e, hsum.deriv]
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_comb_pos hb0 hb1 (hP₀mono r hr hr') (hP₁mono r hr hr')
+  exact DifferentialGeometry.Analysis.Real.convex_comb_pos hb0 hb1 (hP₀mono r hr hr') (hP₁mono r hr hr')
 
 end Mix
 

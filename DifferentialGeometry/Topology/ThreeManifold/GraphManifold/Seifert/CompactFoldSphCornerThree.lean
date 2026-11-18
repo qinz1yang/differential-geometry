@@ -92,7 +92,7 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
       (w * (2 * 1 / σ.θ₃) + w / δ * (σ.sideTanTwo * σ.wallSide 0 z * K₂ +
         σ.sideTanOne * σ.wallSide 1 z * K₁)) 0 :=
     ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add (hc.const_mul (w / δ))
-  have hN := (hasDerivAt_coneStep (-w) w (σ.sphBlendThree w δ (sphCirc 0 z 0))).comp (0 : ℝ) hB
+  have hN := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv (-w) w (σ.sphBlendThree w δ (sphCirc 0 z 0))).comp (0 : ℝ) hB
   rw [sphCirc_zero (by simp)] at hN
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
@@ -169,12 +169,12 @@ theorem exists_hasDerivAt_sphAngleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)
       (1 - σ.sphNuThree w δ z) * d₀) + (ν' * σ.sphAngleOneAtThree z +
         σ.sphNuThree w δ z * d₁)) < 0 := by
     have hb : 0 < (1 - σ.sphNuThree w δ z) * -d₀ + σ.sphNuThree w δ z * -d₁ :=
-      convex_comb_pos hs0 hs1 (by linarith) (by linarith)
+      Analysis.Real.convex_comb_pos hs0 hs1 (by linarith) (by linarith)
     have hx : ν' * (σ.sphAngleOneAtThree z - σ.sphAngleZeroAtThree z) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hν' (by linarith)
     have hin : 0 < -(((0 - ν') * σ.sphAngleZeroAtThree z + (1 - σ.sphNuThree w δ z) * d₀) +
         (ν' * σ.sphAngleOneAtThree z + σ.sphNuThree w δ z * d₁)) := by nlinarith
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
     linarith
   exact ⟨_, hD, hΘγ⟩
 

@@ -40,7 +40,7 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
   obtain ⟨b, hb, hbd⟩ := σ.exists_hasDerivAt_angleOneInf hz
   have hν : HasDerivAt (fun t : ℝ => Analysis.Parabolic.Energy.timeCutoff x₁ x₂ (z + t).re)
       (deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re) 0 := by
-    have h := hasDerivAt_coneStep x₁ x₂ z.re
+    have h := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv x₁ x₂ z.re
     have hl : HasDerivAt (fun t : ℝ => (z + t).re) 1 0 := by
       simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.re
     exact (h.comp_of_eq (0 : ℝ) hl (by simp)).congr_deriv (mul_one _)
@@ -49,7 +49,7 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
   refine ⟨_, ?_, h⟩
   have hm1 := σ.angleZeroInf_mem hz.1
   have hm2 := σ.angleOneInf_mem hz
-  have hc := convex_comb_pos (coneStep_nonneg x₁ x₂ (z + ((0 : ℝ) : ℂ)).re)
+  have hc := Analysis.Real.convex_comb_pos (coneStep_nonneg x₁ x₂ (z + ((0 : ℝ) : ℂ)).re)
     (coneStep_le_one x₁ x₂ (z + ((0 : ℝ) : ℂ)).re) ha hb
   have hd : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re * (σ.angleOneInf (z + ((0 : ℝ) : ℂ)) -
       σ.angleZeroInf (z + ((0 : ℝ) : ℂ))) := by

@@ -87,7 +87,7 @@ theorem sphInnerRadial_lt_two {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 
   have hB : 0 < 2 - (3 / 2 + compactProfileSlope * sphCanonF τ x) := by
     unfold compactProfileSlope
     linarith only [hF]
-  have := convex_comb_pos hs0 hs1 hA hB
+  have := Analysis.Real.convex_comb_pos hs0 hs1 hA hB
   unfold sphInnerRadial
   linarith only [this]
 
@@ -102,7 +102,7 @@ theorem sphOuterRadial_lt_sph {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1
   have hB : 0 < 7 / 2 - (3 - compactProfileSlope * sphCanonF τ x) := by
     unfold compactProfileSlope
     linarith only [hF]
-  have := convex_comb_pos hs0 hs1 hA hB
+  have := Analysis.Real.convex_comb_pos hs0 hs1 hA hB
   unfold sphOuterRadial
   linarith only [this]
 

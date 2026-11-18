@@ -53,7 +53,7 @@ theorem sphInnerRadial_pos {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : 
     unfold compactProfileSlope
     linarith
   have hp : 0 < x ^ p / 2 := by positivity
-  have := convex_comb_pos hs0 hs1 hp hR
+  have := Analysis.Real.convex_comb_pos hs0 hs1 hp hR
   unfold sphInnerRadial
   linarith [show (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * x ^ p / 2 = (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * (x ^ p / 2) by ring]
 
@@ -61,7 +61,7 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
     (hb : b ≤ 1) (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 < x) :
     ∃ S' : ℝ, 0 < S' ∧ HasDerivAt (sphInnerRadial p a b τ) S' x := by
   have hd : 0 < 1 + x * τ := by nlinarith
-  have hs := hasDerivAt_coneStep a b x
+  have hs := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b x
   have hF := hasDerivAt_sphCanonF_id (τ := τ) hd.ne'
   have h := (((hasDerivAt_const x (1 : ℝ)).sub hs).mul ((hasDerivAt_pow p x).div_const 2)).add
     (hs.mul ((hasDerivAt_const x (3 / 2 : ℝ)).add (hF.const_mul compactProfileSlope)))
@@ -93,7 +93,7 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   have h3 : 0 < compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2) := by
     unfold compactProfileSlope
     positivity
-  have := convex_comb_pos hs0 hs1 h2 h3
+  have := Analysis.Real.convex_comb_pos hs0 hs1 h2 h3
   linarith
 
 theorem sphOuterRadial_pos {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (hτ0 : 0 ≤ τ)
@@ -106,7 +106,7 @@ theorem sphOuterRadial_pos {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hb : b ≤ 
   · have hs0 := coneStep_nonneg a b x
     have hs1 := coneStep_le_one a b x
     have hx1 : x ^ p ≤ 1 := pow_le_one₀ hx0 (by linarith)
-    have := convex_comb_pos hs0 hs1 (by linarith : (0 : ℝ) < 7 / 2 - x ^ p / 2) hR
+    have := Analysis.Real.convex_comb_pos hs0 hs1 (by linarith : (0 : ℝ) < 7 / 2 - x ^ p / 2) hR
     unfold sphOuterRadial
     linarith
   · unfold sphOuterRadial
@@ -117,7 +117,7 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
     (hb : b ≤ 1 / 5) (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 < x) :
     ∃ S' : ℝ, S' < 0 ∧ HasDerivAt (sphOuterRadial p a b τ) S' x := by
   have hd : 0 < 1 + x * τ := by nlinarith
-  have hs := hasDerivAt_coneStep a b x
+  have hs := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b x
   have hF := hasDerivAt_sphCanonF_id (τ := τ) hd.ne'
   have h := (((hasDerivAt_const x (1 : ℝ)).sub hs).mul ((hasDerivAt_const x (7 / 2 : ℝ)).sub
     ((hasDerivAt_pow p x).div_const 2))).add (hs.mul ((hasDerivAt_const x (3 : ℝ)).sub
@@ -149,7 +149,7 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   have h3 : 0 < compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2) := by
     unfold compactProfileSlope
     positivity
-  have := convex_comb_pos hs0 hs1 h2 h3
+  have := Analysis.Real.convex_comb_pos hs0 hs1 h2 h3
   linarith
 
 def sphRayDir (a z : ℂ) : ℂ :=

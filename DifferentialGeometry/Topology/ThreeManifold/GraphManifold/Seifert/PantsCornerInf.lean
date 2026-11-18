@@ -81,7 +81,7 @@ theorem foldRho_lt_three {y : ℝ} (hy : 0 ≤ y) : foldRho y < 3 := by
         rw [lt_div_iff₀ (by positivity)]
         nlinarith
       linarith
-    have h2 := convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y) (sub_pos.2 h1)
+    have h2 := Analysis.Real.convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y) (sub_pos.2 h1)
       (sub_pos.2 (foldG_lt_three y))
     rw [foldRho_eq_foldG]
     linarith
@@ -89,7 +89,7 @@ theorem foldRho_lt_three {y : ℝ} (hy : 0 ≤ y) : foldRho y < 3 := by
     exact foldG_lt_three y
 
 theorem two_lt_foldRho {y : ℝ} (hy : 0 < y) : 2 < foldRho y := by
-  have h2 := convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y) (sub_pos.2 (two_lt_bridgeRho hy.ne'))
+  have h2 := Analysis.Real.convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y) (sub_pos.2 (two_lt_bridgeRho hy.ne'))
     (sub_pos.2 (two_lt_foldG y))
   rw [foldRho_eq_foldG]
   linarith
@@ -124,7 +124,7 @@ theorem exists_hasDerivAt_foldRho {y : ℝ} (hy : 0 < y) :
       rw [he]
       apply div_nonneg _ (by positivity)
       nlinarith
-    have hc := convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y)
+    have hc := Analysis.Real.convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y)
       (show 0 < 16 * y / (1 + 4 * y ^ 2) ^ 2 by positivity)
       (show 0 < 8 * y / (50 * (1 + 4 * y ^ 2) ^ 2) by positivity)
     have hm : 0 ≤ deriv foldTau y * (foldG y - bridgeRho y) := mul_nonneg hτ0 hgr
@@ -232,7 +232,7 @@ theorem exists_hasDerivAt_angleInf {x y : ℝ} (hy : 0 < y) :
   have h := (((hasDerivAt_const x (1 : ℝ)).sub hNd).mul had).add
     (hNd.mul ((hasDerivAt_const x Real.pi).sub hbd'))
   refine ⟨_, ?_, h⟩
-  have hc := convex_comb_pos (foldNu_nonneg x) (foldNu_le_one x) ha hb
+  have hc := Analysis.Real.convex_comb_pos (foldNu_nonneg x) (foldNu_le_one x) ha hb
   have h1 := Real.arctan_lt_pi_div_two (bridgeIm0 x y / bridgeRe0 x y)
   have h2 := Real.arctan_lt_pi_div_two (bridgeIm0 (1 / 2 - x) y / bridgeRe0 (1 / 2 - x) y)
   have hbr : 0 ≤ N * (Real.pi - angleZero (1 / 2 - x) y - angleZero x y) :=

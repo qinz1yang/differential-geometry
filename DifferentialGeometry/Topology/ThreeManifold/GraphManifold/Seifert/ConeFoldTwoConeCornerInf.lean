@@ -139,7 +139,7 @@ theorem exists_hasDerivAt_angleInfC {ν : ℂ → ℝ} {ν' : ℝ} {z : ℂ} (hz
   have hm1 := σ.angleZeroInfC_mem hθ hz0
   have hm2 := σ.angleOneInf_mem hz
   simp only [Pi.sub_apply, ofReal_zero, add_zero]
-  have hc := convex_comb_pos h0 h1 ha hb
+  have hc := Analysis.Real.convex_comb_pos h0 h1 ha hb
   have hd : 0 ≤ ν' * (σ.angleOneInf z - σ.angleZeroInfC z) :=
     mul_nonneg hν' (by linarith [hm1.2, hm2.1])
   nlinarith

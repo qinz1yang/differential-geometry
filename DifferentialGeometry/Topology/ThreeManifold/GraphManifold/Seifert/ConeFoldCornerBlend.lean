@@ -48,7 +48,7 @@ theorem exists_hasDerivAt_angleInfW {ν : ℂ → ℝ} {ν' : ℝ} {z : ℂ} (hz
   have hm1 := σ.angleZeroInf_mem hz.1
   have hm2 := σ.angleOneInf_mem hz
   simp only [Pi.sub_apply, ofReal_zero, add_zero]
-  have hc := convex_comb_pos h0 h1 ha hb
+  have hc := Analysis.Real.convex_comb_pos h0 h1 ha hb
   have hd : 0 ≤ ν' * (σ.angleOneInf z - σ.angleZeroInf z) :=
     mul_nonneg hν' (by linarith [hm1.2, hm2.1])
   nlinarith
@@ -201,7 +201,7 @@ theorem exists_hasDerivAt_blendWeight {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.v
     (h2 : σ.θ₂ ≠ 0 → z ≠ σ.vertexTwo) (hx0 : 0 ≤ z.re) (hxW : z.re ≤ σ.width) :
     ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => σ.blendWeight (z + t)) d 0 := by
   obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_blendFn hz h1 h2 hx0 hxW
-  have hs := hasDerivAt_coneStep (-1 / 2) (1 / 2) (σ.blendFn z)
+  have hs := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv (-1 / 2) (1 / 2) (σ.blendFn z)
   have hc := hs.comp_of_eq (0 : ℝ) hDd (by simp)
   have hn : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff (-1 / 2) (1 / 2)) (σ.blendFn z) :=
     Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _

@@ -60,7 +60,7 @@ theorem hypInnerRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : �
     unfold compactProfileSlope
     linarith [hc.1]
   have hp : 0 < ϖ ^ p / 2 := by positivity
-  have := convex_comb_pos hτ0' hτ1' hp hR
+  have := Analysis.Real.convex_comb_pos hτ0' hτ1' hp hR
   unfold hypInnerRadial
   linarith [show (1 - timeCutoff a b ϖ) * ϖ ^ p / 2 = (1 - timeCutoff a b ϖ) * (ϖ ^ p / 2) by ring]
 
@@ -68,7 +68,7 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ) (hϖ1 : ϖ < 1) :
     ∃ S' : ℝ, 0 < S' ∧ HasDerivAt (hypInnerRadial p a b τ) S' ϖ := by
   have hD : 0 < 1 - ϖ * τ := by nlinarith
-  have hτ := hasDerivAt_coneStep a b ϖ
+  have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b ϖ
   have hc := hasDerivAt_canonForm' (τ := τ) hD.ne'
   have h := (((hasDerivAt_const ϖ (1 : ℝ)).sub hτ).mul ((hasDerivAt_pow p ϖ).div_const 2)).add
     (hτ.mul ((hasDerivAt_const ϖ (3 / 2 : ℝ)).add (hc.const_mul compactProfileSlope)))
@@ -99,7 +99,7 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     have : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
     unfold compactProfileSlope
     positivity
-  have := convex_comb_pos hτ0' hτ1' h2 h3
+  have := Analysis.Real.convex_comb_pos hτ0' hτ1' h2 h3
   linarith only [h1, this]
 
 theorem hypOuterRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
@@ -111,7 +111,7 @@ theorem hypOuterRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : �
     unfold compactProfileSlope
     linarith [hc.2]
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
-  have := convex_comb_pos hτ0' hτ1' (by linarith : (0 : ℝ) < 7 / 2 - ϖ ^ p / 2) hR
+  have := Analysis.Real.convex_comb_pos hτ0' hτ1' (by linarith : (0 : ℝ) < 7 / 2 - ϖ ^ p / 2) hR
   unfold hypOuterRadial
   linarith
 
@@ -119,7 +119,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     (hb : b ≤ 1 / 5) (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ) (hϖ1 : ϖ < 1) :
     ∃ S' : ℝ, S' < 0 ∧ HasDerivAt (hypOuterRadial p a b τ) S' ϖ := by
   have hD : 0 < 1 - ϖ * τ := by nlinarith
-  have hτ := hasDerivAt_coneStep a b ϖ
+  have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b ϖ
   have hc := hasDerivAt_canonForm' (τ := τ) hD.ne'
   have h := (((hasDerivAt_const ϖ (1 : ℝ)).sub hτ).mul ((hasDerivAt_const ϖ (7 / 2 : ℝ)).sub
     ((hasDerivAt_pow p ϖ).div_const 2))).add (hτ.mul ((hasDerivAt_const ϖ (3 : ℝ)).sub
@@ -152,7 +152,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     have : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
     unfold compactProfileSlope
     positivity
-  have := convex_comb_pos hτ0' hτ1' h2 h3
+  have := Analysis.Real.convex_comb_pos hτ0' hτ1' h2 h3
   linarith only [h1, this]
 
 theorem contDiffAt_hypInnerRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
@@ -471,7 +471,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
   obtain ⟨d₂, hd₂, h₂⟩ := exists_hasDerivAt_angleTwoAtOne h hz2 hpos2 hψ'
   have hψd := hasDerivAt_psiOne_hcirc h hz hψ
   have hL := hasDerivAt_lensCoord_hcircOne h hz
-  have hsw := (hasDerivAt_coneStep β β' (lensCoord σ (hcirc σ.vertexOne z 0))).comp
+  have hsw := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv β β' (lensCoord σ (hcirc σ.vertexOne z 0))).comp
     (0 : ℝ) hL
   rw [hcirc_zero hv1 hz] at hsw
   have hden : 0 < 1 - normSq (σ.rotOne z) := by linarith [normSq_rotOne_lt_one h hz]
@@ -516,7 +516,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
       lensSwitch σ β β' z * d₁) + ((0 - sw') * angleTwoAtOne σ z +
         (1 - lensSwitch σ β β' z) * d₂)) := by
     have hb : 0 < lensSwitch σ β β' z * d₁ + (1 - lensSwitch σ β β' z) * d₂ := by
-      have := convex_comb_pos hs0 hs1 hd₂ hd₁
+      have := Analysis.Real.convex_comb_pos hs0 hs1 hd₂ hd₁
       linarith
     have hx : 0 ≤ sw' * (angleOneAtOne σ z - angleTwoAtOne σ z) :=
       mul_nonneg_of_nonpos_of_nonpos hsw0 (by linarith)
@@ -528,7 +528,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
             (lensSwitch σ β β' z * d₁ + (1 - lensSwitch σ β β' z) * d₂) := by ring
       rw [e]
       linarith only [hx, hb]
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₁ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₁ * 1) hin
     linarith only [this]
   exact ⟨_, hD, hΘγ⟩
 
@@ -690,7 +690,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
   obtain ⟨d₀, hd₀, h₀⟩ := exists_hasDerivAt_angleZeroAtTwo h hz0 hpos0 hψ'
   have hψd := hasDerivAt_psiTwo_hcirc h hz hz2.2.2.1
   have hL := hasDerivAt_lensCoord_hcircTwo h hz
-  have hsw := (hasDerivAt_coneStep β β' (lensCoord σ (hcirc σ.vertexTwo z 0))).comp
+  have hsw := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv β β' (lensCoord σ (hcirc σ.vertexTwo z 0))).comp
     (0 : ℝ) hL
   rw [hcirc_zero hv2 hz] at hsw
   have hden : 0 < 1 - normSq (σ.rotTwo z) := by linarith [normSq_rotTwo_lt_one h hz]
@@ -734,7 +734,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
         (1 - lensSwitch σ β β' z) * d₂) + (sw' * angleZeroAtTwo σ z +
           lensSwitch σ β β' z * d₀)) := by
     have hb : 0 < (1 - lensSwitch σ β β' z) * d₂ + lensSwitch σ β β' z * d₀ :=
-      convex_comb_pos hs0 hs1 hd₂ hd₀
+      Analysis.Real.convex_comb_pos hs0 hs1 hd₂ hd₀
     have hx : 0 ≤ sw' * (angleZeroAtTwo σ z - angleTwoAtTwo σ z) :=
       mul_nonneg hsw0 (by linarith)
     have hin : 0 < ((0 - sw') * angleTwoAtTwo σ z + (1 - lensSwitch σ β β' z) * d₂) +
@@ -745,7 +745,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
             ((1 - lensSwitch σ β β' z) * d₂ + lensSwitch σ β β' z * d₀) := by ring
       rw [e]
       linarith only [hx, hb]
-    have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
+    have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₂ * 1) hin
     linarith only [this]
   exact ⟨_, hD, hΘγ⟩
 
@@ -914,7 +914,7 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
     have hh := ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add
       ((hC1.sub hC0).const_mul (w / δ))
     exact hh
-  have hN := (hasDerivAt_coneStep (-w) w (blendThree σ w δ (hcirc 0 z 0))).comp (0 : ℝ) hB
+  have hN := (Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv (-w) w (blendThree σ w δ (hcirc 0 z 0))).comp (0 : ℝ) hB
   rw [hcirc_zero h00 hz] at hN
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
@@ -972,7 +972,7 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
   have hn1 : nuThree σ w δ z ≤ 1 := coneStep_le_one _ _ _
   refine ⟨_, ?_, hΘγ⟩
   have hb : 0 < (1 - nuThree σ w δ z) * (-d₀) + nuThree σ w δ z * (-d₁) :=
-    convex_comb_pos hn0 hn1 (by linarith) (by linarith)
+    Analysis.Real.convex_comb_pos hn0 hn1 (by linarith) (by linarith)
   have hx : 0 ≤ ν' * (angleZeroAtThree σ z - angleOneAtThree σ z) :=
     mul_nonneg hν' (by linarith)
   have hin : 0 < -(((0 - ν') * angleZeroAtThree σ z + (1 - nuThree σ w δ z) * d₀) +
@@ -983,7 +983,7 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
           ((1 - nuThree σ w δ z) * (-d₀) + nuThree σ w δ z * (-d₁)) := by ring
     rw [e]
     linarith only [hx, hb]
-  have := convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
+  have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < σ.p₃ * 1) hin
   linarith only [this]
 
 theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (hw : 0 < w)
