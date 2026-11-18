@@ -44,6 +44,8 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open scoped Manifold ContDiff Topology ENNReal
 
+open DifferentialGeometry.FlatTorus
+
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)

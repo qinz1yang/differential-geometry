@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonEndomorphismFieldJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseThirdOrderBounds
 
+public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -15,6 +17,7 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
+open DifferentialGeometry.Geometry.Metric.Volume
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure

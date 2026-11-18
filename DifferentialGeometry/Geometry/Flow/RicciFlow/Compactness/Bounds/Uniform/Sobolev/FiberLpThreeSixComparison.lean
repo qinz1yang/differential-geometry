@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
+public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.GroupWithZero.Basic
@@ -29,6 +29,7 @@ open scoped Manifold Topology ContDiff ENNReal NNReal
 namespace DifferentialGeometry
 namespace RicciFlow
 
+open DifferentialGeometry.Geometry.Metric.Volume
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2

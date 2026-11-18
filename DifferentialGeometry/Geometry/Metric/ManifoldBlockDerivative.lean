@@ -14,7 +14,9 @@ noncomputable section
 open Set Filter Function
 open scoped Topology Manifold
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
+
+open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -39,4 +41,4 @@ variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ i, NormedAddCommGroup
 
 end Assembly
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

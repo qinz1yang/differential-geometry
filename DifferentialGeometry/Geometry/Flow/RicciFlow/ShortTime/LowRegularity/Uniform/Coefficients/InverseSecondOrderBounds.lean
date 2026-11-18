@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.UniformClass
+public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
 
@@ -17,6 +18,7 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.Volume
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure

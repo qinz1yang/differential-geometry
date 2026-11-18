@@ -13,7 +13,7 @@ noncomputable section
 open Set Function _root_.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
@@ -171,4 +171,4 @@ theorem exists_ell_eq (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt :
     have h2 := DifferentialGeometry.FlatTorus.dist_le_of_edist_le Λ _ _ _ (norm_nonneg _) h
     rwa [show pt - (pt + w) = -w by abel, norm_neg, hnorm] at h2
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.FlatTorus

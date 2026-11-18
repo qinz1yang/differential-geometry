@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.HorizontalChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -35,6 +35,8 @@ noncomputable section
 open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
+
+open DifferentialGeometry.FlatTorus
 
 namespace DifferentialGeometry.Geometry.Collapse
 

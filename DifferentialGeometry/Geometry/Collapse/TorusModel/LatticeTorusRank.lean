@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.HorizontalChart
 public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
@@ -20,6 +20,8 @@ noncomputable section
 
 open Set Function _root_.Metric DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology ENNReal
+
+open DifferentialGeometry.FlatTorus
 
 namespace DifferentialGeometry.Geometry.Collapse
 

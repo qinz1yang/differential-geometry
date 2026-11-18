@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.UniformClass
+public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 @[expose] public section
@@ -19,6 +20,7 @@ open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 namespace DifferentialGeometry
 namespace RicciFlow
 
+open DifferentialGeometry.Geometry.Metric.Volume
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeSlotBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantTensorBounds
 
+public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -18,6 +20,7 @@ open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
+open DifferentialGeometry.Geometry.Metric.Volume
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure

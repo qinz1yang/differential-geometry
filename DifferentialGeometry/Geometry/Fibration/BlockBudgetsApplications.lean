@@ -24,7 +24,7 @@ public import Mathlib.Data.Finset.Interval
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
+public import DifferentialGeometry.Geometry.Metric.ManifoldBlockDerivative
 
 @[expose] public section
 

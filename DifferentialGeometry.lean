@@ -4539,6 +4539,7 @@ public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.WeightedIntegrationByParts
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.UniformClass
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.WeightedIntegrationByParts
 public import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
@@ -7676,7 +7677,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardFieldApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
@@ -7727,7 +7727,6 @@ public import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
 public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCentreRecords
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCirclePatch
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusRank
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusAdaptedLines
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusAdaptedTest
@@ -11270,7 +11269,6 @@ public import DifferentialGeometry.Geometry.Fibration.HeightComparisonApplicatio
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
 public import DifferentialGeometry.Geometry.Fibration.InnerSectionsPackage
-public import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
 public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
 public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBoundsApplications
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
@@ -11581,7 +11579,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Un
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.GagliardoNirenberg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.CanonicalCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalDerivativeBounds
@@ -16902,7 +16899,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Pointed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCollarRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialDiameter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialFrontierRecentering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SphericalBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticQuarterBand
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.StaticSlabCapture
@@ -20514,6 +20510,7 @@ public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallVolume
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.CircleCentres
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Geodesic
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.HorizontalChart
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
@@ -20655,6 +20652,7 @@ public import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
 public import DifferentialGeometry.Geometry.Metric.LoopLipschitz
 public import DifferentialGeometry.Geometry.Metric.LoopNeighborhood
 public import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
+public import DifferentialGeometry.Geometry.Metric.ManifoldBlockDerivative
 public import DifferentialGeometry.Geometry.Metric.MarkedSmoothedWitness
 public import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
 public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
@@ -21275,6 +21273,7 @@ public import DifferentialGeometry.Geometry.Metric.Volume.DeficitRealization
 public import DifferentialGeometry.Geometry.Metric.Volume.ImageVolume
 public import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformBallVolume
+public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 public import DifferentialGeometry.Geometry.Metric.VolumeComparison.DyadicSelection
 public import DifferentialGeometry.Geometry.Metric.VolumeDensity
 public import DifferentialGeometry.Geometry.Metric.VolumeGrowth
@@ -21913,6 +21912,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
 public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
 public import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialImageRadius
