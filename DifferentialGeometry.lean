@@ -22002,6 +22002,8 @@ public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Neck.StaticCapDistance
+public import DifferentialGeometry.Geometry.Neck.StaticQuarterBand
+public import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
 public import DifferentialGeometry.Geometry.Neck.TipCurvature
 public import DifferentialGeometry.Geometry.Neck.Transport
 public import DifferentialGeometry.Geometry.Neck.UnboundedComponent

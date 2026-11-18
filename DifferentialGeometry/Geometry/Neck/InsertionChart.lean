@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
 
 @[expose] public section
 
@@ -94,6 +95,14 @@ theorem controlledMetric_eq_pullback_controlledChart (d : normalizedDatum g x₀
   exact he.trans (pullbackMetricOfInjectiveLocalDiffeomorph_scale_eq_chart
     g d.controlledMap d.controlledMap_isLocalDiffeomorph d.controlledMap_isOpenEmbedding.injective
     (metricScalarAt g x₀) d.scalar_pos d.controlledImage d.controlledChart d.controlledChart_apply)
+
+theorem controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
+    (p q : d.controlledImage) :
+    riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
+      ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
+        riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
+  rw [controlledMetric_eq_pullback_controlledChart, edistOf_pullbackMetricCross,
+    d.controlledChart.apply_symm_apply, d.controlledChart.apply_symm_apply, edistOf_scale]
 
 private theorem controlledChart_mfderiv_symm (d : normalizedDatum g x₀ δ k)
     (p : d.controlledImage) (v : TangentSpace I p) :

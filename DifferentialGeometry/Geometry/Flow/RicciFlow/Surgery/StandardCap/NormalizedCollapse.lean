@@ -85,14 +85,6 @@ theorem continuous_positiveSideCollapseMap (d : normalizedDatum g x₀ δ k) {A 
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) : Continuous (d.positiveSideCollapseMap hA hAB) :=
   (continuous_collapseMap hA hAB).comp d.controlledChart.symm.contMDiff.continuous
 
-theorem controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
-    (p q : d.controlledImage) :
-    riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
-      ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
-        riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
-  rw [controlledMetric_eq_pullback_controlledChart, edistOf_pullbackMetricCross,
-    d.controlledChart.apply_symm_apply, d.controlledChart.apply_symm_apply, edistOf_scale]
-
 theorem positiveSideCollapseMap_local_intrinsic_bound (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (p : d.controlledImage) :
     ∃ L : ℝ≥0, ∃ t ∈ 𝓝 p, ∀ x ∈ t, ∀ y ∈ t,

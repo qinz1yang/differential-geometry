@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Compactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierWeakH1
+public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CarrierIntegrability
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierWeakConvergence
 
@@ -178,7 +179,7 @@ theorem lRegularizedAction_lim_compact_of_carrier
     filter_upwards [hA, hB] with n hn hpn
     rw [hsplit n] at hn
     linarith
-  have hsum := add_le_liminf_add_of_tendsto hkin hkin_lo hkin_hi hpot
+  have hsum := Filter.add_le_liminf_add_of_tendsto hkin hkin_lo hkin_hi hpot
   have hseq : (fun n ↦ kin n + pot n) =
       (fun n ↦ lRegularizedAction S T (alpha n) a b) := by
     funext n
@@ -388,7 +389,7 @@ theorem lRegularizedAction_fin_compact_of_carrier
       funext n
       simp only [Finset.sum_apply]
     rw [← hsumfun]
-    simpa using sum_liminf_le (Finset.univ : Finset (Fin m)) q hlo hhi
+    simpa using Filter.sum_liminf_le (Finset.univ : Finset (Fin m)) q hlo hhi
   calc
     (∑ i : Fin m, (
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real

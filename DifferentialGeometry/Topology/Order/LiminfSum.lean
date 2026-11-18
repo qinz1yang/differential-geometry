@@ -1,12 +1,28 @@
 module
 
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 @[expose] public section
 
 open Set
 
 namespace Filter
+
+theorem add_le_liminf_add_of_tendsto
+    {q r : ℕ → ℝ} {q₀ r₀ : ℝ}
+    (hq : q₀ ≤ liminf q atTop)
+    (hq_lo : IsBoundedUnder (· ≥ ·) atTop q)
+    (hq_hi : IsBoundedUnder (· ≤ ·) atTop q)
+    (hr : Tendsto r atTop (nhds r₀)) :
+    q₀ + r₀ ≤ liminf (fun n ↦ q n + r n) atTop := by
+  calc
+    q₀ + r₀ ≤ liminf q atTop + r₀ := add_le_add_left hq r₀
+    _ = liminf q atTop + liminf r atTop := by rw [hr.liminf_eq]
+    _ ≤ liminf (fun n ↦ q n + r n) atTop := by
+      with_unfolding_all
+        exact le_liminf_add hq_lo hq_hi
+          hr.isBoundedUnder_ge hr.isCoboundedUnder_ge
 
 theorem sum_liminf_le
     {ι α : Type*} {l : Filter α} [NeBot l] (s : Finset ι) (q : ι → α → ℝ)

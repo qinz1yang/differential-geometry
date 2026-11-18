@@ -432,6 +432,34 @@ theorem evalFormTwoVar_jointFDeriv
   exact ⟨fderiv ℝ (evalFormTwoVar (I := I) g_DT Φ_fam x v w) (t, t),
     hdiff.hasFDerivAt.hasFDerivWithinAt⟩
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem exists_jointFDerivWithinAt_evalFormTwoVar
+    (g_DT : ℝ → SmoothRiemannianMetric I M)
+    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
+    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
+      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
+    (Cmet : (x : M) → (ℝ × ℝ) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ))
+    (hclm : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M,
+      HasFDerivWithinAt (fun p : ℝ × ℝ => (g_DT p.1).inner ((Φ_fam p.2 : M → M) x))
+        (Cmet x) ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t))
+    (Vpush : (x : M) → TangentSpace I x → (ℝ × ℝ) →L[ℝ] E)
+    (hpush_v : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
+      HasFDerivWithinAt (fun p : ℝ × ℝ => (mfderiv I I (Φ_fam p.2 : M → M) x v : E))
+        (Vpush x v) ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t))
+    (Wpush : (x : M) → TangentSpace I x → (ℝ × ℝ) →L[ℝ] E)
+    (hpush_w : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ w : TangentSpace I x,
+      HasFDerivWithinAt (fun p : ℝ × ℝ => (mfderiv I I (Φ_fam p.2 : M → M) x w : E))
+        (Wpush x w) ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t)) :
+    ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
+      ∃ Q' : (ℝ × ℝ) →L[ℝ] ℝ,
+        HasFDerivWithinAt (evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
+          ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t) := by
+  intro t ht x v w
+  let _ := hΦ
+  exact ⟨_, ((hclm t ht x).clm_apply (hpush_v t ht x v)).clm_apply (hpush_w t ht x w)⟩
+
 end Pullback
 end RicciFlow
 end DifferentialGeometry
