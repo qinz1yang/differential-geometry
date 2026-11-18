@@ -1104,6 +1104,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
 public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
 public import DifferentialGeometry.Analysis.Complex.DiskPacking
+public import DifferentialGeometry.Analysis.Complex.Exponential
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUniqueness
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
@@ -22754,6 +22755,7 @@ public import DifferentialGeometry.Topology.Connected.LimitSeparation
 public import DifferentialGeometry.Topology.Connected.LocalContinuation
 public import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponents
 public import DifferentialGeometry.Topology.Connected.LocalSeparation
+public import DifferentialGeometry.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.Connected.LocallyConstant
 public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 public import DifferentialGeometry.Topology.Connected.LocallyReachable
@@ -25237,6 +25239,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientationLocal
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackNaturality
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 public import DifferentialGeometry.Topology.Manifold.SmoothSignedClamp
 public import DifferentialGeometry.Topology.Manifold.SmoothStructureTransport

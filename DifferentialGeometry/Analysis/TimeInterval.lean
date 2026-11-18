@@ -229,6 +229,14 @@ theorem exists_Icc_regular_enlargement (D : RealTimeInterval) {lo t : Real}
       · exact D.regular_subset (hregular ⟨lt_of_le_of_ne hu.1 (Ne.symm hua),
           lt_of_le_of_ne hu.2 hub⟩)
 
+theorem neg_mem_carrier_of_mem_of_add_pos
+    {D : RealTimeInterval} (hcar : D.carrier = Iic 0) {b tau : ℝ}
+    (hbmem : b ∈ D.carrier) (hsigma : 0 < tau + b) : -tau ∈ D.carrier := by
+  have hb : b ≤ 0 := by simpa only [hcar, mem_Iic] using hbmem
+  rw [hcar]
+  change -tau ≤ 0
+  linarith
+
 def timeShift (D : RealTimeInterval) (τ : Real) : RealTimeInterval where
   carrier := {s : Real | s + τ ∈ D.carrier}
   regular := {s : Real | s + τ ∈ D.regular}

@@ -22,13 +22,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDecompositionGeometry W E}
   {D : CutChoice A}
 
-theorem exists_open_preconnected_subset {Y : Type*} [TopologicalSpace Y]
-    [LocallyConnectedSpace Y] {S : Set Y} {c : Y} (hc : c ∈ interior S) :
-    ∃ V : Set Y, IsOpen V ∧ c ∈ V ∧ IsPreconnected V ∧ V ⊆ S :=
-  ⟨connectedComponentIn (interior S) c, isOpen_interior.connectedComponentIn,
-    mem_connectedComponentIn hc, isPreconnected_connectedComponentIn,
-    (connectedComponentIn_subset _ _).trans interior_subset⟩
-
 namespace CutRows
 
 variable (R : CutRows A D)

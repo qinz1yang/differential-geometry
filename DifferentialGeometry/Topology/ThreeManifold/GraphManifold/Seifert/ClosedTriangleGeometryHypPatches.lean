@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 public import DifferentialGeometry.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Analysis.Complex.Exponential
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -418,15 +419,6 @@ theorem mainSet_subset_U : mainSet D ⊆ D.U := by
   · exact D.V_subset_U 1 h.1
   · exact D.V_subset_U 2 h.1
 
-omit D in
-theorem exp_neg_mul_exp_two_conj (x : ℝ) (w : ℂ) :
-    exp (-((x : ℂ) * I)) * (exp (2 * (x : ℂ) * I) * conj w) =
-      conj (exp (-((x : ℂ) * I)) * w) := by
-  rw [map_mul, ← Complex.exp_conj, ← mul_assoc, ← Complex.exp_add]
-  congr 2
-  simp only [map_neg, map_mul, Complex.conj_ofReal, Complex.conj_I]
-  ring
-
 variable {D}
 variable (hσ : σ.curv = .hyperbolic)
 include hσ
@@ -497,7 +489,7 @@ theorem refl_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : σ.refl 0 z ∈ 
       rw [HypFold.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
       exact h
     · right
-      rw [HypFold.rotTwo_refl_zero hσ, exp_neg_mul_exp_two_conj]
+      rw [HypFold.rotTwo_refl_zero hσ, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
       exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le) h
   · rcases hw3 with h | h
     · left
@@ -524,7 +516,7 @@ theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ pa
       exact h
     · right
       change exp (-((σ.θ₃ : ℂ) * I)) * (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) ∈ _
-      rw [exp_neg_mul_exp_two_conj]
+      rw [DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
       exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) h
 
 theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ patchTwo D := by
@@ -541,7 +533,7 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
       rw [HypFold.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
       exact h
     · right
-      rw [HypFold.rotOne_refl_two hσ hz1, exp_neg_mul_exp_two_conj]
+      rw [HypFold.rotOne_refl_two hσ hz1, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
       exact conj_mem_wedgeSet (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le) h
   · rcases hw2 with h | h
     · left

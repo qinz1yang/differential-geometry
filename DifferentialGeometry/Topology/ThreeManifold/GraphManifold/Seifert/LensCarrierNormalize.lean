@@ -101,7 +101,7 @@ theorem exists_orientedDiffeomorph_sphere_of_linearTwoSolidTori
   obtain rfl : p = 1 := hpM.trans hcM
   obtain ⟨f⟩ := exists_diffeomorph_lens_of_normalized_linearTwoSolidTori
     1 q hpq T hc P j M U hm hU hMU
-  obtain ⟨g⟩ := exists_orientedDiffeomorph_lens_one_sphere.{u} q hpq
+  obtain ⟨g⟩ := DifferentialGeometry.Topology.ThreeManifold.exists_orientedDiffeomorph_lensSpace_one_sphere.{u} q hpq
   rcases (f.trans g.1).preservesOrientation_or_preservesOrientation_opposite Q.orientation
     standardThreeSphereLift.{u}.orientation with h | h
   · exact ⟨⟨f.trans g.1, h⟩⟩

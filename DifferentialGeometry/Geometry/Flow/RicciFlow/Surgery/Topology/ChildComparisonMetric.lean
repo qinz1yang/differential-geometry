@@ -79,7 +79,7 @@ theorem rfs_child_comparison_metric_of_local_length_comparison
       have hone : ∀ t ∈ Icc a b, (fun t => (Kc c).canonicalWholeParentMap (γ t)) t =
           (Kc c).canonicalWholeParentMap x :=
         fun t ht => hconst (γ t) (hmap ht)
-      have hzero := riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+      have hzero := DifferentialGeometry.Geometry.Metric.CurveVariation.riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
         (γ := fun t => (Kc c).canonicalWholeParentMap (γ t))
         (a := a) (b := b) (q := (Kc c).canonicalWholeParentMap x) hone
       rw [hzero]

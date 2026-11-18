@@ -214,7 +214,7 @@ theorem rfs_child_comparison_metric_of_regionLengthComparison
       intro a b γ hab hγ hγU hlen
       have hconst' : ∀ t ∈ Icc a b, (F ∘ γ) t = F z := fun t ht =>
         hconst ⟨(γ t).1, (γ t).2.1⟩ (hγU ht)
-      have hzero := riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+      have hzero := DifferentialGeometry.Geometry.Metric.CurveVariation.riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
         (γ := F ∘ γ) (a := a) (b := b) (q := F z) hconst'
       rw [hzero]
       exact bot_le

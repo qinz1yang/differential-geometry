@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCircleDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
+public import DifferentialGeometry.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
@@ -79,7 +80,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts A D R)
     exact hnf ⟨subset_closure hc', h⟩
   have : LocallyConnectedSpace R.edge.Base :=
     ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 1)) R.edge.Base
-  obtain ⟨Uc, hUco, hc'Uc, hUcpre, hUcsub⟩ := exists_open_preconnected_subset hint
+  obtain ⟨Uc, hUco, hc'Uc, hUcpre, hUcsub⟩ := DifferentialGeometry.Topology.exists_open_preconnected_subset hint
   have hUcC : Uc ⊆ R.edge.cbase := hUcsub
   let K : R.edge.EdgeBaseComponent := Component.of hc'
   have hUcK : Uc ⊆ K.1 := hUcpre.subset_connectedComponentIn hc'Uc hUcC

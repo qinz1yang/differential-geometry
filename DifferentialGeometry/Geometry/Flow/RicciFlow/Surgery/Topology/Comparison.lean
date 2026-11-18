@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Exte
 public import DifferentialGeometry.Topology.Connected.Components
 public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 
 @[expose] public section
 
@@ -16,14 +17,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem riemannianCurveLength_eq_zero_of_apply_eq_const
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {a b : ℝ} {q : M}
-    (h : ∀ t ∈ Icc a b, γ t = q) : Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b = 0 := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const g γ h
 
 namespace GeometricCutoffRecord
 
@@ -740,7 +733,7 @@ theorem rfs_whole_parent_map_curveLength_eq_zero_of_mapsTo_compl
     Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).outputMetric
       (fun t => (K.canonicalWholeParentMap (γ t)).1) a b = 0 := by
   by_cases hab : a ≤ b
-  · refine riemannianCurveLength_eq_zero_of_apply_eq_const _ _
+  · refine DifferentialGeometry.Geometry.Metric.CurveVariation.riemannianCurveLength_eq_zero_of_apply_eq_const _ _
       (q := (K.canonicalWholeParentMap (γ a)).1) ?_
     let γ' : Icc a b → (G.Parent c).Carrier := fun t => γ t
     have hcont : Continuous γ' := hγ.domRestrict
@@ -759,7 +752,7 @@ theorem rfs_whole_parent_map_curveLength_eq_zero_of_mapsTo_compl
       (fun t : Icc a b => K.canonicalWholeParentMap (γ' t)) hlc ⟨a, left_mem_Icc.mpr hab⟩)
     intro t ht
     exact congrArg Subtype.val (hconst ⟨t, ht⟩)
-  · exact riemannianCurveLength_eq_zero_of_apply_eq_const _ _
+  · exact DifferentialGeometry.Geometry.Metric.CurveVariation.riemannianCurveLength_eq_zero_of_apply_eq_const _ _
       (q := (K.canonicalWholeParentMap (γ a)).1)
       (fun t ht => absurd (ht.1.trans ht.2) hab)
 
@@ -1062,7 +1055,7 @@ theorem rfs_child_comparison_of_local_length_comparison
       have hone : ∀ t ∈ Icc a b, (fun t => (Kc c).canonicalWholeParentMap (γ t)) t =
           (Kc c).canonicalWholeParentMap x :=
         fun t ht => hconst (γ t) (hmap ht)
-      have hzero := riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+      have hzero := DifferentialGeometry.Geometry.Metric.CurveVariation.riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
         (γ := fun t => (Kc c).canonicalWholeParentMap (γ t))
         (a := a) (b := b) (q := (Kc c).canonicalWholeParentMap x) hone
       rw [hzero]

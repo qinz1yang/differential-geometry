@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import DifferentialGeometry.Topology.Manifold.LensSpaceAction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
 
 @[expose] public section
 
@@ -15,6 +16,8 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Metric
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
+
+universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
@@ -307,5 +310,14 @@ theorem lensPairRotation_zpowers_of_primitive_roots (p : ℕ) [NeZero p] (u v : 
   rw [← hstandard]
   exact (Subgroup.zpowers (lensPairRotation u v)).pow_mem
     (Subgroup.mem_zpowers (lensPairRotation u v)) i
+
+theorem exists_orientedDiffeomorph_lensSpace_one_sphere (q : ℤ) (hpq : IsCoprime (1 : ℤ) q) :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (lensSpaceFormGroup 1 q hpq).manifold.toClosedOrientedManifold
+      standardThreeSphereLift.{u}.toClosedOrientedManifold) := by
+  have hG : Subsingleton (lensSpaceFormGroup 1 q hpq).group :=
+    @Equiv.subsingleton _ (Multiplicative (ZMod 1))
+      (lensSpaceFormGroupEquiv 1 q hpq).toEquiv.symm inferInstance
+  exact exists_orientedDiffeomorph_standardThreeSphere_of_subsingleton_group _ hG
 
 end DifferentialGeometry.Topology.ThreeManifold

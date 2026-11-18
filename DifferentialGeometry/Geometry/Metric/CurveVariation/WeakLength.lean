@@ -23,6 +23,14 @@ abbrev riemannianCurveLength (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (a b : ℝ) : ℝ≥0∞ := Geometry.riemannianCurveVariation g γ a b
 
 
+theorem riemannianCurveLength_eq_zero_of_apply_eq_const
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {a b : ℝ} {q : M}
+    (h : ∀ t ∈ Icc a b, γ t = q) : riemannianCurveLength g γ a b = 0 := by
+  exact Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const g γ h
+
 theorem riemannianCurveLength_comp_le (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric J N) (f : M → N) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ L * riemannianEDistOf g x y)
