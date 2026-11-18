@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankExclusions
 
 @[expose] public section
 

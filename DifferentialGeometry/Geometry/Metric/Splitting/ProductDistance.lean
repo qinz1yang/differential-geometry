@@ -267,6 +267,30 @@ theorem mfderiv_splittingProductDiffeomorph_fst
   rw [← hL, ← hR]
   exact hu
 
+theorem splittingProduct_vertical_unit
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) :
+    letI := splittingFactorChartedSpace g hr hnorm e
+    letI := splittingFactor_isManifold_one g hr hnorm e
+    ∀ (p : F × {x : M // (e x).fst = 0}) (u : F),
+      g.inner (splittingProductDiffeomorph g hr hnorm e p)
+          (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P))
+          (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P)) =
+        ‖u‖ ^ 2 ∧
+      ∀ s : ℝ, splittingProductDiffeomorph g hr hnorm e (p.1 + s • u, p.2) =
+        g.expMap (⟨splittingProductDiffeomorph g hr hnorm e p,
+          s • mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) p ((u, 0) : F × P)⟩ :
+            TangentBundle I M) := by
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  let _ := splittingFactor_isManifold_one g hr hnorm e
+  intro p u
+  rw [mfderiv_splittingProductDiffeomorph_fst g hr hnorm e p u]
+  refine ⟨?_, splittingProductDiffeomorph_vertical g hr hnorm e p u⟩
+  rw [inner_splittingFrame g hr hnorm e, real_inner_self_eq_norm_sq]
+
 end Splitting
 
 end DifferentialGeometry.Geometry.ExactSplitting

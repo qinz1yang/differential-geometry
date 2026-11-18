@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import DifferentialGeometry.Geometry.Metric.CompactExistence
 public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
 public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 
 @[expose] public section
@@ -11,7 +12,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivati
 section
 
 noncomputable section
-open Bundle
+open Bundle Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
@@ -82,6 +83,20 @@ def flatMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) whe
       (contMDiff_parameterTangent_inner auxiliaryMetric).inv₀
         (fun z => (parameterTangent_inner_pos auxiliaryMetric z).ne')
     exact hs.smul_section auxiliaryMetric.contMDiff
+
+theorem exists_flatMetric_edist_le :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : AddCircle (1 : ℝ),
+      riemannianEDistOf flatMetric x y ≤ ENNReal.ofReal D := by
+  let intrinsic := inducedMetricSpace flatMetric
+  let intrinsicPseudo : PseudoMetricSpace (AddCircle (1 : ℝ)) := intrinsic.toPseudoMetricSpace
+  let intrinsicEMetric : PseudoEMetricSpace (AddCircle (1 : ℝ)) := intrinsic.toPseudoEMetricSpace
+  obtain ⟨D, hD⟩ := Metric.isBounded_iff.mp
+    (isCompact_univ : IsCompact (univ : Set (AddCircle (1 : ℝ)))).isBounded
+  refine ⟨max D 0, le_max_right D 0, ?_⟩
+  intro x y
+  have hb := (hD (mem_univ x) (mem_univ y)).trans (le_max_left D 0)
+  exact (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top flatMetric x y)).symm.trans_le
+    (ENNReal.ofReal_le_ofReal hb)
 
 theorem flatMetric_parameterTangent_unit (z : AddCircle (1 : ℝ)) :
     flatMetric.inner z (parameterTangent z) (parameterTangent z) = 1 := by

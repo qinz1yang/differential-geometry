@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransferApplications
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartConvergence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart

@@ -296,6 +296,52 @@ theorem norm_mvfderiv_block_apply_le {R ζ : M → ℝ} {η : M → W} {x : M}
 
 end BlockMFDeriv
 
+noncomputable def scaleBlockMap (ρ : E → ℝ) : E → BlockSpace (fun _ : Fin 2 => ℝ) :=
+  blockMap (fun _ => ρ) (fun i _ => if i = 0 then 1 else 0) (fun _ _ => 0)
+
+theorem contMDiff_scaleBlockMap {ρ : E → ℝ} {n : WithTop ℕ∞}
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n ρ) :
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, BlockSpace (fun _ : Fin 2 => ℝ)) n (scaleBlockMap ρ) :=
+  contMDiff_blockMap (V := fun _ : Fin 2 => ℝ) (U := fun _ => univ) (fun _ => isOpen_univ)
+    (fun _ => contMDiffOn_const) (fun _ => contMDiff_const) (fun _ => hρ)
+    (fun _ => subset_univ _)
+
+theorem norm_fderiv_scaleBlockMap_le {ρ : E → ℝ} (hρd : Differentiable ℝ ρ)
+    (hρ0 : ∀ y, 0 ≤ ρ y) {Λ : ℝ} (hΛ : ∀ y, ‖fderiv ℝ ρ y‖ ≤ Λ) (y : E) :
+    ‖fderiv ℝ (scaleBlockMap ρ) y‖ ≤ Real.sqrt 2 * Λ := by
+  have hΛ0 : 0 ≤ Λ := (norm_nonneg _).trans (hΛ y)
+  have hz : tsupport (fun _ : E => if (1 : Fin 2) = 0 then (1 : ℝ) else 0) = ∅ := by
+    simp
+  have hfin : ∀ i : Fin 2, i ≠ 0 → i ≠ 1 → False := by
+    intro i h0 h1
+    fin_cases i
+    · exact h0 rfl
+    · exact h1 rfl
+  have h := norm_fderiv_blockMap_le (κ := Fin 2) (V := fun _ : Fin 2 => ℝ)
+    (U := fun _ => univ) (ρ := ρ)
+    (R := fun _ => ρ) (ζ := fun i _ => if i = 0 then (1 : ℝ) else 0) (η := fun _ _ => (0 : ℝ))
+    0 1 (by decide) (fun _ => isOpen_univ) (fun _ => subset_univ _)
+    (fun _ => differentiableOn_const 0)
+    (fun i => differentiable_const (if i = 0 then (1 : ℝ) else 0))
+    (fun i y => by by_cases hi : i = 0 <;> simp [hi]) hρd hρ0 hΛ rfl rfl rfl rfl
+    (fun _ => (0 : ℝ)) (fun _ => le_rfl) (fun i h0 h1 => (hfin i h0 h1).elim) (N := 0)
+    (fun y => by
+      rw [Nat.le_zero, Set.ncard_eq_zero]
+      ext i; fin_cases i <;> simp)
+    (a := fun _ => (0 : ℝ)) (b := fun _ => (0 : ℝ)) (C := fun _ => (0 : ℝ)) (B := 0)
+    (fun i h0 h1 => (hfin i h0 h1).elim) (fun i h0 h1 => (hfin i h0 h1).elim)
+    le_rfl le_rfl le_rfl (fun y hy => by rw [hz] at hy; exact absurd hy (notMem_empty y)) y
+  have hval : Real.sqrt (Λ ^ 2 + ((0 : ℕ) : ℝ) * 0 ^ 2 + (0 + (0 + 1) * (0 + Λ)) ^ 2) =
+      Real.sqrt 2 * Λ := by
+    rw [show Λ ^ 2 + ((0 : ℕ) : ℝ) * 0 ^ 2 + (0 + (0 + 1) * (0 + Λ)) ^ 2 = 2 * Λ ^ 2 by
+      push_cast; ring, Real.sqrt_mul (by norm_num), Real.sqrt_sq hΛ0]
+  exact h.trans hval.le
+
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
+theorem scaleRadius_scaleBlockMap (ρ : E → ℝ) (σ : ℝ) (p : E) :
+    scaleRadius 0 σ (scaleBlockMap ρ p) = σ * ρ p :=
+  scaleRadius_blockMap (fun _ => rfl) (fun _ => rfl) σ p
+
 end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Metric

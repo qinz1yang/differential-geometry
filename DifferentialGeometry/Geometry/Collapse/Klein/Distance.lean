@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
-public import DifferentialGeometry.Geometry.Collapse.Klein.Examples
 public import DifferentialGeometry.Geometry.Metric.Klein.Distance
+public import DifferentialGeometry.Geometry.Metric.Klein.Metric
 public import DifferentialGeometry.Topology.Surface.Recognition.SolidTorusSphereFacePartition
 
 @[expose] public section
@@ -15,6 +15,8 @@ open Set Function Metric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Klein
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 

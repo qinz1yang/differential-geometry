@@ -6708,12 +6708,10 @@ public import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoffRieman
 public import DifferentialGeometry.Geometry.Collapse.EventualAnnularCutoffRiemannianApplications
 public import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleCutoffCover
 public import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
-public import DifferentialGeometry.Geometry.Collapse.FiniteBlockMapApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitProductMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductDistanceApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelProductMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplitting
@@ -6760,7 +6758,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationEx
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Applications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierConvergenceTransferApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
@@ -6858,7 +6855,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.ZeroBall
 public import DifferentialGeometry.Geometry.Collapse.Klein.Distance
-public import DifferentialGeometry.Geometry.Collapse.Klein.Examples
 public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
@@ -7056,7 +7052,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCut
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFactsEdgeBundle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDensity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskModelCylinder
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaceHomotopy
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
@@ -7478,7 +7473,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersExamples
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
@@ -7679,7 +7673,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCoverAp
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannianApplications
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCoreApplications
@@ -19723,6 +19716,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribe
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAnchorParameters
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankBounds
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankExclusions
 public import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 public import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPrescribedSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing

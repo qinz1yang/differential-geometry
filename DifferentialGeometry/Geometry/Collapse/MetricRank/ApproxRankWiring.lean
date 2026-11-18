@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductProjectionDistortion
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankExclusions
 
 @[expose] public section
 

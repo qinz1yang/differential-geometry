@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 public import DifferentialGeometry.Geometry.Metric.AddCircle
-public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 @[expose] public section
 
@@ -15,24 +14,10 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem smallFlatCircle_bound :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ x y : AddCircle (1 : ℝ),
-      riemannianEDistOf AddCircle.flatMetric x y ≤ ENNReal.ofReal D := by
-  let intrinsic := inducedMetricSpace AddCircle.flatMetric
-  let intrinsicPseudo : PseudoMetricSpace (AddCircle (1 : ℝ)) := intrinsic.toPseudoMetricSpace
-  let intrinsicEMetric : PseudoEMetricSpace (AddCircle (1 : ℝ)) := intrinsic.toPseudoEMetricSpace
-  obtain ⟨D, hD⟩ := Metric.isBounded_iff.mp
-    (isCompact_univ : IsCompact (univ : Set (AddCircle (1 : ℝ)))).isBounded
-  refine ⟨max D 0, le_max_right D 0, ?_⟩
-  intro x y
-  have hb := (hD (mem_univ x) (mem_univ y)).trans (le_max_left D 0)
-  exact (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top AddCircle.flatMetric x y)).symm.trans_le
-    (ENNReal.ofReal_le_ofReal hb)
-
-def smallFlatCircleBound : ℝ := Classical.choose smallFlatCircle_bound
+def smallFlatCircleBound : ℝ := Classical.choose AddCircle.exists_flatMetric_edist_le
 
 private theorem smallFlatCircleBound_nonneg : 0 ≤ smallFlatCircleBound :=
-  (Classical.choose_spec smallFlatCircle_bound).1
+  (Classical.choose_spec AddCircle.exists_flatMetric_edist_le).1
 
 noncomputable def smallFlatCircleScale : ℝ :=
   1 / (10000 * (smallFlatCircleBound + 1))
@@ -50,7 +35,7 @@ def smallFlatCircleMetric :
 theorem smallFlatCircle_distance (x y : AddCircle (1 : ℝ)) :
     riemannianEDistOf smallFlatCircleMetric x y ≤ ENNReal.ofReal (1 / 10000 : ℝ) := by
   rw [smallFlatCircleMetric, edistOf_scale, Real.sqrt_sq smallFlatCircleScale_pos.le]
-  have hb := (Classical.choose_spec smallFlatCircle_bound).2 x y
+  have hb := (Classical.choose_spec AddCircle.exists_flatMetric_edist_le).2 x y
   have hmul := mul_le_mul' (le_refl (ENNReal.ofReal smallFlatCircleScale)) hb
   refine hmul.trans ?_
   rw [← ENNReal.ofReal_mul smallFlatCircleScale_pos.le]
