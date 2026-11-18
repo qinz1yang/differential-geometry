@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteClosedCoreType
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 
 @[expose] public section
 
@@ -85,7 +86,7 @@ theorem exists_scale_eventually_sublevel_onto_disc_core
   obtain ⟨Ψ, hΨs, hΨi⟩ := hi η eη heη hηc ρ hρ (((ℓ + 1) + T₁) / 2) ⟨by linarith, by linarith⟩
   refine ⟨((ℓ + 1) + T₁) / 2, by linarith, Ψ, hΨs, hΨi, ?_⟩
   have hcpt : IsCompact {x : N | ‖(D.symm x).2‖ ≤ ((ℓ + 1) + T₁) / 2} :=
-    (bundle_disc_core_data D).2.1 _
+    (DifferentialGeometry.Topology.VectorBundle.discCore_regularity_and_interiorCharts D).2.1 _
   have htgt : {x : N | ‖(D.symm x).2‖ ≤ ((ℓ + 1) + T₁) / 2} ⊆ Ψ.target := by
     rw [← hΨi]
     exact (Ψ.toPartialEquiv.image_source_eq_target ▸ image_mono hΨs)

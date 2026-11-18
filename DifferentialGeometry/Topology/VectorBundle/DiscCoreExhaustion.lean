@@ -131,6 +131,31 @@ theorem transportedCarrier_disc_core_data [IsManifold (IB.prod 𝓘(ℝ, F)) ∞
       rw [hΨt]
       exact mem_univ _
 
+theorem discCore_regularity_and_interiorCharts
+    (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞) :
+    Continuous (fun y => ‖(D.symm y).2‖) ∧ (∀ T, IsCompact {y | ‖(D.symm y).2‖ ≤ T}) ∧
+      (∀ y, 0 ≤ ‖(D.symm y).2‖) ∧
+      ContMDiffOn IN 𝓘(ℝ, ℝ) ∞ (fun y => ‖(D.symm y).2‖) {y | 0 < ‖(D.symm y).2‖} ∧
+      ∀ T : ℝ, 0 < T → ∃ Ψ : PartialDiffeomorph IN IN N N ∞,
+        Ψ.source = interior {y | ‖(D.symm y).2‖ ≤ T} ∧ Ψ.target = univ := by
+  have hcont : Continuous (fun y => ‖(D.symm y).2‖) := by
+    have h := (contMDiff_fiberRadiusSquared (IB := IB) (F := F) (V := V)).comp D.symm.contMDiff
+    simpa only [Function.comp_def, fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h.continuous.sqrt
+  have hsub : {y : N | 0 < ‖(D.symm y).2‖} ⊆ {y : N | (D.symm y).2 ≠ 0} :=
+    fun y hy => norm_pos_iff.mp hy
+  refine ⟨hcont, isCompact_discCore D, fun y => norm_nonneg _,
+    (contMDiffOn_discCoreRadius_off_zero D).mono hsub, fun T hT => ?_⟩
+  obtain ⟨Ψ, hΨs, hΨt⟩ := exists_partialDiffeomorph_discCore_interior_local D hT
+  refine ⟨Ψ.trans D.toPartialDiffeomorph, ?_, ?_⟩
+  · rw [PartialDiffeomorph.trans_source, hΨs]
+    exact inter_eq_left.mpr fun x _ => mem_univ _
+  · apply eq_univ_of_forall
+    intro y
+    refine ⟨mem_univ y, ?_⟩
+    change D.symm y ∈ Ψ.target
+    rw [hΨt]
+    exact mem_univ _
+
 end Carrier
 
 section Injectivity

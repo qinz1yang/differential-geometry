@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
 
@@ -243,7 +243,7 @@ theorem exists_scale_eventually_closed_disc_core_type_finite
         ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∀ ρ' ∈ Ioo (ℓ + 1) T₁,
           ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
             {y | η y ≤ ρ} ⊆ Ψ.source ∧ Ψ '' {y | η y ≤ ρ} = {x | ‖(D.symm x).2‖ ≤ ρ'} := by
-  obtain ⟨hu, hucpt, -, huW, -⟩ := bundle_disc_core_data D
+  obtain ⟨hu, hucpt, -, huW, -⟩ := DifferentialGeometry.Topology.VectorBundle.discCore_regularity_and_interiorCharts D
   set u : N → ℝ := fun y => ‖(D.symm y).2‖ with hudef
   have hWu : IsOpen {y : N | 0 < u y} := isOpen_lt continuous_const hu
   exact exists_scale_eventually_closed_core_type_finite hr G hGnorm n gSeq hSeqNorm j hexh hconv

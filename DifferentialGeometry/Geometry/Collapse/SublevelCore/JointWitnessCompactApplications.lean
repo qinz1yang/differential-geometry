@@ -48,26 +48,4 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
 
-theorem compact_model_identity_joint_type [CompactSpace N] [Nonempty N] [ConnectedSpace N]
-    (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g) (n : N) (T : ℝ) :
-    ∃ R : ℝ, T < R ∧ 0 < R ∧ (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | dist n y / R ≤ ρ} = univ) ∧
-      ∀ ρ : ℝ, 1 / 5 ≤ ρ → Metric.ball n (ρ * R) = univ := by
-  let j := (Diffeomorph.refl I N ∞).toPartialDiffeomorph
-  have hj : j.source = univ := rfl
-  have hjn : ∀ x, j x = x := fun _ => rfl
-  obtain ⟨R, hTR, hR0, hall⟩ := exists_scale_eventually_compact_joint_type (M := fun _i : ℕ => N)
-    (e := 1 / 10) (T := T) g hNorm n (fun _i => g) (fun _i => g) (fun _i => hNorm)
-    (fun _i => j) (fun _i => hj)
-    (fun _i x v w => by
-      change g.inner x v w = g.inner x (mfderiv I I (id : N → N) x v)
-        (mfderiv I I (id : N → N) x w)
-      rw [mfderiv_id]
-      rfl)
-    (fun epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩) (by norm_num)
-  have h := (hall (fun _i y => dist n y / R) (Eventually.of_forall fun _i y => by
-    rw [hjn, sub_self, abs_zero]; norm_num)).exists
-  obtain ⟨_i, hsub, hball, -⟩ := h
-  exact ⟨R, hTR, hR0, hsub, fun ρ hρ => by simpa only [hjn] using hball ρ hρ⟩
-
 end DifferentialGeometry.Geometry.Collapse

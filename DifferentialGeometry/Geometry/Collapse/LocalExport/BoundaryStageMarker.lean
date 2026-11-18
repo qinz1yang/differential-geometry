@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContribution
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 
 @[expose] public section
 

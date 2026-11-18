@@ -25,12 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-theorem isCompact_of_partialDiffeomorph_image {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace E3 M] [TopologicalSpace N] [ChartedSpace E3 N]
-    (Ψ : PartialDiffeomorph I3 I3 M N ∞) {A : Set M} (hA : A ⊆ Ψ.source)
-    (hK : IsCompact (Ψ '' A)) : IsCompact A :=
-  DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hA hK
-
 theorem isCompact_of_sublevel_types {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold I3 ∞ M] [CompactSpace M] {oM : ManifoldOrientation I3 M 3} {Nc : Type}
     [TopologicalSpace Nc] [ChartedSpace E3 Nc] {A : Set M}
@@ -44,9 +38,9 @@ theorem isCompact_of_sublevel_types {M : Type} [TopologicalSpace M] [ChartedSpac
         hΨA, -⟩
   · rw [hA]
     exact isCompact_univ
-  · exact isCompact_of_partialDiffeomorph_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
-  · exact isCompact_of_partialDiffeomorph_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
-  · exact isCompact_of_partialDiffeomorph_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
-  · exact isCompact_of_partialDiffeomorph_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
+  · exact DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
+  · exact DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
+  · exact DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
+  · exact DifferentialGeometry.Manifold.PartialDiffeomorph.isCompact_of_image Ψ hAs (hΨA ▸ isCompact_discCore D T₀)
 
 end DifferentialGeometry.Geometry.Collapse

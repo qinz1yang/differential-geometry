@@ -25,25 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-theorem window_dist_le {d ly lx a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 1 / 10000) (hlx : 0 ≤ lx)
-    (hd : d ≤ 80 * a * ly + 8 * a * lx) (hl : ly ≤ lx + d) : d ≤ lx / 100 := by
-  have h1 : d ≤ 80 * a * (lx + d) + 8 * a * lx := by
-    have : 80 * a * ly ≤ 80 * a * (lx + d) := by
-      have h80 : 0 ≤ 80 * a := by positivity
-      exact mul_le_mul_of_nonneg_left hl h80
-    linarith
-  have h2 : d * (1 - 80 * a) ≤ 88 * a * lx := by linarith
-  have h3 : 88 * a * lx ≤ 88 / 10000 * lx := by
-    have : 88 * a ≤ 88 / 10000 := by linarith
-    exact mul_le_mul_of_nonneg_right this hlx
-  have h4 : 992 / 1000 ≤ 1 - 80 * a := by linarith
-  by_cases hd0 : d ≤ 0
-  · have : 0 ≤ lx / 100 := by positivity
-    linarith
-  · have hd0 : 0 < d := lt_of_not_ge hd0
-    have h5 : d * (992 / 1000) ≤ d * (1 - 80 * a) := mul_le_mul_of_nonneg_left h4 hd0.le
-    linarith
-
 theorem model_error_lt {ηq ηa R rq ra θ : ℝ} (hR : 0 < R)
     (h : |(ηq - ηa) / R - (rq - ra)| < θ) : |ηa + R * (rq - ra) - ηq| < R * θ := by
   have h1 : ηa + R * (rq - ra) - ηq = -(R * ((ηq - ηa) / R - (rq - ra))) := by
@@ -52,62 +33,6 @@ theorem model_error_lt {ηq ηa R rq ra θ : ℝ} (hR : 0 < R)
   rw [h1, abs_neg, abs_mul, abs_of_pos hR]
   exact mul_lt_mul_of_pos_left h hR
 
-section Value
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-  {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
-
-theorem _root_.DifferentialGeometry.MetricGeometry.CloudManifold.adjustmentMap_marker_eq_one
-    (O : CloudManifold k K ε cw S T r P) (Q : Submodule ℝ H)
-    (pr : H →L[ℝ] H) (hπ : ∀ v, Q.starProjection v = pr v) (ψ : H → ℝ) (v : H →L[ℝ] ℝ)
-    (hQv : Qᗮ ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ)) (ℓ : H → ℝ)
-    (hℓ : ∀ x ∈ S, ∀ y ∈ S, |ℓ y - ℓ x| ≤ dist y x) (hℓS : ∀ y ∈ S, 0 ≤ ℓ y) {σ : ℝ}
-    (hσε : σ ≤ ε / 10000) (hr : ∀ y ∈ S, r y = σ * ℓ y) (u z : H) {l : ℝ}
-    (hℓu : ℓ (pr u) = l) (hloc : z ∈ tsupport ψ → pr u ∈ S) (hz : ‖z - u‖ < σ * l)
-    (hcontrib : ∀ y ∈ S, dist y (pr u) ≤ l / 100 →
-      v y = 1 ∧ P y ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ))
-    (hz1 : v z = 1) :
-    v (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = 1 := by
-  have hε := O.eps_pos
-  have hσl : 0 < σ * l := lt_of_le_of_lt (norm_nonneg _) hz
-  refine O.adjustment_level Q v hQv ψ (x := pr u) hz1 fun hz0 => ?_
-  have hx := hloc hz0
-  have hrx : r (pr u) = σ * l := by rw [hr _ hx, hℓu]
-  have hdist : dist (Q.starProjection z) (pr u) ≤ ‖z - u‖ := by
-    rw [dist_eq_norm, ← hπ u, ← map_sub]
-    exact Submodule.norm_starProjection_apply_le _ _
-  have hw : Q.starProjection z ∈ ball (pr u) (r (pr u)) := by
-    rw [mem_ball, hrx]
-    exact lt_of_le_of_lt hdist hz
-  refine ⟨hx, hw, fun y hyI hwin => ?_⟩
-  have hy : y ∈ S := O.I_subset hyI
-  obtain ⟨w, hw1, hw2⟩ := hwin
-  have hdyx : dist y (pr u) ≤ 80 * (ε⁻¹ * σ) * ℓ y + 8 * (ε⁻¹ * σ) * l := by
-    have h1 : dist w y ≤ 80 * ε⁻¹ * r y := mem_closedBall.mp hw1
-    have h2 : dist w (pr u) < 8 * ε⁻¹ * r (pr u) := mem_ball.mp hw2
-    rw [hr y hy] at h1
-    rw [hrx] at h2
-    have h3 := dist_triangle_left y (pr u) w
-    have e1 : 80 * ε⁻¹ * (σ * ℓ y) = 80 * (ε⁻¹ * σ) * ℓ y := by ring
-    have e2 : 8 * ε⁻¹ * (σ * l) = 8 * (ε⁻¹ * σ) * l := by ring
-    linarith
-  have hlip : ℓ y ≤ l + dist y (pr u) := by
-    have h1 : |ℓ y - l| ≤ dist y (pr u) := by
-      rw [← hℓu]
-      exact hℓ _ hx y hy
-    linarith [(abs_le.mp h1).2]
-  have hl0 : 0 ≤ l := hℓu ▸ hℓS _ hx
-  have hσ : 0 < σ := by
-    by_contra h
-    have : σ * l ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hl0
-    linarith
-  have ha0 : 0 ≤ ε⁻¹ * σ := by positivity
-  have ha : ε⁻¹ * σ ≤ 1 / 10000 := by
-    rw [inv_mul_le_iff₀ hε]
-    linarith
-  exact hcontrib y hy (window_dist_le ha0 ha hl0 hdyx hlip)
-
-end Value
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

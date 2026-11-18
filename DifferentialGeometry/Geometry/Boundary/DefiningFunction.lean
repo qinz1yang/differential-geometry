@@ -4,12 +4,14 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 @[expose] public section
 
 noncomputable section
 open Set Metric Filter
-open scoped Topology ContDiff
+open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
@@ -110,5 +112,33 @@ theorem boundaryDefiningFunction_comp_openPartialHomeomorph {E : Type*}
       change inner ℝ x x + inner ℝ x x = 0 at hv
       rw [real_inner_self_eq_norm_sq, hxnorm] at hv
       norm_num at hv
+
+namespace Boundary
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {N : Type*} [MetricSpace N] [ChartedSpace H N]
+
+theorem sublevel_local_defining_functions {p : N} {ζ : N → ℝ} {Wζ : Set N} (hWζ : IsOpen Wζ)
+    (hcollarW : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → x ∈ Wζ)
+    (hζW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ζ Wζ) (V : (x : N) → TangentSpace I x)
+    (hfront : frontier {x | ζ x ≤ 1} ⊆ {x | 79 / 80 < dist p x ∧ dist p x < 81 / 80})
+    (hmargin : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → 7 / 32 ≤ mvfderiv (I := I) ζ x (V x)) :
+    ∀ q ∈ frontier {x | ζ x ≤ 1}, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ {x | ζ x ≤ 1} ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (V q) := by
+  intro q hq
+  have hq' := hfront hq
+  have h1 : 3 / 4 < dist p q := by linarith [hq'.1]
+  have h2 : dist p q < 5 / 4 := by linarith [hq'.2]
+  refine ⟨Wζ, hWζ, hcollarW q h1 h2, fun x => ζ x - 1, hζW.sub contMDiffOn_const, ?_, ?_⟩
+  · ext x
+    simp only [mem_inter_iff, mem_ofPred_eq, sub_nonpos]
+  · have hd : MDifferentiableAt I 𝓘(ℝ, ℝ) ζ q :=
+      (hζW.contMDiffAt (hWζ.mem_nhds (hcollarW q h1 h2))).mdifferentiableAt (by norm_num)
+    rw [mvfderiv_fun_sub hd mdifferentiableAt_const, mvfderiv_const, sub_zero]
+    linarith [hmargin q h1 h2]
+
+end Boundary
 
 end DifferentialGeometry.Geometry

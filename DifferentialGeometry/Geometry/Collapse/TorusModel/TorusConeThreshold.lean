@@ -21,18 +21,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
-theorem torDiam_le (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
-    Metric.diam (univ : Set (DifferentialGeometry.FlatTorus.Tor Λ)) ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
-  have h := DifferentialGeometry.FlatTorus.diam_le_sum_periods
-    (ι := Fin 3) (X := DifferentialGeometry.FlatTorus.Tor Λ) (L := Λ.L) Λ.pos (DifferentialGeometry.FlatTorus.torPi Λ)
-    (fun x y => DifferentialGeometry.FlatTorus.dist_le_of_edist_le Λ _ _ ‖x - y‖ (norm_nonneg _)
-      (DifferentialGeometry.FlatTorus.edist_torPi_le Λ x y))
-    (fun x => by
-      obtain ⟨a, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ x
-      obtain ⟨y, hy, hya⟩ := DifferentialGeometry.FlatTorus.exists_mem_closedBall_torPi_eq Λ a
-      exact ⟨y, by simpa [mem_closedBall, Fin.sum_univ_three] using hy, hya⟩)
-  simpa [Fin.sum_univ_three] using h
-
 def torFibre (β₂ w : ℝ) : ℝ := min β₂ (w / 4)
 
 def torDiam (β₂ w : ℝ) : ℝ := 2 * (2 * (torRegSide β₂ : ℝ) + torFibre β₂ w)
@@ -162,7 +150,7 @@ theorem ClosedStaticRegister.torusRegularModel_radialConeWitness (Kf : ℕ) :
     (ClosedStaticRegister.torPeriods_lower R) ?_ Kf (torErr_pos hε) (torErr_lt_one _)
     R.later.e₀_pos R.later.e₀_lt_fortieth (torCone_pos hε) (torCone_lt hε)
     R.later.T₀_pos R.later.T₀_le_V ?_
-  · refine (torDiam_le (torRegPeriodsR R)).trans_eq ?_
+  · refine (DifferentialGeometry.FlatTorus.torDiam_le (torRegPeriodsR R)).trans_eq ?_
     exact torRegDiam_eq_FXT R.later.β₂_pos R.later.w_pos
   · exact hspec.2
 

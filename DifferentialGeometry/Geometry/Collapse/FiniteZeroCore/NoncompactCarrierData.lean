@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
 public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
@@ -104,7 +104,7 @@ theorem noncompact_carrier_data [NeZero (Module.finrank ℝ E)] {r : ℕ∞}
   obtain ⟨-, W, -, -, hW, hWX, -, -, hdu⟩ :=
     exists_smooth_carrierFlow hr e X hδ prof hprof hprof0 hXS' hXray φ hφ0 hφadd hφX hℓ.le hray
   obtain ⟨hu, hucpt, -, huW, hcore⟩ :=
-    bundle_disc_core_data (TransportedCarrier.diffeomorph (IX := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
+    DifferentialGeometry.Topology.VectorBundle.discCore_regularity_and_interiorCharts (TransportedCarrier.diffeomorph (IX := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
       e.toHomeomorph)
   refine ⟨X, ℓ, A₂, e, hℓ, hA₂, hXB, hmargin, he0, W, hW, hWX, fun m' hmn hmr y => ?_, hdu, hu,
     hucpt, huW, hcore⟩

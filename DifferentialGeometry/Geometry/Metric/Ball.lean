@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
 @[expose] public section
 
@@ -12,8 +13,62 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal Bundle
+open Bundle
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_ball_eq_univ_of_compact_metric
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
+    [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
+    [CompactSpace N] [Nonempty N] [ConnectedSpace N]
+    (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g) (n : N) (T : ℝ) :
+    ∃ R : ℝ, T < R ∧ 0 < R ∧ (∀ ρ : ℝ, 1 / 5 ≤ ρ → {y | dist n y / R ≤ ρ} = Set.univ) ∧
+      ∀ ρ : ℝ, 1 / 5 ≤ ρ → Metric.ball n (ρ * R) = Set.univ := by
+  have _ := hNorm
+  have hcont : Continuous (fun y : N => dist n y) := continuous_const.dist continuous_id
+  obtain ⟨D, -, hD⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty) hcont.continuousOn
+  have hmax : ∀ y : N, dist n y ≤ dist n D := fun y => hD (Set.mem_univ y)
+  have hD0 : 0 ≤ dist n D := dist_nonneg
+  refine ⟨max (max T 0) (5 * dist n D) + 1, ?_, ?_, ?_, ?_⟩
+  · have hT : T ≤ max T 0 := le_max_left _ _
+    have hM : max T 0 ≤ max (max T 0) (5 * dist n D) := le_max_left _ _
+    linarith
+  · positivity
+  · intro ρ hρ
+    ext y
+    simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+    have hy := hmax y
+    have hR : 0 < max (max T 0) (5 * dist n D) + 1 := by positivity
+    have h5 : 5 * dist n D < max (max T 0) (5 * dist n D) + 1 := by
+      have := le_max_right (max T 0) (5 * dist n D)
+      linarith
+    have hDR : dist n D / (max (max T 0) (5 * dist n D) + 1) < 1 / 5 := by
+      rw [div_lt_iff₀ hR]
+      nlinarith
+    have h1 : dist n y / (max (max T 0) (5 * dist n D) + 1) ≤ 1 / 5 :=
+      (div_le_div_of_nonneg_right hy hR.le).trans hDR.le
+    exact h1.trans hρ
+  · intro ρ hρ
+    ext y
+    simp only [Metric.mem_ball, Set.mem_univ, iff_true]
+    have hy := hmax y
+    have hR : 0 < max (max T 0) (5 * dist n D) + 1 := by positivity
+    have h5 : 5 * dist n D < max (max T 0) (5 * dist n D) + 1 := by
+      have := le_max_right (max T 0) (5 * dist n D)
+      linarith
+    have hDlt : dist n D < (1 / 5) * (max (max T 0) (5 * dist n D) + 1) := by nlinarith
+    have hlt : dist n y < (1 / 5) * (max (max T 0) (5 * dist n D) + 1) := hy.trans_lt hDlt
+    simpa only [dist_comm] using hlt.trans_le (mul_le_mul_of_nonneg_right hρ hR.le)
+
+
+end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.Metric
 

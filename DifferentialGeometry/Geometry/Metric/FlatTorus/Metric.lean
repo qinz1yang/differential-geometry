@@ -48,6 +48,18 @@ theorem diam_le_sum_periods {X : Type*} [MetricSpace X] {L : ι → ℝ}
     _ ≤ ∑ i, L i + ∑ i, L i := add_le_add hx' hy'
     _ = 2 * ∑ i, L i := by ring
 
+theorem torDiam_le (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
+    Metric.diam (univ : Set (DifferentialGeometry.FlatTorus.Tor Λ)) ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
+  have h := DifferentialGeometry.FlatTorus.diam_le_sum_periods
+    (ι := Fin 3) (X := DifferentialGeometry.FlatTorus.Tor Λ) (L := Λ.L) Λ.pos (DifferentialGeometry.FlatTorus.torPi Λ)
+    (fun x y => DifferentialGeometry.FlatTorus.dist_le_of_edist_le Λ _ _ ‖x - y‖ (norm_nonneg _)
+      (DifferentialGeometry.FlatTorus.edist_torPi_le Λ x y))
+    (fun x => by
+      obtain ⟨a, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ x
+      obtain ⟨y, hy, hya⟩ := DifferentialGeometry.FlatTorus.exists_mem_closedBall_torPi_eq Λ a
+      exact ⟨y, by simpa [mem_closedBall, Fin.sum_univ_three] using hy, hya⟩)
+  simpa [Fin.sum_univ_three] using h
+
 
 theorem latticeVec_norm_ge (Λ : LatticePeriods) {f : ℝ} (hf0 : 0 < f)
     (hf : ∀ i, f ≤ Λ.L i) (n : TorusGroup Λ) (hn : n ≠ 1) :

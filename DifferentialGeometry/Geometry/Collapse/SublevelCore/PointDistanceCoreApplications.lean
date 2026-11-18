@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 
 @[expose] public section
 
@@ -32,29 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
   [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ N]
-  [SigmaCompactSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N] [CompleteSpace N]
-  [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)] in
-theorem sublevel_local_defining_functions {p : N} {ζ : N → ℝ} {Wζ : Set N} (hWζ : IsOpen Wζ)
-    (hcollarW : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → x ∈ Wζ)
-    (hζW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ζ Wζ) (V : (x : N) → TangentSpace I x)
-    (hfront : frontier {x | ζ x ≤ 1} ⊆ {x | 79 / 80 < dist p x ∧ dist p x < 81 / 80})
-    (hmargin : ∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → 7 / 32 ≤ mvfderiv (I := I) ζ x (V x)) :
-    ∀ q ∈ frontier {x | ζ x ≤ 1}, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ {x | ζ x ≤ 1} ∩ L = {x | f x ≤ 0} ∩ L ∧
-        0 < mvfderiv (I := I) f q (V q) := by
-  intro q hq
-  have hq' := hfront hq
-  have h1 : 3 / 4 < dist p q := by linarith [hq'.1]
-  have h2 : dist p q < 5 / 4 := by linarith [hq'.2]
-  refine ⟨Wζ, hWζ, hcollarW q h1 h2, fun x => ζ x - 1, hζW.sub contMDiffOn_const, ?_, ?_⟩
-  · ext x
-    simp only [mem_inter_iff, mem_ofPred_eq, sub_nonpos]
-  · have hd : MDifferentiableAt I 𝓘(ℝ, ℝ) ζ q :=
-      (hζW.contMDiffAt (hWζ.mem_nhds (hcollarW q h1 h2))).mdifferentiableAt (by norm_num)
-    rw [mvfderiv_fun_sub hd mdifferentiableAt_const, mvfderiv_const, sub_zero]
-    linarith [hmargin q h1 h2]
 
 theorem eventually_core_isotopies_of_point_distance_core
     (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
@@ -144,7 +122,7 @@ theorem eventually_core_isotopies_of_point_distance_core
     rw [Metric.mem_ball, dist_comm] at hb
     have : 3 / 4 < dist (n : N) x := hx.1
     linarith
-  have hdef := sublevel_local_defining_functions hWζ hcollarW hζW V hfront hmargin
+  have hdef := DifferentialGeometry.Geometry.Boundary.sublevel_local_defining_functions hWζ hcollarW hζW V hfront hmargin
   have hiso' := eventually_core_isotopy_of_collar_margin g hNorm U n hbuffer hSeq gSeq hSeqNorm j
     hj hmetric hconv (isClosed_le (hlip.continuous.add hdc |>.congr
       (fun x => sub_add_cancel (ζ x) (dist (n : N) x))) continuous_const) hin hout hW hfrW hWcpt

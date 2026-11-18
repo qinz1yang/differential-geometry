@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteCompactModelType
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConeAtInfinity
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
@@ -173,7 +172,7 @@ theorem exists_scale_eventually_open_ball_bundle_type_finite {mdim : ℕ}
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I (IB.prod 𝓘(ℝ, F)) (M i) (TotalSpace F Vb) ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
-  obtain ⟨hu, hucpt, -, huW, hcore⟩ := bundle_disc_core_data D
+  obtain ⟨hu, hucpt, -, huW, hcore⟩ := DifferentialGeometry.Topology.VectorBundle.discCore_regularity_and_interiorCharts D
   set u : N → ℝ := fun y => ‖(D.symm y).2‖ with hudef
   have hWu : IsOpen {y : N | 0 < u y} := isOpen_lt continuous_const hu
   obtain ⟨R₀, hR₀, h⟩ := exists_scale_eventually_open_ball_model_type_finite hdim hr G hGnorm n
