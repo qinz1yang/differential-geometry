@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
 @[expose] public section
@@ -50,7 +51,9 @@ theorem seed_scale_down :
       rw [mul_one] at h
       exact h
     have hVa : euclideanUnitBallVolume 3 * a ^ 3 ≤ modelVolume (-(r ^ 2)⁻¹) 3 a := by
-      have h := euclid_le_modelVolume_neg_sq_three (q := 1 / r) (by positivity) ha.le
+      have h :=
+        DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+          (n := 3) (by norm_num) (q := 1 / r) (by positivity) ha.le
       have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
       rwa [hq] at h
     rw [hVr] at hcross

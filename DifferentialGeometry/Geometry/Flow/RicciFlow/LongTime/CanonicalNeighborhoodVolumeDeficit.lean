@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
@@ -117,7 +118,10 @@ private theorem component_case_O10 {g : SmoothRiemannianMetric Topology.Manifold
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hBG := DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_le_modelVolume_three g hg x
     (κ := Real.sqrt (C2 * R) ^ 2) (by positivity) hspos hsec
-  have hmodel := modelVolume_neg_sq_three_le (Real.sqrt_nonneg (C2 * R)) hspos.le
+  have hmodel :=
+    DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+      (n := 3) (by norm_num) (Real.sqrt_nonneg (C2 * R)) hspos.le
+  norm_num only [Nat.reduceSub, Nat.cast_ofNat] at hmodel
   have hqs : 2 * Real.sqrt (C2 * R) * s = 4 * C1 * Real.sqrt C2 := by
     rw [hs, Real.sqrt_mul (by linarith : (0 : ℝ) ≤ C2)]
     field_simp

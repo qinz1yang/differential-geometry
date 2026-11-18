@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBase
 public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 
 @[expose] public section
 

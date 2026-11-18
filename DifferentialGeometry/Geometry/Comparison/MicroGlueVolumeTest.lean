@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
@@ -34,7 +35,8 @@ theorem modelVolume_neg_inv_sq_scale {r : ℝ} (hr : 0 < r) (c : ℝ) :
 theorem modelVolume_neg_one_pos {c : ℝ} (hc : 0 < c) :
     0 < modelVolume (-((1 : ℝ) ^ 2)) 3 c :=
   lt_of_lt_of_le (by have := euclideanUnitBallVolume_pos 3; positivity)
-    (euclid_le_modelVolume_neg_sq_three zero_le_one hc.le)
+    (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+      (n := 3) (by norm_num) zero_le_one hc.le)
 
 theorem exists_local_ball_volume_lower_bound_of_volume_test (w : ℝ) (hw : 0 < w) :
     ∃ κ : ℝ, 0 < κ ∧

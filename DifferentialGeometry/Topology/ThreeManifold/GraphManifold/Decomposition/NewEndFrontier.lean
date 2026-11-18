@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
 public import DifferentialGeometry.Topology.RelativeInterior
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 
 @[expose] public section
 
@@ -58,8 +59,9 @@ theorem newEnd_subset_M₂ (R : CutRows A D) (cov : CutCoverFacts A D)
   have hV : (O' ∩ interior (zeroCuspComplement A.zero A.cusp) ∩
       (R.slimPieces.endNear e : Set W.Carrier) ∩ Sjᶜ) ∈ 𝓝 x₀ :=
     hVo.mem_nhds ⟨⟨⟨hx₀O', hint⟩, hxn⟩, hnoSj⟩
-  obtain ⟨-, y, ⟨⟨⟨hyO', hyint⟩, hyn⟩, hySj⟩, hypos⟩ := exists_mem_lt_of_regular
-    (R.slimPieces.endNear_interior e hxn)
+  obtain ⟨-, y, ⟨⟨⟨hyO', hyint⟩, hyn⟩, hySj⟩, hypos⟩ :=
+    DifferentialGeometry.exists_lt_and_pos_of_mfderiv_ne_zero
+      (show W.model.IsInteriorPoint x₀ from R.slimPieces.endNear_interior e hxn)
     (((R.slimPieces.endFn_smooth e).contMDiffAt
       ((R.slimPieces.endNear e).isOpen.mem_nhds hxn)).mdifferentiableAt (by simp)) hfn0
     (R.slimPieces.endFn_regular e x₀ hxn hfn0) hV
@@ -207,8 +209,9 @@ theorem frontier_M₂ (R : CutRows A D) (cov : CutCoverFacts A D)
       refine ⟨subset_closure hxM, fun hint => ?_⟩
       have hV : interior D.M₂ ∩ O ∈ 𝓝 x :=
         (isOpen_interior.inter hOo).mem_nhds ⟨hint, hxO⟩
-      obtain ⟨⟨y, ⟨hyi, hyO⟩, hyneg⟩, -⟩ := exists_mem_lt_of_regular
-        (R.slimPieces.endNear_interior e hxn)
+      obtain ⟨⟨y, ⟨hyi, hyO⟩, hyneg⟩, -⟩ :=
+        DifferentialGeometry.exists_lt_and_pos_of_mfderiv_ne_zero
+          (show W.model.IsInteriorPoint x from R.slimPieces.endNear_interior e hxn)
         (((R.slimPieces.endFn_smooth e).contMDiffAt
           ((R.slimPieces.endNear e).isOpen.mem_nhds hxn)).mdifferentiableAt (by simp)) hfn0
         (R.slimPieces.endFn_regular e x hxn hfn0) hV

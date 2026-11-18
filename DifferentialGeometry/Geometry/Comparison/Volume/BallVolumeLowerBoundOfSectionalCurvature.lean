@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -59,7 +60,9 @@ theorem ballVolume_small_of_sec (g : SmoothRiemannianMetric I M)
   have hcross := ballVolume_cross_endpoint_of_sectional_three g hg hdim p (sq_nonneg q) hs hsR
     hsec
   have heu := sectionalThree_euclidean_le_model (κ := q ^ 2) (sq_nonneg q) hs.le
-  have hup := modelVolume_neg_sq_three_le hq hR.le
+  have hup :=
+    DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+      (n := 3) (by norm_num) hq hR.le
   have hω := euclideanUnitBallVolume_pos 3
   set A : ℝ := euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) with hA
   have hApos : 0 < A := by positivity

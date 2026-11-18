@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
 public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
 @[expose] public section
@@ -149,7 +150,9 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
     exact mul_pos (by positivity)
       (DifferentialGeometry.Geometry.Comparison.modelVolume_neg_one_pos (by positivity))
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ V b := by
-    have h := euclid_le_modelVolume_neg_sq_three (q := 1 / r) (by positivity) hb.le
+    have h :=
+      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+        (n := 3) (by norm_num) (q := 1 / r) (by positivity) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
     rwa [hq] at h
   have hchain : ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b) ≤

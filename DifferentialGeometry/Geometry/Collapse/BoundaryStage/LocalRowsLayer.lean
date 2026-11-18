@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfPieces
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 
 @[expose] public section
 

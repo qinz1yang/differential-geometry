@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 public import DifferentialGeometry.Topology.MetricSpace.NoncollapsedHausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.StrainerVolumeEstimate
@@ -93,7 +94,9 @@ theorem dimH_gt_two_of_riemannian_noncollapse (hdim : Module.finrank ℝ E = 3)
         linarith))
     rw [hvol]
     refine hb.trans (ENNReal.ofReal_le_ofReal ?_)
-    have hm := modelVolume_neg_sq_three_le (q := 1) zero_le_one hr.le
+    have hm :=
+      DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+        (n := 3) (by norm_num) (q := 1) zero_le_one hr.le
     norm_num only [one_pow, one_mul] at hm
     calc modelVolume (-1) 3 r ≤ euclideanUnitBallVolume 3 * r ^ 3 * Real.exp (2 * r) := hm
       _ ≤ euclideanUnitBallVolume 3 * r ^ 3 * Real.exp 2 := by

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
@@ -122,7 +123,9 @@ theorem no_bad_unit_sequence
   have hmodel : (1 - ε) * modelVolume (-1) 3 (ρ (φ i) * s) ≤
       ((1 - 9 * θ) * euclideanUnitBallVolume 3) * (ρ (φ i) * s) ^ 3 := by
     have hω := euclideanUnitBallVolume_pos 3
-    have hm := modelVolume_neg_sq_three_le (q := 1) zero_le_one hσ.le
+    have hm :=
+      DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+        (n := 3) (by norm_num) (q := 1) zero_le_one hσ.le
     norm_num only [one_pow, one_mul] at hm
     have hmul := mul_le_mul_of_nonneg_left hm (show 0 ≤ 1 - ε by linarith)
     have he := mul_le_mul_of_nonneg_right hei.le

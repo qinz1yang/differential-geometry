@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
+public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 public import DifferentialGeometry.Topology.Connected.FiniteClosedCover
 public import DifferentialGeometry.Topology.Connected.Frontier
 
@@ -28,44 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-
-section Fermat
-
-variable {W : CompactCarrier.{0}}
-
-theorem mfderiv_eq_zero_of_isLocalMin {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hx : W.model.IsInteriorPoint x) (hf : IsLocalMin f x) :
-    mfderiv W.model 𝓘(ℝ, ℝ) f x = 0 := by
-  by_cases hd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x
-  · rw [hd.mfderiv]
-    have h0 : fderivWithin ℝ (writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x f) (range W.model)
-        ((extChartAt W.model x) x) = 0 := by
-      rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)]
-      apply IsLocalMin.fderiv_eq_zero
-      have hw : writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x f = f ∘ (extChartAt W.model x).symm := by
-        ext y
-        simp [writtenInExtChartAt]
-      rw [hw]
-      apply IsLocalMin.comp_continuous
-      · rw [extChartAt_to_inv]
-        exact hf
-      · exact continuousAt_extChartAt_symm x
-    rw [h0]
-    ext v
-    simp
-  · exact mfderiv_zero_of_not_mdifferentiableAt hd
-
-theorem mem_closure_lt_of_mfderiv_ne_zero {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hx : W.model.IsInteriorPoint x) (hf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) :
-    x ∈ closure {y | f y < f x} := by
-  rw [mem_closure_iff_nhds]
-  intro U hU
-  by_contra h
-  rw [not_nonempty_iff_eq_empty, eq_empty_iff_forall_notMem] at h
-  refine hf (mfderiv_eq_zero_of_isLocalMin hx (Filter.mem_of_superset hU fun y hy => ?_))
-  exact not_lt.mp fun hlt : f y < f x => h y ⟨hy, hlt⟩
-
-end Fermat
 
 section Fibres
 

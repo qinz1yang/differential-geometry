@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopKleinerLott
 public import Mathlib.Data.Int.Star
@@ -33,13 +35,18 @@ theorem slim_multiplicity_const_ge :
       modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) := by
   have hq : (0 : ℝ) ≤ 1 / 2000000 := by norm_num
   have hω := euclideanUnitBallVolume_pos 3
-  have hlow := euclid_le_modelVolume_neg_sq_three hq (R := 3 * 2000000 + 2 / 3) (by norm_num)
-  have hup := modelVolume_neg_sq_three_le hq (R := 1 / 3) (by norm_num)
+  have hlow :=
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+      (n := 3) (by norm_num) hq (R := 3 * 2000000 + 2 / 3) (by norm_num)
+  have hup :=
+    DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+      (n := 3) (by norm_num) hq (R := 1 / 3) (by norm_num)
   have hexp : Real.exp (2 * (1 / 2000000) * (1 / 3)) < 2 :=
     lt_of_le_of_lt (Real.exp_le_exp.mpr (by norm_num)) DifferentialGeometry.Analysis.exp_half_lt_two
   have hpos : 0 < modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) :=
-    lt_of_lt_of_le (by positivity) (euclid_le_modelVolume_neg_sq_three hq (R := 1 / 3)
-      (by norm_num))
+    lt_of_lt_of_le (by positivity)
+      (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+        (n := 3) (by norm_num) hq (R := 1 / 3) (by norm_num))
   rw [le_div_iff₀ hpos]
   have h1 : modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) ≤
       euclideanUnitBallVolume 3 * (1 / 3) ^ 3 * 2 :=

@@ -39,10 +39,4 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem modelVolume_neg_sq_three_le {q R : ℝ} (hq : 0 ≤ q) (hR : 0 ≤ R) :
-    modelVolume (-(q ^ 2)) 3 R ≤ euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) := by
-  exact DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
-    (n := 3) (by norm_num) hq hR
-
-
 end DifferentialGeometry.Geometry.Collapse

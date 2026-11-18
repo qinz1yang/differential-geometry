@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 @[expose] public section
@@ -93,6 +94,28 @@ private theorem exists_regularLevelDirDeriv_neg {f : M → ℝ} {x : M}
   ext u
   exact hz u
 
+private theorem mfderiv_eq_zero_of_isLocalMin {f : M → ℝ} {x : M}
+    (hx : I.IsInteriorPoint x) (hf : IsLocalMin f x) :
+    mfderiv I 𝓘(ℝ, ℝ) f x = 0 := by
+  by_cases hd : MDifferentiableAt I 𝓘(ℝ, ℝ) f x
+  · rw [hd.mfderiv]
+    have h0 : fderivWithin ℝ (writtenInExtChartAt I 𝓘(ℝ, ℝ) x f) (range I)
+        ((extChartAt I x) x) = 0 := by
+      rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)]
+      apply IsLocalMin.fderiv_eq_zero
+      have hw : writtenInExtChartAt I 𝓘(ℝ, ℝ) x f = f ∘ (extChartAt I x).symm := by
+        ext y
+        simp [writtenInExtChartAt]
+      rw [hw]
+      apply IsLocalMin.comp_continuous
+      · rw [extChartAt_to_inv]
+        exact hf
+      · exact continuousAt_extChartAt_symm x
+    rw [h0]
+    ext v
+    simp
+  · exact mfderiv_zero_of_not_mdifferentiableAt hd
+
 theorem exists_lt_and_pos_of_mfderiv_ne_zero {f : M → ℝ} {x : M}
     (hx : I.IsInteriorPoint x) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (h0 : f x = 0)
     (hdf : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) {s : Set M} (hs : s ∈ 𝓝 x) :
@@ -113,5 +136,15 @@ theorem exists_lt_and_pos_of_mfderiv_ne_zero {f : M → ℝ} {x : M}
     rw [mfderiv_neg]
     exact neg_ne_zero.2 hdf)
   exact ⟨y, hy, by linarith⟩
+
+theorem mem_closure_lt_of_mfderiv_ne_zero {f : M → ℝ} {x : M}
+    (hx : I.IsInteriorPoint x) (hf : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
+    x ∈ closure {y | f y < f x} := by
+  rw [mem_closure_iff_nhds]
+  intro U hU
+  by_contra h
+  rw [not_nonempty_iff_eq_empty, eq_empty_iff_forall_notMem] at h
+  refine hf (mfderiv_eq_zero_of_isLocalMin hx (Filter.mem_of_superset hU fun y hy => ?_))
+  exact not_lt.mp fun hlt : f y < f x => h y ⟨hy, hlt⟩
 
 end DifferentialGeometry

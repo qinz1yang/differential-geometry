@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarCom
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 
 @[expose] public section
@@ -37,7 +38,9 @@ theorem ballVolume_toReal_mul_cube_le_exp_half_of_distanceToBoundary (W : Compac
     sectionalThree_euclidean_le_model hκ hs.le
   have hVR : modelVolume (-κ) 3 R ≤ euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (1 / 2) := by
     have hq : 0 ≤ (4 * R)⁻¹ := inv_nonneg.mpr (by positivity)
-    have h := modelVolume_neg_sq_three_le hq hR.le
+    have h :=
+      DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+        (n := 3) (by norm_num) hq hR.le
     have hκq : κ = (4 * R)⁻¹ ^ 2 := by rw [hκdef, inv_pow]
     have hexp : 2 * (4 * R)⁻¹ * R = 1 / 2 := by
       field_simp

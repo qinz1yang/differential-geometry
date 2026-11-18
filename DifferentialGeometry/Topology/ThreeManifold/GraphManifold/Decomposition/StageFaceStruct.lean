@@ -29,13 +29,6 @@ theorem exists_open_inter_pieceBoundary_eq (P : PieceEmbedding W)
   DifferentialGeometry.exists_open_inter_boundary_image_eq
     P.isClosedEmbedding_map.isEmbedding Fm.subset (isOpen_boundaryFaceSet P Fm)
 
-theorem exists_mem_lt_of_regular {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hx : x ∈ W.interior) (hf : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x) (hf0 : f x = 0)
-    (hdf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) {s : Set W.Carrier} (hs : s ∈ 𝓝 x) :
-    (∃ y ∈ s, f y < 0) ∧ ∃ y ∈ s, 0 < f y :=
-  DifferentialGeometry.exists_lt_and_pos_of_mfderiv_ne_zero
-    (show W.model.IsInteriorPoint x from hx) hf hf0 hdf hs
-
 theorem lt_of_mem_interior_sublevel {f : W.Carrier → ℝ} {x : W.Carrier}
     (hx : x ∈ W.interior) (hf : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x)
     (hreg : f x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) (hxi : x ∈ interior {y | f y ≤ 0}) :
@@ -43,7 +36,8 @@ theorem lt_of_mem_interior_sublevel {f : W.Carrier → ℝ} {x : W.Carrier}
   have hxle : f x ≤ 0 := (interior_subset hxi : x ∈ {y | f y ≤ 0})
   rcases hxle.lt_or_eq with h | h
   · exact h
-  · obtain ⟨-, y, hy, hpos⟩ := exists_mem_lt_of_regular hx hf h (hreg h)
+  · obtain ⟨-, y, hy, hpos⟩ := DifferentialGeometry.exists_lt_and_pos_of_mfderiv_ne_zero
+      (show W.model.IsInteriorPoint x from hx) hf h (hreg h)
       (mem_interior_iff_mem_nhds.1 hxi)
     exact absurd (show f y ≤ 0 from hy) (not_le.2 hpos)
 
