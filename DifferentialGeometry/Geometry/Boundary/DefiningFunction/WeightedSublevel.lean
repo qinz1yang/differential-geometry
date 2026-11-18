@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+namespace DifferentialGeometry.Geometry.Boundary.DefiningFunction
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
 
@@ -55,4 +55,4 @@ theorem hasMFDerivAt_mul_of_tsupport {β ψ : M → ℝ} {U : Set M} (hU : IsOpe
   exact DifferentialGeometry.Analysis.hasMFDerivAt_mul_of_tsupport
     (I := 𝓡 2) hU hβU hβ hψ hz0
 
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end DifferentialGeometry.Geometry.Boundary.DefiningFunction

@@ -6129,6 +6129,7 @@ public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Comparison
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Curve
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.FaceFunctions
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.WeightedSublevel
 public import DifferentialGeometry.Geometry.Boundary.Distance
 public import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
 public import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarStep
@@ -29848,7 +29849,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixSeamRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSign
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesOne
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GraphManifoldPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.Corner.DefiningFunctions
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 public import DifferentialGeometry.Topology.Manifold.Corner
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSign
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.WeightedSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
