@@ -30,7 +30,7 @@ def conformalEuclideanMetric (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
     SmoothRiemannianMetric 𝓘(ℝ, V) V :=
   conformalMetric (DifferentialGeometry.euclideanMetric (E := V)) f hf.contMDiff
 
-@[simp] theorem conformalEuclideanMetric_inner [FiniteDimensional ℝ V] (f : V → ℝ)
+@[simp] theorem conformalEuclideanMetric_inner (f : V → ℝ)
     (hf : ContDiff ℝ ∞ f) (x v w : V) :
     (conformalEuclideanMetric f hf).inner x v w =
       Real.exp (2 * f x) * inner ℝ v w := rfl

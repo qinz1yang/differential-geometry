@@ -23,7 +23,7 @@ theorem riemannianEDistOf_euclideanMetric (x y : F) :
   rw [hmetric]
   exact Geometry.riemannianEDistOf_standardEuclideanMetric x y
 
-theorem riemannianBallOf_euclideanMetric [FiniteDimensional ℝ F] (c : F) {r : ℝ} (hr : 0 < r) :
+theorem riemannianBallOf_euclideanMetric (c : F) {r : ℝ} (hr : 0 < r) :
     riemannianBallOf (I := 𝓘(ℝ, F)) (euclideanMetric (E := F)) c r = Metric.ball c r := by
   ext x
   simp only [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball]

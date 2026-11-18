@@ -47,7 +47,7 @@ theorem sectionalCurvature_nonneg_of_sectionalBoundedBelow_zero
       · exact (g.pos x u hu).le) v w
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_smooth_curvature_nonneg_of_smooth_dim_two [ConnectedSpace M]
+theorem exists_smooth_curvature_nonneg_of_smooth_dim_two
     (hdim : Module.finrank ℝ E = 2) (g : SmoothRiemannianMetric I M)
     (hg : SectionalBoundedBelow g 0) :
     ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 := by
