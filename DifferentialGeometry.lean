@@ -21803,6 +21803,7 @@ public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
 public import DifferentialGeometry.Geometry.Neck.GraphControlledRegion
 public import DifferentialGeometry.Geometry.Neck.HalfBandVolume
 public import DifferentialGeometry.Geometry.Neck.HighOrderDatum
+public import DifferentialGeometry.Geometry.Neck.InjectivityRadius
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
 public import DifferentialGeometry.Geometry.Neck.InsertionMetric

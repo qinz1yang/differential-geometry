@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
 public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
@@ -942,5 +944,91 @@ theorem exists_cloudManifold (k K : ℕ) (B ε : ℝ) (hB : 1 ≤ B) (hε : 0 < 
     graph_unique := fun x t ht n hn => ((hg x).2.2.1 t ht n hn).mp
     graph_eq := fun x => (hg x).2.2.2.2.1
     graph_jets := fun x => (hg x).2.2.2.2.2 }⟩
+
+namespace CloudManifold
+
+open scoped ENNReal
+
+private theorem stage_cloud_budget_interior {bb δc : ℝ} (hbb : 1 ≤ bb) (hδ : 0 < δc)
+    (hds : δc ≤ min (1 / (8 * (5 / 3)))
+      (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1))))) :
+    δc * ((80 * (5 / 3) + 31) * bb + 2) < 1 := by
+  have h1 : δc ≤ 1 / (4 * (128 * bb * (5 / 3) + 3)) :=
+    hds.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hpos : 0 < 4 * (128 * bb * (5 / 3) + 3) := by linarith
+  have h2 : δc * (4 * (128 * bb * (5 / 3) + 3)) ≤ 1 := (le_div_iff₀ hpos).mp h1
+  have h3 : (80 * (5 / 3) + 31) * bb + 2 < 4 * (128 * bb * (5 / 3) + 3) := by linarith
+  exact (mul_lt_mul_of_pos_left h3 hδ).trans_le h2
+
+theorem stage_cloud_budget_kernel (k : ℕ) (bb : ℝ) :
+    ∃ cw : ℝ, 0 ≤ cw ∧ (1 ≤ bb →
+      ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+        (S St : Set H), S ⊆ St → TotallyBounded S → ∀ (r : H → ℝ) (rmin R : ℝ), 0 < rmin →
+        (∀ x ∈ S, rmin ≤ r x) → (∀ x ∈ S, r x ≤ R) →
+        ∀ plane : H → Submodule ℝ H, (∀ x ∈ S, Module.finrank ℝ (plane x) = k) →
+        (∀ x ∈ S, ∀ y ∈ S, dist y x ≤ 128 * bb * max (r y) (r x) →
+          r x / (5 / 3) ≤ r y ∧ r y ≤ (5 / 3) * r x) →
+        ∀ δc : ℝ, 0 < δc → δc ≤ min (1 / (8 * (5 / 3)))
+          (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))) →
+        (∀ x ∈ S, hausdorffEDist (St ∩ ball x (r x / δc))
+          ((AffineSubspace.mk' x (plane x) : Set H) ∩ ball x (r x / δc)) ≤
+            ENNReal.ofReal (δc * r x)) →
+        (∃ T : Set H, T ⊆ S ∧ T.Finite ∧ T.PairwiseDisjoint (fun i => ball i (r i)) ∧
+          (∀ x ∈ S, ∃ i ∈ T, dist x i < 3 * r i ∧ r x ≤ 2 * r i) ∧
+          (⋃ x ∈ S, ball x (8 * bb * r x)) ⊆ ⋃ i ∈ T, ball i (20 * bb * r i) ∧
+          (⋃ i ∈ T, ball i (20 * bb * r i)) ⊆ ⋃ i ∈ T, ball i (30 * bb * r i)) ∧
+        ∀ (I : Set H) (hI : I.Finite), I ⊆ S → I.PairwiseDisjoint (fun i => ball i (r i)) →
+          (∀ x ∈ S,
+            ((I ∩ {i | (closedBall i (80 * bb * r i) ∩ ball x (30 * bb * r x)).Nonempty}).ncard :
+                ℝ) ≤ (⌈(1 + 2 * (5 / 3) * 165 * bb) ^ k⌉₊ : ℝ) ∧
+            ∀ i ∈ I, (closedBall i (80 * bb * r i) ∩ ball x (30 * bb * r x)).Nonempty →
+              r x / (5 / 3) ≤ r i ∧ r i ≤ (5 / 3) * r x ∧ dist i x < 165 * bb * r x) ∧
+          ((⋃ x ∈ S, ball x (8 * bb * r x)) ⊆ ⋃ i ∈ I, ball i (20 * bb * r i) →
+            ∀ x ∈ S, ∀ y ∈ ball x (8 * bb * r x),
+              (∑ i ∈ hI.toFinset, ‖fderiv ℝ (fun y' => ballCutoff i (40 * bb * r i)
+                  (2 * (40 * bb * r i)) y' / (∑ a ∈ hI.toFinset,
+                    ballCutoff a (40 * bb * r a) (2 * (40 * bb * r a)) y')) y‖) ≤ cw / r x)) := by
+  classical
+  by_cases hbb : 1 ≤ bb
+  swap
+  · exact ⟨0, le_rfl, fun h => (hbb h).elim⟩
+  obtain ⟨cw, hcw, hW⟩ :=
+    exists_selection_weight_deriv_bound.{0} k bb (5 / 3) hbb (by norm_num)
+  refine ⟨cw, hcw, fun _ => ?_⟩
+  intro H _ _ _ S St hSSt hS r rmin R hrmin hlower hupper plane hdim hscale δc hδ hds hcloud
+  have hr : ∀ x ∈ S, 0 < r x := fun x hx => hrmin.trans_le (hlower x hx)
+  have hint := stage_cloud_budget_interior hbb hδ hds
+  obtain ⟨T, hTS, hfin, hdisj, hcover, htube8, -⟩ :=
+    exists_large_cloud_cover_of_hausdorffEDist_le
+      (S := S) (T := St) hSSt hS r (fun x : S => plane x) k
+      (fun x => hdim x x.2) rmin R bb (5 / 3) δc hrmin hlower hupper hbb (by norm_num) hδ hint
+      hscale (fun x => hcloud x x.2)
+  have hcover' : ∀ x ∈ S, ∃ i ∈ T, dist x i < 3 * r i ∧ r x ≤ 2 * r i := by
+    intro x hx
+    obtain ⟨i, hi, h1, h2⟩ := hcover x hx
+    exact ⟨i, hi, h2, h1⟩
+  have htube20 : (⋃ i ∈ T, ball i (20 * bb * r i)) ⊆ ⋃ i ∈ T, ball i (30 * bb * r i) := by
+    refine iUnion₂_mono ?_
+    intro i hi
+    exact Metric.ball_subset_ball (by
+      have hri : 0 ≤ r i := (hr i (hTS hi)).le
+      nlinarith)
+  refine ⟨⟨T, hTS, hfin, hdisj, hcover', htube8, htube20⟩, fun I hI hIS hdisjI => ⟨fun x hx => ?_, fun htube x hx y hy => ?_⟩⟩
+  · have hgeo := large_cloud_selected_center_geometry S St hSSt r (fun x : S => plane x) k
+      (fun x => hdim x x.2) I hIS hI hdisjI hr bb (5 / 3) δc hbb (by norm_num) hδ hint hscale
+      (fun x => hcloud x x.2) ⟨x, hx⟩
+    have hrx := hr x hx
+    refine ⟨hgeo.1.trans ?_, fun i hi hmeet => ?_⟩
+    · have hbase : (1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * bb : ℝ) ≤
+          1 + 2 * (5 / 3) * 165 * bb := by linarith
+      have h0 : (0 : ℝ) ≤ 1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * bb := by linarith
+      exact (pow_le_pow_left₀ h0 hbase k).trans (Nat.le_ceil _)
+    · obtain ⟨h1, h2, h3, -⟩ := hgeo.2 i ⟨hi, hmeet⟩
+      refine ⟨h1, h2, h3.trans_le ?_⟩
+      have h0 : 0 ≤ bb * r x := by positivity
+      nlinarith
+  · exact hW H S St hSSt r plane hdim hr δc hδ hint hscale hcloud I hI hIS hdisjI htube x hx y hy
+
+end CloudManifold
 
 end DifferentialGeometry.MetricGeometry

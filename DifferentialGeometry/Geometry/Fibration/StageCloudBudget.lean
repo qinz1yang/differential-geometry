@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
 
 @[expose] public section
 
@@ -22,75 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem ds_interior {bb δc : ℝ} (hbb : 1 ≤ bb) (hδ : 0 < δc)
-    (hds : δc ≤ min (1 / (8 * (5 / 3)))
-      (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1))))) :
-    δc * ((80 * (5 / 3) + 31) * bb + 2) < 1 := by
-  have h1 : δc ≤ 1 / (4 * (128 * bb * (5 / 3) + 3)) :=
-    hds.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hpos : 0 < 4 * (128 * bb * (5 / 3) + 3) := by linarith
-  have h2 : δc * (4 * (128 * bb * (5 / 3) + 3)) ≤ 1 := (le_div_iff₀ hpos).mp h1
-  have h3 : (80 * (5 / 3) + 31) * bb + 2 < 4 * (128 * bb * (5 / 3) + 3) := by linarith
-  exact (mul_lt_mul_of_pos_left h3 hδ).trans_le h2
-
-theorem stage_cloud_budget_kernel (k : ℕ) (bb : ℝ) :
-    ∃ cw : ℝ, 0 ≤ cw ∧ (1 ≤ bb →
-      ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
-        (S St : Set H), S ⊆ St → TotallyBounded S → ∀ (r : H → ℝ) (rmin R : ℝ), 0 < rmin →
-        (∀ x ∈ S, rmin ≤ r x) → (∀ x ∈ S, r x ≤ R) →
-        ∀ plane : H → Submodule ℝ H, (∀ x ∈ S, Module.finrank ℝ (plane x) = k) →
-        (∀ x ∈ S, ∀ y ∈ S, dist y x ≤ 128 * bb * max (r y) (r x) →
-          r x / (5 / 3) ≤ r y ∧ r y ≤ (5 / 3) * r x) →
-        ∀ δc : ℝ, 0 < δc → δc ≤ min (1 / (8 * (5 / 3)))
-          (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))) →
-        (∀ x ∈ S, hausdorffEDist (St ∩ ball x (r x / δc))
-          ((AffineSubspace.mk' x (plane x) : Set H) ∩ ball x (r x / δc)) ≤
-            ENNReal.ofReal (δc * r x)) →
-        (∃ T : Set H, T ⊆ S ∧ T.Finite ∧ T.PairwiseDisjoint (fun i => ball i (r i)) ∧
-          (∀ x ∈ S, ∃ i ∈ T, dist x i < 3 * r i ∧ r x ≤ 2 * r i) ∧
-          (⋃ x ∈ S, ball x (8 * bb * r x)) ⊆ ⋃ i ∈ T, ball i (20 * bb * r i) ∧
-          (⋃ i ∈ T, ball i (20 * bb * r i)) ⊆ ⋃ i ∈ T, ball i (30 * bb * r i)) ∧
-        ∀ (I : Set H) (hI : I.Finite), I ⊆ S → I.PairwiseDisjoint (fun i => ball i (r i)) →
-          (∀ x ∈ S,
-            ((I ∩ {i | (closedBall i (80 * bb * r i) ∩ ball x (30 * bb * r x)).Nonempty}).ncard :
-                ℝ) ≤ (⌈(1 + 2 * (5 / 3) * 165 * bb) ^ k⌉₊ : ℝ) ∧
-            ∀ i ∈ I, (closedBall i (80 * bb * r i) ∩ ball x (30 * bb * r x)).Nonempty →
-              r x / (5 / 3) ≤ r i ∧ r i ≤ (5 / 3) * r x ∧ dist i x < 165 * bb * r x) ∧
-          ((⋃ x ∈ S, ball x (8 * bb * r x)) ⊆ ⋃ i ∈ I, ball i (20 * bb * r i) →
-            ∀ x ∈ S, ∀ y ∈ ball x (8 * bb * r x),
-              (∑ i ∈ hI.toFinset, ‖fderiv ℝ (fun y' => ballCutoff i (40 * bb * r i)
-                  (2 * (40 * bb * r i)) y' / (∑ a ∈ hI.toFinset,
-                    ballCutoff a (40 * bb * r a) (2 * (40 * bb * r a)) y')) y‖) ≤ cw / r x)) := by
-  classical
-  by_cases hbb : 1 ≤ bb
-  swap
-  · exact ⟨0, le_rfl, fun h => (hbb h).elim⟩
-  obtain ⟨cw, hcw, hW⟩ :=
-    exists_selection_weight_deriv_bound.{0} k bb (5 / 3) hbb (by norm_num)
-  refine ⟨cw, hcw, fun _ => ?_⟩
-  intro H _ _ _ S St hSSt hS r rmin R hrmin hlower hupper plane hdim hscale δc hδ hds hcloud
-  have hr : ∀ x ∈ S, 0 < r x := fun x hx => hrmin.trans_le (hlower x hx)
-  have hint := ds_interior hbb hδ hds
-  have hTB := exists_cloud_cover_of_scale_ratio S St hSSt hS r hrmin hlower hupper k plane hdim hbb
-    hscale hδ hds hcloud
-  refine ⟨?_, fun I hI hIS hdisj => ⟨fun x hx => ?_, fun htube x hx y hy => ?_⟩⟩
-  · obtain ⟨T, h1, h2, h3, h4, h5, h6, -⟩ := hTB
-    exact ⟨T, h1, h2, h3, h4, h5, h6⟩
-  · have hgeo := large_cloud_selected_center_geometry S St hSSt r (fun x : S => plane x) k
-      (fun x => hdim x x.2) I hIS hI hdisj hr bb (5 / 3) δc hbb (by norm_num) hδ hint hscale
-      (fun x => hcloud x x.2) ⟨x, hx⟩
-    have hrx := hr x hx
-    refine ⟨hgeo.1.trans ?_, fun i hi hmeet => ?_⟩
-    · have hbase : (1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * bb : ℝ) ≤
-          1 + 2 * (5 / 3) * 165 * bb := by linarith
-      have h0 : (0 : ℝ) ≤ 1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * bb := by linarith
-      exact (pow_le_pow_left₀ h0 hbase k).trans (Nat.le_ceil _)
-    · obtain ⟨h1, h2, h3, -⟩ := hgeo.2 i ⟨hi, hmeet⟩
-      refine ⟨h1, h2, h3.trans_le ?_⟩
-      have h0 : 0 ≤ bb * r x := by positivity
-      nlinarith
-  · exact hW H S St hSSt r plane hdim hr δc hδ hint hscale hcloud I hI hIS hdisj htube x hx y hy
 
 local instance instMetricNC14SB_GAFS3 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -177,7 +109,7 @@ theorem nb_cw_stage_cloud :
                   (2 * (40 * bb * (sg * ρ (sel i)))) y' / (∑ a ∈ hI.toFinset,
                     ballCutoff a (40 * bb * (sg * ρ (sel a))) (2 * (40 * bb * (sg * ρ (sel a))))
                       y')) y‖) ≤ cw st bb / (sg * ρ (sel x))) := by
-  have hex := fun (st : Fin 3) (bb : ℝ) => stage_cloud_budget_kernel (gafStageDim st) bb
+  have hex := fun (st : Fin 3) (bb : ℝ) => DifferentialGeometry.MetricGeometry.CloudManifold.stage_cloud_budget_kernel (gafStageDim st) bb
   choose cw hcw using hex
   refine ⟨cw, fun st bb hbb => ⟨(hcw st bb).1, ?_⟩⟩
   have hK := (hcw st bb).2 hbb
