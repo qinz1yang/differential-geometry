@@ -268,8 +268,8 @@ theorem oneSaddleSlab_connectedLower_cases_of_models {E H : Type} {N : Type uN}
     exact hup₁ (isPreconnected_upper_of_diffeo hdim₁ hdim₂ hf₁ hf₂ hab₁ hab₂ hreg₁ hreg₂ e
       (fun x => (he x).2) hup₂)
   have hcase : s = s₁ ∨ s = s₂ := by
-    rcases sq_eq_one_cases hs with rfl | rfl <;> rcases sq_eq_one_cases hs₁ with rfl | rfl <;>
-      rcases sq_eq_one_cases hs₂ with rfl | rfl <;>
+    rcases sq_eq_one_iff.mp hs with rfl | rfl <;> rcases sq_eq_one_iff.mp hs₁ with rfl | rfl <;>
+      rcases sq_eq_one_iff.mp hs₂ with rfl | rfl <;>
       first | exact Or.inl rfl | exact Or.inr rfl | exact absurd rfl hne
   rcases hcase with h1 | h2
   · left

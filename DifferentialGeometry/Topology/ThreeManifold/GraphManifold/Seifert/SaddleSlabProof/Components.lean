@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 public import DifferentialGeometry.Topology.Morse.Strip.SaddleBoxDynamics
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelCircle
 public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Ring.Commute
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -256,12 +257,6 @@ theorem contMDiffAt_arc (hrm : 8 * (ch D).r₀ ≤ rmD D) {σ t : ℝ} (hσ : σ
   exact (D.contMDiff_flow _).contMDiffAt.comp t
     (hχ.comp t (contDiff_footPt (eps_pos D) σ).contMDiff.contMDiffAt)
 
-theorem sq_eq_one_cases {σ : ℝ} (hσ : σ ^ 2 = 1) : σ = 1 ∨ σ = -1 := by
-  have h : (σ - 1) * (σ + 1) = 0 := by ring_nf; linarith
-  rcases mul_eq_zero.mp h with h | h
-  · left; linarith
-  · right; linarith
-
 theorem connectedComponentIn_eq_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk : (ch D).k = 1)
     (hrm : 8 * (ch D).r₀ ≤ rmD D) (ha : a < f p - eps D) (hb : f p + eps D < b)
     (hreg : ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -326,7 +321,7 @@ theorem connectedComponentIn_eq_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk 
     intro y' hy' s hs u hu hbox
     obtain ⟨σ, t, hσ, ht, rfl, -⟩ := eq_arc_of_flow_mem_boxSet D hf hk hrm ha (hCyL hy')
       (by linarith [hs.2]) hu hbox
-    rcases sq_eq_one_cases hσ with rfl | rfl
+    rcases sq_eq_one_iff.mp hσ with rfl | rfl
     · exact hattach 1 (by norm_num) h1 t ht hy'
     · exact hattach (-1) (by norm_num) h2 t ht hy'
   have hflowCy : ∀ y' ∈ Cy, ∀ s ∈ Icc 0 (b - a), f (D.flow (-s) y') = a + s ∧

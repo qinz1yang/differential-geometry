@@ -162,19 +162,19 @@ def signDiffeo (d : ℝ) :
 
 theorem signDiffeo_coe {d : ℝ} (hd : d ^ 2 = 1) (x : ℝ) :
     signDiffeo d (x : AddCircle (1 : ℝ)) = ((d * x : ℝ) : AddCircle (1 : ℝ)) := by
-  rcases sq_eq_one_cases hd with rfl | rfl
+  rcases sq_eq_one_iff.mp hd with rfl | rfl
   · simp [signDiffeo]
   · rw [signDiffeo, ite_eq_right (by norm_num), Manifold.AddCircle.addCircleNeg_apply, neg_one_mul, AddCircle.coe_neg]
 
 theorem mul_mem_Icc_of_sq {s t T : ℝ} (hs : s ^ 2 = 1) (ht : t ∈ Icc (-T) T) :
     s * t ∈ Icc (-T) T := by
-  rcases sq_eq_one_cases hs with rfl | rfl
+  rcases sq_eq_one_iff.mp hs with rfl | rfl
   · rwa [one_mul]
   · exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
 
 theorem mul_mem_Ioo_of_sq {s t T : ℝ} (hs : s ^ 2 = 1) (ht : t ∈ Ioo (-T) T) :
     s * t ∈ Ioo (-T) T := by
-  rcases sq_eq_one_cases hs with rfl | rfl
+  rcases sq_eq_one_iff.mp hs with rfl | rfl
   · rwa [one_mul]
   · exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
 

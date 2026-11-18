@@ -202,12 +202,12 @@ theorem exists_levelMatching_connected (D : GradientLikeStrip I f a b {p})
     rw [leftInverse_invFun hιi, Diffeomorph.apply_symm_apply, invFun_eq hz']
   · intro σ t hσ ht
     simp only [hhdef]
-    rcases sq_eq_one_cases hσ with rfl | rfl
+    rcases sq_eq_one_iff.mp hσ with rfl | rfl
     · rw [(hk₀ t (hIcc t ht)).1, invFun_eq (harc' 1 (by norm_num) t (h23 t ht))]
     · rw [(hk₀ t (hIcc t ht)).2, invFun_eq (harc' (-1) (by norm_num) t (h23 t ht))]
   · intro σ t hσ ht
     simp only [hh'def]
-    rcases sq_eq_one_cases hσ with rfl | rfl
+    rcases sq_eq_one_iff.mp hσ with rfl | rfl
     · rw [← (hk₀ t (hIcc t ht)).1, Diffeomorph.symm_apply_apply,
         invFun_eq (harc 1 (by norm_num) t (h23 t ht))]
     · rw [← (hk₀ t (hIcc t ht)).2, Diffeomorph.symm_apply_apply,

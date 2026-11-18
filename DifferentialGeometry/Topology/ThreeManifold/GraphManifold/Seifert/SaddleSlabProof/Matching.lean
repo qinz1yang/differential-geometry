@@ -327,13 +327,13 @@ theorem exists_levelMatching (D : GradientLikeStrip I f a b {p})
     · rw [hh'2 z hz2, hh2 _ (mem_range_self _), leftInverse_invFun hι₂i,
         Diffeomorph.apply_symm_apply, invFun_eq hz2]
   · intro σ t hσ ht
-    rcases sq_eq_one_cases hσ with rfl | rfl
+    rcases sq_eq_one_iff.mp hσ with rfl | rfl
     · have hk := hk₁ t (hIcc t ht)
       rw [hh1 _ (harc₁ t (h23 t ht)), hk, invFun_eq (harcκ₁ t (h23 t ht))]
     · have hk := hk₂ t (hIcc t ht)
       rw [hh2 _ (harc₂ t (h23 t ht)), hk, invFun_eq (harcκ₂ t (h23 t ht))]
   · intro σ t hσ ht
-    rcases sq_eq_one_cases hσ with rfl | rfl
+    rcases sq_eq_one_iff.mp hσ with rfl | rfl
     · have hk := hk₁ t (hIcc t ht)
       rw [hh'1 _ (harcκ₁ t (h23 t ht)), ← hk, Diffeomorph.symm_apply_apply,
         invFun_eq (harc₁ t (h23 t ht))]
