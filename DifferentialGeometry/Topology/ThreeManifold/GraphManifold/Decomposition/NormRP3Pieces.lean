@@ -27,25 +27,6 @@ section ChartPoints
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
   {c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) Y ∞}
 
-theorem chart_mem_image_iff (hc : Metric.closedBall 0 2 ⊆ c.source)
-    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ ≤ 2) {s : Set (EuclideanSpace ℝ (Fin 3))}
-    (hs : s ⊆ Metric.closedBall 0 2) : c v ∈ c '' s ↔ v ∈ s :=
-  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_mem_image_iff hc hv hs
-
-theorem chart_injOn (hc : Metric.closedBall 0 2 ⊆ c.source) {v w : EuclideanSpace ℝ (Fin 3)}
-    (hv : ‖v‖ ≤ 2) (hw : ‖w‖ ≤ 2) (h : c v = c w) : v = w :=
-  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_injOn_closedBall hc hv hw h
-
-theorem chart_not_mem_ball (hc : Metric.closedBall 0 2 ⊆ c.source)
-    {v : EuclideanSpace ℝ (Fin 3)} (hv1 : 1 ≤ ‖v‖) (hv2 : ‖v‖ ≤ 2) :
-    c v ∉ c '' Metric.ball 0 1 :=
-  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc hv1 hv2
-
-theorem chart_not_mem_closedBall (hc : Metric.closedBall 0 2 ⊆ c.source)
-    {v : EuclideanSpace ℝ (Fin 3)} (hv1 : 1 < ‖v‖) (hv2 : ‖v‖ ≤ 2) :
-    c v ∉ c '' Metric.closedBall 0 1 :=
-  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_closedBall hc hv1 hv2
-
 theorem one_le_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (hy : y ∉ c '' Metric.ball 0 1) : 1 ≤ chartRadius c y :=
   DifferentialGeometry.Topology.Manifold.one_le_partialDiffeomorphChartRadius hc hy
@@ -309,7 +290,9 @@ theorem exists_shellMap_lift (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     exact hchain.symm ▸ (hcl.mfderivToContinuousLinearEquiv (by simp)).bijective.comp (hRb p)
   have hkf : range k ⊆ range f := by
     rintro _ ⟨p, rfl⟩
-    exact mem_range_of_not_mem hr (chart_not_mem_ball hc (one_le_norm_shell hη.le p) (hn2 p))
+    exact mem_range_of_not_mem hr
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc
+        (one_le_norm_shell hη.le p) (hn2 p))
   let r := hf.lift k hkf
   have hr' : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) ∞ r := hf.contMDiff_lift hk hkf
   have hfr : ∀ p, f (r p) = k p := hf.comp_lift hkf
@@ -345,7 +328,8 @@ theorem injective_shellMap (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
   rw [heq] at h
   have h1 := congrArg f (P.injective h)
   simp only [hfr] at h1
-  have hv := chart_injOn hc ((norm_shell_le hη.le p).trans (by linarith only [hη4]))
+  have hv := DifferentialGeometry.Topology.Manifold.partialDiffeomorph_injOn_closedBall hc
+    ((norm_shell_le hη.le p).trans (by linarith only [hη4]))
     ((norm_shell_le hη.le p').trans (by linarith only [hη4])) h1
   obtain ⟨h3, h4⟩ := Prod.mk.inj (pushShellRadial_injective hη hv)
   exact Prod.ext (ULift.ext h3) h4
@@ -493,7 +477,8 @@ theorem isLocalDiffeomorphOn_collarMap :
     c.isLocalDiffeomorphAt _ _ _ hsrc
   have hT : IsLocalDiffeomorphAt (𝓡 3) W.model ∞ (P.transfer f)
       (c (pushCollarRadial η (sphereRealDown p))) :=
-    isLocalDiffeomorphAt_transfer hf hc hr (chart_not_mem_closedBall hc h1 h2.le)
+    isLocalDiffeomorphAt_transfer hf hc hr
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_closedBall hc h1 h2.le)
   exact ((hD.comp _ _ hR).comp _ _ hC).comp _ _ hT
 
 include hf hc hr hη hη4 in
@@ -504,8 +489,10 @@ theorem injOn_collarMap : InjOn (P.collarMap f c η) sphereSignedCollarSource :=
   obtain ⟨h1, h2⟩ := norm_collar_bounds hη hη4 hs
   obtain ⟨h1', h2'⟩ := norm_collar_bounds hη hη4 hs'
   have hm : ∀ {v : EuclideanSpace ℝ (Fin 3)}, 1 < ‖v‖ → ‖v‖ < 2 → c v ∈ range f := fun h1 h2 =>
-    mem_range_of_not_mem hr (chart_not_mem_ball hc h1.le h2.le)
-  have hv := chart_injOn hc h2.le h2'.le (injOn_transfer hf (hm h1 h2) (hm h1' h2') h)
+    mem_range_of_not_mem hr
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc h1.le h2.le)
+  have hv := DifferentialGeometry.Topology.Manifold.partialDiffeomorph_injOn_closedBall hc h2.le h2'.le
+    (injOn_transfer hf (hm h1 h2) (hm h1' h2') h)
   have hn := congrArg norm hv
   rw [norm_collar hs hη, norm_collar hs' hη] at hn
   have h22 : p.2 = p'.2 := by
@@ -537,7 +524,8 @@ include hf hc hr hη hη4 in
 theorem collarMap_mem_interior {p : ClosureSphere.{u} × ℝ} (hp : p ∈ sphereSignedCollarSource) :
     P.collarMap f c η p ∈ interior (range P.map) ∩ W.interior := by
   obtain ⟨h1, h2⟩ := norm_collar_bounds hη hη4 (show p.2 ∈ Ioo (-1 : ℝ) 1 from hp.2)
-  exact transfer_mem_interior hf hc hr (chart_not_mem_closedBall hc h1 h2.le)
+  exact transfer_mem_interior hf hc hr
+    (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_closedBall hc h1 h2.le)
 
 def pushSeam : SphereSeam W where
   collar := (exists_pushCollar hf hc hr hη hη4).choose
@@ -619,7 +607,8 @@ theorem pushHeight_shellMap (p : ClosureSphere.{u} × Icc (0 : ℝ) 1) :
     lt_of_le_of_lt (norm_shell_le hη.le p) (by linarith only [hη4])
   unfold shellMap
   rw [pushHeight_transfer hf (mem_range_of_not_mem hr
-    (chart_not_mem_ball hc (one_le_norm_shell hη.le p) h2.le)), chartRadius_chart hc h2,
+    (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc
+      (one_le_norm_shell hη.le p) h2.le)), chartRadius_chart hc h2,
     min_eq_left (by linarith only [norm_shell_le hη.le p, hη4]), norm_shell hη.le]
 
 include hf hc hr hη hη4 in
@@ -675,7 +664,9 @@ theorem image_boundary_eq_shellMap_zero :
     rw [hz, ← transfer_apply hf q, ← hwq]
   · rintro ⟨z, rfl⟩
     have hzn : ‖(z.down : EuclideanSpace ℝ (Fin 3))‖ = 1 := norm_eq_of_mem_sphere z.down
-    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr (chart_not_mem_ball hc hzn.ge (by linarith only [hzn]))
+    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc hzn.ge
+        (by linarith only [hzn]))
     refine ⟨q, (hbd q).mpr ⟨z.down, z.down.2, hq.symm⟩, ?_⟩
     change P.map q = P.transfer f (c (pushShellRadial η (z.down, iccZero)))
     rw [hz, ← hq, transfer_apply hf]
@@ -696,7 +687,8 @@ theorem pushHeight_collarMap {p : ClosureSphere.{u} × ℝ} (hp : p.2 ∈ Ioo (-
     P.pushHeight f c (P.collarMap f c η p) = 1 + η + η / 4 * p.2 := by
   obtain ⟨h1, h2⟩ := norm_collar_bounds hη hη4 hp
   unfold collarMap
-  rw [pushHeight_transfer hf (mem_range_of_not_mem hr (chart_not_mem_ball hc h1.le h2.le)),
+  rw [pushHeight_transfer hf (mem_range_of_not_mem hr
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc h1.le h2.le)),
     chartRadius_chart hc h2, norm_collar hp hη, min_eq_left (by nlinarith only [hη, hη4, hp.2])]
 
 end Heights
@@ -765,7 +757,9 @@ theorem image_boundary_pushedMap :
     rw [hs1, ← hwq, hz w (norm_eq_of_mem_sphere ⟨w, hw⟩)]
   · rintro ⟨z, rfl⟩
     have hzn : ‖(z.down : EuclideanSpace ℝ (Fin 3))‖ = 1 := norm_eq_of_mem_sphere z.down
-    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr (chart_not_mem_ball hc hzn.ge (by linarith only [hzn]))
+    obtain ⟨q, hq⟩ := mem_range_of_not_mem hr
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc hzn.ge
+        (by linarith only [hzn]))
     refine ⟨q, (hbd q).mpr ⟨z.down, z.down.2, hq.symm⟩, ?_⟩
     change P.transfer f (chartPush c η (f q)) =
       P.transfer f (c (pushShellRadial η (z.down, iccOne)))

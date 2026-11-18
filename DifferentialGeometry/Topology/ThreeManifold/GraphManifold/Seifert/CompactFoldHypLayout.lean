@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 
 @[expose] public section
@@ -154,16 +155,6 @@ theorem re_mob_ofReal (t : ℝ) (W : ℂ) :
     one_im, map_sub, map_one, map_mul, Complex.conj_ofReal]
   ring
 
-theorem outside_of_canonForm {τ e ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he : e ≤ τ)
-    (hϖ1 : ϖ < 1) (hc : -e ≤ Geometry.Hyperbolic.canonForm τ ϖ) :
-    (τ - e) ^ 2 ≤ (1 - τ * e) ^ 2 * ϖ ^ 2 := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ1]
-  rw [Geometry.Hyperbolic.canonForm, le_div_iff₀ hD] at hc
-  have h1 : τ - e ≤ (1 - τ * e) * ϖ := by nlinarith only [hc]
-  have h2 : 0 ≤ τ - e := by linarith only [he]
-  have := pow_le_pow_left₀ h2 h1 2
-  nlinarith only [this]
-
 theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 < e)
     (he : 2 * e ≤ τ) (hZ : ‖Z‖ < 1) (hY0 : 0 ≤ Z.im) (hY : 64 * Z.im ≤ τ * (1 - τ ^ 2))
     (hc : -e ≤ Geometry.Hyperbolic.canonForm τ ‖Complex.diskMoebius (τ : ℂ) Z‖) (hs : (Complex.diskMoebius (τ : ℂ) Z).re ≤ 0) :
@@ -171,7 +162,7 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
   have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero hτ0 hτ1 hZ
   have hN : 0 < normSq (1 - (τ : ℂ) * Z) := normSq_pos.2 hne
   have hm := norm_mob_ofReal_lt_one hτ0 hτ1 hZ
-  have ho := outside_of_canonForm hτ0 hτ1 (by linarith only [he, he0]) hm hc
+  have ho := Geometry.Hyperbolic.outside_of_canonForm hτ0 hτ1 (by linarith only [he, he0]) hm hc
   have hsq := norm_mob_ofReal_sq hne
   have hX1 : Z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm Z) hZ
   apply hyp_gap_bound hτ0 hτ1 he0 he hY0 hY hX1
@@ -186,12 +177,6 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
   · have e1 := re_mob_ofReal τ Z
     have := mul_nonpos_of_nonpos_of_nonneg hs hN.le
     linarith
-
-theorem canonForm_half_lt {τ e b : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hb0 : 0 ≤ b)
-    (hb : 2 * b ≤ τ) (he0 : 0 ≤ e) (he : 4 * e ≤ τ) : Geometry.Hyperbolic.canonForm τ b < -e := by
-  have hD : 0 < 1 - b * τ := by nlinarith only [hτ0, hτ1, hb0, hb]
-  rw [Geometry.Hyperbolic.canonForm, div_lt_iff₀ hD]
-  nlinarith only [hτ0, hτ1, hb0, hb, he0, he, mul_nonneg (mul_nonneg hb0 hτ0.le) he0]
 
 theorem mob_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
     Complex.diskMoebius (t : ℂ) (-conj Z) = -conj (Complex.diskMoebius (-(t : ℂ)) Z) := by
@@ -262,18 +247,6 @@ theorem pseudo_triangle {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (
   have h0 : 0 ≤ τ + ‖Z‖ := add_nonneg hτ0 (norm_nonneg Z)
   exact le_of_pow_le_pow_left₀ two_ne_zero h0 key
 
-theorem canonForm_le_of_triangle {τ ϖ r : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ1 : ϖ < 1)
-    (h : ϖ * (1 + τ * r) ≤ τ + r) : Geometry.Hyperbolic.canonForm τ ϖ ≤ r := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ1]
-  rw [Geometry.Hyperbolic.canonForm, div_le_iff₀ hD]
-  nlinarith only [h]
-
-theorem ge_of_canonForm {τ ϖ s : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ1 : ϖ < 1)
-    (hs : 0 ≤ s) (h : -s ≤ Geometry.Hyperbolic.canonForm τ ϖ) : τ - s ≤ ϖ := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ0, hϖ1]
-  rw [Geometry.Hyperbolic.canonForm, le_div_iff₀ hD] at h
-  nlinarith only [h, hs, hϖ0, hτ0, mul_nonneg hs (mul_nonneg hϖ0 hτ0)]
-
 theorem norm_mob_I_sq {k : ℝ} {Z : ℂ} (hk : |k| < 1) (hZ : ‖Z‖ < 1) :
     ‖Complex.diskMoebius ((k : ℂ) * I) Z‖ ^ 2 * ((1 - k * Z.im) ^ 2 + (k * Z.re) ^ 2) =
       Z.re ^ 2 + (Z.im - k) ^ 2 := by
@@ -290,7 +263,7 @@ theorem norm_mob_I_sq {k : ℝ} {Z : ℂ} (hk : |k| < 1) (hZ : ‖Z‖ < 1) :
     rw [normSq_apply]
     simp only [sub_re, sub_im, mul_re, mul_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
-  rw [Complex.sq_norm, normSq_mob_eq, ← e1, div_mul_cancel₀ _ hN, e2]
+  rw [Complex.sq_norm, Geometry.Hyperbolic.normSq_diskMoebius_eq, ← e1, div_mul_cancel₀ _ hN, e2]
 
 theorem im_rot_mob_neg (θ τ : ℝ) (Z : ℂ) :
     (exp (-((θ : ℂ) * I)) * Complex.diskMoebius (-(τ : ℂ)) Z).im * normSq (1 + (τ : ℂ) * Z) =
@@ -626,10 +599,10 @@ theorem hypLayout_params :
     div_pos hμ (by norm_num), by linarith only [hμ], ?_, ?_, div_pos ho (by norm_num),
     by linarith only [ho],
     by linarith only [ho], ?_, min_le_right _ _⟩
-  · exact canonForm_half_lt ht1 tauOne_lt_one (div_nonneg hm.le (by norm_num))
+  · exact Geometry.Hyperbolic.canonForm_half_lt ht1 tauOne_lt_one (div_nonneg hm.le (by norm_num))
       (by linarith only [tauMin_le_one (σ := σ)]) (div_nonneg hμ.le (by norm_num))
       (by nlinarith only [hc1, hx1, ht1])
-  · exact canonForm_half_lt ht2 tauTwo_lt_one (div_nonneg hm.le (by norm_num))
+  · exact Geometry.Hyperbolic.canonForm_half_lt ht2 tauTwo_lt_one (div_nonneg hm.le (by norm_num))
       (by linarith only [tauMin_le_two (σ := σ)]) (div_nonneg hμ.le (by norm_num))
       (by nlinarith only [hc2, hx2, ht2])
   · nlinarith only [hs1, hm, hsin1]
@@ -832,7 +805,7 @@ theorem pChart_small {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -coreUnit σ ≤ c
 theorem canon_zero_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 0 z ≤ ‖pChart σ z‖ := by
   have hZ := norm_pChart_lt_one h hz
   rw [canon_zero_eq, hd_zero_eq_pChart h hz]
-  exact canonForm_le_of_triangle (tauOne_pos h).le tauOne_lt_one
+  exact Geometry.Hyperbolic.canonForm_le_of_triangle (tauOne_pos h).le tauOne_lt_one
     (norm_mob_ofReal_lt_one (tauOne_pos h) tauOne_lt_one hZ)
     (pseudo_triangle (tauOne_pos h).le tauOne_lt_one hZ)
 
@@ -841,7 +814,7 @@ theorem canon_one_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 1 z ≤
   have hZ' : ‖-conj (pChart σ z)‖ < 1 := by rwa [norm_neg, Complex.norm_conj]
   have hn : ‖-conj (pChart σ z)‖ = ‖pChart σ z‖ := by rw [norm_neg, Complex.norm_conj]
   rw [canon_one_eq, hd_one_eq_pChart h hz, ← norm_mob_ofReal_neg_conj, ← hn]
-  exact canonForm_le_of_triangle (tauTwo_pos h).le tauTwo_lt_one
+  exact Geometry.Hyperbolic.canonForm_le_of_triangle (tauTwo_pos h).le tauTwo_lt_one
     (norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one hZ')
     (pseudo_triangle (tauTwo_pos h).le tauTwo_lt_one hZ')
 
@@ -851,7 +824,7 @@ theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :
   have hs := canon_zero_add_two_nonneg h hz
   have hc := canon_zero_le_norm_pChart h hz1
   rw [canon_two_eq] at hs
-  exact ge_of_canonForm (tauThree_pos h).le tauThree_lt_one (norm_nonneg z) hz1
+  exact Geometry.Hyperbolic.ge_of_canonForm (tauThree_pos h).le tauThree_lt_one (norm_nonneg z) hz1
     (norm_nonneg _) (by linarith only [hs, hc])
 
 theorem norm_pChartInv_aux {w : ℂ} (hw : ‖w‖ < 1) :

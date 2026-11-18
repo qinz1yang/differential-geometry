@@ -65,6 +65,20 @@ theorem mvfderiv_congr {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   rw [mvfderiv_apply, mvfderiv_apply, h.mfderiv_eq]
   rfl
 
+omit [IsManifold I ∞ M] in
+theorem mfderiv_ne_zero_of_mvfderiv {f : M → ℝ} {x : M} {w : TangentSpace I x}
+    (hw : mvfderiv I f x w ≠ 0) : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
+  intro h
+  apply hw
+  unfold mvfderiv
+  rw [h]
+  rfl
+
+omit [IsManifold I ∞ M] in
+theorem mfderiv_ne_zero_of_mvfderiv_pos {η : M → ℝ} {x : M}
+    {v : TangentSpace I x} (h : 0 < mvfderiv I η x v) : mfderiv I 𝓘(ℝ, ℝ) η x ≠ 0 :=
+  mfderiv_ne_zero_of_mvfderiv (w := v) h.ne'
+
 theorem abs_mvfderiv_sub_of_germ_of_deriv_close
     {g : SmoothRiemannianMetric I M} {ĝ : SmoothRiemannianMetric Iint Mint}
     (val : Mint → M) (ℓ : H →L[ℝ] ℝ) {Mconst Hd : ℝ} (hM0 : 0 ≤ Mconst)

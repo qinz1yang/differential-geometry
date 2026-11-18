@@ -19,11 +19,16 @@ def oplus (a b : ℝ) : ℝ := (a + b) / (1 + a * b)
 
 def canonForm (τ ϖ : ℝ) : ℝ := (ϖ - τ) / (1 - ϖ * τ)
 
+theorem oplus_lt_one {a b : ℝ} (ha1 : a < 1) (hb1 : b < 1) (hab : 0 < 1 + a * b) :
+    oplus a b < 1 := by
+  rw [oplus, div_lt_one hab]
+  nlinarith
+
 private theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := by
   rw [← Complex.sq_norm]
   nlinarith [norm_nonneg z]
 
-private theorem norm_conj_mul_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
+theorem norm_conj_mul_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     ‖conj a * z‖ < 1 := by
   rw [norm_mul, Complex.norm_conj]
   nlinarith [norm_nonneg a, norm_nonneg z]
@@ -42,7 +47,7 @@ private theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
   rw [diskMoebius, map_div₀, eq_div_iff hp, sub_mul, div_mul_cancel₀ _ hp, one_mul,
     ← Complex.normSq_diskMoebius_identity]
 
-private theorem normSq_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
+theorem normSq_diskMoebius_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     normSq (diskMoebius a z) < 1 := by
   have h := one_sub_normSq_mob (one_sub_conj_mul_ne_zero ha hz)
   have h1 := normSq_lt_one_of_norm_lt ha
@@ -55,13 +60,19 @@ private theorem normSq_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ <
 
 private theorem norm_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     ‖diskMoebius a z‖ < 1 := by
-  have h := normSq_mob_lt_one ha hz
+  have h := normSq_diskMoebius_lt_one ha hz
   rw [← Complex.sq_norm] at h
   nlinarith [norm_nonneg (diskMoebius a z)]
 
-private theorem normSq_mob_eq (p W : ℂ) :
+theorem normSq_diskMoebius_eq (p W : ℂ) :
     normSq (diskMoebius p W) = normSq (W - p) / normSq (1 - conj p * W) := by
   rw [diskMoebius, map_div₀]
+
+theorem diskMoebius_ofReal (t x : ℝ) :
+    diskMoebius (t : ℂ) (x : ℂ) = (((x - t) / (1 - t * x) : ℝ) : ℂ) := by
+  rw [diskMoebius, Complex.conj_ofReal]
+  push_cast
+  rfl
 
 theorem normSq_one_sub_ofReal_mul (t : ℝ) (W : ℂ) :
     normSq (1 - (t : ℂ) * W) = (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by
@@ -74,7 +85,7 @@ private theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W �
     ‖diskMoebius (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
       (W.re - t) ^ 2 + W.im ^ 2 := by
   have hN : normSq (1 - (t : ℂ) * W) ≠ 0 := normSq_eq_zero.not.2 h
-  rw [Complex.sq_norm, normSq_mob_eq, Complex.conj_ofReal, ← normSq_one_sub_ofReal_mul,
+  rw [Complex.sq_norm, normSq_diskMoebius_eq, Complex.conj_ofReal, ← normSq_one_sub_ofReal_mul,
     div_mul_cancel₀ _ hN, normSq_apply]
   simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
   ring
@@ -128,7 +139,7 @@ private theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y 
   rw [e, e1, e2, bracketCof]
   ring
 
-private theorem bracketCof_pos {t X Y r m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
+theorem bracketCof_pos {t X Y r m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
     (hm1 : m < 1) (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)
     (h2 : 0 < m * (1 - t * X) + t - X) : 0 < bracketCof t X Y r m := by
   unfold bracketCof
@@ -136,6 +147,65 @@ private theorem bracketCof_pos {t X Y r m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX
   have a2 : 0 < 1 - t ^ 2 := by nlinarith
   have a3 : 0 < 1 - 2 * t * X + t ^ 2 := by nlinarith
   positivity
+
+theorem bracket_sq_eq {t X Y m : ℝ}
+    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
+    ((m * (1 - t * X)) ^ 2 - (t - X) ^ 2) * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) =
+      Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) := by
+  linear_combination (1 - t * X) ^ 2 * hm
+
+theorem sq_sub_le_mul_sq_of_bracket {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
+    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
+    (t - X) ^ 2 ≤ (m * (1 - t * X)) ^ 2 := by
+  have hD : 0 < 1 - t * X := by nlinarith
+  have hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2 := by positivity
+  have a2 : 0 < 1 - t ^ 2 := by nlinarith
+  have a3 : 0 < 1 - 2 * t * X + t ^ 2 := by nlinarith
+  have key := bracket_sq_eq hm
+  by_contra hc
+  push Not at hc
+  have h1 : ((m * (1 - t * X)) ^ 2 - (t - X) ^ 2) * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) < 0 :=
+    mul_neg_of_neg_of_pos (by linarith) hN
+  have : 0 ≤ Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) := by positivity
+  linarith
+
+theorem sq_sub_lt_mul_sq_of_bracket {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
+    (hY : Y ≠ 0)
+    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
+    (t - X) ^ 2 < (m * (1 - t * X)) ^ 2 := by
+  have hD : 0 < 1 - t * X := by nlinarith
+  have hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2 := by positivity
+  have a2 : 0 < 1 - t ^ 2 := by nlinarith
+  have a3 : 0 < 1 - 2 * t * X + t ^ 2 := by nlinarith
+  have key := bracket_sq_eq hm
+  have hY2 : 0 < Y ^ 2 := by positivity
+  have : 0 < Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) := by positivity
+  by_contra hc
+  push Not at hc
+  have h1 : ((m * (1 - t * X)) ^ 2 - (t - X) ^ 2) * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (by linarith) hN.le
+  linarith
+
+theorem bracket_den_nonneg_of_normSq {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
+    (hm0 : 0 ≤ m) (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
+    0 ≤ m * (1 - t * X) + t - X ∧ 0 ≤ m * (1 - t * X) - (t - X) := by
+  have hD : 0 < 1 - t * X := by nlinarith
+  have h := abs_le_of_sq_le_sq' (sq_sub_le_mul_sq_of_bracket ht0 ht1 hX hm) (by positivity)
+  constructor <;> linarith [h.1, h.2]
+
+theorem bracket_den_pos_of_im_ne_zero {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
+    (hY : Y ≠ 0) (hm0 : 0 ≤ m)
+    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
+    0 < m * (1 - t * X) + t - X := by
+  have hD : 0 < 1 - t * X := by nlinarith
+  have h := abs_lt_of_sq_lt_sq' (sq_sub_lt_mul_sq_of_bracket ht0 ht1 hX hY hm) (by positivity)
+  linarith [h.1]
+
+theorem bracket_den_pos_of_re_lt {t X m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
+    (hXt : X < t) (hm0 : 0 ≤ m) : 0 < m * (1 - t * X) + t - X := by
+  have hD : 0 < 1 - t * X := by nlinarith
+  have := mul_nonneg hm0 hD.le
+  linarith
 
 theorem canonForm_oplus {a b : ℝ} (ha1 : a < 1) (ha0 : -1 < a) (hab : 0 < 1 + a * b) :
     canonForm a (oplus a b) = b := by
@@ -148,6 +218,39 @@ theorem canonForm_oplus {a b : ℝ} (ha1 : a < 1) (ha0 : -1 < a) (hab : 0 < 1 + 
     field_simp
     ring
   rw [e1, e2, div_div_div_cancel_right₀ hab.ne', mul_div_assoc, div_self h1, mul_one]
+
+theorem outside_of_canonForm {τ e ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he : e ≤ τ)
+    (hϖ1 : ϖ < 1) (hc : -e ≤ canonForm τ ϖ) :
+    (τ - e) ^ 2 ≤ (1 - τ * e) ^ 2 * ϖ ^ 2 := by
+  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ1]
+  rw [canonForm, le_div_iff₀ hD] at hc
+  have h1 : τ - e ≤ (1 - τ * e) * ϖ := by nlinarith only [hc]
+  have h2 : 0 ≤ τ - e := by linarith only [he]
+  have := pow_le_pow_left₀ h2 h1 2
+  nlinarith only [this]
+
+theorem canonForm_half_lt {τ e b : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hb0 : 0 ≤ b)
+    (hb : 2 * b ≤ τ) (he0 : 0 ≤ e) (he : 4 * e ≤ τ) : canonForm τ b < -e := by
+  have hD : 0 < 1 - b * τ := by nlinarith only [hτ0, hτ1, hb0, hb]
+  rw [canonForm, div_lt_iff₀ hD]
+  nlinarith only [hτ0, hτ1, hb0, hb, he0, he, mul_nonneg (mul_nonneg hb0 hτ0.le) he0]
+
+theorem canonForm_le_of_triangle {τ ϖ r : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ1 : ϖ < 1)
+    (h : ϖ * (1 + τ * r) ≤ τ + r) : canonForm τ ϖ ≤ r := by
+  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ1]
+  rw [canonForm, div_le_iff₀ hD]
+  nlinarith only [h]
+
+theorem ge_of_canonForm {τ ϖ s : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ1 : ϖ < 1)
+    (hs : 0 ≤ s) (h : -s ≤ canonForm τ ϖ) : τ - s ≤ ϖ := by
+  have hD : 0 < 1 - ϖ * τ := by nlinarith only [hτ0, hτ1, hϖ0, hϖ1]
+  rw [canonForm, le_div_iff₀ hD] at h
+  nlinarith only [h, hs, hϖ0, hτ0, mul_nonneg hs (mul_nonneg hϖ0 hτ0)]
+
+theorem sub_div_one_add_mul_eq_of_add_eq_mul_one_sub_mul {t τ τ' : ℝ} (ht : 0 ≤ t) (hτ : 0 ≤ τ)
+    (h : τ + τ' = t * (1 - τ * τ')) : (t - τ) / (1 + t * τ) = τ' := by
+  rw [div_eq_iff (by positivity)]
+  linear_combination (-1 : ℝ) * h
 
 theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1 : a < 1)
     (hb0 : 0 < b) (hb1 : b < 1) (hab : oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :

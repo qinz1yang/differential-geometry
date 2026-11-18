@@ -113,7 +113,8 @@ theorem faces_puncturedProjectiveThreeSpace {W : CompactCarrier.{u}} (P : PieceE
   have hmem : ∀ z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, c.chart z ∈ range f := by
     intro z
     rw [hr]
-    exact chart_not_mem_ball hc2 (hsph z).ge (by rw [hsph z]; norm_num)
+    exact DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc2 (hsph z).ge
+      (by rw [hsph z]; norm_num)
   have hcont : Continuous fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 =>
       c.chart (z : EuclideanSpace ℝ (Fin 3)) :=
     c.chart.toOpenPartialHomeomorph.continuousOn.comp_continuous continuous_subtype_val fun z =>
@@ -126,7 +127,9 @@ theorem faces_puncturedProjectiveThreeSpace {W : CompactCarrier.{u}} (P : PieceE
     (fun _ => hf.isEmbedding.toHomeomorph.symm.continuous.comp (hcont.subtype_mk hmem))
     (fun _ z z' h => ?_) (Subsingleton.pairwise) ?_ P.map P.continuous_map P.injective
   · have h1 : c.chart z = c.chart z' := by rw [← hfg z, ← hfg z', h]
-    exact Subtype.ext (chart_injOn hc2 (by rw [hsph z]; norm_num) (by rw [hsph z']; norm_num) h1)
+    exact Subtype.ext
+      (DifferentialGeometry.Topology.Manifold.partialDiffeomorph_injOn_closedBall hc2
+        (by rw [hsph z]; norm_num) (by rw [hsph z']; norm_num) h1)
   · ext q
     simp only [mem_iUnion, mem_range]
     have hbd := Manifold.isBoundaryPoint_iff_mem_image_sphere hf hc1 hr (q := q)

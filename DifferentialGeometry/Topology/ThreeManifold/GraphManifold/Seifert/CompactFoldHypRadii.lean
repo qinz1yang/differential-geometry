@@ -17,7 +17,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof bracketCof_pos cay uncay cay_pos radTan oplus_radTan uncay_lt_one neg_one_lt_uncay uncay_pos cay_mul_cay cay_lt_cay radTan_comm radTan_lt_one radTan_pos)
+open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof cay uncay cay_pos radTan oplus_radTan uncay_lt_one neg_one_lt_uncay uncay_pos cay_mul_cay cay_lt_cay radTan_comm radTan_lt_one radTan_pos)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -30,69 +30,6 @@ theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
     r + m - t * (1 + r * m) = Y ^ 2 * bracketCof t X Y r m := by
   exact DifferentialGeometry.Geometry.Hyperbolic.bracket_identity_real hr hm hN h1 h2
 
-theorem bracketCof_pos {t X Y r m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
-    (hm1 : m < 1) (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)
-    (h2 : 0 < m * (1 - t * X) + t - X) : 0 < bracketCof t X Y r m := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.bracketCof_pos ht0 ht1 hX hm1 hN h1 h2
-
-theorem bracket_sq_aux {t X Y m : ℝ}
-    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
-    ((m * (1 - t * X)) ^ 2 - (t - X) ^ 2) * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) =
-      Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) := by
-  linear_combination (1 - t * X) ^ 2 * hm
-
-theorem sq_le_bracket_aux {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
-    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
-    (t - X) ^ 2 ≤ (m * (1 - t * X)) ^ 2 := by
-  have hD : 0 < 1 - t * X := by nlinarith
-  have hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2 := by positivity
-  have a2 : 0 < 1 - t ^ 2 := by nlinarith
-  have a3 : 0 < 1 - 2 * t * X + t ^ 2 := by nlinarith
-  have key := bracket_sq_aux hm
-  by_contra hc
-  push Not at hc
-  have h1 : ((m * (1 - t * X)) ^ 2 - (t - X) ^ 2) * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) < 0 :=
-    mul_neg_of_neg_of_pos (by linarith) hN
-  have : 0 ≤ Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) := by positivity
-  linarith
-
-theorem sq_lt_bracket_aux {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1) (hY : Y ≠ 0)
-    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
-    (t - X) ^ 2 < (m * (1 - t * X)) ^ 2 := by
-  have hD : 0 < 1 - t * X := by nlinarith
-  have hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2 := by positivity
-  have a2 : 0 < 1 - t ^ 2 := by nlinarith
-  have a3 : 0 < 1 - 2 * t * X + t ^ 2 := by nlinarith
-  have key := bracket_sq_aux hm
-  have hY2 : 0 < Y ^ 2 := by positivity
-  have : 0 < Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) := by positivity
-  by_contra hc
-  push Not at hc
-  have h1 : ((m * (1 - t * X)) ^ 2 - (t - X) ^ 2) * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) ≤ 0 :=
-    mul_nonpos_of_nonpos_of_nonneg (by linarith) hN.le
-  linarith
-
-theorem bracket_den_nonneg {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
-    (hm0 : 0 ≤ m) (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
-    0 ≤ m * (1 - t * X) + t - X ∧ 0 ≤ m * (1 - t * X) - (t - X) := by
-  have hD : 0 < 1 - t * X := by nlinarith
-  have h := abs_le_of_sq_le_sq' (sq_le_bracket_aux ht0 ht1 hX hm) (by positivity)
-  constructor <;> linarith [h.1, h.2]
-
-theorem bracket_den_pos_of_im {t X Y m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
-    (hY : Y ≠ 0) (hm0 : 0 ≤ m)
-    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
-    0 < m * (1 - t * X) + t - X := by
-  have hD : 0 < 1 - t * X := by nlinarith
-  have h := abs_lt_of_sq_lt_sq' (sq_lt_bracket_aux ht0 ht1 hX hY hm) (by positivity)
-  linarith [h.1]
-
-theorem bracket_den_pos_of_re {t X m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
-    (hXt : X < t) (hm0 : 0 ≤ m) : 0 < m * (1 - t * X) + t - X := by
-  have hD : 0 < 1 - t * X := by nlinarith
-  have := mul_nonneg hm0 hD.le
-  linarith
-
 theorem norm_add_re_pos {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + W.re := by
   have h1 : |W.re| ≤ ‖W‖ := Complex.abs_re_le_norm W
   rcases h with h | h
@@ -103,11 +40,6 @@ theorem norm_add_re_pos {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + 
       nlinarith
     linarith [neg_abs_le W.re]
   · linarith [le_abs_self W.re]
-
-theorem oplus_lt_one {a b : ℝ} (ha1 : a < 1) (hb1 : b < 1) (hab : 0 < 1 + a * b) :
-    Geometry.Hyperbolic.oplus a b < 1 := by
-  rw [Geometry.Hyperbolic.oplus, div_lt_one hab]
-  nlinarith
 
 theorem oplus_comm (a b : ℝ) : Geometry.Hyperbolic.oplus a b = Geometry.Hyperbolic.oplus b a := by
   rw [Geometry.Hyperbolic.oplus, Geometry.Hyperbolic.oplus, add_comm, mul_comm]
@@ -155,9 +87,9 @@ theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
   have hX : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW
   have hm0 := norm_nonneg (Complex.diskMoebius (t : ℂ) W)
   rcases h2 with h2 | h2
-  · exact bracket_den_pos_of_im ht0 ht1 hX h2 hm0
+  · exact Geometry.Hyperbolic.bracket_den_pos_of_im_ne_zero ht0 ht1 hX h2 hm0
       (by linear_combination norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
-  · exact bracket_den_pos_of_re ht0 ht1 hX h2 hm0
+  · exact Geometry.Hyperbolic.bracket_den_pos_of_re_lt ht0 ht1 hX h2 hm0
 
 variable (σ : CompactShape)
 
@@ -208,7 +140,7 @@ theorem tauOne_pos : 0 < tauOne σ := by
   have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact radTan_pos (by linarith) a.2 (by linarith) b.2 (by linarith) c.2 (oplus_one h)
-    (oplus_lt_one a.2 b.2 (by nlinarith))
+    (Geometry.Hyperbolic.oplus_lt_one a.2 b.2 (by nlinarith))
 
 theorem tauTwo_pos : 0 < tauTwo σ := by
   have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
@@ -217,7 +149,7 @@ theorem tauTwo_pos : 0 < tauTwo σ := by
   have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact radTan_pos (by linarith) a.2 (by linarith) c.2 (by linarith) b.2 (oplus_two h)
-    (oplus_lt_one a.2 c.2 (by nlinarith))
+    (Geometry.Hyperbolic.oplus_lt_one a.2 c.2 (by nlinarith))
 
 theorem tauThree_pos : 0 < tauThree σ := by
   have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
@@ -226,7 +158,7 @@ theorem tauThree_pos : 0 < tauThree σ := by
   have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact radTan_pos (by linarith) b.2 (by linarith) c.2 (by linarith) a.2 (oplus_three h)
-    (oplus_lt_one b.2 c.2 (by nlinarith))
+    (Geometry.Hyperbolic.oplus_lt_one b.2 c.2 (by nlinarith))
 
 omit h in
 theorem tauOne_lt_one : tauOne σ < 1 := radTan_lt_one _ _ _
@@ -286,13 +218,6 @@ theorem abs_canon_lt_one (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : |canon σ j 
   have hD : 0 < 1 - hd σ j z * tau σ j := by nlinarith
   rw [canon, abs_lt, lt_div_iff₀ hD, div_lt_one hD]
   constructor <;> nlinarith
-
-omit h in
-theorem mob_ofReal_ofReal (t x : ℝ) :
-    Complex.diskMoebius (t : ℂ) (x : ℂ) = (((x - t) / (1 - t * x) : ℝ) : ℂ) := by
-  rw [Complex.diskMoebius, Complex.conj_ofReal]
-  push_cast
-  rfl
 
 omit h in
 theorem norm_mob_vertexOne_eq (z : ℂ) :
@@ -474,7 +399,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
       rcases hc.lt_or_eq with hc | hc
       · have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
         have hone := (sector_one h hz).1
-        rw [rotOne_eq_mob_rotTwo h hz1, ← hW, hx, mob_ofReal_ofReal,
+        rw [rotOne_eq_mob_rotTwo h hz1, ← hW, hx, Geometry.Hyperbolic.diskMoebius_ofReal,
           exp_ofReal_mul_I] at hone
         simp only [neg_mul, neg_im, mul_im, add_re, add_im, ofReal_re, ofReal_im, mul_re,
           I_re, I_im, mul_zero, sub_zero, add_zero, mul_one, zero_add] at hone

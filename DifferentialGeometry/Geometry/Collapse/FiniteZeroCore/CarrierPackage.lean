@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierComparison
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannian
 
 @[expose] public section

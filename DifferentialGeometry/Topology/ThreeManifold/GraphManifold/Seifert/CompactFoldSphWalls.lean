@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
 
@@ -17,11 +18,6 @@ open scoped ComplexConjugate ContDiff Topology
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem canon_of_oplus_sph {t τ τ' : ℝ} (ht : 0 ≤ t) (hτ : 0 ≤ τ)
-    (h : τ + τ' = t * (1 - τ * τ')) : (t - τ) / (1 + t * τ) = τ' := by
-  rw [div_eq_iff (by positivity)]
-  linear_combination (-1 : ℝ) * h
 
 theorem im_exp_mul_conj_eq_neg_sph (θ : ℝ) (w : ℂ) :
     (exp ((θ : ℂ) * I) * conj w).im = -(exp (-((θ : ℂ) * I)) * w).im := by
@@ -162,7 +158,8 @@ theorem sphCanon_eq_neg_tau {j : Fin 3} {z : ℂ} (h : σ.sphDist j z = 0) :
 theorem sphCanon_eq_of_oplus {j : Fin 3} {z : ℂ} {t τ' : ℝ} (h : σ.sphDist j z = t)
     (ho : σ.sphTau j + τ' = t * (1 - σ.sphTau j * τ')) : σ.sphCanon j z = τ' := by
   rw [sphCanon, h]
-  exact canon_of_oplus_sph (h ▸ σ.sphDist_nonneg j z) (sphTau_pos hs j).le ho
+  exact Geometry.Hyperbolic.sub_div_one_add_mul_eq_of_add_eq_mul_one_sub_mul
+    (h ▸ σ.sphDist_nonneg j z) (sphTau_pos hs j).le ho
 
 theorem norm_rotOne_vertexTwo_sph : ‖σ.rotOne σ.vertexTwo‖ = σ.sphTOneTwo := by
   rw [rotOne_vertexTwo_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,

@@ -19,7 +19,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-open DifferentialGeometry.Geometry.Hyperbolic (one_sub_normSq_mob normSq_mob_lt_one norm_mob_lt_one normSq_mob_eq)
+open DifferentialGeometry.Geometry.Hyperbolic (one_sub_normSq_mob norm_mob_lt_one norm_conj_mul_lt_one)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -37,10 +37,6 @@ theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := 
   rw [← Complex.sq_norm]
   nlinarith [norm_nonneg z]
 
-theorem norm_conj_mul_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) : ‖conj a * z‖ < 1 := by
-  rw [norm_mul, Complex.norm_conj]
-  nlinarith [norm_nonneg a, norm_nonneg z]
-
 theorem one_sub_conj_mul_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     1 - conj a * z ≠ 0 := by
   intro h
@@ -57,9 +53,6 @@ theorem one_add_conj_mul_ne_zero {a w : ℂ} (ha : ‖a‖ < 1) (hw : ‖w‖ < 
 theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     1 - normSq (diskMoebius a z) = (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
   exact DifferentialGeometry.Geometry.Hyperbolic.one_sub_normSq_mob h
-
-theorem normSq_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) : normSq (diskMoebius a z) < 1 := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.normSq_mob_lt_one ha hz
 
 theorem one_sub_conj_mul_self_ne_zero {a : ℂ} (ha : normSq a ≠ 1) : (1 : ℂ) - conj a * a ≠ 0 := by
   rw [mul_comm, Complex.mul_conj]
@@ -131,10 +124,6 @@ theorem contDiffAt_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) : ContDiffAt ℝ �
   have h2 : ContDiffAt ℂ ∞ (fun w : ℂ => 1 - conj a * w) z :=
     contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
   exact (h1.div h2 h).restrict_scalars ℝ
-
-theorem normSq_mob_eq (p W : ℂ) :
-    normSq (diskMoebius p W) = normSq (W - p) / normSq (1 - conj p * W) := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.normSq_mob_eq p W
 
 end HypFold
 

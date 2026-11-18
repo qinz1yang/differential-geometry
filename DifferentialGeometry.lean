@@ -6831,7 +6831,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrient
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Applications
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
@@ -20817,6 +20816,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.ActionNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.AffineCoefficients
 public import DifferentialGeometry.Geometry.Metric.Pullback.BallNaturality
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierComparison
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechart
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartConvergence
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannian
@@ -31789,10 +31789,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume

@@ -34,14 +34,6 @@ theorem mvfderiv_congr {f f₁ : M → ℝ} {x : M} (h : f₁ =ᶠ[𝓝 x] f) :
   ext v
   exact DifferentialGeometry.Analysis.mvfderiv_congr h v
 
-theorem mfderiv_ne_zero_of_mvfderiv {f : M → ℝ} {x : M} {w : TangentSpace I x}
-    (hw : mvfderiv I f x w ≠ 0) : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
-  intro h
-  apply hw
-  unfold mvfderiv
-  rw [h]
-  rfl
-
 theorem mvfderiv_ne_zero_iff {f : M → ℝ} {x : M} :
     mvfderiv I f x ≠ 0 ↔ mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
   constructor
