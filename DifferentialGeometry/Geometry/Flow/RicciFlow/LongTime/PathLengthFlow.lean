@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
+public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Geometry.Comparison.PathLength
 
 @[expose] public section
@@ -23,17 +24,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
-omit [T2Space M] in
-theorem pathLength_eq_ofReal_arcLength (g : SmoothRiemannianMetric ThreeModel M)
-    {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
-    metricPathELength g γ 0 1 = ENNReal.ofReal (Variation.arcLength g γ 0 1) := by
-  rw [metricPathELength_eq]
-  unfold Variation.arcLength
-  rw [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
-  exact (ofReal_integral_eq_lintegral_ofReal
-    ((Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn g zero_le_one hγ.contMDiffOn).mono_set Ioo_subset_Icc_self)
-    (ae_of_all _ (fun _ => Real.sqrt_nonneg _))).symm
-
 theorem continuousOn_pathLength {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier) {γ : ℝ → M}
@@ -46,15 +36,7 @@ theorem continuousOn_pathLength {D : RealTimeInterval}
     isCompact_Icc zero_le_one S.base.metric hS.smoothMetric.metricTensor_cont
     id continuousOn_id hcarrier (fun _ : ℝ => γ) (hv.comp continuous_snd).continuousOn
   exact (ENNReal.continuous_ofReal.comp_continuousOn hc).congr
-    (fun t _ => pathLength_eq_ofReal_arcLength (S.base.metric t) hγ)
-
-omit [T2Space M] in
-theorem pathLength_quad (g h : SmoothRiemannianMetric ThreeModel M)
-    (γ : ℝ → M) {L : ℝ} (hL : 0 ≤ L)
-    (hquad : ∀ z ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ z),
-      g.inner (γ z) v v ≤ L ^ 2 * h.inner (γ z) v v) :
-    metricPathELength g γ 0 1 ≤ ENNReal.ofReal L * metricPathELength h γ 0 1 := by
-  exact metricPathELength_le_mul_of_inner_le (I := ThreeModel) g h γ hL hquad
+    (fun t _ => DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength (S.base.metric t) hγ)
 
 theorem pathLength_exp {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)

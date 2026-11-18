@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 
 @[expose] public section
 
@@ -15,6 +16,20 @@ open scoped Topology Manifold ContDiff ENNReal NNReal Bundle
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
+
+theorem pathLength_eq_ofReal_arcLength
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (g : SmoothRiemannianMetric I M)
+    {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) :
+    metricPathELength g γ 0 1 = ENNReal.ofReal (Variation.arcLength g γ 0 1) := by
+  rw [metricPathELength_eq]
+  unfold Variation.arcLength
+  rw [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
+  exact (ofReal_integral_eq_lintegral_ofReal
+    ((Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn g zero_le_one hγ.contMDiffOn).mono_set Ioo_subset_Icc_self)
+    (ae_of_all _ (fun _ => Real.sqrt_nonneg _))).symm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

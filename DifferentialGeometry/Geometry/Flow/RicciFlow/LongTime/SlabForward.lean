@@ -173,7 +173,7 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by
     intro t ht
     change metricPathELength (L.extendedMetric t) η 0 1 ≤ _
-    rw [L.extendedMetric_before ht.2, pathLength_restrictOpen _ _ _ hη]
+    rw [L.extendedMetric_before ht.2, metricPathELength_restrictOpen _ _ _ hη]
     exact slab_path_length G hK hℓ hroom hγ (by rw [h0]; exact hRm) hlen.le t ht
   have hterm : metricPathELength (S.base.metric s) η 0 1 ≤
       ENNReal.ofReal (Real.exp (9 * Kb * (s - a)) * ℓ) := by

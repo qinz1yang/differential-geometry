@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapDiagonal
+import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 
 @[expose] public section
 
@@ -14,6 +17,9 @@ namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+  (closedSlab closedSlab_eq_image isCompact_closedSlab isConnected_closedSlab
+    closure_interior_closedSlab exists_boundary_chart_closedSlab_image)
 
 private theorem frontier_image_univ_prod_Icc
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -91,6 +97,44 @@ theorem exists_compactDomain_of_cylinder_slab
   rcases (show z = a ∨ z = b from hz.2) with rfl | rfl
   · exact DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_lower_boundary_chart F hab hsrc p
   · exact DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_upper_boundary_chart F hab hsrc p
+
+theorem exists_compact_domain_diagonal_slab_with_cap_core
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    {L : ℝ} (hL : 0 < L) :
+    ∃ K : CompactDomain M,
+      K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
+      Nonempty (CapCore K.carrier) := by
+  have hr : d '' closedSlab L =
+      d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) := by
+    rw [closedSlab_eq_image]
+    rfl
+  let K : CompactDomain M :=
+    { carrier := d '' closedSlab L
+      compact := (isCompact_closedSlab L).image d.continuous
+      connected := (isConnected_closedSlab hL.le).image d d.continuous.continuousOn
+      regular_closed := by
+        change closure (interior (d.toHomeomorph '' closedSlab L)) = d.toHomeomorph '' closedSlab L
+        rw [← d.toHomeomorph.image_interior, ← d.toHomeomorph.image_closure,
+          closure_interior_closedSlab hL]
+      boundary_chart := fun x hx => exists_boundary_chart_closedSlab_image d hL x hx }
+  refine ⟨K, hr, ?_⟩
+  change Nonempty (CapCore (d '' closedSlab L))
+  rw [hr]
+  exact DifferentialGeometry.Topology.ThreeManifold.nonempty_cap_core_diagonal_slab d hL
+
+theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, Topology.Manifold.ThreeSpaceModel⟯ M)
+    {L : ℝ} (hL : 0 < L) (p : Cylinder) (hp : |p.2| < L) :
+    ∃ K : CompactDomain M,
+      K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
+      Nonempty (CapCore K.carrier) ∧
+      d (Geometry.cylinderDiagonalQuotientMap p) ∈ interior K.carrier := by
+  obtain ⟨K,hK,hcore⟩ := exists_compact_domain_diagonal_slab_with_cap_core d hL
+  refine ⟨K,hK,hcore,?_⟩
+  rw [hK]
+  exact (Geometry.Metric.Cylinder.CylinderDiagonalQuotient.mem_interior_image_slab_iff d L p).2 hp
 
 universe u
 

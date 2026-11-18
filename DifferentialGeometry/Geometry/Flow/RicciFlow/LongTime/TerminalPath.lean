@@ -22,14 +22,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem pathLength_restrictOpen {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeModel M)
-    (U : TopologicalSpace.Opens M) (γ : ℝ → U)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
-    metricPathELength (g.restrictOpen U) γ 0 1 =
-      metricPathELength g ((Subtype.val : U → M) ∘ γ) 0 1 := by
-  exact metricPathELength_restrictOpen g U γ hγ
-
 def terminalPathSolution {P : OrientedThreeStage.{u}} {a b : ℝ}
     {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) :
     SolutionOn (I := ThreeModel) (M := G.terminalRegularOpen) (RealTimeInterval.closed a b G.lt.le) :=

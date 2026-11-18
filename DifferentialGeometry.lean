@@ -31215,6 +31215,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Spl
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.PrimitiveCurveJordan
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapDiagonal
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapTrim

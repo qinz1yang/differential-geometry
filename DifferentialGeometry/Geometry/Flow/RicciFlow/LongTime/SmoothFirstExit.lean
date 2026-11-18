@@ -60,13 +60,6 @@ theorem compact_backward_first_exit {X : Type*} [TopologicalSpace X] [CompactSpa
     exact ⟨le_rfl, hqb.le⟩)
   exact (not_le_of_gt hLR) (hq.2.trans hqL)
 
-theorem path_length_le_of_quad (P : OrientedThreeStage.{u}) (g h : P.Metric)
-    (γ : ℝ → P.Carrier) {L : ℝ} (hL : 0 ≤ L)
-    (hquad : ∀ s ∈ Ioo (0 : ℝ) 1, ∀ v : TangentSpace ThreeModel (γ s),
-      g.inner (γ s) v v ≤ L ^ 2 * h.inner (γ s) v v) :
-    metricPathELength g γ 0 1 ≤ ENNReal.ofReal L * metricPathELength h γ 0 1 := by
-  exact DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel) g h γ hL hquad
-
 theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (hS : IsSolutionOn S)
     {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
@@ -131,7 +124,8 @@ theorem smooth_path_first_exit (P : OrientedThreeStage.{u}) {D : RealTimeInterva
       norm_num [ThreeSpace]
       nlinarith [mul_nonneg hK (sub_nonneg.mpr hv.1)]
     exact hm.trans (mul_le_mul_of_nonneg_right hexp (metric_inner_self_nonneg _ _ _))
-  have hlength := path_length_le_of_quad P (S.base.metric v) (S.base.metric b) γ hB.le hquad
+  have hlength := DifferentialGeometry.metricPathELength_le_of_inner_le (I := ThreeModel)
+    (S.base.metric v) (S.base.metric b) γ hB.le hquad
   have hp := edistOf_le_metricPathELength (S.base.metric v) s.property.1
     (hγ.mono (Icc_subset_Icc le_rfl s.property.2))
   have hb := hp.trans ((metricPathELength_mono _ γ le_rfl s.property.2).trans

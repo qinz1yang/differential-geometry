@@ -56,7 +56,7 @@ theorem incoming_dist_boot_terminal
       have hh := edistOf_le_metricPathELength (G.flow.base.metric v) zero_le_one hγ'.contMDiffOn
       simpa only [γ', Function.comp_apply, hγ0, hγ1] using hh
     have hlenfin (v : ℝ) : metricPathELength (G.flow.base.metric v) γ' 0 1 ≠ ⊤ := by
-      rw [pathLength_eq_ofReal_arcLength _ hγ']
+      rw [DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength _ hγ']
       exact ENNReal.ofReal_ne_top
     have hfin (v : ℝ) : riemannianEDistOf (G.flow.base.metric v) x.val y.val ≠ ⊤ :=
       ne_top_of_le_ne_top (hlenfin v) (hdist v)
@@ -73,7 +73,7 @@ theorem incoming_dist_boot_terminal
       apply ContinuousOn.add
       · intro v hv
         have hfin' : metricPathELength (S.base.metric v) γ 0 1 ≠ ⊤ := by
-          rw [pathLength_eq_ofReal_arcLength _ hγ]
+          rw [DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength _ hγ]
           exact ENNReal.ofReal_ne_top
         exact (ENNReal.continuousAt_toReal hfin').comp_continuousWithinAt
           (f := fun z => metricPathELength (S.base.metric z) γ 0 1) (hcont v hv)
@@ -107,7 +107,7 @@ theorem incoming_dist_boot_terminal
         L.extendedMetric_before hv.2
       have hlenv : metricPathELength (S.base.metric v) γ 0 1 =
           metricPathELength (G.flow.base.metric v) γ' 0 1 := by
-        rw [hmetric, pathLength_restrictOpen _ _ _ hγ]
+        rw [hmetric, metricPathELength_restrictOpen _ _ _ hγ]
       have hdv : (riemannianEDistOf (G.flow.base.metric v) x.val y.val).toReal ≤
           (metricPathELength (S.base.metric v) γ 0 1).toReal := by
         rw [hlenv]

@@ -75,7 +75,7 @@ theorem pathState_initial (H : ObservedHistory.{u})
     terminal_bound := ?_
     above := ?_
     seams := ?_ }⟩
-  · rw [hL, pathLength_restrictOpen _ _ _ hη]
+  · rw [hL, metricPathELength_restrictOpen _ _ _ hη]
     have hηval : (Subtype.val : G.terminalRegularOpen → (H.stageAt t).Carrier) ∘ η = γ := rfl
     rw [hηval]
     simpa only [pathBudget, sub_self, mul_zero, Real.exp_zero, mul_one] using hlen
