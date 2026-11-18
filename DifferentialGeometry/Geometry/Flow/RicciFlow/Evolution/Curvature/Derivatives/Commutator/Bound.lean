@@ -198,7 +198,7 @@ theorem nabla2Rm04Field_antisym_eq_curvatureAction_field
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem nabla2Rm04Field_slot01_antisym
+theorem nabla2Rm04Field_sub_swap_eq_curvatureActionAt
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
@@ -320,7 +320,7 @@ theorem nablaLapComm_T1_eq_covDeriv_curvatureAction
           (nabla3SlotFields (I := I) frame b c m q) x₀) (frame a x₀))]
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun q _ => ?_
-    have hW := nabla2Rm04Field_slot01_antisym (I := I) S t x₀
+    have hW := nabla2Rm04Field_sub_swap_eq_curvatureActionAt (I := I) S t x₀
       (nabla3CorrectedSlots (I := I) S (t : Real) x₀ a b c m q)
     simp only [nabla3CorrectedSlots, hframe_def, hSbc_def] at hW ⊢
     exact hW

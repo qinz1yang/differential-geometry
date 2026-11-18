@@ -125,7 +125,7 @@ theorem height_lt_of_uW {p : Wc.Carrier} (h : sphereSecondRe p = 4 / 5) :
     exact h7
   exact lt_of_le_of_lt h5 (by norm_num)
 
-theorem regionM1_eq :
+theorem zeroCuspComplement_eq_sphereSecondRe_le_and_height_le :
     zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores =
       {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
   unfold zeroCuspComplement
@@ -477,7 +477,7 @@ theorem regionTwo_eq_regionOneSet : (cutChoice ballZeroDomainsL).M₂ = regionOn
     Topology.relInterior (zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores)
       (cutChoice ballZeroDomainsL).slimSet = regionOneSet
   rw [slimSet_eq, relInterior_empty, sdiff_empty]
-  exact regionM1_eq
+  exact zeroCuspComplement_eq_sphereSecondRe_le_and_height_le
 
 theorem regionThree_eq_sphereSecondRe_le_and_height_mem_Icc : (cutChoice ballZeroDomainsL).M₃ =
     {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧

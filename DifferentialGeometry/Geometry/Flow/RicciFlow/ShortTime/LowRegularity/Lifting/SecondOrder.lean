@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-abbrev SecondOrder.incl32 (g : SmoothRiemannianMetric I M) :
+abbrev SecondOrder.metricThirdOrderSobolevToMetricH2 (g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
     (by norm_num)
@@ -55,11 +55,11 @@ theorem lowRadialH3_eq_self
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
     {u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g}
     (hsymm : symmHs (I := I) (M := M) g (by norm_num : (0 : ℝ) ≤ 3) u = u)
-    (hu : ‖SecondOrder.incl32 (I := I) (M := M) g u‖ ≤ ρ) :
+    (hu : ‖SecondOrder.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g u‖ ≤ ρ) :
     lowRadialH3 (I := I) (M := M) g ρ u = u := by
   refine (lowRadialH3_eq (I := I) (M := M) g hρ u).trans ?_
   refine Eq.trans
-    (congrArg (lowScaleCutoff (SecondOrder.incl32 (I := I) (M := M) g) ρ) hsymm) ?_
+    (congrArg (lowScaleCutoff (SecondOrder.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) ρ) hsymm) ?_
   exact lowScaleCutoff_eq_self _
     (tensorHsInclusion_injective (I := I) (M := M) (g := g)
       (r := 0) (s := 2) (by norm_num)) hu
@@ -70,13 +70,13 @@ theorem low_radial_retractions_eq_self_almost_everywhere
     (hsymm : ∀ᵐ t ∂timeMeasure T,
       symmHs (I := I) (M := M) g (by norm_num : (0 : ℝ) ≤ 3) (u t) = u t)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖SecondOrder.incl32 (I := I) (M := M) g (u t)‖ ≤ R) :
+      ‖SecondOrder.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)‖ ≤ R) :
     (∀ᵐ t ∂timeMeasure T,
         lowRadialH3 (I := I) (M := M) g ρ (u t) = u t) ∧
       (∀ᵐ t ∂timeMeasure T,
         lowRadialHs (I := I) (M := M) g ρ
-            (SecondOrder.incl32 (I := I) (M := M) g (u t)) =
-          SecondOrder.incl32 (I := I) (M := M) g (u t)) := by
+            (SecondOrder.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) =
+          SecondOrder.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g (u t)) := by
   constructor
   · filter_upwards [hsymm, hball] with t hs hb
     exact lowRadialH3_eq_self (I := I) (M := M) g hρ hs (hb.trans hRρ)
@@ -88,7 +88,7 @@ theorem low_radial_retractions_eq_self_almost_everywhere
         (by norm_num) (by norm_num) (by norm_num)) (u t)
     simp only [ContinuousLinearMap.comp_apply] at hcomm
     refine hcomm.symm.trans ?_
-    exact congrArg (SecondOrder.incl32 (I := I) (M := M) g) hs
+    exact congrArg (SecondOrder.metricThirdOrderSobolevToMetricH2 (I := I) (M := M) g) hs
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
