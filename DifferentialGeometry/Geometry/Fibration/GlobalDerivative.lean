@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
+public import DifferentialGeometry.Topology.FiniteSet
 
 @[expose] public section
 
@@ -44,15 +45,6 @@ local instance instMetricC_C14KA2
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem ncard_subtype_le {Y : Type*} {S : Set Y} (hS : S.Finite) {p : Y → Prop}
-    {q : Y → Prop} (hpq : ∀ y ∈ S, p y → q y) :
-    {i : hS.toFinset | p i}.ncard ≤ {y | y ∈ S ∧ q y}.ncard := by
-  rw [← Set.ncard_image_of_injective _ Subtype.val_injective]
-  refine Set.ncard_le_ncard ?_ (hS.subset fun _ hy => hy.1)
-  rintro _ ⟨i, hi, rfl⟩
-  have hiS := (Set.Finite.mem_toFinset _).mp i.2
-  exact ⟨hiS, hpq i.1 hiS hi⟩
 
 theorem cgp_active_tags_ncard_le
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
@@ -97,19 +89,19 @@ theorem cgp_active_tags_ncard_le
       (Nat.add_le_add_right (Set.ncard_union_le (fC '' SC) (fS '' SS)) _)) _)
   have hC : (fC '' SC).ncard ≤ {j | j ∈ P.circle.centres ∧
       (tsupport (P.circle.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le L.circle.finite_centres
+    (Set.ncard_image_le).trans (Set.Finite.ncard_subtype_le_of_imp L.circle.finite_centres
       (p := fun y => x ∈ tsupport (P.circle.cutoff y))
       (q := fun y => (tsupport (P.circle.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩)
   have hS : (fS '' SS).ncard ≤ {j | j ∈ P.slim.centres ∧
       (tsupport (P.slim.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le L.slim.finite_centres
+    (Set.ncard_image_le).trans (Set.Finite.ncard_subtype_le_of_imp L.slim.finite_centres
       (p := fun y => x ∈ tsupport (P.slim.cutoff y))
       (q := fun y => (tsupport (P.slim.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩)
   have hE : (fE '' SE).ncard ≤ {j | j ∈ P.edge.centres ∧
       (tsupport (P.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le L.edge.finite_centres
+    (Set.ncard_image_le).trans (Set.Finite.ncard_subtype_le_of_imp L.edge.finite_centres
       (p := fun y => x ∈ tsupport (P.edge.cutoff y))
       (q := fun y => (tsupport (P.edge.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩)
@@ -146,7 +138,7 @@ theorem cgp_active_edge_card_le_active_bound
         (tsupport (P.edge.cutoff j) ∩ ball x (10 * ρ x)).Nonempty}.ncard := by
     rw [← Set.ncard_coe_finset, Finset.coe_filter]
     simp only [Finset.mem_univ, true_and]
-    exact ncard_subtype_le P.edge.finite_centres
+    exact Set.Finite.ncard_subtype_le_of_imp P.edge.finite_centres
       (p := fun y => x ∈ tsupport (P.edge.cutoff y))
       (q := fun y => (tsupport (P.edge.cutoff y) ∩ ball x (10 * ρ x)).Nonempty)
       fun _ _ hy => ⟨x, hy, hx⟩

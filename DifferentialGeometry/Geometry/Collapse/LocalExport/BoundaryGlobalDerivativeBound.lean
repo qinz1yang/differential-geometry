@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockDe
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
 public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+public import DifferentialGeometry.Topology.FiniteSet
 
 @[expose] public section
 
@@ -79,17 +80,17 @@ theorem active_blockTag_excluding_scale_and_edge_ncard_le_supportBound_add_one
       (Nat.add_le_add_right (Set.ncard_union_le (fC '' SC) (fS '' SS)) _)) _)
   have hC : (fC '' SC).ncard ≤
       (F.circle.centres ∩ {j | x ∈ tsupport (F.circle.cutoff j)}).ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le L.circle.finite_centres
+    (Set.ncard_image_le).trans (Set.Finite.ncard_subtype_le_of_imp L.circle.finite_centres
       (p := fun y => x ∈ tsupport (L.circle.cutoff y))
       (q := fun y => x ∈ tsupport (L.circle.cutoff y)) fun _ _ hy => hy)
   have hS : (fS '' SS).ncard ≤
       (F.slim.centres ∩ {j | x ∈ tsupport (F.slim.cutoff j)}).ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le L.slim.finite_centres
+    (Set.ncard_image_le).trans (Set.Finite.ncard_subtype_le_of_imp L.slim.finite_centres
       (p := fun y => x ∈ tsupport (L.slim.cutoff y))
       (q := fun y => x ∈ tsupport (L.slim.cutoff y)) fun _ _ hy => hy)
   have hE : (fE '' SE).ncard ≤
       (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard :=
-    (Set.ncard_image_le).trans (ncard_subtype_le L.edgeB.finite_centres
+    (Set.ncard_image_le).trans (Set.Finite.ncard_subtype_le_of_imp L.edgeB.finite_centres
       (p := fun y => x ∈ tsupport (L.edgeB.cutoff y))
       (q := fun y => x ∈ tsupport (L.edgeB.cutoff y)) fun _ _ hy => hy)
   have hZc : (fZ '' SZ).ncard ≤ (zeroMeetingListOn F.zero x 10).ncard := by
@@ -115,7 +116,7 @@ theorem cgp_active_edge_card_le
         (F.edgeB.centres ∩ {j | x ∈ tsupport (F.edgeB.cutoff j)}).ncard := by
     rw [← Set.ncard_coe_finset, Finset.coe_filter]
     simp only [Finset.mem_univ, true_and]
-    exact ncard_subtype_le F.edgeB.finite_centres
+    exact Set.Finite.ncard_subtype_le_of_imp F.edgeB.finite_centres
       (p := fun y => x ∈ tsupport (F.edgeB.cutoff y))
       (q := fun y => x ∈ tsupport (F.edgeB.cutoff y)) fun _ _ hy => hy
   have hlpa := pointwise_le F hΛ hΔ hLΛ hLmax x

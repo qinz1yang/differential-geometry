@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 @[expose] public section
 
@@ -255,14 +256,6 @@ theorem contDiff_sgpFullGraph (i : L.slim.finite_centres.toFinset) (sgn c zsgn z
 end Model
 
 section Bounds
-
-theorem norm_iteratedFDeriv_orthogonalBlocks_le {ι : Type*} [Fintype ι] {F : ι → Type*}
-    [∀ t, NormedAddCommGroup (F t)] [∀ t, InnerProductSpace ℝ (F t)] (f : ∀ t, ℝ → F t)
-    (hf : ∀ t, ContDiff ℝ 2 (f t)) {n : ℕ} (hn : n ≤ 2) (a : ℝ) (bd : ι → ℝ)
-    (hb : ∀ t, ‖iteratedFDeriv ℝ n (f t) a‖ ≤ bd t) :
-    ‖iteratedFDeriv ℝ n (orthogonalBlocks f) a‖ ≤ Real.sqrt (∑ t, bd t ^ 2) := by
-  exact DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le
-    (E := ℝ) f hf hn a bd hb
 
 theorem norm_iteratedFDeriv_two_eq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (x : E) :
@@ -621,7 +614,7 @@ theorem model_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ
       · exact (zero_block_iteratedFDeriv a hn1).le
       · exact (zero_block_iteratedFDeriv a hn1).le
       · exact (zero_block_iteratedFDeriv a hn1).le
-    have hmain := norm_iteratedFDeriv_orthogonalBlocks_le (sgpModelTag L Z i sgn c)
+    have hmain := DifferentialGeometry.Analysis.norm_iteratedFDeriv_orthogonalBlocks_le (sgpModelTag L Z i sgn c)
       (fun t => (contDiff_sgpModelTag L Z i sgn c t).of_le (by simp)) hn a bd hbd
     have hsum : ∑ t, bd t ^ 2 ≤
         (((sgpSlimList L.slim i.1).ncard : ℝ) + 2) * sgpBlockBound ^ 2 := by

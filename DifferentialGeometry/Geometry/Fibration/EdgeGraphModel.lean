@@ -7,6 +7,9 @@ public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
 public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
+public import DifferentialGeometry.Topology.FiniteSet
 
 @[expose] public section
 
@@ -133,68 +136,6 @@ theorem norm_blockLift_le : ‖blockLift‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun m => by
     rw [norm_blockLift_apply, one_mul]
 
-theorem affine_comp_fderiv_bounds_of_abs_le_one {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {W : ℝ → G} (hW : ContDiff ℝ 2 W) {B σ c : ℝ} (hσ : |σ| ≤ 1) (hB : 0 ≤ B)
-    (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
-    ‖fderiv ℝ (fun a => W (σ * a + c)) a‖ ≤ B ∧
-      ‖fderiv ℝ (fderiv ℝ (fun a => W (σ * a + c))) a‖ ≤ B := by
-  let A : ℝ →L[ℝ] ℝ := σ • ContinuousLinearMap.id ℝ ℝ
-  have hA : ‖A‖ ≤ 1 := by
-    change ‖σ • ContinuousLinearMap.id ℝ ℝ‖ ≤ 1
-    rw [norm_smul, Real.norm_eq_abs]
-    exact (mul_le_mul hσ ContinuousLinearMap.norm_id_le (norm_nonneg _) zero_le_one).trans
-      (by norm_num)
-  let g : ℝ → ℝ := fun a => A a + c
-  have hfun : (fun a => W (σ * a + c)) = W ∘ g := by
-    funext a
-    simp [g, A, smul_eq_mul]
-  have hg : ∀ b, HasFDerivAt g A b := fun b => A.hasFDerivAt.add_const c
-  have hDg : fderiv ℝ g = fun _ => A := funext fun b => (hg b).fderiv
-  have hgd : Differentiable ℝ g := fun b => (hg b).differentiableAt
-  have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
-  have hDW : Differentiable ℝ (fderiv ℝ W) :=
-    ((contDiff_succ_iff_fderiv (n := 1)).mp hW).2.2.differentiable (by norm_num)
-  have hDDg : fderiv ℝ (fderiv ℝ g) a = 0 := by
-    rw [hDg]
-    exact fderiv_const_apply A
-  rw [hfun]
-  constructor
-  · rw [fderiv_comp a (hWd (g a)) (hgd a), (hg a).fderiv]
-    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      ((mul_le_mul (h1 _) hA (norm_nonneg _) hB).trans (by linarith))
-  · have hDgd : DifferentiableAt ℝ (fderiv ℝ g) a := by
-      rw [hDg]
-      exact differentiableAt_const A
-    refine (norm_second_fderiv_comp_le hWd hgd (hDW (g a)) hDgd).trans ?_
-    rw [hDDg, norm_zero, mul_zero, add_zero, (hg a).fderiv]
-    have hA2 : ‖A‖ ^ 2 ≤ 1 := by
-      have := norm_nonneg A
-      nlinarith
-    exact (mul_le_mul (h2 _) hA2 (sq_nonneg _) hB).trans (by linarith)
-
-theorem clm_comp_fderiv_bounds_of_norm_le_one {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    [NormedAddCommGroup H] [NormedSpace ℝ H] (L : G →L[ℝ] H) (hL : ‖L‖ ≤ 1) {h : ℝ → G}
-    (hh : ContDiff ℝ 2 h) {B : ℝ} (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B)
-    (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : ℝ) :
-    ‖fderiv ℝ (L ∘ h) a‖ ≤ B ∧ ‖fderiv ℝ (fderiv ℝ (L ∘ h)) a‖ ≤ B := by
-  have hhd : Differentiable ℝ h := hh.differentiable (by norm_num)
-  have hDh : Differentiable ℝ (fderiv ℝ h) :=
-    ((contDiff_succ_iff_fderiv (n := 1)).mp hh).2.2.differentiable (by norm_num)
-  have hDL : fderiv ℝ L = fun _ => L := funext fun y => L.fderiv
-  have hDDL : fderiv ℝ (fderiv ℝ L) (h a) = 0 := by
-    rw [hDL]
-    exact fderiv_const_apply L
-  constructor
-  · rw [fderiv_comp a L.differentiableAt (hhd a), L.fderiv]
-    exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      ((mul_le_mul hL (h1 a) (norm_nonneg _) zero_le_one).trans (by linarith))
-  · have hDLd : DifferentiableAt ℝ (fderiv ℝ L) (h a) := by
-      rw [hDL]
-      exact differentiableAt_const L
-    refine (norm_second_fderiv_comp_le L.differentiable hhd hDLd (hDh a)).trans ?_
-    rw [hDDL, norm_zero, zero_mul, zero_add, L.fderiv]
-    exact (mul_le_mul hL (h2 a) (norm_nonneg _) zero_le_one).trans (by linarith)
-
 theorem lifted_affine_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B σ c : ℝ}
     (hσ : |σ| ≤ 1) (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
@@ -203,7 +144,7 @@ theorem lifted_affine_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff 
   have haff := affine_comp_fderiv_bounds_of_abs_le_one hW (c := c) hσ hB h1 h2
   have hWc : ContDiff ℝ 2 (fun a => W (σ * a + c)) :=
     hW.comp ((contDiff_const.mul contDiff_id).add contDiff_const)
-  exact clm_comp_fderiv_bounds_of_norm_le_one blockLift norm_blockLift_le hWc (fun y => (haff y).1)
+  exact clm_comp_bounds blockLift norm_blockLift_le hWc (fun y => (haff y).1)
     (fun y => (haff y).2) a
 
 end Lift
@@ -406,7 +347,7 @@ theorem model_kernel
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPs])) a
     · by_cases hji : j.1 = i
       · simp only [egpModelComponent, hji, ite_true]
-        have h := clm_comp_fderiv_bounds_of_norm_le_one blockLift norm_blockLift_le
+        have h := clm_comp_bounds blockLift norm_blockLift_le
           (own_block_bounds.1.of_le (by simp)) (fun y => (own_block_bounds.2 y).1)
           (fun y => (own_block_bounds.2 y).2) a
         exact ⟨h.1.trans hB1, h.2.trans hB1⟩
@@ -512,7 +453,7 @@ theorem egpModelListed_card_le
     have h : SS.card ≤ {y | y ∈ L.slim.centres ∧ y ∈ egpSlimList L i}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
       simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le L.slim.finite_centres
+      exact Set.Finite.ncard_subtype_le_of_imp L.slim.finite_centres
         (p := fun y => y ∈ egpSlimList L i) (q := fun y => y ∈ egpSlimList L i) fun _ _ hy => hy
     refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)
     exact L.slim.finite_centres.subset fun y hy => hy.1
@@ -521,7 +462,7 @@ theorem egpModelListed_card_le
     have h : SE.card ≤ {y | y ∈ L.edge.centres ∧ (y = i ∨ y ∈ egpEdgeList L i)}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
       simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le L.edge.finite_centres
+      exact Set.Finite.ncard_subtype_le_of_imp L.edge.finite_centres
         (p := fun y => y = i ∨ y ∈ egpEdgeList L i) (q := fun y => y = i ∨ y ∈ egpEdgeList L i)
         fun _ _ hy => hy
     refine h.trans ((Set.ncard_le_ncard (t := insert i (egpEdgeList L i))
@@ -545,7 +486,7 @@ theorem egpModelListed_card_le
     have h : SZ.card ≤ {y | y ∈ P.zero.centres ∧ y ∈ zeroMeetingList P.zero i (20 * Δ)}.ncard := by
       rw [← Set.ncard_coe_finset, Finset.coe_filter]
       simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le P.zero.finite_centres
+      exact Set.Finite.ncard_subtype_le_of_imp P.zero.finite_centres
         (p := fun y => y ∈ zeroMeetingList P.zero i (20 * Δ))
         (q := fun y => y ∈ zeroMeetingList P.zero i (20 * Δ)) fun _ _ hy => hy
     refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)

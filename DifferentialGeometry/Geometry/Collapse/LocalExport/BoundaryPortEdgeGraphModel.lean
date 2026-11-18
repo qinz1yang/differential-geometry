@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSup
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
 public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 public import DifferentialGeometry.Geometry.Fibration.BlockGraph
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
+public import DifferentialGeometry.Topology.FiniteSet
 
 @[expose] public section
 
@@ -233,7 +235,7 @@ theorem edge_model_kernel_bounds
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPs])) a
     · by_cases hji : j.1 = i
       · simp only [edgeModelComponent, hji, ite_true]
-        have h := clm_comp_fderiv_bounds_of_norm_le_one blockLift norm_blockLift_le
+        have h := clm_comp_bounds blockLift norm_blockLift_le
           (own_block_bounds.1.of_le (by simp)) (fun y => (own_block_bounds.2 y).1)
           (fun y => (own_block_bounds.2 y).2) a
         exact ⟨h.1.trans hB1, h.2.trans hB1⟩
@@ -323,7 +325,7 @@ private theorem card_filter_centres_le_ncard_BPEm {α : Type} {s t : Set α}
       {y | y ∈ s ∧ y ∈ t}.ncard := by
     rw [← Set.ncard_coe_finset, Finset.coe_filter]
     simp only [Finset.mem_univ, true_and]
-    exact ncard_subtype_le hs (p := fun y => y ∈ t) (q := fun y => y ∈ t)
+    exact Set.Finite.ncard_subtype_le_of_imp hs (p := fun y => y ∈ t) (q := fun y => y ∈ t)
       fun _ _ hy => hy
   exact h.trans (Set.ncard_le_ncard (fun _ hy => hy.2) ht)
 

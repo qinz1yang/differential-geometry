@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 @[expose] public section
 
@@ -384,7 +385,7 @@ theorem blockModelGraph_derivative_bounds
   have hN := one_le_activeSupportBound
   have hblock := modelComponent_derivative_bounds L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
-  have hmain := orthogonalBlocks_support_bounds
+  have hmain := norm_fderiv_orthogonalBlocks_support_le
     (φ := modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
     (fun t => (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).of_le (by simp))
     (modelActiveTags L Z S Se) hB0 (modelComponent_eq_zero_of_not_mem_modelActiveTags L Z i S Se Ac cc A1 c1 Bτ

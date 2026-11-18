@@ -238,6 +238,40 @@ theorem iteratedFDeriv_affine_comp_le {F : Type*} [NormedAddCommGroup F] [Normed
   · rw [← norm_iteratedFDeriv_fderiv (n := 1), norm_iteratedFDeriv_one]
     simpa using hb2
 
+theorem norm_fderiv_affine_comp_le {E F' G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {W : F' → G} (hW : ContDiff ℝ 2 W) {B c : ℝ} (hB : 0 ≤ B)
+    (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B)
+    (A : E →L[ℝ] F') (hA : ‖A‖ ≤ c) (y₀ : F') (a : E) :
+    ‖fderiv ℝ (fun a => W (A a + y₀)) a‖ ≤ c * B ∧
+      ‖fderiv ℝ (fderiv ℝ (fun a => W (A a + y₀))) a‖ ≤ c ^ 2 * B := by
+  let k : E → F' := fun a => A a + y₀
+  have hfun : (fun a => W (A a + y₀)) = W ∘ k := rfl
+  have hk : ∀ b, HasFDerivAt k A b := fun b => A.hasFDerivAt.add_const y₀
+  have hDk : fderiv ℝ k = fun _ => A := funext fun b => (hk b).fderiv
+  have hkd : Differentiable ℝ k := fun b => (hk b).differentiableAt
+  have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
+  have hDW : Differentiable ℝ (fderiv ℝ W) :=
+    ((contDiff_succ_iff_fderiv (n := 1)).mp hW).2.2.differentiable (by norm_num)
+  have hDDk : fderiv ℝ (fderiv ℝ k) a = 0 := by
+    rw [hDk]
+    exact fderiv_const_apply A
+  rw [hfun]
+  constructor
+  · rw [fderiv_comp a (hWd (k a)) (hkd a), (hk a).fderiv]
+    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
+    calc ‖fderiv ℝ W (k a)‖ * ‖A‖ ≤ B * c := mul_le_mul (h1 _) hA (norm_nonneg _) hB
+      _ = c * B := mul_comm _ _
+  · have hDkd : DifferentiableAt ℝ (fderiv ℝ k) a := by
+      rw [hDk]
+      exact differentiableAt_const A
+    refine (norm_second_fderiv_comp_le hWd hkd (hDW (k a)) hDkd).trans ?_
+    rw [hDDk, norm_zero, mul_zero, add_zero, (hk a).fderiv]
+    have hA2 : ‖A‖ ^ 2 ≤ c ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hA 2
+    calc ‖fderiv ℝ (fderiv ℝ W) (k a)‖ * ‖A‖ ^ 2 ≤ B * c ^ 2 :=
+          mul_le_mul (h2 _) hA2 (sq_nonneg _) hB
+      _ = c ^ 2 * B := mul_comm _ _
+
 end DifferentialGeometry.Analysis
 
 end

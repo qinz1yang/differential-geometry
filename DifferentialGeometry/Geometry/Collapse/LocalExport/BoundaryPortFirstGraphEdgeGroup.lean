@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 
 @[expose] public section
 
@@ -366,7 +367,7 @@ theorem globalBlockMap_edgeBlock_close_networkBlock
         (some ⟨j, hj⟩))) (edgeInput L Se τ y) := by
     filter_upwards [isOpen_ball.mem_nhds hx] with y hy
     exact globalBlockMap_edgeBlock_eq_network L Z Se τ j hj (hcut y hy j hj)
-  exact tg_block_pointwise (I := 𝓘(ℝ, E3))
+  exact manifold_comp_c1_scaled_le (I := 𝓘(ℝ, E3))
     ((contDiff_tcpNetworkBlock Δ _ _).of_le (by simp)) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV η _ _ ν hval hder hbd
 
@@ -425,7 +426,7 @@ theorem globalBlockMap_edgeMarker_close_networkBlock
     have h := norm_tcpNetwork_le hΔ (fun k : Se => ρ k.1.1 / ρ i) hsI
       (edgeInput L Se τ x)
     rwa [Fintype.card_coe] at h
-  exact tg_scaled_block_pointwise (I := 𝓘(ℝ, E3))
+  exact manifold_comp_c1_var_scaled_le (I := 𝓘(ℝ, E3))
     ((contDiff_tcpNetworkBlock Δ _ _).of_le (by simp)) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV hσd η _ _ _ hval hder hbd hσ0 hσ1 hGm
 

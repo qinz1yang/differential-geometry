@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphBlocks
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 
 @[expose] public section
 
@@ -156,7 +157,7 @@ theorem tg_circle_tag
       mvfderiv 𝓘(ℝ, E3) (fun y => sj • ηj y) x w = sj • mvfderiv 𝓘(ℝ, E3) ηj x w := fun w =>
     DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd (sj • ContinuousLinearMap.id ℝ ℝ²).hasFDerivAt w
   have hb := circle_scaledBlock_bounds hs
-  refine tg_block_pointwise (I := 𝓘(ℝ, E3))
+  refine manifold_comp_c1_scaled_le (I := 𝓘(ℝ, E3))
     (contDiff_scaledCutoffBlock circleCutoffBump.contDiff sj) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV ηi A c (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
     ?_ (fun w => ?_) (fun w => ?_)
@@ -239,7 +240,7 @@ theorem tg_scalar_tag {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W
     intro w
     rw [Connection.mvfderiv_mul_apply mdifferentiableAt_const hηd, mvfderiv_const]
     simp
-  refine tg_block_pointwise (I := 𝓘(ℝ, E3)) (G := fun z => blockLift (W z))
+  refine manifold_comp_c1_scaled_le (I := 𝓘(ℝ, E3)) (G := fun z => blockLift (W z))
     (blockLift.contDiff.comp hW) (fun y => (hb y).1) (fun y => (hb y).2) hR hf hV ηi A₁ c ν
     ?_ (fun w => ?_) (fun w => ?_)
   · rw [Real.norm_eq_abs, ← sub_sub]

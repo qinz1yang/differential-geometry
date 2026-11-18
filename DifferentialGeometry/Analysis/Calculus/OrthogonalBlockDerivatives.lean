@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Tactic.Linter.Style
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import Mathlib.Analysis.InnerProductSpace.Defs
 
@@ -167,5 +168,63 @@ theorem orthogonalBlocks_approximation_le {G : M → PiLp 2 W} {x : M}
       exact (hout t ht).2 w
 
 end ManifoldBlock
+
+theorem norm_fderiv_orthogonalBlocks_support_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
+    [∀ t, InnerProductSpace ℝ (V t)] {φ : ∀ t, E → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t))
+    (s : Finset κ) {B : ℝ} (hB : 0 ≤ B) (hz : ∀ t, t ∉ s → φ t = 0)
+    (h1 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (φ t) a‖ ≤ B)
+    (h2 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (fderiv ℝ (φ t)) a‖ ≤ B) (a : E) :
+    ‖fderiv ℝ (orthogonalBlocks φ) a‖ ≤ Real.sqrt (s.card : ℝ) * B ∧
+      ‖fderiv ℝ (fderiv ℝ (orthogonalBlocks φ)) a‖ ≤ Real.sqrt (s.card : ℝ) * B := by
+  have hφd : ∀ t, Differentiable ℝ (φ t) := fun t => (hφ t).differentiable (by norm_num)
+  have hcomp2 : ∀ (x y : E) (t : κ),
+      fderiv ℝ (fderiv ℝ (orthogonalBlocks φ)) a x y t = fderiv ℝ (fderiv ℝ (φ t)) a x y := by
+    intro x y t
+    have hΦ : ContDiff ℝ 2 (orthogonalBlocks φ) :=
+      contDiff_piLp' (p := 2) (fun i => hφ i)
+    have hDΦ : Differentiable ℝ (fderiv ℝ (orthogonalBlocks φ)) :=
+      ((contDiff_succ_iff_fderiv (n := 1)).mp hΦ).2.2.differentiable (by norm_num)
+    let π : PiLp 2 V →L[ℝ] V t := PiLp.proj 2 V t
+    let Cπ : (E →L[ℝ] PiLp 2 V) →L[ℝ] (E →L[ℝ] V t) :=
+      ContinuousLinearMap.compL ℝ E (PiLp 2 V) (V t) π
+    have hfun : (Cπ ∘ fderiv ℝ (orthogonalBlocks φ)) = fderiv ℝ (φ t) := by
+      funext b
+      refine ContinuousLinearMap.ext fun z => ?_
+      exact DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφd b z t
+    have h := Cπ.hasFDerivAt.comp a (hDΦ a).hasFDerivAt
+    rw [hfun] at h
+    rw [h.fderiv]
+    rfl
+  have hzero1 : ∀ t, t ∉ s → ∀ b, fderiv ℝ (φ t) b = 0 := by
+    intro t ht b
+    rw [hz t ht]
+    exact fderiv_const_apply 0
+  have hzero2 : ∀ t, t ∉ s → ∀ b, fderiv ℝ (fderiv ℝ (φ t)) b = 0 := by
+    intro t ht b
+    have : fderiv ℝ (φ t) = fun _ => 0 := funext (hzero1 t ht)
+    rw [this]
+    exact fderiv_const_apply 0
+  constructor
+  · refine ContinuousLinearMap.norm_le_sqrt_active_blocks _ s hB (fun x t ht => ?_)
+      (fun x t ht => ?_)
+    · rw [DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφd]
+      exact ((fderiv ℝ (φ t) a).le_opNorm x).trans
+        (mul_le_mul_of_nonneg_right (h1 t ht a) (norm_nonneg x))
+    · rw [DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφd, hzero1 t ht a]
+      rfl
+  · refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
+    have hBx : 0 ≤ B * ‖x‖ := mul_nonneg hB (norm_nonneg x)
+    have h := ContinuousLinearMap.norm_le_sqrt_active_blocks
+      (fderiv ℝ (fderiv ℝ (orthogonalBlocks φ)) a x) s hBx (fun y t ht => ?_) (fun y t ht => ?_)
+    · calc _ ≤ Real.sqrt (s.card : ℝ) * (B * ‖x‖) := h
+        _ = Real.sqrt (s.card : ℝ) * B * ‖x‖ := by ring
+    · rw [hcomp2]
+      refine ((fderiv ℝ (fderiv ℝ (φ t)) a x).le_opNorm y).trans ?_
+      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg y)
+      exact ((fderiv ℝ (fderiv ℝ (φ t)) a).le_opNorm x).trans
+        (mul_le_mul_of_nonneg_right (h2 t ht a) (norm_nonneg x))
+    · rw [hcomp2, hzero2 t ht a]
+      rfl
 
 end DifferentialGeometry.Analysis

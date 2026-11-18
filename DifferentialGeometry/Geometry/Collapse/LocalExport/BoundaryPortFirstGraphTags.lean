@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlo
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 
 @[expose] public section
 
@@ -145,7 +146,7 @@ theorem globalBlockMap_circleBlock_close_scaledCutoffBlock
       mvfderiv 𝓘(ℝ, E3) (fun y => sj • ηj y) x w = sj • mvfderiv 𝓘(ℝ, E3) ηj x w := fun w =>
     DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd (sj • ContinuousLinearMap.id ℝ ℝ²).hasFDerivAt w
   have hb := circle_scaledBlock_bounds hs
-  refine tg_block_pointwise (I := 𝓘(ℝ, E3))
+  refine manifold_comp_c1_scaled_le (I := 𝓘(ℝ, E3))
     (contDiff_scaledCutoffBlock circleCutoffBump.contDiff sj) (fun y => (hb y).1)
     (fun y => (hb y).2) hri.ne' hf hV ηi A c (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
     ?_ (fun w => ?_) (fun w => ?_)

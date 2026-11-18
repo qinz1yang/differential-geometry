@@ -244,6 +244,7 @@ public import DifferentialGeometry.Analysis.Calculus.Deriv.Mobius
 public import DifferentialGeometry.Analysis.Calculus.Deriv.SecantDerivative
 public import DifferentialGeometry.Analysis.Calculus.DerivRight
 public import DifferentialGeometry.Analysis.Calculus.Derivative
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineComposition
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineLineSecond
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
@@ -622,6 +623,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartReflection
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.AbsoluteBound
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.FirstDerivativeUniform

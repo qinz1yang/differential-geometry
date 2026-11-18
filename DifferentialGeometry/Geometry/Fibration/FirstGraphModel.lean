@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 @[expose] public section
 
@@ -250,7 +252,7 @@ theorem tcp_circle_block_bounds {s : ℝ} (hs : s ∈ Icc (1 / 2 : ℝ) 2) (A : 
     refine (hW y).2.trans ?_
     rw [div_le_iff₀ hs0]
     nlinarith [hs.1]
-  have h := affine_comp_bounds
+  have h := norm_fderiv_affine_comp_le
     (contDiff_scaledCutoffBlock circleCutoffBump.contDiff s) hB h1 h2 A hA c a
   have hge := tcpBlockBound_ge.1
   constructor
@@ -262,7 +264,7 @@ theorem tcp_lifted_block_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDi
     (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (a : ℝ²) :
     ‖fderiv ℝ (fun a => blockLift (W (A a + c))) a‖ ≤ B ∧
       ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (W (A a + c)))) a‖ ≤ B := by
-  have haff := affine_comp_bounds hW hB h1 h2 A hA c
+  have haff := norm_fderiv_affine_comp_le hW hB h1 h2 A hA c
   have hWc : ContDiff ℝ 2 (fun a => W (A a + c)) := hW.comp (A.contDiff.add contDiff_const)
   have h := clm_comp_bounds blockLift norm_blockLift_le hWc
     (fun y => (haff y).1.trans (by rw [one_mul])) (fun y => (haff y).2.trans (by norm_num)) a
@@ -334,7 +336,7 @@ theorem tcp_network_block_bounds {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 �
     exact (mul_le_mul_of_nonneg_right hsq (by norm_num)).trans_eq
       (mul_comm (Real.sqrt (NB + 1)) 2)
   have hc0 : 0 ≤ 2 * Real.sqrt (NB + 1) := by positivity
-  have haff := affine_comp_bounds ((contDiff_tcpNetwork Δ s).of_le (by simp)) hBW0 hW1 hW2
+  have haff := norm_fderiv_affine_comp_le ((contDiff_tcpNetwork Δ s).of_le (by simp)) hBW0 hW1 hW2
     (tcpEdgeRows A) hM u₀
   set c : ℝ := 2 * Real.sqrt (NB + 1) with hc
   have hsqN : Real.sqrt (NB + 1) ^ 2 = NB + 1 := Real.sq_sqrt (by linarith only [hNB1])
@@ -636,7 +638,7 @@ theorem firstGraph_model_bounds
   have hN := one_le_activeSupportBound
   have hblock := tcpModelComponent_bounds L Z i S Se Ac cc A1 c1 Bτ cτ hΔ hC hS hZ hE hB
     hcountE
-  have hmain := orthogonalBlocks_support_bounds
+  have hmain := norm_fderiv_orthogonalBlocks_support_le
     (fun t => (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).of_le (by simp))
     (tcpModelActive L Z S Se) hB0 (tcpModelComponent_eq_zero L Z i S Se Ac cc A1 c1 Bτ cτ hown)
     (fun t _ b => (hblock t b).1) (fun t _ b => (hblock t b).2) a
