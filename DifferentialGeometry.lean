@@ -2446,6 +2446,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepres
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvergenceInMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvexNullFrontier
 public import DifferentialGeometry.Analysis.Integration.Measure.CountableAEConvergence
+public import DifferentialGeometry.Analysis.Integration.Measure.Counterexamples
 public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
 public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalCore
 public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
