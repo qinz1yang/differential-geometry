@@ -587,6 +587,35 @@ theorem gQuot_constPosSec :
   exact ⟨1, one_pos, fun x X Y =>
     (D.gQuot_sectional_one x X Y).trans (one_mul _).symm⟩
 
+theorem gQuot_metricScalarAt_eq_six_mul
+    (Dq : RoundSphereQuotient.{0, uQ} (EuclideanSpace ℝ (Fin 4)) 3)
+    {c : ℝ}
+    (hsec : ∀ (x : Dq.Q) (X Y : TangentSpace (𝓡 3) x),
+      metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x X Y Y X =
+        c * (Dq.gQuot.inner x X X * Dq.gQuot.inner x Y Y
+          - Dq.gQuot.inner x X Y * Dq.gQuot.inner x X Y))
+    (x : Dq.Q) : metricScalarAt (I := 𝓡 3) Dq.gQuot x = 6 * c := by
+  have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
+    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
+    simp
+  have hb := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
+  rw [hdim] at hb
+  obtain ⟨bas, hbas⟩ := hb
+  have hentry : ∀ i j : Fin 3,
+      metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j) =
+        c * ((if j = j then (1 : ℝ) else 0) * (if i = i then (1 : ℝ) else 0) -
+          (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
+    intro i j
+    rw [hsec, hbas, hbas, hbas]
+  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
+  change (∑ i : Fin 3, ∑ j : Fin 3,
+    metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
+  simp only [hentry, Fin.sum_univ_three]
+  norm_num [(by decide : ¬((0 : Fin 3) = 1)), (by decide : ¬((0 : Fin 3) = 2)),
+    (by decide : ¬((1 : Fin 3) = 0)), (by decide : ¬((1 : Fin 3) = 2)),
+    (by decide : ¬((2 : Fin 3) = 0)), (by decide : ¬((2 : Fin 3) = 1))]
+  ring
+
 theorem exists_roundSphereQuotient_metricScalarAt_const
     (Dq : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) :
     ∃ R : ℝ, 0 < R ∧ ∀ x : Dq.Q, metricScalarAt (I := 𝓡 3) Dq.gQuot x = R := by

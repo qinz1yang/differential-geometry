@@ -39,19 +39,6 @@ theorem contMDiffOn_cuspAngleParam :
     (by fun_prop : ContDiff ℝ ∞ (fun v : E₃ => v 2)).contMDiff
   exact h1.contMDiffOn.prodMk (contMDiffOn_halfSpaceOneLift.comp h2.contMDiffOn fun v hv => hv)
 
-theorem hasMFDerivAt_halfSpaceOneLift_of_pos {t : ℝ} (ht : 0 < t) :
-    HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
-      (ContinuousLinearMap.toSpanSingleton ℝ (WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))) := by
-  have h := hasMFDerivAt_halfPoint_affine 0 1 t (by simpa using ht)
-  have heq : (fun r : ℝ => halfSpacePoint (max (0 + r * 1) 0) (le_max_right _ _)) = halfSpaceOneLift := by
-    funext r
-    apply Subtype.ext
-    ext i
-    rw [Subsingleton.elim i 0]
-    change max (0 + r * 1) 0 = max r 0
-    simp
-  rwa [heq] at h
-
 theorem hasMFDerivAt_cuspAngleParam {v : E₃} (hv : 0 < v 2) :
     HasMFDerivAt 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v
       (((mfderiv 𝓘(ℝ, E₂) torusModel Measure.torusAngleParam (cuspCoordEquiv v).1).comp
@@ -67,7 +54,16 @@ theorem hasMFDerivAt_cuspAngleParam {v : E₃} (hv : 0 < v 2) :
   have hL2 : HasMFDerivAt 𝓘(ℝ, E₃) 𝓘(ℝ, ℝ) (EuclideanSpace.proj (2 : Fin 3) : E₃ → ℝ) v
       (EuclideanSpace.proj (2 : Fin 3)) :=
     HasFDerivAt.hasMFDerivAt (ContinuousLinearMap.hasFDerivAt (EuclideanSpace.proj (2 : Fin 3) : E₃ →L[ℝ] ℝ))
-  exact (hφ.comp v hL1).prodMk ((hasMFDerivAt_halfSpaceOneLift_of_pos hv).comp v hL2)
+  have hL3 : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift (v 2)
+      (ContinuousLinearMap.toSpanSingleton ℝ (WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)))) := by
+    refine (hasMFDerivAt_halfSpaceOneLift hv).congr_mfderiv ?_
+    refine ContinuousLinearMap.ext_ring ?_
+    change (1 : ℝ) • EuclideanSpace.single (0 : Fin 1) (1 : ℝ) =
+      (1 : ℝ) • WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ))
+    ext i
+    fin_cases i
+    rfl
+  exact (hφ.comp v hL1).prodMk (hL3.comp v hL2)
 
 theorem mfderiv_cuspAngleParam_fst {v : E₃} (hv : 0 < v 2) (x : E₃) :
     (mfderiv 𝓘(ℝ, E₃) halfCollarModel cuspAngleParam v x).1 =

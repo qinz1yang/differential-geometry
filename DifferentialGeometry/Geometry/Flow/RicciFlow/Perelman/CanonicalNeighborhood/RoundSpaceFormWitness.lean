@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.Ball
 public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundModelClassification
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness
 
 @[expose] public section
@@ -226,7 +227,7 @@ theorem exists_canonicalWitness_roundSphereQuotient
   have hscalar : ∀ z : Dq.Q, metricScalarAt (roundSphereQuotientUnitMetric Dq) z = 1 := by
     intro z
     rw [roundSphereQuotientUnitMetric, metricScalarAt_scaleMetric,
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.gQuot_metricScalarAt_eq_six_mul
+      DifferentialGeometry.Geometry.RoundSphereQuotient.gQuot_metricScalarAt_eq_six_mul
         Dq hcspec.2 z]
     have hne : (6 * Classical.choose Dq.gQuot_constPosSec) ≠ 0 := by
       have h := hcspec.1

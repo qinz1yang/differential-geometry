@@ -38,7 +38,7 @@ theorem edist_cusp_ray_le (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz 
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (T.cuspMap i ∘ σ) r 1)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (T.cuspMap i ∘ σ) r 1)) ≤ 1 := by
     intro r hr
-    have hζd := hasMFDerivAt_halfSpaceOneLift_of_pos hr.1
+    have hζd := hasMFDerivAt_halfSpaceOneLift hr.1
     have hσmd : MDifferentiableAt 𝓘(ℝ, ℝ) halfCollarModel σ r :=
       (mdifferentiableAt_const).prodMk hζd.mdifferentiableAt
     have hed : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) (σ r) :=
@@ -52,7 +52,11 @@ theorem edist_cusp_ray_le (i : Fin T.count) (θ : Topology.Torus) {z : ℝ} (hz 
     have hder : (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift r 1 : EuclideanSpace ℝ (Fin 1)) =
         (WithLp.toLp 2 (fun _ : Fin 1 => (1 : ℝ)) : EuclideanSpace ℝ (Fin 1)) := by
       rw [hζd.mfderiv]
-      exact one_smul ℝ _
+      change (1 : ℝ) • EuclideanSpace.single (0 : Fin 1) (1 : ℝ) = _
+      rw [one_smul]
+      ext i
+      fin_cases i
+      rfl
     have hprod : mfderiv 𝓘(ℝ, ℝ) halfCollarModel σ r =
         (mfderiv 𝓘(ℝ, ℝ) torusModel (fun _ : ℝ => θ) r).prod
           (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift r) :=

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingHalf
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

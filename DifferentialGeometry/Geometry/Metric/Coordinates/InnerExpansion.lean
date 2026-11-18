@@ -69,6 +69,17 @@ theorem sqrt_inner_smul
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
   rw [hnorm, hnorm, norm_smul, Real.norm_eq_abs]
 
+omit [FiniteDimensional ℝ E] in
+theorem sqrt_inner_smul_of_nonneg
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (v : TangentSpace I x) (c : Real) (hc : 0 ≤ c) :
+    Real.sqrt (g.inner x (c • v) (c • v)) =
+      c * Real.sqrt (g.inner x v v) := by
+  have hEq : g.inner x (c • v) (c • v) = c ^ 2 * g.inner x v v := by
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    ring
+  rw [hEq, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc]
+
 theorem abs_inner_le_sqrt_mul_sqrt
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :

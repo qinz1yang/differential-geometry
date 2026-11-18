@@ -29608,6 +29608,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDe
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingHalf
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingStripCharts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleBundle

@@ -360,7 +360,7 @@ private theorem vert_iteratedDeriv_two_eq (e : CuspEmbedding W g K δ X)
     rfl
   have hc₀cont : ContinuousAt c₀ s :=
     (continuousAt_const : ContinuousAt (fun _ : ℝ => t) s).prodMk
-      (hasMFDerivAt_halfSpaceOneLift_of_pos hs).continuousAt
+      (hasMFDerivAt_halfSpaceOneLift hs).continuousAt
   have hev : ∀ᶠ σ in 𝓝 s, 0 < σ ∧ σ < cuspDepth ∧ ∀ c : Ec, (V c (c₀ σ)).2 = c.2 ∧
       (V cuspUnitVertical (c₀ σ) : TangentSpace halfCollarModel (c₀ σ)) = cuspUnitVertical := by
     have h1 : ∀ᶠ σ in 𝓝 s, ∀ c : Ec, (V c (c₀ σ)).2 = c.2 ∧

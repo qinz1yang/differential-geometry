@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingHalf
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
@@ -79,11 +80,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : DifferentialGeometry.Topology.Manifold.collarHalfPoint s = halfSpacePoint s hs :=
-  (halfPoint_eq_self (DifferentialGeometry.Topology.Manifold.collarHalfPoint s) hs (max_eq_left hs).symm).symm
-
-theorem clampHalf_zero : DifferentialGeometry.Topology.Manifold.collarHalfPoint 0 = halfZero := clampHalf_of_nonneg le_rfl
 
 instance (k : CarrierModel) : Nonempty k.Space := by
   cases k

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonReflexi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
 public import DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 
 @[expose] public section
 
@@ -13,46 +14,6 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff ENNReal Topology
 open scoped EuclideanSpace
-
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open CanonicalNeighborhood
-
-universe u
-
-theorem gQuot_metricScalarAt_eq_six_mul
-    (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3)
-    {c : ℝ}
-    (hsec : ∀ (x : Dq.Q) (X Y : TangentSpace (𝓡 3) x),
-      metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x X Y Y X =
-        c * (Dq.gQuot.inner x X X * Dq.gQuot.inner x Y Y
-          - Dq.gQuot.inner x X Y * Dq.gQuot.inner x X Y))
-    (x : Dq.Q) : metricScalarAt (I := 𝓡 3) Dq.gQuot x = 6 * c := by
-  have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-    simp
-  have hb := exists_orthonormal_basis (I := 𝓡 3) Dq.gQuot x
-  rw [hdim] at hb
-  obtain ⟨bas, hbas⟩ := hb
-  have hentry : ∀ i j : Fin 3,
-      metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j) =
-        c * ((if j = j then (1 : ℝ) else 0) * (if i = i then (1 : ℝ) else 0) -
-          (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
-    intro i j
-    rw [hsec, hbas, hbas, hbas]
-  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
-  change (∑ i : Fin 3, ∑ j : Fin 3,
-    metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
-  simp only [hentry, Fin.sum_univ_three]
-  norm_num [(by decide : ¬((0 : Fin 3) = 1)), (by decide : ¬((0 : Fin 3) = 2)),
-    (by decide : ¬((1 : Fin 3) = 0)), (by decide : ¬((1 : Fin 3) = 2)),
-    (by decide : ¬((2 : Fin 3) = 0)), (by decide : ¬((2 : Fin 3) = 1))]
-  ring
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
@@ -111,7 +72,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
         c * (Dq.gQuot.inner y X X * Dq.gQuot.inner y Y Y
           - Dq.gQuot.inner y X Y * Dq.gQuot.inner y X Y) := hcspec.2
   have hscalar : ∀ y : Dq.Q, metricScalarAt (I := 𝓡 3) Dq.gQuot y = 6 * c :=
-    fun y => gQuot_metricScalarAt_eq_six_mul Dq hsec y
+    fun y => RoundSphereQuotient.gQuot_metricScalarAt_eq_six_mul Dq hsec y
   have hm : F.S.base.metric t =
       scaleMetric (I := Topology.Manifold.ThreeSpaceModel) (4 * (T - t)) ha (Diffeomorph.pullbackMetricCross Dq.gQuot e) :=
     hmetric t ht
