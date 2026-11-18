@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
@@ -228,15 +229,15 @@ theorem chart_comparison_family_strict {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   refine ⟨fun j hj hm => ?_, fun j hj hm => ?_, fun j hj hm => ?_, fun k hk hm => ?_⟩
   · obtain ⟨A, hA, -, hTC⟩ := hC j hj hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
   · obtain ⟨A, hA, -, hTC⟩ := hS j hj hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
   · obtain ⟨A, hA, -, hTC⟩ := hE j hj hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
   · obtain ⟨A, hA, -, hTC⟩ := hZ k hk hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
 
 end DifferentialGeometry.Geometry.Collapse

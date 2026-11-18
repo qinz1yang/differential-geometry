@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
 @[expose] public section
 
@@ -51,7 +52,7 @@ theorem Rm04NormHeatEquationOn.exists_hasDerivAt_le_of_rpow_reaction_bound
   intro t x
   have hu0 : 0 ≤ u (t : ℝ) x := hu t x
   have hrpow : (u (t : ℝ) x) ^ (3 / 2 : ℝ) ≤ u (t : ℝ) x * Real.sqrt K := by
-    rw [rpow_three_halves_eq_mul_sqrt hu0]
+    rw [DifferentialGeometry.Analysis.Real.rpow_three_halves_eq_mul_sqrt hu0]
     exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hub t x)) hu0
   calc reaction (t : ℝ) x ≤ C * (u (t : ℝ) x) ^ (3 / 2 : ℝ) := hreaction t x
     _ ≤ C * (u (t : ℝ) x * Real.sqrt K) := mul_le_mul_of_nonneg_left hrpow hC

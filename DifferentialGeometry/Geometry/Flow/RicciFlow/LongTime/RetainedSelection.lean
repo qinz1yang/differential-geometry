@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Filter.AtTop
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
 
 @[expose] public section
@@ -171,7 +172,7 @@ theorem selection_of_bad_sequence_retained {Kh : ℕ → ObservedHistory.{u}}
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=
       Real.sqrt_le_sqrt (hRQ n)
-    rw [sqrt_mul_sq (hR n).le (hr n)]
+    rw [DifferentialGeometry.Analysis.Real.sqrt_mul_sq (hR n).le (hr n)]
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 

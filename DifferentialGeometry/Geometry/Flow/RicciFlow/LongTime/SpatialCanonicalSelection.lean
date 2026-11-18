@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Filter.AtTop
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
 public import DifferentialGeometry.Topology.Sequences.Subsequence
@@ -30,13 +31,9 @@ theorem selection_htime {R0 r : ℝ} (hR0 : 0 < R0) :
   rw [div_le_div_iff₀ hR0 (by norm_num)]
   nlinarith [sq_nonneg r]
 
-theorem sqrt_mul_sq {R0 r : ℝ} (hR0 : 0 ≤ R0) (hr : 0 < r) :
-    Real.sqrt (R0 * r ^ 2) = Real.sqrt R0 * r := by
-  rw [Real.sqrt_mul hR0, Real.sqrt_sq hr.le]
-
 theorem selection_hspace {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) / Real.sqrt R0 ≤ r / 2 := by
-  rw [sqrt_mul_sq hR0.le hr]
+  rw [DifferentialGeometry.Analysis.Real.sqrt_mul_sq hR0.le hr]
   have hs : 0 < Real.sqrt R0 := Real.sqrt_pos.mpr hR0
   rw [div_le_div_iff₀ hs (by norm_num)]
   nlinarith
@@ -195,7 +192,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=
       Real.sqrt_le_sqrt (hRQ n)
-    rw [sqrt_mul_sq (hR n).le (hr n)]
+    rw [DifferentialGeometry.Analysis.Real.sqrt_mul_sq (hR n).le (hr n)]
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 

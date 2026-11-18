@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
 
@@ -191,7 +192,7 @@ theorem zsp_q_deriv
     mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W)).2
   have h4 := mul_le_mul_of_nonneg_left (hder p W) (by positivity : (0 : ℝ) ≤
     7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹)
-  rw [sqrt_inv_sq_mul hR]
+  rw [DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hR]
   calc _ ≤ _ := h3
     _ ≤ _ := h4
     _ = _ := by ring

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
 
 @[expose] public section
@@ -32,11 +33,6 @@ theorem half_tolerance_bounds {θ E : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 
   refine ⟨by positivity, by linarith, by linarith, lt_min (by positivity) (by positivity),
     (min_le_left _ _).trans_lt (by linarith), (min_le_right _ _).trans_lt ?_⟩
   apply div_lt_div_of_pos_left h2 (by positivity) (by norm_num)
-
-theorem lt_mul_sqrt_of_le_half_mul_sqrt {d θ q : ℝ} (hθ : 0 < θ) (hq : 0 < q)
-    (h : d ≤ θ / 2 * Real.sqrt q) : d < θ * Real.sqrt q := by
-  have hs := Real.sqrt_pos.mpr hq
-  nlinarith
 
 theorem strict_slim_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
@@ -107,14 +103,14 @@ theorem strict_slim_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
       γ δ εr e T V vs P.toLocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithSlimValue hβ2
       (hβ1.trans (min_le_left _ _)) ((le_max_left _ _).trans hLmax) hΛ hLΛ hσs hσθ hvθ i hi j hj
     refine ⟨a, ha, fun x hx => (hRA x hx).trans hE'E, fun x hxi hxj w =>
-      ⟨hD x hxi hxj w, fun hw => lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) (hD x hxi hxj w)⟩,
+      ⟨hD x hxi hxj w, fun hw => DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) (hD x hxi hxj w)⟩,
       hM, hV⟩
   · obtain ⟨a₀, ha₀, hR0, hD, hV⟩ := h2 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ
       δ εr e T V vs ζ Λz P.toLocalChartAtlasWithSlimValueAndZeroShell hβ2 (hβ1.trans (min_le_right _ _))
       ((le_max_right _ _).trans hLmax) hΛ hLΛ he hT hTz hσs hσθ hvθ hζ0 hζθ hζL hεr i hi k hk
       hmeet
     refine ⟨a₀, ha₀, fun x hx => (hR0 x hx).trans hE'E, fun x hx w =>
-      ⟨hD x hx w, fun hw => lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) (hD x hx w)⟩, hV⟩
+      ⟨hD x hx w, fun hw => DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) (hD x hx w)⟩, hV⟩
 
 theorem strict_slim_value_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 
@@ -22,5 +23,42 @@ theorem le_sq_of_sqrt_le_mul_max {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
   have h1 : Real.sqrt N ≤ 2 * C * M := hsqrt.trans (by nlinarith)
   calc N = Real.sqrt N ^ 2 := (Real.sq_sqrt hN).symm
     _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
+
+theorem sqrt_inv_sq_mul {R : ℝ} (hR : 0 < R) (a : ℝ) :
+    Real.sqrt (R⁻¹ ^ 2 * a) = R⁻¹ * Real.sqrt a := by
+  rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
+
+theorem lt_mul_sqrt_of_le_half_mul_sqrt {d θ q : ℝ} (hθ : 0 < θ) (hq : 0 < q)
+    (h : d ≤ θ / 2 * Real.sqrt q) : d < θ * Real.sqrt q := by
+  have hs := Real.sqrt_pos.mpr hq
+  nlinarith
+
+theorem rpow_three_halves_eq_mul_sqrt {x : Real} (hx : 0 ≤ x) :
+    x ^ (3 / 2 : Real) = x * Real.sqrt x := by
+  have hsplit : (3 / 2 : Real) = 1 + 1 / 2 := by norm_num
+  rw [hsplit, Real.rpow_add_of_nonneg hx (by norm_num) (by norm_num),
+    Real.rpow_one, ← Real.sqrt_eq_rpow]
+
+theorem exists_pos_le_min_sqrt_inv {R q : ℝ} (hR : 0 < R) (hq : 0 < q) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ R ∧ q ≤ (ρ ^ 2)⁻¹ ∧ min R (Real.sqrt q⁻¹) ≤ ρ := by
+  let ρ := min R (Real.sqrt q⁻¹)
+  have hρ : 0 < ρ := lt_min hR (Real.sqrt_pos.mpr (inv_pos.mpr hq))
+  have hsq : ρ ^ 2 ≤ q⁻¹ := by
+    calc
+      ρ ^ 2 ≤ (Real.sqrt q⁻¹) ^ 2 :=
+        pow_le_pow_left₀ hρ.le (min_le_right _ _) 2
+      _ = q⁻¹ := Real.sq_sqrt (inv_pos.mpr hq).le
+  refine ⟨ρ, hρ, min_le_left _ _, ?_, le_rfl⟩
+  simpa only [inv_inv] using inv_anti₀ (sq_pos_of_pos hρ) hsq
+
+theorem sqrt_mul_sq {R0 r : ℝ} (hR0 : 0 ≤ R0) (hr : 0 < r) :
+    Real.sqrt (R0 * r ^ 2) = Real.sqrt R0 * r := by
+  rw [Real.sqrt_mul hR0, Real.sqrt_sq hr.le]
+
+theorem sqrt_mul_eq_mul_sqrt_assoc {B : ℝ} (hB : 0 ≤ B) (Q sigma : ℝ) :
+    Real.sqrt B * (Real.sqrt Q * sigma) = Real.sqrt (B * Q) * sigma := by
+  rw [Real.sqrt_mul hB]
+  ring
+
 
 end DifferentialGeometry.Analysis.Real

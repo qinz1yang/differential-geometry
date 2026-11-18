@@ -25,17 +25,6 @@ theorem parabolicTime_mem_recenteredWindow {Hd s B u : ℝ} (hB : 0 < B)
   change -Hd ≤ s + u / B ∧ s + u / B ≤ 0
   constructor <;> linarith
 
-theorem tendsto_recenteredDepth {iota : Type*} {l : Filter iota}
-    {Hd s : iota → ℝ} {B : ℝ} (hB : 0 < B)
-    (hHd : Filter.Tendsto Hd l Filter.atTop)
-    (hs : ∀ᶠ i in l, -(Hd i / 2) ≤ s i) :
-    Filter.Tendsto (fun i => B * (Hd i + s i)) l Filter.atTop := by
-  refine Filter.tendsto_atTop.2 fun b => ?_
-  filter_upwards [hHd.eventually_ge_atTop (2 * b / B), hs] with i hi hsi
-  have hmul := (div_le_iff₀ hB).1 hi
-  have hhalf := DifferentialGeometry.Analysis.Real.recenteredDepth_ge_half hB.le hsi
-  nlinarith
-
 theorem rescalePinchingFunction_rescale (B Q : ℝ) (Phi : ℝ → ℝ) :
     DifferentialGeometry.Analysis.rescalePinchingFunction B (DifferentialGeometry.Analysis.rescalePinchingFunction Q Phi) =
       DifferentialGeometry.Analysis.rescalePinchingFunction (B * Q) Phi := by
@@ -43,11 +32,6 @@ theorem rescalePinchingFunction_rescale (B Q : ℝ) (Phi : ℝ → ℝ) :
   simp only [DifferentialGeometry.Analysis.rescalePinchingFunction, mul_inv]
   have harg : Q * (B * u) = B * Q * u := by ring
   rw [harg]
-  ring
-
-theorem recentered_noncollapse_scale {B : ℝ} (hB : 0 ≤ B) (Q sigma : ℝ) :
-    Real.sqrt B * (Real.sqrt Q * sigma) = Real.sqrt (B * Q) * sigma := by
-  rw [Real.sqrt_mul hB]
   ring
 
 universe u uE uH

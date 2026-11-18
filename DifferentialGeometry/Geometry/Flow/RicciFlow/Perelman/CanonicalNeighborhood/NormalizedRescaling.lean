@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.ParabolicRescaling
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
@@ -87,7 +88,7 @@ abbrev normalizedTerminalCurvatureRescale
     simp only [parabolicSolution_scalar, parabolicTime_zero,
       inv_mul_cancel₀ (ne_of_gt (lt_of_lt_of_le zero_lt_one (hQ i)))]
   noncollapse i := by
-    rw [← recentered_noncollapse_scale (lt_of_lt_of_le zero_lt_one (hQ i)).le]
+    rw [← DifferentialGeometry.Analysis.Real.sqrt_mul_eq_mul_sqrt_assoc (lt_of_lt_of_le zero_lt_one (hQ i)).le]
     exact parabolicallyKappaNoncollapsedBelowScale_parabolicSolution (X.term i).S 0
       ((X.term i).S.scalar 0 (x i)) (lt_of_lt_of_le zero_lt_one (hQ i)) (hzero i) _
       (Real.sqrt (scale i) * sigma) (hnoncollapse i)

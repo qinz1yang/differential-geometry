@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainModelBounds
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
@@ -206,7 +207,7 @@ theorem zeroAdjustedFunctional_derivative_close
   rw [← hZk] at h3
   have h4 := mul_le_mul_of_nonneg_left (hder p W) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 7 / 5)
     (inv_pos.mpr hR).le)
-  rw [sqrt_inv_sq_mul hR]
+  rw [DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hR]
   calc _ ≤ _ := h3
     _ ≤ _ := h4
     _ = _ := by ring

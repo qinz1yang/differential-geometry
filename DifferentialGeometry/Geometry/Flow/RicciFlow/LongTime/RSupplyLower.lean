@@ -18,18 +18,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem canonicalRadius_explicit {R q : ℝ} (hR : 0 < R) (hq : 0 < q) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ R ∧ q ≤ (ρ ^ 2)⁻¹ ∧ min R (Real.sqrt q⁻¹) ≤ ρ := by
-  let ρ := min R (Real.sqrt q⁻¹)
-  have hρ : 0 < ρ := lt_min hR (Real.sqrt_pos.mpr (inv_pos.mpr hq))
-  have hsq : ρ ^ 2 ≤ q⁻¹ := by
-    calc
-      ρ ^ 2 ≤ (Real.sqrt q⁻¹) ^ 2 :=
-        pow_le_pow_left₀ hρ.le (min_le_right _ _) 2
-      _ = q⁻¹ := Real.sq_sqrt (inv_pos.mpr hq).le
-  refine ⟨ρ, hρ, min_le_left _ _, ?_, le_rfl⟩
-  simpa only [inv_inv] using inv_anti₀ (sq_pos_of_pos hρ) hsq
-
 theorem rNext_lower_of_explicit {R q cMax rSupply : ℝ}
     (hsupply : min R (Real.sqrt q⁻¹) ≤ rSupply) :
     min R (min 1 (100 * cMax) / Real.sqrt q) ≤ min rSupply (100 * cMax / Real.sqrt q) := by

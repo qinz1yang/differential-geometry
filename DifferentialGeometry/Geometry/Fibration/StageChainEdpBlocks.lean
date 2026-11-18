@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.FreezeScale
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
@@ -427,7 +428,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
       simpa only [div_eq_inv_mul] using
         DifferentialGeometry.Geometry.Operator.mvfderiv_const_mul_apply
           (I := 𝓘(ℝ, E3)) (ρ j.1)⁻¹ W hud
-    rw [hdiv, sqrt_inv_sq_mul (hρ j.1)]
+    rw [hdiv, DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul (hρ j.1)]
     exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 

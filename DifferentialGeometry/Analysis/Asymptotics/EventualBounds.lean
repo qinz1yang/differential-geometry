@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
@@ -126,5 +127,17 @@ theorem exists_uniformly_locally_bounded_not_globally_bounded :
     have h₁ : ((Nat.ceil (C + 1) : ℕ) : ℝ) ≤ C := hC 0 (Nat.ceil (C + 1))
     have h₂ : C + 1 ≤ ((Nat.ceil (C + 1) : ℕ) : ℝ) := Nat.le_ceil (C + 1)
     linarith
+
+theorem tendsto_recenteredDepth {iota : Type*} {l : Filter iota}
+    {Hd s : iota → ℝ} {B : ℝ} (hB : 0 < B)
+    (hHd : Filter.Tendsto Hd l Filter.atTop)
+    (hs : ∀ᶠ i in l, -(Hd i / 2) ≤ s i) :
+    Filter.Tendsto (fun i => B * (Hd i + s i)) l Filter.atTop := by
+  refine Filter.tendsto_atTop.2 fun b => ?_
+  filter_upwards [hHd.eventually_ge_atTop (2 * b / B), hs] with i hi hsi
+  have hmul := (div_le_iff₀ hB).1 hi
+  have hhalf := DifferentialGeometry.Analysis.Real.recenteredDepth_ge_half hB.le hsi
+  nlinarith
+
 
 end DifferentialGeometry.Analysis.Asymptotics

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 
@@ -155,7 +156,7 @@ theorem circle_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
   have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ ((hE p).mdifferentiableAt (by simp)) W
   have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ ((hF p).mdifferentiableAt (by simp)) W
   rw [(C.circle_smooth i).1, h1, ← mvfderiv_congr_of_eventuallyEq hev, h2, ← map_sub,
-    sqrt_inv_sq_mul hri]
+    DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]
   calc ‖ℓ (mvfderiv 𝓘(ℝ, E3) C.E p W -
         mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p W)‖
       ≤ (ρ i.1)⁻¹ * ‖mvfderiv 𝓘(ℝ, E3) C.E p W -
@@ -213,7 +214,7 @@ theorem slim_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
   refine (abs_mvfderiv_comp_sub_le_GAFC ℓ W
     ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp))
     hev hℓbound (inv_pos.mpr hri).le (hder p W)).trans_eq ?_
-  rw [sqrt_inv_sq_mul hri]
+  rw [DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]
   exact mul_left_comm _ _ _
 
 theorem slim_axis_value (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)

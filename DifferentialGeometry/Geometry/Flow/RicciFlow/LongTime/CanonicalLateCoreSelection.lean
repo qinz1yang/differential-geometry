@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
 
 @[expose] public section
@@ -46,9 +47,9 @@ theorem hdistσ_of_retained {Kh : ℕ → ObservedHistory.{u}} {A Aκ : ℝ} (hA
   have hss : Real.sqrt (R0 n) ≤ Real.sqrt (R n) := Real.sqrt_le_sqrt (hR0R n)
   have hs : 0 < Real.sqrt (R n) := hs0.trans_le hss
   have hLn : L n = Real.sqrt (R0 n) * r n / 4 := by
-    rw [hLdef n, sqrt_mul_sq (hR0 n).le hrn]
+    rw [hLdef n, DifferentialGeometry.Analysis.Real.sqrt_mul_sq (hR0 n).le hrn]
   have h1 : 1 ≤ Real.sqrt (R0 n) * r n := by
-    rw [← sqrt_mul_sq (hR0 n).le hrn]
+    rw [← DifferentialGeometry.Analysis.Real.sqrt_mul_sq (hR0 n).le hrn]
     have := Real.sqrt_le_sqrt hn'
     rwa [Real.sqrt_one] at this
   have hbound : (L n + 1) / Real.sqrt (R n) ≤ 5 / 4 * r n := by

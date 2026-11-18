@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Reaction
@@ -27,12 +28,6 @@ def rmReactionDown (R : Idx → Idx → Idx → Idx → Real) : Real :=
     R a b c d *
       (bTensorDown R a b c d - bTensorDown R a b d c +
         bTensorDown R a c b d - bTensorDown R a d b c)
-
-theorem rpow_three_halves_eq_mul_sqrt {x : Real} (hx : 0 ≤ x) :
-    x ^ (3 / 2 : Real) = x * Real.sqrt x := by
-  have hsplit : (3 / 2 : Real) = 1 + 1 / 2 := by norm_num
-  rw [hsplit, Real.rpow_add_of_nonneg hx (by norm_num) (by norm_num),
-    Real.rpow_one, ← Real.sqrt_eq_rpow]
 
 theorem abs_rmReactionDown_le
     (R : Idx → Idx → Idx → Idx → Real) :
@@ -206,7 +201,7 @@ theorem abs_rmReactionInFrame_le
     with hR
   rw [rmReactionInFrame_eq_rmReactionDown (I := I) Rm04 gInv frame t x horth]
   rw [rm04NormSqInFrame_eq_compNormSq4 (I := I) Rm04 gInv frame t x horth]
-  rw [rpow_three_halves_eq_mul_sqrt (compNormSq4_nonneg R)]
+  rw [DifferentialGeometry.Analysis.Real.rpow_three_halves_eq_mul_sqrt (compNormSq4_nonneg R)]
   exact abs_rmReactionDown_le R
 
 omit [DecidableEq Idx] in
