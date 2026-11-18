@@ -85,7 +85,7 @@ theorem free_end_faces
       rw [hSD, inter_comm]
       exact hside
     exact ⟨U, h, hUo, hfU, hUM, hUE, hh, hsurj, hlev, hS,
-      free_end hUo hUM hh hsurj hS⟩
+      sdiff_interior_eq_nonneg_of_submersion hUo hUM hh hsurj hS⟩
   · have hyD : y ∈ D₃.carrier := by
       rw [D₃.carrier_eq]
       rcases hyk with rfl | rfl

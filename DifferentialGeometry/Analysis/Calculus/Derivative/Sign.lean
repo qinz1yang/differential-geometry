@@ -1,6 +1,8 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.DerivativeTest
+public import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
 
 @[expose] public section
 
@@ -45,5 +47,30 @@ theorem HasDerivAt.exists_forall_neg_left_pos_right
     have hphi : sign (φ x) = 1 := by
       simpa [hxpos] using hsub hxmem
     exact sign_eq_one_iff.mp hphi
+
+theorem exists_sign_halfline {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} (hU : IsOpen U)
+    (ht₀ : t₀ ∈ U) (hg : ContDiffOn ℝ 1 g U) (h0 : g t₀ = 0) (hne : deriv g t₀ ≠ 0) :
+    ∃ σ δ : ℝ, σ * σ = 1 ∧ 0 < δ ∧ Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∧
+      ∀ t ∈ Ioo (-δ) δ, (0 ≤ g (t₀ + σ * t) ↔ 0 ≤ t) := by
+  obtain ⟨σ, δ, hσ, hδ, hsign⟩ :=
+    exists_sign_halfline_of_simple_zero (hg.contDiffAt (hU.mem_nhds ht₀)) h0 hne
+  obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds ht₀)
+  refine ⟨σ, min δ ε, hσ, lt_min hδ hε, ?_, ?_⟩
+  · intro t ht
+    exact hεU (by
+      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+      constructor <;> linarith only [min_le_right δ ε, ht.1, ht.2])
+  · intro t ht
+    exact hsign t ⟨lt_of_le_of_lt (neg_le_neg (min_le_left δ ε)) ht.1,
+      lt_of_lt_of_le ht.2 (min_le_left δ ε)⟩
+
+theorem exists_isolated_zero {h : ℝ → ℝ} {t₀ : ℝ} (hh : DifferentiableAt ℝ h t₀)
+    (hne : deriv h t₀ ≠ 0) :
+    ∃ O : Set ℝ, IsOpen O ∧ t₀ ∈ O ∧ ∀ t ∈ O, h t = h t₀ → t = t₀ := by
+  have hev := hh.hasDerivAt.eventually_ne (c := h t₀) hne
+  obtain ⟨O, hO, ho, hsub⟩ := mem_nhdsWithin.mp hev
+  refine ⟨O, hO, ho, fun t ht hht => ?_⟩
+  by_contra hne'
+  exact hsub ⟨ht, hne'⟩ hht
 
 end DifferentialGeometry.Analysis

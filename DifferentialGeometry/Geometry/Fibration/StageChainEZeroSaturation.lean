@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Geometry.Fibration.StageChainZeroFaces
+public import DifferentialGeometry.Topology.ClosedUnion
 
 @[expose] public section
 
@@ -24,40 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-theorem frontier_disjoint_iUnion {Y ι : Type*} [TopologicalSpace Y] [Finite ι]
-    (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
-    (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) :
-    (∀ i, frontier (Zs i) ⊆ (interior (⋃ i, Zs i))ᶜ) ∧
-    frontier (⋃ i, Zs i) = ⋃ i, frontier (Zs i) := by
-  classical
-  have hint : ∀ i, ∀ x ∈ Zs i, x ∈ interior (⋃ j, Zs j) → x ∈ interior (Zs i) := by
-    intro i x hx hint
-    have hU : (⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ) ∈ 𝓝 x := by
-      refine (biInter_mem (toFinite _)).mpr fun j hj => (hcl j).isOpen_compl.mem_nhds ?_
-      exact Set.disjoint_left.mp (hdisj i j (Ne.symm hj)) hx
-    rw [mem_interior_iff_mem_nhds] at hint ⊢
-    filter_upwards [hint, hU] with y hy hyU
-    obtain ⟨j, hj⟩ := mem_iUnion.mp hy
-    by_cases hji : j = i
-    · exact hji ▸ hj
-    · exact absurd hj (mem_iInter₂.mp hyU j hji)
-  have hfr : ∀ i, frontier (Zs i) ⊆ (interior (⋃ i, Zs i))ᶜ := by
-    intro i x hx hxi
-    rw [(hcl i).frontier_eq] at hx
-    exact hx.2 (hint i x hx.1 hxi)
-  refine ⟨hfr, Subset.antisymm ?_ ?_⟩
-  · intro x hx
-    rw [(isClosed_iUnion_of_finite hcl).frontier_eq] at hx
-    obtain ⟨i, hi⟩ := mem_iUnion.mp hx.1
-    refine mem_iUnion.mpr ⟨i, ?_⟩
-    rw [(hcl i).frontier_eq]
-    exact ⟨hi, fun hxi => hx.2 (interior_mono (subset_iUnion Zs i) hxi)⟩
-  · intro x hx
-    obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-    rw [(isClosed_iUnion_of_finite hcl).frontier_eq]
-    rw [(hcl i).frontier_eq] at hi
-    exact ⟨subset_iUnion Zs i hi.1, hfr i ((hcl i).frontier_eq ▸ hi)⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -108,7 +75,7 @@ theorem StageChainWithAdjustmentBound.circle_fibre {cadj : ℝ}
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
     (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion
+  obtain ⟨hfrk, hfrU⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
     hclk (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2

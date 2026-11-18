@@ -60,7 +60,7 @@ theorem StageChainWithPlanes.zero_pieces
       Disjoint (zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
         (zspDomain P.toLocalChartFamily P.zero k' Ĉ.E) := fun k k' hkk =>
     Ĉ.disjoint hεr hkk
-  obtain ⟨-, hfr⟩ := frontier_disjoint_iUnion
+  obtain ⟨-, hfr⟩ := frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
     (fun k => (hcpt k).isClosed) hdisj
   refine ⟨inferInstance, rfl, isCompact_iUnion hcpt, hfr, fun k => ⟨hcpt k, ?_⟩, hdisj,

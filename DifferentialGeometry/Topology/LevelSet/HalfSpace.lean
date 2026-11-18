@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndChart
 public import Mathlib.Topology.Order.Basic
 
 @[expose] public section
@@ -9,7 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter
+open Set Filter Function
+open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology
 
@@ -49,5 +51,28 @@ theorem sdiff_interior_eq_nonneg_of_level {X : Type*} [TopologicalSpace X]
       obtain ⟨y, hyN, hyp⟩ := hcl (O ∩ U)
         (inter_mem (hO.mem_nhds hxO) (hU.mem_nhds hxU))
       exact (not_lt_of_ge (hOS y hyN.1 hyN.2)) hyp.2
+
+theorem sdiff_interior_eq_nonneg_of_submersion {E HM : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace HM] {I : ModelWithCorners ℝ E HM} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] {M₁ S U : Set M} {h : M → ℝ}
+    (hU : IsOpen U) (hUM : U ⊆ M₁) (hh : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ h U)
+    (hs : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, ℝ) h x))
+    (hS : S ∩ U = {x | x ∈ U ∧ h x ≤ 0}) :
+    (M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁)) ∩ U = {x | x ∈ U ∧ 0 ≤ h x} := by
+  refine sdiff_interior_eq_nonneg_of_level hU hUM hh.continuousOn ?_ hS
+  intro x hxU hx0
+  have hne : mfderiv I 𝓘(ℝ, ℝ) h x ≠ 0 := by
+    intro h0
+    let w : ℝ := 1
+    obtain ⟨v, hv⟩ := hs x hxU w
+    rw [h0, zero_apply] at hv
+    have h01 : (0 : ℝ) = 1 := hv
+    exact zero_ne_one h01
+  have hcl := mem_closure_pos_of_nonzero_mfderiv (I := I) hne
+  have hclU : x ∈ closure ({y | h x < h y} ∩ U) := hU.closure_inter ⟨hcl, hxU⟩
+  have hset : ({y : M | h x < h y} ∩ U) = {y : M | y ∈ U ∧ 0 < h y} := by
+    ext y
+    simp [hx0, and_comm]
+  rwa [hset] at hclU
 
 end DifferentialGeometry.Topology

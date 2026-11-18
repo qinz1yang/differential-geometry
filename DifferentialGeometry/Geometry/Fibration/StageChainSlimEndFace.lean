@@ -22,34 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-section Side
-
-variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
-  {I : ModelWithCorners ℝ E HM} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
-  [ChartedSpace HM M]
-
-theorem free_end {M₁ S U : Set M} {h : M → ℝ} (hU : IsOpen U) (hUM : U ⊆ M₁)
-    (hh : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ h U) (hs : ∀ x ∈ U, Surjective (mfderiv I 𝓘(ℝ, ℝ) h x))
-    (hS : S ∩ U = {x | x ∈ U ∧ h x ≤ 0}) :
-    (M₁ \ Subtype.val '' interior (Subtype.val ⁻¹' S : Set M₁)) ∩ U = {x | x ∈ U ∧ 0 ≤ h x} := by
-  refine DifferentialGeometry.Topology.sdiff_interior_eq_nonneg_of_level hU hUM hh.continuousOn ?_ hS
-  intro x hxU hx0
-  have hne : mfderiv I 𝓘(ℝ, ℝ) h x ≠ 0 := by
-    intro h0
-    let w : ℝ := 1
-    obtain ⟨v, hv⟩ := hs x hxU w
-    rw [h0, zero_apply] at hv
-    have h01 : (0 : ℝ) = 1 := hv
-    exact zero_ne_one h01
-  have hcl := mem_closure_pos_of_mfderiv_ne_zero (I := I) hne
-  have hclU : x ∈ closure ({y | h x < h y} ∩ U) := hU.closure_inter ⟨hcl, hxU⟩
-  have hset : ({y : M | h x < h y} ∩ U) = {y : M | y ∈ U ∧ 0 < h y} := by
-    ext y
-    simp [hx0, and_comm]
-  rwa [hset] at hclU
-
-end Side
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

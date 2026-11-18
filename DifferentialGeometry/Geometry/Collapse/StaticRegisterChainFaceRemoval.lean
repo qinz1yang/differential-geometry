@@ -43,7 +43,8 @@ theorem zeroFrontier_slim_relInt (k : S.ZeroCentreIndex) :
     (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF hDreg
   have hcl : ∀ k : S.ZeroCentreIndex, IsClosed (S.zeroDomain k) := fun k =>
     (S.chain.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨hfrk, hfru⟩ := frontier_disjoint_iUnion (fun k : S.ZeroCentreIndex => S.zeroDomain k) hcl
+  obtain ⟨hfrk, hfru⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed
+    (fun k : S.ZeroCentreIndex => S.zeroDomain k) hcl
     (fun k k' hkk => S.chain.toStageChainWithPlanes.disjoint hεr hkk)
   obtain ⟨-, hfr2⟩ := S.chain.slim_zero_domain hεr
   rintro z ⟨hzf, hzs⟩

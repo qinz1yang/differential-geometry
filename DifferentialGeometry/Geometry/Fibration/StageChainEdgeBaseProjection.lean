@@ -203,7 +203,7 @@ theorem frontier_outsideZeroUnionInterior_subset_zeroFaces (Ĉ : StageChainWithP
   have hclk : ∀ k : L.zero.finite_centres.toFinset,
       IsClosed (zspDomain L.toLocalChartFamily L.zero k Ĉ.E) := fun k =>
     (Ĉ.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨-, hfU⟩ := frontier_disjoint_iUnion
+  obtain ⟨-, hfU⟩ := frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : L.zero.finite_centres.toFinset => zspDomain L.toLocalChartFamily L.zero k Ĉ.E)
     hclk (fun k k' hkk => Ĉ.disjoint hεr hkk)
   have hZc : IsClosed Ĉ.zeroUnion := isClosed_iUnion_of_finite hclk

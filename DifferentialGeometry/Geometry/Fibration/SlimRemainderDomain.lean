@@ -70,7 +70,7 @@ theorem slim_zero_domain
   · obtain ⟨k, U, hUo, hxU, -, hM⟩ := zero_domain_local (I := 𝓘(ℝ, E3)) hcl hdisj hFs hFle
       hFreg hx
     exact ⟨F k, U, hUo, hxU, hFs k, hFreg k, hM⟩
-  · obtain ⟨-, hfr⟩ := frontier_disjoint_iUnion _ hcl hdisj
+  · obtain ⟨-, hfr⟩ := frontier_iUnion_of_finite_disjoint_isClosed _ hcl hdisj
     rw [hfr] at hx
     obtain ⟨k, hk⟩ := mem_iUnion.mp hx
     rw [(C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).2.2.1, ← hF0 k] at hk
@@ -114,7 +114,7 @@ theorem slim_free_end
   have hS : C.slimPiece K₃.carrier ∩ U = {x | x ∈ U ∧ h x ≤ 0} := by
     rw [hSD, inter_comm]
     exact hside
-  exact ⟨U, h, hUo, hfU, hh, hsurj, free_end hUo hUM hh hsurj hS⟩
+  exact ⟨U, h, hUo, hfU, hh, hsurj, sdiff_interior_eq_nonneg_of_submersion hUo hUM hh hsurj hS⟩
 
 theorem isCompact_slim_remainder
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)

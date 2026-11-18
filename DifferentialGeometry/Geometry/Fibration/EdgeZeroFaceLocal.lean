@@ -73,7 +73,7 @@ private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
     (hbase : ∀ y, b (f y) = r y) :
     ∃ N : Set B, IsOpen N ∧ f q ∈ N ∧
       ∀ y : Y, f y ∈ N → (y ∈ (interior (⋃ i, Zs i))ᶜ ↔ 0 ≤ b (f y)) := by
-  have hfrk := (frontier_disjoint_iUnion Zs hcl hdisj).1
+  have hfrk := (DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed Zs hcl hdisj).1
   let Vn : Set Y := O ∩ ⋂ l ∈ ({k}ᶜ : Set ι), (Zs l)ᶜ
   have hVo : IsOpen Vn :=
     hO.inter ((toFinite _).isOpen_biInter fun l _ => (hcl l).isOpen_compl)
@@ -166,7 +166,7 @@ theorem frontier_zspDomain_subset (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c c
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := fun k =>
     (Ĉ.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨hfrk, -⟩ := frontier_disjoint_iUnion
+  obtain ⟨hfrk, -⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k Ĉ.E)
     hclk (fun k k' hkk => Ĉ.disjoint hεr hkk)
   exact hfrk k

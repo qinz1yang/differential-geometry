@@ -100,7 +100,7 @@ theorem edge_slim_face_descent
     rw [hSD, inter_comm]
     exact hside
   have hM2 : C.toStageChainWithPlanes.outsideSlimPieceInterior K₃.carrier ∩ U = {z | z ∈ U ∧ 0 ≤ h z} :=
-    free_end hUo hUM hh hsurj hS
+    sdiff_interior_eq_nonneg_of_submersion hUo hUM hh hsurj hS
   have hQ3 : ∀ w : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
         ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection w) =

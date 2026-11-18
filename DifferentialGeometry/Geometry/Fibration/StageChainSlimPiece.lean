@@ -212,7 +212,7 @@ theorem slimPiece_spec
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
     (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨-, hfrU⟩ := frontier_disjoint_iUnion
+  obtain ⟨-, hfrU⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
     hclk (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
   exact slimPiece_topological_spec_ZSP35 C.slimMap C.zeroUnion

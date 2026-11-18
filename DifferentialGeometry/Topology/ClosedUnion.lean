@@ -64,4 +64,41 @@ theorem eq_empty_of_subset_iUnion_closed_of_disjoint_interiors {X : Type*}
     (hsub : U ⊆ ⋃ i, F i) (hdis : ∀ i, Disjoint U (interior (F i))) : U = ∅ :=
   eq_empty_of_subset_iUnion_of_isOpen_sdiff hU hsub (fun i => hU.sdiff (hF i)) hdis
 
+theorem frontier_iUnion_of_finite_disjoint_isClosed {Y ι : Type*} [TopologicalSpace Y] [Finite ι]
+    (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j)) :
+    (∀ i, frontier (Zs i) ⊆ (interior (⋃ i, Zs i))ᶜ) ∧
+    frontier (⋃ i, Zs i) = ⋃ i, frontier (Zs i) := by
+  classical
+  have hint : ∀ i, ∀ x ∈ Zs i, x ∈ interior (⋃ j, Zs j) → x ∈ interior (Zs i) := by
+    intro i x hx hint
+    rw [mem_interior] at hint ⊢
+    obtain ⟨U, hUsub, hUo, hxU⟩ := hint
+    have hV : IsOpen (U ∩ ⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ) :=
+      hUo.inter ((toFinite _).isOpen_biInter fun j _ => (hcl j).isOpen_compl)
+    refine ⟨U ∩ ⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ, ?_, hV, hxU, ?_⟩
+    · intro y ⟨hyU, hyI⟩
+      obtain ⟨j, hj⟩ := mem_iUnion.mp (hUsub hyU)
+      by_cases hji : j = i
+      · exact hji ▸ hj
+      · exact absurd hj (mem_iInter₂.mp hyI j hji)
+    · exact mem_iInter₂.mpr fun j hj =>
+        Set.disjoint_left.mp (hdisj i j (Ne.symm hj)) hx
+  have hfr : ∀ i, frontier (Zs i) ⊆ (interior (⋃ i, Zs i))ᶜ := by
+    intro i x hx hxi
+    rw [(hcl i).frontier_eq] at hx
+    exact hx.2 (hint i x hx.1 hxi)
+  refine ⟨hfr, Subset.antisymm ?_ ?_⟩
+  · intro x hx
+    rw [(isClosed_iUnion_of_finite hcl).frontier_eq] at hx
+    obtain ⟨i, hi⟩ := mem_iUnion.mp hx.1
+    refine mem_iUnion.mpr ⟨i, ?_⟩
+    rw [(hcl i).frontier_eq]
+    exact ⟨hi, fun hxi => hx.2 (interior_mono (subset_iUnion Zs i) hxi)⟩
+  · intro x hx
+    obtain ⟨i, hi⟩ := mem_iUnion.mp hx
+    rw [(isClosed_iUnion_of_finite hcl).frontier_eq]
+    rw [(hcl i).frontier_eq] at hi
+    exact ⟨subset_iUnion Zs i hi.1, hfr i ((hcl i).frontier_eq ▸ hi)⟩
+
 end DifferentialGeometry.Topology

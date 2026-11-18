@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
 public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
 public import DifferentialGeometry.Topology.Maps.SaturatedImage
 
 @[expose] public section
@@ -43,15 +44,6 @@ theorem deriv_ne_zero_of_eventuallyEq_comp {r g : M → ℝ} {h : ℝ → ℝ} {
   intro h0
   exact DifferentialGeometry.Analysis.fderiv_ne_zero_of_eventuallyEq_comp hr hg hh hne
     (ContinuousLinearMap.ext_ring (by rw [zero_apply]; exact h0))
-
-theorem exists_isolated_zero {h : ℝ → ℝ} {t₀ : ℝ} (hh : DifferentiableAt ℝ h t₀)
-    (hne : deriv h t₀ ≠ 0) :
-    ∃ O : Set ℝ, IsOpen O ∧ t₀ ∈ O ∧ ∀ t ∈ O, h t = h t₀ → t = t₀ := by
-  have hev := hh.hasDerivAt.eventually_ne (c := h t₀) hne
-  obtain ⟨O, hO, ho, hsub⟩ := mem_nhdsWithin.mp hev
-  refine ⟨O, hO, ho, fun t ht hht => ?_⟩
-  by_contra hne'
-  exact hsub ⟨ht, hne'⟩ hht
 
 end Generic
 
@@ -179,7 +171,7 @@ theorem slim_fibre (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj)
     fun k => zspDomain P.toLocalChartFamily P.zero k C.E
   have hclk : ∀ k, IsClosed (Z k) := fun k =>
     (C.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨hfrk, hfrU⟩ := frontier_disjoint_iUnion Z hclk
+  obtain ⟨hfrk, hfrU⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed Z hclk
     (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2
   have hcon : IsConnected F :=

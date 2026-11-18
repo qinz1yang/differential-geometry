@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
 public import DifferentialGeometry.Geometry.Fibration.StageChainZeroBaseDomains
-public import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
 
 @[expose] public section
 
@@ -58,22 +58,6 @@ theorem halfChartRestrict_O {Bs T A : Set H}
     (hOcA : Oc ∩ Bs ⊆ A) : (halfChartRestrict d hOc hOcA).O = d.O ∩ Oc := rfl
 
 end Generic
-
-theorem exists_sign_halfline {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} (hU : IsOpen U)
-    (ht₀ : t₀ ∈ U) (hg : ContDiffOn ℝ 1 g U) (h0 : g t₀ = 0) (hne : deriv g t₀ ≠ 0) :
-    ∃ σ δ : ℝ, σ * σ = 1 ∧ 0 < δ ∧ Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∧
-      ∀ t ∈ Ioo (-δ) δ, (0 ≤ g (t₀ + σ * t) ↔ 0 ≤ t) := by
-  obtain ⟨σ, δ, hσ, hδ, hsign⟩ :=
-    exists_sign_halfline_of_simple_zero (hg.contDiffAt (hU.mem_nhds ht₀)) h0 hne
-  obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds ht₀)
-  refine ⟨σ, min δ ε, hσ, lt_min hδ hε, ?_, ?_⟩
-  · intro t ht
-    exact hεU (by
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      constructor <;> linarith only [min_le_right δ ε, ht.1, ht.2])
-  · intro t ht
-    exact hsign t ⟨lt_of_le_of_lt (neg_le_neg (min_le_left δ ε)) ht.1,
-      lt_of_lt_of_le ht.2 (min_le_left δ ε)⟩
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

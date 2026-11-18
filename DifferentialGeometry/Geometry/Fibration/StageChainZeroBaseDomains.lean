@@ -57,7 +57,7 @@ theorem local_domain (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hεr : εr
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain P.toLocalChartFamily P.zero k C.E) := fun k =>
     (C.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  obtain ⟨hfrk, -⟩ := frontier_disjoint_iUnion
+  obtain ⟨hfrk, -⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
     hclk (fun k k' hkk => C.disjoint hεr hkk)
   have hfr := (C.zeroDomain_isCompact_and_defined hεr k).2.2.1

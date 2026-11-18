@@ -34,7 +34,7 @@ theorem frontier_zeroUnion_eq (hεr : εr < 1 / 2) :
     frontier S.chain.zeroUnion = ⋃ k : S.ZeroCentreIndex, frontier (S.zeroDomain k) := by
   have hcl : ∀ k : S.ZeroCentreIndex, IsClosed (S.zeroDomain k) := fun k =>
     (S.chain.toStageChainWithPlanes.zeroDomain_isCompact_and_defined hεr k).1.isClosed
-  exact (frontier_disjoint_iUnion (fun k : S.ZeroCentreIndex => S.zeroDomain k) hcl
+  exact (frontier_iUnion_of_finite_disjoint_isClosed (fun k : S.ZeroCentreIndex => S.zeroDomain k) hcl
     (fun k k' hkk => S.chain.toStageChainWithPlanes.disjoint hεr hkk)).2
 
 theorem exists_zeroFace_of_frontier (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
