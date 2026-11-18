@@ -465,9 +465,9 @@ theorem canonicalLateCore_of_jointW :
       intro φ hφ hcls
       have hφt := hφ.tendsto_atTop
       have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hlate (φ k))
+        (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hlate (φ k))
       have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
+        (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hRr (φ k))
       have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
         (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
       have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
@@ -498,9 +498,10 @@ theorem canonicalLateCore_of_jointW :
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
     have hk2 : (k : ℝ) + 1 + 1 ≤ R (ψ (k + 1)) := by
+      have h : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) :=
+        Nat.cast_le.mpr (hψ.id_le (k + 1))
       simpa only [Nat.cast_add, Nat.cast_one] using
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
-          (hRr (ψ (k + 1)))
+        (add_le_add_left h 1).trans (hRr (ψ (k + 1)))
     exact (lt_add_one ((k : ℝ) + 1)).trans_le hk2
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))

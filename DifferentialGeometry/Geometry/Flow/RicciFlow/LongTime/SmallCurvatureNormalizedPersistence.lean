@@ -345,9 +345,9 @@ theorem canonicalLateCore_of_normalizedS_hclos :
     intro φ hφ hcls
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hTc (φ k))
+      (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
+      (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hRr (φ k))
     rcases hcls with ⟨hev, hlt⟩ | hcls'
     · exact evb (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
         (fun k => pT (φ k)) hTc' (fun k => aSeed (φ k)) (fun k => haT (φ k))

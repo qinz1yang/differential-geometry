@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Order.Filter.AtTopBot.Tendsto
 public import Mathlib.Topology.Basic
+public import DifferentialGeometry.Topology.Combinatorics.FiberEnumeration
 
 @[expose] public section
 
@@ -36,5 +37,18 @@ theorem exists_strictMono_subseq_forall_tendsto
           exact ⟨a', ha'.comp hσ.tendsto_atTop⟩
   rcases hmain with ⟨ψ, hψ, hP⟩
   exact ⟨ψ, hψ, fun t => hP t (Finset.mem_univ t)⟩
+
+namespace Topology
+
+theorem exists_strictMono_forall_or_forall_not (P : ℕ → Prop) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ((∀ k, P (φ k)) ∨ ∀ k, ¬ P (φ k)) := by
+  classical
+  obtain ⟨i, φ, hφ, hlabel, -⟩ :=
+    (Set.toFinite (Set.range (fun k => decide (P k)))).exists_strictMono_enumeration_fiber
+  cases i
+  · exact ⟨φ, hφ, Or.inr fun k => of_decide_eq_false (hlabel k)⟩
+  · exact ⟨φ, hφ, Or.inl fun k => of_decide_eq_true (hlabel k)⟩
+
+end Topology
 
 end DifferentialGeometry

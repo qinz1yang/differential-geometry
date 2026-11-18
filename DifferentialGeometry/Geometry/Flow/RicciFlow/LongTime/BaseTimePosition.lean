@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
+public import DifferentialGeometry.Topology.Order.DiagonalExtraction
 
 @[expose] public section
 
@@ -24,15 +25,6 @@ universe u
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
-
-theorem exists_strictMono_forall_or_forall_not (P : ℕ → Prop) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ((∀ k, P (φ k)) ∨ ∀ k, ¬ P (φ k)) := by
-  classical
-  obtain ⟨i, φ, hφ, hlabel, -⟩ :=
-    (Set.toFinite (Set.range (fun k => decide (P k)))).exists_strictMono_enumeration_fiber
-  cases i
-  · exact ⟨φ, hφ, Or.inr fun k => of_decide_eq_false (hlabel k)⟩
-  · exact ⟨φ, hφ, Or.inl fun k => of_decide_eq_true (hlabel k)⟩
 
 theorem exists_succ_of_eq_time (H : ObservedHistory.{u}) {s : ℝ} (hs : 0 < s)
     {m : Fin (H.eventCount + 1)} (h : s = H.time m) :
@@ -234,9 +226,9 @@ theorem hrest_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro φ hφ hcls'
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hTc (φ k))
+      (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
+      (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hRr (φ k))
     rcases hcls' with ⟨hev', hlt⟩ | hfin' | hst | hho
     · exact hev
         (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
@@ -281,7 +273,7 @@ theorem hrest_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
     have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
+      (add_le_add_left (Nat.cast_le.mpr (hψ.id_le (k + 1))) 1).trans
         (hRr (ψ (k + 1)))
     have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
@@ -292,7 +284,7 @@ theorem hrest_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨m, hm⟩ := h k
     exact (Kh (ψ k)).exists_succ_of_eq_time (hσpos (ψ k)) hm
   · obtain ⟨φ, hφ, h' | h'⟩ :=
-      exists_strictMono_forall_or_forall_not fun k =>
+      DifferentialGeometry.Topology.exists_strictMono_forall_or_forall_not fun k =>
         (Kh (ψ k)).time (Fin.last (Kh (ψ k)).eventCount) < (Kh (ψ k)).horizon
     · exact key (fun k => ψ (φ k)) (hψ.comp hφ)
         (Or.inr (Or.inr (Or.inr fun k => ⟨h' k, h (φ k)⟩)))
@@ -499,9 +491,9 @@ theorem hrestS_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro φ hφ hcls'
     have hφt := hφ.tendsto_atTop
     have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (φ k) * (Tn (φ k) : ℝ) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hTc (φ k))
+      (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hTc (φ k))
     have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
+      (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hRr (φ k))
     rcases hcls' with ⟨hev', hlt⟩ | hfin' | hst | hho
     · exact hev
         (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
@@ -546,7 +538,7 @@ theorem hrestS_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => h (k + 1), fun k => ?_⟩)
     have hk : ((k + 1 : ℕ) : ℝ) + 1 ≤ R (ψ (k + 1)) :=
-      (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
+      (add_le_add_left (Nat.cast_le.mpr (hψ.id_le (k + 1))) 1).trans
         (hRr (ψ (k + 1)))
     have hstep : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
@@ -557,7 +549,7 @@ theorem hrestS_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨m, hm⟩ := h k
     exact (Kh (ψ k)).exists_succ_of_eq_time (hσpos (ψ k)) hm
   · obtain ⟨φ, hφ, h' | h'⟩ :=
-      exists_strictMono_forall_or_forall_not fun k =>
+      DifferentialGeometry.Topology.exists_strictMono_forall_or_forall_not fun k =>
         (Kh (ψ k)).time (Fin.last (Kh (ψ k)).eventCount) < (Kh (ψ k)).horizon
     · exact key (fun k => ψ (φ k)) (hψ.comp hφ)
         (Or.inr (Or.inr (Or.inr fun k => ⟨h' k, h (φ k)⟩)))

@@ -626,9 +626,9 @@ theorem canonicalLateTimeCore_of_joint_weak_noncollapsing_uniform :
       intro φ hφ hcls
       have hφt := hφ.tendsto_atTop
       have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hlate (φ k))
+        (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hlate (φ k))
       have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-        (DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k))
+        (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hRr (φ k))
       have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
         (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
       have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
@@ -661,7 +661,7 @@ theorem canonicalLateTimeCore_of_joint_weak_noncollapsing_uniform :
     have hk : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
       simpa only [Nat.cast_add, Nat.cast_one] using lt_add_one ((k : ℝ) + 1)
     exact hk.trans_le
-      ((DifferentialGeometry.RicciFlow.LongTime.natCast_succ_le_of_strictMono hψ (k + 1)).trans
+      ((add_le_add_left (Nat.cast_le.mpr (hψ.id_le (k + 1))) 1).trans
         (hRr (ψ (k + 1))))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))

@@ -26,22 +26,6 @@ theorem exists_eventSlab_pos_of_lt_last (K : RetainedCoreHistory.{u}) {σ : ℝ}
   exact DifferentialGeometry.Analysis.Calculus.exists_slab_between_of_strictMono
     K.time_strictMono K.time_zero h0 hσ
 
-theorem eventually_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {P : ℕ → Prop}
-    (h : ∀ᶠ n in atTop, P n) : ∀ᶠ m in atTop, P (ψ m) :=
-  hψ.tendsto_atTop.eventually h
-
-theorem condForm_comp {ψ : ℕ → ℕ} (hψ : StrictMono ψ) {A B : ℕ → Prop}
-    (h : ∀ φ : ℕ → ℕ, StrictMono φ → (∀ᶠ n in map φ atTop, A n) → ∀ᶠ n in map φ atTop, B n) :
-    ∀ φ : ℕ → ℕ, StrictMono φ → (∀ᶠ m in map φ atTop, A (ψ m)) →
-      ∀ᶠ m in map φ atTop, B (ψ m) := by
-  intro φ hφ hA
-  have h1 : ∀ᶠ n in map (ψ ∘ φ) atTop, A n := by
-    rw [← Filter.map_map]
-    exact Filter.eventually_map.2 hA
-  have h2 := h (ψ ∘ φ) (hψ.comp hφ) h1
-  rw [← Filter.map_map] at h2
-  exact Filter.eventually_map.1 h2
-
 theorem hdistC_anyPos :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),

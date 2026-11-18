@@ -37,12 +37,6 @@ theorem hband_of_canonicalLateCore {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨K₁, T, hK₁, hT, hB⟩ := h A (zero_lt_one.trans hA)
   exact ⟨K₁, T, hK₁, hT, fun n t p r hTt _ ht hs hv y hy hK _ => hB n t p r hTt ht hs hv y hy hK⟩
 
-theorem natCast_succ_le_of_strictMono {φ : ℕ → ℕ} (hφ : StrictMono φ) (k : ℕ) :
-    (k : ℝ) + 1 ≤ (φ k : ℝ) + 1 := by
-  have := hφ.id_le k
-  have h : (k : ℝ) ≤ (φ k : ℝ) := by exact_mod_cast this
-  linarith
-
 theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {A : ℝ}
     (hP6' : ∀ (ind : ℕ → ℕ),
@@ -139,13 +133,13 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hφt := hφ.tendsto_atTop
     exact hP6' (fun k => ind (φ k)) (fun k => Tn (φ k)) (fun k => pT (φ k)) (fun k => r (φ k))
       (fun k => hr (φ k))
-      (fun k => (natCast_succ_le_of_strictMono hφ k).trans (hlate (φ k)))
+      (fun k => (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hlate (φ k)))
       (fun k => htime (φ k)) (fun k => hsmall (φ k)) (fun k => hvol (φ k))
       (fun k => aSeed (φ k)) (fun k => haT (φ k)) (fun k => hclock (φ k))
       (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
       (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
       (fun k => hRpos (φ k))
-      (fun k => (natCast_succ_le_of_strictMono hφ k).trans (hRr (φ k)))
+      (fun k => (add_le_add_left (Nat.cast_le.mpr (hφ.id_le k)) 1).trans (hRr (φ k)))
       (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroom.comp hφt) (hradii.comp hφt) hcls
