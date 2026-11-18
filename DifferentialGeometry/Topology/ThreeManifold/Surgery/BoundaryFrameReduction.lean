@@ -114,3 +114,23 @@ theorem not_frameReversingFactor_one : ¬ FrameReversingFactor (1 : ℝ) :=
   fun h => absurd ((frameReversingFactor_iff_neg 1).mp h) (by norm_num)
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem SmoothCutCapTransition.attachingFrameReversing_of_attaching_eq_refl
+    {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
+    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞) :
+    DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.attachingFrameReversing X := by
+  intro b z v w
+  have hz : X.attaching b z = z := by rw [h b, Diffeomorph.coe_refl]; rfl
+  have hA : mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z =
+      ContinuousLinearMap.id ℝ (TangentSpace (𝓡 2) z) := by
+    rw [h b, Diffeomorph.coe_refl]
+    exact mfderiv_id
+  rw [hA, hz]
+  simp only [ContinuousLinearMap.id_apply]
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -43,6 +43,12 @@ namespace BoundaryTori
 protected def torusMap {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) (i : Fin n) :
     Torus → C.Carrier := fun t => T.collar i (t, halfZero)
 
+theorem torusMap_cast {C : CompactCarrier.{u}} {n m : ℕ}
+    (hn : n = m) (E : BoundaryTori C n) (i : Fin m) (t : Torus) :
+    (hn ▸ E).torusMap i t = E.torusMap (Fin.cast hn.symm i) t := by
+  cases hn
+  rfl
+
 def image {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) : Set C.Carrier :=
   ⋃ i, Set.range (T.torusMap i)
 

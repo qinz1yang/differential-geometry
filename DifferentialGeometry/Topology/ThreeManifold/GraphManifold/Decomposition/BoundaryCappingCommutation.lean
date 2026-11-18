@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
@@ -53,18 +54,12 @@ def boundaryCappingCappedPairing : TorusPairing (withBoundarySum C1 Q2 hC1 hQ2) 
 local notation "P0" => boundaryCappingUncappedPairing C1 C2 hC1 hC2 B ht E1 f hrev0
 local notation "P1" => boundaryCappingCappedPairing C1 C2 Q2 hC1 hQ2 B ht K E1 f hrev1
 
-theorem boundaryTori_torusMap_cast {C : CompactCarrier.{u}} {n m : ℕ}
-    (hn : n = m) (E : BoundaryTori C n) (i : Fin m) (t : Torus) :
-    (hn ▸ E).torusMap i t = E.torusMap (Fin.cast hn.symm i) t := by
-  cases hn
-  rfl
-
 omit [Nonempty C2.Carrier] [Nonempty Q2.Carrier] in
 private theorem cappingRetained_zero (t : Torus) :
     (boundaryCappingRetained C2 Q2 B ht K).torusMap 0 t =
       K.core ((boundaryCappingTori C2 B ht).torusMap 0 t) := by
   unfold boundaryCappingRetained boundaryCappingTori
-  rw [boundaryTori_torusMap_cast ht K.retained, boundaryTori_torusMap_cast ht B.tori]
+  rw [BoundaryTori.torusMap_cast ht K.retained, BoundaryTori.torusMap_cast ht B.tori]
   exact K.retained_zero (Fin.cast ht.symm 0) t
 
 private theorem boundaryPort_relation {C D : CompactCarrier.{u}}
@@ -214,7 +209,7 @@ private theorem cappingCap_ne_retained (i : Fin B.sphereCount) (a : ClosedCell 3
   have heq := K.core_embedding.isEmbedding.injective hz
   change B.sphere i (z, halfZero) = (boundaryCappingTori C2 B ht).torusMap 0 t at heq
   unfold boundaryCappingTori at heq
-  rw [boundaryTori_torusMap_cast ht B.tori] at heq
+  rw [BoundaryTori.torusMap_cast ht B.tori] at heq
   have htor : B.tori.torusMap (Fin.cast ht.symm 0) t ∈
       (B.tori.collar (Fin.cast ht.symm 0)).target :=
     (B.tori.collar (Fin.cast ht.symm 0)).map_source (by
