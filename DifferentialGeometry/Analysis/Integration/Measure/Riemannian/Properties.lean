@@ -628,6 +628,15 @@ theorem riemannianVolumeMeasure_regular
   exact riemannianMeasure_regular (I := I) (M := M) g
     (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M)
 
+theorem integrable_of_continuous_riemannianVolumeMeasure
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Continuous f) :
+    Integrable f (riemannianVolumeMeasure (I := I) (M := M) g) := by
+  have : IsFiniteMeasureOnCompacts
+      (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
+  exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
+
 end Measure
 end Integral
 end DifferentialGeometry

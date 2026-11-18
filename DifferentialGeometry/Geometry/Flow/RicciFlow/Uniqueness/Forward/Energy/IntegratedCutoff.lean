@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.DominatedSubsolutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.UniformCutoff
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.CovariantSlotNorm
+public import DifferentialGeometry.Geometry.Curvature.RiemannDifferenceJointSmoothness
 
 @[expose] public section
 

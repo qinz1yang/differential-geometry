@@ -10093,6 +10093,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPinching
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import DifferentialGeometry.Geometry.Curvature.CanonicalCurvaturePerturbation
+public import DifferentialGeometry.Geometry.Curvature.ChartComponents
 public import DifferentialGeometry.Geometry.Curvature.Closure
 public import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
 public import DifferentialGeometry.Geometry.Curvature.CompactPositive
@@ -10555,6 +10556,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Curvature.Riemann.ThreeDimensionalRicci
+public import DifferentialGeometry.Geometry.Curvature.RiemannDifferenceJointSmoothness
 public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
 public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 public import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
@@ -19590,6 +19592,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneNested
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.HomeomorphismPullback
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetRescaling
@@ -20111,6 +20114,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.SecondConnectionChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
@@ -20479,6 +20483,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 public import DifferentialGeometry.Geometry.Metric.Family.Retraction
 public import DifferentialGeometry.Geometry.Metric.Family.RiemannTensorTimeDerivative
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.Metric.Family.TensorIntegrability
 public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
 public import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
 public import DifferentialGeometry.Geometry.Metric.Family.TimeDerivative
@@ -21147,6 +21152,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricJointSmoothness
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.TensorRSMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
@@ -28928,6 +28934,7 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedProjectiveSpace
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
+public import DifferentialGeometry.Topology.ProjectiveSpace.RankOneSurfaceBundle
 public import DifferentialGeometry.Topology.ProjectiveSpace.Real
 public import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
 public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
@@ -31576,6 +31583,7 @@ public import DifferentialGeometry.Topology.VectorBundle.Riemannian.NormContinui
 public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEndsApplications
 public import DifferentialGeometry.Topology.VectorBundle.TensorProduct
+public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph
 public import DifferentialGeometry.Topology.VectorBundle.Trivialization.OpNorm
 public import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
 public import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
@@ -31677,7 +31685,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Metric.Approximation.HomeomorphismPullback
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
-public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph
-public import DifferentialGeometry.Topology.ProjectiveSpace.RankOneSurfaceBundle

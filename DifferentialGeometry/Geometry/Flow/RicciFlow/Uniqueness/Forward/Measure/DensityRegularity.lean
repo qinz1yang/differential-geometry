@@ -12,6 +12,10 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Manifol
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramInner
 public import DifferentialGeometry.Geometry.TensorField.Smoothness
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricJointSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+public import DifferentialGeometry.Geometry.Curvature.RiemannDifferenceJointSmoothness
 
 @[expose] public section
 
@@ -56,7 +60,6 @@ variable (g : ℝ → SmoothRiemannianMetric I M)
 
 end JointInvGram
 
-section JointNormSq
 
 omit [T2Space M] [CompactSpace M] in
 private theorem prodOpen_nhdsWithin {S : Set M} (hS : IsOpen S) {x₀ : M} (hx₀ : x₀ ∈ S)
@@ -69,80 +72,6 @@ private theorem prodOpen_nhdsWithin {S : Set M} (hS : IsOpen S) {x₀ : M} (hx�
     (hS.preimage continuous_snd).mem_nhds hx₀
   have h := inter_mem_nhdsWithin (J ×ˢ (Set.univ : Set M)) (a := ((t, x₀) : ℝ × M)) hopen
   rwa [hset] at h
-
-variable (g : ℝ → SmoothRiemannianMetric I M)
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem normSq0S_jointContMDiffOn {J : Set ℝ} {s : ℕ}
-    (A : ℝ → (x : M) → Tensor0SSpace s I x)
-    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hA : ∀ (x₀ : M) (K : Fin s → Fin (Module.finrank ℝ E)) {t : ℝ}, t ∈ J →
-      ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M =>
-          A p.1 p.2 (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
-        (J ×ˢ (Set.univ : Set M)) (t, x₀)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => normSq0S (I := I) (g p.1) p.2 s (A p.1 p.2))
-      (J ×ˢ (Set.univ : Set M)) := by
-  classical
-  rintro ⟨t, x₀⟩ ⟨htJ, -⟩
-  set e := trivializationAt E (TangentSpace I) x₀ with he
-  have hqbase : x₀ ∈ e.baseSet := by
-    rw [he]
-    exact FiberBundle.mem_baseSet_trivializationAt' x₀
-  have hnhd : J ×ˢ e.baseSet ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) :=
-    prodOpen_nhdsWithin e.open_baseSet hqbase J t
-  have hsum : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M =>
-        ∑ K : Fin s → Fin (Module.finrank ℝ E),
-          ∑ L : Fin s → Fin (Module.finrank ℝ E),
-            (∏ a : Fin s, chartInvGramMatrix (I := I) (g p.1) x₀ p.2 (K a) (L a)) *
-              A p.1 p.2 (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2) *
-              A p.1 p.2 (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (L a) p.2))
-      (J ×ˢ (Set.univ : Set M)) ((t, x₀) : ℝ × M) := by
-    refine ContMDiffWithinAt.sum fun K _ => ContMDiffWithinAt.sum fun L _ => ?_
-    have hinvAt : ∀ k l : Fin (Module.finrank ℝ E),
-        ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × M => chartInvGramMatrix (I := I) (g p.1) x₀ p.2 k l)
-          (J ×ˢ (Set.univ : Set M)) ((t, x₀) : ℝ × M) :=
-      fun k l => (DifferentialGeometry.Geometry.Curvature.chartGram_inverse_jointContMDiffOn (I := I) g x₀ (hgram x₀) k l
-        ((t, x₀) : ℝ × M) ⟨htJ, hqbase⟩).mono_of_mem_nhdsWithin hnhd
-    have hAAt : ∀ N : Fin s → Fin (Module.finrank ℝ E),
-        ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × M =>
-            A p.1 p.2 (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (N a) p.2))
-          (J ×ˢ (Set.univ : Set M)) ((t, x₀) : ℝ × M) :=
-      fun N => hA x₀ N htJ
-    exact ((ContMDiffWithinAt.prod fun a _ => hinvAt (K a) (L a)).mul (hAAt K)).mul (hAAt L)
-  have heq : (fun p : ℝ × M => normSq0S (I := I) (g p.1) p.2 s (A p.1 p.2))
-      =ᶠ[𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M)]
-      fun p : ℝ × M =>
-        ∑ K : Fin s → Fin (Module.finrank ℝ E),
-          ∑ L : Fin s → Fin (Module.finrank ℝ E),
-            (∏ a : Fin s, chartInvGramMatrix (I := I) (g p.1) x₀ p.2 (K a) (L a)) *
-              A p.1 p.2 (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2) *
-              A p.1 p.2 (fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (L a) p.2) := by
-    filter_upwards [hnhd] with p hp
-    have hpb : p.2 ∈ e.baseSet := hp.2
-    rw [normSq0S_eq_coord (I := I) (g p.1) p.2 s (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x₀ hpb)
-      (fun k l => chartInvGramMatrix (I := I) (g p.1) x₀ p.2 k l)
-      (chartInvGram_inverse (I := I) (g p.1) x₀ hpb) (A p.1 p.2)]
-    unfold coordInner0S
-    refine Finset.sum_congr rfl fun K _ => Finset.sum_congr rfl fun L _ => ?_
-    rw [tensor0SComponent_apply, tensor0SComponent_apply]
-    have hbas : ∀ N : Fin s → Fin (Module.finrank ℝ E),
-        (fun a : Fin s => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x₀ hpb) (N a)) =
-          fun a : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (N a) p.2 := by
-      intro N
-      funext a
-      exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) x₀ hpb (N a)
-    rw [hbas K, hbas L]
-  exact hsum.congr_of_eventuallyEq heq (heq.self_of_nhdsWithin ⟨htJ, Set.mem_univ x₀⟩)
-
-end JointNormSq
 
 section MetricDiff
 
@@ -186,95 +115,6 @@ theorem metricDiffSq_jointContMDiffOn {J : Set ℝ}
 
 end MetricDiff
 
-section ChartComponents
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private theorem inner_sum_right (g : SmoothRiemannianMetric I M) (x : M)
-    (u : TangentSpace I x)
-    (c : Fin (Module.finrank ℝ E) → ℝ) (w : Fin (Module.finrank ℝ E) → TangentSpace I x) :
-    g.inner x u (∑ m, c m • w m) = ∑ m, c m * g.inner x u (w m) := by
-  classical
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [map_smul, smul_eq_mul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
-    (i j k n : Fin (Module.finrank ℝ E)) {x : M}
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
-        (metricCov_smooth (I := I) g₂) x
-        (vec4 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n x)) =
-      ∑ l : Fin (Module.finrank ℝ E),
-        chartRiemannTensor (I := I) g₂ α i j k l (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x n l := by
-  classical
-  have : CovariantDerivative.ContMDiffCovariantDerivative
-      (metricCov (I := I) g₂) (∞ : WithTop ℕ∞) := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₂
-  have : CovariantDerivative.ContMDiffCovariantDerivative
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (g₂)) ∞ := by
-    exact
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := I) (g₂))
-  have hchart := riemannOp_chartBasisVec_alpha_eq (I := I) g₂ α i j k hx
-  rw [CovariantDerivative.riemannCurvature04At_apply_const,
-    connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g₂)
-      (metricCov_smooth (I := I) g₂) x _ _ _,
-    show riemannOp (cov := metricCov (I := I) g₂) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        = riemannOp (cov := leviCivitaConnection (I := I) g₂) x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) from rfl,
-    hchart, inner_sum_right]
-  exact Finset.sum_congr rfl fun l _ => by rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem rm04ChartMap (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
-    (K : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
-        (metricCov_smooth (I := I) g₂) x
-        (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
-      ∑ l : Fin (Module.finrank ℝ E),
-        chartRiemannTensor (I := I) g₂ α (K 2) (K 0) (K 1) l (extChartAt I α x) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x (K 3) l := by
-  have hvec : (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
-      vec4 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 1) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 2) x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 3) x) := by
-    funext a
-    fin_cases a <;> rfl
-  rw [hvec]
-  exact rm04ChartComp (I := I) g₁ g₂ α (K 2) (K 0) (K 1) (K 3) hx
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem rmChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
-    (K : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
-    (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
-    rmDiffLowAt (I := I) g₁ g₂ x
-        (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
-      ∑ l : Fin (Module.finrank ℝ E),
-        (chartRiemannTensor (I := I) g₁ α (K 2) (K 0) (K 1) l (extChartAt I α x) -
-            chartRiemannTensor (I := I) g₂ α (K 2) (K 0) (K 1) l (extChartAt I α x)) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ α x (K 3) l := by
-  classical
-  have hvec : (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K a) x) =
-      vec4 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 0) x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 1) x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 2) x)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (K 3) x) := by
-    funext a
-    fin_cases a <;> rfl
-  rw [hvec, rmDiffLowAt_apply,
-    show metricRm04At (I := I) g₁ x =
-        CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₁)
-          (metricCov_smooth (I := I) g₁) x from rfl,
-    rm04ChartComp (I := I) g₁ g₁ α (K 2) (K 0) (K 1) (K 3) hx,
-    rm04ChartComp (I := I) g₁ g₂ α (K 2) (K 0) (K 1) (K 3) hx,
-    ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun l _ => (sub_mul _ _ _).symm
-
-end ChartComponents
 
 section JointChart
 
@@ -283,44 +123,6 @@ end JointChart
 section Density
 
 variable (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem connectionDifferenceSq_jointContMDiffOn {J : Set ℝ}
-    (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => connectionDifferenceSq (I := I) (g₁ p.1) (g₂ p.1) p.2)
-      (J ×ˢ (Set.univ : Set M)) := by
-  simp only [connectionDifferenceSq_def]
-  refine normSq0S_jointContMDiffOn (I := I) g₁
-    (fun t x => connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) hgram₁ ?_
-  intro x₀ K t ht
-  exact DifferentialGeometry.Geometry.Curvature.connectionDifference_chart_jointContMDiffOn (I := I) g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem rmDiffSq_jointContMDiffOn {J : Set ℝ}
-    (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => rmDiffSq (I := I) (g₁ p.1) (g₂ p.1) p.2)
-      (J ×ˢ (Set.univ : Set M)) := by
-  simp only [rmDiffSq_def]
-  refine normSq0S_jointContMDiffOn (I := I) g₁
-    (fun t x => rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) hgram₁ ?_
-  intro x₀ K t ht
-  exact DifferentialGeometry.Geometry.Curvature.riemannDifference_chart_jointContMDiffOn (I := I) g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem dens_jointContMDiffOn {J : Set ℝ}
@@ -336,7 +138,7 @@ theorem dens_jointContMDiffOn {J : Set ℝ}
       (fun p : ℝ × M => forwardUniqueDensity (I := I) g₁ g₂ p.1 p.2)
       (J ×ˢ (Set.univ : Set M)) := by
   have h := ((metricDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂).add
-    (connectionDifferenceSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂)).add
+    (DifferentialGeometry.Geometry.Metric.connectionDifferenceSq_jointContMDiffOn (I' := I) g₁ g₂ hgram₁ hgram₂)).add
     (rmDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂)
   exact h.congr fun p _ => rfl
 
@@ -350,78 +152,12 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem integrable_of_continuous (g : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
-    {f : M → ℝ} (hf : Continuous f) :
-    Integrable f (riemannianMeasureFamily (I := I) (M := M) g t) := by
-  have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I) (M := M) (g t)) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) (g t)
-  rw [riemannianMeasureFamily_def]
-  exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem inner0S_continuous {s : ℕ} (g : SmoothRiemannianMetric I M)
-    (A B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) :
-    Continuous (fun x : M => inner0S (I := I) g x s (A x) (B x)) :=
-  (DifferentialGeometry.Tensor0SBundle.contMDiff_inner0S (I := I) g A B).continuous
-
-section Slots
-
-variable (g₁ : ℝ → SmoothRiemannianMetric I M)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem ilap_integrable (t : ℝ)
-    (Sfield : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4) :
-    Integrable (fun x : M => inner0S (I := I) (g₁ t) x 4
-        (roughLap0SField (I := I) (g₁ t) Sfield x) (Sfield x))
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t) :=
-  integrable_of_continuous (I := I) g₁ t
-    (inner0S_continuous (I := I) (g₁ t) (roughLap0SField (I := I) (g₁ t) Sfield) Sfield)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem idiv_integrable (t : ℝ)
-    (Sfield : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4)
-    (Uflux : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 5) :
-    Integrable (fun x : M => inner0S (I := I) (g₁ t) x 4
-        (covDiv0SField (I := I) (g₁ t) Uflux x) (Sfield x))
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t) :=
-  integrable_of_continuous (I := I) g₁ t
-    (inner0S_continuous (I := I) (g₁ t) (covDiv0SField (I := I) (g₁ t) Uflux) Sfield)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem inab_integrable (t : ℝ)
-    (Sfield : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4)
-    (Uflux : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 5) :
-    Integrable (fun x : M => inner0S (I := I) (g₁ t) x 5
-        (metricNabla0S (I := I) (g₁ t) Sfield x) (Uflux x))
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t) :=
-  integrable_of_continuous (I := I) g₁ t
-    (inner0S_continuous (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) Sfield) Uflux)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem idis_integrable (t : ℝ)
-    (Sfield : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) 4) :
-    Integrable (fun x : M => normSq0S (I := I) (g₁ t) x 5
-        (metricNabla0S (I := I) (g₁ t) Sfield x))
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t) :=
-  integrable_of_continuous (I := I) g₁ t
-    (DifferentialGeometry.Tensor0SBundle.normSq0S_cont (I := I) (M := M) (g₁ t) (metricNabla0S (I := I) (g₁ t) Sfield))
-
-end Slots
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem dens_integrable (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) (t : ℝ)
     (hdcont : Continuous (fun x : M => forwardUniqueDensity (I := I) g₁ g₂ t x)) :
     Integrable (fun x : M => forwardUniqueDensity (I := I) g₁ g₂ t x)
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t) :=
-  integrable_of_continuous (I := I) g₁ t hdcont
+      (riemannianMeasureFamily (I := I) (M := M) g₁ t) := by
+  rw [riemannianMeasureFamily_def]
+  exact integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g₁ t) hdcont
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem dens_continuous_of_joint (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b t : ℝ}

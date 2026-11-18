@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Topology.Instances.Matrix
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
 
 @[expose] public section
 
@@ -240,6 +241,13 @@ theorem normSq0S_cont {s : ℕ}
       (n := (∞ : WithTop ℕ∞)) s) :
     Continuous (fun y : M => normSq0S (I := I) g y s (T y)) :=
   continuous_iff_continuousAt.2 fun x₀ => normSq0S_contAt (I := I) g T x₀
+
+
+theorem inner0S_continuous {s : ℕ} (g : SmoothRiemannianMetric I M)
+    (A B : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    Continuous (fun x : M => inner0S (I := I) g x s (A x) (B x)) :=
+  (DifferentialGeometry.Tensor0SBundle.contMDiff_inner0S (I := I) g A B).continuous
 
 theorem normSq0S_total_cont {s : ℕ} :
     Continuous (fun p : Bundle.TotalSpace (Tensor0SModel s ℝ E)

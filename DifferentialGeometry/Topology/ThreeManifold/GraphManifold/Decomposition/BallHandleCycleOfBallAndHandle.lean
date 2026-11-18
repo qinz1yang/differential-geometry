@@ -22,8 +22,6 @@ attribute [local instance] ballCharts ballSmooth diskCharts
 
 variable {W : CompactCarrier.{u}}
 
-theorem fin_one_eq (k j : Fin 1) : k = j := Subsingleton.elim k j
-
 def ofLoop (ball : PieceEmbedding W) (ballModel : ball.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (handle : EdgeHandle W)
     (start_face : handle.endDisk false ⊆ ball.map '' (𝓡∂ 3).boundary ball.Piece)
@@ -55,10 +53,10 @@ def ofLoop (ball : PieceEmbedding W) (ballModel : ball.Piece ≃ₘ⟮𝓡∂ 3,
   start_face _ := start_face
   end_face _ := end_face
   handle_ball_inter k j := by
-    rw [ite_eq_left (fin_one_eq j k), ite_eq_left (fin_one_eq j (finRotate 1 k))]
+    rw [ite_eq_left (Subsingleton.elim j k), ite_eq_left (Subsingleton.elim j (finRotate 1 k))]
     exact inter
-  ball_disjoint k k' hk := (hk (fin_one_eq k k')).elim
-  handle_disjoint k k' hk := (hk (fin_one_eq k k')).elim
+  ball_disjoint k k' hk := (hk (Subsingleton.elim k k')).elim
+  handle_disjoint k k' hk := (hk (Subsingleton.elim k k')).elim
   rimChart _ b := rimChart b
   rim_source _ b := rim_source b
   rim_ball _ b _ hp := rim_ball b hp
@@ -71,7 +69,7 @@ def ofLoop (ball : PieceEmbedding W) (ballModel : ball.Piece ≃ₘ⟮𝓡∂ 3,
       exact absurd ((rim_handle b hp).mp hj).2 (not_le.mpr hx)
   rim_label _ b := rim_label b
   rim_disjoint k b k' b' hne := by
-    have hkk : k = k' := fin_one_eq k k'
+    have hkk : k = k' := Subsingleton.elim k k'
     subst hkk
     have hb : b ≠ b' := fun h => hne (by rw [h])
     cases b <;> cases b'

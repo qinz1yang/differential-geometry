@@ -5,6 +5,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.T
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.SpeedBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Metric.Family.TensorIntegrability
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+public import DifferentialGeometry.Geometry.Curvature.RiemannDifferenceJointSmoothness
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
@@ -809,7 +814,8 @@ theorem forwardUniquenessPairInt (g₁ g₂ : Real → SmoothRiemannianMetric I 
   have hgram₁ := forwardUniquenessGramIoo (I := I) g₁ hjoint₁
   have hS₁ := forwardUniquenessIsSolution (I := I) g₁ hab hjoint₁ hpde₁
   have hS₂ := forwardUniquenessIsSolution (I := I) g₂ hab hjoint₂ hpde₂
-  refine integrable_of_continuous (I := I) g₁ t ?_
+  rw [riemannianMeasureFamily_def]
+  refine integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g₁ t) ?_
   have hfun : (fun x : M => 2 * inner0S (I := I) (g₁ t) x 4
         (rmSpeed (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂) t x)
         (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)) =
@@ -849,7 +855,8 @@ theorem forwardUniquenessRemInt (g₁ g₂ : Real → SmoothRiemannianMetric I M
   have hgram₁ := forwardUniquenessGramIoo (I := I) g₁ hjoint₁
   have hS₁ := forwardUniquenessIsSolution (I := I) g₁ hab hjoint₁ hpde₁
   have hS₂ := forwardUniquenessIsSolution (I := I) g₂ hab hjoint₂ hpde₂
-  refine integrable_of_continuous (I := I) g₁ t ?_
+  rw [riemannianMeasureFamily_def]
+  refine integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g₁ t) ?_
   have hfun : (fun x : M => inner0S (I := I) (g₁ t) x 4 (forwardUniquenessRem (I := I) g₁ g₂ t x)
         (forwardUniquenessSfield (I := I) g₁ g₂ t x)) =
       fun x : M =>
@@ -1024,7 +1031,8 @@ theorem forwardUniquenessRestInt (g₁ g₂ : Real → SmoothRiemannianMetric I 
   intro t ht
   have hgram₁ := forwardUniquenessGramIoo (I := I) g₁ hjoint₁
   have hgram₂ := forwardUniquenessGramIoo (I := I) g₂ hjoint₂
-  refine integrable_of_continuous (I := I) g₁ t ?_
+  rw [riemannianMeasureFamily_def]
+  refine integrable_of_continuous_riemannianVolumeMeasure (I := I) (M := M) (g₁ t) ?_
   have hfun : (fun x : M => rateRest (I := I) g₁ g₂
         (connSpeed (I := I) g₁ g₂ (forwardUniquenessAvec (I := I) g₁ g₂)) t x) =
       fun x : M => deriv (fun r : Real => metricDiffSq (I := I) (g₁ r) (g₂ r) x) t +
@@ -1043,7 +1051,7 @@ theorem forwardUniquenessRestInt (g₁ g₂ : Real → SmoothRiemannianMetric I 
       (metricDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂)).add
     (tderivCont (I := I) (J := Ioo a b) isOpen_Ioo ht
       (fun r x => connectionDifferenceSq (I := I) (g₁ r) (g₂ r) x)
-      (connectionDifferenceSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂))).add
+      (DifferentialGeometry.Geometry.Metric.connectionDifferenceSq_jointContMDiffOn (I' := I) g₁ g₂ hgram₁ hgram₂))).add
     (forwardUniquenessReactCont (I := I) g₁ g₂ hgram₁ hpde₁ ht)).add ?_
   exact (continuous_const.mul (forwardUniquenessTraceCont (I := I) g₁ hpde₁ ht)).mul
     (dens_continuous (I := I) g₁ g₂ t)
@@ -2213,13 +2221,13 @@ theorem forwardUniquenessInputs_of_gram (g₁ g₂ : Real → SmoothRiemannianMe
       densCont := fun t _ => (dcont_idens (I := I) g₁ g₂ t).1
       restInt := forwardUniquenessRestInt (I := I) g₁ g₂ hab hjoint₁ hjoint₂ hpde₁ hpde₂
       pairInt := forwardUniquenessPairInt (I := I) g₁ g₂ hab hjoint₁ hjoint₂ hpde₁ hpde₂
-      lapInt := fun t _ => ilap_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t)
+      lapInt := fun t _ => DifferentialGeometry.Geometry.Metric.Family.inner_roughLap0SField_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t)
       divInt := fun t _ =>
-        idiv_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) (forwardUniquenessUflux (I := I) g₁ g₂ t)
+        DifferentialGeometry.Geometry.Metric.Family.inner_covDiv0SField_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) (forwardUniquenessUflux (I := I) g₁ g₂ t)
       remInt := forwardUniquenessRemInt (I := I) g₁ g₂ hab hjoint₁ hjoint₂ hpde₁ hpde₂
       nabInt := fun t _ =>
-        inab_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) (forwardUniquenessUflux (I := I) g₁ g₂ t)
-      disInt := fun t _ => idis_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) }
+        DifferentialGeometry.Geometry.Metric.Family.inner_metricNabla0S_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) (forwardUniquenessUflux (I := I) g₁ g₂ t)
+      disInt := fun t _ => DifferentialGeometry.Geometry.Metric.Family.normSq_metricNabla0S_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) }
 
 theorem forward_unique_of_gram (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (hab : a < b)
