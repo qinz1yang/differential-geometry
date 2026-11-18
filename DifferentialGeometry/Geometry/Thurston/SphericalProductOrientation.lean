@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.TotallySplit
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
 public import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -141,7 +142,7 @@ private theorem det_pos_of_orientation_agreement
   · exact (Orientation.map_eq_iff_det_pos _ D hcard).mp hpos
   exfalso
   have hmap : Orientation.map (Fin 3) L a = -Orientation.map (Fin 3) R a := by
-    rw [hchain, orientation_map_trans_fin, hneg, Orientation.map_neg]
+    rw [hchain, DifferentialGeometry.orientation_map_trans, hneg, Orientation.map_neg]
   generalize Orientation.map (Fin 3) L a = b at hmap hconst
   generalize Orientation.map (Fin 3) R a = d at hmap hconst
   rcases Orientation.eq_or_eq_neg b c hcard with h1 | h1

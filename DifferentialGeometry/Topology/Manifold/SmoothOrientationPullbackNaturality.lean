@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
-public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -53,7 +53,7 @@ theorem preservesOrientation_pullback_of_comp_eq {n : ℕ} (hn : Module.finrank 
     rw [← hc, hfT]
   have hmapeq : Orientation.map (Fin n) DT (Orientation.map (Fin n) dT (o.orientation x)) =
       Orientation.map (Fin n) DT (o.orientation (T x)) := by
-    have e1 := orientation_map_trans_fin dT DT (o.orientation x)
+    have e1 := DifferentialGeometry.orientation_map_trans dT DT (o.orientation x)
     rw [hchain] at e1
     have e2 : (O.orientation (f x) : Orientation ℝ F (Fin n)) = O.orientation (f (T x)) := by
       rw [hT x]

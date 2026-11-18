@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
 public import DifferentialGeometry.Topology.Manifold.OrientationLinear
@@ -834,7 +835,8 @@ theorem orientation_map_of_cexp_lift (oc : ManifoldOrientation (𝓡 1) Circle 1
     LinearEquiv.ext fun v => by
       change A (cexpDeriv t₀ v) = cexpDeriv (G t₀) (G' • v)
       rw [hA, cexp_lift_mfderiv hg hG hlift, smul_eq_mul]
-  rw [← hs t₀, ← orientation_map_trans_fin, heq, orientation_map_trans_fin,
+  rw [← hs t₀, ← DifferentialGeometry.orientation_map_trans, heq,
+    DifferentialGeometry.orientation_map_trans,
     DifferentialGeometry.Topology.Manifold.Orientation.map_smul_of_pos hpos, hs]
 
 theorem orientation_map_of_cexp_lift_neg (oc : ManifoldOrientation (𝓡 1) Circle 1)
@@ -851,8 +853,10 @@ theorem orientation_map_of_cexp_lift_neg (oc : ManifoldOrientation (𝓡 1) Circ
     LinearEquiv.ext fun v => by
       change A (cexpDeriv t₀ v) = cexpDeriv (G t₀) (G' • v)
       rw [hA, cexp_lift_mfderiv hg hG hlift, smul_eq_mul]
-  rw [ManifoldOrientation.opposite_orientation, ← hs t₀, ← orientation_map_trans_fin, heq,
-    orientation_map_trans_fin, DifferentialGeometry.Topology.Manifold.Orientation.map_smul_of_neg hneg, Orientation.map_neg, hs]
+  rw [ManifoldOrientation.opposite_orientation, ← hs t₀,
+    ← DifferentialGeometry.orientation_map_trans, heq, DifferentialGeometry.orientation_map_trans,
+    DifferentialGeometry.Topology.Manifold.Orientation.map_smul_of_neg hneg,
+    Orientation.map_neg, hs]
   rfl
 
 theorem orientation_map_prodCongr_right {E H M : Type*} [NormedAddCommGroup E]
@@ -925,7 +929,7 @@ theorem orientation_map_fibrewise {E H M : Type*} [NormedAddCommGroup E]
   let Ω := (DifferentialGeometry.productOrientation I (𝓡 1) (by norm_num) le_rfl o oc).orientation
     (b, z)
   rw [hLS]
-  have e1 := orientation_map_trans_fin S L₀ Ω
+  have e1 := DifferentialGeometry.orientation_map_trans S L₀ Ω
   have e2 := DifferentialGeometry.Topology.Manifold.Orientation.map_eq_self_of_nilpotent_sub_id Ω hcard S hS
   have e3 := orientation_map_prodCongr_right o oc oc' b z z' A hA
   exact e1.trans ((congrArg (Orientation.map (Fin (2 + 1)) L₀) e2).trans e3)
@@ -1436,7 +1440,7 @@ theorem orientation_map_fibrewise_lift
         Orientation.map (Fin 3) M
           ((CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀)) := by
     rw [hLM]
-    exact (orientation_map_trans_fin La M
+    exact (DifferentialGeometry.orientation_map_trans La M
       ((C.orientation.restrictOpen U).orientation x)).trans
         (congrArg (Orientation.map (Fin 3) M) hLaO)
   refine ⟨hne, fun hpos => ?_, fun hneg => ?_⟩

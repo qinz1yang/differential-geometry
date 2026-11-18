@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.Orientation
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -28,14 +29,6 @@ open Bundle Manifold Metric Module
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
-
-theorem orientation_map_trans {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C] {n : ℕ}
-    (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin n)) :
-    Orientation.map (Fin n) (e.trans f) o =
-      Orientation.map (Fin n) f (Orientation.map (Fin n) e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
 
 theorem quotientDiffeomorph_preservesOrientation_opposite
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -133,10 +126,10 @@ theorem quotientDiffeomorph_preservesOrientation_opposite
           = Orientation.map (Fin n) L (Orientation.map (Fin n) Lπ (o_s.orientation x)) := by
               rw [hpos x]
       _ = Orientation.map (Fin n) (Lπ.trans L) (o_s.orientation x) :=
-            (orientation_map_trans Lπ L (o_s.orientation x)).symm
+            (DifferentialGeometry.orientation_map_trans Lπ L (o_s.orientation x)).symm
       _ = Orientation.map (Fin n) (Ls.trans Lπ') (o_s.orientation x) := by rw [hlin]
       _ = Orientation.map (Fin n) Lπ' (Orientation.map (Fin n) Ls (o_s.orientation x)) :=
-            orientation_map_trans Ls Lπ' (o_s.orientation x)
+            DifferentialGeometry.orientation_map_trans Ls Lπ' (o_s.orientation x)
       _ = Orientation.map (Fin n) Lπ' (-(o_s.orientation (sphereDiffeo (n := n) phi x))) := by
             rw [hphi x]
             rfl

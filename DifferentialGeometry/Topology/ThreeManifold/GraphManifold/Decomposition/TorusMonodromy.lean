@@ -706,10 +706,10 @@ private theorem torusMonodromyIntervalReflection_preservesOrientation_opposite
   have hodd : Odd (Module.finrank ℝ (TangentSpace (𝓡∂ 1) s)) := by
     rw [← hcard]
     norm_num
-  rw [← orientation_map_trans_fin
-      (e := (torusMonodromyIntervalReflection.mfderivToContinuousLinearEquiv
-        (by simp) s).toLinearEquiv) (f := Tt) (o := OI.orientation s), hcomp,
-    orientation_map_trans_fin (e := Ts) (f := LinearEquiv.neg ℝ)
+  rw [← DifferentialGeometry.orientation_map_trans
+      (A := (torusMonodromyIntervalReflection.mfderivToContinuousLinearEquiv
+        (by simp) s).toLinearEquiv) (B := Tt) (o := OI.orientation s), hcomp,
+    DifferentialGeometry.orientation_map_trans (A := Ts) (B := LinearEquiv.neg ℝ)
       (o := OI.orientation s)]
   rw [Orientation.map_negLinearEquiv_of_odd (Orientation.map (Fin 1) Ts (OI.orientation s))
     (by simp : Fintype.card (Fin 1) = Module.finrank ℝ ℝ)

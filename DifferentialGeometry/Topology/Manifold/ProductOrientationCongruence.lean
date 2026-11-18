@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ProductOrientation
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 
 @[expose] public section
 
@@ -17,13 +18,6 @@ noncomputable def basisOfOrientation {E : Type*} [AddCommGroup E] [Module ℝ E]
   letI := fd
   letI := h
   exact ⟨o.someBasis hm, o.someBasis_orientation hm⟩
-
-theorem orientation_map_trans_fin {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C] {m : ℕ}
-    (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin m)) :
-    Orientation.map (Fin m) (e.trans f) o =
-      Orientation.map (Fin m) f (Orientation.map (Fin m) e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
 
 theorem orientation_map_refl_apply {M : Type*} [AddCommGroup M] [Module ℝ M] {k : ℕ}
     (o : Orientation ℝ M (Fin k)) : Orientation.map (Fin k) (LinearEquiv.refl ℝ M) o = o := by
@@ -267,7 +261,7 @@ theorem Diffeomorph.prodCongr_preservesOrientation
             (tangentProdEquiv I' J' (f x, g y)).symm)
             (Orientation.map (Fin (m + n)) (tangentProdEquiv I J (x, y))
               ((productTangentBasis I J b c).orientation)) :=
-          orientation_map_trans_fin (tangentProdEquiv I J (x, y)) _ _
+          DifferentialGeometry.orientation_map_trans (tangentProdEquiv I J (x, y)) _ _
       _ = Orientation.map (Fin (m + n)) ((A.prodCongr B).trans
             (tangentProdEquiv I' J' (f x, g y)).symm)
             ((productTangentBasis I J b c).orientation) := by
@@ -275,7 +269,7 @@ theorem Diffeomorph.prodCongr_preservesOrientation
       _ = Orientation.map (Fin (m + n)) (tangentProdEquiv I' J' (f x, g y)).symm
             (Orientation.map (Fin (m + n)) (A.prodCongr B)
               ((productTangentBasis I J b c).orientation)) :=
-          orientation_map_trans_fin (A.prodCongr B) _ _
+          DifferentialGeometry.orientation_map_trans (A.prodCongr B) _ _
       _ = Orientation.map (Fin (m + n)) (A.prodCongr B)
             ((productTangentBasis I J b c).orientation) := by
           rw [orientation_map_tangentProdEquiv_symm]

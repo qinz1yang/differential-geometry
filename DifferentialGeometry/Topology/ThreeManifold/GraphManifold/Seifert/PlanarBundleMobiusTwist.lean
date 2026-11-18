@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusPullback
 public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Complex.OperatorNorm
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -307,9 +308,9 @@ theorem annDeckDiffeo_reverses :
     rfl
   have hinj := (Orientation.map (Fin 2) (annDiff (annDeckDiffeo x₀))).injective
   apply hinj
-  have e1 := orientation_map_trans_fin A (annDiff (annDeckDiffeo x₀))
+  have e1 := DifferentialGeometry.orientation_map_trans A (annDiff (annDeckDiffeo x₀))
     (annOrientation.orientation x₀)
-  have e2 := orientation_map_trans_fin (annDiff x₀) Complex.conjLIE.toLinearEquiv
+  have e2 := DifferentialGeometry.orientation_map_trans (annDiff x₀) Complex.conjLIE.toLinearEquiv
     (annOrientation.orientation x₀)
   have e3 := congrArg (fun L => Orientation.map (Fin 2) L (annOrientation.orientation x₀)) hcomp
   have e4 := congrArg (Orientation.map (Fin 2) Complex.conjLIE.toLinearEquiv)
@@ -758,7 +759,7 @@ theorem orientation_map_deckP (q : (pullCarrier F hE hrange).Carrier) :
       (pullDiff F hE hrange (deckP F hE hrange q)).symm)
       ((pullCarrier F hE hrange).orientation.orientation q) =
         (pullCarrier F hE hrange).orientation.orientation (deckP F hE hrange q) := by
-  have e1 := orientation_map_trans_fin (pullDiff F hE hrange q)
+  have e1 := DifferentialGeometry.orientation_map_trans (pullDiff F hE hrange q)
     (pullDiff F hE hrange (deckP F hE hrange q)).symm
     ((pullCarrier F hE hrange).orientation.orientation q)
   have e2 := congrArg (Orientation.map (Fin 3) (pullDiff F hE hrange (deckP F hE hrange q)).symm)
@@ -766,7 +767,7 @@ theorem orientation_map_deckP (q : (pullCarrier F hE hrange).Carrier) :
   have e3 := orientation_map_pullDiff F hE hrange (deckP F hE hrange q)
   have e4 := congrArg (Orientation.map (Fin 3) (pullDiff F hE hrange (deckP F hE hrange q)).symm)
     e3
-  have e5 := orientation_map_trans_fin (pullDiff F hE hrange (deckP F hE hrange q))
+  have e5 := DifferentialGeometry.orientation_map_trans (pullDiff F hE hrange (deckP F hE hrange q))
     (pullDiff F hE hrange (deckP F hE hrange q)).symm
     ((pullCarrier F hE hrange).orientation.orientation (deckP F hE hrange q))
   rw [LinearEquiv.self_trans_symm, Orientation.map_refl] at e5
@@ -937,8 +938,8 @@ theorem twistCoord_isPositive (τ : FibreCoordinate (pullFibration F hE hrange) 
     exact Prod.ext (annDeck_annDeck _) rfl
   have e3 := deckProd_preservesOrientation.{u} p
   rw [hp] at e3
-  refine (orientation_map_trans_fin A₁ (L₁.trans A₃) _).trans ?_
-  refine (orientation_map_trans_fin L₁ A₃ _).trans ?_
+  refine (DifferentialGeometry.orientation_map_trans A₁ (L₁.trans A₃) _).trans ?_
+  refine (DifferentialGeometry.orientation_map_trans L₁ A₃ _).trans ?_
   exact (congrArg (Orientation.map (Fin 3) A₃) ((congrArg (Orientation.map (Fin 3) L₁) e1).trans
     e2)).trans e3
 
