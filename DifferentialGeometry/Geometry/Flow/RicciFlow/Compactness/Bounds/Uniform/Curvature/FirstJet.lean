@@ -742,52 +742,6 @@ theorem uniformRmJetOne_of
   simpa [rmOneC] using
     jet1_norm_le (I := I) (M := M) g₀ hOp0 hOp x
 
-theorem uniformRmJetOne
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ x : M,
-        Real.sqrt (normSq0S (I := I) g₀ x 5
-          (iterCov (I := I) g₀ 4
-            (metricRm04 (I := I) (M := M) g₀) 1 x)) ≤ K := by
-  have _ : I.Boundaryless := inferInstance
-  have _ : SigmaCompactSpace M := inferInstance
-  let B : ℝ := Λ * Real.sqrt (Module.finrank ℝ E : ℝ)
-  have hB0 : 0 ≤ B := by
-    dsimp [B]
-    exact mul_nonneg (le_trans zero_le_one hΛ) (Real.sqrt_nonneg _)
-  have hsqrt : 1 ≤ Real.sqrt (Module.finrank ℝ E : ℝ) := by
-    have hn0 : 0 < Module.finrank ℝ E := Nat.pos_of_ne_zero (NeZero.ne _)
-    have hn : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
-      exact_mod_cast (Nat.succ_le_of_lt hn0)
-    simpa using Real.sqrt_le_sqrt hn
-  have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ :=
-    ⟨hΛ, fun x _ v => hcomp x v⟩
-  have hjet0 : MetricCovDerivOrderBoundOn (I := I) Set.univ 0 g₀ gBase B := by
-    dsimp [B]
-    exact covOrder_zero_le (I := I) (K := Set.univ) (g := g₀) (gRef := gBase) hEq
-  obtain ⟨C, hC0, hC⟩ :=
-    exists_pos_bound_intrinsic_curvature_derivative_on_compact_of_metric_jets
-      (I := I) (M := M) gBase (K := Set.univ) isCompact_univ 1 Λ B hΛ hB0
-  refine ⟨C, le_of_lt hC0, ?_⟩
-  intro x
-  exact hC g₀ x (Set.mem_univ x) (fun v => hcomp x v) (by
-    intro s hs
-    interval_cases s
-    · exact hjet0 x (Set.mem_univ x)
-    · exact (hjet1 x (Set.mem_univ x)).trans
-        (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt)
-    · exact (hjet2 x (Set.mem_univ x)).trans
-        (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt)
-    · exact (hjet3 x (Set.mem_univ x)).trans
-        (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt))
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformRmSecOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
@@ -819,28 +773,6 @@ theorem uniformRmSecOne_of
   rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
   exact uniformRmJetOne_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀0 hKb₀ hKb₁0 hKb₁ hcomp hjet1 hjet2 hjet3 x
-
-theorem uniformRmSecOne
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ)
-    (hjet3 : MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + 1) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 1
-            (riemannCurvatureSection (I := I) (M := M) g₀)).toSection x) ≤ K ^ 2 := by
-  obtain ⟨K, hK0, hK⟩ :=
-    uniformRmJetOne (I := I) (M := M) gBase g₀
-      hΛ hcomp hjet1 hjet2 hjet3
-  refine ⟨K, hK0, fun x => ?_⟩
-  apply Analysis.le_sq_of_sqrt_le
-    (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + 1) x _)
-  rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
-  exact hK x
 
 end RicciFlow
 end DifferentialGeometry

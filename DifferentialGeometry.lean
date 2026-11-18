@@ -7813,6 +7813,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PrescribedRadii
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PullbackTowerBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.FiniteLimits
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.CurvatureJetBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Existence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Exponential
@@ -20161,6 +20162,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEqu
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricBallSandwich
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossModelTimeJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
@@ -22287,6 +22289,7 @@ public import DifferentialGeometry.Geometry.TensorField.Product.Section
 public import DifferentialGeometry.Geometry.TensorField.RankZero
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
+public import DifferentialGeometry.Geometry.TensorField.SlabNormBound
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
 public import DifferentialGeometry.Geometry.TensorField.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric

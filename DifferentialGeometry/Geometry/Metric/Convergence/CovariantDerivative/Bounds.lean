@@ -22,11 +22,15 @@ public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 @[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor0SBundle
 
 set_option autoImplicit false
 
@@ -1682,6 +1686,74 @@ theorem metricUniformEquivalentOn_symm
           field_simp [hC_pos.ne']
         _ <= C * h.inner x v v :=
           mul_le_mul_of_nonneg_left hlow hC_nonneg
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
+private theorem metricField_zero
+    [Module.Finite ℝ E]
+    (g : SmoothRiemannianMetric I M) (x : M) :
+    Tensor0SBundle.metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
+  ext v
+  rw [Tensor0SBundle.metricTensorField_apply, metricTensor0S_apply]
+
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
+private theorem covOrder_zero_point
+    [Module.Finite ℝ E]
+    (g gRef : SmoothRiemannianMetric I M) (x : M) {C : Real} (hC1 : 1 ≤ C)
+    (hpair : ∀ v : TangentSpace I x,
+      C⁻¹ * g.inner x v v ≤ gRef.inner x v v ∧
+        gRef.inner x v v ≤ C * g.inner x v v) :
+    metricCovDerivNorm (I := I) 0 g gRef x ≤
+      C * Real.sqrt (Module.finrank Real E : Real) := by
+  classical
+  have hcomp := sqrt_normSq0S_le_of_metric_equiv
+    (I := I) (g := g) (h := gRef) x 2 hC1 hpair (metricTensor0S (I := I) g x)
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
+      (Tensor0SBundle.identityInvMetric
+        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    intro a b
+    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' a b
+  have hself :
+      Tensor0SBundle.normSq0S (I := I) g x 2 (metricTensor0S (I := I) g x) =
+        (Module.finrank Real E : Real) := by
+    have hcard := normSq0S_metricTensor0S_eq_card (I := I) g basis
+      (Tensor0SBundle.identityInvMetric
+        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv
+    have hfr : Module.finrank Real (TangentSpace I x) = Module.finrank Real E := rfl
+    rw [Fintype.card_fin, hfr] at hcard
+    exact hcard
+  have hcov :
+      metricCovDerivNorm (I := I) 0 g gRef x =
+        Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
+          (metricTensor0S (I := I) g x)) := by
+    simp only [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField]
+    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
+        (Tensor0SBundle.metricTensorField (I := I) g x)) =
+      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
+        (metricTensor0S (I := I) g x))
+    rw [metricField_zero]
+  have hC0 : (0 : Real) ≤ C := le_trans zero_le_one hC1
+  have hsq : Real.sqrt (C ^ 2) = C := by
+    rw [Real.sqrt_sq hC0]
+  rw [hcov]
+  calc
+    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
+        (metricTensor0S (I := I) g x)) ≤
+      Real.sqrt (C ^ 2) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2
+        (metricTensor0S (I := I) g x)) := hcomp
+    _ = C * Real.sqrt (Module.finrank Real E : Real) := by rw [hsq, hself]
+
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
+theorem covOrder_zero_le
+    [Module.Finite ℝ E]
+    {K : Set M} (g gRef : SmoothRiemannianMetric I M) {C : Real}
+    (hEq : MetricUniformEquivalentOn (I := I) K gRef g C) :
+    MetricCovDerivOrderBoundOn (I := I) K 0 g gRef
+      (C * Real.sqrt (Module.finrank Real E : Real)) := by
+  intro x hx
+  have hsymm := metricUniformEquivalentOn_symm (I := I) hEq
+  exact covOrder_zero_point (I := I) g gRef x hEq.1 (hsymm.2 x hx)
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem sqrt_normSq0S_three_le_of_metricUniformEquivalentOn

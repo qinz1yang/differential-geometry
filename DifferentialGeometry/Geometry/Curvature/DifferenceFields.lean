@@ -14,6 +14,8 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.LowerTriNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
 @[expose] public section
 
@@ -26,6 +28,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -230,6 +233,21 @@ theorem riemannCurvature04DiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x 
     _ = 2 * rmDiffSq (I := I) g₁ g₂ x +
           2 * (Module.finrank Real E : Real) ^ 6 * BP *
             metricDiffSq (I := I) g₁ g₂ x := by ring
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+theorem ricciDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
+    (V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) {B : Real}
+    (htr : metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x =
+      metricTraceFirstTwo0STensor (I := I) g₁ V)
+    (hV : normSq0S (I := I) g₁ x 4 V ≤
+      rmDiffSq (I := I) g₁ g₂ x + B * metricDiffSq (I := I) g₁ g₂ x) :
+    normSq0S (I := I) g₁ x 2
+        (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) ≤
+      (Module.finrank Real E : Real) ^ 4 *
+        (rmDiffSq (I := I) g₁ g₂ x + B * metricDiffSq (I := I) g₁ g₂ x) := by
+  rw [htr]
+  refine (traceNormSq_le (I := I) (s := 2) g₁ x V).trans ?_
+  exact mul_le_mul_of_nonneg_left hV (by positivity)
 
 end CurvatureDifferenceBound
 

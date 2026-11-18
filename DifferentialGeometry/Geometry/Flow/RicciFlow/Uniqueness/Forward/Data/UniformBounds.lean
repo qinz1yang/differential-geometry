@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGr
 public import DifferentialGeometry.Geometry.Metric.Comparison
 public import DifferentialGeometry.Topology.Compactness.Finite
 public import DifferentialGeometry.Geometry.TensorField.Estimates
+public import DifferentialGeometry.Geometry.TensorField.SlabNormBound
 
 @[expose] public section
 
@@ -188,23 +189,6 @@ section BackgroundSups
 variable {a c : Real}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
-theorem normSqSlabSup {s : Nat} (g : Real → SmoothRiemannianMetric I M)
-    (A : Real → (x : M) → Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
-    (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
-      ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hA : ∀ (x₀ : M) (K : Fin s → Fin (Module.finrank Real E)) {t : Real}, t ∈ Icc a c →
-      ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M =>
-          A p.1 p.2 (fun i : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K i) p.2))
-        (Icc a c ×ˢ (univ : Set M)) (t, x₀)) :
-    ∃ B : Real, 0 ≤ B ∧
-      ∀ t ∈ Icc a c, ∀ x : M, normSq0S (I := I) (g t) x s (A t x) ≤ B :=
-  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab (I := I) g A
-    ((normSq0S_jointContMDiffOn (I := I) g A hgram hA).continuousOn)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 theorem metricDiffSlabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -233,7 +217,7 @@ theorem metricSlabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
       normSq0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₂ t) x) ≤ B :=
-  normSqSlabSup (I := I) g₁ (fun t x => metricTensorField (I := I) (g₂ t) x) hgram₁
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) g₁ (fun t x => metricTensorField (I := I) (g₂ t) x) hgram₁
     (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.metricChart_jointContMDiffWithinAt (I := I) g₂ x₀ (hgram₂ x₀) K ht)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -254,7 +238,7 @@ theorem rm04SlabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
       normSq0S (I := I) (gN t) x 4
         (CovariantDerivative.riemannCurvature04At (I := I) (gL t) (metricCov (I := I) (gC t))
           (metricCov_smooth (I := I) (gC t)) x) ≤ B :=
-  normSqSlabSup (I := I) gN
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t x => CovariantDerivative.riemannCurvature04At (I := I) (gL t)
       (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t)) x) hgramN
     (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
@@ -309,7 +293,7 @@ theorem nablaRicSlabSup (gN gC : Real → SmoothRiemannianMetric I M)
         (metricNabla0S (I := I) (gC t)
           (CovariantDerivative.ricciSection (I := I)
             (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t))) x) ≤ B :=
-  normSqSlabSup (I := I) gN
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t x =>
       metricNabla0S (I := I) (gC t)
         (CovariantDerivative.ricciSection (I := I)
@@ -332,7 +316,7 @@ theorem nablaKRmSlabSup (gN gC : Real → SmoothRiemannianMetric I M)
       normSq0S (I := I) (gN t) x (4 + k)
         (nablaKRm04Field (I := I)
           (solutionOfMetric (I := I) (D := RealTimeInterval.univ 0) gC) t k x) ≤ B :=
-  normSqSlabSup (I := I) gN
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t x =>
       nablaKRm04Field (I := I)
         (solutionOfMetric (I := I) (D := RealTimeInterval.univ 0) gC) t k x)
@@ -364,7 +348,7 @@ theorem crossRm1SlabSup
           (CovariantDerivative.rm04Section (I := I) (gL t)
             (metricCov (I := I) (gC t))
             (metricCov_smooth (I := I) (gC t))) x) ≤ B :=
-  normSqSlabSup (I := I) gN
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t =>
       metricNabla0S (I := I) (gD t)
         (CovariantDerivative.rm04Section (I := I) (gL t)
@@ -401,7 +385,7 @@ theorem crossRm2SlabSup
             (CovariantDerivative.rm04Section (I := I) (gL t)
               (metricCov (I := I) (gC t))
               (metricCov_smooth (I := I) (gC t)))) x) ≤ B :=
-  normSqSlabSup (I := I) gN
+  DifferentialGeometry.Geometry.exists_normSq_bound_on_slab_of_chart (I := I) gN
     (fun t =>
       metricNabla0S (I := I) (gD t)
         (metricNabla0S (I := I) (gD t)
@@ -482,20 +466,6 @@ theorem metricEquivSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M)
       (mul_le_mul_of_nonneg_right hΛ₂₁C hv₁)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem tracePairSq_le (g : SmoothRiemannianMetric I M) (x : M)
-    (Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
-    (metricTracePair0SAt (I := I) g Q) ^ 2 ≤
-      (Module.finrank Real E : Real) * normSq0S (I := I) g x 2 Q := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have h := metricTracePair0SAt_sq_le_card_mul_normSq0S (I := I) g basis
-    (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
-    (onFrame_inv (I := I) g basis hON) Q
-  rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl] at h
-  simp only [Fintype.card_fin] at h
-  exact h
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem volSlabSup (g₁ : Real → SmoothRiemannianMetric I M) {B : Real}
     (htr : ∀ t ∈ Ioo a c, ∀ x : M, traceTimeDerivMetric (I := I) g₁ t x =
       (-2 : Real) * metricTracePair0SAt (I := I) (g₁ t) (metricRicciAt (I := I) (g₁ t) x))
@@ -507,7 +477,7 @@ theorem volSlabSup (g₁ : Real → SmoothRiemannianMetric I M) {B : Real}
     fun t ht x => ?_⟩
   set S : Real := metricTracePair0SAt (I := I) (g₁ t) (metricRicciAt (I := I) (g₁ t) x) with hS
   have hsq : S ^ 2 ≤ (Module.finrank Real E : Real) * B := by
-    refine (tracePairSq_le (I := I) (g₁ t) x (metricRicciAt (I := I) (g₁ t) x)).trans ?_
+    refine (metricTracePair0SAt_sq_le (I := I) (g₁ t) x (metricRicciAt (I := I) (g₁ t) x)).trans ?_
     exact mul_le_mul_of_nonneg_left (hric t ht x) (by positivity)
   have habs : |S| ≤ Real.sqrt ((Module.finrank Real E : Real) * B) := by
     rw [← Real.sqrt_sq_eq_abs]

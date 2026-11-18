@@ -760,6 +760,28 @@ theorem metricTracePair0SAt_sq_le_card_mul_normSq0S
   rw [habs, hmetric, hA] at hcs
   exact hcs
 
+omit [FiniteDimensional ℝ E] in
+private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M) {x : M}
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
+    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
+  intro i j
+  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
+
+theorem metricTracePair0SAt_sq_le (g : SmoothRiemannianMetric I M) (x : M)
+    (Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
+    (metricTracePair0SAt (I := I) g Q) ^ 2 ≤
+      (Module.finrank Real E : Real) * normSq0S (I := I) g x 2 Q := by
+  classical
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  have h := metricTracePair0SAt_sq_le_card_mul_normSq0S (I := I) g basis
+    (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
+    (onFrame_inv (I := I) g basis hON) Q
+  rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl] at h
+  simp only [Fintype.card_fin] at h
+  exact h
+
 theorem trace_sub_le_c0
     (g h : SmoothRiemannianMetric I M) (x : M)
     {C : Real} (hC : 1 ≤ C)

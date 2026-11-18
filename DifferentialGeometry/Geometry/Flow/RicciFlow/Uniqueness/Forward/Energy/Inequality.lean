@@ -46,28 +46,6 @@ section Young
 
 variable {s : Nat}
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem two_inner0S_le_eps (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (A B : Tensor0SSpace s I x) {ε : Real} (hε : 0 < ε) :
-    2 * inner0S (I := I) g x s A B ≤
-      ε * normSq0S (I := I) g x s A + ε⁻¹ * normSq0S (I := I) g x s B := by
-  set p := Real.sqrt (normSq0S (I := I) g x s A) with hp
-  set q := Real.sqrt (normSq0S (I := I) g x s B) with hq
-  have hpnn : 0 ≤ p := Real.sqrt_nonneg _
-  have hqnn : 0 ≤ q := Real.sqrt_nonneg _
-  have hp2 : p ^ 2 = normSq0S (I := I) g x s A :=
-    Real.sq_sqrt (normSq0S_nonneg (I := I) g x s A)
-  have hq2 : q ^ 2 = normSq0S (I := I) g x s B :=
-    Real.sq_sqrt (normSq0S_nonneg (I := I) g x s B)
-  have hcs : inner0S (I := I) g x s A B ≤ p * q :=
-    le_trans (le_abs_self _) (abs_inner0S_le (I := I) g x s A B)
-  have hkey : 0 ≤ ε⁻¹ * (ε * p - q) ^ 2 := by positivity
-  have hexp : ε * p ^ 2 + ε⁻¹ * q ^ 2 - 2 * (p * q) = ε⁻¹ * (ε * p - q) ^ 2 := by
-    field_simp
-    ring
-  rw [← hp2, ← hq2]
-  linarith [hcs, hkey, hexp]
-
 end Young
 
 section Density
@@ -142,21 +120,6 @@ variable {s : Nat}
 end Pairing
 
 section RicciDiff
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem ricciDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
-    (V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) {B : Real}
-    (htr : metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x =
-      metricTraceFirstTwo0STensor (I := I) g₁ V)
-    (hV : normSq0S (I := I) g₁ x 4 V ≤
-      rmDiffSq (I := I) g₁ g₂ x + B * metricDiffSq (I := I) g₁ g₂ x) :
-    normSq0S (I := I) g₁ x 2
-        (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) ≤
-      (Module.finrank Real E : Real) ^ 4 *
-        (rmDiffSq (I := I) g₁ g₂ x + B * metricDiffSq (I := I) g₁ g₂ x) := by
-  rw [htr]
-  refine (traceNormSq_le (I := I) (s := 2) g₁ x V).trans ?_
-  exact mul_le_mul_of_nonneg_left hV (by positivity)
 
 end RicciDiff
 
@@ -435,7 +398,7 @@ theorem rateRest_le (g₁ g₂ : Real → SmoothRiemannianMetric I M)
       (δ * C_A + δ⁻¹) * forwardUniqueDensity (I := I) g₁ g₂ t x +
         δ * C_A * normSq0S (I := I) (g₁ t) x 5
           (metricNabla0S (I := I) (g₁ t) Sfield x) := by
-    refine le_trans (two_inner0S_le_eps (I := I) (g₁ t) x 3 _ _ hδ) ?_
+    refine le_trans (two_mul_inner0S_le (I := I) (g₁ t) x 3 _ _ hδ) ?_
     have hc : normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) =
         connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x := (connectionDifferenceSq_def (I := I) _ _ x).symm
     have hcle := connectionDifferenceSq_le_dens (I := I) g₁ g₂ t x

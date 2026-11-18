@@ -307,7 +307,7 @@ theorem forward_uniqueness_rate_rest_le
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x) ≤
       C_Ric * forwardUniqueDensity (I := I) g₁ g₂ t x := ricciSlabLe g₁ g₂ t x
   have hvol : (1 / 2 : ℝ) * traceTimeDerivMetric (I := I) g₁ t x ≤ C_V := by
-    have hsq := (tracePairSq_le (I := I) (g₁ t) x (metricRicciAt (I := I) (g₁ t) x)).trans
+    have hsq := (metricTracePair0SAt_sq_le (I := I) (g₁ t) x (metricRicciAt (I := I) (g₁ t) x)).trans
       (mul_le_mul_of_nonneg_left hΛric (by positivity))
     have habs : |metricTracePair0SAt (I := I) (g₁ t) (metricRicciAt (I := I) (g₁ t) x)| ≤
         Real.sqrt (n * Λric) := by
@@ -371,7 +371,7 @@ theorem forward_uniqueness_rate_rest_le
       (δ * C_A + δ⁻¹) * forwardUniqueDensity (I := I) g₁ g₂ t x +
         δ * C_A * normSq0S (I := I) (g₁ t) x 5
           (metricNabla0S (I := I) (g₁ t) Sfield x) := by
-    refine le_trans (two_inner0S_le_eps (I := I) (g₁ t) x 3 _ _ hδ) ?_
+    refine le_trans (two_mul_inner0S_le (I := I) (g₁ t) x 3 _ _ hδ) ?_
     have hc : normSq0S (I := I) (g₁ t) x 3 (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) =
         connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x := (connectionDifferenceSq_def (I := I) _ _ x).symm
     have hcle := connectionDifferenceSq_le_dens (I := I) g₁ g₂ t x
