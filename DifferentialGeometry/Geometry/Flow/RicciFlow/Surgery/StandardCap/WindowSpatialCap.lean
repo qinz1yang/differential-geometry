@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardCap.SpatialCapFrontier
+public import DifferentialGeometry.Geometry.Neck.SpatialCapFrontier
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
 public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison

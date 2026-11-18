@@ -16987,8 +16987,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.TerminalTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.CompactParabolicLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardCap.EndNeckPerturbation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardCap.SpatialCapFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTrace

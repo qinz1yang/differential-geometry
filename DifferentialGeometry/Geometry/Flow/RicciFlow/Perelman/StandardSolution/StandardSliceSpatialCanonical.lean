@@ -161,9 +161,9 @@ private theorem exists_tip_spatialCanonicalWitness
       abs_of_pos (by linarith only [hr1])]
   obtain ⟨c, hc, hc1, nk, hnk⟩ := hneck p (by rw [hp]; exact hrD)
   rw [hp] at hnk
-  obtain ⟨_, _, K1, hK1, _⟩ := StandardCap.exists_spatial_neck_closed_ball_frontier heps hsmall
+  obtain ⟨_, _, K1, hK1, _⟩ := DifferentialGeometry.Geometry.Neck.exists_spatial_neck_closed_ball_frontier heps hsmall
     hrend (s := c) ⟨by linarith only [hc, hi11], by linarith only [hc1, hi11]⟩
-  obtain ⟨_, _, K0, hK0, hcore0, _⟩ := StandardCap.exists_spatial_neck_closed_ball_frontier heps
+  obtain ⟨_, _, K0, hK0, hcore0, _⟩ := DifferentialGeometry.Geometry.Neck.exists_spatial_neck_closed_ball_frontier heps
     hsmall hrend (s := 0) ⟨by linarith only [hi11], by linarith only [hi11]⟩
   rw [add_zero] at hK0
   have himg := fun {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) =>

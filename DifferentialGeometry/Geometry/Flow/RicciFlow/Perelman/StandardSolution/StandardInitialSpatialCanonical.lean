@@ -1,12 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardCap.EndNeckPerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Geometry.Neck.CylinderFrontier
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
+public import DifferentialGeometry.Geometry.Neck.EndNeckPerturbation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

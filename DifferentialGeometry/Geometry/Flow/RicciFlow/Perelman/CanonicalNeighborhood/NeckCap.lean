@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCompactSides
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckDiameter
+public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceEmbedding
 public import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
@@ -13,85 +14,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold
-
-section
-
-set_option autoImplicit false
-
-noncomputable section
-
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
-open DifferentialGeometry.Topology (SphereTwo)
-open DifferentialGeometry.Topology.SphereSeparation
-
-universe u
-
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  {e : SphereTwo → M}
-
-def _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides
-    {A : Set M}
-    (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
-    (d : SphereSides A) (hA : Set.range e = A) : CompactDomain M where
-  carrier := closure d.compactSide
-  compact := d.isCompact_closure_compactSide
-  connected := d.isConnected_compactSide.closure
-  regular_closed := by rw [d.interior_closure_compactSide]
-  boundary_chart := by
-    intro x hx
-    have hxA : x ∈ A := by
-      simpa only [d.frontier_closure_compactSide] using hx
-    have hxrange : x ∈ Set.range e := by
-      rw [hA]
-      exact hxA
-    rcases hxrange with ⟨z, rfl⟩
-    have hcharts : Nonempty (EmbeddedSphereSideNormalChart e d.compactSide z) := by
-      subst A
-      exact compactSideNormalChart_nonempty he d z
-    obtain ⟨c⟩ := hcharts
-    let φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞ :=
-      { c.base.normalForm.codChart.toPartialEquiv with
-        open_source := c.base.normalForm.codChart.open_source
-        open_target := c.base.normalForm.codChart.open_target
-        contMDiffOn_toFun :=
-          contMDiffOn_of_mem_maximalAtlas c.base.normalForm.codChart_mem_maximalAtlas
-        contMDiffOn_invFun :=
-          contMDiffOn_symm_of_mem_maximalAtlas c.base.normalForm.codChart_mem_maximalAtlas }
-    let L : ThreeSpace ≃L[ℝ] ThreeSpace :=
-      (c.base.normalForm.equiv.symm.trans c.orientation.tangentNormalEquiv).trans
-        (ContinuousLinearEquiv.neg ℝ)
-    let F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞ :=
-      (DifferentialGeometry.Topology.PartialDiffeomorph.restrict φ
-        c.base.neighborhood c.base.isOpen_neighborhood).trans
-          L.toDiffeomorph.toPartialDiffeomorph
-    refine ⟨F, ?_, ?_, ?_⟩
-    · exact ⟨⟨c.base.neighborhood_subset_codChart_source
-        c.base.image_mem_neighborhood, c.base.image_mem_neighborhood⟩, Set.mem_univ _⟩
-    · change -(c.coordinate (e z) 0) = 0
-      rw [c.coordinate_zero_apply,
-        (c.base.normalCoordinate_eq_zero_iff c.base.image_mem_neighborhood).2 ⟨z, rfl⟩]
-      cases c.orientation <;> simp [NormalOrientation.orient]
-    · intro y hy
-      have hyneighborhood : y ∈ c.base.neighborhood := hy.1.2
-      change y ∈ closure d.compactSide ↔ -(c.coordinate y 0) ≤ 0
-      rw [neg_nonpos]
-      exact c.mem_closure_iff_coordinate_nonneg hyneighborhood
-
-@[simp] theorem _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides_carrier
-    {A : Set M}
-    (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
-    (d : SphereSides A) (hA : Set.range e = A) :
-    (DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides he d hA).carrier = closure d.compactSide := rfl
-
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-end
-
-end
 
 section
 

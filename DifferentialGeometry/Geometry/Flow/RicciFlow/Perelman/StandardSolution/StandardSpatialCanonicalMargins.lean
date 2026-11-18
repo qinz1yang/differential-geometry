@@ -224,10 +224,10 @@ private theorem exists_tip_spatialCanonicalWitness_with_margins
       abs_of_pos (zero_lt_one.trans hr1)]
   obtain ⟨c, hc, hc1, nk, hnk⟩ := hneck p (by rw [hp]; exact hrD)
   rw [hp] at hnk
-  obtain ⟨_, _, K1, hK1, _⟩ := StandardCap.exists_spatial_neck_closed_ball_frontier heps hsmall
+  obtain ⟨_, _, K1, hK1, _⟩ := exists_spatial_neck_closed_ball_frontier heps hsmall
     hrend (s := c) ⟨(neg_lt_zero.mpr hi).trans hc,
       hc1.trans_lt ((by norm_num : (1 : ℝ) < 11).trans hi11)⟩
-  obtain ⟨_, _, K0, hK0, hcore0, _⟩ := StandardCap.exists_spatial_neck_closed_ball_frontier heps
+  obtain ⟨_, _, K0, hK0, hcore0, _⟩ := exists_spatial_neck_closed_ball_frontier heps
     hsmall hrend (s := 0) ⟨neg_lt_zero.mpr hi, hi⟩
   rw [add_zero] at hK0
   have himg := fun {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) =>
