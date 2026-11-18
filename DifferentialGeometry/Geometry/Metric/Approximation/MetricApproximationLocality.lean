@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.PartialDiffeomorph
 
-open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
