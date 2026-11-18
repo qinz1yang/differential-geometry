@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.RawGraphPresentationSphereSummand
 
 @[expose] public section
 

@@ -197,7 +197,7 @@ theorem boundaryBlock_original_eq_zero (S : BoundarySupply K A β βd εN Λ w �
     (i : Fin S.boundaryCollar.cusp.count) {p : W.Carrier} (hp : rd ≤ S.rho p) :
     S.boundaryBlockCLM i (S.boundaryOriginalMap p) = 0 := by
   change S.boundaryOriginalMap p (Sum.inr i) = 0
-  rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block,
+  rw [BoundaryMap.boundaryOriginalMap_boundary_block,
     S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i hp, map_zero]
 
 end BoundarySupply
