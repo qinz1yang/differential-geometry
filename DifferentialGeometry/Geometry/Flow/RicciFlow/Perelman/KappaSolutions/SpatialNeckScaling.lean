@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 
 @[expose] public section
 

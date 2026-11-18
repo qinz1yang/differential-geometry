@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.FiniteZeroModelClassification
 public import DifferentialGeometry.Topology.VectorBundle.DiscBundle.Scaling
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreTypes
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.DiscCoreTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceSoulTypes
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels

@@ -1,6 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalSurfaceProductEuclidean
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
+public import DifferentialGeometry.Geometry.Metric.Pullback.Product
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiveSectional
+public import DifferentialGeometry.Topology.Morse.EuclideanModel
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductSplitting
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 public import DifferentialGeometry.Geometry.Metric.ModelChange

@@ -5,7 +5,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.GlobalizedMetricConvergence
 public import DifferentialGeometry.Geometry.Curvature.RoundMetricPinching
 public import DifferentialGeometry.Geometry.Curvature.RoundPinchingTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 
 @[expose] public section
 

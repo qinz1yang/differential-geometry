@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryDiskChart
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 

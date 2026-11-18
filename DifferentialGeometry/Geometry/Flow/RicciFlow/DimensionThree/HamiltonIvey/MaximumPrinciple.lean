@@ -6,7 +6,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Hamilt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.CurvatureEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.FixedFrameEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RegionTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree

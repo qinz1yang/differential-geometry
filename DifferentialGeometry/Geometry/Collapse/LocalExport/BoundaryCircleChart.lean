@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleF
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 

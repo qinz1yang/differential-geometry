@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreTypes
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreScaling
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -7250,7 +7250,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircleResidual
@@ -7738,7 +7737,6 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusRank
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusAdaptedLines
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusAdaptedTest
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusBallChart
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamilyExamples
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleAdapted
@@ -7767,7 +7765,6 @@ public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkPunctured
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.DiscCoreTypes
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
@@ -11806,12 +11803,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Termin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRankOne
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalRigidity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalSurfaceProductEuclidean
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.UhlenbeckLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.UniversalCoverTrichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.NonnegativeSectionalSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceCommonExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
@@ -12139,7 +12134,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Ricc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.SelfSimilar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation
@@ -16210,7 +16204,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactnessFrontierReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ConstantRank
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureTrichotomy
