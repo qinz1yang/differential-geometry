@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedGradientSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
 
 @[expose] public section
@@ -103,7 +104,7 @@ theorem finiteSurface_edge_model_core_global_uniform (o : ManifoldOrientation (�
     rw [min_eq_right hε']
     linarith only [h1]
   obtain ⟨F, OF, hOF, hCOF, hFs, hFr, -, -, hFlip, -, -, hgrad⟩ :=
-    exists_localized_distance_smoothing_with_gradient_bound k hr2 hnorm hε isClosed_singleton
+    DifferentialGeometry.Geometry.Comparison.exists_localized_distance_smoothing_with_gradient_bound k hr2 hnorm hε isClosed_singleton
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedGradientSmoothing
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelGeometry
 public import DifferentialGeometry.Topology.Surface.Recognition.RegularLevelCircle
 public import DifferentialGeometry.Analysis.ODE.Flow.Growth
@@ -71,7 +71,7 @@ theorem exists_circle_range_eq_sphere_of_farPoint
     rw [min_self]
     linarith only [h1]
   obtain ⟨F, OF, hOF, hCOF, hFs, hFr, -, -, hFlip, -, -, hgrad⟩ :=
-    exists_localized_distance_smoothing_with_gradient_bound g hr hnorm one_pos isClosed_singleton
+    DifferentialGeometry.Geometry.Comparison.exists_localized_distance_smoothing_with_gradient_bound g hr hnorm one_pos isClosed_singleton
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le

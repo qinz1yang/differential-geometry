@@ -316,7 +316,7 @@ theorem isLocalDiffeomorph_untwistQuotient :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ (untwistQuotient θ ℓ) := by
   intro q
   obtain ⟨x, rfl⟩ := Quotient.mk''_surjective q
-  obtain ⟨Ψ, hx, heq⟩ := isLocalDiffeomorph_orbitMk (𝓡 3) (ScrewGroup θ ℓ) ModelCoordinates x
+  obtain ⟨Ψ, hx, heq⟩ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := ScrewGroup θ ℓ) (M := ModelCoordinates) (n := ∞) (𝓡 3) x
   have hΨx : Ψ x = Quotient.mk'' x := (heq hx).symm
   refine ⟨Ψ.symm.trans (untwistChart θ ℓ x), ⟨?_, ?_⟩, fun y hy => ?_⟩
   · rw [← hΨx]
@@ -326,6 +326,7 @@ theorem isLocalDiffeomorph_untwistQuotient :
     exact mem_untwistChart_source x
   · have hy1 : y ∈ Ψ.toPartialEquiv.target := hy.1
     have hy' : y = Quotient.mk'' (Ψ.toPartialEquiv.symm y) := by
+      change y = Quotient.mk (MulAction.orbitRel (ScrewGroup θ ℓ) ModelCoordinates) (Ψ.toPartialEquiv.symm y)
       rw [heq (Ψ.toPartialEquiv.map_target hy1), Ψ.toPartialEquiv.right_inv hy1]
     change untwistQuotient θ ℓ y = untwist θ ℓ (Ψ.toPartialEquiv.symm y)
     conv_lhs => rw [hy']

@@ -294,8 +294,7 @@ theorem contMDiff_pantsFoldMap : ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1
 
 theorem contMDiff_pantsQuotientMap :
     ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ pantsQuotientMap :=
-  (isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ)
-    ModelCoordinates).contMDiff_of_comp_of_surjective Quotient.mk''_surjective
+  (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)).contMDiff_of_comp_of_surjective Quotient.mk''_surjective
     contMDiff_pantsFoldMap
 
 def circlePlaneMap (y : ℂ × Circle) : ℂ × ℂ := (y.1, (y.2 : ℂ))
@@ -343,7 +342,7 @@ theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : Model
 theorem injective_mfderiv_pantsQuotientMap (hJ : PantsFoldJacobianBound) (q : PantsQuotient) :
     Function.Injective (mfderiv (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) pantsQuotientMap q) := by
   obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
-  have hπ := isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ) ModelCoordinates
+  have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)
   obtain ⟨e, he⟩ := hπ.isInvertible_mfderiv (by decide) p
   have hπd := (hπ.contMDiff.mdifferentiableAt (by decide) : MDifferentiableAt (𝓡 3) (𝓡 3)
     (Quotient.mk'' : ModelCoordinates → PantsQuotient) p)

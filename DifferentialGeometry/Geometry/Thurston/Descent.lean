@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import DifferentialGeometry.Geometry.Metric.Pullback.Descent
 public import DifferentialGeometry.Topology.Covering.Quotient
 public import DifferentialGeometry.Topology.Manifold.AffineAction
+public import DifferentialGeometry.Topology.Manifold.Quotient
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -189,25 +190,19 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [Group Γ] [MulAction Γ M] [ProperlyDiscontinuousSMul Γ M] [ContinuousConstSMul Γ M]
   [IsCancelSMul Γ M] [T2Space M] [LocallyCompactSpace M] [ContMDiffConstSMul I ∞ Γ M]
 
-omit [FiniteDimensional ℝ E] in
-variable (I Γ M) in
-theorem isLocalDiffeomorph_orbitMk :
-    IsLocalDiffeomorph I I ∞ (Quotient.mk'' : M → MulAction.orbitRel.Quotient Γ M) :=
-  MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (n := ∞) I
-
 variable (Γ) in
 def quotientMetric (g : SmoothRiemannianMetric I M)
     (hinv : ∀ γ : Γ,
       Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     SmoothRiemannianMetric I (MulAction.orbitRel.Quotient Γ M) :=
-  descendedMetric g Quotient.mk'' (isLocalDiffeomorph_orbitMk I Γ M) Quotient.mk''_surjective
+  descendedMetric g Quotient.mk'' (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) Quotient.mk''_surjective
     (metricFiberCompatible_quotientMk_of_invariant g hinv)
 
 theorem localPullMetric_quotientMetric (g : SmoothRiemannianMetric I M)
     (hinv : ∀ γ : Γ,
       Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     localPullMetric (quotientMetric Γ g hinv) Quotient.mk''
-      (isLocalDiffeomorph_orbitMk I Γ M) = g :=
+      (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) = g :=
   localPullMetric_descendedMetric g _ _ _ _
 
 theorem HasThurstonAtlas.quotient {g : SmoothRiemannianMetric I M} {k : ThurstonModel}
@@ -215,7 +210,7 @@ theorem HasThurstonAtlas.quotient {g : SmoothRiemannianMetric I M} {k : Thurston
     (hinv : ∀ γ : Γ,
       Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     HasThurstonAtlas (quotientMetric Γ g hinv) k :=
-  hg.descend (isLocalDiffeomorph_orbitMk I Γ M) Quotient.mk''_surjective
+  hg.descend (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) Quotient.mk''_surjective
     (localPullMetric_quotientMetric g hinv)
 
 theorem RiemannianMetricComplete.quotient [SigmaCompactSpace M]
@@ -223,7 +218,7 @@ theorem RiemannianMetricComplete.quotient [SigmaCompactSpace M]
     (hinv : ∀ γ : Γ,
       Diffeomorph.pullbackMetric g (MulAction.smulDiffeomorph (n := ∞) I γ) = g) :
     RiemannianMetricComplete (quotientMetric Γ g hinv) :=
-  RiemannianMetricComplete.of_coveringMap_localPullMetric g _ (isLocalDiffeomorph_orbitMk I Γ M)
+  RiemannianMetricComplete.of_coveringMap_localPullMetric g _ (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I)
     (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M) Quotient.mk''_surjective (localPullMetric_quotientMetric g hinv)
     hg
 
@@ -236,7 +231,7 @@ def GeometricStructure.quotient (G : GeometricStructure I M)
     (hvol : G.model = .hyperbolic → Integral.Measure.riemannianVolumeMeasure I
       (MulAction.orbitRel.Quotient Γ M) (quotientMetric Γ G.metric hinv) Set.univ < ⊤) :
     GeometricStructure I (MulAction.orbitRel.Quotient Γ M) :=
-  G.descend (isLocalDiffeomorph_orbitMk I Γ M) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
+  G.descend (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
     Quotient.mk''_surjective (quotientMetric Γ G.metric hinv)
     (localPullMetric_quotientMetric G.metric hinv) hvol
 
@@ -263,7 +258,7 @@ def GeometricStructure.quotientOfCompact [CompactSpace (MulAction.orbitRel.Quoti
       Diffeomorph.pullbackMetric G.metric (MulAction.smulDiffeomorph (n := ∞) I γ) =
         G.metric) :
     GeometricStructure I (MulAction.orbitRel.Quotient Γ M) :=
-  G.descendOfCompact (isLocalDiffeomorph_orbitMk I Γ M) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
+  G.descendOfCompact (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := Γ) (M := M) (n := ∞) I) (DifferentialGeometry.Topology.isCoveringMap_quotient_mk Γ M)
     Quotient.mk''_surjective (quotientMetric Γ G.metric hinv)
     (localPullMetric_quotientMetric G.metric hinv)
 

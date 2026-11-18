@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
+public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
 
@@ -20,23 +21,6 @@ namespace ClosedTriangle
 namespace Hyp
 
 def hypArea (σ : CompactShape) : ℝ := 2 * (Real.pi - σ.θ₁ - σ.θ₂ - σ.θ₃)
-
-theorem const_of_angle {S : Set ℂ} (hS : IsPreconnected S) {T : ℂ → ℝ} (hT : ContinuousOn T S)
-    {θ : ℝ} (h : ∀ z ∈ S, (T z : Real.Angle) = θ) {z₀ z : ℂ} (hz₀ : z₀ ∈ S) (hz : z ∈ S) :
-    T z = T z₀ := by
-  have hπ : (2 * Real.pi) ≠ 0 := by positivity
-  set f : ℂ → ℝ := fun w => (T w - θ) / (2 * Real.pi) with hf
-  have hmaps : MapsTo f S (range ((↑) : ℤ → ℝ)) := by
-    intro w hw
-    obtain ⟨k, hk⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.mp (h w hw)
-    exact ⟨k, by rw [hf]; simp only; rw [hk]; field_simp⟩
-  have hc : ContinuousOn f S := (hT.sub continuousOn_const).div_const _
-  have hdisc : IsDiscrete (range ((↑) : ℤ → ℝ)) :=
-    Int.isClosedEmbedding_coe_real.isInducing.isDiscrete_range
-  have := hS.constant_of_mapsTo hdisc hc hmaps hz hz₀
-  simp only [hf] at this
-  field_simp at this
-  linarith
 
 section Shape
 
@@ -189,13 +173,6 @@ theorem wallTwo_angle {z : ℂ} (hz : ‖z‖ < 1) :
   rw [← hP]
   abel
 
-omit h in
-theorem continuousAt_one_sub_mul_arg (c : ℂ) {f : ℂ → ℂ} {z : ℂ} (hf : ContinuousAt f z)
-    (hre : 0 < (1 - c * f z).re) : ContinuousAt (fun w => arg (1 - c * f w)) z := by
-  have h1 : ContinuousAt (fun w => 1 - c * f w) z :=
-    continuousAt_const.sub (continuousAt_const.mul hf)
-  exact ContinuousAt.comp (f := fun w => 1 - c * f w) (continuousAt_arg (Or.inl hre)) h1
-
 theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.refl 2) z := by
   have hξ := HypFold.norm_vertexTwo_lt_one h
   have e : σ.refl 2 = fun w => Complex.diskMoebius (-σ.vertexTwo)
@@ -253,15 +230,15 @@ theorem wallSum_const {z : ℂ} (hz : ‖z‖ < 1) :
     intro w hw
     rw [mem_ball_zero_iff] at hw
     have hR := HypFold.norm_refl_lt_one h 2 hw
-    have c1 := continuousAt_one_sub_mul_arg (conj σ.vertexOne) continuousAt_id
+    have c1 := DifferentialGeometry.Analysis.continuousAt_one_sub_mul_arg (conj σ.vertexOne) continuousAt_id
       (re_vertexOne_pos h hw)
-    have c2 := continuousAt_one_sub_mul_arg σ.vertexTwo continuousAt_id (re_vertexTwo_pos' h hw)
-    have c3 := continuousAt_one_sub_mul_arg (conj σ.vertexOne) (continuousAt_refl_two h hw)
+    have c2 := DifferentialGeometry.Analysis.continuousAt_one_sub_mul_arg σ.vertexTwo continuousAt_id (re_vertexTwo_pos' h hw)
+    have c3 := DifferentialGeometry.Analysis.continuousAt_one_sub_mul_arg (conj σ.vertexOne) (continuousAt_refl_two h hw)
       (re_vertexOne_pos h hR)
-    have c4 := continuousAt_one_sub_mul_arg σ.vertexTwo (continuousAt_refl_two h hw)
+    have c4 := DifferentialGeometry.Analysis.continuousAt_one_sub_mul_arg σ.vertexTwo (continuousAt_refl_two h hw)
       (re_vertexTwo_pos' h hR)
     exact (((c1.sub c2).add c3).sub c4).continuousWithinAt
-  have hconst := const_of_angle hS hT (θ := 2 * arg (1 - conj σ.vertexOne * σ.vertexTwo))
+  have hconst := DifferentialGeometry.Analysis.const_of_angle hS hT (θ := 2 * arg (1 - conj σ.vertexOne * σ.vertexTwo))
     (fun w hw => wallTwo_angle h (mem_ball_zero_iff.mp hw)) (mem_ball_zero_iff.mpr hξ)
     (mem_ball_zero_iff.mpr hz)
   rw [hconst, wallSum_vertexTwo h]

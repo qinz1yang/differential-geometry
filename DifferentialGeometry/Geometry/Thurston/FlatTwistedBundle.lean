@@ -1297,7 +1297,7 @@ theorem isLocalDiffeomorph_kleinQuotient :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ kleinQuotient.{u} := by
   intro q
   obtain ⟨x, rfl⟩ := Quotient.mk''_surjective q
-  obtain ⟨Ψ, hx, heq⟩ := isLocalDiffeomorph_orbitMk (𝓡 3) KleinBottleGroup E3 x
+  obtain ⟨Ψ, hx, heq⟩ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := KleinBottleGroup) (M := E3) (n := ∞) (𝓡 3) x
   obtain ⟨Φ, hxΦ, hΦ⟩ := isLocalDiffeomorph_kleinOpen.{u} x
   have hΨx : Ψ x = Quotient.mk'' x := (heq hx).symm
   refine ⟨Ψ.symm.trans Φ, ⟨?_, ?_⟩, fun y hy => ?_⟩
@@ -1309,6 +1309,7 @@ theorem isLocalDiffeomorph_kleinQuotient :
   · have hy1 : y ∈ Ψ.toPartialEquiv.target := hy.1
     have hy2 : Ψ.toPartialEquiv.symm y ∈ Φ.source := hy.2
     have hy' : y = Quotient.mk'' (Ψ.toPartialEquiv.symm y) := by
+      change y = Quotient.mk (MulAction.orbitRel KleinBottleGroup E3) (Ψ.toPartialEquiv.symm y)
       rw [heq (Ψ.toPartialEquiv.map_target hy1), Ψ.toPartialEquiv.right_inv hy1]
     change kleinQuotient y = Φ (Ψ.toPartialEquiv.symm y)
     rw [← hΦ hy2]

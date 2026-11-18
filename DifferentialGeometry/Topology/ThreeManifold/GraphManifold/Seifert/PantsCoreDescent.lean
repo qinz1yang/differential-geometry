@@ -511,8 +511,7 @@ theorem contMDiff_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
       ∀ z ∈ V, F ((Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z)) :
     ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞
       (coreQuotientMap (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall)) :=
-  (isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ)
-    ModelCoordinates).contMDiff_of_comp_of_surjective Quotient.mk''_surjective
+  (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)).contMDiff_of_comp_of_surjective Quotient.mk''_surjective
     (contMDiff_coreFoldMap hU hΔU hF hwall)
 
 def coreFoldPlane (F : ℂ → ℂ) (p : ModelCoordinates) : ℂ × ℂ :=
@@ -565,7 +564,7 @@ theorem injective_mfderiv_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : 
     Function.Injective (mfderiv (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1))
       (coreQuotientMap (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall)) q) := by
   obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
-  have hπ := isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ) ModelCoordinates
+  have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)
   obtain ⟨e, he⟩ := hπ.isInvertible_mfderiv (by decide) p
   have hπd := (hπ.contMDiff.mdifferentiableAt (by decide) : MDifferentiableAt (𝓡 3) (𝓡 3)
     (Quotient.mk'' : ModelCoordinates → PantsQuotient) p)

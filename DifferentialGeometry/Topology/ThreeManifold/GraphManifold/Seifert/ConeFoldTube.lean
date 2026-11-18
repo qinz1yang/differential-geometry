@@ -59,7 +59,7 @@ theorem ofPlaneDiffeo_symm_apply (x : ModelCoordinates) :
 
 theorem isLocalDiffeomorph_untwist (θ ℓ : ℝ) [Fact (ℓ ≠ 0)] :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ (ScrewGroup.untwist θ ℓ) := fun x =>
-  (isLocalDiffeomorph_orbitMk (𝓡 3) (ScrewGroup θ ℓ) ModelCoordinates x).comp
+  (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := ScrewGroup θ ℓ) (M := ModelCoordinates) (n := ∞) (𝓡 3) x).comp
     (𝓘(ℝ, ℂ).prod (𝓡 1)) (ℂ × Circle)
     (ScrewGroup.isLocalDiffeomorph_untwistQuotient (Quotient.mk'' x))
 

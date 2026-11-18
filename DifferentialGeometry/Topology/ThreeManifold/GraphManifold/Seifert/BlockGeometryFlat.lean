@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import Mathlib.Algebra.Order.Star.Real
@@ -243,22 +244,10 @@ theorem contDiffAt_flatHeight {r : ℝ} (h1 : 1 / 2 < r) (h2 : r < 3) :
 def liftAngle (a : ℝ) (w : ℂ) : ℝ :=
   a + Complex.arg ((Circle.exp (-(2 * Real.pi * a)) : ℂ) * w) / (2 * Real.pi)
 
-theorem circleExp_neg_mul_real_mul (a t ρ : ℝ) :
-    (Circle.exp (-(2 * Real.pi * a)) : ℂ) * ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) =
-      (ρ : ℂ) * Circle.exp (2 * Real.pi * (t - a)) := by
-  rw [mul_left_comm, ← Circle.coe_mul, ← Circle.exp_add]
-  congr 3
-  ring
-
-theorem arg_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ) (h : |2 * Real.pi * (t - a)| < Real.pi) :
-    Complex.arg ((Circle.exp (-(2 * Real.pi * a)) : ℂ) *
-      ((ρ : ℂ) * Circle.exp (2 * Real.pi * t))) = 2 * Real.pi * (t - a) := by
-  obtain ⟨h1, h2⟩ := abs_lt.1 h
-  rw [circleExp_neg_mul_real_mul, Complex.arg_real_mul _ hρ, Circle.arg_exp h1 h2.le]
 
 theorem liftAngle_eq {a t ρ : ℝ} (hρ : 0 < ρ) (h : |2 * Real.pi * (t - a)| < Real.pi) :
     liftAngle a ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) = t := by
-  rw [liftAngle, arg_circleExp_neg_mul hρ h]
+  rw [liftAngle, DifferentialGeometry.Analysis.arg_circleExp_neg_mul hρ h]
   field_simp
   ring
 
@@ -266,9 +255,9 @@ theorem mem_slitPlane_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ)
     (h : |2 * Real.pi * (t - a)| < Real.pi) :
     (Circle.exp (-(2 * Real.pi * a)) : ℂ) * ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) ∈
       Complex.slitPlane := by
-  rw [Complex.mem_slitPlane_iff_arg, arg_circleExp_neg_mul hρ h]
+  rw [Complex.mem_slitPlane_iff_arg, DifferentialGeometry.Analysis.arg_circleExp_neg_mul hρ h]
   refine ⟨(abs_lt.1 h).2.ne, ?_⟩
-  rw [circleExp_neg_mul_real_mul]
+  rw [DifferentialGeometry.Analysis.circleExp_neg_mul_real_mul]
   exact mul_ne_zero (by exact_mod_cast hρ.ne') (Circle.coe_ne_zero _)
 
 theorem norm_mul_circleExp_liftAngle (a : ℝ) (w : ℂ) :
@@ -477,7 +466,7 @@ theorem isLocalDiffeomorph_flatQuotient :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ flatQuotient := by
   intro q
   obtain ⟨x, rfl⟩ := Quotient.mk''_surjective q
-  obtain ⟨Ψ, hx, heq⟩ := isLocalDiffeomorph_orbitMk (𝓡 3) torusTranslations E3 x
+  obtain ⟨Ψ, hx, heq⟩ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := torusTranslations) (M := E3) (n := ∞) (𝓡 3) x
   have hΨx : Ψ x = Quotient.mk'' x := (heq hx).symm
   refine ⟨Ψ.symm.trans (flatChart x), ⟨?_, ?_⟩, fun y hy => ?_⟩
   · rw [← hΨx]
@@ -487,6 +476,7 @@ theorem isLocalDiffeomorph_flatQuotient :
     exact mem_flatChart_source x
   · have hy1 : y ∈ Ψ.toPartialEquiv.target := hy.1
     have hy' : y = Quotient.mk'' (Ψ.toPartialEquiv.symm y) := by
+      change y = Quotient.mk (MulAction.orbitRel torusTranslations E3) (Ψ.toPartialEquiv.symm y)
       rw [heq (Ψ.toPartialEquiv.map_target hy1), Ψ.toPartialEquiv.right_inv hy1]
     change flatQuotient y = flatWrap (Ψ.toPartialEquiv.symm y)
     conv_lhs => rw [hy']

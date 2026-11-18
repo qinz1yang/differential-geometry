@@ -172,7 +172,7 @@ theorem isLocalDiffeomorph_coreChartFold :
   let _ := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
   have h := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_comp (isLocalDiffeomorph_coreChartQuotientMap C hk hU hΔU hF hwall hdet
-      hbij) (isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ) ModelCoordinates))
+      hbij) (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)))
     (isLocalDiffeomorph_subtype_val (⊤ : TopologicalSpace.Opens ModelCoordinates))
   exact h
 
@@ -219,7 +219,7 @@ def unfilledCoreInteriorGeometryOfCharts : W.InteriorGeometry ⊤ := by
     symm
     rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       localPullMetric_comp _ _ _ _ _ (isLocalDiffeomorph_comp Φ.symm.isLocalDiffeomorph hFl)]
-    have hmk := isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ) ModelCoordinates
+    have hmk := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)
     have hval := isLocalDiffeomorph_subtype_val (I := 𝓡 3)
       (⊤ : TopologicalSpace.Opens ModelCoordinates)
     rw [localPullMetric_congr_fun _ _ (isLocalDiffeomorph_comp hmk hval) (funext fun p => by

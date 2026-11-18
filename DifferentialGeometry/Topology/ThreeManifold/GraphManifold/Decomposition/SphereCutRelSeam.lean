@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -21,15 +22,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 def tubeBand (κ : ℝ) : Set (PlaneLift.{u} × Circle) :=
   {p | 1 - κ < ‖p.1.down‖ ∧ ‖p.1.down‖ < 1 + κ}
 
-theorem norm_smul_circle {r : ℝ} (hr : 0 ≤ r) (z : Circle) : ‖r • (z : ℂ)‖ = r := by
-  rw [norm_smul, Real.norm_of_nonneg hr, Circle.norm_coe, mul_one]
 
 theorem mem_tubeBand {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ < 1) (τ : Torus) {s : ℝ} (hs1 : -1 < s)
     (hs2 : s < 1) :
     ((ULift.up ((1 + κ * s) • (τ.1 : ℂ)), τ.2) : PlaneLift.{u} × Circle) ∈ tubeBand κ := by
   have hpos : 0 ≤ 1 + κ * s := by nlinarith
   change 1 - κ < ‖(1 + κ * s) • (τ.1 : ℂ)‖ ∧ ‖(1 + κ * s) • (τ.1 : ℂ)‖ < 1 + κ
-  rw [norm_smul_circle hpos]
+  rw [DifferentialGeometry.Analysis.norm_smul_circle hpos]
   constructor <;> nlinarith
 
 theorem fibreExcisionPolar_scale {κ : ℝ} (p : Torus × ℝ) :
