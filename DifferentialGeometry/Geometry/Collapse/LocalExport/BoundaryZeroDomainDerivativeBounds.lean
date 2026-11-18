@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransport
 
@@ -32,20 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-omit [ConnectedSpace W.Carrier] in
-theorem mvfderiv_clm_comp_subtype_val {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) (f : W.Carrier → F)
-    (x : W.pieceInterior ⊤) (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f x)
-    (u : TangentSpace (𝓡 3) x) :
-    mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => L (f y)) x u =
-      L (mvfderiv W.model f x (mfderiv (𝓡 3) W.model Subtype.val x u)) := by
-  rw [mvfderiv_comp_val W (fun y => L (f y)) x (L.differentiableAt.mdifferentiableAt.comp
-    (x := (x : W.Carrier)) hf) u]
-  have h := mvfderiv_comp_apply_of_differentiableAt (Ψ := L) hf L.differentiableAt
-    (mfderiv (𝓡 3) W.model Subtype.val x u)
-  rw [ContinuousLinearMap.fderiv] at h
-  exact h
 
 namespace BoundarySupply
 
@@ -89,7 +76,7 @@ theorem mvfderiv_cgpGlobalMap (p : W.pieceInterior ⊤) (v : TangentSpace (𝓡 
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   exact (congrArg (fun f => mvfderiv 𝓘(ℝ, E3) f p v) S.cgpGlobalMap_eq_proj_original).trans
-    (mvfderiv_clm_comp_subtype_val _ _ p hFd v)
+    (mvfderiv_clm_comp_subtype _ _ p hFd v)
 
 end BoundarySupply
 
@@ -131,7 +118,7 @@ theorem zeroBlockProjection_derivative_bound_of {Hd : ℝ} (hHd : 0 ≤ Hd)
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) C.toChain.E p.val :=
     (C.stage_smooth 3).mdifferentiableAt (by simp)
   have hFd := C.mdifferentiableAt_original p.val
-  have h1 := mvfderiv_clm_comp_subtype_val (augIntProjCLM (ι := S.IntTag)
+  have h1 := mvfderiv_clm_comp_subtype (augIntProjCLM (ι := S.IntTag)
     (κ := Fin S.boundaryCollar.cusp.count)) C.toChain.E p hEd v
   have e1 : mvfderiv 𝓘(ℝ, E3) C.toChain.zeroBindMap p v =
       augIntProjCLM (ι := S.IntTag) (κ := Fin S.boundaryCollar.cusp.count)

@@ -78,11 +78,11 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
     (ht₀ : t₀ < Tm)
     (hbdd : ∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
       metricCovDerivNorm q
-        (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2) (S.family.metric t))
+        (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2) (S.family.metric t))
         (S.family.metric 0) z ≤ C)
     (hlow : ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
       c * (S.family.metric 0).inner x v v ≤
-        (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+        (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
           (S.family.metric t)).inner x v v) :
     ∃ (τ : ℕ → ℝ) (hτ : ∀ k, τ k ∈ Ico (max t₀ 0) Tm) (hlim : SmoothRiemannianMetric I M),
       Tendsto τ atTop (𝓝[<] Tm) ∧
@@ -90,7 +90,7 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
         (S.family.metric (τ k)).inner x v w) atTop (𝓝 (hlim.inner x v w))) ∧
       ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k → ∀ a : ℕ, a ≤ 2 → ∀ x,
         metricDerivNorm a (scaleMetric (1 / (2 * (Tm - τ k)))
-          (normalizedSurfaceMetric_pos (hτ k).2) (S.family.metric (τ k))) hlim
+          ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hτ k).2) (S.family.metric (τ k))) hlim
           (S.family.metric 0) x < ε := by
   set s₀ := max t₀ 0 with hs₀
   have hs₀T : s₀ < Tm := max_lt ht₀ hTm
@@ -106,7 +106,7 @@ theorem surfaceFlow_exists_normalized_limit {Tm : ℝ} (hTm : 0 < Tm)
   have hmem : ∀ k, tk k ∈ Ico t₀ Tm := fun k =>
     ⟨le_trans (le_max_left _ _) (htk k).1, (htk k).2⟩
   let gSeq : ℕ → SmoothRiemannianMetric I M := fun k =>
-    scaleMetric (1 / (2 * (Tm - tk k))) (normalizedSurfaceMetric_pos (hmem k).2)
+    scaleMetric (1 / (2 * (Tm - tk k))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hmem k).2)
       (S.family.metric (tk k))
   have hbdd' : ∀ q : ℕ, ∀ K' : Set M, IsCompact K' → ∃ C : ℝ, ∀ k : ℕ, ∀ z, z ∈ K' →
       metricCovDerivNorm (I := I) q (gSeq k) (S.family.metric 0) z ≤ C := by
@@ -142,11 +142,11 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
     (hfixed : ∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
-          (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+          (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
             (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
       ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
         c * (S.family.metric 0).inner x v v ≤
-          (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+          (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
             (S.family.metric t)).inner x v v)
     (hdecay : ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ) :
@@ -162,7 +162,7 @@ theorem surfaceFlow_limit_round_of_a5 (hdim : Module.finrank ℝ E = 2) {Tm : �
     surfaceFlow_exists_normalized_limit hTm S ht₀ hbdd ⟨c, hc, hlow⟩
   set g0 := S.family.metric 0
   let gk : ℕ → SmoothRiemannianMetric I M := fun k =>
-    scaleMetric (1 / (2 * (Tm - τ k))) (normalizedSurfaceMetric_pos (hτ k).2)
+    scaleMetric (1 / (2 * (Tm - τ k))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) (hτ k).2)
       (S.family.metric (τ k))
   have hτt₀ : ∀ k, τ k ∈ Ico t₀ Tm := fun k =>
     ⟨le_trans (le_max_left _ _) (hτ k).1, (hτ k).2⟩

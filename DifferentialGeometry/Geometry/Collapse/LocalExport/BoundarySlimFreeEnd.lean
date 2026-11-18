@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
 public import DifferentialGeometry.Topology.Ehresmann.SmoothEmbeddedBaseArcEnd
 public import DifferentialGeometry.Topology.Manifold.InteriorEmbedding
 
@@ -32,14 +33,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-omit [ConnectedSpace W.Carrier] in
-theorem mfderiv_fn_ne_zero (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ fn)
-    (u : W.pieceInterior ⊤)
-    (hs : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u)) :
-    mfderiv W.model 𝓘(ℝ, ℝ) fn u.1 ≠ 0 := by
-  exact mfderiv_ne_zero_of_surjective_comp
-    ((isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff.contMDiffAt) fn hfn hs
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}

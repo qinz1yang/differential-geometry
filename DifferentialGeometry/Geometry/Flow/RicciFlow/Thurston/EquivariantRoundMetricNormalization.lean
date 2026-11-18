@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
+public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Topology.LocalHomeomorphism
@@ -65,14 +66,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 private local instance normalizationMeasurable : MeasurableSpace M := borel M
 private local instance normalizationBorel : BorelSpace M := ⟨rfl⟩
 
-theorem carrier_of_mem_Icc {T t : ℝ} (hT : 0 < T) (ht : t < T) :
-    Icc 0 t ⊆ (RealTimeInterval.closedOpen 0 T hT).carrier :=
-  fun s hs => (⟨hs.1, lt_of_le_of_lt hs.2 ht⟩ : s ∈ Ico 0 T)
-
-theorem regular_of_mem {T t s r : ℝ} (hT : 0 < T) (hs : 0 < s) (hr : r ∈ Ico s t) (ht : t < T) :
-    r ∈ (RealTimeInterval.closedOpen 0 T hT).regular :=
-  (⟨hs.trans_le hr.1, hr.2.trans ht⟩ : r ∈ Ioo 0 T)
-
 variable [I.Boundaryless] [Nonempty M] {T : ℝ} (hT : 0 < T)
 
 include hT in
@@ -84,13 +77,13 @@ theorem surfaceFlow_totalScalarCurvature_eq_initial
   · rw [← h0]
   have hcont : ContinuousOn (fun s => totalScalarCurvature (S.family.metric s)) (Icc 0 t) :=
     (surfaceFlow_integrals_continuousOn_compact S hS isCompact_Icc
-      (carrier_of_mem_Icc hT ht.2)).2.1
+      (RealTimeInterval.icc_subset_carrier_closedOpen hT ht.2)).2.1
   have hconst : ∀ s ∈ Ioc 0 t,
       totalScalarCurvature (S.family.metric s) = totalScalarCurvature (S.family.metric t) := by
     intro s hs
     have h := constant_of_has_deriv_right_zero (hcont.mono (Icc_subset_Icc hs.1.le le_rfl))
       (fun r hr => (totalScalarCurvature_hasDerivAt_zero S hS hdim
-        (regular_of_mem hT hs.1 hr ht.2)).hasDerivWithinAt)
+        (RealTimeInterval.mem_regular_of_mem_Ico hT hs.1 hr ht.2)).hasDerivWithinAt)
     exact (h t ⟨hs.2, le_rfl⟩).symm
   exact (DifferentialGeometry.Analysis.eq_of_continuousOn_of_eqOn_Ioc hpos hcont hconst).symm
 
@@ -108,14 +101,14 @@ theorem surfaceFlow_area_eq_initial_sub
     ring
   have hcont : ContinuousOn F (Icc 0 t) :=
     ((surfaceFlow_integrals_continuousOn_compact S hS isCompact_Icc
-      (carrier_of_mem_Icc hT ht.2)).1).add
+      (RealTimeInterval.icc_subset_carrier_closedOpen hT ht.2)).1).add
       (continuous_const.mul continuous_id).continuousOn
   have hconst : ∀ s ∈ Ioc 0 t, F s = F t := by
     intro s hs
     have h := constant_of_has_deriv_right_zero (hcont.mono (Icc_subset_Icc hs.1.le le_rfl))
       (fun r hr => by
         have hr' : r ∈ Ioo 0 T := ⟨hs.1.trans_le hr.1, hr.2.trans ht.2⟩
-        have hA := surfaceArea_hasDerivAt S hS (regular_of_mem hT hs.1 hr ht.2)
+        have hA := surfaceArea_hasDerivAt S hS (RealTimeInterval.mem_regular_of_mem_Ico hT hs.1 hr ht.2)
         have hC := surfaceFlow_totalScalarCurvature_eq_initial hT S hS hdim
           ⟨hr'.1.le, hr'.2⟩
         exact ((hA.add (hasDerivAt_const_mul (x := r) C)).congr_deriv
@@ -150,14 +143,9 @@ theorem surfaceFlow_le_extinctionTime
       (totalScalarCurvature_pos (S.family.metric 0) hscal).le
   exact lt_irrefl _ (surfaceFlow_lt_extinctionTime hT S hS hdim hscal ⟨hstar, hlt⟩)
 
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [Nonempty M] in
-theorem normalizedSurfaceMetric_pos {Tstar t : ℝ} (ht : t < Tstar) : 0 < 1 / (2 * (Tstar - t)) := by
-  have : 0 < Tstar - t := sub_pos.mpr ht
-  positivity
-
 def normalizedSurfaceMetric (g : SmoothRiemannianMetric I M) {Tstar t : ℝ} (ht : t < Tstar) :
     SmoothRiemannianMetric I M :=
-  scaleMetric (1 / (2 * (Tstar - t))) (normalizedSurfaceMetric_pos ht) g
+  scaleMetric (1 / (2 * (Tstar - t))) (one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr ht))) g
 
 include hT in
 theorem surfaceFlow_normalized_area

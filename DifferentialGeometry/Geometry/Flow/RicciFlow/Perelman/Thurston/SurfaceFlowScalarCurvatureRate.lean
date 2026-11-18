@@ -70,7 +70,7 @@ private def nMetric {Tm : ℝ} {hTm : 0 < Tm}
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (t : ℝ) :
     SmoothRiemannianMetric I M :=
   if h : t < Tm then
-    scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos h) (S.family.metric t)
+    scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) h) (S.family.metric t)
   else S.family.metric t
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] in
@@ -78,7 +78,7 @@ private theorem nMetric_eq {Tm : ℝ} {hTm : 0 < Tm}
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) {t : ℝ}
     (ht : t < Tm) :
     nMetric S t =
-      scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht) (S.family.metric t) := by
+      scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) (S.family.metric t) := by
   simp [nMetric, ht]
 
 omit [I.Boundaryless] [T2Space M] [CompactSpace M] in
@@ -283,11 +283,11 @@ theorem surfaceFlow_ha5_of_scalar_derivative_decay (hdim : Module.finrank ℝ E 
       (2 * (Tm - t)) ^ (q + 3) * nablaKRm04NormSqIntrinsic S (q + 1) t x ≤ C * (Tm - t) ^ β) :
     (∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
-          (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+          (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
             (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
       ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
         c * (S.family.metric 0).inner x v v ≤
-          (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+          (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
             (S.family.metric t)).inner x v v) ∧
     ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ := by
@@ -360,11 +360,11 @@ theorem surfaceFlow_ha5_of_scalar_rate [ConnectedSpace M] (hdim : Module.finrank
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ) :
     (∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
         metricCovDerivNorm q
-          (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+          (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
             (S.family.metric t)) (S.family.metric 0) z ≤ C) ∧
       ∃ c : ℝ, 0 < c ∧ ∀ t (ht : t ∈ Ico t₀ Tm), ∀ x (v : TangentSpace I x),
         c * (S.family.metric 0).inner x v v ≤
-          (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)
+          (scaleMetric (1 / (2 * (Tm - t))) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht.2)
             (S.family.metric t)).inner x v v) ∧
     ∃ t₀ < Tm, ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico t₀ Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ := by

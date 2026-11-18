@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBounds
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
@@ -23,6 +24,7 @@ open scoped Topology _root_.Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -342,28 +344,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.EndChart.section_di
       ENNReal.toReal_ofReal (transverseShortcutConstant_pos W).le] at h1
     exact h1
   exact (le_div_iff₀ (Real.sqrt_pos.mpr E.Q_pos)).mpr (by rw [H.intrinsic]; linarith)
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.div_sqrt_lt_half_of_sq_lt_mul {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
-    (h : (2 * L / eta) ^ 2 < s * e) :
-    L / Real.sqrt (s * e) < eta / 2 := by
-  have hpos : 0 < 2 * L / eta := by positivity
-  have hlt : 2 * L / eta < Real.sqrt (s * e) := by
-    rw [Real.lt_sqrt hpos.le]
-    exact h
-  have hdiv := div_lt_div_of_pos_left hL hpos hlt
-  have heq : L / (2 * L / eta) = eta / 2 := by
-    field_simp
-  simpa only [heq] using hdiv
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
-    (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
-  have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
-    rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
-  rw [hsqrt] at h
-  have hne : Real.sqrt s ≠ 0 := by positivity
-  calc L / Real.sqrt s = d * (L / (Real.sqrt s * d)) := by
-        field_simp
-    _ < d * eta := mul_lt_mul_of_pos_left h hd
 
 def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.NeckEndScale (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint)
     (d : ℕ → ℝ) : Prop :=

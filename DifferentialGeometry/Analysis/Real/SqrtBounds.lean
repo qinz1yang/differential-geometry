@@ -61,6 +61,38 @@ theorem sqrt_mul_eq_mul_sqrt_assoc {B : ℝ} (hB : 0 ≤ B) (Q sigma : ℝ) :
   ring
 
 
+theorem div_sqrt_lt_half_of_sq_lt_mul {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
+    (h : (2 * L / eta) ^ 2 < s * e) :
+    L / Real.sqrt (s * e) < eta / 2 := by
+  have hpos : 0 < 2 * L / eta := by positivity
+  have hlt : 2 * L / eta < Real.sqrt (s * e) := by
+    rw [Real.lt_sqrt hpos.le]
+    exact h
+  have hdiv := div_lt_div_of_pos_left hL hpos hlt
+  have heq : L / (2 * L / eta) = eta / 2 := by
+    field_simp
+  simpa only [heq] using hdiv
+
+theorem div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
+    (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
+  have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
+    rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
+  rw [hsqrt] at h
+  have hne : Real.sqrt s ≠ 0 := by positivity
+  calc L / Real.sqrt s = d * (L / (Real.sqrt s * d)) := by
+        field_simp
+    _ < d * eta := mul_lt_mul_of_pos_left h hd
+
+theorem sqrt_le_mul_sqrt_of_le_sq_mul {A F a b c : ℝ} (hF : 0 ≤ F)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
+    Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
+  have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
+    rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb, Real.sq_sqrt hc]
+  calc Real.sqrt A ≤ Real.sqrt ((F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2) := by
+        rw [← hprod]
+        exact Real.sqrt_le_sqrt hA
+    _ = F * Real.sqrt a * Real.sqrt b * Real.sqrt c := Real.sqrt_sq (by positivity)
+
 theorem volume_lower_real {δ q q' C2 C2' : ℝ} (hδ : δ ≤ 1 / 10) (hq : 0 < q)
     (hq' : q / 2 ≤ q') (hC2 : 1 ≤ C2) (hC2' : 1000 * C2 ≤ C2') :
     C2'⁻¹ / (q' * Real.sqrt q') ≤ Real.sqrt ((1 - δ) ^ 3) * (C2⁻¹ / (q * Real.sqrt q)) := by

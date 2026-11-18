@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.LocalMetricComparison
 public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Metric.TensorInner.MetricDifference
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -22,6 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Real
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

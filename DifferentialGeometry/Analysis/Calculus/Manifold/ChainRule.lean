@@ -6,6 +6,10 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.InteriorEmbedding
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 
 @[expose] public section
 
@@ -288,5 +292,63 @@ theorem surjective_mfderiv_pair_const_sub {g : M → EuclideanSpace ℝ (Fin 1)}
   exact Prod.ext rfl (neg_neg _)
 
 end PairConstSub
+
+section PieceInterior
+
+variable {W : Topology.ThreeManifold.CompactCarrier.{0}}
+
+local instance : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (W.pieceInterior ⊤) :=
+  Manifold.interiorChartedSpace W.model ∞
+
+local instance : IsManifold (𝓡 3) ∞ (W.pieceInterior ⊤) :=
+  Manifold.interiorIsManifold W.model ∞
+
+private theorem pieceInterior_isLocalDiffeomorph :
+    letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+    IsLocalDiffeomorph (𝓡 3) W.model ∞ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
+  letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+  isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (I := W.model) (W.pieceInterior ⊤))
+    (Manifold.interiorAtlasDiffeomorph W.model ∞ (M := W.pieceInterior ⊤)).symm.isLocalDiffeomorph
+
+private theorem mdifferentiableAt_val (x : W.pieceInterior ⊤) :
+    MDifferentiableAt (𝓡 3) W.model (Subtype.val : W.pieceInterior ⊤ → W.Carrier) x :=
+  (pieceInterior_isLocalDiffeomorph).contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+
+theorem mfderiv_fn_ne_zero (fn : W.Carrier → ℝ) (hfn : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ fn)
+    (u : W.pieceInterior ⊤)
+    (hs : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun v : W.pieceInterior ⊤ => fn v.1) u)) :
+    mfderiv W.model 𝓘(ℝ, ℝ) fn u.1 ≠ 0 := by
+  exact Topology.Manifold.mfderiv_ne_zero_of_surjective_comp
+    (pieceInterior_isLocalDiffeomorph).contMDiff.contMDiffAt fn hfn hs
+
+private theorem mvfderiv_comp_val' {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : W.Carrier → F) (x : W.pieceInterior ⊤)
+    (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f x) (u : TangentSpace (𝓡 3) x) :
+    mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => f y) x u =
+      mvfderiv W.model f x (mfderiv (𝓡 3) W.model Subtype.val x u) := by
+  have hval := mdifferentiableAt_val x
+  have hcomp := mfderiv_comp (I := 𝓡 3) (I' := W.model) (I'' := 𝓘(ℝ, F)) x hf hval
+  change (NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap
+      (mfderiv (𝓡 3) 𝓘(ℝ, F) (f ∘ Subtype.val) x u) =
+    (NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap
+      (mfderiv W.model 𝓘(ℝ, F) f x (mfderiv (𝓡 3) W.model Subtype.val x u))
+  rw [hcomp]
+  rfl
+
+theorem mvfderiv_clm_comp_subtype {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) (f : W.Carrier → F)
+    (x : W.pieceInterior ⊤) (hf : MDifferentiableAt W.model 𝓘(ℝ, F) f x)
+    (u : TangentSpace (𝓡 3) x) :
+    mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => L (f y)) x u =
+      L (mvfderiv W.model f x (mfderiv (𝓡 3) W.model Subtype.val x u)) := by
+  have hfL : MDifferentiableAt W.model 𝓘(ℝ, G) (fun y => L (f y)) x :=
+    L.differentiableAt.mdifferentiableAt.comp (x := (x : W.Carrier)) hf
+  rw [mvfderiv_comp_val' (fun y => L (f y)) x hfL u]
+  have h := mvfderiv_comp_apply_of_differentiableAt (I := W.model) (Ψ := L) hf
+    L.differentiableAt (mfderiv (𝓡 3) W.model Subtype.val x u)
+  rw [ContinuousLinearMap.fderiv] at h
+  exact h
+
+end PieceInterior
 
 end DifferentialGeometry.Analysis

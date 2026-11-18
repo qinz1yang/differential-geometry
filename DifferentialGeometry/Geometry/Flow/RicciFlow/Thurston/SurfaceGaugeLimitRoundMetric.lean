@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowGaugeLimit
+public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Geometry.Metric.FamilySmoothness
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.PullbackScale
@@ -108,7 +109,7 @@ theorem gauge_velocity_bound
   have hd := hdec t htA (ψ t x)
   have hsq : (Real.sqrt (1 / (2 * τ)))⁻¹ = Real.sqrt (2 * τ) := by
     rw [← Real.sqrt_inv, one_div, inv_inv]
-  rw [hsq, sqrt_pow_eq (by positivity), ← Real.sqrt_mul (by positivity)]
+  rw [hsq, (DifferentialGeometry.Analysis.Real.sqrt_pow_eq_pow_sqrt (2 * τ) (by positivity) (q + 2)).symm, ← Real.sqrt_mul (by positivity)]
   refine Real.sqrt_le_sqrt ?_
   have hpow : (2 * τ) ^ (q + 2) = 2 ^ (q + 2) * τ ^ (2 + q) := by
     rw [mul_pow, add_comm q 2]

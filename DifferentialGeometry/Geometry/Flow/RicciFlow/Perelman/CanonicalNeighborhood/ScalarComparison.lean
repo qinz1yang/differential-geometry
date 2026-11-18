@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 
 @[expose] public section
@@ -10,6 +11,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Real
 open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false

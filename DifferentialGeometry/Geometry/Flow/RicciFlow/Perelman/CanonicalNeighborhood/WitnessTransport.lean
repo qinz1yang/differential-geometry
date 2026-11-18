@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricConstant
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
 @[expose] public section
 
@@ -11,6 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Real
 
 set_option autoImplicit false
 
@@ -255,16 +257,6 @@ theorem modelComparison_metricCovDerivOrderBoundOn
   unfold tensor02CovDerivNormWith
   rw [hfield]
   exact hclose
-
-theorem sqrt_le_mul_sqrt_of_le_sq_mul {A F a b c : ℝ} (hF : 0 ≤ F)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
-    Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
-  have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
-    rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb, Real.sq_sqrt hc]
-  calc Real.sqrt A ≤ Real.sqrt ((F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2) := by
-        rw [← hprod]
-        exact Real.sqrt_le_sqrt hA
-    _ = F * Real.sqrt a * Real.sqrt b * Real.sqrt c := Real.sqrt_sq (by positivity)
 
 theorem three_le_modelOrder {eps : ℝ} (h0 : 0 < eps) (h1 : eps ≤ 1 / 2) :
     3 ≤ modelOrder eps := by

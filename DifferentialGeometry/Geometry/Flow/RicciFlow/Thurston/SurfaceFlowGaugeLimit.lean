@@ -157,18 +157,12 @@ theorem tracelessHess_normSq_continuous (hdim : Module.finrank ℝ E = 2)
   exact ((continuous_normSq_hessTensor hdim g f).sub ((hΔ.pow 2).div_const 2)).congr
     fun x => (surfaceEntropy_traceFree_hessian_norm g hdim f x).symm
 
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
-theorem sqrt_pow_eq {a : ℝ} (ha : 0 ≤ a) (n : ℕ) : Real.sqrt a ^ n = Real.sqrt (a ^ n) := by
-  rw [show a ^ n = (Real.sqrt a ^ n) ^ 2 by rw [← pow_mul, mul_comm, pow_mul, Real.sq_sqrt ha],
-    Real.sqrt_sq (pow_nonneg (Real.sqrt_nonneg a) n)]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem normalizedFlowMetric_eq
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     {t : ℝ} (ht : t < flowExtinctionTime S) :
     normalizedFlowMetric S t = scaleMetric (1 / (2 * (flowExtinctionTime S - t)))
-      (normalizedSurfaceMetric_pos ht) (S.family.metric t) := by
+      ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) (S.family.metric t) := by
   unfold normalizedFlowMetric
   simp only [ht, ↓reduceDIte]
   rfl
@@ -242,7 +236,7 @@ theorem gauge_tracelessHess_normSq_le
       tracelessHessAt_pullback_scale]
   rw [hten]
   have hnorm := tensor02CovDerivNormWith_pullback_scale (S.family.metric t)
-    (1 / (2 * τ)) (normalizedSurfaceMetric_pos ht) ψ Mf 0 x
+    (1 / (2 * τ)) ((fun hlt => one_div_pos.mpr (mul_pos two_pos (sub_pos.mpr hlt))) ht) ψ Mf 0 x
   rw [← normalizedFlowMetric_eq S ht] at hnorm
   have hdef : tensor02CovDerivNormWith 0 (Metric.Convergence.pullbackTensor02FieldCross ψ Mf)
       (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)

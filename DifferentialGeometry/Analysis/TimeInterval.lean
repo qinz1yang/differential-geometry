@@ -739,6 +739,10 @@ theorem icc_subset_carrier_closedOpen {a b : Real} (hb : (0 : Real) < b) (hab : 
     Set.Icc (0 : Real) a ⊆ (closedOpen 0 b hb).carrier :=
   fun _ hs => ⟨hs.1, lt_of_le_of_lt hs.2 hab⟩
 
+theorem mem_regular_of_mem_Ico {T t s r : ℝ} (hT : 0 < T) (hs : 0 < s) (hr : r ∈ Ico s t)
+    (ht : t < T) : r ∈ (closedOpen 0 T hT).regular :=
+  (⟨hs.trans_le hr.1, hr.2.trans ht⟩ : r ∈ Ioo 0 T)
+
 theorem exists_interval_Iic_subset_regular :
     ∃ D' : RealTimeInterval, Set.Iic (0 : Real) ⊆ D'.regular :=
   ⟨infiniteOpen 1 0 one_pos, fun t ht => by
