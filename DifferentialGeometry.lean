@@ -10561,6 +10561,7 @@ public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 public import DifferentialGeometry.Geometry.Curvature.PointedRicciConvergence
 public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalApplications
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalCover
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
 public import DifferentialGeometry.Geometry.Curvature.PositiveStability
@@ -21973,6 +21974,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.WindowCurvatureBoun
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
+public import DifferentialGeometry.Geometry.Neck.StandardCapScalar
 public import DifferentialGeometry.Geometry.Neck.StandardCapScaling
 public import DifferentialGeometry.Geometry.Neck.StandardCapVolumeMargin
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius

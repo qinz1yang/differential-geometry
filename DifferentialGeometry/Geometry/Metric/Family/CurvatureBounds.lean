@@ -3,6 +3,16 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciNorm
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.Trace
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
@@ -14,6 +24,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff BigOperators
 
@@ -63,6 +76,133 @@ theorem ric_quad_le_of_solution
   rwa [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at h
 
 end Solution
+
+section UnitQuad
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem ricci_unit_quad_le_of_solution
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
+    {t : Real} (x : M) (u : TangentSpace I x)
+    (hu : (S.base.metric t).inner x u u = 1) :
+    |S.ricciAt t x (vec2 (I := I) u u)|
+      ≤ (Module.finrank Real (TangentSpace I x) : Real) ^ 2
+          * Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)) := by
+  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) (S.base.metric t) x
+  have hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis
+      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
+    have h := metricInverseInBasis_of_orthonormal (I := I) (S.base.metric t) basis hON
+    intro i j
+    simpa [identityInvMetric, diagonalInvMetric] using h i j
+  have hric : ricciTensorRealizesRm13Trace (I := I) (S.ricci t) (S.base.rm13 t) := by
+    have h := (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).ricciRealizes
+    change ricciTensorRealizesRm13Trace (I := I)
+      (metricRicci (I := I) (M := M) (S.base.metric t))
+      (metricRm13 (I := I) (M := M) (S.base.metric t)) at h
+    simpa only [SolutionOn.ricci_eq, SolutionFamily.ricci, SolutionFamily.rm13] using h
+  have hlower : Rm04LowersRm13At (I := I) (S.base.metric t) x
+      (S.base.rm13 t x) (S.base.rm04 t x) := by
+    have h := rm04LowersRm13At_of_realizes (I := I) (S.base.metric t)
+      (metricCov (I := I) (M := M) (S.base.metric t))
+      (metricRm13 (I := I) (M := M) (S.base.metric t))
+      (metricRm04 (I := I) (M := M) (S.base.metric t))
+      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes x
+    simpa [SolutionFamily.rm13, SolutionFamily.rm04] using h
+  have hbridge : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
+      (S.ricci t) x (vec2 (I := I) (basis i) (basis j))
+        = S.ricciAt t x (vec2 (I := I) (basis i) (basis j)) := by
+    intro i j; simp
+  have htrace : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
+      S.ricciAt t x (vec2 (I := I) (basis i) (basis j))
+        = ∑ a, S.base.rm04 t x
+            (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) := by
+    intro i j
+    have h := ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal (I := I)
+      (S.base.metric t) basis (S.ricci t) (S.base.rm13 t) (S.base.rm04 t) hric hlower hON i j
+    rw [hbridge i j] at h
+    exact h
+  exact ricci_unitQuad_le_of_trace (I := I) (S.base.metric t) basis hON hinv
+    (S.ricciAt t x) (S.base.rm04 t x) htrace u hu
+
+end UnitQuad
+
+section CurvDerivNorm
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem sqrt_nablaRicci_le_of_curvDerivNorm
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) (B : ℝ)
+    (hjet : curvDerivNorm (I := I) (M := M) 1 (S.base.metric t) x ≤ B) :
+    Real.sqrt (normSq0S (I := I) (S.base.metric t) x 3
+      (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t)
+        (S.ricci t) x))
+      ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * B := by
+  have htraceRic : CovariantDerivative.ricciSection (I := I) (M := M)
+      (leviCivitaConnection (I := I) (S.base.metric t))
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) (S.base.metric t))
+      = metricTraceCovariantFourField (I := I) (M := M) (S.base.metric t)
+          (metricRm04 (I := I) (M := M) (S.base.metric t)) := by
+    simpa [metricRm04, metricCov] using
+      levi_civita_ricci_section_eq_riemann_trace (I := I) (M := M) (S.base.metric t)
+  have hbase : totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t) (S.ricci t) x
+      = iterCov (I := I) (S.base.metric t) 2
+          (metricTraceCovariantFourField (I := I) (M := M) (S.base.metric t)
+            (metricRm04 (I := I) (M := M) (S.base.metric t))) 1 x := by
+    rw [← htraceRic]
+    rfl
+  have hstep : curvCovDeriv (I := I) (M := M) (S.base.metric t) 1
+      = iterCov (I := I) (S.base.metric t) 4
+          (metricRm04 (I := I) (M := M) (S.base.metric t)) 1 := by
+    rw [curvCovDeriv_succ]
+    rw [show curvCovDeriv (I := I) (M := M) (S.base.metric t) 0
+        = metricRm04 (I := I) (M := M) (S.base.metric t) from rfl]
+    exact curvStep_eq_covStep (I := I) (M := M) (S.base.metric t) 0
+      (metricRm04 (I := I) (M := M) (S.base.metric t))
+  have hbridge : normSq0S (I := I) (S.base.metric t) x (4 + 1)
+      (iterCov (I := I) (S.base.metric t) 4
+        (metricRm04 (I := I) (M := M) (S.base.metric t)) 1 x)
+      = curvDerivNormSq (I := I) (M := M) 1 (S.base.metric t) x := by
+    rw [show curvDerivNormSq (I := I) (M := M) 1 (S.base.metric t) x
+        = normSq0S (I := I) (S.base.metric t) x (1 + 4)
+            (curvCovDeriv (I := I) (M := M) (S.base.metric t) 1 x) from rfl]
+    rw [hstep]
+  have hiter := iterRic_normSq_le (I := I) (M := M) (S.base.metric t)
+    (metricRm04 (I := I) (M := M) (S.base.metric t)) 1 x
+  rw [← hbase] at hiter
+  rw [hbridge] at hiter
+  have hmain : normSq0S (I := I) (S.base.metric t) x 3
+      (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t) (S.ricci t) x)
+      ≤ (Module.finrank ℝ E : ℝ) ^ 5
+          * curvDerivNormSq (I := I) (M := M) 1 (S.base.metric t) x := by
+    simpa only [show ((2 : ℕ) + 1) + 2 = 5 from rfl] using hiter
+  calc Real.sqrt (normSq0S (I := I) (S.base.metric t) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (S.base.connection t) (S.ricci t) x))
+      ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5
+          * curvDerivNormSq (I := I) (M := M) 1 (S.base.metric t) x) :=
+        Real.sqrt_le_sqrt hmain
+    _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5)
+          * Real.sqrt (curvDerivNormSq (I := I) (M := M) 1 (S.base.metric t) x) := by
+        rw [Real.sqrt_mul (by positivity)]
+    _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * B :=
+        mul_le_mul_of_nonneg_left hjet (Real.sqrt_nonneg _)
+
+theorem sqrt_riemannTensorNormSq_le_of_curvDerivNorm
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) (B : ℝ)
+    (hjet : curvDerivNorm (I := I) (M := M) 0 (S.base.metric t) x ≤ B) :
+    Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ B := by
+  have h : curvDerivNorm (I := I) (M := M) 0 (S.base.metric t) x
+      = Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)) := rfl
+  rwa [h] at hjet
+
+end CurvDerivNorm
 
 end DifferentialGeometry.RicciFlow
 

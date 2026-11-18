@@ -32,7 +32,7 @@ theorem abs_deriv_metric_inner_le_riemannNorm
       (-2 * S.ricciAt t x (vec2 v v)) t := by
     simpa only [SolutionOn.family_metric] using hd
   have hric := tensor02_quadForm_abs_le_of_unit_bound (S.base.metric t) (S.ricciAt t x)
-    (fun u hu => ricci_quadratic_form_on_unit_vector_le_of_solution S x u hu) v
+    (fun u hu => ricci_unit_quad_le_of_solution S x u hu) v
   change |S.ricciAt t x (vec2 v v)| ≤
     (Module.finrank ℝ E : ℝ) ^ 2 *
       Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) *

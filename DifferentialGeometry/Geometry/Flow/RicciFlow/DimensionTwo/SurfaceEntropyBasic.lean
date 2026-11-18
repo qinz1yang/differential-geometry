@@ -29,21 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [T2Space M] [CompactSpace M] in
-theorem metricScalarAt_scaleMetric
-    (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (x : M) :
-    metricScalarAt (I := I) (scaleMetric c hc g) x = c⁻¹ * metricScalarAt (I := I) g x := by
-  let S : SolutionOn (I := I) (M := M) ancientTimeInterval :=
-    ⟨⟨fun _ => g⟩⟩
-  have h := congrFun (congrFun (parabolicSolution_scalar (I := I) S 0 c hc
-    (by change (0 : ℝ) ≤ 0; exact le_rfl)) 0) x
-  change metricScalarAt (I := I) (scaleMetric c hc g) x =
-    c⁻¹ * metricScalarAt (I := I) g x at h
-  exact h
-
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

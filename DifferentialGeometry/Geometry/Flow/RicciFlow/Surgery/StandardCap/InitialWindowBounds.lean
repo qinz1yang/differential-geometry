@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
 public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+public import DifferentialGeometry.Geometry.Neck.StandardCapScalar
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -351,34 +352,6 @@ end DifferentialGeometry.RicciFlow.StandardCap
 open Manifold DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.RicciFlow.StandardCap
 open scoped TopologicalSpace.Opens
-theorem metricScalarAt_eq_div_of_scaled_inner
-    {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] [T2Space N]
-    {D : ℝ} (gW : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
-    (h : SmoothRiemannianMetric ThreeModel N)
-    (J : standardCapWindow D → N) (hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J)
-    {q : ℝ} (hq : 0 < q)
-    (hinner : ∀ x v z, gW.inner x v z =
-      q * h.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
-        (mfderiv ThreeModel ThreeModel J x z))
-    (x : standardCapWindow D) :
-    metricScalarAt gW x = metricScalarAt h (J x) / q := by
-  have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ J := by
-    obtain ⟨Q, hQng, hQns, hQimm⟩ := hJ.isImmersion
-    apply isLocalDiffeomorph_of_injective_mfderiv J hJ.contMDiff _ rfl
-    intro y
-    exact injective_mfderiv_of_isImmersionAt ThreeModel ThreeModel J y
-      ⟨Q, hQng, hQns, hQimm y⟩
-  have heq : gW = pullbackMetricOfInjectiveLocalDiffeomorph
-      (scaleMetric q hq h) J hlocal hJ.isEmbedding.injective := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro y v z
-    rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner, scaleMetric_inner]
-    exact hinner y v z
-  rw [heq]
-  exact metricScalarAt_pullbackMetricOfInjectiveLocalDiffeomorph_scale
-    h J hlocal hJ.isEmbedding.injective q hq x
-
 theorem exists_uniform_window_scalar_lower_bound :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -38,16 +38,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance staticSelectedMeasurable : MeasurableSpace M := borel M
 private local instance staticSelectedBorel : BorelSpace M := ⟨rfl⟩
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem staticSelected_edist_comm (g : SmoothRiemannianMetric I M) (y z : M) :
-    riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
-  let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
-  change Manifold.riemannianEDist I y z = Manifold.riemannianEDist I z y
-  exact Manifold.riemannianEDist_comm (I := I) (x := y) (y := z)
-
 variable [NeZero (Module.finrank ℝ E)]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -129,7 +119,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
       exact hy
     have hyreal : (riemannianEDistOf (I := I) (Y.obj i).metric y (x i)).toReal <
         r i * Real.sqrt (metricScalarAt (I := I) g (x i)) := by
-      rw [staticSelected_edist_comm]
+      rw [riemannianEDistOf_comm]
       exact (ENNReal.toReal_lt_of_lt_ofReal hyOf).trans (hlarge i)
     have hsq := DifferentialGeometry.Geometry.Curvature.staticScalarNormalized_rmNormSq_le g hdim hnonneg x hQ i (r i)
       (hlocal i) y hyreal
