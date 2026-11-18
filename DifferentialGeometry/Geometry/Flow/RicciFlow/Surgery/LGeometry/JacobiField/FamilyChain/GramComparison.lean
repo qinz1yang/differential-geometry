@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.IndexTrace
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 
 @[expose] public section
 
@@ -187,7 +188,7 @@ theorem lGram_last (hn : 0 < ch.n) (hv : 0 < v) :
     rw [hone, one_smul]
     rfl
   ext i i'
-  exact LWindowChain.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ (hFd i) (hFd i')
+  exact DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ (hFd i) (hFd i')
 
 private theorem covDerivAlong_last (hn : 0 < ch.n) (hv : 0 < v)
     (i : Fin (Module.finrank ℝ ThreeSpace)) :
@@ -260,7 +261,7 @@ private theorem lGramDeriv_last (hn : 0 < ch.n) (hv : 0 < v) :
       Matrix.of fun i i' => ch.toLWindowChain.boundaryForm (ch.jacobiField i)
         (ch.n - 1) v (ch.jacobiField i' (ch.n - 1) v) := by
     ext i j
-    exact LWindowChain.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ rfl (hFd j)
+    exact DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ rfl (hFd j)
   have hR : (Matrix.of fun i j => (ch.W (ch.n - 1)).S.ricciAt (T - v ^ 2)
       (ch.β (ch.n - 1) (Z₀.1, Real.sqrt (v ^ 2)))
       (vec2 (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel

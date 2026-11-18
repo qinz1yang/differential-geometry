@@ -15,6 +15,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 
 @[expose] public section
 
@@ -154,14 +155,6 @@ theorem historyLIndex_add {Y Z Y' : ch.Field} (hY : ch.IsRegularField Y)
 def boundaryForm (J : ch.Field) (k : ℕ) (s : ℝ) : TangentSpace ThreeModel (ch.γ k s) →ₗ[ℝ] ℝ :=
   ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
 
-theorem inner_eq_of_eq_point_and_coe_eq {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {p q : N} (h : p = q)
-    (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
-    (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
-    g.inner p a b = g.inner q a' b' := by
-  subst h
-  rw [show a = a' from ha, show b = b' from hb]
-
 theorem boundaryForm_node {J X : ch.Field} {k : ℕ} (hk : k + 1 < ch.n)
     (hJ : ch.GluedAt (ch.covDerivField J) hk) (hX : ch.GluedAt X hk) :
     ch.boundaryForm J k (ch.c (k + 1)) (X k (ch.c (k + 1))) =
@@ -170,7 +163,7 @@ theorem boundaryForm_node {J X : ch.Field} {k : ℕ} (hk : k + 1 < ch.n)
   rw [(ch.W k).metric (ch.bottom (Nat.lt_of_succ_lt hk)) _ (ch.node k hk).1,
     (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
     localPullMetric_inner]
-  exact inner_eq_of_eq_point_and_coe_eq _ (ch.bottom_eq_top hk) _ _ _ _ hJ hX
+  exact DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ (ch.bottom_eq_top hk) _ _ _ _ hJ hX
 
 theorem lRegularizedIndex_piece_eq_half_boundary {J X : ch.Field} {k : ℕ} (hk : k < ch.n)
     (hJ : IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k) (uIcc (ch.c k) (ch.c (k + 1))))
@@ -734,7 +727,7 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
     (ContMDiff.curry_right (x := 0) (hf (k + 1) hk) c).mdifferentiableAt (by norm_num)
   simp only [boundaryAccel]
   rw [hm₁, hm₂, localPullMetric_inner, localPullMetric_inner]
-  refine inner_eq_of_eq_point_and_coe_eq _ ?_ _ _ _ _ ?_ ?_
+  refine DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ ?_ _ _ _ _ ?_ ?_
   · exact hγeq.eq_of_nhds
   · rw [hacc₁, hacc₂]
     exact DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve _ _ _ hcurve hvel

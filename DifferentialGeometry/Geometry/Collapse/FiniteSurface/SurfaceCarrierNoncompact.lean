@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
 public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
+public import DifferentialGeometry.Geometry.Metric.RiemannianManifoldTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -28,52 +29,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
-
-section Transport
-
-variable {V E H H' M N : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ V H} {J : ModelWithCorners ℝ E H'}
-  [MetricSpace M] [ChartedSpace H M] [MetricSpace N] [ChartedSpace H' N]
-  [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [RiemannianBundle (fun y : N => TangentSpace J y)]
-
-theorem enorm_mfderiv_inverse_eq_cross (f : M → N) (g : N → M)
-    (hf : ∀ x, MDifferentiableAt I J f x) (hg : ∀ y, MDifferentiableAt J I g y)
-    (hfg : ∀ y, f (g y) = y)
-    (hiso : ∀ (x : M) (v : TangentSpace I x), ‖mfderiv I J f x v‖ₑ = ‖v‖ₑ)
-    (y : N) (w : TangentSpace J y) : ‖mfderiv J I g y w‖ₑ = ‖w‖ₑ := by
-  have hd := mfderiv_comp y (hf (g y)) (hg y)
-  have hid : f ∘ g = id := funext hfg
-  rw [hid, mfderiv_id] at hd
-  have hw : mfderiv I J f (g y) (mfderiv J I g y w) = w :=
-    (congrArg (fun T => T w) hd).symm
-  calc ‖mfderiv J I g y w‖ₑ = ‖mfderiv I J f (g y) (mfderiv J I g y w)‖ₑ :=
-        (hiso (g y) _).symm
-    _ = ‖w‖ₑ := by rw [hw, hfg y]
-
-theorem isRiemannianManifold_of_enorm_mfderiv_eq_cross [IsRiemannianManifold J N]
-    (f : M → N) (g : N → M) (hf : ContMDiff I J 1 f) (hg : ContMDiff J I 1 g)
-    (hfg : ∀ y, f (g y) = y) (hgf : ∀ x, g (f x) = x)
-    (hiso : ∀ (x : M) (v : TangentSpace I x), ‖mfderiv I J f x v‖ₑ = ‖v‖ₑ)
-    (hdist : ∀ x y, dist (f x) (f y) = dist x y) : IsRiemannianManifold I M := by
-  have hiso' := enorm_mfderiv_inverse_eq_cross f g
-    (fun x => (hf x).mdifferentiableAt one_ne_zero)
-    (fun y => (hg y).mdifferentiableAt one_ne_zero) hfg hiso
-  refine ⟨fun x y => ?_⟩
-  have h1 : riemannianEDist J (f x) (f y) ≤ riemannianEDist I x y :=
-    riemannianEDist_comp_le_of_enorm_mfderiv_eq_cross f hf hiso x y
-  have h2 : riemannianEDist I (g (f x)) (g (f y)) ≤ riemannianEDist J (f x) (f y) :=
-    riemannianEDist_comp_le_of_enorm_mfderiv_eq_cross g hg hiso' (f x) (f y)
-  rw [hgf, hgf] at h2
-  have hN : edist (f x) (f y) = riemannianEDist J (f x) (f y) :=
-    IsRiemannianManifold.out (f x) (f y)
-  have hed : edist (f x) (f y) = edist x y := by
-    rw [edist_dist, edist_dist, hdist]
-  rw [← hed, hN]
-  exact le_antisymm h1 h2
-
-end Transport
 
 universe u v
 
@@ -230,7 +185,7 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
       _ = ‖v‖ₑ := (hnormS x v).symm
   have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 1 ≤ k + 2 by omega)
   have hRS : IsRiemannianManifold (𝓡 2) S :=
-    isRiemannianManifold_of_enorm_mfderiv_eq_cross Φ.toHomeomorph Φ.toHomeomorph.symm
+    DifferentialGeometry.Geometry.Metric.isRiemannianManifold_of_enorm_mfderiv_eq_cross Φ.toHomeomorph Φ.toHomeomorph.symm
       (Φ.contMDiff.of_le h1) (Φ.symm.contMDiff.of_le h1) Φ.toHomeomorph.apply_symm_apply
       Φ.toHomeomorph.symm_apply_apply hiso hdist
   exact ⟨S, inferInstance, inferInstance, inferInstance, inferInstance, hconnS,

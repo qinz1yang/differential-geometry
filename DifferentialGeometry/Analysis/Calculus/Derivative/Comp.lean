@@ -6,6 +6,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.LinearAlgebra.Kernel
 
 @[expose] public section
@@ -15,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter
-open scoped Topology
+open scoped Topology Manifold
 
 namespace DifferentialGeometry.Analysis
 
@@ -53,5 +55,16 @@ theorem ker_fderiv_comp_eq_of_local_left_inverse {X H G : Type*} [NormedAddCommG
   ext x
   have := congrArg (fun T : X →L[ℝ] H => T x) h1
   simpa using this
+
+theorem deriv_ne_zero_of_eventuallyEq_comp {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {r g : M → ℝ} {h : ℝ → ℝ} {p : M}
+    (hr : r =ᶠ[𝓝 p] h ∘ g) (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g p)
+    (hh : DifferentiableAt ℝ h (g p)) (hne : mfderiv I 𝓘(ℝ, ℝ) r p ≠ 0) :
+    deriv h (g p) ≠ 0 := by
+  intro h0
+  exact DifferentialGeometry.Analysis.fderiv_ne_zero_of_eventuallyEq_comp hr hg hh hne
+    (ContinuousLinearMap.ext_ring (by rw [zero_apply]; exact h0))
 
 end DifferentialGeometry.Analysis

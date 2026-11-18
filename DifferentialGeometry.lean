@@ -20535,6 +20535,7 @@ public import DifferentialGeometry.Geometry.Metric.HomModelNorm
 public import DifferentialGeometry.Geometry.Metric.Homogeneous
 public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
+public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 public import DifferentialGeometry.Geometry.Metric.IntermediateValueDistance
@@ -20959,6 +20960,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.UniversalCover
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
 public import DifferentialGeometry.Geometry.Metric.RiemannianDistance
+public import DifferentialGeometry.Geometry.Metric.RiemannianManifoldTransport
 public import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
 public import DifferentialGeometry.Geometry.Metric.RiemannianPointPicking
 public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves

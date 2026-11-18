@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
+public import DifferentialGeometry.Geometry.Metric.Defs
 public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
@@ -47,15 +48,6 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   {D D' : RealTimeInterval}
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
-  [IsManifold I ∞ M] [T2Space M] [IsManifold J ∞ N] [T2Space N] in
-theorem lVelocity_comp_of_isLocalDiffeomorph {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
-    {γ : ℝ → M} {s : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s) :
-    lVelocity (I := J) (f ∘ γ) s = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
-  unfold lVelocity
-  rw [mfderiv_comp s ((hf (γ s)).mdifferentiableAt (by simp)) hγ]
-  rfl
 
 omit [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless] [T2Space N] in
 private theorem inner_localPullMetric_eq {g : SmoothRiemannianMetric I M}

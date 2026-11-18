@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
 public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
@@ -30,22 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
-
-section Generic
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem deriv_ne_zero_of_eventuallyEq_comp {r g : M → ℝ} {h : ℝ → ℝ} {p : M}
-    (hr : r =ᶠ[𝓝 p] h ∘ g) (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g p)
-    (hh : DifferentiableAt ℝ h (g p)) (hne : mfderiv I 𝓘(ℝ, ℝ) r p ≠ 0) :
-    deriv h (g p) ≠ 0 := by
-  intro h0
-  exact DifferentialGeometry.Analysis.fderiv_ne_zero_of_eventuallyEq_comp hr hg hh hne
-    (ContinuousLinearMap.ext_ring (by rw [zero_apply]; exact h0))
-
-end Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Seam
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
+public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
@@ -100,7 +101,7 @@ theorem paramDensity_eq_lJacobianDensity_sq {X : Type*} [TopologicalSpace X]
   unfold lJacobianDensity DifferentialGeometry.Integral.Measure.paramDensity
   congr 2
   ext i j
-  exact (LWindowChain.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ (hFd i) (hFd j)).symm
+  exact (DifferentialGeometry.inner_eq_of_eq_point_and_coe_eq _ hpt _ _ _ _ (hFd i) (hFd j)).symm
 
 theorem continuousWithinAt_historyReducedJacobianAlong {B₀ : ℝ}
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,

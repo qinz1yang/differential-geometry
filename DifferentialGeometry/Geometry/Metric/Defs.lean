@@ -17,6 +17,7 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.Metrizable
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Geometry.Manifold.SmoothApprox
@@ -58,6 +59,24 @@ noncomputable def lVelocity (gamma : Real -> M) (tau : Real) :
     Real →L[Real] TangentSpace I (gamma tau)) (1 : Real)
 
 end Velocity
+
+section VelocityComp
+
+variable {E F H G M N : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace H] [TopologicalSpace G]
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
+
+theorem lVelocity_comp_of_isLocalDiffeomorph {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
+    {γ : ℝ → M} {s : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s) :
+    lVelocity (I := J) (f ∘ γ) s = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
+  unfold lVelocity
+  rw [mfderiv_comp s ((hf (γ s)).mdifferentiableAt (by simp)) hγ]
+  rfl
+
+end VelocityComp
 
 section InnerProduct
 
