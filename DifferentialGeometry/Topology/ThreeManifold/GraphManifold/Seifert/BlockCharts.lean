@@ -1550,12 +1550,12 @@ theorem cutMap_injective_solid :
     rcases hk with ⟨hl, hr'⟩ | ⟨hr', hl⟩
     · have hp := B.presentation.right_owned k hr'
       rw [hr] at hp
-      have he := B.presentation.piece_eq_of_mem y.property hp
+      have he := B.presentation.eq_of_mem_piece y.property hp
       have hn := B.piece.injective he
       exact False.elim (Option.some_ne_none m hn)
     · have hp := B.presentation.right_owned k hr'
       rw [hr] at hp
-      have he := B.presentation.piece_eq_of_mem x.property hp
+      have he := B.presentation.eq_of_mem_piece x.property hp
       have hn := B.piece.injective he
       exact False.elim (Option.some_ne_none m hn)
 
@@ -1576,7 +1576,7 @@ theorem chartCoreMap_not_mem_productRegion (y : ℂ × Circle) :
   intro hp
   obtain ⟨x, hx⟩ := (B.product.chartProductRegion_mem_iff _).mp hp
   have he := B.presentation.eq_of_cutMap_eq_of_interior x.property.2 hx
-  have hi := B.presentation.piece_eq_of_mem x.property.1 (he.symm ▸
+  have hi := B.presentation.eq_of_mem_piece x.property.1 (he.symm ▸
     (Θ (chartDiscClip y.1, y.2)).property)
   have hn := B.piece.injective hi
   exact Option.some_ne_none m hn.symm
@@ -1930,7 +1930,7 @@ theorem SeifertBlock.chartCoreMap_cross {W : CompactCarrier.{u}} {d : SeifertDat
       chartCoreMap B.presentation (B.piece (some n)) Θn y := by
   intro h
   rcases B.presentation.cutMap_eq_cases h with he | ⟨k, hk⟩
-  · have hi := B.presentation.piece_eq_of_mem (Θm (chartDiscClip x.1, x.2)).property
+  · have hi := B.presentation.eq_of_mem_piece (Θm (chartDiscClip x.1, x.2)).property
       (he.symm ▸ (Θn (chartDiscClip y.1, y.2)).property)
     exact hmn (Option.some.inj (B.piece.injective hi))
   · have hr : B.presentation.rightPiece k = B.piece none := by
@@ -1939,11 +1939,11 @@ theorem SeifertBlock.chartCoreMap_cross {W : CompactCarrier.{u}} {d : SeifertDat
     rcases hk with ⟨hl, hr'⟩ | ⟨hr', hl⟩
     · have hp := B.presentation.right_owned k hr'
       rw [hr] at hp
-      have hi := B.presentation.piece_eq_of_mem (Θn (chartDiscClip y.1, y.2)).property hp
+      have hi := B.presentation.eq_of_mem_piece (Θn (chartDiscClip y.1, y.2)).property hp
       exact Option.some_ne_none n (B.piece.injective hi)
     · have hp := B.presentation.right_owned k hr'
       rw [hr] at hp
-      have hi := B.presentation.piece_eq_of_mem (Θm (chartDiscClip x.1, x.2)).property hp
+      have hi := B.presentation.eq_of_mem_piece (Θm (chartDiscClip x.1, x.2)).property hp
       exact Option.some_ne_none m (B.piece.injective hi)
 
 theorem SeifertBlock.chartCoreMap_surjective {W : CompactCarrier.{u}} {d : SeifertData}
@@ -2047,7 +2047,7 @@ theorem SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : SeifertData}
         change z ∈ B.presentation.components.piece (B.presentation.leftPiece (B.seam m)) at hp
         rw [B.leftPiece_seam] at hp
         exact False.elim (Option.some_ne_none m
-          (B.piece.injective (B.presentation.piece_eq_of_mem hi hp)).symm)
+          (B.piece.injective (B.presentation.eq_of_mem_piece hi hp)).symm)
       · obtain ⟨m, rfl⟩ := B.seam.surjective k
         let v := B.presentation.pairing.leftParam (B.seam m)
           ((B.presentation.pairing.matching (B.seam m)).symm t)

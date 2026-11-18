@@ -37,14 +37,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-omit [T2Space M] in
-theorem pointwise_original_local {L : ℝ} (Φ : openCylinder L → M)
-    (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hm : ∀ x, Injective (mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I Φ x)) :
-    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ :=
-  isLocalDiffeomorph_of_injective_mfderiv Φ hΦ hm (by
-    rw [show Module.finrank ℝ E = 3 from Fact.out]
-    simp)
-
 variable {L B d η : ℝ} {k : ℕ}
   (g : SmoothRiemannianMetric I M) (Φ : openCylinder L → M)
   (hΦ : ContMDiff DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ Φ) (hinj : Injective Φ)
@@ -53,7 +45,7 @@ variable {L B d η : ℝ} {k : ℕ}
   (hη : 0 < η) (hηsmall : η ≤ 1 / 40000)
   (herr : metricDerivENormSupOn {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k
     (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
-      (pointwise_original_local Φ hΦ hm) hinj)
+      (original_local Φ hΦ hm) hinj)
     ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L))
     ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L)) < ENNReal.ofReal η)
   (p : openCylinder L) (hd : 0 < d) (hd1 : d < 1)
@@ -63,7 +55,7 @@ include hΦ hinj hm hq hk hηsmall herr hd hfit in
 theorem pointwise_scalar_ratio_bound :
     |metricScalarAt g (Φ p) / q - 1| ≤ 4323 * η := by
   apply abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
-    (openCylinder L) g Φ (pointwise_original_local Φ hΦ hm) hinj q hq
+    (openCylinder L) g Φ (original_local Φ hΦ hm) hinj q hq
     {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k hk η (by linarith only [hηsmall]) herr p
   change -B ≤ p.val.2 ∧ p.val.2 ≤ B
   have hi := inv_pos.mpr hd
@@ -76,7 +68,7 @@ def pointwiseNormalizedDatum (e : PointwiseRecentering.E3 ≃ₗᵢ[ℝ] Pointwi
   have hb := scaled_error_lt_of_abs_sub_one_le hη hηsmall hratio
   have hQ : 0 < metricScalarAt g (Φ p) := (div_pos_iff_of_pos_right hq).mp hb.1
   let P := pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
-    (pointwise_original_local Φ hΦ hm) hinj
+    (original_local Φ hΦ hm) hinj
   have hnew := pointwiseMetric_error_lt e p.val.2 hfit hBL P k herr
   have heNorm := metricDerivENormSupOn_scaleMetric_left_lt (controlledCylinder d) k
     (metricScalarAt g (Φ p) / q) (div_pos hQ hq)
@@ -130,7 +122,7 @@ theorem exists_pointwise_recentering :
         (k : ℕ), 2 ≤ k → ∀ η : ℝ, 0 < η → η ≤ ηpt →
         metricDerivENormSupOn {x : openCylinder L | x.val.2 ∈ Icc (-B) B} k
           (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
-            (pointwise_original_local Φ hΦ hm) hinj)
+            (original_local Φ hΦ hm) hinj)
           ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L))
           ((roundCylinderMetric (E := PointwiseRecentering.E3) (n := 2)).restrictOpen (openCylinder L)) <
             ENNReal.ofReal η →

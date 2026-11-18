@@ -83,15 +83,15 @@ theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
   rw [E.sidePiece_seamSide] at hy0
   rcases E.toTorus.cutMap_eq_cases he with he' | ⟨k', ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
   · rw [he'] at hy0
-    exact hkV (TorusPresentation.piece_eq_of_mem _ hy hy0)
+    exact hkV (TorusPresentation.eq_of_mem_piece _ hy hy0)
   · have hV : E.seamPiece k' true = E.seamPiece j b :=
-      TorusPresentation.piece_eq_of_mem _ (E.toTorus.left_owned k' h1) hy0
+      TorusPresentation.eq_of_mem_piece _ (E.toTorus.left_owned k' h1) hy0
     obtain ⟨rfl, rfl⟩ := E.eq_of_seamPiece_eq_of_isSplitSeam h hV
-    exact hkH (TorusPresentation.piece_eq_of_mem _ hy (E.toTorus.right_owned _ h2))
+    exact hkH (TorusPresentation.eq_of_mem_piece _ hy (E.toTorus.right_owned _ h2))
   · have hV : E.seamPiece k' false = E.seamPiece j b :=
-      TorusPresentation.piece_eq_of_mem _ (E.toTorus.right_owned k' h1) hy0
+      TorusPresentation.eq_of_mem_piece _ (E.toTorus.right_owned k' h1) hy0
     obtain ⟨rfl, rfl⟩ := E.eq_of_seamPiece_eq_of_isSplitSeam h hV
-    exact hkH (TorusPresentation.piece_eq_of_mem _ hy (E.toTorus.left_owned _ h2))
+    exact hkH (TorusPresentation.eq_of_mem_piece _ hy (E.toTorus.left_owned _ h2))
 
 theorem pieceChart_ne_cutMap {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (i : Fin T.components.count) {k₀ : ℕ} (B : PlanarBase.{u} k₀)
@@ -105,7 +105,7 @@ theorem pieceChart_ne_cutMap {W : CompactCarrier.{u}} (T : TorusPresentation W)
   have e := T.eq_of_cutMap_eq_of_interior hint he
   have h1 := (Θ (g q.1, q.2)).property
   rw [e] at h1
-  exact hk (TorusPresentation.piece_eq_of_mem _ hy h1)
+  exact hk (TorusPresentation.eq_of_mem_piece _ hy h1)
 
 theorem tubeMap_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)

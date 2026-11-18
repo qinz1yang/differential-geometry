@@ -205,7 +205,7 @@ theorem cutMap_seamSide_ne_portSide (t : Bool) (τ τ' : Torus) :
     rw [he'] at h1
     rw [σ.sidePiece_portSide h] at h2
     rw [σ.sidePiece_seamSide] at h1
-    exact σ.seamPiece_ne_hostPiece h (σ.toTorus.piece_eq_of_mem h1 h2)
+    exact σ.seamPiece_ne_hostPiece h (σ.toTorus.eq_of_mem_piece h1 h2)
   obtain ⟨k, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩ := σ.toTorus.exists_seam_of_cutMap_sideCollar he hne
   · cases b
     · exact absurd h1 (by simp [seamSide])
@@ -286,7 +286,7 @@ theorem solidPt_ne_hostPt (z z' : ℂ) (w ν : Circle) : σ.solidPt h SD z w ≠
   intro he
   have h1 := σ.solidPt_mem h SD z w
   rw [he] at h1
-  exact σ.seamPiece_ne_hostPiece h (σ.toTorus.piece_eq_of_mem h1 (σ.hostPt_mem h SD z' ν))
+  exact σ.seamPiece_ne_hostPiece h (σ.toTorus.eq_of_mem_piece h1 (σ.hostPt_mem h SD z' ν))
 
 section Lift
 

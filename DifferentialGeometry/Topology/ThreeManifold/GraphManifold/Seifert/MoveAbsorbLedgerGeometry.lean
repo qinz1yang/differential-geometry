@@ -83,15 +83,15 @@ theorem IsAbsorbSeam.cutMap_eq_block (h : σ.IsAbsorbSeam j b)
   · exact (hne he).elim
   · rcases hk with ⟨hl, hr⟩ | ⟨hr, hl⟩
     · have h1 : σ.toTorus.leftPiece k = i :=
-        σ.toTorus.piece_eq_of_mem (σ.toTorus.left_owned k hl) hx
+        σ.toTorus.eq_of_mem_piece (σ.toTorus.left_owned k hl) hx
       have h2 : σ.toTorus.rightPiece k = i' :=
-        σ.toTorus.piece_eq_of_mem (σ.toTorus.right_owned k hr) hy
+        σ.toTorus.eq_of_mem_piece (σ.toTorus.right_owned k hr) hy
       obtain rfl := h.eq_of_internal (by rw [h1]; exact hi) (by rw [h2]; exact hi')
       exact Or.inl ⟨hl, hr⟩
     · have h1 : σ.toTorus.rightPiece k = i :=
-        σ.toTorus.piece_eq_of_mem (σ.toTorus.right_owned k hr) hx
+        σ.toTorus.eq_of_mem_piece (σ.toTorus.right_owned k hr) hx
       have h2 : σ.toTorus.leftPiece k = i' :=
-        σ.toTorus.piece_eq_of_mem (σ.toTorus.left_owned k hl) hy
+        σ.toTorus.eq_of_mem_piece (σ.toTorus.left_owned k hl) hy
       obtain rfl := h.eq_of_internal (by rw [h2]; exact hi') (by rw [h1]; exact hi)
       exact Or.inr ⟨hr, hl⟩
 
@@ -102,11 +102,11 @@ theorem IsAbsorbSeam.injOn_cutMap (h : σ.IsAbsorbSeam j b) {i : Fin σ.toTorus.
   by_contra hne
   rcases h.cutMap_eq_block hi hi hx hy hxy hne with ⟨hl, hr⟩ | ⟨hr, hl⟩
   · exact h.leftPiece_ne_rightPiece
-      ((σ.toTorus.piece_eq_of_mem (σ.toTorus.left_owned j hl) hx).trans
-        (σ.toTorus.piece_eq_of_mem (σ.toTorus.right_owned j hr) hy).symm)
+      ((σ.toTorus.eq_of_mem_piece (σ.toTorus.left_owned j hl) hx).trans
+        (σ.toTorus.eq_of_mem_piece (σ.toTorus.right_owned j hr) hy).symm)
   · exact h.leftPiece_ne_rightPiece
-      ((σ.toTorus.piece_eq_of_mem (σ.toTorus.left_owned j hl) hy).trans
-        (σ.toTorus.piece_eq_of_mem (σ.toTorus.right_owned j hr) hx).symm)
+      ((σ.toTorus.eq_of_mem_piece (σ.toTorus.left_owned j hl) hy).trans
+        (σ.toTorus.eq_of_mem_piece (σ.toTorus.right_owned j hr) hx).symm)
 
 theorem IsAbsorbSeam.eq_sideCollar_of_cutMap_eq (h : σ.IsAbsorbSeam j b)
     {x y : σ.toTorus.cutCarrier.Carrier} (hx : x ∈ σ.toTorus.components.piece (σ.seamPiece j b))
@@ -114,16 +114,16 @@ theorem IsAbsorbSeam.eq_sideCollar_of_cutMap_eq (h : σ.IsAbsorbSeam j b)
     (hxy : σ.toTorus.cutMap x = σ.toTorus.cutMap y) :
     ∃ t, y = σ.toTorus.sideCollar (σ.toTorus.pairSide j !b) (t, halfZero) := by
   have hne : x ≠ y := fun he =>
-    h.seamPiece_ne_hostPiece (σ.toTorus.piece_eq_of_mem hx (he ▸ hy))
+    h.seamPiece_ne_hostPiece (σ.toTorus.eq_of_mem_piece hx (he ▸ hy))
   rcases h.cutMap_eq_block (seamPiece_mem_seamPair j b) (hostPiece_mem_seamPair j b) hx hy hxy
     hne with ⟨-, hr⟩ | ⟨-, hl⟩
   · have hA : σ.toTorus.rightPiece j = σ.hostPiece j b :=
-      σ.toTorus.piece_eq_of_mem (σ.toTorus.right_owned j hr) hy
+      σ.toTorus.eq_of_mem_piece (σ.toTorus.right_owned j hr) hy
     cases b
     · exact (h.leftPiece_ne_rightPiece hA.symm).elim
     · exact ⟨_, σ.toTorus.eq_rightCollar_of_mem hr⟩
   · have hA : σ.toTorus.leftPiece j = σ.hostPiece j b :=
-      σ.toTorus.piece_eq_of_mem (σ.toTorus.left_owned j hl) hy
+      σ.toTorus.eq_of_mem_piece (σ.toTorus.left_owned j hl) hy
     cases b
     · exact ⟨_, σ.toTorus.eq_leftCollar_of_mem hl⟩
     · exact (h.leftPiece_ne_rightPiece hA).elim
@@ -139,20 +139,20 @@ theorem IsAbsorbSeam.mem_target_of_isBoundaryPoint (h : σ.IsAbsorbSeam j b)
   · obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hb'
     rcases hk with hl | hr
     · have hs : σ.toTorus.sidePiece (.inl k) = σ.seamPiece j b :=
-        σ.toTorus.piece_eq_of_mem (σ.toTorus.left_owned k hl) hx
+        σ.toTorus.eq_of_mem_piece (σ.toTorus.left_owned k hl) hx
       rw [← h.eq_seamSide hs]
       have hxe := σ.toTorus.eq_leftCollar_of_mem hl
       rw [hxe]
       exact (σ.toTorus.sideCollar _).map_source' (σ.toTorus.zero_mem_sideCollar_source _ _)
     · have hs : σ.toTorus.sidePiece (.inr (.inl k)) = σ.seamPiece j b :=
-        σ.toTorus.piece_eq_of_mem (σ.toTorus.right_owned k hr) hx
+        σ.toTorus.eq_of_mem_piece (σ.toTorus.right_owned k hr) hx
       rw [← h.eq_seamSide hs]
       have hxe := σ.toTorus.eq_rightCollar_of_mem hr
       rw [hxe]
       exact (σ.toTorus.sideCollar _).map_source' (σ.toTorus.zero_mem_sideCollar_source _ _)
   · obtain ⟨e, he⟩ := Set.mem_iUnion.mp hb'
     obtain ⟨t, ht⟩ := he
-    have hpe := σ.toTorus.piece_eq_of_mem (σ.toTorus.external_owned e ⟨t, ht⟩) hx
+    have hpe := σ.toTorus.eq_of_mem_piece (σ.toTorus.external_owned e ⟨t, ht⟩) hx
     exact absurd (by rw [hpe]; exact seamPiece_mem_seamPair j b) (hext e)
 
 theorem IsAbsorbSeam.isInteriorPoint_of_not_mem (h : σ.IsAbsorbSeam j b)

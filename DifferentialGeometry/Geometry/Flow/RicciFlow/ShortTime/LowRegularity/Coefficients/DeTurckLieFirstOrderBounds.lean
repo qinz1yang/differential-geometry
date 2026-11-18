@@ -624,7 +624,7 @@ private theorem sharp_split
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) := by
   rw [sharpFlatEndoCc_eq_endoSlotZeroCcTensor (I := I) (M := M) g₀ g₁,
     metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁,
-    endoSlotZeroCcTensor_add (I := I) (M := M) g₀ 0]
+    slotInsertEndoCc_add_local (I := I) (M := M) g₀ 0]
 
 private theorem exists_sharpFlatEndoCc_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)

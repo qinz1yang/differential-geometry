@@ -374,11 +374,11 @@ theorem ne_of_mem_block {c : Fin E.toTorus.pairing.count}
     (hb : x ∈ E.toTorus.pairing.gluing.left c ∨ x ∈ E.toTorus.pairing.gluing.right c) : c ≠ j := by
   rintro rfl
   rcases hb with hb | hb
-  · have := E.toTorus.piece_eq_of_mem (E.toTorus.left_owned c hb) hx
+  · have := E.toTorus.eq_of_mem_piece (E.toTorus.left_owned c hb) hx
     rcases E.seamPiece_eq_or (j := c) (b := b) true with e | e
     · exact hk₀.1 (this.symm.trans e)
     · exact hk₀.2 (this.symm.trans e)
-  · have := E.toTorus.piece_eq_of_mem (E.toTorus.right_owned c hb) hx
+  · have := E.toTorus.eq_of_mem_piece (E.toTorus.right_owned c hb) hx
     rcases E.seamPiece_eq_or (j := c) (b := b) false with e | e
     · exact hk₀.1 (this.symm.trans e)
     · exact hk₀.2 (this.symm.trans e)
@@ -456,8 +456,8 @@ theorem seamPoint_of_pieceMap_eq_solid (D : E.SideData h K a δ₂) (hC : E.Capp
       have hk := ((E.piece k.1).trivialization q).2
       rw [hxy] at hk
       rcases hy with hy | hy
-      · exact k.2.1 (E.toTorus.piece_eq_of_mem hk hy)
-      · exact k.2.2 (E.toTorus.piece_eq_of_mem hk hy)
+      · exact k.2.1 (E.toTorus.eq_of_mem_piece hk hy)
+      · exact k.2.2 (E.toTorus.eq_of_mem_piece hk hy)
     obtain ⟨d, τ, hτ, hb⟩ := E.toTorus.exists_seam_of_cutMap_eq_of_ne hy' hcut
     have hd : d ≠ j := ne_of_mem_block k.2 ((E.piece k.1).trivialization q).2 hb
     refine ⟨⟨d, hd⟩, (sideTwist D ⟨d, hd⟩ true).symm τ, ?_⟩
@@ -631,7 +631,7 @@ theorem cappedMap_overlap (D : E.SideData h K a δ₂) (hC : E.CappedConditions 
     have hcut := SplitTube.coreMap_injOn K (pieceMap_core hC k q).1 (pieceMap_core hC k' q').1 he
     by_cases hxy : ((E.piece k.1).trivialization q).val = ((E.piece k'.1).trivialization q').val
     · left
-      have hk : k = k' := Subtype.ext (E.toTorus.piece_eq_of_mem
+      have hk : k = k' := Subtype.ext (E.toTorus.eq_of_mem_piece
         ((E.piece k.1).trivialization q).2 (hxy ▸ ((E.piece k'.1).trivialization q').2))
       subst hk
       have hq : q = q' := (E.piece k.1).trivialization.injective (Subtype.ext hxy)

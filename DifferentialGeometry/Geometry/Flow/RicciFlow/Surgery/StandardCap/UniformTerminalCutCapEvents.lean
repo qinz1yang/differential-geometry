@@ -50,18 +50,6 @@ local instance UniformTerminalCutCapEvents.instChartedSpaceUniformE3InsertionQuo
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInsertionQuotientUniformTerminalCutCapEvents {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-theorem UniformTerminalCutCapEvents.actualNeck_local
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {δ : ℝ} {k : ℕ}
-    (d : normalizedDatum g x₀ δ k) : IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ (neckAmbientMap U d) := by
-  apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
-    (contMDiff_neckAmbientMap U d) _ (by simpa using (Fact.out : Module.finrank ℝ E = 3).symm)
-  intro x
-  rw [neckAmbientMap_mfderiv]
-  exact d.immersion x
-
 abbrev UniformTerminalCutCapEvents.UniformS2 := Metric.sphere (0 : UniformTerminalCutCapEvents.UniformE3) 1
 abbrev UniformTerminalCutCapEvents.UniformCap := {x : UniformTerminalCutCapEvents.UniformE3 // ‖x‖ ≤ transitionEnd}
 
@@ -85,7 +73,7 @@ theorem exists_uniform_terminal_cut_cap_events :
         (d₀ : ∀ i, normalizedDatum g (x₀ i) (precision i) (m + 6)),
       let f := fun i => neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
       let hf := fun i => isOpenEmbedding_neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
-      let hs := fun i => UniformTerminalCutCapEvents.actualNeck_local (terminalRegularRegion incoming.base.metric a s) (d₀ i)
+      let hs := fun i => UniformFiniteGluing.actualNeck_local (terminalRegularRegion incoming.base.metric a s) (d₀ i)
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) (terminalRegularRegion incoming.base.metric a s)),
@@ -150,7 +138,7 @@ theorem exists_uniform_terminal_cut_cap_events :
   intro hdisj R hRet hnontrivial
   let f := fun i => neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
   let hf := fun i => isOpenEmbedding_neckAmbientMap (terminalRegularRegion incoming.base.metric a s) (d₀ i)
-  let hs := fun i => UniformTerminalCutCapEvents.actualNeck_local (terminalRegularRegion incoming.base.metric a s) (d₀ i)
+  let hs := fun i => UniformFiniteGluing.actualNeck_local (terminalRegularRegion incoming.base.metric a s) (d₀ i)
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace UniformTerminalCutCapEvents.UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj

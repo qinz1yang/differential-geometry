@@ -143,7 +143,7 @@ theorem pieceChart_ne {i' : Fin T.components.count} (hii : i ≠ i') {k' : ℕ} 
   have h1 := (Θ (g q.1, q.2)).property
   have h2 := (Θ' (g' q'.1, q'.2)).property
   rw [← e] at h2
-  exact hii (T.piece_eq_of_mem h1 h2)
+  exact hii (T.eq_of_mem_piece h1 h2)
 
 theorem cutMap_ne_pieceChart {y : T.cutCarrier.Carrier}
     (hy : y ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier) {q : ℂ × Circle}

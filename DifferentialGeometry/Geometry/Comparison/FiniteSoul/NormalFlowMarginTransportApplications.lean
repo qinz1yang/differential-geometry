@@ -96,8 +96,8 @@ theorem cms3flow2_finiteMinimizingDirectionsTo_map
       G'.inner y v w = g.inner (κ y) (mfderiv I I κ y v) (mfderiv I I κ y w))
     (T : Set N') (y : N') (v : TangentSpace I y) (hv : v ∈ G'.finiteMinimizingDirectionsTo T y) :
     mfderiv I I κ y v ∈ g.finiteMinimizingDirectionsTo (κ '' T) (κ y) :=
-  mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry g hr hgnorm G' hr' hG'norm
-    (fun z => (hκ z).mdifferentiableAt one_ne_zero) (Isometry.of_dist_eq hκd) hκG hv
+  Riemannian.Exponential.mfderiv_mem_finiteMinimizingDirectionsTo_of_isometry g hr hgnorm G' hr'
+    hG'norm (fun z => (hκ z).mdifferentiableAt one_ne_zero) (Isometry.of_dist_eq hκd) hκG hv
 
 end Interface
 

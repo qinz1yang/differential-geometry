@@ -37,22 +37,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem exists_simultaneous_annular_directions (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {p : M} {C : Type*} [MetricSpace C] {o : C} {δ a b κ τ : ℝ}
-    (φ : KleinerLottApprox p o δ) (H : RadialConeData o) (ha : 0 < a) (hab : a ≤ b)
-    (hκ : 0 ≤ κ) (hκb : κ * b ≤ 1 / 3)
-    (hsec : ∀ y ∈ Metric.ball p (20 * b), SectionalBoundedBelowAt g y (-κ ^ 2))
-    (hτ : 0 < τ) (hτπ : τ < π / 2) (hδa : δ < a / 30) (hδb : δ < 1 / (4 * b + 20))
-    (hδτ : δ < a * (1 - Real.cos τ) / 90) {q : M} (hq : a ≤ dist p q ∧ dist p q ≤ b) :
-    ∃ w : TangentSpace I q, g.inner q w w = 1 ∧
-      (∀ v ∈ minimizingDirectionsTo g hEnorm {p} q, π - τ < Real.arccos (g.inner q v w)) ∧
-      (∀ v ∈ minimizingDirectionsTo g hEnorm {p} q, g.inner q v w < 0) ∧
-      (∀ v ∈ minimizingDirectionsTo g hEnorm {p} q, ∀ v' ∈ minimizingDirectionsTo g hEnorm {p} q,
-        Real.sqrt (g.inner q (v - v') (v - v')) < 4 * Real.sin (τ / 2)) ∧
-      4 * Real.sin (τ / 2) < 2 * τ := by
-  exact exists_outward_unit_direction_of_kleinerLottApprox g hEnorm φ H ha hab hκ hκb
-    hsec hτ hτπ hδa hδb hδτ hq
-
 end Annular
 
 section Sequence

@@ -81,7 +81,7 @@ theorem solidPt_ne_hostPt (z z' : ℂ) (w ν : Circle) : E.solidPt h z w ≠ E.h
   intro he
   have h1 := E.solidPt_mem h z w
   rw [he] at h1
-  exact E.seamPiece_ne_hostPiece h (E.toTorus.piece_eq_of_mem h1 (E.hostPt_mem h z' ν))
+  exact E.seamPiece_ne_hostPiece h (E.toTorus.eq_of_mem_piece h1 (E.hostPt_mem h z' ν))
 
 section Lift
 

@@ -758,7 +758,7 @@ private theorem fullSlot2_decomp
       inverseMetricDifferenceSlotCoefficient (I := I) g gm +
         fullSlot2 (I := I) (M := M) g g := by
   rw [fullSlot2, metricComparisonEndomorphismField_diff_split (I := I) (M := M) g gm,
-    endoSlotZeroCcTensor_add,
+    slotInsertEndoCc_add_local,
     inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
   rfl
 
