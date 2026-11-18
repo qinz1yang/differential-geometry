@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-private theorem mfderiv_apply_mfderiv_symm_apply_of_mem_target
+theorem mfderiv_apply_mfderiv_symm_apply_of_mem_target
     {A B : Type*} [TopologicalSpace A] [ChartedSpace H A]
     [TopologicalSpace B] [ChartedSpace H B]
     (e : PartialDiffeomorph I I A B ∞) {z : B} (hz : z ∈ e.target)

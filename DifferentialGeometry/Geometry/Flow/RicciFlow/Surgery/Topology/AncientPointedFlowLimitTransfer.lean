@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricFamilyShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialScalarBound
+public import DifferentialGeometry.Geometry.Neck.ScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBoundedCurvature
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
@@ -329,22 +330,6 @@ theorem nonempty_metricComparisonOn_refl_of_metricDerivNorm_le {M : Type v}
   · intro x hx a ha
     rw [CheegerGromovCompactness.metricDerivNorm_restrictOpen]
     exact hbound x hx a ha
-
-theorem mfderiv_apply_mfderiv_symm_apply_of_mem_target {A B : Type*} [TopologicalSpace A]
-    [ChartedSpace ThreeSpace A] [TopologicalSpace B] [ChartedSpace ThreeSpace B]
-    (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel A B ∞)
-    {z : B} (hz : z ∈ e.target) (v : TangentSpace ThreeSpaceModel z) :
-    mfderiv ThreeSpaceModel ThreeSpaceModel e (e.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z v) = v := by
-  have hsrc : e.symm z ∈ e.source := e.map_target hz
-  have hloc : (fun q => e (e.symm q)) =ᶠ[nhds z] id :=
-    Filter.eventuallyEq_of_mem (e.open_target.mem_nhds hz) fun q hq => e.right_inv' hq
-  have hcomp := mfderiv_comp z (e.mdifferentiableAt (by decide) hsrc)
-    (e.symm.mdifferentiableAt (by decide) hz)
-  have h1 : mfderiv ThreeSpaceModel ThreeSpaceModel (fun q => e (e.symm q)) z v =
-      mfderiv ThreeSpaceModel ThreeSpaceModel e (e.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z v) :=
-    DFunLike.congr_fun hcomp v
-  rw [hloc.mfderiv_eq, mfderiv_id] at h1
-  exact h1.symm
 
 theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hr₀ : 0 < r₀) :

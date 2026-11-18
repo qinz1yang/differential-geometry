@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricFamilyShift
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
+public import DifferentialGeometry.Geometry.Neck.ScalarBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
 public import DifferentialGeometry.Topology.Sequences.ExceptionalSetApproximation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

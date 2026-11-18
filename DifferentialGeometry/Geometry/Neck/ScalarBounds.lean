@@ -7,6 +7,12 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarSubsequence
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.MetricSpace.PointSelection
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckWitnessExistence
+public import DifferentialGeometry.Geometry.Metric.Scaling.EuclideanBalls
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 
 @[expose] public section
 
@@ -19,6 +25,8 @@ noncomputable section
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology
 
@@ -169,5 +177,92 @@ theorem bddAbove_scalar_spatialNeck_centers
   exact DifferentialGeometry.Geometry.Neck.bddAbove_scalar_spatialNeck_centers_of_nonnegative W hEnorm hsmall hsec.toNonnegative
 
 end RicciFlow.Perelman.KappaSolutions
+
+
+namespace Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+universe v
+
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatialNeck_scalar_upper_bound :
+    ∃ eta₀ : ℝ, 0 < eta₀ ∧
+      ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+        (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
+        DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g →
+        ∃ C : ℝ, ∀ (p : M) (eta : ℝ), eta ≤ eta₀ →
+          SpatialNeck g eta p → metricScalarAt g p ≤ C := by
+  obtain ⟨eta₀, heta₀, hconvert⟩ := exists_spatialNeckWitness_of_spatialNeck
+    spatialNeckControlEpsilon_pos
+  refine ⟨eta₀, heta₀, ?_⟩
+  intro M _ _ _ _ _ _ g hg hsec
+  classical
+  let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace Topology.Manifold.ThreeSpaceModel M
+  let _ : T3Space M := inferInstance
+  let _ : RiemannianBundle (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) := ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle ThreeSpace (fun x : M => TangentSpace Topology.Manifold.ThreeSpaceModel x) :=
+    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
+  let _ : MetricSpace M := riemMetricSpace (I := Topology.Manifold.ThreeSpaceModel) (M := M)
+  have hEnorm : IsMetricNorm (I := Topology.Manifold.ThreeSpaceModel) g := fun x v =>
+    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := Topology.Manifold.ThreeSpaceModel) g x v
+  by_contra hbound
+  have hlarge (n : ℕ) : ∃ (p : M) (eta : ℝ) (heta : eta ≤ eta₀)
+      (nk : SpatialNeck g eta p), (n : ℝ) < metricScalarAt g p := by
+    push Not at hbound
+    obtain ⟨p, eta, heta, nk, hn⟩ := hbound n
+    exact ⟨p, eta, heta, nk, hn⟩
+  choose p eta heta nk hn using hlarge
+  choose W _hW using fun n : ℕ => hconvert M g hg (p n) (eta n) (heta n) (nk n)
+  have hdiverges : Tendsto (fun n => metricScalarAt g (p n)) atTop atTop :=
+    tendsto_atTop_mono (fun n => (hn n).le) (tendsto_natCast_atTop_atTop (R := ℝ))
+  exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative W hEnorm le_rfl hsec hdiverges
+
+theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives :
+    ∃ eta₀ : ℝ, 0 < eta₀ ∧ ∀ {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M), RiemannianMetricComplete g →
+      (∀ x : M, metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone) →
+      ∀ {eta C q : ℝ}, eta ≤ eta₀ →
+      (∀ x : M, q < metricScalarAt g x →
+        Nonempty (SpatialNeck g eta x) ∨
+          (∃ w : M, Nonempty (SpatialNeck g eta w) ∧
+            metricScalarAt g x ≤ C * metricScalarAt g w) ∨
+          ∀ y : M, metricScalarAt g y ≤ C * metricScalarAt g x) →
+      ∃ C' : ℝ, ∀ x : M, metricScalarAt g x ≤ C' := by
+  obtain ⟨eta₀, heta₀, hneck⟩ := exists_spatialNeck_scalar_upper_bound.{v}
+  refine ⟨eta₀, heta₀, ?_⟩
+  intro M _ _ _ _ _ _ g hg hcone eta C q heta halt
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hsec : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g :=
+    (DifferentialGeometry.Geometry.hasNonnegativeSectionalCurvature_iff g).mpr fun x v w =>
+      (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
+        g x hdim).mp (hcone x) v w
+  obtain ⟨Cn, hCn⟩ := hneck M g hg hsec
+  by_cases hglob : ∃ x : M, q < metricScalarAt g x ∧
+      ∀ y : M, metricScalarAt g y ≤ C * metricScalarAt g x
+  · obtain ⟨x, -, hx⟩ := hglob
+    exact ⟨C * metricScalarAt g x, hx⟩
+  push Not at hglob
+  refine ⟨max q (max Cn (max C 0 * max Cn 0)), fun x => ?_⟩
+  by_cases hx : metricScalarAt g x ≤ q
+  · exact hx.trans (le_max_left _ _)
+  have hxq := lt_of_not_ge hx
+  rcases halt x hxq with hnk | ⟨w, hnk, hw⟩ | hall
+  · obtain ⟨nk⟩ := hnk
+    exact (hCn x eta heta nk).trans ((le_max_left _ _).trans (le_max_right _ _))
+  · obtain ⟨nk⟩ := hnk
+    have hRw := hCn w eta heta nk
+    have hRw0 : 0 ≤ metricScalarAt g w :=
+      metricScalarAt_nonnegative_of_curvatureOperator_nonnegative g w (hcone w)
+    have h1 : C * metricScalarAt g w ≤ max C 0 * max Cn 0 :=
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) hRw0).trans
+        (mul_le_mul_of_nonneg_left (hRw.trans (le_max_left _ _)) (le_max_right _ _))
+    exact hw.trans (h1.trans ((le_max_right _ _).trans (le_max_right _ _)))
+  · obtain ⟨y, hy⟩ := hglob x hxq
+    exact absurd (hall y) (not_le.mpr hy)
+
+end Geometry.Neck
 
 end DifferentialGeometry

@@ -21892,6 +21892,7 @@ public import DifferentialGeometry.Geometry.Neck.SeparatingChainAnnulus
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainGeometry
 public import DifferentialGeometry.Geometry.Neck.SeparatingChainGraphs
+public import DifferentialGeometry.Geometry.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Neck.SignedCollarGraph
 public import DifferentialGeometry.Geometry.Neck.SingleChartRegularData
 public import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
@@ -21963,6 +21964,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckSideDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTransport
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckVolumeDeficit
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckWitnessExistence
 public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Geometry.Neck.SpatialOscillation
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap

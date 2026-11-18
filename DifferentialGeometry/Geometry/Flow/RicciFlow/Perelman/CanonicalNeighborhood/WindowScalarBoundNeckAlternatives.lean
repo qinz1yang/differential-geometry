@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialScalarBound
+public import DifferentialGeometry.Geometry.Neck.ScalarBounds
+public import DifferentialGeometry.Geometry.Neck.SeparatingSphere
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
