@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -18,7 +19,6 @@ namespace Spectral
 
 open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor
 open DifferentialGeometry.Tensor0SBundle
 

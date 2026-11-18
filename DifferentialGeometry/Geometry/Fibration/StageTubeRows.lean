@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
 public import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 
 @[expose] public section
 

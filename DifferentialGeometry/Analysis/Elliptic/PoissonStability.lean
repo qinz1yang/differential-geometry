@@ -58,6 +58,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
 
 @[expose] public section
 

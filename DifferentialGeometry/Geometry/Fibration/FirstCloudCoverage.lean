@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
+public import DifferentialGeometry.Geometry.Fibration.CircleGram
 
 @[expose] public section
 

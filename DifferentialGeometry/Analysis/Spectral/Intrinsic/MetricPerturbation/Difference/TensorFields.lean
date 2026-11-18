@@ -22,7 +22,6 @@ namespace Spectral
 
 open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor
 open DifferentialGeometry.Tensor0SBundle
 

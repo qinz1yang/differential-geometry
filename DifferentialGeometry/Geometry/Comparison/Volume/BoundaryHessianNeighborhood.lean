@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHessian
 public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Coordinates
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 

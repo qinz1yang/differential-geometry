@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearB
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
 public import DifferentialGeometry.Geometry.Operator.Tensor.NormBridge
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
 
 @[expose] public section
 

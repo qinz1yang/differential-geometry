@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 
 @[expose] public section
 

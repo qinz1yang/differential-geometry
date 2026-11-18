@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.Extensionality
 public import DifferentialGeometry.Geometry.Operator.Curvature.RiemannCoefficientDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.MultilinearIdentities
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.CoefficientFields
 
 @[expose] public section
 
