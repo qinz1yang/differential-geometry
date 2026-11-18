@@ -974,7 +974,7 @@ private theorem fibreExcisionBoundaryCollar_zero (t : Torus) :
     (by change (0 : ℝ) < 1; norm_num)
   change φ (ULift.up (t.1 : ℂ), t.2) =
     fibreExcisionBoundaryInclusion C φ hφ (fibreExcisionBoundaryCollar C φ hφ (t, halfZero))
-  simpa only [halfZero, halfPoint_val_zero, zero_div, add_zero, one_smul] using he.symm
+  simpa only [halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, zero_div, add_zero, one_smul] using he.symm
 
 private theorem fibreExcisionBoundaryInclusion_boundary :
     fibreExcisionBoundaryInclusion C φ hφ ''

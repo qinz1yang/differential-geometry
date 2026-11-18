@@ -37,14 +37,14 @@ theorem stageCusp_ne_collar (x y : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ c
   rcases le_total 0 s with hs0 | hs0
   · rw [stageCollar_pos D ht ⟨c', q'⟩ t'' s hs0 (by linarith)] at h
     have hpd' := stageCusp_mem_domain D ⟨c', q'⟩ (p := (t'', halfSpacePoint s hs0))
-      (by change (halfSpacePoint s hs0).val 0 < 100; rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero]; linarith)
+      (by change (halfSpacePoint s hs0).val 0 < 100; rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero]; linarith)
     by_cases hc : c = c'
     · subst hc
       have heq : (⟨_, hpd⟩ : cores.domain c t) = ⟨_, hpd'⟩ :=
         (cores.embedding c t ht).isEmbedding.injective (a₁ := ⟨_, hpd⟩) (a₂ := ⟨_, hpd'⟩) h
       have h2 := (HyperbolicTruncation.cuspMap_eq (D.truncation c) (congrArg Subtype.val heq)).2
       have h3 : p.2.val 0 = (halfSpacePoint s hs0).val 0 := congrArg (fun z : CuspHalfSpace => z.2.val 0) h2
-      rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero] at h3
+      rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero] at h3
       linarith
     · exact Set.disjoint_left.mp (cores.disjoint t ht hc) ⟨_, hpd, rfl⟩ ⟨_, hpd', h.symm⟩
   · rw [stageCollar_apply D ht ⟨c', q'⟩ _ hsrc] at h

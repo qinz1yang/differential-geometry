@@ -208,7 +208,7 @@ def collarMap (y : Torus × EuclideanHalfSpace 1) : T.pieceSet :=
   ⟨T.seamMap (y.1, -y.2.val 0), by
     change T.height _ ≤ 0
     rw [height_seamMap]
-    exact seamClamp_neg_nonpos y.2.2⟩
+    exact DifferentialGeometry.Topology.ThreeManifold.seamClamp_neg_nonpos y.2.2⟩
 
 def collarInv (w : T.pieceSet) : Torus × EuclideanHalfSpace 1 :=
   ((T.seamInv w.val).1, halfSpacePoint (-T.height w.val) (neg_nonneg.mpr w.2))
@@ -238,7 +238,7 @@ def collar :
   right_inv' w hw := by
     apply Subtype.ext
     change T.seamMap ((T.seamInv w.val).1, -(halfSpacePoint (-T.height w.val) _).val 0) = w.val
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero, neg_neg]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, neg_neg]
     have hw' : -1 < T.height w.val := hw
     exact T.seamMap_seamInv ⟨hw', by linarith [show T.height w.val ≤ 0 from w.2]⟩
   open_source := isOpen_lt

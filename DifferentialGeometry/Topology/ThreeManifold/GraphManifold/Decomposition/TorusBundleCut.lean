@@ -214,7 +214,7 @@ theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [Connect
     obtain ⟨h1, h2⟩ := polar_outerCollar.{u} (hmem t hs hs1)
     rw [hmap]
     change Ψ ((pol _).1, ((pol _).2 : ℝ)) = d (t, s)
-    rw [h1, h2, hd, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero]
+    rw [h1, h2, hd, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero]
     congr 2
     ring
   have hfold_true (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
@@ -222,7 +222,7 @@ theorem exists_selfSeam_cutData_of_torusBundle (W : CompactCarrier.{u}) [Connect
     obtain ⟨h1, h2⟩ := polar_innerCollar.{u} (p := (φ.symm t, halfSpacePoint s hs)) (hmem _ hs hs1)
     rw [hmap, twistedInnerCollar_apply]
     change Ψ ((pol _).1, ((pol _).2 : ℝ)) = d (t, -s)
-    rw [h1, h2, hd, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero, show (1 : ℝ) - s / 10 = -(s / 10) + 1 by ring, hper,
+    rw [h1, h2, hd, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, show (1 : ℝ) - s / 10 = -(s / 10) + 1 by ring, hper,
       φ.apply_symm_apply]
     congr 2
     ring

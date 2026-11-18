@@ -555,7 +555,7 @@ theorem mobiusCollar_zero (t : Circle) :
   change (mobiusCollarFun.{u} (t, halfZero)).val.down = _
   rw [mobiusCollarFun_val (show (t, halfZero) ∈ circleCollarSource from
     show (0 : ℝ) < 1 by norm_num)]
-  norm_num [halfZero, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_val_zero]
+  norm_num [halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero]
 
 theorem mobiusSet_boundary_eq : (𝓡∂ 2).boundary mobiusSet.{u} =
     range fun t => mobiusCollar.{u} (t, halfZero) := by

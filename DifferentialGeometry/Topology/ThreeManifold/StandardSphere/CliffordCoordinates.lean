@@ -279,6 +279,9 @@ theorem neg_one_le_seamClamp (s : ℝ) : -1 ≤ seamClamp s := le_max_left _ _
 theorem seamClamp_le_one (s : ℝ) : seamClamp s ≤ 1 :=
   max_le (by norm_num) (min_le_left _ _)
 
+theorem seamClamp_neg_nonpos {s : ℝ} (hs : 0 ≤ s) : seamClamp (-s) ≤ 0 :=
+  max_le (by norm_num) ((min_le_right _ _).trans (neg_nonpos.mpr hs))
+
 def seamFirst (s : ℝ) : ℝ := √((1 + seamClamp s) / 2)
 
 def seamSecond (s : ℝ) : ℝ := √((1 - seamClamp s) / 2)

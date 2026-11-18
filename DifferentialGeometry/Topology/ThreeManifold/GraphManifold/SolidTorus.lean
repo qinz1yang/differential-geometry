@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 
 @[expose] public section
@@ -109,14 +110,11 @@ def solidTorusCarrier : CompactCarrier.{u} where
   smooth := (inferInstance : IsManifold (𝓡∂ 3) ∞ solidTorusSet.{u})
   orientation := solidTorusAtlas.orientation standardThreeSphereLift.orientation
 
-theorem seamClamp_neg_nonpos {s : ℝ} (hs : 0 ≤ s) : seamClamp (-s) ≤ 0 :=
-  max_le (by norm_num) ((min_le_right _ _).trans (neg_nonpos.mpr hs))
-
 def solidTorusCollarMap (q : Torus × EuclideanHalfSpace 1) : solidTorusSet.{u} :=
   ⟨cliffordSeamMap (q.1, -q.2.val 0), by
     change cliffordHeight _ ≤ 0
     rw [cliffordHeight_cliffordSeamMap]
-    exact seamClamp_neg_nonpos q.2.2⟩
+    exact DifferentialGeometry.Topology.ThreeManifold.seamClamp_neg_nonpos q.2.2⟩
 
 theorem solidTorusCollarMap_val (q : Torus × EuclideanHalfSpace 1) :
     (solidTorusCollarMap.{u} q).val = cliffordSeam (q.1, -q.2.val 0) := rfl
@@ -132,8 +130,6 @@ theorem halfPoint_eq_halfSpaceOneLift (s : ℝ) (hs : 0 ≤ s) :
   rw [Subsingleton.elim i 0]
   change s = max s 0
   exact (max_eq_left hs).symm
-
-theorem halfPoint_val_zero (s : ℝ) (hs : 0 ≤ s) : (halfSpacePoint s hs).val 0 = s := rfl
 
 theorem halfPoint_coord_eq (h : EuclideanHalfSpace 1) : halfSpacePoint (h.val 0) h.2 = h := by
   apply Subtype.ext
@@ -179,7 +175,7 @@ def solidTorusCollar :
     apply Subtype.ext
     change cliffordSeamMap ((unitOf (sphereFirst p.val), unitOf (sphereSecond p.val)),
       -(halfSpacePoint (-cliffordHeight p.val) _).val 0) = p.val
-    rw [halfPoint_val_zero, neg_neg]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, neg_neg]
     exact cliffordSeam.right_inv hmem
   open_source := isOpen_lt
     ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))

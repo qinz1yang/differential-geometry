@@ -693,7 +693,7 @@ theorem exists_fibreExcisionCarrier_of_tube
       obtain ⟨t, ht⟩ := hxim
       have hΓt : ι (Γ (t, halfZero)) =
           φ (ULift.up (t.1 : ℂ), t.2) := by
-        simpa only [halfZero, halfPoint_val_zero, zero_div, add_zero, one_smul]
+        simpa only [halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, zero_div, add_zero, one_smul]
           using hΓ (t, halfZero) (hzero t)
       have hxΓ : x = Γ (t, halfZero) := by
         apply hι.isEmbedding.injective

@@ -17,20 +17,6 @@ open Set DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry
 open scoped Topology ContinuousMap unitInterval
 universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-section GroupGeneration
-variable {G H : Type*} [Group G] [Group H]
-
-theorem closure_image_eq_top_of_surjective (f : G →* H) (hf : Function.Surjective f)
-    (s : Set G) (hs : Subgroup.closure s = ⊤) : Subgroup.closure (f '' s) = ⊤ := by
-  rw [← MonoidHom.map_closure, hs, Subgroup.map_top_of_surjective f hf]
-
-theorem closure_product_circle_generators (x : Fin 3 → G) (z : H)
-    (hx : Subgroup.closure (Set.range x) = ⊤) (hz : ∀ a : H, ∃ n : ℤ, z ^ n = a) :
-    Subgroup.closure (Set.range (fun j => (x j, (1 : H))) ∪ {(1, z)}) = ⊤ :=
-  DifferentialGeometry.Topology.Algebra.Group.closure_range_prod_of_closure_range_of_zpowers_eq_top
-    x z hx hz
-
-end GroupGeneration
 
 theorem torusSection_circleLoop :
     torusCoordinates.symm (Multiplicative.ofAdd ![1, 0]) =
@@ -154,7 +140,7 @@ theorem closure_baseSlice_turnLoop (b : P.base.surface.Carrier)
       (1, FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1))) :=
     P.fundamentalGroupEquiv_turnLoop b
   rw [hs, ht]
-  exact closure_product_circle_generators x _ hx circleTurnLoop_generates
+  exact DifferentialGeometry.Topology.Algebra.Group.closure_range_prod_of_closure_range_of_zpowers_eq_top x _ hx circleTurnLoop_generates
 
 end ProductFibredPiece
 
@@ -253,7 +239,7 @@ theorem closure_baseSlice_fibreClass_of_closed_three_cones (hclosed : d.ports = 
       FundamentalGroup.map (B.productToCarrier.comp B.product.closedTriangleBaseSlice) b (x j)) ∪
         {B.fibreClass (B.product.closedTriangleBaseSlice b)}) = ⊤ := by
   let f := FundamentalGroup.map B.productToCarrier (B.product.closedTriangleBaseSlice b)
-  have hs := closure_image_eq_top_of_surjective f
+  have hs := DifferentialGeometry.Topology.Algebra.Group.closure_image_eq_top_of_surjective f
     (B.surjective_productToCarrier_of_closed_three_cones hclosed hcones _)
     _ (B.product.closure_baseSlice_turnLoop b x hx)
   rw [Set.image_union, ← Set.range_comp, Set.image_singleton] at hs

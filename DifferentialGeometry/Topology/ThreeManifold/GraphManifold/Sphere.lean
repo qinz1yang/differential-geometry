@@ -388,12 +388,12 @@ def standardThreeSphereLiftRawGraphPresentation :
   seam_positive _ t s hs hs1 := by
     change cliffordSeamMap (t, s) =
       sphereSwap (cliffordSeamMap (((cliffordMatching t), -(halfSpacePoint s hs).val 0)))
-    rw [halfPoint_val_zero, cliffordMatching_apply]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, cliffordMatching_apply]
     exact (sphereSwap_cliffordSeamMap_swap t (by linarith) hs1.le).symm
   seam_negative _ t s hs hs1 := by
     change cliffordSeamMap (t, s) =
       cliffordSeamMap (t, -(halfSpacePoint (-s) (neg_nonneg.mpr hs)).val 0)
-    rw [halfPoint_val_zero, neg_neg]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, neg_neg]
   seam_interior _ _ _ := BoundarylessManifold.isInteriorPoint
   seam_disjoint i j h := (h (Subsingleton.elim i j)).elim
   marked_collar i := i.elim0

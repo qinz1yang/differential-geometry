@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutFacts
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Topology.Manifold.Boundary
 
 @[expose] public section
 
@@ -16,23 +17,6 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-theorem cbaseDomain_congr {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] {V V' : TopologicalSpace.Opens Y} (hV : V = V')
-    {C : Set V} {C' : Set V'}
-    (hC : ∀ y (hy : y ∈ V), (⟨y, hy⟩ : V) ∈ C ↔ (⟨y, hV ▸ hy⟩ : V') ∈ C')
-    (H : ∀ c ∈ frontier C', ∃ U : TopologicalSpace.Opens V', c ∈ U ∧
-      ∃ φ : V' → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
-        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧ C' ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'}) :
-    ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens V, c ∈ U ∧
-      ∃ φ : V → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
-        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧ C ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
-  subst hV
-  have hCC : C = C' := by
-    ext ⟨y, hy⟩
-    exact hC y hy
-  subst hCC
-  exact H
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -143,7 +127,7 @@ theorem edge_cbase_domain (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       hE.2.2.2.2.2.2.2.2 (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
       (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr)
       (S.goodCut_hcpt B hT hεr Htail)
-    exact cbaseDomain_congr hV
+    exact DifferentialGeometry.Topology.boundaryChart_iff_of_open_eq hV
       (fun y hy => cut_C₂ (S := S) (B := B) (hT := hT) (hεr := hεr) (hV ▸ hy)) h.2.2
 
 theorem edgeCutFactsAt2 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)

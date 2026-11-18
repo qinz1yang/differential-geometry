@@ -378,7 +378,7 @@ def lensSpaceRawGraphPresentation :
   seam_negative _ t s hs hs1 := by
     change (lensLeftCover p q hpq).seamMap (t, s) =
       (lensLeftCover p q hpq).seamMap (t, -(halfSpacePoint (-s) (neg_nonneg.mpr hs)).val 0)
-    rw [halfPoint_val_zero, neg_neg]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero, neg_neg]
   seam_interior _ _ _ := BoundarylessManifold.isInteriorPoint
   seam_disjoint i j h := (h (Subsingleton.elim i j)).elim
   marked_collar i := i.elim0

@@ -47,7 +47,7 @@ theorem placedMap_retained (t : Fin 2) (p : Torus) {s : ℝ} (hs0 : 0 ≤ s) (hs
   rw [Diffeomorph.symm_apply_apply]
   have hqv : q.val = (ULift.up (seamRadius 1 (-s) • (p.1 : ℂ)), p.2) := by
     have := solidCollar_apply_val 1 (q := (p, halfSpacePoint s hs0)) hs1
-    simpa [halfPoint_val_zero] using this
+    simpa [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero] using this
   have hqn : ‖q.val.1.down‖ = 3 * (1 - s / 2) := by
     rw [hqv, seamRadius_one_neg]
     change ‖(3 * (1 - s / 2) : ℝ) • (p.1 : ℂ)‖ = _

@@ -171,6 +171,23 @@ theorem isSmoothEmbeddedLoop_diskBoundary_of_isEmbedding
     exact (smul_ne_zero (by positivity : (2 * Real.pi : ℝ) ≠ 0)
       (mul_ne_zero hcircle Complex.I_ne_zero)) hvec
 
+theorem boundaryChart_iff_of_open_eq {Y : Type*} [TopologicalSpace Y]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Y] {V V' : TopologicalSpace.Opens Y} (hV : V = V')
+    {C : Set V} {C' : Set V'}
+    (hC : ∀ y (hy : y ∈ V), (⟨y, hy⟩ : V) ∈ C ↔ (⟨y, hV ▸ hy⟩ : V') ∈ C')
+    (H : ∀ c ∈ frontier C', ∃ U : TopologicalSpace.Opens V', c ∈ U ∧
+      ∃ φ : V' → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
+        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧ C' ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'}) :
+    ∀ c ∈ frontier C, ∃ U : TopologicalSpace.Opens V, c ∈ U ∧
+      ∃ φ : V → ℝ, ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ φ U ∧ φ c = 0 ∧
+        mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧ C ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
+  subst hV
+  have hCC : C = C' := by
+    ext ⟨y, hy⟩
+    exact hC y hy
+  subst hCC
+  exact H
+
 end Topology
 
 end DifferentialGeometry

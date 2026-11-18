@@ -10,6 +10,11 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Topology.Algebra.Group
 
+theorem closure_image_eq_top_of_surjective {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (hf : Function.Surjective f) (s : Set G)
+    (hs : Subgroup.closure s = ⊤) : Subgroup.closure (f '' s) = ⊤ := by
+  rw [← MonoidHom.map_closure, hs, Subgroup.map_top_of_surjective f hf]
+
 theorem closure_range_prod_of_closure_range_of_zpowers_eq_top {G H : Type*} [Group G] [Group H]
     {n : ℕ} (x : Fin n → G) (z : H) (hx : Subgroup.closure (Set.range x) = ⊤)
     (hz : ∀ a : H, ∃ m : ℤ, z ^ m = a) :
