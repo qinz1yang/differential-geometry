@@ -369,7 +369,7 @@ theorem norm_add_three_halves_ge (ζ : ℂ) :
 
 theorem filledFunction_nonpos_iff (ζ : ℂ) :
     filledFunction ζ ≤ 0 ↔ ‖ζ‖ ≤ 3 ∧ 1 / 2 ≤ ‖ζ - ((-(3 / 2) : ℝ) : ℂ)‖ := by
-  have hc := norm_sub_real_bounds ζ (-(3 / 2))
+  have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ζ (-(3 / 2))
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
   have h0 := norm_nonneg ζ
   have hc0 := norm_nonneg (ζ - ((-(3 / 2) : ℝ) : ℂ))
@@ -392,7 +392,7 @@ theorem filledFunction_nonpos_iff (ζ : ℂ) :
 
 theorem filledFunction_neg_of_near {ζ : ℂ} (h : ‖ζ - ((3 / 2 : ℝ) : ℂ)‖ < 1) :
     filledFunction ζ < 0 := by
-  have hb := norm_sub_real_bounds ζ (3 / 2)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ζ (3 / 2)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
   have h2 := norm_add_three_halves_ge ζ
   have h0 := norm_nonneg ζ
@@ -408,7 +408,7 @@ theorem filledFunction_regular {ζ : ℂ} (hz : filledFunction ζ = 0) :
     fderiv ℝ filledFunction ζ ≠ 0 := by
   have hd (c : ℂ) (ρ : ℝ) : DifferentiableAt ℝ (sqDist c ρ) ζ :=
     (contDiff_sqDist c ρ).differentiable (by simp) ζ
-  have hc := norm_sub_real_bounds ζ (-(3 / 2))
+  have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ζ (-(3 / 2))
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
   have h0 := norm_nonneg ζ
   have hc0 := norm_nonneg (ζ - ((-(3 / 2) : ℝ) : ℂ))

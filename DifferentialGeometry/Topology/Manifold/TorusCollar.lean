@@ -34,4 +34,11 @@ theorem halfCollar_isBoundaryPoint_halfZero (t : Torus) :
   change (0 : ℝ) < 0 at hh
   exact lt_irrefl _ hh
 
+
+theorem finrank_halfCollarTangent (q : Torus × EuclideanHalfSpace 1) :
+    Fintype.card (Fin 3) = Module.finrank ℝ (TangentSpace halfCollarModel q) := by
+  change 3 = Module.finrank ℝ
+    ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1))
+  rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin]
+
 end DifferentialGeometry.Topology.Manifold

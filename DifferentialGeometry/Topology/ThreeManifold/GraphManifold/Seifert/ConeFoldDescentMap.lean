@@ -159,7 +159,7 @@ def filledBase : Set ℂ := {u | ‖u‖ < 3 ∧ 1 / 2 < ‖u + 3 / 2‖}
 
 theorem filledFunction_neg_iff (u : ℂ) :
     ConeFilling.filledFunction u < 0 ↔ u ∈ filledBase := by
-  have hc := norm_sub_real_bounds u (-(3 / 2))
+  have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds u (-(3 / 2))
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
   have h0 := norm_nonneg u
   have hc0 := norm_nonneg (u - ((-(3 / 2) : ℝ) : ℂ))

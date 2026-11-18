@@ -26,7 +26,7 @@ theorem closedPantsToPlane_circle (j : Fin 3) :
 
 theorem closedPants_mem_of_norm (z : ℂ) (hz : ‖z‖ = 3) : z ∈ planarModel 3 := by
   refine ⟨hz.le, fun j hj => ?_⟩
-  have h := (norm_sub_real_bounds z (planarCenter 3 j)).1
+  have h := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (planarCenter 3 j)).1
   have hc := abs_planarCenter_le 3 j
   linarith
 

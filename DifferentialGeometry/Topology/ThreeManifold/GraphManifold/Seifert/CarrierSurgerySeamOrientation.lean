@@ -135,7 +135,7 @@ theorem surgerySignedNormalReflection_map
     apply LinearMap.ext
     intro v
     rfl
-  rw [he, det_prodMap_id_neg]
+  rw [he, LinearEquiv.det_prodMap_id_neg]
   norm_num
 
 theorem surgeryHalfSignedTangent_negative (p : Torus × EuclideanHalfSpace 1) :

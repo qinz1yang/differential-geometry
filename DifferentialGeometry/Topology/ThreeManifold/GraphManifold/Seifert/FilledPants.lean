@@ -250,9 +250,9 @@ theorem filledReversing :
   have hdet : LinearMap.det ((A.trans B.symm : _ ≃ₗ[ℝ] _) :
       TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace halfCollarModel q0) < 0 := by
     let Sₗ : TangentSpace signedCollarModel y0 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := dS.toLinearMap
-    rw [det_trans_symm_eq_det A B J P Sₗ]
+    rw [LinearEquiv.det_trans_symm_eq_det A B J P Sₗ]
     · rw [show LinearMap.det P = -1 from
-        det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
+        LinearEquiv.det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
       norm_num
     · intro v
       change D (c.leftCollar q0) (L v) = Sₗ (P (J v))
@@ -277,7 +277,7 @@ theorem filledReversing :
       (c.filledCutOrientation.orientation (c.rightCollarMatched q0))
   rw [hO, hO, hOS _ _ hpt]
   let o := c.filledCarrier.orientation.orientation (c.filledFold (c.leftCollar.{u} q0))
-  have key := orientation_map_symm_eq_neg_of_det_neg (finrank_halfCollarTangent q0) A B o hdet
+  have key := Orientation.orientation_map_symm_eq_neg_of_det_neg (DifferentialGeometry.Topology.Manifold.finrank_halfCollarTangent q0) A B o hdet
   have hA' : A.symm = (D (c.leftCollar q0)).symm.trans L.symm :=
     LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = (D (c.rightCollarMatched q0)).symm.trans R.symm :=

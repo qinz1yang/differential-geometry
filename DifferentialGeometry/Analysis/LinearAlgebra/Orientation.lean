@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Orientation
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 
@@ -47,6 +48,26 @@ theorem exists_linearIsometryEquiv_det_neg :
   rw [hdet]
   norm_num
 
+
+theorem det_trans_symm_eq_det {V T W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup T]
+    [Module ℝ T] [AddCommGroup W] [Module ℝ W] (A B : V ≃ₗ[ℝ] W) (J : V ≃ₗ[ℝ] T)
+    (P : T →ₗ[ℝ] T) (S : T →ₗ[ℝ] W) (hA : ∀ v, A v = S (P (J v))) (hB : ∀ v, B v = S (J v)) :
+    LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) = LinearMap.det P := by
+  have heq : ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) =
+      ((J.symm : T ≃ₗ[ℝ] V) : T →ₗ[ℝ] V) ∘ₗ P ∘ₗ ((J.symm.symm : V ≃ₗ[ℝ] T) : V →ₗ[ℝ] T) := by
+    ext v
+    apply B.injective
+    simp only [LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
+      LinearMap.comp_apply, LinearEquiv.symm_symm]
+    rw [hA, hB, LinearEquiv.apply_symm_apply]
+  rw [heq, LinearMap.det_conj]
+
+theorem det_prodMap_id_neg (E : Type*) [AddCommGroup E] [Module ℝ E] [Module.Free ℝ E]
+    [Module.Finite ℝ E] :
+    LinearMap.det ((LinearMap.id : E →ₗ[ℝ] E).prodMap (-LinearMap.id : ℝ →ₗ[ℝ] ℝ)) = -1 := by
+  rw [LinearMap.det_prodMap, LinearMap.det_id, one_mul, ← neg_one_smul ℝ LinearMap.id,
+    LinearMap.det_smul, LinearMap.det_id, Module.finrank_self, pow_one, mul_one]
+
 end LinearEquiv
 
 namespace Orientation
@@ -81,5 +102,18 @@ theorem map_negLinearEquiv_of_odd (o : Orientation R E ι)
   apply (Orientation.map_eq_neg_iff_det_neg o _ hcard).mpr
   rw [LinearEquiv.det_neg_eq_neg_one_of_odd hodd]
   exact neg_one_lt_zero
+
+
+theorem orientation_map_symm_eq_neg_of_det_neg {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup W] [Module ℝ W] {n : ℕ} (hV : Fintype.card (Fin n) = Module.finrank ℝ V)
+    (A B : V ≃ₗ[ℝ] W) (o : Orientation ℝ W (Fin n))
+    (h : LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) < 0) :
+    Orientation.map (Fin n) A.symm o = -Orientation.map (Fin n) B.symm o := by
+  have hA : A.symm = B.symm.trans (A.trans B.symm).symm := by
+    ext w
+    simp
+  rw [hA, DifferentialGeometry.orientation_map_trans, Orientation.map_eq_neg_iff_det_neg _ _ hV,
+    LinearEquiv.det_coe_symm]
+  exact inv_lt_zero.mpr h
 
 end Orientation

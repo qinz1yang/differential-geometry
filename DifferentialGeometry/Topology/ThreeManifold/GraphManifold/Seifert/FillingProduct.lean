@@ -1364,8 +1364,8 @@ theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
 
 theorem outerCapping_exterior_holes (z : ℂ) (hz : 3 ≤ ‖z‖) :
     1 / 2 ≤ ‖z - (3 / 2 : ℂ)‖ ∧ 1 / 2 ≤ ‖z + (3 / 2 : ℂ)‖ := by
-  have hp := (norm_sub_real_bounds z (3 / 2)).1
-  have hm := (norm_sub_real_bounds z (-(3 / 2))).1
+  have hp := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (3 / 2)).1
+  have hm := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (-(3 / 2))).1
   norm_num only [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2), abs_neg,
     Complex.ofReal_div, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_neg_eq_add] at hp hm
   constructor <;> linarith
@@ -1442,7 +1442,7 @@ theorem outerCappingFunction_smooth : ContDiff ℝ ∞ outerCappingFunction :=
 
 theorem outerCappingFunction_nonpos_iff (z : ℂ) :
     outerCappingFunction z ≤ 0 ↔ z ∈ outerCappingRing := by
-  have hb := norm_sub_real_bounds z (-12 / 35)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (-12 / 35)
   norm_num at hb
   have hz := norm_nonneg z
   have hd := norm_nonneg (z + (12 / 35 : ℂ))
@@ -1493,7 +1493,7 @@ theorem outerCappingFunction_nonpos_iff (z : ℂ) :
 
 theorem outerCappingFunction_regular {z : ℂ} (hz : outerCappingFunction z = 0) :
     fderiv ℝ outerCappingFunction z ≠ 0 := by
-  have hb := norm_sub_real_bounds z (-12 / 35)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (-12 / 35)
   norm_num at hb
   have hd (c : ℂ) (r : ℝ) : DifferentiableAt ℝ (sqDist c r) z :=
     (contDiff_sqDist c r).differentiable (by simp) z

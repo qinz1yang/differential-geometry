@@ -720,7 +720,7 @@ theorem far_of_mem_target {j : Fin 3} (hj : j ≠ 1) {x : productSet.{u} 3}
     (hx : x ∈ (productCollar 3 (Or.inr rfl) j).target) :
     5 / 4 < ‖x.val.1.down - ((3 / 2 : ℝ) : ℂ)‖ := by
   change planarSign j * (‖x.val.1.down - planarCenter 3 j‖ - planarRadius j) < 1 / 4 at hx
-  have hb := norm_sub_real_bounds x.val.1.down (3 / 2)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds x.val.1.down (3 / 2)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
   have h2 := norm_add_three_halves_ge x.val.1.down
   rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl

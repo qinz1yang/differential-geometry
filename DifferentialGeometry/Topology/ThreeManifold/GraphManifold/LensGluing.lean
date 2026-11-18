@@ -161,9 +161,9 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
   have hdet : LinearMap.det ((A.trans B.symm : _ ≃ₗ[ℝ] _) :
       TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace halfCollarModel q0) < 0 := by
     let Sₗ : TangentSpace signedCollarModel y0 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := dS.toLinearMap
-    rw [det_trans_symm_eq_det A B J P Sₗ]
+    rw [LinearEquiv.det_trans_symm_eq_det A B J P Sₗ]
     · rw [show LinearMap.det P = -1 from
-        det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
+        LinearEquiv.det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
       norm_num
     · intro v
       change D (l q0) (L v) = Sₗ (P (J v))
@@ -183,7 +183,7 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     -Orientation.map (Fin 3) R.symm (C.orientation.orientation (r' q0))
   rw [hOC, hOC, hOS _ _ hpt]
   let o := O.orientation (F (l q0))
-  have key := orientation_map_symm_eq_neg_of_det_neg (finrank_halfCollarTangent q0) A B o hdet
+  have key := Orientation.orientation_map_symm_eq_neg_of_det_neg (DifferentialGeometry.Topology.Manifold.finrank_halfCollarTangent q0) A B o hdet
   have hA' : A.symm = (D (l q0)).symm.trans L.symm := LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = (D (r' q0)).symm.trans R.symm := LinearEquiv.ext fun _ => rfl
   rw [hA', hB'] at key

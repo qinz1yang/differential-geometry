@@ -1722,8 +1722,8 @@ theorem contMDiffAt_solidNegOf {y : mobiusBundleSet.{u}}
 theorem mem_planarModel_of_two_lt {z : ℂ} (hz : ‖z‖ ≤ 3) (h2 : 2 < ‖z‖) :
     z ∈ planarModel 3 := by
   rw [mem_planarModel_three]
-  have b1 := (norm_sub_real_bounds z (3 / 2)).1
-  have b2 := (norm_sub_real_bounds z (-(3 / 2))).1
+  have b1 := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (3 / 2)).1
+  have b2 := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (-(3 / 2))).1
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at b1
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at b2
   exact ⟨hz, by linarith, by linarith⟩
@@ -1806,7 +1806,7 @@ theorem norm_planarCircleMap_hole_le (j : Fin 3) (hj : j ≠ 0) (t : Circle) :
     · simp [planarCenter]
       norm_num
   have hr : planarRadius j = 1 / 2 := planarRadius_hole (fun h0 => hj (Fin.ext h0))
-  have hb := (norm_sub_real_bounds (planarCircleMap 3 j t) (planarCenter 3 j)).1
+  have hb := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds (planarCircleMap 3 j t) (planarCenter 3 j)).1
   rw [h, hc, hr] at hb
   linarith
 
@@ -2246,9 +2246,9 @@ theorem mobiusReversing (i : Fin 2) :
   have hdet : LinearMap.det ((A.trans B.symm : _ ≃ₗ[ℝ] _) :
       TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace halfCollarModel q0) < 0 := by
     let Sₗ : TangentSpace signedCollarModel y0 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := dS.toLinearMap
-    rw [det_trans_symm_eq_det A B J P Sₗ]
+    rw [LinearEquiv.det_trans_symm_eq_det A B J P Sₗ]
     · rw [show LinearMap.det P = -1 from
-        det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
+        LinearEquiv.det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
       norm_num
     · intro v
       change D (mobiusLeftCollar i q0) (L v) = Sₗ (P (J v))
@@ -2273,7 +2273,7 @@ theorem mobiusReversing (i : Fin 2) :
       (mobiusCutOrientation.orientation (mobiusRightCollarMatched i q0))
   rw [hO, hO, hOS _ _ hpt]
   let o := mobiusBundleCarrier.{u}.orientation.orientation (mobiusFold (mobiusLeftCollar.{u} i q0))
-  have key := orientation_map_symm_eq_neg_of_det_neg (finrank_halfCollarTangent q0) A B o hdet
+  have key := Orientation.orientation_map_symm_eq_neg_of_det_neg (DifferentialGeometry.Topology.Manifold.finrank_halfCollarTangent q0) A B o hdet
   have hA' : A.symm = (D (mobiusLeftCollar i q0)).symm.trans L.symm :=
     LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = (D (mobiusRightCollarMatched i q0)).symm.trans R.symm :=

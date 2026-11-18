@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
@@ -56,37 +58,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
-
-theorem orientation_map_symm_eq_neg_of_det_neg {V W : Type*} [AddCommGroup V] [Module ℝ V]
-    [AddCommGroup W] [Module ℝ W] {n : ℕ} (hV : Fintype.card (Fin n) = Module.finrank ℝ V)
-    (A B : V ≃ₗ[ℝ] W) (o : Orientation ℝ W (Fin n))
-    (h : LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) < 0) :
-    Orientation.map (Fin n) A.symm o = -Orientation.map (Fin n) B.symm o := by
-  have hA : A.symm = B.symm.trans (A.trans B.symm).symm := by
-    ext w
-    simp
-  rw [hA, DifferentialGeometry.orientation_map_trans, Orientation.map_eq_neg_iff_det_neg _ _ hV,
-    LinearEquiv.det_coe_symm]
-  exact inv_lt_zero.mpr h
-
-theorem det_trans_symm_eq_det {V T W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup T]
-    [Module ℝ T] [AddCommGroup W] [Module ℝ W] (A B : V ≃ₗ[ℝ] W) (J : V ≃ₗ[ℝ] T)
-    (P : T →ₗ[ℝ] T) (S : T →ₗ[ℝ] W) (hA : ∀ v, A v = S (P (J v))) (hB : ∀ v, B v = S (J v)) :
-    LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) = LinearMap.det P := by
-  have heq : ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) =
-      ((J.symm : T ≃ₗ[ℝ] V) : T →ₗ[ℝ] V) ∘ₗ P ∘ₗ ((J.symm.symm : V ≃ₗ[ℝ] T) : V →ₗ[ℝ] T) := by
-    ext v
-    apply B.injective
-    simp only [LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
-      LinearMap.comp_apply, LinearEquiv.symm_symm]
-    rw [hA, hB, LinearEquiv.apply_symm_apply]
-  rw [heq, LinearMap.det_conj]
-
-theorem det_prodMap_id_neg (E : Type*) [AddCommGroup E] [Module ℝ E] [Module.Free ℝ E]
-    [Module.Finite ℝ E] :
-    LinearMap.det ((LinearMap.id : E →ₗ[ℝ] E).prodMap (-LinearMap.id : ℝ →ₗ[ℝ] ℝ)) = -1 := by
-  rw [LinearMap.det_prodMap, LinearMap.det_id, one_mul, ← neg_one_smul ℝ LinearMap.id,
-    LinearMap.det_smul, LinearMap.det_id, Module.finrank_self, pow_one, mul_one]
 
 def seamReflection (y : Torus × ℝ) : Torus × ℝ := (y.1, -y.2)
 
@@ -215,12 +186,6 @@ theorem cliffordFold_cliffordRightCollarSwapped_eventuallyEq (t : Torus) :
   rw [cliffordMatching_apply]
   exact sphereSwap_cliffordSeamMap_swap q.1 (by linarith) hq'.le
 
-theorem finrank_halfCollarTangent (q : Torus × EuclideanHalfSpace 1) :
-    Fintype.card (Fin 3) = Module.finrank ℝ (TangentSpace halfCollarModel q) := by
-  change 3 = Module.finrank ℝ
-    ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1))
-  rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin]
-
 theorem halfCollarHeight_mem_cliffordSeam_source (t : Torus) :
     halfCollarHeight (t, halfZero) ∈ cliffordSeam.{u}.source := by
   change -1 < halfZero.val 0 ∧ halfZero.val 0 < 1
@@ -321,11 +286,11 @@ private theorem orientation_pullback_reflection {V T W : Type*}
   have hdet : LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) < 0 := by
     calc
       LinearMap.det ((A.trans B.symm : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V) = LinearMap.det P :=
-        det_trans_symm_eq_det A B J P S.toLinearMap hA hB
+        LinearEquiv.det_trans_symm_eq_det A B J P S.toLinearMap hA hB
       _ < 0 := hP
   have hA' : A.symm = D₁.symm.trans L.symm := LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = D₂.symm.trans R.symm := LinearEquiv.ext fun _ => rfl
-  have key := orientation_map_symm_eq_neg_of_det_neg hV A B o hdet
+  have key := Orientation.orientation_map_symm_eq_neg_of_det_neg hV A B o hdet
   rw [hA', hB', DifferentialGeometry.orientation_map_trans,
     DifferentialGeometry.orientation_map_trans] at key
   exact key
@@ -414,7 +379,7 @@ theorem cliffordReversing :
     have hRP : ∀ v : TangentSpace halfCollarModel q0,
         D (cliffordRightCollarSwapped q0) (R v) = dS (j v) := hright
     have hPdet : LinearMap.det P = -1 :=
-      det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))
+      LinearEquiv.det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))
     have hP : LinearMap.det P < 0 := hPdet.trans_lt (by norm_num)
     let o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
       standardThreeSphereLift.{u}.orientation.orientation (cliffordFold (cliffordLeftCollar q0))
@@ -432,7 +397,7 @@ theorem cliffordReversing :
       orientation_pullback_reflection
         (V := TangentSpace halfCollarModel q0) (T := TangentSpace signedCollarModel y0)
         (W := EuclideanSpace ℝ (Fin 3)) (n := 3)
-        (finrank_halfCollarTangent q0) L R (D (cliffordLeftCollar q0))
+        (DifferentialGeometry.Topology.Manifold.finrank_halfCollarTangent q0) L R (D (cliffordLeftCollar q0))
         (D (cliffordRightCollarSwapped q0)) dS P j o hLP hRP hP
     have result :
         Orientation.map (Fin 3) L.symm

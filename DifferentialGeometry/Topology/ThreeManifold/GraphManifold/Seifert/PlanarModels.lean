@@ -207,12 +207,6 @@ theorem contDiff_planarFunction (k : ℕ) : ContDiff ℝ ∞ (planarFunction k) 
   · exact (contDiff_sqDist _ _).mul (contDiff_sqDist _ _)
   · exact (contDiff_sqDist _ _).mul ((contDiff_sqDist _ _).mul (contDiff_sqDist _ _))
 
-theorem norm_sub_real_bounds (z : ℂ) (c : ℝ) : ‖z‖ - |c| ≤ ‖z - c‖ ∧ ‖z - c‖ ≤ ‖z‖ + |c| := by
-  have h1 := norm_sub_norm_le z (c : ℂ)
-  have h2 := norm_sub_le z (c : ℂ)
-  rw [Complex.norm_real, Real.norm_eq_abs] at h1 h2
-  exact ⟨h1, h2⟩
-
 theorem three_le_norm_sub_add_norm_sub (z : ℂ) :
     3 ≤ ‖z - ((3 / 2 : ℝ) : ℂ)‖ + ‖z - ((-(3 / 2) : ℝ) : ℂ)‖ := by
   have h := norm_sub_le (z - ((-(3 / 2) : ℝ) : ℂ)) (z - ((3 / 2 : ℝ) : ℂ))
@@ -259,8 +253,8 @@ theorem planarFunction_nonpos_iff {k : ℕ} (hk : k = 2 ∨ k = 3) (z : ℂ) :
       exact mul_nonpos_iff.mpr
         (Or.inr ⟨by nlinarith only [h0, h1], by nlinarith only [h0, h2]⟩)
   · rw [mem_planarModel_three, planarFunction_three]
-    have hb := norm_sub_real_bounds z (3 / 2)
-    have hc := norm_sub_real_bounds z (-(3 / 2))
+    have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (3 / 2)
+    have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (-(3 / 2))
     have h3 := three_le_norm_sub_add_norm_sub z
     rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
     rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
@@ -339,8 +333,8 @@ theorem planarFunction_regular (k : ℕ) {z : ℂ} (hz : planarFunction k z = 0)
       funext w
       simp [planarFunction, hk]
     rw [he] at hz ⊢
-    have hb := norm_sub_real_bounds z (3 / 2)
-    have hc := norm_sub_real_bounds z (-(3 / 2))
+    have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (3 / 2)
+    have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (-(3 / 2))
     have h3' := three_le_norm_sub_add_norm_sub z
     rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
     rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
@@ -379,7 +373,7 @@ theorem outer_mem_planarModel (k : ℕ) (t : Circle) : (3 : ℝ) • (t : ℂ) �
   have hn : ‖(3 : ℝ) • (t : ℂ)‖ = 3 := by
     rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg (by norm_num)]
   refine ⟨hn.le, fun j _ => ?_⟩
-  have h1 := (norm_sub_real_bounds ((3 : ℝ) • (t : ℂ)) (planarCenter k j)).1
+  have h1 := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ((3 : ℝ) • (t : ℂ)) (planarCenter k j)).1
   have := abs_planarCenter_le k j
   linarith
 
@@ -640,12 +634,12 @@ theorem planarCollarFormula_mem {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k) (t 
   set p := planarCollarFormula k j ((t : ℂ), s)
   have hn := norm_planarCollarFormula_sub j t hs0 hs1
   have hcj := abs_planarCenter_le k j
-  have hb := norm_sub_real_bounds p (planarCenter k j)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds p (planarCenter k j)
   by_cases hj : j.val = 0
   · simp only [planarSign, planarRadius, hj, ↓reduceIte] at hn
     rw [planarCenter_zero hj, Complex.ofReal_zero, sub_zero] at hn
     refine ⟨by linarith only [hn, hs0], fun j' hj' => ?_⟩
-    have hbound := (norm_sub_real_bounds p (planarCenter k j')).1
+    have hbound := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds p (planarCenter k j')).1
     have hcenter := abs_planarCenter_le k j'
     linarith only [hn, hs1, hbound, hcenter]
   · simp only [planarSign, planarRadius, hj, ↓reduceIte, one_mul] at hn
@@ -825,7 +819,7 @@ theorem planarCollar_disjoint {k : ℕ} (hk : k = 2 ∨ k = 3) :
     intro a b ha hb h1 h2
     simp only [planarSign, planarRadius, ha, hb, ↓reduceIte, planarCenter_zero ha,
       Complex.ofReal_zero, sub_zero, one_mul] at h1 h2
-    have := (norm_sub_real_bounds z (planarCenter k b)).1
+    have := (DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds z (planarCenter k b)).1
     have := abs_planarCenter_le k b
     linarith
   by_cases hi' : i.val = 0
