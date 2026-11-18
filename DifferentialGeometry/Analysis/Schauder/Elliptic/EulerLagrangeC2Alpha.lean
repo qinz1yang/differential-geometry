@@ -38,7 +38,6 @@ namespace DifferentialGeometry.Analysis.Schauder
 
 private theorem isLocallyHolderCk_succ_iff_curry : ∀ (n : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (m : ℕ) (α : ℝ) (f : EuclideanSpace ℝ (Fin n) → E) (U : Set (EuclideanSpace ℝ (Fin n))), IsOpen U → ((ContDiffOn ℝ (m + 1 : ℕ) f U ∧ ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ (m + 1) f x - iteratedFDeriv ℝ (m + 1) f y‖ ≤ C * ‖x - y‖ ^ α) ↔ (ContDiffOn ℝ 1 f U ∧ ContDiffOn ℝ m (fderiv ℝ f) U ∧ ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ m (fderiv ℝ f) x - iteratedFDeriv ℝ m (fderiv ℝ f) y‖ ≤ C * ‖x - y‖ ^ α)) := by
   intro n E _ _ m α f U hU
-
   have hnorm : ∀ x y : EuclideanSpace ℝ (Fin n),
       ‖iteratedFDeriv ℝ (m + 1) f x - iteratedFDeriv ℝ (m + 1) f y‖ =
         ‖iteratedFDeriv ℝ m (fderiv ℝ f) x - iteratedFDeriv ℝ m (fderiv ℝ f) y‖ := by
@@ -52,7 +51,6 @@ private theorem isLocallyHolderCk_succ_iff_curry : ∀ (n : ℕ) (E : Type) [Nor
       ‖iteratedFDeriv ℝ m (fderiv ℝ f) x - iteratedFDeriv ℝ m (fderiv ℝ f) y‖ ≤
         C * ‖x - y‖ ^ α) := by
     simp only [hnorm]
-
   have hsucc := contDiffOn_succ_iff_fderiv_of_isOpen (𝕜 := ℝ) (f := f) (n := (m : WithTop ℕ∞)) hU
   have hreg : ContDiffOn ℝ (m + 1 : ℕ) f U ↔
       ContDiffOn ℝ 1 f U ∧ ContDiffOn ℝ m (fderiv ℝ f) U := by
@@ -78,7 +76,6 @@ private theorem contDiffOn_clm_iff_columns : ∀ (n : ℕ) (E : Type) [NormedAdd
     exact ContDiffOn.sum fun k _ => (ι k).contDiff.comp_contDiffOn (hk k)
 
 private theorem hessian_bounded_and_lipschitzOn_ball : ∀ (n ℓ : ℕ) (Ψ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) → ℝ), ContDiff ℝ 3 Ψ → ∀ ε : ℝ, ∃ MB LB : ℝ, 0 ≤ MB ∧ 0 ≤ LB ∧ (∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ‖P‖ ≤ ε → ∀ Q Q' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |fderiv ℝ (fderiv ℝ Ψ) P Q Q'| ≤ MB * ‖Q‖ * ‖Q'‖) ∧ ∀ P P' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ‖P‖ ≤ ε → ‖P'‖ ≤ ε → ∀ Q Q' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |fderiv ℝ (fderiv ℝ Ψ) P Q Q' - fderiv ℝ (fderiv ℝ Ψ) P' Q Q'| ≤ LB * ‖P - P'‖ * ‖Q‖ * ‖Q'‖ := by
-
   suffices H : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
       (Ψ : X → ℝ), ContDiff ℝ 3 Ψ → ∀ ε : ℝ, ∃ MB LB : ℝ, 0 ≤ MB ∧ 0 ≤ LB ∧
         (∀ P : X, ‖P‖ ≤ ε → ∀ Q Q' : X, |fderiv ℝ (fderiv ℝ Ψ) P Q Q'| ≤ MB * ‖Q‖ * ‖Q'‖) ∧
@@ -110,14 +107,12 @@ private theorem hessian_bounded_and_lipschitzOn_ball : ∀ (n ℓ : ℕ) (Ψ : (
 
 private theorem averaged_hessian_legendre_and_holder : ∀ (n ℓ : ℕ) (Ψ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) → ℝ) (lam ε MB LB H α : ℝ) (S : Set (EuclideanSpace ℝ (Fin n))) (P₀ P₁ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)), ContDiff ℝ 2 Ψ → 0 ≤ LB → (∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ‖P‖ ≤ ε → ∀ Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), lam * ‖Q‖ ^ 2 ≤ fderiv ℝ (fderiv ℝ Ψ) P Q Q) → (∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ‖P‖ ≤ ε → ∀ Q Q' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |fderiv ℝ (fderiv ℝ Ψ) P Q Q'| ≤ MB * ‖Q‖ * ‖Q'‖) → (∀ P P' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ‖P‖ ≤ ε → ‖P'‖ ≤ ε → ∀ Q Q' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |fderiv ℝ (fderiv ℝ Ψ) P Q Q' - fderiv ℝ (fderiv ℝ Ψ) P' Q Q'| ≤ LB * ‖P - P'‖ * ‖Q‖ * ‖Q'‖) → (∀ x ∈ S, ‖P₀ x‖ ≤ ε) → (∀ x ∈ S, ‖P₁ x‖ ≤ ε) → (∀ x ∈ S, ∀ y ∈ S, ‖P₀ x - P₀ y‖ ≤ H * ‖x - y‖ ^ α) → (∀ x ∈ S, ∀ y ∈ S, ‖P₁ x - P₁ y‖ ≤ H * ‖x - y‖ ^ α) → ∃ a : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ, (∀ (x : EuclideanSpace ℝ (Fin n)) (P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)), a x P Q = ∫ t in (0 : ℝ)..1, fderiv ℝ (fderiv ℝ Ψ) (P₀ x + t • (P₁ x - P₀ x)) P Q) ∧ (∀ x ∈ S, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), lam * ‖P‖ ^ 2 ≤ a x P P) ∧ (∀ x ∈ S, ∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |a x P Q| ≤ MB * ‖P‖ * ‖Q‖) ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |a x P Q - a y P Q| ≤ LB * H * ‖x - y‖ ^ α * ‖P‖ * ‖Q‖ := by
   intro n ℓ Ψ lam ε MB LB H α S P₀ P₁ hΨ hLB hLeg hMB hLip hP₀ hP₁ hH₀ hH₁
-
   have hB := (hΨ.fderiv_right (m := 1) (by norm_num)).continuous_fderiv (by norm_num)
   set B := fderiv ℝ (fderiv ℝ Ψ)
   set Pt : EuclideanSpace ℝ (Fin n) → ℝ → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) := fun x t => P₀ x + t • (P₁ x - P₀ x) with hPt
   have hint : ∀ (x : EuclideanSpace ℝ (Fin n)) (P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)),
       IntervalIntegrable (fun t : ℝ => B (Pt x t) P Q) volume 0 1 := fun x P Q =>
     Continuous.intervalIntegrable (by simp only [hPt]; fun_prop) 0 1
-
   let φ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →ₗ[ℝ] ℝ := fun x P =>
     { toFun := fun Q => ∫ t in (0 : ℝ)..1, B (Pt x t) P Q
       map_add' := fun Q Q' => by
@@ -139,7 +134,6 @@ private theorem averaged_hessian_legendre_and_holder : ∀ (n ℓ : ℕ) (Ψ : (
         change (∫ t in (0 : ℝ)..1, B (Pt x t) (c • P) Q) = c * ∫ t in (0 : ℝ)..1, B (Pt x t) P Q
         simp only [map_smul, smul_apply, smul_eq_mul]
         exact intervalIntegral.integral_const_mul c _ }
-
   have hball : ∀ x ∈ S, ∀ t ∈ Icc (0 : ℝ) 1, ‖Pt x t‖ ≤ ε := by
     intro x hx t ht
     have : Pt x t = (1 - t) • P₀ x + t • P₁ x := by simp only [hPt]; module
@@ -155,7 +149,6 @@ private theorem averaged_hessian_legendre_and_holder : ∀ (n ℓ : ℕ) (Ψ : (
           · exact ht.1
           · exact hP₁ x hx
       _ = ε := by ring
-
   refine ⟨fun x => LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))
     (F' := (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (ψ x), ?_, ?_, ?_, ?_⟩
   · intro x P Q
@@ -492,7 +485,6 @@ private theorem diff_quot_eulerLagrange_weak_eq : ∀ (n ℓ : ℕ) (Ψ : (Eucli
       congr 1; funext x; simp [hR2, hR3, inner_sub_left]
     rw [this, integral_sub hR2i hR3i]
     ring
-
   set I : EuclideanSpace ℝ (Fin n) → ℝ := fun x => ∫ t in (0 : ℝ)..1, fderiv ℝ (fderiv ℝ Ψ)
     (fderiv ℝ u x + t • (fderiv ℝ u (x + d • e) - fderiv ℝ u x))
     (d⁻¹ • (fderiv ℝ u (x + d • e) - fderiv ℝ u x)) (fderiv ℝ ζ x) with hI
@@ -987,7 +979,6 @@ theorem contDiff_one_holder_fderiv_of_diff_quot_bound : ∀ (n ℓ : ℕ) (α : 
         simpa [Real.dist_eq] using hd
       exact nhdsWithin_le_nhds this
     exact h1.and h2
-
   exact contDiffOn_one_holder_of_tendstoUniformlyOn n ℓ ℝ (𝓝[≠] (0 : ℝ)) inferInstance
     (fun d y => d⁻¹ • (f (y + d • e) - f y)) (fun x => fderiv ℝ f x e) x₀ ρ α M hα
     (hev.mono fun d hd x hx => (hFderiv d hd.2 x hx).differentiableAt)
@@ -1062,10 +1053,8 @@ private theorem norm_iteratedFDeriv_clm_sub_column_bounds : ∀ (n : ℕ) (E : T
 
 theorem isLocallyHolderCk_succ_iff_fderiv : ∀ (n : ℕ) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (m : ℕ) (α : ℝ) (f : EuclideanSpace ℝ (Fin n) → E) (U : Set (EuclideanSpace ℝ (Fin n))), IsOpen U → (((ContDiffOn ℝ (m + 1 : ℕ) f U ∧ ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ (m + 1) f x - iteratedFDeriv ℝ (m + 1) f y‖ ≤ C * ‖x - y‖ ^ α) ↔ (ContDiffOn ℝ 1 f U ∧ ContDiffOn ℝ m (fderiv ℝ f) U ∧ ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ m (fderiv ℝ f) x - iteratedFDeriv ℝ m (fderiv ℝ f) y‖ ≤ C * ‖x - y‖ ^ α)) ∧ ((ContDiffOn ℝ (m + 1 : ℕ) f U ∧ ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ (m + 1) f x - iteratedFDeriv ℝ (m + 1) f y‖ ≤ C * ‖x - y‖ ^ α) ↔ (ContDiffOn ℝ 1 f U ∧ ∀ k : Fin n, ContDiffOn ℝ m (fun x => fderiv ℝ f x (EuclideanSpace.single k (1 : ℝ))) U ∧ ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ m (fun z => fderiv ℝ f z (EuclideanSpace.single k (1 : ℝ))) x - iteratedFDeriv ℝ m (fun z => fderiv ℝ f z (EuclideanSpace.single k (1 : ℝ))) y‖ ≤ C * ‖x - y‖ ^ α))) := by
   intro n E _ _ m α f U hU
-
   have hAB := isLocallyHolderCk_succ_iff_curry n E m α f U hU
   refine ⟨hAB, hAB.trans (and_congr_right fun _ => ?_)⟩
-
   have hcols := contDiffOn_clm_iff_columns n E m (fderiv ℝ f) U
   have hbds := norm_iteratedFDeriv_clm_sub_column_bounds n E m (fderiv ℝ f) U hU
   constructor
@@ -1196,7 +1185,6 @@ theorem eulerLagrange_isLocallyHolderC2_of_isLocallyHolderC1 : ∀ n ℓ : ℕ, 
   have hg0 : ContinuousOn g U := by
     have h0 : ContDiffOn ℝ 0 g U := by simpa using hg.1
     exact contDiffOn_zero.mp h0
-
   have hconv1 : ∀ x y : EuclideanSpace ℝ (Fin n),
       ‖iteratedFDeriv ℝ 1 u x - iteratedFDeriv ℝ 1 u y‖ = ‖fderiv ℝ u x - fderiv ℝ u y‖ := by
     intro x y
@@ -1217,10 +1205,8 @@ theorem eulerLagrange_isLocallyHolderC2_of_isLocallyHolderC1 : ∀ n ℓ : ℕ, 
     intro k
     set e : EuclideanSpace ℝ (Fin n) := EuclideanSpace.single k (1 : ℝ)
     have he : ‖e‖ = 1 := by simp [e]
-
     apply isLocallyHolderC1_of_ball_holder n ℓ α _ U hα0 hU
     intro xb hxb
-
     obtain ⟨r0, hr0, hr0U⟩ := Metric.isOpen_iff.mp hU xb hxb
     set R := r0 / 5 with hR_def
     have hR : 0 < R := by positivity
@@ -1242,7 +1228,6 @@ theorem eulerLagrange_isLocallyHolderC2_of_isLocallyHolderC1 : ∀ n ℓ : ℕ, 
       rw [← hconv0]
       exact (hC2 x hx y hy).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
-
     set M := max (max MB (LB * H1)) (max H2 (max ε 0))
     have hMB_M : MB ≤ M := le_max_of_le_left (le_max_left _ _)
     have hLB_M : LB * H1 ≤ M := le_max_of_le_left (le_max_right _ _)
@@ -1262,7 +1247,6 @@ theorem eulerLagrange_isLocallyHolderC2_of_isLocallyHolderC1 : ∀ n ℓ : ℕ, 
       calc ‖x + (t * d) • e - xb‖ = ‖(x - xb) + (t * d) • e‖ := by congr 1; abel
         _ ≤ ‖x - xb‖ + ‖(t * d) • e‖ := norm_add_le _ _
         _ ≤ 4 * R := by linarith
-
     have hd_est : ∀ d : ℝ, d ≠ 0 → |d| < R →
         (∀ x ∈ ball xb R, ‖d⁻¹ • (fderiv ℝ u (x + d • e) - fderiv ℝ u x)‖ ≤ C) ∧
         (∀ x ∈ ball xb R, ∀ y ∈ ball xb R,
@@ -1278,7 +1262,6 @@ theorem eulerLagrange_isLocallyHolderC2_of_isLocallyHolderC1 : ∀ n ℓ : ℕ, 
       have hxdK : ∀ x ∈ ball xb (2 * R), x + d • e ∈ closedBall xb (4 * R) := by
         intro x hx
         simpa using hsegK x hx 1 (by simp)
-
       obtain ⟨hw1, hwD, hwB, hwH⟩ := diff_quot_c1_holder_bounds n ℓ u U (ball xb (2 * R))
         (closedBall xb (4 * R)) e d ε H1 α hU hu1 hK0U hd0 hsegK (fun x hx => hDu x (hK0U hx))
         hH1

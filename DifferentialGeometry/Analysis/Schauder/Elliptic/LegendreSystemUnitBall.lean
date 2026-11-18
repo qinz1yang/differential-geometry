@@ -39,7 +39,6 @@ namespace DifferentialGeometry.Analysis.Schauder
 
 private theorem holder_affine_rescale_iff : ∀ (n ℓ : ℕ) (g : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (y : EuclideanSpace ℝ (Fin n)) (ρ r α c : ℝ), 0 < ρ → ((∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) r, ∀ z' ∈ ball (0 : EuclideanSpace ℝ (Fin n)) r, ‖ρ • g (y + ρ • z) - ρ • g (y + ρ • z')‖ ≤ c * ‖z - z'‖ ^ α) ↔ ∀ x ∈ ball y (ρ * r), ∀ x' ∈ ball y (ρ * r), ρ ^ (1 + α) * ‖g x - g x'‖ ≤ c * ‖x - x'‖ ^ α) := by
   intro n ℓ g y ρ r α c hρ
-
   have hρα : 0 < ρ ^ α := Real.rpow_pos_of_pos hρ α
   have hsplit : ρ ^ (1 + α) = ρ * ρ ^ α := by rw [Real.rpow_add hρ, Real.rpow_one]
   have hnorm : ∀ z z' : EuclideanSpace ℝ (Fin n), ‖(y + ρ • z) - (y + ρ • z')‖ ^ α = ρ ^ α * ‖z - z'‖ ^ α := by
@@ -154,7 +153,6 @@ private theorem holder_seminorm_improvement_step : ∀ (n ℓ : ℕ) (g : Euclid
           Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
       _ = 16 := by rw [Real.rpow_two]; norm_num
   have hH0 : 0 ≤ Q / 4 + 16 * A := by linarith
-
   have hsmall : ∀ x ∈ ball y (ρ / 2), ∀ z ∈ ball x (ρ / 8), ∀ z' ∈ ball x (ρ / 8),
       ρ ^ (1 + α) * ‖g z - g z'‖ ≤ (Q / 4 + 16 * A) * ‖z - z'‖ ^ α := by
     intro x hx z hz z' hz'
@@ -288,7 +286,6 @@ private theorem holder_bound_of_scale_improvement : ∀ (n ℓ : ℕ) (g : Eucli
       _ ≤ ‖y‖ + ‖x - y‖ := norm_add_le _ _
       _ < ‖y‖ + ρ / 2 := by linarith
       _ ≤ 1 := by linarith
-
   let T : Set ℝ := {q | q = 0 ∨ ∃ (y : EuclideanSpace ℝ (Fin n)) (ρ : ℝ) (x x' : EuclideanSpace ℝ (Fin n)), 0 < ρ ∧ ‖y‖ + ρ ≤ 1 ∧
       x ∈ ball y (ρ / 2) ∧ x' ∈ ball y (ρ / 2) ∧ x ≠ x' ∧
       q = ρ ^ (1 + α) * ‖g x - g x'‖ / ‖x - x'‖ ^ α}
@@ -345,7 +342,6 @@ private theorem holder_bound_of_scale_improvement : ∀ (n ℓ : ℕ) (g : Eucli
 
 private theorem weakDivSystem_sub_affine : ∀ (n ℓ : ℕ) (b : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Θ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (v : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (D : Set (EuclideanSpace ℝ (Fin n))) (B₀ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Θ₀ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (P₀ : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) (c : EuclideanSpace ℝ (Fin ℓ)) (s : ℝ), IsOpen D → ContinuousOn (fun p : EuclideanSpace ℝ (Fin n) × (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) × (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) => b p.1 p.2.1 p.2.2) (D ×ˢ univ) → ContinuousOn Θ D → ContDiffOn ℝ 1 v D → (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ D → ∫ x in D, b x (fderiv ℝ v x) (fderiv ℝ ζ x) = ∫ x in D, Θ x (fderiv ℝ ζ x)) → (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → ∫ x, B₀ P₀ (fderiv ℝ ζ x) = 0) → (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → ∫ x, Θ₀ (fderiv ℝ ζ x) = 0) → ContDiffOn ℝ 1 (fun x => s • (v x - c - P₀ x)) D ∧ (∀ x ∈ D, fderiv ℝ (fun x => s • (v x - c - P₀ x)) x = s • (fderiv ℝ v x - P₀)) ∧ ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ D → ∫ x in D, b x (fderiv ℝ (fun x => s • (v x - c - P₀ x)) x) (fderiv ℝ ζ x) = ∫ x in D, (s • ((Θ x - Θ₀) - (b x P₀ - B₀ P₀))) (fderiv ℝ ζ x) := by
   intro n ℓ b Θ v D B₀ Θ₀ P₀ c s hD hb hΘ hv hweak hB₀ hΘ₀
-
   have hderiv : ∀ x ∈ D,
       HasFDerivAt (fun x => s • (v x - c - P₀ x)) (s • (fderiv ℝ v x - P₀)) x := by
     intro x hx
@@ -402,7 +398,6 @@ private theorem weakDivSystem_sub_affine : ∀ (n ℓ : ℕ) (b : EuclideanSpace
 
 private theorem exists_subseq_tendstoUniformlyOn_forall : ∀ (n ℓ : ℕ) (F : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (S : ℕ → Set (EuclideanSpace ℝ (Fin n))), (∀ (m : ℕ) (ψ : ℕ → ℕ), StrictMono ψ → ∃ (χ : ℕ → ℕ) (g : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))), StrictMono χ ∧ TendstoUniformlyOn (fun j => F (ψ (χ j))) g atTop (S m)) → ∃ (φ : ℕ → ℕ) (V : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))), StrictMono φ ∧ ∀ m : ℕ, TendstoUniformlyOn (fun j => F (φ j)) V atTop (S m) := by
   intro n ℓ F S h
-
   have h' : ∀ (m : ℕ) (ψ : ℕ → ℕ), ∃ (χ : ℕ → ℕ) (g : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))),
       StrictMono χ ∧ (StrictMono ψ → TendstoUniformlyOn (fun j => F (ψ (χ j))) g atTop (S m)) := by
     intro m ψ
@@ -439,7 +434,6 @@ private theorem exists_subseq_tendstoUniformlyOn_forall : ∀ (n ℓ : ℕ) (F :
     rw [hΨs (j + 1)]
     exact hΨmono (j + 1)
       (lt_of_lt_of_le (Nat.lt_succ_self j) ((hχ (j + 1) (Ψ (j + 1))).id_le (j + 1)))
-
   have hφconv : ∀ m, TendstoUniformlyOn (fun j => F (Ψ (j + 1) j)) (g m (Ψ m)) atTop (S m) := by
     intro m
     have hτ : ∀ j, m ≤ j → Ψ (j + 1) j = Ψ (m + 1) (ρ (m + 1) (j - m) j) := by
@@ -497,22 +491,18 @@ private theorem exists_subseq_tendstoUniformlyOn_of_equiHolder : ∀ (n ℓ : �
   simpa [G, hz] using hj ⟨z, hz⟩ (mem_univ _)
 private theorem holder_and_continuous_of_tendsto : ∀ (n ℓ : ℕ) (α K : ℝ) (F : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (V : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))), 0 < α → 0 ≤ K → (∀ z, Tendsto (fun j => F j z) atTop (𝓝 (V z))) → (∀ z z' : EuclideanSpace ℝ (Fin n), ∀ᶠ j in atTop, ‖F j z - F j z'‖ ≤ K * ‖z - z'‖ ^ α) → (∀ z z' : EuclideanSpace ℝ (Fin n), ‖V z - V z'‖ ≤ K * ‖z - z'‖ ^ α) ∧ Continuous V := by
   intro n ℓ α K F V hα _ hF hFK
-
   have hV : ∀ z z' : EuclideanSpace ℝ (Fin n), ‖V z - V z'‖ ≤ K * ‖z - z'‖ ^ α := fun z z' =>
     le_of_tendsto ((hF z).sub (hF z')).norm (hFK z z')
   refine ⟨hV, continuous_iff_continuousAt.mpr fun z => ?_⟩
-
   have hpow : Tendsto (fun t : ℝ => t ^ α) (𝓝 0) (𝓝 0) := by
     simpa [Real.zero_rpow hα.ne'] using (Real.continuousAt_rpow_const 0 α (Or.inr hα.le)).tendsto
   have hK0 : Tendsto (fun z' : EuclideanSpace ℝ (Fin n) => K * ‖z' - z‖ ^ α) (𝓝 z) (𝓝 0) := by
     simpa using (hpow.comp (tendsto_norm_sub_self z)).const_mul K
-
   exact tendsto_iff_norm_sub_tendsto_zero.mpr
     (squeeze_zero (fun z' => norm_nonneg _) (fun z' => hV z' z) hK0)
 
 private theorem exists_subseq_tendstoUniformlyOn_of_compact_holder_bounds : ∀ (n ℓ : ℕ) (α K : ℝ) (f : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (R : ℕ → ℝ), 0 < α → 0 ≤ K → Tendsto R atTop atTop → (∀ k, f k 0 = 0) → (∀ k, ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ∀ z' ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ‖f k z - f k z'‖ ≤ K * ‖z - z'‖ ^ α) → ∃ (φ : ℕ → ℕ) (V : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))), StrictMono φ ∧ V 0 = 0 ∧ Continuous V ∧ (∀ z z' : EuclideanSpace ℝ (Fin n), ‖V z - V z'‖ ≤ K * ‖z - z'‖ ^ α) ∧ ∀ r : ℝ, TendstoUniformlyOn (fun j => f (φ j)) V atTop (closedBall (0 : EuclideanSpace ℝ (Fin n)) r) := by
   intro n ℓ α K f R hα hK hR hf0 hf
-
   have hkm : ∀ m : ℕ, ∃ km : ℕ, ∀ k ≥ km, (m : ℝ) < R k := fun m =>
     eventually_atTop.1 (hR.eventually_gt_atTop (m : ℝ))
   choose km hkm using hkm
@@ -526,7 +516,6 @@ private theorem exists_subseq_tendstoUniformlyOn_of_compact_holder_bounds : ∀ 
     rw [hf0, sub_zero, sub_zero] at h
     exact h.trans (mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow (norm_nonneg z) (mem_closedBall_zero_iff.1 hz) hα.le) hK)
-
   have hstep2 : ∀ (m : ℕ) (ψ : ℕ → ℕ), StrictMono ψ → ∃ (χ : ℕ → ℕ)
       (g : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))), StrictMono χ ∧
         TendstoUniformlyOn (fun j => f (ψ (χ j))) g atTop (closedBall (0 : EuclideanSpace ℝ (Fin n)) m) := by
@@ -538,7 +527,6 @@ private theorem exists_subseq_tendstoUniformlyOn_of_compact_holder_bounds : ∀ 
       (isCompact_closedBall 0 m) (fun j z hz => hbd m _ (hge j) z hz)
       (fun j z hz z' hz' => hhol m _ (hge j) z hz z' hz')
     exact ⟨fun j => km m + χ' j, G, fun a b hab => Nat.add_lt_add_left (hχ' hab) (km m), hG⟩
-
   obtain ⟨φ, V, hφ, hV⟩ := exists_subseq_tendstoUniformlyOn_forall n ℓ f
     (fun m => closedBall (0 : EuclideanSpace ℝ (Fin n)) m) hstep2
   have hVr : ∀ r : ℝ, TendstoUniformlyOn (fun j => f (φ j)) V atTop (closedBall (0 : EuclideanSpace ℝ (Fin n)) r) :=
@@ -547,7 +535,6 @@ private theorem exists_subseq_tendstoUniformlyOn_of_compact_holder_bounds : ∀ 
     (hVr ‖z‖).tendsto_at (mem_closedBall_zero_iff.2 le_rfl)
   have hV0 : V 0 = 0 :=
     tendsto_nhds_unique (hpt 0) (tendsto_const_nhds.congr fun j => (hf0 (φ j)).symm)
-
   have hev : ∀ z z' : EuclideanSpace ℝ (Fin n), ∀ᶠ j in atTop, ‖f (φ j) z - f (φ j) z'‖ ≤ K * ‖z - z'‖ ^ α := by
     intro z z'
     filter_upwards [(hR.comp hφ.tendsto_atTop).eventually_gt_atTop (max ‖z‖ ‖z'‖)] with j hj
@@ -559,7 +546,6 @@ private theorem exists_subseq_tendstoUniformlyOn_of_compact_holder_bounds : ∀ 
 
 private theorem contDiff_one_of_fderiv_tendstoUniformlyOn : ∀ (n ℓ : ℕ) (W : ℕ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (V : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (R : ℕ → ℝ), Tendsto R atTop atTop → (∀ k, ContDiffOn ℝ 1 (W k) (ball (0 : EuclideanSpace ℝ (Fin n)) (R k))) → (∀ k, W k 0 = 0) → Continuous V → (∀ r : ℝ, TendstoUniformlyOn (fun k => fderiv ℝ (W k)) V atTop (closedBall (0 : EuclideanSpace ℝ (Fin n)) r)) → ∃ W' : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 W' ∧ ∀ z, fderiv ℝ W' z = V z := by
   intro n ℓ W V R hR hW hW0 hVc hV
-
   have hstep1 : ∀ r : ℝ, ∀ᶠ k in atTop,
       (∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (r + 1), HasFDerivAt (W k) (fderiv ℝ (W k) y) y) ∧
         ContinuousOn (fderiv ℝ (W k)) (ball (0 : EuclideanSpace ℝ (Fin n)) (r + 1)) := by
@@ -569,7 +555,6 @@ private theorem contDiff_one_of_fderiv_tendstoUniformlyOn : ∀ (n ℓ : ℕ) (W
     refine ⟨fun y hy => ?_, ((hW k).continuousOn_fderiv_of_isOpen isOpen_ball le_rfl).mono hsub⟩
     exact (((hW k).differentiableOn one_ne_zero).differentiableAt
       (isOpen_ball.mem_nhds (hsub hy))).hasFDerivAt
-
   have hconv : ∀ z : EuclideanSpace ℝ (Fin n),
       Tendsto (fun k => W k z) atTop (𝓝 (∫ t in (0 : ℝ)..1, V (t • z) z)) := by
     intro z
@@ -650,7 +635,6 @@ private theorem tendsto_setIntegral_of_tendstoUniformlyOn : ∀ (n : ℕ) (K : S
   have hM : 0 ≤ (volume : Measure (EuclideanSpace ℝ (Fin n))).real K := measureReal_nonneg
   rw [Metric.tendsto_nhds]
   intro ε hε
-
   have hδ : 0 < ε / ((volume : Measure (EuclideanSpace ℝ (Fin n))).real K + 1) := div_pos hε (by linarith)
   filter_upwards [hfi, hfK, Metric.tendstoUniformlyOn_iff.1 hfg _ hδ] with k hk1 hk2 hk3
   have h4 : ∫ z in K, (f k z - g z) = ∫ z, (f k z - g z) :=
@@ -669,7 +653,6 @@ private theorem tendsto_setIntegral_of_tendstoUniformlyOn : ∀ (n : ℕ) (K : S
 
 private theorem bilinear_pairing_tendstoUniformlyOn : ∀ (n ℓ : ℕ) (α r Z N : ℝ) (A : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (ah : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Ψ : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (U : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (V Q : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (K : Set (EuclideanSpace ℝ (Fin n))) (c d : ℕ → ℝ), 0 ≤ α → Tendsto c atTop (𝓝 0) → Tendsto d atTop (𝓝 0) → TendstoUniformlyOn U V atTop K → (∀ z ∈ K, ‖z‖ ≤ r) → (∀ z ∈ K, ‖Q z‖ ≤ Z) → (∀ z ∈ K, ‖V z‖ ≤ N) → (∀ᶠ k in atTop, ∀ z ∈ K, ∀ P P' : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |ah k z P P' - A P P'| ≤ c k * (1 + ‖z‖ ^ α) * ‖P‖ * ‖P'‖) → (∀ᶠ k in atTop, ∀ z ∈ K, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |Ψ k z P| ≤ d k * ‖z‖ ^ α * ‖P‖) → TendstoUniformlyOn (fun k z => ah k z (U k z) (Q z)) (fun z => A (V z) (Q z)) atTop K ∧ TendstoUniformlyOn (fun k z => Ψ k z (Q z)) (fun _ => (0 : ℝ)) atTop K := by
   intro n ℓ α r Z N A ah Ψ U V Q K c d hα hc hd hUV hr hZ hN hah hΨ
-
   obtain ⟨R, hR0, hR⟩ : ∃ R : ℝ, 0 ≤ R ∧ ∀ z ∈ K, ‖z‖ ^ α ≤ R :=
     ⟨max r 0 ^ α, Real.rpow_nonneg (le_max_right r 0) α, fun z hz =>
       Real.rpow_le_rpow (norm_nonneg z) ((hr z hz).trans (le_max_left r 0)) hα⟩
@@ -757,7 +740,6 @@ private theorem weakDivSystem_limit_const_coeff : ∀ (n ℓ : ℕ) (α : ℝ) (
   have hDζK : ∀ z, z ∉ closedBall (0 : EuclideanSpace ℝ (Fin n)) r → fderiv ℝ ζ z = 0 := fun z hz =>
     hDζ0 z fun h => hz (hTr h)
   have hRr : ∀ᶠ k in atTop, r < R k := hR.eventually_gt_atTop r
-
   have hloc : ∀ᶠ k in atTop,
       (Integrable fun z => ah k z (U k z) (fderiv ℝ ζ z)) ∧
       (Integrable fun z => Ψ k z (fderiv ℝ ζ z)) ∧
@@ -787,7 +769,6 @@ private theorem weakDivSystem_limit_const_coeff : ∀ (n ℓ : ℕ) (α : ℝ) (
     (fun z hz => mem_closedBall_zero_iff.1 hz) (fun z _ => hZ z) hN
     (hRr.mono fun k hk z hz P P' => hah k z (closedBall_subset_ball hk hz) P P')
     (hRr.mono fun k hk z hz P => hΨ k z (closedBall_subset_ball hk hz) P)
-
   have hFlim := tendsto_setIntegral_of_tendstoUniformlyOn n
     (closedBall 0 r) (fun k z => ah k z (U k z) (fderiv ℝ ζ z))
     (fun z => A (V z) (fderiv ℝ ζ z)) hK (hloc.mono fun k hk => hk.1) hF0
@@ -804,7 +785,6 @@ private theorem weakDivSystem_limit_const_coeff : ∀ (n ℓ : ℕ) (α : ℝ) (
 private theorem exists_const_coeff_limit_of_rescaled_weakDivSystem : ∀ (n ℓ : ℕ) (α lam M K : ℝ) (W : ℕ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (ah : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Ψ : ℕ → EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (e : ℕ → EuclideanSpace ℝ (Fin n)) (R c d : ℕ → ℝ), 0 < α → 0 ≤ K → Tendsto R atTop atTop → Tendsto c atTop (𝓝 0) → Tendsto d atTop (𝓝 0) → (∀ k, ContDiffOn ℝ 1 (W k) (ball (0 : EuclideanSpace ℝ (Fin n)) (R k))) → (∀ k, W k 0 = 0) → (∀ k, fderiv ℝ (W k) 0 = 0) → (∀ k, ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ∀ z' ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ‖fderiv ℝ (W k) z - fderiv ℝ (W k) z'‖ ≤ K * ‖z - z'‖ ^ α) → (∀ k, ContinuousOn (fun p : EuclideanSpace ℝ (Fin n) × (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) × (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) => ah k p.1 p.2.1 p.2.2) (ball (0 : EuclideanSpace ℝ (Fin n)) (R k) ×ˢ univ)) → (∀ k, ContinuousOn (Ψ k) (ball (0 : EuclideanSpace ℝ (Fin n)) (R k))) → (∀ k, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), lam * ‖P‖ ^ 2 ≤ ah k 0 P P) → (∀ k, ∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |ah k 0 P Q| ≤ M * ‖P‖ * ‖Q‖) → (∀ k, ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |ah k z P Q - ah k 0 P Q| ≤ c k * ‖z‖ ^ α * ‖P‖ * ‖Q‖) → (∀ k, ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ∀ Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |Ψ k z Q| ≤ d k * ‖z‖ ^ α * ‖Q‖) → (∀ k, ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ ball (0 : EuclideanSpace ℝ (Fin n)) (R k) → ∫ z in ball (0 : EuclideanSpace ℝ (Fin n)) (R k), ah k z (fderiv ℝ (W k) z) (fderiv ℝ ζ z) = ∫ z in ball (0 : EuclideanSpace ℝ (Fin n)) (R k), Ψ k z (fderiv ℝ ζ z)) → (∀ k, ‖e k‖ ≤ 1) → (∀ᶠ k in atTop, ‖fderiv ℝ (W k) (e k)‖ = 1) → ∃ (A : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (W' : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)), (∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), lam * ‖P‖ ^ 2 ≤ A P P) ∧ (∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |A P Q| ≤ M * ‖P‖ * ‖Q‖) ∧ ContDiff ℝ 1 W' ∧ (∀ z z' : EuclideanSpace ℝ (Fin n), ‖fderiv ℝ W' z - fderiv ℝ W' z'‖ ≤ K * ‖z - z'‖ ^ α) ∧ (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → ∫ z, A (fderiv ℝ W' z) (fderiv ℝ ζ z) = 0) ∧ fderiv ℝ W' 0 = 0 ∧ ∃ e₀ : EuclideanSpace ℝ (Fin n), ‖fderiv ℝ W' e₀‖ = 1 := by
   intro n ℓ α lam M K W ah Ψ e R c d hα hK hR hc hd hW hW0 hDW0 hHol hahc hΨc hell hbd hahz hΨ
     hweak he hunit
-
   let : NormedAddCommGroup ((EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) :=
     ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (E := EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))
       (F := (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (σ₁₂ := RingHom.id ℝ)
@@ -816,7 +796,6 @@ private theorem exists_const_coeff_limit_of_rescaled_weakDivSystem : ∀ (n ℓ 
       (F := (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ)
   have : ProperSpace ((EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) :=
     FiniteDimensional.proper_real _
-
   obtain ⟨A, -, φA, hφA, hA⟩ :=
     (isCompact_closedBall (0 : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ)
       (max M 0)).tendsto_subseq (x := fun k => ah k 0) fun k => by
@@ -827,7 +806,6 @@ private theorem exists_const_coeff_limit_of_rescaled_weakDivSystem : ∀ (n ℓ 
           (mul_le_mul_of_nonneg_right (le_max_left M 0) (norm_nonneg P)) (norm_nonneg Q))
   obtain ⟨e₀, -, φe, hφe, he₀⟩ := (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin n)) 1).tendsto_subseq
     (x := fun j => e (φA j)) fun j => mem_closedBall_zero_iff.mpr (he (φA j))
-
   obtain ⟨φ₂, V, hφ₂, hV0, hVc, hVHol, hVunif⟩ :=
     exists_subseq_tendstoUniformlyOn_of_compact_holder_bounds n ℓ α K (fun j => fderiv ℝ (W (φA (φe j))))
       (fun j => R (φA (φe j))) hα hK (hR.comp (hφA.comp hφe).tendsto_atTop)
@@ -968,7 +946,6 @@ private theorem norm_fderiv_le_interpolation_holder : ∀ (n ℓ : ℕ) (w : Euc
     have hte : ‖t • e‖ = t := by rw [norm_smul, he, Real.norm_of_nonneg ht.le, mul_one]
     have hxe : x + t • e ∈ closedBall x t := by
       rw [mem_closedBall_iff_norm, add_sub_cancel_left, hte]
-
     have hmv := (convex_closedBall x t).norm_image_sub_le_of_norm_hasFDerivWithin_le' hdiff
       hbound (mem_closedBall_self ht.le) hxe
     rw [add_sub_cancel_left, hte, map_smul] at hmv
@@ -1112,7 +1089,6 @@ private theorem exists_ball_cutoff_fderiv_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (
   set ψ : ℝ → ℝ := fun s => Real.smoothTransition ((3 - s) / 2) with hψ
   have hψc : ContDiff ℝ 1 ψ :=
     (Real.smoothTransition.contDiff (n := 1)).comp ((contDiff_const.sub contDiff_id).div_const _)
-
   have hψ'c : Continuous (deriv ψ) := hψc.continuous_deriv le_rfl
   have hψ'0 : ∀ s, s ∉ Icc (1 : ℝ) 3 → deriv ψ s = 0 := by
     intro s hs
@@ -1174,7 +1150,6 @@ private theorem exists_ball_cutoff_fderiv_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (
   · exact (isCompact_closedBall y (7 / 4 * ρ)).of_isClosed_subset (isClosed_tsupport _) htsupp
   · refine htsupp.trans (closedBall_subset_ball ?_)
     linarith
-
   · intro x
     set s := ‖x - y‖ ^ 2 / ρ ^ 2 with hs
     have hf : HasFDerivAt (fun x : EuclideanSpace ℝ (Fin n) => ‖x - y‖ ^ 2 / ρ ^ 2)
@@ -1216,7 +1191,6 @@ private theorem exists_ball_cutoff_fderiv_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (
 
 private theorem caccioppoli_test_function_fderiv : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (V : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (η : EuclideanSpace ℝ (Fin n) → ℝ) (c : EuclideanSpace ℝ (Fin ℓ)), IsOpen U → ContDiffOn ℝ 1 V U → ContDiff ℝ 1 η → HasCompactSupport η → tsupport η ⊆ U → ContDiff ℝ 1 (fun x => η x ^ 2 • (V x - c)) ∧ HasCompactSupport (fun x => η x ^ 2 • (V x - c)) ∧ tsupport (fun x => η x ^ 2 • (V x - c)) ⊆ U ∧ ∀ x, fderiv ℝ (fun x => η x ^ 2 • (V x - c)) x = η x ^ 2 • fderiv ℝ V x + (2 * η x) • (fderiv ℝ η x).smulRight (V x - c) := by
   intro n ℓ U V η c hU hV hη hηc hηU
-
   have hsupp : Function.support (fun x => η x ^ 2 • (V x - c)) ⊆ Function.support η := by
     intro x hx
     simp only [Function.mem_support] at hx ⊢
@@ -1243,7 +1217,6 @@ private theorem caccioppoli_test_function_fderiv : ∀ (n ℓ : ℕ) (U : Set (E
     contDiff_of_contDiffOn_union_of_isOpen h1 h2 hcover hU (isClosed_tsupport η).isOpen_compl
   refine ⟨hcd, hcs, htsupp.trans hηU, fun x => ?_⟩
   by_cases hx : x ∈ U
-
   · have hVd : HasFDerivAt V (fderiv ℝ V x) x :=
       (((hV.differentiableOn one_ne_zero) x hx).differentiableAt (hU.mem_nhds hx)).hasFDerivAt
     have hηd : HasFDerivAt η (fderiv ℝ η x) x := ((hη.differentiable one_ne_zero) x).hasFDerivAt
@@ -1257,7 +1230,6 @@ private theorem caccioppoli_test_function_fderiv : ∀ (n ℓ : ℕ) (U : Set (E
       hprod.fderiv]
     ext v
     simp [ContinuousLinearMap.smulRight_apply, smul_smul, mul_comm]
-
   · have hx' : x ∉ tsupport η := fun h => hx (hηU h)
     have hxζ : x ∉ tsupport (fun x => η x ^ 2 • (V x - c)) := fun h => hx' (htsupp h)
     rw [fderiv_of_notMem_tsupport ℝ hxζ, fderiv_of_notMem_tsupport ℝ hx',
@@ -1802,7 +1774,6 @@ private theorem dirDeriv_global_weak_solution : ∀ (n ℓ : ℕ) (A : (Euclidea
   have hDζc : HasCompactSupport (fderiv ℝ ζ) := hζc.fderiv (𝕜 := ℝ)
   have hD2v : Continuous (fun y => fderiv ℝ (fderiv ℝ V) y v) :=
     (hDV.continuous_fderiv_apply one_ne_zero).comp (continuous_id.prodMk continuous_const)
-
   have hF : ∀ h : ℝ, ∫ x, A (fderiv ℝ V (x + h • v)) (fderiv ℝ ζ x) = 0 := by
     intro h
     have h1 := hsol (fun x => ζ (x + (-(h • v)))) (hζ.comp (contDiff_id.add contDiff_const))
@@ -1813,7 +1784,6 @@ private theorem dirDeriv_global_weak_solution : ∀ (n ℓ : ℕ) (A : (Euclidea
     rw [← integral_add_right_eq_self
       (fun x => A (fderiv ℝ V (x + h • v)) (fderiv ℝ ζ x)) (-(h • v))]
     simpa [add_assoc] using h1
-
   set T := tsupport (fderiv ℝ ζ) with hTdef
   have hT : IsCompact T := hDζc
   have hT' : IsCompact (cthickening ‖v‖ T) := hT.cthickening
@@ -2071,7 +2041,6 @@ private theorem liouville_const_coeff_legendre_system : ∀ (n ℓ : ℕ) (α la
         ENNReal.ofReal (C / ρ ^ 2) * ∫⁻ x in ball (0 : EuclideanSpace ℝ (Fin n)) (2 * ρ), ‖V x - c‖ₑ ^ 2 :=
     fun V hV ρ hρ c => hcacc A V 0 ρ c hcoer hbdd hρ (hS1 V hV).contDiffOn
       fun ζ hζ hζc _ => hV.2 ζ hζ hζc
-
   have hε : ∀ ε : ℝ, 0 < ε → ‖fderiv ℝ W x - fderiv ℝ W y‖ ≤ 2 * (Kp * ε ^ α) := by
     intro ε hε
     obtain ⟨V, hVsm, hVhol, hVW, hVsol⟩ :=
@@ -2097,7 +2066,6 @@ private theorem liouville_const_coeff_legendre_system : ∀ (n ℓ : ℕ) (α la
 
 private theorem unitBall_holder_fderiv_estimate_with_defect : ∀ n ℓ : ℕ, 1 ≤ n → ∀ α : ℝ, 0 < α → α < 1 → ∀ lam M δ : ℝ, 0 < lam → 0 < δ → ∃ Cδ : ℝ, 0 ≤ Cδ ∧ ∀ (a : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Φ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (w : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (K S G : ℝ), 0 ≤ G → (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), lam * ‖P‖ ^ 2 ≤ a x P P) → (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |a x P Q| ≤ M * ‖P‖ * ‖Q‖) → (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |a x P Q - a y P Q| ≤ M * ‖x - y‖ ^ α * ‖P‖ * ‖Q‖) → (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |Φ x P - Φ y P| ≤ G * ‖x - y‖ ^ α * ‖P‖) → (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ‖w x‖ ≤ S) → ContDiffOn ℝ 1 w (ball (0 : EuclideanSpace ℝ (Fin n)) 1) → (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) 1, ‖fderiv ℝ w x - fderiv ℝ w y‖ ≤ K * ‖x - y‖ ^ α) → (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ ball (0 : EuclideanSpace ℝ (Fin n)) 1 → ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) 1, a x (fderiv ℝ w x) (fderiv ℝ ζ x) = ∫ x in ball (0 : EuclideanSpace ℝ (Fin n)) 1, Φ x (fderiv ℝ ζ x)) → ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (1 / 2), ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (1 / 2), ‖fderiv ℝ w x - fderiv ℝ w y‖ ≤ (δ * K + Cδ * (S + G)) * ‖x - y‖ ^ α := by
   intro n ℓ _hn α hα hα1 lam M δ hlam hδ
-
   have hcontL : ∀ (f : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (U : Set (EuclideanSpace ℝ (Fin n))) (C : ℝ),
       (∀ z ∈ U, ∀ z' ∈ U, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), |f z P - f z' P| ≤ C * ‖z - z'‖ ^ α * ‖P‖) →
       ContinuousOn f U := by
@@ -2195,7 +2163,6 @@ private theorem unitBall_holder_fderiv_estimate_with_defect : ∀ n ℓ : ℕ, 1
     have := hviol' k; rw [hsplit] at this; linarith [hKρ k, hGρ k]
   have hGN : ∀ k : ℕ, (k : ℝ) * G k * ρ k ^ α ≤ N k := fun k => by
     have := hviol' k; rw [hsplit] at this; linarith [hKρ k, hSρ k]
-
   obtain ⟨ε, hε⟩ : ∃ ε : ℕ → ℝ, ∀ k : ℕ,
       ε k = 2 / Real.sqrt k + (Real.sqrt k)⁻¹ ^ α / δ := ⟨_, fun _ => rfl⟩
   have hinterp : ∀ k : ℕ, 5 ≤ k → ∀ z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (1 / 2),
@@ -2328,7 +2295,6 @@ private theorem unitBall_holder_fderiv_estimate_with_defect : ∀ n ℓ : ℕ, 1
         ≤ ρ k * (G k * ‖(x k + ρ k • z) - (x k + ρ k • z')‖ ^ α * ‖P‖) :=
           mul_le_mul_of_nonneg_left (hΦH k _ (hmap k z hz) _ (hmap k z' hz') P) (hρpos k).le
       _ = ρ k * G k * ρ k ^ α * ‖z - z'‖ ^ α * ‖P‖ := by rw [hscale]; ring
-
   have hsub := fun k => weakDivSystem_sub_affine n ℓ (ah k)
     (fun z => ρ k • Φ k (x k + ρ k • z)) (fun z => w k (x k + ρ k • z)) (ball 0 (R k))
     (a k (x k)) (ρ k • Φ k (x k)) (P₀ k) (w k (x k)) (s k) isOpen_ball (hJ k) (hΘc k)
@@ -2491,7 +2457,6 @@ theorem legendre_system_unitBall_c1alpha_estimate : ∀ n ℓ : ℕ, 1 ≤ n →
   refine ⟨1024 * M + 64 * (Cδ * (M + M)),
     add_nonneg (mul_nonneg (by norm_num) hM) (mul_nonneg (by norm_num) hA), ?_⟩
   intro a Φ w hlg hab haH hΦH hS hw hK hweak
-
   have hstep : ∀ (y : EuclideanSpace ℝ (Fin n)) (ρ K : ℝ), 0 < ρ → ‖y‖ + ρ ≤ 1 →
       (∀ x ∈ ball y ρ, ∀ x' ∈ ball y ρ, ‖fderiv ℝ w x - fderiv ℝ w x'‖ ≤ K * ‖x - x'‖ ^ α) →
       ∀ x ∈ ball y (ρ / 2), ∀ x' ∈ ball y (ρ / 2), ρ ^ (1 + α) * ‖fderiv ℝ w x - fderiv ℝ w x'‖ ≤

@@ -334,7 +334,6 @@ private theorem linearFormFamily_continuousAt : ∀ (n ℓ : ℕ) (U : Set (Eucl
 
 private theorem bilinearFormFamily_continuousAt : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (a : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (s : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) (A B : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) (x₀ : EuclideanSpace ℝ (Fin n)), IsOpen U → (∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContinuousOn (fun x => a x P Q) U) → s x₀ ∈ U → ContinuousAt s x₀ → ContinuousAt A x₀ → ContinuousAt B x₀ → ContinuousAt (fun x => a (s x) (A x) (B x)) x₀ := by
   intro n ℓ U a s A B x₀ hU ha hsU hs hA hB
-
   let b := Module.finBasis ℝ (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))
   have hc : ∀ r, Continuous fun P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ) => b.repr P r := fun r =>
     (b.coord r).continuous_of_finiteDimensional
@@ -343,7 +342,6 @@ private theorem bilinearFormFamily_continuousAt : ∀ (n ℓ : ℕ) (U : Set (Eu
     conv_lhs => rw [← b.sum_repr (A x)]
     simp only [map_sum, map_smul, _root_.sum_apply, _root_.smul_apply, smul_eq_mul]
   simp only [hexp]
-
   refine tendsto_finsetSum _ fun r _ => ((hc r).continuousAt.comp hA).mul ?_
   exact linearFormFamily_continuousAt n ℓ U (fun y => a y (b r)) s B x₀
     hU (fun P => ha (b r) P) hsU hs hB
@@ -374,7 +372,6 @@ private theorem shifted_linear_weak_identity : ∀ (n ℓ : ℕ) (U : Set (Eucli
 
 private theorem integrable_of_continuousAt_compact_support : ∀ (n : ℕ) (F : EuclideanSpace ℝ (Fin n) → ℝ) (K : Set (EuclideanSpace ℝ (Fin n))), IsCompact K → (∀ x ∈ K, ContinuousAt F x) → (∀ x, x ∉ K → F x = 0) → Integrable F := by
   intro n F K hK hcont hzero
-
   have hF : Continuous F := by
     refine continuous_iff_continuousAt.2 fun x => ?_
     by_cases hx : x ∈ K
@@ -394,7 +391,6 @@ private theorem fderiv_diff_quot_eq : ∀ (n ℓ : ℕ) (v : EuclideanSpace ℝ 
 
 private theorem linearSystem_diff_quot_weak_eq : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (a : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Φ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (v : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (xb e : EuclideanSpace ℝ (Fin n)) (R d : ℝ), IsOpen U → 0 < R → closedBall xb (4 * R) ⊆ U → ‖e‖ ≤ 1 → d ≠ 0 → |d| < R → (∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContinuousOn (fun x => a x P Q) U) → (∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContinuousOn (fun x => Φ x P) U) → ContDiffOn ℝ 1 v U → (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ U → ∫ x in U, a x (fderiv ℝ v x) (fderiv ℝ ζ x) = ∫ x in U, Φ x (fderiv ℝ ζ x)) → ∃ Ψ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ, (∀ (x : EuclideanSpace ℝ (Fin n)) (P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)), Ψ x P = d⁻¹ * (Φ (x + d • e) P - Φ x P) - d⁻¹ * (a (x + d • e) (fderiv ℝ v (x + d • e)) P - a x (fderiv ℝ v (x + d • e)) P)) ∧ ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ ball xb (2 * R) → ∫ x in ball xb (2 * R), a x (fderiv ℝ (fun z => d⁻¹ • (v (z + d • e) - v z)) x) (fderiv ℝ ζ x) = ∫ x in ball xb (2 * R), Ψ x (fderiv ℝ ζ x) := by
   intro n ℓ U a Φ v xb e R d hU hR hball he hd hdR ha hΦ hv hweak
-
   obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ, ∀ (x : EuclideanSpace ℝ (Fin n)) (P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)),
       Ψ x P = d⁻¹ * (Φ (x + d • e) P - Φ x P) -
         d⁻¹ * (a (x + d • e) (fderiv ℝ v (x + d • e)) P - a x (fderiv ℝ v (x + d • e)) P) :=
@@ -425,7 +421,6 @@ private theorem linearSystem_diff_quot_weak_eq : ∀ (n ℓ : ℕ) (U : Set (Euc
     fderiv_of_notMem_tsupport ℝ hx
   have hKU : ∀ x ∈ tsupport ζ, x ∈ U := fun x hx => hBU x (hζB hx)
   have hKU' : ∀ x ∈ tsupport ζ, x + d • e ∈ U := fun x hx => hBU' x (hζB hx)
-
   have hf1 : Integrable (fun x => a x (fderiv ℝ v x) (fderiv ℝ ζ x)) :=
     integrable_of_continuousAt_compact_support n _ _ hK
       (fun x hx => bilinearFormFamily_continuousAt n ℓ U a (fun y => y)
@@ -461,7 +456,6 @@ private theorem linearSystem_diff_quot_weak_eq : ∀ (n ℓ : ℕ) (U : Set (Euc
   have h8 : ∫ x, a (x + d • e) (fderiv ℝ v (x + d • e)) (fderiv ℝ ζ x) =
       ∫ x, Φ (x + d • e) (fderiv ℝ ζ x) :=
     shifted_linear_weak_identity n ℓ U a Φ v (d • e) ζ hweak hζ hζc hKU'
-
   have hlhs : ∫ x in ball xb (2 * R), a x (fderiv ℝ (fun z => d⁻¹ • (v (z + d • e) - v z)) x)
       (fderiv ℝ ζ x) = d⁻¹ * ((∫ x, a x (fderiv ℝ v (x + d • e)) (fderiv ℝ ζ x)) -
         ∫ x, a x (fderiv ℝ v x) (fderiv ℝ ζ x)) := by
@@ -590,7 +584,6 @@ private theorem linearForm_basis_coord_bound : ∀ (L : Type) [NormedAddCommGrou
   intro L _ _ _
   obtain ⟨N, ⟨b⟩⟩ : ∃ N : ℕ, Nonempty (Module.Basis (Fin N) ℝ L) :=
     ⟨_, ⟨Module.finBasis ℝ L⟩⟩
-
   obtain ⟨c, hc0, hcoord⟩ : ∃ c : ℝ, 0 ≤ c ∧ ∀ r P, |b.repr P r| ≤ c * ‖P‖ := by
     let π : Fin N → L →L[ℝ] ℝ := fun r => LinearMap.toContinuousLinearMap (b.coord r)
     refine ⟨∑ r, ‖π r‖, Finset.sum_nonneg fun r _ => norm_nonneg _, fun r P => ?_⟩
@@ -618,7 +611,6 @@ private theorem linearForm_basis_coord_bound : ∀ (L : Type) [NormedAddCommGrou
       _ = N * c * m * ‖P‖ := by
           simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
           ring
-
   have hbil : ∀ (β : L → L → ℝ) (m : ℝ), (∀ P, IsLinearMap ℝ (fun Q => β Q P)) →
       (∀ Q, IsLinearMap ℝ (β Q)) → 0 ≤ m → (∀ r t, |β (b r) (b t)| ≤ m) →
       ∀ Q P, |β Q P| ≤ N * c * (N * c) * m * ‖Q‖ * ‖P‖ := by
@@ -643,7 +635,6 @@ private theorem linearSystem_diff_quot_c1_holder_bounds : ∀ (n ℓ : ℕ) (α 
   intro n ℓ α U v xb e R hU hR hsub he hv
   have hC1 : ContDiffOn ℝ 1 v U := by simpa using hv.1
   have hK0 : IsCompact (closedBall xb (4 * R)) := isCompact_closedBall xb (4 * R)
-
   obtain ⟨Sv, Hv, -, -, hSv, hHv⟩ :=
     fderiv_compact_ball_bounds (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin ℓ)) α U (closedBall xb (4 * R)) v hU hK0
       hsub hC1 (hv.2 _ hK0 hsub)
@@ -778,7 +769,6 @@ private theorem linearSystem_diff_quot_forcing_holder_bound : ∀ (n ℓ : ℕ) 
   have hQxy : ‖Qx - Qy‖ ≤ Hv * t := by
     have := hHv _ hxK _ hyK
     rwa [add_sub_add_right_eq_sub] at this
-
   have hBa : ∀ r t', |d⁻¹ * (a (y + d • e) (b r) (b t') - a y (b r) (b t'))| ≤ S' ∧
       |d⁻¹ * (a (x + d • e) (b r) (b t') - a x (b r) (b t')) -
         d⁻¹ * (a (y + d • e) (b r) (b t') - a y (b r) (b t'))| ≤ H * t := by
@@ -997,7 +987,6 @@ private theorem linearFormFamily_dirDeriv_continuousOn : ∀ (n ℓ : ℕ) (U : 
   let b := Module.finBasis ℝ (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))
   let π : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ :=
     fun r => LinearMap.toContinuousLinearMap (b.coord r)
-
   have hexp : ∀ x, Φ x = ∑ r, (π r).smulRight (Φ x (b r)) := by
     intro x
     ext P
@@ -1016,7 +1005,6 @@ private theorem linearFormFamily_dirDeriv_continuousOn : ∀ (n ℓ : ℕ) (U : 
 
 private theorem bilinearFormFamily_dirDeriv_leibniz : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (a : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (w : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) (e : EuclideanSpace ℝ (Fin n)), IsOpen U → (∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContDiffOn ℝ 1 (fun x => a x P Q) U) → ContDiffOn ℝ 1 w U → ContDiffOn ℝ 1 (fun x => a x (w x)) U ∧ ∀ x ∈ U, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), fderiv ℝ (fun z => a z (w z)) x e P = a x (fderiv ℝ w x e) P + fderiv ℝ (fun z => a z (w x) P) x e := by
   intro n ℓ U a w e hU ha hw
-
   let b := Module.finBasis ℝ (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))
   let π : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ))) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ :=
     fun r => LinearMap.toContinuousLinearMap (b.coord r)
@@ -1026,7 +1014,6 @@ private theorem bilinearFormFamily_dirDeriv_leibniz : ∀ (n ℓ : ℕ) (U : Set
     rw [hQ, map_sum, sum_apply]
     simp only [map_smul, smul_apply, smul_eq_mul]
     rfl
-
   have hπw : ∀ r, ContDiffOn ℝ 1 (fun z => π r (w z)) U := fun r =>
     (π r).contDiff.comp_contDiffOn hw
   have hC1P : ∀ P, ContDiffOn ℝ 1 (fun z => a z (w z) P) U := fun P =>
@@ -1057,7 +1044,6 @@ private theorem bilinearFormFamily_dirDeriv_leibniz : ∀ (n ℓ : ℕ) (U : Set
 
 private theorem translated_linear_weak_eq : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (ω₁ ω₂ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (e : EuclideanSpace ℝ (Fin n)) (s : ℝ) (ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)), (∀ φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ U → ∫ x in U, ω₁ x (fderiv ℝ φ x) = ∫ x in U, ω₂ x (fderiv ℝ φ x)) → ContDiff ℝ 1 ζ → HasCompactSupport ζ → (∀ y ∈ tsupport ζ, y + s • e ∈ U) → ∫ y, ω₁ (y + s • e) (fderiv ℝ ζ y) = ∫ y, ω₂ (y + s • e) (fderiv ℝ ζ y) := by
   intro n ℓ U ω₁ ω₂ e s ζ hweak hζ hζc hζU
-
   let φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ) := ζ ∘ Homeomorph.subRight (s • e)
   have hφC : ContDiff ℝ 1 φ := hζ.comp (contDiff_id.sub contDiff_const)
   have hφc : HasCompactSupport φ := hζc.comp_homeomorph _
@@ -1067,7 +1053,6 @@ private theorem translated_linear_weak_eq : ∀ (n ℓ : ℕ) (U : Set (Euclidea
     simpa using hζU _ hx
   have hDφ : ∀ x, fderiv ℝ φ x = fderiv ℝ ζ (x - s • e) := fun x =>
     fderiv_comp_sub (f := ζ) (s • e)
-
   have key : ∀ ω : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ,
       ∫ x in U, ω x (fderiv ℝ φ x) = ∫ y, ω (y + s • e) (fderiv ℝ ζ y) := by
     intro ω
@@ -1084,7 +1069,6 @@ private theorem translated_linear_weak_eq : ∀ (n ℓ : ℕ) (U : Set (Euclidea
 
 private theorem differentiated_linear_weak_eq_aux : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (ω₁ ω₂ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (e : EuclideanSpace ℝ (Fin n)), IsOpen U → ContDiffOn ℝ 1 ω₁ U → ContDiffOn ℝ 1 ω₂ U → (∀ φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ U → ∫ x in U, ω₁ x (fderiv ℝ φ x) = ∫ x in U, ω₂ x (fderiv ℝ φ x)) → ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ U → IntegrableOn (fun x => fderiv ℝ ω₁ x e (fderiv ℝ ζ x)) U ∧ IntegrableOn (fun x => fderiv ℝ ω₂ x e (fderiv ℝ ζ x)) U ∧ ∫ x in U, fderiv ℝ ω₁ x e (fderiv ℝ ζ x) = ∫ x in U, fderiv ℝ ω₂ x e (fderiv ℝ ζ x) := by
   intro n ℓ U ω₁ ω₂ e hU hω₁ hω₂ hweak ζ hζ hζc hζU
-
   have hK : IsCompact (tsupport ζ) := hζc
   obtain ⟨δ, hδ, hδU⟩ := hK.exists_cthickening_subset_open hU hζU
   have hK₁ : IsCompact (cthickening δ (tsupport ζ)) := hK.cthickening
@@ -1118,7 +1102,6 @@ private theorem differentiated_linear_weak_eq_aux : ∀ (n ℓ : ℕ) (U : Set (
       (hU.preimage htr) ?_
     exact (closure_minimal (hsupp (fun y => g (y + s • e))) (isClosed_tsupport ζ)).trans
       (fun y hy => hmemU y hy s hs)
-
   have key : ∀ ω : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ, ContDiffOn ℝ 1 ω U →
       Integrable (fun y => fderiv ℝ ω y e (fderiv ℝ ζ y)) ∧
       HasDerivAt (fun s : ℝ => ∫ y, ω (y + s • e) (fderiv ℝ ζ y))
@@ -1188,7 +1171,6 @@ private theorem differentiated_linear_weak_eq_aux : ∀ (n ℓ : ℕ) (U : Set (
 
 private theorem linearSystem_differentiated_weak_eq : ∀ (n ℓ : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (a : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (Φ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ) (v : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (e : EuclideanSpace ℝ (Fin n)), IsOpen U → (∀ P Q : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContDiffOn ℝ 1 (fun x => a x P Q) U) → (∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContDiffOn ℝ 1 (fun x => Φ x P) U) → ContDiffOn ℝ 2 v U → (∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ U → ∫ x in U, a x (fderiv ℝ v x) (fderiv ℝ ζ x) = ∫ x in U, Φ x (fderiv ℝ ζ x)) → ∃ Ψ : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) →L[ℝ] ℝ, (∀ x ∈ U, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), Ψ x P = fderiv ℝ (fun z => Φ z P) x e - fderiv ℝ (fun z => a z (fderiv ℝ v x) P) x e) ∧ ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ U → ∫ x in U, a x (fderiv ℝ (fun z => fderiv ℝ v z e) x) (fderiv ℝ ζ x) = ∫ x in U, Ψ x (fderiv ℝ ζ x) := by
   intro n ℓ U a Φ v e hU ha hΦ hv hweak
-
   obtain ⟨hΦ1, hΦd⟩ := linearFormFamily_dirDeriv_continuousOn n ℓ U Φ hU hΦ
   have hfrozen : ∀ x ∈ U, ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ),
       fderiv ℝ (fun z => a z (fderiv ℝ v x)) x e P =
@@ -1264,12 +1246,10 @@ private theorem isLocallyHolderCk_sub_sum : ∀ (n : ℕ) (E : Type) [NormedAddC
 
 theorem isLocallyHolderCk_bilinear : ∀ (E₁ E₂ E₃ E₄ : Type) [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [NormedAddCommGroup E₄] [NormedSpace ℝ E₄] (m : ℕ) (α : ℝ) (B : E₂ →L[ℝ] E₃ →L[ℝ] E₄) (f : E₁ → E₂) (g : E₁ → E₃) (U : Set E₁), 0 < α → α ≤ 1 → IsOpen U → ContDiffOn ℝ m f U → (∀ K : Set E₁, IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ m f x - iteratedFDeriv ℝ m f y‖ ≤ C * ‖x - y‖ ^ α) → ContDiffOn ℝ m g U → (∀ K : Set E₁, IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ m g x - iteratedFDeriv ℝ m g y‖ ≤ C * ‖x - y‖ ^ α) → ContDiffOn ℝ m (fun x => B (f x) (g x)) U ∧ ∀ K : Set E₁, IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K, ‖iteratedFDeriv ℝ m (fun x => B (f x) (g x)) x - iteratedFDeriv ℝ m (fun x => B (f x) (g x)) y‖ ≤ C * ‖x - y‖ ^ α := by
   intro E₁ E₂ E₃ E₄ _ _ _ _ _ _ _ _ m α B f g U hα hα1 hU hf hfH hg hgH
-
   have hβ : ∀ k : WithTop ℕ∞, ContDiffOn ℝ k (fun q : E₂ × E₃ => B q.1 q.2) univ := fun _ =>
     B.isBoundedBilinearMap.contDiff.contDiffOn
   have hβH := isLocallyHolderCk_of_contDiffOn_succ (E₂ × E₃) E₄ m α
     (fun q : E₂ × E₃ => B q.1 q.2) univ hα hα1 isOpen_univ (hβ _)
-
   have hpH : ∀ K : Set E₁, IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K,
       ‖iteratedFDeriv ℝ m (fun x => (f x, g x)) x - iteratedFDeriv ℝ m (fun x => (f x, g x)) y‖ ≤
         C * ‖x - y‖ ^ α := by
@@ -1286,7 +1266,6 @@ theorem isLocallyHolderCk_bilinear : ∀ (E₁ E₂ E₃ E₄ : Type) [NormedAdd
       ContinuousMultilinearMap.opNorm_prod]
     exact max_le ((hCf x hx y hy).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hxy))
       ((hCg x hx y hy).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hxy))
-
   exact isLocallyHolderCk_comp E₁ (E₂ × E₃) E₄ m α (fun x => (f x, g x))
     (fun q : E₂ × E₃ => B q.1 q.2) U univ hα hα1 hU isOpen_univ (mapsTo_univ _ _)
     (Or.inr (Or.inr (hβ _))) (hf.prodMk hg) hpH (hβ _) hβH
@@ -1393,7 +1372,6 @@ theorem legendre_system_higher_regularity : ∀ n ℓ : ℕ, 1 ≤ n → ∀ α 
       ⟨hvC1, fun s => ?_⟩
     obtain ⟨Ψ, hΨ, hΨweak⟩ := linearSystem_differentiated_weak_eq n ℓ U a Φ v
       (EuclideanSpace.single s (1 : ℝ)) hU ha1 hΦ1 hvC2 hweak
-
     have hΨm : ∀ P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ), ContDiffOn ℝ m (fun x => Ψ x P) U ∧
         ∀ K : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ K, ∀ y ∈ K,
           ‖iteratedFDeriv ℝ m (fun z => Ψ z P) x - iteratedFDeriv ℝ m (fun z => Ψ z P) y‖ ≤
