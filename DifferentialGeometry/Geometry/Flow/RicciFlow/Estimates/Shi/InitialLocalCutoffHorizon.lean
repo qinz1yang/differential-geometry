@@ -246,7 +246,7 @@ theorem exists_uniform_initial_curvature_derivative_bound_on_compact_ball_bounde
         ENNReal.ofReal (Real.sqrt c*r)} =
       {y : X | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal r} := by
       rw [hmetric0]
-      exact closedBall_scaleMetric_eq (S.base.metric 0) c hc p r
+      exact riemannianClosedBallOf_scaleMetric c hc (S.base.metric 0) p r
     have hpcompact : IsCompact {y : X | riemannianEDistOf (P.base.metric 0) p y ≤
         ENNReal.ofReal (Real.sqrt c*R)} := by
       rw [hball R]

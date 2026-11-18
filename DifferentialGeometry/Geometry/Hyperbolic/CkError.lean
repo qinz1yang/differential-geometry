@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetLocality
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.IsometrySmooth
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Scaling
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -79,5 +81,27 @@ theorem ckErr_congr_open (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
     ext v w
     rw [localPullInner_apply, localPullInner_apply, hd, hq']
   rw [key]
+
+theorem ckErr_one_eq_raw (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    (g : SmoothRiemannianMetric (𝓡 3) N) (F : H.Carrier → N) (j : ℕ) (p : H.Carrier) :
+    ckErr H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
+      (iteratedMetricCovariantDerivative H.metric 2
+        (DifferentialGeometry.Geometry.Metric.Pullback.rawPullbackError g H.metric F) j p) := by
+  unfold ckErr DifferentialGeometry.Geometry.Metric.Pullback.rawPullbackError
+  simp only [one_smul]
+
+theorem ckErr_eq_scale (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c) (F : H.Carrier → N) (j : ℕ)
+    (p : H.Carrier) :
+    ckErr H g c F j p = ckErr H (scaleMetric c hc g) 1 F j p := by
+  have h : ∀ q : H.Carrier, c • localPullInner (I := 𝓡 3) g F q =
+      (1 : ℝ) • localPullInner (I := 𝓡 3) (scaleMetric c hc g) F q := by
+    intro q
+    ext v w
+    simp [localPullInner_apply, scaleMetric_inner]
+  unfold ckErr
+  simp only [h]
 
 end DifferentialGeometry.Geometry.Hyperbolic

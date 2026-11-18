@@ -7,6 +7,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Topology.Order.Interval
 
@@ -30,18 +31,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem closedBall_subset_ball (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
-    {r r' : ℝ} (h : r < r') (hr' : 0 < r') :
-    riemannianClosedBallOf H.metric o r ⊆ riemannianBallOf H.metric o r' := by
-  intro y hy
-  exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr').2 h)
-
-theorem ball_subset_closedBall (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
-    {r r' : ℝ} (h : r ≤ r') :
-    riemannianBallOf H.metric o r ⊆ riemannianClosedBallOf H.metric o r' := by
-  intro y hy
-  exact hy.le.trans (ENNReal.ofReal_le_ofReal h)
 
 theorem ck_isometry
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -117,7 +106,7 @@ theorem ck_isometry
   intro H' Tr Tr' hcount U f hU hf hemb herr
   have hcb : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆
       riemannianBallOf H.metric o (2 * max R ξ⁻¹) :=
-    closedBall_subset_ball H o (by have := le_max_right R ξ⁻¹; linarith) (by positivity)
+    riemannianClosedBallOf_subset_riemannianBallOf_of_lt H.metric o (by have := le_max_right R ξ⁻¹; linarith) (by positivity)
   obtain ⟨e, he, he', hiso, hclose⟩ := hG H' Tr Tr' hcount U f (hcb.trans hU) hf hemb
     (fun j hj p hp => (herr j (hj.trans (le_max_right _ _)) p (hcb hp)).trans_le
       (min_le_right _ _))
@@ -128,7 +117,7 @@ theorem ck_isometry
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP H' e he he' hiso U f (hball2.trans hU) hf hemb
     (fun j hj p hp => (herr j (hj.trans (le_max_left _ _)) p (hball2 hp)).trans_le
       (min_le_left _ _))
-    (fun p hp => (hclose p (ball_subset_closedBall H o hRη hp)).trans_le
+    (fun p hp => (hclose p (riemannianBallOf_subset_riemannianClosedBallOf_of_le H.metric o hRη hp)).trans_le
       (ENNReal.ofReal_le_ofReal (min_le_left _ _)))
   have hOU : O ⊆ (U : Set H.Carrier) :=
     hOR.trans ((riemannianBallOf_mono H.metric o (by linarith)).trans (hball2.trans hU))

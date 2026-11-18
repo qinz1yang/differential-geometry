@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
 public import DifferentialGeometry.Topology.Order.Interval
@@ -36,27 +37,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem ckErr_one_eq_raw (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (g : SmoothRiemannianMetric (𝓡 3) N) (F : H.Carrier → N) (j : ℕ) (p : H.Carrier) :
-    Geometry.Hyperbolic.ckErr H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
-      (iteratedMetricCovariantDerivative H.metric 2 (Geometry.Metric.Pullback.rawPullbackError g H.metric F) j p) := by
-  unfold Geometry.Hyperbolic.ckErr Geometry.Metric.Pullback.rawPullbackError
-  simp only [one_smul]
-
-theorem ckErr_eq_scale (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c) (F : H.Carrier → N) (j : ℕ)
-    (p : H.Carrier) :
-    Geometry.Hyperbolic.ckErr H g c F j p = Geometry.Hyperbolic.ckErr H (scaleMetric c hc g) 1 F j p := by
-  have h : ∀ q : H.Carrier, c • localPullInner (I := 𝓡 3) g F q =
-      (1 : ℝ) • localPullInner (I := 𝓡 3) (scaleMetric c hc g) F q := by
-    intro q
-    ext v w
-    simp [localPullInner_apply, scaleMetric_inner]
-  unfold Geometry.Hyperbolic.ckErr
-  simp only [h]
 
 def isoDiffeo {H H' : FiniteVolumeHyperbolicModel.{u}} (e : H.Carrier ≃ H'.Carrier)
     (he : ContMDiff (𝓡 3) (𝓡 3) ∞ e) (he' : ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm) :

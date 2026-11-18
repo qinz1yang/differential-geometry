@@ -119,7 +119,7 @@ theorem exists_isometric_equivalence_close_on_compact
   intro H' Tr Tr' hcount U f hU hf hemb herr
   have hcb : riemannianClosedBallOf H.metric o ξ⁻¹ ⊆
       riemannianBallOf H.metric o (2 * max R ξ⁻¹) :=
-    closedBall_subset_ball H o (by have := le_max_right R ξ⁻¹; linarith) (by positivity)
+    riemannianClosedBallOf_subset_riemannianBallOf_of_lt H.metric o (by have := le_max_right R ξ⁻¹; linarith) (by positivity)
   obtain ⟨e, he, he', hiso, hclose⟩ := hG H' Tr Tr' hcount U f (hcb.trans hU) hf hemb
     (fun j hj p hp => (herr j (hj.trans (le_max_right _ _)) p (hcb hp)).trans_le
       (min_le_right _ _))
@@ -130,7 +130,7 @@ theorem exists_isometric_equivalence_close_on_compact
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP H' e he he' hiso U f (hball2.trans hU) hf hemb
     (fun j hj p hp => (herr j (hj.trans (le_max_left _ _)) p (hball2 hp)).trans_le
       (min_le_left _ _))
-    (fun p hp => (hclose p (ball_subset_closedBall H o hRη hp)).trans_le
+    (fun p hp => (hclose p (riemannianBallOf_subset_riemannianClosedBallOf_of_le H.metric o hRη hp)).trans_le
       (ENNReal.ofReal_le_ofReal (min_le_left _ _)))
   have hOU : O ⊆ (U : Set H.Carrier) :=
     hOR.trans ((riemannianBallOf_mono H.metric o (by linarith)).trans (hball2.trans hU))

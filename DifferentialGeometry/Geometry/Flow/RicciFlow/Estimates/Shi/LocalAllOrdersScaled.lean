@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Real.SqrtPow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 
 @[expose] public section
@@ -21,45 +22,6 @@ namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
-
-section MetricRescaling
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
-variable {H : Type*} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M]
-
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M]
-  [SigmaCompactSpace M] [T2Space M] in
-theorem closedBall_scaleMetric_eq
-    (g : SmoothRiemannianMetric I M) (c : Real) (hc : 0 < c) (p : M) (R : Real) :
-    {y : M | riemannianEDistOf (I := I) (scaleMetric (I := I) c hc g) p y ≤
-        ENNReal.ofReal (Real.sqrt c * R)} =
-      {y : M | riemannianEDistOf (I := I) g p y ≤ ENNReal.ofReal R} := by
-  have hne : ENNReal.ofReal (Real.sqrt c) ≠ 0 :=
-    ne_of_gt (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc))
-  refine Set.ext fun y => ?_
-  change riemannianEDistOf (I := I) (scaleMetric (I := I) c hc g) p y ≤
-      ENNReal.ofReal (Real.sqrt c * R) ↔
-    riemannianEDistOf (I := I) g p y ≤ ENNReal.ofReal R
-  rw [edistOf_scale (I := I) c hc g p y,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
-  exact ENNReal.mul_le_mul_iff_right hne ENNReal.ofReal_ne_top
-
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M]
-  [SigmaCompactSpace M] [T2Space M] in
-theorem isCompact_closedBall_scaleMetric
-    {g : SmoothRiemannianMetric I M} (c : Real) (hc : 0 < c) (p : M) (R : Real)
-    (hball : IsCompact {y : M | riemannianEDistOf (I := I) g p y ≤
-      ENNReal.ofReal R}) :
-    IsCompact {y : M | riemannianEDistOf (I := I) (scaleMetric (I := I) c hc g) p y ≤
-      ENNReal.ofReal (Real.sqrt c * R)} := by
-  rw [closedBall_scaleMetric_eq (I := I) g c hc p R]
-  exact hball
-
-end MetricRescaling
 
 section CurvatureScale
 
@@ -272,7 +234,7 @@ theorem shi_local_all_orders_curvature_scale_explicit_of_laplacianInput
           ENNReal.ofReal R} =
       {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)} := by
-    have h := closedBall_scaleMetric_eq (I := I) (S.base.metric 0) K hK p
+    have h := riemannianClosedBallOf_scaleMetric (I := I) K hK (S.base.metric 0) p
       (R / Real.sqrt K)
     rw [hradius] at h
     rw [hmet0]

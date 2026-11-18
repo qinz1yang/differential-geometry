@@ -175,9 +175,9 @@ theorem holdRig {P : OrientedThreeStage.{u}} {g : P.Metric}
   · simp only [not_forall, not_lt] at hcnt
     obtain ⟨Tr, Tr', hTr⟩ := hcnt
     obtain ⟨e, he, he', hiso, -⟩ := hHG (Hold i) Tr Tr' hTr V _
-      (closedBall_subset_ball H H.basepoint hξR₀ hR₀pos) hsm' hemb₁
+      (riemannianClosedBallOf_subset_riemannianBallOf_of_lt H.metric H.basepoint hξR₀ hR₀pos) hsm' hemb₁
       (fun j hj p hp => (hck' j (hj.trans hnj₀) p
-        (closedBall_subset_ball H H.basepoint hξR₀ hR₀pos hp)).trans hε₀ξ)
+        (riemannianClosedBallOf_subset_riemannianBallOf_of_lt H.metric H.basepoint hξR₀ hR₀pos hp)).trans hε₀ξ)
     exact ⟨e, he, he', hiso⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

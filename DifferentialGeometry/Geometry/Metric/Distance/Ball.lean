@@ -38,6 +38,18 @@ theorem riemannianBallOf_mono (g : SmoothRiemannianMetric I M) (x : M) {r r' : �
   intro y hy
   exact hy.trans_le (ENNReal.ofReal_le_ofReal h)
 
+theorem riemannianBallOf_subset_riemannianClosedBallOf_of_le
+    (g : SmoothRiemannianMetric I M) (x : M) {r r' : ℝ} (h : r ≤ r') :
+    riemannianBallOf (I := I) g x r ⊆ riemannianClosedBallOf (I := I) g x r' := by
+  intro y hy
+  exact hy.le.trans (ENNReal.ofReal_le_ofReal h)
+
+theorem riemannianClosedBallOf_subset_riemannianBallOf_of_lt
+    (g : SmoothRiemannianMetric I M) (x : M) {r r' : ℝ} (h : r < r') (hr' : 0 < r') :
+    riemannianClosedBallOf (I := I) g x r ⊆ riemannianBallOf (I := I) g x r' := by
+  intro y hy
+  exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr').2 h)
+
 theorem riemannianClosedBallOf_scaleMetric
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ) :
     riemannianClosedBallOf (I := I) (scaleMetric (I := I) c hc g) x (Real.sqrt c * r) =
@@ -57,6 +69,14 @@ theorem riemannianClosedBallOf_scaleMetric
   · intro h
     by_contra hcon
     exact absurd ((ENNReal.mul_lt_mul_iff_right ha0 hatop).1 (not_le.1 hcon)) (not_lt.2 h)
+
+theorem isCompact_riemannianClosedBallOf_scaleMetric
+    (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (p : M) (R : ℝ)
+    (hball : IsCompact (riemannianClosedBallOf (I := I) g p R)) :
+    IsCompact (riemannianClosedBallOf (I := I) (scaleMetric (I := I) c hc g) p
+      (Real.sqrt c * R)) := by
+  rw [riemannianClosedBallOf_scaleMetric (I := I) c hc g p R]
+  exact hball
 
 theorem riemannianBallOf_scaleMetric_subset_of_le
     (g : SmoothRiemannianMetric I M) {a b r : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)

@@ -95,8 +95,8 @@ theorem hPRrev
     ⟨riemannianBallOf H'.metric H'.basepoint R₀, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hemb₁ := isSmoothEmbedding_invFunOn_comp id f ⊤ V U le_top hidemb hemb hmem hsm'
   obtain ⟨e, he, he', hiso, -⟩ := hHG H Tr' Tr (hcnt Tr Tr').le V _
-    (closedBall_subset_ball H' H'.basepoint hξR₀ hR₀pos) hsm' hemb₁
-    (fun j hj p hp => hck' j hj p (closedBall_subset_ball H' H'.basepoint hξR₀ hR₀pos hp))
+    (riemannianClosedBallOf_subset_riemannianBallOf_of_lt H'.metric H'.basepoint hξR₀ hR₀pos) hsm' hemb₁
+    (fun j hj p hp => hck' j hj p (riemannianClosedBallOf_subset_riemannianBallOf_of_lt H'.metric H'.basepoint hξR₀ hR₀pos hp))
   refine ⟨e.symm, he', he, fun y => ?_⟩
   ext a b
   rw [localPullInner_apply]

@@ -352,7 +352,7 @@ theorem shi_local_all_orders_curvature_scale_of_flowLaplacianInput
           ENNReal.ofReal R} =
       {y : M | riemannianEDistOf (I := I) (S.base.metric 0) p y ≤
         ENNReal.ofReal (R / Real.sqrt K)} := by
-    have h := closedBall_scaleMetric_eq (I := I) (S.base.metric 0) K hK p
+    have h := riemannianClosedBallOf_scaleMetric (I := I) K hK (S.base.metric 0) p
       (R / Real.sqrt K)
     rw [hradius] at h
     rw [curvatureScaleSolution_metric_zero (I := I) S hK h0]

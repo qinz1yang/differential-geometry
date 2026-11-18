@@ -85,7 +85,7 @@ theorem hComp {P : OrientedThreeStage.{u}} {g : P.Metric}
     ⟨riemannianBallOf H.metric H.basepoint (ξ⁻¹ + 1), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hVU : V ≤ UQ := riemannianBallOf_mono _ _ (by linarith)
   have hcb : riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ V :=
-    closedBall_subset_ball H H.basepoint (by linarith) hR₁
+    riemannianClosedBallOf_subset_riemannianBallOf_of_lt H.metric H.basepoint (by linarith) hR₁
   refine ⟨V, fun p => Function.invFunOn ψ U' (q p), hcb, hsm',
     isSmoothEmbedding_invFunOn_comp q ψ UQ V U' hVU hqemb hψemb hmem hsm', ?_⟩
   intro k hk p hp

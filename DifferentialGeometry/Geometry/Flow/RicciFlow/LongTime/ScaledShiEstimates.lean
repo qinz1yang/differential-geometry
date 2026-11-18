@@ -97,7 +97,7 @@ theorem exists_initial_shi_scaled (N : ℕ) (T R K : ℝ) (hR : 0 < R) (A : ℕ 
       ENNReal.ofReal (Real.sqrt Q * r)} =
     {y : X | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal r} := by
     rw [hmetric0]
-    exact closedBall_scaleMetric_eq (S.base.metric 0) Q hQ p r
+    exact riemannianClosedBallOf_scaleMetric Q hQ (S.base.metric 0) p r
   have hballR : {y : X | riemannianEDistOf (P.base.metric 0) p y ≤ ENNReal.ofReal R} =
       {y : X | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal (R / Real.sqrt Q)} := by
     rw [← hball (R / Real.sqrt Q), hRR]
