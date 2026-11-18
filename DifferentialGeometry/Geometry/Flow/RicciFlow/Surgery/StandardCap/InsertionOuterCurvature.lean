@@ -21,15 +21,14 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev InsertionOuterCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : InsertionOuterCurvature.E3) 1
-abbrev InsertionOuterCurvature.IC := (𝓡 2).prod 𝓘(ℝ)
 abbrev cyl := roundCylinderMetric (E := InsertionOuterCurvature.E3) (n := 2)
 private local instance : NeZero (Module.finrank ℝ EC) := ⟨by simp⟩
 private local instance (U : Opens (S2 × ℝ)) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen InsertionOuterCurvature.IC U.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CylinderModel U.isOpen)
 private local instance (U : Opens (S2 × ℝ)) (W : Opens U) : SigmaCompactSpace W :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen InsertionOuterCurvature.IC W.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen CylinderModel W.isOpen)
 private local instance (U : Opens InsertionOuterCurvature.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
@@ -42,16 +41,16 @@ private theorem round_subset {A B : ℝ} (hAB : 2 * A < B) :
   constructor <;> linarith [hq.1, hq.2]
 
 private theorem curvature_restrict_subset {U V : Opens (S2 × ℝ)} (hVU : V ≤ U)
-    (g : SmoothRiemannianMetric InsertionOuterCurvature.IC U) (q : V) :
+    (g : SmoothRiemannianMetric CylinderModel U) (q : V) :
     metricScalarAt (g.restrictOpenOfSubset hVU) q = metricScalarAt g (Opens.inclusion hVU q) ∧
       leastCurvatureOperatorEigenvalueAt (g.restrictOpenOfSubset hVU) q
           (metricAlgebraicCurvatureTensorAt (g.restrictOpenOfSubset hVU) q) =
         leastCurvatureOperatorEigenvalueAt g (Opens.inclusion hVU q)
           (metricAlgebraicCurvatureTensorAt g (Opens.inclusion hVU q)) := by
   let W := nestedOpen (M := S2 × ℝ) (U := U) (V := V)
-  let D := flatNestedDiffeo (I := InsertionOuterCurvature.IC) hVU
+  let D := flatNestedDiffeo (I := CylinderModel) hVU
   let k := g.restrictOpen W
-  have hp := restrictSubset_pull (I := InsertionOuterCurvature.IC) hVU g
+  have hp := restrictSubset_pull (I := CylinderModel) hVU g
   have hc : Diffeomorph.pullbackMetricCross k D = Diffeomorph.pullbackMetric k D := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -65,7 +64,7 @@ private theorem curvature_restrict_subset {U V : Opens (S2 × ℝ)} (hVU : V ≤
 
 private theorem pullback_curvature {A B η : ℝ} (hA : 0 < A)
     (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionOuterCurvature.IC (openCylinder B)) (q : insertionCylinder A B) :
+    (h : SmoothRiemannianMetric CylinderModel (openCylinder B)) (q : insertionCylinder A B) :
     metricScalarAt (insertedPullbackMetric hA hAB hη h) q =
         metricScalarAt (insertedMetric hA hAB hη h) (insertionMap hA hAB q) ∧
       leastCurvatureOperatorEigenvalueAt (insertedPullbackMetric hA hAB hη h) q
@@ -88,7 +87,7 @@ private theorem pullback_curvature {A B η : ℝ} (hA : 0 < A)
 
 theorem insertedMetric_retained_curvature {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionOuterCurvature.IC (openCylinder B))
+    (h : SmoothRiemannianMetric CylinderModel (openCylinder B))
     (q : insertionCylinder A B) (hq : 0 ≤ q.val.2) :
     metricScalarAt (insertedMetric hA hAB hη h) (insertionMap hA hAB q) =
         metricScalarAt h (Opens.inclusion (insertionCylinder_le_original hAB) q) ∧
@@ -101,12 +100,12 @@ theorem insertedMetric_retained_curvature {A B η : ℝ}
   let W : Opens (insertionCylinder A B) :=
     ⟨{x | 0 < x.val.2}, isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)⟩
   have heq (x : insertionCylinder A B) (hx : 0 ≤ x.val.2)
-      (v w : TangentSpace InsertionOuterCurvature.IC x) : out.inner x v w = old.inner x v w := by
+      (v w : TangentSpace CylinderModel x) : out.inner x v w = old.inner x v w := by
     have ht := insertedPullbackMetric_rounded_inner hA hAB hη h x (by linarith) v w
     rw [StandardCap.conformalFactor_eq_zero_of_nonneg hx, mul_zero, Real.exp_zero, one_mul] at ht
     exact ht
   have hW : ∀ x : insertionCylinder A B, x ∈ W →
-      ∀ v w : TangentSpace InsertionOuterCurvature.IC x, out.inner x v w = old.inner x v w :=
+      ∀ v w : TangentSpace CylinderModel x, out.inner x v w = old.inner x v w :=
     fun x hx => heq x (show 0 ≤ x.val.2 from (show 0 < x.val.2 from hx).le)
   have hopen : IsOpenMap (fun x : insertionCylinder A B => x.val.2) :=
     isOpenMap_snd.comp (insertionCylinder A B).isOpen.isOpenEmbedding_subtypeVal.isOpenMap
@@ -118,14 +117,14 @@ theorem insertedMetric_retained_curvature {A B η : ℝ}
   have hR := metricScalarAt_eq_of_eqOn_closure out old W hW q hclosure
   have hRm := metricRm04StdAt_eq_of_eqOn_closure out old W hW q hclosure
   have hν := leastCurvatureOperatorEigenvalueAt_eq_of_metricRm04StdAt_equiv
-    out old q q (LinearEquiv.refl ℝ (TangentSpace InsertionOuterCurvature.IC q)) (heq q hq) hRm
+    out old q q (LinearEquiv.refl ℝ (TangentSpace CylinderModel q)) (heq q hq) hRm
   obtain ⟨hRs, hνs⟩ := curvature_restrict_subset (insertionCylinder_le_original hAB) h q
   obtain ⟨hRp, hνp⟩ := pullback_curvature hA hAB hη h q
   exact ⟨hRp.symm.trans (hR.trans hRs), hνp.symm.trans (hν.trans hνs)⟩
 
 private theorem rounded_restriction {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)
-    (h : SmoothRiemannianMetric InsertionOuterCurvature.IC (openCylinder B)) :
+    (h : SmoothRiemannianMetric CylinderModel (openCylinder B)) :
     (insertedPullbackMetric hA hAB hη h).restrictOpenOfSubset (round_subset hAB) =
       StandardCap.roundingMetric A (h.restrictOpenOfSubset ((round_subset hAB).trans (insertionCylinder_le_original hAB))) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -137,7 +136,7 @@ private theorem rounded_restriction {A B η : ℝ}
   exact ht
 
 private theorem rounding_input_error {A B : ℝ} (hAB : 2 * A < B)
-    (h : SmoothRiemannianMetric InsertionOuterCurvature.IC (openCylinder B)) :
+    (h : SmoothRiemannianMetric CylinderModel (openCylinder B)) :
     metricDerivENormSupOn univ 2
       (h.restrictOpenOfSubset ((round_subset hAB).trans (insertionCylinder_le_original hAB)))
       (StandardCap.roundingReference A) (StandardCap.roundingReference A) ≤
@@ -154,7 +153,7 @@ private theorem rounding_input_error {A B : ℝ} (hAB : 2 * A < B)
 theorem exists_insertedMetric_outer_curvature_gain :
     ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ (B : ℝ) (hAB : 2 * A < B) (η : ℝ) (hη : 0 < η)
-        (h : SmoothRiemannianMetric InsertionOuterCurvature.IC (openCylinder B)),
+        (h : SmoothRiemannianMetric CylinderModel (openCylinder B)),
         metricDerivENormSupOn univ 2 h (cyl.restrictOpen (openCylinder B))
             (cyl.restrictOpen (openCylinder B)) < ENNReal.ofReal (1 / 100000000 : ℝ) →
         ∀ q : insertionCylinder A B, q.val.2 ∈ Ioc (-A) 0 →
@@ -180,9 +179,9 @@ theorem exists_insertedMetric_outer_curvature_gain :
       (insertedPullbackMetric hA hAB hη h) x
     have hm := rounded_restriction hA hAB hη h
     have hRround := (congrArg
-      (fun g : SmoothRiemannianMetric InsertionOuterCurvature.IC (StandardCap.roundingCollar A) => metricScalarAt g x) hm).symm.trans hRr
+      (fun g : SmoothRiemannianMetric CylinderModel (StandardCap.roundingCollar A) => metricScalarAt g x) hm).symm.trans hRr
     have hνround := (congrArg
-      (fun g : SmoothRiemannianMetric InsertionOuterCurvature.IC (StandardCap.roundingCollar A) =>
+      (fun g : SmoothRiemannianMetric CylinderModel (StandardCap.roundingCollar A) =>
         leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x))
       hm).symm.trans hνr
     obtain ⟨hRp, hνp⟩ := pullback_curvature hA hAB hη h q

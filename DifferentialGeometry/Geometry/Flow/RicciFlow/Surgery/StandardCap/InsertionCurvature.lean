@@ -21,11 +21,10 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InsertionCurvature.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev InsertionCurvature.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (B : ℝ) (hAB : 2 * A < B) (η : ℝ) (hη : 0 < η)
-      (h : SmoothRiemannianMetric InsertionCurvature.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)),
+      (h : SmoothRiemannianMetric Geometry.Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)),
       metricDerivENormSupOn
           {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) (-A)} 2
           h ((roundCylinderMetric (E := InsertionCurvature.E3) (n := 2)).restrictOpen

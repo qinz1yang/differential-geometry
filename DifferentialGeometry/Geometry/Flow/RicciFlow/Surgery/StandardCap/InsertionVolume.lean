@@ -21,7 +21,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InsertionVolume.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev InsertionVolume.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : MeasurableSpace InsertionVolume.E3 := borel InsertionVolume.E3
 private local instance : BorelSpace InsertionVolume.E3 := ⟨rfl⟩
 private local instance (U : Opens InsertionVolume.E3) : MeasurableSpace U := borel U
@@ -66,7 +65,7 @@ private theorem cap_volume_le_two_of_error_lt {B : ℝ} (hB : 0 < B)
 theorem exists_insertedMetric_cap_volume_bound (A : ℝ) (hA : 0 < A) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (B : ℝ) (hAB : 2 * A < B), 1 < B →
       ∀ (η : ℝ) (hη : 0 < η)
-        (h : SmoothRiemannianMetric InsertionVolume.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)),
+        (h : SmoothRiemannianMetric Geometry.Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)),
         metricDerivENormSupOn {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) 0} 0 h
           ((roundCylinderMetric (E := InsertionVolume.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B))
           ((roundCylinderMetric (E := InsertionVolume.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B)) +
@@ -91,7 +90,7 @@ theorem exists_insertedMetric_cap_volume_bound (A : ℝ) (hA : 0 < A) :
 theorem exists_insertedMetric_scaled_cap_volume_bound (A : ℝ) (hA : 0 < A) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (B : ℝ) (hAB : 2 * A < B), 1 < B →
       ∀ (η : ℝ) (hη : 0 < η)
-        (h : SmoothRiemannianMetric InsertionVolume.IC (DifferentialGeometry.Geometry.Neck.openCylinder B)),
+        (h : SmoothRiemannianMetric Geometry.Neck.CylinderModel (DifferentialGeometry.Geometry.Neck.openCylinder B)),
         metricDerivENormSupOn {q : DifferentialGeometry.Geometry.Neck.openCylinder B | q.val.2 ∈ Icc (-2 * A) 0} 0 h
           ((roundCylinderMetric (E := InsertionVolume.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B))
           ((roundCylinderMetric (E := InsertionVolume.E3) (n := 2)).restrictOpen (DifferentialGeometry.Geometry.Neck.openCylinder B)) +

@@ -19,7 +19,6 @@ namespace DifferentialGeometry.Geometry.Neck
 
 abbrev NormalizedDatum.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev NormalizedDatum.S2 := Metric.sphere (0 : NormalizedDatum.E3) 1
-abbrev NormalizedDatum.IC := (𝓡 2).prod 𝓘(ℝ)
 
 def spherePoint : NormalizedDatum.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
@@ -41,7 +40,7 @@ def cylinderCenter (δ : ℝ) (hδ : 0 < δ) : bufferedCylinder δ :=
     have hi := inv_pos.mpr hδ
     constructor <;> linarith⟩
 
-def referenceMetric (δ : ℝ) : SmoothRiemannianMetric NormalizedDatum.IC (bufferedCylinder δ) :=
+def referenceMetric (δ : ℝ) : SmoothRiemannianMetric CylinderModel (bufferedCylinder δ) :=
   (roundCylinderMetric (E := NormalizedDatum.E3) (n := 2)).restrictOpen (bufferedCylinder δ)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -59,9 +58,9 @@ structure normalizedDatum (g : SmoothRiemannianMetric I M) (x₀ : M) (δ : ℝ)
   precision_pos : 0 < δ
   precision_lt_one : δ < 1
   map : bufferedCylinder δ → M
-  smooth : ContMDiff NormalizedDatum.IC I ∞ map
+  smooth : ContMDiff CylinderModel I ∞ map
   injective : Injective map
-  immersion : ∀ x, Injective (mfderiv NormalizedDatum.IC I map x)
+  immersion : ∀ x, Injective (mfderiv CylinderModel I map x)
   center_eq : map (cylinderCenter δ precision_pos) = x₀
   scalar_pos : 0 < metricScalarAt g x₀
   error_lt : metricDerivENormSupOn (controlledCylinder δ) k
@@ -81,16 +80,16 @@ theorem isOpenEmbedding_map (d : normalizedDatum g x₀ δ k) :
     cylinder_dimension_eq
 
 def normalizedMetric (d : normalizedDatum g x₀ δ k) :
-    SmoothRiemannianMetric NormalizedDatum.IC (bufferedCylinder δ) :=
+    SmoothRiemannianMetric CylinderModel (bufferedCylinder δ) :=
   pullbackMetricOfInjectiveLocalDiffeomorph
     (scaleMetric (metricScalarAt g x₀) d.scalar_pos g) d.map
     (isLocalDiffeomorph_of_injective_mfderiv d.map d.smooth d.immersion cylinder_dimension_eq)
     d.injective
 
 theorem normalizedMetric_inner (d : normalizedDatum g x₀ δ k)
-    (x : bufferedCylinder δ) (v w : TangentSpace NormalizedDatum.IC x) :
+    (x : bufferedCylinder δ) (v w : TangentSpace CylinderModel x) :
     d.normalizedMetric.inner x v w = metricScalarAt g x₀ *
-      g.inner (d.map x) (mfderiv NormalizedDatum.IC I d.map x v) (mfderiv NormalizedDatum.IC I d.map x w) := by
+      g.inner (d.map x) (mfderiv CylinderModel I d.map x v) (mfderiv CylinderModel I d.map x w) := by
   rw [normalizedMetric, pullbackMetricOfInjectiveLocalDiffeomorph_inner, scaleMetric_inner]
 
 theorem normalizedMetric_error_lt (d : normalizedDatum g x₀ δ k) :
@@ -112,9 +111,9 @@ def roundCylinderDatum (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) (k : ℕ)
     (side : Bool) : normalizedDatum (roundCylinderMetric (E := NormalizedDatum.E3) (n := 2))
       (spherePoint, 0) δ k := by
   let φ : bufferedCylinder δ → NormalizedDatum.S2 × ℝ := Subtype.val
-  have hs : ContMDiff NormalizedDatum.IC NormalizedDatum.IC ∞ φ := contMDiff_subtype_val
+  have hs : ContMDiff CylinderModel CylinderModel ∞ φ := contMDiff_subtype_val
   have hi : Injective φ := Subtype.val_injective
-  have hm : ∀ x, Injective (mfderiv NormalizedDatum.IC NormalizedDatum.IC φ x) := by
+  have hm : ∀ x, Injective (mfderiv CylinderModel CylinderModel φ x) := by
     intro x v w hvw
     simpa only [φ, mfderiv_subtype_val, ContinuousLinearMap.id_apply] using! hvw
   have hscalar : metricScalarAt (roundCylinderMetric (E := NormalizedDatum.E3) (n := 2))
