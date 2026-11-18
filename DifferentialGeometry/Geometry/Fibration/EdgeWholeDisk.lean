@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
@@ -144,7 +145,7 @@ theorem StageChain.whole_disk
             fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y W) ξ
         exact lt_trans (sub_pos.mpr (lt_trans hcn (by norm_num))) hW⟩
     exact surjective_mfderiv_pair hf' hh'
-      (pair_form_of_surjective_edgeReference hf' hh' hsurj)
+      (Comparison.Toponogov.pair_form_of_surjective_edgeReferenceCoordinates hf' hh' hsurj)
   have hloc : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X),
       (1 - θ) * L.edge.coord j y + θ * gq y = a →
       (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ y + θ * Tq y ≤ 4 * Δ → y ∈ Q :=

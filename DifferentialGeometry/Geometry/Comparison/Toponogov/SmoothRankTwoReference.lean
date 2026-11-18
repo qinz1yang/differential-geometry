@@ -354,4 +354,111 @@ theorem edgeReferenceCoordinates_lipschitz
 
 end Lipschitz
 
+section CoordinateCongruence
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+theorem mvfderiv_edgeReferenceCoordinates_congr {f h h' : M → ℝ} {x : M}
+    (hh : h =ᶠ[𝓝 x] h') :
+    mvfderiv I (edgeReferenceCoordinates ![f, h]) x =
+      mvfderiv I (edgeReferenceCoordinates ![f, h']) x := by
+  have he : edgeReferenceCoordinates ![f, h] =ᶠ[𝓝 x] edgeReferenceCoordinates ![f, h'] := by
+    filter_upwards [hh] with y hy
+    unfold edgeReferenceCoordinates
+    congr 1
+    funext i
+    fin_cases i
+    · rfl
+    · exact hy
+  unfold mvfderiv
+  rw [he.mfderiv_eq, he.eq_of_nhds]
+  rfl
+
+theorem pair_form_of_surjective_edgeReferenceCoordinates {f h : M → ℝ} {x : M}
+    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
+    (hs : Function.Surjective (mvfderiv (I := I) (edgeReferenceCoordinates ![f, h]) x))
+    (y : ℝ × ℝ) :
+    ∃ W : TangentSpace I x, mvfderiv (I := I) f x W = y.1 ∧
+      mvfderiv (I := I) h x W = y.2 := by
+  have hGc : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![f, h] k) x := fun k => by
+    fin_cases k
+    · exact hf
+    · exact hh
+  obtain ⟨W, hW⟩ := hs (WithLp.toLp 2 ![y.1, y.2])
+  refine ⟨W, ?_, ?_⟩
+  · have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) hW
+    simp only at h0
+    rw [edgeReferenceCoordinates_derivative hGc W 0] at h0
+    simpa using h0
+  · have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) hW
+    simp only at h1
+    rw [edgeReferenceCoordinates_derivative hGc W 1] at h1
+    simpa using h1
+
+theorem mvfderiv_edgeReferenceCoordinates_apply_one {f₀ f₁ : M → ℝ} {y : M}
+    (hJ : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
+      (edgeReferenceCoordinates ![f₀, f₁]) y)
+    (v : TangentSpace I y) :
+    mvfderiv (I := I) (edgeReferenceCoordinates ![f₀, f₁]) y v 1 =
+      mvfderiv (I := I) f₁ y v := by
+  have : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin 2)) := IsBoundedSMul.continuousSMul
+  let projection : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
+    PiLp.proj 2 (fun _i : Fin 2 => ℝ) 1
+  have hprojection : projection ∘ edgeReferenceCoordinates ![f₀, f₁] = f₁ := rfl
+  have hh := _root_.mvfderiv_comp_apply y projection.differentiableAt.mdifferentiableAt hJ v
+  rw [hprojection, mvfderiv_eq_fderiv, projection.fderiv] at hh
+  exact hh.symm
+
+theorem mvfderiv_edgeReferenceCoordinates_convexCombination
+    {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : ℝ)
+    (hf₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₁ x) (hf₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₂ x)
+    (hh₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₁ x) (hh₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₂ x)
+    (W : TangentSpace I x) :
+    mvfderiv I (edgeReferenceCoordinates ![fun z => (1 - τ) * f₁ z + τ * h₁ z,
+        fun z => (1 - τ) * f₂ z + τ * h₂ z]) x W =
+      (1 - τ) • mvfderiv I (edgeReferenceCoordinates ![f₁, f₂]) x W +
+        τ • mvfderiv I (edgeReferenceCoordinates ![h₁, h₂]) x W := by
+  have hc : ∀ (f h : M → ℝ), ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x →
+      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x →
+      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => (1 - τ) * f z + τ * h z) x := fun f h hf hh =>
+    (contMDiffAt_const.mul hf).add (contMDiffAt_const.mul hh)
+  have hd : ∀ (f h : M → ℝ), ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x →
+      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x →
+      mvfderiv I (fun z => (1 - τ) * f z + τ * h z) x W =
+        (1 - τ) * mvfderiv I f x W + τ * mvfderiv I h x W := fun f h hf hh => by
+    have hf' := hf.mdifferentiableAt (by simp)
+    have hh' := hh.mdifferentiableAt (by simp)
+    have hf'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => (1 - τ) * f z) x :=
+      (contMDiffAt_const.mul hf).mdifferentiableAt (by simp)
+    have hh'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => τ * h z) x :=
+      (contMDiffAt_const.mul hh).mdifferentiableAt (by simp)
+    rw [mvfderiv_fun_add hf'' hh'', add_apply,
+      DifferentialGeometry.mvfderiv_const_mul _ _ hf',
+      DifferentialGeometry.mvfderiv_const_mul _ _ hh']
+    rfl
+  have hA : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![fun z => (1 - τ) * f₁ z + τ * h₁ z,
+      fun z => (1 - τ) * f₂ z + τ * h₂ z] k) x := fun k => by
+    fin_cases k
+    · exact hc f₁ h₁ hf₁ hh₁
+    · exact hc f₂ h₂ hf₂ hh₂
+  have hF : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![f₁, f₂] k) x := fun k => by
+    fin_cases k
+    · exact hf₁
+    · exact hf₂
+  have hH : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![h₁, h₂] k) x := fun k => by
+    fin_cases k
+    · exact hh₁
+    · exact hh₂
+  ext k
+  rw [edgeReferenceCoordinates_derivative hA W k, PiLp.add_apply, PiLp.smul_apply,
+    PiLp.smul_apply, edgeReferenceCoordinates_derivative hF W k,
+    edgeReferenceCoordinates_derivative hH W k]
+  fin_cases k
+  · exact hd f₁ h₁ hf₁ hh₁
+  · exact hd f₂ h₂ hf₂ hh₂
+
+end CoordinateCongruence
+
 end DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalCompari
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
 public import DifferentialGeometry.Geometry.Fibration.HeightComparison
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 
 @[expose] public section
 
@@ -148,7 +149,7 @@ theorem EdgeFamilyOn.collar_height
     have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le _ _) hT
     rw [PiLp.smul_apply, PiLp.smul_apply, PiLp.sub_apply, planeReferenceIsometry_apply_one,
       planeReferenceIsometry_apply_one, smul_eq_mul, smul_eq_mul,
-      mvfderiv_edgeRef_one hJd, hlinall y w₀, hqf] at h1c
+      Comparison.Toponogov.mvfderiv_edgeReferenceCoordinates_apply_one hJd, hlinall y w₀, hqf] at h1c
     have hdist : @dist X mR.toDist y z = (ρ j)⁻¹ * @dist X mX.toDist y z := rfl
     rw [hdist] at h1c
     rw [e1all, e2all] at h1c

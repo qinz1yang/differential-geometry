@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplicatio
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 
 @[expose] public section
@@ -44,30 +45,6 @@ theorem planeSwap_apply_fst (z : WithLp 2 (ℝ × ℝ)) : (planeSwap z).fst = z.
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
-
-omit [CompactSpace X] in
-theorem abs_sub_le_of_mvfderiv_le_ball (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
-    (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : X → ℝ}
-    {p : X} {r M : ℝ} (hM : 0 < M)
-    (hf : ∀ z ∈ ball p r, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) f z)
-    (hb : ∀ z ∈ ball p r, ∀ v : TangentSpace 𝓘(ℝ, E3) z,
-      |mvfderiv 𝓘(ℝ, E3) f z v| ≤ M * Real.sqrt (g.inner z v v))
-    {x : X} (hx : x ∈ ball p r) :
-    |f x - f p| ≤ M * dist p x := by
-  exact DifferentialGeometry.Geometry.Comparison.abs_sub_le_of_mvfderiv_le_ball
-    (I := 𝓘(ℝ, E3)) g hmetric hM hf hb hx
-
-omit [CompactSpace X] [IsManifold 𝓘(ℝ, E3) ∞ X] in
-theorem mvfderiv_edgeRef_one {f₀ f₁ : X → ℝ} {y : X}
-    (hJ : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (Comparison.Toponogov.edgeReferenceCoordinates ![f₀, f₁]) y)
-    (v : TangentSpace 𝓘(ℝ, E3) y) :
-    mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![f₀, f₁]) y v 1 = mvfderiv 𝓘(ℝ, E3) f₁ y v := by
-  have : ContinuousSMul ℝ ℝ² := IsBoundedSMul.continuousSMul
-  let projection : ℝ² →L[ℝ] ℝ := PiLp.proj 2 (fun _i : Fin 2 => ℝ) 1
-  have hprojection : projection ∘ Comparison.Toponogov.edgeReferenceCoordinates ![f₀, f₁] = f₁ := rfl
-  have hh := _root_.mvfderiv_comp_apply y projection.differentiableAt.mdifferentiableAt hJ v
-  rw [hprojection, mvfderiv_eq_fderiv, projection.fderiv] at hh
-  exact hh.symm
 
 variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -186,7 +163,7 @@ theorem EdgeFamily.collar_height
       have h1c := lt_of_le_of_lt (abs_euclid_one_sub_le _ _) hT
       rw [PiLp.smul_apply, PiLp.smul_apply, PiLp.sub_apply, planeReferenceIsometry_apply_one,
         planeReferenceIsometry_apply_one, smul_eq_mul, smul_eq_mul,
-        mvfderiv_edgeRef_one hJd, hlinall y w₀, hqf] at h1c
+        Comparison.Toponogov.mvfderiv_edgeReferenceCoordinates_apply_one hJd, hlinall y w₀, hqf] at h1c
       have hdist : @dist X mR.toDist y z = (ρ j)⁻¹ * @dist X mX.toDist y z := rfl
       rw [hdist] at h1c
       rw [e1all, e2all] at h1c
@@ -454,7 +431,8 @@ theorem height_value
     calc |mvfderiv 𝓘(ℝ, E3) t z w - L (mvfderiv 𝓘(ℝ, E3) η z w)| ≤
         θ / 20 * ((ρ i)⁻¹ * Real.sqrt (g.inner z w w)) := h
       _ = θ / 20 * (ρ i)⁻¹ * Real.sqrt (g.inner z w w) := by ring
-  have hmv := abs_sub_le_of_mvfderiv_le_ball g hmetric (by positivity) hfd hfb hx
+  have hmv := DifferentialGeometry.Geometry.Comparison.abs_sub_le_of_mvfderiv_le_ball
+    (I := 𝓘(ℝ, E3)) g hmetric (by positivity) hfd hfb hx
   rw [DifferentialGeometry.Analysis.norm_single_sub, map_sub, PiLp.sub_apply]
   have hxi : dist i x < 10 * ρ i := by rw [dist_comm]; exact mem_ball.mp hx
   have hL : ∀ v, L v = (A v) 0 := fun v => rfl

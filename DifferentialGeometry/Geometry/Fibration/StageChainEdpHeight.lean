@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifferen
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Analysis.Normed.Euclidean
 public import DifferentialGeometry.Analysis.InnerProductSpace.PlanarFrame
 public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
@@ -207,58 +208,6 @@ theorem StageChain.edge_height
     · rw [Real.norm_eq_abs, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
       exact lt_of_le_of_lt b4 (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj)
 
-section Pair
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem mvfderiv_homotopyPair {f₁ f₂ h₁ h₂ : M → ℝ} {x : M} (τ : ℝ)
-    (hf₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₁ x) (hf₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f₂ x)
-    (hh₁ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₁ x) (hh₂ : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h₂ x)
-    (W : TangentSpace I x) :
-    mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![fun z => (1 - τ) * f₁ z + τ * h₁ z,
-        fun z => (1 - τ) * f₂ z + τ * h₂ z]) x W =
-      (1 - τ) • mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![f₁, f₂]) x W +
-        τ • mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![h₁, h₂]) x W := by
-  have hc : ∀ (f h : M → ℝ), ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x → ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x →
-      ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => (1 - τ) * f z + τ * h z) x := fun f h hf hh =>
-    (contMDiffAt_const.mul hf).add (contMDiffAt_const.mul hh)
-  have hd : ∀ (f h : M → ℝ), ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x → ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x →
-      mvfderiv I (fun z => (1 - τ) * f z + τ * h z) x W =
-        (1 - τ) * mvfderiv I f x W + τ * mvfderiv I h x W := fun f h hf hh => by
-    have hf' := hf.mdifferentiableAt (by simp)
-    have hh' := hh.mdifferentiableAt (by simp)
-    have hf'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => (1 - τ) * f z) x :=
-      (contMDiffAt_const.mul hf).mdifferentiableAt (by simp)
-    have hh'' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z => τ * h z) x :=
-      (contMDiffAt_const.mul hh).mdifferentiableAt (by simp)
-    rw [mvfderiv_fun_add hf'' hh'', add_apply, DifferentialGeometry.mvfderiv_const_mul _ _ hf',
-      DifferentialGeometry.mvfderiv_const_mul _ _ hh']
-    rfl
-  have hA : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![fun z => (1 - τ) * f₁ z + τ * h₁ z,
-      fun z => (1 - τ) * f₂ z + τ * h₂ z] k) x := fun k => by
-    fin_cases k
-    · exact hc f₁ h₁ hf₁ hh₁
-    · exact hc f₂ h₂ hf₂ hh₂
-  have hF : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![f₁, f₂] k) x := fun k => by
-    fin_cases k
-    · exact hf₁
-    · exact hf₂
-  have hH : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![h₁, h₂] k) x := fun k => by
-    fin_cases k
-    · exact hh₁
-    · exact hh₂
-  ext k
-  rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hA W k, PiLp.add_apply, PiLp.smul_apply,
-    PiLp.smul_apply, Comparison.Toponogov.edgeReferenceCoordinates_derivative hF W k,
-    Comparison.Toponogov.edgeReferenceCoordinates_derivative hH W k]
-  fin_cases k
-  · exact hd f₁ h₁ hf₁ hh₁
-  · exact hd f₂ h₂ hf₂ hh₂
-
-end Pair
-
 theorem StageChain.edge_homotopy_conorm
     {L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz}
@@ -307,7 +256,7 @@ theorem StageChain.edge_homotopy_conorm
         fun z => (1 - θ) * H₀ z + θ * Tq z]) p W =
       (1 - θ) • mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![η, t]) p W +
         θ • mvfderiv 𝓘(ℝ, E3) (Comparison.Toponogov.edgeReferenceCoordinates ![gq, Tq]) p W := fun W => by
-    rw [mvfderiv_homotopyPair θ hηc hHc hgc hTc W]
+    rw [Comparison.Toponogov.mvfderiv_edgeReferenceCoordinates_convexCombination θ hηc hHc hgc hTc W]
     change _ = (1 - θ) • mvfderiv 𝓘(ℝ, E3)
       (Comparison.Toponogov.edgeReferenceCoordinates ![L.edge.coord j, fun z => L.edge.smoothing z / ρ z]) p W + _
     rw [← hD]

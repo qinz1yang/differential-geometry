@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Analysis.InnerProductSpace.Conorm
 public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
@@ -51,30 +52,6 @@ theorem edgeRowHeight_eq_four_mul_iff {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F �
     · rwa [← edgeRowHeight_eq_self hΔ hl]
   · intro h
     rw [edgeRowHeight_eq_self hΔ (by linarith), h]
-
-section Pairs
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem mvfderiv_edgeReferenceCoordinates_congr {f h h' : M → ℝ} {x : M}
-    (hh : h =ᶠ[𝓝 x] h') :
-    mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![f, h]) x =
-      mvfderiv I (Comparison.Toponogov.edgeReferenceCoordinates ![f, h']) x := by
-  have he : Comparison.Toponogov.edgeReferenceCoordinates ![f, h] =ᶠ[𝓝 x] Comparison.Toponogov.edgeReferenceCoordinates ![f, h'] := by
-    filter_upwards [hh] with y hy
-    unfold Comparison.Toponogov.edgeReferenceCoordinates
-    congr 1
-    funext i
-    fin_cases i
-    · rfl
-    · exact hy
-  unfold mvfderiv
-  rw [he.mfderiv_eq, he.eq_of_nhds]
-  rfl
-
-end Pairs
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -163,7 +140,7 @@ theorem EdgeFamily.collar_height_conorm
   have htc : ContinuousAt (fun z => Fe.smoothing z / ρ z) x :=
     (Fe.contMDiffAt_height_of_collar hj hx (by linarith) (by linarith) (by linarith)).continuousAt
   have hev := edgeRowHeight_eventuallyEq hΔ htc (by linarith)
-  have hD := mvfderiv_edgeReferenceCoordinates_congr (I := 𝓘(ℝ, E3)) (f := Fe.coord j) hev
+  have hD := Comparison.Toponogov.mvfderiv_edgeReferenceCoordinates_congr (I := 𝓘(ℝ, E3)) (f := Fe.coord j) hev
   obtain ⟨-, hco⟩ := Fe.collar_conorm_phys hγc hγc1 hβc1 hΔ hj hx hη ht1 ht2
   refine ⟨hev, hD, ?_, ?_⟩
   · refine surjective_of_conorm_pos (mvfderiv 𝓘(ℝ, E3)

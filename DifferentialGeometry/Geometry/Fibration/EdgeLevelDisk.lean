@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbeddi
 public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 
@@ -46,25 +47,6 @@ theorem surjective_mfderiv_pair {f h : M → ℝ} {x : M}
   change mvfderiv (I := I) (fun z => (f z, h z)) x W = y
   rw [DifferentialGeometry.Topology.Manifold.MFDeriv.mvfderiv_prodMk_apply hf hh W, hW1, hW2]
   rfl
-
-theorem pair_form_of_surjective_edgeReference {f h : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
-    (hs : Surjective (mvfderiv (I := I) (Comparison.Toponogov.edgeReferenceCoordinates ![f, h]) x)) (y : ℝ × ℝ) :
-    ∃ W : TangentSpace I x, mvfderiv (I := I) f x W = y.1 ∧ mvfderiv (I := I) h x W = y.2 := by
-  have hGc : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (![f, h] k) x := fun k => by
-    fin_cases k
-    · exact hf
-    · exact hh
-  obtain ⟨W, hW⟩ := hs (WithLp.toLp 2 ![y.1, y.2])
-  refine ⟨W, ?_, ?_⟩
-  · have h0 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) hW
-    simp only at h0
-    rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 0] at h0
-    simpa using h0
-  · have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) hW
-    simp only at h1
-    rw [Comparison.Toponogov.edgeReferenceCoordinates_derivative hGc W 1] at h1
-    simpa using h1
 
 theorem mvfderiv_sub_const {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (c : ℝ) (w : TangentSpace I x) :
@@ -209,7 +191,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.edge_levelDisk
     refine surjective_mfderiv_pair (f := fun z => η z - τ * a) (h := H₀)
       ((hηY y hy).sub contMDiffAt_const) (hHY y hy) ?_
     intro yy
-    obtain ⟨W, hW1, hW2⟩ := pair_form_of_surjective_edgeReference (hηY y hy) (hHY y hy)
+    obtain ⟨W, hW1, hW2⟩ := Comparison.Toponogov.pair_form_of_surjective_edgeReferenceCoordinates (hηY y hy) (hHY y hy)
       hsurj yy
     refine ⟨W, ?_, hW2⟩
     rw [mvfderiv_sub_const ((hηY y hy).mdifferentiableAt (by simp))]
