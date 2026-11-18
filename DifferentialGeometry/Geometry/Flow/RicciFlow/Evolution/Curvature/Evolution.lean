@@ -1009,7 +1009,7 @@ def rm04LapFam
   fun r y i j k l =>
     rmLap (coordInv (I := I) S y r y) (nab2RmComp (I := I) S y r y) i j k l
 
-def rm04BFam
+def uhlenbeckBTensorFamily
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     FourComp M (CoordinateIdx (𝕜 := Real) E) :=
@@ -1038,12 +1038,12 @@ theorem rm04EvolutionFam
         (I := I) S (coordInv (I := I) S y) (gInvDt y)
         (coordinateFrameAt (I := I) y) (coordinateFrameSet (I := I) y)) :
     Riemann04BTensorWithRicciDriftEvolutionInFrameOn (D := D)
-      (rm04Fam (I := I) S) (rm04LapFam (I := I) S) (rm04BFam (I := I) S)
+      (rm04Fam (I := I) S) (rm04LapFam (I := I) S) (uhlenbeckBTensorFamily (I := I) S)
       (ricUpFam (I := I) S) := by
   intro t x i j k l
   have h := rm04Evolution_at (I := I) S hS x (gInvDt x) (hmetricRegularity x) t
     (fun q : Fin 4 => if q = 0 then i else if q = 1 then j else if q = 2 then k else l)
-  simpa only [rm04Fam, rm04LapFam, rm04BFam, ricUpFam, riemann04RicciDriftInFrame,
+  simpa only [rm04Fam, rm04LapFam, uhlenbeckBTensorFamily, ricUpFam, riemann04RicciDriftInFrame,
     rmCompBase (I := I) S x, ite_eq_left, ite_eq_right, ite_false,
     show (1 : Fin 4) ≠ 0 by decide,
     show (2 : Fin 4) ≠ 0 by decide,

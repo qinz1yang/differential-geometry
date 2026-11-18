@@ -71,7 +71,7 @@ def forwardUniquenessLapRm (g : Real → SmoothRiemannianMetric I M) :
 
 def forwardUniquenessBRm (g : Real → SmoothRiemannianMetric I M) :
     FourComp M (CoordinateIdx (𝕜 := Real) E) :=
-  rm04BFam (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
+  uhlenbeckBTensorFamily (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
 
 def forwardUniquenessRicUp (g : Real → SmoothRiemannianMetric I M) :
     MatrixComp M (CoordinateIdx (𝕜 := Real) E) :=
@@ -118,7 +118,7 @@ theorem forwardUniquenessLapRm_eq {D : DifferentialGeometry.Geometry.Curvature.R
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] in
 theorem forwardUniquenessBRm_eq {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} (g : Real → SmoothRiemannianMetric I M) :
-    rm04BFam (I := I) (D := D) (solutionOfMetric (I := I) g) = forwardUniquenessBRm (I := I) g := rfl
+    uhlenbeckBTensorFamily (I := I) (D := D) (solutionOfMetric (I := I) g) = forwardUniquenessBRm (I := I) g := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 theorem forwardUniquenessRicUp_eq {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval} (g : Real → SmoothRiemannianMetric I M) :

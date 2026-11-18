@@ -77,7 +77,7 @@ theorem rm04EvolutionFamTail
     (hSt : St = S.timeRestrict (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t0 omega hT0Omega)) :
     Riemann04BTensorWithRicciDriftEvolutionInFrameOn
       (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen t0 omega hT0Omega)
-      (rm04Fam (I := I) St) (rm04LapFam (I := I) St) (rm04BFam (I := I) St)
+      (rm04Fam (I := I) St) (rm04LapFam (I := I) St) (uhlenbeckBTensorFamily (I := I) St)
       (ricUpFam (I := I) St) := by
   subst hSt
   exact rm04EvolutionFam (I := I) _ (isSolutionOn_tailRestrict (I := I) hS hAlphaT0 hT0Omega)

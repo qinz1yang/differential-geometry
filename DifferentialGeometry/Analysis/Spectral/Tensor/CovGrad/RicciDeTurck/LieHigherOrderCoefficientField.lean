@@ -931,7 +931,7 @@ private theorem dLieFrameExpand_update (g₁ : SmoothRiemannianMetric I M) (x : 
     change g₁.inner x (smoothOrthoFrame (I := I) g₁ x e x)
       (smoothOrthoFrame (I := I) g₁ x f x) = if e = f then 1 else 0
     exact smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x e f
-  exact DifferentialGeometry.Riemannian.sum_eval_update_mul_inner_eq_eval_ofCore
+  exact DifferentialGeometry.Geometry.Riemannian.sum_eval_update_mul_inner_eq_eval_ofCore
     C L (fun e => smoothOrthoFrame (I := I) g₁ x e x) he base i w
 
 private def dLieBiPairPerm : Equiv.Perm (Fin 6) :=

@@ -17,8 +17,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -145,8 +144,7 @@ theorem sum_eval_update_mul_inner_eq_eval
   change inner ℝ (e a) (e b) = if a = b then 1 else 0
   exact (orthonormal_iff_ite.mp he) a b
 
-end Riemannian
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Riemannian
 
 end
 

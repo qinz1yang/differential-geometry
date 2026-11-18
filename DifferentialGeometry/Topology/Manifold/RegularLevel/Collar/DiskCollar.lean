@@ -16,16 +16,16 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-local instance diskChartsEC : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartedSpace : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothEC : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothManifold : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance diskChartsEC' : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell 2) :=
+local instance diskChartedSpace' : ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothEC' : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell 2) :=
+local instance diskSmoothManifold' : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 variable {H Y : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (MorseModel 3) H}
