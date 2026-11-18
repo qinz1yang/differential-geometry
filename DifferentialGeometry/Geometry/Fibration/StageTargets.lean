@@ -28,35 +28,6 @@ variable {κ : Type*} [DecidableEq κ] {V : κ → Type*}
 
 variable [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)]
 
-theorem blockRestrict_eq_starProjection (s : Finset κ) :
-    ((blockRestrict (V := V) s).range).starProjection = blockRestrict s := by
-  have hP : IsStarProjection (blockRestrict (V := V) s) := by
-    refine ⟨DifferentialGeometry.Geometry.Metric.blockRestrict_idem s, ?_⟩
-    refine ContinuousLinearMap.isSelfAdjoint_iff'.mpr ?_
-    exact ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr
-      fun x y => DifferentialGeometry.Geometry.Metric.inner_blockRestrict s x y).symm
-  obtain ⟨_, h⟩ := isStarProjection_iff_eq_starProjection_range.mp hP
-  exact h.symm
-
-omit [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)] in
-theorem range_fderiv_le_range_blockRestrict [Finite κ] {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (s : Finset κ) (f : E → BlockSpace V)
-    (hf : ∀ u, blockRestrict s (f u) = f u) (a : E) :
-    (fderiv ℝ f a).range ≤ (blockRestrict (V := V) s).range := by
-  cases nonempty_fintype κ
-  by_cases hd : DifferentiableAt ℝ f a
-  · have hcomp : HasFDerivAt (fun u => blockRestrict (V := V) s (f u))
-        ((blockRestrict (V := V) s).comp (fderiv ℝ f a)) a :=
-      (blockRestrict (V := V) s).hasFDerivAt.comp a hd.hasFDerivAt
-    have hfun : (fun u => blockRestrict (V := V) s (f u)) = f := funext hf
-    rw [hfun] at hcomp
-    rw [hcomp.fderiv]
-    rintro v ⟨w, rfl⟩
-    exact ⟨fderiv ℝ f a w, rfl⟩
-  · rw [fderiv_zero_of_not_differentiableAt hd]
-    rintro v ⟨w, rfl⟩
-    exact ⟨0, by simp⟩
-
 end Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

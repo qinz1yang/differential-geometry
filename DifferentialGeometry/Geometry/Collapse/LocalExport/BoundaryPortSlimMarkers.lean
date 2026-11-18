@@ -40,10 +40,6 @@ theorem norm_inl_sub_le_augIntProj (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²
   rw [← h]
   exact PiLp.norm_apply_le _ _
 
-theorem norm_inl_sub_le (y x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (t : ι) :
-    ‖y (Sum.inl t) - x (Sum.inl t)‖ ≤ ‖y - x‖ :=
-  (norm_inl_sub_le_augIntProj y x t).trans (norm_augIntProj_le (y - x))
-
 end Generic
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

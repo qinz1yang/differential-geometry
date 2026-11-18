@@ -43,7 +43,8 @@ variable (Bs : Bases C)
 theorem continuousAt_stageMap {st : Fin 3} {p : W.Carrier} (hp : p ∈ Bs.source st) :
     ContinuousAt (C.stageMap st) p := by
   have hne : mvfderiv W.model (C.stageMap st) p ≠ 0 :=
-    ne_zero_of_finrank_range _ (gafStageDim_ne_zero st) (Bs.rank_eq st p hp)
+    DifferentialGeometry.Analysis.ContinuousLinearMap.ne_zero_of_finrank_range _
+      (gafStageDim_ne_zero st) (Bs.rank_eq st p hp)
   by_contra hc
   have hnd : ¬ MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) (C.stageMap st) p :=

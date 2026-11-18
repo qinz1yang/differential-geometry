@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 
@@ -42,20 +43,11 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 theorem gafStageDim_ne_zero (st : Fin 3) : gafStageDim st ≠ 0 := by
   fin_cases st <;> simp [gafStageDim]
 
-theorem ne_zero_of_finrank_range {E F : Type*} [TopologicalSpace E] [AddCommMonoid E]
-    [Module ℝ E] [TopologicalSpace F] [AddCommMonoid F] [Module ℝ F] (f : E →L[ℝ] F) {k : ℕ}
-    (hk : k ≠ 0) (h : Module.finrank ℝ (LinearMap.range (f : E →ₗ[ℝ] F)) = k) : f ≠ 0 := by
-  rintro rfl
-  have hb : LinearMap.range ((0 : E →L[ℝ] F) : E →ₗ[ℝ] F) = ⊥ := by
-    rw [LinearMap.range_eq_bot]
-    rfl
-  rw [hb, finrank_bot] at h
-  exact hk h.symm
-
 theorem BoundaryStageBases.continuousAt_stageMap (Bs : BoundaryStageBases C) {st : Fin 3}
     {p : W.Carrier} (hp : p ∈ Bs.source st) : ContinuousAt (C.stageMap st) p := by
   have hne : mvfderiv W.model (C.stageMap st) p ≠ 0 :=
-    ne_zero_of_finrank_range _ (gafStageDim_ne_zero st) (Bs.rank_eq st p hp)
+    DifferentialGeometry.Analysis.ContinuousLinearMap.ne_zero_of_finrank_range _
+      (gafStageDim_ne_zero st) (Bs.rank_eq st p hp)
   by_contra hc
   have hnd : ¬ MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) (C.stageMap st) p :=

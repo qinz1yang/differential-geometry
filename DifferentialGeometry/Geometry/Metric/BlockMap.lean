@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
@@ -428,5 +429,81 @@ theorem mem_range_blockRestrict_iff {s : Finset κ} {v : BlockSpace V} :
     exact ⟨v, h⟩
 
 end BlockRestrictRange
+
+
+section BlockSpaceMarkerConst
+
+variable {κ : Type*} [Finite κ]
+
+theorem BlockSpace.snd_fderiv_eq_zero_of_const (Φ : ℝ → BlockSpace (fun _ : κ => EuclideanSpace ℝ (Fin 2)))
+    (t : κ) (c : ℝ) (hc : ∀ u, (Φ u t).snd = c) (u v : ℝ) :
+    ((fderiv ℝ Φ u v) t).snd = 0 := by
+  have := Fintype.ofFinite κ
+  let L : BlockSpace (fun _ : κ => EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℝ :=
+    (WithLp.sndL 2 ℝ (EuclideanSpace ℝ (Fin 2)) ℝ).comp
+      (PiLp.proj 2 (fun _ : κ => WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) t)
+  have hL : ∀ y, L y = (y t).snd := fun y => by simp [L]
+  by_cases hd : DifferentiableAt ℝ Φ u
+  · have h1 : HasFDerivAt (fun y => L (Φ y)) (L.comp (fderiv ℝ Φ u)) u :=
+      L.hasFDerivAt.comp u hd.hasFDerivAt
+    have h2 : HasFDerivAt (fun y => L (Φ y)) (0 : ℝ →L[ℝ] ℝ) u :=
+      (hasFDerivAt_const c u).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun y => by
+          change L (Φ y) = c
+          rw [hL, hc y])
+    have h3 := h1.unique h2
+    have h4 := congrArg (fun L' : ℝ →L[ℝ] ℝ => L' v) h3
+    simpa [hL] using h4
+  · rw [fderiv_zero_of_not_differentiableAt hd]
+    simp
+
+end BlockSpaceMarkerConst
+
+section BlockSpaceNorm
+
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+theorem BlockSpace.norm_inl_sub_le (y x : BlockSpace (fun _ : ι ⊕ κ => EuclideanSpace ℝ (Fin 2))) (t : ι) :
+    ‖y (Sum.inl t) - x (Sum.inl t)‖ ≤ ‖y - x‖ := by
+  simpa only [PiLp.sub_apply] using PiLp.norm_apply_le (y - x) (Sum.inl t)
+
+end BlockSpaceNorm
+
+section BlockRestrictStar
+
+variable {κ : Type*} [DecidableEq κ] {V : κ → Type*}
+  [∀ i, NormedAddCommGroup (V i)] [∀ i, InnerProductSpace ℝ (V i)]
+variable [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)]
+
+theorem blockRestrict_eq_starProjection (s : Finset κ) :
+    ((blockRestrict (V := V) s).range).starProjection = blockRestrict s := by
+  have hP : IsStarProjection (blockRestrict (V := V) s) := by
+    refine ⟨DifferentialGeometry.Geometry.Metric.blockRestrict_idem s, ?_⟩
+    refine ContinuousLinearMap.isSelfAdjoint_iff'.mpr ?_
+    exact ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr
+      fun x y => DifferentialGeometry.Geometry.Metric.inner_blockRestrict s x y).symm
+  obtain ⟨_, h⟩ := isStarProjection_iff_eq_starProjection_range.mp hP
+  exact h.symm
+
+omit [Fintype κ] [∀ i, FiniteDimensional ℝ (V i)] in
+theorem range_fderiv_le_range_blockRestrict [Finite κ] {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (s : Finset κ) (f : E → BlockSpace V)
+    (hf : ∀ u, blockRestrict s (f u) = f u) (a : E) :
+    (fderiv ℝ f a).range ≤ (blockRestrict (V := V) s).range := by
+  cases nonempty_fintype κ
+  by_cases hd : DifferentiableAt ℝ f a
+  · have hcomp : HasFDerivAt (fun u => blockRestrict (V := V) s (f u))
+        ((blockRestrict (V := V) s).comp (fderiv ℝ f a)) a :=
+      (blockRestrict (V := V) s).hasFDerivAt.comp a hd.hasFDerivAt
+    have hfun : (fun u => blockRestrict (V := V) s (f u)) = f := funext hf
+    rw [hfun] at hcomp
+    rw [hcomp.fderiv]
+    rintro v ⟨w, rfl⟩
+    exact ⟨fderiv ℝ f a w, rfl⟩
+  · rw [fderiv_zero_of_not_differentiableAt hd]
+    rintro v ⟨w, rfl⟩
+    exact ⟨0, by simp⟩
+
+end BlockRestrictStar
 
 end DifferentialGeometry.Geometry.Collapse

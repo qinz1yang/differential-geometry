@@ -230,7 +230,7 @@ theorem edge_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have hc : ∀ w, (S.edgeModelOf i sgn c w (.inr (.inr (.inl i)))).snd = 1 := fun w => by
       rw [S.edgeModelOf_own]
       rfl
-    exact snd_fderiv_eq_zero_of_const (S.edgeModelOf i sgn c) _ 1 hc _ v
+    exact BlockSpace.snd_fderiv_eq_zero_of_const (S.edgeModelOf i sgn c) _ 1 hc _ v
   · have hne : i.1 ≠ a.1 := fun h => hia (Subtype.ext h)
     by_cases hS : i.1 ∈ edgeComparisonList S.family.toLocalChartFamilyWithEdgeFamilyOn a.1
     · exact marker_fderiv_of_close_edge
@@ -241,7 +241,7 @@ theorem edge_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     · have hc : ∀ w, (S.edgeModelOf a sgn c w (.inr (.inr (.inl i)))).snd = 0 := fun w => by
         rw [S.edgeModelOf_edge_unlisted a sgn c i hne hS w]
         rfl
-      exact snd_fderiv_eq_zero_of_const (S.edgeModelOf a sgn c) _ 0 hc _ v
+      exact BlockSpace.snd_fderiv_eq_zero_of_const (S.edgeModelOf a sgn c) _ 0 hc _ v
 
 theorem stageOne_inl_of_mem (q : W.pieceInterior ⊤) {t : S.IntTag}
     (ht : t ∈ S.stageTags 1) :

@@ -668,7 +668,8 @@ theorem delta_zero_lt (C : Chain D Kj Ξ Sg eg c cw bcut bder κ)
 theorem continuousAt_stageMap (C : Chain D Kj Ξ Sg eg c cw bcut bder κ) {Bs : Bases C} {st : Fin 3} {p : W.Carrier}
     (hp : p ∈ Bs.source st) : ContinuousAt (C.stageMap st) p := by
   have hne : mvfderiv W.model (C.stageMap st) p ≠ 0 :=
-    DifferentialGeometry.Geometry.Collapse.ne_zero_of_finrank_range _ (DifferentialGeometry.Geometry.Collapse.gafStageDim_ne_zero st) (Bs.rank_eq st p hp)
+    DifferentialGeometry.Analysis.ContinuousLinearMap.ne_zero_of_finrank_range _
+      (gafStageDim_ne_zero st) (Bs.rank_eq st p hp)
   by_contra hc
   have hnd : ¬ MDifferentiableAt W.model
       𝓘(ℝ, BA) (C.stageMap st) p :=

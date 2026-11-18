@@ -42,11 +42,6 @@ section GenericModel
 
 variable {τ : Type*} [Fintype τ]
 
-omit [Fintype τ] in
-theorem snd_fderiv_eq_zero_of_const [Finite τ] (Φ : ℝ → BlockSpace (fun _ : τ => ℝ²)) (t : τ) (c : ℝ)
-    (hc : ∀ u, (Φ u t).snd = c) (u v : ℝ) : ((fderiv ℝ Φ u v) t).snd = 0 :=
-  blockMarkerCLM_fderiv_eq_zero_of_const Φ t c hc u v
-
 theorem marker_fderiv_of_close {Φ : ℝ → BlockSpace (fun _ : τ => ℝ²)}
     (hΦ : Differentiable ℝ Φ) (t : τ) {y : BlockSpace (fun _ : τ => ℝ²)}
     {u η eg ra ri ℓ sg cc : ℝ} (hra : 0 < ra) (hri : 0 < ri) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100)
@@ -239,7 +234,7 @@ theorem slim_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       unfold slimModelBlock
       rw [ite_eq_left hia]
       rfl
-    exact snd_fderiv_eq_zero_of_const Φ _ 1 hc _ v
+    exact BlockSpace.snd_fderiv_eq_zero_of_const Φ _ 1 hc _ v
   · by_cases hS : i.1 ∈ slimList (S.family.toLocalChartFamilyWithEdgeFamilyOn).slim a.1
     · have hmt : ∀ w, Φ w (.inr (.inl i)) = sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ)
           (S.rho i.1 / S.rho a.1) (sgn i.1 * w + c i.1)) := fun w => by
@@ -254,7 +249,7 @@ theorem slim_full_marker_point (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         unfold slimModelBlock
         rw [ite_eq_right hia, ite_eq_right hS]
         rfl
-      exact snd_fderiv_eq_zero_of_const Φ _ 0 hc _ v
+      exact BlockSpace.snd_fderiv_eq_zero_of_const Φ _ 0 hc _ v
 
 theorem stageTwo_inl_of_mem (q : W.pieceInterior ⊤) {t : S.IntTag}
     (ht : t ∈ S.stageTags 2) :

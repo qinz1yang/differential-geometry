@@ -188,4 +188,19 @@ theorem exists_family_linearMap_finrank_ne_two_not_constant :
     rw [htop] at h1
     omega
 
+
+namespace ContinuousLinearMap
+
+theorem ne_zero_of_finrank_range {E F : Type*} [TopologicalSpace E] [AddCommMonoid E]
+    [Module ℝ E] [TopologicalSpace F] [AddCommMonoid F] [Module ℝ F] (f : E →L[ℝ] F) {k : ℕ}
+    (hk : k ≠ 0) (h : Module.finrank ℝ (LinearMap.range (f : E →ₗ[ℝ] F)) = k) : f ≠ 0 := by
+  rintro rfl
+  have hb : LinearMap.range ((0 : E →L[ℝ] F) : E →ₗ[ℝ] F) = ⊥ := by
+    rw [LinearMap.range_eq_bot]
+    rfl
+  rw [hb, finrank_bot] at h
+  exact hk h.symm
+
+end ContinuousLinearMap
+
 end DifferentialGeometry.Analysis
