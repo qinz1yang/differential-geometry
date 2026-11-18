@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCapClassification
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage

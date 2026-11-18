@@ -80,7 +80,7 @@ theorem exists_capCore_component_of_spatialNeck_center_close
   obtain ⟨side, K, hK, hKU, hfront, hcore⟩ :=
     T.exists_capCore_in_cutCore_of_spatialNeck_center_close cap hdepth nk a hmap hclose hanchor
   exact ⟨side, K, hK, hKU, hfront, hcore, fun z hz =>
-    T.connectedComponent_eq_preimage_of_capCore_of_spatialNeck hK.some hcore (a, side)
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_spatialNeck T hK.some hcore (a, side)
       hfront nk hmap z hz⟩
 
 variable [SigmaCompactSpace M]

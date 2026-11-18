@@ -32,7 +32,7 @@ theorem image_capCore_union_cap_eq_componentSet
     C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core) ∪ range (C.cap b) =
       N.componentSet (ConnectedComponents.mk (C.coreInclusion x)) := by
   have hcomp : connectedComponent x = (Subtype.val ⁻¹' K : Set T.core) :=
-    T.toTopological.connectedComponent_eq_preimage_of_capCore_of_boundarySphere
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_boundarySphere T.toTopological
       cap hK b hfront (T.smooth b.1) x hx
   rw [ClosedOrientedManifold.componentSet_mk, ← hcomp]
   apply C.image_coreComponent_union_cap_eq_connectedComponent x b
@@ -171,7 +171,7 @@ theorem exists_isPoincareStandard_discardedComponent_of_capCore_frontier_of_scal
       DifferentialGeometry.Topology.isPoincareStandard
         (D.toClosedOrientedManifold.component (ConnectedComponents.mk d)).Carrier := by
   have hcomponent : connectedComponent z = (Subtype.val ⁻¹' K : Set E.trace.tubes.core) :=
-    E.trace.tubes.connectedComponent_eq_preimage_of_capCore_of_boundarySphere
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_boundarySphere E.trace.tubes
       cap hcore b hfront (E.tube_smooth b.1) z hz
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hn : z ∉ E.trace.retainedCore := by
@@ -326,7 +326,7 @@ theorem exists_late_isPoincareStandard_discardedComponent_of_cap
     cap hdepth nk j (fun q _ => (hmap q).symm) hclose
   have hsmooth : ∀ b : (H.event i).transition.trace.tubes.Boundary,
       IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞ ((H.event i).transition.trace.tubes.boundarySphere b) :=
-    fun b => (H.event i).transition.trace.tubes.isSmoothEmbedding_boundarySphere b
+    fun b => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere (H.event i).transition.trace.tubes b
       ((H.event i).transition.tube_smooth b.1)
   obtain ⟨b, K, hK, hKU, hfront, hcore⟩ :=
     DifferentialGeometry.Topology.ThreeManifold.TubeSystem.exists_capCore_in_cutCore_of_captured_boundary_spheres

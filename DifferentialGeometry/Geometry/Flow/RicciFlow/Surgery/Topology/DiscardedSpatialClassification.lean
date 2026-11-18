@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Stop
 public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCapClassification
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
@@ -225,7 +226,7 @@ theorem exists_late_capCore_cutting_side_of_stopped_cylinder_of_spatialWitness
       refine ⟨κ.symm q, ?_⟩
       change R (κ.symm q, 1) = nk.map (q, a)
       rw [hRone, κ.apply_symm_apply]
-  rcases (H.event i).transition.trace.tubes.closedBand_subset_or_capCore_union_cylinder_cutting_side
+  rcases DifferentialGeometry.Topology.ThreeManifold.TubeSystem.closedBand_subset_or_capCore_union_cylinder_cutting_side (H.event i).transition.trace.tubes
       hK.some b R hR hRzero hinter (hKfront.trans hupperRange.symm) with hcaptured | hside
   · exfalso
     apply hexclude t ht eps C1 C2 hC2 _ W K (hKU.trans (interior_subset.trans hUW)) _

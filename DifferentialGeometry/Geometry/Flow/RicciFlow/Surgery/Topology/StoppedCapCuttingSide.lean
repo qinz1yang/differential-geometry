@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreGeometry
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
 
@@ -23,78 +24,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] (T : TubeSystem M)
-
-omit [ChartedSpace ThreeSpace M] [T2Space M] in
-private theorem removedBand_disjoint_boundarySphere (b : T.Boundary) :
-    Disjoint (T.removedBand b.1) (range (T.boundarySphere b)) := by
-  rw [disjoint_left]
-  rintro x hx ⟨q, rfl⟩
-  exact T.boundarySphere_mem_core b q (mem_iUnion.mpr ⟨b.1, hx⟩)
-
-theorem closedBand_subset_or_capCore_union_cylinder_cutting_side
-    {K : Set M} (cap : Geometry.Neck.CapCore K) (b : T.Boundary)
-    (R : PartialDiffeomorph Geometry.Neck.CylinderModel Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
-    (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
-    (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
-    (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
-      (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
-        range (T.boundarySphere b))
-    (hfront : frontier K = range (fun q : Sphere 2 => R (q, 1))) :
-    (R '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ K ∧
-      T.tube b.1 '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior K) ∨
-      (Nonempty (Geometry.Neck.CapCore (K ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
-        frontier (K ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) = range (T.boundarySphere b) ∧
-        Disjoint (K ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) (T.removedBand b.1)) := by
-  have hupper : Disjoint (range (fun q : Sphere 2 => R (q, 1)))
-      (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) := by
-    rw [disjoint_left]
-    rintro x ⟨q, rfl⟩ hx
-    have hlow : R (q, 1) ∈ range (T.boundarySphere b) :=
-      hinter ▸ ⟨mem_image_of_mem R ⟨mem_univ _, by norm_num⟩, hx⟩
-    obtain ⟨z, hz⟩ := hlow
-    have he := congrArg Prod.snd (R.injOn
-      (hR ⟨mem_univ _, by norm_num⟩) (hR ⟨mem_univ _, by norm_num⟩)
-      ((hRzero z).trans hz))
-    norm_num at he
-  let V := T.tube b.1 '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
-  let L := R '' (univ ×ˢ Icc (0 : ℝ) 1)
-  let q₀ : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  have hVsub : V ⊆ ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} :=
-    subset_iUnion (fun i => T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) b.1
-  have hboundaryV : T.boundarySphere b q₀ ∈ V :=
-    ⟨(q₀, boundaryLevel b.2), by cases b.2 <;> norm_num [boundaryLevel], rfl⟩
-  have hboundaryL : T.boundarySphere b q₀ ∈ L :=
-    ⟨(q₀, 0), ⟨mem_univ _, by norm_num⟩, hRzero q₀⟩
-  have hVfront : Disjoint V (frontier K) := by
-    rw [hfront]
-    exact (hupper.mono_right hVsub).symm
-  rcases cap.subset_or_nonempty_union_cylinder_of_frontier R hR hfront with hsub | ⟨hcap, hmeet, hboundary⟩
-  · exact Or.inl ⟨hsub, isPreconnected_subset_interior_of_meets_of_disjoint_frontier
-      (T.isPreconnected_closedBand b.1) ⟨_, hboundaryV, hsub hboundaryL⟩ hVfront⟩
-  · right
-    have hnot : T.boundarySphere b q₀ ∉ K := by
-      intro hK
-      have hu : T.boundarySphere b q₀ ∈ range (fun q : Sphere 2 => R (q, 1)) :=
-        hmeet ▸ ⟨hK, hboundaryL⟩
-      exact disjoint_left.mp hupper hu (hVsub hboundaryV)
-    have hVout : V ⊆ interior Kᶜ :=
-      isPreconnected_subset_interior_of_meets_of_disjoint_frontier
-        (T.isPreconnected_closedBand b.1) ⟨_, hboundaryV, hnot⟩
-        (by rwa [frontier_compl])
-    refine ⟨hcap, ?_, ?_⟩
-    · simpa only [hRzero] using hboundary
-    · rw [disjoint_left]
-      intro x hx hxband
-      rcases hx with hxK | hxL
-      · exact interior_subset (hVout (by
-          obtain ⟨q, hq, rfl⟩ := hxband
-          exact ⟨q, ⟨hq.1.le, hq.2.le⟩, rfl⟩)) hxK
-      · have hxW : x ∈ ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
-          apply hVsub
-          obtain ⟨q, hq, rfl⟩ := hxband
-          exact ⟨q, ⟨hq.1.le, hq.2.le⟩, rfl⟩
-        exact disjoint_left.mp (T.removedBand_disjoint_boundarySphere b) hxband
-          (hinter ▸ ⟨hxL, hxW⟩)
 
 section
 
@@ -183,7 +112,7 @@ theorem capCore_cutting_side_or_captured_band_or_whole_of_stopped_cylinder
       refine ⟨κ.symm q, ?_⟩
       change R (κ.symm q, 1) = nk.map (q, a)
       rw [hRone, κ.apply_symm_apply]
-  rcases T.closedBand_subset_or_capCore_union_cylinder_cutting_side hK.some b R hR hRzero
+  rcases DifferentialGeometry.Topology.ThreeManifold.TubeSystem.closedBand_subset_or_capCore_union_cylinder_cutting_side T hK.some b R hR hRzero
       hinter (hKfront.trans hupperRange.symm) with hcaptured | hside
   · exact Or.inr (Or.inr (Or.inl ⟨K, hK, hKU.trans (interior_subset.trans hUW),
       hKfront, hcaptured.1, hcaptured.2⟩))
@@ -610,7 +539,7 @@ theorem exists_late_capCore_cutting_side_of_spatial_cap_of_cutting_scale
       refine ⟨κ.symm q, ?_⟩
       change R (κ.symm q, 1) = nk.map (q, a)
       rw [hRone, κ.apply_symm_apply]
-  rcases (H.event i).transition.trace.tubes.closedBand_subset_or_capCore_union_cylinder_cutting_side
+  rcases DifferentialGeometry.Topology.ThreeManifold.TubeSystem.closedBand_subset_or_capCore_union_cylinder_cutting_side (H.event i).transition.trace.tubes
       hK.some b R hR hRzero hinter (hKfront.trans hupperRange.symm) with hcaptured | hside
   · exfalso
     apply hexclude t ht K (fun x hx y hy =>

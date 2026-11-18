@@ -10,6 +10,18 @@ public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 public import Mathlib.Data.Nat.Find
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
+public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryBallHoles
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryProjectiveHoles
+public import DifferentialGeometry.Topology.Connected.BoundaryCollarComponent
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
 
 @[expose] public section
@@ -370,7 +382,7 @@ theorem exists_cap_partialDiffeomorph (b : T.Boundary) :
         (hGeq (sphereToClosedCell ((C.attaching b).symm q))).trans
           ((C.boundary_eq b _).trans (by simp))⟩
 
-private theorem nonempty_capCore_image_coreInclusion
+theorem nonempty_capCore_image_coreInclusion
     {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (hK : K ⊆ T.core) :
     Nonempty (Geometry.Neck.CapCore (C.coreInclusion '' (Subtype.val ⁻¹' K : Set T.core))) := by
   obtain ⟨x,hx⟩ := cap.nonempty_carrier
@@ -385,7 +397,7 @@ private theorem nonempty_capCore_image_coreInclusion
   rw [← heq]
   exact cap.image_of_partialDiffeomorph F (hK.trans hFs)
 
-private theorem isPoincareStandard_component_of_capCore_union_cap
+theorem isPoincareStandard_component_of_capCore_union_cap
     {K : Set N.Carrier} (cap : Geometry.Neck.CapCore K) (b : T.Boundary)
     (c : ConnectedComponents N.Carrier)
     (hcover : K ∪ range (C.cap b) = N.componentSet c) :
@@ -439,6 +451,160 @@ theorem isPoincareStandard_component_of_capCore_and_cap_cover
     isPoincareStandard (N.component c).Carrier := by
   obtain ⟨capA⟩ := C.nonempty_capCore_image_coreInclusion cap hK
   exact C.isPoincareStandard_component_of_capCore_union_cap capA b c hcover
+
+theorem image_coreComponent_union_caps_eq_componentSet_of_finite_ball_complement
+    {Ω : Set M.Carrier} (hΩ : IsClosed Ω) (outer : T.Boundary)
+    (hfront : frontier Ω = range (T.boundarySphere outer))
+    (s : Finset T.Boundary)
+    (B : T.Boundary → PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M.Carrier ∞)
+    (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
+    (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
+    (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
+      Disjoint (B b '' closedBall (0 : ThreeSpace) 1) (B c '' closedBall (0 : ThreeSpace) 1)))
+    (hsphere : ∀ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere b))
+    (x : T.core)
+    (hcomponent : Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1 =
+      (Subtype.val : T.core → M.Carrier) '' connectedComponent x) :
+    (C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b)) ∪
+      range (C.cap outer) = N.componentSet (ConnectedComponents.mk (C.coreInclusion x)) := by
+  classical
+  obtain ⟨hcontains, hexact⟩ := T.toTopological.boundary_incidence_of_finite_ball_complement_component
+    hΩ outer hfront s B hB hinside hdis hsphere x hcomponent
+  have h := C.image_coreComponent_union_caps_eq_connectedComponent x
+    (insert outer (s : Set T.Boundary))
+    (fun b hb q => hcontains b (by simpa only [mem_insert_iff,Finset.mem_coe] using hb) q)
+    (fun b hb => by simpa only [mem_insert_iff,Finset.mem_coe] using hexact b hb)
+  rw [ClosedOrientedManifold.componentSet_mk]
+  rw [← h]
+  ext y
+  simp only [mem_union,mem_iUnion,mem_insert_iff,Finset.mem_coe]
+  constructor
+  · rintro ((hcore | ⟨b, hb, hcap⟩) | houter)
+    · exact Or.inl hcore
+    · exact Or.inr ⟨b, Or.inr hb, hcap⟩
+    · exact Or.inr ⟨outer, Or.inl rfl, houter⟩
+  · rintro (hcore | ⟨b, hb, hcap⟩)
+    · exact Or.inl (Or.inl hcore)
+    · rcases hb with rfl | hb
+      · exact Or.inr hcap
+      · exact Or.inl (Or.inr ⟨b, hb, hcap⟩)
+
+theorem nonempty_capCore_union_caps_of_finite_ball_complement
+    {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (s : Finset T.Boundary)
+    (B : T.Boundary → PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M.Carrier ∞)
+    (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
+    (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
+    (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
+      Disjoint (B b '' closedBall (0 : ThreeSpace) 1) (B c '' closedBall (0 : ThreeSpace) 1)))
+    (hsphere : ∀ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere b))
+    (x : T.core)
+    (hcomponent : Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1 =
+      (Subtype.val : T.core → M.Carrier) '' connectedComponent x) :
+    Nonempty (Geometry.Neck.CapCore (C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b))) ∧
+      ∃ J : PartialDiffeomorph (𝓡 3) (𝓡 3) M.Carrier N.Carrier ∞,
+        Ω ⊆ J.source ∧
+        J '' Ω = C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b) ∧
+        (∀ z ∈ connectedComponent x, J z.val = C.coreInclusion z) ∧
+        (∀ b ∈ s, ∃ (D : ThreeSpace ≃ₘ[ℝ] ThreeSpace)
+          (hD : D '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1),
+          ∀ z : ClosedCell 3,
+            J (B b z.val) = C.cap b ⟨D z.val, mem_closedBall_zero_iff.mp
+              (hD ▸ mem_image_of_mem D (mem_closedBall_zero_iff.mpr z.property))⟩) ∧
+        ∃ O : Set M.Carrier, IsOpen O ∧
+          (Subtype.val : T.core → M.Carrier) '' connectedComponent x ⊆ O ∧
+          ∀ (z : T.core), z.val ∈ O → J z.val = C.coreInclusion z := by
+  classical
+  choose G hG hGeq hGclosed hGsphere using C.exists_cap_partialDiffeomorph
+  let K := Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1
+  have hcomp : K = (Subtype.val : T.core → M.Carrier) '' connectedComponent x := hcomponent
+  have hKcore : K ⊆ T.core := by
+    intro y hy
+    obtain ⟨z, _, hz⟩ := hcomp ▸ hy
+    exact hz ▸ z.property
+  obtain ⟨P, hPsource, _, hPeq, _⟩ := C.exists_core_neighborhood_partialDiffeomorph x
+  have hP : K ⊆ P.source := hKcore.trans hPsource
+  have hPK : P '' K = C.coreInclusion '' connectedComponent x := by
+    ext y
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      obtain ⟨w, hw, hwz⟩ := hcomp ▸ hz
+      exact ⟨w, hw, (hPeq w).symm.trans (congrArg P hwz)⟩
+    · rintro ⟨z, hz, rfl⟩
+      have hzK : z.val ∈ K := hcomp.symm ▸ mem_image_of_mem Subtype.val hz
+      exact ⟨z.val, hzK, hPeq z⟩
+  have hboundary : ∀ b ∈ s, P '' (B b '' sphere (0 : ThreeSpace) 1) =
+      G b '' sphere (0 : ThreeSpace) 1 := by
+    intro b hb
+    rw [hsphere b hb, hGsphere b]
+    ext y
+    constructor
+    · rintro ⟨z, ⟨q, rfl⟩, rfl⟩
+      exact ⟨q, (hPeq (T.coreBoundarySphere b q)).symm⟩
+    · rintro ⟨q, rfl⟩
+      exact ⟨T.boundarySphere b q, mem_range_self q, hPeq (T.coreBoundarySphere b q)⟩
+  have hinter : ∀ b ∈ s, P '' K ∩ G b '' closedBall (0 : ThreeSpace) 1 ⊆
+      G b '' sphere (0 : ThreeSpace) 1 := by
+    intro b _
+    rw [hPK, hGclosed b, hGsphere b]
+    exact (inter_subset_inter_left _ (image_subset_range _ _)).trans (C.core_cap_intersection b).subset
+  have hdisG : (s : Set T.Boundary).Pairwise (fun b c =>
+      Disjoint (G b '' closedBall (0 : ThreeSpace) 1) (G c '' closedBall (0 : ThreeSpace) 1)) := by
+    intro b _ c _ hbc
+    rw [hGclosed b, hGclosed c]
+    exact C.cap_disjoint hbc
+  obtain ⟨hcap, J, hJ, hJimage, hballs, O, hO, hKO, _, hJP⟩ :=
+    cap.nonempty_finite_ball_replacement s B G hB (fun b _ => hG b)
+      hinside hdis hdisG P hP hboundary hinter
+  have htarget : P '' K ∪ ⋃ b ∈ s, G b '' closedBall (0 : ThreeSpace) 1 =
+      C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b) := by
+    simp only [hPK, hGclosed]
+  refine ⟨htarget ▸ hcap, J, hJ, hJimage.trans htarget, ?_, ?_, O, hO, ?_, ?_⟩
+  · intro z hz
+    have hzK : z.val ∈ K := hcomp.symm ▸ mem_image_of_mem Subtype.val hz
+    exact (hJP (hKO hzK)).trans (hPeq z)
+  · intro b hb
+    obtain ⟨D, hD, hDb⟩ := hballs b hb
+    refine ⟨D, hD, ?_⟩
+    intro z
+    let z' : ClosedCell 3 := ⟨D z.val, mem_closedBall_zero_iff.mp (hD ▸ mem_image_of_mem D (mem_closedBall_zero_iff.mpr z.property))⟩
+    exact (hDb z.val (mem_closedBall_zero_iff.mpr z.property)).trans (hGeq b z')
+  · rwa [← hcomp]
+  · intro z hz
+    exact (hJP hz).trans (hPeq z)
+end DifferentialGeometry.Topology.SphericalCapping
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+open Set _root_.Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem isPoincareStandard_component_of_finite_ball_complement
+    {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+    (C : SphericalCapping M N T)
+    {Ω : Set M.Carrier} (cap : Geometry.Neck.CapCore Ω) (outer : T.Boundary)
+    (hfront : frontier Ω = range (T.boundarySphere outer))
+    (s : Finset T.Boundary)
+    (B : T.Boundary → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.ThreeSpaceModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
+    (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
+    (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
+    (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
+      Disjoint (B b '' closedBall (0 : ThreeSpace) 1) (B c '' closedBall (0 : ThreeSpace) 1)))
+    (hsphere : ∀ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere b))
+    (x : T.core)
+    (hcomponent : Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1 =
+      (Subtype.val : T.core → M.Carrier) '' connectedComponent x) :
+    isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
+  obtain ⟨hcap,_⟩ :=
+    C.nonempty_capCore_union_caps_of_finite_ball_complement cap s B hB hinside hdis hsphere x hcomponent
+  exact C.isPoincareStandard_component_of_capCore_union_cap hcap.some outer _
+    (C.image_coreComponent_union_caps_eq_componentSet_of_finite_ball_complement
+      cap.isCompact_carrier.isClosed outer hfront s B hB hinside hdis hsphere x hcomponent)
 
 end DifferentialGeometry.Topology.SphericalCapping
 
@@ -497,25 +663,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] (T : DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem M)
-
-omit [ChartedSpace ThreeSpace M] [T2Space M] in
-theorem isPreconnected_closedBand_private (a : T.Index) :
-    IsPreconnected (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) := by
-  let : PreconnectedSpace (Sphere 2) := isPreconnected_iff_preconnectedSpace.mp
-    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) 1)
-  let : PreconnectedSpace (Icc (-1 : ℝ) 1) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
-  let j : Sphere 2 × Icc (-1 : ℝ) 1 → TubeDomain :=
-    fun q => (q.1,⟨q.2.val,by constructor <;> linarith [q.2.property.1,q.2.property.2]⟩)
-  have hj : Continuous j := continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
-  have hr : range (T.tube a ∘ j) = T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
-    ext x
-    constructor
-    · rintro ⟨q,rfl⟩
-      exact ⟨j q,q.2.property,rfl⟩
-    · rintro ⟨q,hq,rfl⟩
-      exact ⟨(q.1,⟨q.2.val,hq⟩),rfl⟩
-  exact hr ▸ isPreconnected_range ((T.tube a).continuous.comp hj)
 
 omit [ChartedSpace ThreeSpace M] [T2Space M] in
 theorem central_and_boundary_spheres_subset_of_closedBand_subset_private
@@ -705,7 +852,7 @@ private theorem closedBand_subset_interior_of_meets_of_frontier_eq_boundarySpher
       exact mem_range_self (z, boundaryLevel b.2))
   obtain ⟨x, hxK, q, hq, hqx⟩ := hmeet
   apply isPreconnected_subset_interior_of_meets_of_disjoint_frontier
-    (isPreconnected_closedBand_private T j) _ hdis
+    (T.isPreconnected_closedBand j) _ hdis
   exact ⟨x, ⟨q, ⟨hq.1.le, hq.2.le⟩, hqx⟩, hxK⟩
 
 theorem exists_capCore_in_cutCore_of_captured_boundary_spheres
@@ -753,3 +900,1071 @@ theorem exists_capCore_in_cutCore_of_captured_boundary_spheres
 end TubeSystem
 
 end DifferentialGeometry.Topology.ThreeManifold
+
+section
+
+open Set Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [T2Space M] (T : TubeSystem M)
+
+private theorem isClopen_preimage_of_capCore_outward_collar
+    {K : Set M} (cap : Geometry.Neck.CapCore K)
+    (b : T.Boundary) (hdisj : Disjoint K (T.removedBand b.1))
+    (e : OpenPartialHomeomorph (Sphere 2 × ℝ) M)
+    {r : ℝ} (hr : 0 < r) (hsource : univ ×ˢ Ioo (-r) r ⊆ e.source)
+    (hfront : frontier K = range (T.boundarySphere b))
+    (hzero : ∀ z : Sphere 2, e (z, 0) = T.boundarySphere b z)
+    (hpos : ∀ z : Sphere 2, ∀ t ∈ Ioo (0 : ℝ) r, e (z, t) ∈ T.removedBand b.1)
+    : IsClopen ((Subtype.val : T.core → M) ⁻¹' K) := by
+  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+      (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 zero_le_one)
+  have hfront' : frontier K = range (fun z : Sphere 2 => e (z, 0)) := by
+    simpa only [hzero] using hfront
+  apply DifferentialGeometry.Topology.isClopen_preimage_of_outward_collar
+    cap.closure_interior_carrier e hr hsource hfront'
+  intro z t ht hy
+  rcases hy with hyK | hycore
+  · exact disjoint_left.mp hdisj hyK (hpos z t ht)
+  · exact hycore (mem_iUnion.mpr ⟨b.1,hpos z t ht⟩)
+
+private theorem connectedComponent_eq_preimage_of_capCore_outward_collar
+    {K : Set M} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ T.core)
+    (b : T.Boundary) (e : OpenPartialHomeomorph (Sphere 2 × ℝ) M)
+    {r : ℝ} (hr : 0 < r) (hsource : univ ×ˢ Ioo (-r) r ⊆ e.source)
+    (hfront : frontier K = range (T.boundarySphere b))
+    (hzero : ∀ z : Sphere 2, e (z, 0) = T.boundarySphere b z)
+    (hpos : ∀ z : Sphere 2, ∀ t ∈ Ioo (0 : ℝ) r, e (z, t) ∈ T.removedBand b.1)
+    (x : T.core) (hx : x.val ∈ K) :
+    connectedComponent x = (Subtype.val : T.core → M) ⁻¹' K := by
+  have hdisj : Disjoint K (T.removedBand b.1) := disjoint_left.mpr
+    (fun y hyK hyband => hcore hyK (mem_iUnion.mpr ⟨b.1,hyband⟩))
+  have hcl := isClopen_preimage_of_capCore_outward_collar T cap b hdisj e hr hsource hfront hzero hpos
+  have hpre : IsPreconnected ((Subtype.val : T.core → M) ⁻¹' K) := by
+    apply _root_.Topology.IsInducing.subtypeVal.isPreconnected_image.mp
+    rw [Subtype.image_preimage_coe,inter_eq_right.mpr hcore]
+    exact cap.isConnected_carrier.isPreconnected
+  exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+end
+
+section
+
+open Set Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M] (T : TubeSystem M)
+
+theorem connectedComponent_eq_preimage_of_capCore_of_spatialNeck
+    {K : Set M} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ T.core)
+    (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
+    {g : SmoothRiemannianMetric ThreeModel M} {eps : ℝ} {p : M}
+    (nk : Geometry.Neck.SpatialNeck g eps p)
+    (hmap : ∀ q : TubeDomain, q.2.val ∈ Icc (-1 : ℝ) 1 →
+      T.tube b.1 q = nk.map (q.1, q.2.val))
+    (x : T.core) (hx : x.val ∈ K) :
+    connectedComponent x = (Subtype.val : T.core → M) ⁻¹' K := by
+  let H : (Sphere 2 × ℝ) ≃ₜ (Sphere 2 × ℝ) :=
+    { toFun := fun q => (q.1, if b.2 then 1 - q.2 else -1 + q.2)
+      invFun := fun q => (q.1, if b.2 then 1 - q.2 else 1 + q.2)
+      left_inv := by intro q; cases b.2 <;> simp
+      right_inv := by intro q; cases b.2 <;> simp
+      continuous_toFun := by
+        cases hb : b.2
+        · exact continuous_fst.prodMk (continuous_const.add continuous_snd)
+        · exact continuous_fst.prodMk (continuous_const.sub continuous_snd)
+      continuous_invFun := by
+        cases hb : b.2
+        · exact continuous_fst.prodMk (continuous_const.add continuous_snd)
+        · exact continuous_fst.prodMk (continuous_const.sub continuous_snd) }
+  let e := H.transOpenPartialHomeomorph nk.map.toOpenPartialHomeomorph
+  have happ (z : Sphere 2) (t : ℝ) :
+      e (z, t) = nk.map (z, if b.2 then 1 - t else -1 + t) := rfl
+  have hrange : (2 : ℝ) < eps⁻¹ := by
+    have heps : eps < (2 : ℝ)⁻¹ := nk.eps_small.trans (by norm_num)
+    exact lt_inv_of_lt_inv₀ nk.eps_pos heps
+  apply connectedComponent_eq_preimage_of_capCore_outward_collar T cap hcore b e
+    (r := 1) zero_lt_one _ hfront _ _ x hx
+  · rintro ⟨z, t⟩ ⟨_, ht⟩
+    change H (z, t) ∈ nk.map.source
+    apply nk.domain
+    change (z, if b.2 then 1 - t else -1 + t) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹
+    refine ⟨mem_univ _, ?_, ?_⟩ <;> cases b.2 <;>
+      simp only [Bool.false_eq_true, ite_false, ite_true] <;> linarith [ht.1, ht.2]
+  · intro z
+    rw [happ]
+    change _ = T.tube b.1 (z, boundaryLevel b.2)
+    rw [hmap _ (by cases hb : b.2 <;> norm_num [boundaryLevel, hb])]
+    cases b.2 <;> simp [boundaryLevel]
+  · intro z t ht
+    let v : ℝ := if b.2 then 1 - t else -1 + t
+    have hv : v ∈ Ioo (-1 : ℝ) 1 := by
+      cases hb : b.2 <;> simp only [v, hb, Bool.false_eq_true, ite_false, ite_true] <;>
+        constructor <;> linarith [ht.1, ht.2]
+    let q : TubeDomain := (z, ⟨v, by constructor <;> linarith [hv.1, hv.2]⟩)
+    refine ⟨q, hv, ?_⟩
+    rw [hmap q ⟨hv.1.le, hv.2.le⟩]
+    rfl
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+end
+
+noncomputable section
+
+open Set Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
+
+omit [IsManifold ThreeModel ∞ M] in
+theorem isSmoothEmbedding_boundarySphere (b : T.Boundary)
+    (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1)) :
+    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (T.boundarySphere b) := by
+  have hi : IsSmoothEmbedding (𝓡 2) ((𝓡 2).prod (𝓡∂ 1)) ∞
+      (fun z : Sphere 2 => (z, boundaryLevel b.2)) :=
+    DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_prodMk_of_isInteriorPoint
+      (Icc_isInteriorPoint_interior (by cases b.2 <;> norm_num [boundaryLevel]))
+  exact IsSmoothEmbedding.comp (I := 𝓡 2) (J := (𝓡 2).prod (𝓡∂ 1)) (J' := ThreeModel)
+    (f := fun z : Sphere 2 => (z, boundaryLevel b.2)) (g := fun z => T.tube b.1 z) hs hi
+    (by decide)
+
+omit [IsManifold ThreeModel ∞ M] in
+private theorem exists_openPartialHomeomorph_tube_interior (a : T.Index)
+    (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
+    ∃ e : OpenPartialHomeomorph (Sphere 2 × ℝ) M,
+      univ ×ˢ Ioo (-2 : ℝ) 2 ⊆ e.source ∧
+        ∀ (q : TubeDomain), q.2.val ∈ Ioo (-2 : ℝ) 2 → e (q.1, q.2.val) = T.tube a q := by
+  let D : Set (Sphere 2 × ℝ) := univ ×ˢ Ioo (-2 : ℝ) 2
+  have hD : IsOpen D := isOpen_univ.prod isOpen_Ioo
+  let j : D → TubeDomain := fun q => (q.val.1, ⟨q.val.2, q.property.2.1.le, q.property.2.2.le⟩)
+  have hj : _root_.Topology.IsEmbedding j := by
+    have hk : _root_.Topology.IsEmbedding (fun q : TubeDomain => (q.1, q.2.val)) :=
+      _root_.Topology.IsEmbedding.id.prodMap _root_.Topology.IsEmbedding.subtypeVal
+    apply hk.of_comp_iff.mp
+    exact _root_.Topology.IsEmbedding.subtypeVal
+  let F : D → M := T.tube a ∘ j
+  have hF : _root_.Topology.IsOpenEmbedding F := by
+    refine ⟨(T.embedding a).comp hj, ?_⟩
+    rw [isOpen_iff_mem_nhds]
+    rintro y ⟨q, rfl⟩
+    let A : Set TubeDomain := {q | q.2.val ∈ Ioo (-2 : ℝ) 2}
+    have hA : IsOpen A := isOpen_Ioo.preimage (continuous_subtype_val.comp continuous_snd)
+    have hqA : j q ∈ A := q.property.2
+    have hqi : ((𝓡 2).prod (𝓡∂ 1)).IsInteriorPoint (j q) := by
+      change j q ∈ ((𝓡 2).prod (𝓡∂ 1)).interior TubeDomain
+      rw [ModelWithCorners.interior_prod]
+      exact ⟨BoundarylessManifold.isInteriorPoint, Icc_isInteriorPoint_interior q.property.2⟩
+    have hnh := DifferentialGeometry.Topology.immersion_image_mem_nhds
+      (hs.isImmersion.isImmersionAt (j q)) (by simp [ThreeSpace, Module.finrank_prod])
+      hqi (hA.mem_nhds hqA)
+    apply Filter.mem_of_superset hnh
+    rintro z ⟨w, hw, rfl⟩
+    exact ⟨⟨(w.1, w.2.val), mem_univ _, hw⟩, rfl⟩
+  let z : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  let : Nonempty D := ⟨⟨(z, 0), mem_univ _, by norm_num⟩⟩
+  let E₀ := hD.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph (Subtype.val : D → Sphere 2 × ℝ)
+  let E₁ := hF.toOpenPartialHomeomorph F
+  let e := E₀.symm.trans E₁
+  refine ⟨e, ?_, ?_⟩
+  · intro p hp
+    change p ∈ E₀.target ∩ E₀.symm ⁻¹' E₁.source
+    simp only [E₀, E₁, _root_.Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target,
+      _root_.Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source, Subtype.range_coe,
+      preimage_univ, inter_univ]
+    exact hp
+  · intro q hq
+    have he : E₀.symm (q.1, q.2.val) = ⟨(q.1, q.2.val), mem_univ _, hq⟩ :=
+      hD.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph_left_inv
+        (x := (⟨(q.1, q.2.val), mem_univ _, hq⟩ : D))
+    change E₁ (E₀.symm (q.1, q.2.val)) = _
+    rw [he]
+    rfl
+
+omit [IsManifold ThreeModel ∞ M] in
+private theorem isClopen_preimage_of_capCore_of_boundarySphere
+    [T2Space M] {K : Set M} (cap : Geometry.Neck.CapCore K)
+    (b : T.Boundary) (hdisj : Disjoint K (T.removedBand b.1)) (hfront : frontier K = range (T.boundarySphere b))
+    (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1))
+    : IsClopen ((Subtype.val : T.core → M) ⁻¹' K) := by
+  obtain ⟨E, hEsource, hE⟩ := exists_openPartialHomeomorph_tube_interior T b.1 hs
+  let H : (Sphere 2 × ℝ) ≃ₜ (Sphere 2 × ℝ) :=
+    { toFun := fun q => (q.1, if b.2 then 1 - q.2 else -1 + q.2)
+      invFun := fun q => (q.1, if b.2 then 1 - q.2 else 1 + q.2)
+      left_inv := by intro q; cases b.2 <;> simp
+      right_inv := by intro q; cases b.2 <;> simp
+      continuous_toFun := by
+        cases b.2
+        · exact continuous_fst.prodMk (continuous_const.add continuous_snd)
+        · exact continuous_fst.prodMk (continuous_const.sub continuous_snd)
+      continuous_invFun := by
+        cases b.2
+        · exact continuous_fst.prodMk (continuous_const.add continuous_snd)
+        · exact continuous_fst.prodMk (continuous_const.sub continuous_snd) }
+  let e := H.transOpenPartialHomeomorph E
+  have happ (z : Sphere 2) (t : ℝ) :
+      e (z, t) = E (z, if b.2 then 1 - t else -1 + t) := rfl
+  apply isClopen_preimage_of_capCore_outward_collar T cap b hdisj e
+    (r := 1) zero_lt_one _ hfront _ _
+  · rintro ⟨z, t⟩ ⟨_, ht⟩
+    change H (z, t) ∈ E.source
+    apply hEsource
+    change (z, if b.2 then 1 - t else -1 + t) ∈ univ ×ˢ Ioo (-2 : ℝ) 2
+    refine ⟨mem_univ _, ?_, ?_⟩ <;> cases b.2 <;>
+      simp only [Bool.false_eq_true, ite_false, ite_true] <;> linarith [ht.1, ht.2]
+  · intro z
+    rw [happ]
+    change _ = T.tube b.1 (z, boundaryLevel b.2)
+    rw [← hE (z, boundaryLevel b.2) (by cases b.2 <;> norm_num [boundaryLevel])]
+    cases b.2 <;> simp [boundaryLevel]
+  · intro z t ht
+    let v : ℝ := if b.2 then 1 - t else -1 + t
+    have hv : v ∈ Ioo (-1 : ℝ) 1 := by
+      cases hb : b.2 <;> simp only [v, hb, Bool.false_eq_true, ite_false, ite_true] <;>
+        constructor <;> linarith [ht.1, ht.2]
+    let q : TubeDomain := (z, ⟨v, by constructor <;> linarith [hv.1, hv.2]⟩)
+    refine ⟨q, hv, ?_⟩
+    rw [← hE q (by constructor <;> linarith [hv.1, hv.2])]
+    rfl
+
+omit [IsManifold ThreeModel ∞ M] in
+theorem connectedComponent_eq_preimage_of_capCore_of_boundarySphere
+    [T2Space M] {K : Set M} (cap : Geometry.Neck.CapCore K) (hcore : K ⊆ T.core)
+    (b : T.Boundary) (hfront : frontier K = range (T.boundarySphere b))
+    (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1))
+    (x : T.core) (hx : x.val ∈ K) :
+    connectedComponent x = (Subtype.val : T.core → M) ⁻¹' K := by
+  have hdisj : Disjoint K (T.removedBand b.1) := disjoint_left.mpr
+    (fun y hyK hyband => hcore hyK (mem_iUnion.mpr ⟨b.1,hyband⟩))
+  have hcl := isClopen_preimage_of_capCore_of_boundarySphere T cap b hdisj hfront hs
+  have hpre : IsPreconnected ((Subtype.val : T.core → M) ⁻¹' K) := by
+    apply _root_.Topology.IsInducing.subtypeVal.isPreconnected_image.mp
+    rw [Subtype.image_preimage_coe,inter_eq_right.mpr hcore]
+    exact cap.isConnected_carrier.isPreconnected
+  exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
+
+omit [IsManifold ThreeModel ∞ M] in
+theorem connectedComponent_subset_preimage_of_capCore_of_boundarySphere
+    [T2Space M] {K : Set M} (cap : Geometry.Neck.CapCore K)
+    (b : T.Boundary) (hdisj : Disjoint K (T.removedBand b.1))
+    (hfront : frontier K = range (T.boundarySphere b))
+    (hs : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube b.1))
+    (x : T.core) (hx : x.val ∈ K) :
+    connectedComponent x ⊆ (Subtype.val : T.core → M) ⁻¹' K :=
+  (isClopen_preimage_of_capCore_of_boundarySphere T cap b hdisj hfront hs).connectedComponent_subset hx
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_ball_spherical_frontier
+    (x : T.core) (A : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 1 ⊆ A.source)
+    (outer : T.Boundary) (houter : A '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere outer))
+    (s : Finset T.Boundary)
+    (hregular : closure (interior ((Subtype.val : T.core → M.Carrier) '' connectedComponent x)) =
+      (Subtype.val : T.core → M.Carrier) '' connectedComponent x)
+    (hconnected : IsPreconnected (interior ((Subtype.val : T.core → M.Carrier) '' connectedComponent x)))
+    (hcontained : (Subtype.val : T.core → M.Carrier) '' connectedComponent x ⊆
+      A '' closedBall (0 : ThreeSpace) 1)
+    (hinside : ∀ b ∈ s, range (T.boundarySphere b) ⊆ A '' ball (0 : ThreeSpace) 1)
+    (hfront : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
+      range (T.boundarySphere outer) ∪ ⋃ b ∈ s, range (T.boundarySphere b)) :
+    isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
+  classical
+  let I := {b : T.Boundary // b ∈ s}
+  have hsmooth (b : I) : IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere b.val) :=
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere T.toTopological b.val (T.smooth b.val.1)
+  have hfr : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
+      A '' sphere (0 : ThreeSpace) 1 ∪ ⋃ b : I, range (T.boundarySphere b.val) := by
+    rw [houter,iUnion_subtype]
+    exact hfront
+  have hpair : Pairwise (fun b c : I => Disjoint (range (T.boundarySphere b.val))
+      (range (T.boundarySphere c.val))) := by
+    intro b c hbc
+    exact T.toTopological.pairwise_disjoint_range_boundarySphere (fun he => hbc (Subtype.ext he))
+  obtain ⟨B,hB,hBs,hBA,hdis,hW⟩ :=
+    DifferentialGeometry.Topology.ThreeManifold.exists_finite_disjoint_ball_holes_of_spherical_frontier
+      A hA hregular hconnected hcontained (fun b : I => T.boundarySphere b.val)
+      hsmooth (fun b => hinside b.val b.property) hfr hpair
+  let B' : T.Boundary → PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace M.Carrier ∞ :=
+    fun b => if hb : b ∈ s then B ⟨b,hb⟩ else A
+  have hB'eq (b : T.Boundary) (hb : b ∈ s) : B' b = B ⟨b,hb⟩ := dite_eq_left hb
+  have hAint : interior (A '' closedBall (0 : ThreeSpace) 1) = A '' ball (0 : ThreeSpace) 1 := by
+    have hh := A.toOpenPartialHomeomorph.image_interior_of_subset_source hA
+    change A '' interior (closedBall (0 : ThreeSpace) 1) = interior (A '' closedBall 0 1) at hh
+    rw [interior_closedBall _ one_ne_zero] at hh
+    exact hh.symm
+  have hAf : frontier (A '' closedBall (0 : ThreeSpace) 1) = range (T.boundarySphere outer) := by
+    rw [← A.image_frontier_of_isCompact (isCompact_closedBall _ _) hA,frontier_closedBall _ one_ne_zero,houter]
+  have hholes : (⋃ b ∈ s, B' b '' ball (0 : ThreeSpace) 1) =
+      ⋃ b : I, B b '' ball (0 : ThreeSpace) 1 := by
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨b,hb,hy⟩ := mem_iUnion₂.mp hy
+      exact mem_iUnion.mpr ⟨⟨b,hb⟩,hB'eq b hb ▸ hy⟩
+    · intro hy
+      obtain ⟨b,hb⟩ := mem_iUnion.mp hy
+      exact mem_iUnion₂.mpr ⟨b.val,b.property,(hB'eq b.val b.property).symm ▸ hb⟩
+  apply C.isPoincareStandard_component_of_finite_ball_complement
+    (Geometry.Neck.CapCore.ball A hA rfl) outer hAf s B'
+    (fun b hb => hB'eq b hb ▸ hB ⟨b,hb⟩)
+  · intro b hb
+    rw [hB'eq b hb,hAint]
+    exact hBA ⟨b,hb⟩
+  · intro b hb c hc hbc
+    rw [hB'eq b hb,hB'eq c hc]
+    exact hdis (fun he => hbc (congrArg Subtype.val he))
+  · intro b hb
+    rw [hB'eq b hb]
+    exact hBs ⟨b,hb⟩
+  · rw [hholes]
+    exact hW.symm
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_ball_containing_coreComponent
+    (x : T.core) (A : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 1 ⊆ A.source)
+    (outer : T.Boundary)
+    (houter : A '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere outer))
+    (houter_mem : ∃ q : Sphere 2, T.coreBoundarySphere outer q ∈ connectedComponent x)
+    (hcontained : (Subtype.val : T.core → M.Carrier) '' connectedComponent x ⊆
+      A '' closedBall (0 : ThreeSpace) 1) :
+    isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
+  classical
+  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) zero_le_one)
+  have hAint : interior (A '' closedBall (0 : ThreeSpace) 1) = A '' ball (0 : ThreeSpace) 1 := by
+    have hh := A.toOpenPartialHomeomorph.image_interior_of_subset_source hA
+    change A '' interior (closedBall (0 : ThreeSpace) 1) = interior (A '' closedBall 0 1) at hh
+    rw [interior_closedBall _ one_ne_zero] at hh
+    exact hh.symm
+  have hAfr : frontier (A '' closedBall (0 : ThreeSpace) 1) = range (T.boundarySphere outer) := by
+    rw [← A.image_frontier_of_isCompact (isCompact_closedBall _ _) hA,
+      frontier_closedBall _ one_ne_zero,houter]
+  have hinside (b : T.Boundary) (hb : b ≠ outer)
+      (hbmem : ∃ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x) :
+      range (T.boundarySphere b) ⊆ A '' ball (0 : ThreeSpace) 1 := by
+    obtain ⟨q₀,hq₀⟩ := hbmem
+    rintro y ⟨q,rfl⟩
+    have hpre := isPreconnected_range (T.coreBoundarySphere b).continuous
+    have hq : T.coreBoundarySphere b q ∈ connectedComponent x := by
+      have hh := hpre.subset_connectedComponent (mem_range_self q₀) (mem_range_self q)
+      rwa [← connectedComponent_eq hq₀] at hh
+    have hclosed : T.boundarySphere b q ∈ A '' closedBall (0 : ThreeSpace) 1 :=
+      hcontained (mem_image_of_mem Subtype.val hq)
+    rw [← hAint]
+    apply (mem_interior_iff_notMem_frontier hclosed).mpr
+    intro hyfront
+    obtain ⟨r,hr⟩ := hAfr ▸ hyfront
+    exact hb ((T.toTopological.boundarySphere_eq_iff b outer q r).mp hr.symm).1
+  let s : Finset T.Boundary := Finset.univ.filter (fun b => b ≠ outer ∧
+    ∃ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x)
+  obtain ⟨_,_,hregular,hconnected,hfront⟩ := C.coreComponent_geometry x
+  have hinside' : ∀ b ∈ s, range (T.boundarySphere b) ⊆ A '' ball (0 : ThreeSpace) 1 := by
+    intro b hb
+    obtain ⟨hne,hbcomp⟩ := (Finset.mem_filter.mp hb).2
+    exact hinside b hne hbcomp
+  have hfront' : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
+      range (T.boundarySphere outer) ∪ ⋃ b ∈ s, range (T.boundarySphere b) := by
+    rw [hfront]
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨b,hb⟩ := mem_iUnion.mp hy
+      by_cases he : b.val = outer
+      · exact Or.inl (he ▸ hb)
+      · exact Or.inr (mem_iUnion₂.mpr ⟨b.val,Finset.mem_filter.mpr
+          ⟨Finset.mem_univ _,he,b.property⟩,hb⟩)
+    · rintro (hy | hy)
+      · exact mem_iUnion.mpr ⟨⟨outer,houter_mem⟩,hy⟩
+      · obtain ⟨b,hb,hy⟩ := mem_iUnion₂.mp hy
+        exact mem_iUnion.mpr ⟨⟨b,(Finset.mem_filter.mp hb).2.2⟩,hy⟩
+  exact C.isPoincareStandard_component_of_ball_spherical_frontier x A hA outer houter s
+    hregular hconnected hcontained hinside' hfront'
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_ball_cutting_side
+    (A : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 1 ⊆ A.source)
+    (b : T.Boundary) (hfront : A '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere b))
+    (hdis : Disjoint (A '' closedBall (0 : ThreeSpace) 1) (T.removedBand b.1))
+    (q : Sphere 2) :
+    isPoincareStandard
+      (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier := by
+  have hAf : frontier (A '' closedBall (0 : ThreeSpace) 1) = range (T.boundarySphere b) := by
+    rw [← A.image_frontier_of_isCompact (isCompact_closedBall _ _) hA,
+      frontier_closedBall _ one_ne_zero,hfront]
+  have hq : T.boundarySphere b q ∈ A '' closedBall (0 : ThreeSpace) 1 :=
+    image_mono sphere_subset_closedBall (hfront.symm ▸ mem_range_self q)
+  apply C.isPoincareStandard_component_of_ball_containing_coreComponent
+    (T.coreBoundarySphere b q) A hA b hfront ⟨q,mem_connectedComponent⟩
+  rintro y ⟨z,hz,rfl⟩
+  exact DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_subset_preimage_of_capCore_of_boundarySphere T.toTopological
+    (Geometry.Neck.CapCore.ball A hA rfl) b hdis hAf (T.smooth b.1) (T.coreBoundarySphere b q) hq hz
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+namespace DifferentialGeometry.Topology.SphericalCutCapTransition
+
+universe u
+variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
+
+theorem isPoincareStandard_discardedComponent_of_ball_cutting_side
+    (A : PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 1 ⊆ A.source)
+    (b : E.tubes.Boundary)
+    (hfront : A '' sphere (0 : ThreeSpace) 1 = range (E.tubes.boundarySphere b))
+    (hdis : Disjoint (A '' closedBall (0 : ThreeSpace) 1) (E.tubes.removedBand b.1))
+    (q : Sphere 2) (d : E.discarded.Carrier)
+    (hd : E.presentation (E.capping.coreInclusion (E.tubes.coreBoundarySphere b q)) = Sum.inr d) :
+    isPoincareStandard (E.discarded.component (ConnectedComponents.mk d)).Carrier := by
+  have hstd := E.capping.isPoincareStandard_component_of_ball_cutting_side A hA b hfront hdis q
+  obtain ⟨e⟩ := E.cappedDiscardedPresentationRealization (E.tubes.coreBoundarySphere b q) d hd
+  exact isPoincareStandard_of_diffeomorph e.val.symm hstd
+
+end DifferentialGeometry.Topology.SphericalCutCapTransition
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+private theorem image_coreComponent_union_caps_eq_componentSet_of_frontier
+    (x : T.core) (outer : T.Boundary) (s : Finset T.Boundary)
+    (hfront : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
+      range (T.boundarySphere outer) ∪ ⋃ b ∈ s, range (T.boundarySphere b)) :
+    (C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b)) ∪
+      range (C.cap outer) = N.componentSet (ConnectedComponents.mk (C.coreInclusion x)) := by
+  classical
+  let W := (Subtype.val : T.core → M.Carrier) '' connectedComponent x
+  obtain ⟨hWc,_,_,_,_⟩ := C.coreComponent_geometry x
+  have hWcore : W ⊆ T.core := by
+    rintro y ⟨z,_,rfl⟩
+    exact z.property
+  have hmem {y : T.core} (hy : y.val ∈ W) : y ∈ connectedComponent x := by
+    obtain ⟨z,hz,hzy⟩ := hy
+    exact (Subtype.ext hzy : z=y) ▸ hz
+  have hbmem (b : T.Boundary) (hb : b=outer ∨ b∈s) (q : Sphere 2) :
+      T.coreBoundarySphere b q ∈ connectedComponent x := by
+    apply hmem
+    apply hWc.isClosed.frontier_subset
+    change T.boundarySphere b q ∈ frontier W
+    rw [hfront]
+    rcases hb with rfl | hb
+    · exact Or.inl (mem_range_self q)
+    · exact Or.inr (mem_iUnion₂.mpr ⟨b,hb,mem_range_self q⟩)
+  have hexact (b : T.Boundary)
+      (hb : ∃ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x) : b=outer ∨ b∈s := by
+    obtain ⟨q,hq⟩ := hb
+    have hqW : T.boundarySphere b q ∈ W := mem_image_of_mem Subtype.val hq
+    have hqnot : T.boundarySphere b q ∉ interior W := by
+      intro hin
+      have hh := T.toTopological.boundarySphere_mem_closure_removedBand b q
+      obtain ⟨y,hyint,hyband⟩ := (mem_closure_iff_nhds.mp hh) (interior W) (isOpen_interior.mem_nhds hin)
+      exact hWcore (interior_subset hyint) (mem_iUnion.mpr ⟨b.1,hyband⟩)
+    have hqf : T.boundarySphere b q ∈ frontier W := (mem_frontier_iff_notMem_interior hqW).mpr hqnot
+    rw [hfront] at hqf
+    rcases hqf with ⟨z,hz⟩ | hh
+    · exact Or.inl ((T.toTopological.boundarySphere_eq_iff b outer q z).mp hz.symm).1
+    · obtain ⟨b',hb',z,hz⟩ := mem_iUnion₂.mp hh
+      have heq := ((T.toTopological.boundarySphere_eq_iff b b' q z).mp hz.symm).1
+      exact Or.inr (heq.symm ▸ hb')
+  have hc := C.image_coreComponent_union_caps_eq_connectedComponent x
+    (insert outer (s : Set T.Boundary))
+    (fun b hb q => hbmem b (by simpa only [mem_insert_iff,Finset.mem_coe] using hb) q)
+    (fun b hb => by simpa only [mem_insert_iff,Finset.mem_coe] using hexact b hb)
+  rw [ClosedOrientedManifold.componentSet_mk,← hc]
+  ext y
+  constructor
+  · rintro ((hy | hy) | hy)
+    · exact Or.inl hy
+    · obtain ⟨b,hb,hyb⟩ := mem_iUnion₂.mp hy
+      exact Or.inr (mem_iUnion₂.mpr ⟨b,Or.inr hb,hyb⟩)
+    · exact Or.inr (mem_iUnion₂.mpr ⟨outer,Or.inl rfl,hy⟩)
+  · rintro (hy | hy)
+    · exact Or.inl (Or.inl hy)
+    · obtain ⟨b,hb,hyb⟩ := mem_iUnion₂.mp hy
+      rcases hb with rfl | hb
+      · exact Or.inr hyb
+      · exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨b,hb,hyb⟩))
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+end
+
+section
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+universe u
+variable {Z M N : Type u} {ι : Type*} [Finite ι]
+  [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+  [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T3Space M]
+  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [T2Space N]
+
+private theorem nonempty_capCore_of_recapped_projective_holes
+    (pr : ProjectivePresentation Z)
+    (C : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Z M ∞)
+    (hC : closedBall (0 : ThreeSpace) 2 ⊆ C.source)
+    (hF : (C '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
+    (K : ι → Set M) (B : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (hB : ∀ i, closedBall (0 : ThreeSpace) 1 ⊆ (B i).source)
+    (hmodel : ∀ i, (B i '' closedBall (0 : ThreeSpace) 1 ⊆ (C '' closedBall (0 : ThreeSpace) 1)ᶜ ∧
+      F '' (B i '' closedBall (0 : ThreeSpace) 1) = K i ∧ F '' (B i '' ball (0 : ThreeSpace) 1) = interior (K i)) ∨
+      ((B i '' ball (0 : ThreeSpace) 1)ᶜ ⊆ (C '' closedBall (0 : ThreeSpace) 1)ᶜ ∧
+      F '' (B i '' ball (0 : ThreeSpace) 1)ᶜ = K i ∧ F '' (B i '' closedBall (0 : ThreeSpace) 1)ᶜ = interior (K i)))
+    (hKc : ∀ i, IsClosed (K i))
+    (hKf : ∀ i, F '' (B i '' sphere (0 : ThreeSpace) 1) = frontier (K i))
+    (hKin : ∀ i, K i ⊆ interior (F '' (C '' ball (0 : ThreeSpace) 1)ᶜ))
+    (hpair : Pairwise (fun i j => Disjoint (K i) (K j)))
+    (hunique : ∀ i j, F '' (B i '' ball (0 : ThreeSpace) 1)ᶜ = K i →
+      F '' (B j '' ball (0 : ThreeSpace) 1)ᶜ = K j → i = j)
+    {W : Set M} (hW : W = F '' (C '' ball (0 : ThreeSpace) 1)ᶜ \ ⋃ i, interior (K i))
+    (P : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel M N ∞) (hP : W ⊆ P.source)
+    (G : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace N ∞)
+    (hG : ∀ i, closedBall (0 : ThreeSpace) 1 ⊆ (G i).source)
+    (hGpair : Pairwise (fun i j => Disjoint (G i '' closedBall (0 : ThreeSpace) 1) (G j '' closedBall (0 : ThreeSpace) 1)))
+    (hboundary : ∀ i, P '' frontier (K i) = G i '' sphere (0 : ThreeSpace) 1)
+    (hinter : ∀ i, P '' W ∩ G i '' closedBall (0 : ThreeSpace) 1 ⊆ G i '' sphere (0 : ThreeSpace) 1) :
+    Nonempty (CapCore (P '' W ∪ ⋃ i, G i '' closedBall (0 : ThreeSpace) 1)) := by
+  classical
+  let _ := Fintype.ofFinite ι
+  let Ω := F '' (C '' ball (0 : ThreeSpace) 1)ᶜ
+  let b : ι → PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞ := fun i => (B i).trans F
+  have houter : CapCore Ω := CapCore.projective Z pr C hC F hF rfl
+  have hcomp (i : ι) (s : Set ThreeSpace) : b i '' s = F '' (B i '' s) := by
+    rw [image_image]
+    rfl
+  have hball (i : ι)
+      (hi : B i '' closedBall (0 : ThreeSpace) 1 ⊆ (C '' closedBall (0 : ThreeSpace) 1)ᶜ ∧
+        F '' (B i '' closedBall (0 : ThreeSpace) 1) = K i ∧ F '' (B i '' ball (0 : ThreeSpace) 1) = interior (K i)) :
+      closedBall (0 : ThreeSpace) 1 ⊆ (b i).source ∧
+      b i '' closedBall (0 : ThreeSpace) 1 = K i ∧
+      b i '' ball (0 : ThreeSpace) 1 = interior (K i) := by
+    refine ⟨?_,(hcomp i _).trans hi.2.1,(hcomp i _).trans hi.2.2⟩
+    intro z hz
+    exact ⟨hB i hz,hF (fun hx => hi.1 (mem_image_of_mem (B i) hz) (image_mono ball_subset_closedBall hx))⟩
+  have hbfr (i : ι) : P '' (b i '' sphere (0 : ThreeSpace) 1) = G i '' sphere (0 : ThreeSpace) 1 := by
+    rw [hcomp,hKf,hboundary]
+  by_cases he : ∃ j, (B j '' ball (0 : ThreeSpace) 1)ᶜ ⊆ (C '' closedBall (0 : ThreeSpace) 1)ᶜ ∧
+      F '' (B j '' ball (0 : ThreeSpace) 1)ᶜ = K j ∧
+      F '' (B j '' closedBall (0 : ThreeSpace) 1)ᶜ = interior (K j)
+  · obtain ⟨j,hjside,hj,hji⟩ := he
+    have hbdata (i : ι) (hi : i ∈ (Finset.univ.erase j : Finset ι)) :
+        closedBall (0 : ThreeSpace) 1 ⊆ (b i).source ∧ b i '' closedBall (0 : ThreeSpace) 1 = K i ∧
+          b i '' ball (0 : ThreeSpace) 1 = interior (K i) := by
+      rcases hmodel i with h | h
+      · exact hball i h
+      · exact ((Finset.mem_erase.mp hi).1 (hunique i j h.2.1 hj)).elim
+    have hWi : W = Ω \ (interior (K j) ∪ ⋃ i ∈ Finset.univ.erase j, b i '' ball (0 : ThreeSpace) 1) := by
+      rw [hW]
+      congr 1
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+        by_cases hij : i=j
+        · exact Or.inl (hij ▸ hi)
+        · exact Or.inr (mem_iUnion₂.mpr ⟨i,Finset.mem_erase.mpr ⟨hij,Finset.mem_univ _⟩,
+            (hbdata i (Finset.mem_erase.mpr ⟨hij,Finset.mem_univ _⟩)).2.2.symm ▸ hi⟩)
+      · rintro (hx | hx)
+        · exact mem_iUnion.mpr ⟨j,hx⟩
+        · obtain ⟨i,hi,hx⟩ := mem_iUnion₂.mp hx
+          exact mem_iUnion.mpr ⟨i,(hbdata i hi).2.2 ▸ hx⟩
+    obtain ⟨A,_,_,hA,_,_,hAi,_,_,_,_,_,_,_,_,_⟩ :=
+      DifferentialGeometry.Topology.ThreeManifold.exists_ball_chart_of_finitely_recapped_nested_ball_complements
+        C (B j) F P (G j) (Finset.univ.erase j) b G
+        ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hC) (hB j) (hG j)
+        (fun i hi => (hbdata i hi).1) (fun i _ => hG i) hF hjside (hKc j) hji (hKf j)
+        (hKin j) (fun i hi => (hbdata i hi).2.1.symm ▸ hKin i)
+        (fun i hi => (hbdata i hi).2.1.symm ▸ hpair (Finset.mem_erase.mp hi).1)
+        (fun i hi k hk hik => by
+          change Disjoint (b i '' closedBall (0 : ThreeSpace) 1) (b k '' closedBall (0 : ThreeSpace) 1)
+          rw [(hbdata i hi).2.1,(hbdata k hk).2.1]
+          exact hpair hik)
+        (fun i _ k _ hik => hGpair hik) (fun i hi => hGpair (Finset.mem_erase.mp hi).1)
+        hWi hP (fun i _ => hbfr i) (hboundary j) (fun i _ => hinter i) (hinter j)
+    have htarget : (P '' W ∪ ⋃ i ∈ Finset.univ.erase j, G i '' closedBall (0 : ThreeSpace) 1) ∪
+        G j '' closedBall (0 : ThreeSpace) 1 = P '' W ∪ ⋃ i, G i '' closedBall (0 : ThreeSpace) 1 := by
+      ext x
+      constructor
+      · rintro ((hx | hx) | hx)
+        · exact Or.inl hx
+        · obtain ⟨i,_,hxi⟩ := mem_iUnion₂.mp hx
+          exact Or.inr (mem_iUnion.mpr ⟨i,hxi⟩)
+        · exact Or.inr (mem_iUnion.mpr ⟨j,hx⟩)
+      · rintro (hx | hx)
+        · exact Or.inl (Or.inl hx)
+        · obtain ⟨i,hxi⟩ := mem_iUnion.mp hx
+          by_cases hij : i=j
+          · exact Or.inr (hij ▸ hxi)
+          · exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨i,Finset.mem_erase.mpr ⟨hij,Finset.mem_univ _⟩,hxi⟩))
+    exact ⟨CapCore.ball A hA (hAi.trans htarget)⟩
+  · have hbdata (i : ι) : closedBall (0 : ThreeSpace) 1 ⊆ (b i).source ∧
+        b i '' closedBall (0 : ThreeSpace) 1 = K i ∧ b i '' ball (0 : ThreeSpace) 1 = interior (K i) := by
+      rcases hmodel i with h | h
+      · exact hball i h
+      · exact (he ⟨i,h⟩).elim
+    have hres : Ω \ ⋃ i ∈ (Finset.univ : Finset ι), b i '' ball (0 : ThreeSpace) 1 = W := by
+      rw [hW]
+      congr 1
+      simp only [Finset.mem_univ,iUnion_true]
+      apply iUnion_congr
+      intro i
+      exact (hbdata i).2.2
+    have hc := houter.nonempty_finite_ball_replacement Finset.univ b G
+      (fun i _ => (hbdata i).1) (fun i _ => hG i)
+      (fun i _ => (hbdata i).2.1.symm ▸ hKin i)
+      (fun i _ j _ hij => by
+        change Disjoint (b i '' closedBall (0 : ThreeSpace) 1) (b j '' closedBall (0 : ThreeSpace) 1)
+        rw [(hbdata i).2.1,(hbdata j).2.1]
+        exact hpair hij)
+      (fun i _ j _ hij => hGpair hij) P (hres.symm ▸ hP) (fun i _ => hbfr i)
+      (fun i _ => hres.symm ▸ hinter i)
+    have hi : P '' (Ω \ ⋃ i ∈ (Finset.univ : Finset ι), b i '' ball (0 : ThreeSpace) 1) ∪
+        (⋃ i ∈ (Finset.univ : Finset ι), G i '' closedBall (0 : ThreeSpace) 1) =
+        P '' W ∪ ⋃ i, G i '' closedBall (0 : ThreeSpace) 1 := by
+      rw [hres]
+      simp only [Finset.mem_univ,iUnion_true]
+    exact hi ▸ hc.1
+
+end DifferentialGeometry.Geometry.Neck
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_projective_spherical_frontier
+    {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+    [IsManifold Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+    (pr : Geometry.Neck.ProjectivePresentation Z)
+    (A : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel Z M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
+    (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
+    (x : T.core) (outer : T.Boundary)
+    (houter : F '' (A '' sphere (0 : ThreeSpace) 1) = range (T.boundarySphere outer))
+    (s : Finset T.Boundary)
+    (hregular : closure (interior ((Subtype.val : T.core → M.Carrier) '' connectedComponent x)) =
+      (Subtype.val : T.core → M.Carrier) '' connectedComponent x)
+    (hconnected : IsPreconnected (interior ((Subtype.val : T.core → M.Carrier) '' connectedComponent x)))
+    (hcontained : (Subtype.val : T.core → M.Carrier) '' connectedComponent x ⊆ F '' (A '' ball (0 : ThreeSpace) 1)ᶜ)
+    (hinside : ∀ b ∈ s, range (T.boundarySphere b) ⊆ interior (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ))
+    (hfront : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
+      range (T.boundarySphere outer) ∪ ⋃ b ∈ s, range (T.boundarySphere b)) :
+    isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
+  classical
+  let I := {b : T.Boundary // b ∈ s}
+  let W := (Subtype.val : T.core → M.Carrier) '' connectedComponent x
+  have hsmooth (b : I) : IsSmoothEmbedding SphereModel Manifold.ThreeSpaceModel ∞ (T.boundarySphere b.val) :=
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere T.toTopological b.val (T.smooth b.val.1)
+  have hfr : frontier W = F '' (A '' sphere (0 : ThreeSpace) 1) ∪ ⋃ b : I, range (T.boundarySphere b.val) := by
+    rw [houter,iUnion_subtype]
+    exact hfront
+  have hpair : Pairwise (fun b c : I => Disjoint (range (T.boundarySphere b.val)) (range (T.boundarySphere c.val))) := by
+    intro b c hbc
+    exact T.toTopological.pairwise_disjoint_range_boundarySphere (fun he => hbc (Subtype.ext he))
+  obtain ⟨K,B,hB,hBs,hmodel,hKc,_,hKf,hKin,_,_,hdis,hunique,_,hW⟩ :=
+    ThreeManifold.exists_finite_disjoint_projective_cap_holes_of_spherical_frontier
+      pr.quotient pr.isLocalDiffeomorph pr.onto pr.fibers A F
+      ((_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hA) hF
+      hregular hconnected hcontained (fun b : I => T.boundarySphere b.val) hsmooth
+      (fun b => hinside b.val b.property) hfr hpair
+  obtain ⟨P,hPsource,_,hPeq,_⟩ := C.exists_core_neighborhood_partialDiffeomorph x
+  have hP : W ⊆ P.source := by
+    rintro y ⟨z,_,rfl⟩
+    exact hPsource z.property
+  have hPW : P '' W = C.coreInclusion '' connectedComponent x := by
+    rw [image_image]
+    apply image_congr
+    intro z _
+    exact hPeq z
+  choose G hG _ hGc hGs using C.exists_cap_partialDiffeomorph
+  have hGb : Pairwise (fun i j : I => Disjoint (G i.val '' closedBall (0 : ThreeSpace) 1)
+      (G j.val '' closedBall (0 : ThreeSpace) 1)) := by
+    intro i j hij
+    rw [hGc,hGc]
+    exact C.cap_disjoint (fun h => hij (Subtype.ext h))
+  have hbound (i : I) : P '' frontier (K i) = G i.val '' sphere (0 : ThreeSpace) 1 := by
+    rw [hKf,hGs]
+    ext y
+    constructor
+    · rintro ⟨_,⟨q,rfl⟩,rfl⟩
+      exact ⟨q,(hPeq (T.coreBoundarySphere i.val q)).symm⟩
+    · rintro ⟨q,rfl⟩
+      exact ⟨T.boundarySphere i.val q,mem_range_self q,hPeq (T.coreBoundarySphere i.val q)⟩
+  have hint (i : I) : P '' W ∩ G i.val '' closedBall (0 : ThreeSpace) 1 ⊆ G i.val '' sphere (0 : ThreeSpace) 1 := by
+    rw [hPW,hGc,hGs]
+    exact (inter_subset_inter_left _ (image_subset_range _ _)).trans (C.core_cap_intersection i.val).subset
+  obtain ⟨hcap⟩ := _root_.DifferentialGeometry.Geometry.Neck.nonempty_capCore_of_recapped_projective_holes pr A F hA hF
+    K B hB hmodel (fun i => (hKc i).isClosed) (fun i => (hBs i).trans (hKf i).symm)
+    hKin hdis hunique hW P hP (fun i : I => G i.val) (fun i => hG i.val) hGb hbound hint
+  have heq : P '' W ∪ (⋃ i : I, G i.val '' closedBall (0 : ThreeSpace) 1) =
+      C.coreInclusion '' connectedComponent x ∪ ⋃ b ∈ s, range (C.cap b) := by
+    rw [hPW]
+    congr 1
+    change (⋃ i : {b : T.Boundary // b ∈ s}, G i.val '' closedBall (0 : ThreeSpace) 1) = _
+    rw [iUnion_subtype]
+    simp only [hGc]
+  apply C.isPoincareStandard_component_of_capCore_union_cap (heq ▸ hcap) outer _
+  exact image_coreComponent_union_caps_eq_componentSet_of_frontier C x outer s hfront
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_projective_containing_coreComponent
+    {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+    [IsManifold Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+    (pr : Geometry.Neck.ProjectivePresentation Z)
+    (A : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel Z M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
+    (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
+    (x : T.core)
+    (outer : T.Boundary)
+    (houter : F '' (A '' sphere (0 : ThreeSpace) 1) = range (T.boundarySphere outer))
+    (houter_mem : ∃ q : Sphere 2, T.coreBoundarySphere outer q ∈ connectedComponent x)
+    (hcontained : (Subtype.val : T.core → M.Carrier) '' connectedComponent x ⊆
+      F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) :
+    isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
+  classical
+  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) zero_le_one)
+  have hA1 : closedBall (0 : ThreeSpace) 1 ⊆ A.source :=
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hA
+  have hΩc : IsCompact (A '' ball (0 : ThreeSpace) 1)ᶜ :=
+    (A.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
+      (ball_subset_closedBall.trans hA1)).isClosed_compl.isCompact
+  have hAfr : frontier (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) = range (T.boundarySphere outer) :=
+    (DifferentialGeometry.Topology.Manifold.image_sphere_eq_frontier_of_ball_complement A F hA1 hΩc hF).symm.trans houter
+  have hinside (b : T.Boundary) (hb : b ≠ outer)
+      (hbmem : ∃ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x) :
+      range (T.boundarySphere b) ⊆ interior (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) := by
+    obtain ⟨q₀,hq₀⟩ := hbmem
+    rintro y ⟨q,rfl⟩
+    have hpre := isPreconnected_range (T.coreBoundarySphere b).continuous
+    have hq : T.coreBoundarySphere b q ∈ connectedComponent x := by
+      have hh := hpre.subset_connectedComponent (mem_range_self q₀) (mem_range_self q)
+      rwa [← connectedComponent_eq hq₀] at hh
+    have hclosed : T.boundarySphere b q ∈ F '' (A '' ball (0 : ThreeSpace) 1)ᶜ :=
+      hcontained (mem_image_of_mem Subtype.val hq)
+    apply (mem_interior_iff_notMem_frontier hclosed).mpr
+    intro hyfront
+    obtain ⟨r,hr⟩ := hAfr ▸ hyfront
+    exact hb ((T.toTopological.boundarySphere_eq_iff b outer q r).mp hr.symm).1
+  let s : Finset T.Boundary := Finset.univ.filter (fun b => b ≠ outer ∧
+    ∃ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x)
+  obtain ⟨_,_,hregular,hconnected,hfront⟩ := C.coreComponent_geometry x
+  have hinside' : ∀ b ∈ s, range (T.boundarySphere b) ⊆ interior (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) := by
+    intro b hb
+    obtain ⟨hne,hbcomp⟩ := (Finset.mem_filter.mp hb).2
+    exact hinside b hne hbcomp
+  have hfront' : frontier ((Subtype.val : T.core → M.Carrier) '' connectedComponent x) =
+      range (T.boundarySphere outer) ∪ ⋃ b ∈ s, range (T.boundarySphere b) := by
+    rw [hfront]
+    ext y
+    constructor
+    · intro hy
+      obtain ⟨b,hb⟩ := mem_iUnion.mp hy
+      by_cases he : b.val = outer
+      · exact Or.inl (he ▸ hb)
+      · exact Or.inr (mem_iUnion₂.mpr ⟨b.val,Finset.mem_filter.mpr
+          ⟨Finset.mem_univ _,he,b.property⟩,hb⟩)
+    · rintro (hy | hy)
+      · exact mem_iUnion.mpr ⟨⟨outer,houter_mem⟩,hy⟩
+      · obtain ⟨b,hb,hy⟩ := mem_iUnion₂.mp hy
+        exact mem_iUnion.mpr ⟨⟨b,(Finset.mem_filter.mp hb).2.2⟩,hy⟩
+  exact C.isPoincareStandard_component_of_projective_spherical_frontier pr A F hA hF x outer houter s
+    hregular hconnected hcontained hinside' hfront'
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_projective_cutting_side
+    {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+    [IsManifold Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+    (pr : Geometry.Neck.ProjectivePresentation Z)
+    (A : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel Z M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
+    (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
+    (b : T.Boundary)
+    (hfront : F '' (A '' sphere (0 : ThreeSpace) 1) = range (T.boundarySphere b))
+    (hdis : Disjoint (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) (T.removedBand b.1))
+    (q : Sphere 2) :
+    isPoincareStandard
+      (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier := by
+  let cap : Geometry.Neck.CapCore (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) :=
+    Geometry.Neck.CapCore.projective Z pr A hA F hF rfl
+  have hA1 : closedBall (0 : ThreeSpace) 1 ⊆ A.source :=
+    (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hA
+  have hΩc : IsCompact (A '' ball (0 : ThreeSpace) 1)ᶜ :=
+    (A.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
+      (ball_subset_closedBall.trans hA1)).isClosed_compl.isCompact
+  have hAf : frontier (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) = range (T.boundarySphere b) :=
+    (DifferentialGeometry.Topology.Manifold.image_sphere_eq_frontier_of_ball_complement A F hA1 hΩc hF).symm.trans hfront
+  have hq : T.boundarySphere b q ∈ F '' (A '' ball (0 : ThreeSpace) 1)ᶜ :=
+    cap.isCompact_carrier.isClosed.frontier_subset (hAf.symm ▸ mem_range_self q)
+  apply C.isPoincareStandard_component_of_projective_containing_coreComponent
+    pr A F hA hF (T.coreBoundarySphere b q) b hfront ⟨q,mem_connectedComponent⟩
+  rintro y ⟨z,hz,rfl⟩
+  exact DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_subset_preimage_of_capCore_of_boundarySphere T.toTopological
+    cap b hdis hAf (T.smooth b.1) (T.coreBoundarySphere b q) hq hz
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+namespace DifferentialGeometry.Topology.SphericalCutCapTransition
+
+universe u
+variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
+
+theorem isPoincareStandard_discardedComponent_of_projective_cutting_side
+    {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+    [IsManifold Manifold.ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
+    (pr : Geometry.Neck.ProjectivePresentation Z)
+    (A : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel ThreeSpace Z ∞)
+    (F : PartialDiffeomorph Manifold.ThreeSpaceModel Manifold.ThreeSpaceModel Z M.Carrier ∞)
+    (hA : closedBall (0 : ThreeSpace) 2 ⊆ A.source)
+    (hF : (A '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
+    (b : E.tubes.Boundary)
+    (hfront : F '' (A '' sphere (0 : ThreeSpace) 1) = range (E.tubes.boundarySphere b))
+    (hdis : Disjoint (F '' (A '' ball (0 : ThreeSpace) 1)ᶜ) (E.tubes.removedBand b.1))
+    (q : Sphere 2) (d : E.discarded.Carrier)
+    (hd : E.presentation (E.capping.coreInclusion (E.tubes.coreBoundarySphere b q)) = Sum.inr d) :
+    isPoincareStandard (E.discarded.component (ConnectedComponents.mk d)).Carrier := by
+  have hstd := E.capping.isPoincareStandard_component_of_projective_cutting_side pr A F hA hF b hfront hdis q
+  obtain ⟨e⟩ := E.cappedDiscardedPresentationRealization (E.tubes.coreBoundarySphere b q) d hd
+  exact isPoincareStandard_of_diffeomorph e.val.symm hstd
+
+end DifferentialGeometry.Topology.SphericalCutCapTransition
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+universe u
+variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
+  (C : SphericalCapping M N T)
+
+theorem isPoincareStandard_component_of_capCore_cutting_side
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (b : T.Boundary)
+    (hfront : frontier K = range (T.boundarySphere b))
+    (hdis : Disjoint K (T.removedBand b.1)) (q : Sphere 2) :
+    isPoincareStandard
+      (N.component (ConnectedComponents.mk (C.coreInclusion (T.coreBoundarySphere b q)))).Carrier := by
+  cases cap with
+  | ball A hA hK =>
+    have hAf : A '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere b) := by
+      have h := A.image_frontier_of_isCompact (isCompact_closedBall (0 : ThreeSpace) 1) hA
+      rw [frontier_closedBall _ one_ne_zero,hK,hfront] at h
+      exact h
+    exact C.isPoincareStandard_component_of_ball_cutting_side A hA b hAf (hK.symm ▸ hdis) q
+  | projective Z pr A hA F hF hK =>
+    have hA1 : closedBall (0 : ThreeSpace) 1 ⊆ A.source :=
+      (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hA
+    have hΩ : IsCompact (A '' ball (0 : ThreeSpace) 1)ᶜ :=
+      (A.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
+        (ball_subset_closedBall.trans hA1)).isClosed_compl.isCompact
+    have hAf : F '' (A '' sphere (0 : ThreeSpace) 1) = range (T.boundarySphere b) :=
+      (DifferentialGeometry.Topology.Manifold.image_sphere_eq_frontier_of_ball_complement
+        A F hA1 hΩ hF).trans ((congrArg frontier hK).trans hfront)
+    exact C.isPoincareStandard_component_of_projective_cutting_side pr A F hA hF b hAf
+      (hK.symm ▸ hdis) q
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+namespace DifferentialGeometry.Topology.SphericalCutCapTransition
+
+universe u
+variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
+
+theorem isPoincareStandard_discardedComponent_of_capCore_cutting_side
+    {K : Set M.Carrier} (cap : Geometry.Neck.CapCore K) (b : E.tubes.Boundary)
+    (hfront : frontier K = range (E.tubes.boundarySphere b))
+    (hdis : Disjoint K (E.tubes.removedBand b.1))
+    (q : Sphere 2) (d : E.discarded.Carrier)
+    (hd : E.presentation (E.capping.coreInclusion (E.tubes.coreBoundarySphere b q)) = Sum.inr d) :
+    isPoincareStandard (E.discarded.component (ConnectedComponents.mk d)).Carrier := by
+  have hstd := E.capping.isPoincareStandard_component_of_capCore_cutting_side cap b hfront hdis q
+  obtain ⟨e⟩ := E.cappedDiscardedPresentationRealization (E.tubes.coreBoundarySphere b q) d hd
+  exact isPoincareStandard_of_diffeomorph e.val.symm hstd
+
+end DifferentialGeometry.Topology.SphericalCutCapTransition
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+open Set Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
+open DifferentialGeometry.Topology.Manifold
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [T2Space M] (T : TubeSystem M)
+
+omit [ChartedSpace ThreeSpace M] [T2Space M] in
+private theorem removedBand_disjoint_boundarySphere (b : T.Boundary) :
+    Disjoint (T.removedBand b.1) (range (T.boundarySphere b)) := by
+  rw [disjoint_left]
+  rintro x hx ⟨q, rfl⟩
+  exact T.boundarySphere_mem_core b q (mem_iUnion.mpr ⟨b.1, hx⟩)
+
+theorem closedBand_subset_or_capCore_union_cylinder_cutting_side
+    {K : Set M} (cap : Geometry.Neck.CapCore K) (b : T.Boundary)
+    (R : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.Manifold.ThreeSpaceModel Geometry.Neck.Cylinder M ∞)
+    (hR : univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source)
+    (hRzero : ∀ q : Sphere 2, R (q, 0) = T.boundarySphere b q)
+    (hinter : R '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
+      (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) =
+        range (T.boundarySphere b))
+    (hfront : frontier K = range (fun q : Sphere 2 => R (q, 1))) :
+    (R '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ K ∧
+      T.tube b.1 '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} ⊆ interior K) ∨
+      (Nonempty (Geometry.Neck.CapCore (K ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1))) ∧
+        frontier (K ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) = range (T.boundarySphere b) ∧
+        Disjoint (K ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) (T.removedBand b.1)) := by
+  have hupper : Disjoint (range (fun q : Sphere 2 => R (q, 1)))
+      (⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) := by
+    rw [disjoint_left]
+    rintro x ⟨q, rfl⟩ hx
+    have hlow : R (q, 1) ∈ range (T.boundarySphere b) :=
+      hinter ▸ ⟨mem_image_of_mem R ⟨mem_univ _, by norm_num⟩, hx⟩
+    obtain ⟨z, hz⟩ := hlow
+    have he := congrArg Prod.snd (R.injOn
+      (hR ⟨mem_univ _, by norm_num⟩) (hR ⟨mem_univ _, by norm_num⟩)
+      ((hRzero z).trans hz))
+    norm_num at he
+  let V := T.tube b.1 '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
+  let L := R '' (univ ×ˢ Icc (0 : ℝ) 1)
+  let q₀ : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  have hVsub : V ⊆ ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} :=
+    subset_iUnion (fun i => T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) b.1
+  have hboundaryV : T.boundarySphere b q₀ ∈ V :=
+    ⟨(q₀, boundaryLevel b.2), by cases b.2 <;> norm_num [boundaryLevel], rfl⟩
+  have hboundaryL : T.boundarySphere b q₀ ∈ L :=
+    ⟨(q₀, 0), ⟨mem_univ _, by norm_num⟩, hRzero q₀⟩
+  have hVfront : Disjoint V (frontier K) := by
+    rw [hfront]
+    exact (hupper.mono_right hVsub).symm
+  rcases DifferentialGeometry.Geometry.Neck.CapCore.subset_or_nonempty_union_cylinder_of_frontier cap R hR hfront with hsub | ⟨hcap, hmeet, hboundary⟩
+  · exact Or.inl ⟨hsub, DifferentialGeometry.Topology.isPreconnected_subset_interior_of_meets_of_disjoint_frontier
+      (T.isPreconnected_closedBand b.1) ⟨_, hboundaryV, hsub hboundaryL⟩ hVfront⟩
+  · right
+    have hnot : T.boundarySphere b q₀ ∉ K := by
+      intro hK
+      have hu : T.boundarySphere b q₀ ∈ range (fun q : Sphere 2 => R (q, 1)) :=
+        hmeet ▸ ⟨hK, hboundaryL⟩
+      exact disjoint_left.mp hupper hu (hVsub hboundaryV)
+    have hVout : V ⊆ interior Kᶜ :=
+      DifferentialGeometry.Topology.isPreconnected_subset_interior_of_meets_of_disjoint_frontier
+        (T.isPreconnected_closedBand b.1) ⟨_, hboundaryV, hnot⟩
+        (by rwa [frontier_compl])
+    refine ⟨hcap, ?_, ?_⟩
+    · simpa only [hRzero] using hboundary
+    · rw [disjoint_left]
+      intro x hx hxband
+      rcases hx with hxK | hxL
+      · exact interior_subset (hVout (by
+          obtain ⟨q, hq, rfl⟩ := hxband
+          exact ⟨q, ⟨hq.1.le, hq.2.le⟩, rfl⟩)) hxK
+      · have hxW : x ∈ ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
+          apply hVsub
+          obtain ⟨q, hq, rfl⟩ := hxband
+          exact ⟨q, ⟨hq.1.le, hq.2.le⟩, rfl⟩
+        exact disjoint_left.mp (removedBand_disjoint_boundarySphere T b) hxband
+          (hinter ▸ ⟨hxL, hxW⟩)
+
+end DifferentialGeometry.Topology.ThreeManifold.TubeSystem
+
+end

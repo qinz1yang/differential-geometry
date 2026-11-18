@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
@@ -147,7 +148,7 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
     E.capping.exists_core_neighborhood_partialDiffeomorph (E.tubes.coreBoundarySphere b v)
   let σM : S² → M.Carrier := E.tubes.boundarySphere b
   have hσM : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ σM :=
-    E.tubes.toTopological.isSmoothEmbedding_boundarySphere b (E.tubes.smooth b.1)
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere E.tubes.toTopological b (E.tubes.smooth b.1)
   let σN : S² → E.capped.Carrier := fun z =>
     E.capping.coreInclusion (E.tubes.coreBoundarySphere b z)
   have hσNeq : σN = F₀ ∘ σM := funext fun z => (hF₀ (E.tubes.coreBoundarySphere b z)).symm

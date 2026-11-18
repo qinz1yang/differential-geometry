@@ -77,14 +77,6 @@ theorem coreComponent_union_caps_inter_cap_of_finite_ball_complement :
     exact (C.boundary_eq outer _).trans (congrArg C.coreInclusion
       (congrArg (T.coreBoundarySphere outer) ((C.attaching outer).apply_symm_apply q)))
 
-theorem isPoincareStandard_component_of_finite_ball_complement :
-    isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
-  obtain ⟨hcap,_⟩ :=
-    C.nonempty_capCore_union_caps_of_finite_ball_complement cap s B hB hinside hdis hsphere x hcomponent
-  exact C.isPoincareStandard_component_of_capCore_union_cap hcap.some outer _
-    (C.image_coreComponent_union_caps_eq_componentSet_of_finite_ball_complement
-      cap.isCompact_carrier.isClosed outer hfront s B hB hinside hdis hsphere x hcomponent)
-
 end DifferentialGeometry.Topology.SphericalCapping
 
 namespace DifferentialGeometry.Topology.SphericalCutCapTransition

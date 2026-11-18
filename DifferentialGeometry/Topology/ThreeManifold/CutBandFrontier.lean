@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Topology.Manifold.BallCharts.Frontier
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 public import DifferentialGeometry.Topology.LocallyFinite.Frontier
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
@@ -10,8 +12,9 @@ public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 set_option autoImplicit false
 noncomputable section
-open Set
-open scoped Topology
+open Set Metric
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
@@ -191,5 +194,189 @@ theorem pairwise_disjoint_range_boundarySphere :
   rw [disjoint_left]
   rintro x ⟨z,hz⟩ ⟨w,hw⟩
   exact hbc ((T.boundarySphere_eq_iff b c z w).mp (hz.trans hw.symm)).1
+
+section
+
+variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
+
+theorem isPreconnected_closedBand (a : T.Index) :
+    IsPreconnected (T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}) := by
+  let : PreconnectedSpace (Sphere 2) := isPreconnected_iff_preconnectedSpace.mp
+    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) 1)
+  let : PreconnectedSpace (Icc (-1 : ℝ) 1) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
+  let j : Sphere 2 × Icc (-1 : ℝ) 1 → TubeDomain :=
+    fun q => (q.1,⟨q.2.val,by constructor <;> linarith [q.2.property.1,q.2.property.2]⟩)
+  have hj : Continuous j := continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+  have hr : range (T.tube a ∘ j) = T.tube a '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1} := by
+    ext x
+    constructor
+    · rintro ⟨q,rfl⟩
+      exact ⟨j q,q.2.property,rfl⟩
+    · rintro ⟨q,hq,rfl⟩
+      exact ⟨(q.1,⟨q.2.val,hq⟩),rfl⟩
+  exact hr ▸ isPreconnected_range ((T.tube a).continuous.comp hj)
+
+theorem boundarySphere_mem_closure_removedBand (b : T.Boundary) (q : Sphere 2) :
+    T.boundarySphere b q ∈ closure (T.removedBand b.1) := by
+  let f : ℝ → M := fun t => T.tube b.1 (q, Set.projIcc (-2 : ℝ) 2 (by norm_num) t)
+  have hf : Continuous f := (T.tube b.1).continuous.comp
+    (continuous_const.prodMk continuous_projIcc)
+  have hlevel : (boundaryLevel b.2).val ∈ closure (Ioo (-1 : ℝ) 1) := by
+    rw [closure_Ioo (by norm_num : (-1 : ℝ) ≠ 1)]
+    cases b with
+    | mk a side => cases side <;> norm_num [boundaryLevel]
+  have himage : f '' Ioo (-1 : ℝ) 1 ⊆ T.removedBand b.1 := by
+    rintro y ⟨t, ht, rfl⟩
+    have ht2 : t ∈ Icc (-2 : ℝ) 2 := by constructor <;> linarith [ht.1, ht.2]
+    refine ⟨(q, Set.projIcc (-2 : ℝ) 2 (by norm_num) t), ?_, rfl⟩
+    change -1 < (Set.projIcc (-2 : ℝ) 2 (by norm_num) t).val ∧
+      (Set.projIcc (-2 : ℝ) 2 (by norm_num) t).val < 1
+    rw [Set.projIcc_of_mem (by norm_num : (-2 : ℝ) ≤ 2) ht2]
+    exact ht
+  have hh := closure_mono himage (mem_closure_image hf.continuousAt hlevel)
+  have heq : f (boundaryLevel b.2).val = T.boundarySphere b q := by
+    dsimp [f]
+    rw [Set.projIcc_of_mem (by norm_num : (-2 : ℝ) ≤ 2) (boundaryLevel b.2).property]
+    rfl
+  exact heq ▸ hh
+
+theorem eq_of_boundarySphere_mem_of_frontier_eq
+    {K : Set M} (hcore : K ⊆ T.core) (b : T.Boundary)
+    (hfront : frontier K = range (T.boundarySphere b))
+    {b' : T.Boundary} {q : Sphere 2} (hq : T.boundarySphere b' q ∈ K) : b' = b := by
+  have hnot : T.boundarySphere b' q ∉ interior K := by
+    intro hint
+    have hh := T.boundarySphere_mem_closure_removedBand b' q
+    have hn := (mem_closure_iff_nhds.mp hh) (interior K)
+      (isOpen_interior.mem_nhds hint)
+    obtain ⟨y, hyint, hyband⟩ := hn
+    exact hcore (interior_subset hyint) (mem_iUnion.mpr ⟨b'.1, hyband⟩)
+  have hf : T.boundarySphere b' q ∈ frontier K := (mem_frontier_iff_notMem_interior hq).mpr hnot
+  obtain ⟨z, hz⟩ := hfront ▸ hf
+  have hidx : b'.1 = b.1 := by
+    by_contra hne
+    exact (disjoint_left.mp (T.disjoint hne))
+      (mem_range_self (q, boundaryLevel b'.2)) ⟨(z, boundaryLevel b.2), hz⟩
+  apply Prod.ext hidx
+  have he : T.tube b.1 (q, boundaryLevel b'.2) = T.tube b.1 (z, boundaryLevel b.2) := by
+    have hh : T.tube b.1 (z, boundaryLevel b.2) = T.tube b'.1 (q, boundaryLevel b'.2) := hz
+    rw [hidx] at hh
+    exact hh.symm
+  have hcoord := congrArg (fun p : TubeDomain => p.2.val) ((T.embedding b.1).injective he)
+  revert hcoord
+  cases hb' : b'.2 <;> cases hb : b.2
+  · intro _; rfl
+  · norm_num [boundaryLevel]
+  · norm_num [boundaryLevel]
+  · intro _; rfl
+
+theorem closedBand_subset_connectedComponent_of_cylinder
+    (b : T.Boundary) (R : Sphere 2 × ℝ → M)
+    (hR : ContinuousOn R (univ ×ˢ Icc (0 : ℝ) 1))
+    (hRzero : ∀ q : Sphere 2, R (q,0) = T.boundarySphere b q)
+    (q : Sphere 2) :
+    T.tube b.1 '' {p : TubeDomain | p.2.val ∈ Icc (-1 : ℝ) 1} ⊆
+      connectedComponent (R (q,1)) := by
+  let _ : PreconnectedSpace (Sphere 2) := isPreconnected_iff_preconnectedSpace.mp
+    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) 1)
+  have hconn : IsPreconnected (R '' (univ ×ˢ Icc (0 : ℝ) 1)) :=
+    (isPreconnected_univ.prod isPreconnected_Icc).image R hR
+  have hR0 : R (q,0) ∈ R '' (univ ×ˢ Icc (0 : ℝ) 1) :=
+    ⟨(q,0),⟨mem_univ _,by norm_num⟩,rfl⟩
+  have hR1 : R (q,1) ∈ R '' (univ ×ˢ Icc (0 : ℝ) 1) :=
+    ⟨(q,1),⟨mem_univ _,by norm_num⟩,rfl⟩
+  have h01 : T.boundarySphere b q ∈ connectedComponent (R (q,1)) :=
+    hRzero q ▸ hconn.subset_connectedComponent hR1 hR0
+  have hqband : T.boundarySphere b q ∈
+      T.tube b.1 '' {p : TubeDomain | p.2.val ∈ Icc (-1 : ℝ) 1} := by
+    refine ⟨(q,boundaryLevel b.2),?_,rfl⟩
+    cases b.2 <;> norm_num [boundaryLevel]
+  intro y hy
+  have hy0 := (T.isPreconnected_closedBand b.1).subset_connectedComponent hqband hy
+  rwa [← connectedComponent_eq h01] at hy0
+
+end
+
+section
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M] (T : TubeSystem M)
+
+private theorem frontier_punctured_subset {Ω : Set M}
+    (s : Finset T.Boundary) (B : T.Boundary → PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M ∞)
+    (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source) :
+    frontier (Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1) ⊆
+      frontier Ω ∪ ⋃ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 :=
+  DifferentialGeometry.Topology.frontier_sdiff_iUnion_image_ball_subset Ω B s hB
+
+theorem boundary_incidence_of_finite_ball_complement_component
+    {Ω : Set M} (hΩ : IsClosed Ω) (outer : T.Boundary)
+    (hfront : frontier Ω = range (T.boundarySphere outer))
+    (s : Finset T.Boundary) (B : T.Boundary → PartialDiffeomorph (𝓡 3) (𝓡 3) ThreeSpace M ∞)
+    (hB : ∀ b ∈ s, closedBall (0 : ThreeSpace) 1 ⊆ (B b).source)
+    (hinside : ∀ b ∈ s, B b '' closedBall (0 : ThreeSpace) 1 ⊆ interior Ω)
+    (hdis : (s : Set T.Boundary).Pairwise (fun b c =>
+      Disjoint (B b '' closedBall (0 : ThreeSpace) 1) (B c '' closedBall (0 : ThreeSpace) 1)))
+    (hsphere : ∀ b ∈ s, B b '' sphere (0 : ThreeSpace) 1 = range (T.boundarySphere b))
+    (x : T.core)
+    (hcomponent : Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1 =
+      (Subtype.val : T.core → M) '' connectedComponent x) :
+    (∀ b : T.Boundary, b = outer ∨ b ∈ s →
+      ∀ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x) ∧
+    (∀ b : T.Boundary, (∃ q : Sphere 2, T.coreBoundarySphere b q ∈ connectedComponent x) →
+      b = outer ∨ b ∈ s) := by
+  classical
+  let K := Ω \ ⋃ b ∈ s, B b '' ball (0 : ThreeSpace) 1
+  have hcomp : K = (Subtype.val : T.core → M) '' connectedComponent x := hcomponent
+  have hKcore : K ⊆ T.core := by
+    intro y hy
+    obtain ⟨z,_,hz⟩ := hcomp ▸ hy
+    exact hz ▸ z.property
+  have hKmem {y : T.core} (hy : y.val ∈ K) : y ∈ connectedComponent x := by
+    obtain ⟨z,hz,hzy⟩ := hcomp ▸ hy
+    exact (Subtype.ext hzy : z = y) ▸ hz
+  constructor
+  · intro b hb q
+    apply hKmem
+    rcases hb with hbo | hb
+    · subst b
+      have hqf : T.boundarySphere outer q ∈ frontier Ω := hfront.symm ▸ mem_range_self q
+      refine ⟨hΩ.frontier_subset hqf,?_⟩
+      intro hyU
+      obtain ⟨c,hc,hy⟩ := mem_iUnion₂.mp hyU
+      exact hqf.2 (hinside c hc (image_mono ball_subset_closedBall hy))
+    · have hqs : T.boundarySphere b q ∈ B b '' sphere (0 : ThreeSpace) 1 :=
+        (hsphere b hb).symm ▸ mem_range_self q
+      refine ⟨interior_subset (hinside b hb (image_mono sphere_subset_closedBall hqs)),?_⟩
+      intro hqU
+      obtain ⟨c,hc,z,hz,hzq⟩ := mem_iUnion₂.mp hqU
+      by_cases hbc : b = c
+      · subst c
+        obtain ⟨w,hw,hwq⟩ := hqs
+        have he := (B b).injOn (hB b hb (ball_subset_closedBall hz))
+          (hB b hb (sphere_subset_closedBall hw)) (hzq.trans hwq.symm)
+        exact (mem_ball_zero_iff.mp (he ▸ hz)).ne (mem_sphere_zero_iff_norm.mp hw)
+      · exact disjoint_left.mp (hdis hb hc hbc) (image_mono sphere_subset_closedBall hqs)
+          ⟨z,ball_subset_closedBall hz,hzq⟩
+  · intro b hb
+    obtain ⟨q,hq⟩ := hb
+    have hqK : T.boundarySphere b q ∈ K := hcomp.symm ▸ mem_image_of_mem Subtype.val hq
+    have hn : T.boundarySphere b q ∉ interior K := by
+      intro hi
+      have hm := (mem_closure_iff_nhds.mp (T.boundarySphere_mem_closure_removedBand b q))
+        (interior K) (isOpen_interior.mem_nhds hi)
+      obtain ⟨y,hy,hyband⟩ := hm
+      exact hKcore (interior_subset hy) (mem_iUnion.mpr ⟨b.1,hyband⟩)
+    have hf : T.boundarySphere b q ∈ frontier K := (mem_frontier_iff_notMem_interior hqK).mpr hn
+    rcases frontier_punctured_subset T s B hB hf with ho | hi
+    · obtain ⟨z,hz⟩ := hfront ▸ ho
+      exact Or.inl ((T.boundarySphere_eq_iff b outer q z).mp hz.symm).1
+    · obtain ⟨c,hc,hq'⟩ := mem_iUnion₂.mp hi
+      obtain ⟨z,hz⟩ := hsphere c hc ▸ hq'
+      have he : b = c := ((T.boundarySphere_eq_iff b c q z).mp hz.symm).1
+      exact Or.inr (he.symm ▸ hc)
+
+end
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem

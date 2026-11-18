@@ -63,7 +63,7 @@ theorem exists_capCore_in_cutCore_of_terminal_cap_boundary_capture
       K ⊆ E.transition.trace.tubes.core := by
   have hsmooth : ∀ b : E.transition.trace.tubes.Boundary, IsSmoothEmbedding SphereModel Topology.Manifold.ThreeSpaceModel ∞
       (E.transition.trace.tubes.boundarySphere b) :=
-    fun b => E.transition.trace.tubes.isSmoothEmbedding_boundarySphere
+    fun b => DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_boundarySphere E.transition.trace.tubes
       b (E.transition.tube_smooth b.1)
   have hinterior := DifferentialGeometry.Topology.Embedding.image_interior_of_isOpenEmbedding
     E.incoming.terminalRegularOpen.isOpenEmbedding' U
@@ -115,7 +115,7 @@ theorem exists_discarded_capCore_component_of_terminal_cap_boundary_capture
   have hcomponent (z : (H.event i).transition.trace.tubes.core) (hz : z.val ∈ K) :
       connectedComponent z = (Subtype.val : (H.event i).transition.trace.tubes.core →
         (H.stage i.castSucc).Carrier) ⁻¹' K :=
-    (H.event i).transition.trace.tubes.connectedComponent_eq_preimage_of_capCore_of_boundarySphere
+    DifferentialGeometry.Topology.ThreeManifold.TubeSystem.connectedComponent_eq_preimage_of_capCore_of_boundarySphere (H.event i).transition.trace.tubes
       hK.some hcore b hfront ((H.event i).transition.tube_smooth b.1) z hz
   refine ⟨b, K, hK, hKU, hfront, hcore, hcomponent, ?_⟩
   intro z hz hretained
