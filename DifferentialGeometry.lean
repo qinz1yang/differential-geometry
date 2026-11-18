@@ -10285,6 +10285,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.NormRestriction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise

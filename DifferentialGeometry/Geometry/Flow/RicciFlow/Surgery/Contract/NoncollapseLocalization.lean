@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import DifferentialGeometry.Geometry.Comparison.Noncollapsing
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 import all DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 
 @[expose] public section
@@ -66,24 +67,6 @@ variable [T2Space M] [SigmaCompactSpace M]
 
 local instance instMeasurableSpaceNoncollapseLocalization : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [FiniteDimensional Real E] [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianBallOf_eq_of_eqOn_closedBall (g g' : SmoothRiemannianMetric I M)
-    {W : Set M} {p : M} {R : Real}
-    (hW : riemannianClosedBallOf (I := I) g p R ⊆ W)
-    (heq : ∀ z ∈ W, ∀ v w : TangentSpace I z, g'.inner z v w = g.inner z v w)
-    (hle : ∀ (z : M) (v : TangentSpace I z), g.inner z v v ≤ g'.inner z v v) :
-    riemannianBallOf (I := I) g' p R = riemannianBallOf (I := I) g p R := by
-  have heq' : ∀ z ∈ W, g'.inner z = g.inner z := fun z hz => by
-    ext v w
-    exact heq z hz v w
-  refine Set.Subset.antisymm ?_ ?_
-  · intro y hy
-    exact lt_of_le_of_lt (edistOf_mono (I := I) g g' (fun z v => hle z v) p y) hy
-  · intro y hy
-    have hy' : riemannianEDistOf (I := I) g p y < ENNReal.ofReal R := hy
-    have h := riemannianEDistOf_eq_of_eqOn_ball (I := I) g g' hW heq' hle hy'
-    simpa [riemannianBallOf, h] using hy
 
 theorem riemannianVolumeMeasure_congr_of_inner_eqOn (g g' : SmoothRiemannianMetric I M)
     {K : Set M} (hK : MeasurableSet K)

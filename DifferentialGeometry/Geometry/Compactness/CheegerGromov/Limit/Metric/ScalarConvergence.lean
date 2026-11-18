@@ -401,6 +401,33 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit_on_window
     exact hbase _
   exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm))
 
+theorem metricScalarAt_basepoint_eq_of_local_flow_limit
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+    {f : ℕ → ℕ} (hf : StrictMono f) (F : PointedRiemannianConvergenceMaps X P f)
+    {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
+    {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
+    {V : ℕ → Opens P.M} {N : ℕ → ℕ}
+    (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2))
+    {φ : ∀ k j, N k ≤ j → V k → W k (f j)}
+    {hφ : ∀ k j (hj : N k ≤ j), IsLocalDiffeomorph ThreeModel ThreeModel ∞ (φ k j hj)}
+    (hφF : ∀ k j (hj : N k ≤ j) (z : V k),
+      ((φ k j hj z : W k (f j)) : (X.obj (f j)).M) = F.map j z)
+    {G : ℝ → SmoothRiemannianMetric ThreeModel P.M} (hG0 : G 0 = P.metric)
+    {ψ : ℕ → ℕ} (hψ : StrictMono ψ)
+    (hconv : ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
+      ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i,
+        ∀ t ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
+          metricDerivNormSupOn K p
+            (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
+            ((G t).restrictOpen (V k)) (P.metric.restrictOpen (V k)) < η)
+    (hW0 : ∀ k, ∀ᶠ n in atTop, ∀ z : W k n,
+      metricScalarAt (h k n 0) z = metricScalarAt (X.obj n).metric z)
+    {c : ℝ} (hbase : ∀ n, metricScalarAt (X.obj n).metric (X.obj n).basepoint = c) :
+    metricScalarAt P.metric P.basepoint = c :=
+  metricScalarAt_basepoint_eq_of_local_flow_limit_on_window hf F hV hφF
+    (c := fun k => ((k + 1 : ℕ) : ℝ)) (by norm_num) hG0 hψ hconv (hW0 0) hbase
+
 end LocalFlowLimitBaseScalar
 
 end DifferentialGeometry.CheegerGromovCompactness

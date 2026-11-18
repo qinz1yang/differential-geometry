@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.NormRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
@@ -42,22 +43,6 @@ open Set Filter Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
-
-namespace DifferentialGeometry.CheegerGromovCompactness
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-theorem curvDerivNormSq_restrictOpen (g : SmoothRiemannianMetric I M) (U : Opens M) (k : ℕ)
-    (x : U) : curvDerivNormSq k (g.restrictOpen U) x = curvDerivNormSq k g (x : M) := by
-  have h : curvCovDeriv (g.restrictOpen U) k x = curvCovDeriv g k (x : M) := by
-    ext slots
-    exact curvCovDeriv_restrictOpen g U k x slots
-  unfold curvDerivNormSq
-  rw [Tensor0SBundle.normSq0S_restrictOpen_apply, h]
-
-end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 

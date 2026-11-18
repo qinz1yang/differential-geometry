@@ -347,4 +347,64 @@ theorem local_ball_property_of_scaled_edist_le
     exact hloc z (by exact hz) b hb hbσ
   exact DifferentialGeometry.local_ball_property_of_edist_le hDQ hxy hloc'
 
+open Set Bundle Manifold MeasureTheory in
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem riemannianBallOf_eq_of_eqOn_closedBall (g g' : SmoothRiemannianMetric I M)
+    {W : Set M} {p : M} {R : ℝ}
+    (hW : riemannianClosedBallOf (I := I) g p R ⊆ W)
+    (heq : ∀ z ∈ W, ∀ v w : TangentSpace I z, g'.inner z v w = g.inner z v w)
+    (hle : ∀ (z : M) (v : TangentSpace I z), g.inner z v v ≤ g'.inner z v v) :
+    riemannianBallOf (I := I) g' p R = riemannianBallOf (I := I) g p R := by
+  refine Set.Subset.antisymm ?_ ?_
+  · intro y hy
+    exact lt_of_le_of_lt (edistOf_mono (I := I) g g' (fun z v => hle z v) p y) hy
+  · intro y hy
+    have hpath : ∃ γ : ℝ → M, γ 0 = p ∧ γ 1 = y ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc 0 1) ∧
+        (∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+          (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1)))) < ENNReal.ofReal R ∧
+        ∀ s ∈ Set.Icc (0 : ℝ) 1, γ s ∈ W := by
+      let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+      obtain ⟨γ, h0, h1, hγ, hlen⟩ := exists_lt_of_riemannianEDist_lt (I := I) (x := p) (y := y) hy
+      refine ⟨γ, h0, h1, hγ, ?_, ?_⟩
+      · calc
+          (∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+              (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1))))
+              = pathELength I γ 0 1 := by
+            rw [pathELength_eq_lintegral_mfderiv_Ioo]
+            refine lintegral_congr fun t => ?_
+            rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+            congr 2
+          _ < ENNReal.ofReal R := hlen
+      · intro s hs
+        refine hW ?_
+        change Manifold.riemannianEDist I p (γ s) ≤ ENNReal.ofReal R
+        have hp : Manifold.riemannianEDist I (γ 0) (γ s) ≤ pathELength I γ 0 s :=
+          riemannianEDist_le_pathELength (hγ.mono (Icc_subset_Icc le_rfl hs.2)) rfl rfl hs.1
+        rw [h0] at hp
+        exact (hp.trans (pathELength_mono (I := I) le_rfl hs.2)).trans hlen.le
+    obtain ⟨γ, h0, h1, hγ, hlen, hmem⟩ := hpath
+    have hbound : riemannianEDistOf (I := I) g' p y ≤
+        ∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+          (g'.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1))) := by
+      let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g'.toRiemannianMetric⟩
+      calc
+        Manifold.riemannianEDist I p y ≤ pathELength I γ 0 1 :=
+          riemannianEDist_le_pathELength hγ h0 h1 zero_le_one
+        _ = ∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+            (g'.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1))) := by
+          rw [pathELength_eq_lintegral_mfderiv_Ioo]
+          refine lintegral_congr fun t => ?_
+          rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+          congr 2
+    have hcongr : (∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+          (g'.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1)))) =
+        ∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt
+          (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1))) := by
+      refine setLIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
+      rw [heq (γ t) (hmem t ⟨ht.1.le, ht.2.le⟩)]
+    change riemannianEDistOf (I := I) g' p y < ENNReal.ofReal R
+    exact (hbound.trans_eq hcongr).trans_lt hlen
+
 end DifferentialGeometry

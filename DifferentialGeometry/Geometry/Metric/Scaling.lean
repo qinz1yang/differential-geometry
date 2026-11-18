@@ -110,6 +110,11 @@ def scaleMetric (c : Real) (hc : 0 < c)
       c * g.inner x v w := by
   rfl
 
+theorem scaleMetric_inner_self_le (g : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c)
+    (x : M) (v : TangentSpace I x) :
+    (scaleMetric c hc g).inner x v v ≤ c * g.inner x v v := by
+  rw [scaleMetric_inner]
+
 theorem scaleMetric_inner_inv_sqrt_smul
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :

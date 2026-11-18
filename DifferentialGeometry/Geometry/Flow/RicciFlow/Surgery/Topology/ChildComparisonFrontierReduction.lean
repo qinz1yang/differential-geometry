@@ -19,11 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem scaleMetric_inner_self_le (g : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c)
-    (x : M) (v : TangentSpace I x) :
-    (scaleMetric c hc g).inner x v v ≤ c * g.inner x v v := by
-  rw [scaleMetric_inner]
-
 theorem not_scaleMetric_inner_self_le_standardEuclideanMetric :
     ¬ (∀ x : ℝ, ∀ v : TangentSpace 𝓘(ℝ, ℝ) x,
       (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ)).inner x v v ≤

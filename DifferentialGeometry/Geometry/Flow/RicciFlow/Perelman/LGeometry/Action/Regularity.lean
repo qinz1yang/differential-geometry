@@ -70,27 +70,4 @@ theorem aestronglyMeasurable_lDensity
   exact (continuousOn_lDensity S T gamma isOpen_Ioo hG hR hgamma hback).aestronglyMeasurable
     measurableSet_Ioo
 
-theorem integrableOn_mul_scalar_add_speedSq_of_contMDiffOn
-    (S : SolutionOn (I := I) (M := M) D) (gamma : ℝ → M) {a b : ℝ}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hR : ContinuousOn (fun q : ℝ × M => S.scalar q.1 q.2) (D.carrier ×ˢ univ))
-    (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Icc a b))
-    (hcarrier : Icc a b ⊆ D.carrier) (weight : ℝ → ℝ)
-    (hweight : ContinuousOn weight (Icc a b)) :
-    IntegrableOn (fun t => weight t *
-      (S.scalar t (gamma t) + (S.base.metric t).inner (gamma t)
-        (lVelocity gamma t) (lVelocity gamma t))) (Icc a b) := by
-  have hquad : Continuous (metricTimeBundleQuad S.family.metric (Icc a b)) :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn S.family.metric hG
-      (K := Icc a b) hcarrier
-  have hR' : ContinuousOn (fun q : ℝ × M => S.scalar q.1 q.2) (Icc a b ×ˢ univ) :=
-    hR.mono (Set.prod_mono hcarrier (Set.subset_univ _))
-  have h := DifferentialGeometry.Geometry.Metric.integrableOn_mul_scalar_add_speedSq_of_contMDiffOn
-    (g := S.base.metric) (R := S.scalar) (γ := gamma) (a := a) (b := b)
-    (hG := by simpa only [SolutionOn.family_metric] using hquad) hR' hgamma weight hweight
-  change IntegrableOn (fun t => weight t *
-    (S.scalar t (gamma t) + (S.base.metric t).inner (gamma t)
-      (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) (mfderiv 𝓘(ℝ, ℝ) I gamma t 1))) (Icc a b)
-  exact h
-
 end DifferentialGeometry.RicciFlow.Perelman
