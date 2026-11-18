@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 @[expose] public section
 
@@ -108,17 +109,6 @@ theorem halfSqDist_curve_hasDerivAt
   rw [hβ0] at hcurve
   convert hcurve using 1
   all_goals rfl
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)] in
-theorem arcLength_nonneg
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b) :
-    0 ≤ arcLength (I := I) g γ a b := by
-  unfold DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
-  exact intervalIntegral.integral_nonneg hab (fun t _ => Real.sqrt_nonneg _)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
