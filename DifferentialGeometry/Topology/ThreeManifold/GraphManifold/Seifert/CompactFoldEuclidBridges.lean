@@ -488,10 +488,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_ref
   rw [Geometry.Euclidean.EuclidShape.bridgeTwo, Geometry.Euclidean.EuclidShape.bridgeTwo, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modTwo, Geometry.Euclidean.EuclidShape.modTwo, h0, h1, hb, Geometry.Euclidean.EuclidShape.wallSide_refl,
     Geometry.Euclidean.twoCircle_neg]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_re_aux : ContDiff ℝ ∞ (fun z : ℂ => z.re) := reCLM.contDiff
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux : ContDiff ℝ ∞ (fun z : ℂ => z.im) := imCLM.contDiff
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_rotTwo : ContDiff ℝ ∞ σ.rotTwo := by
   have h : σ.rotTwo = fun z => -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo)) := rfl
   rw [h]
@@ -499,14 +495,14 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_rotT
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_wallSide (i : Fin 3) : ContDiff ℝ ∞ (σ.wallSide i) := by
   fin_cases i
-  · exact Geometry.Euclidean.EuclidShape.contDiff_im_aux
+  · exact Complex.contDiff_im
   · have h : σ.wallSide 1 = fun z => Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im :=
       funext σ.wallSide_one_apply
     change ContDiff ℝ ∞ (σ.wallSide 1)
     rw [h]
-    exact (contDiff_const.mul Geometry.Euclidean.EuclidShape.contDiff_re_aux).sub (contDiff_const.mul Geometry.Euclidean.EuclidShape.contDiff_im_aux)
+    exact (contDiff_const.mul Complex.contDiff_re).sub (contDiff_const.mul Complex.contDiff_im)
   · change ContDiff ℝ ∞ (fun z => (σ.rotTwo z).im)
-    exact contDiff_im_aux.comp σ.contDiff_rotTwo
+    exact Complex.contDiff_im.comp σ.contDiff_rotTwo
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_canon_zero {z : ℂ} (h : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ (σ.canon 0) z := by
@@ -527,7 +523,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_co
   have h0 := σ.ne_zero_of_mem_domOne hz
   have h1 := σ.ne_vertexOne_of_mem_domOne hz
   have hr : ContDiffAt ℝ ∞ (fun u : ℂ => (exp (-((σ.θ₃ : ℂ) * I)) * u).re) z :=
-    (contDiff_re_aux.comp (Complex.contDiff_const_mul _)).contDiffAt
+    (Complex.contDiff_re.comp (Complex.contDiff_const_mul _)).contDiffAt
   have hn0 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z := contDiffAt_norm ℝ h0
   have hn1 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u - σ.vertexOne‖) z :=
     (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h1)
@@ -538,7 +534,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_co
     ContDiffAt ℝ ∞ σ.cofZeroThree z := by
   have h0 := σ.ne_zero_of_mem_domZero hz
   have h2 := σ.ne_vertexTwo_of_mem_domZero hz
-  have hr : ContDiffAt ℝ ∞ (fun u : ℂ => u.re) z := contDiff_re_aux.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun u : ℂ => u.re) z := Complex.contDiff_re.contDiffAt
   have hn0 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z := contDiffAt_norm ℝ h0
   have hn2 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u - σ.vertexTwo‖) z :=
     (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h2)
@@ -550,7 +546,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_co
   have h1 := σ.ne_vertexOne_of_mem_domTwo hz
   have h2 := σ.ne_vertexTwo_of_mem_domTwo hz
   have hr : ContDiffAt ℝ ∞ (fun u : ℂ => (σ.rotTwo u).re) z :=
-    (contDiff_re_aux.comp σ.contDiff_rotTwo).contDiffAt
+    (Complex.contDiff_re.comp σ.contDiff_rotTwo).contDiffAt
   have hn1 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u - σ.vertexOne‖) z :=
     (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h1)
   have hn2 : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u - σ.vertexTwo‖) z :=

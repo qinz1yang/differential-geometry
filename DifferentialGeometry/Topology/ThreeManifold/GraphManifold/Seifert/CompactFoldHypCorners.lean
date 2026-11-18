@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Real.Reciprocal
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
@@ -168,36 +170,10 @@ theorem contDiffAt_hypOuterRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - 
       ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
         (contDiffAt_const.sub (contDiffAt_const.mul (contDiffAt_canonForm hD))))
 
-theorem hasDerivAt_norm_comp {f : ℝ → ℂ} {V : ℂ} (hf : HasDerivAt f V 0) (h0 : f 0 ≠ 0) :
-    HasDerivAt (fun t => ‖f t‖) ((conj (f 0) * V).re / ‖f 0‖) 0 := by
-  have hn : HasDerivAt (fun t => normSq (f t)) (2 * (conj (f 0) * V).re) 0 := by
-    have hr := (reCLM.hasFDerivAt.comp_hasDerivAt 0 hf)
-    have hi := (imCLM.hasFDerivAt.comp_hasDerivAt 0 hf)
-    have h := (hr.mul hr).add (hi.mul hi)
-    refine (h.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)
-    · simp only [Function.comp_apply, reCLM_apply, imCLM_apply, mul_re, conj_re, conj_im]
-      ring
-    · simp [normSq_apply]
-  have h0' : normSq (f 0) ≠ 0 := normSq_eq_zero.not.2 h0
-  have hs := hn.sqrt h0'
-  have e : (fun t => ‖f t‖) = fun t => Real.sqrt (normSq (f t)) := by
-    funext t
-    rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
-  rw [e]
-  refine hs.congr_deriv ?_
-  rw [Complex.normSq_eq_norm_sq (f 0), Real.sqrt_sq (norm_nonneg _)]
-  have : ‖f 0‖ ≠ 0 := norm_ne_zero_iff.2 h0
-  field_simp
-
-theorem cross_I_mul (N : ℂ) : N.re * (I * N).im - (I * N).re * N.im = ‖N‖ ^ 2 := by
-  rw [← Complex.normSq_eq_norm_sq, normSq_apply]
-  simp only [mul_im, mul_re, I_re, I_im]
-  ring
-
 theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1)
     (hne : diskMoebius v z ≠ 0) :
     HasDerivAt (fun t : ℝ => ‖diskMoebius v (z + t * hrad v z)‖) ‖diskMoebius v z‖ 0 := by
-  have h := hasDerivAt_norm_comp (hasDerivAt_mob_hrad hv hz) (by simpa using hne)
+  have h := HasDerivAt.norm_comp (hasDerivAt_mob_hrad hv hz) (by simpa using hne)
   simp only [ofReal_zero, zero_mul, add_zero] at h
   refine h.congr_deriv ?_
   rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, ofReal_re]
@@ -589,13 +565,13 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
     (S := hypInnerRadial σ.p₁ a b (tauOne σ)) (ρ := hd σ 0)
     (Θ := angleCornerOne σ a b β β') (N := hrad σ.vertexOne z) hSd hρ hΘd
     (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [cross_I_mul] at key
+  rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz hm0)
     positivity
   have hS0 := hypInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (tauOne_pos h) tauOne_lt_one
     hd0 hd1
-  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key (by positivity)
+  exact Real.pos_of_mul_eq_pos hN key (by positivity)
 
 theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = hd σ 0 z := norm_rotOne h z
 
@@ -616,17 +592,6 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     simp only [sub_zero, one_mul, zero_mul, add_zero]
     push_cast
     ring
-
-omit h in
-theorem polar_of_norm_sub' {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : ‖u - c‖ = S)
-    (hpos : 0 < S + (u.re - c)) :
-    u = (c : ℂ) + (S : ℂ) * exp ((halfArg S (u.re - c) u.im : ℂ) * I) := by
-  have hsq : (u.re - c) ^ 2 + u.im ^ 2 = S ^ 2 := by
-    rw [← hn, Complex.sq_norm, normSq_apply]
-    simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
-    ring
-  rw [← DifferentialGeometry.Geometry.Euclidean.halfArg_polar hS hpos hsq]
-  apply Complex.ext <;> simp
 
 omit h in
 theorem polar_of_norm_sub_neg' {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : ‖u - c‖ = S)
@@ -652,7 +617,7 @@ theorem cornerOne_eq_bridgeOne {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
   have hn : ‖bridgeOne σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
     exact (norm_bridgeOne h hz1).2
-  conv_rhs => rw [polar_of_norm_sub' hS hn hpos1]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hpos1]
   rw [cornerOne, angleCornerOne, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
     coneStep_eq_one hβ hs, modOne_eq_radial, angleOneAtOne, modOne_eq_radial]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, zero_div]
@@ -732,7 +697,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
   set sw' := deriv (timeCutoff β β') (lensCoord σ z) *
     (2 * (σ.rotTwo z).re / (1 - normSq (σ.rotTwo z))) with hsw'
   have hsw0 : 0 ≤ sw' := by
-    apply Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg hβ
+    apply DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoff_deriv_mul_nonneg hβ
     rcases hlam with hl | hl | hl
     · exact Or.inl (div_nonneg (by linarith) hden.le)
     · exact Or.inr (Or.inl hl)
@@ -815,13 +780,13 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
     (S := hypInnerRadial σ.p₂ a b (tauTwo σ)) (ρ := hd σ 1)
     (Θ := angleCornerTwo σ a b β β') (N := hrad σ.vertexTwo z) hSd hρ hΘd
     (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [cross_I_mul] at key
+  rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexTwo z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv2 hz hm0)
     positivity
   have hS0 := hypInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (tauTwo_pos h) tauTwo_lt_one
     hd0 hd1
-  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key (by positivity)
+  exact Real.pos_of_mul_eq_pos hN key (by positivity)
 
 theorem norm_rotTwo_eq_hd (z : ℂ) : ‖σ.rotTwo z‖ = hd σ 1 z := norm_rotTwo h z
 
@@ -859,7 +824,7 @@ theorem cornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
     exact (norm_bridgeTwo h hz2).2
   have hp : 0 < modTwo σ z + ((bridgeTwo σ z).re - -(3 / 2)) := by
     rw [sub_neg_eq_add]; exact hpos2
-  conv_rhs => rw [polar_of_norm_sub' hS hn hp]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hp]
   rw [cornerTwo, angleCornerTwo, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
     coneStep_eq_zero hβ hs, modTwo_eq_radial, angleTwoAtTwo, modTwo_eq_radial, sub_neg_eq_add]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero, zero_div]
@@ -1054,7 +1019,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     (S := hypOuterRadial σ.p₃ a b (tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := angleCornerThree σ a b w δ) (N := hrad 0 z) hSd hρ hΘd
     (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [cross_I_mul] at key
+  rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz hm0)
     positivity
@@ -1066,7 +1031,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     have h2 : 0 < hypOuterRadial σ.p₃ a b (tauThree σ) ‖z‖ * S' * D :=
       mul_pos_of_neg_of_neg h1 hD
     exact mul_pos h2 hd0
-  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar hN key hpos
+  exact Real.pos_of_mul_eq_pos hN key hpos
 
 omit h in
 theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
@@ -1110,7 +1075,7 @@ theorem cornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z 
     rw [ofReal_zero, sub_zero]
     exact (norm_bridgeOne h hz1).1
   have hp : 0 < modThree σ z + ((bridgeOne σ z).re - 0) := by rw [sub_zero]; exact hpos1
-  conv_rhs => rw [polar_of_norm_sub' hS hn hp]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hp]
   rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_one hab hd, nuThree,
     coneStep_eq_one (by linarith) hν, modThree_eq_radial, angleOneAtThree, modThree_eq_radial,
     sub_zero]

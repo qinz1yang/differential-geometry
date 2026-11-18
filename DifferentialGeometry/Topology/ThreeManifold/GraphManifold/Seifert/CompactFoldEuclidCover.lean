@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 
 @[expose] public section
 
@@ -393,11 +394,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.foldBlend_gt_
   rw [Geometry.Euclidean.EuclidShape.foldBlend_eq, hψ, mul_div_assoc, div_self hθ.ne']
   linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ne_of_norm_pos {z v : ℂ} {r : ℝ} (hr : 0 < r) (h : r ≤ ‖z - v‖) : z ≠ v := by
-  rintro rfl
-  rw [sub_self, norm_zero] at h
-  linarith
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.mem_goodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hc : σ.coreRadius - σ.coreMargin ≤ ‖z - σ.incenter‖) : z ∈ σ.goodSet := by
   obtain ⟨hρ, hgb, hbb, hb1, hb2, -, hog, -, -, -, hlt, hδ, hg, hor3, hβ⟩ := σ.params
@@ -413,8 +409,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.mem_goodSet {
   by_cases o : ‖z‖ < σ.outerGermRadius
   · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr ⟨norm_pos_iff.2 h0, o⟩))))))
   rw [not_lt] at a1 a2 o
-  have h1 : z ≠ σ.vertexOne := Geometry.Euclidean.EuclidShape.ne_of_norm_pos hg a1
-  have h2 : z ≠ σ.vertexTwo := Geometry.Euclidean.EuclidShape.ne_of_norm_pos hg a2
+  have h1 : z ≠ σ.vertexOne := DifferentialGeometry.Analysis.InnerProductSpace.ne_of_pos_le_norm_sub hg a1
+  have h2 : z ≠ σ.vertexTwo := DifferentialGeometry.Analysis.InnerProductSpace.ne_of_pos_le_norm_sub hg a2
   have d1 := σ.triangle_subset_domOne hz h0 h1
   have d0 := σ.triangle_subset_domZero hz h0 h2
   have d2 := σ.triangle_subset_domTwo hz h1 h2

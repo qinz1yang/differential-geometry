@@ -201,7 +201,7 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖sphCirc 0 z t‖ = ‖z‖ := Eventually.of_forall fun t => by
     rw [sphCirc_center_zero, norm_mul_exp_I_sph]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * z‖) ‖z‖ 0 := by
-    have h := Geometry.Euclidean.EuclidShape.hasDerivAt_norm_ray z 0
+    have h := HasDerivAt.norm_ray z 0
     simp only [sub_zero] at h
     exact h
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le hd.le

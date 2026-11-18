@@ -91,7 +91,7 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
     rw [sphCirc_zero hv2'] at h
     exact h
   have hsw' : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re :=
-    Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg hβ hlam
+    DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoff_deriv_mul_nonneg hβ hlam
   set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ with hτ₀
   set sw' := deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re
   have hΘγ : HasDerivAt (fun t => σ.sphAngleCornerTwo a b β β' (sphCirc σ.vertexTwo z t))

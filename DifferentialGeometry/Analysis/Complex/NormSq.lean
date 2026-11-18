@@ -73,6 +73,25 @@ theorem normSq_gt_of_norm_gt {x : ℂ} {r : ℝ} (hr : 0 ≤ r) (h : r < ‖x‖
     r ^ 2 < Complex.normSq x := by
   rw [← Complex.sq_norm]; exact pow_lt_pow_left₀ h hr two_ne_zero
 
+theorem three_halves_eq_ofReal : (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) := by
+  push_cast
+  ring
+
+theorem three_le_norm_sub_add (u : ℂ) : 3 ≤ ‖u - 3 / 2‖ + ‖u + 3 / 2‖ := by
+  have h := norm_sub_le (u + 3 / 2) (u - 3 / 2)
+  rw [show u + 3 / 2 - (u - 3 / 2) = ((3 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
+    Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3)] at h
+  linarith
+
+theorem norm_add_re_pos_of_im_ne {w : ℂ} (h : w.im ≠ 0) : 0 < ‖w‖ + w.re := by
+  have := Complex.abs_re_lt_norm.2 h
+  linarith [neg_abs_le w.re]
+
+theorem cross_I_mul (N : ℂ) : N.re * (I * N).im - (I * N).re * N.im = ‖N‖ ^ 2 := by
+  rw [← Complex.normSq_eq_norm_sq, normSq_apply]
+  simp only [mul_im, mul_re, I_re, I_im]
+  ring
+
 theorem norm_lt_of_norm_sub_lt {z : ℂ} {γ : ℝ} (h : ‖z - γ‖ < 1) : ‖z‖ < |γ| + 1 := by
   have h1 := norm_sub_norm_le z (γ : ℂ)
   rw [Complex.norm_real, Real.norm_eq_abs] at h1

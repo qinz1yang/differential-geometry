@@ -70,6 +70,16 @@ theorem halfArg_polar {S R J : ℝ} (hS : 0 < S) (hSR : 0 < S + R) (h : R ^ 2 + 
     (⟨R, J⟩ : ℂ) = (S : ℂ) * exp ((halfArg S R J : ℂ) * I) :=
   polar_of_cos_sin hS (halfArg_cos hS hSR h) (halfArg_sin hS hSR h)
 
+theorem polar_of_norm_sub_halfArg {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : ‖u - c‖ = S)
+    (hpos : 0 < S + (u.re - c)) :
+    u = (c : ℂ) + (S : ℂ) * exp ((halfArg S (u.re - c) u.im : ℂ) * I) := by
+  have hsq : (u.re - c) ^ 2 + u.im ^ 2 = S ^ 2 := by
+    rw [← hn, Complex.sq_norm, Complex.normSq_apply]
+    simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
+    ring
+  rw [← halfArg_polar hS hpos hsq]
+  apply Complex.ext <;> simp
+
 theorem halfArg_mul_cos_mul_sin {S x : ℝ} (hS : 0 < S) (hx1 : -Real.pi < x) (hx2 : x < Real.pi) :
     halfArg S (S * Real.cos x) (S * Real.sin x) = x := by
   have hc : 0 < Real.cos (x / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩

@@ -106,6 +106,19 @@ theorem deriv_timeCutoff_eq_zero_of_lt {a b : ℝ} (hab : a < b) {t : ℝ} (ht :
   rw [h.deriv_eq]
   simp
 
+theorem timeCutoff_deriv_mul_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
+    (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (timeCutoff β β') x * y := by
+  rcases h with h | h | h
+  · exact mul_nonneg (monotone_timeCutoff hβ).deriv_nonneg h
+  · have hzero : deriv (timeCutoff β β') x = 0 := by
+      have hconst : timeCutoff β β' =ᶠ[𝓝 x] fun _ => 1 := by
+        filter_upwards [Ioi_mem_nhds h] with s hs
+        exact timeCutoff_eq_one_of_le hβ (le_of_lt hs)
+      rw [hconst.deriv_eq]
+      simp
+    rw [hzero, zero_mul]
+  · rw [deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
+
 theorem backwardTimeCutoff_eq_one_of_le
     {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
     backwardTimeCutoff a b t = 1 := by

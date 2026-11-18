@@ -201,7 +201,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_preFold_
     ‖σ.preFold z‖ < 7 / 2 := by
   have hk := σ.kappa_delta_pos
   have n32 : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by
-    rw [Geometry.Euclidean.EuclidShape.three_halves_cast, Complex.norm_real, Real.norm_eq_abs]
+    rw [Complex.three_halves_eq_ofReal, Complex.norm_real, Real.norm_eq_abs]
     norm_num
   rcases σ.mem_regions hz h0 with a | a | a | a
   · have := σ.image_regionOne a
@@ -408,12 +408,12 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_wallSe
   obtain ⟨a1, a2, a3, a4, a5, a6⟩ := hz
   have e4 : ∀ᶠ u in 𝓝 z, ‖u - σ.vertexTwo‖ < σ.blendStart ∨ σ.switchTop < σ.wallSide 2 u := by
     rcases a4 with h | h
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (Geometry.Euclidean.EuclidShape.contAt_dist _ z) h).mono fun u hu => Or.inl hu
+    · exact (Geometry.Euclidean.EuclidShape.ev_gt (ContinuousAt.norm_sub _ z) h).mono fun u hu => Or.inl hu
     · exact (Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr hu
   have e6 : ∀ᶠ u in 𝓝 z, ‖u - σ.vertexTwo‖ < σ.germRadius ∨ (0 < ‖σ.rotTwo u‖ +
       (σ.rotTwo u).re ∧ -Real.pi < 2 * σ.θ₂ - σ.psiTwo u ∧ 2 * σ.θ₂ - σ.psiTwo u < Real.pi) := by
     rcases a6 with h | ⟨h1, h2, h3⟩
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (Geometry.Euclidean.EuclidShape.contAt_dist _ z) h).mono fun u hu => Or.inl hu
+    · exact (Geometry.Euclidean.EuclidShape.ev_gt (ContinuousAt.norm_sub _ z) h).mono fun u hu => Or.inl hu
     · filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_normRotTwo z) h1, Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_psiTwo' h1) h2,
         Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_psiTwo' h1) h3] with u b1 b2 b3
       exact Or.inr ⟨b1, b2, b3⟩
@@ -449,7 +449,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_mem_wall
   · rcases lt_or_ge ‖z - σ.vertexTwo‖ σ.germRadius with h | h
     · exact Or.inl h
     · right
-      have h2 : z ≠ σ.vertexTwo := Geometry.Euclidean.EuclidShape.ne_of_norm_pos σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1 h
+      have h2 : z ≠ σ.vertexTwo := DifferentialGeometry.Analysis.InnerProductSpace.ne_of_pos_le_norm_sub σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1 h
       have hψ := σ.psiTwo_pos_of_domTwo (σ.triangle_subset_domTwo hz h1 h2)
       have a := hz 2
       have b : 0 ≤ -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
@@ -556,7 +556,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_wallSe
   obtain ⟨a1, a2, a3, a4, a5, a6, a7⟩ := hz
   have e4 : ∀ᶠ u in 𝓝 z, ‖u - σ.vertexOne‖ < σ.blendStart ∨ σ.switchTop < σ.wallSide 2 u := by
     rcases a4 with h | h
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (Geometry.Euclidean.EuclidShape.contAt_dist _ z) h).mono fun u hu => Or.inl hu
+    · exact (Geometry.Euclidean.EuclidShape.ev_gt (ContinuousAt.norm_sub _ z) h).mono fun u hu => Or.inl hu
     · exact (Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr hu
   have hd : ContinuousAt (fun u : ℂ => 2 * σ.θ₃ - discAngle u) z :=
     continuousAt_const.sub (Geometry.Euclidean.EuclidShape.contDiffAt_psiThree a2).continuousAt
@@ -647,7 +647,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_wallSe
   have e6 : ∀ᶠ u in 𝓝 z, ‖u - σ.vertexOne‖ < σ.germRadius ∨ (0 < ‖σ.rotOne u‖ +
       (σ.rotOne u).re ∧ -Real.pi < 2 * σ.θ₁ - σ.psiOne u ∧ 2 * σ.θ₁ - σ.psiOne u < Real.pi) := by
     rcases a6 with h | ⟨h1, h2, h3⟩
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (Geometry.Euclidean.EuclidShape.contAt_dist _ z) h).mono fun u hu => Or.inl hu
+    · exact (Geometry.Euclidean.EuclidShape.ev_gt (ContinuousAt.norm_sub _ z) h).mono fun u hu => Or.inl hu
     · filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_normRotOne z) h1, Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_psiOne' h1) h2,
         Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_psiOne' h1) h3] with u b1 b2 b3
       exact Or.inr ⟨b1, b2, b3⟩
@@ -669,7 +669,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_mem_wall
   rcases lt_or_ge ‖z - σ.vertexOne‖ σ.germRadius with h | h
   · exact Or.inl h
   · right
-    have h1 : z ≠ σ.vertexOne := Geometry.Euclidean.EuclidShape.ne_of_norm_pos σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1 h
+    have h1 : z ≠ σ.vertexOne := DifferentialGeometry.Analysis.InnerProductSpace.ne_of_pos_le_norm_sub σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1 h
     have hψ := σ.psiOne_pos_of_domOne (σ.triangle_subset_domOne hz h0 h1)
     have a := hz 1
     have b := hz 2

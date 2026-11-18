@@ -1034,7 +1034,7 @@ theorem injOn_hypPreFold_of
   intro z hz w hw hE
   have he0 := hp.2.2.2.2.1
   have hκ : 0 < compactProfileSlope * L.e := by unfold compactProfileSlope; positivity
-  have t := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.three_le_norm_sub_add (hypPreFold σ L w)
+  have t := Complex.three_le_norm_sub_add (hypPreFold σ L w)
   rcases mem_hypRegions (L := L) hz.1 hz.2 with a | a | a | a <;>
     rcases mem_hypRegions (L := L) hw.1 hw.2 with b | b | b | b
   · exact injOn_hypRegionOne h hp a b hE

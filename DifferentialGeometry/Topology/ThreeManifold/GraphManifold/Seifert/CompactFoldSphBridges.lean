@@ -43,15 +43,15 @@ theorem sphMoeb_ne_zero_of_pairNum {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
 
 theorem contDiffAt_pairNum_sph {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re) (hne : sphMoeb t ζ ≠ 0) :
     ContDiffAt ℝ ∞ (sphPairNum t) ζ := by
-  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := EuclidShape.contDiff_re_aux.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := Complex.contDiff_re.contDiffAt
   exact ((contDiffAt_const.add (contDiffAt_const.mul hr)).mul
     (contDiffAt_norm_sphMoeb_ofReal h2 hne)).add contDiffAt_const |>.sub hr
 
 theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h2 : 0 < 1 + t * ζ.re)
     (h3 : 0 < sphPairNum t ζ) : ContDiffAt ℝ ∞ (sphPairQ t) ζ := by
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
-  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := EuclidShape.contDiff_re_aux.contDiffAt
-  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := Complex.contDiff_re.contDiffAt
+  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := Complex.contDiff_im.contDiffAt
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
     contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
   have hm := contDiffAt_norm_sphMoeb_ofReal h2 hne
@@ -486,14 +486,14 @@ theorem contDiffAt_exp_neg_mul (z : ℂ) :
   (contDiff_const.mul contDiff_id).contDiffAt
 
 theorem contDiffAt_wallSide_zero_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 0) z :=
-  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt
+  Complex.contDiff_im.contDiffAt
 
 theorem contDiffAt_wallSide_one_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 1) z := by
   have h : σ.wallSide 1 = fun w => Real.sin σ.θ₃ * w.re - Real.cos σ.θ₃ * w.im :=
     funext σ.wallSide_one_eq
   rw [h]
-  exact (contDiffAt_const.mul EuclidShape.contDiff_re_aux.contDiffAt).sub
-    (contDiffAt_const.mul _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt)
+  exact (contDiffAt_const.mul Complex.contDiff_re.contDiffAt).sub
+    (contDiffAt_const.mul Complex.contDiff_im.contDiffAt)
 
 section Spherical
 
@@ -558,7 +558,7 @@ theorem contDiffAt_sphCanon_of {j : Fin 3} {z : ℂ} {d : ℂ → ℝ} (hd : Con
 
 theorem contDiffAt_sphSideTwo {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.sphSideTwo z :=
-  _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_im_aux.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
+  Complex.contDiff_im.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
 
 theorem contDiffAt_sphBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     ContDiffAt ℝ ∞ σ.sphBridgeZero z := by

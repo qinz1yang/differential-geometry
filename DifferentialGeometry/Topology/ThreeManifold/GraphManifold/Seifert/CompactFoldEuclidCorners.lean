@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Real.Reciprocal
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
@@ -188,17 +190,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.one_le_p₂ :
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.one_le_p₃ : 1 ≤ σ.p₃ := le_trans (by norm_num) σ.two_le_p₃
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_norm_ray (z c : ℂ) :
-    HasDerivAt (fun t : ℝ => ‖z + t * (z - c) - c‖) ‖z - c‖ 0 := by
-  have hl : HasDerivAt (fun t : ℝ => (1 + t) * ‖z - c‖) ‖z - c‖ 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).const_add 1).mul_const ‖z - c‖
-  refine hl.congr_of_eventuallyEq ?_
-  have hI : Set.Ioi (-1 : ℝ) ∈ 𝓝 (0 : ℝ) := Ioi_mem_nhds (by norm_num)
-  filter_upwards [hI] with t ht
-  have ht' : 0 < 1 + t := by linarith [show -1 < t from ht]
-  rw [show z + (t : ℂ) * (z - c) - c = ((1 + t : ℝ) : ℂ) * (z - c) by push_cast; ring, norm_mul,
-    Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht']
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray {Θ : ℂ → ℝ} {z N : ℂ} (hΘ : DifferentiableAt ℝ Θ z) :
     HasDerivAt (fun t : ℝ => Θ (z + t * N)) (fderiv ℝ Θ z N) 0 := by
   have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * N) N 0 := by
@@ -213,10 +204,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cross_mul_I (
   simp only [mul_im, mul_re, I_re, I_im]
   ring
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_pos_of_polar {D S S' A b n : ℝ} (hn : 0 < n)
-    (h : D * n = S * S' * A * b) (hpos : 0 < S * S' * A * b) : 0 < D :=
-  (mul_pos_iff_of_pos_right hn).1 (h ▸ hpos)
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_lensSwitch_circOne (β β' : ℝ) (z : ℂ) :
     HasDerivAt (fun t => σ.lensSwitch β β' (circ σ.vertexOne z t))
       (deriv (timeCutoff β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)) 0 := by
@@ -230,13 +217,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_de
     (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (timeCutoff β β') x * y ≤ 0 := by
   rcases h with h | h | h
   · exact mul_nonpos_of_nonneg_of_nonpos (deriv_coneStep_nonneg hβ x) h
-  · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
-  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
-    (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (timeCutoff β β') x * y := by
-  rcases h with h | h | h
-  · exact mul_nonneg (deriv_coneStep_nonneg hβ x) h
   · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
   · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
 
@@ -316,11 +296,11 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
   have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
     (S := innerRadial σ.p₁ a b σ.radOne) (ρ := fun u => ‖u - σ.vertexOne‖)
     (Θ := σ.angleCornerOne a b β β') (N := z - σ.vertexOne) hSd hρ hΘd
-    (hasDerivAt_circ σ.vertexOne z) (circ_zero _ _) hργ hΘγ (Geometry.Euclidean.EuclidShape.hasDerivAt_norm_ray z σ.vertexOne)
+    (hasDerivAt_circ σ.vertexOne z) (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z σ.vertexOne)
     (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [Geometry.Euclidean.EuclidShape.cross_mul_I] at key
   have hS0 := innerRadial_pos (p := σ.p₁) (a := a) (b := b) σ.radOne_lt_one hd
-  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
+  exact Real.pos_of_mul_eq_pos (by positivity) key (by positivity)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar (c S Θ : ℝ) :
     conj ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)) =
@@ -478,7 +458,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   obtain ⟨d₀, hd₀, h₀⟩ := σ.exists_hasDerivAt_angleZeroAtTwo hz0 hpos0
   have hψd := σ.hasDerivAt_psiTwo_circ hψ
   have hsw := σ.hasDerivAt_lensSwitch_circTwo β β' z
-  have hsw' := Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonneg hβ hlam
+  have hsw' := Analysis.Parabolic.Energy.timeCutoff_deriv_mul_nonneg hβ hlam
   set τ₀ := timeCutoff a b ‖z - σ.vertexTwo‖ with hτ₀
   set sw' := deriv (timeCutoff β β') (σ.wallSide 2 z) * (σ.rotTwo z).re
   have hΘγ : HasDerivAt (fun t => σ.angleCornerTwo a b β β' (circ σ.vertexTwo z t))
@@ -541,11 +521,11 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
   have key := Analysis.det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
     (S := innerRadial σ.p₂ a b σ.radTwo) (ρ := fun u => ‖u - σ.vertexTwo‖)
     (Θ := σ.angleCornerTwo a b β β') (N := z - σ.vertexTwo) hSd hρ hΘd
-    (hasDerivAt_circ σ.vertexTwo z) (circ_zero _ _) hργ hΘγ (Geometry.Euclidean.EuclidShape.hasDerivAt_norm_ray z σ.vertexTwo)
+    (hasDerivAt_circ σ.vertexTwo z) (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z σ.vertexTwo)
     (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
   rw [Geometry.Euclidean.EuclidShape.cross_mul_I] at key
   have hS0 := innerRadial_pos (p := σ.p₂) (a := a) (b := b) σ.radTwo_lt_one hd
-  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar (by positivity) key (by positivity)
+  exact Real.pos_of_mul_eq_pos (by positivity) key (by positivity)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : ‖z - σ.vertexTwo‖ ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
@@ -796,7 +776,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
     have := norm_circ_sub 0 z t
     rwa [sub_zero, sub_zero] at this
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * z‖) ‖z‖ 0 := by
-    have h := Geometry.Euclidean.EuclidShape.hasDerivAt_norm_ray z 0
+    have h := HasDerivAt.norm_ray z 0
     simp only [sub_zero] at h
     exact h
   have hγ := hasDerivAt_circ 0 z
@@ -812,7 +792,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
     rw [show outerRadial σ.p₃ a b σ.radThree ‖z‖ * S' * D * ‖z‖ =
       outerRadial σ.p₃ a b σ.radThree ‖z‖ * (S' * D) * ‖z‖ by ring]
     positivity
-  exact Geometry.Euclidean.EuclidShape.det_pos_of_polar (by positivity) key hpos
+  exact Real.pos_of_mul_eq_pos (by positivity) key hpos
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp {z : ℂ} (h : 0 < ‖z‖ + z.re) :
     conj z / ‖z‖ = exp (((-discAngle z : ℝ) : ℂ) * I) := by

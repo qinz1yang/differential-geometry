@@ -53,6 +53,14 @@ theorem three_reciprocals_eq_one {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc
       | norm_num at h; done
       | decide
 
+namespace Real
+
+theorem pos_of_mul_eq_pos {D S S' A b n : ℝ} (hn : 0 < n)
+    (h : D * n = S * S' * A * b) (hpos : 0 < S * S' * A * b) : 0 < D :=
+  (mul_pos_iff_of_pos_right hn).1 (h ▸ hpos)
+
+end Real
+
 namespace DifferentialGeometry.Analysis.Real
 
 theorem mul_inv_sq_le_inv {N a ρT : ℝ} (ha : 0 < a) (hρT : 0 < ρT)

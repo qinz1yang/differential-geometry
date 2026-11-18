@@ -835,7 +835,7 @@ theorem sphOuter_gt_sphInj {z : ℂ} (hz : z ∈ σ.triangle) :
 theorem norm_sphPreFold_regionOne {z : ℂ} (hz : z ∈ σ.sphRegionOne) :
     ‖σ.sphPreFold z - 3 / 2‖ =
       sphInnerRadial σ.p₁ σ.sphBlendStart σ.sphBlendEnd (σ.sphTau 0) ‖σ.rotOne z‖ := by
-  rw [sphPreFold_regionOne hs hz, sphFoldCornerOne, sphCornerOne, EuclidShape.three_halves_cast]
+  rw [sphPreFold_regionOne hs hz, sphFoldCornerOne, sphCornerOne, Complex.three_halves_eq_ofReal]
   exact norm_real_add_polar _ _ _ (sphInnerOne_nonneg hs (norm_nonneg _))
 
 theorem norm_sphPreFold_regionTwo {z : ℂ} (hz : z ∈ σ.sphRegionTwo) :
@@ -943,7 +943,7 @@ theorem image_sphRegionThree {z : ℂ} (hz : z ∈ σ.sphRegionThree) :
     have b := norm_sub_norm_le (σ.sphPreFold z) (-(3 / 2))
     rw [sub_neg_eq_add] at b
     have n32 : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by
-      rw [EuclidShape.three_halves_cast, Complex.norm_real, Real.norm_eq_abs]
+      rw [Complex.three_halves_eq_ofReal, Complex.norm_real, Real.norm_eq_abs]
       norm_num
     rw [norm_neg, n32] at b
     rw [n32] at a
@@ -965,10 +965,10 @@ theorem image_sphRegionThree {z : ℂ} (hz : z ∈ σ.sphRegionThree) :
     have q0 := normSq_polar_sub (σ.sphModThree z) (-(3 / 2)) Θ
     have r1 := normSq_polar_sub (σ.sphModThree z) (3 / 2) (σ.sphAngleOneAtThree z)
     have r0 := normSq_polar_sub (σ.sphModThree z) (-(3 / 2)) (σ.sphAngleZeroAtThree z)
-    rw [← hB1, ← EuclidShape.three_halves_cast, (norm_sphBridgeOne hs d1).2] at r1
+    rw [← hB1, ← Complex.three_halves_eq_ofReal, (norm_sphBridgeOne hs d1).2] at r1
     rw [← hB0, show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add,
       (norm_sphBridgeZero hs d0).2] at r0
-    rw [← hC, ← EuclidShape.three_halves_cast] at q1
+    rw [← hC, ← Complex.three_halves_eq_ofReal] at q1
     rw [← hC, show ((-(3 / 2) : ℝ) : ℂ) = -(3 / 2) by push_cast; ring, sub_neg_eq_add] at q0
     have cA := Real.cos_le_cos_of_nonneg_of_le_pi a0 (by linarith) hΘ1
     have cB := Real.cos_le_cos_of_nonneg_of_le_pi (by linarith) a1π hΘ0
@@ -1366,7 +1366,7 @@ theorem injOn_sphRegionThree : InjOn σ.sphPreFold σ.sphRegionThree := by
 theorem injOn_sphPreFold : InjOn σ.sphPreFold (σ.triangle \ {0}) := by
   intro z hz w hw h
   obtain ⟨hk, hk'⟩ := kappa_shrink_sphInj hs
-  have t := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.three_le_norm_sub_add (σ.sphPreFold w)
+  have t := Complex.three_le_norm_sub_add (σ.sphPreFold w)
   rcases mem_sphRegions hz.1 hz.2 with a | a | a | a <;>
     rcases mem_sphRegions hw.1 hw.2 with b | b | b | b
   · exact injOn_sphRegionOne hs a b h

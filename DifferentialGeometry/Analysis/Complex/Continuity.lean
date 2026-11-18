@@ -22,4 +22,8 @@ theorem contDiffAt_im_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ 
 theorem contDiff_const_mul (c : ℂ) : ContDiff ℝ ∞ (fun z : ℂ => c * z) :=
   contDiff_const.mul contDiff_id
 
+theorem contDiff_re : ContDiff ℝ ∞ (fun z : ℂ => z.re) := reCLM.contDiff
+
+theorem contDiff_im : ContDiff ℝ ∞ (fun z : ℂ => z.im) := imCLM.contDiff
+
 end Complex
