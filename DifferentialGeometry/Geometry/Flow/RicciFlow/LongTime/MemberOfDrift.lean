@@ -48,7 +48,7 @@ theorem member_of_drift (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hRU' : riemannianClosedBallOf H.metric H.basepoint R' ⊆ (U : Set H.Carrier) :=
     (riemannianClosedBallOf_mono H.metric H.basepoint hR2.le).trans hRU
   have hcompact : IsCompact (riemannianClosedBallOf H.metric H.basepoint R') :=
-    DifferentialGeometry.isCompact_riemannianClosedBallOf H.complete H.basepoint R'
+    H.complete.closedEBall_isCompact H.basepoint R'
   have hcover := DifferentialGeometry.Geometry.Riemannian.ball_subset_image_of_lower_metric_bound
     H.metric G f U.isOpen hf hinj rfl hδ hcompact hRU' hlow hq hR1
   obtain ⟨x, hx, rfl⟩ := hcover hd

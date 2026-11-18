@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualCurvatureBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
 public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

@@ -103,7 +103,7 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
   obtain ⟨Φ, hΦs, hΦ⟩ := exists_partialDiffeomorph_of_lower Hold _ (mold s hs) U hf hinj
     (δ := α s) (by linarith) hlow
   have hcpt : ∀ (x : Hold.Carrier) (ρ : ℝ), IsCompact (riemannianClosedBallOf Hold.metric x ρ) :=
-    fun x ρ => isCompact_riemannianClosedBallOf Hold.complete x ρ
+    fun x ρ => Hold.complete.closedEBall_isCompact x ρ
   have hRU : riemannianClosedBallOf Hold.metric Hold.basepoint R ⊆ (U : Set Hold.Carrier) := by
     intro x hx
     exact lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (by

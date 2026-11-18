@@ -195,7 +195,7 @@ theorem seed_geom (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     have hsq : Real.sqrt (1 - 3 / 4 : ℝ) = 1 / 2 := by
       rw [show (1 - 3 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
     have hcpt : IsCompact (riemannianClosedBallOf H.metric H.basepoint R) :=
-      isCompact_riemannianClosedBallOf H.complete _ _
+      H.complete.closedEBall_isCompact _ _
     have hcov := Geometry.Metric.ball_subset_image_of_metric_lower
       (h := H.metric) (g := gb) (basepoint := H.basepoint) (f := f) U hf hinj
       (δ := 3 / 4) (by norm_num) hlow' hcpt (hclo.trans hRU)

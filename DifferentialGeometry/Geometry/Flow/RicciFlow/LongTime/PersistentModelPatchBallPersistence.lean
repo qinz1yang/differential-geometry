@@ -69,7 +69,7 @@ theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P :
       Geometry.Hyperbolic.ckErr H₀ (postMetric F.observation t') t'⁻¹ (m₀ t' ht') 0 q < α t' :=
     fun t' ht' q hq => hck t' ht' 0 (Nat.zero_le _) q hq
   have hKc : IsCompact (riemannianClosedBallOf H₀.metric H₀.basepoint ρ) :=
-    isCompact_riemannianClosedBallOf H₀.complete _ ρ
+    H₀.complete.closedEBall_isCompact _ ρ
   have hlt : ENNReal.ofReal ρ < ENNReal.ofReal (ρ + 1) :=
     (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
   have hKB : ∀ z ∈ riemannianClosedBallOf H₀.metric H₀.basepoint ρ,

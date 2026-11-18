@@ -206,8 +206,7 @@ theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
   have hcpt : IsCompact (riemannianClosedBallOf gM n (2 * r)) := by
     have : SigmaCompactSpace sphereCylinderRechart :=
       sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
-    exact isCompact_riemannianClosedBallOf
-      (dihedralRechartedMetric_complete ε (1 / 2) hε (by norm_num)) n (2 * r)
+    exact (dihedralRechartedMetric_complete ε (1 / 2) hε (by norm_num)).closedEBall_isCompact n (2 * r)
   have hsource : riemannianClosedBallOf gM n (2 * r) ⊆ jm.source := by
     intro z hz
     apply hballs (3 * r) (by positivity) hrs hrLs

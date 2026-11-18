@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedEmbeddingBinding
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualCurvatureBounds
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.Taylor

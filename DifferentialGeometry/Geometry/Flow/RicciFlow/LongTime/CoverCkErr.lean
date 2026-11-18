@@ -95,7 +95,7 @@ theorem ball_cover_of_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hpos : 0 < 1 - δ := by linarith
   have hsq : 0 < Real.sqrt (1 - δ) := Real.sqrt_pos.mpr hpos
   have hcpt : IsCompact (riemannianClosedBallOf H.metric H.basepoint R) :=
-    isCompact_riemannianClosedBallOf H.complete _ _
+    H.complete.closedEBall_isCompact _ _
   have key := DifferentialGeometry.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
     H.metric G Φ (O := H.basepoint) (x := q) (r := r) (R := R) (A := A)
     (C := 1 / Real.sqrt (1 - δ)) (by positivity) hcpt (hs ▸ hRU)

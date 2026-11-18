@@ -67,11 +67,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem isCompact_riemannianClosedBallOf {g : SmoothRiemannianMetric I M}
-    (hg : RiemannianMetricComplete (I := I) g) (p : M) (r : ℝ) :
-    IsCompact (riemannianClosedBallOf g p r) :=
-  hg.closedEBall_isCompact p r
-
 theorem inducedMetricSpace_properSpace_of_riemannianMetricComplete [T3Space M] [ConnectedSpace M]
     {g : SmoothRiemannianMetric I M} (hg : RiemannianMetricComplete (I := I) g) :
     letI := inducedMetricSpace g
@@ -79,7 +74,7 @@ theorem inducedMetricSpace_properSpace_of_riemannianMetricComplete [T3Space M] [
   let := inducedMetricSpace g
   refine ProperSpace.of_isCompact_closedBall_of_le 0 fun p r hr => ?_
   rw [inducedMetricSpace_closedBall g p hr]
-  exact isCompact_riemannianClosedBallOf hg p r
+  exact hg.closedEBall_isCompact p r
 
 end Consequences
 

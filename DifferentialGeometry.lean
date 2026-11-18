@@ -7879,6 +7879,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Com
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureSign
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualCurvatureBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.FiniteCheegerGromovLimitExistence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompactApplications

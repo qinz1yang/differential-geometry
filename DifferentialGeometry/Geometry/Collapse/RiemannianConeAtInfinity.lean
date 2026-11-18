@@ -60,7 +60,7 @@ theorem properSpace_of_riemannianEDistOf_eq {M : Type*} [MetricSpace M] [Charted
     change dist p y ≤ r ↔ riemannianEDistOf (I := I) g p y ≤ ENNReal.ofReal r
     rw [hmetric, ENNReal.ofReal_le_ofReal_iff hr]
   rw [heq]
-  exact isCompact_riemannianClosedBallOf hg p r
+  exact hg.closedEBall_isCompact p r
 
 theorem fourPointComparison_zero_univ_of_sectional_nonneg {M : Type*} [MetricSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]

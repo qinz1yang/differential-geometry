@@ -124,7 +124,7 @@ theorem closed_step {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
       riemannianEDistOf Hold.metric q' x' ≤ ENNReal.ofReal D' := by
   have hss : start ≤ s := hr.trans hs.1
   have hs0 : 0 < s := hstart.trans_le hss
-  have hK := isCompact_riemannianClosedBallOf Hold.complete q' ρ
+  have hK := Hold.complete.closedEBall_isCompact q' ρ
   have hxK : ∀ k, x k ∈ riemannianClosedBallOf Hold.metric q' ρ := fun k =>
     (hxd k).trans (ENNReal.ofReal_le_ofReal (hDρ k))
   obtain ⟨a, haK, hxφ⟩ := hK.exists_mapClusterPt_of_frequently (l := atTop) (f := x)

@@ -102,7 +102,7 @@ theorem mem_image_ball_of_lower_metric_bound {P : OrientedThreeStage.{u}} {g : P
   have hRU' : riemannianClosedBallOf Hold.metric Hold.basepoint R' ⊆ (U : Set Hold.Carrier) :=
     (riemannianClosedBallOf_mono Hold.metric Hold.basepoint hR2.le).trans hRU
   have hcpt : IsCompact (riemannianClosedBallOf Hold.metric Hold.basepoint R') :=
-    isCompact_riemannianClosedBallOf Hold.complete _ _
+    Hold.complete.closedEBall_isCompact _ _
   have : T2Space Hold.Carrier := inferInstance
   have : LocallyCompactSpace Hold.Carrier :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) Hold.Carrier

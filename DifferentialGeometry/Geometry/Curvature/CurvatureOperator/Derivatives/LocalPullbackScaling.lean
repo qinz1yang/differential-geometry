@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
 @[expose] public section
 
@@ -10,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -69,7 +73,7 @@ end DifferentialGeometry.CheegerGromovCompactness
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -87,3 +91,35 @@ theorem metricScalarAt_localPullMetric_scaleMetric [I.Boundaryless] [J.Boundaryl
   rw [metricScalarAt_localPull, metricScalarAt_scaleMetric]
 
 end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open Filter
+open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
+open DifferentialGeometry.Geometry.Curvature
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+theorem exists_curvDerivNorm_bound_on_riemannianBallOf {M : Type*} [MetricSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M) (j : ℕ)
+    (R : ℝ) : ∃ C : ℝ, ∀ y ∈ riemannianBallOf g p R, curvDerivNorm j g y ≤ C := by
+  have hg : RiemannianMetricComplete (I := I) g :=
+    (riemannianMetricComplete_iff_completeSpace hmetric).mpr inferInstance
+  have hfun : (fun y => curvDerivNorm j g y) = curvatureDerivativeNorm g j :=
+    funext fun y => (curvatureDerivativeNorm_eq_curvDerivNorm g j y).symm
+  have hcont : Continuous (fun y => curvDerivNorm j g y) := by
+    rw [hfun]
+    exact continuous_curvatureDerivativeNorm g j
+  obtain ⟨C, hC⟩ := (hg.closedEBall_isCompact p R).exists_bound_of_continuousOn
+    hcont.continuousOn
+  refine ⟨C, fun y hy => ?_⟩
+  have hy' : y ∈ riemannianClosedBallOf g p R := by
+    change riemannianEDistOf g p y < ENNReal.ofReal R at hy
+    exact le_of_lt hy
+  exact (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC y hy')
+
+end DifferentialGeometry.CheegerGromovCompactness

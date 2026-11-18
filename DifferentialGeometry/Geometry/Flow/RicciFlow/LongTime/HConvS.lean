@@ -56,7 +56,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hε1 : min (δ / 2) (1 / 2 : ℝ) < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
   have hεδ : min (δ / 2) (1 / 2 : ℝ) < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
   have hK : IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
-    isCompact_riemannianClosedBallOf H.complete _ _
+    H.complete.closedEBall_isCompact _ _
   let U : TopologicalSpace.Opens H.Carrier :=
     ⟨riemannianBallOf H.metric H.basepoint r, isOpen_riemannianBallOf H r⟩
   have hUK : (U : Set H.Carrier) ⊆ riemannianClosedBallOf H.metric H.basepoint r :=

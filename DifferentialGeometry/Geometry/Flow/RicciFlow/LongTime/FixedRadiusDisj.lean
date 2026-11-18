@@ -172,7 +172,7 @@ theorem disjoint_fixed_radius {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hzA : map i t hi x ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ :=
     ⟨x, hinv i t hi hx, rfl⟩
   obtain ⟨q, hqC, hqB, hqN⟩ := DifferentialGeometry.Topology.exists_mem_diff_of_isPreconnected_image (map i t hi) hBC
-    (isCompact_riemannianClosedBallOf (model i).complete _ _)
+    ((model i).complete.closedEBall_isCompact _ _)
     ((hsm i t hi).continuousOn.mono hCU) hAopen hNconn ⟨H.basepoint, hbase, rfl⟩ hx0
     ⟨_, hzN, hzA⟩
   obtain ⟨y, hy, hye⟩ := hqN
