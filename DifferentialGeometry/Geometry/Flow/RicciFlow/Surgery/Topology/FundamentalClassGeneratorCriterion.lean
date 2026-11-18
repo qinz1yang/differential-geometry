@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassExistenceReduction
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassExistenceReduction
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 public import DifferentialGeometry.Topology.Homology.FundamentalClass
 
@@ -15,6 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 

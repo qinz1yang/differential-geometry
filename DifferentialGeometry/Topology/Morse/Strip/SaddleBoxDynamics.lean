@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
+public import Mathlib.Algebra.Order.Star.Real
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 
 @[expose] public section
@@ -568,3 +570,171 @@ theorem flow_chart_eq (hk : (ch D).k = 1) {y : MorseModel 2} {T : ℝ} (i : Fin 
   exact lt_of_le_of_ne hw.2.2 (mul_ne_zero hwi hy.2).symm
 
 end DifferentialGeometry.Topology.Morse
+
+end
+
+noncomputable section
+
+open Set Filter Function
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm)
+
+section
+
+namespace DifferentialGeometry.Topology.Morse
+
+variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {I : ModelWithCorners ℝ (MorseModel 2) H} [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ} {p : M}
+
+variable (D : GradientLikeStrip I f a b {p})
+
+
+theorem f_mem_of_mem_boxSet (hk : (ch D).k = 1) (hrm : 8 * (ch D).r₀ ≤ rmD D) {x : M}
+    (hx : x ∈ boxSet D) : f x ∈ Icc (f p - (ch D).r₀ ^ 2) (f p + (ch D).r₀ ^ 2) := by
+  obtain ⟨y, hy, rfl⟩ := hx
+  rw [f_chart D hk (saddleBox_subset_lt D hrm hy)]
+  have h := abs_le.mp hy.1
+  constructor <;> linarith [h.1, h.2]
+
+variable [T2Space M] [I.Boundaryless]
+
+theorem eq_flow_of_flow_mem_boxSet (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk : (ch D).k = 1)
+    (hrm : 8 * (ch D).r₀ ≤ rmD D) (ha : a < f p - (ch D).r₀ ^ 2) {y : M} (hy : f y = a)
+    {s : ℝ} (hsb : a + s ≤ b) {u : ℝ} (hu : u ∈ Icc 0 s) (hmem : D.flow (-u) y ∈ boxSet D) :
+    ∃ w ∈ saddleBox ((ch D).r₀ ^ 2), saddleQ w = -((ch D).r₀ ^ 2) ∧
+      y = D.flow (f p - (ch D).r₀ ^ 2 - a) ((ch D).χ w) ∧ f p - (ch D).r₀ ^ 2 - a ≤ s := by
+  set ε := (ch D).r₀ ^ 2 with hε
+  set Qs : Set ℝ := {v | v ∈ Icc 0 s ∧ D.flow (-v) y ∈ boxSet D} with hQsdef
+  have hQc : IsClosed Qs := isClosed_Icc.inter ((isClosed_boxSet D hrm).preimage
+    ((D.continuous_flow_curve y).comp continuous_neg))
+  have hQne : Qs.Nonempty := ⟨u, hu, hmem⟩
+  have hQbdd : BddBelow Qs := ⟨0, fun v hv => hv.1.1⟩
+  set u₁ := sInf Qs with hu₁def
+  have hu₁ : u₁ ∈ Qs := hQc.csInf_mem hQne hQbdd
+  have hmin : ∀ v ∈ Ico 0 u₁, D.flow (-v) y ∉ boxSet D := fun v hv hv' =>
+    (not_le.2 hv.2) (csInf_le hQbdd ⟨⟨hv.1, hv.2.le.trans hu₁.1.2⟩, hv'⟩)
+  have hab : a ≤ b := by linarith [hu.1, hu.2]
+  have hu₁pos : 0 < u₁ := by
+    refine lt_of_le_of_ne hu₁.1.1 fun h => ?_
+    have h1 := hu₁.2
+    rw [← h, neg_zero, GradientLikeStrip.flow_zero] at h1
+    have h2 := (f_mem_of_mem_boxSet D hk hrm h1).1
+    linarith
+  have hunit : ∀ v ∈ Ico 0 u₁, f (D.flow (-v) y) = a + v := by
+    intro v hv
+    have h := GradientLikeStrip.f_flow_eq_sub_of_avoid_uIcc (D := D) hf (x := y) (T := -v)
+      ⟨hy.ge, hy.le.trans hab⟩ ⟨by linarith [hv.1], by linarith [hv.2, hu₁.1.2]⟩
+      (fun v' hv' q hq hq' => by
+        obtain rfl := Finset.mem_singleton.mp hq
+        rw [uIcc_of_ge (by linarith [hv.1])] at hv'
+        refine hmin (-v') ⟨by linarith [hv'.2], by linarith [hv'.1, hv.2]⟩ ?_
+        rw [neg_neg]
+        exact smallBall_subset_boxSet D hq hq')
+      (-v) right_mem_uIcc
+    rw [h, hy]
+    ring
+  have hunit₁ : f (D.flow (-u₁) y) = a + u₁ := by
+    have hcl : IsClosed {v : ℝ | f (D.flow (-v) y) = a + v} :=
+      isClosed_eq (hf.continuous.comp ((D.continuous_flow_curve y).comp continuous_neg))
+        (continuous_const.add continuous_id)
+    have hsub : closure (Ico 0 u₁) ⊆ {v : ℝ | f (D.flow (-v) y) = a + v} :=
+      closure_minimal hunit hcl
+    rw [closure_Ico hu₁pos.ne] at hsub
+    exact hsub ⟨hu₁pos.le, le_rfl⟩
+  have hbox₁ := f_mem_of_mem_boxSet D hk hrm hu₁.2
+  have hlev : a + u₁ = f p - ε := by
+    refine le_antisymm ?_ (hunit₁ ▸ hbox₁.1)
+    by_contra hcon
+    push Not at hcon
+    set v₂ := f p - ε - a with hv₂
+    have hv₂mem : v₂ ∈ Ico 0 u₁ := ⟨by linarith, by linarith⟩
+    have hw₂ := hmin v₂ hv₂mem
+    have hfw₂ : f (D.flow (-v₂) y) = f p - ε := by
+      rw [hunit v₂ hv₂mem]
+      ring
+    have hasc := flow_notMem_boxSet_asc D hf hk hrm hw₂ hfw₂.ge
+      ⟨by linarith, by linarith [hu₁.1.2]⟩ (T := u₁ - v₂) (by linarith [hu₁.1.2])
+      (-(u₁ - v₂)) ⟨le_rfl, by linarith [hv₂mem.2]⟩
+    apply hasc
+    rw [GradientLikeStrip.flow_flow]
+    have : -v₂ + -(u₁ - v₂) = -u₁ := by ring
+    rw [this]
+    exact hu₁.2
+  obtain ⟨w, hw, hwz⟩ := hu₁.2
+  refine ⟨w, hw, ?_, ?_, ?_⟩
+  · have h1 := f_chart D hk (saddleBox_subset_lt D hrm hw)
+    rw [hwz, hunit₁, hlev] at h1
+    linarith
+  · rw [hwz, show f p - ε - a = u₁ by linarith, GradientLikeStrip.flow_flow_neg]
+  · linarith [hu₁.1.2]
+
+
+end DifferentialGeometry.Topology.Morse
+
+end
+
+section
+
+namespace DifferentialGeometry.Topology.Morse
+
+theorem good_of_bounds {r : ℝ} (hr : 0 < r) {w : MorseModel 2}
+    (hlo : r ^ 2 < 2 * |saddleQ w| ∨ r ^ 2 < 2 * |saddleK w|)
+    (hhi : |saddleQ w| + |saddleK w| < 32 * r ^ 2) :
+    r < morseNorm 2 w ∧ morseNorm 2 w < 8 * r := by
+  have hq := two_abs_saddleQ_le w
+  have hk := two_abs_saddleK_le w
+  have hn := normSq_le_two_mul w
+  constructor
+  · by_contra h
+    push Not at h
+    rw [morseNorm_le_iff hr.le] at h
+    rcases hlo with h' | h' <;> linarith
+  · rw [morseNorm_lt_iff (by linarith)]
+    nlinarith
+
+variable {H H' : Type} [TopologicalSpace H] [TopologicalSpace H'] {M M' : Type*}
+  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
+  {I : ModelWithCorners ℝ (MorseModel 2) H} {I' : ModelWithCorners ℝ (MorseModel 2) H'}
+  [IsManifold I ∞ M] [IsManifold I' ∞ M'] [T2Space M] [T2Space M'] [I.Boundaryless]
+  [I'.Boundaryless] {f : M → ℝ} {f' : M' → ℝ} {a b a' b' : ℝ} {p : M} {p' : M'}
+
+omit [T2Space M] [I.Boundaryless] in
+theorem annulus_of_good (D : GradientLikeStrip I f a b {p}) (hrm : 8 * (ch D).r₀ ≤ rmD D)
+    {w : MorseModel 2} (hw : (ch D).r₀ < morseNorm 2 w ∧ morseNorm 2 w < 8 * (ch D).r₀) :
+    w ∈ annulus D :=
+  ⟨hw.1, hw.2.trans_le hrm⟩
+
+theorem flow_chart_pair (D : GradientLikeStrip I f a b {p})
+    (D' : GradientLikeStrip I' f' a' b' {p'})
+    (hk : (ch D).k = 1) (hk' : (ch D').k = 1) (hr : (ch D').r₀ = (ch D).r₀)
+    (hrm : 8 * (ch D).r₀ ≤ rmD D) (hrm' : 8 * (ch D').r₀ ≤ rmD D') {y : MorseModel 2} {T : ℝ}
+    (i : Fin 2)
+    (hgood : ∀ w : MorseModel 2, saddleK w = saddleK y →
+      saddleQ w ∈ uIcc (saddleQ y) (saddleQ y - T) →
+      ((ch D).r₀ < morseNorm 2 w ∧ morseNorm 2 w < 8 * (ch D).r₀) ∧ w i ≠ 0) :
+    ∃ z, D.flow T ((ch D).χ y) = (ch D).χ z ∧ D'.flow T ((ch D').χ y) = (ch D').χ z ∧
+      saddleQ z = saddleQ y - T ∧ saddleK z = saddleK y ∧ 0 < z i * y i := by
+  obtain ⟨z, hz, hzq, hzk, hzs⟩ := flow_chart_eq D hk i fun w hk1 hq1 =>
+    ⟨annulus_of_good D hrm (hgood w hk1 hq1).1, (hgood w hk1 hq1).2⟩
+  obtain ⟨z', hz', hzq', hzk', hzs'⟩ := flow_chart_eq D' hk' i fun w hk1 hq1 =>
+    ⟨annulus_of_good D' hrm' (by rw [hr]; exact (hgood w hk1 hq1).1), (hgood w hk1 hq1).2⟩
+  have hyi : y i ≠ 0 := (hgood y rfl left_mem_uIcc).2
+  have hsame : 0 < z i * z' i := by
+    have h1 : 0 < (z i * y i) * (z' i * y i) := mul_pos hzs hzs'
+    have h2 : 0 < y i * y i := mul_self_pos.mpr hyi
+    nlinarith [mul_pos h1 h2]
+  have hzz : z' = z := by
+    fin_cases i
+    · exact eq_of_saddle_zero (hzq'.trans hzq.symm) (hzk'.trans hzk.symm) (by
+        simpa [mul_comm] using hsame)
+    · exact eq_of_saddle_one (hzq'.trans hzq.symm) (hzk'.trans hzk.symm) (by
+        simpa [mul_comm] using hsame)
+  exact ⟨z, hz, hzz ▸ hz', hzq, hzk, hzs⟩
+
+
+end DifferentialGeometry.Topology.Morse
+
+end
+
+end

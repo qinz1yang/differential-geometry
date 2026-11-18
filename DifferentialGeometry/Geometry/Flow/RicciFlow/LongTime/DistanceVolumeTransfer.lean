@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSetVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeTransferMargin

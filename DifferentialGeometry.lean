@@ -13106,7 +13106,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison.Volume.BishopGromovBoundaryBufferApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompatibleCaps
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompositionGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Conditional
@@ -17147,7 +17146,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Cylinder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.HarmonicGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
@@ -18113,8 +18111,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Fini
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteTerminatingTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassExistenceConnected
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassExistenceReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassGeneratorCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffCollapseBands
@@ -18127,7 +18123,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Grap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HextBoundaryFrameReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalFlowCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalIncomingScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckCurvature
@@ -22305,7 +22300,6 @@ public import DifferentialGeometry.Geometry.Thurston.CentralDeckRecognition
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import DifferentialGeometry.Geometry.Thurston.CyclicFibre
 public import DifferentialGeometry.Geometry.Thurston.CyclicRaw
-public import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRaw
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
 public import DifferentialGeometry.Geometry.Thurston.Descent
@@ -29606,6 +29600,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassExistenceConnected
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassExistenceReduction
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassLocalClassTransport
@@ -31035,13 +31031,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlab
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabClassification
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Arcs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Glue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Inverse
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Matching
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Pair
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Setup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcGlue
@@ -31286,6 +31280,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalFrontierRegio
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.CyclicRotationLens
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.QuaternionCircleBundle
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
@@ -31298,6 +31293,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Cliffor
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordHeightRegularity
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BoundaryFrameReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCappingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation

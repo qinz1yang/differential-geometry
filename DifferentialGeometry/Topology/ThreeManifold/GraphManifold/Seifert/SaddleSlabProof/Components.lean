@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Arcs
+public import DifferentialGeometry.Topology.Morse.Strip.SaddleBoxDynamics
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.LevelCircle
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Order.CompletePartialOrder
@@ -176,12 +176,14 @@ theorem f_flow_from_bottom (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk : (ch D).
     ⟨by rw [hz]; linarith, by rw [hz]; linarith⟩
     (fun y hy q hq hyq => by
       obtain rfl := Finset.mem_singleton.mp hq
-      have h1 := abs_f_sub_lt_of_mem_smallBall D hk hyq
+      have h1 := GradientLikeStrip.abs_f_sub_lt_of_mem_smallBall (D := D) hq hyq
+      have h1c : |f y - f q| < (ch D).r₀ ^ 2 / 2 := by
+        simpa only [ch] using h1
       rw [hz, mem_uIcc] at hy
       have he := eps_pos D
       unfold eps at hy he ha
-      rw [abs_lt] at h1
-      rcases hy with ⟨h2, h3⟩ | ⟨h2, h3⟩ <;> linarith [h1.1])
+      rw [abs_lt] at h1c
+      rcases hy with ⟨h2, h3⟩ | ⟨h2, h3⟩ <;> linarith [h1c.1])
   exact h s (by rw [uIcc_of_le (by linarith [hs.1, hs.2])]; exact hs)
 
 theorem f_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hk : (ch D).k = 1)

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.SaddleModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Pair
+public import DifferentialGeometry.Topology.Morse.Strip.SaddleBoxDynamics
 
 @[expose] public section
 
@@ -101,10 +101,13 @@ theorem f_flow_to_level (D : GradientLikeStrip I f a b {p}) (hf : ContMDiff I �
   GradientLikeStrip.f_flow_eq_sub_of_levels hf hx (by rw [sub_sub_cancel]; exact hℓ)
     fun y hy q hq hyq => by
       obtain rfl := Finset.mem_singleton.mp hq
-      have h1 := abs_lt.mp (abs_f_sub_lt_of_mem_smallBall D hk hyq)
+      have h1 := GradientLikeStrip.abs_f_sub_lt_of_mem_smallBall (D := D) hq hyq
+      have h1c : |f y - f q| < (ch D).r₀ ^ 2 / 2 := by
+        simpa only [ch] using h1
       rw [sub_sub_cancel, mem_uIcc] at hy
       unfold eps at hxp hℓp
-      rcases hy with ⟨h2, -⟩ | ⟨h2, -⟩ <;> linarith [h1.2]
+      rw [abs_lt] at h1c
+      rcases hy with ⟨h2, -⟩ | ⟨h2, -⟩ <;> linarith [h1c.2]
 
 theorem mem_regions (D : GradientLikeStrip I f a b {p}) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hk : (ch D).k = 1) (hrm : 8 * (ch D).r₀ ≤ rmD D) (ha : a < f p - 2 * eps D)

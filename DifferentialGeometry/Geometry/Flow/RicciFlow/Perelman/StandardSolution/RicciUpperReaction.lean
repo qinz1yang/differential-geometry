@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.CurvatureOperator.RicciReaction
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic

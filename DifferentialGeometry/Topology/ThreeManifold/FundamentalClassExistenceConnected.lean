@@ -14,9 +14,10 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -135,12 +136,12 @@ theorem not_exists_injective_absoluteToRelative_compl_singleton_sum_sphereThree 
   · exact not_injective_absoluteToRelative_compl_singleton_sum_inl a hx
   · exact not_injective_absoluteToRelative_compl_singleton_sum_inr b hx
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.Topology.ThreeManifold
   let decls : List String :=
     ["ClosedConnectedFundamentalClassLocalizationBijective",
       "closedConnectedFundamentalClassLocalizationBijective_of_surjective_of_noncompactVanishing",

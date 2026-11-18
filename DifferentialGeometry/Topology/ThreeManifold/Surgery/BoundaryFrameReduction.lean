@@ -8,9 +8,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappi
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 universe u
 
@@ -63,7 +64,8 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversin
     (X : SmoothCutCapTransition P Q D N)
     (h : (SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation) :
-    X.boundaryFrameReversing ↔ X.attachingFrameReversing := by
+    X.boundaryFrameReversing ↔
+      DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.attachingFrameReversing X := by
   constructor
   · intro hX b z v w
     have hh := h b (X.attaching b z)
@@ -86,8 +88,10 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_of_attachingFrameReversing
     (X : SmoothCutCapTransition P Q D N)
     (h : (SphericalTubeSystem.ofSmoothCutCapTransition X)
       |>.outwardNormalFirstIsStandardSphereOrientation)
-    (hX : X.attachingFrameReversing) : X.boundaryFrameReversing :=
-  (X.boundaryFrameReversing_iff_attachingFrameReversing h).mpr hX
+    (hX : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.attachingFrameReversing X) :
+      X.boundaryFrameReversing :=
+  (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversing
+    X h).mpr hX
 
 def FrameReversingFactor (c : ℝ) : Prop :=
   ∀ d : ℝ, 0 < c * d ↔ d < 0
@@ -109,4 +113,4 @@ theorem frameReversingFactor_neg_one : FrameReversingFactor (-1 : ℝ) :=
 theorem not_frameReversingFactor_one : ¬ FrameReversingFactor (1 : ℝ) :=
   fun h => absurd ((frameReversingFactor_iff_neg 1).mp h) (by norm_num)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

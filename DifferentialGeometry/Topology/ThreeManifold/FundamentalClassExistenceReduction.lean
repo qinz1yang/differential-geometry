@@ -11,9 +11,10 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.SingularPair
 
 universe u
@@ -109,12 +110,12 @@ theorem not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGene
     exact one_ne_zero (hbij.1 h1)
   exact hne ((hz 0).symm.trans (by rw [hz0, map_zero]))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.Topology.ThreeManifold
   let decls : List String :=
     ["ClosedThreeManifoldFundamentalClassRealizationInput",
       "ClosedThreeManifoldFundamentalClassLocalizationInjective",
