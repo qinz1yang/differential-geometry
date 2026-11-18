@@ -40,7 +40,8 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.DedekindDomain.Basic
-public import all Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+import all Mathlib.RingTheory.RegularLocalRing.Defs
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.Tactic.NormNum.Basic
