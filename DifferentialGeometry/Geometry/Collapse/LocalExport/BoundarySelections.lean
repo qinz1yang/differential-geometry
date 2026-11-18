@@ -139,7 +139,7 @@ attribute [local instance] interiorCharted interiorManifold
 theorem exists_support_cover_completion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
-    (hcomp : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
+    (hcomp : DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ) :
     letI := inducedMetricSpace ĝ
     ∀ (S : Set (W.pieceInterior ⊤)), S ⊆ {x | ENNReal.ofReal 10 < distanceToBoundary W g x} →
     ∀ {r : W.pieceInterior ⊤ → ℝ} {Λ : NNReal}, LipschitzWith Λ r → (∀ p, 0 < r p) →

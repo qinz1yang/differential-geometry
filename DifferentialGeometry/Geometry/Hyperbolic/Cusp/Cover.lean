@@ -58,7 +58,7 @@ theorem exists_native_cover_square_of_curvature_identity
     ChartedSpace.secondCountable_of_sigmaCompact E₃ H.Carrier
   let gN := scaleMetric (-κ) (neg_pos.mpr hκ) H.metric
   let ĝ := UniversalCover.liftedMetric (I := 𝓡 3) gN
-  let hĝ : RiemannianMetricComplete ĝ :=
+  let hĝ : DifferentialGeometry.RiemannianMetricComplete ĝ :=
     UniversalCover.liftedMetric_complete gN (H.complete.scaleMetric _ _)
   let _ : IsManifold (𝓡 3) 1 (UniversalCover H.Carrier) :=
     IsManifold.of_le (I := 𝓡 3) (M := UniversalCover H.Carrier) (n := ∞) (by decide)

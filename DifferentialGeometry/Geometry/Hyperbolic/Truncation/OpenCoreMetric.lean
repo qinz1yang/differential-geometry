@@ -33,7 +33,7 @@ theorem hyperbolicMetric_pullback (H : FiniteVolumeHyperbolicModel.{u})
     (D : Diffeomorph (𝓡 3) (𝓡 3) M H.Carrier ∞) :
     let g := Diffeomorph.pullbackMetricCross H.metric D
     hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
-      RiemannianMetricComplete g ∧
+      DifferentialGeometry.RiemannianMetricComplete g ∧
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g univ =
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g univ < ⊤ := by

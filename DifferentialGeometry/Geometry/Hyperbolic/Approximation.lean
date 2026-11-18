@@ -21,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_isometry_close_of_homeomorph_of_metric_approximation
-    (g : SmoothRiemannianMetric (𝓡 3) M) (hg : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric (𝓡 3) M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
     (hvolg : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (κ : ℝ) (hκ : κ < 0)
     (hsecg : ∀ (x : M) (v w : TangentSpace (𝓡 3) x),
@@ -35,7 +35,7 @@ theorem exists_isometry_close_of_homeomorph_of_metric_approximation
       ∀ (N : Type v) [TopologicalSpace N] [ChartedSpace E3 N]
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
-        RiemannianMetricComplete h →
+        DifferentialGeometry.RiemannianMetricComplete h →
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤ →
         (∀ (y : N) (v w : TangentSpace (𝓡 3) y),
           Curvature.metricRm04StandardAt h y v w w v =

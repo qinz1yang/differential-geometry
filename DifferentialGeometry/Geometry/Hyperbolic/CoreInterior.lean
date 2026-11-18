@@ -61,7 +61,7 @@ theorem exists_complete_metric_interior_truncated_image
         (Nat.le_add_left 1 2) Γ D.centers D.level), isOpen_interior⟩
     ∃ ψ : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
       let g := Diffeomorph.pullbackMetric H.metric ψ
-      RiemannianMetricComplete g ∧
+      DifferentialGeometry.RiemannianMetricComplete g ∧
       hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) U g univ =
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧

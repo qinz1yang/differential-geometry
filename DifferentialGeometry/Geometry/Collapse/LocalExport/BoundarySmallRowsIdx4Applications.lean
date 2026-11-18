@@ -110,7 +110,7 @@ theorem eventually_zero_shell_rank_scale_boundary_of_no_threshold :
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
         (∀ n, ¬ Good (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)) ∧
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
-        (∀ n, RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
+        (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
           (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
@@ -166,7 +166,7 @@ theorem eventually_zero_shell_coordinate_original_of_no_threshold :
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
         (∀ n, ¬ Good (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)) ∧
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
-        (∀ n, RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
+        (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
           (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),

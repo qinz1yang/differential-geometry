@@ -80,7 +80,7 @@ private theorem comparison_transport
 theorem exists_isometry_close_of_homotopyEquiv
     (g : SmoothRiemannianMetric (𝓡 3) M) (K : ℝ) (hK : K < 0)
     (hgcurvature : hasConstantSectionalCurvature g K)
-    (hgcomplete : RiemannianMetricComplete g)
+    (hgcomplete : DifferentialGeometry.RiemannianMetricComplete g)
     (hgvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g univ < ⊤)
     (o : M) {η : ℝ} (hη : 0 < η) :
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
@@ -91,7 +91,7 @@ theorem exists_isometry_close_of_homotopyEquiv
         [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
         [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
         (h : SmoothRiemannianMetric (𝓡 3) N),
-      hasConstantSectionalCurvature h K → RiemannianMetricComplete h →
+      hasConstantSectionalCurvature h K → DifferentialGeometry.RiemannianMetricComplete h →
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h univ < ⊤ →
       ContinuousMap.HomotopyEquiv M N →
       letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N

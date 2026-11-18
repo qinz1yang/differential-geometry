@@ -41,7 +41,7 @@ theorem eventually_zero_shell_coordinate_original :
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤)),
-        (∀ n, RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
+        (∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)) →
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
           (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),

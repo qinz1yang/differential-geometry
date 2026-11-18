@@ -21,8 +21,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem contMDiff_isometryEquiv_of_constant_negative_curvature
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
-    (κ : ℝ) (hκ : κ < 0) (hg : RiemannianMetricComplete g)
-    (hh : RiemannianMetricComplete h)
+    (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g)
+    (hh : DifferentialGeometry.RiemannianMetricComplete h)
     (hsecg : ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
       Curvature.metricRm04StandardAt g p v w w v =
         κ * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w))
@@ -42,8 +42,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
-    (κ : ℝ) (hκ : κ < 0) (hg : RiemannianMetricComplete g)
-    (hh : RiemannianMetricComplete h)
+    (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g)
+    (hh : DifferentialGeometry.RiemannianMetricComplete h)
     (hsecg : ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
       Curvature.metricRm04StandardAt g p v w w v =
         κ * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w))

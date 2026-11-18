@@ -81,7 +81,7 @@ theorem exists_thick_uniformization :
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact E₃ M
   let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr hκ) g
   let ĝ := UniversalCover.liftedMetric (I := 𝓡 3) gN
-  let hĝ : RiemannianMetricComplete ĝ :=
+  let hĝ : DifferentialGeometry.RiemannianMetricComplete ĝ :=
     UniversalCover.liftedMetric_complete gN (H.complete.scaleMetric _ _)
   let _ : IsManifold (𝓡 3) 1 (UniversalCover M) :=
     IsManifold.of_le (I := 𝓡 3) (M := UniversalCover M) (n := ∞) (by decide)

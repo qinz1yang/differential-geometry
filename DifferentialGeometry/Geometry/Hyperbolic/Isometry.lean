@@ -57,7 +57,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H} [I.Bou
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem exists_normalized_smooth_covering
-    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric I M) (hg : DifferentialGeometry.RiemannianMetricComplete g)
     (κ : ℝ) (hκ : κ < 0)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
       Curvature.metricRm04StandardAt g x v w w v =
@@ -75,7 +75,7 @@ private theorem exists_normalized_smooth_covering
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  let hĝ : DifferentialGeometry.RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -121,7 +121,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem contMDiff_isometryEquiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (κ : ℝ) (hκ : κ < 0) (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
+    (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g) (hh : DifferentialGeometry.RiemannianMetricComplete h)
     (hsecg : ∀ (x : M) (v w : TangentSpace I x),
       Curvature.metricRm04StandardAt g x v w w v =
         κ * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
@@ -183,7 +183,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem measurePreserving_isometryEquiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (κ : ℝ) (hκ : κ < 0) (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
+    (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g) (hh : DifferentialGeometry.RiemannianMetricComplete h)
     (hsecg : ∀ (x : M) (v w : TangentSpace I x),
       Curvature.metricRm04StandardAt g x v w w v =
         κ * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))

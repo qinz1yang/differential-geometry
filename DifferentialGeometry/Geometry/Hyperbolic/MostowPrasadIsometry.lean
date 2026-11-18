@@ -21,7 +21,7 @@ theorem exists_isometric_diffeomorph_of_homotopyEquiv
     (K : ℝ) (hK : K < 0)
     (hgcurvature : hasConstantSectionalCurvature g K)
     (hhcurvature : hasConstantSectionalCurvature h K)
-    (hgcomplete : RiemannianMetricComplete g) (hhcomplete : RiemannianMetricComplete h)
+    (hgcomplete : DifferentialGeometry.RiemannianMetricComplete g) (hhcomplete : DifferentialGeometry.RiemannianMetricComplete h)
     (hgvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) M g Set.univ < ⊤)
     (hhvolume : Integral.Measure.riemannianVolumeMeasure (𝓡 3) N h Set.univ < ⊤)
     (u : ContinuousMap.HomotopyEquiv M N) :

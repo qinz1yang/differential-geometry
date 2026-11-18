@@ -30,7 +30,7 @@ theorem exists_strong_edge_density_boundary {Δ β₂ s : ℝ} (hβ₂ : 0 < β�
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
-        RiemannianMetricComplete (I := 𝓡 3) ĝ →
+        DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
           ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
         (∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),

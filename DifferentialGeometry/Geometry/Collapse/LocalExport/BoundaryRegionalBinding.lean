@@ -204,7 +204,7 @@ theorem model_completion {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
         (g : SmoothRiemannianMetric W.model W.Carrier)
         (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤)),
-        RiemannianMetricComplete (I := 𝓡 3) ĝ →
+        DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ →
         (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
           ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) →
         ∀ (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ},

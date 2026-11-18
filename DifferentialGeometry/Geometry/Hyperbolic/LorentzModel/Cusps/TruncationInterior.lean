@@ -323,7 +323,7 @@ private theorem exists_complete_metric_interior_retained_core
     let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
     ∃ ψ : Tr.core.interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
       let g := Diffeomorph.pullbackMetric H.metric ψ
-      RiemannianMetricComplete g ∧
+      DifferentialGeometry.RiemannianMetricComplete g ∧
       hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
       Integral.Measure.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧
@@ -433,7 +433,7 @@ theorem exists_hyperbolicTruncation_with_complete_interior_of_translation_lattic
           let _ := DifferentialGeometry.Manifold.interiorIsManifold Tr.core.model ∞ (M := Tr.core.interior)
           ∃ ψ : Tr.core.interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier,
             let g := Diffeomorph.pullbackMetric H.metric ψ
-            RiemannianMetricComplete g ∧
+            DifferentialGeometry.RiemannianMetricComplete g ∧
             hasConstantSectionalCurvature g (-(1 / 4 : ℝ)) ∧
             Integral.Measure.riemannianVolumeMeasure (𝓡 3) Tr.core.interior g univ =
               Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric univ ∧

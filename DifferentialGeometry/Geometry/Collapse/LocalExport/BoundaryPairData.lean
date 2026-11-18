@@ -98,7 +98,7 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem completeSpace_completion (hcomplete : RiemannianMetricComplete (I := 𝓡 3) ĝ) :
+theorem completeSpace_completion (hcomplete : DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) ĝ) :
     @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace ĝ).toUniformSpace :=
   DifferentialGeometry.RiemannianMetricComplete.complete hcomplete
 
