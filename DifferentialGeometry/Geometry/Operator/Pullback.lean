@@ -501,4 +501,3 @@ theorem gradientFun_sub_inner_eq (g : SmoothRiemannianMetric I3 M)
 
 end SmallManifoldModel
 end DifferentialGeometry.Geometry.Operator
-
