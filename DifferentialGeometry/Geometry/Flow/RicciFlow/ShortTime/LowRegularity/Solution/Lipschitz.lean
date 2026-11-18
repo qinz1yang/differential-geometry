@@ -8,6 +8,10 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.PrincipalResidual
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.DeTurckLieSecondOrderCoefficientJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.TopOrderPairing
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.RadiusFreeDifference
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 
 @[expose] public section
@@ -64,33 +68,6 @@ noncomputable def lowerScaleDiff
     LowerScaleActionCoefficients g :=
   (lowerScaleActionCoefficients (I := I) (M := M) g g T hδ_lt hδT hδZ).firstOrderCoefficientDifference
     (lowerScaleActionCoefficients (I := I) (M := M) g g U hδ_lt hδU hδZ)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem rhsLow1_sub
-    (g : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2)
-    {δ : ℝ}
-    (hδT : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδU : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g U) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ)
-    (s : ℝ) :
-    ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g T 0 hδT hδZ s -
-        ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g U 0 hδU hδZ s =
-      (-2 : ℝ) •
-          (linearizedRicciConnectionDifferenceOrder1Coeff
-              (I := I) g T 0 hδT hδZ s -
-            linearizedRicciConnectionDifferenceOrder1Coeff
-              (I := I) g U 0 hδU hδZ s) +
-        (deTurckLieFirstOrderCoeff (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
-          deTurckLieFirstOrderCoeff (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g) := by
-  simp only [ricciDeTurckRemainderFirstOrderCoefficient, smul_sub]
-  abel
 
 noncomputable def firstOrderCoefficientDifference
     (g : SmoothRiemannianMetric I M)
@@ -461,30 +438,6 @@ theorem metricCorrection_sub_h2
   rw [← metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g g₁ g_bg P Q]
   simpa only [covariantJetNormSq, Nat.reduceAdd] using hmul g₁ g_bg (P - Q)
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-theorem metricCorrection_tel
-    (g gT gU g_bg : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2) :
-    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g_bg T -
-        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g_bg U =
-      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g_bg (T - U) +
-        (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g_bg U -
-          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g_bg U) := by
-  rw [metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g gT g_bg T U]
-  abel
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem metricLoweredConnectionDifference_sub
-    (g gT gU g_bg : SmoothRiemannianMetric I M) :
-    metricLoweredConnectionDifference (I := I) (M := M) g gT g_bg -
-        metricLoweredConnectionDifference (I := I) (M := M) g gU g_bg =
-      metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
-        metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
-  simp only [metricLoweredConnectionDifference]
-  abel
-
 theorem firstOrderCoefficientDifference_tame
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -706,7 +659,7 @@ theorem firstOrderCoefficientDifference_tame
             (deTurckLieFirstOrderCoeff (I := I) (M := M) g gmT g -
               deTurckLieFirstOrderCoeff (I := I) (M := M) g gmU g) := by
       dsimp only [Φ, gmT, gmU]
-      rw [rhsLow1_sub (I := I) (M := M) g T U hδT hδU hδZ s]
+      rw [ricciDeTurckRemainderFirstOrderCoefficient_sub_eq (I := I) (M := M) g T U hδT hδU hδZ s]
       rfl
     rw [hΦeq]
     exact hraw.trans (pow_le_pow_left₀ hbase0 hbase 2)
@@ -1159,7 +1112,7 @@ theorem metricCorrection_pair
     mul_le_mul_of_nonneg_right (le_max_left C₀ C₁) hA
   have hC₁max : C₁ * B ≤ max C₀ C₁ * B :=
     mul_le_mul_of_nonneg_right (le_max_right C₀ C₁) hB
-  rw [metricCorrection_tel (I := I) (M := M) g gT gU g_bg T U]
+  rw [metricLoweredConnectionDifferenceCorrection_telescope (I := I) (M := M) g gT gU g_bg T U]
   calc
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
@@ -1185,23 +1138,6 @@ private theorem jet_zero_lip
   apply Finset.sum_eq_zero
   intro q hq
   rw [ipjb_iteratedCovGrad_zero, norm_zero, zero_pow (by norm_num)]
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem wXi_zero_lip
-    (g : SmoothRiemannianMetric I M) :
-    metricLoweredConnectionDifference (I := I) (M := M) g g g = 0 := by
-  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
-  apply ContinuousMultilinearMap.ext
-  intro m
-  have hm : m = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) := by
-    funext i
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-  rw [hm, metricLoweredConnectionDifference_unitModel_apply]
-  simp only [RicciFlow.DeTurck.connectionDifference_self, Pi.zero_apply,
-    zero_apply, map_zero]
-  rfl
 
 theorem metricCorrection_pair_h3
     (hDim : Module.finrank ℝ E = 3)
@@ -1285,7 +1221,7 @@ theorem metricCorrection_pair_h3
     hT hZsymm hTtie hZtie
     hδ_le hδ0 hδT hδ_le hδ0 hδZ
   have hwT : WT ≤ Kw * (1 + JT) * JT := by
-    simpa only [WT, JT, wXi_zero_lip, sub_zero, jet_zero_lip,
+    simpa only [WT, JT, metricLoweredConnectionDifference_self, sub_zero, jet_zero_lip,
       add_zero, one_mul, mul_one] using hwTraw
   have hwD : WD ≤ Kw * (1 + JT) * (1 + JU) * JD := by
     simpa only [WD, JT, JU, JD] using
@@ -1451,7 +1387,7 @@ theorem wXi_self_tame
       covariantJetNormSq (I := I) (M := M) g 2
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
         (B0 0 * A + B1 0 * D2 + B1 0 * A * D2) ^ 2 := by
-    simpa only [wXi_zero_lip, sub_zero] using hraw
+    simpa only [metricLoweredConnectionDifference_self, sub_zero] using hraw
   have hB00 : 0 ≤ B0 0 := hB0 0 (by norm_num)
   have hB10 : 0 ≤ B1 0 := hB1 0 (by norm_num)
   have hmid : B1 0 * D2 ≤ B1 0 * A :=
@@ -2159,50 +2095,6 @@ private theorem curvF_pair_h1
     _ = 2 * (C₀ * J1w + C₀ * J2w) *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by ring
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem quadB_tel
-    (g gT gU : SmoothRiemannianMetric I M) :
-    connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT -
-        connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU =
-      ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
-          (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
-            connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU) +
-        ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
-            bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
-          (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT) := by
-  simp only [connectionDifferenceQuadraticPairedTensor, connectionDifferenceQuadraticPairedTensor, deTurckLieConnectionDifferenceDerivativeConnTermPt]
-  rw [ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
-  module
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem quadA_tel
-    (g gT gU : SmoothRiemannianMetric I M) :
-    connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT -
-        connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU =
-      ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
-            (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
-              connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU)) +
-        ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
-            bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
-            (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
-  simp only [connectionDifferenceQuadraticComposedTensor, connectionDifferenceQuadraticComposedTensor, deTurckLieConnectionDifferenceDerivativeConnTermPt]
-  rw [domDomCongrSection_sub, ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
-  module
-
 private theorem weighted_two_term_le_weight_sum
     {C₀ C₁ X Y : ℝ} (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
     (hX : 0 ≤ X) (hY : 0 ≤ Y) :
@@ -2343,7 +2235,7 @@ private theorem quad_pair_h1
       ccOperatorFieldComp (I := I) (M := M) g 0 3 4 cU hatD +
         ccOperatorFieldComp (I := I) (M := M) g 0 3 4 cD hatT := by
     rw [hQBd, hcU, hcD, hhatT, hhatD]
-    exact quadB_tel (I := I) (M := M) g gT gU
+    exact connectionDifferenceQuadraticPairedTensor_sub_eq (I := I) (M := M) g gT gU
   have htelA : QAd =
       ccOperatorFieldComp (I := I) (M := M) g 0 3 4 cU
           (domDomCongrSection (I := I) g
@@ -2352,7 +2244,7 @@ private theorem quad_pair_h1
           (domDomCongrSection (I := I) g
             (Equiv.swap (0 : Fin 3) 1) hatT) := by
     rw [hQAd, hcU, hcD, hhatT, hhatD]
-    exact quadA_tel (I := I) (M := M) g gT gU
+    exact connectionDifferenceQuadraticComposedTensor_sub_eq (I := I) (M := M) g gT gU
   set x : ℝ := covariantJetNormSq (I := I) (M := M) g 1 QBd with hxdef
   set y : ℝ := covariantJetNormSq (I := I) (M := M) g 1 QAd with hydef
   have hQB : x ≤ 2 * (C₀ + C₁) * S := by
@@ -4705,26 +4597,6 @@ private theorem ipLowCc_bounds_lip
         (covariantJetNormSq_nonneg (I := I) (M := M) (m := 1) g _)
         (mul_nonneg hC1 hJ)
     _ = (C1 * J * fr ^ 2 * Wm) * (p * u) := by ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-lemma unitModel_metricConnectionDifferenceLoweredCoefficient_eq_connectionDifference (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (m : Fin 3 → TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 3
-        (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) x
-        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
-      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
-  rw [unitModel]
-  rw [show (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀).toSection x
-      (unitTensor (I := I) (M := M) x) =
-      (MixedSection.eval₀ (F := E)
-          (E := (TangentSpace I : M → Type _)) x).smulRight
-        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-      from rfl]
-  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ g₀ x m
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem vbmcd_perm_eq

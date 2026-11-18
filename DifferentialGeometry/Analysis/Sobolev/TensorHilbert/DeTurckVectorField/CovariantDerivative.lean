@@ -109,6 +109,33 @@ lemma metricLoweredConnectionDifference_unitModel_apply (g₀ g₁ g_bg : Smooth
     rw [map_sub, sub_apply]]
   rw [connectionDifference_cocycle (I := I) g₀ g₁ g_bg x (m 0) (m 1)]
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem metricLoweredConnectionDifference_sub
+    (g gT gU g_bg : SmoothRiemannianMetric I M) :
+    metricLoweredConnectionDifference (I := I) (M := M) g gT g_bg -
+        metricLoweredConnectionDifference (I := I) (M := M) g gU g_bg =
+      metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
+        metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
+  simp only [metricLoweredConnectionDifference]
+  abel
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem metricLoweredConnectionDifference_self
+    (g : SmoothRiemannianMetric I M) :
+    metricLoweredConnectionDifference (I := I) (M := M) g g g = 0 := by
+  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
+  apply ContinuousMultilinearMap.ext
+  intro m
+  have hm : m = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) := by
+    funext i
+    rw [ContinuousLinearEquiv.apply_symm_apply]
+  rw [hm, metricLoweredConnectionDifference_unitModel_apply]
+  simp only [RicciFlow.DeTurck.connectionDifference_self, Pi.zero_apply,
+    zero_apply, map_zero]
+  rfl
+
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private lemma wOmega_toSection_unit (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :

@@ -1263,6 +1263,20 @@ theorem metricLoweredConnectionDifferenceCorrection_sub
   module
 
 omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
+theorem metricLoweredConnectionDifferenceCorrection_telescope
+    (g gT gU g_bg : SmoothRiemannianMetric I M)
+    (T U : SmoothCcTensor g 0 2) :
+    metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g_bg T -
+        metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g_bg U =
+      metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g_bg (T - U) +
+        (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g_bg U -
+          metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g_bg U) := by
+  rw [metricLoweredConnectionDifferenceCorrection_sub (I := I) (M := M) g gT g_bg T U]
+  abel
+
+omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M)

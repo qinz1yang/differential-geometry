@@ -308,6 +308,33 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_path_joint
   have hR' := hjoint_smul (I := I) (M := M) g₀ 3 _ (-2 : ℝ) hR
   simpa only [ricciDeTurckRemainderFirstOrderCoefficient] using linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ 3 _ _ hR' hL
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem ricciDeTurckRemainderFirstOrderCoefficient_sub_eq
+    (g : SmoothRiemannianMetric I M)
+    (T U : SmoothCcTensor g 0 2)
+    {δ : ℝ}
+    (hδT : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g T) δ)
+    (hδU : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g U) δ)
+    (hδZ : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g
+        (0 : SmoothCcTensor g 0 2)) δ)
+    (s : ℝ) :
+    ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g T 0 hδT hδZ s -
+        ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g U 0 hδU hδZ s =
+      (-2 : ℝ) •
+          (linearizedRicciConnectionDifferenceOrder1Coeff
+              (I := I) g T 0 hδT hδZ s -
+            linearizedRicciConnectionDifferenceOrder1Coeff
+              (I := I) g U 0 hδU hδZ s) +
+        (deTurckLieFirstOrderCoeff (I := I) (M := M) g
+            (metricPerturbationPath (I := I) g T 0 hδT hδZ s) g -
+          deTurckLieFirstOrderCoeff (I := I) (M := M) g
+            (metricPerturbationPath (I := I) g U 0 hδU hδZ s) g) := by
+  simp only [ricciDeTurckRemainderFirstOrderCoefficient, smul_sub]
+  abel
+
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckRemainderLowOrder_eq_terms
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)

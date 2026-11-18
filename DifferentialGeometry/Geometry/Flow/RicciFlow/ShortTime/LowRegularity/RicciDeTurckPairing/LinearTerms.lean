@@ -980,7 +980,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
                   (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
-    rw [quadB_tel]
+    rw [connectionDifferenceQuadraticPairedTensor_sub_eq]
     refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
@@ -1009,7 +1009,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
                   (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
-    rw [quadA_tel]
+    rw [connectionDifferenceQuadraticComposedTensor_sub_eq]
     refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2

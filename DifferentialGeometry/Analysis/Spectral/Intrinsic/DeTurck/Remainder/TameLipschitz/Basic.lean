@@ -3195,6 +3195,52 @@ theorem exists_deTurckRHSTerm_zero_tame_decomposition_of_symm
       have hle : K₀c i ≤ K₀c i + K₁c i := le_add_of_nonneg_right (hK₁c_nn i)
       exact mul_le_mul_of_nonneg_right hle hsum_nn
 
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (connectionDifferenceQuadraticComposedTensor connectionDifferenceMetricLoweredTensor) in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
+theorem connectionDifferenceQuadraticComposedTensor_sub_eq
+    (g gT gU : SmoothRiemannianMetric I M) :
+    connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT -
+        connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU =
+      ccOperatorFieldComp (I := I) (M := M) g 0 3 4
+          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
+          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
+            (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
+              connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU)) +
+        ccOperatorFieldComp (I := I) (M := M) g 0 3 4
+          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
+            bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
+          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 3) 1)
+            (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
+  simp only [connectionDifferenceQuadraticComposedTensor, connectionDifferenceQuadraticComposedTensor, deTurckLieConnectionDifferenceDerivativeConnTermPt]
+  rw [domDomCongrSection_sub, ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
+  module
+
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (connectionDifferenceQuadraticPairedTensor connectionDifferenceMetricLoweredTensor) in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
+theorem connectionDifferenceQuadraticPairedTensor_sub_eq
+    (g gT gU : SmoothRiemannianMetric I M) :
+    connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT -
+        connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU =
+      ccOperatorFieldComp (I := I) (M := M) g 0 3 4
+          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
+            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
+          (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT -
+            connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gU) +
+        ccOperatorFieldComp (I := I) (M := M) g 0 3 4
+          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
+            bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
+              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU))
+          (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT) := by
+  simp only [connectionDifferenceQuadraticPairedTensor, connectionDifferenceQuadraticPairedTensor, deTurckLieConnectionDifferenceDerivativeConnTermPt]
+  rw [ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
+  module
+
 end DifferentialGeometry.Analysis.Spectral
 
 end
