@@ -79,4 +79,3 @@ theorem exists_scalar_bound_of_curvatureOperator_nonnegative_of_spatialCanonical
 
 
 end DifferentialGeometry.Geometry.Neck
-
