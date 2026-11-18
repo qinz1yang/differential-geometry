@@ -31777,3 +31777,4 @@ public import DifferentialGeometry.Analysis.Integration.Measure.RadonCompactness
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Affine
 public import DifferentialGeometry.Topology.Basic.OpenSets
 public import DifferentialGeometry.Topology.Opens.Empty
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormDetSmooth
