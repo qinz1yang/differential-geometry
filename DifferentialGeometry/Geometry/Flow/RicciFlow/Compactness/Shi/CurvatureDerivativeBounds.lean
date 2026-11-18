@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
@@ -21,24 +22,6 @@ open scoped Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-
-theorem sqrt_normSq0S_ricCovTower_le_curvDerivNorm
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
-    Real.sqrt (normSq0S g x (2 + m) (ricCovTower g g m x)) ≤
-      Real.sqrt ((Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2)) * curvDerivNorm m g x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 0 le_rfl) :=
-    { base.metric := fun _ => g }
-  have hsq : normSq0S g x (2 + m) (ricCovTower g g m x) ≤
-      (Module.finrank ℝ E : ℝ) ^ ((2 + m) + 2) * curvDerivNormSq m g x := by
-    rw [show curvDerivNormSq m g x = nablaKRm04NormSqIntrinsic S m 0 x from
-      curvNormSq_eq S m 0 x]
-    exact ricTower_normSq_le S 0 m x
-  have hsqrt := Real.sqrt_le_sqrt hsq
-  rw [Real.sqrt_mul (by positivity)] at hsqrt
-  exact hsqrt
 
 theorem movingShiBoundOn_of_curvDerivNorm_on_closed_interval
     (X : PointedFlowSeq (I := I)) {a b : ℝ} (N : ℕ) (C : ℕ → ℝ)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 public import DifferentialGeometry.Geometry.Curvature.RicciBounds
+public import DifferentialGeometry.Geometry.Curvature.CovariantDerivativeNorm
 
 @[expose] public section
 
@@ -76,16 +77,6 @@ theorem rm_scaled_le {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M :=
         apply mul_le_mul_of_nonneg_left hsq (by positivity)
     _ ≤ 189 ^ 2 := by simpa using h1
 
-theorem ricTower_normSq_le (g : SmoothRiemannianMetric (𝓡 3) X) (s : ℕ) (y : X) :
-    normSq0S g y (2 + s) (ricCovTower g g s y) ≤ 3 ^ (s + 4) * curvDerivNormSq s g y := by
-  have h := sqrt_normSq0S_ricCovTower_le_curvDerivNorm g s y
-  have e : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) = 3 := by simp
-  rw [e, show 2 + s + 2 = s + 4 by omega] at h
-  unfold curvDerivNorm at h
-  rw [← Real.sqrt_mul (by positivity)] at h
-  have hc : 0 ≤ curvDerivNormSq s g y := normSq0S_nonneg _ _ _ _
-  exact (Real.sqrt_le_sqrt_iff (by positivity)).1 h
-
 private theorem mul_pow_le_of_time_doubling_S122
     {t r a c B K : ℝ} (n : ℕ) (ht : 0 < t)
     (hr : r ∈ Icc t (2 * t)) (hK : 0 ≤ K) (hc : 0 ≤ c)
@@ -123,7 +114,7 @@ theorem ricTower_le_of_scaled {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡
       (ricCovTower (S'.base.metric r) (S'.base.metric r) s y) ≤
       3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y := by
     rw [(curvNormSq_eq S' s r y).symm]
-    exact ricTower_normSq_le _ s y
+    exact DifferentialGeometry.Geometry.Curvature.ricTower_normSq_le _ s y
   exact mul_pow_le_of_time_doubling_S122 (2 + s) ht hr
     (pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) (s + 4))
     (nablaKRm04NormSqIntrinsic_nonneg S' s r y) hric h1

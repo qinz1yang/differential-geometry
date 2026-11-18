@@ -10302,6 +10302,7 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Unif
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+public import DifferentialGeometry.Geometry.Curvature.CovariantDerivativeNorm
 public import DifferentialGeometry.Geometry.Curvature.CrossModelCurvatureTransport
 public import DifferentialGeometry.Geometry.Curvature.Curvature
 public import DifferentialGeometry.Geometry.Curvature.CurvatureKernel
