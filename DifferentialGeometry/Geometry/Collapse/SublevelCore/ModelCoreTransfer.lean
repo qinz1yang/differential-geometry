@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
+public import DifferentialGeometry.Geometry.Comparison.Soul.CollarIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
 public import DifferentialGeometry.Topology.VectorField.Pushforward
 import all Mathlib.Algebra.CharZero.Defs
@@ -270,9 +270,12 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     exact lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad x (hKC x hx).1 (hKC x hx).2)
   have hjclosed : IsClosed ((j : N → M) '' DN) :=
     (hcompact.image_of_continuousOn (j.contMDiffOn.continuousOn.mono hDNsrc)).isClosed
+  have hfront : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' frontier DN :=
+    (DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
+      j.toOpenPartialHomeomorph hcompact hDNsrc).subset.trans (image_mono inter_subset_left)
   have hfr : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' (U ∩ j.source) := by
     intro q hq
-    obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hcompact hDNsrc hq
+    obtain ⟨x, hx, rfl⟩ := hfront hq
     exact ⟨x, ⟨hfrU hx, hDNsrc (hDNc.frontier_subset hx)⟩, rfl⟩
   have hnot : j n ∉ (j : N → M) '' (U ∩ j.source) := by
     rintro ⟨x, hx, heq⟩
@@ -283,12 +286,12 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
         ((j : N → M) '' DN) ∩ L = {x | f x ≤ 0} ∩ L ∧
         0 < mvfderiv (I := I) f q (modelPushedField j V q) := by
     intro q hq
-    obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hcompact hDNsrc hq
+    obtain ⟨x, hx, rfl⟩ := hfront hq
     obtain ⟨L, hL, hxL, f, hf, hLf, hfv⟩ := hdef x hx
     obtain ⟨L', hL', hjL', hf', hset, hpos'⟩ := model_defining_function_pushforward j V
       hDNsrc (hDNsrc (hDNc.frontier_subset hx)) hL hxL hf hLf hfv
     exact ⟨L', hL', hjL', fun y => f (j.symm y), hf', hset, hpos'⟩
-  exact exists_isotopy_of_collar_direction_margin g hEnorm hη hW hηW
+  exact DifferentialGeometry.Geometry.Topology.exists_isotopy_of_collar_direction_margin g hEnorm hη hW hηW
     (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     hK hKW hpos hlip hjclosed hAD hDb
     (j.toOpenPartialHomeomorph.isOpen_image_of_subset_source (hU.inter j.open_source)

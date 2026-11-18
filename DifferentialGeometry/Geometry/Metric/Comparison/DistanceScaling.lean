@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -181,6 +182,19 @@ theorem edistComparison_scaleMetric
       ENNReal.ofReal ell * riemannianEDistOf g y z := by
   rw [DifferentialGeometry.edistOf_scale (ell ^ 2)
     (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g y z, Real.sqrt_sq (zero_le_one.trans hell)]
+
+theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
+    (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a : ℝ) {R C : ℝ} (hR : 0 < R)
+    (hC : ∀ u : TangentSpace I x, |mvfderiv I η x u| ≤ C * Real.sqrt (g.inner x u u))
+    (u : TangentSpace I x) :
+    |mvfderiv I (fun y => (η y - a) / R) x u| ≤
+      C * Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) := by
+  rw [DifferentialGeometry.Analysis.mvfderiv_affineHeight hη a R u, sqrt_scaleMetric_inner g hR x u, abs_mul,
+    abs_of_pos (inv_pos.mpr hR)]
+  have hRi : 0 < R⁻¹ := inv_pos.mpr hR
+  calc R⁻¹ * |mvfderiv I η x u| ≤ R⁻¹ * (C * Real.sqrt (g.inner x u u)) :=
+        mul_le_mul_of_nonneg_left (hC u) hRi.le
+    _ = C * (R⁻¹ * Real.sqrt (g.inner x u u)) := by ring
 
 end DifferentialGeometry
 

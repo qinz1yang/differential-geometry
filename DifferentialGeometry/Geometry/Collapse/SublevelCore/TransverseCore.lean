@@ -100,19 +100,6 @@ theorem radial_core_isotopy_of_transverse (g : SmoothRiemannianMetric I M)
     (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3) hK hKW
     (gradientFun (I := I) g η) hY hpos hD hAD hDb hdef'
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem frontier_image_subset_image_frontier {N : Type*} [TopologicalSpace N]
-    [ChartedSpace H N] (j : PartialDiffeomorph I I N M ∞) {DN : Set N} (hDNc : IsCompact DN)
-    (hDNs : DN ⊆ j.source) : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' frontier DN := by
-  intro q hq
-  change q ∈ frontier ((j.toOpenPartialHomeomorph : N → M) '' DN) at hq
-  rw [_root_.DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
-    j.toOpenPartialHomeomorph hDNc hDNs] at hq
-  exact image_mono inter_subset_left hq
-
 theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -179,7 +166,9 @@ theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H
   apply radial_core_isotopy_of_transverse g hEnorm hε1 he hclose hlip hW hCW hηW hgrad hjcl hAD
     hDb _ hρ
   intro q hq
-  obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hDNcpt (hDN10.trans hsrc) hq
+  obtain ⟨x, hx, rfl⟩ := ((DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
+    j.toOpenPartialHomeomorph hDNcpt (hDN10.trans hsrc)).subset.trans
+    (image_mono inter_subset_left)) hq
   obtain ⟨U', hU', hxU', hsm, hset, hpos⟩ := DifferentialGeometry.Geometry.Metric.Comparison.transverse_core_outward gN g j (hDN10.trans hsrc)
     (hsrc (hDN10 (hDNc.frontier_subset hx))) hU (hfrU hx) hv hdefN (hηd x hx) hδ hδ1
     (hlowδ x hx) (hupδ x hx) hmpos (hmv x hx) (herror x hx) hbudget

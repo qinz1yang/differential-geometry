@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
 public import DifferentialGeometry.Geometry.Metric.Product
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section
 
@@ -125,6 +126,12 @@ theorem scaleMetric_inner_inv_sqrt_smul
   have hn := ne_of_gt (Real.sqrt_pos.mpr hc)
   field_simp
   rw [hsq]
+
+theorem sqrt_scaleMetric_inner (g : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 < R)
+    (x : M) (u : TangentSpace I x) :
+    Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) =
+      R⁻¹ * Real.sqrt (g.inner x u u) := by
+  rw [scaleMetric_inner, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
 
 theorem scaleMetric_one
     (g : SmoothRiemannianMetric I M) :
@@ -268,5 +275,12 @@ theorem normalizedMetric_radius_two_unit_pair (g : SmoothRiemannianMetric I M)
   · rw [normalizedMetric_inner_scaled g (R := 2) (by norm_num), map_neg, hv]
 
 end NormalizedMetric
+
+theorem ball_rescale_eq {X : Type*} [mX : MetricSpace X] {R : ℝ} (hR : 0 < R) (p : X) (L : ℝ) :
+    @Metric.ball X (mX.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace p L =
+      Metric.ball p (L * R) := by
+  ext x
+  change R⁻¹ * dist x p < L ↔ dist x p < L * R
+  rw [inv_mul_lt_iff₀ hR, mul_comm]
 
 end DifferentialGeometry

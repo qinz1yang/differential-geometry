@@ -146,7 +146,8 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
   have hUsub : U ⊆ closure U := subset_closure
   have hfrD : frontier D ⊆ D := hDc.isClosed.frontier_subset
   have hfront : frontier ((j i : N → M i) '' D) ⊆ (j i : N → M i) '' frontier D :=
-    frontier_image_subset_image_frontier (j i) hDc hDsrc
+    (DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
+      (j i).toOpenPartialHomeomorph hDc hDsrc).subset.trans (image_mono inter_subset_left)
   have hfr : frontier ((j i : N → M i) '' D) ⊆ (j i : N → M i) '' (U ∩ (j i).source) := by
     intro y hy
     obtain ⟨x, hx, rfl⟩ := hfront hy
@@ -182,7 +183,7 @@ theorem exists_finite_collar_constants_core_isotopy [∀ i, SigmaCompactSpace (M
     rw [modelPushedField_apply (j i) V hxs]
     exact inner_le_of_mem_inwardMinimizingDirections_of_finite (g i) hEnorm
       (hci x (hUsub hxU)).2 hu
-  exact exists_isotopy_of_collar_direction_margin (g i) hEnorm hηc hWi hηWi
+  exact DifferentialGeometry.Geometry.Topology.exists_isotopy_of_collar_direction_margin (g i) hEnorm hηc hWi hηWi
     (⟨by linarith only [hρ.1], by linarith only [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     hK hKW hpos hlip hjclosed hAD hDb
     ((j i).toOpenPartialHomeomorph.isOpen_image_of_subset_source (hUo.inter (j i).open_source)

@@ -6858,7 +6858,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreTy
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCoreBoundary
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCoreCompact
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulCarrierRechart
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
@@ -7745,7 +7744,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannianApplications
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
@@ -9005,6 +9003,7 @@ public import DifferentialGeometry.Geometry.Comparison.SmallModelGeometry
 public import DifferentialGeometry.Geometry.Comparison.Soul.BoundarySupport
 public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
 public import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
+public import DifferentialGeometry.Geometry.Comparison.Soul.CollarIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
 public import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.Defs

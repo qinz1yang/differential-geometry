@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
@@ -22,13 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
-
-omit [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
-theorem ball_rescale_eq {R : ℝ} (hR : 0 < R) (p : X) (L : ℝ) :
-    @ball X (mX.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace p L = ball p (L * R) := by
-  ext x
-  change R⁻¹ * dist x p < L ↔ dist x p < L * R
-  rw [inv_mul_lt_iff₀ hR, mul_comm]
 
 theorem centered_c1_of_pointwise_derivative (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))

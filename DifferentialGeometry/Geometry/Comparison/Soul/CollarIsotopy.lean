@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology.Morse
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,7 +42,7 @@ theorem exists_isotopy_of_collar_direction_margin
     (hpWc : p ∉ Wc) (Z : (x : M) → TangentSpace I x)
     (hZ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (fun x => (⟨x, Z x⟩ : TangentBundle I M)) Wc)
     {α B : ℝ} (hZB : ∀ x ∈ Wc, √(g.inner x (Z x) (Z x)) ≤ B)
-    (hdir : ∀ x ∈ Wc, ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm p x,
+    (hdir : ∀ x ∈ Wc, ∀ u ∈ DifferentialGeometry.Geometry.Collapse.inwardMinimizingDirections (I := I) g hEnorm p x,
       g.inner x (Z x) u ≤ -α)
     (hmargin : ε * B < α)
     (hdef : ∀ q ∈ frontier D, ∃ U : Set M, IsOpen U ∧ q ∈ U ∧ ∃ f : M → ℝ,
@@ -73,4 +73,4 @@ theorem exists_isotopy_of_collar_direction_margin
   exact exists_isotopy_of_collar_field hη hW hηW hρ hK hKW (gradientFun (I := I) g η) hY₀ hpos₀
     hD hAD hDb hWc hfrWc Z hZ hZpos hdef
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Topology

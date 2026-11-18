@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Geometry.Metric.Scaling
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
@@ -62,27 +64,6 @@ theorem exists_lt_abs_sub_le_of_slopes (g : SmoothRiemannianMetric I M) (x : M)
   have hle := (f - h).le_opNorm u
   rw [Real.norm_eq_abs, hnorm, sub_apply] at hle
   exact hle
-
-omit [FiniteDimensional ℝ E] in
-theorem sqrt_scaleMetric_inner (g : SmoothRiemannianMetric I M) {R : ℝ} (hR : 0 < R)
-    (x : M) (u : TangentSpace I x) :
-    Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) =
-      R⁻¹ * Real.sqrt (g.inner x u u) := by
-  rw [scaleMetric_inner, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hR).le]
-
-omit [FiniteDimensional ℝ E] in
-theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M → ℝ} {x : M}
-    (hη : MDifferentiableAt I 𝓘(ℝ, ℝ) η x) (a : ℝ) {R C : ℝ} (hR : 0 < R)
-    (hC : ∀ u : TangentSpace I x, |mvfderiv I η x u| ≤ C * Real.sqrt (g.inner x u u))
-    (u : TangentSpace I x) :
-    |mvfderiv I (fun y => (η y - a) / R) x u| ≤
-      C * Real.sqrt ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).inner x u u) := by
-  rw [DifferentialGeometry.Analysis.mvfderiv_affineHeight hη a R u, sqrt_scaleMetric_inner g hR x u, abs_mul,
-    abs_of_pos (inv_pos.mpr hR)]
-  have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-  calc R⁻¹ * |mvfderiv I η x u| ≤ R⁻¹ * (C * Real.sqrt (g.inner x u u)) :=
-        mul_le_mul_of_nonneg_left (hC u) hRi.le
-    _ = C * (R⁻¹ * Real.sqrt (g.inner x u u)) := by ring
 
 end Dual
 
