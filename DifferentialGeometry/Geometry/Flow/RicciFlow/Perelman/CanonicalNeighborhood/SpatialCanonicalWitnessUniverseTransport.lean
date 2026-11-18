@@ -181,14 +181,14 @@ theorem capCore_transport_of_partialDiffeomorph_lift {P : Type v} {M : Type (max
     rw [← hx]
     exact ⟨CapCore.ball (PartialDiffeomorph.trans F e)
       (fun y hy => ⟨h hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
-      (by rw [partialDiffeomorph_image_trans])⟩
+      (by rw [PartialDiffeomorph.image_trans])⟩
   | projective Z pr ball hb F hc hx =>
     have : IsManifold ThreeSpaceModel ∞ (ULift.{u} Z) := isManifold_ulift ThreeSpaceModel Z
     let Ψ : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ ULift.{u} Z := uliftDiffeomorph ThreeSpaceModel Z
     let Φ : ULift.{u} Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ Z := (uliftDiffeomorph ThreeSpaceModel Z).symm
     have hball : (ball.trans Ψ.toPartialDiffeomorph) '' Metric.ball (0 : ThreeSpace) 1 =
         ULift.up '' (ball '' Metric.ball (0 : ThreeSpace) 1) :=
-      partialDiffeomorph_image_trans _ _ _
+      PartialDiffeomorph.image_trans _ _ _
     rw [← hx]
     refine ⟨CapCore.projective (ULift.{u} Z) (projectivePresentationULift pr)
       (ball.trans Ψ.toPartialDiffeomorph) (fun y hy => ⟨hb hy, trivial⟩)
@@ -198,7 +198,7 @@ theorem capCore_transport_of_partialDiffeomorph_lift {P : Type v} {M : Type (max
       have hy' : y.down ∈ (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ :=
         down_image_compl_up_image _ ▸ ⟨y, hy, rfl⟩
       exact ⟨trivial, hc hy', he (hx ▸ ⟨y.down, hy', rfl⟩)⟩
-    · rw [hball, partialDiffeomorph_image_trans, partialDiffeomorph_image_trans]
+    · rw [hball, PartialDiffeomorph.image_trans, PartialDiffeomorph.image_trans]
       change e '' (F '' ((ULift.down : ULift.{u} Z → Z) '' _)) = _
       rw [down_image_compl_up_image]
 
@@ -421,7 +421,7 @@ def SpatialOrderedNeckChain.transportLift {g' : SmoothRiemannianMetric ThreeSpac
     have h0 := congrArg (fun s => e '' s) ch.swept_eq
     simp only [image_iUnion] at h0
     rw [h0]
-    simp only [hmap, partialDiffeomorph_image_trans]
+    simp only [hmap, PartialDiffeomorph.image_trans]
   transition_increasing := by
     intro i j hij z hz hmem
     rw [hmap i, partialDiffeomorph_trans_source] at hz
@@ -454,13 +454,13 @@ def SpatialLocalNeck.pushforwardLift {x : N} {V : Set N} (n : SpatialLocalNeck h
     SpatialLocalNeck g eps (e x) (e '' V) where
   neck := Geometry.Neck.SpatialNeck.pushforwardLift n.neck e hiso hwin
   region_eq := by
-    rw [SpatialNeck.pushforwardLift_map, partialDiffeomorph_image_trans]
+    rw [SpatialNeck.pushforwardLift_map, PartialDiffeomorph.image_trans]
     exact congrArg (fun s => e '' s) n.region_eq
   boundary_eq := by
     have hc : IsCompact (e '' V) :=
       hVc.image_of_continuousOn (e.contMDiffOn_toFun.continuousOn.mono hV)
     rw [← partialDiffeomorph_image_frontier_of_subset_source_lift e hV hVc.isClosed hc.isClosed,
-      SpatialNeck.pushforwardLift_map, partialDiffeomorph_image_trans]
+      SpatialNeck.pushforwardLift_map, PartialDiffeomorph.image_trans]
     exact congrArg (fun s => e '' s) n.boundary_eq
 
 def SpatialLocalCap.pushforwardLift {eps' : ℝ} {x : N} {V : Set N} (L : SpatialLocalCap h eps x V)
@@ -503,7 +503,7 @@ def SpatialLocalCap.pushforwardLift {eps' : ℝ} {x : N} {V : Set N} (L : Spatia
     exact ⟨x, L.center_inside, rfl⟩
   · intro z hz
     exact ⟨L.tube_domain hz, htube (L.tube_eq ▸ ⟨z, hz, rfl⟩)⟩
-  · rw [partialDiffeomorph_image_trans, L.tube_eq]
+  · rw [PartialDiffeomorph.image_trans, L.tube_eq]
   · change e '' V = e '' L.core.carrier ∪ e '' L.tube
     rw [← image_union]
     exact congrArg _ L.union_eq
@@ -511,9 +511,9 @@ def SpatialLocalCap.pushforwardLift {eps' : ℝ} {x : N} {V : Set N} (L : Spatia
     rw [← partialDiffeomorph_image_inter_of_subset_source_lift e hcore htube, L.overlap_eq,
       partialDiffeomorph_image_frontier_of_subset_source_lift e hcore hcoreC hecore]
   · change (L.tubeMap.trans e) '' (univ ×ˢ ({0} : Set ℝ)) = frontier (e '' L.core.carrier)
-    rw [partialDiffeomorph_image_trans, L.inner_boundary,
+    rw [PartialDiffeomorph.image_trans, L.inner_boundary,
       partialDiffeomorph_image_frontier_of_subset_source_lift e hcore hcoreC hecore]
-  · rw [partialDiffeomorph_image_trans, L.outer_boundary,
+  · rw [PartialDiffeomorph.image_trans, L.outer_boundary,
       partialDiffeomorph_image_frontier_of_subset_source_lift e hV hVc.isClosed heV]
   · change frontier (e '' L.tube) = frontier (e '' L.core.carrier) ∪ frontier (e '' V)
     rw [← partialDiffeomorph_image_frontier_of_subset_source_lift e htube htubeC hetube,
@@ -629,7 +629,7 @@ def SpatialRoundComponent.pushforwardLift {x : N} {V : Set N}
         rw [partialDiffeomorph_trans_source, R.source_eq, univ_inter]
         exact eq_univ_of_forall fun y => hV (hmem y)
       have ht : (Φ.toPartialDiffeomorph).target = univ := rfl
-      rw [partialDiffeomorph_trans_target, ht, inter_univ, hs, partialDiffeomorph_image_trans,
+      rw [partialDiffeomorph_trans_target, ht, inter_univ, hs, PartialDiffeomorph.image_trans,
         ← R.source_eq, R.map.toPartialEquiv.image_source_eq_target, R.target_eq]
     center_eq := by
       change e (R.map R.p) = e x

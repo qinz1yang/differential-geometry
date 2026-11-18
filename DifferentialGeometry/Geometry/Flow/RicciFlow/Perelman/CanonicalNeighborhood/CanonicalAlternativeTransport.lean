@@ -57,24 +57,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_targe
     PartialEquiv.trans_target'']
   rfl
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_trans {n : WithTop ℕ∞}
-    {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
-    {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
-    (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) (s : Set M) :
-    (Φ.trans Ψ) '' s = Ψ '' (Φ '' s) := by
-  ext y
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨Φ x, ⟨x, hx, rfl⟩, rfl⟩
-  · rintro ⟨z, ⟨x, hx, rfl⟩, hz⟩
-    exact ⟨x, hx, hz⟩
-
-
 theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]

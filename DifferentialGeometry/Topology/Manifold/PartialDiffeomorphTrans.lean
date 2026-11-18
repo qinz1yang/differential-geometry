@@ -80,6 +80,16 @@ theorem trans_target_infty (Φ : PartialDiffeomorph I₁ J₁ A B ∞)
     PartialEquiv.trans_target]
   rfl
 
+theorem image_trans {n : WithTop ℕ∞}
+    (Φ : PartialDiffeomorph I₁ J₁ A B n) (Ψ : PartialDiffeomorph J₁ K₁ B C n)
+    (s : Set A) : (Φ.trans Ψ) '' s = Ψ '' (Φ '' s) := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨Φ x, ⟨x, hx, rfl⟩, rfl⟩
+  · rintro ⟨z, ⟨x, hx, rfl⟩, hz⟩
+    exact ⟨x, hx, hz⟩
+
 end RealComposition
 
 end PartialDiffeomorph

@@ -93,7 +93,7 @@ def orderedNeckChainTransport
     have h := congrArg (fun s => e '' s) c.swept_eq
     rw [Set.image_iUnion] at h
     rw [h]
-    simp only [hmap, partialDiffeomorph_image_trans]
+    simp only [hmap, PartialDiffeomorph.image_trans]
   transition_increasing := by
     intro i j hij z hz hmem
     have hz0 : z ∈ (c.necks i).map.source := by
@@ -169,7 +169,7 @@ def LocalCap.map
   · intro z hz
     rw [partialDiffeomorph_trans_source]
     exact ⟨L.tube_domain hz, htube (L.tube_eq ▸ ⟨z, hz, rfl⟩)⟩
-  · rw [partialDiffeomorph_image_trans, L.tube_eq]
+  · rw [PartialDiffeomorph.image_trans, L.tube_eq]
   · change e '' Um = e '' L.core.carrier ∪ e '' L.tube
     rw [← Set.image_union]
     exact congrArg _ L.union_eq
@@ -178,9 +178,9 @@ def LocalCap.map
       Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcore_closed hcore hecore_closed]
   · change (L.tubeMap.trans e) '' (Set.univ ×ˢ ({0} : Set ℝ)) =
       frontier (e '' L.core.carrier)
-    rw [partialDiffeomorph_image_trans, L.inner_boundary,
+    rw [PartialDiffeomorph.image_trans, L.inner_boundary,
       Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcore_closed hcore hecore_closed]
-  · rw [partialDiffeomorph_image_trans, L.outer_boundary,
+  · rw [PartialDiffeomorph.image_trans, L.outer_boundary,
       Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hU_closed hU heU_closed]
   · change frontier (e '' L.tube) = frontier (e '' L.core.carrier) ∪ frontier (e '' Um)
     rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e htube_closed htube hetube_closed,

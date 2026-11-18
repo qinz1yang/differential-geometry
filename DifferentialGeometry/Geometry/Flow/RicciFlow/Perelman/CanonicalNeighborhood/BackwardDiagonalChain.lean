@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckLimitTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckParabolicTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckSlabChain
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 
@@ -161,7 +162,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
   refine ⟨ns', hmap', hinside, ?_⟩
   have himage : ns'.map '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
       Phi.map i '' (d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc L R))) := by
-    rw [hmap', partialDiffeomorph_image_trans]
+    rw [hmap', PartialDiffeomorph.image_trans]
     congr 1
     rw [Set.image_image]
     exact (Set.image_congr (fun z _ => hmap z)).trans

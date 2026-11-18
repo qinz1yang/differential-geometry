@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckTransport
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
@@ -135,7 +136,7 @@ private def SpatialLocalCap.singleNeckChain {g : SmoothRiemannianMetric ThreeSpa
     exact nk'.domain ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
   swept_eq := by
     change F '' L.tube = ⋃ _ : Fin 1, nk'.map '' (univ ×ˢ Icc (0 : ℝ) 1)
-    rw [iUnion_const, hmap, partialDiffeomorph_image_trans, ← L.tube_eq]
+    rw [iUnion_const, hmap, PartialDiffeomorph.image_trans, ← L.tube_eq]
     congr 1
     exact image_congr fun z _ => hnk z
   transition_increasing := by
@@ -659,10 +660,10 @@ private theorem transport_neck_alternative {g : SmoothRiemannianMetric ThreeSpac
   have hc : IsCompact (F '' D) :=
     hD.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hDF)
   refine ⟨SpatialCanonicalAlternative.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }, fun _ _ h => by cases h⟩
-  · rw [hmap, partialDiffeomorph_image_trans]
+  · rw [hmap, PartialDiffeomorph.image_trans]
     exact congrArg (fun s => F '' s) n.region_eq
   · rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source F hD.isClosed hDF hc.isClosed, hmap,
-      partialDiffeomorph_image_trans]
+      PartialDiffeomorph.image_trans]
     exact congrArg (fun s => F '' s) n.boundary_eq
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace N] in

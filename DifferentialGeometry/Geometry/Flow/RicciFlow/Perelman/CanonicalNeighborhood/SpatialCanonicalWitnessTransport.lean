@@ -420,7 +420,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialOrderedNeckChain.transport 
     have h0 := congrArg (fun s => e '' s) ch.swept_eq
     simp only [image_iUnion] at h0
     rw [h0]
-    simp only [hmap, partialDiffeomorph_image_trans]
+    simp only [hmap, PartialDiffeomorph.image_trans]
   transition_increasing := by
     intro i j hij z hz hmem
     rw [hmap i, partialDiffeomorph_trans_source] at hz
@@ -452,13 +452,13 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalNeck.pushforward {x : 
     SpatialLocalNeck g eps (e x) (e '' V) where
   neck := (DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward n.neck) e hiso hwin
   region_eq := by
-    rw [DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward_map, partialDiffeomorph_image_trans]
+    rw [DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward_map, PartialDiffeomorph.image_trans]
     exact congrArg (fun s => e '' s) n.region_eq
   boundary_eq := by
     have hc : IsCompact (e '' V) :=
       hVc.image_of_continuousOn (e.contMDiffOn_toFun.continuousOn.mono hV)
     rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hVc.isClosed hV hc.isClosed,
-      DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward_map, partialDiffeomorph_image_trans]
+      DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward_map, PartialDiffeomorph.image_trans]
     exact congrArg (fun s => e '' s) n.boundary_eq
 
 omit [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N] in
@@ -509,7 +509,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward {eps' 
     exact ⟨x, L.center_inside, rfl⟩
   · intro z hz
     exact ⟨L.tube_domain hz, htube (L.tube_eq ▸ ⟨z, hz, rfl⟩)⟩
-  · rw [partialDiffeomorph_image_trans, L.tube_eq]
+  · rw [PartialDiffeomorph.image_trans, L.tube_eq]
   · change e '' V = e '' L.core.carrier ∪ e '' L.tube
     rw [← image_union]
     exact congrArg _ L.union_eq
@@ -517,9 +517,9 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward {eps' 
     rw [← _root_.PartialDiffeomorph.image_inter_of_subset_source e hcore htube, L.overlap_eq,
       Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcoreC hcore hecore]
   · change (L.tubeMap.trans e) '' (univ ×ˢ ({0} : Set ℝ)) = frontier (e '' L.core.carrier)
-    rw [partialDiffeomorph_image_trans, L.inner_boundary,
+    rw [PartialDiffeomorph.image_trans, L.inner_boundary,
       Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hcoreC hcore hecore]
-  · rw [partialDiffeomorph_image_trans, L.outer_boundary,
+  · rw [PartialDiffeomorph.image_trans, L.outer_boundary,
       Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e hVc.isClosed hV heV]
   · change frontier (e '' L.tube) = frontier (e '' L.core.carrier) ∪ frontier (e '' V)
     rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source e htubeC htube hetube,
