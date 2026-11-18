@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity

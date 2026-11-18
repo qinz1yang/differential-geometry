@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import DifferentialGeometry.Geometry.Metric.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.QuadraticForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
