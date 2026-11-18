@@ -374,7 +374,7 @@ private lemma covGrad3Eval_eq_metricDiff
         g₁.inner b u w - g₀.inner b u w :=
     smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub (I := I) (M := M) g₀ g₁ T hg₁
   rw [covGrad3Eval,
-    covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub (I := I) (M := M) g₀ g₁ g₀
+    covGrad_unitModel_eval_eq_metricDifferenceCovariantDerivative_sub (I := I) (M := M) g₀ g₁ g₀
       (ccTensor02Symm (I := I) g₀ T) hbil P Q R x]
   have hzero : metricDiffCovDeriv (I := I) g₀ g₀
       (fun b => P b) (fun b => Q b) (fun b => R b) x = 0 := by

@@ -1380,7 +1380,7 @@ private lemma sum6_relabel2
     rw [Finset.sum_comm]
 
 
-theorem uhlenbeckBTensorInFrame_eq_sum_toMatrix
+theorem uhlenbeckB_eq_sum_frameChange
     (P gInv : Fin 3 → Fin 3 → ℝ)
     (R Re : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hgInv : ∀ i j : Fin 3,

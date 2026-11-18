@@ -131,7 +131,7 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
   ricciNormSpace := by
     intro t _ x
     have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ricciNorm S.universalCover t) := by
-      refine (normSq02_smooth (S.universalCover.family.metric t)
+      refine (contMDiff_normSq_twoTensor (S.universalCover.family.metric t)
         (metricRicci (S.universalCover.family.metric t))).congr ?_
       intro y
       simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
@@ -140,7 +140,7 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
   ricciNormGrad := by
     intro t _ x
     have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ricciNorm S.universalCover t) := by
-      refine (normSq02_smooth (S.universalCover.family.metric t)
+      refine (contMDiff_normSq_twoTensor (S.universalCover.family.metric t)
         (metricRicci (S.universalCover.family.metric t))).congr ?_
       intro y
       simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,

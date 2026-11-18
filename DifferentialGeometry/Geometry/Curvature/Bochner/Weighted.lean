@@ -766,7 +766,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
       gradient_eq_gradFun]
     ring
   have hHB : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) HB := by
-    have hHessNorm := normSq02_smooth (I := I) g Hess
+    have hHessNorm := contMDiff_normSq_twoTensor (I := I) g Hess
     have hhalfqz : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun x : M => (1 / 2 : Real) * q x * z x) :=
       (contMDiff_const.mul hq).mul hz
@@ -814,7 +814,7 @@ theorem weighted_w_square [I.Boundaryless] [CompactSpace M]
       (n := (∞ : WithTop ℕ∞)) 2 :=
     Ric + Hess - (1 / (2 * s)) • metricTensorField (I := I) g
   have hSq : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) Sq := by
-    have hK := normSq02_smooth (I := I) g K
+    have hK := contMDiff_normSq_twoTensor (I := I) g K
     refine hK.congr ?_
     intro x
     change

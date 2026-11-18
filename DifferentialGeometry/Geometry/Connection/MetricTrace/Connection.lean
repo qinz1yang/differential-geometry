@@ -511,7 +511,7 @@ private theorem normSq02_eventually
     funext q; fin_cases q <;> simp [basis, coordinateFrameAt_basis_apply]
   rw [e1, e2]
 
-theorem normSq02_smooth
+theorem contMDiff_normSq_twoTensor
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2) :

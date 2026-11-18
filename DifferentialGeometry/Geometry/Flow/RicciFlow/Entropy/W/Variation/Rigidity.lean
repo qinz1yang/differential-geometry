@@ -176,7 +176,7 @@ theorem wEntropyFirstVariation_eq_zero_iff_soliton_equation
     let K : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 2 :=
       Ric + Hess - (1 / (2 * s)) • metricTensorField (I := I) g
-    have hK := normSq02_smooth (I := I) g K
+    have hK := contMDiff_normSq_twoTensor (I := I) g K
     refine hK.continuous.congr (fun x => ?_)
     have hmetric : metricTensorField (I := I) g x =
         metricTensor0S (I := I) g x := by

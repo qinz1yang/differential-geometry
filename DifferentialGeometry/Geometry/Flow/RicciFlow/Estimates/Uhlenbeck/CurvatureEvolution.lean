@@ -697,7 +697,7 @@ noncomputable def knScalT
         (metricTensorField (I := I) (S.family.metric t)))
       (metricTensorField (I := I) (S.family.metric t)))
 
-def knE1 : Fin (2 + 2) ≃ Fin (2 + 2) := Equiv.swap 1 2
+def knMiddleSlotSwap : Fin (2 + 2) ≃ Fin (2 + 2) := Equiv.swap 1 2
 def knE2 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (1 : Fin (2 + 2)) 2).trans
     (Equiv.swap 0 1)
 def knE3 : Fin (2 + 2) ≃ Fin (2 + 2) := (Equiv.swap (2 : Fin (2 + 2)) 3).trans
@@ -709,9 +709,9 @@ noncomputable def knField
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
-  ((-1 : Real) • knRicT (I := I) S t knE1 + knRicT (I := I) S t knE2)
+  ((-1 : Real) • knRicT (I := I) S t knMiddleSlotSwap + knRicT (I := I) S t knE2)
     + (knRicT (I := I) S t knE3 + (-1 : Real) • knRicT (I := I) S t knE4)
-    + ((1 / 2 : Real) • knScalT (I := I) S t knE1
+    + ((1 / 2 : Real) • knScalT (I := I) S t knMiddleSlotSwap
         + (-(1 / 2) : Real) • knScalT (I := I) S t knE2)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -723,11 +723,11 @@ private theorem knFieldRealizes
         (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1),
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (2 + 2) (S.family.connection t) (knField (I := I) S t) knField' :=
-  ⟨_, (((knTermRealizes (I := I) S t knE1).smul (-1 : Real)).add
+  ⟨_, (((knTermRealizes (I := I) S t knMiddleSlotSwap).smul (-1 : Real)).add
         (knTermRealizes (I := I) S t knE2)).add
       (((knTermRealizes (I := I) S t knE3).add
           ((knTermRealizes (I := I) S t knE4).smul (-1 : Real)))) |>.add
-      (((knScalRealizes (I := I) S t knE1).smul (1 / 2 : Real)).add
+      (((knScalRealizes (I := I) S t knMiddleSlotSwap).smul (1 / 2 : Real)).add
         ((knScalRealizes (I := I) S t knE2).smul (-(1 / 2) : Real)))⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -810,9 +810,9 @@ noncomputable def knFieldD
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2 + 1) :=
-  ((-1 : Real) • knRicD (I := I) S t knE1 + knRicD (I := I) S t knE2)
+  ((-1 : Real) • knRicD (I := I) S t knMiddleSlotSwap + knRicD (I := I) S t knE2)
     + (knRicD (I := I) S t knE3 + (-1 : Real) • knRicD (I := I) S t knE4)
-    + ((1 / 2 : Real) • knScalD (I := I) S t knE1
+    + ((1 / 2 : Real) • knScalD (I := I) S t knMiddleSlotSwap
         + (-(1 / 2) : Real) • knScalD (I := I) S t knE2)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1015,12 +1015,12 @@ private theorem knField_eq_rm04
       Tensor0SSpace.smul_apply, smul_eq_mul, metricTensorField_apply,
       metricTensorField_apply, SolutionOn.family_metric]
     rfl
-  have hE1 : (fun i : Fin (2 + 2) => v (knE1 i)) =
+  have hE1 : (fun i : Fin (2 + 2) => v (knMiddleSlotSwap i)) =
       DifferentialGeometry.Geometry.Curvature.vec4
         (v 0) (v 2) (v 1) (v 3) := by
     funext i
     fin_cases i <;>
-      simp [knE1, DifferentialGeometry.Geometry.Curvature.vec4,
+      simp [knMiddleSlotSwap, DifferentialGeometry.Geometry.Curvature.vec4,
         Equiv.swap_apply_def]
   have hE2 : (fun i : Fin (2 + 2) => v (knE2 i)) =
       DifferentialGeometry.Geometry.Curvature.vec4
@@ -1046,10 +1046,10 @@ private theorem knField_eq_rm04
   unfold knField
   simp only [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.eval_add,
     ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.eval_smul, smul_eq_mul]
-  rw [hricT knE1, hricT knE2, hricT knE3, hricT knE4,
-    hscalT knE1, hscalT knE2]
-  rw [hric _ 0 2 (by simp [knE1, Equiv.swap_apply_def])
-        (by simp [knE1, Equiv.swap_apply_def]),
+  rw [hricT knMiddleSlotSwap, hricT knE2, hricT knE3, hricT knE4,
+    hscalT knMiddleSlotSwap, hscalT knE2]
+  rw [hric _ 0 2 (by simp [knMiddleSlotSwap, Equiv.swap_apply_def])
+        (by simp [knMiddleSlotSwap, Equiv.swap_apply_def]),
       hric _ 1 2 (by simp [knE2, Equiv.swap_apply_def])
         (by simp [knE2, Equiv.swap_apply_def]),
       hric _ 0 3 (by simp [knE3, Equiv.swap_apply_def])
@@ -1069,11 +1069,11 @@ theorem nablaRm04Kn
     TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (2 + 2) (S.family.connection t) (S.base.rm04 t) (knFieldD (I := I) S t) := by
   rw [← knField_eq_rm04 (I := I) S t hdim]
-  exact (((knTermRealizes (I := I) S t knE1).smul (-1 : Real)).add
+  exact (((knTermRealizes (I := I) S t knMiddleSlotSwap).smul (-1 : Real)).add
         (knTermRealizes (I := I) S t knE2)).add
       (((knTermRealizes (I := I) S t knE3).add
           ((knTermRealizes (I := I) S t knE4).smul (-1 : Real)))) |>.add
-      (((knScalRealizes (I := I) S t knE1).smul (1 / 2 : Real)).add
+      (((knScalRealizes (I := I) S t knMiddleSlotSwap).smul (1 / 2 : Real)).add
         ((knScalRealizes (I := I) S t knE2).smul (-(1 / 2) : Real)))
 
 noncomputable def rm04DerivsKn
@@ -1084,11 +1084,11 @@ noncomputable def rm04DerivsKn
       (S.family.connection t) (S.base.rm04 t) :=
   ⟨knFieldD (I := I) S t, _,
     nablaRm04Kn (I := I) S t hdim,
-    (((knTerm2Realizes (I := I) S t knE1).smul (-1 : Real)).add
+    (((knTerm2Realizes (I := I) S t knMiddleSlotSwap).smul (-1 : Real)).add
         (knTerm2Realizes (I := I) S t knE2)).add
       (((knTerm2Realizes (I := I) S t knE3).add
           ((knTerm2Realizes (I := I) S t knE4).smul (-1 : Real)))) |>.add
-      (((knScal2Realizes (I := I) S t knE1).smul (1 / 2 : Real)).add
+      (((knScal2Realizes (I := I) S t knMiddleSlotSwap).smul (1 / 2 : Real)).add
         ((knScal2Realizes (I := I) S t knE2).smul (-(1 / 2) : Real)))⟩
 
 omit [IsManifold I 1 M] in
@@ -1265,9 +1265,9 @@ noncomputable def lapRm04Kn
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2) :=
-  ((-1 : Real) • knRicLapT (I := I) S t knE1 + knRicLapT (I := I) S t knE2)
+  ((-1 : Real) • knRicLapT (I := I) S t knMiddleSlotSwap + knRicLapT (I := I) S t knE2)
     + (knRicLapT (I := I) S t knE3 + (-1 : Real) • knRicLapT (I := I) S t knE4)
-    + ((1 / 2 : Real) • knScalLapT (I := I) S t knE1
+    + ((1 / 2 : Real) • knScalLapT (I := I) S t knMiddleSlotSwap
         + (-(1 / 2) : Real) • knScalLapT (I := I) S t knE2)
 
 omit [IsManifold I 1 M] in
@@ -1358,7 +1358,7 @@ private theorem lapRm04Kn_apply
     rw [hHess, metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
       metricTensorField_apply, metricTensorField_apply, SolutionOn.family_metric]
     rfl
-  have hE1 : (fun i : Fin (2 + 2) => v (knE1 i)) =
+  have hE1 : (fun i : Fin (2 + 2) => v (knMiddleSlotSwap i)) =
       vec4 (I := I) (v 0) (v 2) (v 1) (v 3) := by
     funext i
     fin_cases i <;> rfl
@@ -1393,8 +1393,8 @@ private theorem lapRm04Kn_apply
   unfold lapRm04Kn
   repeat rw [hadd]
   repeat rw [hsmul]
-  rw [hricT knE1, hricT knE2, hricT knE3, hricT knE4,
-    hscalT knE1, hscalT knE2]
+  rw [hricT knMiddleSlotSwap, hricT knE2, hricT knE3, hricT knE4,
+    hscalT knMiddleSlotSwap, hscalT knE2]
   rw [hE1, hE2, hE3, hE4]
   rw [hT1, hT2, hT3, hT4]
   have halgebra (A B C D a b c d h : Real) :

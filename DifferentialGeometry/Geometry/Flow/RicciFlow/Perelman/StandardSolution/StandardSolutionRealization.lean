@@ -34,7 +34,7 @@ def PartialStandardSolution.toSolutionOn (S : PartialStandardSolution) :
 
 private theorem actualRicciNorm_smooth (S : PartialStandardSolution) (t : ℝ) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (ricciNorm S.toSolutionOn t) := by
-  have h := DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (S.metric t)
+  have h := DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (S.metric t)
     (metricRicci (S.metric t))
   exact h.congr (fun _ => rfl)
 

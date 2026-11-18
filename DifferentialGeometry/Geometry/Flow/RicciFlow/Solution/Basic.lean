@@ -526,7 +526,7 @@ theorem isSolutionOn_of_reg
   · refine tensor0SFamilyContinuousOnSet.congr hrm04Cont (fun t _ x => ?_)
     simp only [SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x
-    have h := (normSq02_smooth (I := I) (M := M)
+    have h := (contMDiff_normSq_twoTensor (I := I) (M := M)
       (g (t : Real)) (metricRicci (I := I) (M := M) (g (t : Real)))).mdifferentiableAt
       (by simp) (x := x)
     refine h.congr_of_eventuallyEq ?_
@@ -538,7 +538,7 @@ theorem isSolutionOn_of_reg
         (ricciNorm (I := I)
           ({ base := { metric := g } } : SolutionOn (I := I) (M := M) D)
           (t : Real)) := by
-      refine (normSq02_smooth (I := I) (M := M)
+      refine (contMDiff_normSq_twoTensor (I := I) (M := M)
         (g (t : Real)) (metricRicci (I := I) (M := M) (g (t : Real)))).congr ?_
       intro y
       simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,

@@ -137,7 +137,7 @@ theorem IsSolutionOn.pullback
     intro t _ht x
     have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (ricciNorm (I := I) (SolutionOn.pullback S Φ) t) := by
-      refine (normSq02_smooth (I := I)
+      refine (contMDiff_normSq_twoTensor (I := I)
         ((SolutionOn.pullback S Φ).family.metric t)
         (metricRicci ((SolutionOn.pullback S Φ).family.metric t))).congr ?_
       intro y
@@ -148,7 +148,7 @@ theorem IsSolutionOn.pullback
     intro t _ht x
     have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (ricciNorm (I := I) (SolutionOn.pullback S Φ) t) := by
-      refine (normSq02_smooth (I := I)
+      refine (contMDiff_normSq_twoTensor (I := I)
         ((SolutionOn.pullback S Φ).family.metric t)
         (metricRicci ((SolutionOn.pullback S Φ).family.metric t))).congr ?_
       intro y

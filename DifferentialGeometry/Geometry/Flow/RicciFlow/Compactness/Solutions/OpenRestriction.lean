@@ -305,7 +305,7 @@ theorem ricciNormSpace_restrictOpen
       (ricciNorm (I := I) (solutionOnRestrictOpen (I := I) S U) t) x := by
   have hsmooth : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
       (ricciNorm (I := I) (solutionOnRestrictOpen (I := I) S U) t) := by
-    refine (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := U)
+    refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := U)
       ((solutionOnRestrictOpen (I := I) S U).family.metric t)
       (metricRicci (I := I) (M := U)
         ((solutionOnRestrictOpen (I := I) S U).family.metric t))).congr ?_
@@ -346,7 +346,7 @@ theorem isSolutionOn_restrictOpen
     intro t _ht x
     have hsmooth : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
         (ricciNorm (I := I) (solutionOnRestrictOpen (I := I) S U) t) := by
-      refine (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := U)
+      refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := U)
         ((solutionOnRestrictOpen (I := I) S U).family.metric t)
         (metricRicci (I := I) (M := U)
           ((solutionOnRestrictOpen (I := I) S U).family.metric t))).congr ?_

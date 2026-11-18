@@ -852,7 +852,7 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
     simpa [mul_comm, mul_left_comm, mul_assoc] using
       (fixedFrame_ginvP_eq_kd (I := I) (M := M) S t e f P (fun i j => gInv t x i j)
         hP horth hginv i j)
-  have hmain := DifferentialGeometry.RicciFlow.uhlenbeckBTensorInFrame_eq_sum_toMatrix
+  have hmain := DifferentialGeometry.RicciFlow.uhlenbeckB_eq_sum_frameChange
     (P := P) (gInv := fun i j => gInv t x i j) (R := R) (Re := Re) hgInv hRe a b c d
   have hleft : uhlenbeckBTensorInFrame gInv
       (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a)) t x a b c d =

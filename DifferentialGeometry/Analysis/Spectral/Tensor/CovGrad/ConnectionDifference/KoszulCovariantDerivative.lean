@@ -269,7 +269,7 @@ theorem covGrad_unitModel_eval_eq_metricCovariantDerivative_sub
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub
+theorem covGrad_unitModel_eval_eq_metricDifferenceCovariantDerivative_sub
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
       smoothCcTensorBilinForm (I := I) g₀ S b u w =

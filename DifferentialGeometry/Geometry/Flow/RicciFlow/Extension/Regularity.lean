@@ -211,7 +211,7 @@ theorem solutionOn_of_joint [I.Boundaryless]
       (fun t _ x => ?_)
     simp only [SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x
-    have h := (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := M)
+    have h := (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
       (g (t : ℝ)) (metricRicci (I := I) (M := M) (g (t : ℝ)))).mdifferentiableAt
       (by simp) (x := x)
     refine h.congr_of_eventuallyEq ?_
@@ -223,7 +223,7 @@ theorem solutionOn_of_joint [I.Boundaryless]
         (ricciNorm (I := I)
           ({ base := { metric := g } } : SolutionOn (I := I) (M := M)
             (RealTimeInterval.closedOpen a b hab)) (t : ℝ)) := by
-      refine (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := M)
+      refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
         (g (t : ℝ)) (metricRicci (I := I) (M := M) (g (t : ℝ)))).congr ?_
       intro y
       simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
@@ -258,7 +258,7 @@ theorem isSolutionOn_of_metric_extension
       (ricciNorm (I := I)
         ({ base := { metric := g_ext } } : SolutionOn (I := I) (M := M)
           (RealTimeInterval.closedOpen α b hαb)) t) := by
-    refine (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := M)
+    refine (DifferentialGeometry.Tensor.RSTensor.contMDiff_normSq_twoTensor (I := I) (M := M)
       (g_ext t) (metricRicci (I := I) (M := M) (g_ext t))).congr ?_
     intro y
     simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
