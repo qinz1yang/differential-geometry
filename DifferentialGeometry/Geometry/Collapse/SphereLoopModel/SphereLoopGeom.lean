@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopShift
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Comp
 import all DifferentialGeometry.Topology.Attachment.CappingComponents
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -68,17 +69,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-theorem isLocalDiffeomorph_one_of_top {E F H G M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
-    [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
-    {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) : IsLocalDiffeomorph I J 1 f := by
-  intro x
-  obtain ⟨Φ, hx, hΦ⟩ := hf x
-  exact ⟨{ Φ with
-    contMDiffOn_toFun := Φ.contMDiffOn_toFun.of_le (by norm_num)
-    contMDiffOn_invFun := Φ.contMDiffOn_invFun.of_le (by norm_num) }, hx, hΦ⟩
-
 theorem loopMetric_sectional (ℓ : ℝ) (hℓ : 0 < ℓ) (y : SphereLoop) :
     SectionalBoundedBelowAt (loopMetric ℓ hℓ) y 0 := by
   obtain ⟨x, rfl⟩ := (loopCoverS_isCoveringMap ℓ 0 hℓ).2 y
@@ -117,7 +107,7 @@ theorem loopVolume_ge_cyl (ℓ a : ℝ) (hℓ : 0 < ℓ) {ε : ℝ} (hε : 0 < �
   have _ : BorelSpace sphereCylinder := ⟨rfl⟩
   set U : Set sphereCylinder := Metric.ball ((z, 0) : sphereCylinder) ε with hU
   have hf1 : IsLocalDiffeomorphOn IC IC 1 (loopCoverS ℓ a) U :=
-    (isLocalDiffeomorph_one_of_top
+    (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_one_of_top
       (loopCoverS_isLocalDiffeomorph ℓ a hℓ)).isLocalDiffeomorphOn U
   have hnear : ∀ x ∈ U, |x.2| < ε := fun x hx => by
     have h1 := cyl_snd_le_dist x (z, 0)

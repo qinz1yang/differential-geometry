@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -29,5 +30,16 @@ theorem contMDiff_and_injective_mfderiv_of_eq_comp
     rw [← he.mfderivToContinuousLinearEquiv_coe (by simp : (∞ : ℕ∞ω) ≠ 0)]
     exact (he.mfderivToContinuousLinearEquiv (by simp : (∞ : ℕ∞ω) ≠ 0) (beta x)).injective
   exact hei.comp (hinj x)
+
+theorem isLocalDiffeomorph_one_of_top {E F H G M N : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
+    {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) : IsLocalDiffeomorph I J 1 f := by
+  intro x
+  obtain ⟨Φ, hx, hΦ⟩ := hf x
+  exact ⟨{ Φ with
+    contMDiffOn_toFun := Φ.contMDiffOn_toFun.of_le (by norm_num)
+    contMDiffOn_invFun := Φ.contMDiffOn_invFun.of_le (by norm_num) }, hx, hΦ⟩
 
 end DifferentialGeometry.Topology.Manifold

@@ -41,11 +41,6 @@ theorem preimage_subset_interior_of_relInterior {Y Z : Type*} [TopologicalSpace 
   rw [e.preimage_interior] at h2
   exact h2
 
-theorem isCompact_preimage_of_subset_range {Y Z : Type*} [TopologicalSpace Y]
-    [TopologicalSpace Z] {ι : Y → Z} (hι : IsEmbedding ι) {K : Set Z} (hK : IsCompact K)
-    (hKr : K ⊆ range ι) : IsCompact (ι ⁻¹' K) :=
-  hι.isInducing.isCompact_preimage' hK hKr
-
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -114,8 +109,8 @@ theorem exists_stageGeometry (dec : BoundaryDecompositionSourceBufferedFive C.to
       C₁ := ιc ⁻¹' (C.toChain.stageMap 0 '' dec.slim.remainder)
       edgeBaseOpen := if ιe ⁻¹' (C.toChain.stageMap 1 '' dec.slim.edgePiece) = ∅ then ⊥ else ⊤
       circleBaseOpen := ⊤
-      K₃_compact := isCompact_preimage_of_subset_range hs.emb dec.slim.isCompact_K₃ hK₃sub
-      D₃_compact := isCompact_preimage_of_subset_range hs.emb hD₃
+      K₃_compact := hs.emb.isInducing.isCompact_preimage' dec.slim.isCompact_K₃ hK₃sub
+      D₃_compact := hs.emb.isInducing.isCompact_preimage' hD₃
         (inter_subset_left.trans hK₃sub)
       D₃_eq := rfl
       K₃_req := hreq

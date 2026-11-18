@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.BufferedMapsAtScale
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Refl
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 
 @[expose] public section
@@ -21,20 +22,6 @@ open DifferentialGeometry.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem pullbackMetricOn_refl {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ N] [T2Space N] (g : SmoothRiemannianMetric I N)
-    (U : TopologicalSpace.Opens N) :
-    PartialDiffeomorph.pullbackMetricOn (DifferentialGeometry.PartialDiffeomorph.refl (I := I) N)
-      U (subset_univ _) g = g.restrictOpen U := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  refine (PartialDiffeomorph.pullbackMetricOn_inner
-    (DifferentialGeometry.PartialDiffeomorph.refl (I := I) N) U (subset_univ _) g x v w).trans ?_
-  change g.inner (x : N) (mfderiv I I (id : N → N) (x : N) v)
-    (mfderiv I I (id : N → N) (x : N) w) = _
-  rw [mfderiv_id]
-  rfl
-
 theorem identity_buffered_maps_at_scale {N : Type*} [MetricSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] (g : SmoothRiemannianMetric I N) (n : N) {R : ℝ} (hR : 0 < R) :
     ∃ hU : Nonempty (⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
@@ -46,7 +33,7 @@ theorem identity_buffered_maps_at_scale {N : Type*} [MetricSpace N] [ChartedSpac
     (fun r _ => ⟨0, fun _ => subset_univ _, fun C _ => by
       intro ε hε
       refine ⟨0, fun k _ => ?_⟩
-      simp only [pullbackMetricOn_refl]
+      simp only [DifferentialGeometry.PartialDiffeomorph.pullbackMetricOn_refl]
       rw [metricDerivNormSupOn_self]
       exact hε⟩) hR
   exact ⟨hU, hsrc i₀, hball⟩

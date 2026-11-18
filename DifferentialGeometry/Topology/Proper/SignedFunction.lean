@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UrysohnsLemma
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimBaseCuspEquation
+public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
 
 @[expose] public section
 
@@ -40,19 +40,19 @@ theorem exists_continuous_signed_function_of_proper {X : Set W} {f : W → H} {B
   have hNeg : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ R → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ y ∈ B, y ∈ V → X ∩ f ⁻¹' {y} ⊆ R := by
     intro y₀ hy₀ hfib
-    obtain ⟨V, hV, hyV, hVsub⟩ := Geometry.Collapse.exists_open_fibre_subset_of_proper hcont himg hproper hR hy₀
+    obtain ⟨V, hV, hyV, hVsub⟩ := exists_isOpen_fibre_subset_of_properOn hcont himg hproper hR hy₀
       hfib
     exact ⟨V, hV, hyV, fun y _ hy q hq => hVsub q hq.1 (by rw [show f q = y from hq.2]; exact hy)⟩
   have hPos : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ (R ∪ P)ᶜ → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ y ∈ B, y ∈ V → X ∩ f ⁻¹' {y} ⊆ (R ∪ P)ᶜ := by
     intro y₀ hy₀ hfib
-    obtain ⟨V, hV, hyV, hVsub⟩ := Geometry.Collapse.exists_open_fibre_subset_of_proper hcont himg hproper hRP'
+    obtain ⟨V, hV, hyV, hVsub⟩ := exists_isOpen_fibre_subset_of_properOn hcont himg hproper hRP'
       hy₀ hfib
     exact ⟨V, hV, hyV, fun y _ hy q hq => hVsub q hq.1 (by rw [show f q = y from hq.2]; exact hy)⟩
   have hPhi : ∀ y₀ ∈ B, X ∩ f ⁻¹' {y₀} ⊆ P → ∃ V : Set H, IsOpen V ∧ y₀ ∈ V ∧
       ∀ q ∈ X, f q ∈ V → q ∈ O := by
     intro y₀ hy₀ hfib
-    exact Geometry.Collapse.exists_open_fibre_subset_of_proper hcont himg hproper hO hy₀
+    exact exists_isOpen_fibre_subset_of_properOn hcont himg hproper hO hy₀
       (fun q hq => hPO ⟨hfib hq, hq.1⟩)
   have hexc1 : ∀ y ∈ B, X ∩ f ⁻¹' {y} ⊆ R → ¬ X ∩ f ⁻¹' {y} ⊆ P := by
     intro y hy h1 h2

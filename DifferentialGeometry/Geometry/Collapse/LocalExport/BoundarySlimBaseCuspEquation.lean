@@ -32,52 +32,6 @@ section Generic
 
 variable {X Y : Type*} [TopologicalSpace X]
 
-theorem exists_open_fibre_subset_of_proper [MetricSpace Y] {f : X → Y} {U : Set X}
-    {Bs : Set Y} (hcont : ContinuousOn f U) (himg : f '' U = Bs)
-    (hproper : ∀ Kc ⊆ Bs, IsCompact Kc → IsCompact (U ∩ f ⁻¹' Kc)) {N : Set X} (hN : IsOpen N)
-    {y₀ : Y} (hy₀ : y₀ ∈ Bs) (hfib : U ∩ f ⁻¹' {y₀} ⊆ N) :
-    ∃ O : Set Y, IsOpen O ∧ y₀ ∈ O ∧ ∀ q ∈ U, f q ∈ O → q ∈ N := by
-  have hmaps : ∀ q ∈ U, f q ∈ Bs := fun q hq => himg ▸ mem_image_of_mem f hq
-  let g : U → Bs := fun q => ⟨f q, hmaps q.1 q.2⟩
-  have hgc : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hcont).subtype_mk _
-  have hgp : IsProperMap g := by
-    refine isProperMap_iff_isCompact_preimage.mpr ⟨hgc, fun K hK => ?_⟩
-    have hK' : IsCompact (Subtype.val '' K) := hK.image continuous_subtype_val
-    have hc := hproper _ (Subtype.coe_image_subset _ _) hK'
-    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
-    convert hc using 1
-    ext q
-    constructor
-    · rintro ⟨q', hq', rfl⟩
-      exact ⟨q'.2, g q', hq', rfl⟩
-    · rintro ⟨hqU, z, hzK, hz⟩
-      refine ⟨⟨q, hqU⟩, ?_, rfl⟩
-      have : g ⟨q, hqU⟩ = z := Subtype.ext hz.symm
-      change g ⟨q, hqU⟩ ∈ K
-      rw [this]
-      exact hzK
-  have hN' : IsOpen {q : U | (q : X) ∈ N} := hN.preimage continuous_subtype_val
-  have hfib' : g ⁻¹' {⟨y₀, hy₀⟩} ⊆ {q : U | (q : X) ∈ N} := by
-    rintro ⟨q, hqU⟩ hq
-    exact hfib ⟨hqU, congrArg Subtype.val hq⟩
-  obtain ⟨Osub, hOsub, hyOsub, hOsubN⟩ :=
-    DifferentialGeometry.Topology.exists_isOpen_fibre_subset_of_isClosedMap
-      hgp.isClosedMap hN' hfib'
-  obtain ⟨O, hO, hOpre⟩ := isOpen_induced_iff.mp hOsub
-  refine ⟨O, hO, ?_, ?_⟩
-  · change (⟨y₀, hy₀⟩ : Bs) ∈ Subtype.val ⁻¹' O
-    rw [hOpre]
-    exact hyOsub
-  · intro q hqU hqO
-    have hqOsub : (⟨f q, hmaps q hqU⟩ : Bs) ∈ Osub := by
-      rw [← hOpre]
-      exact hqO
-    have hgq : g ⟨q, hqU⟩ = ⟨f q, hmaps q hqU⟩ := Subtype.ext rfl
-    exact hOsubN (by
-      change g ⟨q, hqU⟩ ∈ Osub
-      rw [hgq]
-      exact hqOsub)
-
 theorem relImage_iff_of_local_sublevel {f : X → Y} {U : Set X} {Bs : Set Y}
     (himg : f '' U = Bs) {A Cs M N : Set X} (hM : M = (interior (A ∪ Cs))ᶜ) (hN : IsOpen N)
     {F : X → ℝ} {φ : Y → ℝ} (hF : ContinuousOn F N) (hpb : ∀ q, φ (f q) = F q)
@@ -207,7 +161,7 @@ theorem slimBaseDomain_cuspEquation {Bs : Bases C.toChain}
   obtain ⟨near, -, hsm, -, hfront, hcore⟩ := C.cuspFnLink hrd hrd4 hrdc hprem hθ i
   have hsep := C.cuspFront_subset_sep hrd hrd4 hrdc hprem hθ i hfront hcore
   have hAcl := C.isClosed_removed_sep Z hrd hrd4 hrdc hprem hθ i
-  obtain ⟨O, hO, hy₀O, hOsub⟩ := exists_open_fibre_subset_of_proper
+  obtain ⟨O, hO, hy₀O, hOsub⟩ := DifferentialGeometry.Topology.exists_isOpen_fibre_subset_of_properOn
     (C.contMDiff_stageMap 2).continuous.continuousOn (Bs.image_eq 2) (Bs.proper 2)
     (near.isOpen.inter hAcl.isOpen_compl) hy₀ (fun q hq => hsep (hH ▸ hq))
   have hzero : cuspBaseCLM i y₀ = 0 := by

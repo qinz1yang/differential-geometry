@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Identity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
@@ -48,11 +49,6 @@ end Disk
 section Models
 
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
-
-theorem injective_fderiv_id {k : ℕ} (x : EuclideanSpace ℝ (Fin k)) :
-    Injective (fderiv ℝ (id : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k)) x) := by
-  rw [fderiv_id]
-  exact fun _ _ h => h
 
 theorem sphereCylinder_chart :
     SmoothProductChartAt ((𝓡 1).prod (𝓡 2)) (𝓡 2) (F := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0}) 1

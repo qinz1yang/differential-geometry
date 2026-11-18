@@ -95,46 +95,6 @@ theorem exists_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
 
 end Radial
 
-section Edge
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem edge_nearest_directions (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
-    (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
-    (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
-      |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
-    (hheight : ∀ x ∈ ball p (200 * Δ), 0 ≤ (Q x).snd)
-    (hcover : ∀ z : WithLp 2 (ℝ × ℝ), |z.fst| ≤ 100 * Δ → z.snd ∈ Icc 0 (100 * Δ) →
-      ∃ x ∈ ball p (200 * Δ), dist (Q x) z ≤ τ * Δ)
-    (hpA : p ∈ A)
-    (hborder : ∀ a ∈ A ∩ ball p (190 * Δ), (Q a).snd ≤ τ * Δ)
-    (hbordercover : ∀ t : ℝ, |t| ≤ 100 * Δ →
-      ∃ a ∈ A ∩ ball p (190 * Δ), dist (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)
-    (hκ : 0 ≤ κ) (hκΔ : κ * Δ ≤ 1 / 100)
-    (hsec : ∀ z ∈ ball p (1000 * Δ), SectionalBoundedBelowAt g z (-κ ^ 2)) :
-    (∀ x ∈ ball p (70 * Δ), |infDist x A - (Q x).snd| ≤ 2 * (τ * Δ)) ∧
-    ∀ x ∈ ball p (30 * Δ), Δ / 2 ≤ infDist x A → infDist x A ≤ 12 * Δ →
-      (∃ y ∈ ball p (70 * Δ), |dist x y - infDist x A| ≤ 4 * (τ * Δ) ∧
-        |infDist y A - 2 * infDist x A| ≤ 7 * (τ * Δ) ∧
-        ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm y x,
-          ∀ v ∈ minimizingDirectionsTo g hEnorm A x, g.inner x (v + w) (v + w) ≤ 200 * τ) ∧
-      (∀ v ∈ minimizingDirectionsTo g hEnorm A x, ∀ v' ∈ minimizingDirectionsTo g hEnorm A x,
-        Real.sqrt (g.inner x (v - v') (v - v')) ≤ 2 * Real.sqrt (200 * τ)) ∧
-      2 * Real.sqrt (200 * τ) < 30 * Real.sqrt τ :=
-  ⟨fun _ hx => coarseBorder_abs_infDist_sub_height_le hΔ (by linarith) hQp hdist hheight hpA hborder
-      hbordercover hx,
-    fun _ hx hlo hhi => coarseBorder_nearest_directions g hEnorm hΔ hτ hτsmall hQp hdist hheight
-      hcover hpA hborder hbordercover hκ hκΔ hsec hx hlo hhi⟩
-
-end Edge
-
 theorem circle_tolerance_precedes_noncollapse :
     ∃ a₂ : ℝ, 0 < a₂ ∧ a₂ < 1 / 10 ∧
       (∀ (Z : Type u) [MetricSpace Z] (z : Z)

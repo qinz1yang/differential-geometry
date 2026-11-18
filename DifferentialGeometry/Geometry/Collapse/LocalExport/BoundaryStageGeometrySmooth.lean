@@ -98,8 +98,8 @@ theorem exists_stageGeometry_with_smooth_edgeMap (dec : BoundaryDecompositionSou
       C₁ := ιc ⁻¹' (C.toChain.stageMap 0 '' dec.slim.remainder)
       edgeBaseOpen := if ιe ⁻¹' (C.toChain.stageMap 1 '' dec.slim.edgePiece) = ∅ then ⊥ else ⊤
       circleBaseOpen := ⊤
-      K₃_compact := isCompact_preimage_of_subset_range hs.emb dec.slim.isCompact_K₃ hK₃sub
-      D₃_compact := isCompact_preimage_of_subset_range hs.emb hD₃
+      K₃_compact := hs.emb.isInducing.isCompact_preimage' dec.slim.isCompact_K₃ hK₃sub
+      D₃_compact := hs.emb.isInducing.isCompact_preimage' hD₃
         (inter_subset_left.trans hK₃sub)
       D₃_eq := rfl
       K₃_req := hreq
