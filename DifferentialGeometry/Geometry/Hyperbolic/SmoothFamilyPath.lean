@@ -63,7 +63,6 @@ theorem eseg_path (H : FiniteVolumeHyperbolicModel.{u}) (E : ℝ × H.Carrier �
     change H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => u (φ r)) s (timeVector s))
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => u (φ r)) s (timeVector s)) ≤ _
     rw [h]
-    change H.metric.inner _ ((μ₂ - μ₁) • _) ((μ₂ - μ₁) • _) ≤ _
     simp only [map_smul, smul_apply, smul_eq_mul]
     have hn := metric_inner_self_nonneg H.metric (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s)))
     calc (μ₂ - μ₁) * ((μ₂ - μ₁) * H.metric.inner (u (φ s)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) u (φ s) (timeVector (φ s)))
