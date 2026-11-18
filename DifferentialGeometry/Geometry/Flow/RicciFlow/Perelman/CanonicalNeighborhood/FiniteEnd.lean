@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.LocallyFinite
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompletionRadialNets
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndCurvatureDistance
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarDistance
 public import DifferentialGeometry.Geometry.Neck.NeckEndDirections
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckLocallyFinite
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction

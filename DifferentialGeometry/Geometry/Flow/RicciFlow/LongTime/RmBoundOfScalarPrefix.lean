@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureNormFromScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 
 @[expose] public section

@@ -5,7 +5,11 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.SpatialOverlap

@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
-public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-public import DifferentialGeometry.Geometry.Metric.Approximation.SmallFactorExclusion

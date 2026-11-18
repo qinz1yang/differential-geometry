@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartCurvatureRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Evolution.Scalar.InitialTime
 

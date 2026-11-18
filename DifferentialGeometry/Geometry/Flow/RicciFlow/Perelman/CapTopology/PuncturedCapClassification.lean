@@ -1,7 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CapCoreCapping
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapCover
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
+public import DifferentialGeometry.Topology.Manifold.BallCharts.Frontier
 
 @[expose] public section
 

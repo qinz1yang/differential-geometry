@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedExtensionTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformTimeJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformCovariantTensorNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTensorNorm
 
 @[expose] public section
 

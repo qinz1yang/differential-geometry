@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardMixedJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardUniformJets
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section

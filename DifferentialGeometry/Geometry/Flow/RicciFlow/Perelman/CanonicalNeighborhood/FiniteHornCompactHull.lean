@@ -1,4 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornDeepMinimizers
-public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar

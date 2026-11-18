@@ -12,7 +12,10 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.IntegralFunctiona
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.GlobalizedMetricConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyNaturality
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 
 @[expose] public section
 

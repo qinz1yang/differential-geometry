@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
+public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
+public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Metric.L2Product

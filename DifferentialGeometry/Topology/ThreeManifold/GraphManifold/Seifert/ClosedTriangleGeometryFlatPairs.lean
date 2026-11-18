@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeVertices
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatReduce
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSurj

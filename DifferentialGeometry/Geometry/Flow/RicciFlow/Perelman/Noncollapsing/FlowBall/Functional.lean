@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.PositiveApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Cutoff.Functional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Scale.Collapse
 public import DifferentialGeometry.Analysis.Sobolev.Energy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate

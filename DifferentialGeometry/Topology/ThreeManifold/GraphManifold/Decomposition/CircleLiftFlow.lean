@@ -1,3 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Manifold.BoundaryCircleFlow

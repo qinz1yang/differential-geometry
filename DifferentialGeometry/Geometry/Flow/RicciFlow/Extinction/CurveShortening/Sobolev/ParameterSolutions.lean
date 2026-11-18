@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.Immersion
+public import DifferentialGeometry.Analysis.Sobolev.CompactLoopEmbedding
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CurveRepresentation
 public import DifferentialGeometry.Geometry.Metric.Family.TimeShift
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients

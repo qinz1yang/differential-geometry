@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
-public import DifferentialGeometry.Analysis.Calculus.MeanValue.PathLength
 
 @[expose] public section
 

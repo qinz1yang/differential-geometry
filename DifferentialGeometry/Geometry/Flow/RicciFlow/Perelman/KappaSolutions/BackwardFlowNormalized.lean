@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowRigidity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNonflat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMassRigidity
 

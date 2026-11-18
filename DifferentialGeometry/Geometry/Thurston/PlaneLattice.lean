@@ -1,6 +1,0 @@
-module
-
-public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
-public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
-public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckLattice
-public import DifferentialGeometry.Geometry.Thurston.PlaneDeck

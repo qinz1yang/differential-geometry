@@ -1,7 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.FaceFunctions
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesKernel
+public import DifferentialGeometry.Analysis.Calculus.SupportedMultiplication
+public import DifferentialGeometry.Analysis.FiniteSum.WeightedSum
+public import DifferentialGeometry.Topology.Manifold.Corner.DefiningFunctions
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+public import DifferentialGeometry.Topology.Manifold.Corner
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesSign
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv

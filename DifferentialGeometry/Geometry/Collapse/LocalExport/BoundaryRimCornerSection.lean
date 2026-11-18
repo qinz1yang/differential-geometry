@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSection
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Topology.Manifold.LocalSection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInterior
 
 @[expose] public section

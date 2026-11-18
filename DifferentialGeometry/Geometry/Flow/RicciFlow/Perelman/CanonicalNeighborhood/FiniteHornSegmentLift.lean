@@ -1,7 +1,15 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornAnnulusCompactness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRayUniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.MetricSegmentRegularity
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadial
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRayRegularity
+public import DifferentialGeometry.Geometry.Geodesic.Completion
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 
 @[expose] public section

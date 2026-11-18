@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientVolumeRatioInvariant
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedAVR
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FiniteAscrPositiveAvr
+public import DifferentialGeometry.Geometry.Curvature.AsymptoticScalarCurvature
+public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerAvr
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl

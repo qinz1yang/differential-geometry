@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section

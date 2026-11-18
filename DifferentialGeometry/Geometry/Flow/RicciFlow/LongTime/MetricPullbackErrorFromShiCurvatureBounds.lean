@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetsU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section

@@ -78,4 +78,3 @@ theorem is_smooth_embedding_homeomorph_circle :
   exact (_root_.isSmoothEmbedding_coe_sphere (E := ℂ) (n := 1)).comp hc (by simp)
 
 end DifferentialGeometry.Topology
-

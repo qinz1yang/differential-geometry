@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 public import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.Immersion
+public import DifferentialGeometry.Analysis.Sobolev.CompactLoopEmbedding
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousLinearMap
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients

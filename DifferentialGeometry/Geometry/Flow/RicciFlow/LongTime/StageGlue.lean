@@ -1,6 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrLocalPull
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity

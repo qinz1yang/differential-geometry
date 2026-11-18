@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
-public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 

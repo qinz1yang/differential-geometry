@@ -2,7 +2,13 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckNormalization

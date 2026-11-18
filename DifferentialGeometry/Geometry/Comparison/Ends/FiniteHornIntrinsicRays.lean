@@ -229,4 +229,3 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_intrinsic_en
   exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_completion_segment g H x f hf0 hf1 hfK hfDist
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-

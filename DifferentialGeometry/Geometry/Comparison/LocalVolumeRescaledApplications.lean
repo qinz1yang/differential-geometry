@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCorollaries
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

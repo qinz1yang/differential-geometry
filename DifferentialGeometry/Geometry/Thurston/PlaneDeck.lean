@@ -1,4 +1,0 @@
-module
-
-public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
-public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction

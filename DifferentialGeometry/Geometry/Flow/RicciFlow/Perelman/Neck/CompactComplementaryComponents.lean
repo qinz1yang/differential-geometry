@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
 
 @[expose] public section

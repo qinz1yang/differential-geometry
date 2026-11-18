@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.SlotPermutations
+public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.CoefficientFields
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness

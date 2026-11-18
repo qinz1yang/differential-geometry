@@ -1,7 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBarrierComponents
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.DisjointBarrierRegion
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Neck.SpatialBarrierCollar
+public import DifferentialGeometry.Geometry.Neck.FiniteDisjointBarriers
+public import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
+public import DifferentialGeometry.Topology.Connected.CompactComponentUnion
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.FiniteCollarFrontier
 public import DifferentialGeometry.Geometry.Neck.DisjointBarrierRegion
 public import DifferentialGeometry.Geometry.Neck.SpatialComponentCollar
 public import DifferentialGeometry.Geometry.Neck.BoundaryAtlas

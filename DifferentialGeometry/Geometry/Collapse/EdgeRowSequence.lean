@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
+public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure

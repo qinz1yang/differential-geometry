@@ -1,6 +1,0 @@
-module
-
-public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
-public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
-public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction

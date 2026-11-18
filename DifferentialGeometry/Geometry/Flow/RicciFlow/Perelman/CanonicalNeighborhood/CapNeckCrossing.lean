@@ -2,7 +2,13 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
+public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.FrontierGraphAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport

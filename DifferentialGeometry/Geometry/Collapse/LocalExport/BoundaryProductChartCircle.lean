@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartRecord
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
+public import DifferentialGeometry.Topology.Manifold.BaseChart
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+public import DifferentialGeometry.Topology.Manifold.ProductChart
 public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 

@@ -2,9 +2,16 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
+public import DifferentialGeometry.Topology.Connected.BoundaryCollarComponent
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding

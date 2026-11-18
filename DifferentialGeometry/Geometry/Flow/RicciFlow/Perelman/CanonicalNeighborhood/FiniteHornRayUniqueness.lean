@@ -1,5 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRayRegularity
-public import DifferentialGeometry.Geometry.Geodesic.Completion
-public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRayRegularity

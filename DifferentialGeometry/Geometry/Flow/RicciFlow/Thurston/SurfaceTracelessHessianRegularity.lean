@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.FamilyRegularity
-public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
+public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.SurfaceCommutator
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.Hessian
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.IteratedCovariantCalculus
 public import DifferentialGeometry.Geometry.Operator.TracelessHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic

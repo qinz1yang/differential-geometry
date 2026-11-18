@@ -3,8 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardFlowNormalized
-public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNaturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass

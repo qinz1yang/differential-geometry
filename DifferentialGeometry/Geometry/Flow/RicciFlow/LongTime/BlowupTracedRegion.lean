@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallTraceDistanceBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannCurvatureBoundFromSectional
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceEstimate

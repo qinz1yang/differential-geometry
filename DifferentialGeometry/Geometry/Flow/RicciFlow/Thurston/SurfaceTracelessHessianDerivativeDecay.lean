@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.MetricFamilyTimeShift
+public import DifferentialGeometry.Analysis.Parabolic.PowerDecay
+public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciTimeCorrection

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
-public import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckMetric
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 import all Mathlib.Algebra.Group.Basic

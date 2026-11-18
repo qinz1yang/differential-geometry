@@ -3,7 +3,11 @@ module
 public import DifferentialGeometry.Analysis.Calculus.JetBound
 public import DifferentialGeometry.Geometry.Metric.Pullback.PullbackModel
 public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationIter
@@ -36,7 +40,7 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.DedekindDomain.Basic
-import all Mathlib.RingTheory.RegularLocalRing.Defs
+public import all Mathlib.RingTheory.RegularLocalRing.Defs
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.Tactic.NormNum.Basic

@@ -1,6 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
+public import DifferentialGeometry.Geometry.Metric.Approximation.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
+public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

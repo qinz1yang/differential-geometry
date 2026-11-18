@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NormStabilityRadiusBound
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
 public import DifferentialGeometry.Geometry.MinimalSurface.PlanarStabilityForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 

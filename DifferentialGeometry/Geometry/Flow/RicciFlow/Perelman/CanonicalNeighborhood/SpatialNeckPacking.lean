@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-public import DifferentialGeometry.Geometry.Neck.CollarMetricControl
-public import DifferentialGeometry.Geometry.Metric.Distance.Topology
-public import DifferentialGeometry.Geometry.Neck.Spatial
-public import DifferentialGeometry.Geometry.Metric.Collar.CollarMetricControl
-public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts

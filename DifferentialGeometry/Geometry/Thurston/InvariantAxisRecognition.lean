@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
 public import DifferentialGeometry.Geometry.Exponential.Flat.InvariantAxisCoordinate
 public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneFibre
-public import DifferentialGeometry.Geometry.Thurston.PlaneLattice
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
+public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckLattice
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations

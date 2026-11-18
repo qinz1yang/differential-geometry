@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.AncientHalfLine
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Topology.Order.Dense
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Ancient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.WindowEstimatesTransfer
 

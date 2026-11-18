@@ -2,7 +2,8 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalModelChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapDomain
+public import DifferentialGeometry.Geometry.Neck.CompactDomain
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 
 @[expose] public section
 

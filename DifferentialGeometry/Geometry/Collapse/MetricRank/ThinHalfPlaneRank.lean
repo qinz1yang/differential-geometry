@@ -1,3 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Metric.Approximation.ThinHalfPlaneRank
