@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompletionRadia
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndCurvatureDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndDirections
+public import DifferentialGeometry.Geometry.Neck.NeckEndDirections
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckLocallyFinite
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSequence

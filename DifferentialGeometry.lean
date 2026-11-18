@@ -21830,6 +21830,7 @@ public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Neck.NeckBoundaryChord
 public import DifferentialGeometry.Geometry.Neck.NeckBufferSigmaCompact
 public import DifferentialGeometry.Geometry.Neck.NeckCurvatureNorm
+public import DifferentialGeometry.Geometry.Neck.NeckEndDirections
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.NeckRecenter
 public import DifferentialGeometry.Geometry.Neck.NeckRecenteringFields
