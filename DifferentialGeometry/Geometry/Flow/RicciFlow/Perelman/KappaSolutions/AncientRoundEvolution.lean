@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
+public import DifferentialGeometry.Analysis.ODE.Comparison
 public import DifferentialGeometry.Analysis.ODE.Linear.Reciprocal
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Analysis.ODE.Riccati
@@ -34,29 +35,6 @@ private theorem ancient_eq_terminal_of_deriv_zero {f : ℝ → ℝ}
   have ha := antitoneOn_of_deriv_nonpos (convex_Iic 0) hcont hdiff
     (fun s hs => by rw [hzero s hs])
   exact le_antisymm (hm ht (by simp) ht) (ha ht (by simp) ht)
-
-theorem ancient_positive_quadratic_ode_profile {f : ℝ → ℝ}
-    (hcont : ContinuousOn f (Iic 0)) (hpos : ∀ t ≤ 0, 0 < f t)
-    (hderiv : ∀ s < 0, HasDerivAt f ((2 / 3) * f s ^ 2) s) :
-    let T := 3 / (2 * f 0)
-    0 < T ∧ ∀ t ≤ 0, f t = 3 / (2 * (T - t)) := by
-  have hf0 : 0 < f 0 := hpos 0 le_rfl
-  have hT : 0 < 3 / (2 * f 0) := by positivity
-  refine ⟨hT, ?_⟩
-  intro t ht
-  have hgen := DifferentialGeometry.Analysis.ODE.eq_div_one_sub_mul_of_hasDerivAt_mul_sq
-    hcont hpos hderiv t ht
-  have htden : 0 < 1 - (2 / 3) * f 0 * t := by
-    have : (2 / 3) * f 0 * t ≤ 0 := by
-      nlinarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 2 / 3) hf0.le, ht]
-    linarith
-  have hTden : 0 < 2 * (3 / (2 * f 0) - t) := by
-    have : 0 < 3 / (2 * f 0) - t := by
-      have hposT : 0 < 3 / (2 * f 0) := hT
-      linarith
-    nlinarith
-  rw [hgen]
-  field_simp [htden.ne', hTden.ne']
 
 private theorem ancient_continuousOn_timeSlice {P : Type*} [TopologicalSpace P]
     {f : ℝ → P → ℝ}
@@ -124,7 +102,7 @@ theorem ancient_einstein3_scalar_profile
     0 < T ∧ ∀ t ≤ 0, ∀ x : M, S.scalar t x = 3 / (2 * (T - t)) := by
   have hcont : ContinuousOn (fun t => S.scalar t x₀) (Iic 0) :=
     ancient_continuousOn_timeSlice hS.scalarCont x₀
-  obtain ⟨hT, hprofile⟩ := ancient_positive_quadratic_ode_profile hcont
+  obtain ⟨hT, hprofile⟩ := DifferentialGeometry.Analysis.ODE.ancient_positive_quadratic_ode_profile hcont
     (fun t ht => hpositive t ht x₀)
     (fun t ht => ancient_einstein3_scalar_hasDerivAt S hS hdim ht
       (hconstant t ht.le) (hEin t ht.le) x₀)

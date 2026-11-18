@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -55,10 +56,10 @@ theorem compactSpace_connectedSpace_zeroLevel_of_splitting [CompactSpace W]
     (hencl : ∀ y ∈ S, η y = 0 → ∃ x, |(Φ x).fst| ≤ b ∧ J x = y) :
     CompactSpace {y // y ∈ S ∧ η y = 0} ∧
       (ConnectedSpace {x : N // (Φ x).fst = 0} → ConnectedSpace {y // y ∈ S ∧ η y = 0}) := by
-  obtain ⟨h⟩ := nonempty_homeomorph_zeroLevel_of_splitting G hr hnorm Φ hℓ V hVdir J hc hcb hJ
+  obtain ⟨h⟩ := DifferentialGeometry.Geometry.nonempty_homeomorph_zeroLevel_of_splitting G hr hnorm Φ hℓ V hVdir J hc hcb hJ
     hJinj hη hfd hpos hval hS hencl
   have : CompactSpace {x : N // (Φ x).fst = 0} :=
-    isCompact_iff_compactSpace.mp (isCompact_splitting_zeroFactor Φ)
+    isCompact_iff_compactSpace.mp (DifferentialGeometry.Geometry.isCompact_splitting_zeroSlice Φ)
   exact ⟨h.symm.compactSpace, h.connectedSpace_iff.mpr⟩
 
 end DifferentialGeometry.Geometry.Collapse

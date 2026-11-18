@@ -169,7 +169,7 @@ theorem eventually_nonempty_homeomorph_zeroLevel_slimChart [CompactSpace W]
   have hJ : ContinuousOn (j i : N → M i) Cyl :=
     ((j i).contMDiffOn_toFun.continuousOn).mono hsrc
   have hJinj : InjOn (j i : N → M i) Cyl := (j i).toPartialEquiv.injOn.mono hsrc
-  refine nonempty_homeomorph_zeroLevel_of_splitting (r := r) G hr hGnorm Φ hℓ V hVdir
+  refine DifferentialGeometry.Geometry.nonempty_homeomorph_zeroLevel_of_splitting (r := r) G hr hGnorm Φ hℓ V hVdir
     (j i : N → M i) (b := b) (c := Δ / 50) (by positivity)
     (by nlinarith only [hΔ0, hLdef, hbdef]) hJ hJinj
     (c i).lipschitz.continuous (fun x hx => ?_) (fun x hx => ?_) (fun x hx => ?_)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
@@ -186,7 +187,7 @@ theorem eventually_edgeSourceSlab_core_section
         ⟨by linarith only [hs.1, hΔ0], by linarith only [hs.2, hΔ0]⟩
       have hr0 : ((k + 2 : ℕ) : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
       exact (hsm _ hs').comp (γ s) ((j i).mdifferentiableAt hr0 (hsrc hs'))
-    exact strictMonoOn_comp_splitting_line G hr2 hGnorm e hℓ V hVdir (f := fun y => f i (j i y))
+    exact DifferentialGeometry.Geometry.strictMonoOn_comp_splitting_line G hr2 hGnorm e hℓ V hVdir (f := fun y => f i (j i y))
       w₀ hjd (fun s hs => by
         have := hp (γ s) (hγC s
           ⟨by linarith only [hs.1, hΔ0], by linarith only [hs.2, hΔ0]⟩)

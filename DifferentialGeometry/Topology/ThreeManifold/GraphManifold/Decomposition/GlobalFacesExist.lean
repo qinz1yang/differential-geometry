@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.FaceFunctions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesKernel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
@@ -38,7 +39,7 @@ theorem exists_globalFaceFunctions (Rw : Rows W E) :
     (hsrc e c hc)
   have hcen := Rw.labelledTubes.chart_center
   obtain ⟨base, fn, hKb, hsm, hzr, hbase, hface, hdepth, hind, hdouble, hcan⟩ :=
-    exists_globalFaceFunctions_kernel (M := Rw.circle.Base) (K := Rw.circle.cbase)
+    DifferentialGeometry.Geometry.Boundary.DefiningFunction.exists_globalFaceFunctions_kernel (M := Rw.circle.Base) (K := Rw.circle.cbase)
       Rw.circle.cbase_compact (fun f => Rw.baseTrace f)
       (fun f => (Rw.isCompact_baseTrace f).isClosed) (fun f c hc => hc.1)
       (fun c hcK hcB => by

@@ -212,4 +212,27 @@ theorem hasDerivAt_comp_splitting_line
   simp only [neg_add_cancel_right] at h
   exact h
 
+
+theorem strictMonoOn_comp_splitting_line
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
+    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {ℓ : ℝ} (hℓ : 0 < ℓ) (V : ∀ x : N, TangentSpace I x)
+    (hVdir : ∀ x, G.finiteMinimizingDirectionsTo
+      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x = {V x})
+    {f : N → ℝ} (w₀ : W) {b : ℝ}
+    (hf : ∀ s ∈ Icc (-b) b, MDifferentiableAt I 𝓘(ℝ, ℝ) f (Φ.symm (toLp 2 (s, w₀))))
+    (hpos : ∀ s ∈ Icc (-b) b,
+      0 < mvfderiv I f (Φ.symm (toLp 2 (s, w₀))) (V (Φ.symm (toLp 2 (s, w₀))))) :
+    StrictMonoOn (fun s => f (Φ.symm (toLp 2 (s, w₀)))) (Icc (-b) b) := by
+  have hder : ∀ s ∈ Icc (-b) b, HasDerivAt (fun s => f (Φ.symm (toLp 2 (s, w₀))))
+      (mvfderiv I f (Φ.symm (toLp 2 (s, w₀))) (V (Φ.symm (toLp 2 (s, w₀))))) s :=
+    fun s hs => DifferentialGeometry.Geometry.hasDerivAt_comp_splitting_line G hr hnorm Φ hℓ V hVdir w₀ s (hf s hs)
+  apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
+  · exact fun s hs => (hder s hs).continuousAt.continuousWithinAt
+  · intro s hs
+    rw [interior_Icc] at hs
+    rw [(hder s (Ioo_subset_Icc_self hs)).deriv]
+    exact hpos s (Ioo_subset_Icc_self hs)
+
 end DifferentialGeometry.Geometry

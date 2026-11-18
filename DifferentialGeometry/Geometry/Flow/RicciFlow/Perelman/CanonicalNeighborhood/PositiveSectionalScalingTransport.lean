@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalAlternativeTransport
+public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -51,7 +52,7 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric_roun
   (secLower_scaleMetric_iff ha (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
     Set.univ).mpr (by
       rw [inv_mul_cancel₀ ha.ne']
-      exact Neck.secLower_roundMetricSphereThree)
+      exact DifferentialGeometry.Geometry.Neck.secLower_roundMetricSphereThree)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

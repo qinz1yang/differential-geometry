@@ -94,7 +94,7 @@ theorem strictMonoOn_coord_line (hK : 4 ≤ K) (hΔ : 0 < Δ) (w : P.W) :
       (Icc (-(95 / 100 * (10 ^ 6 * Δ))) (95 / 100 * (10 ^ 6 * Δ))) := by
   have hr : (2 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by exact_mod_cast (show 2 ≤ K - 2 by omega)
   have hℓ : (0 : ℝ) < 2 * (10 ^ 6 * Δ) := by positivity
-  refine strictMonoOn_comp_splitting_line P.G hr P.enorm P.e hℓ P.V P.vertical
+  refine DifferentialGeometry.Geometry.strictMonoOn_comp_splitting_line P.G hr P.enorm P.e hℓ P.V P.vertical
     (f := fun y => c.coord (P.j y)) w (fun s hs => P.mdifferentiableAt_coord_comp (by omega) ?_)
     (fun s hs => ?_)
   · rw [fst_apply_symm_toLp]; exact abs_le.mpr hs

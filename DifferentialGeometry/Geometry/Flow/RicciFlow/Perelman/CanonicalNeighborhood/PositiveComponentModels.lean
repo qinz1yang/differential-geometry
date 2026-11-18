@@ -70,22 +70,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem curvatureFormat_eq_vec4 {x : M} (v w : TangentSpace ThreeSpaceModel x) :
-    (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
-  funext i
-  fin_cases i <;> simp [vec4]
-
-theorem secLower_roundMetricSphereThree :
-    SecLower (M := Sphere 3)
-      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) 1 Set.univ := by
-  intro x _ v w
-  rw [one_mul, curvatureFormat_eq_vec4 v w,
-    ← metricRm04StandardAt_apply (I := 𝓡 3) (M := Sphere 3)
-      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) x v w w v,
-    roundMetric_sec_value (E := EuclideanSpace ℝ (Fin 4)) (n := 3) x v w]
-  exact le_of_eq (by ring)
-
 def hasPositiveSecLowerBound (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) : Prop :=
   ∃ c : ℝ, 0 < c ∧ SecLower g c U
 
@@ -127,11 +111,6 @@ noncomputable def positiveComponentOfRoundSphereQuotient
     ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph
       (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
-theorem nonempty_positiveComponent_sphereThree :
-    Nonempty (PositiveComponent (M := Sphere 3) Set.univ) :=
-  ⟨positiveComponentOfDiffeomorphSphereThree
-    (Diffeomorph.refl (𝓡 3) (Sphere 3) ∞)⟩
-
 theorem nonempty_positiveComponent_realProjectiveThree :
     Nonempty (PositiveComponent (M := RealProjectiveThreeSpace) Set.univ) :=
   ⟨positiveComponentOfDiffeomorphProjective RealProjectiveThreeSpace
@@ -148,12 +127,6 @@ theorem nonempty_positiveComponent_of_sphericalSpaceFormQuotientModel
     (P : SphericalSpaceFormQuotientModel ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
     Nonempty (PositiveComponent (M := M) Set.univ) :=
   ⟨positiveComponentOfRoundSphereQuotient P.quotient P.equiv.symm⟩
-
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
-    (hP : Nonempty (PositiveComponent (M := M) Set.univ)) :
-    Nonempty (PositiveComponent (M := M) U) :=
-  h ▸ hP
 
 omit [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
