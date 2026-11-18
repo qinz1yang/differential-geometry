@@ -31795,3 +31795,9 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicMappingTheory
+public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.RectifiableAreaFormula
+public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.EilenbergInequality
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFederer
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ChartTangentDifferential
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ConeTrichotomy
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
