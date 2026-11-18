@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingTerms
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ZeroPerturbation
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformPathBounds
 
 @[expose] public section
 

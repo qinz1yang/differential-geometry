@@ -62,6 +62,15 @@ omit [BoundarylessManifold I M] in
   unfold rawTensorConnLapSmooth
   exact tensorConnLaplacian_of_contMDiff_toFun (I := I) g r s T _ x
 
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+theorem rawTensorConnLapSmooth_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    rawTensorConnLapSmooth (I := I) g r s (0 : SmoothCcTensor g r s) = 0 := by
+  exact tensorConnLaplacian_of_contMDiff_zero (I := I) g r s
+    (rawTensorConnLap_contMDiff (I := I) g r s
+      (fun z : M => (0 : SmoothCcTensor g r s).toSection z)
+      (0 : SmoothCcTensor g r s).toSection.contMDiff_toFun)
+
 noncomputable def rawTensorConnLapIter
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ℕ → SmoothCcTensor g r s → SmoothCcTensor g r s

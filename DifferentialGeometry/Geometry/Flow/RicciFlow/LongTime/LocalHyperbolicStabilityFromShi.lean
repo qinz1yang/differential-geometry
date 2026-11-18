@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorWindowFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorFromShiCurvatureBounds
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
 @[expose] public section
 
@@ -133,7 +134,9 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
         (stages ⟨t, ht0.le, hth⟩ ⟨hat.le, by linarith⟩).2 (φ p)) (f p) :=
     fun p hp => hheq ⟨t, ht0.le, hth⟩ ⟨hat.le, by linarith⟩ rfl p hp
   have hinjf : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) :=
-    fun y hy => injective_mfderiv_of_embedding H f U hsm hemb y (hU hy)
+    fun y hy =>
+      DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_open_embedding
+        (I := 𝓡 3) (J := 𝓡 3) f U hsm hemb y (hU hy)
   have hfinj : Set.InjOn f (W : Set H.Carrier) := by
     intro p hp q hq hpq
     have := hemb.isEmbedding.injective (a₁ := (⟨p, hU hp⟩ : U)) (a₂ := ⟨q, hU hq⟩) hpq

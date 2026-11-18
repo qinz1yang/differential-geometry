@@ -47,27 +47,6 @@ theorem mfderiv_survivorMap_injective (H : ObservedHistory.{u})
   (H.backwardSurvivorMap_isSmoothEmbedding first last hle j hj hl).isImmersion.mfderiv_injective
     (by decide) x
 
-theorem mfderiv_injective_of_subtype {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
-    (D : TopologicalSpace.Opens M) (f : M → N) (y : D)
-    (hf : MDifferentiableAt (𝓡 3) (𝓡 3) f y.1)
-    (h : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x : D => f x.1) y)) :
-    Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y.1) := by
-  have hv := (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := 𝓡 3) D) y
-  let e := hv.mfderivToContinuousLinearEquiv (by decide)
-  have hcomp : mfderiv (𝓡 3) (𝓡 3) (fun x : D => f x.1) y =
-      (mfderiv (𝓡 3) (𝓡 3) f y.1).comp (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : D → M) y) :=
-    mfderiv_comp y hf (hv.mdifferentiableAt (by decide))
-  intro v1 v2 hv12
-  have h1 : (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : D → M) y) (e.symm v1) = v1 := e.apply_symm_apply v1
-  have h2 : (mfderiv (𝓡 3) (𝓡 3) (Subtype.val : D → M) y) (e.symm v2) = v2 := e.apply_symm_apply v2
-  have := h (a₁ := e.symm v1) (a₂ := e.symm v2) (by
-    rw [hcomp]
-    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply]
-    rw [h1, h2]; exact hv12)
-  rw [← h1, ← h2, this]
-
 theorem mfderiv_injective_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     (f : X → A.Carrier) (x : X) :

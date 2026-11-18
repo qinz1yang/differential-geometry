@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorBoundaryDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
 @[expose] public section
 
@@ -66,7 +67,8 @@ theorem sliceFacts {L : LateCutFamily F K slices}
     have hmap : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (cores.map i τ hτ') x :=
       (cores.smooth i τ hτ').contMDiffAt ((cores.domain i τ).isOpen.mem_nhds hdx)
     have hinjmap : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (cores.map i τ hτ') x) :=
-      mfderiv_injective_of_subtype (cores.domain i τ) _ ⟨x, hdx⟩
+      DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_subtype
+        (I := 𝓡 3) (J := 𝓡 3) (cores.domain i τ) _ ⟨x, hdx⟩
         (hmap.mdifferentiableAt (by simp))
         ((cores.embedding i τ hτ').isImmersion.mfderiv_injective (by decide) ⟨x, hdx⟩)
     have h2 := (mfderiv_injective_carrierHomeo (hueq τ hτ) (cores.map i τ hτ') x).mpr hinjmap

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
 public import DifferentialGeometry.Topology.Manifold.IsotopyTransport
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 
 @[expose] public section
 
@@ -59,7 +60,8 @@ theorem exists_window_isotopy (cores : PersistentHyperbolicCores F K) (N : ℕ)
     have hmap : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (cores.map i t hts) x :=
       (cores.smooth i t hts).contMDiffAt ((cores.domain i t).isOpen.mem_nhds hdx)
     have hinjmap : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (cores.map i t hts) x) :=
-      mfderiv_injective_of_subtype (cores.domain i t) _ ⟨x, hdx⟩
+      DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_subtype
+        (I := 𝓡 3) (J := 𝓡 3) (cores.domain i t) _ ⟨x, hdx⟩
         (hmap.mdifferentiableAt (by simp))
         ((cores.embedding i t hts).isImmersion.mfderiv_injective (by decide) ⟨x, hdx⟩)
     have hev : (fun y => windowEmbed F.observation N Fs Ls hFL J hJh hst t ht (z i (t, y)))

@@ -4,6 +4,9 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumeComparison
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformPathBounds
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 
 @[expose] public section
@@ -40,25 +43,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem volReal_cross_le (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ) :
-    (riemannianVolumeMeasure (I := I) (M := M) g₀).real Set.univ ≤
-      Real.sqrt (Λ ^ Module.finrank ℝ E) *
-        (riemannianVolumeMeasure (I := I) (M := M) gBase).real Set.univ := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) gBase) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) gBase
-  have hmeas :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.riemannianVolumeMeasure_apply_le_of_inner_le_on
-      (I := I) (M := M) gBase g₀ (A := Set.univ) MeasurableSet.univ
-      (Q := Λ) (zero_lt_one.trans_le hEq.1) (fun x _ v => (hEq.2 x (Set.mem_univ x) v).2)
-  have hne : ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) *
-      (riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)
-  have htoReal := ENNReal.toReal_mono hne hmeas
-  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at htoReal
-  exact htoReal
-
 omit [CompactSpace M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -70,14 +54,6 @@ theorem realizeMetric_zero (g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ :
   rw [tensorSectionRealizeMetric_inner, ccTensorBilinSymm_apply,
     ccTensorBilin_zero, ccTensorBilin_zero]
   ring
-
-omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem rawTensorConnLapSmooth_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    rawTensorConnLapSmooth (I := I) g r s (0 : SmoothCcTensor g r s) = 0 := by
-  have h := rawTensorConnLapSmooth_sub (I := I) (M := M) g r s
-    (0 : SmoothCcTensor g r s) (0 : SmoothCcTensor g r s)
-  rwa [sub_self, sub_self] at h
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckRem_zero (g₀ g_bg : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : δ < 1)
@@ -100,22 +76,6 @@ theorem deTurckRem_zero (g₀ g_bg : SmoothRiemannianMetric I M) {δ : ℝ} (hδ
   rw [hlap, sub_zero]
   exact congrArg
     (fun h : SmoothRiemannianMetric I M => (deTurckRHSSection (I := I) g_bg h).toSection) hg
-
-omit [BoundarylessManifold I M] in
-theorem deTurckSmoothN_zero (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) {δ : ℝ}
-    (hδ : δ < 1)
-    (hb : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    deTurckSmoothN (I := I) (M := M) g₀ g_bg a (0 : SmoothCcTensor g₀ 0 2) hδ hb =
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-        (deTurckRHSSection (I := I) g_bg g₀) := by
-  have hrem : smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-      (deTurckSmoothRemainder (I := I) g₀ g_bg (0 : SmoothCcTensor g₀ 0 2) hδ hb) =
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-        (deTurckRHSSection (I := I) g_bg g₀) := by
-    rw [deTurckRem_zero]
-  refine Eq.trans ?_ hrem
-  exact TensorHs.ext (funext fun _ => rfl)
 
 theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 < R)
     (hδ : δ < 1)

@@ -2594,6 +2594,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Prope
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.PushforwardConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumeComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 public import DifferentialGeometry.Analysis.Integration.Measure.SandwichConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegral
@@ -2680,6 +2681,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
 public import DifferentialGeometry.Analysis.LinearAlgebra.Kernel
 public import DifferentialGeometry.Analysis.LinearAlgebra.LinearFunctional
 public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
+public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.TraceInequalities
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
 public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixKernelLimit
 public import DifferentialGeometry.Analysis.LinearAlgebra.NeumannBound
@@ -4981,6 +4983,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.OneDimensionalVanishing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.PathIntegralDeviation
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.RicciCoefficientBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformPathBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.ZeroState
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.CovariantDerivativeBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.KoszulCovectorCoefficient
@@ -19325,6 +19328,7 @@ public import DifferentialGeometry.Geometry.Lorentz.Isometry
 public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
 public import DifferentialGeometry.Geometry.Manifold.BundleRadialCollar
 public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
+public import DifferentialGeometry.Geometry.Manifold.Embedding.OpenRange
 public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 public import DifferentialGeometry.Geometry.Manifold.Flow.AdditiveAction
 public import DifferentialGeometry.Geometry.Manifold.Immersion
