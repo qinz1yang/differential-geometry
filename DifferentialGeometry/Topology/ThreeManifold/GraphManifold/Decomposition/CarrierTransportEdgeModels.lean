@@ -33,8 +33,10 @@ def EdgeHandle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
     exact (Decomposition.mfderiv_diffeo_bijective e (H.map p)).comp (H.mfderiv_bijective p)
   injective := e.injective.comp H.injective
   interior := by
-    rw [range_comp, ← image_interior_carrier e]
-    exact image_mono H.interior
+    rw [range_comp]
+    exact (image_mono H.interior).trans (le_of_eq
+      (show e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) from
+        e.image_interior (by simp)))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 

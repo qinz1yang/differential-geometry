@@ -135,11 +135,6 @@ theorem iUnion_newEnd_mapCarrier :
 
 end Slim
 
-theorem mem_image_iff_symm {e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier}
-    {A : Set W₀.Carrier} {y : W₁.Carrier} : y ∈ e '' A ↔ e.symm y ∈ A :=
-  ⟨fun ⟨x, hx, hxy⟩ => by rw [← hxy, e.symm_apply_apply]; exact hx,
-    fun h => ⟨e.symm y, h, e.apply_symm_apply y⟩⟩
-
 section Regions
 
 variable {E : BoundaryTori W₀ n} {Z : ZeroDomains W₀} {C : CuspCores W₀ E}
@@ -149,27 +144,27 @@ theorem CuspCores.mapCarrier_union (C : CuspCores W₀ E) :
   rw [image_iUnion]
   exact iUnion_congr fun b => (C.mapCarrier_range e b).1
 
-theorem carrier_injective : Injective (e : W₀.Carrier → W₁.Carrier) :=
-  e.toEquiv.injective
-
 theorem zeroCuspComplement_mapCarrier (Z : ZeroDomains W₀) (C : CuspCores W₀ E) :
     zeroCuspComplement (Z.mapCarrier e) (C.mapCarrier e) = e '' zeroCuspComplement Z C := by
   unfold zeroCuspComplement
-  rw [Z.mapCarrier_union e, C.mapCarrier_union e, ← image_union, ← image_interior e,
+  rw [Z.mapCarrier_union e, C.mapCarrier_union e, ← image_union]
+  have hHomeo : IsHomeomorph (e : W₀.Carrier → W₁.Carrier) :=
+    ⟨e.continuous, e.toHomeomorph.isOpenMap, EquivLike.bijective e⟩
+  rw [← IsHomeomorph.image_interior (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _,
     image_compl_eq (EquivLike.bijective e)]
 
 theorem slimExcisedRegion_mapCarrier (S : SlimPieces W₀ Z C) :
     slimExcisedRegion (S.mapCarrier e) = e '' slimExcisedRegion S := by
   unfold slimExcisedRegion
   rw [zeroCuspComplement_mapCarrier, S.mapCarrier_union e, relInt_image,
-    image_sdiff (carrier_injective e)]
+    image_sdiff (EquivLike.injective e)]
 
 theorem edgeExcisedRegion_mapCarrier (hk : W₀.kind = W₁.kind) (S : SlimPieces W₀ Z C)
     (P : EdgeBundle W₀) :
     edgeExcisedRegion (S.mapCarrier e) (P.mapCarrier e hk) = e '' edgeExcisedRegion S P := by
   unfold edgeExcisedRegion
   rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrier_edgePiece, relInt_image,
-    image_sdiff (carrier_injective e)]
+    image_sdiff (EquivLike.injective e)]
 
 end Regions
 

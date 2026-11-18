@@ -114,7 +114,10 @@ theorem pieceBoundary_toPiece {W : CompactCarrier.{u}} (S : SolidModel.{u, v} A)
 theorem pieceBoundary_toPiece_frontier {W : CompactCarrier.{u}} (S : SolidModel.{u, v} A)
     (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X) (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     Decomposition.pieceBoundary (S.toPiece Ψ e) = e '' frontier (Ψ '' A) := by
-  rw [S.pieceBoundary_toPiece, image_frontier Ψ A]
+  have hHomeo : IsHomeomorph (Ψ : X → X) :=
+    ⟨Ψ.continuous, Ψ.toHomeomorph.isOpenMap, EquivLike.bijective Ψ⟩
+  rw [S.pieceBoundary_toPiece,
+    IsHomeomorph.image_frontier (f := (Ψ : X → X)) hHomeo A]
 
 end SolidModel
 

@@ -41,7 +41,11 @@ theorem zero_cusp_interior_complement_eq_image (S : ClosedChainOrientedRowsSourc
     zeroCuspComplement zero.rows M.cusp = M.ψ '' S.chain.toStageChainWithPlanes.outsideZeroUnionInterior := by
   unfold zeroCuspComplement
   simp only [iUnion_of_empty, union_empty]
-  rw [S.zero_ranges_eq_image zero, ← image_interior M.ψ, StageChainWithPlanes.outsideZeroUnionInterior]
+  have hHomeo : IsHomeomorph (M.ψ : M.X → W.Carrier) :=
+    ⟨M.ψ.continuous, M.ψ.toHomeomorph.isOpenMap, EquivLike.bijective M.ψ⟩
+  rw [S.zero_ranges_eq_image zero,
+    ← IsHomeomorph.image_interior (f := (M.ψ : M.X → W.Carrier)) hHomeo _,
+    StageChainWithPlanes.outsideZeroUnionInterior]
   exact (image_compl_eq M.ψ.toEquiv.bijective).symm
 
 section At

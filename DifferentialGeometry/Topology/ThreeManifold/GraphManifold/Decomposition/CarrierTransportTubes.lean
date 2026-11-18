@@ -54,16 +54,23 @@ def LabelledCornerTubes.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.m
     refine Iff.trans ?_ (T.vertex_side (e := x) (x := e.restrictOpens R.domain z) hz)
     change (z : W₁.Carrier) ∈ (S.mapCarrier e).rowSet ((S.mapCarrier e).residualOwner
       (S.residualFaceToMap e (J.horizontal x))) ↔ _
-    rw [residualOwner_mapCarrier, rowSet_mapCarrier, mem_image_iff_symm]
-    exact Iff.rfl
+    rw [residualOwner_mapCarrier, rowSet_mapCarrier]
+    change (z : W₁.Carrier) ∈ e.toEquiv '' S.rowSet (S.residualOwner (J.horizontal x)) ↔
+      e.toEquiv.symm (z : W₁.Carrier) ∈ S.rowSet (S.residualOwner (J.horizontal x))
+    exact Set.mem_image_equiv
   edge_side {x} {z} hz := by
     refine Iff.trans ?_ (T.edge_side (e := x) (x := e.restrictOpens R.domain z) hz)
     exact (Iff.of_eq (congrArg (fun s => (z : W₁.Carrier) ∈ s)
       (EdgeBundle.mapCarrier_wholeComponent e hk P (show P.EdgeEnd from x).component))).trans
-      mem_image_iff_symm
+      (by
+        change (z : W₁.Carrier) ∈ e.toEquiv '' P.wholeComponent x.component ↔
+          e.toEquiv.symm (z : W₁.Carrier) ∈ P.wholeComponent x.component
+        exact Set.mem_image_equiv)
   region_side {x} {z} hz := by
     refine Iff.trans ?_ (T.region_side (e := x) (x := e.restrictOpens R.domain z) hz)
-    rw [CircleBundle.mapCarrier_region, mem_image_iff_symm]
-    exact Iff.rfl
+    rw [CircleBundle.mapCarrier_region]
+    change (z : W₁.Carrier) ∈ e.toEquiv '' R.region ↔
+      e.toEquiv.symm (z : W₁.Carrier) ∈ R.region
+    exact Set.mem_image_equiv
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

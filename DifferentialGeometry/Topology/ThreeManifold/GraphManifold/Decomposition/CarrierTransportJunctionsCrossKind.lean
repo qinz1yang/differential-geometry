@@ -36,8 +36,11 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
     exact (EquivLike.bijective e).2.range_eq
   interiors_disjoint a a' haa' := by
     dsimp only
+    have hHomeo : IsHomeomorph (e : W₀.Carrier → W₁.Carrier) :=
+      ⟨e.continuous, e.toHomeomorph.isOpenMap, EquivLike.bijective e⟩
     rw [allPieces_mapCarrierCrossKind e S P R a, allPieces_mapCarrierCrossKind e S P R a',
-      ← image_interior e, ← image_interior e]
+      ← IsHomeomorph.image_interior (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _,
+      ← IsHomeomorph.image_interior (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _]
     exact (disjoint_image_iff e.injective).mpr (J.interiors_disjoint haa')
   shared_eq x F hxF := by
     have h := J.shared_eq (slimEndOfMap e S.model x) F hxF
@@ -63,7 +66,7 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       exact iUnion_congr_Prop (S.residualFaceEquiv e).apply_eq_iff_eq fun _ =>
         EdgeBundle.mapCarrierCrossKind_disk e P x.1
     rw [h1, EdgeBundle.mapCarrierCrossKind_edgePiece, residualSet_mapCarrier,
-      ← image_inter (carrier_injective e), J.edge_faces F]
+      ← image_inter (EquivLike.injective e), J.edge_faces F]
   rimBase := J.rimBase
   rimBase_smooth := J.rimBase_smooth
   rim_fibre c hc :=
@@ -72,7 +75,7 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
         (CircleBundle.mapCarrier_fibre e R (J.rimBase c)).symm)
   edge_region := by
     rw [EdgeBundle.mapCarrierCrossKind_edgePiece, CircleBundle.mapCarrier_region,
-      ← image_inter (carrier_injective e), J.edge_region,
+      ← image_inter (EquivLike.injective e), J.edge_region,
       EdgeBundle.mapCarrierCrossKind_vertical]
   local_faces c hc := by
     obtain ⟨U, hcU, L, φ, hL1, hL2, hφ, hsurj, hcb⟩ := J.local_faces c hc
@@ -91,7 +94,7 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
       ext c'
       refine and_congr_right fun _ => and_congr_right fun _ => ?_
       rw [CircleBundle.mapCarrier_fibre, circleFaceSet_mapCarrierCrossKind,
-        image_subset_image_iff (carrier_injective e)]
+        image_subset_image_iff (EquivLike.injective e)]
     · intro v
       obtain ⟨w, hw⟩ := hsurj fun f => v ⟨labelEquivCrossKind e S P f.1,
         Finset.mem_map_of_mem (labelEquivCrossKind e S P).toEmbedding f.2⟩
@@ -110,15 +113,19 @@ def Junctions.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.mo
   region_eq := by
     rw [edgeExcisedRegion_mapCarrierCrossKind e S P, J.region_eq, CircleBundle.mapCarrier_region]
   frontier_slimExcisedRegion_eq_residualBoundary := by
-    rw [slimExcisedRegion_mapCarrier, ← image_frontier e, J.frontier_slimExcisedRegion_eq_residualBoundary, residualBoundary_mapCarrier]
+    have hHomeo : IsHomeomorph (e : W₀.Carrier → W₁.Carrier) :=
+      ⟨e.continuous, e.toHomeomorph.isOpenMap, EquivLike.bijective e⟩
+    rw [slimExcisedRegion_mapCarrier,
+      ← IsHomeomorph.image_frontier (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _,
+      J.frontier_slimExcisedRegion_eq_residualBoundary, residualBoundary_mapCarrier]
   region_boundary := by
     rw [CircleBundle.mapCarrier_region, residualBoundary_mapCarrier,
       EdgeBundle.mapCarrierCrossKind_horizontalDisks, relInt_image,
-      ← image_inter (carrier_injective e), J.region_boundary,
-      image_sdiff (carrier_injective e)]
+      ← image_inter (EquivLike.injective e), J.region_boundary,
+      image_sdiff (EquivLike.injective e)]
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
     rw [S.mapCarrier_union e, slimExcisedRegion_mapCarrier,
-      ← image_inter (carrier_injective e), J.slim_union_inter_slimExcisedRegion_eq_iUnion_endSet,
+      ← image_inter (EquivLike.injective e), J.slim_union_inter_slimExcisedRegion_eq_iUnion_endSet,
       iUnion_newEnd_mapCarrier]
   shared_removed σ := by
     have h := J.shared_removed ⟨slimEndOfMap e S.model σ.1, σ.2⟩
@@ -159,16 +166,23 @@ def LabelledCornerTubes.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.mode
     refine Iff.trans ?_ (T.vertex_side (e := x) (x := e.restrictOpens R.domain z) hz)
     change (z : W₁.Carrier) ∈ (S.mapCarrier e).rowSet ((S.mapCarrier e).residualOwner
       (S.residualFaceToMap e (J.horizontal x))) ↔ _
-    rw [residualOwner_mapCarrier, rowSet_mapCarrier, mem_image_iff_symm]
-    exact Iff.rfl
+    rw [residualOwner_mapCarrier, rowSet_mapCarrier]
+    change (z : W₁.Carrier) ∈ e.toEquiv '' S.rowSet (S.residualOwner (J.horizontal x)) ↔
+      e.toEquiv.symm (z : W₁.Carrier) ∈ S.rowSet (S.residualOwner (J.horizontal x))
+    exact Set.mem_image_equiv
   edge_side {x} {z} hz := by
     refine Iff.trans ?_ (T.edge_side (e := x) (x := e.restrictOpens R.domain z) hz)
     exact (Iff.of_eq (congrArg (fun s => (z : W₁.Carrier) ∈ s)
       (EdgeBundle.mapCarrierCrossKind_wholeComponent e P (show P.EdgeEnd from x).component))).trans
-      mem_image_iff_symm
+      (by
+        change (z : W₁.Carrier) ∈ e.toEquiv '' P.wholeComponent x.component ↔
+          e.toEquiv.symm (z : W₁.Carrier) ∈ P.wholeComponent x.component
+        exact Set.mem_image_equiv)
   region_side {x} {z} hz := by
     refine Iff.trans ?_ (T.region_side (e := x) (x := e.restrictOpens R.domain z) hz)
-    rw [CircleBundle.mapCarrier_region, mem_image_iff_symm]
-    exact Iff.rfl
+    rw [CircleBundle.mapCarrier_region]
+    change (z : W₁.Carrier) ∈ e.toEquiv '' R.region ↔
+      e.toEquiv.symm (z : W₁.Carrier) ∈ R.region
+    exact Set.mem_image_equiv
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

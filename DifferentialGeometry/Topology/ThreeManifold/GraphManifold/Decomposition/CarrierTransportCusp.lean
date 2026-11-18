@@ -63,8 +63,9 @@ def CuspCores.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
   cuspFn b := C.cuspFn b ∘ e.symm
   near b := ⟨e '' C.near b, e.toHomeomorph.isOpenMap _ (C.near b).isOpen⟩
   near_interior b := by
-    rw [← image_interior_carrier e]
-    exact image_mono (C.near_interior b)
+    exact (image_mono (C.near_interior b)).trans (le_of_eq
+      (show e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) from
+        e.image_interior (by simp)))
   fn_smooth b := (C.fn_smooth b).comp e.symm.contMDiff.contMDiffOn fun x hx => by
     obtain ⟨y, hy, rfl⟩ := hx
     change e.symm (e y) ∈ C.near b

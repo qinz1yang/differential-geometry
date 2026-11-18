@@ -190,9 +190,11 @@ theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases S) (zero :
         (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks := by
   have hE := R.edpE_numerics hT hNb hcw
   have hg7 := R.numerics hT
+  have hHomeo : IsHomeomorph (M.ψ : M.X → W.Carrier) :=
+    ⟨M.ψ.continuous, M.ψ.toHomeomorph.isOpenMap, EquivLike.bijective M.ψ⟩
   rw [← hBd, S.cut_M₃_eq_image B hT hεr A zero hNb hcw,
     S.horizontal_disks_eq_image B hT hεr A zero Htail F hNb hcw, S.cut_M₂_eq_image B hT hεr A zero,
-    ← image_frontier M.ψ, relInt_image M.ψ,
+    ← IsHomeomorph.image_frontier (f := (M.ψ : M.X → W.Carrier)) hHomeo _, relInt_image M.ψ,
     ← image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
   refine congrArg (Set.image M.ψ) ?_

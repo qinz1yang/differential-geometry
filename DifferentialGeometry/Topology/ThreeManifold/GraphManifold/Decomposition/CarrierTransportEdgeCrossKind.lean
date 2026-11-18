@@ -27,8 +27,9 @@ def EdgeBundle.mapCarrierCrossKind (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.m
   Base := P.Base
   source := e.imageOpens P.source
   source_interior := by
-    rw [← image_interior_carrier e]
-    exact image_mono P.source_interior
+    exact (image_mono P.source_interior).trans (le_of_eq
+      (show e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) from
+        e.image_interior (by simp)))
   proj := P.proj.comp ⟨e.restrictOpens P.source, (e.restrictOpens P.source).continuous⟩
   proj_smooth := P.proj_smooth.comp (e.restrictOpens P.source).contMDiff
   proj_submersion x := by
@@ -102,7 +103,7 @@ theorem edgeExcisedRegion_mapCarrierCrossKind (S : SlimPieces W₀ Z C)
     edgeExcisedRegion (S.mapCarrier e) (P.mapCarrierCrossKind e) = e '' edgeExcisedRegion S P := by
   unfold edgeExcisedRegion
   rw [slimExcisedRegion_mapCarrier, EdgeBundle.mapCarrierCrossKind_edgePiece, relInt_image,
-    image_sdiff (carrier_injective e)]
+    image_sdiff (EquivLike.injective e)]
 
 end Regions
 

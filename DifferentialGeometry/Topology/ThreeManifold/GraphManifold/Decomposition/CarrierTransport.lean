@@ -95,12 +95,6 @@ variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [T
   [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N'] [ChartedSpace HN' N']
   (e : N ≃ₘ⟮I, I'⟯ N')
 
-theorem image_interior (A : Set N) : e '' interior A = interior (e '' A) :=
-  e.toHomeomorph.image_interior A
-
-theorem image_frontier (A : Set N) : e '' frontier A = frontier (e '' A) :=
-  e.toHomeomorph.image_frontier A
-
 theorem relInt_image (A S : Set N) :
     Topology.relInterior (e '' A) (e '' S) = e '' Topology.relInterior A S := by
   ext y
@@ -134,16 +128,6 @@ theorem preimage_symm {Y : Type*} (f : N → Y) (T : Set Y) :
 
 end Generic
 
-section Primitive2
-
-variable (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-
-theorem image_interior_carrier :
-    e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) :=
-  e.image_interior (by simp)
-
-end Primitive2
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -162,8 +146,9 @@ def ZeroDomains.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ 
   ratio i := Z.ratio i ∘ e.symm
   near i := ⟨e '' Z.near i, e.toHomeomorph.isOpenMap _ (Z.near i).isOpen⟩
   near_interior i := by
-    rw [← image_interior_carrier e]
-    exact image_mono (Z.near_interior i)
+    exact (image_mono (Z.near_interior i)).trans (le_of_eq
+      (show e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) from
+        e.image_interior (by simp)))
   ratio_smooth i := Diffeomorph.contMDiff_comp_symm e (Z.ratio_smooth i)
   ratio_regular i y hy :=
     _root_.DifferentialGeometry.mfderiv_comp_symm_ne_zero e ((Z.ratio_smooth i).mdifferentiableAt (by simp)) (Z.ratio_regular i (e.symm y) hy)

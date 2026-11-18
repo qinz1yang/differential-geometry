@@ -63,8 +63,9 @@ def SlimPieces.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
   endFn x := S.endFn ⟨slimEndOfMap e S.model x.1, x.2⟩ ∘ e.symm
   endNear x := e.imageOpens (S.endNear ⟨slimEndOfMap e S.model x.1, x.2⟩)
   endNear_interior x := by
-    rw [← image_interior_carrier e]
-    exact image_mono (S.endNear_interior _)
+    exact (image_mono (S.endNear_interior _)).trans (le_of_eq
+      (show e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) from
+        e.image_interior (by simp)))
   endFn_smooth x := (S.endFn_smooth _).comp e.symm.contMDiff.contMDiffOn fun y hy => by
     obtain ⟨z, hz, rfl⟩ := hy
     change e.symm (e z) ∈ S.endNear _

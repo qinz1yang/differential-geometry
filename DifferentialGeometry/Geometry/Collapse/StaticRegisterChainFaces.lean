@@ -46,7 +46,10 @@ theorem edgeSet_frontier_subset_disks (Htail : ClosedCutDecompositionFacts (S.go
   rw [S.horizontal_disks_eq_image B hT hεr A zero Htail F hNb hcw]
   rintro x ⟨hxE, hxM⟩
   rw [S.cut_edgeSet_eq_image B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)] at hxE
-  rw [S.cut_M₂_eq_image B hT hεr A zero, ← image_frontier M.ψ] at hxM
+  have hHomeo : IsHomeomorph (M.ψ : M.X → W.Carrier) :=
+    ⟨M.ψ.continuous, M.ψ.toHomeomorph.isOpenMap, EquivLike.bijective M.ψ⟩
+  rw [S.cut_M₂_eq_image B hT hεr A zero,
+    ← IsHomeomorph.image_frontier (f := (M.ψ : M.X → W.Carrier)) hHomeo _] at hxM
   obtain ⟨y, hyE, rfl⟩ := hxE
   obtain ⟨y', hy'M, hyy'⟩ := hxM
   have hy : y' = y := M.ψ.injective hyy'

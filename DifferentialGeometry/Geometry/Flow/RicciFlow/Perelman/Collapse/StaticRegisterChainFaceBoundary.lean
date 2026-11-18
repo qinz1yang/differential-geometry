@@ -35,7 +35,10 @@ variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBa
 theorem frontier_M₂ :
     frontier (S.stagesAtZ B hT hεr A).cut.M₂ =
       (S.slimPieces3 B hT hεr A hK).residualBoundary := by
-  rw [S.cut_M₂_eq_image B hT hεr A (S.zeroDomainExit hεr), ← image_frontier M.ψ,
+  have hHomeo : IsHomeomorph (M.ψ : M.X → W.Carrier) :=
+    ⟨M.ψ.continuous, M.ψ.toHomeomorph.isOpenMap, EquivLike.bijective M.ψ⟩
+  rw [S.cut_M₂_eq_image B hT hεr A (S.zeroDomainExit hεr),
+    ← IsHomeomorph.image_frontier (f := (M.ψ : M.X → W.Carrier)) hHomeo _,
     (S.M₂_frontier_facts B hT hεr).1, image_union]
   ext z
   constructor

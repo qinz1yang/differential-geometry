@@ -61,7 +61,7 @@ theorem ClosedCutChoice.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDa
   refine ⟨?_, ?_, fun j T => preimage_symm M.ψ _ T, ?_, ?_⟩
   · rw [relInt_image, ← image_sdiff (f := M.ψ) M.ψ.injective]
     rfl
-  · exact image_frontier M.ψ D.slimSet
+  · exact M.ψ.toHomeomorph.image_frontier D.slimSet
   · exact (preimage_symm M.ψ _ D.edgeBaseOpen).symm
   · exact (preimage_symm M.ψ _ D.circleBaseOpen).symm
 

@@ -36,8 +36,11 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
     exact (EquivLike.bijective e).2.range_eq
   interiors_disjoint a a' haa' := by
     dsimp only
+    have hHomeo : IsHomeomorph (e : W₀.Carrier → W₁.Carrier) :=
+      ⟨e.continuous, e.toHomeomorph.isOpenMap, EquivLike.bijective e⟩
     rw [allPieces_mapCarrier e hk S P R a, allPieces_mapCarrier e hk S P R a',
-      ← image_interior e, ← image_interior e]
+      ← IsHomeomorph.image_interior (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _,
+      ← IsHomeomorph.image_interior (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _]
     exact (disjoint_image_iff e.injective).mpr (J.interiors_disjoint haa')
   shared_eq x F hxF := by
     have h := J.shared_eq (slimEndOfMap e S.model x) F hxF
@@ -62,7 +65,7 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
       exact iUnion_congr_Prop (S.residualFaceEquiv e).apply_eq_iff_eq fun _ =>
         EdgeBundle.mapCarrier_disk e hk P x.1
     rw [h1, EdgeBundle.mapCarrier_edgePiece, residualSet_mapCarrier,
-      ← image_inter (carrier_injective e), J.edge_faces F]
+      ← image_inter (EquivLike.injective e), J.edge_faces F]
   rimBase := J.rimBase
   rimBase_smooth := J.rimBase_smooth
   rim_fibre c hc :=
@@ -71,7 +74,7 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
         (CircleBundle.mapCarrier_fibre e R (J.rimBase c)).symm)
   edge_region := by
     rw [EdgeBundle.mapCarrier_edgePiece, CircleBundle.mapCarrier_region,
-      ← image_inter (carrier_injective e), J.edge_region,
+      ← image_inter (EquivLike.injective e), J.edge_region,
       EdgeBundle.mapCarrier_vertical]
   local_faces c hc := by
     obtain ⟨U, hcU, L, φ, hL1, hL2, hφ, hsurj, hcb⟩ := J.local_faces c hc
@@ -90,7 +93,7 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
       ext c'
       refine and_congr_right fun _ => and_congr_right fun _ => ?_
       rw [CircleBundle.mapCarrier_fibre, circleFaceSet_mapCarrier,
-        image_subset_image_iff (carrier_injective e)]
+        image_subset_image_iff (EquivLike.injective e)]
     · intro v
       obtain ⟨w, hw⟩ := hsurj fun f => v ⟨circleFaceLabelEquiv e hk S P f.1,
         Finset.mem_map_of_mem (circleFaceLabelEquiv e hk S P).toEmbedding f.2⟩
@@ -109,15 +112,19 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
   region_eq := by
     rw [edgeExcisedRegion_mapCarrier e hk S P, J.region_eq, CircleBundle.mapCarrier_region]
   frontier_slimExcisedRegion_eq_residualBoundary := by
-    rw [slimExcisedRegion_mapCarrier, ← image_frontier e, J.frontier_slimExcisedRegion_eq_residualBoundary, residualBoundary_mapCarrier]
+    have hHomeo : IsHomeomorph (e : W₀.Carrier → W₁.Carrier) :=
+      ⟨e.continuous, e.toHomeomorph.isOpenMap, EquivLike.bijective e⟩
+    rw [slimExcisedRegion_mapCarrier,
+      ← IsHomeomorph.image_frontier (f := (e : W₀.Carrier → W₁.Carrier)) hHomeo _,
+      J.frontier_slimExcisedRegion_eq_residualBoundary, residualBoundary_mapCarrier]
   region_boundary := by
     rw [CircleBundle.mapCarrier_region, residualBoundary_mapCarrier,
       EdgeBundle.mapCarrier_horizontalDisks, relInt_image,
-      ← image_inter (carrier_injective e), J.region_boundary,
-      image_sdiff (carrier_injective e)]
+      ← image_inter (EquivLike.injective e), J.region_boundary,
+      image_sdiff (EquivLike.injective e)]
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
     rw [S.mapCarrier_union e, slimExcisedRegion_mapCarrier,
-      ← image_inter (carrier_injective e), J.slim_union_inter_slimExcisedRegion_eq_iUnion_endSet,
+      ← image_inter (EquivLike.injective e), J.slim_union_inter_slimExcisedRegion_eq_iUnion_endSet,
       iUnion_newEnd_mapCarrier]
   shared_removed σ := by
     have h := J.shared_removed ⟨slimEndOfMap e S.model σ.1, σ.2⟩

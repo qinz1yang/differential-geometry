@@ -248,7 +248,10 @@ theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Car
     unfold zeroCuspComplement
     simp only [iUnion_of_empty, union_empty]
     simp only [hσ]
-    rw [σ.surjective.iUnion_comp (fun k => ψ '' dom k), ← image_iUnion, hM₁, ← image_interior ψ,
+    have hHomeo : IsHomeomorph (ψ : N → W'.Carrier) :=
+      ⟨ψ.continuous, ψ.toHomeomorph.isOpenMap, EquivLike.bijective ψ⟩
+    rw [σ.surjective.iUnion_comp (fun k => ψ '' dom k), ← image_iUnion, hM₁,
+      ← IsHomeomorph.image_interior (f := (ψ : N → W'.Carrier)) hHomeo _,
       show (ψ '' (interior (⋃ k, dom k))ᶜ) = (ψ '' interior (⋃ k, dom k))ᶜ from
         ψ.toEquiv.image_compl _]
   have h2 : D.M₂ = ψ '' M₂c := by

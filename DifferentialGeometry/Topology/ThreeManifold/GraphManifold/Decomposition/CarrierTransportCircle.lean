@@ -72,8 +72,9 @@ def CircleBundle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
   Base := R.Base
   domain := e.imageOpens R.domain
   domain_interior := by
-    rw [← image_interior_carrier e]
-    exact image_mono R.domain_interior
+    exact (image_mono R.domain_interior).trans (le_of_eq
+      (show e '' (W₀.interior : Set W₀.Carrier) = (W₁.interior : Set W₁.Carrier) from
+        e.image_interior (by simp)))
   proj := R.proj.comp ⟨e.restrictOpens R.domain, (e.restrictOpens R.domain).continuous⟩
   proj_smooth := R.proj_smooth.comp (e.restrictOpens R.domain).contMDiff
   proj_submersion x := by
