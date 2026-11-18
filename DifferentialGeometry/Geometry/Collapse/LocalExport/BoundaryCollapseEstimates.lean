@@ -52,12 +52,6 @@ theorem one_le_sixteen_mul_of_ge {c n : ℝ} (hc : 0 < c) (hn : 1 / (16 * c) ≤
   rw [div_le_iff₀ (by positivity)] at hn
   linarith
 
-theorem ofReal_mul_lt_of_scale {n ρ r' r₁ : ℝ} {c : ℝ≥0∞}
-    (hst : ENNReal.ofReal (2 * n * r₁) < c) (hanti : r' ≤ r₁) (hρ : ρ < 2 * r') (hn : 0 < n) :
-    ENNReal.ofReal (n * ρ) < c := by
-  refine (ENNReal.ofReal_le_ofReal ?_).trans_lt hst
-  nlinarith
-
 theorem radius_add_five_le_of_distance_ratio {d ρ n V R : ℝ} (hd : 10 < d) (hρ : 0 < ρ)
     (hn : 300 * V < n) (hR : R ≤ V * ρ) (hbcp : n * d / (d + 3) < d / ρ) :
     R + 5 ≤ d := by

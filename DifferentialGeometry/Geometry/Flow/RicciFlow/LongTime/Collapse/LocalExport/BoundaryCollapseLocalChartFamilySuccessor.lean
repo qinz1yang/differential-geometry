@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamilySuccessor
 
@@ -183,7 +184,7 @@ theorem eventually_exists_boundaryCollar_with_localChartFamily_successor
       ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans
         (hδ₀S.trans ((min_le_right _ _).trans (min_le_right _ _)))) (B n) (hcoll n) (hder n)
       hn3 (boundaryCounterexampleRatio_succ_mul_le δ₀ n) p).1
-    exact ofReal_mul_lt_of_scale hst
+    exact DifferentialGeometry.Analysis.Order.ofReal_mul_lt_of_scale hst
       (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
