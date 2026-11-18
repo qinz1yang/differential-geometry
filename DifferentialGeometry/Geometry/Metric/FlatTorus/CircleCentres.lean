@@ -92,4 +92,22 @@ theorem torCentres_finite (R : ℝ) : (torCentres Λ R N).Finite :=
 
 end Net
 
+section Count
+
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (N : ℕ)
+  (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
+
+include hL0 hL1 in
+theorem torCentres_ncard_le (hR : 0 < R) (x : DifferentialGeometry.FlatTorus.Tor Λ) :
+    (DifferentialGeometry.FlatTorus.torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
+  have h := DifferentialGeometry.FlatTorus.TorusPeriods.ncard_le
+    (DifferentialGeometry.FlatTorus.toFlatTorusPeriods Λ) hR N hL0 hL1 x
+  dsimp only [DifferentialGeometry.FlatTorus.toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+    DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
+  rw [DifferentialGeometry.FlatTorus.torCentres_eq_image Λ R N] at h
+  change (DifferentialGeometry.FlatTorus.torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 ^ 2 at h
+  simpa only [pow_two] using h
+
+end Count
+
 end DifferentialGeometry.FlatTorus

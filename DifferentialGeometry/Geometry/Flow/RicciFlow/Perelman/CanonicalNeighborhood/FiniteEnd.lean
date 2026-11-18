@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckScalarDistance
 public import DifferentialGeometry.Geometry.Neck.NeckEndDirections
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckLocallyFinite
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSequence
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckSequence
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
 public import DifferentialGeometry.Geometry.Neck.ScalarSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance

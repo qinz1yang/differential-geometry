@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathDrift
+public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricCurveDist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 
 @[expose] public section

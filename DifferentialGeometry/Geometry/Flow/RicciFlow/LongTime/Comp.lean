@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricLocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 

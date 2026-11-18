@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusRank
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleCount
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.CircleCentres
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
@@ -157,7 +157,7 @@ def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
       exact h
     have h1 := Set.ncard_le_ncard hsub
       ((DifferentialGeometry.FlatTorus.torCentres_finite Λ N R).subset Set.inter_subset_left)
-    have h2 := h1.trans (torCentres_ncard_le Λ N hL0 hL1 hR x)
+    have h2 := h1.trans (DifferentialGeometry.FlatTorus.torCentres_ncard_le Λ N hL0 hL1 hR x)
     exact_mod_cast h2
 
 end Family

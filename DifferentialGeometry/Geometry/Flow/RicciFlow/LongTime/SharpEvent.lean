@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrQuad
+public import DifferentialGeometry.Geometry.Hyperbolic.ScaledMetricError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivor
 

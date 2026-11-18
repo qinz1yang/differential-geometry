@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Connec
 open DifferentialGeometry.Tensor.RSTensor
 open Manifold
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 universe u
 
 theorem edist_image_curve (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -52,4 +52,4 @@ theorem edist_image_curve (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     metric_inner_self_nonneg _ _ _
   nlinarith [sq_nonneg σ]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

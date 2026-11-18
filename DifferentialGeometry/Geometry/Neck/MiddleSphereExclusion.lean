@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -42,4 +42,4 @@ theorem not_mem_middle_sphere_of_normalizedNeck (N : NormalizedNeck h δ k) (hk 
   exact MinimalSurface.not_mem_middle_sphere_of_stability_bound (scaleMetric N.scale N.scale_pos h) hq
     hopen (hsm.of_le (by exact_mod_cast le_top)) hcl hdz hR htrace hIMS05
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Neck

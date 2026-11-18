@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -59,4 +59,4 @@ theorem isOpen_image_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u})
   subst hΦ
   exact image_opens_isOpen Φ (le_of_eq hs.symm)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
