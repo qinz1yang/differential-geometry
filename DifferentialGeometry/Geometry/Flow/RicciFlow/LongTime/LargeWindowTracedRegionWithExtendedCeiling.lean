@@ -231,7 +231,7 @@ theorem large_window_distance_of_traced_region_with_extended_ceiling :
   obtain ⟨hsep, hcon⟩ := hTRs hfine hs hW Cdist εReserve T
     hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
     pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
-  obtain ⟨Ktr, hK, hTRf⟩ := exists_fun_of_forall_exists hcon
+  obtain ⟨Ktr, hK, hTRf⟩ := DifferentialGeometry.Analysis.exists_nonneg_fun_of_forall_pos_exists hcon
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
     exact DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ

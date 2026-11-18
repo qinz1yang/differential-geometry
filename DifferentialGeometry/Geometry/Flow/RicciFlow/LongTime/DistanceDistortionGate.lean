@@ -257,7 +257,7 @@ theorem edist_le_add_one_of_traced_region_supply :
   intro Aseed hA T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvolG h2G hnrG
     seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdist hceil
     i hi
-  obtain ⟨Ktr, hK, hTRf⟩ := exists_fun_of_forall_exists (hcon Aseed hA)
+  obtain ⟨Ktr, hK, hTRf⟩ := DifferentialGeometry.Analysis.exists_nonneg_fun_of_forall_pos_exists (hcon Aseed hA)
   have hfinE := hdist.mono fun k hk =>
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_self_add.trans hk)
   refine hG1 (F := F) (qp := pF) (q := q) (Aseed := Aseed)

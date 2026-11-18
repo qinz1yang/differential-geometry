@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.FilterBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCutoffParameters
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
@@ -27,22 +28,6 @@ open Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery (ClosedBirthConstants)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos epsW)
 open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf BudgetCertificate SameConstructionRetentionSupplyPlus chainDiagonal firstClosedTermCeiling secondClosedTermCeiling firstStandardAdditionalCeiling secondStandardAdditionalCeiling p6Ctime p6BadC htransMBad)
-
-theorem exists_fun_of_forall_exists {B : ℝ → ℝ → ℝ → Prop}
-    (h : ∀ T r : ℝ, 0 < T → 0 < r → ∃ K : ℝ, 0 ≤ K ∧ B T r K) :
-    ∃ Ktr : ℝ → ℝ → ℝ, (∀ r T, 0 ≤ Ktr r T) ∧ ∀ T r : ℝ, 0 < T → 0 < r → B T r (Ktr r T) := by
-  classical
-  refine ⟨fun r T => if h' : 0 < T ∧ 0 < r then (h T r h'.1 h'.2).choose else 0, ?_, ?_⟩
-  · intro r T
-    dsimp only
-    split_ifs with h'
-    · exact (h T r h'.1 h'.2).choose_spec.1
-    · exact le_rfl
-  · intro T r hT hr
-    dsimp only
-    split_ifs with h'
-    · exact (h T r h'.1 h'.2).choose_spec.2
-    · exact absurd (And.intro hT hr) h'
 
 theorem exists_uniformTracedRegionConstant_of_eventSlotContract (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
@@ -167,7 +152,7 @@ theorem exists_uniformTracedRegionConstant_of_eventSlotContract (P : OrientedThr
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Ktr r T * R k) := by
   intro h pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
     hε hC1 hC2 hCt
-  exact exists_fun_of_forall_exists (h hfine hs hW Cdist εReserve T
+  exact DifferentialGeometry.Analysis.exists_nonneg_fun_of_forall_pos_exists (h hfine hs hW Cdist εReserve T
     hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt)
 
 theorem hfamT_slot_of_residual (P : OrientedThreeStage.{u}) (g : P.Metric)

@@ -19946,6 +19946,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 public import DifferentialGeometry.Geometry.Metric.Completeness.Transport
 public import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 public import DifferentialGeometry.Geometry.Metric.Cone.AnnularRepresentatives
+public import DifferentialGeometry.Geometry.Metric.Cone.LocalHomeomorphism
 public import DifferentialGeometry.Geometry.Metric.ConeAngularCovering
 public import DifferentialGeometry.Geometry.Metric.ConeAngularMidpoint
 public import DifferentialGeometry.Geometry.Metric.ConeAnnulus

@@ -71,7 +71,7 @@ theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : OrientedThreeStage.{u}} (g : P.M
     (x : P.Carrier) {K : ℝ} (hK : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K)
     (w : TangentSpace ThreeModel x) :
     ricciTensor g x w w ≤ 3 * K * g.inner x w w := by
-  have h := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.abs_ricciTensor_le_of_riemannOp_le (I := ThreeModel) g
+  have h := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_riemannOp_le (I := ThreeModel) g
     (z := x) (Kr := Real.sqrt (normSq0S g x 4 (metricRm04At g x)))
     (fun a b c => sqrt_inner_riemannOp_le g x a b c) w w
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp

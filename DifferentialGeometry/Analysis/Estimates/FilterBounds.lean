@@ -37,4 +37,20 @@ theorem exists_seq_of_frequently_of_eventually_nhdsLT {s : ℕ → ℝ} {Bad Goo
   choose t ht using fun m => ((hB m).and_eventually (hG m)).exists
   exact ⟨t, ht⟩
 
+theorem exists_nonneg_fun_of_forall_pos_exists {B : ℝ → ℝ → ℝ → Prop}
+    (h : ∀ T r : ℝ, 0 < T → 0 < r → ∃ K : ℝ, 0 ≤ K ∧ B T r K) :
+    ∃ Ktr : ℝ → ℝ → ℝ, (∀ r T, 0 ≤ Ktr r T) ∧ ∀ T r : ℝ, 0 < T → 0 < r → B T r (Ktr r T) := by
+  classical
+  refine ⟨fun r T => if h' : 0 < T ∧ 0 < r then (h T r h'.1 h'.2).choose else 0, ?_, ?_⟩
+  · intro r T
+    dsimp only
+    split_ifs with h'
+    · exact (h T r h'.1 h'.2).choose_spec.1
+    · exact le_rfl
+  · intro T r hT hr
+    dsimp only
+    split_ifs with h'
+    · exact (h T r h'.1 h'.2).choose_spec.2
+    · exact absurd (And.intro hT hr) h'
+
 end DifferentialGeometry.Analysis

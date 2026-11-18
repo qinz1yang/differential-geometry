@@ -71,7 +71,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonO
   have hRic : ∀ v w : TangentSpace ThreeSpaceModel y, |ricciTensor g y v w| ≤
       (3 * K) * Real.sqrt (g.inner y v v) * Real.sqrt (g.inner y w w) := by
     intro v w
-    have h := abs_ricciTensor_le_of_riemannOp_le g hop v w
+    have h := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_riemannOp_le g hop v w
     rwa [hdim] at h
   have hcmp := C.scalar_sub_le_of_ricci_bound U hU subset_rfl (mem_singleton 0) hdelta0
     (by linarith) horder hy hRic

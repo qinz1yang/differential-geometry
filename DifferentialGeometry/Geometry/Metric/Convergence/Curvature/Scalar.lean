@@ -21,6 +21,7 @@ section JetBounds
 
 open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -29,6 +30,70 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 variable [T2Space M'] [BoundarylessManifold I M']
+
+omit [T2Space M'] [BoundarylessManifold I M'] in
+private theorem exists_orthoFrame_finrank (g : SmoothRiemannianMetric I M') (z : M') :
+    ∃ B : Fin (Module.finrank ℝ E) → TangentSpace I z,
+      ∀ i j : Fin (Module.finrank ℝ E),
+        g.inner z (B i) (B j) = if i = j then (1 : ℝ) else 0 := by
+  classical
+  obtain ⟨b0, hb0⟩ := exists_orthonormal_basis (I := I) g z
+  have hdim : Module.finrank ℝ E = Module.finrank ℝ (TangentSpace I z) := rfl
+  refine ⟨fun i => b0 (Fin.cast hdim i), fun i j => ?_⟩
+  by_cases hij : i = j
+  · subst hij
+    simpa only [ite_eq_left rfl] using hb0 (Fin.cast hdim i) (Fin.cast hdim i)
+  · have hcast : Fin.cast hdim i ≠ Fin.cast hdim j := by
+      intro hh
+      apply hij
+      apply Fin.ext
+      exact congrArg Fin.val hh
+    simpa only [ite_eq_right hij, ite_eq_right hcast] using hb0 (Fin.cast hdim i) (Fin.cast hdim j)
+
+theorem abs_ricciTensor_le_of_riemannOp_le
+    (g : SmoothRiemannianMetric I M') {z : M'} {Kr : ℝ}
+    (hKr : ∀ a b c : TangentSpace I z,
+      Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z a b c)) ≤
+        Kr * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
+          Real.sqrt (g.inner z c c))
+    (v w : TangentSpace I z) :
+    |ricciTensor (I := I) g z v w| ≤
+      (Module.finrank ℝ E : ℝ) * Kr * Real.sqrt (g.inner z v v) *
+        Real.sqrt (g.inner z w w) := by
+  classical
+  obtain ⟨B, hB⟩ := exists_orthoFrame_finrank (I := I) g z
+  have hBii : ∀ i, g.inner z (B i) (B i) = 1 := by
+    intro i
+    rw [hB i i, ite_eq_left rfl]
+  have hterm : ∀ i : Fin (Module.finrank ℝ E),
+      |g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w) (B i)| ≤
+        Kr * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := by
+    intro i
+    have hbnd := hKr (B i) v w
+    rw [hBii i, Real.sqrt_one, mul_one] at hbnd
+    calc |g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w) (B i)|
+        ≤ Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w)
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w)) *
+            Real.sqrt (g.inner z (B i) (B i)) :=
+          SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g z _ _
+      _ = Real.sqrt (g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w)
+              (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w)) := by
+          rw [hBii i, Real.sqrt_one, mul_one]
+      _ ≤ Kr * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := hbnd
+  rw [ricciTensor_eq_orthonormal_trace (I := I) g z v w B hB]
+  calc |∑ i : Fin (Module.finrank ℝ E),
+          g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w) (B i)|
+      ≤ ∑ i : Fin (Module.finrank ℝ E),
+          |g.inner z (riemannOp (cov := leviCivitaConnection (I := I) g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) z (B i) v w) (B i)| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _i : Fin (Module.finrank ℝ E),
+          Kr * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) :=
+        Finset.sum_le_sum (fun i _ => hterm i)
+    _ = (Module.finrank ℝ E : ℝ) * Kr * Real.sqrt (g.inner z v v) *
+          Real.sqrt (g.inner z w w) := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
 
 theorem abs_metricScalarAt_sub_le_of_jetBounds
     {K : Set M'} (g₂ g₁ : SmoothRiemannianMetric I M') {Λ Λ' Λ'' Kb : ℝ}
