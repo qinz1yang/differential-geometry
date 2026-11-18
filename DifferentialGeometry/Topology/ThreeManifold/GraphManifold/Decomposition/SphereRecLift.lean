@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecTransport
 
@@ -22,12 +23,6 @@ local instance closedCellDiskChartedSpaceLift : ChartedSpace (EuclideanHalfSpace
 
 local instance closedCellDiskIsManifoldLift : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-theorem bijective_of_injective_continuousLinearMap {V : Type*} [NormedAddCommGroup V]
-    [NormedSpace ℝ V] [FiniteDimensional ℝ V] {f : V →L[ℝ] V} (hf : Injective f) :
-    Bijective f := by
-  have h : Injective f.toLinearMap := hf
-  exact ⟨hf, LinearMap.injective_iff_surjective.mp h⟩
 
 namespace SphereCutCapped
 
@@ -77,7 +72,7 @@ theorem mfderiv_core_sideLift_comp_bijective
     let f : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
       (mfderiv IM X.C.model (X.sideLift j ∘ m) q).comp (L.symm : EuclideanSpace ℝ (Fin 3) →L[ℝ] EM)
     have hf : Injective f := hinj.comp L.symm.injective
-    have hfb := bijective_of_injective_continuousLinearMap hf
+    have hfb := DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective hf
     refine ⟨hinj, fun w => ?_⟩
     obtain ⟨v, hv⟩ := hfb.2 w
     exact ⟨L.symm v, hv⟩

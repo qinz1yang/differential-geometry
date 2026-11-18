@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecShellChart
@@ -230,7 +231,7 @@ theorem exists_capUnion_ballPiece
         (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) x) :=
       ((isSmoothEmbedding_closedCell_inclusion 2).isImmersion.isImmersionAt _).mfderiv_injective
         (by simp)
-    exact bijective_of_injective_continuousLinearMap (V := EuclideanSpace ℝ (Fin 3)) hinjv
+    exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 3)) hinjv
   have hfi : Injective f := by
     intro x y h
     have h' : A x.val = A y.val := D.symm.injective (Subtype.ext h)

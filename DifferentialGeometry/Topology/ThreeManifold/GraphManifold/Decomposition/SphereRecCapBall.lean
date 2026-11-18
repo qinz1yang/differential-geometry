@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionBallFace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces
@@ -62,7 +63,7 @@ theorem mfderiv_cap_bijective (j : Fin X.B.sphereCount) (x : ClosedCell 3) :
     Bijective (mfderiv (𝓡∂ 3) X.Q.model (X.capping.cap j) x) := by
   have hinj : Injective (mfderiv (𝓡∂ 3) X.Q.model (X.capping.cap j) x) :=
     (X.capping.cap_embedding j).isImmersion.mfderiv_injective (by simp) x
-  exact bijective_of_injective_continuousLinearMap (V := EuclideanSpace ℝ (Fin 3)) hinj
+  exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 3)) hinj
 
 section Side
 

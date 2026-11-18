@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
@@ -91,7 +92,7 @@ theorem mfderiv_iccHalfMap_bijective (b : Bool) (t : Icc (0 : ℝ) 1) :
       ((hL (X v)).symm.trans h3).trans (hL (X w))
     have h5 : x₁ = x₂ := mul_right_cancel₀ (by norm_num : (1 / 2 : ℝ) ≠ 0) h4
     exact h5
-  exact bijective_of_injective_continuousLinearMap (V := EuclideanSpace ℝ (Fin 1)) hinj
+  exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 1)) hinj
 
 theorem injective_iccHalfMap (b : Bool) : Injective (iccHalfMap b) := by
   intro t t' h

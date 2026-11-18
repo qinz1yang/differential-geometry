@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.Manifold.OpenImmersionPartialDiffeomorph
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
@@ -54,7 +55,7 @@ theorem mfderiv_icoToIcc_bijective (τ : Ico (0 : ℝ) (1 / 2)) :
     apply hs.isImmersion.mfderiv_injective (by simp) τ
     rw [DFunLike.congr_fun hcomp v, DFunLike.congr_fun hcomp w]
     exact congrArg (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun z : Icc (0 : ℝ) 1 => (z : ℝ)) (icoToIcc τ)) hvw
-  exact bijective_of_injective_continuousLinearMap (V := EuclideanSpace ℝ (Fin 1)) hinj
+  exact DifferentialGeometry.Analysis.ContinuousLinearMap.bijective_of_injective (V := EuclideanSpace ℝ (Fin 1)) hinj
 
 section Shell
 

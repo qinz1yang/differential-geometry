@@ -2820,6 +2820,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
 public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
 public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
