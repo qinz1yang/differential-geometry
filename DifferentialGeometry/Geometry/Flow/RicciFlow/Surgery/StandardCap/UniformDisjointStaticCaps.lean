@@ -116,7 +116,7 @@ theorem exists_uniform_disjoint_static_caps :
         (d₀ : ∀ i, normalizedDatum g (x₀ i) (precision i) (m + 6)),
       let f := fun i => neckAmbientMap U (d₀ i)
       let hf := fun i => isOpenEmbedding_neckAmbientMap U (d₀ i)
-      let hs := fun i => UniformFiniteGluing.actualNeck_local U (d₀ i)
+      let hs := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isLocalDiffeomorph_neckAmbientMap U (d₀ i)
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -178,7 +178,7 @@ theorem exists_uniform_disjoint_static_caps :
   intro hdisj R hRet hnontrivial
   let f := fun i => neckAmbientMap U (d₀ i)
   let hf := fun i => isOpenEmbedding_neckAmbientMap U (d₀ i)
-  let hs := fun i => UniformFiniteGluing.actualNeck_local U (d₀ i)
+  let hs := fun i => DifferentialGeometry.Topology.ThreeManifold.Surgery.isLocalDiffeomorph_neckAmbientMap U (d₀ i)
   let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out

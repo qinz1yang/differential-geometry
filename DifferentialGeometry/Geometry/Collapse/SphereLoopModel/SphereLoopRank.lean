@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopKleinerLott
 public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmallFactorExclusion
