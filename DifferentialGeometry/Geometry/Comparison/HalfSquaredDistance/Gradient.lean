@@ -115,12 +115,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] in
-theorem arcLength_nonneg
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b) :
-    0 ≤ arcLength (I := I) g γ a b := by
-  unfold DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
-  exact intervalIntegral.integral_nonneg hab (fun t _ => Real.sqrt_nonneg _)
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
