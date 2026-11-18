@@ -43,40 +43,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem realizeMetric_zero (g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : δ < 1)
-    (hb : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    tensorSectionRealizeMetric (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) hδ hb = g₀ := by
-  refine SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
-  rw [tensorSectionRealizeMetric_inner, ccTensorBilinSymm_apply,
-    ccTensorBilin_zero, ccTensorBilin_zero]
-  ring
-
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem deTurckRem_zero (g₀ g_bg : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : δ < 1)
-    (hb : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
-    deTurckSmoothRemainder (I := I) g₀ g_bg (0 : SmoothCcTensor g₀ 0 2) hδ hb =
-      deTurckRHSSection (I := I) g_bg g₀ := by
-  have hg := realizeMetric_zero (I := I) (M := M) g₀ hδ hb
-  have hlap :
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 (0 : SmoothCcTensor g₀ 0 2)).toSection = 0 := by
-    rw [rawTensorConnLapSmooth_zero]
-    rfl
-  refine SmoothCcTensor.ext ?_
-  change
-    (deTurckRHSSection (I := I) g_bg
-        (tensorSectionRealizeMetric (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)
-          hδ hb)).toSection -
-      (rawTensorConnLapSmooth (I := I) g₀ 0 2 (0 : SmoothCcTensor g₀ 0 2)).toSection =
-    (deTurckRHSSection (I := I) g_bg g₀).toSection
-  rw [hlap, sub_zero]
-  exact congrArg
-    (fun h : SmoothRiemannianMetric I M => (deTurckRHSSection (I := I) g_bg h).toSection) hg
-
 theorem deTurckRemainderOnLowerState_zero_eq_deTurckRHS (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 < R)
     (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,

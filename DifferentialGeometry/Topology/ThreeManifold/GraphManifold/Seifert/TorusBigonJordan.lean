@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Planar.BigonPush
+public import DifferentialGeometry.Analysis.Convex.Segment
+public import DifferentialGeometry.Topology.ProperMap.Decay
 
 @[expose] public section
 
@@ -13,30 +15,6 @@ open DifferentialGeometry.Topology.Planar
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem segment_horizontal {c x₁ x₂ : ℝ} :
-    segment ℝ ((x₁, c) : ℝ × ℝ) (x₂, c) = segment ℝ x₁ x₂ ×ˢ {c} := by
-  ext ⟨x, y⟩
-  rw [segment_eq_image_lineMap, segment_eq_image_lineMap]
-  constructor
-  · rintro ⟨s, hs, he⟩
-    simp only [AffineMap.lineMap_apply_module, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul,
-      Prod.mk.injEq] at he
-    refine ⟨⟨s, hs, ?_⟩, ?_⟩
-    · simp only [AffineMap.lineMap_apply_module, smul_eq_mul]
-      exact he.1
-    · change y = c
-      rw [← he.2]
-      ring
-  · rintro ⟨⟨s, hs, he⟩, hy⟩
-    refine ⟨s, hs, ?_⟩
-    simp only [AffineMap.lineMap_apply_module, smul_eq_mul] at he
-    simp only [AffineMap.lineMap_apply_module, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul,
-      Prod.mk.injEq]
-    refine ⟨he, ?_⟩
-    have : y = c := hy
-    rw [this]
-    ring
 
 theorem isJordanCurve_bigonCurveSet {γ : ℝ → ℝ × ℝ} {c t₁ t₂ : ℝ} (ht : t₁ < t₂)
     (hγc : ContinuousOn γ (Icc t₁ t₂)) (h₁ : (γ t₁).2 = c) (h₂ : (γ t₂).2 = c)
@@ -181,14 +159,6 @@ theorem subset_bigonInside_of_connected {γ : ℝ → ℝ × ℝ} {t₁ t₂ : �
   intro z hz
   exact Schoenflies.connectedComponentIn_subset_inside hxi (hsub (mem_image_of_mem L hz))
 
-theorem norm_unbounded_of_snd {Z : Set (ℝ × ℝ)} (h : ∀ y : ℝ, ∃ z ∈ Z, y ≤ |z.2|) :
-    ∀ R : ℝ, ∃ z ∈ Z, R < ‖z‖ := by
-  intro R
-  obtain ⟨z, hz, hzR⟩ := h (R + 1)
-  exact ⟨z, hz, by
-    have : |z.2| ≤ ‖z‖ := by rw [Prod.norm_def]; exact le_max_right _ _
-    linarith⟩
-
 structure IsUpperBigon (γ : ℝ → ℝ × ℝ) (c t₁ t₂ : ℝ) : Prop where
   lt : t₁ < t₂
   cont : ContinuousOn γ (Icc t₁ t₂)
@@ -209,7 +179,7 @@ theorem segment_eq (h : IsUpperBigon γ c t₁ t₂) :
     segment ℝ (γ t₁) (γ t₂) = segment ℝ (γ t₁).1 (γ t₂).1 ×ˢ {c} := by
   have e1 : γ t₁ = ((γ t₁).1, c) := Prod.ext rfl h.left
   have e2 : γ t₂ = ((γ t₂).1, c) := Prod.ext rfl h.right
-  rw [← segment_horizontal, ← e1, ← e2]
+  rw [← DifferentialGeometry.Analysis.segment_prod_const_snd, ← e1, ← e2]
 
 theorem curveSet_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
     ∀ p ∈ bigonCurveSet γ t₁ t₂, c ≤ p.2 := by
@@ -243,7 +213,7 @@ theorem region_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
   · rw [Set.disjoint_left]
     intro q hq hqJ
     exact absurd (h.curveSet_snd_ge q hqJ) (not_le.mpr hq)
-  · refine norm_unbounded_of_snd fun y => ⟨(0, -(|c| + |y| + 1)), ?_, ?_⟩
+  · refine DifferentialGeometry.Topology.norm_unbounded_of_snd fun y => ⟨(0, -(|c| + |y| + 1)), ?_, ?_⟩
     · change -(|c| + |y| + 1) < c
       have := neg_abs_le c
       have := abs_nonneg y
@@ -270,7 +240,7 @@ theorem region_snd_le (h : IsUpperBigon γ c t₁ t₂) {M : ℝ}
       have : q.2 = c := hqJ.2
       change M < q.2 at hq
       linarith
-  · refine norm_unbounded_of_snd fun y => ⟨(0, |M| + |y| + 1), ?_, ?_⟩
+  · refine DifferentialGeometry.Topology.norm_unbounded_of_snd fun y => ⟨(0, |M| + |y| + 1), ?_, ?_⟩
     · change M < |M| + |y| + 1
       have := le_abs_self M
       have := abs_nonneg y
@@ -328,13 +298,13 @@ theorem region_line (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ} (hp : p �
   rw [uIcc, mem_Icc, not_and_or, not_le, not_le] at hnot
   rcases hnot with hlo | hhi
   · refine not_mem_bigonRegion_of_connected h.jordan (hconn (Iio (min x₁ x₂)))
-      (hdisj _ ?_) (norm_unbounded_of_snd (hunb _)) (Or.inr ⟨hlo, hc⟩) hp
+      (hdisj _ ?_) (DifferentialGeometry.Topology.norm_unbounded_of_snd (hunb _)) (Or.inr ⟨hlo, hc⟩) hp
     rw [Set.disjoint_left]
     intro y hy hy'
     rw [uIcc, mem_Icc] at hy'
     exact absurd hy'.1 (not_le.mpr (mem_Iio.mp hy))
   · refine not_mem_bigonRegion_of_connected h.jordan (hconn (Ioi (max x₁ x₂)))
-      (hdisj _ ?_) (norm_unbounded_of_snd (hunb _)) (Or.inr ⟨hhi, hc⟩) hp
+      (hdisj _ ?_) (DifferentialGeometry.Topology.norm_unbounded_of_snd (hunb _)) (Or.inr ⟨hhi, hc⟩) hp
     rw [Set.disjoint_left]
     intro y hy hy'
     rw [uIcc, mem_Icc] at hy'

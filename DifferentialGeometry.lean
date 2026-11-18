@@ -1215,6 +1215,7 @@ public import DifferentialGeometry.Analysis.Convex.Quadratic
 public import DifferentialGeometry.Analysis.Convex.QuadraticBounds
 public import DifferentialGeometry.Analysis.Convex.QuadraticOptimization
 public import DifferentialGeometry.Analysis.Convex.SecondDerivative
+public import DifferentialGeometry.Analysis.Convex.Segment
 public import DifferentialGeometry.Analysis.Convex.SegmentGerm
 public import DifferentialGeometry.Analysis.Convex.SegmentInterior
 public import DifferentialGeometry.Analysis.Convex.SegmentSigns
@@ -19466,6 +19467,7 @@ public import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
 public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
 public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
 public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerExplicit
+public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainerRiemannian
 public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
 public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateSources
@@ -19603,6 +19605,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.LengthLimitExtr
 public import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.LineSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSplittingRiemannian
 public import DifferentialGeometry.Geometry.Metric.Approximation.LocalLipschitz
 public import DifferentialGeometry.Geometry.Metric.Approximation.LongOppositeCoordinates
 public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
@@ -20353,6 +20356,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.FirstExit
 public import DifferentialGeometry.Geometry.Metric.Distance.Frontier
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceDimension
 public import DifferentialGeometry.Geometry.Metric.Distance.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
@@ -28988,6 +28992,7 @@ public import DifferentialGeometry.Topology.Proper.SignedFunction
 public import DifferentialGeometry.Topology.ProperMap.Basic
 public import DifferentialGeometry.Topology.ProperMap.CompactSupport
 public import DifferentialGeometry.Topology.ProperMap.Decay
+public import DifferentialGeometry.Topology.ProperMap.Exit
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
 public import DifferentialGeometry.Topology.ProperMap.HalfCylinderTruncation

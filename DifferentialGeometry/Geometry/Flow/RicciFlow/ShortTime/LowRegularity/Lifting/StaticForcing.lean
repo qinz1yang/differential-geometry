@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
 public import DifferentialGeometry.Analysis.Integration.Lp.Const
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformPathBounds
+
 @[expose] public section
 
 noncomputable section
@@ -105,7 +107,7 @@ theorem staticForcing_eq_zeroStateDeTurckRemainderH2 (g₀ g_bg : SmoothRiemanni
     zeroStateDeTurckRemainderH2 (I := I) (M := M) g₀ g_bg =
       staticForce (I := I) (M := M) g₀ g_bg (2 : ℝ) := by
   refine Eq.trans (congrArg (ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ))
-    (deTurckRem_zero (I := I) (M := M) g₀ g_bg _ _)) ?_
+    (DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainder_zero (I := I) (M := M) g₀ g_bg _ _)) ?_
   exact TensorHs.ext (funext fun _ => rfl)
 
 omit [BoundarylessManifold I M] in

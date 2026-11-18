@@ -382,6 +382,7 @@ omit [SigmaCompactSpace M] in
   unfold tensorSectionRealizeMetric
   rw [perturbedMetric_inner, perturbedInner_apply]
 
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -544,5 +545,34 @@ end MetricRealization
 end Spectral
 end Analysis
 end DifferentialGeometry
+
+
+namespace DifferentialGeometry.Analysis.Spectral.MetricRealization
+
+open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [SigmaCompactSpace M] in
+theorem realizeMetric_zero (g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : δ < 1)
+    (hb : gFibreOpBound (I := I) (M := M) g₀
+      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
+    tensorSectionRealizeMetric (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) hδ hb = g₀ := by
+  refine SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
+  rw [tensorSectionRealizeMetric_inner, ccTensorBilinSymm_apply,
+    ccTensorBilin_zero, ccTensorBilin_zero]
+  ring
+
+end DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 end

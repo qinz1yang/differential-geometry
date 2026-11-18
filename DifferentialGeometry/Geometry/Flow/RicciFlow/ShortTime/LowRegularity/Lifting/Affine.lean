@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformPathBounds
+
 @[expose] public section
 
 noncomputable section
@@ -417,10 +419,10 @@ theorem deTurckRemainderOnLowerState_affine
         lowerScaleForce_eq_ccTensorToHs (I := I) (M := M) g₀,
         ← ccTensorToHs_add, ← ccTensorToHs_add]
       refine congrArg (ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)) ?_
-      have hz0 := deTurckRem_zero (I := I) (M := M) g₀ g₀
+      have hz0 := DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainder_zero (I := I) (M := M) g₀ g₀
         (show (0 : ℝ) < 1 by norm_num)
         (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g₀)
-      have hz1 := deTurckRem_zero (I := I) (M := M) g₀ g₀ hδ
+      have hz1 := DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainder_zero (I := I) (M := M) g₀ g₀ hδ
         (hreal' (0 : SmoothCcTensor g₀ 0 2) hzeroNorm)
       have hrem : deTurckSmoothRemainder (I := I) g₀ g₀ S' hδ
             (hreal' _ (lowRadial_norm (I := I) (M := M) g₀ hρ.le S)) =

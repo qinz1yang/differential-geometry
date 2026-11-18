@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformPathBounds
+
 @[expose] public section
 
 noncomputable section
@@ -291,10 +293,10 @@ theorem deTurckRemainderOnLowerState_affine_background
         lowerScaleForceBackground_eq_ccTensorToHs (I := I) (M := M) g gB,
         ← ccTensorToHs_add, ← ccTensorToHs_add]
       refine congrArg (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)) ?_
-      have hz0 := deTurckRem_zero (I := I) (M := M) g gB
+      have hz0 := DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainder_zero (I := I) (M := M) g gB
         (show (0 : ℝ) < 1 by norm_num)
         (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)
-      have hz1 := deTurckRem_zero (I := I) (M := M) g gB hδ
+      have hz1 := DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainder_zero (I := I) (M := M) g gB hδ
         (hreal' (0 : SmoothCcTensor g 0 2) hzeroNorm)
       have hrem : deTurckSmoothRemainder (I := I) g gB S' hδ
             (hreal' _ (lowRadial_norm (I := I) (M := M) g hρ.le S)) =

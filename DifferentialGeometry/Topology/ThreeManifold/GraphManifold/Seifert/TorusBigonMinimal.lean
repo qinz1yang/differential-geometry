@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
 public import DifferentialGeometry.Analysis.Order.Intervals
-public import DifferentialGeometry.Topology.FirstExit
+public import DifferentialGeometry.Topology.ProperMap.Exit
+public import DifferentialGeometry.Analysis.Convex.Segment
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Limit
 
 @[expose] public section
 
@@ -22,75 +24,6 @@ theorem bigonRegion_eq_closure (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
 
 theorem isClosed_bigonRegion (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) : IsClosed (bigonRegion γ t₁ t₂) :=
   isClosed_closure.preimage bigonPlaneEquiv.continuous
-
-theorem exists_exit {F : ℝ → ℝ × ℝ} (hF : Continuous F) {I D : Set (ℝ × ℝ)} (hI : IsOpen I)
-    (hD : IsClosed D) (hID : I ⊆ D) (hDb : Bornology.IsBounded D) {t₀ : ℝ}
-    (hunb : ∀ R : ℝ, ∃ u, t₀ ≤ u ∧ R < ‖F u‖) (h₀ : F t₀ ∈ I) :
-    ∃ t', t₀ < t' ∧ F t' ∈ D ∧ F t' ∉ I ∧ ∀ u ∈ Ico t₀ t', F u ∈ I := by
-  obtain ⟨R, hR⟩ := hDb.subset_closedBall 0
-  obtain ⟨u, hu, huR⟩ := hunb R
-  let b : ℝ := u - t₀
-  have hbu : t₀ + b = u := by
-    dsimp only [b]
-    ring
-  have hnotI : F u ∉ I := by
-    intro huI
-    have hbound := hR (hID huI)
-    rw [mem_closedBall, dist_zero_right] at hbound
-    linarith
-  have hbpos : 0 < b := by
-    have htu : t₀ < u := by
-      by_contra h
-      have hueq : u = t₀ := le_antisymm (le_of_not_gt h) hu
-      have huI : F u ∈ I := by simpa only [hueq] using h₀
-      exact hnotI huI
-    dsimp only [b]
-    linarith
-  have hcont : ContinuousOn (fun s : ℝ => F (t₀ + s)) (Icc 0 b) :=
-    (hF.comp (continuous_const.add continuous_id)).continuousOn
-  have hzero : (fun s : ℝ => F (t₀ + s)) 0 ∈ interior I := by
-    rw [hI.interior_eq]
-    simpa only [add_zero] using h₀
-  have hbK : (fun s : ℝ => F (t₀ + s)) b ∉ interior I := by
-    intro hmem
-    exact hnotI (interior_subset (by simpa only [hbu] using hmem))
-  obtain ⟨s, hs, hbefore, hfront⟩ :=
-    DifferentialGeometry.exists_first_exit_frontier_of_not_mem_interior
-      (K := I) hbpos hcont hzero hbK
-  refine ⟨t₀ + s, by linarith [hs.1], ?_, ?_, ?_⟩
-  · exact (hD.closure_subset_iff.mpr hID) (frontier_subset_closure hfront)
-  · rw [← hI.interior_eq]
-    exact hfront.2
-  · intro v hv
-    have hv' : v - t₀ ∈ Ico 0 s := by
-      constructor <;> linarith [hv.1, hv.2]
-    have hsat := interior_subset (hbefore (v - t₀) hv')
-    have hsum : t₀ + (v - t₀) = v := by ring
-    simpa only [hsum] using hsat
-
-theorem exists_exit_left {F : ℝ → ℝ × ℝ} (hF : Continuous F) {I D : Set (ℝ × ℝ)}
-    (hI : IsOpen I) (hD : IsClosed D) (hID : I ⊆ D) (hDb : Bornology.IsBounded D) {t₀ : ℝ}
-    (hunb : ∀ R : ℝ, ∃ u, u ≤ t₀ ∧ R < ‖F u‖) (h₀ : F t₀ ∈ I) :
-    ∃ t', t' < t₀ ∧ F t' ∈ D ∧ F t' ∉ I ∧ ∀ u ∈ Ioc t' t₀, F u ∈ I := by
-  obtain ⟨t', ht', hD', hI', hIco⟩ := exists_exit (F := fun u => F (-u))
-    (hF.comp continuous_neg) hI hD hID hDb (t₀ := -t₀)
-    (fun R => by
-      obtain ⟨u, hu, huR⟩ := hunb R
-      exact ⟨-u, by linarith, by simpa only [neg_neg] using huR⟩)
-    (by simpa only [neg_neg] using h₀)
-  refine ⟨-t', by linarith, hD', hI', fun u hu => ?_⟩
-  have := hIco (-u) ⟨by linarith [hu.2], by linarith [hu.1]⟩
-  simpa only [neg_neg] using this
-
-theorem abs_sub_lt_of_mem_Ioo {x₁ x₂ p q : ℝ} (hp : min x₁ x₂ < p ∧ p < max x₁ x₂)
-    (hq : min x₁ x₂ < q ∧ q < max x₁ x₂) : |q - p| < |x₂ - x₁| := by
-  rcases le_total x₁ x₂ with h | h
-  · rw [min_eq_left h, max_eq_right h] at hp hq
-    rw [abs_of_nonneg (sub_nonneg.mpr h), abs_sub_lt_iff]
-    constructor <;> linarith [hp.1, hp.2, hq.1, hq.2]
-  · rw [min_eq_right h, max_eq_left h] at hp hq
-    rw [abs_of_nonpos (sub_nonpos.mpr h), abs_sub_lt_iff]
-    constructor <;> linarith [hp.1, hp.2, hq.1, hq.2]
 
 namespace IsUpperBigon
 
@@ -181,9 +114,9 @@ theorem family_mem_region {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : 
         constructor <;> linarith [hu.1, hu.2])
       have hpt : Γ i t = ((Γ i t).1, c) := Prod.ext rfl hp2
       rwa [← hpt]
-  obtain ⟨tp, htp, htpD, htpI, hIp⟩ := exists_exit (hΓc i) hIo hDc hID hDb
+  obtain ⟨tp, htp, htpD, htpI, hIp⟩ := DifferentialGeometry.Topology.exists_exit (hΓc i) hIo hDc hID hDb
     (fun R => (hunb i t₀ R).1) ht₀
-  obtain ⟨tq, htq, htqD, htqI, hIq⟩ := exists_exit_left (hΓc i) hIo hDc hID hDb
+  obtain ⟨tq, htq, htqD, htqI, hIq⟩ := DifferentialGeometry.Topology.exists_exit_left (hΓc i) hIo hDc hID hDb
     (fun R => (hunb i t₀ R).2) ht₀
   have hcurve : ∀ s, Γ i s ∈ D → Γ i s ∉ I → Γ i s ∈ bigonCurveSet γ t₁ t₂ := by
     intro s hs hsI
@@ -239,7 +172,20 @@ theorem family_mem_region {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : 
       · rcases eq_or_lt_of_le hu.2 with he' | hlt'
         · rw [he']; exact htpD
         · exact hID (hmid u ⟨hlt, hlt'⟩))
-  exact absurd hle (not_le.mpr (abs_sub_lt_of_mem_Ioo hq1 hp1))
+  exact absurd hle (not_le.mpr ((by
+      have hmin : max (γ t₁).1 (γ t₂).1 - |(γ t₂).1 - (γ t₁).1| =
+          min (γ t₁).1 (γ t₂).1 := by
+        rcases le_total (γ t₁).1 (γ t₂).1 with hle' | hle'
+        · rw [max_eq_right hle', min_eq_left hle', abs_of_nonneg (sub_nonneg.mpr hle')]
+          ring
+        · rw [max_eq_left hle', min_eq_right hle', abs_of_nonpos (sub_nonpos.mpr hle'), neg_sub]
+          ring
+      have h := DifferentialGeometry.CheegerGromovCompactness.abs_sub_lt_of_mem_Ioo
+        (t := (Γ i tq).1) (u := (Γ i tp).1)
+        (s := max (γ t₁).1 (γ t₂).1) (δ := |(γ t₂).1 - (γ t₁).1|)
+        (by rw [hmin]; exact hq1.1) hq1.2
+        (by rw [hmin]; exact hp1.1) hp1.2
+      simpa only [abs_sub_comm] using h)))
 
 theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUpperBigon γ c t₁ t₂)
     (h' : IsUpperBigon γ' c t₁' t₂')
@@ -266,7 +212,7 @@ theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUp
       apply hpD (hsD _)
       have e1 : γa a₁ = ((γa a₁).1, c) := Prod.ext rfl h₁
       have e2 : γa a₂ = ((γa a₂).1, c) := Prod.ext rfl h₂
-      rw [e1, e2, segment_horizontal, segment_eq_uIcc]
+      rw [e1, e2, DifferentialGeometry.Analysis.segment_prod_const_snd, segment_eq_uIcc]
       exact ⟨hm, hp⟩
     have hsD : segment ℝ (γ t₁) (γ t₂) ⊆ D := fun z hz => hJD (Or.inr hz)
     have hsD' : segment ℝ (γ' t₁') (γ' t₂') ⊆ D' := fun z hz => hJD' (Or.inr hz)

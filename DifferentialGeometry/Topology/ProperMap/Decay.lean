@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Analysis.Normed.Module.Connected
 
 @[expose] public section
 
@@ -23,5 +24,14 @@ theorem exists_compact_exceptional_ball_of_decay {X : Type*} [MetricSpace X] [Pr
   intro x hx
   have hx' : D < dist x p := by simpa using hx
   exact hfar x (by rw [dist_comm]; exact hx'.le)
+
+
+theorem norm_unbounded_of_snd {Z : Set (ℝ × ℝ)} (h : ∀ y : ℝ, ∃ z ∈ Z, y ≤ |z.2|) :
+    ∀ R : ℝ, ∃ z ∈ Z, R < ‖z‖ := by
+  intro R
+  obtain ⟨z, hz, hzR⟩ := h (R + 1)
+  exact ⟨z, hz, by
+    have : |z.2| ≤ ‖z‖ := by rw [Prod.norm_def]; exact le_max_right _ _
+    linarith⟩
 
 end DifferentialGeometry.Topology
