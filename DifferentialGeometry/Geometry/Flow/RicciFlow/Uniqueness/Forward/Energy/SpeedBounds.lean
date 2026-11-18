@@ -33,7 +33,7 @@ variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 variable [NeZero (Module.finrank Real E)]
 
-def uhlSpeed04 (g : SmoothRiemannianMetric I M)
+def uhlenbeckSpeed (g : SmoothRiemannianMetric I M)
     (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) :
@@ -45,7 +45,7 @@ def uhlSpeed04 (g : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
-theorem uhlSpeed04_low {Idx : Type*} [Fintype Idx]
+theorem uhlenbeckSpeed_low {Idx : Type*} [Fintype Idx]
     (g : SmoothRiemannianMetric I M)
     (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
@@ -64,10 +64,10 @@ theorem uhlSpeed04_low {Idx : Type*} [Fintype Idx]
                   riemannOp (metricCov (I := I) g) x
                     (basis i) (basis j) (basis k)
                 else basis l)) =
-      uhlSpeed04 (I := I) g R x := by
+      uhlenbeckSpeed (I := I) g R x := by
   apply lowOfComp_ext (I := I)
   intro i j k l
-  rw [uhlSpeed04, Tensor0SSpace.eval_add, Tensor0SSpace.eval_sub,
+  rw [uhlenbeckSpeed, Tensor0SSpace.eval_add, Tensor0SSpace.eval_sub,
     Tensor0SSpace.eval_sub, Tensor0SSpace.eval_smul, Tensor0SSpace.eval_smul,
     lowerTri_apply]
   rfl
@@ -78,7 +78,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
     (R : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) :
-    normSq0S (I := I) g x 4 (uhlSpeed04 (I := I) g R x) ≤
+    normSq0S (I := I) g x 4 (uhlenbeckSpeed (I := I) g R x) ≤
       8 * (Module.finrank Real E : Real) ^ 6 *
           normSq0S (I := I) g x 6
             (metricNabla0S (I := I) g (metricNabla0S (I := I) g R) x) +

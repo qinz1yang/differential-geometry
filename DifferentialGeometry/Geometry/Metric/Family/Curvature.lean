@@ -431,7 +431,7 @@ def ricciNormLap
     DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) (flowG (I := I) S) t
       (ricciNorm (I := I) S t) x
 
-def ricciPair04 {x : M}
+def ricciTensorProduct {x : M}
     (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x) :
     DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x :=
   (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv
@@ -447,13 +447,13 @@ def ricciPair04 {x : M}
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 @[simp]
-theorem ricciPair04_apply {x : M}
+theorem ricciTensorProduct_apply {x : M}
     (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
     (v : Fin 4 -> TangentSpace I x) :
-    ricciPair04 (I := I) Ric v =
+    ricciTensorProduct (I := I) Ric v =
       Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)) *
         Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3)) := by
-  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  rw [show ricciTensorProduct (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
   exact tensor02Product_apply (I := I) Ric Ric v
 
 def ricciReact
@@ -461,7 +461,7 @@ def ricciReact
     (S : SolutionOn (I := I) (M := M) D) : Real -> M -> Real :=
   fun t x =>
     -inner0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)
-      (ricciPair04 (I := I) (S.ricciAt t x))
+      (ricciTensorProduct (I := I) (S.ricciAt t x))
 
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in

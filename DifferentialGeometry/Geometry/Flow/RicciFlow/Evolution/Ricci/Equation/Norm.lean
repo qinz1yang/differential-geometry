@@ -197,7 +197,7 @@ private theorem pairSum_eq
     (i j k l : Idx) :
     (∑ u : Fin 4 -> Idx,
       (∏ q : Fin 4, gInv (slot4ikjl i j k l q) (u q)) *
-        ricciPair04 (I := I) Ric (fun q : Fin 4 => basis (u q))) =
+        ricciTensorProduct (I := I) Ric (fun q : Fin 4 => basis (u q))) =
       (∑ a : Idx, ∑ c : Idx,
         gInv i a * gInv j c *
           Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
@@ -205,7 +205,7 @@ private theorem pairSum_eq
         gInv k b * gInv l d *
           Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d))) := by
   classical
-  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  rw [show ricciTensorProduct (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
   exact sum_tensor02Product_weight (I := I) gInv Ric Ric basis i j k l
 
 omit [FiniteDimensional ℝ E] in
@@ -216,7 +216,7 @@ private theorem coordPair4_eq
     (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
     (basis : Module.Basis Idx Real (TangentSpace I x)) :
     coordInner0S (I := I) (x := x) 4 gInv Rm04
-        (ricciPair04 (I := I) Ric) basis =
+        (ricciTensorProduct (I := I) Ric) basis =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (basis i) (basis k) (basis j)
           (basis l)) *
@@ -228,7 +228,7 @@ private theorem coordPair4_eq
               Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b)
                 (basis d))) := by
   classical
-  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  rw [show ricciTensorProduct (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
   exact coordInner0S_tensor02Product_eq_sum (I := I) gInv Ric Ric Rm04 basis
 
 private def ricciDataOfFrame

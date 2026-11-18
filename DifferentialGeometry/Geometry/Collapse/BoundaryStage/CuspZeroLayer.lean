@@ -226,7 +226,7 @@ theorem g₁_error_lt_of_augmentedPlane (C : Chain DP.toAugmentedData Kj Ξ Sg e
   · obtain ⟨q, rfl, hq⟩ := interior_of_cutoff_zero C hmap hcore hz
     have hx : Φ.stageProj 0 (Φ.stageMap q.val) ∈ Φ.stageCloud 0 := ⟨q, hq, rfl⟩
     have hr := stageRadius_bounds DP hsg.le hq
-    have h := norm_adjust_sub_self_le_stageRadius (C.slot 0) hx
+    have h := norm_adjust_sub_le_stageRadius (C.slot 0) hx
       (lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
         (mul_pos hsg (Bscale.rho_pos q.val))) hr.1)
       (hB.1.2.1 _)
@@ -609,7 +609,7 @@ theorem circle_contributor_scale (hmap : Φ.stageMap = boundaryOriginalMap P M B
     contributor_norm_bound_BAUGD _ _ hη hηq
   have hdi := BoundarySupplyCore.circle_dist_lt_ten j qi hqid hηi
   have hdq := BoundarySupplyCore.circle_dist_lt_ten j q hqd (hηq.trans (by norm_num))
-  have hρdiff := contributor_rho_pair_bound_BAUGD hΛ hΔ hV hβ1 hb j
+  have hρdiff := abs_rho_sub_le_mul_dist hΛ hΔ hV hβ1 hb j
     (fun x hx => (htr x hx).2) qi q hqid hqd
   have htri : dist qi q ≤ dist qi j.1 + dist q j.1 := by
     have ht := dist_triangle qi j.1 q

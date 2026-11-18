@@ -259,11 +259,11 @@ theorem forwardUniquenessSpeed_low (g : Real → SmoothRiemannianMetric I M)
         (uhlRm2Vec (I := I) g (coordBasisAt (I := I))
           (forwardUniquenessRm04 (I := I) g) (forwardUniquenessLapRm (I := I) g) (forwardUniquenessBRm (I := I) g)
           (forwardUniquenessRicUp (I := I) g) t x) =
-      uhlSpeed04 (I := I) (g t) (forwardUniquenessTf (I := I) g t) x := by
+      uhlenbeckSpeed (I := I) (g t) (forwardUniquenessTf (I := I) g t) x := by
   rw [← uhlSpeed_low (I := I) g (coordBasisAt (I := I))
     (forwardUniquenessRm04 (I := I) g) (forwardUniquenessLapRm (I := I) g) (forwardUniquenessBRm (I := I) g)
     (forwardUniquenessRicUp (I := I) g) t x]
-  rw [← uhlSpeed04_low (I := I) (g t) (forwardUniquenessTf (I := I) g t) x
+  rw [← uhlenbeckSpeed_low (I := I) (g t) (forwardUniquenessTf (I := I) g t) x
     (coordBasisAt (I := I) x)]
   apply lowOfComp_ext (I := I)
   intro i j k l
@@ -310,7 +310,7 @@ theorem forwardUniquenessBRm_lowOfComp_eq_curvatureQuadraticCombination_sub (g�
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+theorem forwardUniquenessDrift_lowOfComp_eq_ricciDrift_sub (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -1554,7 +1554,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
                   riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g₂)
                     (forwardUniquenessRm04 (I := I) g₂) t x i j k l)) ≤
           KD * d := by
-      rw [forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (I := I) g₁ g₂ t x]
+      rw [forwardUniquenessDrift_lowOfComp_eq_ricciDrift_sub (I := I) g₁ g₂ t x]
       refine hD0.trans ?_
       dsimp only [KD]
       calc
@@ -1686,7 +1686,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
     have hSpeed0 := uhlSpeedSq_le (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x
     have hSpeed :
         normSq0S (I := I) (g₂ t) x 4
-            (uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
+            (uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
           BSpeed := by
       have hS1 :
           8 * n ^ 6 *
@@ -1711,7 +1711,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
           (mul_nonneg (by norm_num) (pow_nonneg hn 6))
       have hSpeed0' :
           normSq0S (I := I) (g₂ t) x 4
-              (uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
+              (uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
             8 * n ^ 6 *
                 normSq0S (I := I) (g₂ t) x 6
                   (metricNabla0S (I := I) (g₂ t)
@@ -1732,14 +1732,14 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
       positivity
     have hVlow :
         lowerTri (I := I) (metricTensorField (I := I) (g₂ t) x) V₂ =
-          uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
+          uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
       simpa only [V₂] using forwardUniquenessSpeed_low (I := I) g₂ t x
     have hswap := DifferentialGeometry.TensorMetric.lowerTri_metricDiff_swap_sq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
       (hEquiv t hIcc x)
     rw [hVlow] at hswap
     have hSpeedMetric :
         normSq0S (I := I) (g₂ t) x 4
-              (uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) *
+              (uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) *
             metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤
           BSpeed * d :=
       mul_le_mul hSpeed hmetric hmetric0 hBSpeed0

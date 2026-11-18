@@ -573,18 +573,18 @@ private theorem coordPair04 {x : M}
     (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
     coordInner0S (I := I) (x := x) 4 DifferentialGeometry.Geometry.Curvature.delta3
-        Rm04 (ricciPair04 (I := I) Ric) basis =
+        Rm04 (ricciTensorProduct (I := I) Ric) basis =
       curvRicAt (I := I) Ric Rm04 basis := by
   classical
   unfold coordInner0S curvRicAt
   rw [sum_delta4]
   rw [sum4ikjl]
   have hpair : ∀ (v : Fin 4 → TangentSpace I x),
-      ricciPair04 (I := I) Ric v =
+      ricciTensorProduct (I := I) Ric v =
         Ric (fun q : Fin 2 => if q = 0 then v 0 else v 2) *
           Ric (fun q : Fin 2 => if q = 0 then v 1 else v 3) := by
     intro v
-    rw [ricciPair04_apply]
+    rw [ricciTensorProduct_apply]
     congr 2
   have hslots2 (i j : Fin 3) :
       (fun q : Fin 2 => if q = 0 then basis i else basis j) =
@@ -605,7 +605,7 @@ theorem curvRic_inner {x : M}
     (hinv : MetricInverseInBasis (I := I) g x basis
       DifferentialGeometry.Geometry.Curvature.delta3) :
     curvRicAt (I := I) Ric Rm04 basis =
-      inner0S (I := I) g x 4 Rm04 (ricciPair04 (I := I) Ric) := by
+      inner0S (I := I) g x 4 Rm04 (ricciTensorProduct (I := I) Ric) := by
   rw [inner0S_eq_coord (I := I) g x 4 basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
   exact (coordPair04 (I := I) Ric Rm04 basis).symm
 

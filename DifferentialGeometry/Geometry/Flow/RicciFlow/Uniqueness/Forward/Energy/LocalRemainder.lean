@@ -279,7 +279,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
                   riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g₂)
                     (forwardUniquenessRm04 (I := I) g₂) t x i j k l)) ≤
           KD * d := by
-      rw [forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (I := I) g₁ g₂ t x]
+      rw [forwardUniquenessDrift_lowOfComp_eq_ricciDrift_sub (I := I) g₁ g₂ t x]
       refine hD0.trans ?_
       dsimp only [KD]
       calc
@@ -411,7 +411,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
     have hSpeed0 := uhlSpeedSq_le (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x
     have hSpeed :
         normSq0S (I := I) (g₂ t) x 4
-            (uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
+            (uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
           BSpeed := by
       have hS1 :
           8 * n ^ 6 *
@@ -436,7 +436,7 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
           (mul_nonneg (by norm_num) (pow_nonneg hn 6))
       have hSpeed0' :
           normSq0S (I := I) (g₂ t) x 4
-              (uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
+              (uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) ≤
             8 * n ^ 6 *
                 normSq0S (I := I) (g₂ t) x 6
                   (metricNabla0S (I := I) (g₂ t)
@@ -457,14 +457,14 @@ theorem forward_uniqueness_algebraic_remainder_norm_sq_le
       positivity
     have hVlow :
         lowerTri (I := I) (metricTensorField (I := I) (g₂ t) x) V₂ =
-          uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
+          uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x := by
       simpa only [V₂] using forwardUniquenessSpeed_low (I := I) g₂ t x
     have hswap := DifferentialGeometry.TensorMetric.lowerTri_metricDiff_swap_sq_le (I := I) (g₁ t) (g₂ t) V₂ hCe
       (hEquiv)
     rw [hVlow] at hswap
     have hSpeedMetric :
         normSq0S (I := I) (g₂ t) x 4
-              (uhlSpeed04 (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) *
+              (uhlenbeckSpeed (I := I) (g₂ t) (forwardUniquenessTf (I := I) g₂ t) x) *
             metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤
           BSpeed * d :=
       mul_le_mul hSpeed hmetric hmetric0 hBSpeed0

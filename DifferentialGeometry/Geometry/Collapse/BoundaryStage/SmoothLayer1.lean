@@ -370,7 +370,7 @@ theorem markerCore7_subset_actualSlots_stageCore
       markerStage (M := M) (Bscale := Bscale) (F := F) m' =
         markerStage (M := M) (Bscale := Bscale) (F := F) m} from rfl)
 
-theorem norm_adjust_sub_self_le_stageRadius {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
+theorem norm_adjust_sub_le_stageRadius {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
     {Ξ sg cw : ℝ} (σ : StageSlot D st Kj Ξ sg cw) {z : BA}
     (hx : Φ.stageProj st z ∈ Φ.stageCloud st)
     (hr : 0 < D.stageRadius st sg (Φ.stageProj st z))

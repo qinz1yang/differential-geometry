@@ -1421,7 +1421,7 @@ theorem exists_zeroDomains (Z : BoundaryZeroDomains C Bs)
 
 end RemainingP01b
 
-theorem contributor_rho_pair_bound_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
+theorem abs_rho_sub_le_mul_dist (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)
     (j : CircleIdx (M := M) (Bscale := Bscale) (F := F))
     (htransport : letI := inducedMetricSpace M.metric

@@ -261,10 +261,10 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-abbrev PairedBallDistinctLocalMaps.collarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+abbrev PairedBallDistinctLocalMaps.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 private def seamDomainDiffeomorph :
-    SelfAttachment.directSeamDomain ≃ₘ⟮PairedBallDistinctLocalMaps.collarModel, PairedBallDistinctLocalMaps.collarModel⟯ ConnectedSumQuotient.CollarDomain where
+    SelfAttachment.directSeamDomain ≃ₘ⟮PairedBallDistinctLocalMaps.CollarModel, PairedBallDistinctLocalMaps.CollarModel⟯ ConnectedSumQuotient.CollarDomain where
   toFun p := (p.val.1, ⟨p.val.2,p.property.2⟩)
   invFun p := ⟨(p.1,p.2.val),trivial,p.2.property⟩
   left_inv p := rfl
@@ -362,7 +362,7 @@ theorem isLocalDiffeomorph_seam_comp_of_factor_representatives
           (chart s true).toBallChart a.1.toHomeomorph
           ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩) :
     let _ := D.toChartedSpace
-    IsLocalDiffeomorph PairedBallDistinctLocalMaps.collarModel (𝓡∂ 3) ∞ (H ∘ seamChart N endpoint chart hdisj s a) := by
+    IsLocalDiffeomorph PairedBallDistinctLocalMaps.CollarModel (𝓡∂ 3) ∞ (H ∘ seamChart N endpoint chart hdisj s a) := by
   let _ := D.toChartedSpace
   let _ := D.isManifold
   rw [seamChart_comp_eq N endpoint chart hdisj s a hends b H hL hR]
