@@ -23,7 +23,7 @@ open scoped ContDiff ENNReal Manifold
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open Riemannian
+open _root_.DifferentialGeometry.Geometry.Riemannian
 open Riemannian.BonnetMyers
 open Riemannian.CovariantDerivativeAlong
 open Riemannian.Exponential
