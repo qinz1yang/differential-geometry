@@ -31,6 +31,8 @@ structure VectorBundleHom
   fiber_compat : ∀ (x : B₁) (v : E₁ x),
     toFun ⟨x, v⟩ = ⟨baseMap x, fiberLinearMap x v⟩
 
+attribute [simp] VectorBundleHom.fiber_compat
+
 namespace VectorBundleHom
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -87,7 +89,7 @@ theorem baseMapContinuous
     [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
     (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) : Continuous f.baseMap := by
   have h : f.baseMap = TotalSpace.proj ∘ f.toFun ∘ zeroSection F₁ E₁ := by
-    ext x; simp [baseMap_eq, zeroSection]
+    ext x; rw [baseMap_eq]; rfl
   rw [h]
   exact (FiberBundle.continuous_proj F₂ E₂).comp
     (f.continuous_toFun.comp (Bundle.Trivialization.continuous_zeroSection 𝕜))
@@ -96,11 +98,6 @@ theorem baseMapContinuous
 theorem proj_eq (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (p : TotalSpace F₁ E₁) :
     (f.toFun p).proj = f.baseMap p.proj := by
   obtain ⟨x, v⟩ := p; simp [f.fiber_compat]
-
-@[simp]
-theorem toFun_apply (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (x : B₁) (v : E₁ x) :
-    f.toFun ⟨x, v⟩ = ⟨f.baseMap x, f.fiberLinearMap x v⟩ :=
-  f.fiber_compat x v
 
 def id : VectorBundleHom 𝕜 F₁ E₁ F₁ E₁ where
   baseMap := _root_.id

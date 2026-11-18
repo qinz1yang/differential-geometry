@@ -195,16 +195,6 @@ structure CanonicalRicciRegularOn
 
 namespace CanonicalRicciRegularOn
 
-omit [SigmaCompactSpace M] in
-theorem rm04FamilyContinuousOnSet
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hreg : CanonicalRicciRegularOn (I := I) (M := M) S) :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
-      D.carrier
-      (fun t x => S.base.rm04 t x) :=
-  hreg.riemann_tensor_family_continuousOnSet
-
 end CanonicalRicciRegularOn
 
 namespace SolutionOn

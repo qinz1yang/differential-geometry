@@ -176,9 +176,6 @@ section Compat
 
 variable (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
 
-theorem proj_inclH_apply (x : hI.boundaryH) :
-    hI.projE (I (hI.inclH x)) = hI.boundaryI x := hI.proj_inclH_compat x
-
 theorem projE_comp_I_comp_inclH :
     hI.projE ∘ I ∘ hI.inclH = hI.boundaryI := by
   funext x

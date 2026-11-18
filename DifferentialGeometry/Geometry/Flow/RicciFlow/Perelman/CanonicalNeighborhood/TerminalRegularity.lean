@@ -39,10 +39,4 @@ structure IsAncientKappaSolutionTerminal (kappa : ℝ)
   toAncient : IsAncientKappaSolution (I := I) kappa F
   terminalJets : TerminalJetContinuous (I := I) F 0
 
-theorem IsAncientKappaSolutionTerminal.ancient {kappa : ℝ}
-    {F : PointedFlowData.{u, uE, uH} (I := I) D}
-    (h : IsAncientKappaSolutionTerminal (I := I) kappa F) :
-    IsAncientKappaSolution (I := I) kappa F :=
-  h.toAncient
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
