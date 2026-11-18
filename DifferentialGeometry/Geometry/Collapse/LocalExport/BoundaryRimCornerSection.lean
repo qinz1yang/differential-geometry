@@ -68,7 +68,7 @@ theorem exists_corner_section {Bs : Bases C.toChain}
     (er.face_smooth ℓ p hpX hℓ).of_le (by simp)
   have hTs : ContMDiffAt W.model 𝓘(ℝ, ℝ) 1 C.toChain.heightRatio p :=
     (C.heightRatio_contMDiff p).of_le (by simp)
-  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := exists_section_of_surjective_pair hint hu hTs
+  obtain ⟨V, hV, hVp, s, hsc, hspec⟩ := DifferentialGeometry.Topology.Manifold.exists_continuousOn_section_of_surjective_pair hint hu hTs
     (er.transverse ℓ p hpX hℓ hT) hN'
   have hq : ∀ y ∈ V, y.2 ≤ 4 * Δ → s y ∈ Bs.source 1 ∧
       ∀ ℓ', ℓ' ≠ ℓ → 0 < er.faceFun ℓ' (C.toChain.stageMap 1 (s y)) := by

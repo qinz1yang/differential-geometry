@@ -29,11 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-theorem blockRestrict_congr {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
-    (hs : s₁ = s₂) (x : BlockSpace (fun _ : κ => ℝ²)) :
-    (letI := i₁; blockRestrict s₁ x) = (letI := i₂; blockRestrict s₂ x) :=
-  DifferentialGeometry.Analysis.blockRestrict_congr i₁ i₂ hs x
-
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -69,7 +64,7 @@ theorem blockProjection_eq_blockRestrict_stageTags_two (x : W.pieceInterior ⊤)
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold Collapse.projectedGlobalMap
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
-  exact blockRestrict_congr _ _ (S.stageTags_two_eq_slimOrZeroTags) _
+  exact DifferentialGeometry.Analysis.blockRestrict_congr _ _ (S.stageTags_two_eq_slimOrZeroTags) _
 
 def slimModelOf (a : S.SlimIdx) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=

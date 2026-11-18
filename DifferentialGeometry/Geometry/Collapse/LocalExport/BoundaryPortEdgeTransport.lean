@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdg
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRowsSupply
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTransport
 public import DifferentialGeometry.Analysis.Normed.Homogeneous
+public import DifferentialGeometry.Analysis.Normed.FiniteBlock
 
 @[expose] public section
 
@@ -27,20 +28,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem norm_le_mul_sqrt_of_unit {V F : Type*} [AddCommGroup V] [Module ℝ V]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (D : V → F) (q : V → ℝ)
-    (hD : ∀ (c : ℝ) (w : V), D (c • w) = c • D w)
-    (hq : ∀ (c : ℝ) (w : V), q (c • w) = c ^ 2 * q w) (hq0 : ∀ w, 0 ≤ q w)
-    (hqz : ∀ w, q w = 0 → w = 0) {e : ℝ} (he : ∀ w, q w = 1 → ‖D w‖ < e) (w : V) :
-    ‖D w‖ ≤ e * Real.sqrt (q w) := by
-  refine DifferentialGeometry.Analysis.norm_le_mul_sqrt_of_unit D q hD hq hq0 ?_ he w
-  intro w' hw'
-  rw [hqz w' hw']
-  have h0 : D 0 = 0 := by
-    have := hD 0 0
-    rwa [zero_smul, zero_smul] at this
-  exact h0
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -77,7 +64,7 @@ theorem blockProjection_eq_blockRestrict_stageTags_one (x : W.pieceInterior ⊤)
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold Collapse.projectedGlobalMap
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
-  exact DifferentialGeometry.Geometry.Collapse.blockRestrict_congr _ _ (S.stageTags_one_eq_edgeModelBlockTags) _
+  exact DifferentialGeometry.Analysis.blockRestrict_congr _ _ (S.stageTags_one_eq_edgeModelBlockTags) _
 
 def edgeModelOf (a : S.EdgeIdx) (sgn c : S.IntTag → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
@@ -113,7 +100,7 @@ theorem edgeModelOf_blockRestrict (u : ℝ) :
   let _ := S.family.instMetricC
   have h := blockRestrict_edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a.1 sgn c u
   rw [← S.stageTags_one_eq_edgeModelBlockTags]
-  exact (DifferentialGeometry.Geometry.Collapse.blockRestrict_congr _ _ rfl _).trans h
+  exact (DifferentialGeometry.Analysis.blockRestrict_congr _ _ rfl _).trans h
 
 theorem contDiff_edgeModelOf : ContDiff ℝ ∞ (S.edgeModelOf a sgn c) :=
   letI := inducedMetricSpace S.completion.metric

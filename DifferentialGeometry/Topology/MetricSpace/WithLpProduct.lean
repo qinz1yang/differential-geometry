@@ -53,4 +53,18 @@ theorem norm_toLp_le_abs_add_abs (x y : ℝ) :
   calc Real.sqrt (x ^ 2 + y ^ 2) ≤ Real.sqrt ((|x| + |y|) ^ 2) := Real.sqrt_le_sqrt h
     _ = |x| + |y| := Real.sqrt_sq (by positivity)
 
+namespace WithLp
+
+theorem dist_toLp_fst_zero (x : _root_.WithLp 2 (ℝ × ℝ)) :
+    dist x (_root_.WithLp.toLp 2 (x.fst, (0 : ℝ))) = |x.snd| := by
+  rw [_root_.WithLp.prod_dist_eq_of_L2]
+  simp [Real.sqrt_sq_eq_abs]
+
+theorem dist_toLp_zero_eq_abs (t : ℝ) :
+    dist (_root_.WithLp.toLp 2 (t, (0 : ℝ))) (0 : _root_.WithLp 2 (ℝ × ℝ)) = |t| := by
+  rw [_root_.WithLp.prod_dist_eq_of_L2]
+  simp [Real.sqrt_sq_eq_abs]
+
+end WithLp
+
 end DifferentialGeometry.Metric

@@ -87,7 +87,7 @@ theorem verticalFace_subset_remainder {Bs : Bases C.toChain}
       (C.heightRatio_contMDiff p).of_le (by simp)
     have hN : O ∩ interior Kc.M₂ ∈ 𝓝 p :=
       inter_mem (hOo.mem_nhds hpO) (isOpen_interior.mem_nhds hpint)
-    obtain ⟨V, hV, hVp, s, hsc, hs⟩ := exists_section_of_ne_zero_mvfderiv hint hTs
+    obtain ⟨V, hV, hVp, s, hsc, hs⟩ := DifferentialGeometry.Topology.Manifold.exists_continuousOn_section_of_ne_zero_mvfderiv hint hTs
       (C.mvfderiv_heightRatio_ne_zero hpU hpT) hN
     rw [hpT] at hVp
     have hVev : ∀ᶠ y in 𝓝 (4 * Δ), y ∈ V := hV.mem_nhds hVp

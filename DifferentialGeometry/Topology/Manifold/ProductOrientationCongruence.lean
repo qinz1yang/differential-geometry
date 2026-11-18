@@ -331,6 +331,18 @@ theorem productOrientation_right_opposite {E F H H' M N : Type*}
   rw [ManifoldOrientation.opposite_orientation, ← hchar, hneg]
   exact (neg_neg ((productTangentBasis I J b c).orientation)).symm
 
+theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
+    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
+    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
+    DifferentialGeometry.productOrientation I J hm hn oM.opposite oN.opposite
+      = DifferentialGeometry.productOrientation I J hm hn oM oN := by
+  rw [← DifferentialGeometry.productOrientation_right_opposite, ← productOrientation_opposite,
+    ManifoldOrientation.opposite_opposite]
+
 theorem Diffeomorph.prodCongr_preservesOrientation_opposite
     {E E' F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']

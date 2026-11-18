@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.SublevelInvariance
 
 @[expose] public section
 
@@ -101,5 +103,50 @@ theorem sublevel_level_invariant_on_Icc_of_neighborhood_derivatives
     exact forall_Icc_of_closed_of_local {t | H t = a ∧ R t = c}
       ((isClosed_eq hH continuous_const).inter (isClosed_eq hR continuous_const))
       (fun t ht hmem => hlocalBoundary t ht hmem.1 hmem.2) hs hstart
+
+
+section FlowPreserves
+
+open DifferentialGeometry.Analysis.ODE
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [FiniteDimensional ℝ E] in
+theorem flow_preserves_of_timeLift [CompleteSpace E] [T2Space M]
+    [BoundarylessManifold I M]
+    (V : ℝ → (x : M) → TangentSpace I x)
+    (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
+      (fun q : ℝ × M => (⟨q.2, V q.1 q.2⟩ : TangentBundle I M)))
+    {K : Set M} (hK : IsCompact K) (hsupp : ∀ t x, x ∉ K → V t x = 0)
+    {Ψ : ℝ × M → ℝ} (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ Ψ)
+    (htr : ∀ q : ℝ × M, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) Ψ q ((1 : ℝ), V q.1 q.2) = 0)
+    (s t : ℝ) (x : M) : Ψ (t, finiteOrderFlow V s t x) = Ψ (s, x) := by
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by simp)
+  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
+  set γ : ℝ → M := fun σ => finiteOrderFlow V s σ x with hγdef
+  have hγ : ∀ σ, HasMFDerivAt 𝓘(ℝ, ℝ) I γ σ ((1 : ℝ →L[ℝ] ℝ).smulRight (V σ (γ σ))) :=
+    fun σ => hasMFDerivAt_finiteOrderFlow V hW hK hsupp s σ x
+  have hopen := isOpen_graph_preimage_inter_of_transport V hγ isOpen_univ
+    (fun p _ => hΨ.mdifferentiableAt (by simp)) (fun p _ => htr p) {Ψ (s, x)}
+  have hγc : Continuous γ := continuous_iff_continuousAt.2 fun σ => (hγ σ).continuousAt
+  have hclosed : IsClosed ({σ : ℝ | ((σ, γ σ) : ℝ × M) ∈ univ} ∩
+      (fun σ : ℝ => Ψ (σ, γ σ)) ⁻¹' {Ψ (s, x)}) :=
+    (isClosed_univ.preimage (continuous_id.prodMk hγc)).inter
+      (isClosed_singleton.preimage (hΨ.continuous.comp (continuous_id.prodMk hγc)))
+  have hs : s ∈ ({σ : ℝ | ((σ, γ σ) : ℝ × M) ∈ univ} ∩
+      (fun σ : ℝ => Ψ (σ, γ σ)) ⁻¹' {Ψ (s, x)}) := by
+    refine ⟨mem_univ _, ?_⟩
+    change Ψ (s, finiteOrderFlow V s s x) = Ψ (s, x)
+    rw [finiteOrderFlow_self V hW hK hsupp]
+  have huniv := (isClopen_iff.1 ⟨hclosed, hopen⟩).resolve_left
+    (Set.nonempty_iff_ne_empty.1 ⟨s, hs⟩)
+  have ht : t ∈ ({σ : ℝ | ((σ, γ σ) : ℝ × M) ∈ univ} ∩
+      (fun σ : ℝ => Ψ (σ, γ σ)) ⁻¹' {Ψ (s, x)}) := huniv ▸ mem_univ t
+  exact ht.2
+
+end FlowPreserves
 
 end DifferentialGeometry.Analysis

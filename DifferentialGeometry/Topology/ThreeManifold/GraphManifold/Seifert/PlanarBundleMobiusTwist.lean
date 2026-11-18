@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusPullback
+public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Complex.OperatorNorm
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -325,37 +326,6 @@ theorem annDeckDiffeo_reverses :
     (annOrientation.orientation (annDeckDiffeo x₀))
   exact (congrArg Neg.neg e6.symm).trans e7.symm
 
-theorem productTangentBasis_orientation_neg_left {E E' H H' M N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
-    {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
-    [ChartedSpace H' N] {m n : ℕ} {x : M} {y : N}
-    (b : Module.Basis (Fin m) ℝ (TangentSpace I x)) (c : Module.Basis (Fin n) ℝ (TangentSpace J y))
-    (i : Fin m) :
-    (productTangentBasis I J (b.unitsSMul (Function.update 1 i (-1))) c).orientation
-      = -(productTangentBasis I J b c).orientation := by
-  have hbp : (b.unitsSMul (Function.update 1 i (-1))).prod c
-      = (b.prod c).unitsSMul (Function.update 1 (Sum.inl i) (-1)) := by
-    ext j <;> cases j <;>
-      simp only [Module.Basis.unitsSMul_apply, Module.Basis.prod_apply, Function.update_apply,
-        Sum.elim_inl, Sum.elim_inr] <;>
-      (split_ifs <;> simp_all [Module.Basis.unitsSMul_apply, Units.smul_def])
-  rw [productTangentBasis_orientation_eq, productTangentBasis_orientation_eq, hbp,
-    Module.Basis.orientation_reindex, Module.Basis.orientation_reindex,
-    Module.Basis.orientation_neg_single, Orientation.reindex_neg]
-  rfl
-
-theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
-    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
-    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
-    DifferentialGeometry.productOrientation I J hm hn oM.opposite oN.opposite
-      = DifferentialGeometry.productOrientation I J hm hn oM oN := by
-  rw [← DifferentialGeometry.productOrientation_right_opposite, ← productOrientation_opposite,
-    ManifoldOrientation.opposite_opposite]
 
 def sector : Set ℂ := {w | 0 < w.re + w.im ∧ 0 < w.im - w.re}
 
@@ -905,7 +875,7 @@ theorem deckProd_preservesOrientation :
         (𝓡 1) (by norm_num) le_rfl annOrientation circleOrientation) := by
   have h := Diffeomorph.prodCongr_preservesOrientation (by norm_num) le_rfl annDeckDiffeo.{u}
     circleInvDiffeo annDeckDiffeo_reverses circleInvDiffeo_preservesOrientation
-  rw [productOrientation_opposite_opposite] at h
+  rw [DifferentialGeometry.productOrientation_opposite_opposite] at h
   exact h
 
 theorem twistCoord_isPositive (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)
