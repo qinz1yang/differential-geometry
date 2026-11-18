@@ -1381,8 +1381,6 @@ private theorem positive_density_final
   rw [hx']
   exact hε₀pos
 
-
-
 private theorem positive_density_aux : ∀ (P m : ℕ), m + 2 ≤ P → slicingHypothesis → isoperimetricHypothesis → (∀ (Yj : ℕ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)), (∀ j, IsIntegerMultiplicity (Yj j).boundary) → (⨆ j, (Yj j).boundary.mass) < ∞ → WeaklyConvergesOn (fun j => (Yj j).boundary) Y.boundary → IsIntegerMultiplicity Y.boundary) → ∀ (Tj : ℕ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (T : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)), (∀ j, IsIntegerMultiplicity (Tj j)) → (∀ j, (Tj j).boundary = 0) → (⨆ j, (Tj j).mass) < ∞ → WeaklyConvergesOn Tj T → ∃ μ : Measure (EuclideanSpace ℝ (Fin P)), IsMassMeasure T μ ∧ ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x := by
   have restriction_weak_limit_apply := DifferentialGeometry.Analysis.GeometricMeasure.Currents.restriction_weak_limit
   have smooth_pushforward_apply := DifferentialGeometry.Analysis.GeometricMeasure.Currents.smooth_pushforward

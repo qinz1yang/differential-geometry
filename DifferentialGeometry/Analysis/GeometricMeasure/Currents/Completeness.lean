@@ -45,8 +45,6 @@ private theorem euclideanCovectorCoordinate_sum_smul_wedgeCovectors :
   simp only [ContinuousAlternatingMap.smul_apply, hK, smul_eq_mul, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-
-
 private theorem euclideanCovectorNorm_eq_sqrt_sum_coordinate_sq :
     ∀ (P k : ℕ) (α : Covector (EuclideanSpace ℝ (Fin P)) k), euclideanCovectorNorm α =
       Real.sqrt (∑ I : IncreasingMultiIndex k P, euclideanCovectorCoordinate α I ^ 2) := by

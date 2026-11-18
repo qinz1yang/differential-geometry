@@ -80,7 +80,6 @@ private theorem sum_sq_all_tuples_eq_factorial_mul :
   simp_rw [hperm]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
 
-
 private theorem sum_sq_comp_basis_le : ∀ (P Q : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (f : EuclideanSpace ℝ (Fin Q) →ₗ[ℝ] ℝ), ∑ a : Fin P, (f (L (EuclideanSpace.basisFun (Fin P) ℝ a))) ^ 2 ≤ ‖L‖ ^ 2 * ∑ b : Fin Q, (f (EuclideanSpace.basisFun (Fin Q) ℝ b)) ^ 2 := by
   intro P Q L f
   set g : EuclideanSpace ℝ (Fin Q) := WithLp.toLp 2 (fun b => f (EuclideanSpace.basisFun (Fin Q) ℝ b)) with hg_def
@@ -116,7 +115,6 @@ private theorem sum_sq_comp_basis_le : ∀ (P Q : ℕ) (L : EuclideanSpace ℝ (
   rw [← hu, ← hg, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) hle 2
 
-
 private theorem sum_sq_tuples_eq_factorial_mul_norm :
     ∀ (m j : ℕ) (γ : Covector (EuclideanSpace ℝ (Fin m)) j),
       ∑ i : Fin j → Fin m, (γ (fun k => EuclideanSpace.basisFun (Fin m) ℝ (i k))) ^ 2 =
@@ -124,7 +122,6 @@ private theorem sum_sq_tuples_eq_factorial_mul_norm :
   intro m j γ
   rw [euclideanCovectorNorm_sq_eq_sum_orthonormalBasis m j (EuclideanSpace.basisFun (Fin m) ℝ) γ]
   exact sum_sq_all_tuples_eq_factorial_mul m j (EuclideanSpace.basisFun (Fin m) ℝ) γ
-
 
 private theorem multilinear_sum_sq_le :
     ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (β : MultilinearMap ℝ (fun _ : Fin j => EuclideanSpace ℝ (Fin Q)) ℝ),
@@ -183,7 +180,6 @@ private theorem multilinear_sum_sq_le :
             congrArg (fun v => β v ^ 2)
               (Fin.comp_cons (fun p => EuclideanSpace.basisFun (Fin Q) ℝ p) b i'').symm)
 
-
 private theorem euclideanCovectorNorm_pullback_le : ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (α : Covector (EuclideanSpace ℝ (Fin Q)) j), euclideanCovectorNorm (α.compContinuousLinearMap L) ≤ ‖L‖ ^ j * euclideanCovectorNorm α := by
   intro P Q j L α
   have hP := sum_sq_tuples_eq_factorial_mul_norm P j (α.compContinuousLinearMap L)
@@ -205,7 +201,6 @@ private theorem euclideanCovectorNorm_pullback_le : ∀ (P Q j : ℕ) (L : Eucli
     le_of_mul_le_mul_left key (by exact_mod_cast j.factorial_pos)
   exact le_of_sq_le_sq hsq
     (mul_nonneg (pow_nonneg (norm_nonneg L) j) (euclideanCovectorNorm_nonneg α))
-
 
 private theorem exists_compatible_testForm :
     ∀ (P Q j : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (V : Set (EuclideanSpace ℝ (Fin Q))) (A : Set (EuclideanSpace ℝ (Fin P))) (f : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)),
@@ -278,7 +273,6 @@ private theorem exists_compatible_testForm :
     by_contra hfx
     exact hx (show ζ x • p x = 0 by rw [hp0 x hfx, smul_zero])
 
-
 private theorem apply_eq_zero_of_disjoint_support :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U n) (ω : TestFormOn U n),
       Disjoint (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n)) T.support → T ω = 0 := by
@@ -331,7 +325,6 @@ private theorem apply_eq_zero_of_disjoint_support :
   change T.toAlgebraicCurrent ω = 0
   rw [hsum, map_sum]
   exact Finset.sum_eq_zero fun i _ => hη i
-
 
 private theorem slice_testForm :
     ∀ (P m : ℕ) (η : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) (m + 1)),
