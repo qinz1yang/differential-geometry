@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
 @[expose] public section
 
@@ -79,9 +80,14 @@ theorem slim_list_bounds (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ h�
     refine _root_.Metric.closedBall_subset_closedBall ?_ (h1 hx1)
     have := hρ j
     nlinarith
-  obtain ⟨hs1, hs2, hd⟩ := slim_comparison_list_bounds L.lipschitz_scale (hρ i) (hρ j)
-    (L := 1000000 * Δ) (by positivity) (by rw [hΛc]; linarith) ⟨x, hxj, hx2⟩
-  exact ⟨hjc, hs1, hs2, hd⟩
+  have hb : 250 * (((Real.toNNReal Λ : NNReal) : ℝ) * (95 / 100 * (1000000 * Δ))) ≤ 1 := by
+    rw [hΛc]; nlinarith
+  obtain ⟨hs1, hs2, hd, -⟩ := support_meeting_sharp_bounds L.lipschitz_scale (hρ i) (hρ j)
+    (a := 95 / 100 * (1000000 * Δ)) (c := 95 / 100 * (1000000 * Δ)) (by positivity)
+    (by positivity) hb hb ⟨x, hxj, hx2⟩
+  refine ⟨hjc, hs1, hs2, hd.trans_le ?_⟩
+  have := mul_nonneg (by positivity : (0 : ℝ) ≤ 1000000 * Δ) (hρ i).le
+  nlinarith
 
 theorem reference_comparison (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X} (hi : i ∈ S.centres) :

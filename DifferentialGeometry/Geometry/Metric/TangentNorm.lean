@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
+public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
 @[expose] public section
@@ -69,5 +70,27 @@ theorem norm_sub_le_of_gradFun_inner_le_on_ball (g : SmoothRiemannianMetric I M)
       field_simp
     rw [hinner, abs_of_pos hwpos] at h
     exact h
+
+theorem vector_adapted_metric_clauses_of_gradient_bound (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm g) {x : M} {J χ : M → EuclideanSpace ℝ (Fin 2)} {γ : ℝ}
+    (hχx : χ x = 0)
+    (hχL : ∀ y ∈ ball x 100, ∀ z ∈ ball x 100, dist (χ y) (χ z) ≤ (1 + γ / 4) * dist y z)
+    (hχI : ∀ y ∈ ball x 100, infDist (χ y) (ball (0 : EuclideanSpace ℝ (Fin 2)) 100) ≤
+      100 * (γ / 4))
+    (hχI' : ∀ w ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 100, infDist w (χ '' ball x 100) ≤
+      100 * (γ / 4))
+    (hD : ∀ e : EuclideanSpace ℝ (Fin 2), ‖e‖ = 1 → ∀ y ∈ ball x 300,
+      MDifferentiableAt I 𝓘(ℝ, ℝ) (fun w => inner ℝ e (J w - χ w)) y)
+    (hgrad : ∀ e : EuclideanSpace ℝ (Fin 2), ‖e‖ = 1 → ∀ y ∈ ball x 300,
+      Real.sqrt (g.inner y (gradFun g (fun w => inner ℝ e (J w - χ w)) y)
+        (gradFun g (fun w => inner ℝ e (J w - χ w)) y)) ≤ γ / 100) :
+    (∀ y ∈ ball x 100, ∀ z ∈ ball x 100, dist (J y) (J z) ≤ (1 + γ) * dist y z) ∧
+      (∀ y ∈ ball x 100, infDist (J y) (ball (J x) 100) ≤ 100 * γ) ∧
+      ∀ w ∈ ball (J x) 100, infDist w (J '' ball x 100) ≤ 100 * γ := by
+  have h300 : (3 : ℝ) * 100 = 300 := by norm_num
+  refine DifferentialGeometry.Geometry.Comparison.vector_adapted_metric_clauses_of_perturbation
+    hχx hχL hχI hχI' fun y hy z hz => ?_
+  exact norm_sub_le_of_gradFun_inner_le_on_ball g hEnorm (D := fun w => J w - χ w) (R := 100)
+    (by rw [h300]; exact hD) (by rw [h300]; exact hgrad) hy hz
 
 end DifferentialGeometry.Geometry.Metric

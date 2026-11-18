@@ -61,7 +61,7 @@ theorem inner_neg_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSpace I
   have hn (z : TangentSpace I x) (hz : g.inner x z z = 1) : ‖z‖ = 1 := by
     rw [norm_eq_sqrt_real_inner]
     exact (congrArg Real.sqrt hz).trans Real.sqrt_one
-  exact inner_neg_lt_of_one_add_inner_lt hc (hn v hv) (hn v' hv') (hn w hw) h h'
+  exact Analysis.inner_neg_lt_of_one_add_inner_lt hc (hn v hv) (hn v' hv') (hn w hw) h h'
 
 end Algebra
 

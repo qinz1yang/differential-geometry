@@ -162,7 +162,8 @@ theorem rankTwo_adapted_of_buffered_perturbation (g : SmoothRiemannianMetric I M
         exact div_nonneg hγ.le (by norm_num)
       · exact le_of_mul_le_mul_right h2 hpos
     simpa only [← DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm] using hg
-  have hmetric := vector_adapted_metric_clauses_riemannian g hEnorm hχx hχL hχI hχI' hD hgrad
+  have hmetric := DifferentialGeometry.Geometry.Metric.vector_adapted_metric_clauses_of_gradient_bound
+    g hEnorm hχx hχL hχI hχI' hD hgrad
   refine ⟨?_, hmetric.1, hmetric.2.1, hmetric.2.2, ?_⟩
   · intro y hy
     have hy300 : y ∈ ball x 300 := _root_.Metric.ball_subset_ball (by norm_num) hy

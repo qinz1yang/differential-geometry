@@ -202,8 +202,10 @@ theorem eventually_circleFiberBundle_twoStratumCover (hdim : Module.finrank ℝ 
       hpack E H I (X i) (g i) (hmetric i) Y p a (ρ p) (hρpos p) C c
         (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp hσa hββ₀ f F
         (hsec1 p)
-    have htsupp := @tsupport_subset_of_ball_enclosure (X i) ℝ²
-      ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p η ζ hη.continuousOn h102 hζnz
+    have htsupp :=
+      @DifferentialGeometry.Topology.tsupport_subset_of_continuousOn_norm_lt (X i) ℝ²
+        ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p η ζ 200 102 100 9 hη.continuousOn h102
+        hζnz (by norm_num) (by norm_num)
     have hρinv : 0 < (ρ p)⁻¹ := inv_pos.mpr (hρpos p)
     refine ⟨C, mC, c, hCc, hCp, hCdim, hCcomp, ⟨f⟩, Y, mY, a, F, η, hη, hrank, hq, hlip, hclose,
       h102, h2, h8, hbundle, hcircle, ζ, hζ, hsupp, hζ01, hζ1, hζnz, htsupp, ?_, ?_, ?_⟩

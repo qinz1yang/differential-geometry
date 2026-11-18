@@ -83,25 +83,4 @@ theorem one_add_cos_metricComparisonAngle_lt {z₀ x x' : Z} {q : Z → ℝ} {δ
 
 end Metric
 
-section Directions
-
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-
-theorem inner_neg_lt_of_one_add_inner_lt {v v' w : V} {c : ℝ} (hc : c ≤ 1 / 32) (hv : ‖v‖ = 1)
-    (hv' : ‖v'‖ = 1) (hw : ‖w‖ = 1) (h : 1 + inner ℝ v w < c) (h' : 1 + inner ℝ v' w < c) :
-    inner ℝ (-v) v' < -(7 / 8) := by
-  have hlt := DifferentialGeometry.Analysis.norm_sub_lt_of_one_add_inner_lt hv hv' hw h h'
-  have hc0 : 0 ≤ 2 * c := by
-    have := DifferentialGeometry.Analysis.norm_add_sq_lt_of_one_add_inner_lt hv hw h
-    nlinarith [sq_nonneg ‖v + w‖]
-  have hsq : ‖v - v'‖ ^ 2 < 8 * c := by
-    have h0 : 0 ≤ ‖v - v'‖ := norm_nonneg _
-    have hs := Real.sq_sqrt hc0
-    nlinarith
-  rw [norm_sub_sq_real, hv, hv'] at hsq
-  rw [inner_neg_left]
-  linarith
-
-end Directions
-
 end DifferentialGeometry.Geometry.Collapse

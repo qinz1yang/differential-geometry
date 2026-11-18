@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleSupport
+public import DifferentialGeometry.Topology.MetricSpace.Support
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
 
 @[expose] public section
@@ -210,7 +210,8 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
       hζnz⟩ := hpack j hj
   exact ⟨Y ⟨j, hJS hj⟩, mY ⟨j, hJS hj⟩, a ⟨j, hJS hj⟩, (hF ⟨j, hJS hj⟩).some, η, hη, hrank, hq,
     hlip, hclose, h102, h2, h8, hbundle, hcircle, ζ, hζ, hsupp, hζ01, hζ1, hζnz,
-    @tsupport_subset_of_ball_enclosure (X i) ℝ² ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j)))
-      _ j η ζ hη.continuousOn h102 hζnz⟩
+    @DifferentialGeometry.Topology.tsupport_subset_of_continuousOn_norm_lt (X i) ℝ²
+      ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _ j η ζ 200 102 100 9 hη.continuousOn h102
+      hζnz (by norm_num) (by norm_num)⟩
 
 end DifferentialGeometry.Geometry.Collapse
