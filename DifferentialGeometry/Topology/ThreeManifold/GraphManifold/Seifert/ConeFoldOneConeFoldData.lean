@@ -175,7 +175,8 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
   have hdetf : ∀ z ∈ U₀, (fderiv ℝ f z).det = -(fderiv ℝ F z).det := fun z hz =>
     DifferentialGeometry.Analysis.det_fderiv_neg_conj ((hU₀g z hz).2.1.differentiableAt (by simp))
   have hdetc : ContinuousOn (fun z => (fderiv ℝ f z).det) U₀ :=
-    continuous_det_clm.comp_continuousOn (hfU₀.continuousOn_fderiv_of_isOpen hU₀o (by simp))
+    ContinuousLinearMap.continuous_det.comp_continuousOn
+      (hfU₀.continuousOn_fderiv_of_isOpen hU₀o (by simp))
   have hFE : ∀ z : ℂ, 0 < z.im → 87 / 1000 < ‖σ.coreMap z‖ → F =ᶠ[𝓝 z] σ.foldE p := by
     intro z hz h
     filter_upwards [continuousAt_const.eventually_lt (σ.contDiffAt_coreMap hz).continuousAt.norm h]

@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLoop
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOriented
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -215,7 +215,7 @@ theorem orientedSingleSphere_of_eq {M : ConnectedClosedOrientedManifold.{u} 3}
       (connectedSum (E.capped.component (E.cutCapVertex a false))
         sphereTwoTimesCircleLift.ulift.{0, u}).toClosedOrientedManifold
       M.toClosedOrientedManifold) := by
-  obtain ⟨S, F, K, hK⟩ := exists_loopDiffeomorph_core E a hloop
+  obtain ⟨S, F, K, hK⟩ := SphericalCutCapTransition.exists_loopDiffeomorph_core E a hloop
   have hKo := loopDiffeomorph_preservesOrientation E a hloop S F K hK
   let K' : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold
       (connectedSum (E.capped.component (E.cutCapVertex a false))

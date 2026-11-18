@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
+public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
 public import DifferentialGeometry.Analysis.Complex.Smooth
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -261,16 +262,6 @@ theorem hostChart_injOn (l : Fin 3) {w w' : ℂ} (hw : l.val ≠ 0 → w ≠ 0)
     change (invChart (planarCenter 3 l)) w = (invChart (planarCenter 3 l)) w' at h
     rw [← h1, ← h2, h]
 
-theorem isLocalDiffeomorphAt_of_hasDerivAt {g : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
-    (hg : ∀ y ∈ U, ContDiffAt ℝ ∞ g y) {x d : ℝ} (hx : x ∈ U) (hd : HasDerivAt g d x)
-    (h0 : d ≠ 0) : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ g x := by
-  let A : ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.unitsEquivAut ℝ (Units.mk0 _ h0)
-  refine isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
-    g (U := U) (fun y hy => (hg y hy).contMDiffAt.contMDiffWithinAt) hU x hx A ?_
-  refine hd.hasFDerivAt.hasMFDerivAt.congr_mfderiv ?_
-  ext
-  simp [A, ContinuousLinearEquiv.unitsEquivAut_apply]
-
 theorem hasDerivAt_seamHeight {x : ℝ} (hx : |x| < 1) :
     HasDerivAt seamHeight (4 * (-x / latRadius x)) x := by
   change HasDerivAt (fun y => 4 * latRadius y - 2) _ x
@@ -278,7 +269,8 @@ theorem hasDerivAt_seamHeight {x : ℝ} (hx : |x| < 1) :
 
 theorem isLocalDiffeomorphAt_seamHeight {x : ℝ} (hx : |x| < 1) (hx0 : x ≠ 0) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ seamHeight x := by
-  refine isLocalDiffeomorphAt_of_hasDerivAt (U := {y : ℝ | |y| < 1})
+  refine DifferentialGeometry.Analysis.isLocalDiffeomorphAt_of_contDiffAt_of_hasDerivAt
+    (U := {y : ℝ | |y| < 1})
     (isOpen_lt continuous_abs continuous_const) (fun y hy => ?_) hx (hasDerivAt_seamHeight hx) ?_
   · exact (contDiffAt_const.mul (contDiffAt_latRadius hy)).sub contDiffAt_const
   · have := latRadius_pos hx

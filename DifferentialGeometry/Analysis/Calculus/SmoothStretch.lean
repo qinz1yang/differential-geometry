@@ -79,6 +79,16 @@ theorem isLocalDiffeomorphAt_of_hasDerivAt {f : ℝ → ℝ} (hf : ContDiff ℝ 
   exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_hasMFDerivAt_equiv
     f hf.contMDiff t A ha
 
+theorem isLocalDiffeomorphAt_of_contDiffAt_of_hasDerivAt {g : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U)
+    (hg : ∀ y ∈ U, ContDiffAt ℝ ∞ g y) {x d : ℝ} (hx : x ∈ U) (hd : HasDerivAt g d x)
+    (h0 : d ≠ 0) : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ g x := by
+  let A : ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.unitsEquivAut ℝ (Units.mk0 _ h0)
+  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
+    g (U := U) (fun y hy => (hg y hy).contMDiffAt.contMDiffWithinAt) hU x hx A ?_
+  refine hd.hasFDerivAt.hasMFDerivAt.congr_mfderiv ?_
+  ext
+  simp [A, ContinuousLinearEquiv.unitsEquivAut_apply]
+
 variable {a s₀ μ : ℝ} (ha : 0 < a) (haμ : a ≤ μ) (hs₀ : 0 < s₀)
 include ha haμ hs₀
 

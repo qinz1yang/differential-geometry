@@ -17,17 +17,6 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem continuous_det_clm : Continuous fun L : ℂ →L[ℝ] ℂ => L.det := by
-  have e : (fun L : ℂ →L[ℝ] ℂ => L.det) =
-      fun L => (L 1).re * (L I).im - (L I).re * (L 1).im := by
-    funext L
-    rw [ContinuousLinearMap.det, Geometry.complex_linearMap_det]
-    rfl
-  rw [e]
-  have h1 : Continuous fun L : ℂ →L[ℝ] ℂ => L 1 := continuous_id.clm_apply continuous_const
-  have h2 : Continuous fun L : ℂ →L[ℝ] ℂ => L I := continuous_id.clm_apply continuous_const
-  fun_prop
-
 namespace ConeShape
 
 variable (σ : ConeShape)
