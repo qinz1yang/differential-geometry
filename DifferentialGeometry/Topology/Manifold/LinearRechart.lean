@@ -151,6 +151,27 @@ theorem isCriticalPointAt_linearRechart_iff (L : E ≃L[ℝ] F)
 
 end LinearRechart
 
+local notation "E2" => EuclideanSpace ℝ (Fin 2)
+
+theorem exists_euclideanTwo_charts_of_finTwo
+    {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
+    {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
+    {B : Type*} [TopologicalSpace B] [ChartedSpace (Fin 2 → ℝ) B]
+    [IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ B] {n : ℕ∞ω} (b : B → M)
+    (hb : ContMDiff 𝓘(ℝ, Fin 2 → ℝ) IM n b) (R : M → B) (S : Set M)
+    (hR : ∀ x ∈ S, ContMDiffAt IM 𝓘(ℝ, Fin 2 → ℝ) n R x) :
+    ∃ cs : ChartedSpace E2 B,
+      letI := cs
+      IsManifold (𝓡 2) ∞ B ∧ ContMDiff (𝓡 2) IM n b ∧ ∀ x ∈ S, ContMDiffAt IM (𝓡 2) n R x := by
+  let L : (Fin 2 → ℝ) ≃L[ℝ] E2 := ContinuousLinearEquiv.ofFinrankEq (by simp)
+  let cs : ChartedSpace E2 B := DifferentialGeometry.Topology.linearRechart (M := B) L
+  let Φ := DifferentialGeometry.Topology.linearRechartDiffeomorph (M := B) L n
+  refine ⟨cs, ?_, ?_, ?_⟩
+  · exact DifferentialGeometry.Topology.linearRechart_isManifold (M := B) L ∞
+  · exact hb.comp Φ.symm.contMDiff
+  · intro x hx
+    exact (Φ.contMDiff (R x)).comp x (hR x hx)
+
 def productModelEquiv (n : ℕ) :
     (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   Classical.choice (FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq (by

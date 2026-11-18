@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+public import DifferentialGeometry.Topology.Manifold.LinearRechart
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Group.Basic
@@ -386,7 +388,7 @@ theorem finite_model_ball_type_all_scales_withCarrierMetric
       have instT_LPA02 : T2Space Shat := htS
       have instM_LPA02 : IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ Shat := hmS
       obtain ⟨csNew_LPA02, instMNew_LPA02, hb', hR'⟩ :=
-        exists_euclidean_plane_base_of_fin_two (IM := I3) b hb R S hR
+        DifferentialGeometry.Topology.exists_euclideanTwo_charts_of_finTwo (IM := I3) b hb R S hR
       have instConn_LPA02 : ConnectedSpace Shat := by
         have himg : R '' S = univ := by
           apply eq_univ_of_forall

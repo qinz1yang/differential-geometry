@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrierMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
 @[expose] public section
 

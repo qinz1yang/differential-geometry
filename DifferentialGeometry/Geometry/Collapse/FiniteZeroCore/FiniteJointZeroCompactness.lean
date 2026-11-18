@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage

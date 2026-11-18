@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZ
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 public import DifferentialGeometry.Analysis.Calculus.UniformParameter
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
 @[expose] public section
 

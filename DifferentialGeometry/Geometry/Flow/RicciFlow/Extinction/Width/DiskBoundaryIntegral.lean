@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvePeriodicity
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
@@ -42,31 +43,6 @@ theorem CurveMap.immersedOn_of_loopVelocity_ne_zero (γ : Surgery.Topology.Circl
     CurveMap.ImmersedOn (fun θ _ => γ θ : CurveMap Q) (I := 𝓘(ℝ, E)) univ :=
   fun x _ _ => h x
 
-omit [CompleteSpace E] in
-theorem CurveMap.riemannianCurveCurvature_loop_add_period
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : Surgery.Topology.Circle → Q)
-    (hsm : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : Surgery.Topology.Circle)))
-    (himm : ∀ x, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun t : ℝ => γ (t : Surgery.Topology.Circle)) x 1 ≠ 0) (y : ℝ) :
-    riemannianCurveCurvature g (fun t : ℝ => γ (t : Surgery.Topology.Circle)) (y + 1) =
-      riemannianCurveCurvature g (fun t : ℝ => γ (t : Surgery.Topology.Circle)) y := by
-  have h := CurveMap.curvatureVector_add_period (I := 𝓘(ℝ, E)) (fun _ => g)
-    (fun θ _ => γ θ) univ (CurveMap.smoothOn_of_contMDiff_loop γ hsm)
-    (CurveMap.immersedOn_of_loopVelocity_ne_zero γ himm) 0 (mem_univ 0) y
-  simpa only [CurveMap.lift,
-    DifferentialGeometry.RicciFlow.Extinction.Width.CurveMap.curvatureVector_loop_eq_riemannianCurveCurvature]
-    using h
-
-omit [CompleteSpace E] in
-theorem CurveMap.riemannianCurveCurvature_loop_periodic
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (γ : Surgery.Topology.Circle → Q)
-    (hsm : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : Surgery.Topology.Circle)))
-    (himm : ∀ x, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
-      (fun t : ℝ => γ (t : Surgery.Topology.Circle)) x 1 ≠ 0) :
-    Function.Periodic (fun y : ℝ =>
-      riemannianCurveCurvature g (fun t : ℝ => γ (t : Surgery.Topology.Circle)) y) 1 :=
-  fun y => CurveMap.riemannianCurveCurvature_loop_add_period g γ hsm himm y
-
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
@@ -103,7 +79,7 @@ theorem SmoothDisk.integral_boundaryCurvatureDensity_eq_diskMapTraceBoundaryDens
     simp only [φ, hθ, sigma.increment]
   have hcurv : Function.Periodic (fun y : ℝ => riemannianCurveCurvature g γR y) 1 := by
     rw [hγRdef]
-    exact CurveMap.riemannianCurveCurvature_loop_periodic g γ.toContinuousLoop hsm himm
+    exact DifferentialGeometry.Geometry.riemannianCurveCurvature_loop_periodic g γ.toContinuousLoop hsm himm
   have hDper : Function.Periodic D (2 * Real.pi) := by
     intro θ
     have hz := periodic_circleMap 0 1 θ

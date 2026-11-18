@@ -10328,6 +10328,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScal
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Curvature.Curve
+public import DifferentialGeometry.Geometry.Curvature.CurvePeriodicity
 public import DifferentialGeometry.Geometry.Curvature.CurveReparametrization
 public import DifferentialGeometry.Geometry.Curvature.Cylinder
 public import DifferentialGeometry.Geometry.Curvature.Cylinder.CylinderNullPlane

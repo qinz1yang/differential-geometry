@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryDiskChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
+public import DifferentialGeometry.Topology.Fibration.ProductChartLocalRecord
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 
   have hyWO : y ∈ Wb ∩ O' := hB ▸ hy
   have hy' : y ∈ Wb ∩ (O' ∩ Pi) ∩ Mk := ⟨⟨hyWO.1, hyWO.2, hyP⟩, hyM⟩
   obtain ⟨hκy, hσy⟩ := hc y ⟨hyWO.1, hyM⟩
-  obtain ⟨ε, hε, hsub, hO⟩ := exists_radius_base_chart σ₀ (O' ∩ Pi) (hO'.inter hPi) hD ha hκy
+  obtain ⟨ε, hε, hsub, hO⟩ := DifferentialGeometry.Topology.exists_radius_base_chart σ₀ (O' ∩ Pi) (hO'.inter hPi) hD ha hκy
     (by rw [hσy]; exact ⟨hyWO.2, hyP⟩)
   let g : N → ℝ¹ := fun x => κ (f (ι x))
   let Bh : N → ℝ := fun x => a - T (ι x)
@@ -143,7 +144,7 @@ theorem smoothDiskChartAt_of_localRecord (hdim : Module.finrank ℝ E = 1 + 1 + 
   obtain ⟨ε', hε', hball, Φ, hΦemb, hΦrange, hΦg, hΦrim⟩ :=
     Ehresmann.exists_diskChart_of_sideBoundary_trivialization hdim g Bh hg hBh R hR hε hregR hregbR
       hhprop ψ hψ hψr' hrim
-  obtain ⟨h0, hσsm, hσemb, hσinj, -, hσrange⟩ := baseChart_of_localRecord κ σ₀ Wb Mk
+  obtain ⟨h0, hσsm, hσemb, hσinj, -, hσrange⟩ := DifferentialGeometry.Topology.baseChart_of_localRecord κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))
   set c := OpenPartialHomeomorph.univBall (κ y) ε' with hcdef
   have hιΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) IM ∞ (ι ∘ Φ) := hιc Φ hΦemb

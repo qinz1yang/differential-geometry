@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteLimitModelConstructions
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 
 @[expose] public section
 

@@ -166,7 +166,7 @@ theorem smoothProductChartAt_of_record {k : ℕ} (hk : 0 < k)
     change f (ι (Φ (x, z))) = σ₀ (c x)
     rw [hpoint _ (hΦR _), hΦg x z]
 
-private theorem exists_radius_base_chart {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem exists_radius_base_chart {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {k : ℕ} (σ₀ : EuclideanSpace ℝ (Fin k) → H) (O' : Set H) (hO' : IsOpen O')
     {Dset : Set (EuclideanSpace ℝ (Fin k))} (hD : IsOpen Dset)
     (ha : ContDiffOn ℝ ∞ σ₀ Dset)
@@ -180,7 +180,7 @@ private theorem exists_radius_base_chart {H : Type*} [NormedAddCommGroup H] [Nor
     (hD.mem_nhds hb₀))
   exact ⟨ε, hε, fun b hb' => (hball hb').2, fun b hb' => (hball hb').1⟩
 
-private theorem baseChart_of_localRecord {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem baseChart_of_localRecord {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {k : ℕ} (κ : H →L[ℝ] EuclideanSpace ℝ (Fin k)) (σ₀ : EuclideanSpace ℝ (Fin k) → H)
     (Wb Mk O' : Set H) {Dset : Set (EuclideanSpace ℝ (Fin k))}
     (ha : ContDiffOn ℝ ∞ σ₀ Dset)
