@@ -42,4 +42,3 @@ theorem connectionCurvatureCoordAt
 end SolutionOn
 
 end DifferentialGeometry.RicciFlow
-
