@@ -402,25 +402,6 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommG
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} [I.Boundaryless] [J.Boundaryless]
   {M N : Type} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
 
-omit [I.Boundaryless] [J.Boundaryless] in
-theorem isCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ} {x : M}
-    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : MDifferentiableAt J 𝓘(ℝ, ℝ) f (φ x)) :
-    IsCriticalPointAt I (f ∘ φ) x ↔ IsCriticalPointAt J f (φ x) := by
-  unfold IsCriticalPointAt
-  rw [mfderiv_comp x hf (hφ.mdifferentiableAt (by simp))]
-  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
-  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
-  rw [hL]
-  constructor
-  · intro h
-    ext v
-    have h' := congrArg (fun T : TangentSpace I x →L[ℝ] ℝ => T (L.symm v)) h
-    have h'' : mfderiv J 𝓘(ℝ, ℝ) f (φ x) (L (L.symm v)) = 0 := h'
-    rwa [L.apply_symm_apply v] at h''
-  · intro h
-    rw [h]
-    rfl
-
 end LocalTransfer
 
 section MobiusMorse

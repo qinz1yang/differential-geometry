@@ -52,6 +52,14 @@ theorem coe_exp_pi : ((Circle.exp (Real.pi * 1) : Circle) : ℂ) = -1 := by
   rw [Circle.coe_exp, mul_one]
   exact Complex.exp_pi_mul_I
 
+theorem Circle.coe_exp_add_int_mul_pi (θ : ℝ) (n : ℤ) :
+    ((Circle.exp (θ + n * Real.pi) : Circle) : ℂ) = (-1) ^ n * (Circle.exp θ : ℂ) := by
+  rw [Circle.exp_add, Circle.coe_mul, mul_comm, Circle.coe_exp (n * Real.pi)]
+  have h : ((n * Real.pi : ℝ) : ℂ) * Complex.I = n * (Real.pi * Complex.I) := by
+    push_cast
+    ring
+  rw [h, Complex.exp_int_mul, Complex.exp_pi_mul_I]
+
 theorem Circle.coe_exp_re (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).re = Real.cos θ := by
   rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
 

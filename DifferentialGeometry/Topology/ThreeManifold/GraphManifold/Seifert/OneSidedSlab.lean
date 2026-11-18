@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
+public import DifferentialGeometry.Topology.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
@@ -170,7 +171,7 @@ theorem mobiusBlowUp_blowDown {x : MobiusBand} (hx : mobiusBlowDown x ≠ mobius
   rcases lt_or_gt_of_ne hne with hneg | hpos
   · have he : (y - Real.sqrt 2 * Real.sin θ) • ((Circle.exp θ : Circle) : ℂ) =
         (-(y - Real.sqrt 2 * Real.sin θ)) • ((Circle.exp (θ + Real.pi) : Circle) : ℂ) := by
-      have h1 := coe_circleExp_add_int_mul_pi θ 1
+      have h1 := DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi θ 1
       simp only [Int.cast_one, one_mul, zpow_one] at h1
       rw [h1, Complex.real_smul, Complex.real_smul]
       push_cast
@@ -360,152 +361,6 @@ theorem ospF_blowDown_shear (θ y : ℝ) :
 
 end Shear
 
-section AmbientImmersion
-
-variable {E E' H H' M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
-
-variable [IsManifold I ∞ M] [IsManifold I' ∞ M'] {X : Set M} {Y : Set M'}
-
-open Classical in
-def ambientYChart (C' : SmoothBoundaryAtlas I' 2 Y) (P : PartialDiffeomorph I I' M M' ∞)
-    (hPY : P.target ⊆ Y)
-    (A : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) M (EuclideanSpace ℝ (Fin 2)) ∞)
-    (y₀ : Y) :
-    letI := C'.toChartedSpace
-    PartialDiffeomorph (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) Y (EuclideanSpace ℝ (Fin 2)) ∞ :=
-  letI := C'.toChartedSpace
-  letI := C'.isManifold
-  have hmem : ∀ v ∈ A.target ∩ A.symm ⁻¹' P.source, P (A.symm v) ∈ Y := fun v hv =>
-    hPY (P.map_source hv.2)
-  have hval : ∀ v ∈ A.target ∩ A.symm ⁻¹' P.source,
-      (if h : P (A.symm v) ∈ Y then (⟨P (A.symm v), h⟩ : Y) else y₀).val = P (A.symm v) :=
-    fun v hv => by rw [dite_eq_left (hmem v hv)]
-  { toFun := fun y => A (P.symm y.val)
-    invFun := fun v => if h : P (A.symm v) ∈ Y then ⟨P (A.symm v), h⟩ else y₀
-    source := {y | y.val ∈ P.target ∧ P.symm y.val ∈ A.source}
-    target := A.target ∩ A.symm ⁻¹' P.source
-    map_source' := fun y hy => by
-      refine ⟨A.map_source hy.2, ?_⟩
-      change A.symm (A (P.symm y.val)) ∈ P.source
-      erw [A.left_inv hy.2]
-      exact P.map_target hy.1
-    map_target' := fun v hv => by
-      refine ⟨?_, ?_⟩
-      · change (if h : P (A.symm v) ∈ Y then (⟨P (A.symm v), h⟩ : Y) else y₀).val ∈ P.target
-        rw [hval v hv]
-        exact P.map_source hv.2
-      · change P.symm (if h : P (A.symm v) ∈ Y then (⟨P (A.symm v), h⟩ : Y) else y₀).val ∈
-          A.source
-        rw [hval v hv]
-        erw [P.left_inv hv.2]
-        exact A.map_target hv.1
-    left_inv' := fun y hy => by
-      have hv : A (P.symm y.val) ∈ A.target ∩ A.symm ⁻¹' P.source := by
-        refine ⟨A.map_source hy.2, ?_⟩
-        change A.symm (A (P.symm y.val)) ∈ P.source
-        erw [A.left_inv hy.2]
-        exact P.map_target hy.1
-      apply Subtype.ext
-      change (if h : P (A.symm (A (P.symm y.val))) ∈ Y then
-        (⟨P (A.symm (A (P.symm y.val))), h⟩ : Y) else y₀).val = y.val
-      rw [hval _ hv]
-      erw [A.left_inv hy.2, P.right_inv hy.1]
-    right_inv' := fun v hv => by
-      change A (P.symm (if h : P (A.symm v) ∈ Y then
-        (⟨P (A.symm v), h⟩ : Y) else y₀).val) = v
-      rw [hval v hv]
-      erw [P.left_inv hv.2, A.right_inv hv.1]
-    open_source := by
-      have h := P.toOpenPartialHomeomorph.isOpen_inter_preimage_symm A.open_source
-      exact h.preimage continuous_subtype_val
-    open_target := A.toOpenPartialHomeomorph.isOpen_inter_preimage_symm P.open_source
-    contMDiffOn_toFun := by
-      refine A.contMDiffOn.comp (P.symm.contMDiffOn.comp C'.contMDiff_subtype_val.contMDiffOn
-        fun y hy => hy.1) fun y hy => hy.2
-    contMDiffOn_invFun := by
-      refine (C'.contMDiffOn_iff_subtype_val _ _).mpr ?_
-      refine (P.contMDiffOn.comp (A.symm.contMDiffOn.mono fun v hv => hv.1)
-        fun v hv => hv.2).congr fun v hv => ?_
-      exact hval v hv }
-
-omit [IsManifold I ∞ M] [IsManifold I' ∞ M'] in
-theorem isImmersionAt_of_ambient (C : SmoothBoundaryAtlas I 2 X)
-    (C' : SmoothBoundaryAtlas I' 2 Y) (ι : X → Y) (hιc : Continuous ι)
-    (P : PartialDiffeomorph I I' M M' ∞) (hPY : P.target ⊆ Y)
-    (hι : ∀ y : X, y.val ∈ P.source → (ι y).val = P y.val) (x : X) (hx : x.val ∈ P.source) :
-    letI := (shiftAtlas' C).toChartedSpace
-    letI := C'.toChartedSpace
-    Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡∂ 2) ∞ ι x := by
-  let Cs := shiftAtlas' C
-  let inst : ChartedSpace (EuclideanHalfSpace 2) X := Cs.toChartedSpace
-  have instM : IsManifold (𝓡∂ 2) ∞ X := Cs.isManifold
-  let instY : ChartedSpace (EuclideanHalfSpace 2) Y := C'.toChartedSpace
-  have instMY : IsManifold (𝓡∂ 2) ∞ Y := C'.isManifold
-  let A := Cs.ambientChart x
-  have hAx : A x.val ≠ 0 := by
-    intro h
-    have h1 : A x.val 1 = 1 := shiftAtlas'_apply_self C x
-    rw [h] at h1
-    exact zero_ne_one h1
-  obtain ⟨w, hw, hw0⟩ := CoreDecomposition.exists_interior_halfSpace_ne_zero
-  obtain ⟨L, hL⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAx hw0
-  let bb := ((ambientYChart C' P hPY A (ι x)).trans L.toDiffeomorph.toPartialDiffeomorph).trans
-    CoreDecomposition.halfInteriorInverse
-  have hιx : (ι x).val = P x.val := hι x hx
-  have hPx : P.symm (ι x).val = x.val := by
-    rw [hιx]
-    exact P.left_inv hx
-  have hbx : ι x ∈ bb.source := by
-    refine ⟨⟨⟨?_, ?_⟩, mem_univ _⟩, ?_⟩
-    · rw [hιx]
-      exact P.map_source hx
-    · change P.symm (ι x).val ∈ A.source
-      rw [hPx]
-      exact Cs.mem_source x
-    · change L (A (P.symm (ι x).val)) ∈ interior (range (𝓡∂ 2))
-      rw [hPx, hL]
-      exact hw
-  have hbmax : bb.toOpenPartialHomeomorph ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ Y :=
-    bb.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
-      bb.contMDiffOn_toFun bb.contMDiffOn_invFun
-  let s : Set X := ι ⁻¹' bb.source ∩ {y | y.val ∈ P.source}
-  have hs : IsOpen s :=
-    (bb.open_source.preimage hιc).inter (P.open_source.preimage continuous_subtype_val)
-  let d := (Cs.chart x).restr s
-  have hdsource : d.source = (Cs.chart x).source ∩ s := by
-    rw [OpenPartialHomeomorph.restr_source, hs.interior_eq]
-  have hdmax : d ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X :=
-    restr_mem_maximalAtlas (contDiffGroupoid ∞ (𝓡∂ 2)) (IsManifold.chart_mem_maximalAtlas x) hs
-  have hformula (y : X) (hy : y ∈ (Cs.chart x).source) (hyb : y ∈ s) :
-      bb.toOpenPartialHomeomorph.extend (𝓡∂ 2) (ι y) = L ((Cs.chart x).extend (𝓡∂ 2) y) := by
-    have hyP : P.symm (ι y).val = y.val := by
-      rw [hι y hyb.2]
-      exact P.left_inv hyb.2
-    have hyb' : L (A (P.symm (ι y).val)) ∈ interior (range (𝓡∂ 2)) := hyb.1.2
-    change (𝓡∂ 2) ((𝓡∂ 2).symm (L (A (P.symm (ι y).val)))) = L ((Cs.chart x y).val)
-    rw [(𝓡∂ 2).right_inv (interior_subset hyb'), hyP]
-    exact congrArg L (OpenPartialHomeomorph.restrictSubtypes_apply
-      (Cs.ambientChart x).toOpenPartialHomeomorph X
-      {v : EuclideanSpace ℝ (Fin 2) | 0 ≤ v 0} x (0 : EuclideanHalfSpace 2)
-      (Cs.mem_iff x) y hy).symm
-  refine Manifold.IsImmersionAtOfComplement.mk_of_charts
-    ((ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}).trans L)
-    d bb.toOpenPartialHomeomorph (by rw [hdsource]; exact ⟨Cs.mem_source x, hbx, hx⟩) hbx hdmax
-    hbmax (fun y hy => by rw [hdsource] at hy; exact hy.2.1) ?_
-  intro u hu
-  let y := (d.extend (𝓡∂ 2)).symm u
-  have hy : y ∈ d.source := by
-    simpa only [OpenPartialHomeomorph.extend_source] using (d.extend (𝓡∂ 2)).map_target hu
-  rw [hdsource] at hy
-  change bb.toOpenPartialHomeomorph.extend (𝓡∂ 2) (ι y) = L u
-  rw [hformula y hy.1 hy.2]
-  exact congrArg L ((d.extend (𝓡∂ 2)).right_inv hu)
-
-end AmbientImmersion
-
 section MobiusPiece
 
 abbrev mobiusSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℝ × ℝ) 2 (slabSet mobiusHeight 0 2) :=
@@ -603,7 +458,7 @@ theorem isSmoothEmbedding_mobiusPieceMap' :
   have hc : Continuous mobiusPieceMap.{u} := contMDiff_mobiusPieceMap.continuous
   refine ⟨Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1}) fun x => ?_,
     (hc.isClosedEmbedding injective_mobiusPieceMap).isEmbedding⟩
-  refine isImmersionAt_of_ambient mobiusSublevelAtlas mobiusSlabAtlas mobiusPieceMap hc
+  refine DifferentialGeometry.Topology.Manifold.is_immersion_at_of_ambient mobiusSublevelAtlas mobiusSlabAtlas mobiusPieceMap hc
     mobiusPieceAmbient (fun z hz => mem_mobiusSlab_of_width hz) (fun y hy => rfl) x ?_
   change mobiusWidth x.val.down < 81 / 64
   have := x.2
@@ -971,7 +826,7 @@ theorem isSmoothEmbedding_ospPantsMap :
   refine ⟨Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1}) fun x => ?_,
     (hc.isClosedEmbedding injective_ospPantsMap).isEmbedding⟩
   by_cases hx : ospF x.val.val < 17 / 1600
-  · refine isImmersionAt_of_ambient ospSlabAtlas mobiusSlabAtlas ospPantsMap hc ospPantsAmbient
+  · refine DifferentialGeometry.Topology.Manifold.is_immersion_at_of_ambient ospSlabAtlas mobiusSlabAtlas ospPantsMap hc ospPantsAmbient
       (fun w hw => ?_) (fun y hy => rfl) x ⟨?_, hx⟩
     · have h := ospU_bounds_of_ospF_le hw.2.le
       rw [mem_mobiusSlab_iff, mobiusHeight_eq_ospU]

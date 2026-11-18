@@ -244,7 +244,7 @@ theorem mobiusBandCover_neg_neg (z : Circle) (y : ℝ) :
     mobiusBandCover (-z, -y) = mobiusBandCover (z, y) := by
   have he : Circle.exp (Complex.arg (z : ℂ) + Real.pi) = -z := by
     apply Circle.ext
-    have h := coe_circleExp_add_int_mul_pi (Complex.arg (z : ℂ)) 1
+    have h := DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi (Complex.arg (z : ℂ)) 1
     simpa only [Int.cast_one, one_mul, zpow_one, neg_one_mul,
       Circle.exp_arg, Circle.coe_neg] using h
   rw [← he, mobiusBandCover_exp, mobiusProj_add_pi]

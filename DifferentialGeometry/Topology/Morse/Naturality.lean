@@ -337,6 +337,25 @@ variable {H H' : Type} [TopologicalSpace H] [TopologicalSpace H']
   [TopologicalSpace N] [ChartedSpace H' N]
   [I.Boundaryless] [J.Boundaryless]
 
+omit [I.Boundaryless] [J.Boundaryless] in
+theorem isCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ} {x : M}
+    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : MDifferentiableAt J 𝓘(ℝ, ℝ) f (φ x)) :
+    IsCriticalPointAt I (f ∘ φ) x ↔ IsCriticalPointAt J f (φ x) := by
+  unfold IsCriticalPointAt
+  rw [mfderiv_comp x hf (hφ.mdifferentiableAt (by simp))]
+  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
+  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
+  rw [hL]
+  constructor
+  · intro h
+    ext v
+    have h' := congrArg (fun T : TangentSpace I x →L[ℝ] ℝ => T (L.symm v)) h
+    have h'' : mfderiv J 𝓘(ℝ, ℝ) f (φ x) (L (L.symm v)) = 0 := h'
+    rwa [L.apply_symm_apply v] at h''
+  · intro h
+    rw [h]
+    rfl
+
 theorem isNondegenerateCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ}
     {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x)) :
     IsNondegenerateCriticalPointAt I (f ∘ φ) x ↔ IsNondegenerateCriticalPointAt J f (φ x) := by

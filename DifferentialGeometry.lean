@@ -21889,6 +21889,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialBarrierCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Neck.SpatialCapEnd
 public import DifferentialGeometry.Geometry.Neck.SpatialCapFilling
+public import DifferentialGeometry.Geometry.Neck.SpatialCapFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialClosedNeckTube
 public import DifferentialGeometry.Geometry.Neck.SpatialCollar
 public import DifferentialGeometry.Geometry.Neck.SpatialCommonCenterGraph

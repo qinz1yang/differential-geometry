@@ -168,7 +168,7 @@ theorem mfderiv_mobiusWidth_ne_zero {x : MobiusBand} (hx : mobiusWidth x = 1) :
   intro h
   have hc : DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, ℝ × ℝ) mobiusWidth
       (mobiusProj m) := h
-  rw [← isCriticalPointAt_comp_localDiffeomorph_iff (isLocalDiffeomorph_mobiusProj m)
+  rw [← DifferentialGeometry.Topology.Morse.isCriticalPointAt_comp_localDiffeomorph_iff (isLocalDiffeomorph_mobiusProj m)
     (contMDiff_mobiusWidth.mdifferentiableAt (by simp))] at hc
   have h2 : mobiusWidth ∘ mobiusProj = mobiusWidthLift := rfl
   rw [h2, DifferentialGeometry.Topology.Morse.IsCriticalPointAt, mfderiv_eq_fderiv] at hc
@@ -236,14 +236,6 @@ end Cover
 
 section Vec
 
-theorem coe_circleExp_add_int_mul_pi (θ : ℝ) (n : ℤ) :
-    ((Circle.exp (θ + n * Real.pi) : Circle) : ℂ) = (-1) ^ n * (Circle.exp θ : ℂ) := by
-  rw [Circle.exp_add, Circle.coe_mul, mul_comm, Circle.coe_exp (n * Real.pi)]
-  have h : ((n * Real.pi : ℝ) : ℂ) * Complex.I = n * (Real.pi * Complex.I) := by
-    push_cast
-    ring
-  rw [h, Complex.exp_int_mul, Complex.exp_pi_mul_I]
-
 def mobiusVecLift (p : ℝ × ℝ) : ℂ := p.2 • ((Circle.exp p.1 : Circle) : ℂ)
 
 theorem mobiusVecLift_smul (g : mobiusDeckGroup) (p : ℝ × ℝ) :
@@ -251,7 +243,7 @@ theorem mobiusVecLift_smul (g : mobiusDeckGroup) (p : ℝ × ℝ) :
   obtain ⟨n, rfl⟩ := mobiusZ_surjective g
   rw [mobiusZ_smul]
   simp only [mobiusVecLift]
-  rw [coe_circleExp_add_int_mul_pi, Complex.real_smul, Complex.real_smul]
+  rw [DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi, Complex.real_smul, Complex.real_smul]
   push_cast
   have h : ((-1 : ℂ) ^ n) * ((-1 : ℂ) ^ n) = 1 := by
     rw [← mul_zpow]
@@ -305,7 +297,7 @@ theorem mobiusBandCover_unitOf {x : MobiusBand} (hx : mobiusVec x ≠ 0) :
   rcases lt_or_gt_of_ne hy with hneg | hpos
   · have he : y • ((Circle.exp θ : Circle) : ℂ) =
         (-y) • ((Circle.exp (θ + Real.pi) : Circle) : ℂ) := by
-      have h1 := coe_circleExp_add_int_mul_pi θ 1
+      have h1 := DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi θ 1
       simp only [Int.cast_one, one_mul, zpow_one] at h1
       rw [h1, Complex.real_smul, Complex.real_smul]
       push_cast
