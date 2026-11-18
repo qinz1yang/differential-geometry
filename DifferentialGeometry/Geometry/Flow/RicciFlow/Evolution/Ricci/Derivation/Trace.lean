@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
 public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
@@ -155,32 +157,6 @@ def ConnectionLocallySmoothOn
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (S.family.connection (t : Real)) (1 : WithTop ℕ∞)
 
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem connSmoothOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (s : Real) :
-    CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (S.family.connection s) (1 : WithTop ℕ∞) := by
-  simpa [SolutionFamily.connection, metricCov] using
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
-      (I := I) (M := M) (S.base.metric s)
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem connCurvOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (x₀ : M) (s : Real) :
-    DifferentialGeometry.Geometry.Curvature.ConnectionCurvatureCoordAt (I := I)
-      (S.family.connection s) x₀ := by
-  have htop :
-      CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (I := I) (E := E) (M := M) (S.family.connection s) ∞ := by
-    simpa [SolutionFamily.connection, metricCov] using
-      metricCov_smooth (I := I) (M := M) (S.base.metric s)
-  exact DifferentialGeometry.Geometry.Curvature.connection_curvature_coord_of_christoffel
-    (I := I) (S.family.connection s) htop x₀
-
 omit [SigmaCompactSpace M] in
 theorem rm13OfSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -215,18 +191,6 @@ def RicciSymmetricInFrameOnRegular
   forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) x i j,
     ricciCompInFrame (I := I) S frame (t : Real) x i j =
       ricciCompInFrame (I := I) S frame (t : Real) x j i
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem lcAt_regular
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) :
-    DifferentialGeometry.Geometry.Connection.IsLeviCivita (I := I)
-      (S.family.connection (t : Real)) (S.family.metric (t : Real)) := by
-  simpa [DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt,
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.metricAt] using
-    SolutionOn.leviCivita (I := I) S
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.regularToFlow t)
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 private theorem rm04Realizes_regular
@@ -269,9 +233,9 @@ theorem rm04OutputSkew_regular
   intro t x
   exact DifferentialGeometry.Geometry.Connection.riemannTensorOutputSkew_of_metricCompatible
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
-    (connSmoothOfSolution (I := I) S (t : Real))
+    (SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real))
     (DifferentialGeometry.Geometry.Connection.metricCompatible_of_isLeviCivita
-      (I := I) (lcAt_regular (I := I) S t))
+      (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t))
     (Rm04 (t : Real))
     (rm04Realizes_regular (I := I) S Rm13 Rm04 hRm13 hLower t)
 
@@ -294,9 +258,9 @@ theorem rm04FirstBianchi_regular
   intro t x
   exact DifferentialGeometry.Geometry.Connection.firstBianchiAt_of_torsionFree_realizes
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
-    (connSmoothOfSolution (I := I) S (t : Real))
+    (SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real))
     (DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-      (I := I) (lcAt_regular (I := I) S t))
+      (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t))
     (Rm04 (t : Real))
     (rm04Realizes_regular (I := I) S Rm13 Rm04 hRm13 hLower t)
 
@@ -321,8 +285,8 @@ theorem rm04PairSymm_regular
   intro t x
   exact DifferentialGeometry.Geometry.Connection.riemannTensorPairSymmetry_of_leviCivita
     (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
-    (connSmoothOfSolution (I := I) S (t : Real))
-    (lcAt_regular (I := I) S t) (Rm04 (t : Real))
+    (SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real))
+    (SolutionOn.isLeviCivita_regular (I := I) S t) (Rm04 (t : Real))
     (rm04Realizes_regular (I := I) S Rm13 Rm04 hRm13 hLower t)
 
 omit [SigmaCompactSpace M] [CompleteSpace E] in

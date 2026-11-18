@@ -154,17 +154,6 @@ private theorem ricciHeat_of_data
       h.timeDeriv
       h.laplacian
 
-omit [FiniteDimensional ℝ E] in
-@[simp]
-theorem ricciPair04_apply {x : M}
-    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
-    (v : Fin 4 -> TangentSpace I x) :
-    ricciPair04 (I := I) Ric v =
-      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)) *
-        Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3)) := by
-  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
-  exact tensor02Product_apply (I := I) Ric Ric v
-
 private abbrev generalSlot4ikjl {Idx : Type*} := slot4ikjl (Idx := Idx)
 
 private abbrev generalFin4ikjl {Idx : Type*} := fin4ikjl (Idx := Idx)

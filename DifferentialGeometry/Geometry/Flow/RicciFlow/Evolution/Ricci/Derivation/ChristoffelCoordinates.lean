@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
@@ -256,7 +258,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelVariation
     rw [hRicTrace s hs x₀]
     exact
       DifferentialGeometry.Geometry.Curvature.ricciFromRm13At_coordFrame_eq_christoffelRicciCoeffAt
-      (I := I) (S.family.connection s) (connSmoothOfSolution (I := I) S s) (Rm13 s) x₀
+      (I := I) (S.family.connection s) (SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S s) (Rm13 s) x₀
       (hRm s hs) (hcurv s hs) i j
   exact hderiv.congr
     (fun s hs => hricci s hs)
@@ -359,17 +361,22 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
             lowerRHS dN a b c := by
       intro a b c
       unfold christoffelVariationLoweredRHSInFrame lowerRHS dN
-      rw [ricci_mvfderiv_add (I := I) (v := frame d x₀)
-        (f := fun y : M => -nablaRic (t : Real) y a b c -
+      change mvfderiv (I := I)
+          ((fun y : M => -nablaRic (t : Real) y a b c -
+              nablaRic (t : Real) y b a c) +
+            (fun y : M => nablaRic (t : Real) y c a b)) x₀ (frame d x₀) = _
+      rw [mvfderiv_add (I := I)
+        (g := fun y : M => -nablaRic (t : Real) y a b c -
           nablaRic (t : Real) y b a c)
-        (g := fun y : M => nablaRic (t : Real) y c a b)
+        (g' := fun y : M => nablaRic (t : Real) y c a b)
         ((hN_mdiff a b c).neg.sub (hN_mdiff b a c)) (hN_mdiff c a b)]
+      simp only [add_apply]
       rw [Tensor.RicciIdentity.mvfderiv_sub_at (I := I) (v := frame d x₀)
         (f := fun y : M => -nablaRic (t : Real) y a b c)
         (g := fun y : M => nablaRic (t : Real) y b a c)
         (hN_mdiff a b c).neg (hN_mdiff b a c)]
-      rw [ricci_mvfderiv_neg (I := I) (v := frame d x₀)
-        (f := fun y : M => nablaRic (t : Real) y a b c)]
+      rw [Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (v := frame d x₀)
+        (hN_mdiff a b c)]
     have hgamma_eval :
         ∀ a b c : CoordinateIdx (𝕜 := Real) E,
           christoffelEvolutionRHSInFrame (M := M) gInv nablaRic

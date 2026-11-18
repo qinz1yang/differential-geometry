@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureCoordinates
+
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActionLowering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor
@@ -332,7 +335,7 @@ def solutionNabRic
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (S.family.connection t) (S.ricci t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))
+      2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t))
 
 def solutionNab2Ric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -661,7 +664,7 @@ theorem rmRaise
     intro e
     have h := solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients (I := I) S x₀ (t : Real)
       (rm13OfSolution (I := I) S (t : Real))
-      (connCurvOfSolution (I := I) S x₀ (t : Real))
+      (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ (t : Real))
       (fun q : Fin 4 => if q = 0 then a else if q = 1 then b else if q = 2 then c else e)
     rw [rmCompBase (I := I) S x₀ (t : Real)] at h
     simpa using h
@@ -703,7 +706,7 @@ private def solutionNab2RicF
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     3 (S.family.connection t) (solutionNabRic (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      3 (S.family.connection t) (connSmoothInf (I := I) S t) (solutionNabRic (I := I) S t))
+      3 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (solutionNabRic (I := I) S t))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem solutionNabRicReal
@@ -714,7 +717,7 @@ private theorem solutionNabRicReal
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (S.family.connection t) (S.ricci t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))
+      2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem solutionNab2RicReal
@@ -725,7 +728,7 @@ private theorem solutionNab2RicReal
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     3 (S.family.connection t) (solutionNabRic (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      3 (S.family.connection t) (connSmoothInf (I := I) S t) (solutionNabRic (I := I) S t))
+      3 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (solutionNabRic (I := I) S t))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricRicciIdAt
@@ -739,11 +742,11 @@ theorem ricRicciIdAt
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (S.family.connection (t : Real)) (1 : WithTop ℕ∞) :=
-    connSmoothOfSolution (I := I) S (t : Real)
+    SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : (S.family.connection (t : Real)).torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
   have h20 :
       DifferentialGeometry.Tensor.RicciIdentity.SecondNablaRealizesAt (I := I) 2
@@ -968,7 +971,7 @@ theorem rm04Evolution_at
       (I := I) S hS x₀ gInvDt (coordNab2Ric (I := I) S x₀)
       hmetricRegularity (coordNab2Regularity (I := I) S x₀) hmix
       (fun s _ => rm13OfSolution (I := I) S s)
-      (fun s _ => connCurvOfSolution (I := I) S x₀ s) t m
+      (fun s _ => SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s) t m
   exact hbase.congr_deriv (rm04StaticOfSolution (I := I) S x₀ t m)
 
 def coordBasisAt (y : M) :

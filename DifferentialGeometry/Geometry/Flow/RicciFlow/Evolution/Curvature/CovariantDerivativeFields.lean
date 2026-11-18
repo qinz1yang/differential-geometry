@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
@@ -32,16 +34,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 section Solution
 
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem connSmoothInf
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (S.family.connection t) (∞ : WithTop ℕ∞) := by
-  simpa [SolutionFamily.connection, metricCov] using
-    metricCov_smooth (I := I) (M := M) (S.base.metric t)
-
 def nablaRm04Field
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
@@ -50,7 +42,7 @@ def nablaRm04Field
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     4 (S.family.connection t) (S.base.rm04 t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      4 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t) (S.base.rm04 t))
+      4 (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t) (S.base.rm04 t))
 
 def nabla2Rm04Field
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -60,7 +52,7 @@ def nabla2Rm04Field
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     5 (S.family.connection t) (nablaRm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      5 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+      5 (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nablaRm04Field (I := I) S t))
 
 def nabla3Rm04Field
@@ -71,7 +63,7 @@ def nabla3Rm04Field
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     6 (S.family.connection t) (nabla2Rm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      6 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+      6 (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nabla2Rm04Field (I := I) S t))
 
 omit [I.Boundaryless] in
@@ -84,7 +76,7 @@ theorem nablaRm04Field_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     4 (S.family.connection t) (S.base.rm04 t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      4 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t) (S.base.rm04 t))
+      4 (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t) (S.base.rm04 t))
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -97,7 +89,7 @@ theorem nabla2Rm04Field_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     5 (S.family.connection t) (nablaRm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      5 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+      5 (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nablaRm04Field (I := I) S t))
 
 omit [I.Boundaryless] in
@@ -111,7 +103,7 @@ theorem nabla3Rm04Field_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     6 (S.family.connection t) (nabla2Rm04Field (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      6 (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+      6 (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nabla2Rm04Field (I := I) S t))
 
 def solutionChristoffelComponents
@@ -275,11 +267,11 @@ theorem ricciIdentityAt
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (S.family.connection (t : Real)) (1 : WithTop ℕ∞) :=
-    connSmoothOfSolution (I := I) S (t : Real)
+    SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : (S.family.connection (t : Real)).torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
   exact DifferentialGeometry.Tensor.RicciIdentity.tensor0S_ricciIdentity_of_torsionFree
     (I := I) (S.family.connection (t : Real)) hcov (S.base.rm13 (t : Real))
@@ -302,11 +294,11 @@ theorem nablaRm04_ricciIdentityAt
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (S.family.connection (t : Real)) (1 : WithTop ℕ∞) :=
-    connSmoothOfSolution (I := I) S (t : Real)
+    SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : (S.family.connection (t : Real)).torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
   exact DifferentialGeometry.Tensor.RicciIdentity.tensor0S_ricciIdentity_of_torsionFree
     (I := I) (S.family.connection (t : Real)) hcov (S.base.rm13 (t : Real))

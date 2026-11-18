@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
@@ -206,10 +208,11 @@ def stNabla (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (4 + k) (S.family.connection t) T
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) (connSmoothInf (I := I) S t) T)
+      (4 + k) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) T)
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [CompleteSpace E] in
 theorem stNabla_realizes (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (4 + k)) :
@@ -218,11 +221,12 @@ theorem stNabla_realizes (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : �
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (4 + k) (S.family.connection t) T
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) (connSmoothInf (I := I) S t) T)
+      (4 + k) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) T)
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [CompleteSpace E] in
 theorem stNabla_zero
     [Module.Finite ℝ E]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ} :
@@ -241,6 +245,7 @@ theorem stNabla_zero
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [CompleteSpace E] in
 theorem stNabla_add
     [Module.Finite ℝ E]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ}
@@ -253,6 +258,7 @@ theorem stNabla_add
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [CompleteSpace E] in
 theorem stNabla_smul
     [Module.Finite ℝ E]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) {k : ℕ} (c : Real)
@@ -292,7 +298,7 @@ theorem starProdNabla
   | succ r ih =>
       obtain ⟨e₁, e₂, hr⟩ := ih
       have h0 := zero_realizes_metric (I := I) (S.family.connection t)
-        (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)
+        (S.family.metric t) (solution_isMetricCompatible (I := I) S t)
       have hp := nabla0S_product_realizes (I := I) (M := M) (S.family.connection t)
         (starProd (I := I) S t a b r)
         (metricTensorField (I := I) (S.family.metric t)) _ 0 hr h0
@@ -358,7 +364,7 @@ theorem stNabla_starBase
   obtain ⟨e₁, e₂, hP⟩ := starProdNabla (I := I) S t a b r
   have h2 := totalNabla0SRealizes_domDomCongr (I := I) (S.family.connection t) σ _ _ hP
   obtain ⟨ρ, h3⟩ := stNablaMtIter (I := I) (S.family.metric t) (S.family.connection t)
-    (isMetricCompatibleSolution (I := I) S t) (s := 4 + k) (2 + r) _ _ h2
+    (solution_isMetricCompatible (I := I) S t) (s := 4 + k) (2 + r) _ _ h2
   have heq := totalNabla0SRealizes_unique (I := I)
     (stNabla_realizes (I := I) S t (starBaseField (I := I) S t k a b r σ)) h3
   refine ⟨e₁.trans ((frontExtendEquiv σ).trans ρ),

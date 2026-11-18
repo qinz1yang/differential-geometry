@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureCoordinates
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Commutator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
@@ -576,7 +579,7 @@ theorem coordCommAt
       have hcov :
           CovariantDerivative.ContMDiffCovariantDerivativeLocally
             (S.family.connection (t : Real)) (1 : WithTop ℕ∞) :=
-        connSmoothOfSolution (I := I) S (t : Real)
+        SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
       have hfirst :
           DifferentialGeometry.Tensor.RicciIdentity.Nabla0SSectionRealizes (I := I) 2
             (S.family.connection (t : Real)) (S.ricci (t : Real))
@@ -601,7 +604,7 @@ theorem coordCommAt
       · exact rm13OfSolution (I := I) S (t : Real)
       · have htf :=
           DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-            (I := I) (lcAt_regular (I := I) S t)
+            (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
         simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
     have hRicTrace13 :
         ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
@@ -957,7 +960,7 @@ theorem coordRicciEvolution
       hGamma hginv_mdiff hN_mdiff hginv_zero hnabla2_at
       (fun s _ => ricciTraceOfSolution (I := I) S s)
       (fun s _ => rm13OfSolution (I := I) S s)
-      (fun s _ => connCurvOfSolution (I := I) S x₀ s)
+      (fun s _ => SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s)
       hmix hcomm
   have hAt := hEvolution t x₀ (by simp) i j
   have hrough : roughLapRicInFrame (M := M) gInv nabla2Ric =

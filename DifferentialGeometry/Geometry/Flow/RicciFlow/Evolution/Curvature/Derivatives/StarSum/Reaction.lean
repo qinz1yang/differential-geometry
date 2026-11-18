@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.RoughLaplacian
@@ -62,7 +64,7 @@ def nablaKRmNablaFrozenSlotField
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) (nablaKRmFrozenSlotField (I := I) S t k q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (connSmoothInf (I := I) S t)
+      1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nablaKRmFrozenSlotField (I := I) S t k q Y))
 
 omit [I.Boundaryless] in
@@ -78,7 +80,7 @@ theorem nablaKRmNablaFrozenSlotField_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) (nablaKRmFrozenSlotField (I := I) S t k q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (connSmoothInf (I := I) S t)
+      1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nablaKRmFrozenSlotField (I := I) S t k q Y))
 
 omit [I.Boundaryless] in

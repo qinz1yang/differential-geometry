@@ -20473,6 +20473,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureCoordinates
 public import DifferentialGeometry.Geometry.Metric.Family.CurveDistance
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Metric.Family.Descent

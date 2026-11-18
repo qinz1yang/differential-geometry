@@ -1,5 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.HamiltonEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
@@ -40,40 +43,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-  DifferentialGeometry.Integral.Measure in
-theorem freezeAllBut0SField_chartBasis_contMDiffOn
-    {q : Nat}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) q)
-    (r : Fin q)
-    (V : Fin q -> ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    (a : M) (j : Fin (Module.finrank Real E)) :
-    ContMDiffOn I 𝓘(Real) ∞
-      (fun y : M =>
-        Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V y
-          (fun _ : Fin 1 => chartBasisVecFiber (I := I) a j y))
-      (chartAt H a).source := by
-  intro y hy
-  refine ContMDiffAt.contMDiffWithinAt ?_
-  have hvec :
-      ContMDiffAt I (I.prod 𝓘(Real, E)) ∞
-        (fun z : M =>
-          TotalSpace.mk' E (E := fun p : M => TangentSpace I p) z
-            (chartBasisVecFiber (I := I) a j z)) y :=
-    (chartBasisVec_contMDiffOn (I := I) a j).contMDiffAt
-      ((trivializationAt E (TangentSpace I) a).open_baseSet.mem_nhds (by
-        rw [trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)]
-        exact hy))
-  exact TensorMultilinear.contMDiffAt_section_apply
-    (𝕜 := Real) (I := I) (M := M) (n := 1)
-    (x₀ := y)
-    (T := fun z : M => Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V z)
-    ((Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V).contMDiff y)
-    (v := fun _ : Fin 1 => fun z : M => chartBasisVecFiber (I := I) a j z)
-    (fun _ => hvec)
-
 open DifferentialGeometry.Integral.DivergenceTheorem in
 noncomputable def frozenSlotSharpSection
     {q : Nat}
@@ -89,7 +58,7 @@ noncomputable def frozenSlotSharpSection
       cotangentSharp (I := I) g y
         (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V y))
     (cotangentSharp_gen_contMDiff_total (I := I) g
-      (fun a j => freezeAllBut0SField_chartBasis_contMDiffOn
+      (fun a j => DifferentialGeometry.Geometry.Metric.freezeAllBut0SField_chartBasis_contMDiffOn
         (I := I) A r V a j))
 
 @[simp] private theorem frozenSlotSharpSection_apply
@@ -191,7 +160,7 @@ private theorem curvatureActionSummand_mvfderiv
       cov (S.base.metric (t : Real))
       (solution_isMetricCompatible (I := I) S (t : Real)) B DB hDB X x
       (cotangentSharp_gen_mdiffAt (I := I) (S.base.metric (t : Real))
-        (fun a j => freezeAllBut0SField_chartBasis_contMDiffOn
+        (fun a j => DifferentialGeometry.Geometry.Metric.freezeAllBut0SField_chartBasis_contMDiffOn
           (I := I) A r V a j) x)
   have hcorr :
       (∑ i : Fin 4,
@@ -1503,27 +1472,6 @@ private noncomputable def quadTraceProductField
     (metricTraceFirstTwoField (I := I) (M := M) g
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) perm A))
 
-theorem metricTraceFirstTwoField_apply_orthonormal_basis
-    {n q : Nat}
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : forall i j,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) (q + 2))
-    (tail : Fin q -> TangentSpace I x) :
-    metricTraceFirstTwoField (I := I) (M := M) g A x tail =
-      ∑ i : Fin n,
-        A x (metricTraceInput (I := I) (basis i) (basis i) tail) := by
-  classical
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
-  rw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
-    metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
-      (fun i j => if i = j then (1 : Real) else 0) hinv]
-  unfold metricTrace0S2InBasis
-  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-    Finset.mem_univ, ite_true]
-
 private theorem quadTraceProductField_apply_orthonormal
     {n : Nat}
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -1540,9 +1488,9 @@ private theorem quadTraceProductField_apply_orthonormal
           (metricTraceInput (I := I) (basis j) (basis j)
             (metricTraceInput (I := I) (basis i) (basis i) tail)) := by
   rw [quadTraceProductField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
 
 private def nablaRPFourthFirstPerm : Equiv.Perm (Fin 8) where
   toFun q := if q = 0 then 4 else if q = 1 then 5 else if q = 2 then 0 else
@@ -1877,11 +1825,11 @@ private theorem hamiltonCurvatureRicciRoughLaplacianField_apply_orthonormal
                 (vec3 (I := I) (basis e) (basis c) (basis d))) := by
   rw [hamiltonCurvatureRicciRoughLaplacianField,
     hamiltonNabla2CurvatureRicciField_eq_expected (I := I) g]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [hamiltonNabla2CurvatureRicciExpectedField]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   let slots : Fin n -> Fin n -> Fin n -> Fin 8 -> TangentSpace I x :=
     fun e d c i =>
@@ -2038,9 +1986,9 @@ private theorem doubleTraceProductField_apply_orthonormal
           (metricTraceInput (I := I) (basis j) (basis j)
             (metricTraceInput (I := I) (basis i) (basis i) tail)) := by
   rw [doubleTraceProductField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
 
 private theorem ricciFlowConnectionVariationField_apply
     [T2Space M]
@@ -2086,7 +2034,7 @@ private theorem connectionVariationRicciFirstField_apply_orthonormal
             (vec2 (I := I) (basis p) (basis b)) := by
   classical
   rw [connectionVariationRicciFirstField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2113,7 +2061,7 @@ private theorem connectionVariationRicciSecondField_apply_orthonormal
             (vec2 (I := I) (basis p) (basis a)) := by
   classical
   rw [connectionVariationRicciSecondField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2180,7 +2128,7 @@ private theorem nablaRicPFirstField_apply_orthonormal
             (vec3 (I := I) (basis p) (basis b) (basis c)) := by
   classical
   rw [nablaRicPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2207,7 +2155,7 @@ private theorem nablaRicPSecondField_apply_orthonormal
             (vec3 (I := I) (basis a) (basis p) (basis c)) := by
   classical
   rw [nablaRicPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2234,7 +2182,7 @@ private theorem nablaRicPThirdField_apply_orthonormal
             (vec3 (I := I) (basis a) (basis b) (basis p)) := by
   classical
   rw [nablaRicPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2292,7 +2240,7 @@ private theorem ricciNablaPFirstField_apply_orthonormal
             (vec4 (I := I) (basis q) (basis p) (basis b) (basis c)) := by
   classical
   rw [ricciNablaPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2319,7 +2267,7 @@ private theorem ricciNablaPSecondField_apply_orthonormal
             (vec4 (I := I) (basis q) (basis a) (basis p) (basis c)) := by
   classical
   rw [ricciNablaPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2346,7 +2294,7 @@ private theorem ricciNablaPThirdField_apply_orthonormal
             (vec4 (I := I) (basis q) (basis a) (basis b) (basis p)) := by
   classical
   rw [ricciNablaPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -2401,7 +2349,7 @@ private theorem hamiltonPRoughLaplacianField_apply_orthonormal
         hamiltonNabla2PField (I := I) g x
           (vec5 (I := I) (basis d) (basis d) (basis a) (basis b) (basis c)) := by
   rw [hamiltonPRoughLaplacianField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun d _ => ?_
   congr 1
   funext q
@@ -2425,9 +2373,9 @@ private theorem hamiltonDivPRoughLaplacianField_apply_orthonormal
                 (basis (slots 0)) (basis (slots 1)) (basis (slots 2)))))
           c (fun r : Fin 3 => if r = 0 then c else if r = 1 then a else b) := by
   rw [hamiltonDivPRoughLaplacianField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun c _ => ?_
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth,
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth,
     roughLaplacianCovariantDerivativeComponents]
   refine Finset.sum_congr rfl fun e _ => ?_
   congr 1
@@ -2458,7 +2406,7 @@ private theorem hamiltonNablaPHeatField_apply_orthonormal
   rw [hamiltonNablaPHeatField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_sub,
     Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply]
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine congrArg (fun z =>
       hamiltonNablaPTimeDerivativeField (I := I) g x
           (vec4 (I := I) (basis q) (basis a) (basis b) (basis c)) +
@@ -2988,7 +2936,7 @@ private theorem ricciPFirstField_apply_orthonormal
             (vec3 (I := I) (basis p) (basis b) (basis c)) := by
   classical
   rw [ricciPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -3015,7 +2963,7 @@ private theorem ricciPSecondField_apply_orthonormal
             (vec3 (I := I) (basis a) (basis p) (basis c)) := by
   classical
   rw [ricciPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -3042,7 +2990,7 @@ private theorem ricciPThirdField_apply_orthonormal
             (vec3 (I := I) (basis a) (basis b) (basis p)) := by
   classical
   rw [ricciPContractionField,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
@@ -6829,7 +6777,7 @@ private theorem hamiltonRmRoughLaplacianField_apply_orthonormal
         (vec6 (I := I) (basis e) (basis e)
           (basis a) (basis b) (basis c) (basis d)) := by
   rw [hamiltonRmRoughLaplacianField,
-    metricTraceFirstTwoField_apply_orthonormal_basis
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
       (I := I) (S.base.metric t) basis horth]
   refine Finset.sum_congr rfl fun e _ => ?_
   congr 1
@@ -6855,7 +6803,7 @@ private theorem hamiltonRmRoughLaplacianField_eq_component_orthonormal
         (fun q => basis (m q)) := by
   rw [tensor0SComponent_apply, metricTrace0S2TensorInBasis_apply,
     hamiltonRmRoughLaplacianField,
-    metricTraceFirstTwoField_apply_orthonormal_basis
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
       (I := I) (S.base.metric t) basis horth]
   unfold metricTrace0S2InBasis identityInvMetric diagonalInvMetric
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
@@ -8233,11 +8181,11 @@ private theorem hamiltonPField_ricciIdentityAt_of_solution
   let g := S.base.metric (t : Real)
   let cov := S.family.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := connSmoothOfSolution (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
     (I := I) cov hcov (S.base.rm13 (t : Real))
@@ -8262,11 +8210,11 @@ private theorem hamiltonNablaPField_ricciIdentityAt_of_solution
   let g := S.base.metric (t : Real)
   let cov := S.family.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := connSmoothOfSolution (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
     (I := I) cov hcov (S.base.rm13 (t : Real))
@@ -8291,11 +8239,11 @@ private theorem metricRicci_ricciIdentityAt_of_solution
   let g := S.base.metric (t : Real)
   let cov := S.family.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := connSmoothOfSolution (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
     (I := I) cov hcov (S.base.rm13 (t : Real))
@@ -8320,11 +8268,11 @@ private theorem metricNablaRic_ricciIdentityAt_of_solution
   let g := S.base.metric (t : Real)
   let cov := S.family.connection (t : Real)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      cov (1 : WithTop ℕ∞) := connSmoothOfSolution (I := I) S (t : Real)
+      cov (1 : WithTop ℕ∞) := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : cov.torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt, cov] using htf x
   exact tensor0S_ricciIdentity_of_torsionFree
     (I := I) cov hcov (S.base.rm13 (t : Real))
@@ -10385,7 +10333,7 @@ private theorem ricciPFirstContractionField_nabla_eq
   simp only [Pi.add_apply, add_apply]
   rw [nablaRicPFirstField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPFirstField_apply_orthonormal (I := I) g basis horth]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   have hTerm (p : Fin (Module.finrank Real (TangentSpace I x))) :
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 3)
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
@@ -10449,7 +10397,7 @@ private theorem ricciPSecondContractionField_nabla_eq
   simp only [Pi.add_apply, add_apply]
   rw [nablaRicPSecondField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPSecondField_apply_orthonormal (I := I) g basis horth]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   have hTerm (p : Fin (Module.finrank Real (TangentSpace I x))) :
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 3)
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
@@ -10513,7 +10461,7 @@ private theorem ricciPThirdContractionField_nabla_eq
   simp only [Pi.add_apply, add_apply]
   rw [nablaRicPThirdField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPThirdField_apply_orthonormal (I := I) g basis horth]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   have hTerm (p : Fin (Module.finrank Real (TangentSpace I x))) :
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 3)
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
@@ -10622,7 +10570,7 @@ private theorem uhlenbeckNablaHeatPComponent_eq_hamiltonPHeatFieldNabla_of_ortho
     Pi.add_apply, Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply]
   rw [nablaRicPActionField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPActionField_apply_orthonormal (I := I) g basis horth,
-    metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+    DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   have hTrace (d : Fin n) :
       (fun i => metricTraceInput (I := I) (basis d) (basis d)
@@ -11023,10 +10971,10 @@ private theorem doubleTraceNablaField_apply_orthonormal
           (metricTraceInput (I := I) (basis j) (basis j)
             (metricTraceInput (I := I) (basis i) (basis i)
               (fun r : Fin 3 => tail r.succ)))) := by
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   congr 1
@@ -11140,9 +11088,9 @@ private theorem curvaturePFirstField_nabla_eq
             (basis (slots 2)) (basis (slots 3)))
   rw [nablaRPFourthFirstField_apply_orthonormal (I := I) g basis horth,
     RnablaPFourthFirstField_apply_orthonormal (I := I) g basis horth]
-  rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
-  simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
+  simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [D, Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     ContMDiffSection.coe_add, Pi.add_apply, add_apply,
     tensor0SField_product_apply]
@@ -11998,7 +11946,7 @@ private theorem hamiltonCurvatureRicciRoughLaplacianField_apply_orthonormal_of_s
         ∑ e : Fin n,
           metricNabla2Ric (I := I) (M := M) (S.base.metric t) x
             (vec4 (I := I) (basis e) (basis e) (basis c) (basis d)) := by
-    rw [metricTraceFirstTwoField_apply_orthonormal_basis
+    rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
       (I := I) (S.base.metric t) basis horth]
     refine Finset.sum_congr rfl fun e _ => ?_
     congr 1
@@ -12832,14 +12780,14 @@ theorem hamiltonMOriginField_rough_laplacian_component
         hamiltonDivPRoughLaplacianField (I := I) g x
           (vec2 (I := I) (basis a) (basis b)) := by
     dsimp only [D2]
-    rw [metricTraceFirstTwoField_apply_orthonormal_basis
+    rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
       (I := I) g basis horth]
-    simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis
+    simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
       (I := I) g basis horth]
     rw [hamiltonDivPRoughLaplacianField,
-      metricTraceFirstTwoField_apply_orthonormal_basis
+      DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
         (I := I) g basis horth]
-    simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis
+    simp_rw [DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField_apply_orthonormal_basis
       (I := I) g basis horth]
     have hshuffle (e c : Fin n) :
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)

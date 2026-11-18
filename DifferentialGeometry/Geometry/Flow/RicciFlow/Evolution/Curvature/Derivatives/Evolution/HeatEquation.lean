@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
@@ -170,7 +172,7 @@ noncomputable def nablaKNormHess
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-  hessianSec (I := I) (S.family.connection t) (connSmoothInf (I := I) S t)
+  hessianSec (I := I) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
     (nablaKRm04NormSqIntrinsic (I := I) S k t)
     (nablaKNorm_smooth (I := I) S t k)
 
@@ -249,11 +251,11 @@ theorem nablaKNormHeatAt
       (nablaKNormHess (I := I) S (t : Real) k) x := by
     with_unfolding_all
       exact hessianSec_realizesAt (I := I)
-        (S.family.connection (t : Real)) (connSmoothInf (I := I) S (t : Real))
+        (S.family.connection (t : Real)) (SolutionOn.connection_contMDiffLocally (I := I) S (t : Real))
         (nablaKRm04NormSqIntrinsic (I := I) S k (t : Real)) hf x
   have hlapReal :=
     scalarLap_smooth (I := I)
-      (S.family.connection (t : Real)) (connSmoothInf (I := I) S (t : Real))
+      (S.family.connection (t : Real)) (SolutionOn.connection_contMDiffLocally (I := I) S (t : Real))
       (S.base.metric (t : Real)) hmc
       (x := x) (nablaKRm04NormSqIntrinsic (I := I) S k (t : Real)) hf
   have hlapBasis :=

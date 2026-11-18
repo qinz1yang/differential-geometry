@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 
@@ -46,7 +48,7 @@ def nablaKRm04Field
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.family.connection t) (nablaKRm04Field S t k)
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+          (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
           (nablaKRm04Field S t k))
 
 omit [I.Boundaryless] in
@@ -63,7 +65,7 @@ theorem nablaKRm04Field_succ
       totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (4 + k) (S.family.connection t) (nablaKRm04Field (I := I) S t k)
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+          (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
           (nablaKRm04Field (I := I) S t k)) := rfl
 
 omit [I.Boundaryless] in
@@ -77,7 +79,7 @@ theorem nablaKRm04Field_realizes
   exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (4 + k) (S.family.connection t) (nablaKRm04Field (I := I) S t k)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.connSmoothInf (I := I) S t)
+      (4 + k) (S.family.connection t) (DifferentialGeometry.RicciFlow.SolutionOn.connection_contMDiffLocally (I := I) S t)
       (nablaKRm04Field (I := I) S t k))
 
 end Field
@@ -261,11 +263,11 @@ theorem nablaKRm04_ricciIdentityAt
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (S.family.connection (t : Real)) (1 : WithTop ℕ∞) :=
-    connSmoothOfSolution (I := I) S (t : Real)
+    SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real)
   have htor : (S.family.connection (t : Real)).torsion x = 0 := by
     have htf :=
       DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
-        (I := I) (lcAt_regular (I := I) S t)
+        (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
     simpa [DifferentialGeometry.Geometry.Connection.IsTorsionFreeAt] using htf x
   exact DifferentialGeometry.Tensor.RicciIdentity.tensor0S_ricciIdentity_of_torsionFree
     (I := I) (S.family.connection (t : Real)) hcov (S.base.rm13 (t : Real))

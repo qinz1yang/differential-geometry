@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ProductLeibniz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CurvatureDerivative.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
@@ -585,7 +587,7 @@ theorem ricNablaRealizes
       (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.family.connection t) (S.ricci t)
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))) :=
+          2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t))) :=
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (S.family.connection t) (S.ricci t) _
 
@@ -608,7 +610,7 @@ theorem knTermRealizes
               (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 2 (S.family.connection t) (S.ricci t)
                 (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                  2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+                  2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
               (metricTensorField (I := I) (S.family.metric t)))
           + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 2)
             (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
@@ -619,7 +621,7 @@ theorem knTermRealizes
       (S.ricci t) (metricTensorField (I := I) (S.family.metric t)) _ 0
       (ricNablaRealizes (I := I) S t)
       (zero_realizes_metric (I := I) (S.family.connection t)
-        (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)))
+        (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -658,7 +660,7 @@ theorem knScalRealizes
     (nabla0S_product_realizes (I := I) (S.family.connection t)
       _ (metricTensorField (I := I) (S.family.metric t)) _ 0
       (nabla_smul_metric (I := I) (M := M) (S.family.connection t)
-        (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)
+        (S.family.metric t) (solution_isMetricCompatible (I := I) S t)
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
         (DifferentialGeometry.Geometry.Operator.duSec (I := I)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
@@ -667,7 +669,7 @@ theorem knScalRealizes
           exact DifferentialGeometry.Geometry.Operator.differential1FormFun_apply_eq_mvfderiv
             (I := I) (S.scalar t) x v))
       (zero_realizes_metric (I := I) (S.family.connection t)
-        (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)))
+        (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))
 
 section KnField
 
@@ -737,15 +739,15 @@ theorem ric2NablaRealizes
       (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 (S.family.connection t) (S.ricci t)
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+          2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
       (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (2 + 1) (S.family.connection t)
         (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 (S.family.connection t) (S.ricci t)
           (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-            2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+            2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          (2 + 1) (S.family.connection t) (connSmoothInf (I := I) S t) _)) :=
+          (2 + 1) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _)) :=
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (2 + 1) (S.family.connection t) _ _
 
@@ -762,7 +764,7 @@ theorem duNablaRealizes
         (DifferentialGeometry.Geometry.Operator.duSec (I := I)
           (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          1 (S.family.connection t) (connSmoothInf (I := I) S t) _)) :=
+          1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _)) :=
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) _ _
 
@@ -777,7 +779,7 @@ noncomputable def knRicD
           (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 (S.family.connection t) (S.ricci t)
             (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+              2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
           (metricTensorField (I := I) (S.family.metric t)))
       + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 2)
         (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1)
@@ -833,16 +835,16 @@ theorem knTerm2Realizes
                     (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                       2 (S.family.connection t) (S.ricci t)
                       (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                        2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+                        2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
                     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      (2 + 1) (S.family.connection t) (connSmoothInf (I := I) S t) _))
+                      (2 + 1) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _))
                   (metricTensorField (I := I) (S.family.metric t)))
               + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv (2 + 1) 2)
                 (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2 + 1) (q := 2 + 1)
                   (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                     2 (S.family.connection t) (S.ricci t)
                     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+                      2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
                   0))
           + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
             (frontExtendEquiv (leibnizRightEquiv 2 2))
@@ -851,7 +853,7 @@ theorem knTerm2Realizes
                   (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                     2 (S.family.connection t) (S.ricci t)
                     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+                      2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
                   0)
               + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 2 (2 + 1))
                 (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 2) (q := 2 + 1 + 1)
@@ -864,7 +866,7 @@ theorem knTerm2Realizes
           _ (metricTensorField (I := I) (S.family.metric t)) _ 0
           (ric2NablaRealizes (I := I) S t)
           (zero_realizes_metric (I := I) (S.family.connection t)
-            (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)))).add
+            (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))).add
       (totalNabla0SRealizes_domDomCongr (I := I)
         (S.family.connection t) (leibnizRightEquiv 2 2) _ _
         (nabla0S_product_realizes (I := I) (S.family.connection t)
@@ -894,7 +896,7 @@ theorem knScal2Realizes
                           (DifferentialGeometry.Geometry.Operator.duSec (I := I)
                             (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
                           (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                            1 (S.family.connection t) (connSmoothInf (I := I) S t) _))
+                            1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _))
                         (metricTensorField (I := I) (S.family.metric t)))
                     + Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv 1 2)
                       (tensor0SFieldProduct (∞ : WithTop ℕ∞) (s := 1) (q := 2 + 1)
@@ -937,15 +939,15 @@ theorem knScal2Realizes
             (metricTensorField (I := I) (S.family.metric t)) _ 0
             (duNablaRealizes (I := I) S t)
             (zero_realizes_metric (I := I) (S.family.connection t)
-              (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)))
+              (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))
           (zero_realizes_metric (I := I) (S.family.connection t)
-            (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)))).add
+            (S.family.metric t) (solution_isMetricCompatible (I := I) S t)))).add
       (totalNabla0SRealizes_domDomCongr (I := I)
         (S.family.connection t) (leibnizRightEquiv 2 2) _ _
         (nabla0S_product_realizes (I := I) (S.family.connection t)
           _ 0 _ 0
           (nabla_smul_metric (I := I) (M := M) (S.family.connection t)
-            (S.family.metric t) (isMetricCompatibleSolution (I := I) S t)
+            (S.family.metric t) (solution_isMetricCompatible (I := I) S t)
             (S.scalar t) (scalarSmoothOfSolution (I := I) S t)
             (DifferentialGeometry.Geometry.Operator.duSec (I := I)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
@@ -1234,9 +1236,9 @@ noncomputable def knRicLapT
           (totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 (S.family.connection t) (S.ricci t)
             (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t)))
+              2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t)))
           (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-            (2 + 1) (S.family.connection t) (connSmoothInf (I := I) S t) _)))
+            (2 + 1) (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _)))
       (metricTensorField (I := I) (S.family.metric t)))
 
 noncomputable def knScalLapT
@@ -1254,7 +1256,7 @@ noncomputable def knScalLapT
             (DifferentialGeometry.Geometry.Operator.duSec (I := I)
               (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
             (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              1 (S.family.connection t) (connSmoothInf (I := I) S t) _)))
+              1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _)))
         (metricTensorField (I := I) (S.family.metric t)))
       (metricTensorField (I := I) (S.family.metric t)))
 
@@ -1337,7 +1339,7 @@ private theorem lapRm04Kn_apply
         1 (S.family.connection t)
         (duSec (I := I) (S.scalar t) (scalarSmoothOfSolution (I := I) S t))
         (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-          1 (S.family.connection t) (connSmoothInf (I := I) S t) _)
+          1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) _)
     have hHess : rawHess = scalarHessSec (I := I) S t := by
       simp only [rawHess, scalarHessSec, hessianSec, SolutionOn.family_connection]
     rw [knScalLapT, Tensor0SField.domDomCongr_apply]

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.CurvatureAction
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 
@@ -382,5 +383,37 @@ theorem allBut0SFreezeNabla {s : ℕ}
     rw [hYzero i hiq]
     exact metricTrace_tensor0S_update_zero (I := I) (A x) _ i
   rw [hsum, add_zero]
+
+theorem freezeAllBut0SField_chartBasis_contMDiffOn
+    {q : Nat}
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) q)
+    (r : Fin q)
+    (V : Fin q -> ContMDiffSection I E (∞ : WithTop ℕ∞)
+      (TangentSpace I : M -> Type _))
+    (a : M) (j : Fin (Module.finrank Real E)) :
+    ContMDiffOn I 𝓘(Real) ∞
+      (fun y : M =>
+        freezeAllBut0SField (I := I) (M := M) A r V y
+          (fun _ : Fin 1 => chartBasisVecFiber (I := I) a j y))
+      (chartAt H a).source := by
+  intro y hy
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  have hvec :
+      ContMDiffAt I (I.prod 𝓘(Real, E)) ∞
+        (fun z : M =>
+          TotalSpace.mk' E (E := fun p : M => TangentSpace I p) z
+            (chartBasisVecFiber (I := I) a j z)) y :=
+    (chartBasisVec_contMDiffOn (I := I) a j).contMDiffAt
+      ((trivializationAt E (TangentSpace I) a).open_baseSet.mem_nhds (by
+        rw [trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)]
+        exact hy))
+  exact TensorMultilinear.contMDiffAt_section_apply
+    (𝕜 := Real) (I := I) (M := M) (n := 1)
+    (x₀ := y)
+    (T := fun z : M => freezeAllBut0SField (I := I) (M := M) A r V z)
+    ((freezeAllBut0SField (I := I) (M := M) A r V).contMDiff y)
+    (v := fun _ : Fin 1 => fun z : M => chartBasisVecFiber (I := I) a j z)
+    (fun _ => hvec)
 
 end DifferentialGeometry.Geometry.Metric

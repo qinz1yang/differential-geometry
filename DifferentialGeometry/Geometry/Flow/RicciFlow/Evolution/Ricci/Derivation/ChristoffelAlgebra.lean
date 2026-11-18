@@ -442,29 +442,6 @@ private theorem trace23_contract_covD_of_inv_zero
 
 end RaisedContractAlgebra
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_add
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y + g y) x v =
-      mvfderiv (I := I) f x v + mvfderiv (I := I) g x v := by
-  change mvfderiv (I := I) (f + g) x v = _
-  have hadd := congr($(mvfderiv_add
-    (I := I) (g := f) (g' := g) (x := x) hf hg) v)
-  exact hadd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_neg
-    {f : M -> Real} {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) (fun y : M => -f y) x v =
-      -mvfderiv (I := I) f x v := by
-  change mvfderiv (I := I) (-f) x v = _
-  have hneg := congrArg (fun L => L v) (mvfderiv_neg (I := I) (g := f) (x := x))
-  exact hneg
-
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
 private theorem metricTrace_deriv_eq_sum

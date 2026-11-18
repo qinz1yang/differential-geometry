@@ -1023,6 +1023,27 @@ theorem nablaRealizes_metricTraceFirstTwo {s : ℕ}
     ← hnablaA X x (metricTraceInput (I := I) (basis i) (basis j) slots)]
   exact congrArg _ (traceNablaShuffle_metricTraceInput (I := I) (basis i) (basis j) (X x) slots)
 
+theorem metricTraceFirstTwoField_apply_orthonormal_basis
+    {n q : Nat}
+    (g : SmoothRiemannianMetric I M) {x : M}
+    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
+    (horth : forall i j,
+      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0)
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (q + 2))
+    (tail : Fin q -> TangentSpace I x) :
+    metricTraceFirstTwoField (I := I) (M := M) g A x tail =
+      ∑ i : Fin n,
+        A x (metricTraceInput (I := I) (basis i) (basis i) tail) := by
+  classical
+  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis horth
+  rw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
+    metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis
+      (fun i j => if i = j then (1 : Real) else 0) hinv]
+  unfold metricTrace0S2InBasis
+  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
+    Finset.mem_univ, ite_true]
+
 end
 
 end DifferentialGeometry.Tensor.RSTensor

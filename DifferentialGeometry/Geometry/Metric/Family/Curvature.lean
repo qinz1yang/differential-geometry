@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.Basic
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Contraction
 
 @[expose] public section
 
@@ -215,6 +216,39 @@ omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
     S.family.connection = S.base.connection := by
   rfl
 
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+theorem connection_contMDiffLocally
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    CovariantDerivative.ContMDiffCovariantDerivativeLocally
+      (S.family.connection t) (∞ : WithTop ℕ∞) := by
+  simpa [SolutionFamily.connection, SolutionOn.family_connection, metricCov] using
+    metricCov_smooth (I := I) (M := M) (S.base.metric t)
+
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem contMDiffCovariantDerivativeLocally_one
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
+    CovariantDerivative.ContMDiffCovariantDerivativeLocally
+      (S.family.connection t) (1 : WithTop ℕ∞) := by
+  simpa [SolutionFamily.connection, SolutionOn.family_connection, metricCov] using
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
+      (I := I) (M := M) (S.base.metric t)
+
+omit [SigmaCompactSpace M] [T2Space M] in
+theorem isLeviCivita_regular
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) :
+    DifferentialGeometry.Geometry.Connection.IsLeviCivita (I := I)
+      (S.family.connection (t : Real)) (S.family.metric (t : Real)) := by
+  constructor
+  · simpa [SolutionFamily.connection, SolutionOn.family_metric] using
+      S.metricCompatible (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.regularToFlow t)
+  · simpa [SolutionFamily.connection, SolutionOn.family_metric] using
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
+        (I := I) (S.base.metric (t : Real))
+
 omit [SigmaCompactSpace M] in
 @[simp] theorem ricci_eq {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
@@ -348,6 +382,17 @@ def ricciPair04 {x : M}
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x Ric)).domDomCongr
       (Equiv.swap (1 : Fin 4) (2 : Fin 4)))
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+@[simp]
+theorem ricciPair04_apply {x : M}
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    (v : Fin 4 -> TangentSpace I x) :
+    ricciPair04 (I := I) Ric v =
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 0) (v 2)) *
+        Ric (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (v 1) (v 3)) := by
+  rw [show ricciPair04 (I := I) Ric = tensor02Product (I := I) Ric Ric from rfl]
+  exact tensor02Product_apply (I := I) Ric Ric v
+
 def ricciReact
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) : Real -> M -> Real :=
@@ -362,7 +407,7 @@ theorem solution_isMetricCompatible
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
       (S.family.connection t) (S.base.metric t) := by
-  simpa [SolutionFamily.connection, metricCov] using
+  simpa [SolutionFamily.connection, SolutionOn.family_connection, metricCov] using
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) (S.base.metric t)
 

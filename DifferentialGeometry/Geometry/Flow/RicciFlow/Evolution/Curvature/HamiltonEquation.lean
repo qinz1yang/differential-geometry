@@ -1,4 +1,7 @@
 module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureCoordinates
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 public import DifferentialGeometry.Geometry.Metric.Family.RiemannTensorTimeDerivative
 
@@ -118,7 +121,7 @@ private def solutionNablaRic
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (S.family.connection t) (S.ricci t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))
+      2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t))
 
 private def solutionNabla2Ric
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -354,11 +357,11 @@ private theorem rawCoord_eq
   let Dv := coordinateFrameAt (I := I) x₀ (m 3) x₀
   let β := tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x₀
     (S.base.ricciAt t x₀) Dv
-  have hcov := connSmoothOfSolution (I := I) S t
+  have hcov := SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S t
   have hcoord :=
     DifferentialGeometry.Geometry.Curvature.eval_eq_christoffelCurvCoord
       (I := I) (S.family.connection t) hcov (S.base.rm13 t) x₀ β
-      (rm13OfSolution (I := I) S t) (connCurvOfSolution (I := I) S x₀ t)
+      (rm13OfSolution (I := I) S t) (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ t)
       (m 0) (m 1) (m 2)
   have hβ (p : CoordinateIdx (𝕜 := Real) E) :
       β (fun _ : Fin 1 ↦ coordinateFrameAt (I := I) x₀ p x₀) =
@@ -622,7 +625,7 @@ private theorem rm04Var_of_solution
       intro s hs
       simpa [frame] using solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
         (I := I) S x₀ s (rm13OfSolution (I := I) S s)
-        (connCurvOfSolution (I := I) S x₀ s) m
+        (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s) m
     have hraw :
         HasDerivWithinAt
           (fun s : Real ↦ solutionCurvatureComponents (I := I) S x₀ s x₀ m)

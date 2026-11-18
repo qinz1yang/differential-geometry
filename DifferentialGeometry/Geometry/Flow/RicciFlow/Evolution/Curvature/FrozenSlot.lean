@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
 
 @[expose] public section
@@ -394,7 +396,7 @@ def nablaRmFrozenSlotField
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (connSmoothInf (I := I) S t)
+      1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] in
@@ -410,7 +412,7 @@ theorem nablaRmFrozenSlotField_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (connSmoothInf (I := I) S t)
+      1 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
@@ -54,17 +56,6 @@ private theorem sum_swap_four_local
             _ = ∑ b : Idx, ∑ i : Idx, ∑ j : Idx, F i j a b := by
                   rw [Finset.sum_comm]
 
-omit [I.Boundaryless] in
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem isMetricCompatibleSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
-      (S.family.connection t) (S.family.metric t) := by
-  simpa [SolutionFamily.connection, SolutionOn.family_metric] using
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
-      (I := I) (S.base.metric t)
-
 def nablaRicField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
@@ -73,7 +64,7 @@ def nablaRicField
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 (S.family.connection t) (S.ricci t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      2 (S.family.connection t) (connSmoothInf (I := I) S t) (S.ricci t))
+      2 (S.family.connection t) (SolutionOn.connection_contMDiffLocally (I := I) S t) (S.ricci t))
 
 def nabla2RicField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -295,9 +286,9 @@ theorem scalarLaplacianTraceInFrame_coord_eq_laplacianAt
   set gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun a b => coordInv (I := I) S x₀ (t : Real) x₀ a b with hgInv_def
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov (∞ : WithTop ℕ∞) :=
-    connSmoothInf (I := I) S (t : Real)
+    SolutionOn.connection_contMDiffLocally (I := I) S (t : Real)
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g :=
-    isMetricCompatibleSolution (I := I) S (t : Real)
+    solution_isMetricCompatible (I := I) S (t : Real)
   have hinv :
       Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) g x₀ basis gInv := by
     simpa [hg_def, hbasis_def, hgInv_def] using coordInvReal (I := I) S x₀ (t : Real)
