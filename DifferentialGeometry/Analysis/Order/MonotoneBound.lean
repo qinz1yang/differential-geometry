@@ -57,4 +57,16 @@ theorem mul_le_div_of_mul_le_one {L σ k : ℝ} (hL : 0 ≤ L) (hσ : 0 < σ) (h
     _ ≤ 1 * L := mul_le_mul_of_nonneg_right hσk hL
     _ = L := one_mul L
 
+theorem abs_sub_lt_of_inv_mul_sub_div_lt {A U r σ : ℝ} (hr : 0 < r)
+    (h : |r⁻¹ * A - U / r| < σ) :
+    |A - U| < σ * r := by
+  have he : r⁻¹ * A - U / r = (A - U) / r := by field_simp
+  rw [he, abs_div, abs_of_pos hr, div_lt_iff₀ hr] at h
+  exact h
+
+theorem inv_two_mul_le_of_le {Ω x y : ℝ} (hΩ : 0 < Ω) (h : x ≤ 2 * Ω * y) :
+    1 / (2 * Ω) * x ≤ y := by
+  rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
+  linarith
+
 end DifferentialGeometry.Analysis.Order

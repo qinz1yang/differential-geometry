@@ -65,6 +65,19 @@ theorem dist_toLp_zero_eq_abs (t : ℝ) :
   rw [_root_.WithLp.prod_dist_eq_of_L2]
   simp [Real.sqrt_sq_eq_abs]
 
+theorem dist_toLp_eq_dist_of_same_snd {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    (u v : α) (y : β) :
+    dist (_root_.WithLp.toLp 2 (u, y)) (_root_.WithLp.toLp 2 (v, y)) = dist u v := by
+  rw [_root_.WithLp.prod_dist_eq_add (by norm_num)]
+  have h2 : (2 : ENNReal).toReal = 2 := by norm_num
+  have hf : (_root_.WithLp.toLp 2 (u, y)).fst = u := rfl
+  have hf' : (_root_.WithLp.toLp 2 (v, y)).fst = v := rfl
+  have hs : (_root_.WithLp.toLp 2 (u, y)).snd = y := rfl
+  have hs' : (_root_.WithLp.toLp 2 (v, y)).snd = y := rfl
+  rw [h2, hf, hf', hs, hs', dist_self, Real.zero_rpow (by norm_num), add_zero,
+    ← Real.rpow_mul dist_nonneg]
+  norm_num
+
 end WithLp
 
 end DifferentialGeometry.Metric

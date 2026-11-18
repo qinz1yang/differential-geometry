@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.LinearAlgebra.BoundedPreimage
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 @[expose] public section
 
@@ -359,7 +360,7 @@ theorem edge_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   have hm : ∀ v ∈ C.plane 1 ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p)),
       1 / (2 * gafGraphOmega) * ‖v‖ ≤
         ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) v‖ := fun v hv =>
-    inv_two_mul_le_of_le (by linarith only [hΩ]) (h06 v hv)
+    DifferentialGeometry.Analysis.Order.inv_two_mul_le_of_le (by linarith only [hΩ]) (h06 v hv)
   exact (C.test1.2.2.1 _ hin.1).elim fun i hi => (C.stage_derivative_lt.1).elim fun Hd hHd =>
     (hi.2 p hxp).2.2.1.elim fun w₀ hw₀ => C.edge_stage_finish R j O hin.1 hin.2.1 w₀ hw₀.1 hw₀.2
       ((hi.2 p hxp).1 w₀ hw₀.1) ((hi.2 p hxp).2.1 w₀ hw₀.1) hHd.1 (hHd.2 p w₀) hm

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCir
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -152,7 +153,7 @@ theorem exists_circle_reference_lift
     have : (1000 : ℝ) ≤ (β 2)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hβpos]; linarith
     linarith
-  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @kl_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
+  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
     Ai.instY 2 i Ai.a (β 2) Ai.split x 10 400 hxR ξ hξ (by norm_num) hroom
   rw [MetricSpace.rescale_dist] at hdxy hyi
   refine ⟨y, ?_, ?_, ?_, ?_⟩

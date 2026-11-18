@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section
 
@@ -52,33 +53,6 @@ local instance instMetricCZ'' {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (P : LocalChartAtlasWithZeroShell X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem abs_fst_le_of_kla {X Y : Type} [mX : MetricSpace X] [MetricSpace Y] {r : ℝ}
-    (hr : 0 < r) {p : X} {q : Y} {ε H : ℝ}
-    (f : @KleinerLottApprox X (WithLp 2 (ℝ × Y)) (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p
-      (WithLp.toLp 2 ((0 : ℝ), q)) ε)
-    (hH : 0 ≤ H) (hε : ε * (2 * (H + 1)) ≤ 1) {x : X} (hx : r⁻¹ * dist x p < H) :
-    |(@KleinerLottApprox.toFun X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f x).fst| ≤
-      H + 1 := by
-  have hε0 : 0 < ε := @KleinerLottApprox.error_pos X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f
-  have hεinv : 2 * (H + 1) ≤ ε⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) hε0, ← one_div, le_div_iff₀ (by linarith)]
-    linarith
-  have hε1 : ε ≤ 1 := by nlinarith
-  have hdist := @KleinerLottApprox.distortion X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f x
-    (show r⁻¹ * dist x p < ε⁻¹ by linarith) p
-    (show r⁻¹ * dist p p < ε⁻¹ by rw [dist_self, mul_zero]; positivity)
-  rw [@KleinerLottApprox.basepoint X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f] at hdist
-  change |dist (@KleinerLottApprox.toFun X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f x)
-    (WithLp.toLp 2 ((0 : ℝ), q)) - r⁻¹ * dist x p| ≤ ε at hdist
-  have hfst := WithLp.dist_fst_le
-    (@KleinerLottApprox.toFun X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f x)
-    (WithLp.toLp 2 ((0 : ℝ), q))
-  rw [Real.dist_eq] at hfst
-  change |(@KleinerLottApprox.toFun X _ (mX.rescale r⁻¹ (inv_pos.mpr hr)) _ p _ ε f x).fst - 0|
-    ≤ _ at hfst
-  rw [sub_zero] at hfst
-  linarith [(abs_le.mp hdist).2]
 
 theorem exists_circle_zero_distance_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -186,7 +160,7 @@ theorem zero_supplier {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1 : ν
     have : dist x i < 600 * Δ * ρ i := hx
     rw [hH]
     linarith
-  have hui := abs_fst_le_of_kla hri f (by rw [hH]; linarith) hbH hxR
+  have hui := DifferentialGeometry.MetricGeometry.KleinerLottApprox.abs_fst_le_of_rescale hri f (by rw [hH]; linarith) hbH hxR
   rw [hf x] at hui
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
       ψ x).fst = realFinOneIso (edgeRaw P.toLocalChartFamily i x) := by

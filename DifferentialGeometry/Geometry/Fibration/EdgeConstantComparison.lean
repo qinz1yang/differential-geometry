@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalCompari
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -276,7 +277,7 @@ theorem edge_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @kl_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
+  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Y (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) mY 1 j q b
     f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩

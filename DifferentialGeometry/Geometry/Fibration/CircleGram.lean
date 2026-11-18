@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -22,19 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem dist_toLp_eq_dist_of_same_snd {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-    (u v : α) (y : β) :
-    dist (WithLp.toLp 2 (u, y)) (WithLp.toLp 2 (v, y)) = dist u v := by
-  rw [WithLp.prod_dist_eq_add (by norm_num)]
-  have h2 : (2 : ENNReal).toReal = 2 := by norm_num
-  have hf : (WithLp.toLp 2 (u, y)).fst = u := rfl
-  have hf' : (WithLp.toLp 2 (v, y)).fst = v := rfl
-  have hs : (WithLp.toLp 2 (u, y)).snd = y := rfl
-  have hs' : (WithLp.toLp 2 (v, y)).snd = y := rfl
-  rw [h2, hf, hf', hs, hs', dist_self, Real.zero_rpow (by norm_num), add_zero,
-    ← Real.rpow_mul dist_nonneg]
-  norm_num
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -106,7 +94,8 @@ theorem exists_unit_tangent_circle_coord_mvfderiv_close
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs,
       abs_of_pos (by norm_num), mul_one]
   have hy1 : dist ystar (sp.toFun x) = t :=
-    (dist_toLp_eq_dist_of_same_snd ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
+    (DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd
+      ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ystar (WithLp.toLp 2 ((0 : ℝ²), a)) < (β 2)⁻¹ - β 2 := by
     rw [← hbase]
     have := dist_triangle ystar (sp.toFun x) (sp.toFun j)

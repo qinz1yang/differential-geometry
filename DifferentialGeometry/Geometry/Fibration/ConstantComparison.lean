@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -25,54 +26,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem kl_lift {X Y : Type*} [MetricSpace X] [MetricSpace Y] {k : ℕ} {p : X} {a : Y}
-    {β : ℝ} (sp : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), a)) β)
-    {x : X} {R t : ℝ} (hx : dist x p < R) (ξ : EuclideanSpace ℝ (Fin k)) (hξ : ‖ξ‖ = 1)
-    (ht : 0 ≤ t) (hroom : R + t + 2 * β ≤ β⁻¹) :
-    ∃ y ∈ ball p β⁻¹, |dist x y - t| ≤ 3 * β ∧
-      ‖(sp.toFun y).fst - (sp.toFun x).fst - t • ξ‖ < 2 * β ∧ dist y p < R + t + 4 * β := by
-  have hβ := sp.error_pos
-  have hxB : x ∈ ball p β⁻¹ := by rw [mem_ball]; linarith
-  have hpB : p ∈ ball p β⁻¹ := mem_ball_self (inv_pos.mpr hβ)
-  have hbase := sp.basepoint
-  have hsx : dist (sp.toFun x) (sp.toFun p) ≤ dist x p + β := by
-    have := sp.distortion x hxB p hpB
-    linarith [(abs_le.mp this).2]
-  set ys : WithLp 2 (EuclideanSpace ℝ (Fin k) × Y) :=
-    WithLp.toLp 2 ((sp.toFun x).fst + t • ξ, (sp.toFun x).snd) with hys
-  have h1 : dist ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst = t := by
-    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs, abs_of_nonneg ht,
-      mul_one]
-  have hy1 : dist ys (sp.toFun x) = t :=
-    (dist_toLp_eq_dist_of_same_snd ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
-  have hy0 : dist ys (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), a)) < β⁻¹ - β := by
-    rw [← hbase]
-    have := dist_triangle ys (sp.toFun x) (sp.toFun p)
-    linarith
-  obtain ⟨y, hyB, hyd⟩ := sp.coverage_witness ys hy0
-  refine ⟨y, hyB, ?_, ?_, ?_⟩
-  · have hxy := sp.distortion x hxB y hyB
-    have e1 := dist_triangle (sp.toFun x) ys (sp.toFun y)
-    have e2 := dist_triangle ys (sp.toFun y) (sp.toFun x)
-    have e3 := dist_comm ys (sp.toFun x)
-    have e4 := dist_comm (sp.toFun y) (sp.toFun x)
-    rw [abs_le] at hxy ⊢
-    constructor <;> linarith [hxy.1, hxy.2]
-  · have h := WithLp.dist_fst_le (sp.toFun y) ys
-    have h2 : dist (sp.toFun y) ys < 2 * β := by rw [dist_comm]; exact hyd
-    rw [dist_eq_norm] at h
-    have he : (sp.toFun y).fst - ys.fst = (sp.toFun y).fst - (sp.toFun x).fst - t • ξ := by
-      rw [hys]
-      change (sp.toFun y).fst - ((sp.toFun x).fst + t • ξ) = _
-      abel
-    rw [he] at h
-    exact lt_of_le_of_lt h h2
-  · have hyp := sp.distortion y hyB p hpB
-    have f1 := dist_triangle (sp.toFun y) ys (sp.toFun p)
-    have f2 := dist_triangle ys (sp.toFun x) (sp.toFun p)
-    have f3 := dist_comm (sp.toFun y) ys
-    linarith [(abs_le.mp hyp).1]
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
@@ -262,7 +215,7 @@ theorem circle_reference_lift
     have : (1000 : ℝ) ≤ (β 2)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hβpos]; linarith
     linarith
-  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @kl_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
+  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
     Ai.instY 2 i Ai.a (β 2) Ai.split x 10 400 hxR ξ hξ (by norm_num) hroom
   rw [MetricSpace.rescale_dist] at hdxy hyi
   refine ⟨y, ?_, ?_, ?_, ?_⟩

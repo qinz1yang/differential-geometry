@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstComparisonList
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -99,7 +100,8 @@ theorem circleAdapted_gram_lower_local
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs,
       abs_of_pos (by norm_num), mul_one]
   have hy1 : dist ystar (sp.toFun x) = t :=
-    (dist_toLp_eq_dist_of_same_snd ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
+    (DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd
+      ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ystar (WithLp.toLp 2 ((0 : ℝ²), a)) < (β 2)⁻¹ - β 2 := by
     rw [← hbase]
     have := dist_triangle ystar (sp.toFun x) (sp.toFun j)

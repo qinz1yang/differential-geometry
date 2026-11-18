@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
 public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentEdge
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ theorem EdgeFamily.test_phys (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s
   suffices hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x ((ρ j / d) • v) -
       (egpRaw F j y - egpRaw F j x) / r| < σc by
     rw [hsm] at hT'
-    exact abs_sub_lt_of_normalized hrpos hT'
+    exact DifferentialGeometry.Analysis.Order.abs_sub_lt_of_inv_mul_sub_div_lt hrpos hT'
   have hrawx : egpRaw F j x = egpChartRaw F hj x := egpRaw_of_mem F hj x
   have hrawy : egpRaw F j y = egpChartRaw F hj y := egpRaw_of_mem F hj y
   have hcoord : F.coord j = (let C := F.chart j hj

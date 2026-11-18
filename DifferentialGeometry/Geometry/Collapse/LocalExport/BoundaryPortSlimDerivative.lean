@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSli
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -185,7 +186,7 @@ theorem SlimCentreOn.test_phys {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetr
   suffices hT' : |mvfderiv 𝓘(ℝ, E3) S.coord x ((ρ j / d) • v) -
       ((splitMap S y).fst - (splitMap S x).fst) / r| < σs by
     rw [hsm] at hT'
-    exact abs_sub_lt_of_normalized hrpos hT'
+    exact DifferentialGeometry.Analysis.Order.abs_sub_lt_of_inv_mul_sub_div_lt hrpos hT'
   let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -240,7 +241,7 @@ theorem exists_slimRawCoord_displacement (S : SlimFamilyOn X g hmetric ρ hρ β
   have hxs : dist (F x) ystar = 10 * (1000000 * Δ) := by
     have he : F x = WithLp.toLp 2 ((F x).fst, (F x).snd) := rfl
     calc dist (F x) ystar = dist (WithLp.toLp 2 ((F x).fst, (F x).snd)) ystar := by rw [← he]
-      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_eq_dist_of_same_snd _ _ _
+      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd _ _ _
       _ = 10 * (1000000 * Δ) := by
         rw [Real.dist_eq, sub_add_cancel_left, abs_neg, abs_mul, haabs, mul_one,
           abs_of_pos (by positivity)]

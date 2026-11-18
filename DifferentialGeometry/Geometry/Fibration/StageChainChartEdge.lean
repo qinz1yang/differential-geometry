@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Topology.Maps.Extension
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 @[expose] public section
 
@@ -38,11 +39,6 @@ private theorem quarter_le_three_inv_mul {Ξ x : ℝ} (hΞ : 0 < Ξ) (hΞ1 : Ξ 
     rw [le_inv_comm₀ (by norm_num) hΞ]
     linarith
   nlinarith
-
-theorem inv_two_mul_le_of_le {Ω x y : ℝ} (hΩ : 0 < Ω) (h : x ≤ 2 * Ω * y) :
-    1 / (2 * Ω) * x ≤ y := by
-  rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-  linarith
 
 theorem edge_ball_sub {Δ : ℝ} (hΔ : 1 ≤ Δ) : ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),
     ∀ y ∈ closedBall a (1 / 100),
@@ -388,7 +384,7 @@ theorem edge_chart_inputs (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
     have h1 : |P.edge.coord j.1 (secE a)| ≤ 8 * Δ := by
       rw [hh.1]
       exact h8
-    exact inv_two_mul_le_of_le (by linarith only [hΩ])
+    exact DifferentialGeometry.Analysis.Order.inv_two_mul_le_of_le (by linarith only [hΩ])
       (C.edge_of_graph R j sgn cc hsgn hcl (hcloud a ha) rfl hh.2.2.1 h1
         (by linarith only [hh.2.1, hΔ0]) v hv)
   have hdim : ∀ a ∈ ball (0 : ℝ) (11 / 2 * Δ),

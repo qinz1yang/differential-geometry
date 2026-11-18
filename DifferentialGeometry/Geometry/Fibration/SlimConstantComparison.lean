@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
 
 @[expose] public section
 
@@ -124,7 +125,7 @@ theorem slim_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
     linarith
   have hξ : ‖(EuclideanSpace.single 0 1 : ℝ¹)‖ = 1 := by simp
-  obtain ⟨y, -, h1, h2, h3⟩ := @kl_lift X Sj.Z (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
+  obtain ⟨y, -, h1, h2, h3⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Sj.Z (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
     Sj.instZ 1 j Sj.z (β 1) f' x Rx t hxR _ hξ ht hroom
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩

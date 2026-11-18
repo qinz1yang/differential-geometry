@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.DirectionalComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section
 
@@ -142,7 +144,7 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
     have : dist x i < 600 * Δ * ρ i := hx
     rw [hH]
     linarith only [this]
-  have hui := abs_fst_le_of_kla hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
+  have hui := DifferentialGeometry.MetricGeometry.KleinerLottApprox.abs_fst_le_of_rescale hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
   rw [hf x] at hui
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
       ψ x).fst = realFinOneIso (edgeRawCoord P.toLocalChartFamilyWithEdgeFamilyOn i x) := by
@@ -281,7 +283,7 @@ theorem EdgeFamilyOn.test_phys (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
       (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x) / r| < σc := by
     simpa only [div_self hr.ne', one_mul, ← hrdef] using hmain
   rw [hsm] at hmain'
-  exact abs_sub_lt_of_normalized hrpos hmain'
+  exact DifferentialGeometry.Analysis.Order.abs_sub_lt_of_inv_mul_sub_div_lt hrpos hmain'
 
 theorem zero_edge_saturation_of_meeting_ball
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)

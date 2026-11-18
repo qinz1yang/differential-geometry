@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -126,12 +127,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Δ σs : ℝ} {K : ℕ}
 
-theorem abs_sub_lt_of_normalized {A U r σ : ℝ} (hr : 0 < r) (h : |r⁻¹ * A - U / r| < σ) :
-    |A - U| < σ * r := by
-  have he : r⁻¹ * A - U / r = (A - U) / r := by field_simp
-  rw [he, abs_div, abs_of_pos hr, div_lt_iff₀ hr] at h
-  exact h
-
 theorem SlimCentre.abs_coord_sub_le {β₁ : ℝ} {j : X}
     (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ σs) (y z : X) :
     |S.coord y - S.coord z| ≤ (1 + σs) * (ρ j)⁻¹ * dist y z := by
@@ -205,7 +200,7 @@ theorem SlimCentre.test_phys {β₁ : ℝ} {j : X} (S : SlimCentre X g hmetric �
   suffices hT' : |mvfderiv 𝓘(ℝ, E3) S.coord x ((ρ j / d) • v) -
       ((sgpSplitMap S y).fst - (sgpSplitMap S x).fst) / r| < σs by
     rw [hsm] at hT'
-    exact abs_sub_lt_of_normalized hrpos hT'
+    exact DifferentialGeometry.Analysis.Order.abs_sub_lt_of_inv_mul_sub_div_lt hrpos hT'
   let P := S.zeroLevelChart
   let iZ := S.instZ
   let hMc : CompleteSpace X := complete_of_compact
@@ -354,7 +349,7 @@ theorem reference_lift (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ
   have hxs : dist (F x) ystar = 10 * (1000000 * Δ) := by
     have he : F x = WithLp.toLp 2 ((F x).fst, (F x).snd) := rfl
     calc dist (F x) ystar = dist (WithLp.toLp 2 ((F x).fst, (F x).snd)) ystar := by rw [← he]
-      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_eq_dist_of_same_snd _ _ _
+      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Metric.WithLp.dist_toLp_eq_dist_of_same_snd _ _ _
       _ = 10 * (1000000 * Δ) := by
         rw [Real.dist_eq, sub_add_cancel_left, abs_neg, abs_mul, haabs, mul_one,
           abs_of_pos (by positivity)]
