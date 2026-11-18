@@ -24,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 local notation "I" => 𝓘(ℝ, ℝ)
 
 omit [BoundarylessManifold I M] in
-private theorem ccTensorToHs_sub
+private theorem ccTensorToHs_scalar_sub
     (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
     ccTensorToHs g 0 1 (S - T) = ccTensorToHs g 0 1 S - ccTensorToHs g 0 1 T :=
   (ccToHsLin g 0 1).map_sub S T
@@ -49,7 +49,7 @@ private theorem scalar0_sub_norm_le_piLp
   have heq : ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) = 1 := by norm_num
   have hnorm : ‖ccTensorToHs g 0 ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ)
       (S i - T i)‖ = ‖ccTensorToHs g 0 1 (S i - T i)‖ := by rw [heq]
-  rw [hnorm, ccTensorToHs_sub] at hbound
+  rw [hnorm, ccTensorToHs_scalar_sub] at hbound
   exact hbound.trans (mul_le_mul_of_nonneg_left (PiLp.norm_apply_le
     (WithLp.toLp 2 (fun i => ccTensorToHs g 0 1 (S i)) -
       WithLp.toLp 2 (fun i => ccTensorToHs g 0 1 (T i))) i) (norm_nonneg _))
@@ -87,7 +87,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_on_ball
       _ ≤ ∑ _i : ι, d := by
         apply Finset.sum_le_sum
         intro i _
-        rw [ccTensorToHs_sub]
+        rw [ccTensorToHs_scalar_sub]
         exact PiLp.norm_apply_le (eS - eT) i
       _ = _ := by simp [n]
   have hnormT : ‖eT‖ ≤ R :=
@@ -171,7 +171,7 @@ private theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_on_ball_of_range
       _ ≤ ∑ _i : ι, d := by
         apply Finset.sum_le_sum
         intro i _
-        rw [ccTensorToHs_sub]
+        rw [ccTensorToHs_scalar_sub]
         exact PiLp.norm_apply_le (eS - eT) i
       _ = _ := by simp [n]
   have hnormT : ‖eT‖ ≤ R :=
@@ -240,7 +240,7 @@ theorem exists_scalarH1_composition_on_ball
       rw [← scalarH1PiToContinuous_apply_ccTensorToHs]
       exact hT x
     rw [hcomp S (fun x => hKU (hS' x)), hcomp T (fun x => hKU (hT' x))]
-    simpa [dist_eq_norm, ← ccTensorToHs_sub] using hCbound S T hbS hbT hS' hT'
+    simpa [dist_eq_norm, ← ccTensorToHs_scalar_sub] using hCbound S T hbS hbT hS' hT'
   have hagree : ∀ S : ι → SmoothCcTensor g 0 0,
       (∀ x, scalarH1PiToContinuous g (e S) x ∈ U) →
       ∀ x, scalarH1ToContinuous g (comp S) x =
