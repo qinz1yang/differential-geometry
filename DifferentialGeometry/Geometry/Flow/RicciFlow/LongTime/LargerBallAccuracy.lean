@@ -49,7 +49,7 @@ theorem preparedSpatialHorizon_lt_succ (n : ℕ) : DifferentialGeometry.RicciFlo
     exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
 
 theorem clock3_ge (n : ℕ) : (n : ℝ) ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1) :=
-  (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow n).le
+  (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n).le
 
 theorem chain_diagonal_delta_block (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n + 1))
     (hEge : ∀ n : ℕ, (n : ℝ) ≤ E (n + 1)) (L : ℕ → CutoffParameters)
@@ -94,7 +94,7 @@ theorem chain_quarter_lag (L : ℕ → CutoffParameters)
     linarith
   · have hs1' : 1 < s := lt_of_not_ge hs1
     have hex : ∃ n : ℕ, s ≤ (3 : ℝ) ^ n :=
-      ⟨Nat.ceil s, (Nat.le_ceil s).trans (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow _).le⟩
+      ⟨Nat.ceil s, (Nat.le_ceil s).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow _).le⟩
     obtain ⟨n, hn, hmin⟩ : ∃ n : ℕ, s ≤ (3 : ℝ) ^ n ∧ ∀ m : ℕ, m < n → ¬ s ≤ (3 : ℝ) ^ m :=
       ⟨Nat.find hex, Nat.find_spec hex, fun m hm => Nat.find_min hex hm⟩
     cases n with

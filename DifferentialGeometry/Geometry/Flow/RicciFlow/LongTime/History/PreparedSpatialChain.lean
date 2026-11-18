@@ -39,7 +39,7 @@ variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
 def observationTime (n : ℕ) : Icc (0 : ℝ) (S.state (n + 1)).history.horizon :=
   ⟨n, Nat.cast_nonneg n, by
     rw [(S.state (n + 1)).horizon_eq]
-    exact (nat_lt_three_pow n).le⟩
+    exact (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n).le⟩
 
 def observation (n : ℕ) : ScaffoldState pBase P g C.epsilon n where
   history := (S.state (n + 1)).history.restrict (S.observationTime n)
@@ -97,7 +97,7 @@ theorem observation_successor (n : ℕ) :
   refine ⟨hprefix.restrict_right b hab, hn, ?_, hOld⟩
   intro t ht
   exact (S.successor (n + 1)).parameters_past t
-    (ht.trans (nat_lt_three_pow n).le)
+    (ht.trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n).le)
 
 def tower : RetainedCoreObservationTower P g where
   history := fun n => (S.observation n).history
@@ -140,7 +140,7 @@ theorem observation_canonical (n : ℕ)
     rw [← hscalar]
     exact hx
   have htH : (tH : ℝ) < preparedSpatialHorizon (n + 1) :=
-    t.2.2.trans_lt (nat_lt_three_pow n)
+    t.2.2.trans_lt (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n)
   obtain ⟨W, hW⟩ := (S.state (n + 1)).canonical tH htH xH hxH
   obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage.symm
     hmetric.symm hpoint.symm W hW

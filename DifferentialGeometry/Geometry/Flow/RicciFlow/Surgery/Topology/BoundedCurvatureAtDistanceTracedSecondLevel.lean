@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Compactness.Interval
 public import DifferentialGeometry.Topology.MetricSpace.IntervalGrid
 
@@ -41,17 +42,6 @@ theorem OrientedThreeStage.ClosedSlab.scaled_endpoint_edist_eq {P : OrientedThre
     riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) y z =
       ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (A.flow.base.metric s) y.val z.val := by
   rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric]
-
-theorem exists_nat_pos_div_lt {T ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ N : ℕ, 0 < N ∧ T / N < ρ := by
-  refine ⟨⌈T / ρ⌉₊ + 1, Nat.succ_pos _, ?_⟩
-  have hN : T / ρ < (⌈T / ρ⌉₊ + 1 : ℕ) := by
-    push_cast
-    exact (Nat.le_ceil _).trans_lt (lt_add_one _)
-  have hNpos : (0 : ℝ) < (⌈T / ρ⌉₊ + 1 : ℕ) := by positivity
-  rw [div_lt_iff₀ hNpos]
-  rw [div_lt_iff₀ hρ] at hN
-  linarith
 
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain
     (H : RetainedCoreHistory.{u}) {T : ℝ}
@@ -205,7 +195,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
       (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m))))) :=
     div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
   have hT0 : (0 : ℝ) ≤ times m := (times m).2.1
-  obtain ⟨N, hN0, hNT⟩ := exists_nat_pos_div_lt (T := (times m : ℝ)) hρ
+  obtain ⟨N, hN0, hNT⟩ := DifferentialGeometry.Analysis.Calculus.exists_nat_pos_div_lt (T := (times m : ℝ)) hρ
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
   obtain ⟨sk, hsk⟩ : ∃ sk : ℕ → Ico 0 rho,
       ∀ k, (sk k : ℝ) = min (k * (times m : ℝ) / N) (times m) :=

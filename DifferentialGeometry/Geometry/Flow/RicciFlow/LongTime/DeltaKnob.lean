@@ -32,7 +32,7 @@ theorem chainDiagonal_delta_le_of_accuracy {pBase : CutoffParameters}
     (S : PreparedSpatialChain pBase C P g) (δ₀ : ℝ) (hacc : ∀ n, S.accuracy n ≤ δ₀)
     (t : ℝ) (ht : 0 < t) : (chainDiagonal S).delta t ≤ δ₀ := by
   have hex : ∃ n : ℕ, t ≤ (3 : ℝ) ^ n :=
-    ⟨Nat.ceil t, (Nat.le_ceil t).trans (nat_lt_three_pow (Nat.ceil t)).le⟩
+    ⟨Nat.ceil t, (Nat.le_ceil t).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil t)).le⟩
   obtain ⟨n, hn, hmin⟩ : ∃ n : ℕ, t ≤ (3 : ℝ) ^ n ∧ ∀ m : ℕ, m < n → ¬ t ≤ (3 : ℝ) ^ m :=
     ⟨Nat.find hex, Nat.find_spec hex, fun m hm => Nat.find_min hex hm⟩
   have hlow : preparedSpatialHorizon n < t := by

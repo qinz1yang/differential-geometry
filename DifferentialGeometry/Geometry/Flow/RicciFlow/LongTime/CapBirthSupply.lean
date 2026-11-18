@@ -116,7 +116,7 @@ theorem bandIdx_mono {v w : ℝ} (h : v ≤ w) : bandIdx v ≤ bandIdx w := by
 theorem bandIdx_le_ceil (v : ℝ) : bandIdx v ≤ ⌈v⌉₊ := by
   rw [bandIdx_P6JS_eq_powBandIndex v]
   exact DifferentialGeometry.Analysis.Real.powBandIndex_min (by norm_num)
-    ((Nat.le_ceil v).trans_lt (nat_lt_three_pow _))
+    ((Nat.le_ceil v).trans_lt (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow _))
 
 section Band
 

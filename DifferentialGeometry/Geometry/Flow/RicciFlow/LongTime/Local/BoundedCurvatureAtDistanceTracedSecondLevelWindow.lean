@@ -212,7 +212,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
       (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m))))) :=
     div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
   have hT0 : (0 : ℝ) ≤ times m := (times m).2.1
-  obtain ⟨N, hN0, hNT⟩ := exists_nat_pos_div_lt (T := (times m : ℝ)) hρ
+  obtain ⟨N, hN0, hNT⟩ := DifferentialGeometry.Analysis.Calculus.exists_nat_pos_div_lt (T := (times m : ℝ)) hρ
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
   obtain ⟨sk, hsk⟩ : ∃ sk : ℕ → Ico 0 rho,
       ∀ k, (sk k : ℝ) = min (k * (times m : ℝ) / N) (times m) :=

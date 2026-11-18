@@ -32,7 +32,7 @@ theorem state_delta_compat
       exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
   have hEge : ∀ k : ℕ, (k : ℝ) ≤ preparedSpatialHorizon (k + 1) := by
     intro k
-    simpa only [preparedSpatialHorizon] using (nat_lt_three_pow k).le
+    simpa only [preparedSpatialHorizon] using (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow k).le
   have hpast : ∀ k : ℕ, ∀ u : ℝ, u ≤ preparedSpatialHorizon k →
       ((S.state (k + 1)).parameters.delta u = (S.state k).parameters.delta u ∧
       (S.state (k + 1)).parameters.neckRadius u = (S.state k).parameters.neckRadius u ∧
@@ -50,7 +50,7 @@ private theorem diagonal_delta_antitone
   apply CutoffParameters.diagonal_delta_antitone
   · intro m n hmn t ht
     exact (state_delta_compat S (m + 1) (n + 1) (Nat.add_le_add_right hmn 1)
-      t (ht.2.trans (nat_lt_three_pow m).le)).symm
+      t (ht.2.trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow m).le)).symm
   · intro n s hs t ht hst
     exact (S.state (n + 1)).delta_antitone hs.1 ht.1 hst
 
@@ -62,7 +62,7 @@ private theorem diagonal_delta_at_three_pow
   have hceil : Nat.ceil ((3 : ℝ) ^ n) = (3 : ℕ) ^ n := by
     rw [← hcast, Nat.ceil_natCast]
   have hindex : n + 1 ≤ (3 : ℕ) ^ n + 1 := by
-    have h : n < (3 : ℕ) ^ n := by exact_mod_cast nat_lt_three_pow n
+    have h : n < (3 : ℕ) ^ n := by exact_mod_cast DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n
     omega
   have hcompat := state_delta_compat S (n + 1) ((3 : ℕ) ^ n + 1)
     hindex ((3 : ℝ) ^ n) le_rfl

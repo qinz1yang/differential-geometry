@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
 public import DifferentialGeometry.Analysis.Order.GeometricBands
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -40,7 +41,7 @@ theorem nat_le_fullHorizon_add_one (k : ℕ) : (k : ℝ) ≤ DifferentialGeometr
   cases k with
   | zero => norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]
   | succ n =>
-    have h := DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow n
+    have h := DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow n
     simp only [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon, Nat.cast_add, Nat.cast_one]
     linarith
 

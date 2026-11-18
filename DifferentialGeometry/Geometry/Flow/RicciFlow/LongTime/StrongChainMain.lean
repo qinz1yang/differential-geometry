@@ -62,7 +62,7 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
   subst hTower
   refine ⟨0, fun s _ x hR => ?_⟩
   have htN : s.time ≤ ((⌈s.time⌉₊ : ℕ) : ℝ) := Nat.le_ceil _
-  have hNlt : ((⌈s.time⌉₊ : ℕ) : ℝ) < (3 : ℝ) ^ ⌈s.time⌉₊ := nat_lt_three_pow _
+  have hNlt : ((⌈s.time⌉₊ : ℕ) : ℝ) < (3 : ℝ) ^ ⌈s.time⌉₊ := DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow _
   let H := (S.state (⌈s.time⌉₊ + 1)).history
   have hHhor : H.toHistory.horizon = (3 : ℝ) ^ ⌈s.time⌉₊ := (S.state _).horizon_eq
   let a : Icc (0 : ℝ) H.toHistory.horizon := S.observationTime ⌈s.time⌉₊

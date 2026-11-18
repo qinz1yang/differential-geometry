@@ -29,7 +29,7 @@ private theorem diagonal_delta_eq_state
   change (S.state (Nat.ceil s + 1)).parameters.delta s =
     (S.state n).parameters.delta s
   have hceil : s ≤ preparedSpatialHorizon (Nat.ceil s + 1) :=
-    (Nat.le_ceil s).trans (nat_lt_three_pow (Nat.ceil s)).le
+    (Nat.le_ceil s).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil s)).le
   exact (state_delta_compat S (Nat.ceil s + 1) (max n (Nat.ceil s + 1))
     (le_max_right _ _) s hceil).symm.trans
       (state_delta_compat S n (max n (Nat.ceil s + 1)) (le_max_left _ _) s hs)
@@ -64,7 +64,7 @@ theorem diagonal_delta_quarter_lag
   let q := CutoffParameters.diagonal (fun k => (S.observation k).parameters)
   change q.delta (3 * max 1 s) ≤ q.delta s / 4
   have hex : ∃ n : ℕ, s ≤ (3 : ℝ) ^ n :=
-    ⟨Nat.ceil s, (Nat.le_ceil s).trans (nat_lt_three_pow (Nat.ceil s)).le⟩
+    ⟨Nat.ceil s, (Nat.le_ceil s).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil s)).le⟩
   obtain ⟨n, hn, hmin⟩ : ∃ n : ℕ, s ≤ (3 : ℝ) ^ n ∧
       ∀ m : ℕ, m < n → ¬ s ≤ (3 : ℝ) ^ m :=
     ⟨Nat.find hex, Nat.find_spec hex, fun m hm => Nat.find_min hex hm⟩

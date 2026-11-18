@@ -33,7 +33,7 @@ theorem hpref_of_chainDiagonal {pBase : CutoffParameters} {C : ClosedBirthConsta
     (parameter_compat_of_successors _ fun m s hs => ?_) n ht).2.1
   have hs' : s ≤ preparedSpatialHorizon (m + 1) := by
     change s ≤ (3 : ℝ) ^ m
-    exact hs.trans (nat_lt_three_pow m).le
+    exact hs.trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow m).le
   exact (S.successor (m + 1)).parameters_past s hs'
 
 theorem hfull_of_chain {pBase : CutoffParameters} {C : ClosedBirthConstants}

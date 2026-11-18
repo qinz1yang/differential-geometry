@@ -42,7 +42,7 @@ private theorem state_neckRadius_compat
       exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
   have hEge : ∀ k : ℕ, (k : ℝ) ≤ preparedSpatialHorizon (k + 1) := by
     intro k
-    simpa only [preparedSpatialHorizon] using (nat_lt_three_pow k).le
+    simpa only [preparedSpatialHorizon] using (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow k).le
   have hpast : ∀ k : ℕ, ∀ u : ℝ, u ≤ preparedSpatialHorizon k →
       ((S.state (k + 1)).parameters.delta u = (S.state k).parameters.delta u ∧
       (S.state (k + 1)).parameters.neckRadius u = (S.state k).parameters.neckRadius u ∧
@@ -62,7 +62,7 @@ private theorem diagonal_neckRadius_eq_state
   change (S.state (Nat.ceil s + 1)).parameters.neckRadius s =
     (S.state n).parameters.neckRadius s
   have hceil : s ≤ preparedSpatialHorizon (Nat.ceil s + 1) :=
-    (Nat.le_ceil s).trans (nat_lt_three_pow (Nat.ceil s)).le
+    (Nat.le_ceil s).trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil s)).le
   exact (state_neckRadius_compat S (Nat.ceil s + 1) (max n (Nat.ceil s + 1))
     (le_max_right _ _) s hceil).symm.trans
       (state_neckRadius_compat S n (max n (Nat.ceil s + 1)) (le_max_left _ _) s hs)
@@ -71,7 +71,7 @@ theorem exists_geometric_open_band (s : ℝ) (hs : 0 ≤ s) :
     ∃ m : ℕ, preparedSpatialHorizon m ≤ s ∧ s < (3 : ℝ) ^ m := by
   classical
   have hex : ∃ m : ℕ, s < (3 : ℝ) ^ m :=
-    ⟨Nat.ceil s, (Nat.le_ceil s).trans_lt (nat_lt_three_pow (Nat.ceil s))⟩
+    ⟨Nat.ceil s, (Nat.le_ceil s).trans_lt (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow (Nat.ceil s))⟩
   obtain ⟨m, hm, hmin⟩ : ∃ m : ℕ, s < (3 : ℝ) ^ m ∧
       ∀ k : ℕ, k < m → ¬ s < (3 : ℝ) ^ k :=
     ⟨Nat.find hex, Nat.find_spec hex, fun k hk => Nat.find_min hex hk⟩

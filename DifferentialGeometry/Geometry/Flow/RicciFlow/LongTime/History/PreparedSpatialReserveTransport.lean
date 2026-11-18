@@ -449,7 +449,7 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   have hUD : U ≤ D.horizon := hUN.trans (by
     change (N : ℝ) ≤ (S.state (N + 1)).history.horizon
     rw [(S.state (N + 1)).horizon_eq]
-    exact (nat_lt_three_pow N).le)
+    exact (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow N).le)
   let a : Icc (0 : ℝ) D.horizon := S.observationTime N
   let u : Icc (0 : ℝ) (D.restrict a).horizon := ⟨U, hU, hUN⟩
   have hhistory : F.observation.history N = D.restrict a := by

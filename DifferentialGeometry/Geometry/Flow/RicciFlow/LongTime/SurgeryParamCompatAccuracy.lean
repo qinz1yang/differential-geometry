@@ -29,7 +29,7 @@ theorem diagonal_delta_antitone (S : DifferentialGeometry.RicciFlow.Surgery.Prep
   apply CutoffParameters.diagonal_delta_antitone
   · intro m n hmn t ht
     exact (PreparedSpatialChain.state_delta_compat S (m + 1) (n + 1) (Nat.add_le_add_right hmn 1)
-      t (ht.2.trans (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow m).le)).symm
+      t (ht.2.trans (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow m).le)).symm
   · intro n s hs t ht hst
     exact (S.state (n + 1)).delta_antitone hs.1 ht.1 hst
 

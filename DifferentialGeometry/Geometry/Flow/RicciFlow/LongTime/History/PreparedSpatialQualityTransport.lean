@@ -135,7 +135,7 @@ private theorem quality_nat_le_horizon (m : ℕ) : (m : ℝ) ≤ preparedSpatial
   cases m with
   | zero => simp [preparedSpatialHorizon]
   | succ m =>
-    have hh : m < (3 : ℕ) ^ m := by exact_mod_cast nat_lt_three_pow m
+    have hh : m < (3 : ℕ) ^ m := by exact_mod_cast DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow m
     have hh' := Nat.succ_le_of_lt hh
     change ((m + 1 : ℕ) : ℝ) ≤ (3 : ℝ) ^ m
     exact_mod_cast hh'

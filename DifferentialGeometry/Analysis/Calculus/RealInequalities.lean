@@ -159,6 +159,25 @@ theorem iff_iff_iff_pos_iff_mul_pos {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (Q
   rcases lt_or_gt_of_ne ha with ha' | ha' <;> rcases lt_or_gt_of_ne hb with hb' | hb' <;>
     simp [mul_pos_iff, ha', hb', not_lt.mpr ha'.le, not_lt.mpr hb'.le]
 
+theorem nat_lt_three_pow (n : ℕ) : (n : ℝ) < (3 : ℝ) ^ n := by
+  induction n with
+  | zero => norm_num
+  | succ n ih =>
+    have hp : (1 : ℝ) ≤ 3 ^ n := one_le_pow₀ (by norm_num)
+    rw [Nat.cast_add, Nat.cast_one, pow_succ]
+    nlinarith
+
+theorem exists_nat_pos_div_lt {T ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ N : ℕ, 0 < N ∧ T / N < ρ := by
+  refine ⟨⌈T / ρ⌉₊ + 1, Nat.succ_pos _, ?_⟩
+  have hN : T / ρ < (⌈T / ρ⌉₊ + 1 : ℕ) := by
+    push_cast
+    exact (Nat.le_ceil _).trans_lt (lt_add_one _)
+  have hNpos : (0 : ℝ) < (⌈T / ρ⌉₊ + 1 : ℕ) := by positivity
+  rw [div_lt_iff₀ hNpos]
+  rw [div_lt_iff₀ hρ] at hN
+  linarith
+
 end DifferentialGeometry.Analysis.Calculus
 
 namespace Real

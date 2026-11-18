@@ -163,7 +163,7 @@ theorem hQ_qcanSup {pBase : CutoffParameters} {C : ClosedBirthConstants}
     cases m with
     | zero => exact Nat.succ_pos _
     | succ k =>
-      have hk : (k : ℝ) < v := (nat_lt_three_pow k).trans_le h1
+      have hk : (k : ℝ) < v := (DifferentialGeometry.Analysis.Calculus.nat_lt_three_pow k).trans_le h1
       have hk' : k < ⌈v⌉₊ := by
         have := hk.trans_le (Nat.le_ceil v)
         exact_mod_cast this
