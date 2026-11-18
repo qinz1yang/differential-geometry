@@ -11,8 +11,18 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
+open scoped Function
 
 namespace DifferentialGeometry.Topology
+
+theorem isClosed_of_openPartition {X : Type*} [TopologicalSpace X] {m : ℕ} {O : Fin m → Set X}
+    (hOo : ∀ j, IsOpen (O j)) (hOd : Pairwise (Disjoint on O)) (hOc : ∀ x, ∃ j, x ∈ O j)
+    (j : Fin m) : IsClosed (O j) := by
+  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
+  intro x hx
+  obtain ⟨j', hj'⟩ := hOc x
+  have hne : j' ≠ j := fun h => hx (h ▸ hj')
+  exact ⟨O j', fun y hy hyj => disjoint_left.mp (hOd hne) hy hyj, hOo j', hj'⟩
 
 variable {M : Type*} [TopologicalSpace M] [CompactSpace M]
 variable {a c : Real}

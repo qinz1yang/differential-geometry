@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter
-open scoped Topology InnerProductSpace
+open scoped Topology InnerProductSpace ContDiff
 
 namespace DifferentialGeometry.Analysis
 
@@ -100,5 +100,16 @@ theorem norm_lt_one_of_inner_fderiv_pos
   simp only [h0, one_pow] at hlt
   have := norm_nonneg (G (z, s))
   nlinarith
+
+theorem hasDerivAt_section {f : (ℝ × ℝ) × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (p : ℝ × ℝ) (x : ℝ) :
+    HasDerivAt (fun y => f (p, y)) (fderiv ℝ f (p, x) (0, 1)) x := by
+  have hd : DifferentiableAt ℝ f (p, x) := hf.differentiable (by simp) _
+  have hs : HasDerivAt (fun y : ℝ => (p, y)) ((0 : ℝ × ℝ), (1 : ℝ)) x :=
+    (hasDerivAt_const x p).prodMk (hasDerivAt_id x)
+  exact hd.hasFDerivAt.comp_hasDerivAt x hs
+
+theorem deriv_section {f : (ℝ × ℝ) × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (p : ℝ × ℝ) (x : ℝ) :
+    deriv (fun y => f (p, y)) x = fderiv ℝ f (p, x) (0, 1) :=
+  (hasDerivAt_section hf p x).deriv
 
 end DifferentialGeometry.Analysis

@@ -178,6 +178,17 @@ theorem twoCircle_eq_right (hab : a ≠ b) (hP : 0 ≤ P) (hB : 0 ≤ B)
 
 end
 
+theorem twoCircle_rescale (a b A B w P g : ℝ) (hg : 0 < g) :
+    DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B (w * g) P = DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w (P * g ^ 2) := by
+  apply Complex.ext
+  · simp only [DifferentialGeometry.Geometry.Euclidean.twoCircle_re]
+  · simp only [DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
+    rcases le_or_gt 0 P with hP | hP
+    · rw [Real.sqrt_mul hP, Real.sqrt_sq hg.le]
+      ring
+    · rw [Real.sqrt_eq_zero'.2 hP.le, Real.sqrt_eq_zero'.2 (by nlinarith)]
+      ring
+
 end DifferentialGeometry.Geometry.Euclidean
 
 end

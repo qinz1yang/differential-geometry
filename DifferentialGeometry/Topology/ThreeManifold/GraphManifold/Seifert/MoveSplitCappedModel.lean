@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 public import DifferentialGeometry.Analysis.Complex.Smooth
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -312,7 +313,7 @@ def shearDiffeo (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) :
     have hpair : ContMDiff BandModel PlaneModel ∞ (fun q : (ℝ × Circle) × ℝ => (q.1.1, q.2)) :=
       hx.prodMk contMDiff_snd
     have hu : ContMDiff BandModel (𝓡 1) ∞ (fun q : (ℝ × Circle) × ℝ => q.1.2 ^ e₁) :=
-      (DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.contMDiff_zpow_sign he₁).comp (contMDiff_snd.comp contMDiff_fst)
+      (Circle.contMDiff_zpow_of_abs_eq_one he₁).comp (contMDiff_snd.comp contMDiff_fst)
     have hb : ContMDiff BandModel (𝓡 1) ∞
         (fun q : (ℝ × Circle) × ℝ => bandPhase e₀ d q.1.1 q.2) :=
       contMDiff_bandPhase_comp e₀ d hx contMDiff_snd
@@ -327,7 +328,7 @@ def shearDiffeo (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) :
         (contMDiff_snd.comp contMDiff_fst)
     have hν : ContMDiff (PlaneModel.prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (ℝ × ℝ) × Circle => (q.2 * (bandPhase e₀ d q.1.1 q.1.2)⁻¹) ^ e₁) :=
-      (DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.contMDiff_zpow_sign he₁).comp (contMDiff_snd.mul hb.inv)
+      (Circle.contMDiff_zpow_of_abs_eq_one he₁).comp (contMDiff_snd.mul hb.inv)
     have hx : ContMDiff (PlaneModel.prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : (ℝ × ℝ) × Circle => q.1.1) :=
       contMDiff_fst.comp contMDiff_fst
     have hh : ContMDiff (PlaneModel.prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞ (fun q : (ℝ × ℝ) × Circle => q.1.2) :=

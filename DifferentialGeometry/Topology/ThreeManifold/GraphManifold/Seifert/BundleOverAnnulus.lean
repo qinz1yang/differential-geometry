@@ -7,6 +7,8 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Algebra.Ring.Periodic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
+public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
 public import Mathlib.Algebra.Order.Star.Real
@@ -378,17 +380,6 @@ theorem liftFamily_wind_int {w : ℤ} (hwind : ∀ θ r x, G ((θ + 1, r), x) = 
   rw [hG, hG]
   ring
 
-theorem hasDerivAt_section {f : (ℝ × ℝ) × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (p : ℝ × ℝ) (x : ℝ) :
-    HasDerivAt (fun y => f (p, y)) (fderiv ℝ f (p, x) (0, 1)) x := by
-  have hd : DifferentiableAt ℝ f (p, x) := hf.differentiable (by simp) _
-  have hs : HasDerivAt (fun y : ℝ => (p, y)) ((0 : ℝ × ℝ), (1 : ℝ)) x :=
-    (hasDerivAt_const x p).prodMk (hasDerivAt_id x)
-  exact hd.hasFDerivAt.comp_hasDerivAt x hs
-
-theorem deriv_section {f : (ℝ × ℝ) × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (p : ℝ × ℝ) (x : ℝ) :
-    deriv (fun y => f (p, y)) x = fderiv ℝ f (p, x) (0, 1) :=
-  (hasDerivAt_section hf p x).deriv
-
 theorem deriv_liftFamily_pos (hG : ContDiff ℝ ∞ G)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x) (p : ℝ × ℝ) (x : ℝ) :
     0 < deriv (fun y => liftFamily G s₁ s₂ (p, y)) x := by
@@ -427,7 +418,7 @@ theorem exists_liftFamily_inverse (hG : ContDiff ℝ ∞ G)
         (liftFamily_add_int hper p))
     (by
       intro p hp x
-      rw [← deriv_section hH]
+      rw [← DifferentialGeometry.Analysis.deriv_section hH]
       exact (deriv_liftFamily_pos hG hpos p x).ne')
   refine ⟨R, ?_, fun p x => h1 p (mem_univ p) x, fun p y => h2 p (mem_univ p) y⟩
   rw [← contDiffOn_univ]
@@ -576,12 +567,6 @@ def straightenDiffeo (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G
 
 end Straighten
 
-theorem contMDiff_zpow_sign {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :
-    ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z : Circle => z ^ ε) := by
-  rcases hε with rfl | rfl
-  · exact contMDiff_id.congr fun z => zpow_one z
-  · exact (contMDiff_inv (𝓡 1) (n := ∞) (G := Circle)).congr fun z => zpow_neg_one z
-
 theorem zpow_sign_zpow_sign {ε : ℤ} (hε : ε = 1 ∨ ε = -1) (z : Circle) : (z ^ ε) ^ ε = z := by
   rw [← zpow_mul]
   rcases hε with rfl | rfl <;> simp
@@ -600,8 +585,8 @@ def fibreRotate (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) ∞ σ) (ε : �
   right_inv u := by
     simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε, mul_inv_cancel_left]
   contMDiff_toFun := contMDiff_fst.prodMk ((hσ.comp contMDiff_fst).mul
-    ((contMDiff_zpow_sign hε).comp contMDiff_snd))
-  contMDiff_invFun := contMDiff_fst.prodMk ((contMDiff_zpow_sign hε).comp
+    ((Circle.contMDiff_zpow_of_abs_eq_one hε).comp contMDiff_snd))
+  contMDiff_invFun := contMDiff_fst.prodMk ((Circle.contMDiff_zpow_of_abs_eq_one hε).comp
     ((hσ.comp contMDiff_fst).inv.mul contMDiff_snd))
 
 theorem fibreRotate_symm_apply (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) ∞ σ) (ε : ℤ)
@@ -686,13 +671,13 @@ theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
     have h3 : ((d * d' : ℤ) : ℝ) = 1 := by push_cast; linarith
     exact_mod_cast h3
   have hderiv (p : ℝ × ℝ) (x : ℝ) : deriv (fun y => G₀ (p, y)) x ≠ 0 := by
-    have hc := HasDerivAt.comp x (hasDerivAt_section hG₁ p (G₀ (p, x)))
-      (hasDerivAt_section hG₀ p x)
+    have hc := HasDerivAt.comp x (DifferentialGeometry.Analysis.hasDerivAt_section hG₁ p (G₀ (p, x)))
+      (DifferentialGeometry.Analysis.hasDerivAt_section hG₀ p x)
     have hid : HasDerivAt ((fun y => G₁ (p, y)) ∘ (fun y => G₀ (p, y))) 1 x := by
       have h := (hasDerivAt_id x).add_const (m : ℝ)
       exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => hm (p, y))
     have h := hc.unique hid
-    rw [deriv_section hG₀]
+    rw [DifferentialGeometry.Analysis.deriv_section hG₀]
     intro h0
     rw [h0, mul_zero] at h
     exact zero_ne_one h
@@ -704,7 +689,7 @@ theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
     simp only [not_or, not_forall, not_lt] at hc
     obtain ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ := hc
     have hne (v : (ℝ × ℝ) × ℝ) : fderiv ℝ G₀ v (0, 1) ≠ 0 := by
-      rw [← deriv_section hG₀]
+      rw [← DifferentialGeometry.Analysis.deriv_section hG₀]
       exact hderiv v.1 v.2
     have ha' : fderiv ℝ G₀ a (0, 1) < 0 := lt_of_le_of_ne ha (hne a)
     have hb' : 0 < fderiv ℝ G₀ b (0, 1) := lt_of_le_of_ne' hb (hne b)
@@ -713,7 +698,7 @@ theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
     exact hne c hc
   rcases hsign with hpos | hneg
   · have hpos' (p : ℝ × ℝ) (x : ℝ) : 0 < deriv (fun y => G₀ (p, y)) x := by
-      rw [deriv_section hG₀]
+      rw [DifferentialGeometry.Analysis.deriv_section hG₀]
       exact hpos (p, x)
     have hdpos : 0 < d := by
       have h := strictMono_of_deriv_pos (hpos' (0, 0)) (show (0 : ℝ) < 1 by norm_num)
@@ -732,7 +717,7 @@ theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
     · exact hw ((θ, r), x)
     · rw [zpow_one, hl₀]
   · have hneg' (p : ℝ × ℝ) (x : ℝ) : deriv (fun y => G₀ (p, y)) x < 0 := by
-      rw [deriv_section hG₀]
+      rw [DifferentialGeometry.Analysis.deriv_section hG₀]
       exact hneg (p, x)
     have hdneg : d < 0 := by
       have hanti : StrictAnti (fun y => G₀ ((0, 0), y)) := strictAnti_of_deriv_neg (hneg' (0, 0))

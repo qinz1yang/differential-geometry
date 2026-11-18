@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -59,12 +60,12 @@ def circleShear (k e : ℤ) (he : e = 1 ∨ e = -1) :
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (Circle × ℝ) × Circle => q.1.1 ^ k) :=
       (contMDiff_circle_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
-    exact contMDiff_fst.prodMk (hk.mul ((AnnulusStraightening.contMDiff_zpow_sign he).comp contMDiff_snd))
+    exact contMDiff_fst.prodMk (hk.mul ((Circle.contMDiff_zpow_of_abs_eq_one he).comp contMDiff_snd))
   contMDiff_invFun := by
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (Circle × ℝ) × Circle => q.1.1 ^ k) :=
       (contMDiff_circle_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
-    exact contMDiff_fst.prodMk ((AnnulusStraightening.contMDiff_zpow_sign he).comp (contMDiff_snd.mul hk.inv))
+    exact contMDiff_fst.prodMk ((Circle.contMDiff_zpow_of_abs_eq_one he).comp (contMDiff_snd.mul hk.inv))
 
 def polarSwap :
     ((ℝ × Circle) × Circle) ≃ₘ⟮((𝓘(ℝ, ℝ)).prod (𝓡 1)).prod (𝓡 1),
@@ -83,8 +84,8 @@ def circleZpowDiffeo (e : ℤ) (he : e = 1 ∨ e = -1) : Circle ≃ₘ⟮𝓡 1,
   invFun u := u ^ e
   left_inv u := DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he u
   right_inv u := DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he u
-  contMDiff_toFun := AnnulusStraightening.contMDiff_zpow_sign he
-  contMDiff_invFun := AnnulusStraightening.contMDiff_zpow_sign he
+  contMDiff_toFun := Circle.contMDiff_zpow_of_abs_eq_one he
+  contMDiff_invFun := Circle.contMDiff_zpow_of_abs_eq_one he
 
 def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
     ((ℝ × Circle) × Circle) ≃ₘ⟮((𝓘(ℝ, ℝ)).prod (𝓡 1)).prod (𝓡 1),
@@ -101,12 +102,12 @@ def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
     ring
   contMDiff_toFun := by
     refine ((contMDiff_snd.comp contMDiff_fst).prodMk
-      ((AnnulusStraightening.contMDiff_zpow_sign he).comp contMDiff_snd)).prodMk ?_
+      ((Circle.contMDiff_zpow_of_abs_eq_one he).comp contMDiff_snd)).prodMk ?_
     exact (ContDiff.contMDiff ((contDiff_const.mul contDiff_id).sub contDiff_const |>.div_const
       3)).comp (contMDiff_fst.comp contMDiff_fst)
   contMDiff_invFun := by
     refine ContMDiff.prodMk (ContMDiff.prodMk ?_ (contMDiff_fst.comp contMDiff_fst))
-      ((AnnulusStraightening.contMDiff_zpow_sign he).comp (contMDiff_snd.comp contMDiff_fst))
+      ((Circle.contMDiff_zpow_of_abs_eq_one he).comp (contMDiff_snd.comp contMDiff_fst))
     exact (((contDiff_const.mul contDiff_id).add contDiff_const).div_const 4).contMDiff.comp
       contMDiff_snd
 

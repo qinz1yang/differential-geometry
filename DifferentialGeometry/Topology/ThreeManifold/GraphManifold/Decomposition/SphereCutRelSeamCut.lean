@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.OpenPartition
 public import DifferentialGeometry.Topology.Manifold.TorusCollar
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfCollarBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutRaw
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterNonsep
@@ -21,14 +23,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-theorem isBoundaryPoint_halfCollarZero {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
-    (ℓ : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞)
-    (hs : ℓ.source = halfCollarSource) (t : Torus) : J.IsBoundaryPoint (ℓ (t, halfZero)) := by
-  have hmem : (t, halfZero) ∈ ℓ.source := hs ▸ zero_mem_halfCollarSource t
-  exact ((ℓ.isLocalDiffeomorphAt halfCollarModel J ∞ hmem).isBoundaryPoint_iff (by simp)).mp
-    (DifferentialGeometry.Topology.Manifold.halfCollar_isBoundaryPoint_halfZero t)
 
 theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : ℕ}
     (E : BoundaryTori W n) (hE : W.model.boundary W.Carrier = E.image)
@@ -88,7 +82,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
   have hηinj : ∀ j, Injective (η j) := fun j => (hη j).isEmbedding.injective
   have hown_eq : ∀ {j j' : Fin m} (x : (L j).Carrier) (x' : (L j').Carrier),
       η j x = η j' x' → j = j' := fun x x' h =>
-    eq_of_mem_openPartition hOd (hηO _ x).1 (h ▸ (hηO _ x').1)
+    DifferentialGeometry.Topology.eq_of_mem_pairwise_disjoint hOd (hηO _ x).1 (h ▸ (hηO _ x').1)
   let K' : Set Q.Carrier := K ∪ ⋃ t, φ t '' {p | ‖p.1.down‖ ≤ 1 + κ}
   have hK' : IsCompact K' :=
     hK.union (isCompact_iUnion fun t => isCompact_tubeImage (φ t) (h3 t) (by linarith))
@@ -227,7 +221,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
       · rintro (⟨c, b, τ, h, rfl⟩ | ⟨i, τ, h, rfl⟩)
         · cases b
           · exact absurd h (Fin.succ_ne_zero _)
-          · exact isBoundaryPoint_halfCollarZero _
+          · exact DifferentialGeometry.Topology.ThreeManifold.isBoundaryPoint_halfCollarZero _
               (shrinkHalfCollar_source _ ((div_le_one hν).mpr hκν) (hls c)) τ
         · exact absurd h (Fin.succ_ne_zero _)
     · change (𝓡∂ 3).boundary (A j').Piece = _
@@ -243,7 +237,7 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
           have hzero := zero_mem_halfCollarSource τ
           obtain ⟨-, hΨs, -, -, hFx, -⟩ := hport i _ hzero
           have hij : own i = j' :=
-            eq_of_mem_openPartition hOd (hown i _ hzero) (hiτ ▸ (hηO j' _).1)
+            DifferentialGeometry.Topology.eq_of_mem_pairwise_disjoint hOd (hown i _ hzero) (hiτ ▸ (hηO j' _).1)
           subst hij
           refine Or.inr ⟨i, τ, rfl, ?_⟩
           change q = ℓ i (τ, halfZero)
@@ -268,11 +262,11 @@ theorem exists_rawGraphPresentation_of_tubeCut {W Q : CompactCarrier.{u}} {n : �
         · cases b
           · have hcj : o c = j' := Fin.succ_injective _ h
             subst hcj
-            exact isBoundaryPoint_halfCollarZero _ (drillSeamLift_source hκ (hΓs c) _ hκ2) τ
+            exact DifferentialGeometry.Topology.ThreeManifold.isBoundaryPoint_halfCollarZero _ (drillSeamLift_source hκ (hΓs c) _ hκ2) τ
           · exact absurd h.symm (Fin.succ_ne_zero _)
         · have hij : own i = j' := Fin.succ_injective _ h
           subst hij
-          exact isBoundaryPoint_halfCollarZero _ (hℓs i) τ
+          exact DifferentialGeometry.Topology.ThreeManifold.isBoundaryPoint_halfCollarZero _ (hℓs i) τ
   · intro j j'
     refine Fin.cases ?_ (fun j₁ => ?_) j <;> refine Fin.cases ?_ (fun j₂ => ?_) j' <;>
       intro q q' h

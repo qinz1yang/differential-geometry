@@ -11,6 +11,7 @@ section
 set_option autoImplicit false
 
 open Set
+open scoped Function
 
 namespace DifferentialGeometry.Topology
 
@@ -108,6 +109,12 @@ theorem exists_unique_component_of_continuous {ι X M : Type*}
   by_contra hji
   have hxboth : f x ∈ U i ∩ U j := ⟨howner (mem_range_self x), hj (mem_range_self x)⟩
   exact Set.disjoint_left.mp (hdisj (i := i) (j := j) (Ne.symm hji)) hxboth.1 hxboth.2
+
+theorem eq_of_mem_pairwise_disjoint {X : Type*} {m : ℕ} {O : Fin m → Set X}
+    (hOd : Pairwise (Disjoint on O)) {x : X} {j j' : Fin m} (hj : x ∈ O j) (hj' : x ∈ O j') :
+    j = j' := by
+  by_contra hne
+  exact disjoint_left.mp (hOd hne) hj hj'
 
 end DifferentialGeometry.Topology
 

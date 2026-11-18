@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceInteriorSurjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
@@ -17,25 +18,6 @@ open scoped Topology ContinuousMap
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem isClopen_preimage_pathComponentIn {M : Type u} [TopologicalSpace M]
-    [LocallyPathConnectedSpace M] {O : Set M} (hO : IsOpen O) (x : M) :
-    IsClopen (Subtype.val ⁻¹' pathComponentIn O x : Set O) := by
-  by_cases hx : x ∈ O
-  · let _ : LocallyPathConnectedSpace O := hO.locallyPathConnectedSpace
-    let xO : O := ⟨x, hx⟩
-    have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = pathComponent xO := by
-      ext y
-      change JoinedIn O x (y : M) ↔ Joined xO y
-      exact joinedIn_iff_joined hx y.2
-    rw [hpre]
-    exact IsClopen.pathComponent xO
-  · have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = ∅ := by
-      ext y
-      change JoinedIn O x (y : M) ↔ False
-      exact ⟨fun hy => hx hy.source_mem, False.elim⟩
-    rw [hpre]
-    exact isClopen_empty
 
 namespace TorusPresentation
 
@@ -126,7 +108,7 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
         refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
-          (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
+          (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
             · exact Or.inl (Or.inl ha)
@@ -140,7 +122,7 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
             · exact hna (hposA h)
       exact ⟨A ∪ C, hXO', hXcl, hX, Set.subset_union_left, hBA ▸ Set.subset_union_left,
         Set.subset_union_right⟩
-    · have hBA : Disjoint B A := disjoint_pathComponentIn hAB
+    · have hBA : Disjoint B A := DifferentialGeometry.Topology.disjoint_pathComponentIn hAB
       have hCB : C ∩ B = G.posHalf j := by
         ext y
         constructor
@@ -207,7 +189,7 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
         refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
-          ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
+          ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _).inter (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -230,13 +212,13 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
   · exact ⟨X, hXO', hxX, hXcl, hXfi⟩
   have hxO : x ∈ O := (hO'cov hx).resolve_right fun hc => hxX (hCX hc)
   set D := pathComponentIn O x with hDdef
-  have hDA : Disjoint D A := disjoint_pathComponentIn fun h => hxX (hAX h)
-  have hDB : Disjoint D B := disjoint_pathComponentIn fun h => hxX (hBX h)
+  have hDA : Disjoint D A := DifferentialGeometry.Topology.disjoint_pathComponentIn fun h => hxX (hAX h)
+  have hDB : Disjoint D B := DifferentialGeometry.Topology.disjoint_pathComponentIn fun h => hxX (hBX h)
   have hDO : D ⊆ O := pathComponentIn_subset
   refine ⟨D, hDO.trans hOO', mem_pathComponentIn_self hxO, ?_,
     hOfi.of_isClopen hDO (isClopen_preimage_pathComponentIn hO x)⟩
   refine isClopen_preimage_of_disjoint_open_cover (D := (O \ D) ∪ C) (hO.pathComponentIn x)
-    ((isOpen_diff_pathComponentIn hO x).union hCo) ?_ ?_
+    ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO x).union hCo) ?_ ?_
   · intro y hy
     rcases hO'cov hy with h | h
     · by_cases hd : y ∈ D

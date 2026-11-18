@@ -1,12 +1,16 @@
 module
 
 public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 
 @[expose] public section
 
 open Set
+
+universe u
 
 section
 
@@ -196,5 +200,40 @@ theorem isPreconnected_of_homeomorph {Y : Type*} [TopologicalSpace Y] [Preconnec
     refine ⟨fun ⟨y, hy⟩ => hy ▸ (e.symm y).2, fun hx => ⟨e ⟨x, hx⟩, ?_⟩⟩
     simp
   rwa [hr] at h
+
+theorem disjoint_pathComponentIn {M : Type u} [TopologicalSpace M] {O : Set M} {x y : M}
+    (h : y ∉ pathComponentIn O x) : Disjoint (pathComponentIn O y) (pathComponentIn O x) := by
+  rw [Set.disjoint_left]
+  intro z hzy hzx
+  have hy : y ∈ O := pathComponentIn_nonempty_iff.mp ⟨z, hzy⟩
+  apply h
+  rw [← pathComponentIn_congr hzx, pathComponentIn_congr hzy]
+  exact mem_pathComponentIn_self hy
+
+theorem isOpen_diff_pathComponentIn {M : Type u} [TopologicalSpace M] [LocallyPathConnectedSpace M]
+    {O : Set M} (hO : IsOpen O) (x : M) : IsOpen (O \ pathComponentIn O x) := by
+  refine isOpen_iff_forall_mem_open.mpr fun y hy => ?_
+  refine ⟨pathComponentIn O y, fun z hz => ⟨pathComponentIn_subset hz, fun hzx => ?_⟩,
+    hO.pathComponentIn y, mem_pathComponentIn_self hy.1⟩
+  exact (disjoint_pathComponentIn hy.2).le_bot ⟨hz, hzx⟩
+
+theorem isClopen_preimage_pathComponentIn {M : Type u} [TopologicalSpace M]
+    [LocallyPathConnectedSpace M] {O : Set M} (hO : IsOpen O) (x : M) :
+    IsClopen (Subtype.val ⁻¹' pathComponentIn O x : Set O) := by
+  by_cases hx : x ∈ O
+  · let _ : LocallyPathConnectedSpace O := hO.locallyPathConnectedSpace
+    let xO : O := ⟨x, hx⟩
+    have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = pathComponent xO := by
+      ext y
+      change JoinedIn O x (y : M) ↔ Joined xO y
+      exact joinedIn_iff_joined hx y.2
+    rw [hpre]
+    exact IsClopen.pathComponent xO
+  · have hpre : (Subtype.val ⁻¹' pathComponentIn O x : Set O) = ∅ := by
+      ext y
+      change JoinedIn O x (y : M) ↔ False
+      exact ⟨fun hy => hx hy.source_mem, False.elim⟩
+    rw [hpre]
+    exact isClopen_empty
 
 end DifferentialGeometry.Topology

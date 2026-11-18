@@ -86,6 +86,12 @@ theorem exists_diffeomorph_extension
     obtain ⟨x, hx⟩ := Q.surjective ⟨z, hz⟩
     exact ⟨x.val, x.property, (hD x).trans (congrArg Subtype.val hx)⟩
 
+theorem contMDiff_zpow_of_abs_eq_one {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :
+    ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z : Circle => z ^ ε) := by
+  rcases hε with rfl | rfl
+  · exact contMDiff_id.congr fun z => zpow_one z
+  · exact (contMDiff_inv (𝓡 1) (n := ∞) (G := Circle)).congr fun z => zpow_neg_one z
+
 end Circle
 
 namespace EuclideanGeometry

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionMain
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
 
@@ -32,7 +33,7 @@ theorem injective_component_inclusion {M : Type u} [TopologicalSpace M]
     Function.Injective (FundamentalGroup.map (inclusionMap h) ⟨x, mem_pathComponentIn_self hx⟩) := by
   refine injective_inclusion_of_isClopen h ?_ _
   refine isClopen_preimage_of_disjoint_open_cover (D := O \ pathComponentIn O x) (hO.pathComponentIn x)
-    (isOpen_diff_pathComponentIn hO x) (fun y hy => ?_) ?_
+    (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO x) (fun y hy => ?_) ?_
   · by_cases hm : y ∈ pathComponentIn O x
     · exact Or.inl hm
     · exact Or.inr ⟨hy, hm⟩

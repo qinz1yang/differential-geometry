@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionStep
 
@@ -99,7 +100,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
         refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
-          (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
+          (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
             · exact Or.inl (Or.inl ha)
@@ -120,7 +121,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
       · have hE' : E = A := hE.trans hBA
         subst hE'
         exact hA''
-    · have hBA : Disjoint B A := disjoint_pathComponentIn hAB
+    · have hBA : Disjoint B A := DifferentialGeometry.Topology.disjoint_pathComponentIn hAB
       have hCB : C ∩ B = G.posHalf j := by
         ext y
         constructor
@@ -184,7 +185,7 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
         refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
-          ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
+          ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _).inter (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -237,8 +238,8 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
   · have hDB : pathComponentIn O x = B := pathComponentIn_congr hB'
     exact hmerged.2 _ hDB _ ⟨x, hxself⟩
   exact hother _ (hO.pathComponentIn _) pathComponentIn_subset
-    (isOpen_diff_pathComponentIn hO _) (disjoint_pathComponentIn hA')
-    (disjoint_pathComponentIn hB') _ ⟨x, hxself⟩
+    (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _) (DifferentialGeometry.Topology.disjoint_pathComponentIn hA')
+    (DifferentialGeometry.Topology.disjoint_pathComponentIn hB') _ ⟨x, hxself⟩
 
 end Step
 

@@ -153,44 +153,6 @@ theorem hasDerivAt_norm_mob_hcirc {v z a : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖
   refine h.congr_of_eventuallyEq ?_
   exact Eventually.of_forall fun t => norm_mob_hcirc_other hv hz ha t
 
-theorem hasDerivAt_halfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ} {z : ℂ}
-    {γ : ℝ → ℂ} (hγ0 : γ 0 = z) (hγ : DifferentiableAt ℝ γ 0)
-    {κ w' : ℝ} (hA0 : 0 < A z) (hA : ∀ t, A (γ t) = A z)
-    (hB : HasDerivAt (fun t => B (γ t)) (W z * κ) 0)
-    (hW : HasDerivAt (fun t => W (γ t)) w' 0) (hP : ContDiffAt ℝ ∞ P z)
-    {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
-    (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
-      W u ^ 2 * P u)
-    (hpos : 0 < A z + ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
-    HasDerivAt (fun t => halfArg (A (γ t))
-        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
-        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
-      (if W z = 0 then w' * Real.sqrt (P z) / (2 * |b - a| * A z)
-        else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
-  have hγ' : HasDerivAt γ (fderiv ℝ γ 0 1) 0 := hγ.hasDerivAt
-  simpa only [hA] using
-    DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve
-      hab hγ' hγ0 hA0 (Filter.Eventually.of_forall hA) hB hW hP hs hz hPs hH hpos
-
-theorem hasDerivAt_negHalfArg_curve {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → ℝ} {z : ℂ}
-    {γ : ℝ → ℂ} (hγ0 : γ 0 = z) (hγ : DifferentiableAt ℝ γ 0)
-    {κ w' : ℝ} (hA0 : 0 < A z) (hA : ∀ t, A (γ t) = A z)
-    (hB : HasDerivAt (fun t => B (γ t)) (W z * κ) 0)
-    (hW : HasDerivAt (fun t => W (γ t)) w' 0) (hP : ContDiffAt ℝ ∞ P z)
-    {s : Set ℂ} (hs : IsOpen s) (hz : z ∈ s) (hPs : ∀ u ∈ s, 0 < P u)
-    (hH : ∀ u ∈ s, ((A u + B u) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A u - B u) ^ 2) =
-      W u ^ 2 * P u)
-    (hpos : 0 < A z - ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A z) (B z) (W z) (P z)).re - a)) :
-    HasDerivAt (fun t => negHalfArg (A (γ t))
-        ((DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).re - a)
-        (DifferentialGeometry.Geometry.Euclidean.twoCircle a b (A (γ t)) (B (γ t)) (W (γ t)) (P (γ t))).im)
-      (if W z = 0 then -(w' * Real.sqrt (P z) / (2 * |b - a| * A z))
-        else 2 * |b - a| * B z * κ / ((b - a) * Real.sqrt (P z))) 0 := by
-  have hγ' : HasDerivAt γ (fderiv ℝ γ 0 1) 0 := hγ.hasDerivAt
-  simpa only [hA] using
-    DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_curve
-      hab hγ' hγ0 hA0 (Filter.Eventually.of_forall hA) hB hW hP hs hz hPs hH hpos
-
 end HypFold
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

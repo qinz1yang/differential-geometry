@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Compactness.Finite
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 
 @[expose] public section
@@ -11,25 +12,6 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open scoped Manifold ContDiff Topology
 
 universe u
-
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-theorem isClosed_of_openPartition {X : Type*} [TopologicalSpace X] {m : ℕ} {O : Fin m → Set X}
-    (hOo : ∀ j, IsOpen (O j)) (hOd : Pairwise (Disjoint on O)) (hOc : ∀ x, ∃ j, x ∈ O j)
-    (j : Fin m) : IsClosed (O j) := by
-  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
-  intro x hx
-  obtain ⟨j', hj'⟩ := hOc x
-  have hne : j' ≠ j := fun h => hx (h ▸ hj')
-  exact ⟨O j', fun y hy hyj => disjoint_left.mp (hOd hne) hy hyj, hOo j', hj'⟩
-
-theorem eq_of_mem_openPartition {X : Type*} {m : ℕ} {O : Fin m → Set X}
-    (hOd : Pairwise (Disjoint on O)) {x : X} {j j' : Fin m} (hj : x ∈ O j) (hj' : x ∈ O j') :
-    j = j' := by
-  by_contra hne
-  exact disjoint_left.mp (hOd hne) hj hj'
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
 
@@ -49,7 +31,7 @@ theorem exists_partitionOwner {m : ℕ} {O : Fin m → Set C.Carrier} (hOo : ∀
       rw [← R.source_eq i]
       exact (R.collar i).contMDiffOn.continuousOn
     have hcon := isPreconnected_halfCollarSource.image _ hc
-    have hsub := hcon.subset_isClopen ⟨isClosed_of_openPartition hOo hOd hOc j, hOo j⟩
+    have hsub := hcon.subset_isClopen ⟨DifferentialGeometry.Topology.isClosed_of_openPartition hOo hOd hOc j, hOo j⟩
       ⟨_, ⟨(τ₀, halfZero), zero_mem_halfCollarSource τ₀, rfl⟩, hj⟩
     exact hsub ⟨p, hp, rfl⟩
   choose o ho using h

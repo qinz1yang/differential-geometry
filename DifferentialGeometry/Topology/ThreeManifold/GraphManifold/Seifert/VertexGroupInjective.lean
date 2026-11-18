@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
@@ -74,7 +75,7 @@ theorem inclusionInj_of_pathComponentIn [LocallyPathConnectedSpace M] {O O' : Se
   have hx : (x : M) ∈ pathComponentIn O (x : M) := mem_pathComponentIn_self x.2
   have hDO : pathComponentIn O (x : M) ⊆ O := pathComponentIn_subset
   have hcl : IsClopen (Subtype.val ⁻¹' pathComponentIn O (x : M) : Set O) := by
-    refine isClopen_preimage_of_disjoint_open_cover (hO.pathComponentIn _) (isOpen_diff_pathComponentIn hO _)
+    refine isClopen_preimage_of_disjoint_open_cover (hO.pathComponentIn _) (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _)
       (fun y hy => ?_) Set.disjoint_sdiff_right
     by_cases hd : y ∈ pathComponentIn O (x : M)
     · exact Or.inl hd
@@ -193,7 +194,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
         refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
-          (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
+          (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
             · exact Or.inl (Or.inl ha)
@@ -209,7 +210,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
       refine ⟨hX.trans hY, ?_⟩
       rw [hBA]
       exact hX.trans hY
-    · have hBA : Disjoint B A := disjoint_pathComponentIn hAB
+    · have hBA : Disjoint B A := DifferentialGeometry.Topology.disjoint_pathComponentIn hAB
       have hCB : C ∩ B = G.posHalf j := by
         ext y
         constructor
@@ -273,7 +274,7 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
         refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
-          ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
+          ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _).inter (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -298,11 +299,11 @@ theorem inclusionInj_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) :
   by_cases hB' : p ∈ B
   · rw [pathComponentIn_congr hB']
     exact hmerged.2
-  have hDA : Disjoint (pathComponentIn O p) A := disjoint_pathComponentIn hA'
-  have hDB : Disjoint (pathComponentIn O p) B := disjoint_pathComponentIn hB'
+  have hDA : Disjoint (pathComponentIn O p) A := DifferentialGeometry.Topology.disjoint_pathComponentIn hA'
+  have hDB : Disjoint (pathComponentIn O p) B := DifferentialGeometry.Topology.disjoint_pathComponentIn hB'
   refine inclusionInj_of_isClopen (pathComponentIn_subset.trans hOO')
     (isClopen_preimage_of_disjoint_open_cover (D := (O \ pathComponentIn O p) ∪ C) (hO.pathComponentIn p)
-      ((isOpen_diff_pathComponentIn hO p).union hCo) (fun y hy => ?_) ?_)
+      ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO p).union hCo) (fun y hy => ?_) ?_)
   · rcases hO'cov hy with h | h
     · by_cases hd : y ∈ pathComponentIn O p
       · exact Or.inl hd
