@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
 
@@ -44,12 +45,6 @@ theorem PrescribedCuspMeridian.velocity_postMetric (M : PrescribedCuspMeridian c
   rw [hinner v v, hcast]
   exact ⟨hsp, hscaled⟩
 
-theorem mul_le_of_scaled {a sp r acc c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (h1 : a * r < acc)
-    (hsp : sp ≤ r * c) : a * sp ≤ acc * c := by
-  calc a * sp ≤ a * (r * c) := mul_le_mul_of_nonneg_left hsp ha
-    _ = (a * r) * c := by ring
-    _ ≤ acc * c := mul_le_mul_of_nonneg_right h1.le hc
-
 theorem PrescribedCuspMeridian.flux_integrand_le (M : PrescribedCuspMeridian cores) :
     ∃ L : ℝ, 0 < L ∧ L < 1 ∧ ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (s : ℝ),
       ∃ P : PersistentModelPatch F (cores.model M.model) cores.start cores.accuracy
@@ -72,7 +67,7 @@ theorem PrescribedCuspMeridian.flux_integrand_le (M : PrescribedCuspMeridian cor
   have hspeed := hsp t ht s
   rw [Real.sqrt_mul htpos.le, mul_assoc] at hspeed
   rw [mul_assoc]
-  exact DifferentialGeometry.RicciFlow.LongTime.mul_le_of_scaled (Real.sqrt_nonneg _)
+  exact DifferentialGeometry.Analysis.mul_le_of_mul_lt_of_le_mul (Real.sqrt_nonneg _)
     (mul_nonneg (Real.sqrt_nonneg _) hL0.le) h2 hspeed
 
 end DifferentialGeometry.RicciFlow.LongTime

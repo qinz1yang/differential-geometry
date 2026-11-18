@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSectionalBounds
@@ -22,11 +23,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-theorem le_inv_of_mul_le_one {x y : ℝ} (hy : 0 < y) (h : x * y ≤ 1) : x ≤ y⁻¹ := by
-  calc x = x * y * y⁻¹ := by field_simp
-    _ ≤ 1 * y⁻¹ := mul_le_mul_of_nonneg_right h (inv_nonneg.2 hy.le)
-    _ = y⁻¹ := one_mul _
 
 theorem exists_backwardParabolicSeedBall_of_canonicalCurvatureBall {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
@@ -237,7 +233,7 @@ theorem exists_backwardParabolicSeedBall_of_canonicalCurvatureBall {P : Oriented
       linarith only [this, hr0]
     · calc (σ * κ * θ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * (θ * r) ^ 2 := by ring
         _ ≤ τ₂ * (θ * r) ^ 2 := mul_le_mul_of_nonneg_right hσκτ hθr2.le
-    · refine le_inv_of_mul_le_one (by positivity) ?_
+    · refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one (by positivity) ?_
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         rw [show (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 = 3 * (σ * κ * θ * r) ^ 2 by
@@ -266,7 +262,7 @@ theorem exists_backwardParabolicSeedBall_of_canonicalCurvatureBall {P : Oriented
         have e : (κ * θ) ^ 2 * m * r ^ 2 = m * (κ * (θ * r)) ^ 2 := by ring
         linarith only [hv, e, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one hr1sq ?_
+        refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K := by
           field_simp
         rw [e]

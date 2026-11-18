@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
 
 @[expose] public section
@@ -290,7 +291,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
       linarith only [hrad_bound, hrad_pos]
     · calc (σ * κ * θ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * (θ * r) ^ 2 := by ring
         _ ≤ τ₂ * (θ * r) ^ 2 := mul_le_mul_of_nonneg_right hσκτ hθr2.le
-    · refine le_inv_of_mul_le_one (by positivity) ?_
+    · refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one (by positivity) ?_
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         simpa only [mul_assoc] using
@@ -318,7 +319,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
         have e : (κ * θ) ^ 2 * m * r ^ 2 = m * (κ * (θ * r)) ^ 2 := by ring
         linarith only [hv, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one hr1sq ?_
+        refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K :=
           scaled_inverse_square_mul_square_O22 K κ (θ * r) hr0.ne'
         rw [e]

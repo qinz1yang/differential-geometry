@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillVelocity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.VelocityPost
 
@@ -68,7 +69,7 @@ theorem PrescribedCuspMeridianTop.flux_integrand_le
   have hspeed := hsp t ht s
   rw [Real.sqrt_mul htpos.le, mul_assoc] at hspeed
   rw [mul_assoc]
-  exact mul_le_of_scaled (Real.sqrt_nonneg _)
+  exact DifferentialGeometry.Analysis.mul_le_of_mul_lt_of_le_mul (Real.sqrt_nonneg _)
     (mul_nonneg (Real.sqrt_nonneg _) hL0.le) h2 hspeed
 
 end DifferentialGeometry.RicciFlow.LongTime

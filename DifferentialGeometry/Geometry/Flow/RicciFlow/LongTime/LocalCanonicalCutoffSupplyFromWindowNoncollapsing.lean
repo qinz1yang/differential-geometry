@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrehorizonCapWindowAbsence
@@ -488,7 +489,7 @@ theorem local_canonical_cutoff_supply_of_open_terminal_slab_control {ε : ℝ} (
       Cb n * (((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale := by
     intro n i hi b
     have h := (Ho n).hscaleK_rescale (hc n) (recordsK n) (hJ6' n) i hi b
-    refine qs_le_birth_of_tail (hCbb n).1 (le_max_right ((n : ℝ) + 1) _) (hQs n).le ?_
+    refine DifferentialGeometry.Analysis.le_mul_of_inv_le_of_mul_le (hCbb n).1 (le_max_right ((n : ℝ) + 1) _) (hQs n).le ?_
     exact (mul_le_mul_of_nonneg_left (le_max_right _ _)
       (le_trans zero_le_one (le_trans (le_add_of_nonneg_left (Nat.cast_nonneg n))
         (le_max_left _ _)))).trans h

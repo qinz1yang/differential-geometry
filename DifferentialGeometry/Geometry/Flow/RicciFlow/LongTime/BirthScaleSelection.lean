@@ -84,10 +84,4 @@ theorem birth_on_tail_of_recent {Ho : ℕ → RetainedCoreHistory.{u}} {q : Cuto
   exact sepRhoPlus'_of_recentSupply (recordsK (φ n) i hi) b hanti hΛδ (hηpos n).le
     (hηN n) hTno0 hTrk hl (fun s hs hm h => hTrp n s hs (φ n) i hi hm h)
 
-theorem qs_le_birth_of_tail {Cb M Qs s : ℝ} (hCb : 0 < Cb) (hM : Cb⁻¹ ≤ M)
-    (hQs : 0 ≤ Qs) (h : M * Qs ≤ s) : Qs ≤ Cb * s := by
-  have h1 : Cb⁻¹ * Qs ≤ s := (mul_le_mul_of_nonneg_right hM hQs).trans h
-  have h2 := mul_le_mul_of_nonneg_left h1 hCb.le
-  rwa [← mul_assoc, mul_inv_cancel₀ hCb.ne', one_mul] at h2
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

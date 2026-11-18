@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
 
 @[expose] public section
@@ -155,7 +156,7 @@ theorem seeds_of_traced_family {w K τ₁ τ₂ : ℝ}
       linarith only [this, hr.le]
     · calc (σ * κ * r) ^ 2 = (σ ^ 2 * κ ^ 2) * r ^ 2 := by ring
         _ ≤ τ₂ * r ^ 2 := mul_le_mul_of_nonneg_right hσκτ hr2.le
-    · refine le_inv_of_mul_le_one (by positivity) ?_
+    · refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one (by positivity) ?_
       have he : K * (r ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         rw [show (Real.sqrt 3 * (σ * κ * r)) ^ 2 = 3 * (σ * κ * r) ^ 2 by
@@ -179,7 +180,7 @@ theorem seeds_of_traced_family {w K τ₁ τ₂ : ℝ}
         rw [he] at hv
         linarith only [hv, mul_le_mul_of_nonneg_right hmτ₀ hkr2.le]
       have hKr : K * (r ^ 2)⁻¹ ≤ ((κ * r) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one hkr2 ?_
+        refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hkr2 ?_
         have he : K * (r ^ 2)⁻¹ * (κ * r) ^ 2 = κ ^ 2 * K := by field_simp
         rwa [he]
       have hkr_le : κ * r ≤ r / 8 := by

@@ -96,16 +96,6 @@ theorem j6Loc_of_sepRhoPlus {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     exact sepRhoPlus_future_sharp (records i hi) b hanti hσ0 hlt.le hN hc hρc
       (hΛδ i hi hlt) (hδ i hi hlt)
 
-theorem rhoSq_le_of_sel {ρ R c N : ℝ} (hρ : 0 < ρ) (hR : 0 < R) (hN : 0 < N)
-    (hsel : R ≤ c / ρ ^ 2) (hNR : N ≤ R) : ρ ^ 2 ≤ c / N := by
-  have hρ2 : 0 < ρ ^ 2 := by positivity
-  have h1 : R * ρ ^ 2 ≤ c := (le_div_iff₀ hρ2).mp hsel
-  have hc : 0 ≤ c := le_trans (by positivity) h1
-  have h2 : ρ ^ 2 ≤ c / R := by
-    rw [le_div_iff₀ hR]
-    linarith
-  exact h2.trans (div_le_div_of_nonneg_left hc hN hNR)
-
 theorem sel_orig_of_rescale (q : CutoffParameters) {c : ℝ} (hc : 0 < c) {R Tno : ℝ}
     (h : R ≤ ((q.rescale c hc).neckRadius (Tno / c) ^ 2)⁻¹) :
     R ≤ c / q.neckRadius Tno ^ 2 := by

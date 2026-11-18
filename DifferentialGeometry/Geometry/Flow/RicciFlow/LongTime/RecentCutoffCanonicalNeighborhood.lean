@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffNeckScaleBound
@@ -69,7 +70,7 @@ theorem j6_of_recent_aSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsel : R n ≤ c n / q.neckRadius (Tno n) ^ 2 := by
     rw [div_eq_mul_inv]; exact hRρ' n
   have hρc : q.neckRadius (Tno n) ^ 2 ≤ c n / ((n : ℝ) + 1) :=
-    rhoSq_le_of_sel (q.neckRadius_pos _ (hTno0 n)) hR0 hN hsel (hRr n)
+    DifferentialGeometry.Analysis.sq_le_div_of_le_div_of_le (q.neckRadius_pos _ (hTno0 n)) hR0 hN hsel (hRr n)
   set η : ℝ := 1 / (2 * ((n : ℝ) + 1)) with hηdef
   have hηpos : 0 < η := by positivity
   have hηN : 2 * η ^ 2 * ((n : ℝ) + 1) ≤ 1 := by

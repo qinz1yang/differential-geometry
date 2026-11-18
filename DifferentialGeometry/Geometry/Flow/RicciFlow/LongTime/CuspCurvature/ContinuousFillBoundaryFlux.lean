@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillCurvatureBound
 public import DifferentialGeometry.Geometry.Curvature.FluxIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.VelocityPost
@@ -95,7 +96,7 @@ theorem PrescribedCuspMeridianTop.boundary_sub_flux_lt_pi
     have hs := hsp t₀ ht₀ (φ θ)
     have htpos : 0 < t₀ := cores.start_pos.trans_le (M.exterior.after_cores.trans ht₀)
     rw [Real.sqrt_mul htpos.le, mul_assoc] at hs
-    exact mul_le_of_scaled (Real.sqrt_nonneg _)
+    exact DifferentialGeometry.Analysis.mul_le_of_mul_lt_of_le_mul (Real.sqrt_nonneg _)
       (mul_nonneg (Real.sqrt_nonneg _) hL₂0.le) (hvel (φ θ)) hs
   have hf := abs_integral_flux_le (postMetric F.observation t₀) hUd
     (fun θ => hconf _ (hcirc θ)) hγd (hφ.of_le (by simp)) hmono hdeg htrace

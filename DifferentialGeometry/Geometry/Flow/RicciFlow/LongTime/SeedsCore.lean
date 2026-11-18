@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
 
 @[expose] public section
@@ -171,7 +172,7 @@ theorem seeds_core
       linarith only [this, hr0]
     · calc (σ * κ * r0) ^ 2 = (σ ^ 2 * κ ^ 2) * r0 ^ 2 := by ring
         _ ≤ τ₂ * r0 ^ 2 := mul_le_mul_of_nonneg_right hσκτ hr0sq.le
-    · refine le_inv_of_mul_le_one (by positivity) ?_
+    · refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one (by positivity) ?_
       have e : K * (r0 ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * r0)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         rw [show (Real.sqrt 3 * (σ * κ * r0)) ^ 2 = 3 * (σ * κ * r0) ^ 2 by
@@ -201,7 +202,7 @@ theorem seeds_core
         have e : κ ^ 2 * m * r0 ^ 2 = m * (κ * r0) ^ 2 := by ring
         linarith only [hv, e, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * (r0 ^ 2)⁻¹ ≤ ((κ * r0) ^ 2)⁻¹ := by
-        refine le_inv_of_mul_le_one hr1sq ?_
+        refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hr1sq ?_
         have e : K * (r0 ^ 2)⁻¹ * (κ * r0) ^ 2 = κ ^ 2 * K := by
           field_simp
         rw [e]
