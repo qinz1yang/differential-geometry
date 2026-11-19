@@ -118,7 +118,7 @@ theorem exists_kappaNoncollapsing_and_regionalKappa_of_localKappa_seedWindow {P 
     (localKappaLateSupply_of_envelope hacc hloc) A hA
   have hκ : 0 < min κ₁ κ' := lt_min hκ₁ hκ'
   have hW := localKappaWindow_zero_of_window_and_small_seedScale hW₁ hsmallSeed
-  refine ⟨kappaNoncollapsing_of_window_seedWindow hκ hW ind N t p r hlate htime hsmall hvol
+  refine ⟨noncollapsedCanonicalHypothesesOfWindowSeedWindow hκ hW ind N t p r hlate htime hsmall hvol
     aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hanti hseedWin, ?_⟩
   exact regionalKappa_of_seedWindow_center hκ.le hW ind t p r hlate htime hsmall hvol
     aSeed haT hclock seedTrace hanti hseedWin

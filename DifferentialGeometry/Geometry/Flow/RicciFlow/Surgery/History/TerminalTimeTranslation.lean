@@ -53,7 +53,7 @@ theorem translated_convergence {P : OrientedThreeStage.{u}}
   intro t ht x hx
   exact hb (t-c) ⟨by linarith [ht.1],by linarith [ht.2]⟩ x hx
 
-def translate_terminal_metric {P : OrientedThreeStage.{u}} {a s : ℝ}
+def translateTerminalLimitMetric {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} (L : G.TerminalLimitMetric) (c : ℝ) :
     (G.timeTranslate c).TerminalLimitMetric where
   metric := (translated_terminal_open G c).symm ▸ L.metric

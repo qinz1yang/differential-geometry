@@ -16,7 +16,7 @@ open unitInterval
 
 universe uA uB uX uY
 
-noncomputable def adjunction_prod_homotopyEquivUnder
+noncomputable def adjunctionProdHomotopyEquivUnder
     {A : Type uA} {B : Type uB} {X : Type uX} {Y : Type uY}
     [TopologicalSpace B] [TopologicalSpace X] [TopologicalSpace Y]
     (i : A → B) (psi : A → X) (y₀ : Y)
@@ -467,7 +467,7 @@ noncomputable def handleCellAdjunctionHomotopyEquivUnder (k l : ℕ) {X : Type u
       map_one_left := by
         intro x
         simp }
-  exact adjunction_prod_homotopyEquivUnder (A := CellBoundary k)
+  exact adjunctionProdHomotopyEquivUnder (A := CellBoundary k)
     (B := ClosedCell k) (X := X) (Y := ClosedCell l) (cellBoundaryInclusion k) psi
       (closedCellCenter l) κ
 

@@ -170,7 +170,7 @@ def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   equivalence := C.equivalence
   close := C.close
 
-def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+def strongNeckOfLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
     {ι : N → M} (hι : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ ι) (hinj : Function.Injective ι)
     {eps t : ℝ} {x : N} (nk : StrongNeck (S.localPullback ι hι) eps x t) :
     StrongNeck S eps (ι x) t := by
@@ -282,7 +282,7 @@ theorem SurvivorNeckPackage.full_of_model (P : H.SurvivorNeckPackage k G first h
       rw [parabolicSolution_metric, hS τ, localPullMetric_scaleMetric]
       rfl) hD
   let nk₂ := (nk₁.ofParabolic t₀ q hq ht₀D T).castTime (show parabolicTime t₀ q T = t from rfl)
-  let nk₃ : StrongNeck P.flow eps (Ξ z) t := Topology.strongNeck_ofLocalPullback hΞ hinj nk₂
+  let nk₃ : StrongNeck P.flow eps (Ξ z) t := Topology.strongNeckOfLocalPullback hΞ hinj nk₂
   exact P.full_of_strongNeck (Ξ z) hyz htk hdepth nk₃
 
 end ObservedHistory

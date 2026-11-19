@@ -38,7 +38,7 @@ def torusPlaneKleinerLott (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {
     @KleinerLottApprox (DifferentialGeometry.FlatTorus.Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
       ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ (DifferentialGeometry.FlatTorus.torPi Λ pt)
       (WithLp.toLp 2 ((0 : ℝ²), PUnit.unit)) δ := by
-  refine kleinerLottApprox_of_thin_chart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ pt)
+  refine kleinerLottApproxOfThinChart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ pt)
     (ell_base Λ pt) (fun q hq q' hq' => ?_) (by linarith) (fun u hu => ?_)
   · exact ell_dist_bounds Λ pt q q' (r := R * δ⁻¹) (by linarith)
       (by rw [dist_comm]; exact hq) (by rw [dist_comm]; exact hq')

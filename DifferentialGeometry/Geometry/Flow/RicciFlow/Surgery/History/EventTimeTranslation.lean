@@ -57,7 +57,7 @@ def translate_retained_event {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     capped := E.capped
     transition := E.transition
     incoming := E.incoming.timeTranslate c
-    terminal := translate_terminal_metric E.terminal c
+    terminal := translateTerminalLimitMetric E.terminal c
     outputMetric := E.outputMetric
     oldTerminal := Classical.choose data
     oldTerminal_eq := (Classical.choose_spec data).1

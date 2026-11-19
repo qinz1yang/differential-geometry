@@ -55,7 +55,7 @@ theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ
     ring
   · exact (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
         (translated_terminal_open (E.incoming.timeTranslate a) c).symm
-        (translate_terminal_metric E.terminal a).metric).trans
+        (translateTerminalLimitMetric E.terminal a).metric).trans
       ((eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
           (translated_terminal_open E.incoming a).symm E.terminal.metric).trans
         (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)

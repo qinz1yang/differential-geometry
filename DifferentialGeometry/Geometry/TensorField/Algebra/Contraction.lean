@@ -715,7 +715,7 @@ theorem contMDiffAt_clm_apply₂
     ContMDiffAt I 𝓘(𝕜, C) n (fun y => L (f y) (g y)) x :=
   ((contMDiffAt_const (c := L)).clm_apply hf).clm_apply hg
 
-noncomputable def model_tensorWithCovector_bilinear (r : ℕ) :
+noncomputable def modelTensorWithCovectorBilinear (r : ℕ) :
     Tensor0SModel 1 𝕜 E →L[𝕜] (Tensor0SModel r 𝕜 E →L[𝕜] Tensor0SModel (r + 1) 𝕜 E) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun a => modelTensorWithCovector r a
@@ -908,7 +908,7 @@ noncomputable def contractContravariantField (r s : ℕ)
       Tensor0SModel 1 𝕜 E →L[𝕜] (TensorRSModel (r + 1) s 𝕜 E →L[𝕜] TensorRSModel r s 𝕜 E) :=
     (ContinuousLinearMap.compL 𝕜
       (Tensor0SModel r 𝕜 E) (Tensor0SModel (r + 1) 𝕜 E) (Tensor0SModel s 𝕜 E)).flip.comp
-      (model_tensorWithCovector_bilinear r)
+      (modelTensorWithCovectorBilinear r)
   have h_combine :
       ContMDiffAt I 𝓘(𝕜, TensorRSModel r s 𝕜 E) n
         (fun x => biop_ctr

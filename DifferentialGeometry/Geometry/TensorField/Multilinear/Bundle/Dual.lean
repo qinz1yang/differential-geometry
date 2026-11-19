@@ -350,7 +350,7 @@ theorem dualBundleFiber_type_eq (r : ℕ) (x : B) :
   congr 1
   exact topology_eq (𝕜 := 𝕜) (F := F) (E := E) _ x
 
-def dualBundleFiber_normedInstances (r : ℕ) (x : B) :
+def dualBundleFiberNormedInstances (r : ℕ) (x : B) :
     Σ' (ng : NormedAddCommGroup
           (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜)),
       @NormedSpace 𝕜
@@ -360,11 +360,11 @@ def dualBundleFiber_normedInstances (r : ℕ) (x : B) :
 
 instance dualBundleFiberInstNormedAddCommGroup (r : ℕ) (x : B) :
     NormedAddCommGroup (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) :=
-  (dualBundleFiber_normedInstances (𝕜 := 𝕜) (F := F) (E := E) r x).1
+  (dualBundleFiberNormedInstances (𝕜 := 𝕜) (F := F) (E := E) r x).1
 
 instance dualBundleFiberInstNormedSpace (r : ℕ) (x : B) :
     NormedSpace 𝕜 (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) :=
-  (dualBundleFiber_normedInstances (𝕜 := 𝕜) (F := F) (E := E) r x).2
+  (dualBundleFiberNormedInstances (𝕜 := 𝕜) (F := F) (E := E) r x).2
 
 def dualBundleContinuousLinearEquivAt (r : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) ≃L[𝕜]

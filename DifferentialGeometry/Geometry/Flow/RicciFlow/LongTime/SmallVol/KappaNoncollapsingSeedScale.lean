@@ -115,7 +115,7 @@ theorem tracedKappa_of_window_seedScale {P : OrientedThreeStage.{u}} {g : P.Metr
   exact hK (ind n) (t n) (p n) (r n) hl (htime n) (hsmall n) (hvol n) hns (aSeed n) (haT n)
     (hclock n) (seedTrace n) v hav hvt hvwin _ hxball r'' hr''.le (by linarith) hpc
 
-def kappaNoncollapsing_of_window_seedScale {P : OrientedThreeStage.{u}} {g : P.Metric}
+def noncollapsedCanonicalHypothesesOfWindowSeedScale {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 < κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -263,7 +263,7 @@ theorem nonempty_kappaNoncollapsing_of_localKappa_seedScale {P : OrientedThreeSt
     Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
     (localKappaLateSupply_of_envelope hacc hloc) A hA
-  exact ⟨kappaNoncollapsing_of_window_seedScale (lt_min hκ₁ hκ')
+  exact ⟨noncollapsedCanonicalHypothesesOfWindowSeedScale (lt_min hκ₁ hκ')
     (localKappaWindow_zero_of_window_and_small_seedScale hW₁ hsmallSeed) ind N t p r hlate
     htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hanti hpos
     hnrDoubling hRle⟩

@@ -27,7 +27,7 @@ def hyperbolicOrThin_nonnegative {M : ConnectedClosedOrientedManifold.{u} 3}
     (hnn : SectionalBoundedBelow (metric i) 0) : HyperbolicOrThin D metric thin K w i :=
   .nonnegative hnot hclosed hnn
 
-def hyperbolicOrThin_of_closed_dichotomy {M : ConnectedClosedOrientedManifold.{u} 3}
+def hyperbolicOrThinOfClosedDichotomy {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
       SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)

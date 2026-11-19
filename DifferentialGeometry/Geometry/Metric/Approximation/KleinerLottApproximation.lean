@@ -284,7 +284,7 @@ theorem prod_punit_dist {A : Type*} [NormedAddCommGroup A] (a b : WithLp 2 (A ×
   have h2 : dist a b ^ 2 = ‖a.fst - b.fst‖ ^ 2 := by rw [h]; ring
   exact (sq_eq_sq₀ dist_nonneg (norm_nonneg _)).mp h2
 
-noncomputable def kleinerLottApprox_of_thin_chart {X : Type*} [m : MetricSpace X] {A : Type*}
+noncomputable def kleinerLottApproxOfThinChart {X : Type*} [m : MetricSpace X] {A : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A] {p : X} {R δ D : ℝ} (hR : 0 < R) (hδ : 0 < δ)
     (hδ1 : δ < 1) (ell : X → A) (hp : ell p = 0)
     (hdist : ∀ q ∈ ball p (R * δ⁻¹), ∀ q' ∈ ball p (R * δ⁻¹),

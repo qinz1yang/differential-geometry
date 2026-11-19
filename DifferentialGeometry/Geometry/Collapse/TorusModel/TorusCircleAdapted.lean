@@ -37,7 +37,7 @@ def torusPlaneKleinerLottAtPoint (Λ : DifferentialGeometry.FlatTorus.LatticePer
   have hbase : ell Λ (torLift Λ j) j = 0 := by
     have h := ell_base Λ (torLift Λ j)
     rwa [torPi_torLift] at h
-  refine kleinerLottApprox_of_thin_chart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ (torLift Λ j))
+  refine kleinerLottApproxOfThinChart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ (torLift Λ j))
     hbase (fun q hq q' hq' => ?_) (by linarith) (fun u hu => ?_)
   · refine ell_dist_bounds Λ (torLift Λ j) q q' (r := R * δ⁻¹) (by linarith) ?_ ?_
     · rw [torPi_torLift, dist_comm]; exact hq

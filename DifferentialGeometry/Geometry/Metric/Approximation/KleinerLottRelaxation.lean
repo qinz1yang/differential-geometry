@@ -48,7 +48,7 @@ def KleinerLottApprox.relax (f : KleinerLottApprox p q δ) (hβ : 2 * δ ≤ β)
     have hmem : f.toFun x ∈ f.toFun '' Metric.ball p β⁻¹ := ⟨x, hxball, rfl⟩
     exact (Metric.infDist_le_dist_of_mem hmem).trans (by linarith)
 
-def KleinerLottApprox.relax_three (f : KleinerLottApprox p q δ) (hβ : 3 * δ ≤ β)
+def KleinerLottApprox.relaxOfThreeMulLe (f : KleinerLottApprox p q δ) (hβ : 3 * δ ≤ β)
     (hβ1 : β < 1) : KleinerLottApprox p q β :=
   f.relax (by linarith [f.error_pos]) hβ1
 
@@ -66,7 +66,7 @@ theorem HasEuclideanSplitting.relax (h : HasEuclideanSplitting.{u, v} p k δ)
 theorem HasEuclideanSplitting.relax_three (h : HasEuclideanSplitting.{u, v} p k δ)
     (hβ : 3 * δ ≤ β) (hβ1 : β < 1) : HasEuclideanSplitting.{u, v} p k β := by
   obtain ⟨Y, mY, q, ⟨f⟩⟩ := h
-  exact ⟨Y, mY, q, ⟨f.relax_three hβ hβ1⟩⟩
+  exact ⟨Y, mY, q, ⟨f.relaxOfThreeMulLe hβ hβ1⟩⟩
 
 end Splitting
 

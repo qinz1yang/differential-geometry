@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def kappaNoncollapsing_of_window_seedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
+def noncollapsedCanonicalHypothesesOfWindowSeedWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {nr : ℝ → ℝ} {A κ : ℝ} (hκ : 0 < κ)
     (hW : ∃ T : ℝ, 0 < T ∧
       ∀ n, let H := (F.tower.history n).toHistory;
@@ -160,7 +160,7 @@ theorem nonempty_kappaNoncollapsing_of_localKappa_seedWindow {P : OrientedThreeS
     Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
     (localKappaLateSupply_of_envelope hacc hloc) A hA
-  exact ⟨kappaNoncollapsing_of_window_seedWindow (lt_min hκ₁ hκ')
+  exact ⟨noncollapsedCanonicalHypothesesOfWindowSeedWindow (lt_min hκ₁ hκ')
     (localKappaWindow_zero_of_window_and_small_seedScale hW₁ hsmallSeed) ind N t p r hlate
     htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist hanti hseedWin⟩
 

@@ -129,7 +129,7 @@ theorem nonempty_kappaNoncollapsing_of_retention_fwd {P : OrientedThreeStage.{u}
   obtain ⟨κ₁, hκ₁, hW₁⟩ := localKappaWindow_of_late
     (localKappaLateSupply_of_envelope
       (largerBallAccuracySupply_diagonal N.params N.delta_antitone) hloc) A hA
-  exact ⟨kappaNoncollapsing_of_window_seedWindow (nr := fun w => N.params.neckRadius (4 * w / 3))
+  exact ⟨noncollapsedCanonicalHypothesesOfWindowSeedWindow (nr := fun w => N.params.neckRadius (4 * w / 3))
     (lt_min hκ₁ hκ') (localKappaWindow_zero_of_window_and_smallFwd hW₁ hsmallSeed) ind
     (N.comp ind) t p r hlate htime hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin
     hdist (DifferentialGeometry.Analysis.Order.antitoneOn_dilate N.radius_antitone)

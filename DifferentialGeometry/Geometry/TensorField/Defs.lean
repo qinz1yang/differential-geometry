@@ -706,7 +706,7 @@ private theorem tensorRSSpace_type_eq (r s : ℕ) (x : M) :
   unfold TensorRSSpace Tensor0SSpace Bundle.continuousMultilinearMap
   congr 1 <;> exact tensor0SSpace_topology_eq (I := I) _ x
 
-def tensorRSSpace_toModelAddHom (r s : ℕ) (x : M) :
+def tensorRSSpaceToModelAddHom (r s : ℕ) (x : M) :
     TensorRSSpace r s I x →+ TensorRSModel r s 𝕜 E :=
   { toFun := fun T => tensorRSSpaceContinuousLinearEquiv (I := I) r s x T
     map_zero' := map_zero (tensorRSSpaceContinuousLinearEquiv (I := I) r s x)
@@ -715,7 +715,7 @@ def tensorRSSpace_toModelAddHom (r s : ℕ) (x : M) :
 noncomputable instance tensorRSSpaceNormedAddCommGroup (r s : ℕ) (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   NormedAddCommGroup.induced (TensorRSSpace r s I x) (TensorRSModel r s 𝕜 E)
-    (tensorRSSpace_toModelAddHom (I := I) r s x)
+    (tensorRSSpaceToModelAddHom (I := I) r s x)
     (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).injective
 
 noncomputable instance tensorRSSpaceNormedSpace (r s : ℕ) (x : M) :
