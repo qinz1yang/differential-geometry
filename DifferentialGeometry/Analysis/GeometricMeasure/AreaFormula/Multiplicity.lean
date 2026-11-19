@@ -64,7 +64,7 @@ theorem weightedFiberSum_eq_of_injective {E F : Type*}
 theorem weighted_linear_area_formula_fiber_sum
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E]
+    [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace F] [BorelSpace F]
     (L : E →ₗ[ℝ] F) (hL : Injective L) {A : Set E} (hA : MeasurableSet A)
     (w : E → ℝ≥0∞) :

@@ -53,7 +53,7 @@ theorem isInteriorPoint_of_mem_target {E E' H H' M N : Type*} [NormedAddCommGrou
     [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
     [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [IsManifold I ∞ M] [IsManifold J ∞ N] [BoundarylessManifold I M]
+    [BoundarylessManifold I M]
     (c : PartialDiffeomorph I J M N ∞) {b : N} (hb : b ∈ c.target) : J.IsInteriorPoint b := by
   have hs : c.symm b ∈ c.source := c.toPartialEquiv.map_target hb
   have h := ((PartialDiffeomorph.isLocalDiffeomorphAt (I := I) (J := J) (n := ∞) c hs

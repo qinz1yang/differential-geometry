@@ -35,7 +35,7 @@ local notation "Rn" n:max => EuclideanSpace ℝ (Fin n)
 noncomputable section
 
 private noncomputable def tangentSpaceT {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (M : Set E) (y : E) : Submodule ℝ E :=
+    (M : Set E) (y : E) : Submodule ℝ E :=
   Submodule.span ℝ {v : E | ∃ γ : ℝ → E, ContDiffOn ℝ 1 γ (Ioo (-1) 1) ∧
     MapsTo γ (Ioo (-1) 1) M ∧ γ 0 = y ∧ HasDerivAt γ v 0}
 
@@ -65,7 +65,7 @@ private noncomputable def meanCurvatureT {E : Type*} [NormedAddCommGroup E] [Inn
   ∑ i, secondFundamentalFormT M y (tangentFrameT M y i) (tangentFrameT M y i)
 
 private theorem tangentSpace_of_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] {M : Set E} {y : E} (hy : y ∈ M) :
+    {M : Set E} {y : E} (hy : y ∈ M) :
     tangentSpaceT M y =
       _root_.DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.tangentSpace M y hy := rfl
 

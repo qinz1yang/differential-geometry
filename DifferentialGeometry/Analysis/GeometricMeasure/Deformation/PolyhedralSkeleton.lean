@@ -2446,11 +2446,11 @@ private theorem skp_eps_tendsto : Tendsto (fun i : ℕ => 1 / ((i : ℝ) + 2)) a
   congr 1
   ring
 
-private theorem skp_lam_tendsto : ∀ {n : ℕ} {X : Type} [MeasurableSpace X] (ρ : Measure X) [IsFiniteMeasure ρ] (π : X → EuclideanSpace ℝ (Fin n)) (_ : Measurable π) (_ : ∀ᵐ x ∂ρ, π x ∈ {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1}) (w : X → ℝ) (_ : Integrable w ρ) (G : ℕ → EuclideanSpace ℝ (Fin n) → ℝ) (G' : EuclideanSpace ℝ (Fin n) → ℝ) (_ : ∀ i, Continuous (G i)) (C : ℝ) (_ : ∀ i u, u ∈ {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1} → |G i u| ≤ C) (_ : ∀ u ∈ {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1},
+private theorem skp_lam_tendsto : ∀ {n : ℕ} {X : Type} [MeasurableSpace X] (ρ : Measure X) (π : X → EuclideanSpace ℝ (Fin n)) (_ : Measurable π) (_ : ∀ᵐ x ∂ρ, π x ∈ {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1}) (w : X → ℝ) (_ : Integrable w ρ) (G : ℕ → EuclideanSpace ℝ (Fin n) → ℝ) (G' : EuclideanSpace ℝ (Fin n) → ℝ) (_ : ∀ i, Continuous (G i)) (C : ℝ) (_ : ∀ i u, u ∈ {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1} → |G i u| ≤ C) (_ : ∀ u ∈ {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1},
       Tendsto (fun i => G i u) atTop (𝓝 (G' u))), Tendsto (fun i => ∫ x, G i (π x) * w x ∂ρ) atTop (𝓝 (∫ x, G' (π x) * w x ∂ρ)) ∧
     Tendsto (fun i => ∫ u in {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1}, G i u) atTop
       (𝓝 (∫ u in {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1}, G' u)) := by
-  intro n X _ ρ _ π hπ hπc w hw G G' hGc C hC hlim
+  intro n X _ ρ π hπ hπc w hw G G' hGc C hC hlim
   have hIc : Integrable (fun _ : EuclideanSpace ℝ (Fin n) => C)
       (volume.restrict {u : EuclideanSpace ℝ (Fin n) | ∀ j, 0 < u j ∧ u j < 1}) :=
     (integrable_const_iff (c := C)).2 (Or.inr (skp_cube_finite n))
@@ -4589,7 +4589,7 @@ private theorem skp_int_values : ∀ {N m : ℕ} (Q : CurrentOn (univ : Set (Euc
   · rw [Set.indicator_of_notMem huM]
     exact ⟨0, by simp⟩
 
-private theorem skp_int_round : ∀ {N m : ℕ} (Q : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin N))) (m + 1)) (_ : Q.boundary.mass < ∞) (μ : Measure (EuclideanSpace ℝ (Fin N))) [IsFiniteMeasure μ] (v : EuclideanSpace ℝ (Fin N) → NVector (EuclideanSpace ℝ (Fin N)) (m + 1)) (_ : IsMeasureRepresentation Q μ v) (_ : μ Q.supportᶜ = 0) (_ : ∀ A : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet A → ∃ Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin N))) (m + 1),
+private theorem skp_int_round : ∀ {N m : ℕ} (Q : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin N))) (m + 1)) (_ : Q.boundary.mass < ∞) (μ : Measure (EuclideanSpace ℝ (Fin N))) (v : EuclideanSpace ℝ (Fin N) → NVector (EuclideanSpace ℝ (Fin N)) (m + 1)) (_ : IsMeasureRepresentation Q μ v) (_ : μ Q.supportᶜ = 0) (_ : ∀ A : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet A → ∃ Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin N))) (m + 1),
       (∀ ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin N))) (m + 1),
         Y ω = ∫ x in A, v x ((ω : EuclideanForm (EuclideanSpace ℝ (Fin N)) (m + 1)) x) ∂μ) ∧
       (∀ W : Set (EuclideanSpace ℝ (Fin N)), IsOpen W → Y.massOn W = μ (W ∩ A)) ∧
@@ -4600,7 +4600,7 @@ private theorem skp_int_round : ∀ {N m : ℕ} (Q : CurrentOn (univ : Set (Eucl
       |∫ x in skpOFace F, g (skpProj F x) *
           v x (wedgeCovectors (m + 1) (fun j => EuclideanSpace.proj (F.2 j))) ∂μ -
         b * ∫ u in {u : EuclideanSpace ℝ (Fin (m + 1)) | ∀ j, 0 < u j ∧ u j < 1}, g u| ≤ K * B), |b - round b| ≤ K := by
-  intro N m Q hbQ μ _ v hrep hμS hres hQs hL hdx hint F b K hK hPF
+  intro N m Q hbQ μ v hrep hμS hres hQs hL hdx hint F b K hK hPF
   classical
   obtain ⟨M, θ, ξ, hT, hθ, hQω⟩ := hint
   set cube := {u : EuclideanSpace ℝ (Fin (m + 1)) | ∀ j, 0 < u j ∧ u j < 1} with hcube

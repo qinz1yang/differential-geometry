@@ -18,7 +18,7 @@ open DifferentialGeometry.Analysis.InnerProductSpace
 private theorem hasDerivAt_integral_of_contDiffAt_on_compact
     {E α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace α] [T2Space α] [MeasurableSpace α]
-    [OpensMeasurableSpace α] [SecondCountableTopology α]
+    [OpensMeasurableSpace α]
     (μ : Measure α) (C : Set α) (hC : IsCompact C) (hμ : μ C ≠ ∞)
     (e : α → E) (he : Continuous e) (g : ℝ × E → ℝ)
     (hg : ∀ z ∈ C, ContDiffAt ℝ 1 g (0, e z)) :

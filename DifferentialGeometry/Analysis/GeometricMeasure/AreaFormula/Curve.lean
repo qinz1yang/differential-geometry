@@ -15,8 +15,7 @@ open MeasureTheory Set
 namespace DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
 private theorem normDet_real_domain
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] (L : ℝ →ₗ[ℝ] F) :
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (L : ℝ →ₗ[ℝ] F) :
     L.normDet = ‖L 1‖ := by
   have hsquare : L.normDet ^ 2 = ‖L 1‖ ^ 2 := by
     calc

@@ -554,7 +554,7 @@ theorem IsRectifiableTriple.inter_open :
     (Filter.Eventually.of_forall (fun _ => rfl)) rfl _ htan, hξ⟩
 
 private theorem compactL1DualField_represents_test {X : Type*} [TopologicalSpace X] [T2Space X]
-    [LocallyCompactSpace X] [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [μ.Regular]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [μ.Regular]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (T : Lp H 1 μ →L[ℝ] ℝ) (hT : ‖T‖ ≤ 1) (f : CompactlySupportedContinuousMap X H) :
     T (compactlySupportedToL1 μ f) =

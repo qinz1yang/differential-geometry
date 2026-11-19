@@ -58,7 +58,7 @@ private theorem norm_sub_radialTruncation_le (u v : E) (hu : ‖u‖ ≤ 1) :
 theorem measureReal_univ_le_of_unit_polar_tests
     {X : Type*} [TopologicalSpace X] [NormalSpace X] [R1Space X]
     [WeaklyLocallyCompactSpace X] [MeasurableSpace X] [BorelSpace X]
-    [FiniteDimensional ℝ E] [SecondCountableTopology X]
+    [SecondCountableTopology X]
     (μ : Measure X) [IsFiniteMeasure μ] [μ.Regular]
     (ν : X → E) (hν : AEStronglyMeasurable ν μ)
     (hunit : ∀ᵐ x ∂μ, ‖ν x‖ = 1) (C : ℝ)

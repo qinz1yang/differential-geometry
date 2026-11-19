@@ -20,14 +20,14 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 local notation "Rn" n:max => EuclideanSpace ℝ (Fin n)
 
 def IsAdmissibleDeformation {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (r : ℕ∞) (U K : Set E) (φ : ℝ → E → E) : Prop :=
+    (r : ℕ∞) (U K : Set E) (φ : ℝ → E → E) : Prop :=
   IsOpen U ∧ IsCompact K ∧ K ⊆ U ∧
     ContDiffOn ℝ (r : WithTop ℕ∞) (fun p : ℝ × E ↦ φ p.1 p.2) (Ioo (-1) 1 ×ˢ U) ∧
     (∀ x ∈ U, φ 0 x = x) ∧ (∀ t ∈ Ioo (-1 : ℝ) 1, ∀ x, x ∉ K → φ t x = x) ∧
     ∀ t ∈ Ioo (-1 : ℝ) 1, BijOn (φ t) U U ∧ ∀ x ∈ U, Function.Bijective (fderiv ℝ (φ t) x)
 
-noncomputable def deformedArea {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+noncomputable def deformedArea {E : Type*} [NormedAddCommGroup E]
+    [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (M K : Set E) (φ : ℝ → E → E) (t : ℝ) : ℝ≥0∞ :=
   μHE[n] (φ t '' (M ∩ K))
 private noncomputable def areaJacobianT {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -45,13 +45,13 @@ private theorem areaJacobianT_eq_normDet {E F : Type*} [NormedAddCommGroup E] [I
   exact Real.sqrt_sq L.toLinearMap.normDet_nonneg
 
 private noncomputable def tangentSpaceOn {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (M : Set E) (y : E) : Submodule ℝ E :=
+    (M : Set E) (y : E) : Submodule ℝ E :=
   by
   classical
   exact if h : y ∈ M then tangentSpace M y h else ⊥
 
 private theorem tangentSpaceOn_of_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] {M : Set E} {y : E} (hy : y ∈ M) :
+    {M : Set E} {y : E} (hy : y ∈ M) :
     tangentSpaceOn M y = tangentSpace M y hy := by
   simp [tangentSpaceOn, hy]
 

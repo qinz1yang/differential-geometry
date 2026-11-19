@@ -14,12 +14,12 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 local notation "Rn" n:max => EuclideanSpace ℝ (Fin n)
 
 private noncomputable def tangentSpaceOn {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (M : Set E) (y : E) : Submodule ℝ E :=
+    (M : Set E) (y : E) : Submodule ℝ E :=
   Submodule.span ℝ {v : E | ∃ γ : ℝ → E, ContDiffOn ℝ 1 γ (Ioo (-1) 1) ∧
     MapsTo γ (Ioo (-1) 1) M ∧ γ 0 = y ∧ HasDerivAt γ v 0}
 
 private theorem tangentSpaceOn_of_mem {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] {M : Set E} {y : E} (hy : y ∈ M) :
+    {M : Set E} {y : E} (hy : y ∈ M) :
     tangentSpaceOn M y = tangentSpace M y hy := rfl
 
 private noncomputable def tangentProjectionOn {E : Type*} [NormedAddCommGroup E]
@@ -155,7 +155,7 @@ private theorem integral_secondVariationIntegrand_subtype {n N : ℕ} {M : Set (
     integral_subtype_comap hM (f := fun z ↦ secondVariationIntegrandOn M φ z)]
 
 def IsStationaryIn {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (M U : Set E) : Prop :=
   (∀ K, IsCompact K → K ⊆ U → μHE[n] (M ∩ K) < ⊤) ∧
     ∀ (K : Set E) (φ : ℝ → E → E), IsAdmissibleDeformation 2 U K φ →
