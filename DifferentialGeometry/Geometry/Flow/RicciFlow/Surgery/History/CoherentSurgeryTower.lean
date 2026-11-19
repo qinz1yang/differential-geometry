@@ -34,18 +34,18 @@ theorem integer_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     general_controlled_history_extension P g L.history L.initial L.control ((n+1 : ℕ) : ℝ) ht
   exact ⟨⟨J,A,hj,hc⟩,ha⟩
 
-def integer_next {P : OrientedThreeStage.{u}} {g : P.Metric}
+def nextIntegerHistory {P : OrientedThreeStage.{u}} {g : P.Metric}
     {n : ℕ} (L : IntegerHistory P g n) : IntegerHistory P g (n+1) :=
   Classical.choose (integer_extension L)
 
-theorem integer_next_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {n : ℕ} (L : IntegerHistory P g n) : L.initial.IsPrefixOf (integer_next L).initial :=
+theorem nextIntegerHistory_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {n : ℕ} (L : IntegerHistory P g n) : L.initial.IsPrefixOf (nextIntegerHistory L).initial :=
   Classical.choose_spec (integer_extension L)
 
 def integer_chain (P : OrientedThreeStage.{u}) (g : P.Metric) :
     (n : ℕ) → IntegerHistory P g n
   | 0 => integer_start P g
-  | n+1 => integer_next (integer_chain P g n)
+  | n+1 => nextIntegerHistory (integer_chain P g n)
 
 def general_retained_core_tower (P : OrientedThreeStage.{u}) (g : P.Metric) :
     RetainedCoreObservationTower P g where
@@ -53,9 +53,9 @@ def general_retained_core_tower (P : OrientedThreeStage.{u}) (g : P.Metric) :
   horizon_eq := fun n => (integer_chain P g n).horizon_eq
   initial := fun n => (integer_chain P g n).initial
   successor := fun n => by
-    have hp := (integer_next_prefix (integer_chain P g n)).1.presentation
+    have hp := (nextIntegerHistory_prefix (integer_chain P g n)).1.presentation
     simpa only [integer_chain, (integer_chain P g n).horizon_eq] using hp
-  initial_successor := fun n => (integer_next_prefix (integer_chain P g n)).2.symm
+  initial_successor := fun n => (nextIntegerHistory_prefix (integer_chain P g n)).2.symm
 
 theorem general_retained_core_tower_control (P : OrientedThreeStage.{u}) (g : P.Metric)
     (n : ℕ) : HistoryEventControl ((general_retained_core_tower P g).history n) :=

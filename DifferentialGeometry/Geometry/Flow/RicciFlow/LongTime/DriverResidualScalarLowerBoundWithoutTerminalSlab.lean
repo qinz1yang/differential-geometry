@@ -25,7 +25,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-def DrvResE3_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def DriverResidualScalarLowerBoundWithoutTerminalSlab {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -150,8 +150,8 @@ theorem drvRes3_of_drvRes2_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F :
     DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ)
-    (h : DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE3_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
+    (h : DriverResidualScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    DriverResidualScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -189,7 +189,7 @@ theorem hDrvJ_of_drvRes3_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (hres : DrvResE3_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (hres : DriverResidualScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -497,7 +497,7 @@ theorem hDext_of_drvRes3_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (hres : DrvResE3_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (hres : DriverResidualScalarLowerBoundWithoutTerminalSlab F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)

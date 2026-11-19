@@ -30,7 +30,7 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {T : SphericalTubeSystem Q.toClosedOrientedManifold} {N : ClosedOrientedManifold.{u} 3}
   {K : SphericalCapping Q.toClosedOrientedManifold N T} {a : T.Index}
 
-def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
+def sideDataOfCollarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) : σ.SideData SD K a δ₂ := by
   let k := δ₂ / G.δ_star
   have hk : 0 < k := G.ratio_pos hδ₂
@@ -95,16 +95,16 @@ def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     obtain ⟨hq, hq'⟩ := G.boundary_of_eq (P q) (P q') heq
     exact ⟨hboundary q hq, hboundary q' hq'⟩
 
-theorem sideData_of_collarGerm_port (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
+theorem sideDataOfCollarGerm_port (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) :
-    (sideData_of_collarGerm G hδ₂ hbound).port = G.port := rfl
+    (sideDataOfCollarGerm G hδ₂ hbound).port = G.port := rfl
 
-theorem sideData_of_collarGerm_holonomy (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
+theorem sideDataOfCollarGerm_holonomy (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) :
-    (sideData_of_collarGerm G hδ₂ hbound).holonomy = G.holonomy := rfl
+    (sideDataOfCollarGerm G hδ₂ hbound).holonomy = G.holonomy := rfl
 
 theorem exists_sideData_of_collarGerm (G : σ.SideDataGerm SD K a) :
     ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (σ.SideData SD K a δ₂) :=
-  ⟨G.bound, G.bound_pos, fun δ₂ hδ₂ hbound => ⟨sideData_of_collarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
+  ⟨G.bound, G.bound_pos, fun δ₂ hδ₂ hbound => ⟨sideDataOfCollarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

@@ -57,7 +57,7 @@ private theorem s16d_localPull_heq {P P' Q Q' : OrientedThreeStage.{u}} (hP : P'
   subst this
   rfl
 
-theorem s16d_castSlab_metric_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
+theorem castIncomingSlab_metric_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
     (ha : a = a') (G : P.IncomingSlab a s) (τ : ℝ) :
     HEq ((s16d_castSlab hP ha G).flow.base.metric τ) (G.flow.base.metric τ) := by
   subst hP
@@ -72,7 +72,7 @@ def backwardPointTraceOfPointEq {H : ObservedHistory.{u}} {first last : Fin (H.e
   endpoint_eq := B.endpoint_eq.trans h
   crossing := B.crossing
 
-def s16d_strongNeck_shift {P : OrientedThreeStage.{u}} {O : Opens P.Carrier}
+def strongNeckTimeTranslate {P : OrientedThreeStage.{u}} {O : Opens P.Carrier}
     {D D' : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := O) D}
     {S' : SolutionOn (I := ThreeModel) (M := O) D'} {eps t c : ℝ} {x : O}
     (nk : StrongNeck S eps x t) (hmet : ∀ τ, S'.base.metric τ = S.base.metric (τ + -c))
@@ -157,7 +157,7 @@ theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens
     · ext τ
       change τ + -c ∈ Ioo f s ↔ τ ∈ Ioo (f + c) (s + c)
       constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
-  · refine ⟨s16d_strongNeck_shift nk (fun _ => rfl) fun τ hτ => ?_⟩
+  · refine ⟨strongNeckTimeTranslate nk (fun _ => rfl) fun τ hτ => ?_⟩
     have h := nk.time_domain hτ
     change f ≤ τ ∧ τ < s at h
     change f + c ≤ τ + c ∧ τ + c < s + c
@@ -272,7 +272,7 @@ theorem stronglyCanonicalAtFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
   obtain ⟨W, hW, himp⟩ := h
   have hmet : HEq (G.flow.base.metric t) ((A.s16d_slab k G).flow.base.metric (t + c)) :=
     (heq_of_eq (G.timeTranslate_metric_add c t)).symm.trans
-      (s16d_castSlab_metric_heq _ _ (G.timeTranslate c) (t + c)).symm
+      (castIncomingSlab_metric_heq _ _ (G.timeTranslate c) (t + c)).symm
   obtain ⟨W', hW', hrefl⟩ := s16d_witness_transport (A.stageIndex_stage k).symm hmet
     (s16d_castPoint_heq _ y).symm W hW
   refine ⟨W', hW', fun ⟨n', hn'⟩ => ?_⟩
@@ -290,7 +290,7 @@ theorem incomingAgree_affine
   have e := A.stageIndex_time k
   have hm := A.stageMetric_shift_heq hfinal k (τ - c)
   rw [sub_add_cancel] at hm
-  refine eq_of_heq ((s16d_castSlab_metric_heq _ _ (G.timeTranslate c) τ).trans ?_)
+  refine eq_of_heq ((castIncomingSlab_metric_heq _ _ (G.timeTranslate c) τ).trans ?_)
   rw [G.timeTranslate_metric, hagree (τ - c) ⟨by linarith [hτ.1], by linarith [hτ.2]⟩]
   exact hm.symm
 

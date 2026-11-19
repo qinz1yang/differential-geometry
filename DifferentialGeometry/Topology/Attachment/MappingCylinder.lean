@@ -465,13 +465,13 @@ def middleQuotientHomeomorph (i : B → K) (j : B → L) :
       ⟨isQuotientMap_middleQuotientMap i j,
         injective_middleQuotientMap i j⟩)
 
-def middle_homeomorph (i : B → K) (j : B → L) :
+def middleHomeomorph (i : B → K) (j : B → L) :
     Middle (B := B) ≃ₜ ↑(leftPiece i j ∩ rightPiece i j) :=
   (middlePrequotientHomeomorph i j).trans (middleQuotientHomeomorph i j)
 
 @[simp]
-theorem middle_homeomorph_apply_coe (i : B → K) (j : B → L) (p : Middle (B := B)) :
-    ↑(middle_homeomorph i j p) = middleMap i j p :=
+theorem middleHomeomorph_apply_coe (i : B → K) (j : B → L) (p : Middle (B := B)) :
+    ↑(middleHomeomorph i j p) = middleMap i j p :=
   rfl
 
 end DoubleMappingCylinder
@@ -944,7 +944,7 @@ theorem leftPush_one (i : B → K) (hi : Continuous i) (j : B → L) (b0 : B)
   rw [leftPush, leftPushAt_quotientMap, leftPushRaw_one,
     leftRawRetraction_quotientMap]
 
-noncomputable def left_homotopy_equiv_of_basepoint (i : B → K) (hi : Continuous i) (j : B → L)
+noncomputable def leftHomotopyEquivOfBasepoint (i : B → K) (hi : Continuous i) (j : B → L)
     (b0 : B) :
     K ≃ₕ ↑(leftPiece i j) where
   toFun := leftCoverInclusion i j
@@ -964,10 +964,10 @@ noncomputable def left_homotopy_equiv_of_basepoint (i : B → K) (hi : Continuou
     }
     exact ⟨H.symm⟩
 
-noncomputable def left_homotopy_equiv (i : B → K) (hi : Continuous i) (j : B → L)
+noncomputable def leftHomotopyEquiv (i : B → K) (hi : Continuous i) (j : B → L)
     [Nonempty B] :
     K ≃ₕ {z : DoubleMappingCylinder i j // z ∈ leftPiece i j} :=
-  left_homotopy_equiv_of_basepoint i hi j (Classical.choice inferInstance)
+  leftHomotopyEquivOfBasepoint i hi j (Classical.choice inferInstance)
 
 end DoubleMappingCylinder
 

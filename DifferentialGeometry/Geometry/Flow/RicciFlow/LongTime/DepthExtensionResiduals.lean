@@ -425,7 +425,7 @@ theorem hfinTel_of_E2_Cg
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (h : DriverResidualScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
@@ -444,7 +444,7 @@ theorem not_driverResidualEstimateWithAgeAndCurvatureLowerBound_of_not_last_even
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hbad : ¬ DrvHfinE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
+    ¬ DriverResidualScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
   fun h => hbad (hfinTel_of_E2_Cg h)
 
 theorem qslabTel_of_E2_Cg
@@ -452,7 +452,7 @@ theorem qslabTel_of_E2_Cg
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (h : DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    (h : DriverResidualScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
     DrvQSlabE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
@@ -470,7 +470,7 @@ theorem not_driverResidualEstimateWithAgeAndCurvatureLowerBound_of_not_eventSlab
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q}
     {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0} {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hbad : ¬ DrvQSlabE F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
-    ¬ DrvResE2_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
+    ¬ DriverResidualScalarLowerBound F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ :=
   fun h => hbad (qslabTel_of_E2_Cg h)
 
 theorem last_event_lt_horizon_of_timeDerivativeDriverResidualEstimateWithAgeAndCurvatureLowerBound

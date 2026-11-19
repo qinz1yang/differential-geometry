@@ -66,7 +66,7 @@ def transportInteriorGeometry {C : CompactCarrier.{u}} {D : CompactCarrier.{v}}
   exact interiorGeometryOfDiffeomorph g C U
     (e.trans (Manifold.interiorAtlasDiffeomorph D.model ∞))
 
-def geometricDecomposition_of_blockGeometry {Q : ConnectedClosedOrientedManifold.{u} 3}
+def geometricDecompositionOfBlockGeometry {Q : ConnectedClosedOrientedManifold.{u} 3}
     (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
     (G : ∀ i, (componentCarrier B.base.cutCarrier B.base.components i).InteriorGeometry ⊤) :
     GeometricDecomposition Q :=

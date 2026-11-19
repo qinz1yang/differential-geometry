@@ -385,7 +385,7 @@ noncomputable def iterated_u_chart
     (dirs : Fin m → Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs
 
-noncomputable def iterated_weak_partial
+noncomputable def chosenWeakPartialMthMixedPartialChartPushedU
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (dirs : Fin m → Fin (Module.finrank ℝ E))
@@ -395,7 +395,7 @@ noncomputable def iterated_weak_partial
     (chartTargetEuclid (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma iterated_weak_partial_isWeakPartial
+lemma chosenWeakPartialMthMixedPartialChartPushedU_isWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (h_parent_m_plus_1 : MemWkp (d := Module.finrank ℝ E) (m + 1) 2
@@ -405,17 +405,17 @@ lemma iterated_weak_partial_isWeakPartial
     (dirs : Fin m → Fin (Module.finrank ℝ E))
     (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (iterated_weak_partial (I := I) (M := M) g α u_h m dirs i)
+      (chosenWeakPartialMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs i)
       (iterated_u_chart (I := I) (M := M) g α u_h m dirs)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  unfold iterated_weak_partial iterated_u_chart
+  unfold chosenWeakPartialMthMixedPartialChartPushedU iterated_u_chart
   have h_memW1p :=
     chosenMthMixedPartialChartPushedU_memW1p_two
       (I := I) (M := M) g α u_h m h_parent_m_plus_1 dirs
   exact chosenWeakPartialOrZero_isWeakPartial_of_mem h_memW1p i
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma iterated_weak_partial_locally_memLp
+lemma chosenWeakPartialMthMixedPartialChartPushedU_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ)
     (h_parent_m_plus_1 : MemWkp (d := Module.finrank ℝ E) (m + 1) 2
@@ -426,10 +426,10 @@ lemma iterated_weak_partial_locally_memLp
     (i : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (iterated_weak_partial (I := I) (M := M) g α u_h m dirs i) 2
+    MemLp (chosenWeakPartialMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs i) 2
       ((volume : Measure EuclN).restrict K) := by
   classical
-  unfold iterated_weak_partial iterated_u_chart
+  unfold chosenWeakPartialMthMixedPartialChartPushedU iterated_u_chart
   have h_u_memW1p :=
     chosenMthMixedPartialChartPushedU_memW1p_two
       (I := I) (M := M) g α u_h m h_parent_m_plus_1 dirs
@@ -463,7 +463,7 @@ noncomputable def iteratedChartBilinearH1ComplData
   uChart := iterated_u_chart (I := I) (M := M) g α u_h m D_m.directions
   fChart := D_m.diffChartForcing
   weakPartial :=
-    iterated_weak_partial (I := I) (M := M) g α u_h m D_m.directions
+    chosenWeakPartialMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m D_m.directions
   u_chart_memLp_weighted := by
     have h_parent_m :
         MemWkp (d := Module.finrank ℝ E) m 2
@@ -476,11 +476,11 @@ noncomputable def iteratedChartBilinearH1ComplData
       (I := I) (M := M) g α u_h m h_parent_m h_chart_H_m_plus_1 D_m.directions
   f_chart_memLp_weighted := D_m.fChartEffective_memLp_weighted
   weak_partial_locally_memLp := fun i _K hK_compact hK_in =>
-    iterated_weak_partial_locally_memLp
+    chosenWeakPartialMthMixedPartialChartPushedU_locally_memLp
       (I := I) (M := M) g α u_h m h_chart_H_m_plus_1 D_m.directions i
       hK_compact hK_in
   weak_partial_isWeakPartial := fun i =>
-    iterated_weak_partial_isWeakPartial
+    chosenWeakPartialMthMixedPartialChartPushedU_isWeakPartial
       (I := I) (M := M) g α u_h m h_chart_H_m_plus_1 D_m.directions i
   variational_identity := by
     classical
@@ -509,7 +509,7 @@ noncomputable def iteratedChartBilinearH1ComplData
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramOnEuclid (I := I) g α i j y *
-                iterated_weak_partial
+                chosenWeakPartialMthMixedPartialChartPushedU
                   (I := I) (M := M) g α u_h m D_m.directions i y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN) := by
@@ -518,12 +518,12 @@ noncomputable def iteratedChartBilinearH1ComplData
           ∀ i : Fin (Module.finrank ℝ E),
             chosenMthMixedPartialChartPushedU (I := I) (M := M)
               g α u_h (m + 1) (Fin.cons i D_m.directions) y =
-            iterated_weak_partial
+            chosenWeakPartialMthMixedPartialChartPushedU
               (I := I) (M := M) g α u_h m D_m.directions i y := by
         rw [ae_all_iff]
         intro i
         filter_upwards [h_schwarz_ae i] with y hy
-        unfold iterated_weak_partial iterated_u_chart
+        unfold chosenWeakPartialMthMixedPartialChartPushedU iterated_u_chart
         exact hy
       filter_upwards [h_combined] with y hy
       refine Finset.sum_congr rfl ?_

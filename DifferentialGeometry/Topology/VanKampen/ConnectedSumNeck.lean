@@ -723,7 +723,7 @@ theorem simplyConnectedSpace_connectedSumNeck_inter
         leftBoundary rightBoundary glue).subtype
       (fun z => connectedSumNeckDoubleMappingCylinderHomeomorph_mem_inter
         leftBoundary rightBoundary glue z)).symm.toHomotopyEquiv |>.trans
-      ((DoubleMappingCylinder.middle_homeomorph leftBoundary
+      ((DoubleMappingCylinder.middleHomeomorph leftBoundary
           (fun b => rightBoundary (glue b))).symm.toHomotopyEquiv |>.trans
         (prodHomotopyEquivLeftOfContractible
           (CellBoundary 3) (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ))))

@@ -944,7 +944,7 @@ theorem pathConnectedSpace_connectedSumNeckLeft
     PathConnectedSpace ↑(connectedSumNeckLeft leftBoundary rightBoundary glue) := by
   let _ : Nonempty (CellBoundary 3) := ⟨connectedSumNeckBoundaryBasepoint⟩
   exact pathConnectedSpace_of_homotopyEquiv
-    ((DoubleMappingCylinder.left_homotopy_equiv (B := CellBoundary 3) (K := K) (L := L)
+    ((DoubleMappingCylinder.leftHomotopyEquiv (B := CellBoundary 3) (K := K) (L := L)
         leftBoundary hleft (fun b => rightBoundary (glue b))).trans
       ((connectedSumNeckDoubleMappingCylinderHomeomorph
         leftBoundary rightBoundary glue).subtype
@@ -959,7 +959,7 @@ theorem pathConnectedSpace_connectedSumNeckRight
     PathConnectedSpace ↑(connectedSumNeckRight leftBoundary rightBoundary glue) := by
   let _ : Nonempty (CellBoundary 3) := ⟨connectedSumNeckBoundaryBasepoint⟩
   exact pathConnectedSpace_of_homotopyEquiv
-    ((DoubleMappingCylinder.left_homotopy_equiv (B := CellBoundary 3) (K := L) (L := K)
+    ((DoubleMappingCylinder.leftHomotopyEquiv (B := CellBoundary 3) (K := L) (L := K)
         rightBoundary hright (fun b => leftBoundary (glue.symm b))).trans
       ((connectedSumNeckDoubleMappingCylinderHomeomorph
         rightBoundary leftBoundary glue.symm).subtype

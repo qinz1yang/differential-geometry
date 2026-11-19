@@ -181,7 +181,7 @@ theorem nonempty_openInteriorGeometry_of_goodBlock (B : SeifertBlock W d) (hB : 
 
 def openInteriorGeometryOfGoodBlock (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hA : FilledPantsBlockGeometry.{u}) : W.InteriorGeometry ⊤ :=
-  B.openInteriorGeometry_of_torusMappingClassLinear hB hopen torusMappingClassLinear_holds hA
+  B.openInteriorGeometryOfTorusMappingClassLinear hB hopen torusMappingClassLinear_holds hA
 
 end SeifertBlock
 
@@ -193,7 +193,7 @@ def geometricDecompositionOfGoodBlockedPresentationWithPositivePorts
     (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
     (hp : ∀ i, 0 < (B.data i).ports) (hA : FilledPantsBlockGeometry.{u}) :
     GeometricDecomposition Q :=
-  B.geometricDecomposition_of_positivePorts_of_torusMappingClassLinear hB hp torusMappingClassLinear_holds hA
+  B.geometricDecompositionOfPositivePortsOfTorusMappingClassLinear hB hp torusMappingClassLinear_holds hA
 
 end BlockedPresentation
 
