@@ -1870,7 +1870,10 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contr
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.FlatEvaluation
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.SymmetricPerturbationBound
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphTangentialEstimate
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessHeightEstimate
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltIteration
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Approximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Branches
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
