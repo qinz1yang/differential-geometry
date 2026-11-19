@@ -14728,6 +14728,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledConeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledFootprintAndKappa
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarCapWindowResidualDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
@@ -15056,7 +15057,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorWind
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailDiagonalSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailResidualBlock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShiftReducedDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalAlternativeGapExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
@@ -15171,7 +15171,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryRightLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeCoreTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative

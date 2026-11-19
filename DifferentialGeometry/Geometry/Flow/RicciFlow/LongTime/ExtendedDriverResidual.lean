@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedScalarLowerBoundWithoutTerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedWithoutTerminalSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarCapWindowResidualDefs
 
 @[expose] public section
 

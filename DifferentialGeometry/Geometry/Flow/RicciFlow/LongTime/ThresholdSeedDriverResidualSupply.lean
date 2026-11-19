@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffDriverResidualSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdDriverResidual
 
 @[expose] public section
 
@@ -25,6 +24,19 @@ theorem early_recent_dir {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius
   have hT : (0 : ℝ) ≤ T := h2t.trans htT
   exact DifferentialGeometry.Analysis.Calculus.antitoneOn_inv_sq hanti
     (fun x hx => q.neckRadius_pos x hx) (Set.mem_Ici.mpr h2t) (Set.mem_Ici.mpr hT) htT
+
+theorem threshold_le_slabTime_sub_oneHundredthSq {T₀ c a Tn σ L R T₀K : ℕ → ℝ} (hc : ∀ n, 0 < c n)
+    (hR : ∀ n, 0 < R n) (hlate : ∀ n, T₀ n ≤ c n * a n) (hclock : ∀ n, a n = Tn n - 1 ^ 2)
+    (h1 : ∀ n, 1 ≤ a n) (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n)
+    (hT : ∀ n, T₀K n ≤ max 1 (T₀ n / c n)) :
+    ∀ n, T₀K n ≤ σ n - (1 / 100 : ℝ) ^ 2 := fun n => by
+  have hLR : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hR n).le
+  have hTa : T₀ n / c n ≤ a n := (div_le_iff₀ (hc n)).2 (by rw [mul_comm]; exact hlate n)
+  have hm : max 1 (T₀ n / c n) ≤ a n := max_le (h1 n) hTa
+  have := hclock n
+  have := hroom n
+  have := hT n
+  nlinarith
 
 theorem seedStartTime_le_slabTime_sub_oneHundredthSq {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hclock : ∀ n, a n = Tn n - 1 ^ 2) (h1 : ∀ n, 1 ≤ a n)

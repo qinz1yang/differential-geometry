@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithScalarCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdDriverResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
 
 @[expose] public section
 
