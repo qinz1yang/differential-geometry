@@ -53,7 +53,8 @@ theorem scaleMarker_boundaryOriginalMap (S : BoundarySupplyCore K A β βd εN �
     b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (p : W.Carrier) :
     S.scaleMarker (S.boundaryOriginalMap p) = S.rho p := by
   simp [scaleMarker, blockMarkerCLM, BoundarySupplyCore.boundaryOriginalMap,
-    Collapse.boundaryOriginalMap, boundaryAugmentedMap, interiorMapW, intSlotW]
+    BoundaryMap.boundaryOriginalMap, Collapse.boundaryOriginalMap, boundaryAugmentedMap,
+    BoundaryMap.interiorMapW, BoundaryMap.intSlotW]
 
 end BoundarySupplyCore
 
