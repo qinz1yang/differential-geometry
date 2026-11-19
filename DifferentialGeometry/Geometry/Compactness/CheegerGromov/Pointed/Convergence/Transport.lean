@@ -36,7 +36,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def pullback_limit_maps {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
+def PointedRiemannianConvergenceMaps.pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
     {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
     (e : N.M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) :
@@ -60,35 +60,35 @@ def pullback_limit_maps {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry
     change Φ.map n (e N.basepoint) = (X.obj (σ n)).basepoint
     rw [hp]; exact Φ.basepoint_map n
 
-theorem pullback_limit_source {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
+theorem PointedRiemannianConvergenceMaps.source_pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
     {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ)
     (e : N.M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint) (n : ℕ) :
-    (pullback_limit_maps Φ e hp).source n = e ⁻¹' Φ.source n := by
+    (Φ.pullback e hp).source n = e ⁻¹' Φ.source n := by
   ext x
   change (x ∈ univ ∧ e x ∈ Φ.source n) ↔ e x ∈ Φ.source n
   simp
 
-theorem exists_canonical_pullback_limit {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
+theorem PointedRiemannianConvergenceMaps.exists_metricConvergenceData_canonicalSourceData_pullback {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
     {L N : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
     (e : N.M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ L.M) (hp : e N.basepoint = L.basepoint)
     (hg : N.metric = Diffeomorph.pullbackMetricCross L.metric e) :
-    ∃ C' : MetricConvergenceData (pullback_limit_maps Φ e hp),
-      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (pullback_limit_maps Φ e hp) n := by
-  let Ψ := pullback_limit_maps Φ e hp
+    ∃ C' : MetricConvergenceData (Φ.pullback e hp),
+      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (Φ.pullback e hp) n := by
+  let Ψ := Φ.pullback e hp
   obtain ⟨C', hC', _⟩ := exists_metricConvergenceData_canonicalSourceData Ψ (by
     intro K hK p ε hε
     obtain ⟨n₀, hn₀⟩ := C.converges (e '' K) (hK.image e.continuous) p ε hε
     refine ⟨n₀, fun n hn => ?_⟩
     have hsrc : K ⊆ Ψ.source n := by
-      rw [pullback_limit_source]
+      rw [PointedRiemannianConvergenceMaps.source_pullback]
       exact fun x hx => (hn₀ n hn).1 ⟨x, hx, rfl⟩
     let U := metricSourceOpenSubset Ψ n
     have hU : e '' (U : Set N.M) ⊆ Φ.source n := by
       rintro _ ⟨x, hx, rfl⟩
-      exact (show x ∈ e ⁻¹' Φ.source n from (pullback_limit_source Φ e hp n) ▸ hx)
+      exact (show x ∈ e ⁻¹' Φ.source n from (Φ.source_pullback e hp n) ▸ hx)
     let A := Geometry.Metric.immersionInducedMetric (X.obj (σ n)).metric
       (pointedMaps_restrict_isSmoothEmbedding Φ e U n hU).isImmersion
     have hA : ∀ (x : U) (v w : TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x),
@@ -112,7 +112,7 @@ theorem exists_canonical_pullback_limit {X : PointedRiemannianSeq.{u, 0, 0} Diff
     exact (hn₀ n hn).2)
   exact ⟨C', hC'⟩
 
-def sequence_subseq_maps {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
+def PointedRiemannianConvergenceMaps.subseq {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) :
     PointedRiemannianConvergenceMaps (X.subseq σ) L id where
@@ -126,10 +126,10 @@ theorem exists_canonical_subseq_convergence
     {L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel} {σ : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L σ) (C : MetricConvergenceData Φ)
     (hcan : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
-    ∃ C' : MetricConvergenceData (sequence_subseq_maps Φ),
-      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData (sequence_subseq_maps Φ) n := by
+    ∃ C' : MetricConvergenceData Φ.subseq,
+      ∀ n, C'.domain n = CanonicalMetricCompactness.canonicalSourceData Φ.subseq n := by
   obtain ⟨C', hC', _⟩ := exists_metricConvergenceData_canonicalSourceData
-    (sequence_subseq_maps Φ) (by
+    Φ.subseq (by
       intro K hK p ε hε
       obtain ⟨n₀, hn₀⟩ := C.converges K hK p ε hε
       refine ⟨n₀, fun n hn => ?_⟩

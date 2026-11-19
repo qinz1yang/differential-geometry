@@ -85,11 +85,11 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHis
       (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i)
   let F : ∀ α, NormalizedNeck (translate_retained_event (K.coreEvent i) c).terminal.metric
       (tail.delta α) (tail.order α) :=
-    fun α => translate_terminal_neck (K.coreEvent i) c (tail.neck α)
+    fun α => translateTerminalNeck (K.coreEvent i) c (tail.neck α)
   have hFK : HEq F tail.neck := by
     refine Function.hfunext rfl fun α α' hα => ?_
     cases eq_of_heq hα
-    exact translate_terminal_neck_heq (K.coreEvent i) c (tail.neck α)
+    exact translateTerminalNeck_heq (K.coreEvent i) c (tail.neck α)
   exact deep_join_family_aux_C12X (A.stage_eq i.castSucc) (A.stage_eq i.succ)
     (A.time_eq i.castSucc) (A.time_eq i.succ) hE
     tail.nominalRadius R.nominalRadius F R.neck hnom hd ho (hN.trans hFK.symm)
@@ -98,7 +98,7 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHis
     (fun N' r => Nonempty (IncomingBackwardNeckDeep J.toHistory (A.eventIndex i) N' r θ))
     (fun _ _ _ hN' ⟨_, h₀, hD⟩ =>
       hD.map (AffineEventPrefix.translateBackwardNeckDeep A hc (hN'.trans h₀)))
-    (fun α => ⟨tail.neck α, translate_terminal_neck_heq (K.coreEvent i) c (tail.neck α), h α⟩)
+    (fun α => ⟨tail.neck α, translateTerminalNeck_heq (K.coreEvent i) c (tail.neck α), h α⟩)
 
 theorem deepNecks_join {H K J : RetainedCoreHistory.{u}} {c : ℝ}
     (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount)) (hc : 0 ≤ c)

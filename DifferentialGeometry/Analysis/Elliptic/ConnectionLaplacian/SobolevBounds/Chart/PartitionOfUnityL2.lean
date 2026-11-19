@@ -81,7 +81,7 @@ omit [BoundarylessManifold I M] in
           ∂(volume : Measure EuclN) := rfl
 
 variable (I M) in
-noncomputable def chartAtlasPOU_tsupp_nonempty
+noncomputable def ChartAtlasPOUTsupportNonempty
     (α : M) : Prop :=
   (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).Nonempty
 
@@ -89,7 +89,7 @@ variable (I M) in
 noncomputable def chartDensitySupPou
     (g : SmoothRiemannianMetric I M) (α : M) : ℝ :=
   open Classical in
-  if h : chartAtlasPOU_tsupp_nonempty (I := I) (M := M) α then
+  if h : ChartAtlasPOUTsupportNonempty (I := I) (M := M) α then
     (exists_sup_chartDensity_on_pou_tsupport_image (I := I) (M := M)
       g α h).choose
   else 0
@@ -100,7 +100,7 @@ lemma chartDensitySupPou_nonneg
     0 ≤ chartDensitySupPou (I := I) (M := M) g α := by
   classical
   unfold chartDensitySupPou
-  by_cases h : chartAtlasPOU_tsupp_nonempty (I := I) (M := M) α
+  by_cases h : ChartAtlasPOUTsupportNonempty (I := I) (M := M) α
   · rw [dite_eq_left h]
     exact le_of_lt
       (exists_sup_chartDensity_on_pou_tsupport_image (I := I) (M := M)
@@ -120,7 +120,7 @@ lemma chartDensitySupPou_le
     chartDensity g α ((extChartAt I α).symm y) ≤
       chartDensitySupPou (I := I) (M := M) g α := by
   classical
-  have h_pred : chartAtlasPOU_tsupp_nonempty (I := I) (M := M) α := h_support_ne
+  have h_pred : ChartAtlasPOUTsupportNonempty (I := I) (M := M) α := h_support_ne
   have h := (exists_sup_chartDensity_on_pou_tsupport_image (I := I) (M := M)
     g α h_support_ne).choose_spec.2 y hy_image
   unfold chartDensitySupPou

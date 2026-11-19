@@ -46,57 +46,57 @@ theorem fibredRefinementFibration_projection {W : CompactCarrier.{u}} {k : Carri
       (F (R.pieceIndex J).1 (R.pieceIndex J).2).projection
         (fibredRefinementPieceDiffeomorph T R J x) := rfl
 
-def rawGraphPresentation_of_fibredRefinement {W : CompactCarrier.{u}} {k : CarrierModel}
+def rawGraphPresentationOfFibredRefinement {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) : RawGraphPresentation W :=
   R.splice.toTorusPresentation.withFibration (fibredRefinementFibration T R F)
 
-theorem rawGraphPresentation_of_fibredRefinement_toTorusPresentation
+theorem rawGraphPresentationOfFibredRefinement_toTorusPresentation
     {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) :
-    (rawGraphPresentation_of_fibredRefinement T R F).toTorusPresentation =
+    (rawGraphPresentationOfFibredRefinement T R F).toTorusPresentation =
       R.splice.toTorusPresentation := rfl
 
-theorem rawGraphPresentation_of_fibredRefinement_externalCount
+theorem rawGraphPresentationOfFibredRefinement_externalCount
     {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) :
-    (rawGraphPresentation_of_fibredRefinement T R F).externalCount = T.externalCount := rfl
+    (rawGraphPresentationOfFibredRefinement T R F).externalCount = T.externalCount := rfl
 
-theorem rawGraphPresentation_of_fibredRefinement_external_collar
+theorem rawGraphPresentationOfFibredRefinement_external_collar
     {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) (i : Fin T.externalCount)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    (rawGraphPresentation_of_fibredRefinement T R F).external.collar i p =
+    (rawGraphPresentationOfFibredRefinement T R F).external.collar i p =
       T.external.collar i p :=
   R.splice_external_collar i hp
 
-theorem rawGraphPresentation_of_fibredRefinement_seam_old
+theorem rawGraphPresentationOfFibredRefinement_seam_old
     {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) (j : Fin T.pairing.count) :
-    (rawGraphPresentation_of_fibredRefinement T R F).seam (finSumFinEquiv (.inr j)) =
+    (rawGraphPresentationOfFibredRefinement T R F).seam (finSumFinEquiv (.inr j)) =
       T.seam j :=
   R.splice_seam_old j
 
-theorem rawGraphPresentation_of_fibredRefinement_matching_old
+theorem rawGraphPresentationOfFibredRefinement_matching_old
     {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) (j : Fin T.pairing.count) :
-    (rawGraphPresentation_of_fibredRefinement T R F).pairing.matching
+    (rawGraphPresentationOfFibredRefinement T R F).pairing.matching
       (finSumFinEquiv (.inr j)) = T.pairing.matching j :=
   R.splice_matching_old j
 
-theorem rawGraphPresentation_of_fibredRefinement_counts
+theorem rawGraphPresentationOfFibredRefinement_counts
     {W : CompactCarrier.{u}} {k : CarrierModel}
     (T : TorusPresentation W) (R : T.Refinement k)
     (F : ∀ i, (R.system i).toTorusPresentation.Fibration) :
-    (rawGraphPresentation_of_fibredRefinement T R F).components.count = R.count ∧
-    (rawGraphPresentation_of_fibredRefinement T R F).pairing.count =
+    (rawGraphPresentationOfFibredRefinement T R F).components.count = R.count ∧
+    (rawGraphPresentationOfFibredRefinement T R F).pairing.count =
       R.newSeamCount + T.pairing.count ∧
-    (rawGraphPresentation_of_fibredRefinement T R F).externalCount = T.externalCount :=
+    (rawGraphPresentationOfFibredRefinement T R F).externalCount = T.externalCount :=
   ⟨rfl, rfl, rfl⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

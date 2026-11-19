@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-def transport_closed_slab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
+def castClosedSlab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
     (hP : P = P') (ha : a = a') (hb : b = b') (S : P.ClosedSlab a b) :
     P'.ClosedSlab a' b' := by
   cases hP
@@ -22,7 +22,7 @@ def transport_closed_slab {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
 
 theorem transport_closed_metric {P P' : OrientedThreeStage.{u}} {a b a' b' : ℝ}
     (hP : P = P') (ha : a = a') (hb : b = b') (S : P.ClosedSlab a b) (t : ℝ) :
-    HEq ((transport_closed_slab hP ha hb S).flow.base.metric t) (S.flow.base.metric t) := by
+    HEq ((castClosedSlab hP ha hb S).flow.base.metric t) (S.flow.base.metric t) := by
   cases hP
   cases ha
   cases hb
@@ -46,7 +46,7 @@ theorem finite_history_concatenation
     L.horizon_le.trans (max_le hB (by linarith [K.time_le_horizon]))
   rcases K.time_le_horizon.lt_or_eq with ht | ht
   · let S₀ := (K.finalSlab ht).timeTranslate c
-    let S := transport_closed_slab L.stage_eq.symm L.time_eq.symm rfl S₀
+    let S := castClosedSlab L.stage_eq.symm L.time_eq.symm rfl S₀
     have hi : S.flow.base.metric (L.history.time (Fin.last L.history.eventCount)) =
         L.history.initialMetric (Fin.last L.history.eventCount) := by
       apply eq_of_heq

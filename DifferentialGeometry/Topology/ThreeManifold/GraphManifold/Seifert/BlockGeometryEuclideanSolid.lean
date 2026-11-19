@@ -109,19 +109,19 @@ def SeifertBlockCharts.unfilledSolidTorusDiffeomorph
   exact (C.unfilledWholeInteriorDiffeomorph hn).trans
     (ep.trans (solidTorusDiffeo 1 0).symm)
 
-def solidTorusShapeGeometry_of_unfilled {W : CompactCarrier.{u}} {d : SeifertData}
+def solidTorusShapeGeometryOfUnfilled {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hn : d.fillingCount = 0) :
     W.InteriorGeometry ⊤ :=
   interiorGeometryOfDiffeomorph
     (fibredSolidTorusGeometry .euclidean (by norm_num [ConnectionModel.baseCurvature]) 1 0)
     W ⊤ (C.unfilledSolidTorusDiffeomorph h hn)
 
-theorem solidTorusShapeGeometry_of_unfilled_model
+theorem solidTorusShapeGeometryOfUnfilled_model
     {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hn : d.fillingCount = 0) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_unfilled C h hn).model = .euclidean :=
+    (solidTorusShapeGeometryOfUnfilled C h hn).model = .euclidean :=
   rfl
 
 def solidAnnulusDepthDiffeomorph (j : Fin 2) :
@@ -752,7 +752,7 @@ def SeifertBlockCharts.singleFilledSolidTorusDiffeomorph
       (solidTorusDiffeo
         (d.solidGeometryMultiplicity m) (-C.a m)).symm)
 
-def solidTorusShapeGeometry_of_one_filling {W : CompactCarrier.{u}} {d : SeifertData}
+def solidTorusShapeGeometryOfOneFilling {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 2) :
     W.InteriorGeometry ⊤ := by
   have hf : d.fillingCount = 1 := by
@@ -766,35 +766,35 @@ def solidTorusShapeGeometry_of_one_filling {W : CompactCarrier.{u}} {d : Seifert
       (d.solidGeometryMultiplicity m) (-C.a m))
     W ⊤ (C.singleFilledSolidTorusDiffeomorph hk hf m)
 
-theorem solidTorusShapeGeometry_of_one_filling_model
+theorem solidTorusShapeGeometryOfOneFilling_model
     {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hk : d.k = 2) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_one_filling C h hk).model = .euclidean :=
+    (solidTorusShapeGeometryOfOneFilling C h hk).model = .euclidean :=
   rfl
 
-def solidTorusShapeGeometry_of_k_le_two {W : CompactCarrier.{u}} {d : SeifertData}
+def solidTorusShapeGeometryOfKLeTwo {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k ≤ 2) :
     W.InteriorGeometry ⊤ :=
-  if hn : d.fillingCount = 0 then solidTorusShapeGeometry_of_unfilled C h hn
-  else solidTorusShapeGeometry_of_one_filling C h (by
+  if hn : d.fillingCount = 0 then solidTorusShapeGeometryOfUnfilled C h hn
+  else solidTorusShapeGeometryOfOneFilling C h (by
     have hp := h.1
     have he := d.ports_add_length_add_length
     have hf : d.cones.length + d.normals.length ≠ 0 := hn
     omega)
 
-theorem solidTorusShapeGeometry_of_k_le_two_model
+theorem solidTorusShapeGeometryOfKLeTwo_model
     {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hk : d.k ≤ 2) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_k_le_two C h hk).model = .euclidean := by
+    (solidTorusShapeGeometryOfKLeTwo C h hk).model = .euclidean := by
   by_cases hn : d.fillingCount = 0
-  · rw [solidTorusShapeGeometry_of_k_le_two, dite_eq_left hn]
-    exact solidTorusShapeGeometry_of_unfilled_model C h hn
-  · rw [solidTorusShapeGeometry_of_k_le_two, dite_eq_right hn]
-    exact solidTorusShapeGeometry_of_one_filling_model C h _
+  · rw [solidTorusShapeGeometryOfKLeTwo, dite_eq_left hn]
+    exact solidTorusShapeGeometryOfUnfilled_model C h hn
+  · rw [solidTorusShapeGeometryOfKLeTwo, dite_eq_right hn]
+    exact solidTorusShapeGeometryOfOneFilling_model C h _
 
 theorem solidTorusShape_normal_of_three (d : SeifertData) (h : d.IsSolidTorus)
     (hk : d.k = 3) : 0 < d.normals.length := by
@@ -2256,7 +2256,7 @@ def solidTorusShapeGeometryOfReduction
   let d' := Classical.choose H
   let h' := Classical.choose_spec H
   let D : SeifertBlockCharts W d' := Classical.choice h'.2.2
-  solidTorusShapeGeometry_of_k_le_two D h'.2.1 (Nat.le_of_eq h'.1)
+  solidTorusShapeGeometryOfKLeTwo D h'.2.1 (Nat.le_of_eq h'.1)
 
 theorem solidTorusShapeGeometryOfReduction_model
     (H : ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧
@@ -2264,24 +2264,24 @@ theorem solidTorusShapeGeometryOfReduction_model
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (solidTorusShapeGeometryOfReduction H).model = .euclidean :=
-  solidTorusShapeGeometry_of_k_le_two_model
+  solidTorusShapeGeometryOfKLeTwo_model
     (Classical.choice (Classical.choose_spec H).2.2)
     (Classical.choose_spec H).2.1 (Nat.le_of_eq (Classical.choose_spec H).1)
 
-def solidTorusShapeGeometry_of_inner_normal
+def solidTorusShapeGeometryOfInnerNormal
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) ≠ (0 : Fin 3)) : W.InteriorGeometry ⊤ :=
   solidTorusShapeGeometryOfReduction
     (C.exists_solidInnerNormalAbsorbedCharts h hk m hn hport)
 
-theorem solidTorusShapeGeometry_of_inner_normal_model
+theorem solidTorusShapeGeometryOfInnerNormal_model
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) ≠ (0 : Fin 3)) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_inner_normal C h hk m hn hport).model = .euclidean :=
+    (solidTorusShapeGeometryOfInnerNormal C h hk m hn hport).model = .euclidean :=
   solidTorusShapeGeometryOfReduction_model _
 
 def solidPantsInteriorProduct :
@@ -2638,7 +2638,7 @@ theorem SeifertBlockCharts.exists_solidThreeAbsorbedCharts
 
 def solidTorusShapeGeometry (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) :
     W.InteriorGeometry ⊤ :=
-  if hk : d.k ≤ 2 then solidTorusShapeGeometry_of_k_le_two C h hk
+  if hk : d.k ≤ 2 then solidTorusShapeGeometryOfKLeTwo C h hk
   else solidTorusShapeGeometryOfReduction
     (C.exists_solidThreeAbsorbedCharts h (by have hd := d.k_le_three; omega))
 
@@ -2648,7 +2648,7 @@ theorem solidTorusShapeGeometry_model (C : SeifertBlockCharts W d) (h : d.IsSoli
     (solidTorusShapeGeometry C h).model = .euclidean := by
   by_cases hk : d.k ≤ 2
   · rw [solidTorusShapeGeometry, dite_eq_left hk]
-    exact solidTorusShapeGeometry_of_k_le_two_model C h hk
+    exact solidTorusShapeGeometryOfKLeTwo_model C h hk
   · rw [solidTorusShapeGeometry, dite_eq_right hk]
     exact solidTorusShapeGeometryOfReduction_model _
 

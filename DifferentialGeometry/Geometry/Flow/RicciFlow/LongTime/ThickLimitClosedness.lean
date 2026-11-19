@@ -49,7 +49,7 @@ theorem actualThickLimitsSequentiallyCompact_of_extraction
   obtain ⟨k, hk, Ψ, D, hD⟩ := exists_convergence_of_diagonal (Y := Y)
     (model_complete M) σ hσ A C₀ hcan₀ B U hp hb hcap happrox
   obtain ⟨D', hD'⟩ := exists_canonical_subseq_convergence Ψ D hD
-  exact ⟨σ ∘ k, hσ.comp hk, M, hactual, sequence_subseq_maps Ψ, D', hD'⟩
+  exact ⟨σ ∘ k, hσ.comp hk, M, hactual, Ψ.subseq, D', hD'⟩
 
 theorem actualThickLimitsSequentiallyCompact {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

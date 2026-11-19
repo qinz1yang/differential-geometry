@@ -41,7 +41,7 @@ def concatenation_start
   control := hH
   horizon_le := le_max_left _ _
 
-def concatenation_step
+def concatenationLayerSucc
     {H : RetainedCoreHistory.{u}} {K : RetainedCoreHistory.{u}}
     (hK : HistoryEventControl K) (i : Fin K.eventCount)
     (L : ConcatenationLayer H K i.castSucc) : ConcatenationLayer H K i.succ := by
@@ -87,6 +87,6 @@ theorem concatenation_layers
   intro i
   induction i using Fin.induction with
   | zero => exact ⟨concatenation_start H K hH hs hm⟩
-  | succ i ih => exact ⟨concatenation_step hK i (Classical.choice ih)⟩
+  | succ i ih => exact ⟨concatenationLayerSucc hK i (Classical.choice ih)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery

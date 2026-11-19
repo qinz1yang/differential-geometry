@@ -54,10 +54,10 @@ theorem exists_hyperbolic_subsequence {δ : ℝ → ℝ} (Hp : AnalyticSurgeryPr
   obtain ⟨H, e, hp, hg⟩ := exists_ulift_hyperbolic_model Q.limit O Q.limit_complete hcurv hvol
   let L := modelPointed (uliftModel.{u} H)
   let e' : L.M ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.limit.M := e
-  let Φ := pullback_limit_maps Q.maps e' hp
-  obtain ⟨C, hC⟩ := exists_canonical_pullback_limit Q.maps Q.convergence.metrics hcan e' hp hg
+  let Φ := Q.maps.pullback e' hp
+  obtain ⟨C, hC⟩ := Q.maps.exists_metricConvergenceData_canonicalSourceData_pullback Q.convergence.metrics hcan e' hp hg
   obtain ⟨C', hC'⟩ := exists_canonical_subseq_convergence Φ C hC
-  exact ⟨Q.subseq, Q.strictMono, H, sequence_subseq_maps Φ, C', hC'⟩
+  exact ⟨Q.subseq, Q.strictMono, H, Φ.subseq, C', hC'⟩
 
 theorem thickSequenceHasHyperbolicSubsequence {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

@@ -208,7 +208,7 @@ theorem exists_rawPiecewisePresentation {W : CompactCarrier.{u}} (T : TorusPrese
   let Rf := TorusPresentation.LocalCutSystem.refinement L
   let F : ∀ i, (Rf.system i).toTorusPresentation.Fibration :=
     fun i => (localRawFibredCutSystem T R port hcollar i).2
-  let G := rawGraphPresentation_of_fibredRefinement T Rf F
+  let G := rawGraphPresentationOfFibredRefinement T Rf F
   let σ : (Σ i, Fin (R i).pairing.count) ≃ Σ i, Fin (Rf.system i).seamCount :=
     Equiv.sigmaCongrRight fun i => (L i).seamEquiv.symm
   let e : (Fin T.pairing.count ⊕ Σ i, Fin (R i).pairing.count) ≃

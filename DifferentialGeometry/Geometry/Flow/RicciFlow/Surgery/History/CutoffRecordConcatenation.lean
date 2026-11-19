@@ -27,7 +27,7 @@ local macro "omega_fin" : tactic =>
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (castStageMap castStageMap_smooth)
 
-def cast_open_neck {P : OrientedThreeStage.{u}}
+def castOpenNeck {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
     (N : NormalizedNeck h δ k) : NormalizedNeck (hUV ▸ h) δ k := by
@@ -37,14 +37,14 @@ def cast_open_neck {P : OrientedThreeStage.{u}}
 private theorem cast_open_neck_heq {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) : HEq (cast_open_neck hUV N) N := by
+    (N : NormalizedNeck h δ k) : HEq (castOpenNeck hUV N) N := by
   cases hUV
   exact HEq.rfl
 
 private theorem cast_open_neck_normalizedMetric {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck h δ k) : (cast_open_neck hUV N).normalizedMetric = N.normalizedMetric := by
+    (N : NormalizedNeck h δ k) : (castOpenNeck hUV N).normalizedMetric = N.normalizedMetric := by
   cases hUV
   rfl
 
@@ -52,20 +52,20 @@ private theorem cast_open_neck_chart {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {δ : ℝ} {k : ℕ}
     (N : NormalizedNeck h δ k) (x : neckBuffer δ) :
-    ((cast_open_neck hUV N).chart x).val = (N.chart x).val := by
+    ((castOpenNeck hUV N).chart x).val = (N.chart x).val := by
   cases hUV
   rfl
 
-def translate_terminal_neck
+def translateTerminalNeck
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck E.terminal.metric δ k) :
     NormalizedNeck (translate_retained_event E c).terminal.metric δ k :=
-  cast_open_neck (translated_terminal_open E.incoming c).symm N
+  castOpenNeck (translated_terminal_open E.incoming c).symm N
 
-theorem translate_terminal_neck_heq
+theorem translateTerminalNeck_heq
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck E.terminal.metric δ k) :
-    HEq (translate_terminal_neck E c N) N :=
+    HEq (translateTerminalNeck E c N) N :=
   cast_open_neck_heq (translated_terminal_open E.incoming c).symm N
 
 theorem translated_neck_normalizedMetric
@@ -82,8 +82,8 @@ theorem translated_neck_normalizedMetric
   cases ha
   cases hs
   cases eq_of_heq hE
-  have hn : N' = translate_terminal_neck E c N :=
-    eq_of_heq (hN.trans (translate_terminal_neck_heq E c N).symm)
+  have hn : N' = translateTerminalNeck E c N :=
+    eq_of_heq (hN.trans (translateTerminalNeck_heq E c N).symm)
   rw [hn]
   exact cast_open_neck_normalizedMetric _ N
 
@@ -102,8 +102,8 @@ theorem translated_neck_chart
   cases ha
   cases hs
   cases eq_of_heq hE
-  have hn : N' = translate_terminal_neck E c N :=
-    eq_of_heq (hN.trans (translate_terminal_neck_heq E c N).symm)
+  have hn : N' = translateTerminalNeck E c N :=
+    eq_of_heq (hN.trans (translateTerminalNeck_heq E c N).symm)
   rw [hn]
   intro x
   exact (hf x).trans (cast_open_neck_chart _ N x).symm
@@ -720,9 +720,9 @@ private theorem affine_prefix_step
     (L : ConcatenationLayer H K i.castSucc)
     (A : AffineEventPrefix K L.history (H.time (Fin.last H.eventCount))
       H.eventCount i.castSucc) :
-    AffineEventPrefix K (concatenation_step hK i L).history
+    AffineEventPrefix K (concatenationLayerSucc hK i L).history
       (H.time (Fin.last H.eventCount)) H.eventCount i.succ := by
-  let L' := concatenation_step hK i L
+  let L' := concatenationLayerSucc hK i L
   have hcount := L'.count_eq
   have hbase := L.count_eq
   refine { count_eq := L'.count_eq, time_eq := ?_, stage_eq := ?_,
@@ -811,7 +811,7 @@ private theorem concatenation_layers_with_presentations
       ⟨RawInitialPrefix.refl H⟩⟩
   | succ i ih =>
       obtain ⟨L, ⟨A⟩, ⟨I⟩⟩ := ih
-      exact ⟨concatenation_step hK i L, ⟨affine_prefix_step hK i L A⟩,
+      exact ⟨concatenationLayerSucc hK i L, ⟨affine_prefix_step hK i L A⟩,
         ⟨I.append (concatStepEvent i L).incoming.lt (concatStepEvent i L)
           (concatStepEvent_init i L)⟩⟩
 
@@ -864,7 +864,7 @@ private theorem finite_history_concatenation_with_presentations
     L.horizon_le.trans (max_le hB (by linarith [K.time_le_horizon]))
   rcases K.time_le_horizon.lt_or_eq with ht | ht
   · let S₀ := (K.finalSlab ht).timeTranslate c
-    let S := transport_closed_slab L.stage_eq.symm L.time_eq.symm rfl S₀
+    let S := castClosedSlab L.stage_eq.symm L.time_eq.symm rfl S₀
     have hi : S.flow.base.metric (L.history.time (Fin.last L.history.eventCount)) =
         L.history.initialMetric (Fin.last L.history.eventCount) := by
       apply eq_of_heq
@@ -1052,7 +1052,7 @@ def TerminalCutoffFields.castOpen
   delta_le := R.delta_le
   order := R.order
   order_lower := R.order_lower
-  neck := fun α => cast_open_neck hUV (R.neck α)
+  neck := fun α => castOpenNeck hUV (R.neck α)
   scale_eq := by cases hUV; exact R.scale_eq
   buffer_disjoint := by cases hUV; exact R.buffer_disjoint
   tube_eq := by cases hUV; exact R.tube_eq
@@ -1093,7 +1093,7 @@ theorem TerminalCutoffFields.castOpen_neck_heq
   cases hUV
   exact HEq.rfl
 
-def translate_cutoff_fields
+def translateCutoffFields
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a s)
     (c : ℝ) (hc : 0 ≤ c) (hs : 0 ≤ s)
     {F : {δ : ℝ} → {k : ℕ} → NormalizedNeck E.terminal.metric δ k → ℝ → Type u}
@@ -1191,7 +1191,7 @@ def AffineEventPrefix.translateRecord
     {i : Fin K.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord K.toHistory i p) :
     GeometricCutoffRecord J.toHistory (A.eventIndex i) (translate_cutoff_parameters p c) :=
-  let R' := translate_cutoff_fields (K.coreEvent i) c hc
+  let R' := translateCutoffFields (K.coreEvent i) c hc
     (ObservedHistory.time_nonneg K.toHistory i.succ)
     (F' := A.tailBackwardFamily i)
     (fun hN B _ hN' => A.translateBackwardNeck hc (hN'.trans hN) B)
