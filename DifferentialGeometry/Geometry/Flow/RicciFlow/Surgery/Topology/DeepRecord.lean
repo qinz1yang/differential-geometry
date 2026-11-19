@@ -32,7 +32,7 @@ theorem GeometricCutoffRecord.nominalRadius_eq_of_scale {H : ObservedHistory.{u}
   rw [hscale] at h
   rw [h, inv_inv, Real.sqrt_sq (G.nominal_pos _).le]
 
-private theorem deep_of_neck_heq_aux_C12X {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+private theorem deepNecks_of_neck_heq_aux {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {θ r δ : ℝ} {k : ℕ} {d : (H.event i).transition.trace.tubes.Index → ℝ}
     {o : (H.event i).transition.trace.tubes.Index → ℕ}
     (F : ∀ α, NormalizedNeck (H.event i).terminal.metric (d α) (o α))
@@ -57,9 +57,9 @@ theorem GeometricCutoffRecord.deepNecks_of_neck_heq {H : ObservedHistory.{u}}
     G.DeepNecks θ := by
   intro α
   rw [G.nominalRadius_eq_of_scale α (hscale α)]
-  exact deep_of_neck_heq_aux_C12X G.neck Nrecord hδ hk hN α (hD α)
+  exact deepNecks_of_neck_heq_aux G.neck Nrecord hδ hk hN α (hD α)
 
-private theorem deep_of_family_heq_aux_C12X
+private theorem deepNecks_of_family_heq_aux
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
@@ -92,7 +92,7 @@ theorem GeometricCutoffRecord.deepNecks_of_heq {H : ObservedHistory.{u}}
     (hnom : HEq R.nominalRadius G.nominalRadius) (hd : HEq R.delta G.delta)
     (ho : HEq R.order G.order) (hN : HEq R.neck G.neck) (h : G.DeepNecks θ) :
     R.DeepNecks θ :=
-  deep_of_family_heq_aux_C12X rfl rfl rfl rfl HEq.rfl G.nominalRadius R.nominalRadius G.neck
+  deepNecks_of_family_heq_aux rfl rfl rfl rfl HEq.rfl G.nominalRadius R.nominalRadius G.neck
     R.neck hnom hd ho hN (fun N r => Nonempty (IncomingBackwardNeckDeep H i N r θ))
     (fun N r => Nonempty (IncomingBackwardNeckDeep H i N r θ))
     (fun N N' _ hN' hD => by cases eq_of_heq hN'; exact hD) h
@@ -116,7 +116,7 @@ theorem GeometricCutoffRecord.deepNecks_appendEvent_castSucc
       (H.toHistory.event i)
     exact (heq_of_eq (H.extendCoreEventFamily_toMetricCutCapEvent E i.castSucc)).trans
       (H.toHistory.appendEvent_event_castSucc_heq hs E.toMetricCutCapEvent hinit i)
-  exact deep_of_family_heq_aux_C12X
+  exact deepNecks_of_family_heq_aux
     (H.appendEvent_stage_castSucc hs E hinit i.castSucc)
     (H.appendEvent_stage_castSucc hs E hinit i.succ)
     (H.appendEvent_time_castSucc hs E hinit i.castSucc)

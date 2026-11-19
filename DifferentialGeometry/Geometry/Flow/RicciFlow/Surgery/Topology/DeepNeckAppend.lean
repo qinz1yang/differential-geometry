@@ -25,12 +25,12 @@ universe u
 open DifferentialGeometry.RicciFlow.Surgery.Topology (appendEvent_event_castSucc_heq appendEvent_event_last_heq exists_neck_heq castStageMap castStageMap_smooth neck_normalizedMetric_eq neck_chart_transport crossing_transport metric_transport ObservedHistory.prospective_slab_metric_inner ObservedHistory.prospective_final_metric_inner solution_metric_smooth_on_neckBuffer)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (first_le_stage_of_time_lt)
 
-private local instance deepNeckBufferSigmaCompact_C12X {δ : ℝ} :
+private local instance deepNeckBufferSigmaCompact {δ : ℝ} :
     SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
 
-private theorem solution_metric_smooth_on_neckBuffer_deep_C12X {δ θ θS : ℝ} (hθ : 0 < θ)
+private theorem solution_metric_smooth_on_neckBuffer_deep {δ θ θS : ℝ} (hθ : 0 < θ)
     (hθS : θ < θS)
     (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
       (RealTimeInterval.closed (-θS) 0 (by linarith))) (hS : IsSolutionOn S) :
@@ -281,7 +281,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
     deepJet_eq := hZd
     deep_closeness := hcloseD
     deep_metric_smooth :=
-      solution_metric_smooth_on_neckBuffer_deep_C12X (by linarith) hθS S hS }, rfl⟩
+      solution_metric_smooth_on_neckBuffer_deep (by linarith) hθS S hS }, rfl⟩
   · intro j hj ha
     exact baseChartSmooth j (hf j ha)
   · intro ha

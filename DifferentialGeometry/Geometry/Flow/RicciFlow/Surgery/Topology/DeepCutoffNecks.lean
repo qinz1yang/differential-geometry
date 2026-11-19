@@ -1,7 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepNeckUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
