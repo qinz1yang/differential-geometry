@@ -72,7 +72,7 @@ def traceOfRescaleAt {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : a ≤ t)
       (K.castRescale hc t x)) :
     BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
       (K.toHistory.activeStage_mono hat) x :=
-  trace_transfer (Hh := K.toHistory) (K.activeStage_rescaleTime hc a)
+  backwardPointTraceCast (Hh := K.toHistory) (K.activeStage_rescaleTime hc a)
     (K.activeStage_rescaleTime hc t) (K.heq_castRescale hc t x)
     (K.traceOfRescale c hc B)
 

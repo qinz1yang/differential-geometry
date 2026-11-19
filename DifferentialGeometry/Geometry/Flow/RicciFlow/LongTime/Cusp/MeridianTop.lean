@@ -40,7 +40,7 @@ structure PrescribedCuspMeridianTop {P : OrientedThreeStage.{u}} {g : P.Metric}
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-def prescribedCuspMeridian_toTop (M : PrescribedCuspMeridian cores) :
+def prescribedCuspMeridianToTop (M : PrescribedCuspMeridian cores) :
     PrescribedCuspMeridianTop cores where
   exterior := M.exterior
   model := M.model
@@ -84,6 +84,6 @@ theorem nonempty_prescribedCuspMeridianTop_iff (hP2 : ∀ (M : PrescribedCuspMer
       ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         isExteriorSpanningDisk (M.exterior.region t) (M.transported t ht) u) :
     Nonempty (PrescribedCuspMeridianTop cores) ↔ Nonempty (PrescribedCuspMeridian cores) :=
-  ⟨fun ⟨M⟩ => ⟨M.toPrescribedCuspMeridian (hP2 M)⟩, fun ⟨M⟩ => ⟨prescribedCuspMeridian_toTop M⟩⟩
+  ⟨fun ⟨M⟩ => ⟨M.toPrescribedCuspMeridian (hP2 M)⟩, fun ⟨M⟩ => ⟨prescribedCuspMeridianToTop M⟩⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

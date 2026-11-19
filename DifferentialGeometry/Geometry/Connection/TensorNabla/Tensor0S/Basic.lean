@@ -348,13 +348,13 @@ structure SmoothCov (s : ℕ)
   smooth : ContMDiffCovariantDerivative toCov ∞
 
 omit [SigmaCompactSpace M] in
-noncomputable def tensor0SCovariantDerivative_aux
+noncomputable def tensor0SSmoothCov
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞] :
     (s : ℕ) → SmoothCov (E := E) s I M
   | 0 => ⟨tensor0SCovariantDerivativeZero I M, inferInstance⟩
   | n + 1 =>
-    let prev := tensor0SCovariantDerivative_aux cov n
+    let prev := tensor0SSmoothCov cov n
     haveI : ContMDiffCovariantDerivative prev.toCov ∞ := prev.smooth
     ⟨tensor0SCovariantDerivativeSucc I M cov prev.toCov, inferInstance⟩
 
@@ -364,14 +364,14 @@ noncomputable def tensor0SCovariantDerivative (s : ℕ)
     [ContMDiffCovariantDerivative cov ∞] :
     CovariantDerivative I (Tensor0SModel s ℝ E)
       (fun x : M => Tensor0SSpace s I x) :=
-  (tensor0SCovariantDerivative_aux I M cov s).toCov
+  (tensor0SSmoothCov I M cov s).toCov
 
 omit [SigmaCompactSpace M] in
 noncomputable instance tensor0SCovariantDerivative_contMDiff (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞] :
     ContMDiffCovariantDerivative (tensor0SCovariantDerivative I M s cov) ∞ :=
-  (tensor0SCovariantDerivative_aux I M cov s).smooth
+  (tensor0SSmoothCov I M cov s).smooth
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem tensor0SCovariantDerivative_zero_eq

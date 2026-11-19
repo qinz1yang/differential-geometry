@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def noncollapsedCanonicalHypotheses_of_window {P : OrientedThreeStage.{u}} {g : P.Metric}
+def noncollapsedCanonicalHypothesesOfWindow {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 < κ)
     (hW : LocalKappaWindowAt F (fun _ => 0) A κ)
     (ind : ℕ → ℕ)
@@ -119,7 +119,7 @@ theorem of_localKappa {P : OrientedThreeStage.{u}} {g : P.Metric}
       Nonempty (NoncollapsedCanonicalHypotheses (fun n => (F.tower.history (ind n)).toHistory) s y R hR) := by
   obtain ⟨κ, hκ, hW⟩ := localKappaWindow_of_late
     (localKappaLateSupply_of_envelope hacc hKappaLocal) A hA
-  exact ⟨κ, hκ, ⟨noncollapsedCanonicalHypotheses_of_window hκ hW ind N t p r hlate htime hsmall hvol aSeed haT
+  exact ⟨κ, hκ, ⟨noncollapsedCanonicalHypothesesOfWindow hκ hW ind N t p r hlate htime hsmall hvol aSeed haT
     hclock seedTrace s hst y R hR hradii hwin hdist⟩⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

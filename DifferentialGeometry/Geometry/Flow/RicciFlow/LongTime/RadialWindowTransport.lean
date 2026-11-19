@@ -86,7 +86,7 @@ private theorem TerminalStaticPresentation.castOpen_radial_C12X
   cases hUV
   exact hS
 
-theorem translate_presented_static_cap_radial
+theorem translatePresentedStaticCap_radial
     {P Q : OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
@@ -137,7 +137,7 @@ theorem joined_static_radial
       hqC.1 hqC.2.1 hqC.2.2.1 hqC.2.2.2
       (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b))
       (records (A.eventIndex i)).static (hTail i)
-      (fun b => translate_presented_static_cap_radial (K.coreEvent i) c
+      (fun b => translatePresentedStaticCap_radial (K.coreEvent i) c
         ((coarse i).static b) (hradCoarse i b))
 
 end DifferentialGeometry.RicciFlow.Surgery

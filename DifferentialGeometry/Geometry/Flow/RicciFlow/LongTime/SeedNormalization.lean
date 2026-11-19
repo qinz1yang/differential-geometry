@@ -60,7 +60,7 @@ theorem carrier_congr {n : ℕ} {S : Fin n → OrientedThreeStage.{u}} {α : Typ
   obtain rfl := eq_of_heq hw
   rfl
 
-def trace_transfer {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
+def backwardPointTraceCast {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
     (hf : f = f') (hl : l = l') {hle : f ≤ l} {hle' : f' ≤ l'} {x : (Hh.stage l).Carrier}
     {x' : (Hh.stage l').Carrier} (hx : HEq x x') (A : BackwardPointTrace Hh f l hle x) :
     BackwardPointTrace Hh f' l' hle' x' := by
@@ -345,7 +345,7 @@ def seedTrace_rescale {a T : Icc (0 : ℝ) H.toHistory.horizon} (haT : a ≤ T)
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc T))
       ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc haT))
       (H.castRescale hc T p) :=
-  trace_transfer (Hh := (H.rescale c hc).toHistory)
+  backwardPointTraceCast (Hh := (H.rescale c hc).toHistory)
     (H.activeStage_rescaleTime hc a).symm
     (H.activeStage_rescaleTime hc T).symm (H.heq_castRescale hc T p).symm
     (H.traceToRescale c hc A)

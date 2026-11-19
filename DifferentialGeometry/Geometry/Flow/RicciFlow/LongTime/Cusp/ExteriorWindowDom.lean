@@ -17,7 +17,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-def persistentModelPatch_of_le {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
+def persistentModelPatchOfLe {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
     (hTT : T ≤ T') {α : ℝ → ℝ} {domain : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ}
     {x₀ : H.Carrier} (p : PersistentModelPatch F H T α domain f t₀ x₀) :
@@ -61,6 +61,6 @@ theorem kernel_portLoop_const {L : LateCutFamily F K slices}
     (fun t ht => portLoopMap E i q t ht) (fun t ht y => rfl) x hs ht
   intro τ hτ y
   have h := L.cores.static_patches i τ (E.after_cores.trans hτ) (ι y) (hdom τ hτ y)
-  exact ⟨ι y, persistentModelPatch_of_le E.after_cores h.some, h.some.mem_neighborhood⟩
+  exact ⟨ι y, persistentModelPatchOfLe E.after_cores h.some, h.some.mem_neighborhood⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

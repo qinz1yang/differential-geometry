@@ -114,7 +114,7 @@ def patchSmoothDatumC (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
     rintro ⟨t, y⟩ ⟨ht, hy⟩
     exact ⟨ht.1, hy⟩
 
-def smoothDatumC_ofPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
+def smoothDatumCOfPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
     (p : ∀ k, PersistentModelPatch F Hm T₀ α domain f t₀ (c k)) (N : ℕ)
     (hN : ∀ k, (p k).n ≤ N) (J : Set ℝ)
     (hJ : ∀ k, J ⊆ Ioo (p k).a (p k).b ∩ Ici T₀)

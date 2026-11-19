@@ -102,7 +102,7 @@ theorem exists_boundaryWindow (cores : PersistentHyperbolicCores F K)
   refine ⟨N, Fs, Ls, hFL, c, fun i => ⋃ k : {y // y ∈ T i}, ((pk ⟨i, k⟩).neighborhood : Set _),
     fun i => ?_, hc, fun i => ?_, fun i => ?_, ?_, hJh, hst⟩
   · haveI := hne i
-    exact smoothDatumC_ofPatches (F := F) (Hm := cores.model i) (T₀ := cores.start)
+    exact smoothDatumCOfPatches (F := F) (Hm := cores.model i) (T₀ := cores.start)
       (α := cores.accuracy) (domain := cores.domain i) (f := cores.map i) (t₀ := τ₀)
       (ι := {y // y ∈ T i}) (fun k => k.1.1)
       (fun k : {y // y ∈ T i} => pk ⟨i, k⟩) N (fun k : {y // y ∈ T i} => hN ⟨i, k⟩) J

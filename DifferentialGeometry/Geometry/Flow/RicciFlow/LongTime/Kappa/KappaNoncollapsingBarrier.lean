@@ -94,7 +94,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_end_and_barrier {P : Oriente
   have hlate' := localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   obtain ⟨κ₁, hκ₁, hW₁⟩ := hlate'
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypothesesOfWindow (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 theorem nonempty_kappa_noncollapsing_data_of_native_and_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -367,7 +367,7 @@ theorem nonempty_kappa_noncollapsing_data_of_nodes_scaled_and_barrier {P : Orien
   have hlate' := localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   obtain ⟨κ₁, hκ₁, hW₁⟩ := hlate'
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypothesesOfWindow (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 theorem exists_kappa_noncollapsing_data_of_retention_and_barrier (P : OrientedThreeStage.{u}) (g : P.Metric) :

@@ -123,7 +123,7 @@ theorem nonempty_kappa_noncollapsing_data_of_native_end {P : OrientedThreeStage.
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=
     localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA
   have hW0 := localKappaWindow_zero_of_window_and_small hW₁ hsmallScale
-  exact ⟨noncollapsedCanonicalHypotheses_of_window (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
+  exact ⟨noncollapsedCanonicalHypothesesOfWindow (lt_min hκ₁ hκ') hW0 ind (N.comp ind) t p r hlate htime hsmall
     hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist⟩
 
 def UniformRegularBlockNodeBounds (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Cderiv : ℝ≥0)

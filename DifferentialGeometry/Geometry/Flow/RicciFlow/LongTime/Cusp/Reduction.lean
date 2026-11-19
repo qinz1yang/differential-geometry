@@ -67,7 +67,7 @@ theorem exists_attained_leastExteriorDiskArea_of_profile_disk_regularity
       ∀ t ∈ Ici T, 0 < exteriorDiskArea F.observation M.exterior.region T
         (M.loopAfter T (h₀.trans h)) t := by
   obtain ⟨a, ha, T₀, h₀, -, -, hHC⟩ :=
-    (prescribedCuspMeridian_toTop M).exists_eventual_confined_morrey_disk 0
+    (prescribedCuspMeridianToTop M).exists_eventual_confined_morrey_disk 0
   refine ⟨T₀, h₀, fun T h => ?_⟩
   have key : ∀ (t : ℝ) (ht : T ≤ t), ∃ e : C(closedDisk, (postStage F.observation t).Carrier),
       isExteriorSpanningDisk (M.exterior.region t) (M.loopAfter T (h₀.trans h) t ht) e ∧

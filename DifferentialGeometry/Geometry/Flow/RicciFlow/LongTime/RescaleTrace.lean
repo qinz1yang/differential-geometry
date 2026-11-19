@@ -24,7 +24,7 @@ private theorem trace_transfer_point_CXSP {H : ObservedHistory.{u}}
     {hle : f ≤ l} {hle' : f' ≤ l'} {x : (H.stage l).Carrier} {x' : (H.stage l').Carrier}
     (hx : HEq x x') (A : BackwardPointTrace H f l hle x) (j : Fin (H.eventCount + 1))
     (hfj : f ≤ j) (hjl : j ≤ l) (hfj' : f' ≤ j) (hjl' : j ≤ l') :
-    (trace_transfer (Hh := H) hf hl (hle' := hle') hx A).point j hfj' hjl' =
+    (backwardPointTraceCast (Hh := H) hf hl (hle' := hle') hx A).point j hfj' hjl' =
       A.point j hfj hjl := by
   subst hf
   subst hl
@@ -44,7 +44,7 @@ def rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
       ((H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t))
       ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc hat))
       (H.castRescale hc t p) :=
-  trace_transfer (Hh := (H.rescale c hc).toHistory)
+  backwardPointTraceCast (Hh := (H.rescale c hc).toHistory)
     (H.activeStage_rescaleTime hc a).symm
     (H.activeStage_rescaleTime hc t).symm (H.heq_castRescale hc t p).symm
     (H.traceToRescale c hc A)
@@ -103,7 +103,7 @@ def unscaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
       (H.castRescale hc t p)) :
     BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p :=
-  H.traceOfRescale c hc (trace_transfer (Hh := (H.rescale c hc).toHistory)
+  H.traceOfRescale c hc (backwardPointTraceCast (Hh := (H.rescale c hc).toHistory)
     (H.activeStage_rescaleTime hc a) (H.activeStage_rescaleTime hc t)
     (hle' := H.toHistory.activeStage_mono hat) (H.heq_castRescale hc t p) B)
 

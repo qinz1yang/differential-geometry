@@ -21,7 +21,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {τ₀ : ℝ}
 
-def smoothDatum_ofPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
+def smoothDatumOfPatches {ι : Type*} [Nonempty ι] (c : ι → Hm.Carrier)
     (p : ∀ k, PersistentModelPatch F Hm T₀ α domain f τ₀ (c k)) (N : ℕ)
     (hN : ∀ k, (p k).n ≤ N) (J : Set ℝ) (hJo : IsOpen J)
     (hJ : ∀ k, J ⊆ Ioo (p k).a (p k).b ∩ Ioi T₀)
@@ -131,7 +131,7 @@ theorem exists_smoothWindow (cores : PersistentHyperbolicCores F K) {τ₀ : ℝ
   refine ⟨N, Fs, Ls, hFL, J, fun i => ⋃ k : {y // y ∈ T i}, ((pk ⟨i, k⟩).neighborhood : Set _),
     fun i => ?_, hτJ, hJo, fun t ht => ht.1.1, ?_, fun i => ?_, fun i => ?_, ?_, hJh, hst⟩
   · haveI := hne i
-    exact smoothDatum_ofPatches (F := F) (Hm := cores.model i) (T₀ := cores.start)
+    exact smoothDatumOfPatches (F := F) (Hm := cores.model i) (T₀ := cores.start)
       (α := cores.accuracy) (domain := cores.domain i) (f := cores.map i) (τ₀ := τ₀)
       (ι := {y // y ∈ T i}) (fun k => k.1.1)
       (fun k : {y // y ∈ T i} => pk ⟨i, k⟩) N (fun k : {y // y ∈ T i} => hN ⟨i, k⟩) J hJo

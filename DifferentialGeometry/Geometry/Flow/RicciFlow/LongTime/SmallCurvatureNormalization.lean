@@ -35,7 +35,7 @@ theorem trace_transfer_point {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eve
     (hf : f = f') (hl : l = l') {hle : f ≤ l} {hle' : f' ≤ l'} {x : (Hh.stage l).Carrier}
     {x' : (Hh.stage l').Carrier} (hx : HEq x x') (A : BackwardPointTrace Hh f l hle x)
     (j : Fin (Hh.eventCount + 1)) (h1 : f' ≤ j) (h2 : j ≤ l') :
-    (trace_transfer (hle' := hle') hf hl hx A).point j h1 h2 =
+    (backwardPointTraceCast (hle' := hle') hf hl hx A).point j h1 h2 =
       A.point j (hf.le.trans h1) (h2.trans hl.ge) := by
   subst hf
   subst hl
