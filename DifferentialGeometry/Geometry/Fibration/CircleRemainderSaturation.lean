@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainderApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
 public import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircleApplications
 
 @[expose] public section
@@ -111,7 +111,6 @@ theorem saturation {cadj : ℝ}
   have hπ0 : ∀ y, (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
       P.toLocalChartAtlas.zero 0).starProjection y = y :=
     gafStageQ_zero_starProjection P.toLocalChartAtlas
-  have hfib := (edge_candidate_open_coverage_fibre_constancy Ĉ.toStageChainWithPlanes hσc).2.2
   have key := remainder_fibre_saturated (fun x => (gafStageQ
       P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0).starProjection
       (Ĉ.toChain.E x)) (M₂ := M₂) (A := A) hint
@@ -125,7 +124,11 @@ theorem saturation {cadj : ℝ}
     (X₁ := {x | (gafStageQ P.toLocalChartAtlas.toLocalChartFamily
               P.toLocalChartAtlas.zero 0).starProjection (Ĉ.toChain.E x) ∈
             Ĉ.toChain.finalBase 0 ∩ circleRatio P.toLocalChartAtlas})
-    (fun p p' h => hfib p p' (by rwa [hπ0, hπ0] at h))
+    (fun p p' h => by
+      have hE : Ĉ.toChain.E p = Ĉ.toChain.E p' := by rwa [hπ0, hπ0] at h
+      obtain ⟨-, hT, -, hk⟩ := Ĉ.toChain.fibre_constancy hE
+      simp only [mem_inter_iff, mem_ofPred_eq]
+      rw [hT, hk])
     (fun p hp p' h => hsat p hp.1 hp.2 p' h) (hM₃ ▸ hX₁)
   rw [hM₃]
   refine ⟨key, ?_⟩

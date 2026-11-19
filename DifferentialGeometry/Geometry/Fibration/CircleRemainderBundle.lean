@@ -82,7 +82,10 @@ theorem circle_remainder_row {cadj : ℝ}
       (hr : ‖blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl i) w‖ <
         4 * blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inl i) w),
       type_of% (C.toStageChainWithPlanes.circle_isotopy C.c_two_lt hβ hd w hW i hm hr)) ∧
-    type_of% (edge_candidate_open_coverage_fibre_constancy C.toStageChainWithPlanes (hσc.trans (by norm_num))) ∧
+    (type_of% C.toStageChainWithPlanes.isOpen_edgeCandidate ∧
+      type_of% (C.toStageChainWithPlanes.coverage_by_zero_circle_slim_or_interior
+        (hσc.trans (by norm_num))) ∧
+      ∀ p p' (h : C.toChain.E p = C.toChain.E p'), type_of% (C.toChain.fibre_constancy h)) ∧
     type_of% (C.remainder_saturated A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ
       hε0 hε hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD) ∧
     type_of% (C.remainder_compact_given hεr K₃ D₃ hD hKs hDreg) ∧
@@ -94,7 +97,9 @@ theorem circle_remainder_row {cadj : ℝ}
       C.toChain.circle_chart_map C.c_two_lt hβ hd i,
       C.toChain.circle_local_trivial C.c_two_lt hβ hd i⟩,
     fun w hW i hm hr => C.toStageChainWithPlanes.circle_isotopy C.c_two_lt hβ hd w hW i hm hr,
-    edge_candidate_open_coverage_fibre_constancy C.toStageChainWithPlanes (hσc.trans (by norm_num)),
+    ⟨C.toStageChainWithPlanes.isOpen_edgeCandidate,
+      C.toStageChainWithPlanes.coverage_by_zero_circle_slim_or_interior (hσc.trans (by norm_num)),
+      fun _ _ h => C.toChain.fibre_constancy h⟩,
     C.remainder_saturated A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ hε0 hε
       hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD,
     C.remainder_compact_given hεr K₃ D₃ hD hKs hDreg,

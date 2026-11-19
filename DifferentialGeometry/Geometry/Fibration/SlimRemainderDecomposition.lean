@@ -90,7 +90,8 @@ theorem eventually_replacement_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (hΔ :
                 P.toLocalChartAtlas.zero => ℝ²) (.inr (.inr (.inl k)))
                 ((gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   1).starProjection (Ĉ.toChain.E q)) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_marker_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ :=
+    eventually_edge_centre_mem_stratum_and_not_slim hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
@@ -98,9 +99,22 @@ theorem eventually_replacement_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (hΔ :
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw cadj Ĉ
   obtain ⟨K₃, hSK, -, hS⟩ := exists_slimPiece_hS Ĉ hεr
   refine ⟨K₃, hSK, fun j hj q hq hqb hηq htq => ?_⟩
-  exact hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
-    hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ.toStageChainWithPlanes j hj q hqb hηq htq
-    hq.1 (hS q hq)
+  have hstd := Ĉ.toChain.conditions.std
+  have hΛ : 0 ≤ Λ := hstd.1
+  have hLΛ : 1000000 * Δ * Λ < 1 / 100000 := hstd.2.2.2.2.1
+  have hT : 1600 * (1000000 * Δ) ≤ T := hstd.2.2.2.2.2.2.2.1
+  have hσs : 0 ≤ σs := hstd.2.2.2.2.2.2.2.2.1
+  have hσs1 : σs ≤ 1 / 100 := hstd.2.2.2.2.2.2.2.2.2.1
+  have hT' : 1000 * Δ ≤ T := by linarith only [hT, hΔ]
+  have H := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc
+    Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hT' hσs hσs1
+    P j hj q hqb hηq htq (Ĉ.toStageChainWithPlanes.zero_far_verbatim_of_mem hεr he hq.1) (hS q hq)
+  refine ⟨H.1, H.2.1, ?_⟩
+  have H2 := H.2.2
+  clear H hn hstand hwin
+  obtain ⟨k, hk, hlist, hqk, hηk, hζ⟩ := H2
+  let kk : P.toLocalChartAtlas.edge.finite_centres.toFinset := ⟨k, (Set.Finite.mem_toFinset _).mpr hk⟩
+  exact ⟨kk, hlist, hηk, hζ, Ĉ.toStageChainWithPlanes.base_clauses hΔ kk hζ hqk hηk htq⟩
 
 theorem eventually_compact_edgePiece_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :

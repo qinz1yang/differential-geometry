@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatioApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEReplacementApplications
 public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemovalEdge
 
 @[expose] public section
@@ -76,7 +76,7 @@ theorem eventually_four_piece_cover {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
             Disjoint (interior Z) (interior Sl) ∧ Disjoint (interior Z) (interior A) ∧
             Disjoint (interior Z) (interior M₃) ∧ Disjoint (interior Sl) (interior A) ∧
             Disjoint (interior Sl) (interior M₃) ∧ Disjoint (interior A) (interior M₃) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_piece_compact_and_witnessed hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_replacementRegion_compact hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
@@ -87,8 +87,8 @@ theorem eventually_four_piece_cover {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     have h := (DifferentialGeometry.Topology.relative_interior_removal Z Sl hSM hreg hcollar).1
     rw [hM₂, hM₁]
     exact h
-  have hK := (hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
-    hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂c hZ hS).2.1
+  have hK := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
+    hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂c hZ hS
   have hAM : A ⊆ M₂ := by
     rw [hA]
     exact fun x hx => hx.1.1

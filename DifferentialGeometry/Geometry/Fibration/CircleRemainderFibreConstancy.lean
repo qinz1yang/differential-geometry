@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainderApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
 public import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircleApplications
 
@@ -46,9 +46,13 @@ theorem circle_remainder_partial_row
     (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
     type_of% (C.circle_row hβ hd) ∧
     type_of% (Collapse.remainder_subset_X₁ C hεr hσc hγ hγ1) ∧
-    type_of% (edge_candidate_open_coverage_fibre_constancy C.toStageChainWithPlanes hσc) :=
+    type_of% C.toStageChainWithPlanes.isOpen_edgeCandidate ∧
+    type_of% (C.toStageChainWithPlanes.coverage_by_zero_circle_slim_or_interior hσc) ∧
+    ∀ p p' (h : C.toChain.E p = C.toChain.E p'), type_of% (C.toChain.fibre_constancy h) :=
   ⟨C.circle_row hβ hd, Collapse.remainder_subset_X₁ C hεr hσc hγ hγ1,
-    edge_candidate_open_coverage_fibre_constancy C.toStageChainWithPlanes hσc⟩
+    C.toStageChainWithPlanes.isOpen_edgeCandidate,
+    C.toStageChainWithPlanes.coverage_by_zero_circle_slim_or_interior hσc,
+    fun _ _ h => C.toChain.fibre_constancy h⟩
 
 end StageChainWithAdjustmentBound
 
