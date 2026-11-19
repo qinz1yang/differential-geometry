@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 public import Mathlib.Analysis.AperiodicOrder.Delone.Basic
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

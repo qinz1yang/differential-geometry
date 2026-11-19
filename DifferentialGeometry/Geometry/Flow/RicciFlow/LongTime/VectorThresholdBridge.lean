@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedRadiusDisj
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedRicciTensorThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange

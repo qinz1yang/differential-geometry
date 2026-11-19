@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section
 
