@@ -481,7 +481,7 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
 
 theorem unitOf_neg {c : ℂ} (hc : c ≠ 0) : unitOf (-c) = circleI ^ 2 * unitOf c := by
   have hm : unitOf (-1 : ℂ) = circleI ^ 2 := by
-    have h := unitOf_circle (circleI ^ 2)
+    have h : unitOf ((circleI ^ 2 : Circle) : ℂ) = circleI ^ 2 := Complex.unitOf_circle _
     rwa [circleI_sq_coe] at h
   rw [neg_eq_neg_one_mul, show unitOf ((-1 : ℂ) * c) = unitOf (-1 : ℂ) * unitOf c from
       Complex.unitOf_mul (by norm_num) hc, hm]
@@ -786,7 +786,7 @@ theorem pantsOfBundle_mem {y : mobiusBundleSet.{u}} (hy : mobiusBundleBase y ∈
 theorem pantsOfBundle_mobiusPantsFold (x : productSet.{u} 3) :
     pantsOfBundle (mobiusPantsFold x) = x.val := by
   rw [pantsOfBundle, mobiusBundleBase_mobiusPantsFold, mobiusBundleFibre_mobiusPantsFold,
-    unitOf_circle]
+    show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
 
 theorem mobiusBundleFibre_eq_unitOf (y : mobiusBundleSet.{u}) (h1 : mobiusBundleBase y ≠ 3 / 2)
     (h2 : mobiusBundleBase y ≠ -(3 / 2)) :
@@ -913,7 +913,7 @@ def mobiusSeam (j : Fin 3) (hj : j.val ≠ 0) :
     change ((unitOf (mobiusBundleFibre _), unitOf (mobiusBundleFibre _) ^ 2 *
       (unitOf (mobiusBundleBase _ - planarCenter 3 j))⁻¹),
       4 * ‖mobiusBundleBase _ - planarCenter 3 j‖ - 2) = y
-    rw [hf, hsub, unitOf_circle, unitOf_ofReal_mul hpos, circle_sq_mul_inv_inv, norm_mul,
+    rw [hf, hsub, unitOf_ofReal_mul hpos, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle, circle_sq_mul_inv_inv, norm_mul,
       Circle.norm_coe, mul_one, Complex.norm_real, Real.norm_of_nonneg hpos.le]
     exact Prod.ext rfl (by ring)
   right_inv' y hy := by

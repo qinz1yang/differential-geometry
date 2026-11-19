@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreBase
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
@@ -411,13 +412,13 @@ theorem adjust_contDiffAt {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj :
     (hψ : ContDiffAt ℝ ∞ (Φ.cutoff st) z) : ContDiffAt ℝ ∞ (Φ.adjust st σ.map) z := by
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
-  refine adjustmentMap_contDiffAt _ _ _ (Or.inr ⟨hψ, ?_⟩)
+  refine adjustmentMap_contDiffAt_of_notMem_tsupport_or_contDiffAt _ _ _ (Or.inr ⟨hψ, ?_⟩)
   rw [stageQ_starProjection]
   exact σ.map_contDiffAt hx hball
 
 theorem adjust_contDiffAt_of_notMem (st : Fin 3) (a : BA → BA) {z : BA}
     (hz : z ∉ tsupport (Φ.cutoff st)) : ContDiffAt ℝ ∞ (Φ.adjust st a) z :=
-  adjustmentMap_contDiffAt _ _ _ (Or.inl hz)
+  adjustmentMap_contDiffAt_of_notMem_tsupport_or_contDiffAt _ _ _ (Or.inl hz)
 
 private theorem norm_adjust_sub_self_V2 {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ}
     {Ξ sg cw : ℝ} (σ : StageSlot D st Kj Ξ sg cw) {a : BA}

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometrySeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDiffeo
 public import DifferentialGeometry.Analysis.Complex.LocalPower
+public import DifferentialGeometry.Analysis.Complex.UnitCircle
 import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -97,20 +98,13 @@ theorem eC_zpow (t : ℝ) (n : ℤ) : eC t ^ n = eC (n * t) := by
 theorem conjPair_conjPair (y : ℂ × Circle) : conjPair (conjPair y) = y := by
   simp [conjPair]
 
-theorem unitOf_conj'' (w : ℂ) : unitOf (conj w) = (unitOf w)⁻¹ := by
-  by_cases hw : w = 0
-  · simp [hw, unitOf]
-  apply Circle.ext
-  rw [coe_unitOf (by simpa using hw), Circle.coe_inv_eq_conj, coe_unitOf hw]
-  simp [Complex.real_smul]
-
 theorem seamFwd_conjPair (c : ℝ) (P : ℕ) (p q a b : ℤ) (y : ℂ × Circle) :
     seamFwd c P p q a b (conjPair y) = conjPair (seamFwd c P p q a b y) := by
   have h1 : unitOf (conj y.1) ^ p * (y.2⁻¹) ^ (-a) = (unitOf y.1 ^ p * y.2 ^ (-a))⁻¹ := by
-    rw [unitOf_conj'']
+    rw [show ∀ w : ℂ, unitOf (conj w) = (unitOf w)⁻¹ from Complex.unitOf_conj]
     simp only [inv_zpow, mul_inv]
   have h2 : unitOf (conj y.1) ^ (-q) * (y.2⁻¹) ^ b = (unitOf y.1 ^ (-q) * y.2 ^ b)⁻¹ := by
-    rw [unitOf_conj'']
+    rw [show ∀ w : ℂ, unitOf (conj w) = (unitOf w)⁻¹ from Complex.unitOf_conj]
     simp only [inv_zpow, mul_inv]
   apply Prod.ext
   · change (c : ℂ) + ((‖conj y.1‖ ^ P / 2 : ℝ) : ℂ) *
@@ -124,10 +118,10 @@ theorem seamBwd_conjPair (c : ℝ) (P : ℕ) (p q a b : ℤ) (y : ℂ × Circle)
     seamBwd c P p q a b (conjPair y) = conjPair (seamBwd c P p q a b y) := by
   have hsub : conj y.1 - c = conj (y.1 - c) := by simp [conj_ofReal]
   have h1 : unitOf (conj y.1 - c) ^ b * (y.2⁻¹) ^ a = (unitOf (y.1 - c) ^ b * y.2 ^ a)⁻¹ := by
-    rw [hsub, unitOf_conj'']
+    rw [hsub, show ∀ w : ℂ, unitOf (conj w) = (unitOf w)⁻¹ from Complex.unitOf_conj]
     simp only [inv_zpow, mul_inv]
   have h2 : unitOf (conj y.1 - c) ^ q * (y.2⁻¹) ^ p = (unitOf (y.1 - c) ^ q * y.2 ^ p)⁻¹ := by
-    rw [hsub, unitOf_conj'']
+    rw [hsub, show ∀ w : ℂ, unitOf (conj w) = (unitOf w)⁻¹ from Complex.unitOf_conj]
     simp only [inv_zpow, mul_inv]
   apply Prod.ext
   · change ((((2 * ‖conj y.1 - c‖) ^ ((P : ℝ)⁻¹) : ℝ)) : ℂ) *

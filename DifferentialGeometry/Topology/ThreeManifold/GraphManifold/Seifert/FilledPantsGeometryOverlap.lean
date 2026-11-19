@@ -111,11 +111,6 @@ include hθ₂ in
 theorem kTwo_mul : n.k₂ * n.p₂ = n.q₂ := by
   rw [Numbers.k₂, div_mul_cancel₀ _ (by exact_mod_cast p₂_ne_zero hθ₂)]
 
-theorem circle_exp_arg_zpow {w : ℂ} (hw : w ≠ 0) (n : ℤ) :
-    unitOf w ^ n = Circle.exp (n * arg w) := by
-  rw [show unitOf w = Circle.exp (Complex.arg w) from Complex.unitOf_eq_exp_arg hw,
-    Circle.exp_intCast_mul]
-
 include hθ₁ hθ₂ in
 theorem liftT_eq_seamFwd_tubeOne (hb₁ : (n.p₁ : ℤ) * n.b₁ - n.a₁ * n.q₁ = 1)
     {p : ModelCoordinates} (hm : zOf p ∈ mainSet D hθ₁ hθ₂) (hd : zOf p ∈ discOne D hθ₁) :
@@ -142,7 +137,7 @@ theorem liftT_eq_seamFwd_tubeOne (hb₁ : (n.p₁ : ℤ) * n.b₁ - n.a₁ * n.q
   have hβ : betaOne D n (zOf p) =
       -n.k₂ * phaseArg (-(3 / 2)) (((3 / 2 : ℝ) : ℂ) + η ^ n.p₁ / 2) / (2 * Real.pi) := by
     rw [betaOne, hfz]
-  rw [basePhase, hpa, circle_exp_arg_zpow hne, hβ, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [basePhase, hpa, show ∀ z : ℂ, unitOf z = Complex.unitOf z from fun z => rfl, Complex.unitOf_zpow_eq_exp_arg hne, hβ, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := kOne_mul hθ₁
   have hπ : (2 * Real.pi) ≠ 0 := by positivity
@@ -181,7 +176,7 @@ theorem liftT_eq_seamFwd_tubeTwo (hb₂ : (n.p₂ : ℤ) * n.b₂ - n.a₂ * n.q
   have hβ : betaTwo D n (zOf p) =
       -n.k₁ * phaseArg (3 / 2) (((-(3 / 2) : ℝ) : ℂ) + η ^ n.p₂ / 2) / (2 * Real.pi) := by
     rw [betaTwo, hfz]
-  rw [basePhase, hpa, circle_exp_arg_zpow hne, hβ, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [basePhase, hpa, show ∀ z : ℂ, unitOf z = Complex.unitOf z from fun z => rfl, Complex.unitOf_zpow_eq_exp_arg hne, hβ, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := kTwo_mul hθ₂
   have hπ : (2 * Real.pi) ≠ 0 := by positivity

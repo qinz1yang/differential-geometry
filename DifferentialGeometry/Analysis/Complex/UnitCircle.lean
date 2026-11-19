@@ -47,6 +47,10 @@ theorem unitOf_mul {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
 theorem unitOf_one : Complex.unitOf (1 : ℂ) = 1 := by
   simpa using unitOf_smul (r := 1) one_pos (1 : Circle)
 
+theorem unitOf_circle (μ : Circle) : Complex.unitOf (μ : ℂ) = μ := by
+  have h := unitOf_smul (r := 1) one_pos μ
+  rwa [one_smul] at h
+
 theorem unitOf_pow {a : ℂ} (ha : a ≠ 0) (n : ℕ) :
     Complex.unitOf (a ^ n) = Complex.unitOf a ^ n := by
   induction n with
@@ -82,6 +86,13 @@ theorem unitOf_conj_of_ne_zero {w : ℂ} (hw : w ≠ 0) :
   rw [Circle.coe_inv_eq_conj, coe_unitOf hw, coe_unitOf ((map_ne_zero _).mpr hw)]
   rw [Complex.real_smul, Complex.real_smul, map_mul, Complex.conj_ofReal, Complex.norm_conj]
 
+theorem unitOf_conj (w : ℂ) : Complex.unitOf (conj w) = (Complex.unitOf w)⁻¹ := by
+  by_cases hw : w = 0
+  · simp [hw, Complex.unitOf]
+  apply Circle.ext
+  rw [coe_unitOf (by simpa using hw), Circle.coe_inv_eq_conj, coe_unitOf hw]
+  simp [Complex.real_smul]
+
 theorem unitOf_circle_mul (u : Circle) {w : ℂ} (hw : w ≠ 0) :
     Complex.unitOf ((u : ℂ) * w) = u * Complex.unitOf w := by
   apply Circle.ext
@@ -95,6 +106,11 @@ theorem unitOf_eq_exp_arg {w : ℂ} (hw : w ≠ 0) :
   conv_lhs => rw [← h]
   rw [← Circle.coe_exp, ← Complex.real_smul]
   exact unitOf_smul (norm_pos_iff.mpr hw) _
+
+theorem unitOf_zpow_eq_exp_arg {w : ℂ} (hw : w ≠ 0) (n : ℤ) :
+    Complex.unitOf w ^ n = Circle.exp (n * Complex.arg w) := by
+  rw [show Complex.unitOf w = Circle.exp (Complex.arg w) from Complex.unitOf_eq_exp_arg hw,
+    Circle.exp_intCast_mul]
 
 end Complex
 

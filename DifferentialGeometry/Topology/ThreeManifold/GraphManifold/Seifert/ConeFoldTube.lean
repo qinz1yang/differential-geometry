@@ -265,7 +265,7 @@ theorem unitOf_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
         unitOf (3 * w) * unitOf (Circle.exp (2 * Real.pi * c.a * s) : ℂ) from
       Complex.unitOf_mul (mul_ne_zero three_ne_zero hw) (Circle.coe_ne_zero _),
     show unitOf (3 * w) = unitOf (3 : ℂ) * unitOf w from
-      Complex.unitOf_mul three_ne_zero hw, unitOf_three, one_mul, unitOf_circle]
+      Complex.unitOf_mul three_ne_zero hw, unitOf_three, one_mul, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
 
 theorem coneChart_tubeOf {w : ℂ} (hw : w ≠ 0) (s : ℝ) :
     c.coneChart (c.tubeOf.{u} w s) =

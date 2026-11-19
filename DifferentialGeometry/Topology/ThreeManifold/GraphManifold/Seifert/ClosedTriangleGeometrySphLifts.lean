@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatLifts
+public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphTube
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
@@ -249,7 +250,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
     push_cast
     ring
   have hapex : CompactShape.sphApexOne K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
-  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, show ∀ z : ℂ, unitOf z = Complex.unitOf z from fun z => rfl, Complex.unitOf_zpow_eq_exp_arg hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₁_mul
   have hℓ := K.ℓ_ne
@@ -285,7 +286,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates}
     push_cast
     ring
   have hapex : CompactShape.sphApexTwo K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
-  rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
+  rw [psiC, hθ, hfz, show ∀ z : ℂ, unitOf z = Complex.unitOf z from fun z => rfl, Complex.unitOf_zpow_eq_exp_arg hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
@@ -316,7 +317,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates}
   unfold liftP
   rw [← hz]
   congr 1
-  rw [psiC, hθ, hf, hφ, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add,
+  rw [psiC, hθ, hf, hφ, show ∀ z : ℂ, unitOf z = Complex.unitOf z from fun z => rfl, Complex.unitOf_zpow_eq_exp_arg hne, eC, ← Circle.exp_add,
     ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₃_mul

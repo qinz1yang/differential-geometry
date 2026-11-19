@@ -279,7 +279,7 @@ theorem outerFwd_apex (hP : P ≠ 0) (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (
       Complex.unitOf_mul (mul_ne_zero (Circle.coe_ne_zero _) hη) (Circle.coe_ne_zero _),
     show unitOf ((Circle.exp (Real.pi / P) : ℂ) * η) =
         unitOf (Circle.exp (Real.pi / P) : ℂ) * unitOf η from
-      Complex.unitOf_mul (Circle.coe_ne_zero _) hη, unitOf_circle, unitOf_circle]
+      Complex.unitOf_mul (Circle.coe_ne_zero _) hη, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
   have hnorm : ‖(Circle.exp (Real.pi / P) : ℂ) * η *
       (Circle.exp (2 * Real.pi * (a * s)) : ℂ)‖ = ‖η‖ := by
     rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]

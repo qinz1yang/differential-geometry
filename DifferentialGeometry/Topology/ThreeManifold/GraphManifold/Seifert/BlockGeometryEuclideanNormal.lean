@@ -1340,7 +1340,7 @@ theorem normalPantsSeamNeg (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillingC
         (circleI ^ 2, 1) * linearTorusMap A (unitOf y.1, y.2) := by
     change linearTorusMap A (unitOf ((v.1 : ℂ) * y.1), v.2 * y.2) = _
     rw [show unitOf ((v.1 : ℂ) * y.1) = unitOf (v.1 : ℂ) * unitOf y.1 from
-      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
+      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
     change linearTorusMap A (v * (unitOf y.1, y.2)) = _
     rw [normalLinearTorusMap_mul_point, normalPantsTubeNegation_image]
   dsimp only [v] at ht
@@ -2148,7 +2148,7 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
     change unitOf (y.1 * ((y.2 ^ (-a) : Circle) : ℂ)) = _
     rw [show unitOf (y.1 * ((y.2 ^ (-a) : Circle) : ℂ)) =
         unitOf y.1 * unitOf ((y.2 ^ (-a) : Circle) : ℂ) from
-      Complex.unitOf_mul hy0 (Circle.coe_ne_zero _), unitOf_circle]
+      Complex.unitOf_mul hy0 (Circle.coe_ne_zero _), show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
   have hs : s =
       ((((7 - r) / 2 : ℝ) : ℂ) * (((unitOf z)⁻¹ : Circle) : ℂ),
         unitOf y.1 ^ (-q) * y.2 ^ b) := by

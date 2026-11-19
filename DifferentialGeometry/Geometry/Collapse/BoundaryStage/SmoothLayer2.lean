@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePie
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfSourceBufferedDecomposition
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepBound
 
 @[expose] public section
 

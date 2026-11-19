@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
@@ -393,13 +394,6 @@ theorem stageQ_zero_starProjection (S : BoundarySupply K A β βd εN Λ w Δ σ
     ((actualSlots S).stageQ 0).starProjection y = y :=
   (DFunLike.congr_fun (BoundaryInteriorSlots.starProjection_stageQ (Φ := actualSlots S) 0) y).trans
     (DifferentialGeometry.Geometry.Collapse.stageProj_zero S y)
-
-theorem adjustmentMap_of_one_of_top {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H) (ψ : H → ℝ) (x : H)
-    (hQ : ∀ y, Q.starProjection y = y) (hψ : ψ x = 1) :
-    adjustmentMap Q (fun y => Q.starProjection (a y)) ψ x = a x := by
-  rw [adjustmentMap_apply, hψ, one_smul, hQ, hQ]
-  abel
 
 theorem blockVector_stageProj (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (st : Fin 3) {t : S.IntTag}

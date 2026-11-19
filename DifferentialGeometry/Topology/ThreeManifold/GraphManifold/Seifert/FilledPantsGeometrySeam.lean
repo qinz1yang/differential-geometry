@@ -274,7 +274,7 @@ theorem seamFwd_apex (hpP : p = P) (η : ℂ) (hη : η ≠ 0) (s : ℝ) :
       unitOf η * Circle.exp (2 * Real.pi * (a * s)) := by
     rw [show unitOf (η * (Circle.exp (2 * Real.pi * (a * s)) : ℂ)) =
         unitOf η * unitOf (Circle.exp (2 * Real.pi * (a * s)) : ℂ) from
-      Complex.unitOf_mul hη (Circle.coe_ne_zero _), unitOf_circle]
+      Complex.unitOf_mul hη (Circle.coe_ne_zero _), show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
   have he : ∀ n : ℤ, ∀ t : ℝ, Circle.exp (2 * Real.pi * t) ^ n =
       Circle.exp (2 * Real.pi * (n * t)) := by
     intro n t

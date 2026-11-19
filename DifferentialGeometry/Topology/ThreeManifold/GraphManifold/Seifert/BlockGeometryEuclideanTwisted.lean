@@ -208,7 +208,7 @@ theorem twoConeBasis_normalized_boundary (q a b q₀ b₀ : ℤ)
           (solidBasisExtension false false k ((t.1 : ℂ), t.2)).2) := by
   obtain ⟨n, k, hq, ha, hmatrix⟩ := twoConeBasis_normalization q a b q₀ b₀ h h₀
   refine ⟨n, k, hq, ha, fun t => ?_⟩
-  rw [twoConeBasis_solid_boundary, unitOf_circle, ← linearTorusMap_mul,
+  rw [twoConeBasis_solid_boundary, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle, ← linearTorusMap_mul,
     hmatrix, linearTorusMap_mul]
 
 theorem twoHoleProductShear_productCollar_one (n₁ n₂ : ℤ)
@@ -273,7 +273,7 @@ theorem solidBasisExtension_unitOf (n : ℤ) (y : ℂ × Circle) (hy : y.1 ≠ 0
   · change unitOf (y.1 * ((y.2 ^ n : Circle) : ℂ)) = _
     rw [show unitOf (y.1 * ((y.2 ^ n : Circle) : ℂ)) =
         unitOf y.1 * unitOf ((y.2 ^ n : Circle) : ℂ) from
-      Complex.unitOf_mul hy (Circle.coe_ne_zero _), unitOf_circle, solidUpperBasisUnit_val]
+      Complex.unitOf_mul hy (Circle.coe_ne_zero _), show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle, solidUpperBasisUnit_val]
     simp [linearTorusMap]
   · change y.2 = (linearTorusMap (solidUpperBasisUnit n) (unitOf y.1, y.2)).2
     simp [solidUpperBasisUnit_val, linearTorusMap]
@@ -563,7 +563,7 @@ theorem twoConeTubeCorrection_angles (q₁ q₂ : ℤ) (h₁ : Odd q₁) (h₂ :
   change linearTorusMap (twoConeStandardMatrix m)
     (unitOf ((v.1 : ℂ) * y.1), v.2 * y.2) = _
   rw [show unitOf ((v.1 : ℂ) * y.1) = unitOf (v.1 : ℂ) * unitOf y.1 from
-      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
+      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
   change linearTorusMap (twoConeStandardMatrix m) (v * (unitOf y.1, y.2)) = _
   rw [normalLinearTorusMap_mul_point]
   exact congrArg (fun t : Torus => t * linearTorusMap (twoConeStandardMatrix m)

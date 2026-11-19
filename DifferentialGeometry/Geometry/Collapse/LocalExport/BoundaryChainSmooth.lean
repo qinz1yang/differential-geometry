@@ -35,17 +35,6 @@ section Generic
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
-theorem adjustmentMap_contDiffAt (Q : Submodule ℝ H) (a : H → H) (ψ : H → ℝ) {z : H}
-    (h : z ∉ tsupport ψ ∨ (ContDiffAt ℝ ∞ ψ z ∧ ContDiffAt ℝ ∞ a (Q.starProjection z))) :
-    ContDiffAt ℝ ∞ (adjustmentMap Q (fun y => Q.starProjection (a y)) ψ) z := by
-  rcases h with h | ⟨hψ, ha⟩
-  · exact contDiffAt_id.congr_of_eventuallyEq (adjustmentMap_eventuallyEq_id Q _ h)
-  · have hP : ContDiffAt ℝ ∞ (fun y => Q.starProjection y) z :=
-      Q.starProjection.contDiff.contDiffAt
-    have h1 : ContDiffAt ℝ ∞ (fun y => Q.starProjection (a (Q.starProjection y))) z :=
-      Q.starProjection.contDiff.contDiffAt.comp z (ha.comp z hP)
-    exact contDiffAt_id.add (hψ.smul (h1.sub hP))
-
 private theorem projected_tube_lt_BAUGD {d e c sg ρ : ℝ}
     (hd : d ≤ e) (he : e < c * ρ) (hc : c ≤ 3 * sg / 10)
     (hsg : 0 < sg) (hρ : 0 < ρ) : d < sg * ρ := by
@@ -176,7 +165,7 @@ theorem adjust_contDiffAt {D : BoundaryAugmentedData S Φ} {st : Fin 3} {Kj : �
     (hψ : ContDiffAt ℝ ∞ (Φ.cutoff st) z) : ContDiffAt ℝ ∞ (Φ.adjust st σ.map) z := by
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
-  refine adjustmentMap_contDiffAt _ _ _ (Or.inr ⟨hψ, ?_⟩)
+  refine adjustmentMap_contDiffAt_of_notMem_tsupport_or_contDiffAt _ _ _ (Or.inr ⟨hψ, ?_⟩)
   rw [BoundaryInteriorSlots.starProjection_stageQ]
   exact σ.map_contDiffAt hx hball
 
@@ -185,7 +174,7 @@ theorem adjust_contDiffAt_of_notMem (st : Fin 3)
       BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hz : z ∉ tsupport (Φ.cutoff st)) : ContDiffAt ℝ ∞ (Φ.adjust st a) z :=
-  adjustmentMap_contDiffAt _ _ _ (Or.inl hz)
+  adjustmentMap_contDiffAt_of_notMem_tsupport_or_contDiffAt _ _ _ (Or.inl hz)
 
 theorem adjust_eq_of_notMem (st : Fin 3)
     (a : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →

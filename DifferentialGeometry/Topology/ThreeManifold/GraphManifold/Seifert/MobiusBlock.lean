@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Analysis.Calculus.Complex.Mul
+public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.Torus.Basic
 
 @[expose] public section
@@ -397,16 +398,12 @@ theorem pantsSectionLift_sq_sub_ne_zero {y : PlaneLift.{u} × Circle} (hy : pant
 def pantsChart (q : mobiusLens.{u}.Carrier) : PlaneLift.{u} × Circle :=
   (ULift.up (bundleBase (lensDown q)), unitOf (pantsFibre (lensDown q)))
 
-theorem unitOf_circle (μ : Circle) : unitOf (μ : ℂ) = μ := by
-  have h := unitOf_smul (r := 1) one_pos μ
-  rwa [one_smul] at h
-
 theorem pantsChart_pantsSection {y : PlaneLift.{u} × Circle} (hy : pantsGood y) :
     pantsChart (lensUp (pantsSection y)) = y := by
   refine Prod.ext (ULift.ext (bundleBasePoint_pantsSectionLift hy)) ?_
   change unitOf (pantsFibrePoint (lensPair (sphereDownPoint (pantsSectionLift y) :
     EuclideanSpace ℝ (Fin 4)))) = y.2
-  rw [pantsFibrePoint_pantsSectionLift hy, unitOf_circle]
+  rw [pantsFibrePoint_pantsSectionLift hy, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
 
 theorem contMDiffAt_pantsChart {y : PlaneLift.{u} × Circle} (hy : pantsGood y) :
     ContMDiffAt (𝓡 3) PlaneCircleModel ∞ pantsChart.{u} (lensUp (pantsSection y)) := by
