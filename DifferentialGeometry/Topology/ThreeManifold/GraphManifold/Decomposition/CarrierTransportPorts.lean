@@ -26,7 +26,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {W₀ W₁ : CompactCarrier.{u}} {n : ℕ}
 
-def BoundaryTori.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+def BoundaryTori.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (E : BoundaryTori W₀ n) : BoundaryTori W₁ n where
   collar i := (E.collar i).trans e.toPartialDiffeomorph
   source_eq i := by
@@ -42,25 +42,25 @@ def BoundaryTori.transport74 (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
     rw [univ_inter, univ_inter]
     exact (E.disjoint hij).preimage _
 
-theorem BoundaryTori.transport74_torusMap (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    (E : BoundaryTori W₀ n) (i : Fin n) : (E.transport74 e).torusMap i = e ∘ E.torusMap i := by
+theorem BoundaryTori.mapCarrier_torusMap (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    (E : BoundaryTori W₀ n) (i : Fin n) : (E.mapCarrier e).torusMap i = e ∘ E.torusMap i := by
   rfl
 
-theorem BoundaryTori.transport74_image (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
-    (E : BoundaryTori W₀ n) : (E.transport74 e).image = e '' E.image := by
+private theorem BoundaryTori.mapCarrier_image (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+    (E : BoundaryTori W₀ n) : (E.mapCarrier e).image = e '' E.image := by
   rw [BoundaryTori.image, BoundaryTori.image, image_iUnion]
   exact iUnion_congr fun i => range_comp e (E.torusMap i)
 
-theorem BoundaryTori.transport74_target (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+theorem BoundaryTori.mapCarrier_target (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (E : BoundaryTori W₀ n) (i : Fin n) :
-    ((E.transport74 e).collar i).target = e '' (E.collar i).target := by
+    ((E.mapCarrier e).collar i).target = e '' (E.collar i).target := by
   change univ ∩ e.symm ⁻¹' (E.collar i).target = _
   rw [univ_inter]
   exact (e.toEquiv.image_eq_preimage_symm _).symm
 
-theorem BoundaryTori.transport74_ports (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
+theorem BoundaryTori.mapCarrier_ports (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W₁.Carrier)
     (E : BoundaryTori W₀ n) (h : W₀.model.boundary W₀.Carrier = E.image) :
-    W₁.model.boundary W₁.Carrier = (E.transport74 e).image := by
-  rw [E.transport74_image, ← h, e.image_boundary (by simp)]
+    W₁.model.boundary W₁.Carrier = (E.mapCarrier e).image := by
+  rw [E.mapCarrier_image, ← h, e.image_boundary (by simp)]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
