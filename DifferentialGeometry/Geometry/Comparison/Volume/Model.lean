@@ -571,7 +571,7 @@ theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
       (mul_nonneg (Nat.cast_nonneg n) (euclideanUnitBallVolume_pos n).le)
 
 theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
-    {n : ℕ} (hn : 0 < n) {q R : ℝ} (_hq : 0 ≤ q) (hR : 0 ≤ R) :
+    {n : ℕ} (hn : 0 < n) {q R : ℝ} (hR : 0 ≤ R) :
     euclideanUnitBallVolume n * R ^ n ≤ modelVolume (-(q ^ 2)) n R :=
   euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
     (Nat.succ_le_of_lt hn) (neg_nonpos.mpr (sq_nonneg q)) hR

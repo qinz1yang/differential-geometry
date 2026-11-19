@@ -250,7 +250,6 @@ theorem ballVolume_lower_of_le_asymptoticVolumeRatio
   exact hmul.trans (asymptoticVolumeRatio_mul_euclidean_le_ballVolume g p hR)
 
 theorem nonnegativeRicciAVR [ConnectedSpace M] [CompleteSpace M]
-    [_hNoncompact : NoncompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (hn : 2 ≤ Module.finrank ℝ E)

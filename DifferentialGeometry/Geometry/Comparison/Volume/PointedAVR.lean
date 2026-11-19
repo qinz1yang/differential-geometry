@@ -40,14 +40,6 @@ theorem capturedPointedLimit_noncompact_ricciNonnegative_avrLower
     (hconnected : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (_hsourceNoncompact : ∀ i : ℕ,
-      letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
-      NoncompactSpace (X.obj i).M)
-    (_hlimitComplete : MetricComplete (I := I) L)
-    (_hlimitConnected :
-      letI : TopologicalSpace L.M := L.topology
-      ConnectedSpace L.M)
-    (_hDim : 2 ≤ Module.finrank ℝ E)
     (hRic : ∀ i : ℕ,
       let Y := X.obj i
       letI : TopologicalSpace Y.M := Y.topology

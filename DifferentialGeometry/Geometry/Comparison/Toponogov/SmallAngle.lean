@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricCompariso
 
 namespace DifferentialGeometry.Toponogov
 
-theorem smallAngle_quadratic_loss {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (_hC : 0 ≤ C)
+theorem smallAngle_quadratic_loss {A B C : ℝ} (hA : 0 < A) (hB : 0 < B)
     (hreverse : |A - B| ≤ C) (htriangle : C ≤ A + B)
     (hangle : comparisonAngle A B C ≤ Real.pi / 3) :
     C ^ 2 ≤ A ^ 2 + B ^ 2 - A * B := by
@@ -27,7 +27,7 @@ theorem smallAngle_linear_loss {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 �
     (hangle : comparisonAngle A B C ≤ Real.pi / 3) (hlarge : 2 * B ≤ A) :
     C ≤ A - B / 4 := by
   have hquadratic : C ^ 2 ≤ A ^ 2 + B ^ 2 - A * B :=
-    smallAngle_quadratic_loss hA hB hC hreverse htriangle hangle
+    smallAngle_quadratic_loss hA hB hreverse htriangle hangle
   have htarget_nonneg : 0 ≤ A - B / 4 := by linarith
   have hproduct : 0 ≤ (A - 2 * B) * B :=
     mul_nonneg (sub_nonneg.mpr hlarge) hB.le

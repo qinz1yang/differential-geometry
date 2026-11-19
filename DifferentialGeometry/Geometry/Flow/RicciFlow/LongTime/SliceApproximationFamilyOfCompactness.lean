@@ -29,7 +29,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (hRRF : ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (_hs₀ : 0 < s₀) (K : ℕ) (α : ℝ → ℝ)
+    (hRRF : ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
       (m₀ : ∀ t : ℝ, s₀ ≤ t → H₀.Carrier → (postStage F.observation t).Carrier),
       ((∀ t, s₀ ≤ t → 0 < α t) ∧ AntitoneOn α (Ici s₀) ∧
@@ -54,7 +54,6 @@ theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
     (K : ℕ) (α : Fin old → ℝ → ℝ) (Ω : ∀ i, TopologicalSpace.Opens (ℝ × (Hold i).Carrier))
-    (hpos : ∀ i, 0 < sold i)
     (hb : ∀ i, ((∀ t, sold i ≤ t → 0 < α i t) ∧ AntitoneOn (α i) (Ici (sold i)) ∧
       (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α i t < ε) ∧
       (∀ t (ht : sold i ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold i t ht) (sourceSlice (Ω i) t)) ∧
@@ -74,7 +73,7 @@ theorem eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily {P
             HEq x y →
             y ∈ mold i s hs '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ →
             x ∈ mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (ρ + 1)) :=
-  fun i ρ => hRRF (Hold i) (sold i) (hpos i) K (α i) (Ω i) (mold i) (hb i) ρ
+  fun i ρ => hRRF (Hold i) (sold i) K (α i) (Ω i) (mold i) (hb i) ρ
 
 theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -111,7 +110,7 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
         PointedSmoothConverges (S.subsequence σ hσ) M) :
     ∀ wstar : ℝ, 0 < wstar → ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (_Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+      (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ)
       (_hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k),
@@ -192,7 +191,7 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) := by
-  intro wstar hw old Hold sold mold Rold H S Φ C hcan hgo hRR hW hESC hMIN
+  intro wstar hw old Hold sold mold H S Φ C hcan hgo hRR hW hESC hMIN
   exact hEnd F H wstar 1 S Φ C hcan hHG06 exists_near_isometry_inverse (hHG03 H).some (hthickWF wstar hw H)
     (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN
       (hold F H old Hold sold mold hHG06 (hPRrev hHG03 hHG06) hgo)

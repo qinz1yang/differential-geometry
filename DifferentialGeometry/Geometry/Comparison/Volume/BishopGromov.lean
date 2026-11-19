@@ -168,7 +168,6 @@ theorem localBishopGromov_absolute_upper [ConnectedSpace M] [CompleteSpace M]
 theorem localBishopGromovVolumeComparison [ConnectedSpace M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (_hn : 2 ≤ Module.finrank ℝ E)
     (p : M) (K : ℝ) (R₀ : Set.Ioi (0 : ℝ≥0∞))
     (hRic : ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I p y < R₀.1}

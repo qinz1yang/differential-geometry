@@ -137,7 +137,6 @@ private theorem lorB_le_cosh_dist_of_normal {p q : HUpper n} {e f : LorVec n}
     exact (le_abs_self (lorB f e)).trans hLabs
 
 theorem monotoneOn_dist_smul_of_preserves_convex {C : Set (HUpper n)}
-    (_hC : IsClosed C) (_hconv : IsGeodesicallyConvex C)
     (A : LorGrp n) (hA : ∀ x : HUpper n, 0 < tc (matOf A *ᵥ x.val))
     (hAC : (fun x : HUpper n => A • x) '' C = C)
     {p : HUpper n} (hp : p ∈ C) {e : LorVec n}

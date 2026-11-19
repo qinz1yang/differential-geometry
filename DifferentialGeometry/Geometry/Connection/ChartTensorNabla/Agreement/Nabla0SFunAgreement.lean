@@ -95,7 +95,6 @@ theorem tensor0SCovariantDerivative_eval
       (X : Π b : M, TangentSpace I b)
       (_hT : SectionSmooth (I := I) s T)
       (_hV : ∀ a : Fin s, VecSmooth (I := I) (V a))
-      (_hX : VecSmooth (I := I) X)
       (x : M),
       Tensor0SSpace.eval (tensor0SCovariantDerivative I M s cov T x (X x))
         (fun a : Fin s => V a x) =
@@ -105,7 +104,7 @@ theorem tensor0SCovariantDerivative_eval
           Tensor0SSpace.eval (T x)
             (Function.update (fun b : Fin s => V b x) a
               ((cov (V a) x) (X x))) := by
-  intro s T V X hT hV hX x
+  intro s T V X hT hV x
   rw [tensor0SCovariantDerivative_eq_multilinear]
   exact CovariantDerivative.multilinear_apply (I := I) (M := M) (F := E)
     (V := TangentSpace I) cov s (T := T) (Y := V) (x := x)
@@ -168,7 +167,7 @@ theorem nabla0SFun_eq_tensor0SCovariantDerivative
   have ha := tensor0SCovariantDerivative_eval
     (I := I) (M := M) (leviCivitaConnection (I := I) g) s
     (fun y : M => α y) (fun a => (V a : Π b : M, TangentSpace I b)) X
-    α.contMDiff (fun a => (V a).contMDiff) X.contMDiff x
+    α.contMDiff (fun a => (V a).contMDiff) x
   calc
     (nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
         (leviCivitaConnection (I := I) g) X α x) (fun a : Fin s => V a x) =

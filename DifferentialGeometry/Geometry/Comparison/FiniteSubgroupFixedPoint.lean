@@ -136,7 +136,7 @@ theorem one_le_actionEnergy (G : Type*) [Group G] [MulAction G (HUpper n)]
   (Real.one_le_cosh _).trans (cosh_dist_le_actionEnergy G p 1 y)
 
 theorem exists_fixed_point_dist_le_of_isometric_action {G : Type*} [Group G]
-    [MulAction G (HUpper n)] [Finite G] (_hn : 1 ≤ n) (p : HUpper n)
+    [MulAction G (HUpper n)] [Finite G] (p : HUpper n)
     (hact : ∀ g : G, Isometry (fun y : HUpper n => g • y)) {D : ℝ}
     (hD : ∀ g : G, dist p (g • p) ≤ D) :
     ∃ y : HUpper n, (∀ g : G, g • y = y) ∧
@@ -248,7 +248,7 @@ private instance isometrySubgroupMulAction (G : Subgroup (HUpper n ≃ᵢ HUpper
     one_smul := by intro x; rfl
     mul_smul := by intro g h x; rfl }
 
-theorem exists_fixed_point_of_finite_isometry_subgroup {n : ℕ} (hn : 1 ≤ n)
+theorem exists_fixed_point_of_finite_isometry_subgroup {n : ℕ}
     (G : Subgroup (HUpper n ≃ᵢ HUpper n)) [Finite G] :
     ∃ x : HUpper n, ∀ g ∈ G, (g : HUpper n ≃ᵢ HUpper n) x = x := by
   classical
@@ -258,7 +258,7 @@ theorem exists_fixed_point_of_finite_isometry_subgroup {n : ℕ} (hn : 1 ≤ n)
   have hD : ∀ g : G, dist (basepointH : HUpper n)
       (g • (basepointH : HUpper n)) ≤ actionOrbitRadius G basepointH :=
     fun g => dist_le_actionOrbitRadius G basepointH g
-  obtain ⟨x, hfix, _⟩ := exists_fixed_point_dist_le_of_isometric_action hn basepointH hact hD
+  obtain ⟨x, hfix, _⟩ := exists_fixed_point_dist_le_of_isometric_action basepointH hact hD
   exact ⟨x, fun g hg => hfix ⟨g, hg⟩⟩
 
 

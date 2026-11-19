@@ -624,7 +624,7 @@ theorem monotoneOn_dist_geodFromTo_axis (hn : 1 ≤ n) (g : PO n 1)
     exact lorB_dirVec_le_of_cosh_mul_le (p := p) (y := y) (a := a)
       (by simpa [p] using hy) hpyth_axis
   have hmono := monotoneOn_dist_smul_of_preserves_convex
-    (C := axis ξ η) (isClosed_axis ξ η) (isGeodesicallyConvex_axis ξ η)
+    (C := axis ξ η)
     A hA hAC (p := p) (by simpa [p] using axisFoot_mem ξ η hne y) (e := e) he hep hnormal
   simpa [p, e, hact, normalGeodesic_dirVec p y hy] using hmono
 

@@ -98,7 +98,7 @@ theorem exists_slice_approximation_family_of_anchored_embeddings {P : OrientedTh
         φ y₀ = q H.basepoint) :
     ∀ wstar : ℝ, 0 < wstar → ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (_Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+      (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ)
       (_hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k),
@@ -163,7 +163,7 @@ theorem exists_slice_approximation_family_of_anchored_embeddings {P : OrientedTh
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) :=
-  fun wstar hw _old _Hold _sold _mold _Rold H S Φ C hcan _ _ _ =>
+  fun wstar hw _old _Hold _sold _mold H S Φ C hcan _ _ _ =>
     hEnd F H wstar 1 S Φ C hcan hHG06 hHPS01 (hHG03 H).some (hthickWF wstar hw H) (hanchorF H)
 
 end CX3

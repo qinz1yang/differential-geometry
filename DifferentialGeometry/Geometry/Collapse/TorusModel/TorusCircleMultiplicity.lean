@@ -44,7 +44,7 @@ theorem circle_multiplicity_const_ge :
   have hω := euclideanUnitBallVolume_pos 3
   have hlow :=
     DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
-      (n := 3) (by norm_num) hq (R := 3 * 2000000 + 2 / 3) (by norm_num)
+      (n := 3) (by norm_num) (q := 1 / 2000000) (R := 3 * 2000000 + 2 / 3) (by norm_num)
   have hup :=
     DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
       (n := 3) (by norm_num) hq (R := 1 / 3) (by norm_num)
@@ -53,7 +53,7 @@ theorem circle_multiplicity_const_ge :
   have hpos : 0 < modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) :=
     lt_of_lt_of_le (by positivity)
       (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
-        (n := 3) (by norm_num) hq (R := 1 / 3) (by norm_num))
+        (n := 3) (by norm_num) (q := 1 / 2000000) (R := 1 / 3) (by norm_num))
   rw [le_div_iff₀ hpos]
   have h1 : modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3) ≤
       euclideanUnitBallVolume 3 * (1 / 3) ^ 3 * 2 :=

@@ -50,7 +50,7 @@ def radialJacobianInFrame
     (intrinsicGeodesic (I := I) g hEnorm p u)
     (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i)) t
 
-theorem radialJacobianComparisonInFrame [_hConnected : ConnectedSpace M]
+theorem radialJacobianComparisonInFrame
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (_hn : 2 ≤ Module.finrank ℝ E)
@@ -171,7 +171,7 @@ theorem normalPolarJacobian_eq_radialJacobianInFrame
   rw [normalPolarJacobian, normalExpJacobian, radialJacobianInFrame, hmap]
   exact hscale
 
-theorem radialJacobianComparison [_hConnected : ConnectedSpace M]
+theorem radialJacobianComparison
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (_hn : 2 ≤ Module.finrank ℝ E)

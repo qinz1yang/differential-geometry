@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
-    ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (_hs₀ : 0 < s₀) (K : ℕ) (α : ℝ → ℝ)
+    ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (K : ℕ) (α : ℝ → ℝ)
       (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
       (m₀ : ∀ t : ℝ, s₀ ≤ t → H₀.Carrier → (postStage F.observation t).Carrier),
       ((∀ t, s₀ ≤ t → 0 < α t) ∧ AntitoneOn α (Ici s₀) ∧
@@ -42,7 +42,7 @@ theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P :
           HEq x y →
           y ∈ m₀ s hs '' riemannianBallOf H₀.metric H₀.basepoint ρ →
           x ∈ m₀ t hi '' riemannianBallOf H₀.metric H₀.basepoint (ρ + 1) := by
-  intro H₀ s₀ _ K α Ω m₀ hb ρ
+  intro H₀ s₀ K α Ω m₀ hb ρ
   obtain ⟨hαpos, -, hαlim, -, -, hball, hck, hpat⟩ := hb
   by_cases hρ : ρ ≤ 0
   · refine ⟨0, fun t _ _ => ⟨1, one_pos, ?_⟩⟩

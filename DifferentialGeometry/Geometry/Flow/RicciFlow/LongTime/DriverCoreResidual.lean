@@ -27,8 +27,8 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6Coarse)
 def driverCoreResidualWithCanonicalWitnessCeiling
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
+    (a₀ : ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -68,7 +68,7 @@ theorem driver_and_depth_residual_with_neck_ceiling_of_driver_core_residual_with
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (h : driverCoreResidualWithCanonicalWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : driverCoreResidualWithCanonicalWitnessCeiling F q ε C1 C2 Ctime T₀ Qt a₀) :
     localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨h.1, exists_cutoff_records_and_depth_extendable_of_truncated_driver_residual_without_terminal_slab (Cg := 8) (by norm_num) hε hεX hεN hεle hC2 hanti hder
       hfresh records hfine ha₀ hHI0 hT₀δ

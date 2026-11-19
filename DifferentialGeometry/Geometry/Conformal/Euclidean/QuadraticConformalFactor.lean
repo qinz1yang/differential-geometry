@@ -277,7 +277,7 @@ private theorem recipConfFactor_hessian_eq_smul
 
 include hF hconf hU
 
-theorem recipPartial_factoring {c : EuclideanModelSpace m} {r : ℝ} (_hr : 0 < r)
+theorem recipPartial_factoring {c : EuclideanModelSpace m} {r : ℝ}
     (hball : Metric.ball c r ⊆ U) (k : Fin m)
     {x y : EuclideanModelSpace m} (hx : x ∈ Metric.ball c r) (hy : y ∈ Metric.ball c r) (hk : x k = y k) :
     dρ hm F k x = dρ hm F k y := by
@@ -295,7 +295,7 @@ theorem ddρ_const {c : EuclideanModelSpace m} {r : ℝ} (hr : 0 < r) (hball : M
     fun j => (differentiableOn_recipPartial hm F hF hconf j).mono hball
   have hfac : ∀ j, ∀ x y : EuclideanModelSpace m, x ∈ Metric.ball c r → y ∈ Metric.ball c r → x j = y j →
       dρ hm F j x = dρ hm F j y :=
-    fun j x y hx hy hj => recipPartial_factoring hm F hF hconf hU hr hball j hx hy hj
+    fun j x y hx hy hj => recipPartial_factoring hm F hF hconf hU hball j hx hy hj
   obtain ⟨a, hak⟩ := exists_ne_index (by omega : 2 ≤ m) k
   have hwmem : c + (z k - c k) • stdBasis m k ∈ Metric.ball c r :=
     affine_mem_ball (lt_of_le_of_lt (abs_coord_sub_le k z c)
@@ -359,7 +359,7 @@ theorem dρ_affine {c : EuclideanModelSpace m} {r : ℝ} (hr : 0 < r) (hball : M
     exact lt_of_le_of_lt (abs_coord_sub_le k z c)
       (by rw [← dist_eq_norm]; exact Metric.mem_ball.mp hz)
   have h1 : dρ hm F k z = dρ hm F k (c + (z k - c k) • stdBasis m k) :=
-    recipPartial_factoring hm F hF hconf hU hr hball k hz
+    recipPartial_factoring hm F hF hconf hU hball k hz
       (affine_mem_ball (lt_of_le_of_lt (abs_coord_sub_le k z c)
         (by rw [← dist_eq_norm]; exact Metric.mem_ball.mp hz))) (affine_coord_self (z k)).symm
   rw [h1]

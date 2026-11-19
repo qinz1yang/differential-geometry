@@ -522,7 +522,7 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
         (fun H S hW hPSC hESC hMIN => hone wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1)
           (fun i => (fam i).2.2.2.2) (fun i => max (R0 i) (Rth i)) H S
           (oldGood_of_single F K n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (hg.1 i).2.1) (fun i => (hg.1 i).2.2.2.1) (fun i => (hg.1 i).2.2.2.2.1) (fun i => (hg.1 i).2.2.2.2.2.1) (fun i => (hg.1 i).2.2.2.2.2.2.1) (fun i => (hg.1 i).2.2.2.2.2.2.2.1))
-          (eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily F (eventually_ball_image_subset_ball_add_one_of_persistent_model_patch F) n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) K (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => (hg.1 i).1) (fun i => ⟨(hg.1 i).2.1, (hg.1 i).2.2.1, (hg.1 i).2.2.2.1, (hg.1 i).2.2.2.2.1, (hg.1 i).2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.2.1⟩))
+          (eventually_image_ball_subset_ball_add_one_of_sliceApproximationFamily F (eventually_ball_image_subset_ball_add_one_of_persistent_model_patch F) n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.2.2) K (fun i => (fam i).2.2.1) (fun i => (fam i).2.2.2.1) (fun i => ⟨(hg.1 i).2.1, (hg.1 i).2.2.1, (hg.1 i).2.2.2.1, (hg.1 i).2.2.2.2.1, (hg.1 i).2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.1, (hg.1 i).2.2.2.2.2.2.2.2.1⟩))
           hW hPSC hESC hMIN hthin
           (hDold wstar hwstar n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
             (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) hb

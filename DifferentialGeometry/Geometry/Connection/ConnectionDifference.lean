@@ -38,8 +38,6 @@ theorem covariantDerivative_eq_add_connectionDifference_slotInsertion
     (hV : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x (V i x)))
     (X : Π x : M, TangentSpace I x)
-    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x (X x)))
     (x : M) :
     Tensor0SBundle.Tensor0SSpace.eval
         (Tensor0SNabla.tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g₁)
@@ -52,9 +50,9 @@ theorem covariantDerivative_eq_add_connectionDifference_slotInsertion
           (fun i => V i x) := by
   classical
   have h₁ := tensor0SCovariantDerivative_eval
-    (I := I) (M := M) (leviCivitaConnection (I := I) g₁) s T V X hT hV hX x
+    (I := I) (M := M) (leviCivitaConnection (I := I) g₁) s T V X hT hV x
   have h₀ := tensor0SCovariantDerivative_eval
-    (I := I) (M := M) (leviCivitaConnection (I := I) g₀) s T V X hT hV hX x
+    (I := I) (M := M) (leviCivitaConnection (I := I) g₀) s T V X hT hV x
   rw [h₁, h₀]
   rw [connectionDifferenceSlotInsertion]
   have hsum : (∑ a : Fin s,

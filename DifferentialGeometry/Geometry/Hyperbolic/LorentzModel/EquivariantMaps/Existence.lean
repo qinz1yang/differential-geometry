@@ -135,7 +135,7 @@ theorem exists_fixed_point_of_finite_subgroup (hn : 1 ≤ n) (F : Subgroup (PO n
     exact dist_le_orbitRadius hn F g
   obtain ⟨y, hfix, hbound⟩ :=
     @exists_fixed_point_dist_le_of_isometric_action n ↥F _ A (inferInstance : Finite ↥F)
-      hn basepointH hact (orbitRadius hn F) hD
+      basepointH hact (orbitRadius hn F) hD
   refine ⟨y, ?_, ?_⟩
   · intro g hg
     change (g : PO n 1) • y = y

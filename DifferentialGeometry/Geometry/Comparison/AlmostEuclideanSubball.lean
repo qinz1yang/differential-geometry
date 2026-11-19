@@ -152,7 +152,7 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ V b := by
     have h :=
       DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
-        (n := 3) (by norm_num) (q := 1 / r) (by positivity) hb.le
+        (n := 3) (by norm_num) (q := 1 / r) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
     rwa [hq] at h
   have hchain : ENNReal.ofReal ((1 - ε / 2) * V σ) * ENNReal.ofReal (V b) ≤

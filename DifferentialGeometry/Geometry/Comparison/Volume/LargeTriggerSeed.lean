@@ -53,7 +53,7 @@ theorem seed_scale_down :
     have hVa : euclideanUnitBallVolume 3 * a ^ 3 ≤ modelVolume (-(r ^ 2)⁻¹) 3 a := by
       have h :=
         DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
-          (n := 3) (by norm_num) (q := 1 / r) (by positivity) ha.le
+          (n := 3) (by norm_num) (q := 1 / r) ha.le
       have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp
       rwa [hq] at h
     rw [hVr] at hcross

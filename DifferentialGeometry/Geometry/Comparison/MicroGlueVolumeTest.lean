@@ -36,7 +36,7 @@ theorem modelVolume_neg_one_pos {c : ℝ} (hc : 0 < c) :
     0 < modelVolume (-((1 : ℝ) ^ 2)) 3 c :=
   lt_of_lt_of_le (by have := euclideanUnitBallVolume_pos 3; positivity)
     (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
-      (n := 3) (by norm_num) zero_le_one hc.le)
+      (n := 3) (by norm_num) (q := 1) hc.le)
 
 theorem exists_local_ball_volume_lower_bound_of_volume_test (w : ℝ) (hw : 0 < w) :
     ∃ κ : ℝ, 0 < κ ∧
