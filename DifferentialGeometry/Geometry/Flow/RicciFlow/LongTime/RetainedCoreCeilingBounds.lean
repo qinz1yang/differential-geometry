@@ -144,3 +144,39 @@ theorem driverResidualEstimateWithUniformRates_of_ceilingBounds (Γ : ClosedBirt
     ((hnR_dominated.{u} Γ).2.2.trans h3) h
 
 end DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+
+theorem csSeq_le_C1_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {C1 : ℝ}
+    (h : DifferentialGeometry.RicciFlow.LongTime.firstClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.retainedFirstParameter.{u} Γ ≤ C1) :
+    DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} Γ.epsilon ≤ C1 :=
+  ((DifferentialGeometry.RicciFlow.LongTime.sequenceRateDriverResidualUniformCoefficientBound_le_joint_bound.{u} _).trans
+    (DifferentialGeometry.RicciFlow.LongTime.hnR_dominated.{u} Γ).1).trans h
+
+theorem csSeq_le_C2_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {C2 : ℝ}
+    (h : DifferentialGeometry.RicciFlow.LongTime.secondClosedTermCeiling.{u} DifferentialGeometry.RicciFlow.LongTime.retainedSecondParameter.{u} Γ ≤ C2) :
+    DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} Γ.epsilon ≤ C2 :=
+  ((DifferentialGeometry.RicciFlow.LongTime.sequenceRateDriverResidualUniformCoefficientBound_le_joint_bound.{u} _).trans
+    (DifferentialGeometry.RicciFlow.LongTime.hnR_dominated.{u} Γ).2.1).trans h
+
+theorem ctSeq_le_Ctime_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {Ctime : ℝ≥0}
+    (h : DifferentialGeometry.RicciFlow.LongTime.retainedTimeCeiling.{u} Γ ≤ Ctime) :
+    DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} Γ.epsilon ≤ Ctime :=
+  ((DifferentialGeometry.RicciFlow.LongTime.sequenceRateDriverResidualUniformTimeBound_le_joint_bound.{u} _).trans
+    (DifferentialGeometry.RicciFlow.LongTime.hnR_dominated.{u} Γ).2.2).trans h
+
+theorem csSeq_le_fine_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :
+    DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} (LongTime.p6FineEta Γ.epsilon) ≤
+      LongTime.p6Coarse.{u} (LongTime.p6FineEta Γ.epsilon) :=
+  (DifferentialGeometry.RicciFlow.LongTime.sequenceRateDriverResidualUniformCoefficientBound_le_joint_bound.{u} _).trans
+    (DifferentialGeometry.RicciFlow.LongTime.hnR_dominated_fine.{u} Γ).1
+
+theorem ctSeq_le_fine_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) :
+    DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} (LongTime.p6FineEta Γ.epsilon) ≤
+      (LongTime.p6Coarse.{u} (LongTime.p6FineEta Γ.epsilon)).toNNReal :=
+  (DifferentialGeometry.RicciFlow.LongTime.sequenceRateDriverResidualUniformTimeBound_le_joint_bound.{u} _).trans
+    (DifferentialGeometry.RicciFlow.LongTime.hnR_dominated_fine.{u} Γ).2
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
