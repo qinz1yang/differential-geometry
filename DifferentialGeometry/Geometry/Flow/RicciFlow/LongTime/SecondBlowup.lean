@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TriangularMappedJets
+public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
@@ -338,7 +339,10 @@ theorem secondBlowup_assemble
     scalar_scale_cancel_C11SP (gS m) (yF m) (Q (iF m)) (hQ (iF m))
   have hmeq : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric (qc m) (hqc m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq (gS m) (hqc m) (hQ (iF m)) (hR₂ m) (hReq m)
+    (by
+      simpa only [hReq m] using
+        (DifferentialGeometry.scaleMetric_scaleMetric (qc m) (Q (iF m)) (hqc m)
+          (hQ (iF m)) (gS m)).symm)
   have hQWN := hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' := hratio
   have hqtop : Tendsto qc atTop atTop :=

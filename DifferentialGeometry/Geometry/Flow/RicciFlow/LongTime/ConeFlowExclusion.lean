@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
+public import DifferentialGeometry.Topology.MetricSpace.Completion
 
 @[expose] public section
 
@@ -138,7 +139,7 @@ theorem guard_cone_flow_exclusion
         ENNReal.ofReal_le_ofReal_iff
           (le_of_lt (div_pos (mul_pos (by norm_num) hR₀) (Real.sqrt_pos.mpr hRn))), dist_comm]
     rw [hball]
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
+    exact Metric.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
       (hrad.trans_lt (half_lt_self hdn)) (by
         calc
           dist (xW' n : UniformSpace.Completion W) qW +

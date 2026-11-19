@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedShortTimeScalarBound
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Topology.MetricSpace.Completion
 
 @[expose] public section
 
@@ -398,9 +400,14 @@ theorem
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
-  have hHeq (m : ℕ) := scaleMetric_mul_eq (L (f (k m))).metric
-    (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m))) (zero_lt_one.trans_le (hQ₂ m))
-    (hQ₂eq m)
+  have hHeq (m : ℕ) : scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m))
+      (L (f (k m))).metric =
+      scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
+        (scaleMetric (Q (f (k m))) (hQpos (f (k m))) (L (f (k m))).metric) := by
+    simpa only [hQ₂eq m] using
+      (DifferentialGeometry.scaleMetric_scaleMetric (qk m) (Q (f (k m)))
+        (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m)))
+        ((L (f (k m))).metric)).symm
   have hcapture (m : ℕ) : riemannianClosedBallOf
       (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric) (y m) (R₀ / 4) ⊆
         (Fcmp m) '' riemannianClosedBallOf (Gcmp m) (xW m) R₀ := by
@@ -782,7 +789,7 @@ theorem RetainedCoreHistory.terminal_slab_punctured_cone_end_exclusion_of_trace_
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff
         (div_nonneg (mul_nonneg (by norm_num) hR₀.le) hsR.le), dist_comm]
     rw [hball]
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
+    exact Metric.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
       hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)

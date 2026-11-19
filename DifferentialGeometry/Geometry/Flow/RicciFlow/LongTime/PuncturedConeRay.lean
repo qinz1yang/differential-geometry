@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
+public import DifferentialGeometry.Topology.MetricSpace.Completion
 
 @[expose] public section
 
@@ -136,7 +137,7 @@ theorem cone_flow_exclusion_adm
         (div_nonneg (mul_nonneg (by norm_num) hR₀.le) hsR.le), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
+    exact Metric.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
       (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdn])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)

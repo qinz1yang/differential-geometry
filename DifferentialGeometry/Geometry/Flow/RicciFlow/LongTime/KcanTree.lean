@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.De
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanBackward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
+public import DifferentialGeometry.Topology.MetricSpace.Completion
 
 @[expose] public section
 
@@ -204,7 +205,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
         (le_of_lt (div_pos (mul_pos (by norm_num : (0 : ℝ) < 4) hR₀)
           (Real.sqrt_pos.mpr hRn))), dist_comm]
     rw [hball]
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hbounds.1 hbounds.2
+    exact Metric.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => scalarP (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨φ, -, hφnear⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_edist_map_le F M hcanonical hradial hcompactP

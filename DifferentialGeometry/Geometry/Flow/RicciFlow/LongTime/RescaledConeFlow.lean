@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequ
 public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
+public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
@@ -124,7 +125,10 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
   have hA₂' : ∀ n, 0 < A₂ n * lam⁻¹ := fun n => mul_pos (hA₂ n) hli
   have hmetA : ∀ n, scaleMetric (A₂ n * lam⁻¹) (hA₂' n) (Pl.metric.restrictOpen W) =
       scaleMetric lam⁻¹ hli (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W)) :=
-    fun n => DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq _ hli (hA₂ n) (hA₂' n) (by ring)
+    fun n => by
+      simpa only [mul_comm] using
+        (DifferentialGeometry.scaleMetric_scaleMetric lam⁻¹ (A₂ n) hli (hA₂ n)
+          (Pl.metric.restrictOpen W)).symm
   have hsq : 0 < Real.sqrt lam⁻¹ := Real.sqrt_pos.mpr hli
   refine ⟨j, hj, fun n => A₂ n * lam⁻¹, hA₂', ?_, P₂', V, hp, hpath, tau * lam⁻¹, htau', gV',
     ?_, hsol', ?_, ?_, C, hC, Real.sqrt lam⁻¹ * r, mul_pos hsq hr, ?_, ?_, ?_⟩
@@ -439,13 +443,17 @@ theorem secondBlowup_assemble_neck
   have hqc : ∀ m, 0 < qc m := fun m => mul_pos four_pos (hqo m)
   have hmeq1 : ∀ m, scaleMetric (R₁ m) (hR₁ m) (gS m) =
       scaleMetric (qo m) (hqo m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq (gS m) (hqo m) (hQ (iF m)) (hR₁ m) (hReq m)
+    (by
+      simpa only [hReq m] using
+        (DifferentialGeometry.scaleMetric_scaleMetric (qo m) (Q (iF m)) (hqo m)
+          (hQ (iF m)) (gS m)).symm)
   have hmeq2 : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric 4 four_pos (scaleMetric (R₁ m) (hR₁ m) (gS m)) := fun m =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq (gS m) four_pos (hR₁ m) (hR₂ m) rfl
+    (DifferentialGeometry.scaleMetric_scaleMetric 4 (R₁ m) four_pos (hR₁ m) (gS m)).symm
   have hmeqW : ∀ m, scaleMetric (qc m) (hqc m) (Pl.metric.restrictOpen W) =
       scaleMetric 4 four_pos (scaleMetric (qo m) (hqo m) (Pl.metric.restrictOpen W)) := fun m =>
-    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq _ four_pos (hqo m) (hqc m) rfl
+    (DifferentialGeometry.scaleMetric_scaleMetric 4 (qo m) four_pos (hqo m)
+      (Pl.metric.restrictOpen W)).symm
   have hQWN : Tendsto (fun m => metricScalarAt Pl.metric (xW (m + N) : Pl.M)) atTop atTop :=
     hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' : Tendsto (fun m => qo m / metricScalarAt Pl.metric (xW (m + N) : Pl.M))

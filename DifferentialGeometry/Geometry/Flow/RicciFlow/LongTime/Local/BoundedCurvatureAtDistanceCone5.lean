@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NonnegativeLocalFlowTerminalSlabComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceCone4
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Topology.MetricSpace.Completion
 
 @[expose] public section
 
@@ -215,9 +217,14 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_last_
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
-  have hHeq (m : ℕ) := scaleMetric_mul_eq (L (f (k m))).metric
-    (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m))) (zero_lt_one.trans_le (hQ₂ m))
-    (hQ₂eq m)
+  have hHeq (m : ℕ) : scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m))
+      (L (f (k m))).metric =
+      scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
+        (scaleMetric (Q (f (k m))) (hQpos (f (k m))) (L (f (k m))).metric) := by
+    simpa only [hQ₂eq m] using
+      (DifferentialGeometry.scaleMetric_scaleMetric (qk m) (Q (f (k m)))
+        (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m)))
+        ((L (f (k m))).metric)).symm
   have hcapture (m : ℕ) : riemannianClosedBallOf
       (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric) (y m) (R₀ / 4) ⊆
         (Fcmp m) '' riemannianClosedBallOf (Gcmp m) (xW m) R₀ := by
@@ -404,7 +411,7 @@ theorem RetainedCoreHistory.last_slab_punctured_cone_end_exclusion
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
+    exact Metric.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
       (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
