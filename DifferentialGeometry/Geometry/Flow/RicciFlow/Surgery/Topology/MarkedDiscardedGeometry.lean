@@ -39,10 +39,9 @@ theorem DiscardedSlotGeometry.atCap_data
     (D : DiscardedSlotGeometry E K) :
     D.atCap.presentation.diffeomorph = D.comparison.trans D.geometric.presentation.diffeomorph ∧
     D.atCap.presentation.factors = D.geometric.presentation.factors ∧
-    D.atCap.model = D.geometric.model ∧ D.atCap.metric = D.geometric.metric ∧
     Nonempty (Fin D.atCap.presentation.factors.length) := by
-  obtain ⟨hl,hm,ht,hg⟩ := D.geometric.pullback_data D.comparison
-  exact ⟨hm,hl,ht,hg,D.atCap.factor_index_nonempty⟩
+  obtain ⟨hl,hm⟩ := D.geometric.pullback_data D.comparison
+  exact ⟨hm,hl,D.atCap.factor_index_nonempty⟩
 
 theorem marked_reconstruction_with_discarded_geometry
     (E : SphericalCutCapTransition M Q) (h : E.poincareControlled) :
@@ -64,7 +63,7 @@ theorem marked_reconstruction_with_discarded_geometry
   · exact Or.inl hret
   · obtain ⟨G⟩ := spherical_event_discarded_geometry E h (ConnectedComponents.mk d)
     let D : DiscardedSlotGeometry E (componentSlot R s) := ⟨d,hd,f,G⟩
-    exact Or.inr ⟨D,D.atCap_data.1,D.atCap_data.2.2.2.2⟩
+    exact Or.inr ⟨D,D.atCap_data.1,D.atCap_data.2.2⟩
 
 theorem terminal_reconstruction_has_geometric_slot
     (E : SphericalCutCapTransition M Q) (h : E.poincareControlled) [IsEmpty Q.Carrier] :

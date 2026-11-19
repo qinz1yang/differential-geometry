@@ -40,6 +40,15 @@ theorem nonemptyStandardPresentation_properties
   rcases P with ⟨L,h,f⟩
   cases L <;> exact ⟨rfl, List.cons_ne_nil _ _, HEq.rfl⟩
 
+theorem OrientedPoincareStandardPresentation.factor_geometry
+    {M : ClosedOrientedManifold.{u} 3} (P : OrientedPoincareStandardPresentation M)
+    (i : Fin P.factors.length) :
+    ∃ (tag : Geometry.ElementaryModel)
+      (g : SmoothRiemannianMetric (𝓡 3) (P.factors.get i).Carrier),
+      Geometry.ElementaryGeometry g tag :=
+  Geometry.standard_factor_complete_geometry (P.factors.get i)
+    (P.standard _ (List.get_mem _ _))
+
 end
 end DifferentialGeometry.Topology
 
@@ -53,10 +62,6 @@ universe u
 structure StandardGeometricPresentation (M : ClosedOrientedManifold.{u} 3) where
   presentation : OrientedPoincareStandardPresentation M
   factors_nonempty : presentation.factors ≠ []
-  model : Fin presentation.factors.length → ElementaryModel
-  metric : (i : Fin presentation.factors.length) →
-    SmoothRiemannianMetric (𝓡 3) (presentation.factors.get i).Carrier
-  geometry : ∀ i, ElementaryGeometry (metric i) (model i)
 
 theorem standard_geometric_presentation
     (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -65,9 +70,8 @@ theorem standard_geometric_presentation
       G.presentation.factors = DifferentialGeometry.Topology.nonemptyStandardFactors P.factors ∨
       G.presentation.factors = (DifferentialGeometry.Topology.nonemptyStandardFactors P.factors).map
         ConnectedClosedOrientedManifold.opposite := by
-  classical
-  obtain ⟨hlist,hnonempty,hmap⟩ := DifferentialGeometry.Topology.nonemptyStandardPresentation_properties P
-  obtain ⟨Q,hQ,hg⟩ := oriented_standard_presentation_geometry M
+  obtain ⟨hlist,hnonempty,-⟩ := DifferentialGeometry.Topology.nonemptyStandardPresentation_properties P
+  obtain ⟨Q,hQ⟩ := oriented_presentation_with_original_list M
     (DifferentialGeometry.Topology.nonemptyStandardPresentation P)
   have hne : Q.factors ≠ [] := by
     rcases hQ with h | h
@@ -75,8 +79,7 @@ theorem standard_geometric_presentation
     · intro hn
       apply hnonempty
       exact List.map_eq_nil_iff.mp (h.symm.trans hn)
-  choose tag g hgeometry using hg
-  refine ⟨⟨Q,hne,tag,g,hgeometry⟩, ?_⟩
+  refine ⟨⟨Q,hne⟩, ?_⟩
   simpa only [hlist] using hQ
 
 theorem StandardGeometricPresentation.factor_index_nonempty
@@ -92,18 +95,13 @@ def StandardGeometricPresentation.pullback
   presentation := ⟨G.presentation.factors,G.presentation.standard,
     f.trans G.presentation.diffeomorph⟩
   factors_nonempty := G.factors_nonempty
-  model := G.model
-  metric := G.metric
-  geometry := G.geometry
 
 theorem StandardGeometricPresentation.pullback_data
     {M N : ClosedOrientedManifold.{u} 3}
     (G : StandardGeometricPresentation N)
     (f : ClosedOrientedManifold.OrientedDiffeomorph M N) :
     (G.pullback f).presentation.factors = G.presentation.factors ∧
-    (G.pullback f).presentation.diffeomorph = f.trans G.presentation.diffeomorph ∧
-    (G.pullback f).model = G.model ∧
-    (G.pullback f).metric = G.metric := ⟨rfl,rfl,rfl,rfl⟩
+    (G.pullback f).presentation.diffeomorph = f.trans G.presentation.diffeomorph := ⟨rfl,rfl⟩
 
 theorem sphere_unit_geometric_presentation :
     ∃ G : StandardGeometricPresentation standardThreeSphereLift.{u}.toClosedOrientedManifold,
