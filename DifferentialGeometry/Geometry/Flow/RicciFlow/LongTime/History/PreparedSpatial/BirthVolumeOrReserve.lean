@@ -334,7 +334,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
         q.neckRadius t =
           (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
       (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -344,7 +344,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,
@@ -513,7 +513,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -602,7 +602,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
         riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x < ENNReal.ofReal (A * r) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest → rhoTest < r →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -1098,7 +1098,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
         q.neckRadius t =
           (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
       (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -1108,7 +1108,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,
@@ -1277,7 +1277,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -1366,7 +1366,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
         riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x < ENNReal.ofReal (A * r) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest → rhoTest < r →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)

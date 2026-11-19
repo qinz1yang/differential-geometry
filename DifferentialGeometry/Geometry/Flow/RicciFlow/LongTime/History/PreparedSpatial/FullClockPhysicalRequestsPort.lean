@@ -169,7 +169,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,
@@ -265,7 +265,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),

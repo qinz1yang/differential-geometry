@@ -244,7 +244,7 @@ private theorem closed_event_weighted_restart_of_query_support
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -289,7 +289,7 @@ private theorem closed_event_weighted_restart_of_query_support
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -1001,7 +1001,7 @@ private theorem closed_event_weighted_restart_of_fixed_saved_data
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -1047,7 +1047,7 @@ private theorem closed_event_weighted_restart_of_fixed_saved_data
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -1424,7 +1424,7 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -1469,7 +1469,7 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -1880,7 +1880,7 @@ private def SurgeryGoal
       q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
       q.neckRadius t =
         (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-    (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+    (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
     (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
       ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
     (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -1890,7 +1890,7 @@ private def SurgeryGoal
       (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
       (∀ T : ℝ, T ∈ Icc s (2 * s) →
         (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-      (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+      (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
         A < 12 * (3 : ℝ) ^ m) ∧
       ∀ n : ℕ, s ≤ (n : ℝ) →
       ∃ j : Fin (F.tower.history n).eventCount,
@@ -2060,7 +2060,7 @@ private def SurgeryGoal
     ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
       (r A v rhoTest : ℝ),
       0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-      (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+      (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
       H.isParabolicallyRmControlledBall t x rhoTest →
       q.neckRadius t.val / 100 ≤ rhoTest →
     ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -2106,7 +2106,7 @@ private def SurgeryGoal
       q.neckRadius t.val / 100 ≤ r →
       q.neckRadius t.val / 100 ≤ rhoTest →
       (∀ s ∈ Icc (t.val / 2) t.val,
-        q.delta s < S.diagonalLargerBallAccuracy A s) →
+        q.delta s < S.diagonalLargerBallAccuracy A) →
     ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
       (aSeed : ℝ) = t.val - r ^ 2 →
     ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -2737,7 +2737,7 @@ private def closedEventRestartAfterA0
         q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
         q.neckRadius t =
           (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
       (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -2747,7 +2747,7 @@ private def closedEventRestartAfterA0
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,
@@ -2917,7 +2917,7 @@ private def closedEventRestartAfterA0
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -2963,7 +2963,7 @@ private def closedEventRestartAfterA0
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -3348,7 +3348,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
         q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
         q.neckRadius t =
           (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
       (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -3358,7 +3358,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,
@@ -3528,7 +3528,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -3574,7 +3574,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
@@ -4001,7 +4001,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
         q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
         q.neckRadius t =
           (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
       (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -4011,7 +4011,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,
@@ -4181,7 +4181,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -4227,7 +4227,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)

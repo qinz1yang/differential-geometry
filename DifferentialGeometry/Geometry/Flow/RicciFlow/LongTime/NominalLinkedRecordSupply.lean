@@ -221,7 +221,7 @@ theorem lateLinkedRecordsSupplyNom_of_outer {pBase : CutoffParameters}
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,

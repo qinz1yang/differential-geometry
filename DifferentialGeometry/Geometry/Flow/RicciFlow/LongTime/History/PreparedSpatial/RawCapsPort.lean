@@ -398,7 +398,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
         q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t ∧
         q.neckRadius t =
           (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius t) ∧
-      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+      (∀ t : ℝ, 0 < t → q.delta t < S.diagonalLargerBallAccuracy (2 * t)) ∧
       (∀ n, (∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x) ∧
         ∀ x, -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x) ∧
       (∀ m : ℕ, ∀ i : Fin (S.state (m + 1)).native.eventCount,
@@ -408,7 +408,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
         (∀ u : ℝ, s ≤ u → q.delta u ≤ S.accuracy m) ∧
         (∀ T : ℝ, T ∈ Icc s (2 * s) →
           (S.state (m + 1)).radius ≤ q.neckRadius T) ∧
-        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+        (∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
           A < 12 * (3 : ℝ) ^ m) ∧
         ∀ n : ℕ, s ≤ (n : ℝ) →
         ∃ j : Fin (F.tower.history n).eventCount,

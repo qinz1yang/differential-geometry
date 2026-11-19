@@ -177,7 +177,7 @@ theorem diagonalLargerBallAccuracy_eq {pBase : CutoffParameters}
     (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
     (hq : ∀ t : ℝ, 0 ≤ t →
       q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t)
-    (A s : ℝ) : S.diagonalLargerBallAccuracy A s = diagonalAccuracy q.delta A s := by
+    (A s : ℝ) : S.diagonalLargerBallAccuracy A = diagonalAccuracy q.delta A s := by
   unfold PreparedSpatialChain.diagonalLargerBallAccuracy diagonalAccuracy
   rw [hq _ (le_max_left 0 _)]
 
@@ -187,7 +187,7 @@ theorem lt_of_accuracyGuard {pBase : CutoffParameters}
     (hq : ∀ t : ℝ, 0 ≤ t →
       q.delta t = (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t)
     {s A : ℝ} {m : ℕ} (hA : 0 < A)
-    (hguardS : ∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A s →
+    (hguardS : ∀ A : ℝ, 0 < A → q.delta s < S.diagonalLargerBallAccuracy A →
       A < 12 * (3 : ℝ) ^ m)
     (hguard : q.delta s < diagonalAccuracy q.delta A s) : A < 12 * (3 : ℝ) ^ m :=
   hguardS A hA (by rwa [diagonalLargerBallAccuracy_eq S q hq])

@@ -37,7 +37,7 @@ private theorem diagonal_delta_eq_state
 def diagonalLargerBallAccuracy
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (S : PreparedSpatialChain pBase C P g) (A _t : ℝ) : ℝ :=
+    (S : PreparedSpatialChain pBase C P g) (A : ℝ) : ℝ :=
   2 * (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta
     (max 0 (A / 4))
 
@@ -115,16 +115,16 @@ theorem diagonalLargerBallAccuracy_spec
     (S : PreparedSpatialChain pBase C P g)
     (hdrop : ∀ n : ℕ, S.accuracy n ≤
       (S.state n).parameters.delta (preparedSpatialHorizon n) / 4) :
-    (∀ A t : ℝ, 0 < A → 0 ≤ t → 0 < S.diagonalLargerBallAccuracy A t) ∧
-    (∀ A : ℝ, 0 < A → AntitoneOn (S.diagonalLargerBallAccuracy A) (Ici 0)) ∧
+    (∀ A t : ℝ, 0 < A → 0 ≤ t → 0 < S.diagonalLargerBallAccuracy A) ∧
+    (∀ A : ℝ, 0 < A → AntitoneOn (fun _ : ℝ => S.diagonalLargerBallAccuracy A) (Ici 0)) ∧
     (∀ t : ℝ, 0 ≤ t →
-      AntitoneOn (fun A => S.diagonalLargerBallAccuracy A t) (Ioi 0)) ∧
+      AntitoneOn (fun A => S.diagonalLargerBallAccuracy A) (Ioi 0)) ∧
     (∀ t : ℝ, 0 < t →
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta t <
-        S.diagonalLargerBallAccuracy (2 * t) (2 * t)) ∧
+        S.diagonalLargerBallAccuracy (2 * t)) ∧
     ∀ A s : ℝ, 0 < A → 0 ≤ s →
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta s <
-        S.diagonalLargerBallAccuracy A s → A < 12 * max 1 s := by
+        S.diagonalLargerBallAccuracy A → A < 12 * max 1 s := by
   let q := CutoffParameters.diagonal (fun n => (S.observation n).parameters)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro A _ _ _
@@ -160,7 +160,7 @@ theorem diagonalLargerBallAccuracy_birth_block_bound
     (m : ℕ) (A s : ℝ) (hA : 0 < A) (hs : 0 ≤ s) (hsB : s ≤ (3 : ℝ) ^ m)
     (hsmall :
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).delta s <
-        S.diagonalLargerBallAccuracy A s) :
+        S.diagonalLargerBallAccuracy A) :
     A < 12 * (3 : ℝ) ^ m := by
   have hAblock := (diagonalLargerBallAccuracy_spec S hdrop).2.2.2.2 A s hA hs hsmall
   have hmax : max 1 s ≤ (3 : ℝ) ^ m :=

@@ -289,7 +289,7 @@ theorem PreparedSpatialChain.tracedPhysicalWeightedMinimum_bounds_antitoneOn_and
       ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier)
         (r A v rhoTest : ℝ),
         0 < r → 1 ≤ A → 0 ≤ v → v ^ 2 ≤ r ^ 2 / 2 → 2 * r ^ 2 < t.val →
-        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A s) →
+        (∀ s ∈ Icc (t.val / 2) t.val, q.delta s < S.diagonalLargerBallAccuracy A) →
         H.isParabolicallyRmControlledBall t x rhoTest →
         q.neckRadius t.val / 100 ≤ rhoTest →
       ∀ (first : Fin (H.eventCount + 1)) (_hle : first ≤ H.activeStage t),
@@ -334,7 +334,7 @@ theorem PreparedSpatialChain.tracedPhysicalWeightedMinimum_bounds_antitoneOn_and
         q.neckRadius t.val / 100 ≤ r →
         q.neckRadius t.val / 100 ≤ rhoTest →
         (∀ s ∈ Icc (t.val / 2) t.val,
-          q.delta s < S.diagonalLargerBallAccuracy A s) →
+          q.delta s < S.diagonalLargerBallAccuracy A) →
       ∀ (aSeed : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t),
         (aSeed : ℝ) = t.val - r ^ 2 →
       ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)

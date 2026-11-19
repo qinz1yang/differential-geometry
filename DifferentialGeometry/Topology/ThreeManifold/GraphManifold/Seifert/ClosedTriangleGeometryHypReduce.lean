@@ -69,7 +69,7 @@ theorem wallSide_one_nonneg_of {z : ℂ} (hz : ‖z‖ < 1) (h : 0 ≤ (σ.rotOn
   rw [e] at h1
   exact (mul_nonneg_iff_of_pos_left ht).mp h1
 
-theorem wallSide_two_nonneg_of_rotTwo {z : ℂ} (_hz : ‖z‖ < 1) (h : 0 ≤ (σ.rotTwo z).im) :
+theorem wallSide_two_nonneg_of_rotTwo {z : ℂ} (h : 0 ≤ (σ.rotTwo z).im) :
     0 ≤ σ.wallSide 2 z := by
   rw [HypFold.wallSide_two_eq_rotTwo hσ]
   exact mul_nonneg h (normSq_nonneg _)
@@ -88,7 +88,7 @@ theorem wallSide_two_nonneg_of_rotOne {z : ℂ} (hz : ‖z‖ < 1)
     (h : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im ≤ 0) : 0 ≤ σ.wallSide 2 z := by
   have e := HypFold.rotOne_rot_im_mul_normSq hσ hz
   have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideOneTwo_pos hσ) (HypFold.sideOneTwo_lt_one hσ)
-  apply wallSide_two_nonneg_of_rotTwo hσ hz
+  apply wallSide_two_nonneg_of_rotTwo hσ
   have h1 : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *
       normSq (1 - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z) ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg h (normSq_nonneg _)
@@ -133,7 +133,7 @@ theorem mem_triangle_of_discTwo {z : ℂ} (hd : z ∈ discTwo D) (h0 : 0 ≤ arg
   · change 0 ≤ σ.wallSide 1 z
     have h3 : (0 : ℝ) ≤ 3 * rhoZero σ := mul_nonneg (by norm_num) hρ.le
     exact le_trans h3 (le_of_lt (wallSide_one_of_mem_discTwo hσ hd))
-  · exact wallSide_two_nonneg_of_rotTwo hσ hd.1 (arg_nonneg_iff.mp h0)
+  · exact wallSide_two_nonneg_of_rotTwo hσ (arg_nonneg_iff.mp h0)
 
 theorem mem_triangle_of_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : 0 ≤ arg z)
     (h1 : arg z ≤ σ.θ₃) : z ∈ σ.triangle := by
