@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSolidModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -310,7 +311,7 @@ theorem boundedPlugSideLiftPoint_injective {t : Bool} {q q' : ℂ × Circle} (hq
       linarith
     obtain ⟨e1, e2⟩ := E.boundedPlugSideSolidPoint_injective h (hn _ h1) (hn _ h1') he
     refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-    rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
+    rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
   · simp only [h1, h1', ↓reduceIte] at he
     exact absurd he (E.boundedPlugSideSolidPoint_ne_host h _ _ _ _)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -329,7 +330,7 @@ theorem boundedPlugSideLiftPoint_injective {t : Bool} {q q' : ℂ × Circle} (hq
     unfold boundedPlugSideFibre at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₁ (unitOf q.1), e2, AnnulusStraightening.zpow_sign_zpow_sign he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁ (unitOf q.1), e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq e6 e7) e5
 
 theorem boundedPlugSideLiftPoint_radius {t : Bool} {q : ℂ × Circle} (hq : E.boundedPlugSideDom
@@ -362,7 +363,7 @@ theorem boundedPlugSideLiftMap_injOn (t : Bool) :
     have e2 : q.2 ^ (E.boundedSplitCharts h hlin).e₀ = q'.2 ^ (E.boundedSplitCharts h hlin).e₀
       := e.2
     refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-    rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
+    rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
   · rw [E.boundedPlugSideLiftPoint_half h hlin t h1, E.boundedPlugSideLiftPoint_three h hlin t
     h1'] at he
     exact absurd he (E.boundedPlugSide_seam_ne_port h t _ _)
@@ -377,7 +378,7 @@ theorem boundedPlugSideLiftMap_injOn (t : Bool) :
     unfold boundedPlugSideFibre at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₁ (unitOf q.1), e2, AnnulusStraightening.zpow_sign_zpow_sign he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁ (unitOf q.1), e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e7) e5
 
 end Injectivity

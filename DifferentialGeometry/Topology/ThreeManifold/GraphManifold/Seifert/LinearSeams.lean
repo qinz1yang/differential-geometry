@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.Unimodular
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
@@ -489,16 +490,16 @@ theorem range_linearTorusMap_eq_fiber (B : Matrix (Fin 2) (Fin 2) ℤ) (h0 : B 0
   · rintro ⟨v, hv⟩
     refine ⟨(v * (w ^ B 1 1)⁻¹) ^ B 1 0, ?_⟩
     rw [← hv]
-    simp only [linearTorusMap, h0, zpow_zero, one_mul, AnnulusStraightening.zpow_sign_zpow_sign h1, inv_mul_cancel_right]
+    simp only [linearTorusMap, h0, zpow_zero, one_mul, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign h1, inv_mul_cancel_right]
 
 theorem existsUnique_linearTorusMap_fst (B : Matrix (Fin 2) (Fin 2) ℤ)
     (h : B 0 0 = 1 ∨ B 0 0 = -1) (w s : Circle) :
     ∃! z : Circle, (linearTorusMap B (z, w)).1 = s := by
   refine ⟨(s * (w ^ B 0 1)⁻¹) ^ B 0 0, ?_, fun z hz => ?_⟩
   · change ((s * (w ^ B 0 1)⁻¹) ^ B 0 0) ^ B 0 0 * w ^ B 0 1 = s
-    rw [AnnulusStraightening.zpow_sign_zpow_sign h, inv_mul_cancel_right]
+    rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign h, inv_mul_cancel_right]
   · change z ^ B 0 0 * w ^ B 0 1 = s at hz
-    rw [← hz, mul_inv_cancel_right, AnnulusStraightening.zpow_sign_zpow_sign h]
+    rw [← hz, mul_inv_cancel_right, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign h]
 
 end LinearSlopes
 
@@ -658,7 +659,7 @@ theorem IsLinearSeam.exists_hostFibre_eq_meridianCircle {j : Fin E.toTorus.pairi
   rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0'
   refine ⟨s ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, ?_⟩
   rw [hlin.meridianCircle_eq_hostFibre h0,
-    AnnulusStraightening.zpow_sign_zpow_sign
+    DifferentialGeometry.Analysis.circle_zpow_involution_of_sign
       (DifferentialGeometry.Analysis.Matrix.units_entries_of_zero_top_left _ h0').2]
 
 theorem IsLinearSeam.existsUnique_mem_hostFibre {j : Fin E.toTorus.pairing.count}

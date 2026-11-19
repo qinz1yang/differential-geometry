@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
 
 @[expose] public section
@@ -21,11 +22,11 @@ def germHol (k e : ℤ) (he : e = 1 ∨ e = -1) : Torus ≃ₘ⟮torusModel, tor
   toFun p := (p.2⁻¹, p.2 ^ k * p.1 ^ e)
   invFun p := ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e, p.1⁻¹)
   left_inv p := by
-    simp only [inv_inv, mul_inv_cancel_comm, AnnulusStraightening.zpow_sign_zpow_sign he]
+    simp only [inv_inv, mul_inv_cancel_comm, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he]
   right_inv p := by
     refine Prod.ext (inv_inv _) ?_
     change p.1⁻¹ ^ k * ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e) ^ e = p.2
-    rw [AnnulusStraightening.zpow_sign_zpow_sign he, mul_comm p.2, mul_inv_cancel_left]
+    rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he, mul_comm p.2, mul_inv_cancel_left]
   contMDiff_toFun :=
     (contMDiff_snd.inv).prodMk (((contMDiff_circle_zpow k).comp contMDiff_snd).mul
       ((contMDiff_circle_zpow e).comp contMDiff_fst))

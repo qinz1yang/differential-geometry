@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSideLift
 public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
@@ -91,7 +92,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
     refine ⟨bandPoint (x, φ), ?_⟩
     rw [SplitCharts.tubeMap_of_pos' _ _ (by rwa [heightOf_bandPoint hx1]),
       heightOf_bandPoint hx1, planeOf_bandPoint hx1, unitOf_smul (latRadius_pos hx1),
-      hφ, AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
+      hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
     change (E.boundedPlugSideCharts h hlin).hostMap (hostChart l (strip l (bandHeight l.val x /
       angleScale (E.boundedPlugSideLevel h t q), E.boundedPlugSideLevel h t q)),
           E.boundedPlugSideFibre h hlin q) = _
@@ -212,7 +213,7 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
         u ^ ((E.boundedPlugSideCharts h hlin).e₀ * (E.boundedPlugSideCharts h hlin).d) * unitOf ζ ^
           (E.boundedPlugSideCharts h hlin).e₁) = (E.boundedPlugSideCharts h hlin).hostMap
               (hostChart l w, X)
-      rw [hpt', hζu, hφ, AnnulusStraightening.zpow_sign_zpow_sign he₁, mul_comm X, mul_inv_cancel_left]
+      rw [hpt', hζu, hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, mul_comm X, mul_inv_cancel_left]
 
 theorem boundedPlugSideTube_cover (t : Bool) {q : ℂ × Circle}
     (hq : E.boundedPlugSideDom h t q) (h3 : ‖q.1‖ < 3)

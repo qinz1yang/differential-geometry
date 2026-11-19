@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataSolid
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
@@ -85,7 +86,7 @@ theorem exists_lift_of_solidPt {z : ℂ} (hz : ‖z‖ ≤ 3) (w : Circle) :
       change (2 : ℝ) • (1 / 2 : ℝ) • z = z
       rw [smul_smul]
       norm_num
-    have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = w := AnnulusStraightening.zpow_sign_zpow_sign he₀ w
+    have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = w := DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ w
     rw [e1, e2]
 
 theorem cutMap_solidPt_three (τ : Torus) :
@@ -151,7 +152,7 @@ theorem exists_lift_of_hostPt {z : ℂ} (hz : z ∈ planarModel 3) (ν : Circle)
         rw [hpt, hostChart_hostInv]
       have e2 : σ.liftFib h SD hlin q = ν := by
         unfold liftFib
-        rw [hu, hθ, AnnulusStraightening.zpow_sign_zpow_sign he₁, mul_comm ν, mul_inv_cancel_left]
+        rw [hu, hθ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, mul_comm ν, mul_inv_cancel_left]
       rw [e1, e2]
 
 theorem exists_solidPt_eq {y : σ.toTorus.cutCarrier.Carrier}

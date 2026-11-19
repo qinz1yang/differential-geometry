@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelInj
@@ -304,7 +305,7 @@ theorem liftPt_inj {t : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t q) (hq
       linarith
     obtain ⟨e1, e2⟩ := σ.solidPt_inj h SD (hn _ h1) (hn _ h1') he
     refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-    rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
+    rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
   · simp only [h1, h1', ↓reduceIte] at he
     exact absurd he (σ.solidPt_ne_hostPt h SD _ _ _ _)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -322,7 +323,7 @@ theorem liftPt_inj {t : Bool} {q q' : ℂ × Circle} (hq : σ.sideDom h t q) (hq
     unfold liftFib at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₁ (unitOf q.1), e2, AnnulusStraightening.zpow_sign_zpow_sign he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁ (unitOf q.1), e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq e6 e7) e5
 
 theorem liftPt_radius {t : Bool} {q : ℂ × Circle} (hq : σ.sideDom h t q)
@@ -350,7 +351,7 @@ theorem liftMap_injOn (t : Bool) :
     have e := Prod.ext_iff.mp (σ.toTorus.eq_of_cutMap_sideCollar_eq he)
     have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = q'.2 ^ (σ.splitCharts SD hlin).e₀ := e.2
     refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-    rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
+    rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
   · rw [σ.liftPt_of_three_halves h SD hlin t h1, σ.liftPt_of_three h SD hlin t h1'] at he
     exact absurd he (σ.cutMap_seamSide_ne_portSide h t _ _)
   · rw [σ.liftPt_of_three h SD hlin t h1, σ.liftPt_of_three_halves h SD hlin t h1'] at he
@@ -362,7 +363,7 @@ theorem liftMap_injOn (t : Bool) :
     unfold liftFib at e2
     rw [e5, mul_right_inj] at e2
     have e7 : unitOf q.1 = unitOf q'.1 := by
-      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₁ (unitOf q.1), e2, AnnulusStraightening.zpow_sign_zpow_sign he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁ (unitOf q.1), e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
     exact Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e7) e5
 
 end Lift

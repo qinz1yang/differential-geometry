@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
@@ -294,9 +295,9 @@ def shearDiffeo (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e₁ = -1) :
   toFun q := ((q.1.1, q.2), q.1.2 ^ e₁ * bandPhase e₀ d q.1.1 q.2)
   invFun q := ((q.1.1, (q.2 * (bandPhase e₀ d q.1.1 q.1.2)⁻¹) ^ e₁), q.1.2)
   left_inv q := by
-    simp only [mul_inv_cancel_right, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he₁]
+    simp only [mul_inv_cancel_right, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁]
   right_inv q := by
-    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right]
+    simp only [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, inv_mul_cancel_right]
   contMDiff_toFun := by
     change ContMDiff BandModel (PlaneModel.prod (𝓡 1)) ∞
       (fun q : (ℝ × Circle) × ℝ => ((q.1.1, q.2), q.1.2 ^ e₁ * bandPhase e₀ d q.1.1 q.2))

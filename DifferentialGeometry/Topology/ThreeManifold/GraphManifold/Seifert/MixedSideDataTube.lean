@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataPoints
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
@@ -105,7 +106,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : σ.sideDo
     refine ⟨bandPoint (x, φ), ?_⟩
     rw [SplitCharts.tubeMap_of_pos' _ _ (by rwa [heightOf_bandPoint hx1]),
       heightOf_bandPoint hx1, planeOf_bandPoint hx1, unitOf_smul (latRadius_pos hx1),
-      hφ, AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
+      hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
     change (σ.splitCharts SD hlin).hostMap (hostChart l (strip l (bandHeight l.val x /
       angleScale (σ.sideLevel h t q), σ.sideLevel h t q)), σ.liftFib h SD hlin q) = _
     rw [hxe, mul_div_cancel_right₀ _ (angleScale_pos _).ne']
@@ -221,7 +222,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       change (σ.splitCharts SD hlin).hostMap (hostChart l ((sideData l t).point (u, ‖ζ‖)),
         u ^ ((σ.splitCharts SD hlin).e₀ * (σ.splitCharts SD hlin).d) * unitOf ζ ^
           (σ.splitCharts SD hlin).e₁) = (σ.splitCharts SD hlin).hostMap (hostChart l w, X)
-      rw [hpt', hζu, hφ, AnnulusStraightening.zpow_sign_zpow_sign he₁, mul_comm X, mul_inv_cancel_left]
+      rw [hpt', hζu, hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, mul_comm X, mul_inv_cancel_left]
 
 end Lift
 

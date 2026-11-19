@@ -527,7 +527,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : E.sideDom
     refine ⟨bandPoint (x, φ), ?_⟩
     rw [SplitCharts.tubeMap_of_pos' _ _ (by rwa [heightOf_bandPoint hx1]),
       heightOf_bandPoint hx1, planeOf_bandPoint hx1, unitOf_smul (latRadius_pos hx1),
-      hφ, AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
+      hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
     change (E.splitCharts h hlin).hostMap (hostChart l (strip l (bandHeight l.val x /
       angleScale (E.sideLevel h t q), E.sideLevel h t q)), E.liftFib h hlin q) = _
     rw [hxe, mul_div_cancel_right₀ _ (angleScale_pos _).ne']
@@ -643,7 +643,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       change (E.splitCharts h hlin).hostMap (hostChart l ((sideData l t).point (u, ‖ζ‖)),
         u ^ ((E.splitCharts h hlin).e₀ * (E.splitCharts h hlin).d) * unitOf ζ ^
           (E.splitCharts h hlin).e₁) = (E.splitCharts h hlin).hostMap (hostChart l w, X)
-      rw [hpt', hζu, hφ, AnnulusStraightening.zpow_sign_zpow_sign he₁, mul_comm X, mul_inv_cancel_left]
+      rw [hpt', hζu, hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, mul_comm X, mul_inv_cancel_left]
 
 end Lift
 

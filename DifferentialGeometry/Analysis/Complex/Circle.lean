@@ -48,6 +48,11 @@ theorem circle_zpow_mul_congr (x y : Circle) {a b c e : ℤ} (h1 : a = c) (h2 : 
     x ^ a * y ^ b = x ^ c * y ^ e := by
   rw [h1, h2]
 
+theorem circle_zpow_involution_of_sign {ε : ℤ} (hε : ε = 1 ∨ ε = -1) (z : Circle) :
+    (z ^ ε) ^ ε = z := by
+  rw [← zpow_mul]
+  rcases hε with rfl | rfl <;> simp
+
 theorem coe_exp_pi : ((Circle.exp (Real.pi * 1) : Circle) : ℂ) = -1 := by
   rw [Circle.coe_exp, mul_one]
   exact Complex.exp_pi_mul_I

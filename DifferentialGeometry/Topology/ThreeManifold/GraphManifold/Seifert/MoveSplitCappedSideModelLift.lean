@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
@@ -52,9 +53,9 @@ def circleShear (k e : ℤ) (he : e = 1 ∨ e = -1) :
   toFun q := (q.1, q.1.1 ^ k * q.2 ^ e)
   invFun q := (q.1, (q.2 * (q.1.1 ^ k)⁻¹) ^ e)
   left_inv q := by
-    simp only [mul_inv_cancel_comm, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
+    simp only [mul_inv_cancel_comm, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he]
   right_inv q := by
-    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
+    simp only [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he]
     rw [mul_comm, inv_mul_cancel_right]
   contMDiff_toFun := by
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
@@ -82,8 +83,8 @@ def polarSwap :
 def circleZpowDiffeo (e : ℤ) (he : e = 1 ∨ e = -1) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
   toFun u := u ^ e
   invFun u := u ^ e
-  left_inv u := DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he u
-  right_inv u := DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he u
+  left_inv u := DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he u
+  right_inv u := DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he u
   contMDiff_toFun := Circle.contMDiff_zpow_of_abs_eq_one he
   contMDiff_invFun := Circle.contMDiff_zpow_of_abs_eq_one he
 
@@ -93,11 +94,11 @@ def seamPolar (e : ℤ) (he : e = 1 ∨ e = -1) :
   toFun q := ((q.1.2, q.2 ^ e), (4 * q.1.1 - 6) / 3)
   invFun q := (((3 * q.2 + 6) / 4, q.1.1), q.1.2 ^ e)
   left_inv q := by
-    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
+    simp only [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he]
     congr 2
     ring
   right_inv q := by
-    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign he]
+    simp only [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he]
     congr 1
     ring
   contMDiff_toFun := by
@@ -163,7 +164,7 @@ theorem liftS_eq_liftH (t : Bool) {q : ℂ × Circle} (h : 3 / 2 < ‖q.1‖)
     (hδ : (4 * ‖q.1‖ - 6) / 3 < C.δ) (h2 : ‖q.1‖ ≤ 2) : C.liftS q = C.liftH t q := by
   unfold liftS liftH
   rw [C.seam_pos _ _ (by linarith) hδ, C.hostChart_point_of_le t (by linarith) h2,
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₀, ← zpow_mul, mul_comm (unitOf q.1 ^ C.e₁)]
+    DifferentialGeometry.Analysis.circle_zpow_involution_of_sign C.he₀, ← zpow_mul, mul_comm (unitOf q.1 ^ C.e₁)]
 
 theorem isLocalDiffeomorphAt_liftV {q : ℂ × Circle} (h : ‖q.1‖ < 3 / 2) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ C.liftV q := by

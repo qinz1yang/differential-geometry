@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSignSides
@@ -111,7 +112,7 @@ theorem fibrePlug_band_zero_covers (e₀ e₁ d : ℤ) (he₁ : e₁ = 1 ∨ e�
     rw [hp, seamHeight]
     nlinarith
   · unfold bandModel bandBase
-    rw [hp, hu, AnnulusStraightening.zpow_sign_zpow_sign he₁, inv_mul_cancel_right]
+    rw [hp, hu, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, inv_mul_cancel_right]
     apply Prod.ext
     swap
     · rfl

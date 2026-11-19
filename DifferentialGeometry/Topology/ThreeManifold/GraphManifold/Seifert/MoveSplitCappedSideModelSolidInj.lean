@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidLocal
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -79,7 +80,7 @@ theorem sideLevel_eq_of_liftPt_eq {t t' : Bool} {q q' : ℂ × Circle} (hq : E.s
     obtain ⟨e1, e2⟩ := E.solidPt_inj h (hn _ h1) (hn _ h1') he
     have hqq : q = q' := by
       refine Prod.ext (smul_right_injective ℂ (by norm_num : (2 : ℝ) ≠ 0) e1) ?_
-      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
     subst hqq
     exact E.sideLevel_eq_of_le h t t' (by linarith)
   · simp only [h1, h1', ↓reduceIte] at he
@@ -115,7 +116,7 @@ theorem liftMap_cross {t t' : Bool} {q q' : ℂ × Circle} (hq : E.sideDom h t q
     have e2 : q.2 ^ (E.splitCharts h hlin).e₀ = q'.2 ^ (E.splitCharts h hlin).e₀ := e.2
     have hqq : q = q' := by
       refine Prod.ext (eq_of_norm_eq_of_unitOf_eq (by rw [h1, h1']) e.1) ?_
-      rw [← AnnulusStraightening.zpow_sign_zpow_sign he₀ q.2, e2, AnnulusStraightening.zpow_sign_zpow_sign he₀]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ q.2, e2, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀]
     subst hqq
     exact E.sideLevel_eq_of_le h t t' (by linarith)
   · rw [E.liftPt_of_three_halves h hlin t h1, E.liftPt_of_three h hlin t' h1'] at he

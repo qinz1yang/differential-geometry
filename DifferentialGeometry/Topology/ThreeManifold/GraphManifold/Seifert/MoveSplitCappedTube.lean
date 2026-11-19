@@ -395,8 +395,8 @@ theorem tubeMap_injOn {q q' : S2 × ℝ} (hh : |q.2| < 3) (hh' : |q'.2| < 3)
     rw [hx, hhh] at e
     have hu := mul_right_cancel e.2
     have hu' : ThreeManifold.unitOf (planeOf q.1) = ThreeManifold.unitOf (planeOf q'.1) := by
-      rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁ (ThreeManifold.unitOf (planeOf q.1)), hu,
-        DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign C.he₁]
+      rw [← DifferentialGeometry.Analysis.circle_zpow_involution_of_sign C.he₁ (ThreeManifold.unitOf (planeOf q.1)), hu,
+        DifferentialGeometry.Analysis.circle_zpow_involution_of_sign C.he₁]
     have hn : ‖planeOf q.1‖ = ‖planeOf q'.1‖ := by
       rw [← latRadius_heightOf, ← latRadius_heightOf, hx]
     exact key (planeOf_eq_of_unitOf hu' hn) hx hhh

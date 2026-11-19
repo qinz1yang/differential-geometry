@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Algebra.Ring.Periodic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
@@ -568,10 +569,6 @@ def straightenDiffeo (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G
 
 end Straighten
 
-theorem zpow_sign_zpow_sign {ε : ℤ} (hε : ε = 1 ∨ ε = -1) (z : Circle) : (z ^ ε) ^ ε = z := by
-  rw [← zpow_mul]
-  rcases hε with rfl | rfl <;> simp
-
 section FibreRotate
 
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
@@ -582,9 +579,9 @@ def fibreRotate (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) ∞ σ) (ε : �
   toFun u := (u.1, σ u.1 * u.2 ^ ε)
   invFun u := (u.1, ((σ u.1)⁻¹ * u.2) ^ ε)
   left_inv u := by
-    simp only [inv_mul_cancel_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
+    simp only [inv_mul_cancel_left, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign hε]
   right_inv u := by
-    simp only [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε, mul_inv_cancel_left]
+    simp only [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign hε, mul_inv_cancel_left]
   contMDiff_toFun := contMDiff_fst.prodMk ((hσ.comp contMDiff_fst).mul
     ((Circle.contMDiff_zpow_of_abs_eq_one hε).comp contMDiff_snd))
   contMDiff_invFun := contMDiff_fst.prodMk ((Circle.contMDiff_zpow_of_abs_eq_one hε).comp
@@ -805,7 +802,7 @@ theorem exists_straightening
       hv]
     refine Prod.ext (hΨ₀ u).symm ?_
     change (Ψ₀ (u.1, (u.2 ^ ε) ^ ε)).2 = _
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
+    rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign hε]
   · obtain ⟨v, hv, hvr⟩ := hcov u
     rw [hΨ, ← hv, straightenMap_coverMap hper hwind, liftFamily_of_ge hs v (hvr ▸ hu), cexp_add,
       hlift]
@@ -821,7 +818,7 @@ theorem exists_straightening
   · intro θ r F hF hFl x
     obtain ⟨θ', rfl⟩ := cexp_surjective θ
     have hv : ((cexp θ', r), (cexp x ^ ε) ^ ε) = coverMap ((θ', r), x) := by
-      rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
+      rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign hε]
       rfl
     rw [hΨ]
     simp only
@@ -1217,7 +1214,7 @@ theorem symm_eq_outerChart_symm
   rw [hx, show P.angle (F.projection x) = P.angle y by rw [hpx]] at h2
   have h2' : f = P.rotation s₂ (P.angle y) * (P.outerChart ⟨x, hxo.1⟩).2 ^ ε := h2
   have h4 : (P.outerChart ⟨x, hxo.1⟩).2 = ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε := by
-    rw [h2', inv_mul_cancel_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.AnnulusStraightening.zpow_sign_zpow_sign hε]
+    rw [h2', inv_mul_cancel_left, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign hε]
   have hc : P.outerChart ⟨x, hxo.1⟩ = (⟨y, hy.1⟩, ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε) := by
     rw [CircleFibration.chart_eq_mk F P.outerChart P.outerChart_fst x hxo.1, h4]
     exact Prod.ext (Subtype.ext hpx) rfl
