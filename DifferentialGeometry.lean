@@ -11449,7 +11449,6 @@ public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
 public import DifferentialGeometry.Geometry.Fibration.SelectionProjectionRegularity
 public import DifferentialGeometry.Geometry.Fibration.SharedAdjustmentModulus
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
-public import DifferentialGeometry.Geometry.Fibration.SlimCloudApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonListApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
@@ -11460,7 +11459,6 @@ public import DifferentialGeometry.Geometry.Fibration.SlimEdgeAxisMarkerBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphApproxApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
-public import DifferentialGeometry.Geometry.Fibration.SlimGraphModelApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
 public import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 public import DifferentialGeometry.Geometry.Fibration.SlimRank

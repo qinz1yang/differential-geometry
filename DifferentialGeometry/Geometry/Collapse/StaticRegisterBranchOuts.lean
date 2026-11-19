@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverageApplications
 public import DifferentialGeometry.Geometry.Fibration.FirstCloud
-public import DifferentialGeometry.Geometry.Fibration.SlimCloudApplications
+public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 
 @[expose] public section
@@ -359,10 +359,10 @@ theorem exists_slim_plane_approximation {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ �
         εr < θ / (100 * (1000000 * Δ)) →
         slimPlaneApproximation P Γ sg eg := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ :=
-    exists_rank_one_plane_field_of_edge_sections hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+    exists_rank_one_plane_field hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   rw [slimPlaneApproximation]
-  with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+  with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P.toLocalChartAtlasWithSlimValueAndZeroShell
 
 end DifferentialGeometry.Geometry.Collapse
