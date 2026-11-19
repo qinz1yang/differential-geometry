@@ -2297,7 +2297,7 @@ private lemma lieCorrectionZero_master_inst (g₁ g_bg : SmoothRiemannianMetric 
         (lieCorrectionZeroGa (I := I) g₀ x)
         (lieCorrectionZeroGa (I := I) g₁ x) (lieCorrectionZeroGa (I := I) g_bg x)
         i j :=
-  DeTurckCoefficients.LieCorrectionZeroNormalForm.lie_correction_zero_normal_form _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  DeTurckCoefficients.LieCorrectionZeroNormalForm.lie_correction_zero_normal_form _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun a b => chartInvGramMatrix_self_symm (I := I) g₁ x a b)
     (fun a b => chartGramMatrix_symm (I := I) g₁ x a b)
     (fun a b => congrFun (hFsym a b) (extChartAt I x x))
@@ -2312,15 +2312,8 @@ private lemma lieCorrectionZero_master_inst (g₁ g_bg : SmoothRiemannianMetric 
       (funext fun y => chartChristoffel_symm (I := I) g₁ x a b k y))
     (fun m a b k => congrArg (fun G => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m G (extChartAt I x x))
       (funext fun y => chartChristoffel_symm (I := I) g_bg x a b k y))
-    (fun m k a b => congrArg
-      (fun G => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k G) (extChartAt I x x))
-      (funext fun y => chartGramOnE_symm (I := I) g₁ x a b y))
-    (fun m a b => congrArg (fun G => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m G (extChartAt I x x))
-      (hFsym a b))
     (fun a b l => lieCorrectionZero_chartChristoffelBracket_symm
       (I := I) g₁ x a b l (extChartAt I x x))
-    (fun m a b l => congrArg (fun G => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m G (extChartAt I x x))
-      (funext fun y => lieCorrectionZero_chartChristoffelBracket_symm (I := I) g₁ x a b l y))
     (fun m a b => congrArg (fun G => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m G (extChartAt I x x))
       (funext fun y => DifferentialGeometry.Geometry.Operator.chartInvGramOnE_symm (I := I)
         g₁ x a b y))
@@ -2329,7 +2322,6 @@ private lemma lieCorrectionZero_master_inst (g₁ g_bg : SmoothRiemannianMetric 
     (fun m a b k => lieCorrectionZero_hdga1e (I := I) g₁ x m a b k)
     (fun m a b => partialDeriv_chartInvGramOnE_eq_at_center (I := I) g₁ x m a b)
     (fun _a _b _l => rfl)
-    (fun m a b l => lieCorrectionZero_hdgbe (I := I) g₁ x m a b l)
     i j
 omit [SigmaCompactSpace M] in
 private lemma lieCorrectionZero_insert_piece (hδ_lt : δ < 1)

@@ -5640,22 +5640,22 @@ private lemma rz64 {n : ℕ} (ig f : Fin n → Fin n → ℝ) (dg gb : Fin n →
 
 theorem lie_correction_zero_normal_form {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ) (higs : ∀ a b, ig a b = ig b a)
+    (dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ) (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a) (hfs : ∀ a b, f a b = f b a)
     (hdgs2 : ∀ m a b, dg m a b = dg m b a) (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k) (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
     (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
     (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k) (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a) (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l) (hdigs : ∀ m a b, dig m a b = dig m b a)
+    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
+    (hgbs : ∀ a b l, gb a b l = gb b a l)
+    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
     (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
     (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
     (dig m k l * gb a b l + ig k l * dgb m a b l))
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b) (i j : Fin n) :
+    (i j : Fin n) :
     zeroOrderVectorCorrection ig cg f dig ga1 gbg dga1 dgbg i j
       + connectionDifferenceInsertion ig dig ga1 ga0 gbg dga1 dga0 f i j
       + connectionDifferenceQuadraticBlock ig cg ga1 ga0 f i j
@@ -5681,8 +5681,8 @@ theorem lie_correction_zero_normal_form {n : ℕ} (ig cg f : Fin n → Fin n →
     (zero_order_correction_normal_form ig cg f dg dig ga1 gbg gb dga1 dgbg dgb higs hcgs hfs hga1s
     hgbgs hdigs hcol i j) +
     (nf_t2h (ig := ig) (ga0 := ga0) (dga0 := dga0) (f := f) (f3 := f3) higs hga0s hdga0s hfs i j) +
-    (first_derivative_remainder_normal_form ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s
-    hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j) +
+    (first_derivative_remainder_normal_form ig cg f ga0 ga1 gbg higs hcgs hfs hga0s hga1s
+    hgbgs hcol i j) +
     (1 / 2 : ℝ) * (rz1 ig cg f dg dig gb hcgs hcol hdige i j)
     + (2 : ℝ) * (rz2 ig cg f dig ga1 gb hcgs hcol hga1e i j)
     - (2 : ℝ) * (rz3 ig cg f dg dig gbg higs hdige i j)
