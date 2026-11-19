@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
 
 @[expose] public section

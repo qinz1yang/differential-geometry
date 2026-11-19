@@ -22928,6 +22928,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SubArc
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 public import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 public import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocal
 public import DifferentialGeometry.Topology.Embedding

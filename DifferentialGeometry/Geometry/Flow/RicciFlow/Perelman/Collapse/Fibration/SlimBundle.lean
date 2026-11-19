@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
 public import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimWholeFibre
 
 @[expose] public section

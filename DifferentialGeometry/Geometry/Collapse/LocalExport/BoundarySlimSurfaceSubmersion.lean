@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
 public import DifferentialGeometry.Topology.Ehresmann.GraphCoordinateSubmersion
-public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 
 @[expose] public section
 

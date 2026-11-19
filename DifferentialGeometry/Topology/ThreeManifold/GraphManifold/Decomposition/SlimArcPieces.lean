@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
-public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusIntervalPiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
