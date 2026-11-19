@@ -16,11 +16,6 @@ theorem IsOpenEmbedding.isCompact_preimage_iff (hf : IsOpenEmbedding f) {K : Set
     (hK : K ⊆ range f) : IsCompact (f ⁻¹' K) ↔ IsCompact K :=
   hf.isInducing.isCompact_preimage_iff hK
 
-omit [TopologicalSpace X] [TopologicalSpace Y] in
-theorem IsOpenEmbedding.image_preimage {K : Set Y}
-    (hK : K ⊆ range f) : f '' (f ⁻¹' K) = K :=
-  image_preimage_eq_of_subset hK
-
 theorem IsOpenEmbedding.isConnected_preimage_iff (hf : IsOpenEmbedding f) {K : Set Y}
     (hK : K ⊆ range f) : IsConnected (f ⁻¹' K) ↔ IsConnected K := by
   constructor

@@ -43,7 +43,7 @@ theorem image_preimage_backwardSurvivorTerminalFaceMap
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val)) :
     H.backwardSurvivorTerminalFaceMap first i hle ''
       (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) = K :=
-  _root_.Topology.IsOpenEmbedding.image_preimage
+  Set.image_preimage_eq_of_subset
     (f := H.backwardSurvivorTerminalFaceMap first i hle)
     (fun x hx => (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr
       (htrace x hx))
