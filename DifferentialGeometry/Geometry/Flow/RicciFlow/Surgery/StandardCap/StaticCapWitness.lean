@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCollapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapQuotientIdentification
 public import DifferentialGeometry.Geometry.Metric.Pullback.Composition
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
@@ -44,7 +45,6 @@ import all Mathlib.Topology.Algebra.Monoid.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
-
 @[expose] public section
 
 set_option autoImplicit false
@@ -61,12 +61,6 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-local instance StaticCapWitness.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace ThreeSpace (InsertionQuotient hB) :=
-  radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance StaticCapWitness.quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold ThreeModel ∞ (InsertionQuotient hB) :=
-  radialCapAttachment_isManifold transitionEnd_pos hB
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -227,6 +221,33 @@ def toStaticCapWitness (hD : 0 < D) :
       DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross,
       Diffeomorph.symm_apply_apply]
     exact h
+
+theorem window_eq_retainedMap (x : neckRetainedCollar δ)
+    (hx : (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
+    w.window ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ =
+      w.retainedMap x := by
+  change w.data.windowMap _ = w.data.retainedInclusion (x.val.1, ⟨x.val.2, x.property⟩)
+  rw [w.properties.windowMap_eq, w.properties.retainedInclusion_eq]
+  apply (radialCapAttachmentDiffeomorph transitionEnd_pos
+    (inv_pos.mpr d.precision_pos)).injective
+  apply Subtype.ext
+  have hwindow := congrArg (fun y : insertionBall δ⁻¹ => (y : ThreeSpace))
+    (modelWindowMap_realization (inv_pos.mpr d.precision_pos) w.properties.window_fit
+      ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩)
+  exact hwindow.trans
+    (radialCapAttachmentHomeomorph_retained transitionEnd_pos
+      (inv_pos.mpr d.precision_pos) (x.val.1, ⟨x.val.2, x.property⟩)).symm
+
+theorem toStaticCapWitness_hasRadialCoordinates (hD : 0 < D) :
+    (w.toStaticCapWitness hD).HasRadialCoordinates := by
+  constructor
+  · intro x hx hc
+    change ULift.up (w.window ⟨x, hx⟩) = ULift.up (w.capChart ⟨x, hc⟩)
+    exact congrArg ULift.up (w.windowMap_eq_capChart x hx hc)
+  · intro x hx
+    change ULift.up (w.window ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+      ULift.up (w.retainedMap x)
+    exact congrArg ULift.up (w.window_eq_retainedMap x hx)
 
 end CanonicalStaticInsertionWitness
 end DifferentialGeometry.RicciFlow.StandardCap
