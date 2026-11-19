@@ -31167,7 +31167,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
