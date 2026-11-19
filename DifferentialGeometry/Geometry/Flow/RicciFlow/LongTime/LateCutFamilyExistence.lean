@@ -133,8 +133,8 @@ theorem exists_lateCutFamily_of_supplies {P : OrientedThreeStage.{u}} {g : P.Met
   have hKL82 := quarter_ball_scalar_and_volume_bound.{u}
   have hG2c := exists_tracedRegion_of_regularSlice Hp hdec hP2 hprof
   have hFront := LongTime.hFront Hp hRFCa
-  have hZT := LongTime.isTracedRegion_of_no_cap_window_at_high_scalar Hp hdec Ctime hP2 hFront hCapWin
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hZT := LongTime.isTracedRegion_of_no_cap_window_at_high_scalar Hp Ctime hP2 hFront hCapWin
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
@@ -163,12 +163,9 @@ theorem exists_lateCutFamily_of_supplies {P : OrientedThreeStage.{u}} {g : P.Met
     (fun hn => no_thick_slice_points_of_not_negative Hp K hW1 hn)
     (model_family_cover F (K + 4) Kth hKth Hp hdec hHG03
       (fun hneg => thick_limit_model F (K + 4) Kth hKth
-        (exists_smooth_flow_family_with_einsteinDefect_from_earlier_time Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
-            h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩
-          (exists_local_hyperbolic_presentation_of_weak_noncollapsing Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
-            h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩ hprof) eventually_seed_trace_edist_le_add_drift)
+        (exists_smooth_flow_family_with_einsteinDefect_from_earlier_time (exists_local_hyperbolic_presentation_of_weak_noncollapsing Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hprof) eventually_seed_trace_edist_le_add_drift)
         Hp hscale hdec (LongTime.hneg F)
-        (hEndSfam_v5slack F Kth hHG03 hHG06 hthickW'F (fun w => hextract hneg w)))
+        (fun wstar hw old Hold sold mold _ H S Φ C hcan => hEndSfam_v5slack F Kth hHG03 hHG06 hthickW'F (fun w => hextract hneg w) wstar hw old Hold sold mold H S Φ C hcan))
       (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
         smoothedPhysicalMap_mem_image_ball_of_patch F wstar 1 count model start map Rold H S Φ
           (fun i' => ⟨K + 4, α i', Ω i', hb.1 i', fun t ht => hb.2.1 i' t ht, hb.2.2.1 i',

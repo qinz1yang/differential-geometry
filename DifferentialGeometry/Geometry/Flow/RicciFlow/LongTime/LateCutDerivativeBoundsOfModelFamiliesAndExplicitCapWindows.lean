@@ -194,7 +194,7 @@ theorem hasEventualDerivativeBounds_of_model_families_and_explicit_cap_windows {
               (C / (a * ρ) ^ 2))
     : L.hasEventualDerivativeBounds := by
   classical
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
   have hcap := hcap_U Hp hKcap

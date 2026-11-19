@@ -349,8 +349,8 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_frontier_collars {P 
   have hbirth := hbirth_of_hsurv Hp Ctime hP2 hsurv
   have hFE := exists_tracedRegion_and_ballVolume_lower_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
   have hTS := LongTime.isTracedRegion_of_seed_and_barrier Hp hFront (hshift_of_hbirth Hp hbirth)
-  have hZT := isTracedRegion_of_pinched_seed Hp hdec Ctime hP2 hKL82 hFE hTS
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hZT := isTracedRegion_of_pinched_seed Hp hKL82 hFE hTS
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
@@ -392,10 +392,10 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_frontier_collars {P 
           ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
             h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩
         exists_single_model_patch_of_eventuallyNegativeScalar F (K + 4)
-            (exists_smooth_flow_family_with_einsteinDefect_from_earlier_time Hp hdec hneg hLTF03 hW2 hW1zero
-              (exists_local_hyperbolic_presentation_of_weak_noncollapsing Hp hdec hneg hLTF03 hW2 hW1zero hprof) eventually_seed_trace_edist_le_add_drift)
+            (exists_smooth_flow_family_with_einsteinDefect_from_earlier_time
+              (exists_local_hyperbolic_presentation_of_weak_noncollapsing Hp hdec hneg hLTF03 hprof) eventually_seed_trace_edist_le_add_drift)
             Hp hscale hdec (LongTime.hneg F)
-            (exists_slice_approximation_family_of_uniform_thickness F hHG03 hHG06 hthickWF holdF hNewLimF))
+            (fun wstar hw old Hold sold mold _ H S Φ C hcan => exists_slice_approximation_family_of_uniform_thickness F hHG03 hHG06 hthickWF holdF hNewLimF wstar hw old Hold sold mold H S Φ C hcan))
       (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
         smoothedPhysicalMap_mem_image_ball_of_patch F wstar 1 count model start map Rold H S Φ
           (fun i' => ⟨K + 4, α i', Ω i', hb.1 i', fun t ht => hb.2.1 i' t ht, hb.2.2.1 i',

@@ -28,31 +28,6 @@ theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : Oriented
     (hneg : EventuallyNegativeScalar F)
     (hLTF03 : ∀ (S : LatePointSequence F) (a v L : ℝ),
       SeedHyperbolicOnFixedBallsSeq Hp hdec hneg S a v L)
-    (_hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
-      τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
-        r ≤ b * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s))
-            s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
-            s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
-          (s.history.activeStage (sliceTop s)) s.time) p r →
-        (∀ n (i : Fin (F.tower.history n).eventCount),
-          (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
-          ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
-        s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (C / r ^ 2))
-    (_hW1 : ∃ (b T C : ℝ → ℝ), (∀ w : ℝ, 0 < w → 0 < b w) ∧ (∀ w, 0 < C w) ∧
-      ∀ w : ℝ, 0 < w → ∀ s : RegularSlice F.observation, T w ≤ s.time →
-      ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r → r ≤ b w →
-        (∃ z ∈ connectedComponent p,
-          ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
-        (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
-          SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
-        ∀ k : ℕ, k ≤ 0 → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
-          curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹)
     (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε η₀ : ℝ), 0 < R → 0 < ε → 0 < η₀ →

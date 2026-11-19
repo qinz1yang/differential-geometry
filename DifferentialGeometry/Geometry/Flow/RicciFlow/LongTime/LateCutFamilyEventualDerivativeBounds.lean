@@ -96,8 +96,8 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_canonicalNeckSupplies {P : 
   have hKL82 := quarter_ball_scalar_and_volume_bound.{u}
   have hG2c := exists_tracedRegion_of_regularSlice Hp hdec hP2 hprof
   have hFront := LongTime.hFront Hp hRFCa
-  have hZT := LongTime.isTracedRegion_of_no_cap_window_at_high_scalar Hp hdec Ctime hP2 hFront hCapWin
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hZT := LongTime.isTracedRegion_of_no_cap_window_at_high_scalar Hp Ctime hP2 hFront hCapWin
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70

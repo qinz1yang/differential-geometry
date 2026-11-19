@@ -121,7 +121,7 @@ theorem end_family_accuracy_of_slack_thick {P : OrientedThreeStage.{u}} {g : P.M
               Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) :
     ∀ wstar : ℝ, 0 < wstar → ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (_Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+      (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ)
       (_hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k),
@@ -186,7 +186,7 @@ theorem end_family_accuracy_of_slack_thick {P : OrientedThreeStage.{u}} {g : P.M
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) :=
-  fun wstar hw old Hold sold mold _Rold H S Φ C hcan hW _hESC hMIN =>
+  fun wstar hw old Hold sold mold H S Φ C hcan hW _hESC hMIN =>
     hEnd_wired F H wstar 1 S Φ C hcan old Hold sold mold hHG03 hHG06 hMIN
       (holdF old Hold sold mold H) (hNewLimF wstar hw old Hold sold mold H S Φ C hcan hW) (hthickW'F wstar hw H S Φ C hcan hW)
 

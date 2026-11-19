@@ -460,7 +460,7 @@ by
 
 theorem isTracedRegion_of_no_cap_window_at_high_scalar
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
+    (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hFront : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tf εFr : ℝ), 0 < εFr ∧
       ∀ s : RegularSlice F.observation, Tf ≤ s.time → ∀ T₀ : ℝ, Tf ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)
@@ -532,7 +532,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
           ∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
             s.history.isTracedRegion (sliceTop s) q' (2 * (a * ρ)) (τ * (a * ρ) ^ 2)
               (C / (a * ρ) ^ 2) :=
-  isTracedRegion_of_pinched_seed Hp hdec Ctime hP2 quarter_ball_scalar_and_volume_bound.{u} (traced_region_of_trace_and_ball Hp Ctime hP2 hFront hCapWin)
+  isTracedRegion_of_pinched_seed Hp quarter_ball_scalar_and_volume_bound.{u} (traced_region_of_trace_and_ball Hp Ctime hP2 hFront hCapWin)
     (hTSwired Hp Ctime hP2 hFront)
 
 end DifferentialGeometry.RicciFlow.LongTime

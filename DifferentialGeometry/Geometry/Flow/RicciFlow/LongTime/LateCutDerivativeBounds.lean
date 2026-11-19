@@ -156,8 +156,8 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThree
   have hbirth := hbirth_of_hsurv Hp Ctime hP2 hsurv
   have hFE := exists_tracedRegion_and_ballVolume_lower_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
   have hTS := LongTime.isTracedRegion_of_seed_and_barrier Hp hFront (hshift_of_hbirth Hp hbirth)
-  have hZT := isTracedRegion_of_pinched_seed Hp hdec Ctime hP2 hKL82 hFE hTS
-  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hZT := isTracedRegion_of_pinched_seed Hp hKL82 hFE hTS
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
   have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
   have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
   have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70

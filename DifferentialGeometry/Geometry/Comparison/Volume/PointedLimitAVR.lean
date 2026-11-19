@@ -230,7 +230,7 @@ theorem minJoin_mapsTo_pointedClosedBall
       letI : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
         Y.riemBundle (I := I)
       IsMetricNorm (I := I) (M := Y.M) Y.metric)
-    {s : ℝ} (_hs : 0 < s) {y : Y.M}
+    {s : ℝ} {y : Y.M}
     (hy : y ∈ pointedOpenBall (I := I) Y s) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -704,7 +704,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
   let join : ℝ → Y.M := minJoin (I := I) Y.metric hEnorm Y.basepoint y
   have hjoinBall : Set.MapsTo join (Set.Icc (0 : ℝ) 1)
       (pointedClosedBall (I := I) Y s) := by
-    exact minJoin_mapsTo_pointedClosedBall (I := I) Y hcomplete hconn hEnorm hs hx
+    exact minJoin_mapsTo_pointedClosedBall (I := I) Y hcomplete hconn hEnorm hx
   have hjoinTarget : ∀ t : Set.Icc (0 : ℝ) 1, join t ∈ Φ.target k := by
     intro t
     obtain ⟨z, hzK, hmap⟩ := hcapture (hjoinBall t.property)
