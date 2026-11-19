@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarMonotonicity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTrace.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 public import DifferentialGeometry.Analysis.ODE.Riccati
 
