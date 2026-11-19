@@ -19130,14 +19130,12 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CoreCapture
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTower
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamily
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyBicollar
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyMain
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarModel
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarModelBasic
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Nonempty
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreMetric
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
@@ -19154,8 +19152,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicD
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepTruncation
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.TailVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.TruncationDepth
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.TruncationExistence
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Uniformization
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationBall
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationEndCountCuspVolume

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyExistence
 public import DifferentialGeometry.Geometry.Hyperbolic.EndCountCkStability
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Nonempty
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
 public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolume
 
 @[expose] public section
