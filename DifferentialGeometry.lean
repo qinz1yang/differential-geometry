@@ -12692,6 +12692,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientVolumeNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDistanceBoundOfTracedCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardHistoricalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardNeckSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedExistence
@@ -12755,12 +12756,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurva
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrapTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureStayGate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthConeEndExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthHistoricalFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthScalarEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalCompactness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
@@ -13501,7 +13498,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocalSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionResiduals
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuarded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuardedConditional
@@ -13647,7 +13643,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInterio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInteriorBlowupExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInteriorExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventKappaLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventLocalEstimatesFromDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventOrHorizonContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPinchingCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
