@@ -541,7 +541,7 @@ theorem edgeRaw_derivative_comparison
       ).mdifferentiableAt (by simp)
   have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x v| ≤
       (1 + σc) / ρ j * Real.sqrt (g.inner x v v) := fun v =>
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hdiff
+    Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_univ (mem_univ x) hdiff
       (fun y _ z _ => EdgeFamilyOn.coord_lipschitz_of_nonneg P.edgeB
         (by linarith only [hσc]) hj y z) v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by

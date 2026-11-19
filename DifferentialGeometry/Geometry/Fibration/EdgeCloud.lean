@@ -190,7 +190,7 @@ theorem reference_bounds_wide
   · have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.coord i) q :=
       ((F.contMDiffOn_coord hi).contMDiffAt (isOpen_ball.mem_nhds hq)).mdifferentiableAt
         (by simp)
-    have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ q) hud
+    have h := Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_univ (mem_univ q) hud
       (fun y _ z _ => F.coord_lipschitz_max hi y z) w
     rw [DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]
     have hmax : max (1 + σc) 0 ≤ 2 := max_le (by linarith) (by norm_num)

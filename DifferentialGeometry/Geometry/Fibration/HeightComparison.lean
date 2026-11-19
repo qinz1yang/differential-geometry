@@ -322,7 +322,7 @@ theorem height_derivative_comparison
   have hfv : ∀ v, f v = EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) t x v) := fun v => by
     rw [hfdef, EuclideanSpace.smulRight_single_apply]
   have hlipd := fun v =>
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 hdiff hlip v
+    Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_ball hx100 hdiff hlip v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
     refine ContinuousLinearMap.opNorm_le_bound _ hε1 fun v => ?_
@@ -522,7 +522,7 @@ theorem high
     fun w => ⟨hder x hx w, ?_⟩⟩
   have hx100 : x ∈ ball i (100 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; linarith
-  have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100
+  have hb := Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_ball hx100
     ((hsmooth x hx).mdifferentiableAt (by simp)) hlip w
   have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) = (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]

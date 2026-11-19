@@ -46,7 +46,7 @@ theorem EdgeFamilyOn.abs_deriv_le_max
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.coord i) x :=
     ((F.contMDiffOn_coord hi).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by
         simp)
-  have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
+  have h := Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_univ (mem_univ x) hud
     (fun y _ z _ => F.coord_lipschitz hi y z) w
   have hg : g.inner x w w = ρ i ^ 2 := by
     have h2 : (ρ i)⁻¹ ^ 2 * ρ i ^ 2 = 1 := by

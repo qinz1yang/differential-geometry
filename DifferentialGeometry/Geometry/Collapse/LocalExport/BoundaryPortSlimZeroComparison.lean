@@ -474,7 +474,7 @@ theorem zero_radial_mvfderiv_close_slim_coord
   have hF : ∀ z : E3, |mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x z| ≤
       (1 + ζ) * (P.zero.zero k hk).radius⁻¹ * Real.sqrt (g.inner x z z) := by
     intro z
-    exact abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hrx)
+    exact Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_ball (mem_ball_self hrx)
       hdiff hZlip z
   have hH : ∀ z : E3, |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x z| ≤
       (1 + σs) * (ρ i)⁻¹ * Real.sqrt (g.inner x z z) :=

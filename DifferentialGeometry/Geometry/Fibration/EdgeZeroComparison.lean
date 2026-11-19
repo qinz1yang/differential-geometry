@@ -348,7 +348,7 @@ theorem zero_derivative
     have hlip' : ∀ a ∈ ball x (ρ x), ∀ b ∈ ball x (ρ x),
         |(P.zero.zero k hk).radial a - (P.zero.zero k hk).radial b| ≤
           (1 + ζ) * (P.zero.zero k hk).radius⁻¹ * dist a b := hZlip
-    have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hrx)
+    have hb := Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_ball (mem_ball_self hrx)
       hdiff hlip' z
     have hg0 := Real.sqrt_nonneg (g.inner x z z)
     rw [smul_apply, smul_eq_mul, abs_mul, abs_of_pos hs0, DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]

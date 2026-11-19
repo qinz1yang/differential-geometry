@@ -164,7 +164,7 @@ theorem SlimCentre.abs_mvfderiv_le {β₁ : ℝ} {j : X}
   have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) S.coord x :=
     (S.contMDiffOn_coord.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have hM : CompleteSpace X := complete_of_compact
-  exact abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hdiff
+  exact Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_ball hx hdiff
     (fun y _ z _ => S.abs_coord_sub_le hσs y z) z
 
 theorem SlimCentre.test_phys {β₁ : ℝ} {j : X} (S : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j)

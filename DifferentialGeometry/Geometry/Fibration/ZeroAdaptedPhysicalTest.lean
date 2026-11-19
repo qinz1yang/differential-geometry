@@ -294,7 +294,7 @@ theorem zero_adapted_deriv_bound
       ring
     rw [he1, he2, abs_mul, abs_of_pos hlam] at h
     exact le_of_mul_le_mul_left h hlam
-  have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball (mem_ball_self hr) hdiff
+  have hb := Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_ball (mem_ball_self hr) hdiff
     hlip' v
   rw [abs_mul, abs_of_pos hR]
   calc (P.zero.zero k hk).radius * |mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v|
