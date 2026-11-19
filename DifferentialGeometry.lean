@@ -10320,6 +10320,7 @@ public import DifferentialGeometry.Geometry.Curvature.CompatibleEnd
 public import DifferentialGeometry.Geometry.Curvature.ComponentPointPicking
 public import DifferentialGeometry.Geometry.Curvature.Components.Basic
 public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+public import DifferentialGeometry.Geometry.Curvature.Components.EvolutionPolynomial
 public import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
 public import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
