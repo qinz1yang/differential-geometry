@@ -4079,10 +4079,10 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
       ccTensorBilinSymm (I := I) g₀
           (Nsec S hδ_lt hδ + rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
         F_RHS (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ) x v w)
-    {T : ℝ} (hT : 0 < T)
+    {T : ℝ} (hT : 0 < T) (_hT1 : T ≤ 1)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
-    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F)
+    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (_hd₂F_le : d₂F ≤ T)
     (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ ∞ (f i))
     (hf_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
@@ -4385,7 +4385,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
       ccTensorBilinSymm (I := I) g₀
           (Nsec S hδ_lt hδ + rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
         F_RHS (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ) x v w)
-    {T : ℝ} (hT : 0 < T)
+    {T : ℝ} (hT : 0 < T) (_hT1 : T ≤ 1)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
     (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
