@@ -48,7 +48,7 @@ private theorem exists_compact_ricci_flow_at_zero
       (trivializationAt E (TangentSpace I) x₀).baseSet ⊆
         Ico 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet from
       fun _ hp => ⟨⟨hp.1.1, hp.1.2.trans_lt hdT⟩, hp.2⟩)
-  obtain ⟨C, hC, hbound⟩ := rm04SlabSup g g g hgram hgram hgram
+  obtain ⟨C, hC, hbound⟩ := DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup g g g hgram hgram hgram
   have hbound' : ∀ t ∈ Ico 0 d, ∀ x : M,
       normSq0S (g t) x 4 (metricRm04At (g t) x) ≤ C := by
     intro t ht x

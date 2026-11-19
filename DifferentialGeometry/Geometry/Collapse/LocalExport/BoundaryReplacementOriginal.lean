@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementStrictApplications
+public import DifferentialGeometry.Topology.Compactness.LocallyFiniteClosedCover
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictEdgeComparison
 
 @[expose] public section
@@ -19,24 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem isClosed_of_finite_cover {X ι : Type*} [TopologicalSpace X] {I : Set ι}
-    (hI : I.Finite) {M V P : Set X} {A : ι → Set X} (hM : IsClosed M) (hV : IsClosed V)
-    (hA : ∀ i ∈ I, IsClosed (A i)) (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, x ∈ A i)
-    (hre : ∀ x ∈ M, x ∈ V → ∀ i ∈ I, x ∈ A i → x ∈ P) :
-    P = ⋃ i ∈ I, M ∩ V ∩ A i ∧ IsClosed P := by
-  have heq : P = ⋃ i ∈ I, M ∩ V ∩ A i := by
-    ext x
-    simp only [mem_iUnion, mem_inter_iff, exists_prop]
-    constructor
-    · intro hx
-      obtain ⟨hxM, hxV, i, hi, hxA⟩ := hbase x hx
-      exact ⟨i, hi, ⟨hxM, hxV⟩, hxA⟩
-    · rintro ⟨i, hi, ⟨hxM, hxV⟩, hxA⟩
-      exact hre x hxM hxV i hi hxA
-  refine ⟨heq, ?_⟩
-  rw [heq]
-  exact hI.isClosed_biUnion fun i hi => (hM.inter hV).inter (hA i hi)
 
 section Generic
 
@@ -198,7 +181,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.isCompact_edgePiece_locali
     obtain ⟨j, hj, hxj, hηj, -⟩ := hR W g ĝ hle ρ hρ hbcp hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2
       hσL hbη h3b hbH hLΛ hμΔ oM F i hi x hxi' hηi hti h35 hZ hS
     exact hentry x hxM hxV j hj hxj (by linarith only [hηj, hΔ0]) (by linarith only [hti, hΔ0])
-  obtain ⟨heq, hcl⟩ := isClosed_of_finite_cover F.edgeB.finite_centres hM hV
+  obtain ⟨heq, hcl⟩ := DifferentialGeometry.Topology.eq_biUnion_and_isClosed_of_finite_cover F.edgeB.finite_centres hM hV
     (fun i hi => F.toLocalChartFamilyWithEdgeFamilyOn.isClosed_edgeOriginalDomain hi _ _) hbase hre
   refine ⟨heq, hcl, ?_⟩
   have hK := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)

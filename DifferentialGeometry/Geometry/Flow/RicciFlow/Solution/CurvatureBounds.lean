@@ -40,7 +40,7 @@ private theorem exists_curvature_bound_on_closed_interval_of_innerProductSpace
     exact (hS.smoothMetric.metricCLMSmoothAt
       (D.regular_isOpen.mem_nhds (hreg hp.1))).contMDiffWithinAt
   have hgram := chartGramMatrix_joint_contMDiffOn S.family.metric (Icc a b) hmetric
-  exact rm04SlabSup S.family.metric S.family.metric S.family.metric hgram hgram hgram
+  exact DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup S.family.metric S.family.metric S.family.metric hgram hgram hgram
 
 end
 

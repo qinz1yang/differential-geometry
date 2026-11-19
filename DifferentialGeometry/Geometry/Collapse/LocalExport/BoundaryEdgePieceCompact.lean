@@ -199,7 +199,7 @@ theorem isCompact_edgePiece (Z : BoundaryZeroDomains C Bs)
       linarith only [hηj, hΔ0]
     · rw [hht]
       linarith only [hti, hΔ0]
-  obtain ⟨-, hcl⟩ := isClosed_of_finite_cover S.family.edgeB.finite_centres hM hV
+  obtain ⟨-, hcl⟩ := DifferentialGeometry.Topology.eq_biUnion_and_isClosed_of_finite_cover S.family.edgeB.finite_centres hM hV
     (fun i hi => S.family.toLocalChartFamilyWithEdgeFamilyOn.isClosed_edgeOriginalDomain hi _ _) hbase hre
   have hK := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
   have hPc : IsCompact (Subtype.val ⁻¹' Kc.edgePiece : Set (W.pieceInterior ⊤)) :=

@@ -87,7 +87,7 @@ private theorem exists_rm_bound
     simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j,
       SolutionOn.family]
   obtain ⟨K, _hK, hbound⟩ :=
-    rm04SlabSup (I := I) S.base.metric S.base.metric S.base.metric
+    DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) S.base.metric S.base.metric S.base.metric
       hgram hgram hgram
   refine ⟨K, ?_⟩
   intro q hq z

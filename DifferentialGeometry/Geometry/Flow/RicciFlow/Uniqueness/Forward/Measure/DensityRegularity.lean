@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Inve
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.CovariantDerivativeCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointGramRegularity
@@ -61,59 +62,6 @@ variable (g : ℝ → SmoothRiemannianMetric I M)
 end JointInvGram
 
 
-omit [T2Space M] [CompactSpace M] in
-private theorem prodOpen_nhdsWithin {S : Set M} (hS : IsOpen S) {x₀ : M} (hx₀ : x₀ ∈ S)
-    (J : Set ℝ) (t : ℝ) :
-    J ×ˢ S ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) := by
-  have hset : (J ×ˢ (Set.univ : Set M)) ∩ ((fun p : ℝ × M => p.2) ⁻¹' S) = J ×ˢ S := by
-    ext p
-    simp [Set.mem_prod]
-  have hopen : ((fun p : ℝ × M => p.2) ⁻¹' S) ∈ nhds ((t, x₀) : ℝ × M) :=
-    (hS.preimage continuous_snd).mem_nhds hx₀
-  have h := inter_mem_nhdsWithin (J ×ˢ (Set.univ : Set M)) (a := ((t, x₀) : ℝ × M)) hopen
-  rwa [hset] at h
-
-section MetricDiff
-
-variable (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem metricDiffSq_jointContMDiffOn {J : Set ℝ}
-    (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => metricDiffSq (I := I) (g₁ p.1) (g₂ p.1) p.2)
-      (J ×ˢ (Set.univ : Set M)) := by
-  simp only [metricDiffSq_def]
-  refine normSq0S_jointContMDiffOn (I := I) g₁
-    (fun t x => metricDiffAt (I := I) (g₁ t) (g₂ t) x) hgram₁ ?_
-  intro x₀ K t ht
-  have hsub : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M =>
-        (g₁ p.1).inner p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K 0) p.2)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K 1) p.2) -
-          (g₂ p.1).inner p.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K 0) p.2)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K 1) p.2))
-      (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
-    (DifferentialGeometry.Geometry.contMDiffOn_chartGram_inner (I := I) g₁ hgram₁ x₀ (K 0) (K 1)).sub
-      (DifferentialGeometry.Geometry.contMDiffOn_chartGram_inner (I := I) g₂ hgram₂ x₀ (K 0) (K 1))
-  have hnhd : J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet ∈
-      𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) :=
-    prodOpen_nhdsWithin (trivializationAt E (TangentSpace I) x₀).open_baseSet
-      (FiberBundle.mem_baseSet_trivializationAt' x₀) J t
-  refine ContMDiffWithinAt.mono_of_mem_nhdsWithin ((hsub.congr ?_) ((t, x₀) : ℝ × M)
-    ⟨ht, FiberBundle.mem_baseSet_trivializationAt' x₀⟩) hnhd
-  intro p _
-  exact (metricDiffAt_apply (I := I) (g₁ p.1) (g₂ p.1) p.2
-    (fun a : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2)).symm
-
-end MetricDiff
 
 
 section JointChart
@@ -137,7 +85,7 @@ theorem dens_jointContMDiffOn {J : Set ℝ}
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => forwardUniqueDensity (I := I) g₁ g₂ p.1 p.2)
       (J ×ˢ (Set.univ : Set M)) := by
-  have h := ((metricDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂).add
+  have h := ((DifferentialGeometry.Geometry.Metric.Family.metricDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂).add
     (DifferentialGeometry.Geometry.Metric.connectionDifferenceSq_jointContMDiffOn (I' := I) g₁ g₂ hgram₁ hgram₂)).add
     (rmDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ hgram₂)
   exact h.congr fun p _ => rfl

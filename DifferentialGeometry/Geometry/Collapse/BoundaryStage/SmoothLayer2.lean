@@ -513,7 +513,7 @@ theorem isCompact_edgePiece {C : Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Ba
       linarith only [hηj, hΔ0]
     · rw [hht]
       linarith only [hti, hΔ0]
-  obtain ⟨-, hcl⟩ := isClosed_of_finite_cover F.edgeB.finite_centres hM hV
+  obtain ⟨-, hcl⟩ := DifferentialGeometry.Topology.eq_biUnion_and_isClosed_of_finite_cover F.edgeB.finite_centres hM hV
     (fun i hi => F.toLocalChartFamilyWithEdgeFamilyOn.isClosed_edgeOriginalDomain hi _ _)
     hbase hre
   have hK := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g

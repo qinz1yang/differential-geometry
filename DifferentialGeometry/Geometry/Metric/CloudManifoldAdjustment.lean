@@ -153,6 +153,52 @@ theorem adjustmentMap_marker_eq_one
     linarith
   exact hcontrib y hy (window_dist_le ha0 ha hl0 hdyx hlip)
 
+section AdjustmentStep
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+  {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
+
+theorem adjustmentMap_step_estimates_of_radius_comparison {F' : Type*}
+    [NormedAddCommGroup F'] [NormedSpace ℝ F'] (O : CloudManifold k K ε cw S T r P)
+    (Q : Submodule ℝ H) (pr : H →L[ℝ] H) (hπ : ∀ v, Q.starProjection v = pr v) (ψ : H → ℝ)
+    (hψ : ∀ z, ψ z ∈ Icc (0 : ℝ) 1) (J : H →L[ℝ] F')
+    (hQJ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F')) {σ l : ℝ} (u z : H) (c : F')
+    (hloc : z ∈ tsupport ψ → pr u ∈ S)
+    (hrx : z ∈ tsupport ψ → 3 / 5 * (σ * l) ≤ r (pr u) ∧ r (pr u) ≤ 5 / 3 * (σ * l))
+    (hz : ‖z - u‖ < 3 / 5 * (σ * l))
+    (hcontrib : z ∈ tsupport ψ → ∀ y ∈ O.I,
+      (closedBall y (80 * ε⁻¹ * r y) ∩ ball (pr u) (8 * ε⁻¹ * r (pr u))).Nonempty →
+        J y = c ∧ P y ≤ LinearMap.ker (J : H →ₗ[ℝ] F')) :
+    ‖adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z - z‖ ≤
+        ‖z - u‖ + ε * (5 / 3 * (σ * l)) ∧
+      (J z = c → J (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = c) := by
+  have hε := O.eps_pos
+  have hσl : 0 < 3 / 5 * (σ * l) := lt_of_le_of_lt (norm_nonneg _) hz
+  by_cases hz0 : z ∈ tsupport ψ
+  · have hx := hloc hz0
+    obtain ⟨hr1, hr2⟩ := hrx hz0
+    have hdist : dist (Q.starProjection z) (pr u) ≤ ‖z - u‖ := by
+      rw [dist_eq_norm, ← hπ u, ← map_sub]
+      exact Submodule.norm_starProjection_apply_le _ _
+    have hw : Q.starProjection z ∈ ball (pr u) (r (pr u)) := by
+      rw [mem_ball]
+      linarith
+    refine ⟨?_, fun hJ => O.adjustment_level Q J hQJ ψ (x := pr u) hJ
+      fun _ => ⟨hx, hw, hcontrib hz0⟩⟩
+    have h := O.adjust_value_le Q ψ hψ hx hw
+    have h2 : ε * r (pr u) ≤ ε * (5 / 3 * (σ * l)) := mul_le_mul_of_nonneg_left hr2 hε.le
+    linarith
+  · have h0 : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz0
+    have hid : adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z = z := by
+      rw [adjustmentMap_apply, h0, zero_smul, add_zero]
+    rw [hid]
+    refine ⟨?_, fun hJ => hJ⟩
+    simp only [sub_self, norm_zero]
+    have h1 : 0 ≤ ε * (5 / 3 * (σ * l)) := mul_nonneg hε.le (by linarith)
+    linarith [norm_nonneg (z - u)]
+
+end AdjustmentStep
+
 end CloudManifold
 
 theorem chain3_level {k₁ k₂ k₃ K₁ K₂ K₃ : ℕ} {ε₁ ε₂ ε₃ cw₁ cw₂ cw₃ : ℝ}
