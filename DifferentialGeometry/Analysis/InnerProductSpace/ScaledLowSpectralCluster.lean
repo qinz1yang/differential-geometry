@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LowSpectralCluster
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairExistence
 
 @[expose] public section
 
