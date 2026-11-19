@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Metri
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.Completeness.OpenSubset
@@ -603,5 +604,30 @@ theorem no_geometricStructure_coordinateHyperbolic :
   have h := G.hyperbolic_finite_volume hmodel
   rw [hmetric, coordinateHyperbolic_volume_eq_top] at h
   exact lt_irrefl _ h
+
+
+namespace QuaternionPrismHopfPresentation
+
+open DifferentialGeometry.Geometry.QuaternionPrism
+open DifferentialGeometry.Geometry.QuaternionPrismRawRecognition
+open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+universe u
+
+theorem order_eight_raw :
+    Nat.card (spaceForm 2).group = 8 ∧
+      (∃ a b : (spaceForm 2).group, a * b ≠ b * a) ∧
+      Nonempty (RawGraphPresentation (NoCuts.carrier
+        ((spaceForm 2).manifold.ulift.{0, u}))) :=
+  noncyclic_prismRaw 2 le_rfl
+
+theorem order_twelve_raw :
+    Nat.card (spaceForm 3).group = 12 ∧
+      (∃ a b : (spaceForm 3).group, a * b ≠ b * a) ∧
+      Nonempty (RawGraphPresentation (NoCuts.carrier
+        ((spaceForm 3).manifold.ulift.{0, u}))) :=
+  noncyclic_prismRaw 3 (by decide)
+
+end QuaternionPrismHopfPresentation
 
 end DifferentialGeometry.Geometry
