@@ -93,16 +93,16 @@ theorem boundedPlugSideComponentMap_local_interior (t : Bool) (x : solidSet.{u})
   exact isLocalDiffeomorphAt_subtypeCodRestrict
     (fun y : solidSet => E.boundedPlugSideCanonicalMap_mem_component h hlin d hs hI heq
       hc hn hρ hρ1 havρ t ((mem_solidSet_iff y.val).mp y.property)) ha
-def boundedPlugSideBoundaryCoordinates (_t : Bool) :
+def boundedPlugSideBoundaryCoordinates :
     (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       Torus × EuclideanHalfSpace 1 :=
   (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
     (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁).prodCongr
       (halfSpaceScale (inv_pos.mpr hρ))
 
-private theorem boundedPlugSideBoundaryCoordinates_apply (t : Bool)
+private theorem boundedPlugSideBoundaryCoordinates_apply
     (p : Torus × EuclideanHalfSpace 1) :
-    E.boundedPlugSideBoundaryCoordinates h hlin hρ t p =
+    E.boundedPlugSideBoundaryCoordinates h hlin hρ p =
       (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
         (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p.1,
         halfSpacePoint (ρ⁻¹ * p.2.val 0) (mul_nonneg (inv_nonneg.mpr hρ.le) p.2.property)) := by
@@ -118,7 +118,7 @@ theorem boundedPlugSideCanonicalMap_solidCollar (t : Bool)
       ((solidCollar.{u} 1 p).val.1.down, (solidCollar.{u} 1 p).val.2) =
         (E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).sphereCapRetained.collar
           (E.fibrePlugSideExternalEquiv h hc hn t)
-            (E.boundedPlugSideBoundaryCoordinates h hlin hρ t p) := by
+            (E.boundedPlugSideBoundaryCoordinates h hlin hρ p) := by
   have hsc : p ∈ halfCollarSource := hp1
   have hs0 : 0 ≤ ρ⁻¹ * p.2.val 0 := mul_nonneg (inv_nonneg.mpr hρ.le) p.2.property
   have hs1 : ρ⁻¹ * p.2.val 0 < 1 := by
@@ -141,7 +141,7 @@ theorem boundedPlugSideComponentMap_local_boundary (t : Bool) (p : Torus) :
       (E.boundedPlugSideComponentMap h hlin d hs hI heq hc hn hρ hρ1 havρ t)
         (solidCollar.{u} 1 (p, halfZero)) := by
   let B := E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ
-  let R := E.boundedPlugSideBoundaryCoordinates h hlin hρ t
+  let R := E.boundedPlugSideBoundaryCoordinates h hlin hρ
   let T := B.sphereCapRetained.collar (E.fibrePlugSideExternalEquiv h hc hn t)
   let f : solidSet.{u} → B.sphereCapCarrier.Carrier := fun x =>
     E.boundedPlugSideCanonicalMap h hlin d hs hI hρ hρ1 havρ t (x.val.1.down, x.val.2)

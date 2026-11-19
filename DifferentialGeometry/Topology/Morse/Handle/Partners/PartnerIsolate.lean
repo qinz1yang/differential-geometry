@@ -762,7 +762,7 @@ theorem exists_fine_partner {p q : M}
 theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ crit) (hq : q ∈ crit)
-    {ε δ r' : ℝ} (hε : 0 < ε) (hεδ : ε < δ) (_hr' : 0 < r') (hr'ε : r' ^ 2 < ε)
+    {ε δ r' : ℝ} (hε : 0 < ε) (hεδ : ε < δ) (hr'ε : r' ^ 2 < ε)
     (hD : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 24 * ε < D.rm x hx ^ 2 ∧
       (D.chart x hx).r₀ < r')
     (hR : ∀ x hx, (D.chart x hx).R ^ 2 < 2 * δ)
@@ -1167,7 +1167,7 @@ theorem exists_isolate_of_fine [SigmaCompactSpace M] [DecidableEq M] {p q : M}
     hgap2, hgap3, hsep, hnocommon, hdesc, c, hc1, hc2, hmeet⟩ := h
   have hδ : 0 < δ := hε.trans hεδ
   obtain ⟨g, D', ε', hε', hε'ε, hmod, hg, hcritg, hidxg, hraise, hfix, hchart, hfar, hmodel',
-    hsame⟩ := exists_raise_between hf hcrit D hp hq hε hεδ hr' hr'ε hD hR ⟨hgap1, hgap2, hgap3⟩
+    hsame⟩ := exists_raise_between hf hcrit D hp hq hε hεδ hr'ε hD hR ⟨hgap1, hgap2, hgap3⟩
       hsep hnocommon
   have hfs := hf.smooth
   have hgs := hg.smooth

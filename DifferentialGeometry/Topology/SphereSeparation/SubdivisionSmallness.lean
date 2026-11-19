@@ -392,7 +392,7 @@ theorem subset_openCover_of_diam_lt_lebesgueNumber
     {Y : Type} [PseudoMetricSpace Y] {ι : Sort*}
     (U : ι → Set Y) {K : Set Y} (hK : K.Nonempty)
     (hKbounded : Bornology.IsBounded K)
-    {δ : ℝ} (_hδ : 0 < δ)
+    {δ : ℝ}
     (hball : ∀ x ∈ K, ∃ i, Metric.ball x δ ⊆ U i)
     (hdiam : Metric.diam K < δ) :
     ∃ i, K ⊆ U i := by
@@ -411,7 +411,7 @@ theorem isCompact_range_iteratedBarycentricSimplexMap
 theorem iteratedBarycentricSimplexMap_subordinate_of_diam_lt
     {n k : ℕ} {ι : Sort*}
     (U : ι → Set (coordinateSet ℝ (Fin (n + 1))))
-    (w : BarycentricWord n k) {δ : ℝ} (_hδ : 0 < δ)
+    (w : BarycentricWord n k) {δ : ℝ}
     (hball : ∀ x : coordinateSet ℝ (Fin (n + 1)),
       ∃ i, Metric.ball x δ ⊆ U i)
     (hdiam : Metric.diam
@@ -421,7 +421,7 @@ theorem iteratedBarycentricSimplexMap_subordinate_of_diam_lt
     (K := Set.range (iteratedBarycentricSimplexMap n k w)) U
     ⟨_, ⟨coordinateSingle (0 : Fin (n + 1)), rfl⟩⟩
     (isCompact_range_iteratedBarycentricSimplexMap n k w).isBounded
-    _hδ (fun x _ ↦ hball x) hdiam
+    (fun x _ ↦ hball x) hdiam
 
 theorem singularSimplexIteratedBarycentricPiece_subordinate_of_diam_lt
     {X : Type} [TopologicalSpace X] {n : ℕ} {ι : Sort*}
@@ -442,7 +442,7 @@ theorem singularSimplexIteratedBarycentricPiece_subordinate_of_diam_lt
   refine ⟨δ, hδ, fun k w hdiam ↦ ?_⟩
   obtain ⟨i, hi⟩ := iteratedBarycentricSimplexMap_subordinate_of_diam_lt
     (fun i ↦ (fun x => s ((coordinateHomeomorph ℝ (Fin (n + 1))).symm x)) ⁻¹' U i)
-    w hδ hball hdiam
+    w hball hdiam
   refine ⟨i, ?_⟩
   rintro _ ⟨x, rfl⟩
   exact hi ⟨coordinateHomeomorph ℝ (Fin (n + 1)) x, rfl⟩

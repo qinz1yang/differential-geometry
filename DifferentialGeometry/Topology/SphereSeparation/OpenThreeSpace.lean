@@ -25,7 +25,7 @@ theorem range_equiv_comp
 
 noncomputable def sphereSidesOfOpenThreeManifold {N : Type*} [TopologicalSpace N]
     (e : SphereTwo → N) (he : Continuous e)
-    (_hemb : Topology.IsEmbedding e) (ψ : N ≃ₜ EuclideanThree)
+    (ψ : N ≃ₜ EuclideanThree)
     (hcount : HasTwoComplementComponents (ψ ∘ e))
     (happroach :
       let p := complementPairOfComponentCount
@@ -63,7 +63,7 @@ noncomputable def topologicalSphereSidesOpenThreeSpace
         hcount
       Set.range (ψ ∘ e) ⊆ closure p.left ∧
         Set.range (ψ ∘ e) ⊆ closure p.right) :
-    SphereSides (Set.range e) := sphereSidesOfOpenThreeManifold e he.contMDiff.continuous he.isEmbedding ψ.toHomeomorph hcount happroach
+    SphereSides (Set.range e) := sphereSidesOfOpenThreeManifold e he.contMDiff.continuous ψ.toHomeomorph hcount happroach
 
 theorem topologicalSphereSidesOpenThreeSpace_eq_sphereSidesOfOpenThreeManifold
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
@@ -81,7 +81,7 @@ theorem topologicalSphereSidesOpenThreeSpace_eq_sphereSidesOfOpenThreeManifold
       Set.range (ψ ∘ e) ⊆ closure p.left ∧
         Set.range (ψ ∘ e) ⊆ closure p.right) :
     topologicalSphereSidesOpenThreeSpace e he ψ hcount happroach =
-      sphereSidesOfOpenThreeManifold e he.contMDiff.continuous he.isEmbedding
+      sphereSidesOfOpenThreeManifold e he.contMDiff.continuous
         ψ.toHomeomorph hcount happroach := rfl
 
 noncomputable def topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided
@@ -110,7 +110,7 @@ noncomputable def topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided
       Set.range (ψ ∘ e) ⊆ closure p.left ∧
         Set.range (ψ ∘ e) ⊆ closure p.right :=
     p.both_components_approach_of_locallyTwoSided hconnected hlocal
-  exact sphereSidesOfOpenThreeManifold e he.contMDiff.continuous he.isEmbedding
+  exact sphereSidesOfOpenThreeManifold e he.contMDiff.continuous
     ψ.toHomeomorph hcount happroach
 
 theorem topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided_eq_sphereSidesOfOpenThreeManifold
@@ -142,7 +142,7 @@ theorem topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided_eq_sphereSidesOfOp
               Set.range (ψ ∘ e) ⊆ closure p.right :=
           p.both_components_approach_of_locallyTwoSided hconnected hlocal
         exact sphereSidesOfOpenThreeManifold e he.contMDiff.continuous
-          he.isEmbedding ψ.toHomeomorph hcount happroach) := rfl
+          ψ.toHomeomorph hcount happroach) := rfl
 
 noncomputable def topologicalSphereSidesOpenThreeSpaceOfAlexanderDualityCertificate
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]
@@ -172,7 +172,7 @@ noncomputable def topologicalSphereSidesOpenThreeSpaceOfAlexanderDualityCertific
       Set.range (ψ ∘ e) ⊆ closure p.left ∧
         Set.range (ψ ∘ e) ⊆ closure p.right :=
     p.both_components_approach_of_locallyTwoSided hconnected hlocal
-  exact sphereSidesOfOpenThreeManifold e he.contMDiff.continuous he.isEmbedding
+  exact sphereSidesOfOpenThreeManifold e he.contMDiff.continuous
     ψ.toHomeomorph hcount happroach
 
 theorem topologicalSphereSidesOpenThreeSpaceOfAlexanderDualityCertificate_eq_sphereSidesOfOpenThreeManifold
@@ -207,7 +207,7 @@ theorem topologicalSphereSidesOpenThreeSpaceOfAlexanderDualityCertificate_eq_sph
               Set.range (ψ ∘ e) ⊆ closure p.right :=
           p.both_components_approach_of_locallyTwoSided hconnected hlocal
         exact sphereSidesOfOpenThreeManifold e he.contMDiff.continuous
-          he.isEmbedding ψ.toHomeomorph hcount happroach) := rfl
+          ψ.toHomeomorph hcount happroach) := rfl
 
 theorem topologicalSphereSidesOpenThreeSpace_unique
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]

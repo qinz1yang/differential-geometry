@@ -110,7 +110,7 @@ theorem IsPLCellOn.enlargement_of_bicollar_shift
     {X : Type*} [MetricSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     {C B W O : Set X} {ρ : X × ℝ → X} {β : ℝ → ℝ}
-    (hC : IsPLCellOn 3 C B) (f : X ≃ₜ X) (hf : IsPL 3 3 f) (hfi : IsPL 3 3 f.symm)
+    (hC : IsPLCellOn 3 C B) (f : X ≃ₜ X) (hf : IsPL 3 3 f)
     (hCO : C ⊆ O) (hWO : W ⊆ O) (hW : frontier C ⊆ W)
     (hbij : BijOn ρ (frontier C ×ˢ Icc (-1 : ℝ) 1) W)
     (hnegative : ρ '' (frontier C ×ˢ Ico (-1 : ℝ) 0) ⊆ interior C)
@@ -121,7 +121,7 @@ theorem IsPLCellOn.enlargement_of_bicollar_shift
     (hfix : EqOn f id Wᶜ) :
     IsPLCellOn 3 (f '' C) (frontier (f '' C)) ∧ C ⊆ interior (f '' C) ∧ f '' C ⊆ O := by
   have hcell : IsPLCell 3 C B := isPLCell_iff_isPLCellOn.mpr hC
-  have h := IsPLCellOn.isPLCellOn_image_of_bicollar_shift (n := 3) hcell f hf hfi
+  have h := IsPLCellOn.isPLCellOn_image_of_bicollar_shift (n := 3) hcell f hf
     hCO hWO hW hbij hnegative hpositive hβ hβzero hβsurj hmove hfix
   exact ⟨isPLCell_iff_isPLCellOn.mp h.1, h.2⟩
 

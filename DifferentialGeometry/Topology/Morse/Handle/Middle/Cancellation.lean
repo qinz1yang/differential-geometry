@@ -1864,7 +1864,6 @@ theorem middle_target (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryle
     {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b)
     (hidx : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x →
       2 ≤ morseIndex I f x ∧ morseIndex I f x + 2 ≤ n)
-    (_hW : SimplyConnectedSpace (f ⁻¹' Icc a b))
     (hV₀ : SimplyConnectedSpace (f ⁻¹' {a})) (hV₁ : SimplyConnectedSpace (f ⁻¹' {b}))
     (hH : relHomologyVanishes (f ⁻¹' Icc a b) (Subtype.val ⁻¹' (f ⁻¹' {a})))
     {p₀ : M} (hp₀ : f p₀ ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p₀) :

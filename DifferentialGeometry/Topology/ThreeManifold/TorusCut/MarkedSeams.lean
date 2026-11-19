@@ -34,7 +34,7 @@ namespace PairedSides
 variable {S : Type u} (P : PairedSides S)
 
 def sideSetoid : Setoid S :=
-  DifferentialGeometry.Topology.ThreeManifold.involutionSetoid P.mate P.involutive P.no_fixed
+  DifferentialGeometry.Topology.ThreeManifold.involutionSetoid P.mate P.involutive
 
 abbrev Seam := Quotient P.sideSetoid
 
@@ -81,13 +81,13 @@ noncomputable def seamImage {T : Type v} {A : Type w}
     (e : S → T → A) (φ : S → T ≃ T)
     (commute : ∀ s x, e (P.mate s) (φ s x) = e s x) : P.Seam → Set A :=
   DifferentialGeometry.Topology.ThreeManifold.involutionQuotientRange
-    P.mate P.involutive P.no_fixed e φ commute
+    P.mate P.involutive e φ commute
 
 theorem seamImage_side {T : Type v} {A : Type w}
     (e : S → T → A) (φ : S → T ≃ T)
     (commute : ∀ s x, e (P.mate s) (φ s x) = e s x) (s : S) :
     P.seamImage e φ commute (P.seam s) = Set.range (e s) :=
   DifferentialGeometry.Topology.ThreeManifold.involutionQuotientRange_mk
-    P.mate P.involutive P.no_fixed e φ commute s
+    P.mate P.involutive e φ commute s
 end PairedSides
 end DifferentialGeometry.Topology

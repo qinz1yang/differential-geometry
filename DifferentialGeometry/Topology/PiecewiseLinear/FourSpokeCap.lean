@@ -146,7 +146,7 @@ theorem IsInitialSpokeSegment.outerArc_isPLBall
 
 theorem subset_inside_sector_of_inner_arc
     {H J A₁ A₂ β : Set Plane} {p q a b : Plane}
-    (_hH : IsPLBall 2 H) (hcross : IsCrosscut (frontier H) J p q)
+    (hcross : IsCrosscut (frontier H) J p q)
     (hcut : IsCutPair (frontier H) p q A₁ A₂)
     (hβ : IsArcBetween β a b)
     (hβinside : β \ {a, b} ⊆ inside (frontier H))
@@ -517,22 +517,22 @@ theorem fourSpokeCap_sector_data_of_arcs
     have hxw : x = w 3 := mem_singleton_iff.mp ((hTfE 3).subset ⟨hT3, hβsub 3 hx.1⟩)
     exact hx.2 (by simp [hxw])
   have hβ0sector : β 0 \ {w 0, w 1} ⊆ inside (T 0 ∪ α 0 ∪ T 1) := by
-    have h := subset_inside_sector_of_inner_arc hD₁ hcross₁D hcutB (hβ 0) hβ0inside
+    have h := subset_inside_sector_of_inner_arc hcross₁D hcutB (hβ 0) hβ0inside
       hβ0avoid (Or.inl ((hTfE 0).symm.subset rfl |>.1)) (hwc 0) (hwv 0 1)
     exact h
   have hβ1sector' : β 1 \ {w 2, w 1} ⊆ inside (T 1 ∪ α 1 ∪ T 2) := by
-    have h := subset_inside_sector_of_inner_arc hD₁ hcross₁D hcutB.symm ((hβ 1).reverse)
+    have h := subset_inside_sector_of_inner_arc hcross₁D hcutB.symm ((hβ 1).reverse)
       hβ1inside' hβ1avoid (Or.inl ((hTfE 2).symm.subset rfl |>.1)) (hwc 2) (hwv 2 1)
     simpa [union_assoc, union_left_comm, union_comm] using h
   have hβ1sector : β 1 \ {w 1, w 2} ⊆ inside (T 1 ∪ α 1 ∪ T 2) := by
     rw [← hpair1]
     exact hβ1sector'
   have hβ2sector : β 2 \ {w 2, w 3} ⊆ inside (T 2 ∪ α 2 ∪ T 3) := by
-    have h := subset_inside_sector_of_inner_arc hD₂ hcross₃D hcutB' (hβ 2) hβ2inside
+    have h := subset_inside_sector_of_inner_arc hcross₃D hcutB' (hβ 2) hβ2inside
       hβ2avoid (Or.inl ((hTfE 2).symm.subset rfl |>.1)) (hwc 2) (hwv 2 3)
     exact h
   have hβ3sector' : β 3 \ {w 0, w 3} ⊆ inside (T 3 ∪ α 3 ∪ T 0) := by
-    have h := subset_inside_sector_of_inner_arc hD₂ hcross₃D hcutB'.symm ((hβ 3).reverse)
+    have h := subset_inside_sector_of_inner_arc hcross₃D hcutB'.symm ((hβ 3).reverse)
       hβ3inside' hβ3avoid (Or.inl ((hTfE 0).symm.subset rfl |>.1)) (hwc 0) (hwv 0 3)
     simpa [union_assoc, union_left_comm, union_comm] using h
   have hβ3sector : β 3 \ {w 3, w 0} ⊆ inside (T 3 ∪ α 3 ∪ T 0) := by

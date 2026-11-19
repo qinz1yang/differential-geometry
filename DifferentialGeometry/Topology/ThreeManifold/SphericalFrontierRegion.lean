@@ -24,12 +24,9 @@ theorem exists_chartedSpace_isManifold_of_sphericalFrontier
     {ι : Type u} [Finite ι] (e : ι → C(Sphere 2, M))
     (he : ∀ i, IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (e i))
     (hdisj : Pairwise fun i j => Disjoint (Set.range (e i)) (Set.range (e j)))
-    {V : Set M} (hVc : IsCompact V) (_hVconn : IsConnected V)
+    {V : Set M} (hVc : IsCompact V)
     (hVreg : closure (interior V) = V)
-    (hfront : frontier V = ⋃ i, Set.range (e i))
-    (_hcollar : ∀ i x, Nonempty
-      (DifferentialGeometry.Topology.SphereSeparation.EmbeddedSphereSideNormalChart
-        (e i) V x)) :
+    (hfront : frontier V = ⋃ i, Set.range (e i)) :
     ∃ c : ChartedSpace (EuclideanHalfSpace 3) V,
       letI := c
       IsManifold (𝓡∂ 3) ∞ V ∧

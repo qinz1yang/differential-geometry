@@ -102,7 +102,8 @@ theorem facet_subset_image (m : SimplexAttachmentModel C V B f)
   intro y hy
   exact m.roof_subset (mem_iUnion₂.mpr ⟨i, hi, hy⟩)
 
-theorem card_index (_m : SimplexAttachmentModel C V B f) : Fintype.card V = V.card :=
+omit [DecidableEq E] [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
+theorem card_index : Fintype.card V = V.card :=
   Fintype.card_coe V
 
 theorem moving_eq_image (m : SimplexAttachmentModel C V B f)

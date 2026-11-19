@@ -103,7 +103,7 @@ theorem IsPLCellOn.exists_enlargement {M : Type*} [TopologicalSpace M]
   have hWC : frontier C ⊆ W := (subset_interior_iff_mem_nhdsSet.mpr hW).trans interior_subset
   rcases bicollar_sides_of_regular_closed hclosed hregular hconn hW hρ hρbij hzero with
     ⟨hneg, hpos⟩ | ⟨hneg, hpos⟩
-  · exact ⟨φ '' C, hC.enlargement_of_bicollar_shift φ hφ hφi hCO hWO hWC hρbij
+  · exact ⟨φ '' C, hC.enlargement_of_bicollar_shift φ hφ hCO hWO hWC hρbij
       hneg hpos hβ hβzero hβbij.surjOn hmoveρ hfix⟩
   · have hinside := subset_interior_symm_image_of_bicollar_shift φ hWC hρbij hneg hpos
       hβ hβzero hβbij.mapsTo hmoveρ hfix

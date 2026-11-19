@@ -60,7 +60,7 @@ theorem exists_first_zero_of_compact_time {P : Type*} [TopologicalSpace P]
   linarith
 
 theorem exists_first_zero_on_compact_slab {M : Type*} [TopologicalSpace M] [CompactSpace M]
-    {phi : ℝ × M → ℝ} (hphi : Continuous phi) {t0 delta : ℝ} (_hdelta : 0 < delta)
+    {phi : ℝ × M → ℝ} (hphi : Continuous phi) {t0 delta : ℝ}
     (h0 : ∀ x, 0 < phi (t0, x))
     (hneg : ∃ t x, t ∈ Icc t0 (t0 + delta) ∧ phi (t, x) < 0) :
     ∃ t x, t ∈ Ioc t0 (t0 + delta) ∧ phi (t, x) = 0 ∧

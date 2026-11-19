@@ -65,7 +65,7 @@ variable {f : E → F} {g : F → G} {P : Set E} {Q : Set F} {R : Set G}
 
 theorem preimage_frontier_of_subset [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (h : IsPLHomeomorphOn f P Q) (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
-    (hP : IsClosed P) (_hQ : IsClosed Q) {W : Set F} (hQW : Q ⊆ W) {x : E} (hx : x ∈ P)
+    (hP : IsClosed P) {W : Set F} (hQW : Q ⊆ W) {x : E} (hx : x ∈ P)
     (hxf : f x ∈ frontier W) : x ∈ frontier P := by
   have hsub : f '' interior P ⊆ interior Q := by
     refine interior_maximal (image_subset_iff.mpr (h.1.mapsTo.mono_left interior_subset)) ?_

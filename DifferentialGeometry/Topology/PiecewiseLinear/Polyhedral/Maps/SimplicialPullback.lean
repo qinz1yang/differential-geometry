@@ -69,8 +69,7 @@ theorem localPullback_image_face (B : FacewiseAffineInverse K f) (T : Simplicial
   exact (Set.image_congr hr).trans (Set.image_id _)
 
 theorem localPullback_face_image (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
-    (_hT : ∀ s : K.faces, (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).space =
-      f '' convexHull ℝ (s.val : Set E)) (s : K.faces) {t : Finset F}
+    (s : K.faces) {t : Finset F}
     (ht : t ∈ (vertexRestriction T (f '' convexHull ℝ (s.val : Set E))).faces) :
     (t.image (B.inverse s)).image f = t := by
   rw [Finset.image_image]
@@ -205,7 +204,7 @@ theorem pullbackComplex_face_image_mem (B : FacewiseAffineInverse K f) (T : Simp
     (ht : t ∈ (B.pullbackComplex T hT).faces) : t.image f ∈ T.faces := by
   obtain ⟨s, hs⟩ := mem_iUnion.mp ht
   obtain ⟨u, hu, rfl⟩ := hs
-  rw [B.localPullback_face_image T hT s hu]
+  rw [B.localPullback_face_image T s hu]
   exact hu.1
 
 theorem pullbackComplex_surjective_faces (B : FacewiseAffineInverse K f) (T : SimplicialComplex ℝ F)
@@ -219,7 +218,7 @@ theorem pullbackComplex_surjective_faces (B : FacewiseAffineInverse K f) (T : Si
   let a : K.faces := ⟨s, hs⟩
   have htJ : t ∈ (vertexRestriction T (f '' convexHull ℝ (a.val : Set E))).faces :=
     ⟨ht, fun y hy => hts (subset_convexHull ℝ _ hy)⟩
-  refine ⟨t.image (B.inverse a), mem_iUnion.mpr ⟨a, ?_⟩, B.localPullback_face_image T hT a htJ⟩
+  refine ⟨t.image (B.inverse a), mem_iUnion.mpr ⟨a, ?_⟩, B.localPullback_face_image T a htJ⟩
   exact ⟨t, htJ, rfl⟩
 
 omit [DecidableEq F] in

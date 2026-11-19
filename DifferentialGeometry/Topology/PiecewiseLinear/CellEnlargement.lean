@@ -191,7 +191,7 @@ theorem IsPLCellOn.isPLCellOn_image_of_bicollar_shift
     {n : ℕ} {X : Type*} [MetricSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
     {C B W O : Set X} {ρ : X × ℝ → X} {β : ℝ → ℝ}
-    (hC : IsPLCell n C B) (f : X ≃ₜ X) (hf : IsPL n n f) (_hfi : IsPL n n f.symm)
+    (hC : IsPLCell n C B) (f : X ≃ₜ X) (hf : IsPL n n f)
     (hCO : C ⊆ O) (hWO : W ⊆ O) (hW : frontier C ⊆ W)
     (hbij : BijOn ρ (frontier C ×ˢ Icc (-1 : ℝ) 1) W)
     (hnegative : ρ '' (frontier C ×ˢ Ico (-1 : ℝ) 0) ⊆ interior C)

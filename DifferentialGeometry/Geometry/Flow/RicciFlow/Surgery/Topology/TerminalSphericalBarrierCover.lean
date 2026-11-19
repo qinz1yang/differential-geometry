@@ -91,7 +91,7 @@ theorem TerminalLimitMetric.exists_finite_spherical_barrier_cover_of_canonical
   obtain ⟨hlevelne, hlevel⟩ :=
     DifferentialGeometry.Topology.levelSet_nonempty_isCompact_of_isProper hproper hcont
       isPreconnected_connectedComponent isClosed_connectedComponent (mem_connectedComponent)
-      hyA hAT hnoncompact hupper
+      hyA hAT hupper
   have hlevelSet : metricScalarAt L.metric ⁻¹' {4 * C2 * A} ∩ connectedComponent y =
       {z : G.terminalRegularOpen |
         z ∈ connectedComponent y ∧ metricScalarAt L.metric z = 4 * C2 * A} := by

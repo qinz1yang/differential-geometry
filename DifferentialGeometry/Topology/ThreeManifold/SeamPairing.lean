@@ -9,8 +9,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w
 
-def involutionSetoid {S : Type u} (e : S → S) (he : Function.Involutive e)
-    (_hne : ∀ s, e s ≠ s) : Setoid S where
+def involutionSetoid {S : Type u} (e : S → S) (he : Function.Involutive e) : Setoid S where
   r s t := s = t ∨ e s = t
   iseqv := {
     refl := fun _ => Or.inl rfl
@@ -28,10 +27,10 @@ def involutionSetoid {S : Type u} (e : S → S) (he : Function.Involutive e)
         · exact Or.inl (by rw [← k, ← h, he]) }
 
 noncomputable def involutionQuotientRange {S : Type u} {T : Type v} {A : Type w}
-    (e : S → S) (he : Function.Involutive e) (hne : ∀ s, e s ≠ s)
+    (e : S → S) (he : Function.Involutive e)
     (a : S → T → A) (φ : S → T ≃ T)
     (h : ∀ s t, a (e s) (φ s t) = a s t) :
-    Quotient (involutionSetoid e he hne) → Set A :=
+    Quotient (involutionSetoid e he) → Set A :=
   Quotient.lift (fun s => Set.range (a s)) (by
     intro s t hst
     rcases hst with hst | hst
@@ -46,10 +45,10 @@ noncomputable def involutionQuotientRange {S : Type u} {T : Type v} {A : Type w}
 
 @[simp]
 theorem involutionQuotientRange_mk {S : Type u} {T : Type v} {A : Type w}
-    (e : S → S) (he : Function.Involutive e) (hne : ∀ s, e s ≠ s)
+    (e : S → S) (he : Function.Involutive e)
     (a : S → T → A) (φ : S → T ≃ T)
     (h : ∀ s t, a (e s) (φ s t) = a s t) (s : S) :
-    involutionQuotientRange e he hne a φ h (Quotient.mk _ s) = Set.range (a s) :=
+    involutionQuotientRange e he a φ h (Quotient.mk _ s) = Set.range (a s) :=
   rfl
 
 end DifferentialGeometry.Topology.ThreeManifold

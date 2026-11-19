@@ -132,7 +132,7 @@ abbrev fillingSelectedPresentation (E : ElementaryPresentation (NoCuts.carrier Q
     ⟨E.toTorus.leftPiece j, E.toTorus.left_mem_seamPair j⟩).flipSeams (fun _k => !b)
 
 abbrev fillingSelectedIndex (E : ElementaryPresentation (NoCuts.carrier Q))
-    (j : Fin E.toTorus.pairing.count) (_b : Bool) :
+    (j : Fin E.toTorus.pairing.count) :
     Fin ({j} : Finset (Fin E.toTorus.pairing.count)).card :=
   ⟨0, by simp⟩
 
@@ -150,21 +150,21 @@ def fillingSolidIndex (E : ElementaryPresentation (NoCuts.carrier Q))
 
 theorem fillingSelectedPresentation_left (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
-    (E.fillingSelectedPresentation j b).leftPiece (E.fillingSelectedIndex j b) =
+    (E.fillingSelectedPresentation j b).leftPiece (E.fillingSelectedIndex j) =
       E.fillingSolidIndex j b := by
-  have hj : (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j b)).val = j :=
-    Finset.mem_singleton.mp (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j b)).property
+  have hj : (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j)).val = j :=
+    Finset.mem_singleton.mp (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j)).property
   cases b
   · change E.toTorus.restrictRightPiece (E.toTorus.seamPair j)
       (E.toTorus.alongKeptIndex _ {j} (fillingProduct_internal E j)
-        (E.fillingSelectedIndex j false)) = _
+        (E.fillingSelectedIndex j)) = _
     unfold TorusPresentation.restrictRightPiece fillingSolidIndex
     apply (E.toTorus.subIndexOf_eq_iff _ _).mpr
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
     rfl
   · change E.toTorus.restrictLeftPiece (E.toTorus.seamPair j)
       (E.toTorus.alongKeptIndex _ {j} (fillingProduct_internal E j)
-        (E.fillingSelectedIndex j true)) = _
+        (E.fillingSelectedIndex j)) = _
     unfold TorusPresentation.restrictLeftPiece fillingSolidIndex
     apply (E.toTorus.subIndexOf_eq_iff _ _).mpr
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
@@ -172,21 +172,21 @@ theorem fillingSelectedPresentation_left (E : ElementaryPresentation (NoCuts.car
 
 theorem fillingSelectedPresentation_right (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
-    (E.fillingSelectedPresentation j b).rightPiece (E.fillingSelectedIndex j b) =
+    (E.fillingSelectedPresentation j b).rightPiece (E.fillingSelectedIndex j) =
       E.fillingHostIndex j b := by
-  have hj : (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j b)).val = j :=
-    Finset.mem_singleton.mp (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j b)).property
+  have hj : (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j)).val = j :=
+    Finset.mem_singleton.mp (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j)).property
   cases b
   · change E.toTorus.restrictLeftPiece (E.toTorus.seamPair j)
       (E.toTorus.alongKeptIndex _ {j} (fillingProduct_internal E j)
-        (E.fillingSelectedIndex j false)) = _
+        (E.fillingSelectedIndex j)) = _
     unfold TorusPresentation.restrictLeftPiece fillingHostIndex
     apply (E.toTorus.subIndexOf_eq_iff _ _).mpr
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
     rfl
   · change E.toTorus.restrictRightPiece (E.toTorus.seamPair j)
       (E.toTorus.alongKeptIndex _ {j} (fillingProduct_internal E j)
-        (E.fillingSelectedIndex j true)) = _
+        (E.fillingSelectedIndex j)) = _
     unfold TorusPresentation.restrictRightPiece fillingHostIndex
     apply (E.toTorus.subIndexOf_eq_iff _ _).mpr
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
@@ -194,20 +194,20 @@ theorem fillingSelectedPresentation_right (E : ElementaryPresentation (NoCuts.ca
 
 theorem fillingSelectedPresentation_matching (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
-    (E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j b) =
+    (E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j) =
       E.crossMap j b := by
-  have hj : (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j b)).val = j :=
-    Finset.mem_singleton.mp (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j b)).property
+  have hj : (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j)).val = j :=
+    Finset.mem_singleton.mp (E.toTorus.alongSeam {j} (E.fillingSelectedIndex j)).property
   have hm : (E.toTorus.restrictAlongPairing (E.toTorus.seamPair j) {j}
-      (fillingProduct_internal E j)).matching (E.fillingSelectedIndex j b) =
+      (fillingProduct_internal E j)).matching (E.fillingSelectedIndex j) =
         E.toTorus.pairing.matching j := by
     change E.toTorus.pairing.matching (E.toTorus.keptSeam (E.toTorus.seamPair j)
       (E.toTorus.alongKeptIndex _ {j} (fillingProduct_internal E j)
-        (E.fillingSelectedIndex j b))).val = _
+        (E.fillingSelectedIndex j))).val = _
     rw [E.toTorus.keptSeam_alongKeptIndex, hj]
   cases b
   · change ((E.toTorus.restrictAlongPairing (E.toTorus.seamPair j) {j}
-      (fillingProduct_internal E j)).matching (E.fillingSelectedIndex j false)).symm = _
+      (fillingProduct_internal E j)).matching (E.fillingSelectedIndex j)).symm = _
     exact congrArg Diffeomorph.symm hm
   · exact hm
 
@@ -228,7 +228,7 @@ def fillingOrientedGroup (E : ElementaryPresentation (NoCuts.carrier Q))
   center := E.fillingHostIndex j b
   product := E.fillingSelectedPiece j b
     ((E.mem_seamPair_iff j b _).mpr (Or.inr rfl)) (E.pieceOfKind hk3)
-  arm _l := E.fillingSelectedIndex j b
+  arm _l := E.fillingSelectedIndex j
   solid _l := (E.fillingSelectedPiece j b
     ((E.mem_seamPair_iff j b _).mpr (Or.inl rfl)) (E.pieceOfKind h.kind_seamPiece)).congrIndex
       (E.fillingSelectedPresentation_left j b).symm
@@ -262,7 +262,7 @@ theorem fillingOrientedGroup_cover (E : ElementaryPresentation (NoCuts.carrier Q
   · have hi : i = E.fillingSolidIndex j b :=
       (E.toTorus.subIndexOf_subIndex (E.toTorus.seamPair j) i).symm.trans
         ((E.toTorus.subIndexOf_eq_iff _ _).mpr hs)
-    have he : G.arm ⟨0, by change 0 < 1; decide⟩ = E.fillingSelectedIndex j b := rfl
+    have he : G.arm ⟨0, by change 0 < 1; decide⟩ = E.fillingSelectedIndex j := rfl
     have hi' : i = (E.fillingSelectedPresentation j b).leftPiece
         (G.arm ⟨0, by change 0 < 1; decide⟩) :=
       hi.trans ((E.fillingSelectedPresentation_left j b).symm.trans
@@ -279,7 +279,7 @@ theorem fillingOrientedGroup_seams (E : ElementaryPresentation (NoCuts.carrier Q
     (hq : E.mergeSlope j b = Merge.sectionSlope q) :
     ∀ k, k ∈ (E.fillingOrientedGroup j b h hk3 q hq).selected := by
   intro k
-  have he : k = E.fillingSelectedIndex j b := by
+  have he : k = E.fillingSelectedIndex j := by
     apply Fin.ext
     have hk := k.isLt
     change k.val < ({j} : Finset (Fin E.toTorus.pairing.count)).card at hk
@@ -327,9 +327,9 @@ theorem fillingSelectedBlock_matching_linear (E : ElementaryPresentation (NoCuts
         ((E.fillingSelectedBlock j b h hk3 q hq).presentation.pairing.matching
           ((E.fillingSelectedBlock j b h hk3 q hq).seam m))) := by
   intro m
-  change (E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j b) =
+  change (E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j) =
     linearTorusDiffeomorph (torusUnit
-      ((E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j b)))
+      ((E.fillingSelectedPresentation j b).pairing.matching (E.fillingSelectedIndex j)))
   rw [E.fillingSelectedPresentation_matching j b]
   apply Diffeomorph.ext
   intro t

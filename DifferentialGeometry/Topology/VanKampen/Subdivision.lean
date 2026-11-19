@@ -87,7 +87,7 @@ theorem standardSubpath_refinedVertex {X : Type u} [TopologicalSpace X] {a b : X
 def firstHalfIndex {n : ℕ} (_hn : 0 < n) (i : Fin n) : Fin (2 * n) :=
   ⟨i, by omega⟩
 
-def secondHalfIndex {n : ℕ} (_hn : 0 < n) (i : Fin n) : Fin (2 * n) :=
+def secondHalfIndex {n : ℕ} (i : Fin n) : Fin (2 * n) :=
   ⟨n + i, by omega⟩
 
 def firstHalfVertex {n : ℕ} (hn : 0 < n) (i : Fin (n + 1)) : Fin (2 * n + 1) :=
@@ -176,10 +176,10 @@ theorem standardSubpath_trans_first_apply {X : Type u} [TopologicalSpace X]
 theorem standardSubpath_trans_second_apply {X : Type u} [TopologicalSpace X]
     {a b c : X} (p : Path a b) (q : Path b c) {n : ℕ} (hn : 0 < n)
     (i : Fin n) (s : I) :
-    standardSubpath (p.trans q) (secondHalfIndex hn i) s = standardSubpath q i s := by
+    standardSubpath (p.trans q) (secondHalfIndex i) s = standardSubpath q i s := by
   let t := Set.Icc.convexComb
-    (standardTime (2 * n) (secondHalfIndex hn i).castSucc)
-    (standardTime (2 * n) (secondHalfIndex hn i).succ) s
+    (standardTime (2 * n) (secondHalfIndex i).castSucc)
+    (standardTime (2 * n) (secondHalfIndex i).succ) s
   have ht : 1 / 2 ≤ (t : ℝ) := by
     dsimp only [t]
     rw [Set.Icc.coe_convexComb]

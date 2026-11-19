@@ -1478,13 +1478,13 @@ variable {D}
 omit [I.Boundaryless] in
 theorem hle₂' (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) (hpq : q ≠ p) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hle₁ : r₁ ≤ (D.chart p hp).r₀)
-    (_hr₂ : 0 < r₂) (hle₂ : r₂ ≤ (D.chart q hq).r₀) : r₂ ≤ ((shrinkAt hf hr₁ hle₁).chart q hq).r₀ := by
+    (hle₂ : r₂ ≤ (D.chart q hq).r₀) : r₂ ≤ ((shrinkAt hf hr₁ hle₁).chart q hq).r₀ := by
   rw [shrinkAt_chart_r₀_of_ne hf hr₁ hle₁ hq hpq]; exact hle₂
 
 def shrink₂ (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p q : M} (hp : p ∈ crit)
     (hq : q ∈ crit) (hpq : q ≠ p) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (hle₁ : r₁ ≤ (D.chart p hp).r₀)
     (hr₂ : 0 < r₂) (hle₂ : r₂ ≤ (D.chart q hq).r₀) : GradientLikeStrip I f a b crit :=
-  shrinkAt (D := shrinkAt hf hr₁ hle₁) hf hr₂ (hle₂' hf hp hq hpq hr₁ hle₁ hr₂ hle₂)
+  shrinkAt (D := shrinkAt hf hr₁ hle₁) hf hr₂ (hle₂' hf hp hq hpq hr₁ hle₁ hle₂)
 
 omit [I.Boundaryless] in
 @[simp] theorem shrink₂_chart_χ (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p q : M} (hp : p ∈ crit)
@@ -1551,7 +1551,7 @@ theorem shrink₂_V_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p q : M} (hp : p
     (hεq : (D.chart q hq).r₀ ^ 2 < 4 * ε) {x : M} (hx1 : f p + ε / 2 ≤ f x)
     (hx2 : f x ≤ f q - ε / 2) : (shrink₂ hf hp hq hpq hr₁ hle₁ hr₂ hle₂).V x = D.V x := by
   unfold shrink₂
-  rw [shrinkAt_V, shrunkV_eq_of_level hr₂ (hle₂' hf hp hq hpq hr₁ hle₁ hr₂ hle₂) (ε₁ := ε / 2) (by
+  rw [shrinkAt_V, shrunkV_eq_of_level hr₂ (hle₂' hf hp hq hpq hr₁ hle₁ hle₂) (ε₁ := ε / 2) (by
     rw [shrinkAt_chart_r₀_of_ne hf hr₁ hle₁ hq hpq]; linarith) (Or.inr hx2), shrinkAt_V,
     shrunkV_eq_of_level hr₁ hle₁ (ε₁ := ε / 2) (by linarith) (Or.inl hx1)]
 
@@ -1574,7 +1574,7 @@ theorem shrink₂_V_of_notMem_half (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p q 
     (hxq : x ∉ (D.chart q hq).χ '' {y | morseNorm n y ≤ (D.chart q hq).r₀ / 2}) :
     (shrink₂ hf hp hq hpq hr₁ hle₁ hr₂ hle₂).V x = D.V x := by
   unfold shrink₂
-  rw [shrinkAt_V, shrunkV_of_notMem_image hr₂ (hle₂' hf hp hq hpq hr₁ hle₁ hr₂ hle₂) (by
+  rw [shrinkAt_V, shrunkV_of_notMem_image hr₂ (hle₂' hf hp hq hpq hr₁ hle₁ hle₂) (by
     rw [shrinkAt_chart_χ, shrinkAt_chart_r₀_of_ne hf hr₁ hle₁ hq hpq]; exact hxq),
     shrinkAt_V, shrunkV_of_notMem_image hr₁ hle₁ hxp]
 

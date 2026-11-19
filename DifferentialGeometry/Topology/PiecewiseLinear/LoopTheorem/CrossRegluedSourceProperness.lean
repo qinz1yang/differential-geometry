@@ -32,10 +32,10 @@ universe u
 theorem preimage_frontier_of_isPLHomeomorphOn_of_subset
     {P Q W : Set (EuclideanSpace ℝ (Fin 2))}
     {f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
-    (hP : IsClosed P) (hQ : IsClosed Q) (hQW : Q ⊆ W)
+    (hP : IsClosed P) (hQW : Q ⊆ W)
     (hf : IsPLHomeomorphOn f P Q) {x : EuclideanSpace ℝ (Fin 2)}
     (hx : x ∈ P) (hxf : f x ∈ frontier W) : x ∈ frontier P := by
-  exact IsPLHomeomorphOn.preimage_frontier_of_subset hf (by simp) hP hQ hQW hx hxf
+  exact IsPLHomeomorphOn.preimage_frontier_of_subset hf (by simp) hP hQW hx hxf
 
 theorem preimage_boundary_eq_frontier_of_cross_reglued_source
     {M : Type u} [TopologicalSpace M]
@@ -48,7 +48,6 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
     (hDproper : D.domain ∩ D ⁻¹' BdM = frontier D.domain)
     (hP : IsPLBall 2 P) (hQ : IsPLBall 2 Q)
     (hP' : IsPLBall 2 P') (hQ' : IsPLBall 2 Q')
-    (hU₁ : IsPLBall 2 U₁) (hU₂ : IsPLBall 2 U₂) (hU₃ : IsPLBall 2 U₃)
     (hHdomain : H.domain = P ∪ Q) (hGdomain : G.domain = P' ∪ Q')
     (hf₁ : IsPLHomeomorphOn f₁ P U₁)
     (hf₂ : IsPLHomeomorphOn f₂ Q U₂)
@@ -81,7 +80,7 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
       rw [← hDproper]
       exact ⟨hU₁sub (hf₁.bijOn.mapsTo hx), hxb⟩
     exact preimage_frontier_of_isPLHomeomorphOn_of_subset
-      hP.isPolyhedron.isClosed hU₁.isPolyhedron.isClosed hU₁sub hf₁ hx hfx
+      hP.isPolyhedron.isClosed hU₁sub hf₁ hx hfx
   have hright₁ : ∀ x ∈ Q, (D ∘ f₂) x ∈ BdM → x ∈ frontier Q := by
     intro x hx hxb
     change D (f₂ x) ∈ BdM at hxb
@@ -89,7 +88,7 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
       rw [← hDproper]
       exact ⟨hU₂sub (hf₂.bijOn.mapsTo hx), hxb⟩
     exact preimage_frontier_of_isPLHomeomorphOn_of_subset
-      hQ.isPolyhedron.isClosed hU₂.isPolyhedron.isClosed hU₂sub hf₂ hx hfx
+      hQ.isPolyhedron.isClosed hU₂sub hf₂ hx hfx
   have hseam₁ : ∀ x ∈ P ∩ Q, (D ∘ f₁) x ∈ BdM → x = a₀ ∨ x = a₁ := by
     intro x hx hxb
     change D (f₁ x) ∈ BdM at hxb
@@ -117,7 +116,7 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
     have hxH : h x ∈ H.domain := hh.bijOn.mapsTo hx
     have hHxfront : h x ∈ frontier H.domain := hHforward ⟨hxH, hxb⟩
     exact preimage_frontier_of_isPLHomeomorphOn_of_subset
-      hP'.isPolyhedron.isClosed H.isPLBall_domain.isPolyhedron.isClosed
+      hP'.isPolyhedron.isClosed
       subset_rfl hh hx hHxfront
   have hright₂ : ∀ x ∈ Q', (D ∘ f₃) x ∈ BdM → x ∈ frontier Q' := by
     intro x hx hxb
@@ -126,7 +125,7 @@ theorem preimage_boundary_eq_frontier_of_cross_reglued_source
       rw [← hDproper]
       exact ⟨hU₃sub (hf₃.bijOn.mapsTo hx), hxb⟩
     exact preimage_frontier_of_isPLHomeomorphOn_of_subset
-      hQ'.isPolyhedron.isClosed hU₃.isPolyhedron.isClosed hU₃sub hf₃ hx hfx
+      hQ'.isPolyhedron.isClosed hU₃sub hf₃ hx hfx
   have hseam₂ : ∀ x ∈ P' ∩ Q', (H ∘ h) x ∈ BdM → x = a ∨ x = b := by
     intro x hx hxb
     have hFxb : (D ∘ f₃) x ∈ BdM := by

@@ -429,7 +429,7 @@ protected def CoverAssignment.trans {X : Type u} [TopologicalSpace X] {x y z : X
       exact σ.range_subset ⟨j, hj⟩ ⟨s, rfl⟩
     · let i : Fin n := ⟨j - n, by omega⟩
       rintro w ⟨s, rfl⟩
-      have hji : secondHalfIndex hn i = j := by
+      have hji : secondHalfIndex i = j := by
         apply Fin.ext
         simp [secondHalfIndex, i]
         omega
@@ -680,11 +680,11 @@ theorem assignedChain_firstHalf_map_succ (hcover : U ∪ V = univ)
 set_option backward.isDefEq.respectTransparency false in
 theorem assignedChain_secondHalf_map_succ (hcover : U ∪ V = univ)
     {x y z : X} (p : _root_.Path x y) (q : _root_.Path y z) {n : ℕ}
-    (hn : 0 < n) (τ : CoverAssignment (p.trans q) U V (2 * n))
+    (τ : CoverAssignment (p.trans q) U V (2 * n))
     (r : ℕ) (hr : r < n) :
     ((F.assignedChain hcover (p.trans q) τ).whiskerLeft
       (secondHalfVertexFunctor n)).map' r (r + 1) =
-      F.assignedSegment hcover (p.trans q) τ (secondHalfIndex hn ⟨r, hr⟩) := by
+      F.assignedSegment hcover (p.trans q) τ (secondHalfIndex ⟨r, hr⟩) := by
   have hbound : n + r + 1 ≤ 2 * n := by omega
   unfold assignedChain
   change (ComposableArrows.mkOfObjOfMapSucc
@@ -692,7 +692,7 @@ theorem assignedChain_secondHalf_map_succ (hcover : U ∪ V = univ)
       (fun j => F.assignedSegment hcover (p.trans q) τ j)).map'
         (n + r) (n + r + 1) (hjn := hbound) = _
   exact ComposableArrows.mkOfObjOfMapSucc_map_succ _ _ (n + r)
-    (secondHalfIndex hn ⟨r, hr⟩).isLt
+    (secondHalfIndex ⟨r, hr⟩).isLt
 
 set_option backward.isDefEq.respectTransparency false in
 theorem assignedChain_eq_trans_first (hcover : U ∪ V = univ)
@@ -740,7 +740,7 @@ theorem assignedChain_eq_trans_second (hcover : U ∪ V = univ)
   intro r hr
   apply (CategoryTheory.conj_eqToHom_iff_heq _ _ (hObj _) (hObj _)).2
   rw [F.assignedChain_map_succ hcover q τ r hr,
-    F.assignedChain_secondHalf_map_succ hcover p q hn ξ r hr]
+    F.assignedChain_secondHalf_map_succ hcover p q ξ r hr]
   unfold assignedSegment
   apply F.sidePathMap_heq_of_pointwise
   intro s

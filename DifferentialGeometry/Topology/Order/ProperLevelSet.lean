@@ -13,7 +13,7 @@ theorem levelSet_nonempty_isCompact_of_isProper
     {f : X → ℝ} (hf : IsProperMap f) (hcont : Continuous f)
     {C : Set X} (hC : IsPreconnected C) (hclosed : IsClosed C)
     {y : X} (hy : y ∈ C) {A B : ℝ} (hyA : f y ≤ A) (hAB : A ≤ B)
-    (_hCnoncompact : ¬ IsCompact C) (hupper : ∃ z ∈ C, B < f z) :
+    (hupper : ∃ z ∈ C, B < f z) :
     (f ⁻¹' {B} ∩ C).Nonempty ∧ IsCompact (f ⁻¹' {B} ∩ C) := by
   obtain ⟨z, hz, hzB⟩ := hupper
   have hmem : B ∈ f '' C :=
