@@ -31770,3 +31770,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistort
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.DeformationSkeleton
+public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.SliceTriple
+public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.IntegerMultiplicity
+public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.Slicing
