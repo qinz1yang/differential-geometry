@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood.Defs
 
 @[expose] public section
 
@@ -32,6 +33,17 @@ structure IsPolyhedralTubeNeighborhood
   rimDisjoint : ∀ e ∈ K.faces, e.card = 2 → Disjoint (Ebd e) XK.space
   crossing : ∀ e ∈ K.faces, e.card = 2 → ∀ x ∈ Ec e ∩ frontier XK.space,
     HasPLCrossingAt (Eint e) (frontier XK.space) x
+
+namespace PolyhedralTubeNeighborhoodData
+
+theorem toIsPolyhedralTubeNeighborhood (d : PolyhedralTubeNeighborhoodData)
+    (hfacesFinite : d.facesFinite) (hisManifold : d.isManifold)
+    (hisNeighborhood : d.isNeighborhood) (hsubsetInterior : d.subsetInterior)
+    (hrimDisjoint : d.rimDisjoint) (hcrossing : d.crossing) :
+    IsPolyhedralTubeNeighborhood d.K d.h d.N' d.Ec d.Eint d.Ebd d.XK :=
+  ⟨hfacesFinite, hisManifold, hisNeighborhood, hsubsetInterior, hrimDisjoint, hcrossing⟩
+
+end PolyhedralTubeNeighborhoodData
 
 def HasSinglePolygonTraces (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
