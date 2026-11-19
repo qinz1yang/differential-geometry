@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 
 @[expose] public section
 
@@ -380,7 +381,7 @@ theorem invCoeff_h2_lip_uniform
       ‖iteratedCovGrad (I := I) g 2 2 j
         (inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU)‖ ^ 2) ≤ (C0 * N) ^ 2 := by
-    rw [invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie]
+    rw [inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp (I := I) (M := M) g gT gU T U hTtie hUtie]
     simp only [iteratedCovGrad_neg, norm_neg]
     exact hOut
   have hC0C : C0 ≤ C := by

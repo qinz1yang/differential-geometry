@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.JetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
 @[expose] public section
 
@@ -69,11 +70,11 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
   classical
   have hΛ0 : 0 ≤ Λ := by linarith
   obtain ⟨Bt2, hBt2, htr2⟩ :=
-    trace_h2_uniform (I := I) (M := M) 2 hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTrace_h2_bound (I := I) (M := M) 2 hDim gBase hΛ0 hδ₀
   obtain ⟨Bt3, hBt3, htr3⟩ :=
-    trace_h2_uniform (I := I) (M := M) 3 hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTrace_h2_bound (I := I) (M := M) 3 hDim gBase hΛ0 hδ₀
   obtain ⟨Bt4, hBt4, htr4⟩ :=
-    trace_h2_uniform (I := I) (M := M) 4 hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTrace_h2_bound (I := I) (M := M) 4 hDim gBase hΛ0 hδ₀
   obtain ⟨BK, hBK, hkbg⟩ :=
     kappaBackground_h1_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Cq, hCq, hqprod⟩ :=

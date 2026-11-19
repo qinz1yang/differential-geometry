@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PureTraceDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertionJetBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 
 @[expose] public section
 
@@ -329,7 +330,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_covariantJetNormSq_tame_di
         sq_add_sq_le_sq_add_of_nonneg (add_nonneg hD3 hD2) (mul_nonneg hA hD2)
   have hBsq : (B R) ^ 2 = Z R := by
     simpa only [B] using Real.sq_sqrt (hZ R)
-  rw [invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie,
+  rw [inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp (I := I) (M := M) g gT gU T U hTtie hUtie,
     covariantJetNormSq_neg (I := I) (M := M) g 3]
   have hYmain : covariantJetNormSq (I := I) (M := M) g 3 Y ≤
       Z R * (D3 + D2 + A * D2) ^ 2 :=

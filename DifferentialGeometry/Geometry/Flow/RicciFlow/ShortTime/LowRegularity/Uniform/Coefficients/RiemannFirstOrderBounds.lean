@@ -3,10 +3,10 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FreeSlotFirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
 @[expose] public section
 
@@ -146,7 +146,7 @@ theorem lieCorrectionZeroRiemann_h1_uniform_bound
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTraceTwo_h2_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   let V : ℝ := volCompareC (E := E) Λ *
     ((riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ).toReal
   let Kp : ℝ := ∑ i ∈ Finset.range 2, 3 * Cg i

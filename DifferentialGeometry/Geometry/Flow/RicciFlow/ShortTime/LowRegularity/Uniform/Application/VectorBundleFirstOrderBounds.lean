@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
 @[expose] public section
@@ -67,9 +66,9 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
   classical
   have hΛ0 : 0 ≤ Λ := by linarith
   obtain ⟨Bt1, hBt1, htr1⟩ :=
-    trace_h2_uniform (I := I) (M := M) 1 hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTrace_h2_bound (I := I) (M := M) 1 hDim gBase hΛ0 hδ₀
   obtain ⟨Bt2, hBt2, htr2⟩ :=
-    trace_h2_uniform (I := I) (M := M) 2 hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTrace_h2_bound (I := I) (M := M) 2 hDim gBase hΛ0 hδ₀
   obtain ⟨Bc0, Bc1, hBc0, hBc1, hconn⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_uniform_ricciConnectionDifferenceLowOrder_tame_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Cω, hCω, hωprod⟩ :=

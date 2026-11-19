@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
 @[expose] public section
 
@@ -86,7 +86,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTraceTwo_h2_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Ck, hCk, hkerPt⟩ :=
     ricci0_ker_grid_uniform (I := I) (M := M) hδ₀
   obtain ⟨Bk0, Bk1, hBk0, hBk1, hker⟩ :=

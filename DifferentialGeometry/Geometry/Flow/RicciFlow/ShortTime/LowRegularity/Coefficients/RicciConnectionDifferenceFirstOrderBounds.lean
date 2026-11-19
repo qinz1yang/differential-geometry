@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.CoefficientContractionBounds
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.TameEnvelope
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
@@ -408,7 +407,7 @@ theorem exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_t
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := IU) (M := MU) hDim gBase hΛ 3 4 2
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (I := IU) (M := MU) hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTraceTwo_h2_bound (I := IU) (M := MU) hDim gBase hΛ0 hδ₀
   obtain ⟨Bc0, Bc1, hBc0, hBc1, hconn⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_uniform_ricciConnectionDifferenceLowOrder_tame_bound (I := IU) (M := MU) hDim gBase hΛ0 hδ₀
   let B0 : ℝ → ℝ := fun R => Capp * (2 * Bt R) * (15 * Bc0 R)

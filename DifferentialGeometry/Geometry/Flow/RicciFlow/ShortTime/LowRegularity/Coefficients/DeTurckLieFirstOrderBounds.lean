@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coe
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.LowOrderKappaBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
@@ -719,7 +718,7 @@ private theorem psi_h2_uniform
   obtain ⟨BP, hBP, hpb⟩ :=
     pbLow_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨BS, hBS, hsharp⟩ :=
-    sharp_h2_uniform (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    exists_uniform_metricSharpDifference_h2_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨C, hC, happ⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ 1 1 2
   obtain ⟨Fc, hFc, hfix⟩ :=
@@ -926,7 +925,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
   classical
   have hΛ0 : 0 ≤ Λ := le_trans (by norm_num) hΛ
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTraceTwo_h2_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Bc0, Bc1, hBc0, hBc1, hconn⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_uniform_ricciConnectionDifferenceLowOrder_tame_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Bp0, Bp1, hBp0, hBp1, hpsi⟩ :=

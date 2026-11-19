@@ -14,6 +14,7 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Co
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
 @[expose] public section
@@ -4233,7 +4234,7 @@ theorem fullSlot_pair_h1
       (endoSlotZeroCcTensor (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gT)))
   rw [hslot,
-    invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie,
+    inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp (I := I) (M := M) g gT gU T U hTtie hUtie,
     covariantJetNormSq_neg]
   refine (harith _ _ _ _ _ houter hinner hbdU hbdP hbdT1
     (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)

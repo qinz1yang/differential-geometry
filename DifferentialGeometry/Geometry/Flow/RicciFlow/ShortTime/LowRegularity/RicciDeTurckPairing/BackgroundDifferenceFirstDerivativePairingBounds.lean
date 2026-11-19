@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.CometricRaise
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
 
@@ -636,9 +637,9 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
             (B R) ^ 2 := by
   have hΛ0 : 0 ≤ Λ := le_trans (by norm_num) hΛ
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    exists_uniform_deTurckLieTraceTwo_h2_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Bs, hBs, hsharp⟩ :=
-    sharp_h2_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    exists_uniform_metricSharpDifference_h2_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Fm, hFm, hfix⟩ :=
     lieFix_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Fc, hFc, hconn⟩ :=

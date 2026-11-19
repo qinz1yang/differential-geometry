@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 
 @[expose] public section
 
@@ -293,7 +294,7 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
             (metricComparisonEndomorphismField (I := I) (M := M) g gU) =
         LT - LU from rfl,
     hslot,
-    invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie,
+    inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp (I := I) (M := M) g gT gU T U hTtie hUtie,
     Analysis.Sobolev.covariantJetNormSq_neg (I := I) (M := M) g 2]
   calc
     covariantJetNormSq (I := I) (M := M) g 2

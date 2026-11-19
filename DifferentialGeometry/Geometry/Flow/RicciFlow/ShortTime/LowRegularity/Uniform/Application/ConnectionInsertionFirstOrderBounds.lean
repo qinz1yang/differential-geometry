@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 
@@ -102,7 +102,7 @@ theorem insert_h1_uniform
             (B R) ^ 2 := by
   classical
   have hΛ0 : 0 ≤ Λ := by linarith
-  obtain ⟨Bt, hBt, htr⟩ := trace_h2_uniform
+  obtain ⟨Bt, hBt, htr⟩ := exists_uniform_deTurckLieTrace_h2_bound
     (I := I) (M := M) 1 hDim gBase hΛ0 hδ₀
   obtain ⟨CO, hCO, hoprod⟩ := operatorFieldComposition_h2_h2_to_h2_uniform_bound
     (I := I) (M := M) hDim gBase hΛ 0 3 1

@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
@@ -502,86 +503,6 @@ private theorem monoExt_jet_c2
   rw [monoExtC2, rsperm_jet_c2]
   exact slot4_jet_c2 (I := I) (M := M) g S
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem invSlot_factor
-    (g gT gU : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2)
-    (hTtie : ∀ (y : M) (v w : TangentSpace I y),
-      gT.inner y v w =
-        g.inner y v w + ccTensorBilinSymm (I := I) g T y v w)
-    (hUtie : ∀ (y : M) (v w : TangentSpace I y),
-      gU.inner y v w =
-        g.inner y v w + ccTensorBilinSymm (I := I) g U y v w) :
-    inverseMetricDifferenceSlotCoefficient (I := I) g gT -
-        inverseMetricDifferenceSlotCoefficient (I := I) g gU =
-      -ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-        (fullSlot2 (I := I) (M := M) g gU)
-        (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-          (perturbSlot2 (I := I) (M := M) g (T - U))
-          (fullSlot2 (I := I) (M := M) g gT)) := by
-  rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
-    inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
-    ← endoSlotZeroCcTensor_sub]
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [SmoothCcTensor.toSection_neg]
-  simp only [ContMDiffSection.coe_neg, Pi.neg_apply]
-  rw [operatorFieldComposition_toSection, operatorFieldComposition_toSection]
-  simp only [fullSlot2, perturbSlot2, slotInsertEndoCc_toSection,
-    metricComparisonEndomorphismField_apply]
-  rw [slotInsertFib_comp, slotInsertFib_comp]
-  rw [ContMDiffSection.coe_sub, Pi.sub_apply]
-  rw [show metricComparisonDifferenceEndomorphismField (I := I) g gT x =
-      metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
-    show metricComparisonDifferenceEndomorphismField (I := I) g gU x =
-      metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl]
-  have hinv :
-      metricComparisonDifferenceEndomorphism (I := I) g gT x -
-          metricComparisonDifferenceEndomorphism (I := I) g gU x =
-        metricComparisonEndomorphism (I := I) g gT x -
-          metricComparisonEndomorphism (I := I) g gU x := by
-    apply ContinuousLinearMap.ext
-    intro v
-    simp only [sub_apply,
-      metricComparisonEndomorphism_eq_diff_add_id]
-    abel
-  rw [hinv]
-  rw [metricComparisonEndomorphism_sub_eq_neg_comp_symmRaiseEndo (I := I) (M := M) g gT gU T U hTtie hUtie x]
-  rw [show -((metricComparisonEndomorphism (I := I) g gT x).comp
-        ((symmRaiseEndo (I := I) (M := M) g (T - U) x).comp
-          (metricComparisonEndomorphism (I := I) g gU x))) =
-      (-1 : ℝ) • ((metricComparisonEndomorphism (I := I) g gT x).comp
-        ((symmRaiseEndo (I := I) (M := M) g (T - U) x).comp
-          (metricComparisonEndomorphism (I := I) g gU x))) by rw [neg_one_smul],
-    slotInsertEndoFib_smul_left, neg_one_smul]
-  rw [ContinuousLinearMap.comp_assoc]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    [I.Boundaryless] [SigmaCompactSpace M] in
-theorem invSlot_sub_factor
-    (g gT gU : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2)
-    (hTtie : ∀ (y : M) (v w : TangentSpace I y),
-      gT.inner y v w =
-        g.inner y v w + ccTensorBilinSymm (I := I) g T y v w)
-    (hUtie : ∀ (y : M) (v w : TangentSpace I y),
-      gU.inner y v w =
-        g.inner y v w + ccTensorBilinSymm (I := I) g U y v w) :
-    inverseMetricDifferenceSlotCoefficient (I := I) g gT -
-        inverseMetricDifferenceSlotCoefficient (I := I) g gU =
-      -ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g 1
-          (metricComparisonEndomorphismField (I := I) (M := M) g gU))
-        (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
-            (symmRaiseEndo (I := I) (M := M) g (T - U)))
-          (endoSlotZeroCcTensor (I := I) (M := M) g 1
-            (metricComparisonEndomorphismField (I := I) (M := M) g gT))) := by
-  simpa only [fullSlot2, perturbSlot2] using
-    invSlot_factor (I := I) (M := M) g gT gU T U hTtie hUtie
-
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem symm_jet_c2
     (g : SmoothRiemannianMetric I M)
@@ -1051,7 +972,7 @@ theorem invCoeff_h2_lip
         ‖iteratedCovGrad (I := I) g 2 2 j D‖ ^ 2) ≤
         (C0 * N) ^ 2 := by
     dsimp only [D]
-    rw [invSlot_sub_factor (I := I) (M := M)
+    rw [inverseMetricDifferenceSlotCoefficient_sub_eq_neg_comp (I := I) (M := M)
       g gT gU T U hTtie hUtie]
     simpa only [Out, Mid, fullSlot2, perturbSlot2,
       iteratedCovGrad_neg, norm_neg] using hOut
