@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.BallChartStraighteningTube
 public import DifferentialGeometry.Topology.Manifold.OrientedBallChartTransitionDet
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeTransitionTube
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

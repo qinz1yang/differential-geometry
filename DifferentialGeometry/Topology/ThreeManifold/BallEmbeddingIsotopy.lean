@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Reconstruction
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingIsotopy
 
 @[expose] public section
 
