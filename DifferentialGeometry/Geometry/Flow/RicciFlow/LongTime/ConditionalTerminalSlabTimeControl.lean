@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTracedEventDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControlWithCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
 
 @[expose] public section

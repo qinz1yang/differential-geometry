@@ -24,20 +24,6 @@ universe u
 
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
-theorem RetainedCoreHistory.deriv_of_stage_last_of_real_bound (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon) {m : Fin (K.eventCount + 1)}
-    (hm : m = Fin.last K.eventCount) (v : ℝ) {C : ℝ} (xm : (K.stage m).Carrier)
-    (x : (K.stage (Fin.last K.eventCount)).Carrier) (hx : HEq xm x)
-    (h : |derivWithin (fun s => metricScalarAt (K.toHistory.stageMetric m s) xm) (Iic v) v| ≤
-      C * metricScalarAt (K.toHistory.stageMetric m v) xm ^ 2) :
-    |derivWithin (fun s => ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar s x)
-        (Iic v) v| ≤
-      C * ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v x ^ 2 := by
-  subst hm
-  obtain rfl := eq_of_heq hx
-  simp only [K.stageMetric_last_restrict hfin] at h
-  exact h
-
 theorem ObservedHistory.backward_scalar_control_on_late_slice_of_hamilton_ivey
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)

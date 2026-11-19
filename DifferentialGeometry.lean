@@ -14910,8 +14910,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTowerTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTraceDerivativeAtCenter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTracedEventDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalizedPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaLateRecords
