@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfile
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBallApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
 
 @[expose] public section
 
@@ -37,7 +37,7 @@ theorem wholeBall_of_traced (s : DifferentialGeometry.RicciFlow.LongTime.Regular
             (Real.sqrt C / (8 * Real.exp ((3 : ℝ) ^ 2 * (C * τ / 2)))) *
           C / Real.sqrt (τ / 2) ^ m) * (r ^ (m + 2))⁻¹ := by
   subst hj
-  have h := FILL910.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion s.history
+  have h := ObservedHistory.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion s.history
     (sliceTop s) p hτ hr hC (htr p HEq.rfl) m
   intro q hq
   have := h q hq

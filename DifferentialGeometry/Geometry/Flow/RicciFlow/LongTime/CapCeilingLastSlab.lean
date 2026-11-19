@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
 public import DifferentialGeometry.Analysis.Calculus.OrderInequalities
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreStageTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 
 @[expose] public section
 
@@ -294,7 +294,7 @@ theorem ObservedHistory.capCeiling_of_firstExit_sep_last_slab
   have hRa' : 1 ≤ R n * a :=
     (hRa n).trans (mul_le_mul_of_nonneg_left haSr (hR n).le)
   have hact_a : (K n).toHistory.activeStage a = i.succ :=
-    (K n).activeStage_eq_succ_of_time i a haval
+    ObservedHistory.activeStage_eq_succ_of_time (K n).toHistory i a haval
   have hact_σ : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
     (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) hjσ.le
   have hσH : (σ n : ℝ) < (K n).toHistory.horizon := hσt.trans_lt (htj n)

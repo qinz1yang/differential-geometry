@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreStageTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 
 @[expose] public section
 
@@ -286,7 +286,7 @@ theorem false_of_forall_not_isTracedRegion :
     ObservedHistory.activeStage_le_castSucc_of_lt (K m).toHistory (i m (κ m))
       ((hasl m).trans_eq (hi m (κ m)))
   have hl : ∀ m, (i m (κ m)).succ ≤ (K m).toHistory.activeStage (Tn m (κ m)) := fun m =>
-    (RetainedCoreHistory.activeStage_eq_succ_of_time (K m) (i m (κ m)) (σ m (κ m)) (hi m (κ m))).symm.le.trans
+    (ObservedHistory.activeStage_eq_succ_of_time (K m).toHistory (i m (κ m)) (σ m (κ m)) (hi m (κ m))).symm.le.trans
       ((K m).toHistory.activeStage_mono (hsT m (κ m)))
   obtain ⟨pm, t, y', hat, hts, hB, hy', hclose, hgood'⟩ := hE1 (eps := ε) (C1' := C1)
     (C2' := C2) (Ctime' := Ctime) K (fun m => i m (κ m))
@@ -312,7 +312,7 @@ theorem false_of_forall_not_isTracedRegion :
       have h1 := ObservedHistory.seed_scalar_le_of_smallParabolic (K m).toHistory (haT m (κ m))
         (hsm m (κ m)) (hclock m (κ m)) (seedTrace m (κ m)) (σ m (κ m)) (has m (κ m))
         (hsT m (κ m)) (i m (κ m)).succ
-        (RetainedCoreHistory.activeStage_eq_succ_of_time (K m) (i m (κ m)) (σ m (κ m)) (hi m (κ m)))
+        (ObservedHistory.activeStage_eq_succ_of_time (K m).toHistory (i m (κ m)) (σ m (κ m)) (hi m (κ m)))
         ((hf m).trans (Fin.castSucc_lt_succ (i := i m (κ m))).le) (hl m)
       rw [hi m (κ m), ObservedHistory.stageMetric_succ_time] at h1
       exact h1.trans (by norm_num))

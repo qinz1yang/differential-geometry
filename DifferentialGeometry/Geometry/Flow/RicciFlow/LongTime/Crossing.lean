@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreStageTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 
 @[expose] public section
 
@@ -124,7 +124,7 @@ theorem hcomp_activeStage_of_event (K : RetainedCoreHistory.{u}) (e : Fin K.even
       (RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K) e t ht) _ _ hf
       ((Fin.castSucc_lt_succ (i := e)).le.trans hl) y ym hy,
     edist_activeStage_eq K.toHistory seedTrace s e.succ
-      (RetainedCoreHistory.activeStage_eq_succ_of_time K e s hs) _ _ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl
+      (ObservedHistory.activeStage_eq_succ_of_time K.toHistory e s hs) _ _ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl
       w wp hw, hs]
   exact hev
 

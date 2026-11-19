@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.WholeBallRecentring
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
@@ -13,8 +14,6 @@ noncomputable section
 
 open Set TopologicalSpace
 open scoped Manifold ContDiff ENNReal
-
-namespace FILL910
 
 universe u
 
@@ -80,13 +79,24 @@ theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.s
       ∀ y ∈ riemannianClosedBallOf (S.base.metric t) qU (s / 2),
         curvDerivNormSq 0 (S.base.metric u) y ≤ (C₀ / s ^ 2) ^ 2 := by
     intro u hu y _
-    rw [curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
+    rw [FILL910.curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
     exact hRm u (hcarrier hu) y
   have h := shi_curvDerivNorm_terminal_of_terminal_ball S hS hlt hK hR hcarrier hregular qU hcpt
     hcurv m
   have hba : t.val - (t.val - τ * s ^ 2 / 2) = τ * s ^ 2 / 2 := by ring
-  rw [hba, shiLocalUniformBound_recentred_eq _ m hτ hs, hterminal, curvDerivNorm_restrictOpen,
+  rw [hba, FILL910.shiLocalUniformBound_recentred_eq _ m hτ hs, hterminal, curvDerivNorm_restrictOpen,
     finrank_euclideanSpace_fin] at h
   simpa only [Nat.cast_ofNat] using h
 
-end FILL910
+theorem _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.curvatureDerivativeNorm_le_whole_ball_of_isTracedRegion (H : ObservedHistory.{u})
+    (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {τ s C₀ : ℝ}
+    (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
+    (htr : H.isTracedRegion t p (2 * s) (τ * s ^ 2) (C₀ / s ^ 2)) (m : ℕ) :
+    ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p s,
+      curvatureDerivativeNorm (H.stageMetric (H.activeStage t) t) m q ≤
+        shiLocalUniformBound 3 m (C₀ * τ / 2)
+            (Real.sqrt C₀ / (8 * Real.exp ((3 : ℝ) ^ 2 * (C₀ * τ / 2)))) *
+          C₀ / Real.sqrt (τ / 2) ^ m / s ^ (m + 2) := by
+  intro q hq
+  rw [curvatureDerivativeNorm_eq_curvDerivNorm]
+  exact ObservedHistory.shi_curvDerivNorm_le_on_ball_of_isTracedRegion H t p hτ hs hC₀ htr m q hq
