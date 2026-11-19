@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.NoncompactLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerCover
 
 @[expose] public section
@@ -68,8 +69,8 @@ theorem noncompact_backward_three_shrinker_classification
           (fun p : Cylinder => UniversalCover.proj (Psi p)) ∧
         ∀ p : L.M, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric p = 0 := by
   let _ : ConnectedSpace L.M := hconnected
-  have hlimitNoncompact := backwardSliceLimit_noncompact
-    F hF.connected hnoncompact tau htau q Phi
+  have hlimitNoncompact := pointedLimit_noncompact_of_connected_noncompact_sources Phi
+    (fun _ => hF.connected) (fun _ => hnoncompact)
   let _ : NoncompactSpace L.M := hlimitNoncompact
   have hmetricComplete : RiemannianMetricComplete (I := I) L.metric := ⟨hcomplete⟩
   obtain ⟨Psi, hproduct, hfibres⟩ :=

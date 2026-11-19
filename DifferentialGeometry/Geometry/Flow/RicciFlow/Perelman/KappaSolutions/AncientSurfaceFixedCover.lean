@@ -1,7 +1,27 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceShrinker
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
+public import DifferentialGeometry.Geometry.Metric.Convergence.IntegralFunctionals
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.GlobalizedMetricConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyPullback
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRoundScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
 public import Mathlib.Analysis.Normed.Module.Connected
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceRoundFlow
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalar
 public import DifferentialGeometry.Topology.Covering.SphereDeck
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -9,6 +29,282 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 @[expose] public section
 
 set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+
+local instance ancientSurfaceCompactTopology : TopologicalSpace F.M := F.topology
+local instance ancientSurfaceCompactCharted : ChartedSpace H F.M := F.charted
+local instance ancientSurfaceCompactSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientSurfaceCompactT2 : T2Space F.M := F.t2
+
+theorem exists_compact_backward_surface_limit
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (hdim : Module.finrank ℝ E = 2)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop) :
+    ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
+      StrictMono phi ∧
+      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
+        (C : MetricConvergenceData (I := I) Phi),
+        (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) ∧
+        (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) ∧
+        MetricComplete (I := I) L ∧
+        (let _ : TopologicalSpace L.M := L.topology
+         let _ : ChartedSpace H L.M := L.charted
+         let _ : IsManifold I ∞ L.M := L.smooth
+         let _ : T2Space L.M := L.t2
+         CompactSpace L.M ∧ ConnectedSpace L.M ∧
+           ∀ x : L.M, metricScalarAt (I := I) L.metric x = 1) := by
+  obtain ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete, hgeometry⟩ :=
+    exists_backward_slice_asymptotic_shrinker F hF tau htau hescape
+  let _ : TopologicalSpace L.M := L.topology
+  let _ : ChartedSpace H L.M := L.charted
+  let _ : IsManifold I ∞ L.M := L.smooth
+  let _ : T2Space L.M := L.t2
+  let _ : SigmaCompactSpace L.M := L.sigmaCompact
+  obtain ⟨hconnected, hnonflat, f, hsoliton⟩ := hgeometry
+  let _ : ConnectedSpace L.M := hconnected
+  have hmetricComplete : RiemannianMetricComplete (I := I) L.metric := ⟨hcomplete⟩
+  obtain ⟨hcompact, hscalar⟩ :=
+    complete_surface_shrinker_compact_constant_scalar (I := I)
+      L.metric f (by norm_num : (0 : ℝ) < 1) hdim hmetricComplete hsoliton hnonflat
+  exact ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete,
+    hcompact, hconnected, hscalar⟩
+
+theorem ancientKappaSurface_compact {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (hdim : Module.finrank ℝ E = 2) : CompactSpace F.M := by
+  let tau : ℕ → ℝ := fun i => (i : ℝ) + 1
+  have htau : ∀ i, 0 < tau i := by
+    intro i
+    dsimp only [tau]
+    positivity
+  have hescape : Tendsto tau atTop atTop := by
+    apply tendsto_atTop_mono (fun i => ?_) (tendsto_natCast_atTop_atTop (R := ℝ))
+    dsimp only [tau]
+    linarith
+  obtain ⟨q, L, phi, _, Phi, _, _, _, _, hgeometry⟩ :=
+    exists_compact_backward_surface_limit F hF hdim tau htau hescape
+  let _ : TopologicalSpace L.M := L.topology
+  let _ : ChartedSpace H L.M := L.charted
+  obtain ⟨hcompact, _, _⟩ := hgeometry
+  have hconnected : ∀ k : ℕ,
+      @ConnectedSpace ((backwardSliceSequence F tau htau q).obj (phi k)).M
+        ((backwardSliceSequence F tau htau q).obj (phi k)).topology :=
+    fun k => backwardSliceSequence_connected F hF tau htau q (phi k)
+  obtain ⟨k0, hk0⟩ := compactLimit_eventually_globalizes Phi hcompact hconnected
+  obtain ⟨_, _, _, _, _, _, hcompactSource⟩ := hk0 k0 le_rfl
+  exact hcompactSource
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+local instance ancientEntropyLimitTopology : TopologicalSpace F.M := F.topology
+local instance ancientEntropyLimitCharted : ChartedSpace H F.M := F.charted
+local instance ancientEntropyLimitSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientEntropyLimitC1 : IsManifold I 1 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance ancientEntropyLimitT2 : T2Space F.M := F.t2
+local instance ancientEntropyLimitSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+theorem ancientKappaSurface_exists_backward_entropy_minimum
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (hdim : Module.finrank ℝ E = 2) :
+    let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
+    ∃ rho : ℕ → ℝ,
+      (∀ k : ℕ, 0 < rho k) ∧ Tendsto rho atTop atTop ∧
+        Tendsto (fun k => surfaceEntropy (F.S.family.metric (-rho k))) atTop
+          (𝓝 (totalScalarCurvature (F.S.family.metric 0) *
+            Real.log (totalScalarCurvature (F.S.family.metric 0)))) := by
+  classical
+  let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  let tau : ℕ → ℝ := fun i => (i : ℝ) + 1
+  have htau : ∀ i, 0 < tau i := by
+    intro i
+    dsimp only [tau]
+    positivity
+  have hescape : Tendsto tau atTop atTop := by
+    apply tendsto_atTop_mono (fun i => ?_) (tendsto_natCast_atTop_atTop (R := ℝ))
+    dsimp only [tau]
+    linarith
+  obtain ⟨q, L, phi, hphi, Phi, C, hcanonical, _, _, hgeometry⟩ :=
+    exists_compact_backward_surface_limit F hF hdim tau htau hescape
+  let _ : TopologicalSpace L.M := L.topology
+  let _ : ChartedSpace H L.M := L.charted
+  let _ : IsManifold I ∞ L.M := L.smooth
+  let _ : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
+  let _ : T2Space L.M := L.t2
+  let _ : SigmaCompactSpace L.M := L.sigmaCompact
+  let _ : Nonempty L.M := ⟨L.basepoint⟩
+  obtain ⟨hcompact, _, hscalar⟩ := hgeometry
+  let _ : CompactSpace L.M := hcompact
+  have hconnected : ∀ k : ℕ,
+      @ConnectedSpace ((backwardSliceSequence F tau htau q).obj (phi k)).M
+        ((backwardSliceSequence F tau htau q).obj (phi k)).topology :=
+    fun k => backwardSliceSequence_connected F hF tau htau q (phi k)
+  obtain ⟨k0, e, _, hconv⟩ :=
+    compactLimit_global_pullback_metric_convergence Phi C hcanonical hcompact hconnected
+  let G : ℕ → SmoothRiemannianMetric I L.M := fun k =>
+    Diffeomorph.pullbackMetric (I := I)
+      ((backwardSliceSequence F tau htau q).obj (phi (k0 + k))).metric (e k)
+  have hGconv : MetricCInfConvergenceOnCompacts (I := I) G L.metric L.metric := hconv
+  obtain ⟨_, hCconv, hNconv⟩ :=
+    DifferentialGeometry.Geometry.Metric.Convergence.metric_integrals_tendsto_of_metricCInf
+      G L.metric hGconv
+  let rho : ℕ → ℝ := fun k => tau (phi (k0 + k))
+  have hrho : ∀ k : ℕ, 0 < rho k := fun k => htau (phi (k0 + k))
+  have hshift : Tendsto (fun k : ℕ => k0 + k) atTop atTop := by
+    simpa only [Nat.add_comm] using tendsto_add_atTop_nat k0
+  have hrhoEscape : Tendsto rho atTop atTop :=
+    hescape.comp (hphi.tendsto_atTop.comp hshift)
+  let C0 := totalScalarCurvature (F.S.family.metric 0)
+  have hCseq (k : ℕ) : totalScalarCurvature (G k) = C0 := by
+    dsimp only [G]
+    rw [totalScalarCurvature_pullbackMetric]
+    change totalScalarCurvature
+        (scaleMetric (tau (phi (k0 + k)))⁻¹ (inv_pos.mpr (htau (phi (k0 + k))))
+          (F.S.base.metric (-tau (phi (k0 + k))))) = C0
+    rw [totalScalarCurvature_scaleMetric _ hdim]
+    exact ancientSurfaceFlow_totalScalar_eq_terminal F.S F.isSolution hdim
+      (neg_nonpos.mpr (htau (phi (k0 + k))).le)
+  have hCfun : (fun k => totalScalarCurvature (G k)) = fun _ : ℕ => C0 :=
+    funext hCseq
+  rw [hCfun] at hCconv
+  have hClimit : totalScalarCurvature L.metric = C0 :=
+    tendsto_nhds_unique hCconv tendsto_const_nhds
+  have hlimitPositive : ∀ x : L.M, 0 < metricScalarAt (I := I) L.metric x := by
+    intro x
+    rw [hscalar x]
+    norm_num
+  have hNlimit : surfaceEntropy L.metric = C0 * Real.log C0 := by
+    have heq : surfaceEntropy L.metric =
+        totalScalarCurvature L.metric * Real.log (totalScalarCurvature L.metric) :=
+      (DifferentialGeometry.Analysis.Integration.surfaceEntropy_minimum
+        L.metric hlimitPositive).2.mpr ⟨1, hscalar⟩
+    rw [hClimit] at heq
+    exact heq
+  have hNseq (k : ℕ) : surfaceEntropy (G k) =
+      surfaceEntropy (F.S.family.metric (-rho k)) := by
+    dsimp only [G]
+    rw [surfaceEntropy_pullbackMetric]
+    change surfaceEntropy
+        (scaleMetric (tau (phi (k0 + k)))⁻¹ (inv_pos.mpr (htau (phi (k0 + k))))
+          (F.S.base.metric (-tau (phi (k0 + k))))) =
+      surfaceEntropy (F.S.family.metric (-rho k))
+    rw [surfaceEntropy_scaleMetric _ hdim]
+    rfl
+  have hNfun : (fun k => surfaceEntropy (G k)) =
+      fun k => surfaceEntropy (F.S.family.metric (-rho k)) := funext hNseq
+  rw [hNfun, hNlimit] at hNconv
+  exact ⟨rho, hrho, hrhoEscape, hNconv⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+local instance ancientRoundFlowTopology : TopologicalSpace F.M := F.topology
+local instance ancientRoundFlowCharted : ChartedSpace H F.M := F.charted
+local instance ancientRoundFlowSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientRoundFlowC1 : IsManifold I 1 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance ancientRoundFlowT2 : T2Space F.M := F.t2
+local instance ancientRoundFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+theorem ancientKappaSurface_entropy_minimum_and_scalar_constant
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (hdim : Module.finrank ℝ E = 2) :
+    let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
+    ∀ t : ℝ, t ≤ 0 →
+      surfaceEntropy (F.S.family.metric t) =
+        totalScalarCurvature (F.S.family.metric 0) *
+          Real.log (totalScalarCurvature (F.S.family.metric 0)) ∧
+        ∃ c : ℝ, ∀ x : F.M, F.S.scalar t x = c := by
+  let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
+  let _ : ConnectedSpace F.M := hF.connected
+  have hpositive : ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, 0 < F.S.scalar t x :=
+    fun _ ht x => ancientKappaSurface_scalar_pos F hdim hF ht x
+  obtain ⟨rho, _, hrho, hbackward⟩ :=
+    ancientKappaSurface_exists_backward_entropy_minimum F hF hdim
+  have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  exact surfaceEntropy_rigidity_of_backward_minimum F.S.family.metric
+    (totalScalarCurvature (F.S.family.metric 0))
+    (fun _ ht => ancientSurfaceFlow_totalScalar_eq_terminal F.S F.isSolution hdim ht)
+    hpositive (ancientSurfaceEntropy_antitoneOn F.S F.isSolution hdim hpositive)
+    rho hrho hbackward
+
+theorem ancientKappaSurface_roundScaling
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (hdim : Module.finrank ℝ E = 2) :
+    let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
+    let T := surfaceArea (F.S.family.metric 0) /
+      totalScalarCurvature (F.S.family.metric 0)
+    ∃ hT : 0 < T,
+      (∀ t : ℝ, t ≤ 0 → totalScalarCurvature (F.S.family.metric t) =
+        totalScalarCurvature (F.S.family.metric 0)) ∧
+      (∀ t : ℝ, t ≤ 0 → surfaceArea (F.S.family.metric t) =
+        surfaceArea (F.S.family.metric 0) - totalScalarCurvature (F.S.family.metric 0) * t) ∧
+      (∀ t : ℝ, t ≤ 0 → ∀ x : F.M, F.S.scalar t x = 1 / (T - t)) ∧
+      (∀ (t : ℝ) (ht : t ≤ 0), F.S.family.metric t =
+        scaleMetric ((T - t) / T) (div_pos (by linarith) hT) (F.S.family.metric 0)) := by
+  let _ : CompactSpace F.M := ancientKappaSurface_compact F hF hdim
+  have hpositive : ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, 0 < F.S.scalar t x :=
+    fun _ ht x => ancientKappaSurface_scalar_pos F hdim hF ht x
+  have hrigid := ancientKappaSurface_entropy_minimum_and_scalar_constant F hF hdim
+  exact ancientSurfaceFlow_roundScaling_of_spatially_constant F.S F.isSolution hdim
+    hpositive (fun t ht => (hrigid t ht).2)
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
 
 noncomputable section
 
