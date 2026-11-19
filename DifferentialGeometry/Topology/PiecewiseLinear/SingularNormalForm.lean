@@ -5,8 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.Defs
 
 @[expose] public section
 
@@ -234,12 +233,6 @@ theorem SingularTwoCell.exists_compact_piece_affine_chart_refinement
   let _ : Finite K.faces := hfin.to_subtype
   exact ⟨P, T, K, hPcompact, hK, hfin, hT.of_isSubdivision hK, hDP, hchart⟩
 
-def HasPLNormalDoubleCrossingAt {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (P : Set E) (B : Set F)
-    (y : F) : Prop :=
-  (y ∈ B ∧ ∃ M : Set F, HasPLBoundaryDoubleCrossingAt f P M y) ∨
-    (y ∉ B ∧ HasPLDoubleCrossingAt f P y)
-
 theorem HasPLNormalDoubleCrossingAt.postcomp_openPartialHomeomorph
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
@@ -261,17 +254,19 @@ structure IsNormalSingularCell {M : Type u} [TopologicalSpace M]
   fiber_le_two : ∀ y, (D.domain ∩ D ⁻¹' {y}).encard ≤ 2
   boundary_image_subset : Set.range D.boundary ⊆ B'
   image_inter_boundary : D '' D.domain ∩ BdM = Set.range D.boundary
-  doublePointSet_triangulated :
-    ∃ (P : Set M) (T : PLPiece 3 M P)
-      (G : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin T.ambientDim))),
-      G.faces.Finite ∧ G.faces ⊆ T.piece.complex.faces ∧
-        IsCombinatorialManifoldWithBoundary 1 G ∧
-          T.piece.map '' G.space = doublePointSet D D.domain ∧
-            T.piece.map '' (boundaryComplex 1 G).space = doublePointSet D D.domain ∩ BdM
-  crossing : ∀ y ∈ doublePointSet D D.domain,
-    ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
-      HasPLNormalDoubleCrossingAt (e ∘ D) (D.domain ∩ D ⁻¹' e.source)
-        (e '' (e.source ∩ BdM)) (e y)
+  doublePointSet_triangulated : D.HasTriangulatedDoublePointSet BdM
+  crossing : D.HasNormalDoubleCrossings BdM
+
+theorem isNormalSingularCell_iff {M : Type u} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {D : SingularTwoCell M} {BdM B' : Set M} :
+    IsNormalSingularCell D BdM B' ↔
+      (∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, Set.InjOn D U) ∧
+        (∀ y, (D.domain ∩ D ⁻¹' {y}).encard ≤ 2) ∧ Set.range D.boundary ⊆ B' ∧
+          D '' D.domain ∩ BdM = Set.range D.boundary ∧
+            D.HasTriangulatedDoublePointSet BdM ∧ D.HasNormalDoubleCrossings BdM :=
+  ⟨fun h => ⟨h.locallyInjective, h.fiber_le_two, h.boundary_image_subset,
+      h.image_inter_boundary, h.doublePointSet_triangulated, h.crossing⟩,
+    fun ⟨hinj, hfiber, hbd, hinter, htri, hcross⟩ => ⟨hinj, hfiber, hbd, hinter, htri, hcross⟩⟩
 
 namespace IsNormalSingularCell
 
@@ -281,15 +276,13 @@ variable {M : Type u} [TopologicalSpace M]
 
 theorem locallyInjective_restrict (h : IsNormalSingularCell D BdM B')
     {Q : Set (EuclideanSpace ℝ (Fin 2))} (hQ : Q ⊆ D.domain) :
-    ∀ x ∈ Q, ∃ U ∈ 𝓝[Q] x, Set.InjOn D U := by
-  intro x hx
-  obtain ⟨U, hU, hinj⟩ := h.locallyInjective x (hQ hx)
-  exact ⟨U, nhdsWithin_mono x hQ hU, hinj⟩
+    ∀ x ∈ Q, ∃ U ∈ 𝓝[Q] x, Set.InjOn D U :=
+  SingularTwoCell.locallyInjective_mono h.locallyInjective hQ
 
 theorem fiber_le_two_restrict (h : IsNormalSingularCell D BdM B')
     {Q : Set (EuclideanSpace ℝ (Fin 2))} (hQ : Q ⊆ D.domain) (y : M) :
     (Q ∩ D ⁻¹' {y}).encard ≤ 2 :=
-  (encard_le_encard (inter_subset_inter hQ Subset.rfl)).trans (h.fiber_le_two y)
+  SingularTwoCell.fiber_le_two_mono h.fiber_le_two hQ y
 
 theorem doublePointSet_mono {Q : Set (EuclideanSpace ℝ (Fin 2))}
     (hQ : Q ⊆ D.domain) : doublePointSet D Q ⊆ doublePointSet D D.domain := by
