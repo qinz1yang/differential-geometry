@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleDerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleNeighborhood
 
 @[expose] public section
@@ -32,25 +33,56 @@ def IsCommonAnnularDerivedNeighborhood
     ∃ H : (Fin 3 → ℝ) × ℝ → E,
       IsPLHomeomorphOn H (stdSimplexBoundary 2 ×ˢ Icc 0 1) (N ∩ S₁)
 
+omit [FiniteDimensional ℝ E] in
+theorem CommonAnnularDerivedNeighborhoodData.toIsCommonAnnularDerivedNeighborhood
+    (d : CommonAnnularDerivedNeighborhoodData E)
+    (hsubdivisionFinite : d.subdivisionFinite) (hcircleFinite : d.circleFinite)
+    (hsurfaceFinite₀ : d.surfaceFinite₀) (hsurfaceFinite₁ : d.surfaceFinite₁)
+    (hisSubdivision : d.isSubdivision) (hcircleSpaceEq : d.circleSpaceEq)
+    (hsurfaceSpaceEq₀ : d.surfaceSpaceEq₀) (hsurfaceSpaceEq₁ : d.surfaceSpaceEq₁)
+    (hsurfaceSubcomplex₀ : d.surfaceSubcomplex₀) (hsurfaceSubcomplex₁ : d.surfaceSubcomplex₁)
+    (hcircleSubcomplex₀ : d.circleSubcomplex₀) (hcircleSubcomplex₁ : d.circleSubcomplex₁)
+    (hderivedNeighborhoodEq : d.derivedNeighborhoodEq) (hisNeighborhood : d.isNeighborhood)
+    (hsurfaceTraceEq₀ : d.surfaceTraceEq₀) (hsurfaceTraceEq₁ : d.surfaceTraceEq₁)
+    (hannularTrace₀ : d.annularTrace₀) (hannularTrace₁ : d.annularTrace₁) :
+    IsCommonAnnularDerivedNeighborhood d.K d.N d.J d.S₀ d.S₁ :=
+  ⟨d.R, d.L, d.P₀, d.P₁, hsubdivisionFinite, hcircleFinite, hsurfaceFinite₀, hsurfaceFinite₁,
+    hisSubdivision, hcircleSpaceEq, hsurfaceSpaceEq₀, hsurfaceSpaceEq₁, hsurfaceSubcomplex₀,
+    hsurfaceSubcomplex₁, hcircleSubcomplex₀, hcircleSubcomplex₁, hderivedNeighborhoodEq,
+    hisNeighborhood, hsurfaceTraceEq₀, hsurfaceTraceEq₁, hannularTrace₀, hannularTrace₁⟩
+
 open Classical in
-theorem IsCommonAnnularDerivedNeighborhood.isPolyhedron
-    {K : Geometry.SimplicialComplex ℝ E} {N J S₀ S₁ : Set E}
-    (h : IsCommonAnnularDerivedNeighborhood K N J S₀ S₁) : IsPolyhedron N := by
-  obtain ⟨R, L, -, -, hRfin, -, -, -, -, -, -, -, -, -, -, -, hN, -⟩ := h
-  let _ : Finite R.faces := hRfin.to_subtype
-  let _ : Finite (derivedNeighborhood R L).faces :=
-    (derivedNeighborhood_faces_finite R L).to_subtype
-  rw [← hN]
-  exact isPolyhedron_space (derivedNeighborhood R L)
+theorem CommonAnnularDerivedNeighborhoodData.isPolyhedron
+    (d : CommonAnnularDerivedNeighborhoodData E) (hsubdivisionFinite : d.subdivisionFinite)
+    (hderivedNeighborhoodEq : d.derivedNeighborhoodEq) : IsPolyhedron d.N := by
+  let _ : Finite d.R.faces := hsubdivisionFinite.to_subtype
+  let _ : Finite (derivedNeighborhood d.R d.L).faces :=
+    (derivedNeighborhood_faces_finite d.R d.L).to_subtype
+  rw [← hderivedNeighborhoodEq]
+  exact isPolyhedron_space (derivedNeighborhood d.R d.L)
 
 omit [FiniteDimensional ℝ E] in
 open Classical in
+theorem CommonAnnularDerivedNeighborhoodData.subset_ambient
+    (d : CommonAnnularDerivedNeighborhoodData E) (hisSubdivision : d.isSubdivision)
+    (hderivedNeighborhoodEq : d.derivedNeighborhoodEq) : d.N ⊆ d.K.space := by
+  rw [← hderivedNeighborhoodEq]
+  exact (derivedNeighborhood_space_subset d.R d.L).trans hisSubdivision.space_eq.subset
+
+theorem IsCommonAnnularDerivedNeighborhood.isPolyhedron
+    {K : Geometry.SimplicialComplex ℝ E} {N J S₀ S₁ : Set E}
+    (h : IsCommonAnnularDerivedNeighborhood K N J S₀ S₁) : IsPolyhedron N := by
+  obtain ⟨R, L, P₀, P₁, hRfin, -, -, -, -, -, -, -, -, -, -, -, hN, -⟩ := h
+  exact CommonAnnularDerivedNeighborhoodData.isPolyhedron ⟨K, N, J, S₀, S₁, R, L, P₀, P₁⟩
+    hRfin hN
+
+omit [FiniteDimensional ℝ E] in
 theorem IsCommonAnnularDerivedNeighborhood.subset_ambient
     {K : Geometry.SimplicialComplex ℝ E} {N J S₀ S₁ : Set E}
     (h : IsCommonAnnularDerivedNeighborhood K N J S₀ S₁) : N ⊆ K.space := by
-  obtain ⟨R, L, -, -, -, -, -, -, hRK, -, -, -, -, -, -, -, hN, -⟩ := h
-  rw [← hN]
-  exact (derivedNeighborhood_space_subset R L).trans hRK.space_eq.subset
+  obtain ⟨R, L, P₀, P₁, -, -, -, -, hRK, -, -, -, -, -, -, -, hN, -⟩ := h
+  exact CommonAnnularDerivedNeighborhoodData.subset_ambient ⟨K, N, J, S₀, S₁, R, L, P₀, P₁⟩
+    hRK hN
 
 omit [FiniteDimensional ℝ E] in
 open Classical in
