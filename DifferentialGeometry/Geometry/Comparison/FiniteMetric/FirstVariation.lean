@@ -565,7 +565,7 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   linarith only [key, h5, hdist, hcsS, htri]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem eventually_infDist_sub_le_finite [CompleteSpace M]
+private theorem eventually_infDist_sub_le_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
@@ -611,7 +611,7 @@ theorem hasDerivWithinAt_infDist_finite_of_eq [CompleteSpace M]
     rw [slope_def_field, sub_zero, hF0, div_lt_iff₀ htp]
     nlinarith
 
-theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
+private theorem hasDerivWithinAt_infDist_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
