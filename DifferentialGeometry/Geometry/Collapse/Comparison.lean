@@ -6,6 +6,9 @@ public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 
 @[expose] public section
 
@@ -242,3 +245,88 @@ theorem chart_comparison_family_strict {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
       DifferentialGeometry.Analysis.Real.lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
 
 end DifferentialGeometry.Geometry.Collapse
+
+section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+section GlobalBlockMap
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+
+theorem edge_cutoff_eq_one_of_coord_height_lt
+    (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) (hΔ : 0 < Δ)
+    {j : X} (hj : j ∈ L.edge.centres) {p : X} (hp : p ∈ ball j (100 * Δ * ρ j))
+    (hη : |L.edge.coord j p| < 8 * Δ) (ht : cgpHeight L p < 8 * Δ) : L.edge.cutoff j p = 1 := by
+  rw [edge_identity L hj hp hη hΔ, cfsRamp_eq_zero
+    (fun y hy => edgeTransition_eq_zero hy) (by norm_num), sub_zero]
+  rw [div_le_iff₀ hΔ]
+  linarith
+
+theorem cgpGlobalMap_edgeTag_snd_mem_Icc
+    (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (p : X) :
+    (cgpGlobalMap L Z p (cgpEdgeTag L Z)).snd ∈ Icc 0 (ρ p) := by
+  rw [cgpGlobalMap_edgeMarker]
+  have h := cgpEdgeMarker_mem_Icc L p
+  have hr := (hρ p).le
+  exact ⟨mul_nonneg hr h.1, by nlinarith [h.1, h.2]⟩
+
+end GlobalBlockMap
+
+section GraphModelBlocks
+
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
+
+theorem sgpModelBlock_eq_of_plateau {ℓ s x : ℝ} (hℓ : 0 < ℓ) (hs : 0 < s)
+    (hx : |x| ≤ 8 * (s * ℓ)) : sgpModelBlock ℓ s x = WithLp.toLp 2 (x, s) := by
+  have h1 : slimCutoffProfile (x / (s * ℓ)) = 1 := by
+    have h := sgpProfile_eq_one (ℓ := s * ℓ) (z := x) (mul_pos hs hℓ) hx
+    exact h
+  rw [sgpModelBlock_apply, h1, one_mul, mul_one]
+
+theorem zeroModelBlock_eq_zero_of_le {s x : ℝ} (hs : 0 < s) (hx : x ≤ s / 5) :
+    zeroModelBlock s x = 0 := by
+  have h : s⁻¹ * x ≤ 1 / 5 := by
+    rw [inv_mul_le_iff₀ hs]
+    linarith
+  rw [zeroModelBlock_apply,
+    annularCutoff_eq_zero_of_le (fun t ht => cutoffProfile_eq_zero ht) h, zero_mul, mul_zero]
+  rfl
+
+theorem sgpModelBlock_pointwise_c1_sub_le {ℓ s θ u v du dv : ℝ} (hℓ : 1 ≤ ℓ)
+    (hs : 99 / 100 ≤ s) (hθ1 : θ ≤ 1) (huv : |u - v| ≤ θ) (hd : |du - dv| ≤ θ)
+    (hdv : |dv| ≤ 2) :
+    ‖sgpModelBlock ℓ s u - sgpModelBlock ℓ s v‖ ≤ 200 * (sgpProfileBound + 1) * θ ∧
+      ‖fderiv ℝ (sgpModelBlock ℓ s) u du - fderiv ℝ (sgpModelBlock ℓ s) v dv‖ ≤
+        200 * (sgpProfileBound + 1) * θ := by
+  have hP := sgpProfileBound_spec.1
+  have h := c1_pointwise_sub_le_of_derivative_bounds ((contDiff_sgpModelBlock ℓ s).of_le (by simp))
+    (by linarith : (0 : ℝ) ≤ 50 * (sgpProfileBound + 1))
+    (fun y => (sgpModelBlock_derivative_bounds hℓ hs y).1)
+    (fun y => (sgpModelBlock_derivative_bounds hℓ hs y).2) hθ1 huv hd hdv
+  have e : 4 * (50 * (sgpProfileBound + 1)) * θ = 200 * (sgpProfileBound + 1) * θ := by ring
+  rw [e] at h
+  exact h
+
+end GraphModelBlocks
+
+end DifferentialGeometry.Geometry.Collapse
+
+end
