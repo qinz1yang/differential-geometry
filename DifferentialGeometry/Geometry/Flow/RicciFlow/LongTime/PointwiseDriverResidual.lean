@@ -792,11 +792,85 @@ theorem driverResidualData_of_timeDerivativePointwiseRetainedEventWindowDriverRe
           (∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius) ∧
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-            ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  @driverResidualData_of_timeDerivativeDriverResidualEstimateWithRetainedEventWindow P g F q ε C1 C2 Ctime T₀ Qt
-    hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (@derivative_residual_of_reduced_residual P g F q records ε C1 C2 Ctime T₀ Qt
-      hder hanti hC2 hres)
+            ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
+  have hplain : driverResidualWithTimeDerivative F q records ε C1 C2 Ctime T₀ Qt := by
+    have h : TimeDerivativeDriverResidualEstimateWithRetainedEventWindow F q records ε C1 C2 Ctime T₀ Qt :=
+      @derivative_residual_of_reduced_residual P g F q records ε C1 C2 Ctime T₀ Qt hder hanti hC2 hres
+    intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+      hball hdistσ hev hlt
+    obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
+      h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+        seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+        hball hdistσ hev hlt
+    choose j hjt htj using hev
+    have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
+      DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.activeStage_eq_of_mem_slab (K n) (j n) (σ n) (hjt n).le (htj n)
+    let yG : ∀ n, ((K n).stage (j n).castSucc).Carrier := fun n =>
+      cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n)
+    have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm
+    let Hs : ℕ → ObservedHistory.{u} := fun n =>
+      ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory
+    let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
+      ((K n).prefixAt (j n).castSucc).extendAtTime ((K n).prefixAt_time_last _)
+        ((K n).toHistory.event (j n)).incoming ((K n).event_initial (j n)) (hjt n) (htj n)
+    have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
+    have hidx : ∀ n, Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (j n).castSucc.isLt))
+        ((Hs n).activeStage (ts n)) = (K n).toHistory.activeStage (σ n) := fun n =>
+      Fin.ext ((K n).eventPrefix_activeStage_val (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n))
+    let ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier := fun n =>
+      cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
+    have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
+    have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
+    have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
+      fun _ => rfl
+    choose Ctime_e phi_e hphi_e D_e θcap_e qcan_e T₀_e p_e pF_e δb_e records_e recordsF_e
+      a₀_e hHI_e hcan_e hδF_e hqcan_e hpar_e hscale_e hbirthA_e hθcap_e hpinch_e
+      hslab_e hderG_e hnot_e hT₀_e hRt_e eps_e C1'_e C2'_e Cg_e Ctime'_e Tn_e
+      aSeed_e haT_e hsT_e has_e pT_e seedTrace_e L_e hL_e hgood_e hwin_e r_e hC2_e
+      hr_e hsmall_e hclock_e a₀X_e ha₀X_e hpinX_e hRa_e hT₀X_e
+      hOldX_e hDmX_e hfinX_e _hJ_tail using hJ j hjt htj yG hyG ys hys
+    have hscalE := ObservedHistory.scal_of_extendAt
+      (H := fun n => (K n).prefixAt (j n).castSucc)
+      (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
+      (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+      Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
+      HEq.rfl hys (fun _ => rfl)
+    have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
+      fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix (K n) (j n) (hjt n)
+        (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
+    have hRlim : Tendsto R atTop atTop :=
+      tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
+    have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
+      K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
+    obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.exists_isTracedRegion_and_depthExtendable_of_firstExit_ceiling
+      (H := fun n => (K n).prefixAt (j n).castSucc)
+      (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
+      (t := fun n => (σ n : ℝ)) (y := yG)
+      (Ctime := Ctime_e) (phi := phi_e) (hphi := hphi_e) (D := D_e) (θcap := θcap_e) (qcan := qcan_e)
+      (T₀ := T₀_e) (p := p_e) (pF := pF_e) (δb := δb_e) (records := records_e)
+      (recordsF := recordsF_e) (a₀ := a₀_e) (hHI := hHI_e) (hcan := hcan_e) (hδF := hδF_e)
+      (hqcan := hqcan_e) (hpar := hpar_e) (hscale := hscale_e) (hbirthA := hbirthA_e)
+      (hθcap := hθcap_e) (hpinch := hpinch_e) (hslab := hslab_e) (hderG := hderG_e) (hnot := hnot_e)
+      (hT₀ := hT₀_e) (hRt := hRt_e) (eps := eps_e) (C1' := C1'_e) (C2' := C2'_e) (Cg := Cg_e)
+      (Ctime' := Ctime'_e) (Tn := Tn_e) (aSeed := aSeed_e) (haT := haT_e) (hsT := hsT_e)
+      (has := has_e) (pT := pT_e) (seedTrace := seedTrace_e) (L := L_e) (hL := hL_e)
+      (hgood := hgood_e) (hwin := hwin_e) (r := r_e) (hC2 := hC2_e) (hr := hr_e) (hsmall := hsmall_e)
+      (hclock := hclock_e) (a₀X := a₀X_e) (ha₀X := ha₀X_e) (hpinX := hpinX_e) (hRa := hRa_e)
+      (qX := qK) (T₀X := T₀K) (hT₀X := hT₀X_e)
+      (recordsX := fun n => (K n).eventPrefixRecords (j n) (hjt n) (htj n) (recK n))
+      (hOldX := hOldX_e)
+      (hcanX := fun n => (K n).eventPrefixRecords_hcan (j n) (hjt n) (htj n) (recK n) (hcanK n))
+      (hDmX := hDmX_e) (haccX := hacc) (hmX := fun n => (Nat.le_add_left 2 n).trans (hord n))
+      (hsepT := hsepT_b)
+      (hfinX := hfinX_e)
+      (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+      Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
+      K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+    exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
+  exact @exists_cutoff_records_and_depth_extendable_of_driver_residual P g F q ε C1 C2 Ctime T₀ Qt
+    hε hεX hεN hεle hC2 hanti hder hfresh records hfine hplain
+
 theorem depthExtendable_of_timeDerivativePointwiseRetainedEventWindowDriverResidualEstimate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ}
@@ -876,9 +950,17 @@ theorem depthExtendable_of_timeDerivativePointwiseRetainedEventWindowDriverResid
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) := by
-  have hbridge := depthExtendable_of_timeDerivativeDriverResidualEstimateWithRetainedEventWindow (P := P) (g := g) (F := F) (q := q)
-    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
-    hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (derivative_residual_of_reduced_residual hder hanti hC2 hres)
-  exact hbridge
+  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+    hball hdistσ hev hlt
+  have hdata :=
+    driverResidualData_of_timeDerivativePointwiseRetainedEventWindowDriverResidualEstimate
+      (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
+      (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
+      hε hεX hεN hεle hC2 hanti hder hfresh records hfine hres
+  obtain ⟨qK, T₀K, recordsK, hsep, hT₀K, hcanK, hacc, hrad, hord, hdepth⟩ :=
+    hdata A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+      hball hdistσ hev hlt
+  exact hdepth
 end DifferentialGeometry.RicciFlow.Surgery.Topology
