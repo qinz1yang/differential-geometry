@@ -131,7 +131,6 @@ private theorem lintegral_tangentialJacobian_toMeasure
   rw [Measure.restrict_restrict₀ hK.nullMeasurableSet, Set.inter_comm]
   simp only [Pi.mul_apply]
 
-
 theorem RectifiableVarifold.imageMass_eq_lintegral_tangentialJacobian
     {M : Set E} {θ : E → ℝ} {P : E → Grassmannian n E}
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
@@ -303,6 +302,5 @@ theorem setLIntegral_image_eq_of_pieces : ∀ (X : Type) [MeasurableSpace X] (μ
     _ = ∫⁻ x in ⋃ i, (Z ∩ D i), g x ∂μ :=
         (lintegral_iUnion₀ hm (fun i j hij ↦ (hd i j hij).aedisjoint) g).symm
     _ = ∫⁻ x in Z, g x ∂μ := setLIntegral_congr hZae.symm
-
 
 end DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation

@@ -214,7 +214,6 @@ theorem tendsto_integral_tangentialDivergence_of_tendstoUniformly_fderiv
         rw [he, div_lt_iff₀ (by positivity)]
         nlinarith [mul_nonneg hd0 hm0]
 
-
 theorem exists_deformation_add_smul (Z : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
     (hZ : ContDiff ℝ (∞ : ℕ∞ω) Z) (hZc : HasCompactSupport Z) (hZU : tsupport Z ⊆ U)
     (hU : IsOpen U) :
@@ -310,7 +309,6 @@ theorem exists_deformation_add_smul (Z : EuclideanSpace ℝ (Fin N) → Euclidea
         simpa only [one_smul] using h1.smul_const (Z x)
       exact h2.const_add x
     exact hd.deriv
-
 
 theorem hasDerivAt_mass_pushforward_eq_zero_of_isStationary (V : Varifold n U)
     (hV : V.isStationary) (F : ℝ × EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
@@ -419,5 +417,3 @@ end Varifold
 end
 
 end DifferentialGeometry.Analysis.GeometricMeasure
-
-

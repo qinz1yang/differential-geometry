@@ -191,8 +191,6 @@ theorem integral_tangentialDivergence_radial_vector_field_of_firstVariation {U :
         rw [← hdiv]
         exact hH (fun x ↦ (h x * γ ‖x - ξ‖) • (x - ξ)) hX hXc hXU
 
-
-
 theorem integral_tangentialDivergence_radial_vector_field_of_hasMeanCurvature {U : Set E} (V : Varifold n U)
     {W : Set E} (hW : IsOpen W)
     {H : E → E} {h : E → ℝ} {γ : ℝ → ℝ} {ξ : E}
@@ -240,7 +238,6 @@ theorem integral_tangentialDivergence_radial_vector_field_of_hasMeanCurvature {U
           inner ℝ ((h x * γ ‖x - ξ‖) • (x - ξ)) (H x) ∂V.weight := by
         rw [← hdiv]
         exact hH.2 ⟨(fun x ↦ (h x * γ ‖x - ξ‖) • (x - ξ)), hX, hXc, hXU.trans hWU⟩
-
 
 end Varifold
 

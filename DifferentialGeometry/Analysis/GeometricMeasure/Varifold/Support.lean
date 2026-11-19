@@ -218,7 +218,6 @@ private theorem support_subset_closedBall_of_radial_identity (μ : Measure (Eucl
     Measure.subset_compl_support_of_isOpen hO hμO h hz
   simpa only [mem_ofPred_eq, not_lt] using hzO
 
-
 private theorem support_toMeasure_subset_closedBall_of_firstVariation (ξ : EuclideanSpace ℝ (Fin N)) (R ε : ℝ)
     {U : Set (EuclideanSpace ℝ (Fin N))} (V : Varifold n U)
     (H : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
@@ -593,7 +592,6 @@ private theorem support_subset_convexHull_of_le (V : Varifold n (univ : Set (Euc
     exact hball hy
   exact hyc hyball
 
-
 theorem support_subset_closedBall_of_hasMeanCurvature (ξ : EuclideanSpace ℝ (Fin N))
     (R : ℝ) (V : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))))
     (H : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
@@ -619,7 +617,6 @@ theorem support_subset_closedBall_of_hasMeanCurvature (ξ : EuclideanSpace ℝ (
     · filter_upwards [show H =ᵐ[V.weight] g from by simpa using hHg] with x hx
       rw [hx]
   rw [hH.2 ⟨X, hX, hXc, (subset_univ _ : tsupport X ⊆ univ)⟩, hmap]
-
 
 theorem support_subset_convexHull {ℓ : ℕ} (V : Varifold n (univ : Set (EuclideanSpace ℝ (Fin (n + ℓ)))))
     (K : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (hn : 0 < n) (hK : IsCompact K)
