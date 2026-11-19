@@ -45,7 +45,6 @@ theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
     (hrange : ∀ t ∈ Icc a b, 0 ≤ f t ∧ f t ≤ Abar)
     (hup : ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, f t - f s ≤ Cup * (t - s))
     (intervals : Finset (ℝ × ℝ))
-    (hintervals : ∀ uv ∈ intervals, a < uv.1 ∧ uv.1 ≤ uv.2 ∧ uv.2 < b)
     (hgap : volume (Icc a b \ {t | ∃ uv ∈ intervals, t ∈ Icc uv.1 uv.2}) ≤
       ENNReal.ofReal mu)
     (hDini : ∀ uv ∈ intervals, ∀ v ∈ Ico uv.1 uv.2,
@@ -60,7 +59,7 @@ theorem rfs_width_gap_comparison (B : RicciBackground (I := I) (M := Q) D a b)
   have hmain := DifferentialGeometry.Analysis.le_exp_integral_comparison_of_upperDini_on_good_windows
     (rho := halfScalarMinimum B.family) (A := Abar) (M := scalarComparisonBound B.family a b)
     B.lt.le hrho hbound hcontinuous (fun t ht => (hrange t ht).1)
-    (fun t ht => (hrange t ht).2) hCup hmu herror hup intervals hintervals hgap hDini
+    (fun t ht => (hrange t ht).2) hCup hmu herror hup intervals hgap hDini
   convert hmain using 2
   simp only [affineComparison, areaIntegratingFactor, halfScalarMinimum,
     intervalIntegral.integral_div]

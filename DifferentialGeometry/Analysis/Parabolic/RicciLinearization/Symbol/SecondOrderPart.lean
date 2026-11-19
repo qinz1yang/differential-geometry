@@ -507,8 +507,8 @@ theorem chartRicciSecondOrderPart_eq_principalSymbol_add_remainder
     exact partialDeriv_partialDeriv_perturbation_swap h p q s r y
   have hmain :=
     DifferentialGeometry.Analysis.Parabolic.RicciLinearization.secondOrderPart_eq_principalSymbol_add_remainder
-      (G := G) (h := H) (b := b) (U := interior (extChartAt I α).target)
-      isOpen_interior hy hGinv hD hsecond
+      (G := G) (h := H) (b := b)
+      hGinv hD hsecond
   have hcomp := congrFun (congrFun hmain i) k
   rw [← chartRicciSecondOrderPart_eq_abstract g α h y i k] at hcomp
   change chartRicciSecondOrderPart (I := I) g α h i k y =

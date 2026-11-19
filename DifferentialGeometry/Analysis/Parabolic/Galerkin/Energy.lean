@@ -103,7 +103,6 @@ theorem galerkinEnergy_uniform_bound {ι : Type*}
     {U Fseq : ℕ → ℝ → ι → ℝ} {sseq : ℕ → Finset ι}
     {lambda : ι → ℝ} {w : ι → ℝ → ℝ}
     {T σ0 Cδ : ℝ} {Cmid seed B0 : ℕ → ℝ}
-    (_hlambda : ∀ i, 0 ≤ lambda i)
     (hw0 : ∀ i σ, 0 ≤ w i σ)
     (hw : ∀ i σ, w i (σ + 1) = (1 + lambda i) * w i σ)
     (hCδ : Cδ < 2) (hCmid : ∀ k, 0 ≤ Cmid k)

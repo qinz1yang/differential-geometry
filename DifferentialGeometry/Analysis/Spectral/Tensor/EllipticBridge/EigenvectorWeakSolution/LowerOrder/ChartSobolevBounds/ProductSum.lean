@@ -282,14 +282,13 @@ lemma hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off
     (hgp_memLp : MemLp gp 2 ((volume : Measure EuclN).restrict Ω))
     (hgp_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       gp u Ω)
-    (hu_w1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u Ω)
     (hu_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
       y ∉ Kc → u y = 0) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
       y ∉ Kc → gp y = 0 :=
   DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_off_of_ae_eq_zero_off
     (d := Module.finrank ℝ E) (p := 2) (by norm_num) hΩ_open hKc_closed
-    hgp_memLp hgp_weak hu_w1p hu_zero
+    hgp_memLp hgp_weak hu_zero
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

@@ -101,7 +101,6 @@ theorem le_exp_integral_comparison_of_upperDini_on_good_windows
     (hCup : 0 ≤ Cup) (hmu : 0 ≤ mu) (herror : 0 ≤ error)
     (hup : ∀ s ∈ Icc a b, ∀ t ∈ Icc s b, f t - f s ≤ Cup * (t - s))
     (intervals : Finset (ℝ × ℝ))
-    (_hint : ∀ uv ∈ intervals, a < uv.1 ∧ uv.1 ≤ uv.2 ∧ uv.2 < b)
     (hgap : volume (Icc a b \ {t | ∃ uv ∈ intervals, t ∈ Icc uv.1 uv.2}) ≤
       ENNReal.ofReal mu)
     (hDini : ∀ uv ∈ intervals, ∀ t ∈ Ico uv.1 uv.2,

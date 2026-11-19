@@ -2249,7 +2249,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
   have hgen : ∀ s, s ∈ Ioo 0 t → ∀ y, q s y ≤ n / (2 * s) := by
     intro s hs y
     have h := le_inv_two_mul_time_of_parabolic_riccati
-      (I := I) (M := M) (g := g) (T := t) ht0 hq_cont
+      (I := I) (M := M) (g := g) (T := t) hq_cont
       (by
         intro r hr
         exact (hqslice r (hslabRegular hr)).of_le (by norm_num))

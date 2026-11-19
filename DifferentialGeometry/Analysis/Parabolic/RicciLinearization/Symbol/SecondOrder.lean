@@ -182,8 +182,8 @@ omit [FiniteDimensional ℝ V] in
 theorem secondOrderPart_eq_principalSymbol_add_remainder
     (G : V → V →L[ℝ] V →L[ℝ] ℝ)
     (h : V → V →L[ℝ] V →L[ℝ] ℝ)
-    (b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V) {U : Set V} (_hU : IsOpen U)
-    {x : V} (_hx : x ∈ U)
+    (b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V)
+    {x : V}
     (hGinv : ∀ p q : Fin (Module.finrank ℝ V),
       DifferentiableAt ℝ (fun y => linearizedMetricInverse G b y p q) x)
     (hD : ∀ p q r : Fin (Module.finrank ℝ V),

@@ -479,7 +479,7 @@ theorem firstOrderAction_ladder_background
               ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 1) T‖ := by
   classical
   obtain ⟨Kc0, hKc0_nn, htow0⟩ :=
-    zeroOrderCoefficient_jet_tower_background (I := I) (M := M) hDim g g_bg a (by omega) hR₀
+    zeroOrderCoefficient_jet_tower_background (I := I) (M := M) hDim g g_bg a (by omega)
   obtain ⟨Kc1, hKc1_nn, htow1⟩ :=
     firstOrderCoefficient_jet_tower_background (I := I) (M := M) g g_bg a
   obtain ⟨Λ0, hΛ0_nn, hcap0⟩ :=

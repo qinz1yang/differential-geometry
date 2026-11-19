@@ -57,7 +57,7 @@ theorem riccati_expression_strict_neg
 omit [CompleteSpace E] in
 theorem le_inv_two_mul_time_of_parabolic_riccati
     [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank Real E)]
-    {g : SmoothRiemannianMetric I M} {T : Real} (_hT : 0 < T)
+    {g : SmoothRiemannianMetric I M} {T : Real}
     {q f : Real → M → Real}
     (hq_cont : ContinuousOn (fun p : Real × M => p.1 * q p.1 p.2)
       (Icc 0 T ×ˢ univ))

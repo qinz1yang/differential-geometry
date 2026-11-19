@@ -304,7 +304,7 @@ private theorem ricciGoodCap (g₀ : SmoothRiemannianMetric I M)
 theorem selfLow_jet
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a)
-    {R₀ : ℝ} (hR₀ : 0 ≤ R₀) :
+    {R₀ : ℝ} :
     ∃ Kk : ℕ → ℝ, (∀ i, 0 ≤ Kk i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
         (_hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -325,7 +325,7 @@ theorem selfLow_jet
   classical
   have h30 : (0 : ℝ) ≤ 1 / 3 := by norm_num
   have h31 : (1 / 3 : ℝ) < 1 := by norm_num
-  obtain ⟨Λ₁, hΛ₁0, hΛ₁⟩ := exists_covariantDerivative_pointwise_bound_of_sobolev_ball (I := I) (M := M) hDim g a ha hR₀
+  obtain ⟨Λ₁, hΛ₁0, hΛ₁⟩ := exists_covariantDerivative_pointwise_bound_of_sobolev_ball (I := I) (M := M) hDim g a ha
   set Λ : ℝ := max 1 (max (((Module.finrank ℝ E : ℝ) * (1 / 3)) ^ 2) (Λ₁ ^ 2)) with hΛdef
   have hΛ1 : (1 : ℝ) ≤ Λ := le_max_left _ _
   have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
@@ -922,7 +922,7 @@ theorem firstOrderCoefficient_jet_tower
 theorem zeroOrderCoefficient_jet_tower
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a)
-    {R₀ : ℝ} (hR₀ : 0 ≤ R₀) :
+    {R₀ : ℝ} :
     ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
         (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -942,7 +942,7 @@ theorem zeroOrderCoefficient_jet_tower
             Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
               ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
   classical
-  obtain ⟨Kk, hKk_nn, hker⟩ := selfLow_jet (I := I) (M := M) hDim g a ha hR₀
+  obtain ⟨Kk, hKk_nn, hker⟩ := selfLow_jet (I := I) (M := M) hDim g a ha
   refine ⟨fun i => 2 * (Kk i +
       covariantJetNormSq (I := I) (M := M) g i (-metricPrincipalDefectCurvCoeff (I := I) g g)),
     fun i => by
@@ -1112,7 +1112,7 @@ theorem zeroOrderCoefficient_jet_tower_quadratic_background
 theorem zeroOrderCoefficient_jet_tower_background
     (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a)
-    {R₀ : ℝ} (hR₀ : 0 ≤ R₀) :
+    {R₀ : ℝ} :
     ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
         (hT : ∀ (x : M) (u v : TangentSpace I x),
@@ -1151,7 +1151,6 @@ theorem zeroOrderCoefficient_jet_tower_background
   have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),
       ‖iteratedCovGrad (I := I) g 0 2 l T‖ ≤ C * R₀ :=
     le_trans hsum (mul_le_mul_of_nonneg_left hball hC_nn)
-  have hCR_nn : 0 ≤ C * R₀ := mul_nonneg hC_nn hR₀
   have hjet3 : ∀ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ≤ C * R₀ := by
     intro j hjmem

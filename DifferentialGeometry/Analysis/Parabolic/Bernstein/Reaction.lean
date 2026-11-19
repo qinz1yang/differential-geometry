@@ -24,7 +24,7 @@ def towerReactionSum (w : ℕ -> Real -> M -> Real) (c : Real) (k : ℕ) (t : Re
     c * Real.sqrt (w j t x) * Real.sqrt (w (k - j) t x) * Real.sqrt (w k t x)
 
 theorem tpow_mul_reactionSum_le_of_weighted_bound {w : ℕ → ℝ} {c A t : ℝ}
-    (_hw : ∀ j, 0 ≤ w j) (ht : 0 ≤ t) (hc : 0 ≤ c) (hA : 0 ≤ A) (m : ℕ)
+    (ht : 0 ≤ t) (hc : 0 ≤ c) (hA : 0 ≤ A) (m : ℕ)
     (h : ∀ j, j ≤ m → t ^ j * w j ≤ A ^ 2) :
     t ^ m * (∑ j ∈ Finset.range (m + 1),
         c * Real.sqrt (w j) * Real.sqrt (w (m - j)) * Real.sqrt (w m)) ≤

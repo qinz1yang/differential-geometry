@@ -19,7 +19,7 @@ theorem exists_orthonormal_fundamentalSolution {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (A : ℝ → V →L[ℝ] V) (hA : Continuous A)
     (hskew : ∀ t, A t = -(A t).adjoint)
-    (a b : ℝ) (_hab : a ≤ b) (t0 : ℝ) (_ht0 : t0 ∈ Icc a b)
+    (a b : ℝ) (t0 : ℝ)
     (e0 : OrthonormalBasis (Fin (finrank ℝ V)) ℝ V) :
     ∃ e : ℝ → OrthonormalBasis (Fin (finrank ℝ V)) ℝ V,
       e t0 = e0 ∧ ∀ t ∈ Icc a b, ∀ i, HasDerivAt (fun s => e s i) (A t (e t i)) t := by

@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [BoundarylessManifold I M] in
 theorem exists_covariantDerivative_pointwise_bound_of_jet_bounds
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : Module.finrank ℝ E / 2 ≤ a) {R₀ : ℝ} (_hR₀ : 0 ≤ R₀) :
+    (ha : Module.finrank ℝ E / 2 ≤ a) {R₀ : ℝ} :
     ∃ Λ₁ : ℝ, 0 ≤ Λ₁ ∧
       ∀ (T : SmoothCcTensor g₀ 0 2),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R₀) →

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Analysis.ODE
 
 theorem le_pow_mul_of_finset_jumps {d : ℝ → ℝ≥0∞} {a t : ℝ} (hat : a ≤ t)
     {Λ : ℝ} (hΛ : 0 ≤ Λ) {C : ℝ≥0∞} (hC : 1 ≤ C) (n : ℕ) (S J : Finset ℝ)
-    (_hJS : J ⊆ S) (_hS : ∀ s ∈ S, a < s ∧ s ≤ t) (hcard : J.card ≤ n)
+    (_hJS : J ⊆ S) (hcard : J.card ≤ n)
     (hslab : ∀ v w, a ≤ v → v ≤ w → w ≤ t →
       (∀ s ∈ S, ¬ (v < s ∧ s ≤ w)) →
       d v ≤ d w + ENNReal.ofReal (Λ * (w - v)))

@@ -86,7 +86,7 @@ theorem HasWeakPartialDeriv.indicator_of_cutoff_of_ae_zero_off
 theorem HasWeakPartialDeriv.ae_eq_zero_off_of_ae_eq_zero_off
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsClosed K)
     {j : Fin d} {v u : E → ℝ} (hv : MemLp v p (volume.restrict Ω))
-    (hweak : HasWeakPartialDeriv j v u Ω) (_hu : MemW1p p u Ω)
+    (hweak : HasWeakPartialDeriv j v u Ω)
     (hu0 : ∀ᵐ y ∂(volume.restrict Ω), y ∉ K → u y = 0) :
     ∀ᵐ y ∂(volume.restrict Ω), y ∉ K → v y = 0 := by
   have hU : IsOpen (Ω \ K) := hΩ.sdiff hK

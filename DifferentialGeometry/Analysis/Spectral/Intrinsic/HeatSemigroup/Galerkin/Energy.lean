@@ -358,7 +358,6 @@ theorem galerkin_energy_uniform_bound_perScale
   refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
     (sseq := sseq) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
-    (tensor_lambda_nonneg (I := I) (M := M))
     (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ hCmid hcont hderiv hclosure hinit
   intro i σ
   have h := lambda_mul_tensorSobolevWeight (I := I) (M := M) i σ
@@ -391,7 +390,6 @@ theorem galerkin_energy_uniform_bound
   refine DifferentialGeometry.Analysis.Parabolic.galerkinEnergy_uniform_bound
     (sseq := sseq) (lambda := fun i => Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i)
     (w := fun i σ => tensorSobolevWeight (I := I) (M := M) i σ)
-    (tensor_lambda_nonneg (I := I) (M := M))
     (fun i σ => tensorSobolevWeight_nonneg (I := I) (M := M) i σ) ?_ hCδ
     (fun _ => hCmid) hcont hderiv hclosure hinit
   intro i σ

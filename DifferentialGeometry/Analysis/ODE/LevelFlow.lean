@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis
 
 theorem f_flow_eq_sub_of_fderiv_eq_neg_one {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : E → ℝ} {X : E → E} (hf : ContDiff ℝ 1 f)
-    (_hX : ContDiff ℝ 1 X) (h : ∀ x, fderiv ℝ f x (X x) = -1)
+    (h : ∀ x, fderiv ℝ f x (X x) = -1)
     {Φ : ℝ → E → E} (hΦ0 : ∀ x, Φ 0 x = x)
     (hΦ : ∀ t x, HasDerivAt (fun s => Φ s x) (X (Φ t x)) t) :
     ∀ t x, f (Φ t x) = f x - t := by

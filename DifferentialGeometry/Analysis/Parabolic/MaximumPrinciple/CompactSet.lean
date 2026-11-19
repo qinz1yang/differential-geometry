@@ -25,8 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem derivWithin_nonpos_of_isLocalMinOn_Icc_of_pos
     {phi : Real → Real} {T t : Real}
     (hmin : IsLocalMinOn phi (Set.Icc 0 T) t)
-    (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-    (_hphi : DifferentiableWithinAt Real phi (Set.Icc 0 T) t) :
+    (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) :
     derivWithin phi (Set.Icc 0 T) t ≤ 0 := by
   have hdir : (0 : Real) - t ∈ posTangentConeAt (Set.Icc 0 T) t := by
     have hseg : segment Real t 0 ⊆ Set.Icc 0 T := by
@@ -149,7 +148,7 @@ theorem nonnegative_of_parabolicOperator_nonneg_on_negative_interior
     have hderiv_nonpos : derivWithin
         (fun s => w s x0 + epsilon * s) (Set.Icc 0 T) t0 ≤ 0 :=
       derivWithin_nonpos_of_isLocalMinOn_Icc_of_pos
-        htime_min.isLocalMinOn ht0 ht0pos htime_diff
+        htime_min.isLocalMinOn ht0 ht0pos
     have hderiv_eq : derivWithin
         (fun s => w s x0 + epsilon * s) (Set.Icc 0 T) t0 =
         derivWithin (fun s => w s x0) (Set.Icc 0 T) t0 + epsilon :=

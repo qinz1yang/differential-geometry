@@ -169,14 +169,6 @@ theorem rfs_uniform_ramp_alternative_of_window_data
   have hmain := rfs_width_gap_comparison B (loopFamilyLeastArea B.family.metric γ) Abar Cup mu err
     hAbar hCup hmu_nn herr_nn hcont hrange hup
     (starts.image (fun w => (w + 5 * d / 8, w + 7 * d / 8)))
-    (by
-      intro uv huv
-      obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp huv
-      have h1 : a < w + 5 * d / 8 :=
-        (hwsub ⟨w, hw, ⟨le_refl _, by linarith [hdpos]⟩⟩).1
-      have h2 : w + 7 * d / 8 < b :=
-        (hwsub ⟨w, hw, ⟨by linarith [hdpos], le_refl _⟩⟩).2
-      exact ⟨h1, by linarith [hdpos], h2⟩)
     hgap hDini'
   linarith [hmain, herror]
 

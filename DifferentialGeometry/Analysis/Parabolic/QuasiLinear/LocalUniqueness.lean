@@ -19,8 +19,8 @@ theorem local_unique_strongPair_of_lipschitzOn_closedBall
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {T R H P : ℝ} {S : Set X} (hzero : (0 : X) ∈ S)
-    (hR : 0 ≤ R) (_hH : 0 ≤ H) (hP : 0 ≤ P)
-    (K : X →L[ℝ] Z) (Pproj L : X →L[ℝ] Y)
+    (hR : 0 ≤ R) (hP : 0 ≤ P)
+    (K : X →L[ℝ] Z) (L : X →L[ℝ] Y)
     (N : ℝ → S → Y) (A B C : ℝ≥0)
     (hN : ∀ᵐ t ∂(timeMeasure T), ∀ v w : S,
       ‖N t v - N t w‖ ≤
@@ -33,8 +33,6 @@ theorem local_unique_strongPair_of_lipschitzOn_closedBall
     (u₁ u₂ : timeH1 Y T) (field₁ field₂ : timeL2 X T)
     (force₁ force₂ : timeL2 Y T)
     (htrace : timeH1.trace0 _ T u₁ = timeH1.trace0 _ T u₂)
-    (_hlink₁ : Pproj.compLpL 2 (timeMeasure T) field₁ = u₁.toFunL2)
-    (_hlink₂ : Pproj.compLpL 2 (timeMeasure T) field₂ = u₂.toFunL2)
     (hpde₁ : timeH1.timeDeriv _ T u₁ = L.compLpL 2 (timeMeasure T) field₁ + force₁)
     (hpde₂ : timeH1.timeDeriv _ T u₂ = L.compLpL 2 (timeMeasure T) field₂ + force₂)
     (hstate₁ : ∀ᵐ t ∂(timeMeasure T), field₁ t ∈ S)

@@ -127,7 +127,7 @@ end FixedPoint
 
 
 theorem exists_unique_lift_of_affine_equation
-    {T a b : ℝ} (_hT : 0 < T) (hab : a ≤ b) (S : ParabolicScale T)
+    {T a b : ℝ} (hab : a ≤ b) (S : ParabolicScale T)
     (B Cresp : ℝ≥0)
     (hB : ∀ c, ‖S.D c‖ ≤ (B : ℝ))
     (hresp : ∀ (c : ℝ) (f : timeL2 (S.X c) T),

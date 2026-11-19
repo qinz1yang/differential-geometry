@@ -68,17 +68,17 @@ theorem covariantDerivative_grid_eq (g₀ : SmoothRiemannianMetric I M) {rb sb :
 
 omit [BoundarylessManifold I M] in
 theorem exists_covariantDerivative_pointwise_bound_of_jet_bounds (hDim : Module.finrank ℝ E = 3)
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀) :
+    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a) {R₀ : ℝ} :
     ∃ Λ₁ : ℝ, 0 ≤ Λ₁ ∧
       ∀ (T : SmoothCcTensor g₀ 0 2),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R₀) →
         ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ Λ₁ ^ 2 :=
   DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise.exists_covariantDerivative_pointwise_bound_of_jet_bounds
-    (I := I) (M := M) g₀ a (by rw [hDim]; omega) hR₀
+    (I := I) (M := M) g₀ a (by rw [hDim]; omega)
 
 theorem exists_covariantDerivative_pointwise_bound_of_sobolev_ball (hDim : Module.finrank ℝ E = 3)
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀) :
+    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a) {R₀ : ℝ} :
     ∃ Λ₁ : ℝ, 0 ≤ Λ₁ ∧
       ∀ (T : SmoothCcTensor g₀ 0 2),
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T‖ ≤ R₀ →
@@ -88,7 +88,7 @@ theorem exists_covariantDerivative_pointwise_bound_of_sobolev_ball (hDim : Modul
   obtain ⟨C2, hC2_nn, hC2⟩ :=
     exists_iteratedCovGrad_sum_le_smoothCcToTensorHs (I := I) (M := M) g₀ (a + 2)
   obtain ⟨Λ₁, hΛ₁_nn, hΛ₁⟩ :=
-    exists_covariantDerivative_pointwise_bound_of_jet_bounds (I := I) (M := M) hDim g₀ a ha (R₀ := C2 * R₀) (mul_nonneg hC2_nn hR₀)
+    exists_covariantDerivative_pointwise_bound_of_jet_bounds (I := I) (M := M) hDim g₀ a ha (R₀ := C2 * R₀)
   refine ⟨Λ₁, hΛ₁_nn, ?_⟩
   intro T hball
   refine hΛ₁ T (fun j hj => ?_)

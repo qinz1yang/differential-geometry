@@ -338,7 +338,7 @@ lemma differentiableOn_flow_of_isLocalFlow_of_contDiffOn
 omit [CompleteSpace E] in
 lemma continuousOn_timePiece_of_contDiffOn
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
-    {Ω : Set (ℝ × E)} (_hΩ : IsOpen Ω)
+    {Ω : Set (ℝ × E)}
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) Ω)
     (hΩ_flow : ∀ x ∈ closedBall x₀ (r : ℝ), ∀ t ∈ Icc tmin tmax,
       (t, Φ ⟨x, t⟩) ∈ Ω)
@@ -476,7 +476,7 @@ theorem continuousOn_fderiv_flow_of_isLocalFlow_of_contDiffOn
     mul_nonneg (mul_nonneg (le_of_lt (exp_pos _)) (le_of_lt hT_mid_pos)) (le_of_lt (exp_pos _))
   set ETM : ℝ := M * exp (M * T_mid) with hETM_def
   have hETM_nn : 0 ≤ ETM := mul_nonneg hM (le_of_lt (exp_pos _))
-  have htp_cont := continuousOn_timePiece_of_contDiffOn hΦ hΩ hf_C1 hΩ_flow hsub_mid hρ_mid_le_r
+  have htp_cont := continuousOn_timePiece_of_contDiffOn hΦ hf_C1 hΩ_flow hsub_mid hρ_mid_le_r
   intro p hp
   rcases hp with ⟨hp_x, hp_t⟩
   rw [mem_ball] at hp_x

@@ -146,7 +146,7 @@ lemma partialLpLimit_ae_zero_off_chartPouKernel
           g r s i α P k y = 0 :=
     hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off hΩ_open k
       (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
-      h_weak_memLp h_weak h_comp_w1p
+      h_weak_memLp h_weak
       (by rw [← chartLebesgueMeasure]; exact h_comp_zero)
   have h_ae : (fun y => ((partialLpLimit (I := I) (M := M)
         g r s i α P k :

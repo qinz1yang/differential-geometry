@@ -283,7 +283,7 @@ theorem tpow_mul_towerReactionSum_le
   unfold towerReactionSum
   simpa only [Nat.cast_add, Nat.cast_one] using
     (tpow_mul_reactionSum_le_of_weighted_bound
-      (fun j => nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x) ht hc hAstar m hIH)
+      ht hc hAstar m hIH)
 
 theorem tpow_mul_towerReactionSum_le._proof_1_1 (m j : Nat) (hjm : j ≤ m)
     (h : ¬ j + (m - j) + m = 2 * m) : False := by
@@ -364,8 +364,7 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_le
         rmTowerCost (Module.finrank Real E) m * ((m : Real) + 1) * Astar ^ 3 := by
     simpa only [towerReactionSum, Nat.cast_add, Nat.cast_one] using
       (tpow_mul_reactionSum_le_of_weighted_bound
-        (fun j => nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x) ht.1
-        (rmTowerCost_nonneg (Module.finrank Real E) m) hAstar m hIH)
+        ht.1 (rmTowerCost_nonneg (Module.finrank Real E) m) hAstar m hIH)
   have hYt : shiWeightedNormSq (I := I) S (m + 1) t x / t =
       t ^ m * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x := by
     unfold shiWeightedNormSq

@@ -195,7 +195,7 @@ theorem wkpNorm_mul_le_of_hasCompactSupport
 
 theorem wkpNorm_mul_le_zero
     {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (_hKΩ : K ⊆ Ω) :
+    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) :
     ∀ {u v : E → ℝ} {uMax vMax : ℝ},
       0 ≤ uMax → 0 ≤ vMax →
       ContDiff ℝ ∞ u → ContDiff ℝ ∞ v →
@@ -215,7 +215,7 @@ theorem wkpNorm_mul_le_zero
 
 theorem wkpNorm_mul_le
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
-    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
+    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) :
     ∃ B : ℝ, 0 ≤ B ∧
       ∀ {u v : E → ℝ} {uMax vMax : ℝ},
         0 ≤ uMax → 0 ≤ vMax →
@@ -230,7 +230,7 @@ theorem wkpNorm_mul_le
   refine ⟨0, le_rfl, ?_⟩
   intro u v uMax vMax huMax hvMax hu hv hu_bound hv_bound huK hvK
   simpa only [zero_mul, ENNReal.ofReal_zero, add_zero] using
-    wkpNorm_mul_le_zero (d := d) (p := p) hp hΩ hK hKΩ
+    wkpNorm_mul_le_zero (d := d) (p := p) hp hΩ hK
       huMax hvMax hu hv hu_bound hv_bound huK hvK
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

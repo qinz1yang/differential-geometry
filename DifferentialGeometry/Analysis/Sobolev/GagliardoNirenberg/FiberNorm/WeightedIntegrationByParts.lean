@@ -1008,7 +1008,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityLimit_rs
 
 omit [BoundarylessManifold I M] in
 theorem weightedCovIBP_lpFiberJet_fin_rs
-    (g : SmoothRiemannianMetric I M) (k m i r : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
+    (g : SmoothRiemannianMetric I M) (k m i r : ℕ) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g r m) :
     (∫ x, (riemannianFiberNormSq (I := I) (M := M) g r (m + 1) x
             ((covGrad (I := I) (M := M) g r m w).toSection x)) ^ ((k : ℝ) / (i + 1))

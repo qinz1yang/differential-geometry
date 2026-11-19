@@ -151,7 +151,7 @@ theorem secondOrderInterp_lpFiberJet_fin_rs
   have hIBP : (∫ x, b x ^ p ∂μ) ≤
       (2 * (p - 1) + Real.sqrt (Module.finrank ℝ E : ℝ)) *
         (∫ x, f₁ x * f₂ x * f₃ x ∂μ) :=
-    weightedCovIBP_lpFiberJet_fin_rs (I := I) (M := M) g k m i r _hk hi1 hreg w
+    weightedCovIBP_lpFiberJet_fin_rs (I := I) (M := M) g k m i r hi1 hreg w
   set Ia : ℝ := ∫ x, a x ^ ((k : ℝ) / i) ∂μ with hIa_def
   set Ib : ℝ := ∫ x, b x ^ p ∂μ with hIb_def
   set Ic : ℝ := ∫ x, c x ^ ((k : ℝ) / (i + 2)) ∂μ with hIc_def
