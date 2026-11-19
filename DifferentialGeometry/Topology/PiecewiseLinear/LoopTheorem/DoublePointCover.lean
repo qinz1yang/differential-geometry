@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Covering.TwoSheetComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover.Defs
 
 @[expose] public section
 
@@ -22,14 +23,6 @@ def doublePointPreimage {X Y : Type*} (f : X → Y) (P : Set X) : Set X :=
 def doublePointProjection {X Y : Type*} (f : X → Y) (P : Set X) :
     doublePointPreimage f P → doublePointSet f P :=
   fun x ↦ ⟨f x, x.2.2⟩
-
-def HasDoublePointSheetsAt
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : X → Y) (P : Set X) (y : Y) : Prop :=
-  ∃ (a b : X) (A B : Set X), a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧
-    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A ∈ nhdsWithin a P ∧
-      B ∈ nhdsWithin b P ∧ IsEmbedding (A.domRestrict f) ∧
-        IsEmbedding (B.domRestrict f) ∧ ∀ᶠ z in nhds y, P ∩ f ⁻¹' {z} ⊆ A ∪ B
 
 theorem isLocalHomeomorph_of_isEmbedding_image_mem_nhds
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
