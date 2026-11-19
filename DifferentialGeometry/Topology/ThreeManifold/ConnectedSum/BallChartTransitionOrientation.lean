@@ -134,4 +134,11 @@ theorem det_fderiv_chartTransition_self (c : OrientedBallChart M) :
 
 end OrientedBallChart
 
+theorem det_fderiv_chartTransition_pos (c c' : OrientedBallChart M)
+    (hc : c.chart (0 : BallChartTransitionOrientation.E3) = c'.chart (0 : BallChartTransitionOrientation.E3)) :
+    0 < (fderiv ℝ (fun x : BallChartTransitionOrientation.E3 => c'.chart.symm (c.chart x)) (0 : BallChartTransitionOrientation.E3)).det := by
+  refine OrientedBallChart.det_fderiv_chartTransition_pos c c' ?_
+  rw [hc]
+  exact c'.chart.map_source (c'.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num)))
+
 end DifferentialGeometry.Topology

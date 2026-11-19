@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
 public import DifferentialGeometry.Topology.Manifold.BallChartScale
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionDet
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransitionOrientation
 
 @[expose] public section
 
