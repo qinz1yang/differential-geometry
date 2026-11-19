@@ -1,8 +1,12 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import DifferentialGeometry.Geometry.Hyperbolic.CuspHalfBallRatio
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.HalfBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
 
 @[expose] public section
@@ -96,6 +100,24 @@ theorem torus_area_ratio (Hc : HyperbolicCusp) (x : Topology.Torus) {s b : ℝ} 
     exact le_of_mul_le_mul_right key Real.pi_pos
   · rw [div_le_iff₀ (pow_pos hs 2)]
     exact habs
+
+private theorem torus_halfBall_div_cube_antitone_of_area_ratio (Hc : HyperbolicCusp) (x : Topology.Torus)
+    (hratio : ∀ s b : ℝ, 0 < s → s ≤ b →
+      (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x b).toReal / b ^ 2 ≤ (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x s).toReal / s ^ 2)
+    {z₁ s b : ℝ} (hz₁ : 0 ≤ z₁) (hs : 0 < s) (hsb : s ≤ b) :
+    (∫ y in max (-b) (-z₁)..b, (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x (Real.sqrt (b ^ 2 - y ^ 2))).toReal) /
+        b ^ 3 ≤
+      (∫ y in max (-s) (-z₁)..s, (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x (Real.sqrt (s ^ 2 - y ^ 2))).toReal) /
+        s ^ 3 := by
+  let : MeasurableSpace Topology.Torus := borel Topology.Torus
+  have hfin := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    (I := torusModel) (M := Topology.Torus) Hc.torusMetric
+  have hmono : Monotone fun r : ℝ => (DifferentialGeometry.Geometry.Collapse.ballVolume Hc.torusMetric x r).toReal := by
+    intro r t hrt
+    exact ENNReal.toReal_mono (measure_ne_top _ _)
+      (measure_lt_ofReal_monotone _ (riemannianEDistOf Hc.torusMetric x) hrt)
+  exact DifferentialGeometry.Analysis.halfBall_slice_integral_div_cube_antitone
+    (fun _ => ENNReal.toReal_nonneg) hmono hratio hz₁ hs hsb
 
 theorem torus_halfBall_div_cube_antitone (Hc : HyperbolicCusp) (x : Topology.Torus)
     {z₁ s b : ℝ} (hz₁ : 0 ≤ z₁) (hs : 0 < s) (hsb : s ≤ b) :

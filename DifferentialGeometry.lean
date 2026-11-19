@@ -18789,7 +18789,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveMetric
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.ShortGeodesicDeepCusp
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.SliceLift
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
-public import DifferentialGeometry.Geometry.Hyperbolic.CuspHalfBallRatio
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspProductLength
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspSlice
