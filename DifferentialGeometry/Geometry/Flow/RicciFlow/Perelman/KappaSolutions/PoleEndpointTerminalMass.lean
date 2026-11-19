@@ -28,7 +28,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointTerminalMass.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+attribute [local instance] PointedFlowData.topology
 local instance instChartedSpacePoleEndpointTerminalMass : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointTerminalMass : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointTerminalMass.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
