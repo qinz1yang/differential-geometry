@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrierMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
@@ -175,11 +177,15 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
     have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith only [one_le_pow₀ (n := 3) h1]
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
-  refine (exists_coneError_below_thresholds hε hδ').elim fun δ eδ => ?_
+  refine (DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_pos_lt_radialSmoothingConeError
+    (θ := ε / 4) (by positivity) hδ').elim fun δ eδ => ?_
   have hδ0 := eδ.1
-  have hδ1' := eδ.2.1
-  have hδδ' := eδ.2.2.1
-  have hδr := eδ.2.2.2
+  have hδδ' := eδ.2.1
+  have hδr := eδ.2.2
+  have hδ1' : δ < 1 := by
+    have hle : DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.radialSmoothingConeError
+        (ε / 4) ≤ 1 / 600 := min_le_left _ _
+    linarith
   refine (Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
@@ -492,7 +498,7 @@ theorem uniform_joint_zero_witnesses_boundary_withCarrier :
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA (ĝ n) (heq n) hn3 (boundaryCounterexampleRatio_succ_mul_le δ₀ n)
     ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs (by linarith [hsI.2])
-  refine (exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
+  refine (DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
     (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1).elim fun F f18 => ?_
   have hadm := radial_admissible_of_buffered_clauses (I := I3)
     (m := (inducedMetricSpace (ĝ n)).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) hε64 f18.2.1

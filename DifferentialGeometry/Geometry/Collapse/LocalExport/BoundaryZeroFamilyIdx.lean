@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
@@ -243,7 +245,13 @@ theorem uniform_joint_zero_witnesses_boundary_succ :
           mul_le_mul_of_nonneg_left hpow (by norm_num)
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
-  obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
+  obtain ⟨δ, hδ0, hδδ', hδr⟩ :=
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_pos_lt_radialSmoothingConeError
+      (θ := ε / 4) (by positivity) hδ'
+  have hδ1' : δ < 1 := by
+    have hle : DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.radialSmoothingConeError
+        (ε / 4) ≤ 1 / 600 := min_le_left _ _
+    linarith
   obtain ⟨V, hTV, α₀, hGC⟩ := Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
@@ -374,7 +382,7 @@ theorem uniform_joint_zero_witnesses_boundary_succ :
   obtain ⟨φ⟩ := hloc.1
   let : ProperSpace C := hC.2.1
   exact ⟨C, mC, o, hC.1, hC.2.1, hC.2.2.1, Ns, tNs, cNs, hNs, hhom, hbuf', hloc.1,
-    exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
       (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1, hloc.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

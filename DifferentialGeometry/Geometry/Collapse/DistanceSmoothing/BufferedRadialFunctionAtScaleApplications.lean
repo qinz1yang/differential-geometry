@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -57,11 +59,18 @@ theorem exists_coneError_bufferedRadialFunction {ε δ' : ℝ} (hε : 0 < ε) (h
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η {x | 3 / 40 ≤ R⁻¹ * dist x p ∧ R⁻¹ * dist x p ≤ 11} ∧
         (∀ x y, |(η x - R⁻¹ * dist p x) - (η y - R⁻¹ * dist p y)| ≤ ε * (R⁻¹ * dist x y)) ∧
         ∀ x, |η x - R⁻¹ * dist x p| < e := by
-  obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
+  obtain ⟨δ, hδ0, hδδ', hδr⟩ :=
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_pos_lt_radialSmoothingConeError
+      (θ := ε / 4) (by positivity) hδ'
+  have hδ1 : δ < 1 := by
+    have hle : DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.radialSmoothingConeError
+        (ε / 4) ≤ 1 / 600 := min_le_left _ _
+    linarith
   refine ⟨δ, hδ0, hδ1, hδδ', ?_⟩
   intro M m _ _ _ _ g hmetric p R hR C _ o φ Hc hsec e he he1
   obtain ⟨F, -, hFO, hclose, -, hdiff, -⟩ :=
-    exists_buffered_radial_cutoff_at_scale g hmetric hR φ Hc hsec hε hε1 hδr he he1
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale
+      g hmetric hR φ Hc hsec hε hε1 hδr he he1
   obtain ⟨hsmooth, hlip⟩ := radial_original_clauses_of_rescaled (I := I) hR hFO hdiff
   refine ⟨F, hsmooth, hlip, fun x => ?_⟩
   have h := hclose x

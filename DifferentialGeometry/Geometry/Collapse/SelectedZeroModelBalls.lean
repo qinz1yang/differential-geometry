@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
@@ -108,7 +110,13 @@ theorem exists_uniform_scale_zero_model_data {mdim : ℕ}
               (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε)) ∧
         ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I I (M α) (N b) ∞,
           Ψ.source = Metric.ball p (ρ' * (s * ρ α p)) ∧ Ψ.target = univ := by
-  obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
+  obtain ⟨δ, hδ0, hδδ', hδr⟩ :=
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_pos_lt_radialSmoothingConeError
+      (θ := ε / 4) (by positivity) hδ'
+  have hδ1 : δ < 1 := by
+    have hle : DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.radialSmoothingConeError
+        (ε / 4) ≤ 1 / 600 := min_le_left _ _
+    linarith
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_joint_witnesses hdim g hmetric ρ hρ
     gN hgN hsecN n o Hc hcone hmodel (T := T) hδ0 hδ1 hε hε1 he he1
   obtain ⟨α₁, hbuf⟩ := eventually_sectionalBound_of_sequential_normalized_bound g ρ hρ
@@ -119,7 +127,7 @@ theorem exists_uniform_scale_zero_model_data {mdim : ℕ}
   obtain ⟨s, hsI, hs, b, ⟨φ⟩, -, h3⟩ := hGC α ((le_max_left _ _).trans_lt hα) p
   have hsec := hbuf α ((le_max_right _ _).trans_lt hα) p s hs hsI.2
   exact ⟨s, hsI, hs, b, hsec, ⟨φ⟩,
-    exists_buffered_radial_cutoff_at_scale (g α) (hmetric α) (mul_pos hs (hρ α p)) φ (Hc b) hsec
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (g α) (hmetric α) (mul_pos hs (hρ α p)) φ (Hc b) hsec
       hε hε1 hδr he he1, h3⟩
 
 end DifferentialGeometry.Geometry.Collapse

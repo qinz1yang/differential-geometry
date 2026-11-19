@@ -34,6 +34,15 @@ theorem radialSmoothingConeError_pos {θ : ℝ} (hθ : 0 < θ) : 0 < radialSmoot
   unfold radialSmoothingConeError
   exact lt_min (by norm_num) (by linarith [hcos])
 
+theorem exists_pos_lt_radialSmoothingConeError {θ δ' : ℝ} (hθ : 0 < θ) (hδ' : 0 < δ') :
+    ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ δ < radialSmoothingConeError θ := by
+  have hθ' : 0 < radialSmoothingConeError θ := radialSmoothingConeError_pos hθ
+  refine ⟨min δ' (radialSmoothingConeError θ) / 2, by positivity, ?_, ?_⟩
+  · have := min_le_left δ' (radialSmoothingConeError θ)
+    linarith
+  · have := min_le_right δ' (radialSmoothingConeError θ)
+    linarith
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

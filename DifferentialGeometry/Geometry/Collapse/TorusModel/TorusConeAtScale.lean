@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallChart
@@ -70,7 +71,7 @@ theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) 
   have hsec : ∀ y, SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y 0 := fun y =>
     FlatTorus.torMetric_sectional Λ y le_rfl
   obtain ⟨φ⟩ := kleinerLottApprox_punit_of_diam_le p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
-  have hF := exists_buffered_radial_cutoff_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
+  have hF := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr φ RadialConeData.punit
     (fun y _ => FlatTorus.torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
     hε hε1 hδ2 he he1
@@ -123,7 +124,7 @@ theorem torAtSmall (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ
       linarith)
   obtain ⟨pt, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p
   obtain ⟨φ⟩ := DifferentialGeometry.FlatTorus.nonempty_kleinerLottApprox_smallBall Λ hf0 hf (DifferentialGeometry.FlatTorus.torPi Λ pt) hsr0 hδ hδ1 hsr
-  have hF := exists_buffered_radial_cutoff_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
+  have hF := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr0 φ (RadialConeData.ofInnerProductSpace E3) hbuf hε hε1 hδ2 he he1
   have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (DifferentialGeometry.FlatTorus.Tor Λ) E3 ∞,
       Ψ.source = Metric.ball (DifferentialGeometry.FlatTorus.torPi Λ pt) (ρ' * (s * r)) ∧ Ψ.target = univ := by

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
@@ -84,7 +85,7 @@ theorem exists_euclideanZeroModelBall {ε e : ℝ} (hε : 0 < ε) (hε1 : ε < 1
     dsimp [δ]
     linarith
   let φ := euclideanZeroConeMap hδ hδ1
-  obtain ⟨radial, hradial⟩ := exists_buffered_radial_cutoff_at_scale
+  obtain ⟨radial, hradial⟩ := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale
     (euclideanMetric (E := E3)) euclideanZero_metric (R := 1) (by norm_num) φ
     (RadialConeData.ofInnerProductSpace E3)
     (fun y _hy => (euclideanZero_sectional y).mono (by norm_num)) hε hε1 hδs he he1

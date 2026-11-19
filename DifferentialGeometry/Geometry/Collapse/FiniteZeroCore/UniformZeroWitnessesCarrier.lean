@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
@@ -206,7 +208,13 @@ theorem uniform_joint_zero_witnesses_withCarrier
                     ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂) := by
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
-  obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
+  obtain ⟨δ, hδ0, hδδ', hδr⟩ :=
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_pos_lt_radialSmoothingConeError
+      (θ := ε / 4) (by positivity) hδ'
+  have hδ1 : δ < 1 := by
+    have hle : DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.radialSmoothingConeError
+        (ε / 4) ≤ 1 / 600 := min_le_left _ _
+    linarith
   have hε1 : ε < 1 := by linarith only [hε64]
   obtain ⟨V, hTV, α₀, hGC⟩ := Analysis.exists_uniform_parameter_interval_of_eventual_witnesses
     (X := fun i => {pr : X i × ℝ //
@@ -460,7 +468,7 @@ theorem uniform_joint_zero_witnesses_withCarrier
     exact mul_le_mul_of_nonneg_right hsq (sq_nonneg _)
   obtain ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub, hO', L, hL0, hL, hc1,
       hc2, hc3, hc4, hc5⟩ :=
-    exists_buffered_radial_cutoff_at_scale (g i) (hmetric i) (mul_pos hs hr) φ Hc hbuf hε hε1 hδr
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale (g i) (hmetric i) (mul_pos hs hr) φ Hc hbuf hε hε1 hδr
       he he1
   have hadm := radial_admissible_of_buffered_clauses (I := I3)
     (m := (mX i).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) hε64 hFO hclose hdiff
