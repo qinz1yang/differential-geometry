@@ -102,7 +102,7 @@ theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t
   push Not at hc
   have hz : ζ = (ζ.re : ℂ) := eq_ofReal_re_of_im_sph hY
   have hm : ‖sphMoeb t ζ‖ = (ζ.re - t) / (1 + t * ζ.re) := by
-    rw [hz, sphMoeb_ofReal, ofReal_re, Complex.norm_real, Real.norm_eq_abs,
+    rw [hz, Complex.sphMoeb_ofReal, ofReal_re, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg (div_nonneg (by linarith) h2.le)]
   unfold sphPairNum at h3
   rw [hm, mul_div_cancel₀ _ h2.ne'] at h3
@@ -553,7 +553,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     set t := σ.sideTanTwo
     have h2 : 0 < 1 + t * x := hz.2.1
     have hω : sphMoeb σ.vertexTwo z = (((x - t) / (1 + t * x) : ℝ) : ℂ) := by
-      rw [σ.vertexTwo_eq_real, hzr, sphMoeb_ofReal]
+      rw [σ.vertexTwo_eq_real, hzr, Complex.sphMoeb_ofReal]
     have hρ : (x - t) / (1 + t * x) < 0 := div_neg_of_neg_of_pos (by linarith) h2
     set ρ := (x - t) / (1 + t * x)
     have hden : 1 - t * ρ ≠ 0 := by
@@ -692,7 +692,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
         linarith
       have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz hY
-      rw [rotOne_eq_neg_sphMoeb hs, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_re, ofReal_re]
+      rw [rotOne_eq_neg_sphMoeb hs, eq_ofReal_re_of_im_sph hY, Complex.sphMoeb_ofReal, neg_re, ofReal_re]
       have h2' : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := hz.2.1
       rw [neg_pos]
       exact div_neg_of_neg_of_pos (by linarith) h2'
@@ -719,14 +719,9 @@ theorem sphMoeb_vertexTwo_ne_of_domTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
 omit hs in
 theorem normSq_one_add_rotTwo_pos {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
     0 < Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) := by
-  rw [normSq_one_add_real_sph]
+  rw [Complex.normSq_one_add_ofReal_mul]
   have := hz.2.2.2.1
   positivity
-
-omit hs in
-theorem im_exp_neg_mul_eq (θ : ℝ) (ρ : ℂ) :
-    (exp (-((θ : ℂ) * I)) * ρ).im = -(exp ((θ : ℂ) * I) * conj ρ).im := by
-  rw [← conj_exp_neg_sph, ← map_mul, Complex.conj_im, neg_neg]
 
 theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     (hpos : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2)) :
@@ -761,7 +756,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
       rw [sphModTwo, sphCanon_one_eq_F hs]
     rw [e]
     refine ((hd.const_mul compactProfileSlope).const_add (3 / 2)).congr_deriv ?_
-    rw [conj_sphMoeb_vertexOne_vertexTwo_mul hs, Complex.im_ofReal_mul, im_exp_neg_mul_eq, hc,
+    rw [conj_sphMoeb_vertexOne_vertexTwo_mul hs, Complex.im_ofReal_mul, Complex.im_exp_neg_ofReal_mul_I_mul, hc,
       sphSideTwo]
     ring
   have hdiff : DifferentiableAt ℝ σ.rotTwo z :=
@@ -831,7 +826,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
       have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.2.2.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz.2.2 hY
       have h2' : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := hz.2.2.2.1
-      rw [hcdef, rotOne_eq_rotTwo_sph hs hv1 hv2, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal,
+      rw [hcdef, rotOne_eq_rotTwo_sph hs hv1 hv2, eq_ofReal_re_of_im_sph hY, Complex.sphMoeb_ofReal,
         map_neg, map_mul, Complex.conj_ofReal, Geometry.Euclidean.EuclidShape.conj_exp_mul_I, mul_neg, ← mul_assoc,
         Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul, neg_re, ofReal_re, neg_pos]
       exact div_neg_of_neg_of_pos (by linarith) h2'

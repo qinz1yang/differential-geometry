@@ -89,7 +89,7 @@ theorem hasDerivAt_norm_sphMoeb_sphCirc {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0
         (1 + ‖sphMoeb a b‖ ^ 2) /
         (‖1 + conj (sphMoeb a b) * sphMoeb a z‖ ^ 4 * ‖sphMoeb b z‖)) 0 := by
   have hD := one_add_conj_sphMoeb_ne h1 h2 h3
-  have hn := norm_sphMoeb_comp h1 h2 h3
+  have hn := Complex.norm_sphMoeb_comp h1 h2 h3
   have h0' : sphMoeb (sphMoeb a b) (sphMoeb a z) ≠ 0 := by
     rw [← norm_ne_zero_iff, hn, norm_ne_zero_iff]
     exact h0
@@ -98,6 +98,6 @@ theorem hasDerivAt_norm_sphMoeb_sphCirc {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0
   refine hd.congr_of_eventuallyEq ?_
   filter_upwards [eventually_sphMoeb_sphCirc h1, eventually_ne_sphCirc h1 h1,
     eventually_ne_sphCirc h1 h3] with t e1 e2 e3
-  rw [← e1, norm_sphMoeb_comp e2 h2 e3]
+  rw [← e1, Complex.norm_sphMoeb_comp e2 h2 e3]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

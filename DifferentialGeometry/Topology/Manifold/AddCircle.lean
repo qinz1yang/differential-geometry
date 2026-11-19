@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomoto
 set_option autoImplicit false
 noncomputable section
 
+open Set
 open scoped Manifold ContDiff
 
 namespace AddCircle
@@ -167,6 +168,22 @@ theorem bijective_mfderiv_coe (t : ℝ) :
     (I := 𝓡 1) (J := 𝓘(ℝ, ℝ)) euclideanSpaceFinOneHomeomorphReal
     euclideanSpaceFinOneContinuousLinearEquivReal (fun _ => rfl) (I₀ := 𝓘(ℝ, ℝ))
     (f := fun s : ℝ => (s : AddCircle (1 : ℝ))) (x := t)).mpr hX
+
+theorem sub_lt_one_of_injOn_mod_one {c : ℝ → ℝ} {γ : ℝ → AddCircle (1 : ℝ)} {T : ℝ}
+    (hc : ContinuousOn c (Icc (-T) T)) (hT : 0 ≤ T)
+    (hl : ∀ t ∈ Icc (-T) T, (c t : AddCircle (1 : ℝ)) = γ t)
+    (hinj : Set.InjOn γ (Icc (-T) T)) :
+    c T - c (-T) < 1 := by
+  by_contra hge
+  push Not at hge
+  have hle : -T ≤ T := by linarith
+  obtain ⟨t, ht, hct⟩ := intermediate_value_Icc hle hc
+    (show c (-T) + 1 ∈ Icc (c (-T)) (c T) from ⟨by linarith, by linarith⟩)
+  have h1 : γ t = γ (-T) := by
+    rw [← hl t ht, ← hl (-T) ⟨le_rfl, hle⟩, hct, AddCircle.coe_add, AddCircle.coe_period,
+      add_zero]
+  rw [hinj ht ⟨le_rfl, hle⟩ h1] at hct
+  linarith
 
 end AddCircle
 

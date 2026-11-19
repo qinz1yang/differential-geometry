@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.Components
 public import DifferentialGeometry.Topology.Manifold.AddCircle.TwoArcLift
+public import DifferentialGeometry.Analysis.Order.Interval
+public import DifferentialGeometry.Analysis.Real.Sign
+public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -136,13 +139,6 @@ def HasArcType (β₁ β₂ : ℝ → AddCircle (1 : ℝ)) (T s : ℝ) : Prop :=
     (∀ t ∈ Icc (-T) T, (b₂ t : AddCircle (1 : ℝ)) = β₂ t) ∧
     (∀ t ∈ Ioo (-T) T, 0 < d₁ * deriv b₁ t) ∧ ∀ t ∈ Ioo (-T) T, 0 < d₂ * deriv b₂ t
 
-theorem exists_sign_of_monotone {b : ℝ → ℝ} {T : ℝ}
-    (h : (∀ t ∈ Ioo (-T) T, 0 < deriv b t) ∨ (∀ t ∈ Ioo (-T) T, deriv b t < 0)) :
-    ∃ d : ℝ, d ^ 2 = 1 ∧ ∀ t ∈ Ioo (-T) T, 0 < d * deriv b t := by
-  rcases h with h | h
-  · exact ⟨1, by norm_num, fun t ht => by rw [one_mul]; exact h t ht⟩
-  · exact ⟨-1, by norm_num, fun t ht => by linarith [h t ht]⟩
-
 theorem exists_hasArcType {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₂ T : ℝ} (hT₂ : 0 ≤ T₂)
     (hT : T₂ < T) (hβ₁ : ∀ t ∈ Ioo (-T) T, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ β₁ t)
     (himm₁ : ∀ t ∈ Ioo (-T) T, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) β₁ t ≠ 0)
@@ -151,8 +147,8 @@ theorem exists_hasArcType {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₂ T : 
     ∃ s : ℝ, s ^ 2 = 1 ∧ HasArcType β₁ β₂ T₂ s := by
   obtain ⟨b₁, hb₁, hb₁c, hl₁, hs₁⟩ := Manifold.AddCircle.exists_lift_of_arc hT₂ hT hβ₁ himm₁
   obtain ⟨b₂, hb₂, hb₂c, hl₂, hs₂⟩ := Manifold.AddCircle.exists_lift_of_arc hT₂ hT hβ₂ himm₂
-  obtain ⟨d₁, hd₁, hp₁⟩ := exists_sign_of_monotone hs₁
-  obtain ⟨d₂, hd₂, hp₂⟩ := exists_sign_of_monotone hs₂
+  obtain ⟨d₁, hd₁, hp₁⟩ := DifferentialGeometry.Analysis.exists_sign_of_deriv_pos_or_neg hs₁
+  obtain ⟨d₂, hd₂, hp₂⟩ := DifferentialGeometry.Analysis.exists_sign_of_deriv_pos_or_neg hs₂
   exact ⟨d₁ * d₂, by rw [mul_pow, hd₁, hd₂, one_mul], b₁, b₂, d₁, d₂, hd₁, hd₂, rfl, hb₁, hb₂,
     hb₁c, hb₂c, hl₁, hl₂, hp₁, hp₂⟩
 
@@ -165,37 +161,6 @@ theorem signDiffeo_coe {d : ℝ} (hd : d ^ 2 = 1) (x : ℝ) :
   rcases sq_eq_one_iff.mp hd with rfl | rfl
   · simp [signDiffeo]
   · rw [signDiffeo, ite_eq_right (by norm_num), Manifold.AddCircle.addCircleNeg_apply, neg_one_mul, AddCircle.coe_neg]
-
-theorem mul_mem_Icc_of_sq {s t T : ℝ} (hs : s ^ 2 = 1) (ht : t ∈ Icc (-T) T) :
-    s * t ∈ Icc (-T) T := by
-  rcases sq_eq_one_iff.mp hs with rfl | rfl
-  · rwa [one_mul]
-  · exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
-
-theorem mul_mem_Ioo_of_sq {s t T : ℝ} (hs : s ^ 2 = 1) (ht : t ∈ Ioo (-T) T) :
-    s * t ∈ Ioo (-T) T := by
-  rcases sq_eq_one_iff.mp hs with rfl | rfl
-  · rwa [one_mul]
-  · exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
-
-theorem sub_lt_one_of_injOn {c : ℝ → ℝ} {γ : ℝ → AddCircle (1 : ℝ)} {T : ℝ}
-    (hc : ContinuousOn c (Icc (-T) T)) (hT : 0 ≤ T)
-    (hl : ∀ t ∈ Icc (-T) T, (c t : AddCircle (1 : ℝ)) = γ t) (hinj : InjOn γ (Icc (-T) T)) :
-    c T - c (-T) < 1 := by
-  by_contra hge
-  push Not at hge
-  have hle : -T ≤ T := by linarith
-  obtain ⟨t, ht, hct⟩ := intermediate_value_Icc hle hc
-    (show c (-T) + 1 ∈ Icc (c (-T)) (c T) from ⟨by linarith, by linarith⟩)
-  have h1 : γ t = γ (-T) := by
-    rw [← hl t ht, ← hl (-T) ⟨le_rfl, hle⟩, hct, AddCircle.coe_add, AddCircle.coe_period,
-      add_zero]
-  rw [hinj ht ⟨le_rfl, hle⟩ h1] at hct
-  linarith
-
-theorem hasDerivAt_of_contDiffOn {b : ℝ → ℝ} {J : Set ℝ} (hJ : IsOpen J)
-    (hb : ContDiffOn ℝ ∞ b J) {t : ℝ} (ht : t ∈ J) : HasDerivAt b (deriv b t) t :=
-  ((hb.contDiffAt (hJ.mem_nhds ht)).differentiableAt (by simp)).hasDerivAt
 
 theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T₂ s : ℝ} (hT₃ : 0 ≤ T₃)
     (hT₃₂ : T₃ < T₂) (hs : s ^ 2 = 1) (h : HasArcType β₁ β₂ T₂ s)
@@ -216,17 +181,17 @@ theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T�
   have hc₁s : ContDiffOn ℝ ∞ c₁ (Ioo (-T₂) T₂) := contDiffOn_const.mul hb₁
   have hr₂s : ContDiffOn ℝ ∞ r₂ (Ioo (-T₂) T₂) :=
     contDiffOn_const.mul (hb₂.comp (contDiff_const.mul contDiff_id).contDiffOn
-      fun t ht => mul_mem_Ioo_of_sq hs ht)
+      fun t ht => DifferentialGeometry.Analysis.mul_mem_Ioo_of_sq_eq_one hs ht)
   have hc₁d : ∀ t ∈ Ioo (-T₂) T₂, 0 < deriv c₁ t := by
     intro t ht
-    have hd := (hasDerivAt_of_contDiffOn isOpen_Ioo hb₁ ht).const_mul d₁
+    have hd := (hasDerivAt_deriv_iff.mpr ((hb₁.contDiffAt (isOpen_Ioo.mem_nhds ht)).differentiableAt (by simp))).const_mul d₁
     rw [hd.deriv]
     exact hp₁ t ht
   have hr₂d : ∀ t ∈ Ioo (-T₂) T₂, 0 < deriv r₂ t := by
     intro t ht
-    have hst := mul_mem_Ioo_of_sq hs ht
+    have hst := DifferentialGeometry.Analysis.mul_mem_Ioo_of_sq_eq_one hs ht
     have h1 : HasDerivAt (fun y => b₂ (s * y)) (deriv b₂ (s * t) * s) t := by
-      have := (hasDerivAt_of_contDiffOn isOpen_Ioo hb₂ hst).comp t
+      have := (hasDerivAt_deriv_iff.mpr ((hb₂.contDiffAt (isOpen_Ioo.mem_nhds hst)).differentiableAt (by simp))).comp t
         ((hasDerivAt_id' t).const_mul s)
       rw [mul_one] at this
       exact this
@@ -241,12 +206,12 @@ theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T�
   have hc₁l : ∀ t ∈ Icc (-T₂) T₂, (c₁ t : AddCircle (1 : ℝ)) = e (β₁ t) := fun t ht => by
     rw [he, ← hl₁ t ht, signDiffeo_coe hd₁]
   have hr₂l : ∀ t ∈ Icc (-T₂) T₂, (r₂ t : AddCircle (1 : ℝ)) = e (β₂ (s * t)) := fun t ht => by
-    rw [he, ← hl₂ _ (mul_mem_Icc_of_sq hs ht), signDiffeo_coe hd₁]
+    rw [he, ← hl₂ _ (DifferentialGeometry.Analysis.mul_mem_Icc_of_sq_eq_one hs ht), signDiffeo_coe hd₁]
   have hc₁c : Continuous c₁ := continuous_const.mul hb₁c
   have hr₂c : Continuous r₂ := continuous_const.mul (hb₂c.comp (continuous_const.mul
     continuous_id))
   have hlen : c₁ T₃ - c₁ (-T₃) < 1 :=
-    sub_lt_one_of_injOn hc₁c.continuousOn hT₃ (fun t ht => hc₁l t (hIcc₃ ht))
+    AddCircle.sub_lt_one_of_injOn_mod_one hc₁c.continuousOn hT₃ (fun t ht => hc₁l t (hIcc₃ ht))
       (fun t ht t' ht' htt => hinj₁ (hIcc₃ ht) (hIcc₃ ht') (e.injective htt))
   have hmono : StrictMonoOn c₁ (Icc (-T₃) T₃) :=
     strictMonoOn_of_deriv_pos (convex_Icc _ _) hc₁c.continuousOn fun t ht => by
@@ -262,7 +227,7 @@ theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T�
       exact ⟨n, by simp⟩
     have h1 : e (β₂ (s * t)) = e (β₁ t') := by
       rw [← hr₂l t (hIcc₃ ht), ← hc₁l t' (hIcc₃ ht'), hn, AddCircle.coe_add, hn0, add_zero]
-    exact hdisj _ (mul_mem_Icc_of_sq hs (hIcc₃ ht)) t' (hIcc₃ ht') (e.injective h1)
+    exact hdisj _ (DifferentialGeometry.Analysis.mul_mem_Icc_of_sq_eq_one hs (hIcc₃ ht)) t' (hIcc₃ ht') (e.injective h1)
   have hn0 : ∀ m : ℤ, ((m : ℝ) : AddCircle (1 : ℝ)) = 0 := fun m => by
     rw [AddCircle.coe_eq_zero_iff]
     exact ⟨m, by simp⟩
@@ -304,7 +269,7 @@ theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T�
   have hg₂d : ∀ u ∈ Ioo (L - T₂) (L + T₂), 0 < deriv g₂ u := by
     intro u hu
     have hm : u - L ∈ Ioo (-T₂) T₂ := ⟨by linarith [hu.1], by linarith [hu.2]⟩
-    have h1 := ((hasDerivAt_of_contDiffOn isOpen_Ioo hr₂s hm).add_const (n : ℝ)).comp u
+    have h1 := ((hasDerivAt_deriv_iff.mpr ((hr₂s.contDiffAt (isOpen_Ioo.mem_nhds hm)).differentiableAt (by simp))).add_const (n : ℝ)).comp u
       ((hasDerivAt_id' u).sub_const L)
     rw [mul_one] at h1
     have h2 : deriv g₂ u = deriv r₂ (u - L) := h1.deriv
@@ -324,7 +289,7 @@ theorem exists_concat_lift {β₁ β₂ : ℝ → AddCircle (1 : ℝ)} {T₃ T�
     linarith [(hR T₃ hM₃).2]
   · rw [hG1 ht]
     exact hc₁l t (hIcc₃ ht)
-  · have hst := mul_mem_Icc_of_sq hs ht
+  · have hst := DifferentialGeometry.Analysis.mul_mem_Icc_of_sq_eq_one hs ht
     rw [hG2 ⟨by linarith [hst.1], by linarith [hst.2]⟩]
     change ((r₂ (L + s * t - L) + n : ℝ) : AddCircle (1 : ℝ)) = _
     rw [AddCircle.coe_add, hn0, add_zero, show L + s * t - L = s * t by ring,
@@ -360,7 +325,7 @@ theorem exists_addCircle_diffeo_twoArc {β₁ β₂ β'₁ β'₂ : ℝ → AddC
     (fun u hu => hGd' u (hJ' hu)) hGlen hGlen'
   refine ⟨e.trans (k₀.trans e'.symm), fun t ht => ?_⟩
   have ht₃ : t ∈ Icc (-T₃) T₃ := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have hst := mul_mem_Icc_of_sq hs ht₃
+  have hst := DifferentialGeometry.Analysis.mul_mem_Icc_of_sq_eq_one hs ht₃
   constructor
   · change e'.symm (k₀ (e (β₁ t))) = β'₁ t
     rw [← hG1 t ht₃, hk₀ t ⟨by linarith [ht.1], by linarith [ht.2]⟩, hG1' t ht₃,

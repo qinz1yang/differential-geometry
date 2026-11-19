@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 
 @[expose] public section
 
@@ -166,18 +168,6 @@ theorem norm_ofReal_mul_exp_sphInj {ρ : ℝ} (hρ : 0 ≤ ρ) (φ : ℝ) :
     ‖(ρ : ℂ) * exp ((φ : ℂ) * I)‖ = ρ := by
   rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg hρ]
-
-theorem im_exp_conj_ofReal_mul_exp_sphInj (θ ρ φ : ℝ) :
-    (exp ((θ : ℂ) * I) * conj ((ρ : ℂ) * exp ((φ : ℂ) * I))).im = ρ * Real.sin (θ - φ) := by
-  rw [CompactShape.im_exp_mul_conj_sph, re_ofReal_mul, im_ofReal_mul, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, Real.sin_sub]
-  ring
-
-theorem sin_nonneg_sphInj {θ φ : ℝ} (h0 : 0 ≤ φ) (h1 : φ ≤ θ) (hθ : θ ≤ Real.pi / 2) :
-    0 ≤ Real.sin φ ∧ 0 ≤ Real.sin (θ - φ) := by
-  have hpi := Real.pi_pos
-  exact ⟨Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith),
-    Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)⟩
 
 namespace CompactShape
 
@@ -386,7 +376,7 @@ theorem sphInjArcOne_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
     0 ≤ σ.wallSide 1 (σ.sphInjArcOne ρ φ) ∧ 0 ≤ σ.wallSide 2 (σ.sphInjArcOne ρ φ) := by
   have hr := rotOne_sphInjArcOne hs hρ0 hρ1 φ
   have hv1 := one_add_sphInjArcOne_ne hs hρ0 hρ1 φ
-  obtain ⟨s1, s2⟩ := sin_nonneg_sphInj hφ0 hφ1 σ.θ₁_le
+  obtain ⟨s1, s2⟩ := Real.sin_nonneg_and_sin_sub_nonneg hφ0 hφ1 σ.θ₁_le
   constructor
   · have e := wallSide_one_eq_rotOne_sph hs (σ.sphInjArcOne ρ φ)
     rw [hr, HypFold.hyp_im_polar] at e
@@ -396,7 +386,7 @@ theorem sphInjArcOne_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
     · rw [wallSide_two_eq_sph hs, h2, Complex.normSq_zero, mul_zero]
     · have h2' : 1 + conj σ.vertexTwo * σ.sphInjArcOne ρ φ ≠ 0 := by rwa [conj_vertexTwo_sph]
       have e := wallSide_two_eq_rotOne_sph hs hv1 h2'
-      rw [hr, im_exp_conj_ofReal_mul_exp_sphInj] at e
+      rw [hr, Complex.im_exp_mul_conj_ofReal_mul_exp] at e
       have ht : 0 < 1 + σ.sphTOneTwo ^ 2 := by positivity
       have hY : 0 ≤ (σ.rotTwo (σ.sphInjArcOne ρ φ)).im := by
         have h3 := mul_nonneg (mul_nonneg hρ0 s2)
@@ -410,10 +400,10 @@ theorem sphInjArcTwo_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
     (hφ1 : φ ≤ σ.θ₂) :
     0 ≤ σ.wallSide 0 (σ.sphInjArcTwo ρ φ) ∧ 0 ≤ σ.wallSide 2 (σ.sphInjArcTwo ρ φ) := by
   have hr := rotTwo_sphInjArcTwo hs hρ0 hρ1 φ
-  obtain ⟨s1, s2⟩ := sin_nonneg_sphInj hφ0 hφ1 σ.θ₂_le
+  obtain ⟨s1, s2⟩ := Real.sin_nonneg_and_sin_sub_nonneg hφ0 hφ1 σ.θ₂_le
   constructor
   · have e := wallSide_zero_eq_rotTwo_sph hs (σ.sphInjArcTwo ρ φ)
-    rw [hr, im_exp_conj_ofReal_mul_exp_sphInj] at e
+    rw [hr, Complex.im_exp_mul_conj_ofReal_mul_exp] at e
     exact nonneg_of_mul_nonneg_left
       (e.symm ▸ mul_nonneg (mul_nonneg hρ0 s2) (Complex.normSq_nonneg _)) (by positivity)
   · rw [wallSide_two_eq_sph hs, hr, HypFold.hyp_im_polar]
@@ -984,36 +974,13 @@ end Spherical
 
 end CompactShape
 
-theorem eq_of_norm_sphMoeb_sphInj {t : ℝ} (ht : 0 < t) {ζ ξ : ℂ} (h1 : 0 < 1 + t * ζ.re)
-    (h2 : 0 < 1 + t * ξ.re) (hn : ‖ξ‖ = ‖ζ‖) (hm : ‖sphMoeb t ξ‖ = ‖sphMoeb t ζ‖)
-    (hy : 0 ≤ ζ.im) (hy' : 0 ≤ ξ.im) : ξ = ζ := by
-  have e1 := sq_norm_sphMoeb_real t ζ h1
-  have e2 := sq_norm_sphMoeb_real t ξ h2
-  rw [hm] at e2
-  have q1 := _root_.DifferentialGeometry.Geometry.sq_norm_complex ζ
-  have q2 := _root_.DifferentialGeometry.Geometry.sq_norm_complex ξ
-  rw [hn] at q2
-  have key : (ξ.re - ζ.re) * (2 * t * (‖sphMoeb t ζ‖ ^ 2 + 1)) = 0 := by
-    linear_combination e2 - e1 + (1 - ‖sphMoeb t ζ‖ ^ 2 * t ^ 2) * (q1 - q2)
-  have hpos : 0 < 2 * t * (‖sphMoeb t ζ‖ ^ 2 + 1) := by positivity
-  have hX : ξ.re = ζ.re := by
-    rcases mul_eq_zero.1 key with h | h
-    · linarith
-    · linarith
-  have hY : ξ.im = ζ.im := by
-    have hsq : ξ.im ^ 2 = ζ.im ^ 2 := by
-      rw [hX] at q2
-      linarith
-    exact (pow_left_inj₀ hy' hy two_ne_zero).1 hsq
-  exact Complex.ext hX hY
-
 theorem mem_sphPairDom_sphInj {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) {ζ : ℂ} (hX : 0 ≤ ζ.re)
     (hY : ζ.im ≠ 0) (hn : ‖ζ‖ ≤ 1) : ζ ∈ sphPairDom t := by
   have h0 : ζ ≠ 0 := fun h => hY (by rw [h, zero_im])
   have hne : ζ ≠ (t : ℂ) := fun h => hY (by rw [h, ofReal_im])
   obtain ⟨c1, c2, c3, c4⟩ := pair_conditions_sph ht ht1 hX h0 hne (fun h => absurd h hY)
   refine ⟨c1, c2, c3, c4, by linarith, ?_⟩
-  have := CompactShape.norm_sphMoeb_le_one (a := (t : ℂ))
+  have := Complex.norm_sphMoeb_le_one (a := (t : ℂ))
     (by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht]; exact ht1) hn
     (by rw [Complex.conj_ofReal, re_ofReal_mul]; positivity)
   linarith
@@ -1069,7 +1036,7 @@ theorem injOn_sphRegionLens : InjOn σ.sphPreFold σ.sphRegionLens := by
   have ht := tOneTwo_pos_sph hs
   have x := re_rotTwo_nonneg_sph hs hT
   have x' := re_rotTwo_nonneg_sph hs hT'
-  have hR : σ.rotTwo w = σ.rotTwo z := eq_of_norm_sphMoeb_sphInj ht (by positivity)
+  have hR : σ.rotTwo w = σ.rotTwo z := Complex.eq_of_norm_eq_of_norm_sphMoeb_ofReal_eq ht (by positivity)
     (by positivity) d2 (by rw [← m', ← m, d1]) (sector_two_sph hs hT).1 (sector_two_sph hs hT').1
   exact (rotTwo_inj_sphInj hs hv2' hv2 hR).symm
 
@@ -1265,7 +1232,7 @@ theorem sphArcThree_facts_sphInj {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ
     rw [HypFold.hyp_im_polar]
     exact mul_pos hr0 (Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith))
   · change 0 < (exp ((σ.θ₃ : ℂ) * I) * conj ((r : ℂ) * exp ((φ : ℂ) * I))).im
-    rw [im_exp_conj_ofReal_mul_exp_sphInj]
+    rw [Complex.im_exp_mul_conj_ofReal_mul_exp]
     exact mul_pos hr0 (Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith))
 
 theorem sphAngleThree_lt_sphInj {r ψ ψ' : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (h0 : 0 ≤ ψ)

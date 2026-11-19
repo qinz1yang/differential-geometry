@@ -3391,6 +3391,7 @@ public import DifferentialGeometry.Analysis.Order.FirstExit
 public import DifferentialGeometry.Analysis.Order.FirstExitWindow
 public import DifferentialGeometry.Analysis.Order.FirstFailure
 public import DifferentialGeometry.Analysis.Order.GeometricBands
+public import DifferentialGeometry.Analysis.Order.Interval
 public import DifferentialGeometry.Analysis.Order.Intervals
 public import DifferentialGeometry.Analysis.Order.MinimalBad
 public import DifferentialGeometry.Analysis.Order.MinimalBadSelection
@@ -4310,6 +4311,7 @@ public import DifferentialGeometry.Analysis.Real.Periodic
 public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
 public import DifferentialGeometry.Analysis.Real.Reciprocal
+public import DifferentialGeometry.Analysis.Real.Sign
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Analysis.Real.SqrtDifference
 public import DifferentialGeometry.Analysis.Real.SqrtPow

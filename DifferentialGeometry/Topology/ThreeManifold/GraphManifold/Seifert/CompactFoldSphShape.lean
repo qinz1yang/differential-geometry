@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Spherical.TriangleArithmetic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
@@ -56,38 +57,8 @@ theorem one_add_conj_mul_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
   rw [mul_div_assoc', add_div' _ _ _ h]
   ring_nf
 
-theorem norm_sphMoeb_comp {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a * b ≠ 0)
-    (h3 : 1 + conj b * z ≠ 0) :
-    ‖sphMoeb (sphMoeb a b) (sphMoeb a z)‖ = ‖sphMoeb b z‖ := by
-  rw [Complex.sphMoeb_comp h1 h2 h3, norm_mul]
-  have e : conj (a * conj b) = conj a * b := by simp
-  rw [← e, DifferentialGeometry.Analysis.Complex.norm_one_add_div_one_add_conj (by rw [e]; exact h2), mul_one]
-
-theorem sphMoeb_mul_unit {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
-    sphMoeb (u * c) (u * w) = u * sphMoeb c w := by
-  unfold sphMoeb
-  rw [map_mul]
-  have e : 1 + conj u * conj c * (u * w) = 1 + conj c * w := by
-    linear_combination (conj c * w) * hu
-  rw [e]
-  ring
-
-theorem norm_sphMoeb_mul_unit {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
-    ‖sphMoeb (u * c) (u * w)‖ = ‖sphMoeb c w‖ := by
-  rw [sphMoeb_mul_unit hu, norm_mul, Complex.norm_eq_one_of_conj_mul_self hu, one_mul]
-
 theorem sphMoeb_conj (c w : ℂ) : sphMoeb (conj c) (conj w) = conj (sphMoeb c w) := by
   simp [sphMoeb, map_div₀]
-
-theorem conj_exp_mul_exp_sph (θ : ℝ) : conj (exp ((θ : ℂ) * I)) * exp ((θ : ℂ) * I) = 1 := by
-  rw [← Complex.exp_conj, ← Complex.exp_add, map_mul, Complex.conj_ofReal, Complex.conj_I]
-  ring_nf
-  exact Complex.exp_zero
-
-theorem conj_neg_exp_mul_sph (θ : ℝ) :
-    conj (-exp ((θ : ℂ) * I)) * -exp ((θ : ℂ) * I) = 1 := by
-  rw [map_neg, neg_mul_neg]
-  exact conj_exp_mul_exp_sph θ
 
 namespace CompactShape
 
@@ -763,11 +734,11 @@ theorem rotOne_eq_rotTwo_sph {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
   have hv : 1 + conj σ.vertexTwo * σ.vertexOne ≠ 0 := by
     rw [conj_vertexTwo_sph]
     exact one_add_vertexTwo_mul_vertexOne_ne_sph hs
-  have hu : conj (-exp ((σ.θ₂ : ℂ) * I)) * -exp ((σ.θ₂ : ℂ) * I) = 1 := conj_neg_exp_mul_sph σ.θ₂
+  have hu : conj (-exp ((σ.θ₂ : ℂ) * I)) * -exp ((σ.θ₂ : ℂ) * I) = 1 := Complex.conj_neg_exp_ofReal_mul_I_mul_neg_exp σ.θ₂
   have e1 : sphMoeb σ.sphTOneTwo (σ.rotTwo z) = -exp ((σ.θ₂ : ℂ) * I) *
       (sphMoeb σ.vertexOne z * ((1 + σ.vertexTwo * conj σ.vertexOne) /
         (1 + σ.vertexTwo * σ.vertexOne))) := by
-    rw [← rotTwo_vertexOne_sph hs, rotTwo_eq_mul_sph hs, rotTwo_eq_mul_sph hs, sphMoeb_mul_unit hu,
+    rw [← rotTwo_vertexOne_sph hs, rotTwo_eq_mul_sph hs, rotTwo_eq_mul_sph hs, Complex.sphMoeb_unit_mul hu,
       Complex.sphMoeb_comp h2 hv h1, conj_vertexTwo_sph]
   have hex := excess_identity_sph hs
   have hne := one_add_vertexTwo_mul_vertexOne_ne_sph hs

@@ -11,6 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -278,5 +279,106 @@ theorem exists_norm_sub_lt_of_norm_sphMoeb_lt {a : ℂ} {ε : ℝ} (hε : 0 < ε
       _ = ‖sphMoeb a z‖ * ‖1 + conj a * z‖ := norm_mul _ _
       _ ≤ _ := mul_le_mul_of_nonneg_left h3 hm0
   nlinarith [mul_le_mul_of_nonneg_right hmA hr0]
+
+theorem normSq_one_add_ofReal_mul (t : ℝ) (ζ : ℂ) :
+    Complex.normSq (1 + t * ζ) = (1 + t * ζ.re) ^ 2 + t ^ 2 * ζ.im ^ 2 := by
+  rw [Complex.normSq_apply]
+  simp only [add_re, add_im, one_re, one_im, mul_re, mul_im, ofReal_re, ofReal_im, zero_mul,
+    sub_zero, add_zero, zero_add]
+  ring
+
+theorem sq_norm_sphMoeb_ofReal (t : ℝ) (ζ : ℂ) (h : 0 < 1 + t * ζ.re) :
+    ‖sphMoeb t ζ‖ ^ 2 * ((1 + t * ζ.re) ^ 2 + t ^ 2 * ζ.im ^ 2) =
+      (ζ.re - t) ^ 2 + ζ.im ^ 2 := by
+  have hD : 0 < (1 + t * ζ.re) ^ 2 + t ^ 2 * ζ.im ^ 2 := by positivity
+  rw [sphMoeb, Complex.conj_ofReal, norm_div, div_pow, Complex.sq_norm, Complex.sq_norm,
+    normSq_one_add_ofReal_mul, div_mul_cancel₀ _ hD.ne', Complex.normSq_apply]
+  simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
+  ring
+
+theorem sphMoeb_ofReal (t x : ℝ) : sphMoeb t x = (((x - t) / (1 + t * x) : ℝ) : ℂ) := by
+  rw [sphMoeb, Complex.conj_ofReal]
+  push_cast
+  ring
+
+theorem eq_of_norm_eq_of_norm_sphMoeb_ofReal_eq {t : ℝ} (ht : 0 < t) {ζ ξ : ℂ}
+    (h1 : 0 < 1 + t * ζ.re) (h2 : 0 < 1 + t * ξ.re) (hn : ‖ξ‖ = ‖ζ‖)
+    (hm : ‖sphMoeb t ξ‖ = ‖sphMoeb t ζ‖) (hy : 0 ≤ ζ.im) (hy' : 0 ≤ ξ.im) : ξ = ζ := by
+  have e1 := sq_norm_sphMoeb_ofReal t ζ h1
+  have e2 := sq_norm_sphMoeb_ofReal t ξ h2
+  rw [hm] at e2
+  have sq (w : ℂ) : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    ring
+  have q1 := sq ζ
+  have q2 := sq ξ
+  rw [hn] at q2
+  have key : (ξ.re - ζ.re) * (2 * t * (‖sphMoeb t ζ‖ ^ 2 + 1)) = 0 := by
+    linear_combination e2 - e1 + (1 - ‖sphMoeb t ζ‖ ^ 2 * t ^ 2) * (q1 - q2)
+  have hpos : 0 < 2 * t * (‖sphMoeb t ζ‖ ^ 2 + 1) := by positivity
+  have hX : ξ.re = ζ.re := by
+    rcases mul_eq_zero.1 key with h | h
+    · linarith
+    · linarith
+  have hY : ξ.im = ζ.im := by
+    have hsq : ξ.im ^ 2 = ζ.im ^ 2 := by
+      rw [hX] at q2
+      linarith
+    exact (pow_left_inj₀ hy' hy two_ne_zero).1 hsq
+  exact Complex.ext hX hY
+
+theorem norm_sphMoeb_comp {a b z : ℂ} (h1 : 1 + conj a * z ≠ 0) (h2 : 1 + conj a * b ≠ 0)
+    (h3 : 1 + conj b * z ≠ 0) :
+    ‖sphMoeb (sphMoeb a b) (sphMoeb a z)‖ = ‖sphMoeb b z‖ := by
+  rw [Complex.sphMoeb_comp h1 h2 h3, norm_mul]
+  have e : conj (a * conj b) = conj a * b := by simp
+  rw [← e, DifferentialGeometry.Analysis.Complex.norm_one_add_div_one_add_conj (by rw [e]; exact h2), mul_one]
+
+theorem sphMoeb_unit_mul {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
+    sphMoeb (u * c) (u * w) = u * sphMoeb c w := by
+  unfold sphMoeb
+  rw [map_mul]
+  have e : 1 + conj u * conj c * (u * w) = 1 + conj c * w := by
+    linear_combination (conj c * w) * hu
+  rw [e]
+  ring
+
+theorem norm_sphMoeb_unit_mul {u : ℂ} (hu : conj u * u = 1) (c w : ℂ) :
+    ‖sphMoeb (u * c) (u * w)‖ = ‖sphMoeb c w‖ := by
+  rw [sphMoeb_unit_mul hu, norm_mul, Complex.norm_eq_one_of_conj_mul_self hu, one_mul]
+
+theorem norm_sphMoeb_le_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ ≤ 1)
+    (hre : 0 ≤ (conj a * z).re) : ‖sphMoeb a z‖ ≤ 1 := by
+  have hd : 0 < (1 + conj a * z).re := by
+    simp only [add_re, one_re]
+    linarith
+  have hne : 1 + conj a * z ≠ 0 := by
+    intro h
+    rw [h, zero_re] at hd
+    exact lt_irrefl _ hd
+  rw [sphMoeb, norm_div, div_le_one (norm_pos_iff.2 hne)]
+  have key : ‖z - a‖ ^ 2 ≤ ‖1 + conj a * z‖ ^ 2 := by
+    rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
+    have h1 : (z - a).re = z.re - a.re := sub_re z a
+    have h2 : (z - a).im = z.im - a.im := sub_im z a
+    have h3 : (1 + conj a * z).re = 1 + (a.re * z.re + a.im * z.im) := by
+      simp [mul_re]
+    have h4 : (1 + conj a * z).im = a.re * z.im - a.im * z.re := by
+      simp [mul_im]
+      ring
+    have h5 : (conj a * z).re = a.re * z.re + a.im * z.im := by
+      simp [mul_re]
+    rw [h1, h2, h3, h4]
+    rw [h5] at hre
+    have ha' : a.re ^ 2 + a.im ^ 2 ≤ 1 := by
+      have hsq := Complex.sq_norm a
+      rw [Complex.normSq_apply] at hsq
+      nlinarith [norm_nonneg a]
+    have hz' : z.re ^ 2 + z.im ^ 2 ≤ 1 := by
+      have hsq := Complex.sq_norm z
+      rw [Complex.normSq_apply] at hsq
+      nlinarith [norm_nonneg z]
+    nlinarith [mul_nonneg (sub_nonneg.2 ha') (sub_nonneg.2 hz')]
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 key
 
 end Complex

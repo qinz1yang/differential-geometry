@@ -97,4 +97,34 @@ theorem hasDerivAt_im_mul_rot (c φ : ℂ) :
   simp [mul_im, I_re, I_im, mul_re]
   ring
 
+theorem conj_exp_ofReal_mul_I_mul_exp (θ : ℝ) :
+    conj (exp ((θ : ℂ) * I)) * exp ((θ : ℂ) * I) = 1 := by
+  rw [← Complex.exp_conj, ← Complex.exp_add, map_mul, Complex.conj_ofReal, Complex.conj_I]
+  ring_nf
+  exact Complex.exp_zero
+
+theorem conj_neg_exp_ofReal_mul_I_mul_neg_exp (θ : ℝ) :
+    conj (-exp ((θ : ℂ) * I)) * -exp ((θ : ℂ) * I) = 1 := by
+  rw [map_neg, neg_mul_neg]
+  exact conj_exp_ofReal_mul_I_mul_exp θ
+
+theorem im_exp_neg_ofReal_mul_I_mul (θ : ℝ) (ρ : ℂ) :
+    (exp (-((θ : ℂ) * I)) * ρ).im = -(exp ((θ : ℂ) * I) * conj ρ).im := by
+  have h : exp ((θ : ℂ) * I) = conj (exp (-((θ : ℂ) * I))) := by
+    rw [← Complex.exp_conj]
+    congr 1
+    simp
+  rw [h, ← map_mul, Complex.conj_im, neg_neg]
+
+theorem im_exp_mul_conj_ofReal_mul_exp (θ ρ φ : ℝ) :
+    (exp ((θ : ℂ) * I) * conj ((ρ : ℂ) * exp ((φ : ℂ) * I))).im = ρ * Real.sin (θ - φ) := by
+  have h (w : ℂ) : (exp ((θ : ℂ) * I) * conj w).im =
+      Real.sin θ * w.re - Real.cos θ * w.im := by
+    rw [Complex.mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
+      Complex.conj_re, Complex.conj_im]
+    ring
+  rw [h, re_ofReal_mul, im_ofReal_mul, Complex.exp_ofReal_mul_I_re,
+    Complex.exp_ofReal_mul_I_im, Real.sin_sub]
+  ring
+
 end Complex

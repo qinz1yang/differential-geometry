@@ -90,6 +90,13 @@ theorem tan_add_tan_of_add_eq_arctan {x y t : ℝ} (hx0 : 0 < x) (hx : x < Real.
   rw [div_eq_iff (by linarith)] at e'
   exact e'
 
+theorem sin_nonneg_and_sin_sub_nonneg {θ φ : ℝ} (h0 : 0 ≤ φ) (h1 : φ ≤ θ)
+    (hθ : θ ≤ Real.pi / 2) :
+    0 ≤ Real.sin φ ∧ 0 ≤ Real.sin (θ - φ) := by
+  have hpi := Real.pi_pos
+  exact ⟨Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith),
+    Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)⟩
+
 end Real
 
 end

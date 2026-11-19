@@ -56,13 +56,13 @@ theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h
     contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
   have hm := contDiffAt_norm_sphMoeb_ofReal h2 hne
   have hN : (fun w : ℂ => Complex.normSq (1 + t * w)) =
-      fun w : ℂ => (1 + t * w.re) ^ 2 + t ^ 2 * w.im ^ 2 := funext (normSq_one_add_real_sph t)
+      fun w : ℂ => (1 + t * w.re) ^ 2 + t ^ 2 * w.im ^ 2 := funext (Complex.normSq_one_add_ofReal_mul t)
   have hNs : ContDiffAt ℝ ∞ (fun w : ℂ => Complex.normSq (1 + t * w)) ζ := by
     rw [hN]
     exact ((contDiffAt_const.add (contDiffAt_const.mul hr)).pow 2).add
       (contDiffAt_const.mul (hi.pow 2))
   have hNpos : 0 < Complex.normSq (1 + t * ζ) := by
-    rw [normSq_one_add_real_sph]
+    rw [Complex.normSq_one_add_ofReal_mul]
     positivity
   exact ((contDiffAt_const.add (contDiffAt_const.mul hm)).div (hn.add hr) h1.ne').add
     ((contDiffAt_const.mul ((contDiffAt_const.add (contDiffAt_const.mul hr)).sub
@@ -101,7 +101,7 @@ theorem pairNum_conj_sph (t : ℝ) (ζ : ℂ) : sphPairNum t (conj ζ) = sphPair
 theorem pairQ_conj_sph (t : ℝ) (ζ : ℂ) : sphPairQ t (conj ζ) = sphPairQ t ζ := by
   rw [sphPairQ, sphPairQ, Complex.norm_sphMoeb_ofReal_conj, Complex.conj_re, Complex.norm_conj,
       pairNum_conj_sph,
-    normSq_one_add_real_sph, normSq_one_add_real_sph, Complex.conj_re, Complex.conj_im]
+    Complex.normSq_one_add_ofReal_mul, Complex.normSq_one_add_ofReal_mul, Complex.conj_re, Complex.conj_im]
   ring
 
 theorem pairCof_conj_sph (t a b : ℝ) (ζ : ℂ) : sphPairCof t a b (conj ζ) = sphPairCof t a b ζ := by

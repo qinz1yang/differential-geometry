@@ -109,7 +109,7 @@ theorem sphMoeb_vertexOne_refl_one (z : ℂ) :
     sphMoeb σ.vertexOne (σ.refl 1 z) =
       exp (2 * (σ.θ₃ : ℂ) * I) * conj (sphMoeb σ.vertexOne z) := by
   conv_lhs => rw [vertexOne_eq_exp_two_mul_conj_sph, refl_one_apply_sph]
-  rw [sphMoeb_mul_unit (conj_exp_two_mul_ofReal_mul_I_mul_self σ.θ₃), sphMoeb_conj]
+  rw [Complex.sphMoeb_unit_mul (conj_exp_two_mul_ofReal_mul_I_mul_self σ.θ₃), sphMoeb_conj]
 
 theorem norm_sphMoeb_vertexTwo_refl_zero (z : ℂ) :
     ‖sphMoeb σ.vertexTwo (σ.refl 0 z)‖ = ‖sphMoeb σ.vertexTwo z‖ := by
@@ -120,34 +120,6 @@ theorem norm_sphMoeb_vertexOne_refl_one (z : ℂ) :
   rw [sphMoeb_vertexOne_refl_one, norm_mul, exp_two_mul_eq_sph, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I,
     Complex.norm_conj]
   ring
-
-theorem norm_sphMoeb_le_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ ≤ 1)
-    (hre : 0 ≤ (conj a * z).re) : ‖sphMoeb a z‖ ≤ 1 := by
-  have hd : 0 < (1 + conj a * z).re := by
-    simp only [add_re, one_re]
-    linarith
-  have hne : 1 + conj a * z ≠ 0 := by
-    intro h
-    rw [h, zero_re] at hd
-    exact lt_irrefl _ hd
-  rw [sphMoeb, norm_div, div_le_one (norm_pos_iff.2 hne)]
-  have key : ‖z - a‖ ^ 2 ≤ ‖1 + conj a * z‖ ^ 2 := by
-    rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
-    have h1 : (z - a).re = z.re - a.re := sub_re z a
-    have h2 : (z - a).im = z.im - a.im := sub_im z a
-    have h3 : (1 + conj a * z).re = 1 + (a.re * z.re + a.im * z.im) := by
-      simp [mul_re]
-    have h4 : (1 + conj a * z).im = a.re * z.im - a.im * z.re := by
-      simp [mul_im]
-      ring
-    have h5 : (conj a * z).re = a.re * z.re + a.im * z.im := by
-      simp [mul_re]
-    rw [h1, h2, h3, h4]
-    rw [h5] at hre
-    have ha' : a.re ^ 2 + a.im ^ 2 ≤ 1 := by rw [← _root_.DifferentialGeometry.Geometry.sq_norm_complex]; nlinarith [norm_nonneg a]
-    have hz' : z.re ^ 2 + z.im ^ 2 ≤ 1 := by rw [← _root_.DifferentialGeometry.Geometry.sq_norm_complex]; nlinarith [norm_nonneg z]
-    nlinarith [mul_nonneg (sub_nonneg.2 ha') (sub_nonneg.2 hz')]
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 key
 
 theorem conj_vertexOne_mul_re_sph (z : ℂ) : (conj σ.vertexOne * z).re =
     σ.sideTanOne * (Real.cos σ.θ₃ * z.re + Real.sin σ.θ₃ * z.im) := by
@@ -380,12 +352,12 @@ theorem norm_rotOne_sph (z : ℂ) : ‖σ.rotOne z‖ = ‖sphMoeb σ.vertexOne 
 
 theorem norm_rotTwo_le_one_sph {z : ℂ} (hz : z ∈ σ.triangle) : ‖σ.rotTwo z‖ ≤ 1 := by
   rw [norm_rotTwo_sph hs]
-  exact norm_sphMoeb_le_one ((norm_vertexTwo_sph hs).trans_le (tTwoThree_le_one_sph hs))
+  exact Complex.norm_sphMoeb_le_one ((norm_vertexTwo_sph hs).trans_le (tTwoThree_le_one_sph hs))
     (norm_le_one_of_mem_sph hs hz) (vertexTwo_mul_re_nonneg_sph hs hz)
 
 theorem norm_rotOne_le_one_sph {z : ℂ} (hz : z ∈ σ.triangle) : ‖σ.rotOne z‖ ≤ 1 := by
   rw [norm_rotOne_sph hs]
-  exact norm_sphMoeb_le_one ((norm_vertexOne_sph hs).trans_le (tOneThree_le_one_sph hs))
+  exact Complex.norm_sphMoeb_le_one ((norm_vertexOne_sph hs).trans_le (tOneThree_le_one_sph hs))
     (norm_le_one_of_mem_sph hs hz) (conj_vertexOne_mul_re_nonneg_sph hs hz)
 
 theorem wallSide_zero_eq_rotTwo_sph (z : ℂ) : σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) =
@@ -401,12 +373,12 @@ theorem wallSide_zero_eq_rotTwo_sph (z : ℂ) : σ.wallSide 0 z * (1 + σ.sideTa
 theorem wallSide_one_eq_rotOne_sph (z : ℂ) : σ.wallSide 1 z * (1 + σ.sideTanOne ^ 2) =
     (σ.rotOne z).im * Complex.normSq (1 + conj σ.vertexOne * z) := by
   set w := exp (-((σ.θ₃ : ℂ) * I)) * z with hw
-  have hu : conj (exp ((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := conj_exp_mul_exp_sph σ.θ₃
+  have hu : conj (exp ((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := Complex.conj_exp_ofReal_mul_I_mul_exp σ.θ₃
   have hz : z = exp ((σ.θ₃ : ℂ) * I) * w := by
     rw [hw, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have e1 : σ.rotOne z = -sphMoeb σ.sideTanOne w := by
     rw [rotOne_eq_mul_sph hs, σ.vertexOne_eq_ray]
-    conv_lhs => rw [hz, mul_comm (σ.sideTanOne : ℂ), sphMoeb_mul_unit hu]
+    conv_lhs => rw [hz, mul_comm (σ.sideTanOne : ℂ), Complex.sphMoeb_unit_mul hu]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
     linear_combination (-sphMoeb (σ.sideTanOne : ℂ) w) * this
   have e2 : conj σ.vertexOne * z = σ.sideTanOne * w := by
@@ -631,9 +603,9 @@ theorem norm_sphMoeb_vertexOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
       rw [map_add, map_one, map_mul, Complex.conj_conj, map_zero] at this
       exact this
     exact h1 ((hA z hz1).1 h'')
-  rw [← norm_sphMoeb_comp hr1 hv h1', ← norm_sphMoeb_comp hz1 hv h1, hω, ← ha_def]
+  rw [← Complex.norm_sphMoeb_comp hr1 hv h1', ← Complex.norm_sphMoeb_comp hz1 hv h1, hω, ← ha_def]
   conv_lhs => rw [ha]
-  rw [norm_sphMoeb_mul_unit hu, sphMoeb_conj, Complex.norm_conj]
+  rw [Complex.norm_sphMoeb_unit_mul hu, sphMoeb_conj, Complex.norm_conj]
 
 end Spherical
 

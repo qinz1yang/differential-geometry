@@ -101,7 +101,7 @@ theorem goodZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSid
     · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₂_nonneg (CompactShape.re_rotTwo_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₂_pos.le (CompactShape.sector_two_sph K.hσ hz).1)
-    · rw [CompactShape.im_exp_neg_mul_eq]
+    · rw [Complex.im_exp_neg_ofReal_mul_I_mul]
       have e := CompactShape.wallSide_zero_eq_rotTwo_sph K.hσ z
       have hp := normSq_vertexTwo_pos K hre.2
       rw [hw, zero_mul] at e
@@ -128,7 +128,7 @@ theorem goodOne_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₃_nonneg (CompactShape.re_nonneg_of_mem_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₃_pos.le (CompactShape.im_nonneg_of_mem_sph K.hσ hz))
-    · rw [CompactShape.im_exp_neg_mul_eq]
+    · rw [Complex.im_exp_neg_ofReal_mul_I_mul]
       change -K.σ.wallSide 1 z = 0
       rw [hw, neg_zero]
 
@@ -162,7 +162,7 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
     · rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
       exact add_nonneg (mul_nonneg K.σ.cos_θ₁_nonneg (CompactShape.re_rotOne_nonneg_sph K.hσ hz))
         (mul_nonneg K.σ.sin_θ₁_pos.le (CompactShape.sector_one_sph K.hσ hz).1)
-    · rw [CompactShape.im_exp_neg_mul_eq]
+    · rw [Complex.im_exp_neg_ofReal_mul_I_mul]
       have e := CompactShape.wallSide_two_eq_rotOne_sph K.hσ (Complex.ne_zero_of_re_pos hre.1)
         (Complex.ne_zero_of_re_pos hre.2)
       have hp : 0 < normSq (1 + (K.σ.sphTOneTwo : ℂ) * K.σ.rotTwo z) :=
@@ -181,7 +181,7 @@ theorem conj_discA_mul {z : ℂ} :
     conj (discA K.σ.sideTanTwo K.σ.vertexOne) * discA K.σ.sideTanTwo z =
       (K.σ.sphTOneTwo : ℂ) * K.σ.rotTwo z := by
   rw [discA_eq, discA_eq]
-  have hE := conj_exp_mul_exp_sph K.σ.θ₂
+  have hE := Complex.conj_exp_ofReal_mul_I_mul_exp K.σ.θ₂
   have h1 : exp ((K.σ.θ₂ : ℂ) * I) * discV K.σ.vertexTwo K.σ.vertexOne =
       -(K.σ.sphTOneTwo : ℂ) := by
     have := CompactShape.rotTwo_vertexOne_sph K.hσ

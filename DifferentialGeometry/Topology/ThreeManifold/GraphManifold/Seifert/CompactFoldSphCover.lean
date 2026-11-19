@@ -33,7 +33,7 @@ theorem sph_hlam_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne
   set t := σ.sphTOneTwo
   have ht := tOneTwo_pos_sph hs
   have hden : 0 < Complex.normSq (1 + (t : ℂ) * ζ) := by
-    rw [normSq_one_add_real_sph]
+    rw [Complex.normSq_one_add_ofReal_mul]
     positivity
   have hre : (sphMoeb (t : ℂ) ζ).re * Complex.normSq (1 + (t : ℂ) * ζ) =
       ζ.re * (1 - t ^ 2) + t * (ζ.re ^ 2 + ζ.im ^ 2) - t := by

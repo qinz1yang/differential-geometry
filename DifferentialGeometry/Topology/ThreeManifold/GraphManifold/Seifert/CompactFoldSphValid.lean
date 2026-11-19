@@ -137,7 +137,7 @@ theorem re_rotTwo_le_of_mem_sph {z : ℂ} (hz : z ∈ σ.triangle) :
   have ht := tOneTwo_pos_sph hs
   have hx := re_rotTwo_nonneg_sph hs hz
   have hden : 0 < Complex.normSq (1 + (t : ℂ) * ζ) := by
-    rw [normSq_one_add_real_sph]
+    rw [Complex.normSq_one_add_ofReal_mul]
     positivity
   have hre : (sphMoeb (t : ℂ) ζ).re * Complex.normSq (1 + (t : ℂ) * ζ) =
       ζ.re * (1 - t ^ 2) + t * (ζ.re ^ 2 + ζ.im ^ 2) - t := by
@@ -188,7 +188,7 @@ theorem sph_re_rotTwo_le_of_band {z : ℂ} (hz : z ∈ σ.triangle)
   have ht' : (0 : ℝ) < t := ht
   have hup : x ≤ (τ₂ + d) / (1 - τ₂ * d) + σ.sphScale / 512 := by
     have hq : c₁ ^ 2 * ((1 + t * x) ^ 2 + t ^ 2 * y ^ 2) ≤ (x - t) ^ 2 + y ^ 2 := by
-      have hn := sq_norm_sphMoeb_real t ζ (by positivity)
+      have hn := Complex.sq_norm_sphMoeb_ofReal t ζ (by positivity)
       have : c₁ ^ 2 ≤ ‖sphMoeb (t : ℂ) ζ‖ ^ 2 := pow_le_pow_left₀ (by linarith) h1 2
       rw [← hn]
       exact mul_le_mul_of_nonneg_right this (by positivity)
