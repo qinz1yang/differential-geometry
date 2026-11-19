@@ -92,7 +92,7 @@ private theorem exists_old_event_of_mem_Ioo_not_mem_range
     simpa only [hi] using ht
   obtain ⟨j, hfj, hji, hjx⟩ :=
     DifferentialGeometry.Topology.exists_fin_succ_between_of_strictMono
-      H.time_strictMono hfirst_le_i ht' hne
+      hfirst_le_i ht' hne
   refine ⟨j, hfj, ?_, hjx⟩
   have hsucc_le : j.succ ≤ i.succ :=
     Fin.le_def.mpr (Nat.succ_le_succ (Fin.le_def.mp hji))

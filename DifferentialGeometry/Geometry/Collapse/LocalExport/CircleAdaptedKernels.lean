@@ -155,7 +155,7 @@ theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
     (c := (201 : ℝ)) (A := 200) (by norm_num) (by norm_num) F ηc
     (ε := ε) (R := R) htests
   exact rescaled_rankTwo_tests_at_scale (I := I) (c := (201 : ℝ)) (A := 200)
-    g hEnorm (by norm_num) F ηc (ε := ε) (R := R) htests' hder
+    g hEnorm F ηc (ε := ε) (R := R) htests' hder
 end Transport
 
 def circleProductRescale {Y : Type*} [mY : MetricSpace Y]

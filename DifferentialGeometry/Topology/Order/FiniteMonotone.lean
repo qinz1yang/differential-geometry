@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace Topology
 
 theorem exists_fin_succ_between_of_strictMono
-    {n : ℕ} {t : Fin (n + 1) → ℝ} (_ht : StrictMono t)
+    {n : ℕ} {t : Fin (n + 1) → ℝ}
     {a : Fin (n + 1)} {i : Fin n} (hai : a ≤ i.castSucc)
     {x : ℝ} (hx : x ∈ Set.Ioo (t a) (t i.succ)) (hne : x ∉ Set.range t) :
     ∃ j : Fin n, a ≤ j.castSucc ∧ j.castSucc ≤ i.castSucc ∧

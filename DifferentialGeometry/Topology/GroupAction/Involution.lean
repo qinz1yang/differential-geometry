@@ -27,7 +27,7 @@ theorem mem_inter_preimage_of_fixed {X : Type*} {W : Set X} {r : X → X} {z : X
 
 
 theorem isOpen_inter_preimage_of_involutive {X : Type*} [TopologicalSpace X] {U W : Set X}
-    {r : X → X} (_hU : IsOpen U) (hr : ContinuousOn r U) (hinv : ∀ z ∈ U, r (r z) = z)
+    {r : X → X} (hr : ContinuousOn r U) (hinv : ∀ z ∈ U, r (r z) = z)
     (hW : IsOpen W) (hWU : W ⊆ U) :
     IsOpen (W ∩ r ⁻¹' W) ∧ MapsTo r (W ∩ r ⁻¹' W) (W ∩ r ⁻¹' W) ∧
       (∀ z ∈ W, r z = z → z ∈ W ∩ r ⁻¹' W) := by

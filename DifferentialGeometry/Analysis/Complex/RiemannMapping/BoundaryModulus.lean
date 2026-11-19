@@ -24,7 +24,7 @@ theorem tendsto_norm_at_frontier_of_unit_disk_homeomorph
     Tendsto (fun z => ‖e z‖) (𝓝[e.source] p) (𝓝 (1 : ℝ)) := by
   simpa only [dist_zero_right] using
     (_root_.DifferentialGeometry.Topology.tendsto_dist_at_frontier_of_openPartialHomeomorph
-      (E := ℂ) e (c := (0 : ℂ)) (R := (1 : ℝ)) one_pos htarget hp)
+      (E := ℂ) e (c := (0 : ℂ)) (R := (1 : ℝ)) htarget hp)
 
 theorem tendsto_log_norm_at_frontier_of_unit_disk_homeomorph
     (e : OpenPartialHomeomorph ℂ ℂ) (htarget : e.target = ball (0 : ℂ) 1)

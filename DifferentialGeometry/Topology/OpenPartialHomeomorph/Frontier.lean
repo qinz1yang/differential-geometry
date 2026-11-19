@@ -40,7 +40,7 @@ theorem OpenPartialHomeomorph.frontier_image_eq_image_frontier
 
 theorem tendsto_dist_at_frontier_of_openPartialHomeomorph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (e : _root_.OpenPartialHomeomorph E E) {c : E} {R : ℝ} (_hR : 0 < R)
+    (e : _root_.OpenPartialHomeomorph E E) {c : E} {R : ℝ}
     (htarget : e.target = Metric.ball c R) {p : E}
     (hp : p ∈ frontier e.source) :
     Tendsto (fun z => dist (e z) c) (𝓝[e.source] p) (𝓝 R) := by

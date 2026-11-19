@@ -374,11 +374,10 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.
 
 theorem isOpen_reflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWd : ∀ z ∈ W, ‖z‖ < 1) :
     IsOpen (reflNbhd σ i W) := by
-  have hU : IsOpen {z : ℂ | ‖z‖ < 1} := isOpen_lt continuous_norm continuous_const
   have hr : ContinuousOn (σ.refl i) {z : ℂ | ‖z‖ < 1} :=
     fun z hz => (continuousAt_refl h i hz).continuousWithinAt
   simpa [reflNbhd] using
-    (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive hU hr
+    (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive hr
       (fun z hz => refl_refl h i hz) hW hWd).1
 
 theorem refl_mapsTo_reflNbhd (i : Fin 3) {W : Set ℂ} (hWd : ∀ z ∈ W, ‖z‖ < 1) :

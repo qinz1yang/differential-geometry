@@ -130,7 +130,7 @@ theorem isOpen_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWc : W �
     IsOpen (HypFold.reflNbhd σ i W) := by
   simpa [HypFold.reflNbhd] using
     (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive
-      (isOpen_reflChart_sph hs i) (continuousOn_refl_sph hs i)
+      (continuousOn_refl_sph hs i)
       (fun z hz => refl_refl_sph hs i hz) hW hWc).1
 
 theorem refl_mapsTo_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :

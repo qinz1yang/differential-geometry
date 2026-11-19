@@ -46,7 +46,7 @@ private theorem exists_gt_mem_of_mem_interior {J : Set ℝ} {t : ℝ} (ht : t �
 
 theorem frontier_eq_level_sides
     {Y X : Type*} [TopologicalSpace Y] [ConnectedSpace Y] [TopologicalSpace X]
-    {J : Set ℝ} (hJ : IsPreconnected J) {t : ℝ} (_ht : t ∈ interior J)
+    {J : Set ℝ} (hJ : IsPreconnected J) {t : ℝ}
     {f : Y × J → X} (hf : Continuous f) {D : Set X} (hD : IsClosed D)
     (hfront : ∀ p, f p ∈ frontier D ↔ (p.2 : ℝ) = t)
     (hin : ∃ p, f p ∈ interior D) (hout : ∃ p, f p ∉ D) :
@@ -131,7 +131,7 @@ theorem isConnected_inter_and_sdiff_of_frontier_level
       exact ⟨p, (hQI p).mp hp, rfl⟩
     · rintro x ⟨p, hp, rfl⟩
       exact ⟨mem_range_self p, (hQI p).mpr hp⟩
-  rcases frontier_eq_level_sides hJ ht hf hD hfront hin hout with ⟨-, hDD⟩ | ⟨-, hDD⟩
+  rcases frontier_eq_level_sides hJ hf hD hfront hin hout with ⟨-, hDD⟩ | ⟨-, hDD⟩
   · have hDI (p : Y × J) : f p ∈ D ↔ (p.2 : ℝ) ∈ Iic t := by
       rw [hDD p, mem_Iic]
     have hDO (p : Y × J) : f p ∈ Dᶜ ↔ (p.2 : ℝ) ∈ Ioi t := by

@@ -33,7 +33,7 @@ private theorem exists_event_of_mem_Ioo_not_mem_range
       linarith [ht.1, ht.2, htle]
     · exact h
   exact DifferentialGeometry.Topology.exists_fin_succ_between_of_strictMono
-    H.time_strictMono hfirst_le_i ht hne
+    hfirst_le_i ht hne
 
 private theorem abs_derivWithin_scalar_localPullback_le_of_mem_slab
     {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

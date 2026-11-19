@@ -30,7 +30,7 @@ theorem rescaled_rankTwo_tests_at_scale
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {Y : Type*} [MetricSpace Y] {q : M} {y₀ : Y}
-    {β c A R ε : ℝ} (_hc : 0 < c)
+    {β c A R ε : ℝ}
     (F : DifferentialGeometry.MetricGeometry.KleinerLottApprox q
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), y₀)) β)
     (ηc : M → EuclideanSpace ℝ (Fin 2))
