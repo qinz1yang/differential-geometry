@@ -515,7 +515,7 @@ theorem volume_upper_at_modified_scale_of_distanceToBoundary (p : W.Carrier) {w 
     rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hr 3)).le]
   have hbound := volume_upper_at_modified_scale (n := 3) (by norm_num)
     (vol := fun r => (ballVolume g p r).toReal) (fun _ => ENNReal.toReal_nonneg)
-    hr hρ hrρ hvol' hcross
+    hr hρ hvol' hcross
   rw [sectionalThree_model_hyperbolic_integral] at hbound
   convert hbound using 1
   field_simp [(euclideanUnitBallVolume_pos 3).ne']
@@ -554,7 +554,7 @@ theorem volume_lower_at_modified_scale_of_distanceToBoundary (p : W.Carrier) {w 
     rw [hvol, ENNReal.toReal_ofReal (mul_pos hw (pow_pos hu 3)).le]
   have hbound := volume_lower_at_modified_scale (n := 3) (by norm_num)
     (vol := fun r => (ballVolume g p r).toReal) hmono
-    (fun _ => ENNReal.toReal_nonneg) hu hρ hρu hvol' hcross
+    (fun _ => ENNReal.toReal_nonneg) hu hρ hvol' hcross
   have hI := sectionalThree_hyperbolic_integral_pos
   have hV := sectionalThree_model_hyperbolic_integral 1
   rw [hV] at hbound

@@ -102,9 +102,9 @@ variable {n : ℕ} {C : Varifold n (univ : Set E)}
 
 theorem stationary.annularMonotonicityDefect_eq_zero_of_constant_mass_ratio
     (hC : C.isStationary) {c : ℝ≥0∞}
-    (hmass : ∀ (R : ℝ) (hR : 0 < R), C.normalizedBallMass 0 R hR = c)
+    (hmass : ∀ (R : ℝ), 0 < R → C.normalizedBallMass 0 R = c)
     {σ ρ : ℝ} (hσ : 0 < σ) (hσρ : σ ≤ ρ) :
-    C.annularMonotonicityDefect 0 σ hσ ρ = 0 := by
+    C.annularMonotonicityDefect 0 σ ρ = 0 := by
   have hρ := hσ.trans_le hσρ
   have hcf : c ≠ ⊤ := by
     rw [← hmass ρ hρ]
@@ -114,13 +114,13 @@ theorem stationary.annularMonotonicityDefect_eq_zero_of_constant_mass_ratio
   rw [hmass σ hσ, hmass ρ hρ] at hi
   apply (ENNReal.add_left_inj hcf).mp
   calc
-    C.annularMonotonicityDefect 0 σ hσ ρ + c = c + C.annularMonotonicityDefect 0 σ hσ ρ := add_comm _ _
+    C.annularMonotonicityDefect 0 σ ρ + c = c + C.annularMonotonicityDefect 0 σ ρ := add_comm _ _
     _ = c := hi
     _ = 0 + c := (zero_add c).symm
 
 theorem stationary.ae_radialNormalDefect_eq_zero_on_annulus_of_constant_mass_ratio
     (hC : C.isStationary) {c : ℝ≥0∞}
-    (hmass : ∀ (R : ℝ) (hR : 0 < R), C.normalizedBallMass 0 R hR = c)
+    (hmass : ∀ (R : ℝ), 0 < R → C.normalizedBallMass 0 R = c)
     {σ ρ : ℝ} (hσ : 0 < σ) (hσρ : σ ≤ ρ) :
     ∀ᵐ z ∂C.toMeasure, z.1 ∈ closedBall 0 ρ \ closedBall 0 σ →
       (‖z.2.normalProjection (z.1 - 0)‖ ^ 2 / ‖z.1 - 0‖ ^ 2) = 0 := by
@@ -148,7 +148,7 @@ theorem stationary.ae_radialNormalDefect_eq_zero_on_annulus_of_constant_mass_rat
 
 theorem stationary.ae_radialNormalDefect_eq_zero_of_constant_mass_ratio
     (hC : C.isStationary) {c : ℝ≥0∞}
-    (hmass : ∀ (R : ℝ) (hR : 0 < R), C.normalizedBallMass 0 R hR = c) :
+    (hmass : ∀ (R : ℝ), 0 < R → C.normalizedBallMass 0 R = c) :
     ∀ᵐ z ∂C.toMeasure, (‖z.2.normalProjection (z.1 - 0)‖ ^ 2 / ‖z.1 - 0‖ ^ 2) = 0 := by
   have hk : ∀ k : ℕ, ∀ᵐ z ∂C.toMeasure,
       z.1 ∈ closedBall 0 ((k : ℝ) + 1) \ closedBall 0 ((k : ℝ) + 1)⁻¹ →
@@ -178,7 +178,7 @@ theorem stationary.ae_radialNormalDefect_eq_zero_of_constant_mass_ratio
 
 theorem stationary.ae_normalProjection_eq_zero_of_constant_mass_ratio
     (hC : C.isStationary) {c : ℝ≥0∞}
-    (hmass : ∀ (R : ℝ) (hR : 0 < R), C.normalizedBallMass 0 R hR = c) :
+    (hmass : ∀ (R : ℝ), 0 < R → C.normalizedBallMass 0 R = c) :
     ∀ᵐ z ∂C.toMeasure, z.2.normalProjection z.1 = 0 := by
   filter_upwards [stationary.ae_radialNormalDefect_eq_zero_of_constant_mass_ratio hC hmass] with z hz
   have he := norm_projection_eq_sq_mul_ratio z.2 0 z.1
@@ -187,7 +187,7 @@ theorem stationary.ae_normalProjection_eq_zero_of_constant_mass_ratio
 
 theorem stationary.radial_mem_plane_of_mem_support_of_constant_mass_ratio
     (hC : C.isStationary) {c : ℝ≥0∞}
-    (hmass : ∀ (R : ℝ) (hR : 0 < R), C.normalizedBallMass 0 R hR = c)
+    (hmass : ∀ (R : ℝ), 0 < R → C.normalizedBallMass 0 R = c)
     {z : E × Grassmannian n E} (hz : z ∈ C.toMeasure.support) :
     z.1 ∈ z.2.toSubmodule := by
   have hc0 : Continuous (fun w : E × Grassmannian n E ↦

@@ -94,7 +94,7 @@ theorem normalized_uniqueness_of_unique_up_to_mobius {Q : Type*} [TopologicalSpa
         (norm_diskMobius ha hc (hen j)) hval
       simpa only [diskMobius, Complex.diskMoebius, mul_div_assoc] using hbd
     obtain ⟨ha0, hc1⟩ :=
-      Complex.scale_diskMoebius_eq_id_of_three_fixed_points ha hc he hen hfix
+      Complex.scale_diskMoebius_eq_id_of_three_fixed_points ha he hen hfix
     ext z
     rw [hu z, ha0, hc1]
     simp [diskMobius]
@@ -107,6 +107,6 @@ theorem normalized_uniqueness_of_unique_up_to_mobius {Q : Type*} [TopologicalSpa
         norm_diskMobius ha hc (by rw [Complex.norm_conj, hen j])
       have hbd := eq_diskBoundary_of_diskTrace_injective hinj hn hval
       simpa only [diskMobius, Complex.diskMoebius, mul_div_assoc] using hbd
-    exact ((Complex.not_forall_scale_diskMoebius_conj_eq_of_three_fixed_points ha hc he hen) hfix).elim
+    exact ((Complex.not_forall_scale_diskMoebius_conj_eq_of_three_fixed_points ha he hen) hfix).elim
 
 end DifferentialGeometry.Geometry

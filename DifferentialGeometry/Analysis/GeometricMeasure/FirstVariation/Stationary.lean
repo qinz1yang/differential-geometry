@@ -385,7 +385,7 @@ theorem isStationary_of_forall_hasDerivAt_mass_pushforward (V : Varifold n U)
       h (fun p : ℝ × EuclideanSpace ℝ (Fin N) ↦ p.2 + (s * p.1) • Z p.2) (tsupport Z)
         hZc.isCompact hZU hcont hzero hmap hinj hfix
     have heq : V.firstVariation (s • Z) = 0 := hderiv.unique h0
-    rw [V.firstVariation_const_smul s (hZ.of_le (by simp)) hZc] at heq
+    rw [V.firstVariation_const_smul s (hZ.of_le (by simp))] at heq
     exact (mul_eq_zero.mp heq).resolve_left hs.ne'
   obtain ⟨K, Y, hK, hKU, hXK, hY, hconv⟩ :=
     exists_contDiff_approx_test_field_fderiv (U := U) X V.isOpen_domain hX hXc hXU

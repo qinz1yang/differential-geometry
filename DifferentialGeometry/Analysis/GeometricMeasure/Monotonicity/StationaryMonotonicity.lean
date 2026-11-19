@@ -102,11 +102,11 @@ variable {n : ℕ} {U : Set E}
 
 theorem integrableOn_truncatedRadialDefect (V : Varifold n U) (ξ : E)
     {c : ℝ} (hc : 0 < c) {ρ : ℝ} (hball : closedBall ξ ρ ⊆ U) :
-    IntegrableOn (truncatedRadialDefect ξ c hc)
+    IntegrableOn (truncatedRadialDefect ξ c)
       (closedBall ξ ρ ×ˢ (univ : Set (Grassmannian n E))) V.toMeasure := by
   apply (integrableOn_const (C := (c ^ n)⁻¹)
     (V.finite_on_compact _ (isCompact_closedBall ξ ρ) hball)).mono'
-  · exact (measurable_truncatedRadialDefect ξ c hc).aestronglyMeasurable
+  · exact (measurable_truncatedRadialDefect ξ c).aestronglyMeasurable
   · exact Eventually.of_forall (norm_truncatedRadialDefect_le ξ hc)
 
 theorem integrableOn_radialDefect_annulus (V : Varifold n U) (ξ : E)
@@ -130,13 +130,13 @@ theorem stationaryOn.stationaryMonotonicity_real {V : Varifold n U}
       ∫ z in (closedBall ξ ρ \ closedBall ξ σ) ×ˢ (univ : Set (Grassmannian n E)),
         (‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) / ‖z.1 - ξ‖ ^ n ∂V.toMeasure := by
   have hρ : 0 < ρ := hσ.trans_le hσρ
-  let q := truncatedRadialDefect (n := n) ξ σ hσ
+  let q := truncatedRadialDefect (n := n) ξ σ
   let G := fun ε t ↦ ∫ z, scaledRadialCutoff ξ (monotonicityCutoff ε) t z.1 * q z ∂V.toMeasure
   have hGρ := V.tendsto_integral_radialCutoff ξ hρ hρR hball
-    (measurable_truncatedRadialDefect ξ σ hσ).aestronglyMeasurable
+    (measurable_truncatedRadialDefect ξ σ).aestronglyMeasurable
     (fun z _ ↦ norm_truncatedRadialDefect_le ξ hσ z)
   have hGσ := V.tendsto_integral_radialCutoff ξ hσ (hσρ.trans_lt hρR) hball
-    (measurable_truncatedRadialDefect ξ σ hσ).aestronglyMeasurable
+    (measurable_truncatedRadialDefect ξ σ).aestronglyMeasurable
     (fun z _ ↦ norm_truncatedRadialDefect_le ξ hσ z)
   have hGlim : Tendsto (fun ε ↦ G ε ρ - G ε σ) (𝓝[>] (0 : ℝ))
       (𝓝 ((∫ z in closedBall ξ ρ ×ˢ univ, q z ∂V.toMeasure) -
@@ -180,19 +180,19 @@ theorem stationaryOn.stationaryMonotonicity_real {V : Varifold n U}
     simpa only [mem_closedBall, dist_eq_norm, not_le] using hz.1.2
   simp only [truncatedRadialDefect, max_eq_right hr.le]
 
-def normalizedBallMass (V : Varifold n U) (ξ : E) (ρ : ℝ) (_hρ : 0 < ρ) : ℝ≥0∞ :=
+def normalizedBallMass (V : Varifold n U) (ξ : E) (ρ : ℝ) : ℝ≥0∞ :=
   V.weight (closedBall ξ ρ) / ENNReal.ofReal (ρ ^ n)
 
 def normalizedBallMassFun (V : Varifold n U) (ξ : E) (ρ : Set.Ioi (0 : ℝ)) : ℝ≥0∞ :=
-  V.normalizedBallMass ξ ρ.1 ρ.2
+  V.normalizedBallMass ξ ρ.1
 
 theorem normalizedBallMass_ne_top (V : Varifold n U) (ξ : E)
     {ρ : ℝ} (hρ : 0 < ρ) (hball : closedBall ξ ρ ⊆ U) :
-    V.normalizedBallMass ξ ρ hρ ≠ ∞ := by
+    V.normalizedBallMass ξ ρ ≠ ∞ := by
   apply ENNReal.div_ne_top (V.weight_finite_on_compact _ (isCompact_closedBall ξ ρ) hball)
   exact (ENNReal.ofReal_pos.mpr (pow_pos hρ n)).ne'
 
-def annularMonotonicityDefect (V : Varifold n U) (ξ : E) (σ : ℝ) (_hσ : 0 < σ)
+def annularMonotonicityDefect (V : Varifold n U) (ξ : E) (σ : ℝ)
     (ρ : ℝ) : ℝ≥0∞ :=
   ∫⁻ z in (closedBall ξ ρ \ closedBall ξ σ) ×ˢ (univ : Set (Grassmannian n E)),
     ENNReal.ofReal ((‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) / ‖z.1 - ξ‖ ^ n) ∂V.toMeasure
@@ -200,7 +200,7 @@ def annularMonotonicityDefect (V : Varifold n U) (ξ : E) (σ : ℝ) (_hσ : 0 <
 theorem normalizedBallMass_eq_ofReal (V : Varifold n U) (ξ : E)
     {ρ : ℝ} (hρ : 0 < ρ) (hball : closedBall ξ ρ ⊆ U) :
     ENNReal.ofReal (V.weight.real (closedBall ξ ρ) / ρ ^ n) =
-      V.normalizedBallMass ξ ρ hρ := by
+      V.normalizedBallMass ξ ρ := by
   rw [normalizedBallMass, ENNReal.ofReal_div_of_pos (pow_pos hρ n), measureReal_def,
     ENNReal.ofReal_toReal (V.weight_finite_on_compact _ (isCompact_closedBall ξ ρ) hball)]
 
@@ -208,8 +208,8 @@ theorem stationaryOn.stationaryMonotonicity {V : Varifold n U}
     {ξ : E} {R : ℝ} (hV : V.stationaryOn (ball ξ R))
     (hball : closedBall ξ R ⊆ U) {σ ρ : ℝ}
     (hσ : 0 < σ) (hσρ : σ ≤ ρ) (hρR : ρ < R) :
-    V.normalizedBallMass ξ σ hσ + V.annularMonotonicityDefect ξ σ hσ ρ =
-      V.normalizedBallMass ξ ρ (hσ.trans_le hσρ) := by
+    V.normalizedBallMass ξ σ + V.annularMonotonicityDefect ξ σ ρ =
+      V.normalizedBallMass ξ ρ := by
   have hρ := hσ.trans_le hσρ
   have heq := stationaryOn.stationaryMonotonicity_real (V := V) hV hball hσ hσρ hρR
   have hnonneg : ∀ z : E × Grassmannian n E,
@@ -243,23 +243,23 @@ theorem stationaryOn.normalizedBallMass_monotoneOn {V : Varifold n U}
   rw [normalizedBallMassFun, normalizedBallMassFun, ← h]
   exact le_add_right le_rfl
 
-def stationaryDensityRatio (V : Varifold n U) (ξ : E) (R : ℝ) (_hR : 0 < R) : ℝ≥0∞ :=
+def stationaryDensityRatio (V : Varifold n U) (ξ : E) (R : ℝ) : ℝ≥0∞ :=
   sInf (V.normalizedBallMassFun ξ ''
     {ρ : Set.Ioi (0 : ℝ) | (ρ : ℝ) < R})
 
 theorem stationaryDensityRatio_le (V : Varifold n U) {ξ : E} {R ρ : ℝ}
-    (hR : 0 < R) (hρ : ρ ∈ Ioo 0 R) :
-    V.stationaryDensityRatio ξ R hR ≤ V.normalizedBallMass ξ ρ hρ.1 := by
+    (hρ : ρ ∈ Ioo 0 R) :
+    V.stationaryDensityRatio ξ R ≤ V.normalizedBallMass ξ ρ := by
   apply sInf_le
   exact mem_image_of_mem _ (show (⟨ρ, hρ.1⟩ : Set.Ioi (0 : ℝ)) ∈
     {ρ : Set.Ioi (0 : ℝ) | (ρ : ℝ) < R} from hρ.2)
 
 theorem stationaryDensityRatio_ne_top (V : Varifold n U) {ξ : E} {R : ℝ}
     (hR : 0 < R) (hball : closedBall ξ R ⊆ U) :
-    V.stationaryDensityRatio ξ R hR ≠ ∞ := by
+    V.stationaryDensityRatio ξ R ≠ ∞ := by
   apply ne_top_of_le_ne_top (V.normalizedBallMass_ne_top ξ (half_pos hR)
     ((closedBall_subset_closedBall (half_le_self hR.le)).trans hball))
-  exact V.stationaryDensityRatio_le hR ⟨half_pos hR, half_lt_self hR⟩
+  exact V.stationaryDensityRatio_le ⟨half_pos hR, half_lt_self hR⟩
 
 end Varifold
 

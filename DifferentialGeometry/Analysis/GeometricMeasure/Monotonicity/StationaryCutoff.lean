@@ -188,17 +188,17 @@ theorem tendsto_cutoffMass (V : Varifold n U) (ξ : E)
       V.tendsto_integral_radialCutoff ξ hρ hρR hball
         (q := fun _ ↦ 1) (B := 1) aestronglyMeasurable_const (fun _ _ ↦ by simp)
 
-def truncatedRadialDefect (ξ : E) (c : ℝ) (_hc : 0 < c)
+def truncatedRadialDefect (ξ : E) (c : ℝ)
     (z : E × Grassmannian n E) : ℝ :=
   (‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) / (max c ‖z.1 - ξ‖) ^ n
 
-theorem measurable_truncatedRadialDefect (ξ : E) (c : ℝ) (hc : 0 < c) :
-    Measurable (truncatedRadialDefect (n := n) ξ c hc) :=
+theorem measurable_truncatedRadialDefect (ξ : E) (c : ℝ) :
+    Measurable (truncatedRadialDefect (n := n) ξ c) :=
   (measurable_ratio ξ).div (by fun_prop)
 
 theorem norm_truncatedRadialDefect_le (ξ : E) {c : ℝ} (hc : 0 < c)
     (z : E × Grassmannian n E) :
-    ‖truncatedRadialDefect ξ c hc z‖ ≤ (c ^ n)⁻¹ := by
+    ‖truncatedRadialDefect ξ c z‖ ≤ (c ^ n)⁻¹ := by
   have hm : 0 < max c ‖z.1 - ξ‖ := hc.trans_le (le_max_left _ _)
   rw [truncatedRadialDefect, Real.norm_eq_abs,
     abs_of_nonneg (div_nonneg (ratio_nonneg z.2 ξ z.1) (pow_pos hm n).le), ← one_div]
@@ -211,11 +211,11 @@ theorem norm_truncatedRadialDefect_le (ξ : E) {c : ℝ} (hc : 0 < c)
 theorem scaledRadialCutoffDeriv_defect_bounds (ξ : E)
     (z : E × Grassmannian n E) {ε c ρ : ℝ}
     (hε : 0 < ε) (hc : 0 < c) (hcρ : c ≤ ρ) :
-    scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 * truncatedRadialDefect ξ c hc z ≤
+    scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 * truncatedRadialDefect ξ c z ≤
         (scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 * (‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2)) / ρ ^ n ∧
       (scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 * (‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2)) / ρ ^ n ≤
         (1 + ε) ^ n *
-          (scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 * truncatedRadialDefect ξ c hc z) := by
+          (scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 * truncatedRadialDefect ξ c z) := by
   by_cases hz : scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) ρ z.1 = 0
   · simp [hz]
   have hρ : 0 < ρ := hc.trans_le hcρ
@@ -259,12 +259,12 @@ theorem stationaryOn.cutoff_squeeze {V : Varifold n U}
     {ε σ ρ : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hσρ : σ ≤ ρ)
     (hρR : ρ * (1 + ε) < R) (hball : closedBall ξ R ⊆ U) :
     let G := fun t ↦ ∫ z, scaledRadialCutoff ξ (monotonicityCutoff ε) t z.1 *
-      truncatedRadialDefect ξ σ hσ z ∂V.toMeasure
+      truncatedRadialDefect ξ σ z ∂V.toMeasure
     G ρ - G σ ≤ V.cutoffMass ξ (monotonicityCutoff ε) ρ / ρ ^ n -
       V.cutoffMass ξ (monotonicityCutoff ε) σ / σ ^ n ∧
     V.cutoffMass ξ (monotonicityCutoff ε) ρ / ρ ^ n -
       V.cutoffMass ξ (monotonicityCutoff ε) σ / σ ^ n ≤ (1 + ε) ^ n * (G ρ - G σ) := by
-  let q := truncatedRadialDefect (n := n) ξ σ hσ
+  let q := truncatedRadialDefect (n := n) ξ σ
   let G := fun t ↦ ∫ z, scaledRadialCutoff ξ (monotonicityCutoff ε) t z.1 * q z ∂V.toMeasure
   let G' := fun t ↦ ∫ z, scaledRadialCutoffDeriv ξ (monotonicityCutoff ε) t z.1 * q z ∂V.toMeasure
   let F := fun t ↦ V.cutoffMass ξ (monotonicityCutoff ε) t / t ^ n
@@ -277,7 +277,7 @@ theorem stationaryOn.cutoff_squeeze {V : Varifold n U}
     intro t ht
     exact (V.hasDerivAt_integral_radialCutoff_of_radius ξ (contDiff_monotonicityCutoff ε)
       hA (monotonicityCutoff_cutoff hε) (hσ.trans_le ht.1) (hscale t ht) hball
-      (measurable_truncatedRadialDefect ξ σ hσ).aestronglyMeasurable
+      (measurable_truncatedRadialDefect ξ σ).aestronglyMeasurable
       (fun z _ ↦ norm_truncatedRadialDefect_le ξ hσ z)).2
   have hF : ∀ t ∈ Icc σ ρ, HasDerivAt F (F' t) t := by
     intro t ht
@@ -288,7 +288,7 @@ theorem stationaryOn.cutoff_squeeze {V : Varifold n U}
     have hgint := (V.hasDerivAt_integral_radialCutoff_of_radius ξ
       (contDiff_monotonicityCutoff ε) hA (monotonicityCutoff_cutoff hε)
       (hσ.trans_le ht.1) (hscale t ht) hball
-      (measurable_truncatedRadialDefect ξ σ hσ).aestronglyMeasurable
+      (measurable_truncatedRadialDefect ξ σ).aestronglyMeasurable
       (fun z _ ↦ norm_truncatedRadialDefect_le ξ hσ z)).1
     have hfint := (V.hasDerivAt_integral_radialCutoff_of_radius ξ
       (contDiff_monotonicityCutoff ε) hA (monotonicityCutoff_cutoff hε)

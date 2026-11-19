@@ -538,7 +538,6 @@ theorem RectifiableVarifold.hasDerivAt_imageMeasure_mass_of_compactVariation
       = d * V.toVarifold.firstVariation (initialVelocity F) := by
     rw [hvel]
     exact firstVariation_const_smul _ d hcont
-      (hasCompactSupport_initialVelocity hε hK hF hfix)
   have hcomp : HasDerivAt
       ((fun s : ℝ => (V.imageMeasure (fun x => F (s, x))
         (K ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin (n + ℓ))))))).toReal) ∘

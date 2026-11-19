@@ -58,7 +58,7 @@ theorem diskMoebius_conj_fixed_quadratic {a c z : ℂ} (ha : ‖a‖ < 1) (hz : 
   linear_combination (-z) * hfix + (c + conj a * z) * hzz
 
 theorem scale_diskMoebius_eq_id_of_three_fixed_points {a c : ℂ}
-    (ha : ‖a‖ < 1) (_hc : ‖c‖ = 1) {z : Fin 3 → ℂ} (hz : Function.Injective z)
+    (ha : ‖a‖ < 1) {z : Fin 3 → ℂ} (hz : Function.Injective z)
     (hzn : ∀ j, ‖z j‖ = 1)
     (hfix : ∀ j, c * diskMoebius a (z j) = z j) : a = 0 ∧ c = 1 := by
   have hq := quadratic_coeff_eq_zero_of_three_roots
@@ -68,7 +68,7 @@ theorem scale_diskMoebius_eq_id_of_three_fixed_points {a c : ℂ}
   exact ⟨ha0, sub_eq_zero.mp hq.2.1⟩
 
 theorem not_forall_scale_diskMoebius_conj_eq_of_three_fixed_points {a c : ℂ}
-    (ha : ‖a‖ < 1) (_hc : ‖c‖ = 1) {z : Fin 3 → ℂ} (hz : Function.Injective z)
+    (ha : ‖a‖ < 1) {z : Fin 3 → ℂ} (hz : Function.Injective z)
     (hzn : ∀ j, ‖z j‖ = 1) :
     ¬ ∀ j, c * diskMoebius a (conj (z j)) = z j := by
   intro hfix

@@ -409,7 +409,7 @@ private theorem weight_closedBall_lower_bound_of_density_ge_one :
     _ = ENNReal.ofReal (Real.exp (-(Λ * ρ))) * ENNReal.ofReal (Real.exp (Λ * ρ)) *
           ((MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x ρ) := by ring
     _ = V.weight (closedBall x ρ) := by
-        rw [hexp, one_mul, densityQuotient_eq_inv_mul n V.weight x hρ]
+        rw [hexp, one_mul, densityQuotient_eq_inv_mul n V.weight x]
         calc (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) *
               ((MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ *
                 (V.weight (closedBall x ρ) / ENNReal.ofReal ρ ^ n))
@@ -470,7 +470,7 @@ theorem lower_density_ge_one_of_nearby_mass_bounds :
   have hev : ∀ᶠ r in 𝓝[>] (0 : ℝ),
       ENNReal.ofReal (Real.exp (-(Λ * r))) ≤ MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x r := by
     filter_upwards [Ioo_mem_nhdsGT hρ₀] with r hr
-    rw [densityQuotient_eq_inv_mul n V.weight x hr.1, ← ENNReal.div_eq_inv_mul,
+    rw [densityQuotient_eq_inv_mul n V.weight x, ← ENNReal.div_eq_inv_mul,
       ENNReal.le_div_iff_mul_le (Or.inl hω0) (Or.inl hωtop)]
     rw [ENNReal.le_div_iff_mul_le
       (Or.inl (pow_ne_zero _ (ENNReal.ofReal_pos.2 hr.1).ne'))

@@ -30,7 +30,7 @@ noncomputable def planeVarifoldMeasure (T : Grassmannian n E) : Measure (E × Gr
 
 def hasTangentPlane (V : Varifold n U) (x : E) (T : Grassmannian n E) (θ : ℝ) : Prop :=
   x ∈ U ∧ 0 < θ ∧ ∀ f : C_c(E × Grassmannian n E, ℝ),
-    Tendsto (fun t : {r : ℝ // 0 < r} ↦ ∫ z, f z ∂(V.rescaledMeasure x t.1 t.2))
+    Tendsto (fun t : {r : ℝ // 0 < r} ↦ ∫ z, f z ∂(V.rescaledMeasure x t.1))
       (comap Subtype.val (𝓝[>] (0 : ℝ))) (𝓝 (θ * ∫ z, f z ∂(planeVarifoldMeasure T)))
 
 theorem hasTangentPlane_iff {V : Varifold n U} {x : E} {T : Grassmannian n E} {θ : ℝ} :

@@ -1130,9 +1130,9 @@ private theorem flat_blowup_ball_limits :
 private theorem exists_hasTangentPlane_of_unique_varifold_tangent :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (θ₀ : ℝ)
       (ν : Measure (Grassmannian n (EuclideanSpace ℝ (Fin N)))), x ∈ U → 0 < θ₀ →
-      (∀ (t : ℕ → ℝ) (ht : ∀ j, 0 < t j), Tendsto t atTop (𝓝 0) →
+      (∀ (t : ℕ → ℝ), (∀ j, 0 < t j) → Tendsto t atTop (𝓝 0) →
         ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))),
-          vagueConverges (fun j ↦ V.rescaledMeasure x (t (φ j)) (ht (φ j))) C.toMeasure) →
+          vagueConverges (fun j ↦ V.rescaledMeasure x (t (φ j))) C.toMeasure) →
       (∀ C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))), isVarifoldTangent V x C →
         ∃ T : Grassmannian n (EuclideanSpace ℝ (Fin N)), C.toMeasure = ENNReal.ofReal θ₀ • Varifold.planeVarifoldMeasure T) →
       (∀ β : C(Grassmannian n (EuclideanSpace ℝ (Fin N)), ℝ), Tendsto (fun ρ : ℝ ↦
@@ -1469,7 +1469,7 @@ theorem isRectifiable_and_rescaling_invariant_of_isVarifoldTangent :
           HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y θ ∧
             1 ≤ θ} / ENNReal.ofReal ρ ^ n) (𝓝[>] 0) (𝓝 0) →
       ∀ C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))), isVarifoldTangent V x C →
-        C.isRectifiable ∧ ∀ (s : ℝ) (hs : 0 < s), C.rescaledMeasure 0 s hs = C.toMeasure := by
+        C.isRectifiable ∧ ∀ (s : ℝ), 0 < s → C.rescaledMeasure 0 s = C.toMeasure := by
   intro N n U V x θ₀ hV hnN hx hθ₀ hdens h51 hdecay C hC
   have hdecay1 : Tendsto (fun ρ : ℝ ↦ V.weight {y | y ∈ closedBall x ρ ∧
       ¬ ∃ θ : ℝ≥0∞, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y θ ∧ ENNReal.ofReal 1 ≤ θ} / ENNReal.ofReal ρ ^ n)

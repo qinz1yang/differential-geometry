@@ -105,7 +105,7 @@ end Varifold
 namespace Monotonicity
 
 theorem densityQuotient_eq_inv_mul (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
-    (x : EuclideanSpace ℝ (Fin N)) {t : ℝ} (_ht : 0 < t) :
+    (x : EuclideanSpace ℝ (Fin N)) {t : ℝ} :
     MeasureTheory.dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n)
         Set.univ x t =
       (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ *
@@ -412,12 +412,12 @@ theorem monotonicity_formula :
   have hω : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
     ENNReal.ofReal_ne_top
   have hratio : ∀ (t : ℝ) (ht : 0 < t),
-      MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x t = (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ * V.normalizedBallMass x t ht := by
+      MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x t = (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ * V.normalizedBallMass x t := by
     intro t ht
-    rw [densityQuotient_eq_inv_mul n V.weight x ht, Varifold.normalizedBallMass,
+    rw [densityQuotient_eq_inv_mul n V.weight x, Varifold.normalizedBallMass,
       ENNReal.ofReal_pow ht.le]
   have hdefect : ∀ (σ ρ : ℝ) (hσ : 0 < σ), normalDefect V x (closedBall x ρ \ closedBall x σ) =
-      V.annularMonotonicityDefect x σ hσ ρ := by
+      V.annularMonotonicityDefect x σ ρ := by
     intro σ ρ hσ
     rw [Varifold.normalDefect, annularMonotonicityDefect,
       Set.sdiff_singleton_eq_self (fun hx ↦ hx.2 (by
@@ -431,17 +431,17 @@ theorem monotonicity_formula :
     have hρpos : 0 < ρ := hσ.trans_le hσρ
     obtain ⟨R, hρR, hRρ₀⟩ := exists_between hρ
     have hballR : closedBall x R ⊆ U := (closedBall_subset_ball hRρ₀).trans hball
-    have hqm : AEStronglyMeasurable (Varifold.truncatedRadialDefect (n := n) x σ hσ) V.toMeasure :=
-      (Varifold.measurable_truncatedRadialDefect x σ hσ).aestronglyMeasurable
+    have hqm : AEStronglyMeasurable (Varifold.truncatedRadialDefect (n := n) x σ) V.toMeasure :=
+      (Varifold.measurable_truncatedRadialDefect x σ).aestronglyMeasurable
     have hqb : ∀ z : EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)), z.1 ∈ closedBall x R →
-        ‖Varifold.truncatedRadialDefect x σ hσ z‖ ≤ (σ ^ n)⁻¹ :=
+        ‖Varifold.truncatedRadialDefect x σ z‖ ≤ (σ ^ n)⁻¹ :=
       fun z _ ↦ Varifold.norm_truncatedRadialDefect_le x hσ z
     have hstep : ∀ ε : ℝ, 0 < ε → ρ * (1 + ε) < R →
         Real.exp ((1 + ε) * Λ * σ) * (V.cutoffMass x (monotonicityCutoff ε) σ / σ ^ n) +
             ((∫ z, scaledRadialCutoff x (monotonicityCutoff ε) ρ z.1 *
-                Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure) -
+                Varifold.truncatedRadialDefect x σ z ∂V.toMeasure) -
               ∫ z, scaledRadialCutoff x (monotonicityCutoff ε) σ z.1 *
-                Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure) ≤
+                Varifold.truncatedRadialDefect x σ z ∂V.toMeasure) ≤
           Real.exp ((1 + ε) * Λ * ρ) * (V.cutoffMass x (monotonicityCutoff ε) ρ / ρ ^ n) := by
       intro ε hε hεR
       have hA : 0 < 1 + ε := by linarith
@@ -467,9 +467,9 @@ theorem monotonicity_formula :
         ring
       have hG : ∀ t ∈ Icc σ ρ, HasDerivAt
           (fun s ↦ ∫ z, scaledRadialCutoff x (monotonicityCutoff ε) s z.1 *
-            Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure)
+            Varifold.truncatedRadialDefect x σ z ∂V.toMeasure)
           (∫ z, scaledRadialCutoffDeriv x (monotonicityCutoff ε) t z.1 *
-            Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure) t := fun t ht ↦
+            Varifold.truncatedRadialDefect x σ z ∂V.toMeasure) t := fun t ht ↦
         (V.hasDerivAt_integral_radialCutoff_of_radius x hφ hA hcut (hpos t ht) (hscale t ht) hballR
           hqm hqb).2
       have hδ : ∀ t ∈ Icc σ ρ, V.firstVariation (Varifold.weightedRadialVectorField x (fun _ ↦ 1)
@@ -496,7 +496,7 @@ theorem monotonicity_formula :
           (scaledRadialCutoffDeriv_nonneg x z.1 (monotonicityCutoff_antitone hε) (hpos t ht))
           (ratio_nonneg z.2 x z.1)
       have hGJ : ∀ t ∈ Icc σ ρ, (∫ z, scaledRadialCutoffDeriv x (monotonicityCutoff ε) t z.1 *
-            Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure) ≤
+            Varifold.truncatedRadialDefect x σ z ∂V.toMeasure) ≤
           (∫ z, scaledRadialCutoffDeriv x (monotonicityCutoff ε) t z.1 *
             (‖z.2.normalProjection (z.1 - x)‖ ^ 2 / ‖z.1 - x‖ ^ 2) ∂V.toMeasure) / t ^ n := by
         intro t ht
@@ -532,13 +532,13 @@ theorem monotonicity_formula :
       exact integrating_factor_comparison ((1 + ε) * Λ) σ ρ
         (fun t ↦ V.cutoffMass x (monotonicityCutoff ε) t / t ^ n)
         (fun t ↦ ∫ z, scaledRadialCutoff x (monotonicityCutoff ε) t z.1 *
-          Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure)
+          Varifold.truncatedRadialDefect x σ z ∂V.toMeasure)
         (fun t ↦ (∫ z, scaledRadialCutoffDeriv x (monotonicityCutoff ε) t z.1 *
             (‖z.2.normalProjection (z.1 - x)‖ ^ 2 / ‖z.1 - x‖ ^ 2) ∂V.toMeasure) / t ^ n -
           V.firstVariation (Varifold.weightedRadialVectorField x (fun _ ↦ 1)
             (monotonicityCutoff ε) t) / t ^ (n + 1))
         (fun t ↦ ∫ z, scaledRadialCutoffDeriv x (monotonicityCutoff ε) t z.1 *
-          Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure)
+          Varifold.truncatedRadialDefect x σ z ∂V.toMeasure)
         (mul_nonneg hA.le hΛ) hσ.le hσρ hF hG
         (fun t ht ↦ (div_nonneg (hJnn t ht) (pow_pos (hpos t ht) n).le).trans (hkey t ht))
         (fun t ht ↦ (hGJ t ht).trans (hkey t ht))
@@ -559,9 +559,9 @@ theorem monotonicity_formula :
         filter_upwards [self_mem_nhdsWithin, hscale.eventually (gt_mem_nhds hρR)] with ε hε hεR
         exact hstep ε hε hεR)
     have hsd : (∫ z in closedBall x ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))),
-          Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure) -
+          Varifold.truncatedRadialDefect x σ z ∂V.toMeasure) -
         ∫ z in closedBall x σ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))),
-          Varifold.truncatedRadialDefect x σ hσ z ∂V.toMeasure =
+          Varifold.truncatedRadialDefect x σ z ∂V.toMeasure =
         ∫ z in (closedBall x ρ \ closedBall x σ) ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))),
           (‖z.2.normalProjection (z.1 - x)‖ ^ 2 / ‖z.1 - x‖ ^ 2) / ‖z.1 - x‖ ^ n ∂V.toMeasure := by
       rw [← setIntegral_sdiff (measurableSet_closedBall.prod MeasurableSet.univ)
@@ -578,9 +578,9 @@ theorem monotonicity_formula :
     rw [hsd] at hlim
     exact hlim
   have hann : ∀ (σ ρ : ℝ) (hσ : 0 < σ) (hσρ : σ ≤ ρ) (hρ : ρ < ρ₀),
-      ENNReal.ofReal (Real.exp (Λ * σ)) * V.normalizedBallMass x σ hσ +
-          V.annularMonotonicityDefect x σ hσ ρ ≤
-        ENNReal.ofReal (Real.exp (Λ * ρ)) * V.normalizedBallMass x ρ (hσ.trans_le hσρ) := by
+      ENNReal.ofReal (Real.exp (Λ * σ)) * V.normalizedBallMass x σ +
+          V.annularMonotonicityDefect x σ ρ ≤
+        ENNReal.ofReal (Real.exp (Λ * ρ)) * V.normalizedBallMass x ρ := by
     intro σ ρ hσ hσρ hρ
     have hρpos : 0 < ρ := hσ.trans_le hσρ
     have hρU : closedBall x ρ ⊆ U := (closedBall_subset_ball hρ).trans hball
@@ -604,7 +604,7 @@ theorem monotonicity_formula :
           (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ * normalDefect V x (closedBall x ρ \ closedBall x σ) ≤
         ENNReal.ofReal (Real.exp (Λ * ρ)) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x ρ := by
     intro σ ρ hσ hσρ hρ
-    rw [hratio σ hσ, hratio ρ (hσ.trans_le hσρ), hdefect, mul_left_comm _ (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹,
+    rw [hratio σ hσ, hratio ρ (hσ.trans_le hσρ), hdefect σ ρ hσ, mul_left_comm _ (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹,
       mul_left_comm _ (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹, ← mul_add]
     exact mul_le_mul_right (hann σ ρ hσ hσρ hρ) _
   refine ⟨fun σ hσ ρ hρ hσρ ↦ ?_, ?_⟩
@@ -726,12 +726,12 @@ theorem stationary_monotonicity_identity :
   have hω : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
     ENNReal.ofReal_ne_top
   have hratio : ∀ (t : ℝ) (ht : 0 < t),
-      MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x t = (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ * V.normalizedBallMass x t ht := by
+      MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x t = (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ * V.normalizedBallMass x t := by
     intro t ht
-    rw [densityQuotient_eq_inv_mul n V.weight x ht, Varifold.normalizedBallMass,
+    rw [densityQuotient_eq_inv_mul n V.weight x, Varifold.normalizedBallMass,
       ENNReal.ofReal_pow ht.le]
   have hdefect : ∀ (σ ρ : ℝ) (hσ : 0 < σ), normalDefect V x (closedBall x ρ \ closedBall x σ) =
-      V.annularMonotonicityDefect x σ hσ ρ := by
+      V.annularMonotonicityDefect x σ ρ := by
     intro σ ρ hσ
     rw [Varifold.normalDefect, annularMonotonicityDefect,
       Set.sdiff_singleton_eq_self (fun hx ↦ hx.2 (by

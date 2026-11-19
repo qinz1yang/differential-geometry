@@ -94,7 +94,7 @@ def smoothFirstVariation (V : Varifold n U) {W : Set (EuclideanSpace ℝ (Fin N)
   toFun f := V.firstVariation f.1.1
   map_add' f g := V.firstVariation_add f.2 g.2 f.1.2.1 g.1.2.1
     (f.1.2.2.trans hWU) (g.1.2.2.trans hWU)
-  map_smul' c f := V.firstVariation_const_smul c f.2 f.1.2.1
+  map_smul' c f := V.firstVariation_const_smul c f.2
 
 def localContinuousFirstVariation (V : Varifold n U) {W : Set (EuclideanSpace ℝ (Fin N))}
     (hWU : W ⊆ U) : continuousTestFields W →L[ℝ] ℝ :=
@@ -111,7 +111,7 @@ theorem smoothFirstVariation_norm_bound (V : Varifold n U)
       |V.firstVariation X| ≤ (V.firstVariationNormOn W).toReal := by
     intro X hX
     exact (ENNReal.ofReal_le_iff_le_toReal hfin).mp (V.le_firstVariationNormOn W X hX)
-  exact V.firstVariation_abs_le_of_unit_bound W _ ENNReal.toReal_nonneg hbound
+  exact V.firstVariation_abs_le_of_unit_bound W _ hbound
     (smoothTestFieldToTest hWU f) f.1.2.2 (norm_nonneg f.1)
     (fun x ↦ BoundedContinuousFunction.norm_coe_le_norm f.1.1 x)
 

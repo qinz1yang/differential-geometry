@@ -53,7 +53,7 @@ theorem ae_ball_measure_bound (ρ σ : Measure V) [IsAddHaarMeasure ρ]
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 theorem vertical_ball_fiber_bound (z : V) (w : V × ℝ) (a b : ℝ)
-    {r : ℝ} (_hr : 0 < r) (hr1 : r < 1) :
+    {r : ℝ} (hr1 : r < 1) :
     (volume.restrict (uIoc a b)) {t : ℝ | w ∈ closedBall (z, t) r} ≤
       (closedBall z r ×ˢ Icc (min a b - 1) (max a b + 1)).indicator
         (fun _ => ENNReal.ofReal (2 * r)) w := by
@@ -91,7 +91,7 @@ theorem vertical_ball_fiber_bound (z : V) (w : V × ℝ) (a b : ℝ)
     refine ⟨hz, ?_, ?_⟩ <;> rw [abs_le] at habs <;> linarith
 
 theorem lintegral_ball_measure_le (ν : Measure (V × ℝ)) [SFinite ν]
-    (z : V) (a b : ℝ) {r : ℝ} (hr : 0 < r) (hr1 : r < 1) :
+    (z : V) (a b : ℝ) {r : ℝ} (hr1 : r < 1) :
     (∫⁻ t in uIoc a b, ν (closedBall (z, t) r)) ≤
       ENNReal.ofReal (2 * r) *
         transverseMeasure ν (min a b - 1) (max a b + 1) (closedBall z r) := by
@@ -121,7 +121,7 @@ theorem lintegral_ball_measure_le (ν : Measure (V × ℝ)) [SFinite ν]
         hS.preimage (show Measurable (fun t : ℝ => (t, w)) from
           measurable_id.prodMk measurable_const)
       rw [lintegral_indicator_one hfiber]
-      exact vertical_ball_fiber_bound z w a b hr hr1
+      exact vertical_ball_fiber_bound z w a b hr1
     _ = _ := by
       rw [lintegral_indicator_const (measurableSet_closedBall.prod measurableSet_Icc),
         transverseMeasure_apply ν _ _ measurableSet_closedBall]
@@ -151,7 +151,7 @@ theorem integral_differenceQuotient_pow_le (μ : Measure (V × ℝ)) [IsAddHaarM
   have hpoint (t : ℝ) : ENNReal.ofReal (q t) ≤
       ENNReal.ofReal (c / h ^ Module.finrank ℝ (V × ℝ)) *
         imageMeasure μ f (closedBall (z, t) h) := by
-    have hd := displacement_pow_le_imageMeasure μ f hH hf (z, t) (z, t + h) hh (by
+    have hd := displacement_pow_le_imageMeasure μ f hH hf (z, t) (z, t + h) (r := h) (by
       simp only [Prod.dist_eq, dist_self, Real.dist_eq, add_sub_cancel_left,
         abs_of_pos hh, max_eq_right hh.le, le_refl])
     have hqeq : q t =
@@ -184,7 +184,7 @@ theorem integral_differenceQuotient_pow_le (μ : Measure (V × ℝ)) [IsAddHaarM
     apply (lintegral_mono hpoint).trans
     rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
     gcongr
-    exact lintegral_ball_measure_le (imageMeasure μ f) z a b hh hh1
+    exact lintegral_ball_measure_le (imageMeasure μ f) z a b hh1
   have hreal := ENNReal.toReal_mono (by
     apply ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     apply ENNReal.mul_ne_top ENNReal.ofReal_ne_top

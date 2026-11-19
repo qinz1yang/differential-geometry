@@ -40,7 +40,7 @@ theorem ae_norm_fderiv_pow_le_density (μ : Measure E) [IsAddHaarMeasure μ]
   have hh : 0 < h := hpos
   have hc : 0 < (μ (ball (0 : E) 1)).toReal :=
     ENNReal.toReal_pos (measure_ball_pos μ 0 zero_lt_one).ne' measure_ball_lt_top.ne
-  have hb := displacement_pow_le_imageMeasure μ f hH hf x (x + h • v) hh (by
+  have hb := displacement_pow_le_imageMeasure μ f hH hf x (x + h • v) (r := h) (by
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hh]
     exact mul_le_of_le_one_right hh.le hv)
   have hdiv := div_le_div_of_nonneg_right hb

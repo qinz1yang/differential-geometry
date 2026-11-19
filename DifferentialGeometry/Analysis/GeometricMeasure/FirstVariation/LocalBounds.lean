@@ -71,7 +71,6 @@ theorem firstVariationNormOn_ne_top_iff_exists_bound
 
 theorem firstVariation_abs_le_of_unit_bound
     (V : Varifold n U) (W : Set (EuclideanSpace ℝ (Fin N))) (C : ℝ)
-    (_hC : 0 ≤ C)
     (hbound : ∀ X : TestVectorField (E := EuclideanSpace ℝ (Fin N)) U,
       X.unitSupportedIn W → |V.firstVariation X| ≤ C)
     (X : TestVectorField (E := EuclideanSpace ℝ (Fin N)) U) (hX : tsupport X.toFun ⊆ W)
@@ -92,7 +91,7 @@ theorem firstVariation_abs_le_of_unit_bound
       mul_le_mul_of_nonneg_left (hXB x) (inv_nonneg.mpr hB)
   have hh := hbound Y hY
   change |V.firstVariation (B⁻¹ • X.toFun)| ≤ C at hh
-  rw [V.firstVariation_const_smul B⁻¹ X.contDiff X.compactSupport, abs_mul,
+  rw [V.firstVariation_const_smul B⁻¹ X.contDiff, abs_mul,
     abs_of_pos (inv_pos.mpr hBpos)] at hh
   have hmul := mul_le_mul_of_nonneg_right hh hB
   calc
@@ -112,7 +111,7 @@ theorem hasLocallyBoundedFirstVariation_iff_local_bound
   · intro hV W hW hWU
     obtain ⟨C, hC, hc⟩ := (V.firstVariationNormOn_ne_top_iff_exists_bound W).mp (hV W hW hWU)
     exact ⟨C, hC, fun X hX _ hB hXB ↦
-      V.firstVariation_abs_le_of_unit_bound W C hC hc X hX hB hXB⟩
+      V.firstVariation_abs_le_of_unit_bound W C hc X hX hB hXB⟩
   · intro hV W hW hWU
     obtain ⟨C, hC, hc⟩ := hV W hW hWU
     apply (V.firstVariationNormOn_ne_top_iff_exists_bound W).mpr

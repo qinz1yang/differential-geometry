@@ -157,8 +157,7 @@ theorem firstVariation_add (V : Varifold n U)
     hY.differentiable_one.differentiableAt
 
 theorem firstVariation_const_smul (V : Varifold n U) (c : ℝ)
-    {X : E → E} (hX : ContDiff ℝ 1 X)
-    (_hXcompact : HasCompactSupport X) :
+    {X : E → E} (hX : ContDiff ℝ 1 X) :
     V.firstVariation (c • X) = c * V.firstVariation X := by
   rw [firstVariation, firstVariation, ← integral_const_mul]
   apply integral_congr_ae

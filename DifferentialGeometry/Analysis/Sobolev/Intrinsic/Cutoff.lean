@@ -75,7 +75,7 @@ theorem gradient_sq_radialCutoff_le
     (hrho : ContMDiff I 𝓘(ℝ, ℝ) ∞ rho)
     (hB : ∀ x : M,
       g.inner x (gradFun (I := I) g rho x) (gradFun (I := I) g rho x) ≤ B)
-    (_hw : w ≠ 0) (x : M) :
+    (x : M) :
     g.inner x
         (gradFun (I := I) g (radialCutoff rho phi a w) x)
         (gradFun (I := I) g (radialCutoff rho phi a w) x) ≤
@@ -159,14 +159,12 @@ theorem gradient_sq_dyadicCutoff_le
       dsimp only [dyadicCutoff, radialCutoff]
       exact hone _ harg
     rw [hvalue, one_pow, mul_one]
-    exact gradient_sq_radialCutoff_le (I := I) g rho phi hphi hD hrho hB
-      (hwidth (k + 1)).ne' x
+    exact gradient_sq_radialCutoff_le (I := I) g rho phi hphi hD hrho hB x
 
 theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L B : ℝ≥0}
+    (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L : ℝ≥0}
     (hu : ∀ x y : M, edist (u x) (u y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (_hB : ∀ x : M, ‖u x‖₊ ≤ B)
     (hcs : HasCompactSupport u) :
     HasWeakRiemannianGradLp (I := I) (M := M) g u
       (fun x : M => (gradFun (I := I) g u x : E)) := by
@@ -418,10 +416,6 @@ theorem exists_lipschitz_cutoff
     simpa only [hL] using riemTent_lip g x hρ y z
   have hηrange (y : M) : η y ∈ Set.Icc (0 : ℝ) 1 :=
     riemTent_mem_Icc g x hρ y
-  have hηbound (y : M) : ‖η y‖₊ ≤ (1 : ℝ≥0) := by
-    exact_mod_cast (show ‖η y‖ ≤ (1 : ℝ) by
-      rw [Real.norm_eq_abs, abs_of_nonneg (hηrange y).1]
-      exact (hηrange y).2)
   have hηcont : Continuous η := intrinsic_lip_cont g hηlip
   have hηsupp : Function.support η ⊆ riemannianBallOf g x r := by
     have hrad : 3 * ρ / 4 = r := by dsimp only [ρ]; ring
@@ -465,7 +459,7 @@ theorem exists_lipschitz_cutoff
     apply riemTent_eq_one g x hρ
     exact hy.le.trans (ENNReal.ofReal_le_ofReal (by dsimp only [ρ]; linarith))
   · exact hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
-      g hηlip hηbound hηcs
+      g hηlip hηcs
 
 end Metric
 

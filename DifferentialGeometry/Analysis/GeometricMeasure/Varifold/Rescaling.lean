@@ -51,12 +51,12 @@ private theorem map_translatePointMap_apply (V : Varifold n U) (x : E)
       V.toMeasure (translatePointMap (n := n) x ⁻¹' A) :=
   Measure.map_apply (measurable_translatePointMap x) hA
 
-def rescaledMeasure (V : Varifold n U) (x : E) (t : ℝ) (_ht : 0 < t) :
+def rescaledMeasure (V : Varifold n U) (x : E) (t : ℝ) :
     Measure (E × Grassmannian n E) :=
   ENNReal.ofReal (t⁻¹ ^ n) • V.toMeasure.map (rescalePointMap (n := n) x t)
 
-theorem rescaledMeasure_absolutelyContinuous (V : Varifold n U) (x : E) {t : ℝ} (ht : 0 < t) :
-    V.rescaledMeasure x t ht ≪ V.toMeasure.map (rescalePointMap (n := n) x t) := by
+theorem rescaledMeasure_absolutelyContinuous (V : Varifold n U) (x : E) {t : ℝ} :
+    V.rescaledMeasure x t ≪ V.toMeasure.map (rescalePointMap (n := n) x t) := by
   rw [rescaledMeasure]
   exact Measure.smul_absolutelyContinuous
 
@@ -85,7 +85,7 @@ def rescale (V : Varifold n U) (x : E) (t : ℝ) (ht : 0 < t) :
   isOpen_domain := by
     have h := (rescaleHomeomorph x t ht).isOpenMap U V.isOpen_domain
     simpa only [rescaleHomeomorph_apply x ht] using h
-  toMeasure := rescaledMeasure V x t ht
+  toMeasure := rescaledMeasure V x t
   supported := by
     have hUopen : IsOpen ((fun y ↦ t⁻¹ • (y - x)) '' U) := by
       have h := (rescaleHomeomorph x t ht).isOpenMap U V.isOpen_domain

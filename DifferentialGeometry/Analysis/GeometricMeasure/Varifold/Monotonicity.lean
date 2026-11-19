@@ -198,9 +198,9 @@ theorem cutoffMass_deriv_identity {V : Varifold n U} {ξ : E} {R : ℝ}
     linarith [hEq]
 
 def hasStationaryMonotonicity (V : Varifold n U) (ξ : E) (R : ℝ) : Prop :=
-  ∀ ⦃σ ρ : ℝ⦄ (hσ : 0 < σ) (hσρ : σ ≤ ρ) (_hρ : ρ < R),
-    V.normalizedBallMass ξ σ hσ + V.annularMonotonicityDefect ξ σ hσ ρ =
-      V.normalizedBallMass ξ ρ (hσ.trans_le hσρ)
+  ∀ ⦃σ ρ : ℝ⦄, 0 < σ → σ ≤ ρ → ρ < R →
+    V.normalizedBallMass ξ σ + V.annularMonotonicityDefect ξ σ ρ =
+      V.normalizedBallMass ξ ρ
 
 theorem stationaryOn.hasStationaryMonotonicity {V : Varifold n U} {ξ : E} {R : ℝ}
     (hV : V.stationaryOn (ball ξ R)) (hball : closedBall ξ R ⊆ U) :
@@ -211,12 +211,12 @@ theorem stationaryOn.hasStationaryMonotonicity {V : Varifold n U} {ξ : E} {R : 
 theorem monotonicityDefect_eq_zero {V : Varifold n U} {ξ : E} {R σ ρ : ℝ}
     (h : V.hasStationaryMonotonicity ξ R)
     (hσ : 0 < σ) (hσρ : σ ≤ ρ) (hρ : ρ < R) (hball : closedBall ξ σ ⊆ U)
-    (heq : V.normalizedBallMass ξ σ hσ = V.normalizedBallMass ξ ρ (hσ.trans_le hσρ)) :
-    V.annularMonotonicityDefect ξ σ hσ ρ = 0 := by
+    (heq : V.normalizedBallMass ξ σ = V.normalizedBallMass ξ ρ) :
+    V.annularMonotonicityDefect ξ σ ρ = 0 := by
   have hid := h hσ hσρ hρ
   rw [← heq] at hid
-  let a := V.normalizedBallMass ξ σ hσ
-  let b := V.annularMonotonicityDefect ξ σ hσ ρ
+  let a := V.normalizedBallMass ξ σ
+  let b := V.annularMonotonicityDefect ξ σ ρ
   have ha : a ≠ ⊤ := V.normalizedBallMass_ne_top ξ hσ hball
   have hb : b ≠ ⊤ := by
     intro hb

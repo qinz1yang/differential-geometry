@@ -32,8 +32,8 @@ def vagueConverges (μs : ℕ → Measure (EuclideanSpace ℝ (Fin N) × Grassma
 
 def isVarifoldTangent (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N))
     (C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N)))) : Prop :=
-  ∃ (t : ℕ → ℝ) (ht : ∀ j, 0 < t j), Tendsto t atTop (𝓝 0) ∧
-    vagueConverges (fun j ↦ V.rescaledMeasure x (t j) (ht j)) C.toMeasure
+  ∃ (t : ℕ → ℝ), (∀ j, 0 < t j) ∧ Tendsto t atTop (𝓝 0) ∧
+    vagueConverges (fun j ↦ V.rescaledMeasure x (t j)) C.toMeasure
 
 private theorem exists_cylinder_cutoff :
     ∀ (N n : ℕ) (a b : ℝ), a < b → ∃ F : C_c(EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)), ℝ), ∀ ν : Measure (EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N))), ν (closedBall (0 : EuclideanSpace ℝ (Fin N)) b ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) ≠ ∞ → ν (closedBall (0 : EuclideanSpace ℝ (Fin N)) a ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) ≤ ENNReal.ofReal (∫ z, F z ∂ν) ∧ ENNReal.ofReal (∫ z, F z ∂ν) ≤ ν (closedBall (0 : EuclideanSpace ℝ (Fin N)) b ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
@@ -165,19 +165,19 @@ private theorem restricted_firstVariation_control :
 
 private theorem rescaledMeasure_prod_univ :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
-      (x : EuclideanSpace ℝ (Fin N)) (t : ℝ) (ht : 0 < t),
+      (x : EuclideanSpace ℝ (Fin N)) (t : ℝ) (_ : 0 < t),
       (∀ A : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet A →
-        (V.rescaledMeasure x t ht) (A ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
+        (V.rescaledMeasure x t) (A ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
           ENNReal.ofReal (t⁻¹ ^ n) * V.weight {z | t⁻¹ • (z - x) ∈ A}) ∧
       (∀ (y : EuclideanSpace ℝ (Fin N)) (ρ : ℝ),
-        (V.rescaledMeasure x t ht) (closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
+        (V.rescaledMeasure x t) (closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
           ENNReal.ofReal (t⁻¹ ^ n) * V.weight (closedBall (x + t • y) (t * ρ))) := by
   intro N n U V x t ht
   have hη : Measurable fun z : EuclideanSpace ℝ (Fin N) ↦ t⁻¹ • (z - x) := by fun_prop
   have hφ : Measurable fun z : EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)) ↦
       (t⁻¹ • (z.1 - x), z.2) := by fun_prop
   have hcyl : ∀ A : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet A →
-      (V.rescaledMeasure x t ht) (A ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
+      (V.rescaledMeasure x t) (A ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
         ENNReal.ofReal (t⁻¹ ^ n) * V.weight {z | t⁻¹ • (z - x) ∈ A} := by
     intro A hA
     have hA' : MeasurableSet {z : EuclideanSpace ℝ (Fin N) | t⁻¹ • (z - x) ∈ A} := hη hA
@@ -203,10 +203,10 @@ private theorem rescaledMeasure_prod_univ :
   rw [hcyl _ measurableSet_closedBall, hball]
 
 private theorem bad_set_weight_le :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (ht : 0 < t) (_hR : 0 < R)
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (_ : 0 < t) (_hR : 0 < R)
       (c : ℝ≥0∞) (W : Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) R))
       (E O : Set (EuclideanSpace ℝ (Fin N))),
-      W.toMeasure = c • (V.rescaledMeasure x t ht).restrict (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → O ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) R → W.weight ({y | x + t • y ∈ E} ∩ O) ≤ c * (ENNReal.ofReal R ^ n * (V.weight {z | z ∈ closedBall x (t * R) ∧ z ∈ E} / ENNReal.ofReal (t * R) ^ n)) := by
+      W.toMeasure = c • (V.rescaledMeasure x t).restrict (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → O ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) R → W.weight ({y | x + t • y ∈ E} ∩ O) ≤ c * (ENNReal.ofReal R ^ n * (V.weight {z | z ∈ closedBall x (t * R) ∧ z ∈ E} / ENNReal.ofReal (t * R) ^ n)) := by
   intro N n U V x t R ht hR c W E O hW hO
   obtain ⟨Eh, hEEh, hEhm, hμEh⟩ : ∃ Eh : Set (EuclideanSpace ℝ (Fin N)),
       {z | z ∈ closedBall x (t * R) ∧ z ∈ E} ⊆ Eh ∧ MeasurableSet Eh ∧
@@ -240,11 +240,11 @@ private theorem bad_set_weight_le :
   calc W.weight ({y | x + t • y ∈ E} ∩ O)
       ≤ W.weight {y | x + t • y ∈ Eh} := measure_mono hsub
     _ = W.toMeasure ({y | x + t • y ∈ Eh} ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := W.weight_apply hAm
-    _ = c * (V.rescaledMeasure x t ht).restrict
+    _ = c * (V.rescaledMeasure x t).restrict
           (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))))
           ({y | x + t • y ∈ Eh} ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
         rw [hW, Measure.smul_apply, smul_eq_mul]
-    _ ≤ c * (V.rescaledMeasure x t ht) ({y | x + t • y ∈ Eh} ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
+    _ ≤ c * (V.rescaledMeasure x t) ({y | x + t • y ∈ Eh} ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
         gcongr
         exact Measure.restrict_le_self
     _ = c * (ENNReal.ofReal (t⁻¹ ^ n) * V.weight {z | z ∈ closedBall x (t * R) ∧ z ∈ E}) := by
@@ -255,10 +255,10 @@ private theorem bad_set_weight_le :
         rw [harith]
 
 private theorem restricted_hasDensity :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (ht : 0 < t)
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (_ : 0 < t)
       (c θ : ℝ≥0∞) (W : Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) R))
       (y : EuclideanSpace ℝ (Fin N)), c ≠ ∞ →
-      W.toMeasure = c • (V.rescaledMeasure x t ht).restrict (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → y ∈ ball (0 : EuclideanSpace ℝ (Fin N)) R → MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ (x + t • y) θ → MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y (c * θ) := by
+      W.toMeasure = c • (V.rescaledMeasure x t).restrict (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → y ∈ ball (0 : EuclideanSpace ℝ (Fin N)) R → MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ (x + t • y) θ → MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y (c * θ) := by
   intro N n U V x t R ht c θ W y hc hW hy hθ
   have hδ : 0 < R - ‖y‖ := sub_pos.2 (mem_ball_zero_iff.1 hy)
   refine hasDensity_of_closedBall_scaling N n V.weight W.weight
@@ -300,9 +300,9 @@ private theorem ae_hasDensity_of_restricted :
       _ ≤ c⁻¹ * θ := by gcongr
 
 private theorem rescaled_integral_eq :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t : ℝ) (ht : 0 < t)
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t : ℝ) (_ : 0 < t)
       (X : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)), ContDiff ℝ 1 X →
-      ∫ z, tangentialDivergence X z.1 z.2 ∂(V.rescaledMeasure x t ht) = t⁻¹ ^ n * V.firstVariation (fun z : EuclideanSpace ℝ (Fin N) ↦ t • X (t⁻¹ • (z - x))) := by
+      ∫ z, tangentialDivergence X z.1 z.2 ∂(V.rescaledMeasure x t) = t⁻¹ ^ n * V.firstVariation (fun z : EuclideanSpace ℝ (Fin N) ↦ t • X (t⁻¹ • (z - x))) := by
   intro N n U V x t ht X hX
   have hfderiv : ∀ w : EuclideanSpace ℝ (Fin N),
       fderiv ℝ (fun z : EuclideanSpace ℝ (Fin N) ↦ t • X (t⁻¹ • (z - x))) w = fderiv ℝ X (t⁻¹ • (w - x)) := by
@@ -328,7 +328,7 @@ private theorem rescaled_integral_eq :
   have hφm : Measurable (rescalePointMap (n := n) x t) := by
     unfold rescalePointMap
     exact hφ
-  rw [show V.rescaledMeasure x t ht = ENNReal.ofReal (t⁻¹ ^ n) •
+  rw [show V.rescaledMeasure x t = ENNReal.ofReal (t⁻¹ ^ n) •
       V.toMeasure.map (rescalePointMap (n := n) x t) from rfl,
     integral_smul_measure, ENNReal.toReal_ofReal (by positivity), smul_eq_mul,
     integral_map (hφm.aemeasurable) (continuous_tangentialDivergence hX).aestronglyMeasurable]
@@ -358,19 +358,19 @@ private theorem firstVariation_le_variationMeasure :
         _ = 1 := inv_mul_cancel₀ hKpos.ne'
     have hle := V.le_firstVariationNormOn W _ hunit
     change ENNReal.ofReal |V.firstVariation (K⁻¹ • Y)| ≤ _ at hle
-    rw [V.firstVariation_const_smul K⁻¹ hY hYc, abs_mul, abs_of_pos (inv_pos.mpr hKpos)] at hle
+    rw [V.firstVariation_const_smul K⁻¹ hY, abs_mul, abs_of_pos (inv_pos.mpr hKpos)] at hle
     calc ENNReal.ofReal |V.firstVariation Y|
         = ENNReal.ofReal K * ENNReal.ofReal (K⁻¹ * |V.firstVariation Y|) := by
           rw [← ENNReal.ofReal_mul hK, ← mul_assoc, mul_inv_cancel₀ hKpos.ne', one_mul]
       _ ≤ ENNReal.ofReal K * V.firstVariationNormOn W := mul_le_mul_right hle _
 
 private theorem rescaled_divergence_bound :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R M : ℝ) (ht : 0 < t)
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R M : ℝ) (_ : 0 < t)
       (X : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
       (hV : V.hasLocallyBoundedFirstVariation), 0 < R → closedBall x (t * R) ⊆ U → ContDiff ℝ 1 X →
       HasCompactSupport X → tsupport X ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) R →
       (∀ y, ‖X y‖ ≤ M) →
-      ENNReal.ofReal |∫ z, tangentialDivergence X z.1 z.2 ∂(V.rescaledMeasure x t ht)| ≤ ENNReal.ofReal M * (ENNReal.ofReal R ^ n / ENNReal.ofReal R) *
+      ENNReal.ofReal |∫ z, tangentialDivergence X z.1 z.2 ∂(V.rescaledMeasure x t)| ≤ ENNReal.ofReal M * (ENNReal.ofReal R ^ n / ENNReal.ofReal R) *
         (ENNReal.ofReal (t * R) * V.totalVariationMeasure hV (closedBall x (t * R)) /
           ENNReal.ofReal (t * R) ^ n) := by
   intro N n U V x t R M ht X hV hR hBU hX _ hXR hXM
@@ -417,9 +417,9 @@ private theorem tendsto_rescaledMeasure_closedBall_prod :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
       (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (R : ℝ),
       MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ x θ → 0 < R → ∀ (t : ℕ → ℝ) (ht : ∀ j, 0 < t j),
+        (Nat.cast_nonneg n) Set.univ x θ → 0 < R → ∀ (t : ℕ → ℝ) (_ : ∀ j, 0 < t j),
       Tendsto t atTop (𝓝 0) →
-      Tendsto (fun j ↦ (V.rescaledMeasure x (t j) (ht j))
+      Tendsto (fun j ↦ (V.rescaledMeasure x (t j))
         (closedBall (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ
           (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))))) atTop
         (𝓝 (θ * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
@@ -454,7 +454,7 @@ private theorem tendsto_rescaledMeasure_closedBall_prod :
               ENNReal.ofReal R ^ n) := by ring
       _ = MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
             ENNReal.ofReal R ^ n := by rw [hA, one_mul]
-  have hmass : ∀ j, (V.rescaledMeasure x (t j) (ht j))
+  have hmass : ∀ j, (V.rescaledMeasure x (t j))
       (closedBall (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ
         (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
       MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
@@ -524,7 +524,7 @@ theorem stationary_of_isVarifoldTangent :
     ⟨⟨fun z ↦ tangentialDivergence X z.1 z.2, continuous_tangentialDivergence X.contDiff⟩,
       hasCompactSupport_tangentialDivergence X X.compactSupport⟩
   have hI : Tendsto (fun j ↦ ∫ z, tangentialDivergence X z.1 z.2
-      ∂(V.rescaledMeasure x (t j) (ht j))) atTop (𝓝 (C.firstVariation X)) := hconv f
+      ∂(V.rescaledMeasure x (t j))) atTop (𝓝 (C.firstVariation X)) := hconv f
   obtain ⟨R, hR, hXR⟩ := X.compactSupport.isBounded.subset_ball_lt 0 0
   obtain ⟨M, hM⟩ := X.compactSupport.exists_bound_of_continuous X.contDiff.continuous
   obtain ⟨r, hr, hrU⟩ := Metric.nhds_basis_closedBall.mem_iff.1 (V.isOpen_domain.mem_nhds hx)
@@ -532,7 +532,7 @@ theorem stationary_of_isVarifoldTangent :
     simpa using ht0.mul_const R
   obtain ⟨K, hK, hbound⟩ : ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ᶠ j in atTop,
       ENNReal.ofReal |∫ z, tangentialDivergence X z.1 z.2
-        ∂(V.rescaledMeasure x (t j) (ht j))| ≤
+        ∂(V.rescaledMeasure x (t j))| ≤
         K * (ENNReal.ofReal (t j * R) * V.totalVariationMeasure hV (closedBall x (t j * R)) /
           ENNReal.ofReal (t j * R) ^ n) := by
     refine ⟨ENNReal.ofReal M * (ENNReal.ofReal R ^ n / ENNReal.ofReal R),
@@ -551,7 +551,7 @@ theorem stationary_of_isVarifoldTangent :
   have habs' := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp habs
   rw [ENNReal.toReal_zero] at habs'
   have hI0 : Tendsto (fun j ↦ ∫ z, tangentialDivergence X z.1 z.2
-      ∂(V.rescaledMeasure x (t j) (ht j))) atTop (𝓝 0) :=
+      ∂(V.rescaledMeasure x (t j))) atTop (𝓝 0) :=
     squeeze_zero_norm (fun j ↦ (Real.norm_eq_abs _).le)
       (habs'.congr fun j ↦ ENNReal.toReal_ofReal (abs_nonneg _))
   exact tendsto_nhds_unique hI hI0
@@ -569,7 +569,7 @@ theorem ball_mass_of_isVarifoldTangent :
   obtain ⟨t, ht_pos, ht_lim, hconv⟩ := hC
   set L : ℝ → ℝ≥0∞ := fun r ↦ ENNReal.ofReal θ₀ *
     MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n
-  have hmass : ∀ r : ℝ, 0 < r → Tendsto (fun j ↦ (V.rescaledMeasure x (t j) (ht_pos j))
+  have hmass : ∀ r : ℝ, 0 < r → Tendsto (fun j ↦ (V.rescaledMeasure x (t j))
       (closedBall (0 : EuclideanSpace ℝ (Fin N)) r ×ˢ
         (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))))) atTop (𝓝 (L r)) :=
     fun r hr ↦ tendsto_rescaledMeasure_closedBall_prod N n U V x _ r hθ hr t ht_pos ht_lim
@@ -586,7 +586,7 @@ theorem ball_mass_of_isVarifoldTangent :
   have hbd : ∀ ρ' > ρ, C.weight (closedBall 0 ρ) ≤ L ρ' ∧ L ρ ≤ C.weight (closedBall 0 ρ') := by
     intro ρ' hρ'
     have := cylinder_bounds_of_vagueConverges N n
-      (fun j ↦ V.rescaledMeasure x (t j) (ht_pos j)) C.toMeasure ρ ρ' (L ρ) (L ρ') hconv hρ'
+      (fun j ↦ V.rescaledMeasure x (t j)) C.toMeasure ρ ρ' (L ρ) (L ρ') hconv hρ'
       (hCK ρ' ▸ hCtop ρ') (hmass ρ hρ) (hmass ρ' (hρ.trans hρ')) (hL ρ')
     rwa [hCK, hCK] at this
   have hLlim : Tendsto L (𝓝[>] ρ) (𝓝 (L ρ)) :=
@@ -998,12 +998,12 @@ theorem density_lower_bound_of_isVarifoldTangent :
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (ENNReal.div_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top) (ENNReal.ofReal_pos.2 hR).ne')
   have hWex : ∀ i : ℕ, ∃ W : Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) R),
-      W.toMeasure = c • (V.rescaledMeasure x (t (i + j₀)) (ht0 _)).restrict
+      W.toMeasure = c • (V.rescaledMeasure x (t (i + j₀))).restrict
         (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ
           (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) := by
     intro i
     refine exists_restricted_varifold N n (ball (0 : EuclideanSpace ℝ (Fin N)) R)
-      (V.rescaledMeasure x (t (i + j₀)) (ht0 _)) c isOpen_ball hctop fun K _ hKR' ↦
+      (V.rescaledMeasure x (t (i + j₀))) c isOpen_ball hctop fun K _ hKR' ↦
       ne_top_of_le_ne_top ?_ (measure_mono (prod_mono (hKR'.trans ball_subset_closedBall) subset_rfl))
     rw [(rescaledMeasure_prod_univ N n U V x (t (i + j₀)) (ht0 _)).2 0 R, smul_zero, add_zero]
     exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top
@@ -1013,7 +1013,7 @@ theorem density_lower_bound_of_isVarifoldTangent :
     C.toMeasure c isOpen_ball hctop fun K hK _ ↦ C.finite_on_compact K hK (subset_univ K)
   have hRadon : radonConverges W C' :=
     restricted_radon_converges N n (ball (0 : EuclideanSpace ℝ (Fin N)) R)
-      (fun i ↦ V.rescaledMeasure x (t (i + j₀)) (ht0 _)) C.toMeasure W C' c
+      (fun i ↦ V.rescaledMeasure x (t (i + j₀))) C.toMeasure W C' c
       (fun f ↦ (hconv f).comp (tendsto_add_atTop_nat j₀)) hctop hW hC'
   have hFV : ∀ i : ℕ, ∃ hW : (W i).hasLocallyBoundedFirstVariation,
       ∀ O : Set (EuclideanSpace ℝ (Fin N)),
@@ -1023,7 +1023,7 @@ theorem density_lower_bound_of_isVarifoldTangent :
             V.totalVariationMeasure hV (closedBall x (t (i + j₀) * R)) /
               ENNReal.ofReal (t (i + j₀) * R) ^ n)) := fun i ↦
     restricted_firstVariation_control N n (ball (0 : EuclideanSpace ℝ (Fin N)) R)
-      (V.rescaledMeasure x (t (i + j₀)) (ht0 _)) (W i) c _ hctop
+      (V.rescaledMeasure x (t (i + j₀))) (W i) c _ hctop
       (ENNReal.mul_ne_top hKR (ne_top_of_lt (hj₀ _ (Nat.le_add_left j₀ i)).1)) (hW i)
       fun X hX hXc hXR hX1 ↦ rescaled_divergence_bound N n U V x (t (i + j₀)) R 1 (ht0 _) X hV hR
         (hTU i) hX hXc hXR hX1
@@ -1260,13 +1260,13 @@ theorem exists_vagueConverges_rescaledMeasure_of_tendsto_variation :
         (Nat.cast_nonneg n) Set.univ x (ENNReal.ofReal θ₀) →
       Tendsto (fun ρ : ℝ ↦ ENNReal.ofReal ρ * V.totalVariationMeasure hV (closedBall x ρ) /
         ENNReal.ofReal ρ ^ n) (𝓝[>] 0) (𝓝 0) →
-      ∀ (t : ℕ → ℝ) (ht : ∀ j, 0 < t j), Tendsto t atTop (𝓝 0) →
+      ∀ (t : ℕ → ℝ) (_ : ∀ j, 0 < t j), Tendsto t atTop (𝓝 0) →
       ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))),
-        vagueConverges (fun j ↦ V.rescaledMeasure x (t (φ j)) (ht (φ j))) C.toMeasure := by
+        vagueConverges (fun j ↦ V.rescaledMeasure x (t (φ j))) C.toMeasure := by
   intro N n U V x θ₀ hV hx hθ0 hdens hvar t ht ht0
   have hbound : ∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ univ →
       ∃ M : ℝ≥0∞, M ≠ ∞ ∧ ∀ᶠ j in atTop,
-        V.rescaledMeasure x (t j) (ht j)
+        V.rescaledMeasure x (t j)
           (K ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) ≤ M := by
     intro K hK _
     rcases K.eq_empty_or_nonempty with rfl | ⟨z₀, hz₀⟩
@@ -1294,7 +1294,7 @@ theorem exists_vagueConverges_rescaledMeasure_of_tendsto_variation :
         (eventually_lt_nhds (ENNReal.lt_add_right hL one_ne_zero)))] with j hj
       exact (measure_mono hKsub).trans hj.le
   obtain ⟨φ, hφ, C, hC⟩ := exists_radonConverges_rescaled N n univ
-    (fun j ↦ V.rescaledMeasure x (t j) (ht j)) isOpen_univ hbound
+    (fun j ↦ V.rescaledMeasure x (t j)) isOpen_univ hbound
   exact ⟨φ, hφ, C, fun f ↦ hC f (by simp)⟩
 
 end Varifold

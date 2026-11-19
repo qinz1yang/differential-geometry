@@ -19,7 +19,7 @@ theorem modelVolume_neg_inv_sq_mul {n : ℕ} (hn : 1 ≤ n) {c : ℝ} (hc : 0 < 
 
 theorem volume_upper_at_modified_scale
     {n : ℕ} (hn : 1 ≤ n) {vol : ℝ → ℝ} (hvol_nonneg : ∀ r, 0 ≤ vol r)
-    {w r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (_hrρ : r ≤ 2 * ρ)
+    {w r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ)
     (hvol : vol r = w * r ^ n)
     (hcross : vol (2 * ρ) * modelVolume (-((2 * ρ) ^ 2)⁻¹) n r ≤
       modelVolume (-((2 * ρ) ^ 2)⁻¹) n (2 * ρ) * vol r) :
@@ -57,7 +57,7 @@ theorem volume_lower_at_modified_scale
     {n : ℕ} (hn : 1 ≤ n) {vol : ℝ → ℝ}
     (hmono : ∀ {r r' : ℝ}, 0 < r → r ≤ r' → vol r ≤ vol r')
     (hvol_nonneg : ∀ r, 0 ≤ vol r)
-    {w u ρ' : ℝ} (hu : 0 < u) (hρ' : 0 < ρ') (_hρ'u : ρ' ≤ 2 * u)
+    {w u ρ' : ℝ} (hu : 0 < u) (hρ' : 0 < ρ')
     (hvol : vol u = w * u ^ n)
     (hcross : vol u * modelVolume (-(u ^ 2)⁻¹) n (ρ' / 2) ≤
       modelVolume (-(u ^ 2)⁻¹) n u * vol (ρ' / 2)) :
@@ -110,11 +110,11 @@ theorem volume_bounds_at_modified_scale
     (hmono : ∀ {r r' : ℝ}, 0 < r → r ≤ r' → vol r ≤ vol r')
     (hvol_nonneg : ∀ r, 0 ≤ vol r)
     {w r ρ w' u ρ' : ℝ}
-    (_hw : 0 < w) (hr : 0 < r) (hρ : 0 < ρ) (hrρ : r ≤ 2 * ρ)
+    (hr : 0 < r) (hρ : 0 < ρ)
     (hvol : vol r = w * r ^ n)
     (hcross_upper : vol (2 * ρ) * modelVolume (-((2 * ρ) ^ 2)⁻¹) n r ≤
       modelVolume (-((2 * ρ) ^ 2)⁻¹) n (2 * ρ) * vol r)
-    (_hw' : 0 < w') (hu : 0 < u) (hρ' : 0 < ρ') (hρ'u : ρ' ≤ 2 * u)
+    (hu : 0 < u) (hρ' : 0 < ρ')
     (hvol' : vol u = w' * u ^ n)
     (hcross_lower : vol u * modelVolume (-(u ^ 2)⁻¹) n (ρ' / 2) ≤
       modelVolume (-(u ^ 2)⁻¹) n u * vol (ρ' / 2)) :
@@ -122,7 +122,7 @@ theorem volume_bounds_at_modified_scale
         (modelVolume (-1) n 1 / euclideanUnitBallVolume n) * w) ∧
       (euclideanUnitBallVolume n / (2 ^ n * modelVolume (-1) n 1) * w' ≤
         vol ρ' / ρ' ^ n) :=
-  ⟨volume_upper_at_modified_scale hn hvol_nonneg hr hρ hrρ hvol hcross_upper,
-    volume_lower_at_modified_scale hn hmono hvol_nonneg hu hρ' hρ'u hvol' hcross_lower⟩
+  ⟨volume_upper_at_modified_scale hn hvol_nonneg hr hρ hvol hcross_upper,
+    volume_lower_at_modified_scale hn hmono hvol_nonneg hu hρ' hvol' hcross_lower⟩
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

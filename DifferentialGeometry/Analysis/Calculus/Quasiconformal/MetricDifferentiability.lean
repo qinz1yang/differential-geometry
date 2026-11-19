@@ -241,7 +241,7 @@ theorem displacement_pow_le_imageMeasure [Nontrivial E] (f : E ≃ₜ E)
     {H : ℝ} (hH : 0 < H)
     (hf : ∀ x y z : E, dist y x ≤ dist z x →
       dist (f y) (f x) ≤ H * dist (f z) (f x))
-    (x y : E) {r : ℝ} (_hr : 0 < r) (hy : dist y x ≤ r) :
+    (x y : E) {r : ℝ} (hy : dist y x ≤ r) :
     dist (f y) (f x) ^ Module.finrank ℝ E ≤
       (H ^ Module.finrank ℝ E / (μ (ball (0 : E) 1)).toReal) *
         (imageMeasure μ f (closedBall x r)).toReal := by
