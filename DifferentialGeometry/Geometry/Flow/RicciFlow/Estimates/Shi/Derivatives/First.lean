@@ -28,19 +28,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompleteSpace E] [T2Space M]
 
-def NablaRm04NormHeatBoundOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (nablaRmNormSq nablaRmNormLap rmNormSq : Real -> M -> Real) (cReact : Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
-    ∃ d : Real,
-      HasDerivWithinAt
-        (fun s : Real => nablaRmNormSq s x)
-        d
-        D.carrier
-        (t : Real) ∧
-      d <= nablaRmNormLap (t : Real) x +
-        cReact * Real.sqrt (rmNormSq (t : Real) x) * nablaRmNormSq (t : Real) x
-
 def bernsteinConstant (cReact alpha : Real) : Real :=
   (1 + cReact * alpha) * (1 + 16 * alpha)
 

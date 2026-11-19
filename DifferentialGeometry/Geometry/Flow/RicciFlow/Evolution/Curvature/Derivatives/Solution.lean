@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Heat.MultiNormHeat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
 
 @[expose] public section

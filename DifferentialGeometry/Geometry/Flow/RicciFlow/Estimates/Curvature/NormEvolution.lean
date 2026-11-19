@@ -208,6 +208,19 @@ def Rm04NormHeatEquationOn
       D.carrier
       (t : Real)
 
+def NablaRm04NormHeatBoundOn
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (nablaRmNormSq nablaRmNormLap rmNormSq : Real -> M -> Real) (cReact : Real) : Prop :=
+  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+    ∃ d : Real,
+      HasDerivWithinAt
+        (fun s : Real => nablaRmNormSq s x)
+        d
+        D.carrier
+        (t : Real) ∧
+      d <= nablaRmNormLap (t : Real) x +
+        cReact * Real.sqrt (rmNormSq (t : Real) x) * nablaRmNormSq (t : Real) x
+
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem rm04NormHeatEquationOn_of_components
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
