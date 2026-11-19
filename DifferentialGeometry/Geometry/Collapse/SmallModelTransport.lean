@@ -54,7 +54,7 @@ theorem smallModel_zero_cutoff_contMDiff_gradient_bound :
     letI := P.instMetricC
     ∀ c (hc : c ∈ P.zero.centres),
     let Z := P.zero.zero c hc
-    let radial := smallModel_backFunction S Z.radial
+    let radial := smallModelBackFunction S Z.radial
     let gR := scaleMetric (Z.radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr Z.radius_pos) 2) g
     ∃ L : ℝ, 0 ≤ L ∧
       ContMDiff I3 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (radial x)) ∧

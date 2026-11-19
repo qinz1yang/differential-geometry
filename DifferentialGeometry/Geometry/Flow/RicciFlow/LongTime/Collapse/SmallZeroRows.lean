@@ -69,7 +69,7 @@ theorem exists_small_model_sublevel_types
               {x | (Z.zero c hc).radial x ≤ ρ'}) ∧
           ∀ c (hc : c ∈ Z.centres) level,
             Nonempty ({x : Y i // (Z.zero c hc).radial x ≤ level} ≃ₜ
-              {x : X i // smallModel_backFunction (mM := _mX i) (S i)
+              {x : X i // smallModelBackFunction (mM := _mX i) (S i)
                 (Z.zero c hc).radial x ≤ level}) := by
   classical
   obtain ⟨ε, δ', Λ', hε, hε1, hδ', hΛ', hrow⟩ :=
@@ -127,6 +127,6 @@ theorem exists_small_model_sublevel_types
   let coneMetrics := mC
   refine ⟨N, C, mN, cN, sN, mC, o, Z, htypes, ?_⟩
   intro c hc level
-  exact ⟨smallModel_sublevel_homeomorph (mM := mX i) (S i)
+  exact ⟨smallModelSublevelHomeomorph (mM := mX i) (S i)
     (Z.zero c hc).radial level⟩
 end DifferentialGeometry.Geometry.Collapse

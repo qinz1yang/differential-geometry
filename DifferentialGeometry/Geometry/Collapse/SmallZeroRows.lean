@@ -151,21 +151,21 @@ theorem finite_joint_zero_compactness_smallSources
   rcases hj with ⟨happrox, hradial, hcharts⟩
   refine ⟨?_, ?_, ?_⟩
   · rcases happrox with ⟨approx⟩
-    have transported := smallModel_backCone (mM := mX (k j)) (S (k j))
+    have transported := smallModelBackKleinerLottApprox (mM := mX (k j)) (S (k j))
       (pY (k j)) R⁻¹ (inv_pos.mpr hR) approx
     simpa only [pY, Diffeomorph.apply_symm_apply] using Nonempty.intro transported
   · rcases hradial with ⟨F, hF⟩
-    refine ⟨smallModel_backFunction (mM := mX (k j)) (S (k j)) F, ?_⟩
+    refine ⟨smallModelBackFunction (mM := mX (k j)) (S (k j)) F, ?_⟩
     have ht := smallModel_radial_spec_back (mM := mX (k j)) (S (k j)) (g (k j))
       R hR (pY (k j)) F ε e (1 / 10) 10 le_rfl le_rfl hF
     simpa only [pY, Diffeomorph.apply_symm_apply, mem_ofPred_eq] using ht
   · intro level hlevel
     obtain ⟨chart, hsource, htarget⟩ := hcharts level hlevel
-    refine ⟨smallModel_backPartial (mM := mX (k j)) (S (k j)) chart, ?_, ?_⟩
-    · have ht := smallModel_backPartial_ball_source (mM := mX (k j)) (S (k j))
+    refine ⟨smallModelBackPartialDiffeomorph (mM := mX (k j)) (S (k j)) chart, ?_, ?_⟩
+    · have ht := smallModelBackPartialDiffeomorph_ball_source (mM := mX (k j)) (S (k j))
         chart (pY (k j)) (level * R) hsource
       simpa only [pY, Diffeomorph.apply_symm_apply] using ht
-    · rw [smallModel_backPartial_target, htarget]
+    · rw [smallModelBackPartialDiffeomorph_target, htarget]
 def smallCompactThreeModel (M : Type u) [i5 : MetricSpace M] [i6 : ChartedSpace E3 M]
     [i7 : IsManifold I3 ∞ M] [i8 : CompactSpace M] : SmallManifoldModel (I := I3) M := by
   exact smallManifoldModel
@@ -306,20 +306,20 @@ theorem uniform_joint_zero_witnesses_smallSources
     exact hmetricBack ▸
       sectionalBoundedBelowAt_pullbackMetricCross (gY i) (S i).diffeo.symm y hb
   · rcases happrox with ⟨approx⟩
-    have transported := smallModel_backCone (mM := mX i) (S i)
+    have transported := smallModelBackKleinerLottApprox (mM := mX i) (S i)
       ((S i).diffeo.symm p) (scale * r)⁻¹ (inv_pos.mpr (mul_pos hscalePos hr)) approx
     exact (S i).diffeo.apply_symm_apply p ▸ Nonempty.intro transported
   · rcases hradial with ⟨F, hF⟩
-    refine ⟨smallModel_backFunction (mM := mX i) (S i) F, ?_⟩
+    refine ⟨smallModelBackFunction (mM := mX i) (S i) F, ?_⟩
     have ht := smallModel_radial_spec_back (mM := mX i) (S i) (g i)
       (scale * r) (mul_pos hscalePos hr) ((S i).diffeo.symm p) F ε e
       (3 / 40) 11 (by norm_num) (by norm_num) hF
     exact (S i).diffeo.apply_symm_apply p ▸ ht
   · intro level hlevel
     obtain ⟨chart, hsource, htarget⟩ := hcharts level hlevel
-    refine ⟨smallModel_backPartial (mM := mX i) (S i) chart, ?_, ?_⟩
-    · have ht := smallModel_backPartial_ball_source (mM := mX i) (S i)
+    refine ⟨smallModelBackPartialDiffeomorph (mM := mX i) (S i) chart, ?_, ?_⟩
+    · have ht := smallModelBackPartialDiffeomorph_ball_source (mM := mX i) (S i)
         chart ((S i).diffeo.symm p) (level * (scale * r)) hsource
       exact (S i).diffeo.apply_symm_apply p ▸ ht
-    · rw [smallModel_backPartial_target, htarget]
+    · rw [smallModelBackPartialDiffeomorph_target, htarget]
 end DifferentialGeometry.Geometry.Collapse

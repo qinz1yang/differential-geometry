@@ -100,7 +100,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
           |mvfderiv 𝓘(ℝ, E3) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
         ∃ S : SmallManifoldModel (I := I3) M,
         letI := S.metricSpace
-        letI := smallModel_edgeBundle S g
+        letI := S.riemannianBundle g
         letI _smallContinuous : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
           Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
         letI := smallModel_edgeManifold S g
@@ -158,7 +158,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
   let S := smallThreeModel M
   let smallMetric := S.metricSpace
   let gS := S.metric g
-  let smallBundle := smallModel_edgeBundle S g
+  let smallBundle := S.riemannianBundle g
   let smallContinuous : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
     Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
   have hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b) :=

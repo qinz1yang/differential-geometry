@@ -41,17 +41,18 @@ variable {M : Type u} [mM : MetricSpace M] [cM : ChartedSpace E3 M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-@[instance_reducible] def smallModel_edgeBundle (g : SmoothRiemannianMetric I3 M) :
+@[instance_reducible] def _root_.DifferentialGeometry.Manifold.SmallManifoldModel.riemannianBundle
+    (g : SmoothRiemannianMetric I3 M) :
     RiemannianBundle (fun x : S.Carrier => TangentSpace I3 x) :=
   ⟨(S.metric g).toRiemannianMetric⟩
 
 theorem smallModel_edgeManifold (g : SmoothRiemannianMetric I3 M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
     letI := S.metricSpace
-    letI := smallModel_edgeBundle S g
+    letI := S.riemannianBundle g
     IsRiemannianManifold I3 S.Carrier := by
   let smallMetric := S.metricSpace
-  let smallBundle := smallModel_edgeBundle S g
+  let smallBundle := S.riemannianBundle g
   let : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
     Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
   have hnorm : IsMetricNorm (S.metric g) := isMetricNorm_of_riemannianBundle (S.metric g)
@@ -60,8 +61,8 @@ theorem smallModel_edgeManifold (g : SmoothRiemannianMetric I3 M)
     S.metric_aligned g hmetric, edist_dist]
 
 omit sM in
-def smallModel_edgeFibreHomeomorph (O : TopologicalSpace.Opens S.Carrier)
-    (Δ : ℝ) (F f ρ : M → ℝ) :
+def _root_.DifferentialGeometry.Manifold.SmallManifoldModel.edgeFibreHomeomorph
+    (O : TopologicalSpace.Opens S.Carrier) (Δ : ℝ) (F f ρ : M → ℝ) :
     {y : O // (f ∘ S.diffeo) y = 0 ∧
       0 ≤ 4 * Δ - edgeRowHeight Δ (F ∘ S.diffeo) (ρ ∘ S.diffeo) y} ≃ₜ
     {y : S.diffeo '' (O : Set S.Carrier) // f y = 0 ∧

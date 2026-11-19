@@ -53,7 +53,7 @@ theorem smallModel_radial_spec_back
           (gradFun gsR (fun x => annularCutoff cutoffProfile (radial x)) q)
           (gradFun gsR (fun x => annularCutoff cutoffProfile (radial x)) q)) ≤ L * (1 + ε)) :
     let p := S.diffeo center
-    let f := smallModel_backFunction S radial
+    let f := smallModelBackFunction S radial
     letI := mM.rescale radius⁻¹ (inv_pos.mpr hradius)
     let gR := scaleMetric (radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr hradius) 2) g
     LipschitzWith (Real.toNNReal (1 + ε)) f ∧
@@ -92,7 +92,7 @@ theorem smallModel_radial_spec_back
   have hspec := hSpec
   let smallRescaled := smallMetric.rescale radius⁻¹ (inv_pos.mpr hradius)
   let sourceRescaled := mM.rescale radius⁻¹ (inv_pos.mpr hradius)
-  let f := smallModel_backFunction (mM := mM) S radial
+  let f := smallModelBackFunction (mM := mM) S radial
   let p := S.diffeo center
   have hf (x : M) : f x = radial (S.diffeo.symm x) := rfl
   have hd (x : M) : dist (S.diffeo.symm x) center = dist x p := by
@@ -105,7 +105,7 @@ theorem smallModel_radial_spec_back
         gsR.inner (S.diffeo.symm x) (gradFun gsR radial (S.diffeo.symm x))
           (gradFun gsR radial (S.diffeo.symm x)) := by
     rw [← hm]
-    exact smallModel_backFunction_gradientNorm (mM := mM) S gR radial x hx
+    exact smallModelBackFunction_gradientNorm (mM := mM) S gR radial x hx
   change
     LipschitzWith (Real.toNNReal (1 + ε)) radial ∧
       (∃ O : Set S.Carrier, IsOpen O ∧
@@ -174,7 +174,7 @@ theorem smallModel_radial_spec_back
     change LipschitzWith (_ * 1) f at hh
     simpa only [mul_one] using hh
   · refine ⟨S.diffeo '' O, S.diffeo.toHomeomorph.isOpenMap _ hO, ?_,
-      smallModel_backFunction_smoothOn (mM := mM) S radial O hsm⟩
+      smallModelBackFunction_smoothOn (mM := mM) S radial O hsm⟩
     intro x hx
     refine ⟨S.diffeo.symm x, ?_, S.diffeo.apply_symm_apply x⟩
     apply hbuf
@@ -204,19 +204,19 @@ theorem smallModel_radial_spec_back
     have h := hsub hx
     simpa only [mem_ofPred_eq, hd] using h
   · refine ⟨S.diffeo '' O', S.diffeo.toHomeomorph.isOpenMap _ hO', ?_,
-      smallModel_backFunction_smoothOn (mM := mM) S radial O' hsm', ?_⟩
+      smallModelBackFunction_smoothOn (mM := mM) S radial O' hsm', ?_⟩
     · intro x hx
       exact ⟨S.diffeo.symm x, hsub' hx, S.diffeo.apply_symm_apply x⟩
     · rintro x ⟨y, hy, hxy⟩
       have hxO : S.diffeo.symm x ∈ O' := by
         rw [← hxy, S.diffeo.symm_apply_apply]
         exact hy
-      apply smallModel_backFunction_gradientNonzero (mM := mM) S gR radial x
+      apply smallModelBackFunction_gradientNonzero (mM := mM) S gR radial x
       · exact ((hsm' _ hxO).contMDiffAt (hO'.mem_nhds hxO)).mdifferentiableAt (by simp)
       · rw [hm]
         exact hnonzero _ hxO
   · refine ⟨L, hL, hLcut,
-      smallModel_backFunction_smooth (mM := mM) S
+      smallModelBackFunction_smooth (mM := mM) S
         (fun x => annularCutoff cutoffProfile (radial x)) hcutsm,
       fun x => hcutrange (S.diffeo.symm x), fun x hx => hcutone (S.diffeo.symm x) hx,
       ?_, ?_⟩
@@ -227,7 +227,7 @@ theorem smallModel_radial_spec_back
         hs.le hx
       simpa only [mem_ofPred_eq, hd] using hcutsupport ht
     · intro x
-      have ht := smallModel_backFunction_gradientNorm (mM := mM) S gR
+      have ht := smallModelBackFunction_gradientNorm (mM := mM) S gR
         (fun y => annularCutoff cutoffProfile (radial y)) x
         (hcutsm.mdifferentiableAt (by simp))
       rw [hm] at ht
@@ -245,7 +245,7 @@ theorem smallModel_zeroRadial_back
       ZeroModelBall I3 S.Carrier (S.metric g) N C o δ ε e) :
     letI := S.metricSpace
     let p := S.diffeo Z.center
-    let f := smallModel_backFunction S Z.radial
+    let f := smallModelBackFunction S Z.radial
     letI := mM.rescale Z.radius⁻¹ (inv_pos.mpr Z.radius_pos)
     let gR := scaleMetric (Z.radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr Z.radius_pos) 2) g
     LipschitzWith (Real.toNNReal (1 + ε)) f ∧
