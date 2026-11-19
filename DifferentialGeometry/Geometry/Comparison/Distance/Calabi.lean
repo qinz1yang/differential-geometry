@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-structure CalabiTail
+structure CalabiSplitData
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -48,7 +48,6 @@ structure CalabiTail
   initialLength : Real
   terminalLength : Real
   branch : ExponentialInverseBranch (I := I) g hEnorm splitPoint
-  conjugateScale : Real
   initialLength_pos : 0 < initialLength
   initialLength_nonneg : 0 ≤ initialLength
   terminalLength_pos : 0 < terminalLength
@@ -58,11 +57,32 @@ structure CalabiTail
   endpointVector_norm : Real.sqrt (g.inner splitPoint endpointVector endpointVector) = terminalLength
   source_mem : (endpointVector : E) ∈ branch.hom.source
   map_eq : branch.hom (endpointVector : E) = x
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+structure CalabiConjugacyData
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (O x : M) (r : Real) extends CalabiSplitData (I := I) g hEnorm O x r where
+  conjugateScale : Real
   one_lt_conjugateScale : 1 < conjugateScale
   no_conjugate :
     ∀ t ∈ Set.Ioo (0 : Real) conjugateScale,
       ¬ IsConjVec (I := I) g hEnorm splitPoint
         ((t • endpointVector : TangentSpace I splitPoint) : E)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+structure CalabiTail
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (O x : M) (r : Real) extends CalabiConjugacyData (I := I) g hEnorm O x r
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -210,25 +230,10 @@ def CalabiTail.shrink
     (tail : CalabiTail (I := I) g hEnorm O x r)
     (hone : 1 < b') (hle : b' ≤ tail.conjugateScale) :
     CalabiTail (I := I) g hEnorm O x r where
-  splitPoint := tail.splitPoint
-  endpointVector := tail.endpointVector
-  initialLength := tail.initialLength
-  terminalLength := tail.terminalLength
-  branch := tail.branch
+  toCalabiSplitData := tail.toCalabiSplitData
   conjugateScale := b'
-  initialLength_pos := tail.initialLength_pos
-  initialLength_nonneg := tail.initialLength_nonneg
-  terminalLength_pos := tail.terminalLength_pos
-  length_sum := tail.length_sum
-  half_le_terminalLength := tail.half_le_terminalLength
-  initial_edist := tail.initial_edist
-  endpointVector_norm := tail.endpointVector_norm
-  source_mem := tail.source_mem
-  map_eq := tail.map_eq
   one_lt_conjugateScale := hone
-  no_conjugate := by
-    intro t ht
-    exact tail.no_conjugate t ⟨ht.1, ht.2.trans_le hle⟩
+  no_conjugate t ht := tail.no_conjugate t ⟨ht.1, ht.2.trans_le hle⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -283,7 +288,7 @@ theorem CalabiTail.mem_eball
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_calabiTail_of_split
+private theorem exists_calabiTail_of_split
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -528,6 +533,221 @@ theorem exists_calabiTail_lt
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+theorem CalabiSplitData.calabi_support_of_frame
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    {O x : M} {r : Real}
+    (S : CalabiSplitData (I := I) g hEnorm O x r)
+    (w : Fin (Module.finrank Real E - 1) → TangentSpace I S.splitPoint)
+    (hwLI : LinearIndependent Real w)
+    (hwperp : ∀ i, g.inner S.splitPoint S.endpointVector (w i) = 0) :
+    let rho : M → Real := fun y =>
+      S.initialLength + Geometry.Riemannian.Exponential.branchRadius
+        (I := I) g S.branch y
+    ContMDiffAt I 𝓘(Real, Real) ∞ rho x ∧
+    rho x = r ∧
+    (∀ᶠ y in 𝓝 x, (riemannianEDist I O y).toReal ≤ rho y) ∧
+    (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(Real, Real) rho y) ∧
+    MDifferentiableAt I (I.prod 𝓘(Real, E))
+      (T% fun y : M => gradientFun (I := I) g rho y) x ∧
+    g.inner x
+        (gradientFun (I := I) g rho x)
+        (gradientFun (I := I) g rho x) = 1 ∧
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
+      Geometry.Riemannian.Variation.curveMean (I := I) g
+          (intrinsicGeodesic (I := I) g hEnorm S.splitPoint S.endpointVector)
+          (fun i => intrinsicJacobi (I := I) g hEnorm S.splitPoint S.endpointVector (w i)) 1 /
+        S.terminalLength := by
+  classical
+  dsimp only
+  have hexp : expMapIntrinsic (I := I) g hEnorm S.splitPoint S.endpointVector = x :=
+    (S.branch.hom_eq S.source_mem).trans S.map_eq
+  have htarget : x ∈ S.branch.dom := by
+    have hmem : S.branch.hom (S.endpointVector : E) ∈ S.branch.hom.target :=
+      S.branch.hom.map_source S.source_mem
+    rw [S.map_eq] at hmem
+    exact hmem
+  have hsqrt_pos :
+      0 < Real.sqrt (g.inner S.splitPoint S.endpointVector S.endpointVector) := by
+    rw [S.endpointVector_norm]
+    exact S.terminalLength_pos
+  have hu_pos : 0 < g.inner S.splitPoint S.endpointVector S.endpointVector :=
+    Real.sqrt_pos.mp hsqrt_pos
+  let rho : M → Real := fun y =>
+    S.initialLength + branchRadius (I := I) g S.branch y
+  have hbr_inf :
+      ContMDiffAt I 𝓘(Real, Real) ∞
+        (branchRadius (I := I) g S.branch) x := by
+    have h :=
+      branchRadius_infAt (I := I) S.branch S.source_mem hu_pos
+    rw [hexp] at h
+    exact h
+  have hrho_inf : ContMDiffAt I 𝓘(Real, Real) ∞ rho x := by
+    exact contMDiffAt_const.add hbr_inf
+  have hrad_x :
+      branchRadius (I := I) g S.branch x = S.terminalLength := by
+    calc
+      branchRadius (I := I) g S.branch x =
+          branchRadius (I := I) g S.branch
+            (expMapIntrinsic (I := I) g hEnorm S.splitPoint S.endpointVector) :=
+        congrArg (branchRadius (I := I) g S.branch) hexp.symm
+      _ = Real.sqrt (g.inner S.splitPoint S.endpointVector S.endpointVector) :=
+        branchRadius_exp (I := I) S.branch S.source_mem
+      _ = S.terminalLength := S.endpointVector_norm
+  have hrho_x : rho x = r := by
+    dsimp only [rho]
+    rw [hrad_x, S.length_sum]
+  have hupper :
+      ∀ᶠ y in 𝓝 x,
+        (riemannianEDist I O y).toReal ≤ rho y := by
+    filter_upwards [
+      S.branch.hom.open_target.mem_nhds htarget] with y hy
+    have hrad_nonneg :
+        0 ≤ branchRadius (I := I) g S.branch y :=
+      Real.sqrt_nonneg _
+    have hdist :
+        riemannianEDist I O y ≤
+          ENNReal.ofReal S.initialLength +
+            ENNReal.ofReal
+              (branchRadius (I := I) g S.branch y) := by
+      calc
+        riemannianEDist I O y ≤
+            riemannianEDist I O S.splitPoint +
+              riemannianEDist I S.splitPoint y :=
+          Manifold.riemannianEDist_triangle
+        _ ≤ ENNReal.ofReal S.initialLength +
+              ENNReal.ofReal
+                (branchRadius (I := I) g S.branch y) := by
+          exact add_le_add S.initial_edist.le
+            (S.branch.edist_le_radius hy)
+    have hreal :=
+      ENNReal.toReal_mono
+        (ENNReal.add_ne_top.mpr
+          ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩) hdist
+    rw [ENNReal.toReal_add ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top,
+      ENNReal.toReal_ofReal S.initialLength_nonneg,
+      ENNReal.toReal_ofReal hrad_nonneg] at hreal
+    exact hreal
+  have hbr_diff :
+      MDifferentiableAt I 𝓘(Real, Real)
+        (branchRadius (I := I) g S.branch) x :=
+    hbr_inf.mdifferentiableAt (by simp)
+  have hgrad_rho :
+      gradientFun (I := I) g rho x =
+        gradientFun (I := I) g
+          (branchRadius (I := I) g S.branch) x := by
+    calc
+      gradientFun (I := I) g rho x =
+          gradientFun (I := I) g (fun _ : M => S.initialLength) x +
+            gradientFun (I := I) g
+              (branchRadius (I := I) g S.branch) x := by
+        exact gradientFun_add (I := I) g
+          mdifferentiableAt_const hbr_diff
+      _ = gradientFun (I := I) g
+            (branchRadius (I := I) g S.branch) x := by
+        rw [gradientFun_const, zero_add]
+  let velocityAtOne : TangentSpace I
+      (intrinsicGeodesic (I := I) g hEnorm S.splitPoint S.endpointVector 1) :=
+    (mfderiv 𝓘(Real, Real) I
+      (intrinsicGeodesic (I := I) g hEnorm S.splitPoint S.endpointVector) 1) 1
+  let velocityE : E :=
+    tangentSpaceModelContinuousLinearEquiv (I := I)
+      (intrinsicGeodesic (I := I) g hEnorm S.splitPoint S.endpointVector 1) velocityAtOne
+  let Vx : TangentSpace I x :=
+    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
+      velocityE
+  have hgrad_br :
+      gradientFun (I := I) g
+          (branchRadius (I := I) g S.branch) x =
+        (Real.sqrt (g.inner S.splitPoint S.endpointVector S.endpointVector))⁻¹ •
+          Vx := by
+    have h :=
+      grad_branchRadius
+        (I := I) S.branch S.source_mem hu_pos
+    rw [hexp] at h
+    dsimp only [Vx, velocityE, velocityAtOne]
+    with_unfolding_all
+      exact h
+  have hspeed :
+      g.inner x Vx Vx =
+        g.inner S.splitPoint S.endpointVector S.endpointVector := by
+    have h :=
+      intrinsicGeodesic_speedSq_eq
+        (I := I) g hEnorm S.splitPoint S.endpointVector 1
+    rw [← expMapIntrinsic_def, hexp] at h
+    dsimp only [Vx, velocityE, velocityAtOne]
+    exact h
+  have hu_sq :
+      g.inner S.splitPoint S.endpointVector S.endpointVector = S.terminalLength ^ 2 := by
+    have hsq :=
+      Real.sq_sqrt
+        (gInner_self_nonneg (I := I) g S.splitPoint S.endpointVector)
+    rw [S.endpointVector_norm] at hsq
+    exact hsq.symm
+  have hgrad_norm :
+      g.inner x
+          (gradientFun (I := I) g rho x)
+          (gradientFun (I := I) g rho x) = 1 := by
+    rw [hgrad_rho, hgrad_br,
+      SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hspeed, S.endpointVector_norm,
+      hu_sq]
+    field_simp [S.terminalLength_pos.ne']
+  obtain ⟨U, hUopen, hxU, hbrU⟩ :=
+    branchRadius_open
+      (I := I) S.branch S.source_mem hu_pos
+  rw [hexp] at hxU
+  have hrhoU :
+      ContMDiffOn I 𝓘(Real, Real) ∞ rho U := by
+    dsimp only [rho]
+    change ContMDiffOn I 𝓘(Real, Real) ∞
+      ((fun _ : M => S.initialLength) + branchRadius (I := I) g S.branch) U
+    exact contMDiffOn_const.add hbrU
+  have hrho_ev :
+      ∀ᶠ y in 𝓝 x,
+        MDifferentiableAt I 𝓘(Real, Real) rho y := by
+    filter_upwards [hUopen.mem_nhds hxU] with y hy
+    exact
+      ((hrhoU y hy).contMDiffAt
+        (hUopen.mem_nhds hy)).mdifferentiableAt (by simp)
+  have hrho_grad :
+      MDiffAt
+        (T% fun y : M =>
+          gradientFun (I := I) g rho y) x :=
+    gradientFun_mdiffOn (I := I) g hUopen hrhoU hxU
+  have hbr_ev :
+      ∀ᶠ y in 𝓝 x,
+        MDifferentiableAt I 𝓘(Real, Real)
+          (branchRadius (I := I) g S.branch) y := by
+    filter_upwards [hUopen.mem_nhds hxU] with y hy
+    exact
+      ((hbrU y hy).contMDiffAt
+        (hUopen.mem_nhds hy)).mdifferentiableAt (by simp)
+  have hbr_grad :
+      MDiffAt
+        (T% fun y : M =>
+          gradientFun (I := I) g
+            (branchRadius (I := I) g S.branch) y) x :=
+    gradientFun_mdiffOn (I := I) g hUopen hbrU hxU
+  have hlap_rho :
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
+        laplacian (I := I) (leviCivitaConnection (I := I) g) g
+          (branchRadius (I := I) g S.branch) x := by
+    exact laplacian_add_const
+      (I := I) (leviCivitaConnection (I := I) g) g S.initialLength hbr_ev hbr_grad
+  have hlap_br :=
+    branchLap_eq_mean
+      (I := I) g hEnorm S.branch S.endpointVector w
+        S.source_mem hu_pos hwLI hwperp (by simp)
+  dsimp only at hlap_br
+  rw [← expMapIntrinsic_def, hexp, S.endpointVector_norm] at hlap_br
+  refine ⟨hrho_inf, hrho_x, hupper, hrho_ev, hrho_grad,
+    hgrad_norm, hlap_rho.trans hlap_br⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem calabi_support_of_tail_of_frame
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -555,184 +775,8 @@ theorem calabi_support_of_tail_of_frame
       Geometry.Riemannian.Variation.curveMean (I := I) g
           (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector)
           (fun i => intrinsicJacobi (I := I) g hEnorm tail.splitPoint tail.endpointVector (w i)) 1 /
-        tail.terminalLength := by
-  classical
-  dsimp only
-  have hsqrt_pos :
-      0 < Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector) := by
-    rw [tail.endpointVector_norm]
-    exact tail.terminalLength_pos
-  have hu_pos : 0 < g.inner tail.splitPoint tail.endpointVector tail.endpointVector :=
-    Real.sqrt_pos.mp hsqrt_pos
-  let rho : M → Real := fun y =>
-    tail.initialLength + branchRadius (I := I) g tail.branch y
-  have hbr_inf :
-      ContMDiffAt I 𝓘(Real, Real) ∞
-        (branchRadius (I := I) g tail.branch) x := by
-    have h :=
-      branchRadius_infAt (I := I) tail.branch tail.source_mem hu_pos
-    rw [tail.exp_eq] at h
-    exact h
-  have hrho_inf : ContMDiffAt I 𝓘(Real, Real) ∞ rho x := by
-    exact contMDiffAt_const.add hbr_inf
-  have hrad_x :
-      branchRadius (I := I) g tail.branch x = tail.terminalLength := by
-    calc
-      branchRadius (I := I) g tail.branch x =
-          branchRadius (I := I) g tail.branch
-            (expMapIntrinsic (I := I) g hEnorm tail.splitPoint tail.endpointVector) :=
-        congrArg (branchRadius (I := I) g tail.branch) tail.exp_eq.symm
-      _ = Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector) :=
-        branchRadius_exp (I := I) tail.branch tail.source_mem
-      _ = tail.terminalLength := tail.endpointVector_norm
-  have hrho_x : rho x = r := by
-    dsimp only [rho]
-    rw [hrad_x, tail.length_sum]
-  have hupper :
-      ∀ᶠ y in 𝓝 x,
-        (riemannianEDist I O y).toReal ≤ rho y := by
-    filter_upwards [
-      tail.branch.hom.open_target.mem_nhds tail.target_mem] with y hy
-    have hrad_nonneg :
-        0 ≤ branchRadius (I := I) g tail.branch y :=
-      Real.sqrt_nonneg _
-    have hdist :
-        riemannianEDist I O y ≤
-          ENNReal.ofReal tail.initialLength +
-            ENNReal.ofReal
-              (branchRadius (I := I) g tail.branch y) := by
-      calc
-        riemannianEDist I O y ≤
-            riemannianEDist I O tail.splitPoint +
-              riemannianEDist I tail.splitPoint y :=
-          Manifold.riemannianEDist_triangle
-        _ ≤ ENNReal.ofReal tail.initialLength +
-              ENNReal.ofReal
-                (branchRadius (I := I) g tail.branch y) := by
-          exact add_le_add tail.initial_edist.le
-            (tail.branch.edist_le_radius hy)
-    have hreal :=
-      ENNReal.toReal_mono
-        (ENNReal.add_ne_top.mpr
-          ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩) hdist
-    rw [ENNReal.toReal_add ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top,
-      ENNReal.toReal_ofReal tail.initialLength_nonneg,
-      ENNReal.toReal_ofReal hrad_nonneg] at hreal
-    exact hreal
-  have hbr_diff :
-      MDifferentiableAt I 𝓘(Real, Real)
-        (branchRadius (I := I) g tail.branch) x :=
-    hbr_inf.mdifferentiableAt (by simp)
-  have hgrad_rho :
-      gradientFun (I := I) g rho x =
-        gradientFun (I := I) g
-          (branchRadius (I := I) g tail.branch) x := by
-    calc
-      gradientFun (I := I) g rho x =
-          gradientFun (I := I) g (fun _ : M => tail.initialLength) x +
-            gradientFun (I := I) g
-              (branchRadius (I := I) g tail.branch) x := by
-        exact gradientFun_add (I := I) g
-          mdifferentiableAt_const hbr_diff
-      _ = gradientFun (I := I) g
-            (branchRadius (I := I) g tail.branch) x := by
-        rw [gradientFun_const, zero_add]
-  let velocityAtOne : TangentSpace I
-      (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector 1) :=
-    (mfderiv 𝓘(Real, Real) I
-      (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector) 1) 1
-  let velocityE : E :=
-    tangentSpaceModelContinuousLinearEquiv (I := I)
-      (intrinsicGeodesic (I := I) g hEnorm tail.splitPoint tail.endpointVector 1) velocityAtOne
-  let Vx : TangentSpace I x :=
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-      velocityE
-  have hgrad_br :
-      gradientFun (I := I) g
-          (branchRadius (I := I) g tail.branch) x =
-        (Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector))⁻¹ •
-          Vx := by
-    have h :=
-      grad_branchRadius
-        (I := I) tail.branch tail.source_mem hu_pos
-    rw [tail.exp_eq] at h
-    dsimp only [Vx, velocityE, velocityAtOne]
-    with_unfolding_all
-      exact h
-  have hspeed :
-      g.inner x Vx Vx =
-        g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
-    have h :=
-      intrinsicGeodesic_speedSq_eq
-        (I := I) g hEnorm tail.splitPoint tail.endpointVector 1
-    rw [← expMapIntrinsic_def, tail.exp_eq] at h
-    dsimp only [Vx, velocityE, velocityAtOne]
-    exact h
-  have hu_sq :
-      g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
-    have hsq :=
-      Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
-    rw [tail.endpointVector_norm] at hsq
-    exact hsq.symm
-  have hgrad_norm :
-      g.inner x
-          (gradientFun (I := I) g rho x)
-          (gradientFun (I := I) g rho x) = 1 := by
-    rw [hgrad_rho, hgrad_br,
-      SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
-      hu_sq]
-    field_simp [tail.terminalLength_pos.ne']
-  obtain ⟨U, hUopen, hxU, hbrU⟩ :=
-    branchRadius_open
-      (I := I) tail.branch tail.source_mem hu_pos
-  rw [tail.exp_eq] at hxU
-  have hrhoU :
-      ContMDiffOn I 𝓘(Real, Real) ∞ rho U := by
-    dsimp only [rho]
-    change ContMDiffOn I 𝓘(Real, Real) ∞
-      ((fun _ : M => tail.initialLength) + branchRadius (I := I) g tail.branch) U
-    exact contMDiffOn_const.add hbrU
-  have hrho_ev :
-      ∀ᶠ y in 𝓝 x,
-        MDifferentiableAt I 𝓘(Real, Real) rho y := by
-    filter_upwards [hUopen.mem_nhds hxU] with y hy
-    exact
-      ((hrhoU y hy).contMDiffAt
-        (hUopen.mem_nhds hy)).mdifferentiableAt (by simp)
-  have hrho_grad :
-      MDiffAt
-        (T% fun y : M =>
-          gradientFun (I := I) g rho y) x :=
-    gradientFun_mdiffOn (I := I) g hUopen hrhoU hxU
-  have hbr_ev :
-      ∀ᶠ y in 𝓝 x,
-        MDifferentiableAt I 𝓘(Real, Real)
-          (branchRadius (I := I) g tail.branch) y := by
-    filter_upwards [hUopen.mem_nhds hxU] with y hy
-    exact
-      ((hbrU y hy).contMDiffAt
-        (hUopen.mem_nhds hy)).mdifferentiableAt (by simp)
-  have hbr_grad :
-      MDiffAt
-        (T% fun y : M =>
-          gradientFun (I := I) g
-            (branchRadius (I := I) g tail.branch) y) x :=
-    gradientFun_mdiffOn (I := I) g hUopen hbrU hxU
-  have hlap_rho :
-      laplacian (I := I) (leviCivitaConnection (I := I) g) g rho x =
-        laplacian (I := I) (leviCivitaConnection (I := I) g) g
-          (branchRadius (I := I) g tail.branch) x := by
-    exact laplacian_add_const
-      (I := I) (leviCivitaConnection (I := I) g) g tail.initialLength hbr_ev hbr_grad
-  have hlap_br :=
-    branchLap_eq_mean
-      (I := I) g hEnorm tail.branch tail.endpointVector w
-        tail.source_mem hu_pos hwLI hwperp (by simp)
-  dsimp only at hlap_br
-  rw [← expMapIntrinsic_def, tail.exp_eq, tail.endpointVector_norm] at hlap_br
-  refine ⟨hrho_inf, hrho_x, hupper, hrho_ev, hrho_grad,
-    hgrad_norm, hlap_rho.trans hlap_br⟩
+        tail.terminalLength :=
+  CalabiSplitData.calabi_support_of_frame (I := I) g hEnorm tail.toCalabiSplitData w hwLI hwperp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1060,12 +1104,8 @@ theorem exists_calabiData_of_complete_metric
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
-    intro y v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
-  have hfin' : riemannianEDist I O x ≠ (⊤ : ENNReal) := by
-    simpa [riemannianEDistOf] using hfin
-  exact exists_calabiData (I := I) (M := M) g hEnorm q hq hRic hOx hfin'
+  intro hEnorm
+  exact exists_calabiData (I := I) (M := M) g hEnorm q hq hRic hOx hfin
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1094,7 +1134,7 @@ theorem calabiDist_support
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
   dsimp only
-  obtain ⟨tail, hrho_inf, hrho_x, hupper, _hrho_ev, _hrho_grad,
+  obtain ⟨tail, hrho_inf, hrho_x, hupper, -, -,
       hgrad_norm, hlap⟩ :=
     exists_calabiData (I := I) g hEnorm q hq hRic hOx hfin
   exact
@@ -1137,25 +1177,10 @@ theorem calabiDist_support_of_complete_metric
           (leviCivitaConnection (I := I) g) g rho x ≤
         2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
           ((Module.finrank Real E - 1 : Nat) : Real) * q := by
-  let _ : IsManifold I 1 M :=
-    IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
-      (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let _ : TopologicalSpace.MetrizableSpace M :=
-    Manifold.metrizableSpace I M
-  let _ : T3Space M := inferInstance
-  let _ : RiemannianBundle (fun y : M => TangentSpace I y) :=
-    ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let _ : PseudoEMetricSpace M := inferInstance
-  let _ : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
-    intro y v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g y v
-  have hfin' : riemannianEDist I O x ≠ (⊤ : ENNReal) := by
-    simpa [riemannianEDistOf] using hfin
-  exact calabiDist_support (I := I) (M := M) g hEnorm q hq hRic hOx hfin'
+  dsimp only
+  obtain ⟨tail, hrho_inf, hrho_x, hupper, -, -, hgrad_norm, hlap⟩ :=
+    exists_calabiData_of_complete_metric (I := I) g hcomplete q hq hRic hOx hfin
+  exact ⟨_, hrho_inf, hrho_x, hupper, hgrad_norm.le, hlap⟩
 
 private theorem continuousAt_fiber_smul
     {X B F : Type*} [TopologicalSpace X] [TopologicalSpace B]

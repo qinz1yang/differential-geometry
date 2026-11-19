@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.CutoffIntegral
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 
 @[expose] public section
@@ -460,14 +461,11 @@ theorem exists_distance_upper_support_of_ricci_le_on_ball
     linarith
   obtain ⟨v, hv_exp, hv_norm⟩ := minExp_of_ne_top (I := I) (S.base.metric t) hEnorm O x hfin
   let s₀ := R / (4 * r)
-  have hs₀ : s₀ ∈ Ioo (0 : ℝ) 1 := by
-    refine ⟨div_pos hR (mul_pos (by norm_num) hr), ?_⟩
-    apply (div_lt_one (mul_pos (by norm_num) hr)).mpr
-    linarith
+  have hs₀ : 0 < s₀ := div_pos hR (mul_pos (by norm_num) hr)
   have hs₀half : s₀ ≤ 1 / 2 := by
     apply (div_le_iff₀ (mul_pos (by norm_num) hr)).mpr
     linarith
-  obtain ⟨tail, hleft, hell⟩ := exists_calabiTail_of_split (I := I) (S.base.metric t) hEnorm (r := r) v hv_exp hv_norm hr rfl s₀ hs₀ hs₀half
+  obtain ⟨tail, hleft, hell⟩ := exists_calabiTail_fraction (I := I) (S.base.metric t) hEnorm (r := r) v hv_exp hv_norm hr rfl s₀ hs₀ hs₀half
   have hleft' : tail.initialLength = R / 4 := by
     rw [hleft]
     dsimp only [s₀]

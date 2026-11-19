@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
@@ -665,16 +666,12 @@ theorem gradientRicciSoliton_exists_weightedDistanceUpperSupport
   have hr_eq : (riemannianEDist I O x).toReal = r := by
     rfl
   have hlen' : Real.sqrt (g.inner O u u) = r := hlen.trans hr_eq
-  have hs₀ : 1 / r ∈ Set.Ioo (0 : Real) 1 := by
-    constructor
-    · positivity
-    · apply (div_lt_one hr).2
-      linarith
+  have hs₀ : 0 < 1 / r := by positivity
   have hs₀half : 1 / r ≤ (1 : Real) / 2 := by
     apply (div_le_div_iff₀ hr (by norm_num : (0 : Real) < 2)).2
     linarith
   obtain ⟨tail, hleft, hell⟩ :=
-    exists_calabiTail_of_split (I := I) g hEnorm u hexp hlen' hr hr_eq.symm
+    exists_calabiTail_fraction (I := I) g hEnorm u hexp hlen' hr hr_eq.symm
       (1 / r) hs₀ hs₀half
   have hleft_one : tail.initialLength = 1 := by
     rw [hleft]
