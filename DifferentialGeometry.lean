@@ -12917,12 +12917,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSlimBundleRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseFromResidualExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseGraphOrGeometric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityEdgeApproximation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealizationWithEdgeSplittings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedFamilyWitnessRealization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedGoodCutRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedGraphOrGeometricStructure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedGraphThresholdDisjunction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedChainRealization
@@ -12933,7 +12931,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromEdgeSetEqualityAndJunctionRims
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromFaceDescentAndJunctionRims
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsFromJunctionRimExit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsNumericBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsOfSlimExitAt2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsSequenceRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedSequenceDecompositionCertificate
