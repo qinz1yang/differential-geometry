@@ -23,14 +23,6 @@ def capRelocationTarget {Q : CompactCarrier.{u}} (R : RawGraphPresentation Q)
         ((R.fibration j).neighborhood b) : Set (R.components.piece j))) ∩
       (R.cutCarrier.interior : Set R.cutCarrier.Carrier))
 
-theorem isOpen_fibreDomain {Q : CompactCarrier.{u}} (R : RawGraphPresentation Q)
-    (j : Fin R.components.count) (b : (R.fibration j).base.Carrier) :
-    IsOpen (Subtype.val '' (TopologicalSpace.Opens.comap (R.fibration j).projection
-        ((R.fibration j).neighborhood b) : Set (R.components.piece j))) :=
-  (R.components.piece j).isOpen.isOpenMap_subtype_val _
-    (TopologicalSpace.Opens.comap (R.fibration j).projection
-      ((R.fibration j).neighborhood b)).isOpen
-
 theorem isOpen_image_reconstruction_of_subset_interior {Q : CompactCarrier.{u}}
     (R : RawGraphPresentation Q) {O : Set R.cutCarrier.Carrier} (hO : IsOpen O)
     (hOI : O ⊆ R.cutCarrier.interior) :
@@ -52,7 +44,10 @@ theorem isOpen_capRelocationTarget {Q : CompactCarrier.{u}} (R : RawGraphPresent
     (j : Fin R.components.count) (b : (R.fibration j).base.Carrier) :
     IsOpen (capRelocationTarget R j b) :=
   isOpen_image_reconstruction_of_subset_interior R
-    ((isOpen_fibreDomain R j b).inter R.cutCarrier.interior.isOpen) inter_subset_right
+    (((R.components.piece j).isOpen.isOpenMap_subtype_val _
+      (TopologicalSpace.Opens.comap (R.fibration j).projection
+        ((R.fibration j).neighborhood b)).isOpen).inter
+      R.cutCarrier.interior.isOpen) inter_subset_right
 
 theorem capRelocationTarget_nonempty {Q : CompactCarrier.{u}} (R : RawGraphPresentation Q)
     (j : Fin R.components.count) (b : (R.fibration j).base.Carrier) :
@@ -65,7 +60,9 @@ theorem capRelocationTarget_nonempty {Q : CompactCarrier.{u}} (R : RawGraphPrese
     rw [hx]
     exact (R.fibration j).mem_neighborhood b
   obtain ⟨y, hy⟩ := (ModelWithCorners.dense_interior R.cutCarrier.model).inter_open_nonempty _
-    (isOpen_fibreDomain R j b) ⟨_, hxA⟩
+    ((R.components.piece j).isOpen.isOpenMap_subtype_val _
+      (TopologicalSpace.Opens.comap (R.fibration j).projection
+        ((R.fibration j).neighborhood b)).isOpen) ⟨_, hxA⟩
   exact ⟨_, y, hy, rfl⟩
 
 theorem capRelocationTarget_inter_interior_nonempty {Q : CompactCarrier.{u}}

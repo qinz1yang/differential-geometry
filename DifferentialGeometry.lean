@@ -6995,7 +6995,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryGe
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.ZeroBall
-public import DifferentialGeometry.Geometry.Collapse.Klein.Distance
 public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications

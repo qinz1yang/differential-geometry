@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -31,21 +32,6 @@ namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-def tubeComponent (a : T.Index) : ConnectedComponents M :=
-  ConnectedComponents.mk (T.tube a (DifferentialGeometry.Topology.sphereTwoNorth, ⟨0, by norm_num⟩))
-
-theorem mk_tube_eq_tubeComponent (a : T.Index) (z : TubeDomain) :
-    ConnectedComponents.mk (T.tube a z) = T.tubeComponent a := by
-  let : ConnectedSpace (Sphere 2) :=
-    inferInstanceAs (ConnectedSpace DifferentialGeometry.Topology.SphereTwo)
-  let : ConnectedSpace (Icc (-2 : ℝ) 2) :=
-    isConnected_iff_connectedSpace.mp (isConnected_Icc (by norm_num))
-  change ConnectedComponents.mk (T.tube a z) =
-    ConnectedComponents.mk (T.tube a (DifferentialGeometry.Topology.sphereTwoNorth, ⟨0, by norm_num⟩))
-  apply ConnectedComponents.coe_eq_coe'.mpr
-  exact (isPreconnected_range (T.tube a).continuous).subset_connectedComponent
-    (Set.mem_range_self (DifferentialGeometry.Topology.sphereTwoNorth, ⟨0, by norm_num⟩)) (Set.mem_range_self z)
-
 def component (p : ConnectedComponents M) : TubeSystem (ComponentCarrier p) where
   Index := {a : T.Index // T.tubeComponent a = p}
   finiteIndex := by
@@ -68,12 +54,6 @@ def component (p : ConnectedComponents M) : TubeSystem (ComponentCarrier p) wher
 
 @[simp] theorem component_tube_val (p : ConnectedComponents M) (a : (T.component p).Index)
     (z : TubeDomain) : ((T.component p).tube a z).1 = T.tube a.1 z := rfl
-
-theorem tubeComponent_eq_of_mem_range (p : ConnectedComponents M) {a : T.Index}
-    {x : M} (hx : ConnectedComponents.mk x = p) (ha : x ∈ Set.range (T.tube a)) :
-    T.tubeComponent a = p := by
-  obtain ⟨z, rfl⟩ := ha
-  exact (T.mk_tube_eq_tubeComponent a z).symm.trans hx
 
 @[simp] theorem mem_component_middleSphere (p : ConnectedComponents M)
     (a : (T.component p).Index) (x : ComponentCarrier p) :
@@ -219,17 +199,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
-
-theorem mk_coreFun (s : I) (x : M) :
-    ConnectedComponents.mk (T.coreFun (s, x)) = ConnectedComponents.mk x := by
-  classical
-  by_cases hx : ∃ a, x ∈ T.removedBand a
-  · obtain ⟨a, ha⟩ := hx
-    rw [T.coreFun_eq_of_mem_removedBand (p := (s, x)) ha]
-    exact (T.mk_tube_eq_tubeComponent a _).trans
-      (T.tubeComponent_eq_of_mem_range (ConnectedComponents.mk x) rfl
-        (Set.image_subset_range (T.tube a) _ ha))
-  · rw [T.coreFun_eq_self_of_not_mem (p := (s, x)) (fun a ha => hx ⟨a, ha⟩)]
 
 end TubeSystem
 
