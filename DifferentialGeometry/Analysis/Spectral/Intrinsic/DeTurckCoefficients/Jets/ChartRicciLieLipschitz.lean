@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -29,15 +30,164 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
+private structure ChartJetEstimates
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (K : Set E)
+    (F : SmoothRiemannianMetric I M → E → ℝ) (d : ℕ) : Prop where
+  contDiff : HasChartJetContDiff (I := I) (M := M) α F
+  bound : HasChartJetBound g₁ g₂ α K F
+  lip : HasChartJetLip g₁ g₂ α K F d
+
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasChartJetLip_chartChristoffelBracket
+private theorem ChartJetEstimates.congr
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F F' : SmoothRiemannianMetric I M → E → ℝ} {d : ℕ}
+    (hF : ChartJetEstimates g₁ g₂ α K F d) (hFF' : ∀ g, F g = F' g) :
+    ChartJetEstimates g₁ g₂ α K F' d :=
+  ⟨HasChartJetContDiff.congr hF.contDiff hFF',
+    HasChartJetBound.congr hF.bound hFF',
+    HasChartJetLip.congr hF.lip hFF'⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.of_le
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F : SmoothRiemannianMetric I M → E → ℝ} {d d' : ℕ} (hF : ChartJetEstimates g₁ g₂ α K F d)
+    (hd : d ≤ d') :
+    ChartJetEstimates g₁ g₂ α K F d' :=
+  ⟨hF.contDiff, hF.bound, hF.lip.of_le hd⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.const_smul
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F : SmoothRiemannianMetric I M → E → ℝ} {d : ℕ} (hF : ChartJetEstimates g₁ g₂ α K F d)
+    (hKsub : K ⊆ interior (extChartAt I α).target) (c : ℝ) :
+    ChartJetEstimates g₁ g₂ α K (fun g z => c * F g z) d :=
+  ⟨HasChartJetContDiff.const_smul hF.contDiff c,
+    HasChartJetBound.const_smul hKsub hF.contDiff hF.bound c,
+    HasChartJetLip.const_smul hKsub hF.contDiff hF.lip c⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.add
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F G : SmoothRiemannianMetric I M → E → ℝ} {dF dG : ℕ}
+    (hF : ChartJetEstimates g₁ g₂ α K F dF) (hKsub : K ⊆ interior (extChartAt I α).target)
+    (hG : ChartJetEstimates g₁ g₂ α K G dG) :
+    ChartJetEstimates g₁ g₂ α K (fun g z => F g z + G g z) (max dF dG) :=
+  ⟨HasChartJetContDiff.add hF.contDiff hG.contDiff,
+    HasChartJetBound.add hKsub hF.contDiff hG.contDiff hF.bound hG.bound,
+    HasChartJetLip.add hKsub hF.contDiff hG.contDiff hF.lip hG.lip⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.mul
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F G : SmoothRiemannianMetric I M → E → ℝ} {dF dG : ℕ}
+    (hF : ChartJetEstimates g₁ g₂ α K F dF) (hKsub : K ⊆ interior (extChartAt I α).target)
+    (hG : ChartJetEstimates g₁ g₂ α K G dG) :
+    ChartJetEstimates g₁ g₂ α K (fun g z => F g z * G g z) (max dF dG) :=
+  ⟨HasChartJetContDiff.mul hF.contDiff hG.contDiff,
+    HasChartJetBound.mul hKsub hF.contDiff hG.contDiff hF.bound hG.bound,
+    HasChartJetLip.mul hKsub hF.contDiff hG.contDiff hF.bound hG.bound hF.lip hG.lip⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.partialDeriv
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F : SmoothRiemannianMetric I M → E → ℝ} {d : ℕ}
+    (hF : ChartJetEstimates g₁ g₂ α K F d) (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i : Fin (Module.finrank ℝ E)) :
+    ChartJetEstimates g₁ g₂ α K
+      (fun g => DifferentialGeometry.Tensor.Coordinates.partialDeriv i (F g)) (d + 1) :=
+  ⟨HasChartJetContDiff.partialDeriv hF.contDiff i,
+    HasChartJetBound.partialDeriv hKsub hF.contDiff hF.bound i,
+    HasChartJetLip.partialDeriv hKsub hF.contDiff hF.lip i⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.sum
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {ι : Type*} (hKsub : K ⊆ interior (extChartAt I α).target) (u : Finset ι)
+    {F : ι → SmoothRiemannianMetric I M → E → ℝ} {d : ℕ}
+    (hF : ∀ j ∈ u, ChartJetEstimates g₁ g₂ α K (F j) d) :
+    ChartJetEstimates g₁ g₂ α K (fun g z => ∑ j ∈ u, F j g z) d :=
+  ⟨HasChartJetContDiff.sum u (fun j hj => (hF j hj).contDiff),
+    HasChartJetBound.sum hKsub u (fun j hj => (hF j hj).contDiff) (fun j hj => (hF j hj).bound),
+    HasChartJetLip.sum hKsub u (fun j hj => (hF j hj).contDiff) (fun j hj => (hF j hj).lip)⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.seminorm_le
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F : SmoothRiemannianMetric I M → E → ℝ} {d : ℕ}
+    (hF : ChartJetEstimates g₁ g₂ α K F d) (N : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ y ∈ K,
+      iteratedFDerivSeminorm N (fun z => F g₁ z - F g₂ z)
+          (interior (extChartAt I α).target) y ≤
+        C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + d) g₁ g₂ α
+          (interior (extChartAt I α).target) y :=
+  HasChartJetLip.seminorm_le hF.lip N
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem ChartJetEstimates.uniformBound
+    {g₁ g₂ : SmoothRiemannianMetric I M} {α : M} {K : Set E}
+    {F : SmoothRiemannianMetric I M → E → ℝ} {d : ℕ}
+    (hF : ChartJetEstimates g₁ g₂ α K F d) (N : ℕ) :
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (g : SmoothRiemannianMetric I M),
+      (g = g₁ ∨ g = g₂) → ∀ y ∈ K, ∀ m : ℕ, m ≤ N →
+        ‖iteratedFDerivWithin ℝ m (F g) (interior (extChartAt I α).target) y‖ ≤ B :=
+  HasChartJetLip.uniformBound hF.bound N
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem chartJetEstimates_chartGramOnE
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (a b : Fin (Module.finrank ℝ E)) :
+    ChartJetEstimates g₁ g₂ α K (fun g => chartGramOnE (I := I) g α a b) 0 :=
+  ⟨hasChartJetContDiff_chartGramOnE (I := I) (M := M) α a b,
+    hasChartJetBound_chartGramOnE (I := I) (M := M) g₁ g₂ α hK hKsub a b,
+    hasChartJetLip_chartGramOnE (I := I) (M := M) g₁ g₂ α a b⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem chartJetEstimates_chartInvGramOnE
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (k l : Fin (Module.finrank ℝ E)) :
+    ChartJetEstimates g₁ g₂ α K (fun g => chartInvGramOnE (I := I) g α k l) 0 :=
+  ⟨hasChartJetContDiff_chartInvGramOnE (I := I) (M := M) α k l,
+    hasChartJetBound_chartInvGramOnE (I := I) (M := M) g₁ g₂ α hK hKsub k l,
+    hasChartJetLip_chartInvGramOnE (I := I) (M := M) g₁ g₂ α hK hKsub k l⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem chartJetEstimates_const
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    {F : SmoothRiemannianMetric I M → E → ℝ} {f₀ : E → ℝ}
+    (hf₀ : ContDiffOn ℝ ∞ f₀ (interior (extChartAt I α).target))
+    (hFconst : ∀ g, F g = f₀) :
+    ChartJetEstimates g₁ g₂ α K F 0 :=
+  ⟨hasChartJetContDiff_const hf₀ hFconst,
+    hasChartJetBound_const g₁ g₂ α hK hKsub hf₀ hFconst,
+    hasChartJetLip_const g₁ g₂ α hFconst⟩
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+private theorem chartJetEstimates_chartChristoffelBracket
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (i j l : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K (fun g => chartChristoffelBracket (I := I) g α i j l) 1 := by
-  have hbr : HasChartJetLip g₁ g₂ α K
+    ChartJetEstimates g₁ g₂ α K (fun g => chartChristoffelBracket (I := I) g α i j l) 1 := by
+  have hbr : ChartJetEstimates g₁ g₂ α K
       (fun g => fun z =>
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv i
             (chartGramOnE (I := I) g α l j) z +
@@ -45,9 +195,9 @@ theorem hasChartJetLip_chartChristoffelBracket
             (chartGramOnE (I := I) g α l i) z) +
         (-1 : ℝ) * DifferentialGeometry.Tensor.Coordinates.partialDeriv l
             (chartGramOnE (I := I) g α i j) z) 1 := by
-    have h1 := (hasChartJetLip_chartGramOnE g₁ g₂ α hK hKsub l j).partialDeriv hKsub i
-    have h2 := (hasChartJetLip_chartGramOnE g₁ g₂ α hK hKsub l i).partialDeriv hKsub j
-    have h3 := (hasChartJetLip_chartGramOnE g₁ g₂ α hK hKsub i j).partialDeriv hKsub l
+    have h1 := (chartJetEstimates_chartGramOnE g₁ g₂ α hK hKsub l j).partialDeriv hKsub i
+    have h2 := (chartJetEstimates_chartGramOnE g₁ g₂ α hK hKsub l i).partialDeriv hKsub j
+    have h3 := (chartJetEstimates_chartGramOnE g₁ g₂ α hK hKsub i j).partialDeriv hKsub l
     have h3' := h3.const_smul hKsub (-1 : ℝ)
     have h12 := (h1.add hKsub h2)
     have h123 := h12.add hKsub h3'
@@ -60,22 +210,22 @@ theorem hasChartJetLip_chartChristoffelBracket
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasChartJetLip_chartChristoffel
+private theorem chartJetEstimates_chartChristoffel
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (i j k : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K (fun g => chartChristoffel (I := I) g α i j k) 1 := by
+    ChartJetEstimates g₁ g₂ α K (fun g => chartChristoffel (I := I) g α i j k) 1 := by
   have hprodL : ∀ l : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartInvGramOnE (I := I) g α k l z *
           chartChristoffelBracket (I := I) g α i j l z) 1 := by
     intro l
-    have hinv := hasChartJetLip_chartInvGramOnE g₁ g₂ α hK hKsub k l
-    have hbr := hasChartJetLip_chartChristoffelBracket g₁ g₂ α hK hKsub i j l
+    have hinv := chartJetEstimates_chartInvGramOnE g₁ g₂ α hK hKsub k l
+    have hbr := chartJetEstimates_chartChristoffelBracket g₁ g₂ α hK hKsub i j l
     have := hinv.mul hKsub hbr
     simpa only [max_eq_right (Nat.zero_le 1)] using this
-  have hsum := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+  have hsum := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun l g => fun z => chartInvGramOnE (I := I) g α k l z *
       chartChristoffelBracket (I := I) g α i j l z) (fun l _ => hprodL l)
   have hsmul := hsum.const_smul hKsub (1 / 2 : ℝ)
@@ -86,33 +236,33 @@ theorem hasChartJetLip_chartChristoffel
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasChartJetLip_chartDeTurckVFComp
+private theorem chartJetEstimates_chartDeTurckVFComp
     (g₁ g₂ g_bg : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (k : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K
+    ChartJetEstimates g₁ g₂ α K
       (fun g => fun z => chartDeTurckVFComp (I := I) g g_bg α k z) 1 := by
   have hbgconst : ∀ a b : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun _ => fun z => chartChristoffel (I := I) g_bg α a b k z) 0 := by
     intro a b
-    refine hasChartJetLip_const g₁ g₂ α hK hKsub
+    exact chartJetEstimates_const g₁ g₂ α hK hKsub
       (f₀ := fun z => chartChristoffel (I := I) g_bg α a b k z)
       (chartChristoffel_contDiffOn_interior (I := I) g_bg α a b k)
       (fun _ => rfl)
   have hprodAB : ∀ a b : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartInvGramOnE (I := I) g α a b z *
           (chartChristoffel (I := I) g α a b k z -
             chartChristoffel (I := I) g_bg α a b k z)) 1 := by
     intro a b
-    have hinv := hasChartJetLip_chartInvGramOnE g₁ g₂ α hK hKsub a b
-    have hΓ := hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub a b k
+    have hinv := chartJetEstimates_chartInvGramOnE g₁ g₂ α hK hKsub a b
+    have hΓ := chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub a b k
     have hΓbg := hbgconst a b
     have hΓbg' := hΓbg.const_smul hKsub (-1 : ℝ)
     have hΓdiff := (hΓ.add hKsub hΓbg')
-    have hΓdiff1 : HasChartJetLip g₁ g₂ α K
+    have hΓdiff1 : ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartChristoffel (I := I) g α a b k z -
           chartChristoffel (I := I) g_bg α a b k z) 1 := by
       refine (hΓdiff.congr ?_)
@@ -120,16 +270,16 @@ theorem hasChartJetLip_chartDeTurckVFComp
     have := hinv.mul hKsub hΓdiff1
     simpa only [max_eq_right (Nat.zero_le 1)] using this
   have hsumB : ∀ a : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b z *
             (chartChristoffel (I := I) g α a b k z -
               chartChristoffel (I := I) g_bg α a b k z)) 1 :=
-    fun a => HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    fun a => ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
       (F := fun b g => fun z => chartInvGramOnE (I := I) g α a b z *
         (chartChristoffel (I := I) g α a b k z -
           chartChristoffel (I := I) g_bg α a b k z)) (fun b _ => hprodAB a b)
-  have hsumA := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+  have hsumA := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun a g => fun z => ∑ b : Fin (Module.finrank ℝ E),
       chartInvGramOnE (I := I) g α a b z *
         (chartChristoffel (I := I) g α a b k z -
@@ -141,40 +291,40 @@ theorem hasChartJetLip_chartDeTurckVFComp
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasChartJetLip_chartRiemannTensor
+private theorem chartJetEstimates_chartRiemannTensor
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (i j k l : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K
+    ChartJetEstimates g₁ g₂ α K
       (fun g => fun z => chartRiemannTensor (I := I) g α i j k l z) 2 := by
-  have hdΓ1 : HasChartJetLip g₁ g₂ α K
+  have hdΓ1 : ChartJetEstimates g₁ g₂ α K
       (fun g => DifferentialGeometry.Tensor.Coordinates.partialDeriv j
         (chartChristoffel (I := I) g α i k l)) 2 := by
-    have := (hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub i k l).partialDeriv hKsub j
+    have := (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub i k l).partialDeriv hKsub j
     simpa using this
-  have hdΓ2 : HasChartJetLip g₁ g₂ α K
+  have hdΓ2 : ChartJetEstimates g₁ g₂ α K
       (fun g => fun z => (-1 : ℝ) *
         DifferentialGeometry.Tensor.Coordinates.partialDeriv k
           (chartChristoffel (I := I) g α i j l) z) 2 := by
-    have h := (hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub i j l).partialDeriv hKsub k
+    have h := (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub i j l).partialDeriv hKsub k
     have h' := h.const_smul hKsub (-1 : ℝ)
     simpa using h'
   have hprodM : ∀ m : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartChristoffel (I := I) g α j m l z *
             chartChristoffel (I := I) g α i k m z +
           (-1 : ℝ) * (chartChristoffel (I := I) g α k m l z *
             chartChristoffel (I := I) g α i j m z)) 2 := by
     intro m
-    have hA := (hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub j m l).mul hKsub
-      (hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub i k m)
-    have hB := (hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub k m l).mul hKsub
-      (hasChartJetLip_chartChristoffel g₁ g₂ α hK hKsub i j m)
+    have hA := (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub j m l).mul hKsub
+      (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub i k m)
+    have hB := (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub k m l).mul hKsub
+      (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub i j m)
     have hB' := hB.const_smul hKsub (-1 : ℝ)
     have hAB := (hA.add hKsub hB')
     exact (hAB.of_le (by norm_num)).congr (fun g => rfl)
-  have hsumM := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+  have hsumM := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun m g => fun z => chartChristoffel (I := I) g α j m l z *
         chartChristoffel (I := I) g α i k m z +
       (-1 : ℝ) * (chartChristoffel (I := I) g α k m l z *
@@ -199,15 +349,15 @@ theorem hasChartJetLip_chartRiemannTensor
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasChartJetLip_chartRicciTensor
+private theorem chartJetEstimates_chartRicciTensor
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (i k : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K (fun g => chartRicciTensor (I := I) g α i k) 2 := by
-  have hsum := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    ChartJetEstimates g₁ g₂ α K (fun g => chartRicciTensor (I := I) g α i k) 2 := by
+  have hsum := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun j g => fun z => chartRiemannTensor (I := I) g α i j k j z)
-    (fun j _ => hasChartJetLip_chartRiemannTensor g₁ g₂ α hK hKsub i j k j)
+    (fun j _ => chartJetEstimates_chartRiemannTensor g₁ g₂ α hK hKsub i j k j)
   refine hsum.congr ?_
   intro g
   funext z
@@ -215,52 +365,52 @@ theorem hasChartJetLip_chartRicciTensor
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasChartJetLip_chartLieDeTurckComp
+private theorem chartJetEstimates_chartLieDeTurckComp
     (g₁ g₂ g_bg : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target)
     (i j : Fin (Module.finrank ℝ E)) :
-    HasChartJetLip g₁ g₂ α K
+    ChartJetEstimates g₁ g₂ α K
       (fun g => chartLieDeTurckComp (I := I) g g_bg α i j) 2 := by
   have hgroup0 : ∀ k : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartDeTurckVFComp (I := I) g g_bg α k z *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv k
             (chartGramOnE (I := I) g α i j) z) 2 := by
     intro k
-    have hW := hasChartJetLip_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k
-    have hdG := (hasChartJetLip_chartGramOnE g₁ g₂ α hK hKsub i j).partialDeriv hKsub k
+    have hW := chartJetEstimates_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k
+    have hdG := (chartJetEstimates_chartGramOnE g₁ g₂ α hK hKsub i j).partialDeriv hKsub k
     have := hW.mul hKsub hdG
     exact this.of_le (by norm_num)
   have hgroup1 : ∀ k : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartGramOnE (I := I) g α k j z *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv i
             (fun w => chartDeTurckVFComp (I := I) g g_bg α k w) z) 2 := by
     intro k
-    have hG := hasChartJetLip_chartGramOnE g₁ g₂ α hK hKsub k j
-    have hdW := (hasChartJetLip_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k).partialDeriv hKsub i
+    have hG := chartJetEstimates_chartGramOnE g₁ g₂ α hK hKsub k j
+    have hdW := (chartJetEstimates_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k).partialDeriv hKsub i
     have := hG.mul hKsub hdW
     exact this.of_le (by norm_num)
   have hgroup2 : ∀ k : Fin (Module.finrank ℝ E),
-      HasChartJetLip g₁ g₂ α K
+      ChartJetEstimates g₁ g₂ α K
         (fun g => fun z => chartGramOnE (I := I) g α i k z *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv j
             (fun w => chartDeTurckVFComp (I := I) g g_bg α k w) z) 2 := by
     intro k
-    have hG := hasChartJetLip_chartGramOnE g₁ g₂ α hK hKsub i k
-    have hdW := (hasChartJetLip_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k).partialDeriv hKsub j
+    have hG := chartJetEstimates_chartGramOnE g₁ g₂ α hK hKsub i k
+    have hdW := (chartJetEstimates_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k).partialDeriv hKsub j
     have := hG.mul hKsub hdW
     exact this.of_le (by norm_num)
-  have hsum0 := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+  have hsum0 := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun k g => fun z => chartDeTurckVFComp (I := I) g g_bg α k z *
       DifferentialGeometry.Tensor.Coordinates.partialDeriv k
         (chartGramOnE (I := I) g α i j) z) (fun k _ => hgroup0 k)
-  have hsum1 := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+  have hsum1 := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun k g => fun z => chartGramOnE (I := I) g α k j z *
       DifferentialGeometry.Tensor.Coordinates.partialDeriv i
         (fun w => chartDeTurckVFComp (I := I) g g_bg α k w) z) (fun k _ => hgroup1 k)
-  have hsum2 := HasChartJetLip.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+  have hsum2 := ChartJetEstimates.sum hKsub (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
     (F := fun k g => fun z => chartGramOnE (I := I) g α i k z *
       DifferentialGeometry.Tensor.Coordinates.partialDeriv j
         (fun w => chartDeTurckVFComp (I := I) g g_bg α k w) z) (fun k _ => hgroup2 k)
@@ -269,6 +419,88 @@ theorem hasChartJetLip_chartLieDeTurckComp
   intro g
   funext z
   rw [chartLieDeTurckComp_def]
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetContDiff_chartRicciTensor
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i k : Fin (Module.finrank ℝ E)) :
+    HasChartJetContDiff (I := I) (M := M) α
+      (fun g => chartRicciTensor (I := I) g α i k) :=
+  (chartJetEstimates_chartRicciTensor g₁ g₂ α hK hKsub i k).contDiff
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetContDiff_chartLieDeTurckComp
+    (g₁ g₂ g_bg : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i j : Fin (Module.finrank ℝ E)) :
+    HasChartJetContDiff (I := I) (M := M) α
+      (fun g => chartLieDeTurckComp (I := I) g g_bg α i j) :=
+  (chartJetEstimates_chartLieDeTurckComp g₁ g₂ g_bg α hK hKsub i j).contDiff
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetLip_chartChristoffelBracket
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i j l : Fin (Module.finrank ℝ E)) :
+    HasChartJetLip g₁ g₂ α K (fun g => chartChristoffelBracket (I := I) g α i j l) 1 :=
+  (chartJetEstimates_chartChristoffelBracket g₁ g₂ α hK hKsub i j l).lip
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetLip_chartChristoffel
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i j k : Fin (Module.finrank ℝ E)) :
+    HasChartJetLip g₁ g₂ α K (fun g => chartChristoffel (I := I) g α i j k) 1 :=
+  (chartJetEstimates_chartChristoffel g₁ g₂ α hK hKsub i j k).lip
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetLip_chartDeTurckVFComp
+    (g₁ g₂ g_bg : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (k : Fin (Module.finrank ℝ E)) :
+    HasChartJetLip g₁ g₂ α K (fun g => chartDeTurckVFComp (I := I) g g_bg α k) 1 :=
+  (chartJetEstimates_chartDeTurckVFComp g₁ g₂ g_bg α hK hKsub k).lip
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetLip_chartRiemannTensor
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i j k l : Fin (Module.finrank ℝ E)) :
+    HasChartJetLip g₁ g₂ α K (fun g => chartRiemannTensor (I := I) g α i j k l) 2 :=
+  (chartJetEstimates_chartRiemannTensor g₁ g₂ α hK hKsub i j k l).lip
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetLip_chartRicciTensor
+    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i k : Fin (Module.finrank ℝ E)) :
+    HasChartJetLip g₁ g₂ α K (fun g => chartRicciTensor (I := I) g α i k) 2 :=
+  (chartJetEstimates_chartRicciTensor g₁ g₂ α hK hKsub i k).lip
+
+omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem hasChartJetLip_chartLieDeTurckComp
+    (g₁ g₂ g_bg : SmoothRiemannianMetric I M) (α : M)
+    {K : Set E} (hK : IsCompact K)
+    (hKsub : K ⊆ interior (extChartAt I α).target)
+    (i j : Fin (Module.finrank ℝ E)) :
+    HasChartJetLip g₁ g₂ α K (fun g => chartLieDeTurckComp (I := I) g g_bg α i j) 2 :=
+  (chartJetEstimates_chartLieDeTurckComp g₁ g₂ g_bg α hK hKsub i j).lip
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem exists_chartRicciTensor_iteratedFDeriv_lipschitz_on_compact
@@ -291,7 +523,7 @@ theorem exists_chartRicciTensor_iteratedFDeriv_lipschitz_on_compact
             (interior (extChartAt I α).target) y‖ ≤
           C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + 2) g₁ g₂ α
             (interior (extChartAt I α).target) y :=
-    fun i k => (hasChartJetLip_chartRicciTensor g₁ g₂ α hK hKsub i k).lip N
+    fun i k => (chartJetEstimates_chartRicciTensor g₁ g₂ α hK hKsub i k).lip N
   choose Cik hCik_pos hCik using hindexed
   refine ⟨(Finset.univ : Finset (Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).sup'
       Finset.univ_nonempty (fun p => Cik p.1 p.2), ?_, fun y hy i k => ?_⟩
@@ -325,7 +557,7 @@ theorem exists_chartLieDeTurckComp_iteratedFDeriv_lipschitz_on_compact
             (interior (extChartAt I α).target) y‖ ≤
           C * chartGramJetDiffSeminormSum (I := I) (M := M) (N + 2) g₁ g₂ α
             (interior (extChartAt I α).target) y :=
-    fun i j => (hasChartJetLip_chartLieDeTurckComp g₁ g₂ g_bg α hK hKsub i j).lip N
+    fun i j => (chartJetEstimates_chartLieDeTurckComp g₁ g₂ g_bg α hK hKsub i j).lip N
   choose Cij hCij_pos hCij using hindexed
   refine ⟨(Finset.univ : Finset (Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).sup'
       Finset.univ_nonempty (fun p => Cij p.1 p.2), ?_, fun y hy i j => ?_⟩

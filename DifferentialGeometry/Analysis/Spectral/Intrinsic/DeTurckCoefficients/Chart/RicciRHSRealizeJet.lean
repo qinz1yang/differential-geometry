@@ -53,10 +53,13 @@ theorem hasChartJetLip_chartDeTurckRicciRHS
     (i k : Fin (Module.finrank ℝ E)) :
     HasChartJetLip g₁ g₂ α K
       (fun g => fun z => chartDeTurckRicciRHS (I := I) g g_bg α i k z) 2 := by
-  have hRic := (hasChartJetLip_chartRicciTensor (I := I) (M := M) g₁ g₂ α hK hKsub i k).const_smul
-    hKsub (-2 : ℝ)
+  have hcontRic := hasChartJetContDiff_chartRicciTensor (I := I) (M := M) g₁ g₂ α hK hKsub i k
+  have hcontLie := hasChartJetContDiff_chartLieDeTurckComp (I := I) (M := M) g₁ g₂ g_bg α hK hKsub i k
+  have hRic := HasChartJetLip.const_smul hKsub hcontRic
+    (hasChartJetLip_chartRicciTensor (I := I) (M := M) g₁ g₂ α hK hKsub i k) (-2 : ℝ)
   have hLie := hasChartJetLip_chartLieDeTurckComp (I := I) (M := M) g₁ g₂ g_bg α hK hKsub i k
-  have hAdd := HasChartJetLip.add hKsub hRic hLie
+  have hcontRic' := HasChartJetContDiff.const_smul hcontRic (-2 : ℝ)
+  have hAdd := HasChartJetLip.add hKsub hcontRic' hcontLie hRic hLie
   have hmax : max 2 2 = 2 := by norm_num
   rw [hmax] at hAdd
   refine hAdd.congr ?_
@@ -89,7 +92,8 @@ theorem chartDeTurckRicciRHS_realize_seminorm_le_chartComponentJetSeminormSum
   set g₁ := tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ with hg₁_def
   set g₂ := tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ' with hg₂_def
   obtain ⟨C, hC_pos, hC⟩ :=
-    (hasChartJetLip_chartDeTurckRicciRHS (I := I) (M := M) g₁ g₂ g_bg α hK hKsub i k).seminorm_le N
+    HasChartJetLip.seminorm_le
+      (hasChartJetLip_chartDeTurckRicciRHS (I := I) (M := M) g₁ g₂ g_bg α hK hKsub i k) N
   refine ⟨C * ((Module.finrank ℝ E) : ℝ), by positivity, fun y hy => ?_⟩
   have hyint : y ∈ interior (extChartAt I α).target := hKsub hy
   refine (hC y hy).trans ?_
