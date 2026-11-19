@@ -19,19 +19,19 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 open Classical in
-private noncomputable def approxTangentPlane (n : ℕ) {E : Type*} [NormedAddCommGroup E]
+noncomputable def approxTangentPlane (n : ℕ) {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (M : Set E) (θ : E → ℝ) (x : E) : Submodule ℝ E :=
   if h : ∃ P : Submodule ℝ E, HasWeightedApproximateTangentSpaceAt n M θ x P then h.choose else ⊥
 
 open Classical in
-private noncomputable def tangentialDifferential {E F : Type*} [NormedAddCommGroup E]
+noncomputable def tangentialDifferential {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (T : Submodule ℝ E) (f : E → F) (x : E) : T →L[ℝ] F :=
   if h : ∃ L : T →L[ℝ] F, HasTangentialDifferentialAt T f x L then h.choose else 0
 
-private theorem approxTangentPlane_eq_of_has {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem approxTangentPlane_eq_of_has {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {M : Set E} {θ : E → ℝ} {x : E} {P : Submodule ℝ E}
     (hθ : θ x ≠ 0) (hP : HasWeightedApproximateTangentSpaceAt n M θ x P) :
@@ -41,7 +41,7 @@ private theorem approxTangentPlane_eq_of_has {n : ℕ} {E : Type*} [NormedAddCom
   rw [dite_eq_left hex]
   exact HasWeightedApproximateTangentSpaceAt.unique hθ hex.choose_spec hP
 
-private theorem tangentialDifferential_eq_of_has {E F : Type*} [NormedAddCommGroup E]
+theorem tangentialDifferential_eq_of_has {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {T : Submodule ℝ E} {f : E → F} {x : E} {L : T →L[ℝ] F}
@@ -52,7 +52,7 @@ private theorem tangentialDifferential_eq_of_has {E F : Type*} [NormedAddCommGro
   rw [dite_eq_left hex]
   exact ContinuousLinearMap.ext fun τ ↦ (hex.choose_spec τ).unique (hL τ)
 
-private theorem euclideanHausdorffMeasure_image_eq_zero_of_locallyLipschitzOn : ∀ (N P n : ℕ)
+theorem euclideanHausdorffMeasure_image_eq_zero_of_locallyLipschitzOn : ∀ (N P n : ℕ)
     (U Z : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin P)), LocallyLipschitzOn U f → Z ⊆ U → μHE[n] Z = 0 →
     μHE[n] (f '' Z) = 0 := by
   intro N P n U Z f hf hZU hZ
