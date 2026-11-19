@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Adapte
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
 public import DifferentialGeometry.Analysis.Estimates.ProfileBounds
 public import DifferentialGeometry.Analysis.Estimates.WindowBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 
 @[expose] public section
 
@@ -86,45 +87,6 @@ theorem sepRhoPlus'_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   rw [h3] at h2
   exact h2.trans hS
 
-theorem sepRhoPlus'_of_accuracy {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
-    (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
-    (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
-    {c T N : ℝ} (hc : 0 < c) (hT : 0 ≤ T) (hlate : T ≤ 2 * H.time i.succ) (hN : N ≤ c * T)
-    (hacc : ∀ u : ℝ, 0 ≤ u →
-      p.delta u ^ 2 * p.neckRadius u < p.neckRadius (2 * u) / (c * u + 1)) :
-    N * (p.neckRadius T ^ 2)⁻¹ ≤ (R.static b).neck.scale := by
-  set ti := H.time i.succ with hti
-  have hti0 : 0 ≤ ti := H.time_nonneg i.succ
-  have hρT := p.neckRadius_pos T hT
-  have hd : 0 < c * ti + 1 := by positivity
-  have h2ti : 0 ≤ 2 * ti := by linarith
-  have hρ2 : p.neckRadius (2 * ti) ≤ p.neckRadius T :=
-    hanti (mem_Ici.mpr hT) (mem_Ici.mpr h2ti) hlate
-  have hrec : ∀ h, R.nominalRadius h ≤ (c * ti + 1)⁻¹ * p.neckRadius T := by
-    intro h
-    have h1 := R.nominal_small h
-    have h2 := hacc ti hti0
-    have h3 : p.neckRadius (2 * ti) / (c * ti + 1) ≤ p.neckRadius T / (c * ti + 1) :=
-      div_le_div_of_nonneg_right hρ2 hd.le
-    rw [inv_mul_eq_div]
-    exact (h1.trans (h2.trans_le h3)).le
-  have hcT : c * T ≤ 2 * (c * ti) := by nlinarith
-  have hsq : (c * T / 2 + 1) ^ 2 ≤ (c * ti + 1) ^ 2 :=
-    pow_le_pow_left₀ (by positivity) (by linarith) 2
-  have hd2 : 2 * N ≤ (c * ti + 1) ^ 2 := by
-    have := DifferentialGeometry.Analysis.Real.two_mul_le_sq_half_add_one (c * T)
-    linarith
-  have hηN : 2 * ((c * ti + 1)⁻¹) ^ 2 * N ≤ 1 := by
-    have hd2pos : 0 < (c * ti + 1) ^ 2 := by positivity
-    calc 2 * ((c * ti + 1)⁻¹) ^ 2 * N = (2 * N) * ((c * ti + 1) ^ 2)⁻¹ := by
-          rw [inv_pow]
-          ring
-      _ ≤ (c * ti + 1) ^ 2 * ((c * ti + 1) ^ 2)⁻¹ :=
-          mul_le_mul_of_nonneg_right hd2 (inv_nonneg.mpr hd2pos.le)
-      _ = 1 := mul_inv_cancel₀ hd2pos.ne'
-  exact sepRhoPlus'_of_recent R b hΛδ hρT hrec hηN
-
 theorem sepRhoPlus'_of_construction {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
@@ -149,15 +111,6 @@ theorem c127c_of_accuracy {p : CutoffParameters} (hanti : AntitoneOn p.neckRadiu
       2 * (c * t) * p.delta t' ^ 4 * p.neckRadius t' ^ 2 ≤ p.neckRadius t ^ 2 := by
   exact DifferentialGeometry.Analysis.profile_sq_le_of_delta_sq_mul_lt
     p.neckRadius_pos p.delta_pos hanti hc hacc
-
-theorem hacc_one {p : CutoffParameters}
-    (hacc : ∀ u : ℝ, 0 ≤ u →
-      p.delta u ^ 2 * p.neckRadius u < p.neckRadius (2 * u) / (u + 1)) :
-    ∀ u : ℝ, 0 ≤ u →
-      p.delta u ^ 2 * p.neckRadius u < p.neckRadius (2 * u) / (1 * u + 1) := by
-  intro u hu
-  rw [one_mul]
-  exact hacc u hu
 
 theorem hacc_rescale {q : CutoffParameters} {c : ℝ} (hc : 0 < c)
     (hacc : ∀ u : ℝ, 0 ≤ u →
@@ -205,25 +158,6 @@ theorem sepRhoPlus_old_of_new {q : CutoffParameters}
   (mul_le_mul_of_nonneg_left
     (max_le_max le_rfl (inv_sq_neckRadius_le hanti ht htT)) hN).trans h
 
-theorem hscaleK_of_accuracy {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
-    {p : ℕ → CutoffParameters}
-    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
-    {c Tn : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hTn0 : ∀ n, 0 ≤ Tn n)
-    (hNT : ∀ n : ℕ, (n : ℝ) + 1 ≤ c n * Tn n) (hT₀ : ∀ n, Tn n ≤ 2 * T₀ n)
-    (hanti : ∀ n, AntitoneOn (p n).neckRadius (Ici 0))
-    (hacc : ∀ n (u : ℝ), 0 ≤ u →
-      (p n).delta u ^ 2 * (p n).neckRadius u < (p n).neckRadius (2 * u) / (c n * u + 1))
-    (hΛδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      (p n).recenterConstant * (p n).delta ((K n).time i.succ) ≤ 1 / 2)
-    (habs : ∀ n : ℕ, (n : ℝ) + 1 ≤ ((p n).neckRadius (Tn n) ^ 2)⁻¹) :
-    ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) ((p n).neckRadius (Tn n) ^ 2)⁻¹ ≤
-      ((recordsK n i hi).static b).neck.scale := by
-  intro n i hi b
-  rw [max_eq_right (habs n)]
-  exact sepRhoPlus'_of_accuracy (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hc n) (hTn0 n)
-    ((hT₀ n).trans (by linarith)) (hNT n) (hacc n)
-
 theorem youngCap_age_lt {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
@@ -257,50 +191,6 @@ theorem youngCap_age_lt {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     rwa [inv_inv] at this
   exact hage.trans (mul_le_mul_of_nonneg_left hinv hθ₀)
 
-theorem sepRhoPlusK_branch_of_accuracy {K : ℕ → RetainedCoreHistory.{u}}
-    {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
-    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
-    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n))
-    {c Tno Tn R : ℕ → ℝ} {θ₀ : ℝ} (hθ₀ : 0 ≤ θ₀) (hR : ∀ n, 0 < R n)
-    (hc : ∀ n, 0 < c n) (hTn : ∀ n, Tn n = Tno n / c n) (h2 : ∀ n, 2 * c n < Tno n)
-    (hNT : ∀ n : ℕ, (n : ℝ) + 1 ≤ Tno n)
-    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ t n - T / R n)
-    (hanti : ∀ n, AntitoneOn (p n).neckRadius (Ici 0))
-    (hacc : ∀ n (u : ℝ), 0 ≤ u →
-      (p n).delta u ^ 2 * (p n).neckRadius u < (p n).neckRadius (2 * u) / (c n * u + 1))
-    (hΛδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      (p n).recenterConstant * (p n).delta ((K n).time i.succ) ≤ 1 / 2)
-    (hρ0 : ∀ᶠ n in atTop, 8 * θ₀ * (p n).neckRadius 0 ^ 2 ≤ Tn n)
-    (habs : ∀ n : ℕ, (n : ℝ) + 1 ≤ ((p n).neckRadius (Tn n) ^ 2)⁻¹) :
-    ∀ B : ℝ, 0 < B → ∀ᶠ n in atTop,
-      ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
-        (b : ((K n).toHistory.event i).RetainedBoundaryIndex),
-        i.succ ≤ (j n).castSucc →
-        (t n - B / R n ≤ (K n).time i.succ ∨
-          t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹) →
-        ((n : ℝ) + 1) * max ((n : ℝ) + 1) ((p n).neckRadius (Tn n) ^ 2)⁻¹ ≤
-          ((recordsK n i hi).static b).neck.scale := by
-  intro B hB
-  filter_upwards [hwin B hB, hρ0] with n hw hρn
-  intro i hi b hij hbr
-  have hcn := hc n
-  have hTn2 : 2 < Tn n := by
-    rw [hTn n, lt_div_iff₀ hcn]
-    linarith [h2 n]
-  have hBR : 0 ≤ B / R n := div_nonneg hB.le (hR n).le
-  have hlate : Tn n ≤ 2 * (K n).time i.succ := by
-    rcases hbr with hwb | hyc
-    · linarith
-    · have hage := youngCap_age_lt (recordsK n i hi) b (hanti n) (hΛδ n i hi) hθ₀ hyc
-      nlinarith
-  have hN : (n : ℝ) + 1 ≤ c n * Tn n := by
-    rw [hTn n, mul_div_cancel₀ _ hcn.ne']
-    exact hNT n
-  rw [max_eq_right (habs n)]
-  exact sepRhoPlus'_of_accuracy (recordsK n i hi) b (hanti n) (hΛδ n i hi) hcn
-    (by linarith) hlate hN (hacc n)
-
 theorem neck_scale_lower_bound_of_accuracy {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
     {T₀ σ N c : ℝ}
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
@@ -320,8 +210,31 @@ theorem neck_scale_lower_bound_of_accuracy {H : RetainedCoreHistory.{u}} {p : Cu
     linarith
   rw [max_eq_right habs]
   have hl : σ ≤ 2 * H.time i.succ := hlate.trans (by linarith)
-  exact sepRhoPlus'_of_accuracy (records i hi) b hanti (hΛδ i hi) one_pos hσ0 hl
-    (by linarith) (hacc_one hacc)
+  set ti := H.time i.succ with hti
+  have hti0 : 0 ≤ ti := H.toHistory.time_nonneg i.succ
+  have hd : 0 < ti + 1 := by positivity
+  have hρ2 : p.neckRadius (2 * ti) ≤ p.neckRadius σ :=
+    hanti (mem_Ici.mpr hσ0) (mem_Ici.mpr (by linarith)) hl
+  have hrec : ∀ h, (records i hi).nominalRadius h ≤ (ti + 1)⁻¹ * p.neckRadius σ := by
+    intro h
+    have h3 : p.neckRadius (2 * ti) / (ti + 1) ≤ p.neckRadius σ / (ti + 1) :=
+      div_le_div_of_nonneg_right hρ2 hd.le
+    rw [inv_mul_eq_div]
+    exact (((records i hi).nominal_small h).trans ((hacc ti hti0).trans_le h3)).le
+  have hsq : (σ / 2 + 1) ^ 2 ≤ (ti + 1) ^ 2 :=
+    pow_le_pow_left₀ (by positivity) (by linarith) 2
+  have hd2 : 2 * N ≤ (ti + 1) ^ 2 := by
+    have := DifferentialGeometry.Analysis.Real.two_mul_le_sq_half_add_one σ
+    linarith
+  have hηN : 2 * ((ti + 1)⁻¹) ^ 2 * N ≤ 1 := by
+    have hd2pos : 0 < (ti + 1) ^ 2 := by positivity
+    calc 2 * ((ti + 1)⁻¹) ^ 2 * N = (2 * N) * ((ti + 1) ^ 2)⁻¹ := by
+          rw [inv_pow]
+          ring
+      _ ≤ (ti + 1) ^ 2 * ((ti + 1) ^ 2)⁻¹ :=
+          mul_le_mul_of_nonneg_right hd2 (inv_nonneg.mpr hd2pos.le)
+      _ = 1 := mul_inv_cancel₀ hd2pos.ne'
+  exact sepRhoPlus'_of_recent (records i hi) b (hΛδ i hi) hρ hrec hηN
 
 theorem j6_of_accuracy {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → CutoffParameters}
     {q : CutoffParameters} {T₀ c σ L R Tno Tn : ℕ → ℝ}
@@ -355,5 +268,149 @@ theorem j6_of_accuracy {Ho : ℕ → RetainedCoreHistory.{u}} {p : ℕ → Cutof
   have h := neck_scale_lower_bound_of_accuracy (recordsK n) hantip hTno0 (Nat.cast_add_one_pos n) (hc n)
     hρc' hlate (hNT n) haccp (hΛδ n) i hi b
   rwa [hρeq] at h
+
+theorem nominal_le_ceiling_of_recent {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+    (hanti : AntitoneOn p.neckRadius (Ici 0)) {η Tr T : ℝ} (hη : 0 ≤ η) (hT : 0 ≤ T)
+    (hTr : Tr ≤ T) (hlate : T ≤ 2 * H.time i.succ)
+    (hrec : ∀ t : ℝ, Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
+      ∀ h, R.nominalRadius h ≤ η * p.neckRadius t) :
+    ∀ h, R.nominalRadius h ≤ η * p.neckRadius T :=
+  fun h => DifferentialGeometry.Analysis.le_mul_of_recent_window hanti hη hT hTr hlate
+    (fun t ht hmem => hrec t ht hmem h)
+
+theorem sepRhoPlus'_of_recentSupply {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+    {p : CutoffParameters} (R : GeometricCutoffRecord H i p)
+    (b : (H.event i).RetainedBoundaryIndex) (hanti : AntitoneOn p.neckRadius (Ici 0))
+    (hΛδ : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)
+    {η Tr T N : ℝ} (hη : 0 ≤ η) (hηN : 2 * η ^ 2 * N ≤ 1) (hT : 0 ≤ T) (hTr : Tr ≤ T)
+    (hlate : T ≤ 2 * H.time i.succ)
+    (hrec : ∀ t : ℝ, Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
+      ∀ h, R.nominalRadius h ≤ η * p.neckRadius t) :
+    N * (p.neckRadius T ^ 2)⁻¹ ≤ (R.static b).neck.scale := by
+  exact sepRhoPlus'_of_recent R b hΛδ (p.neckRadius_pos T hT)
+    (fun h => DifferentialGeometry.Analysis.le_mul_of_recent_window hanti hη hT hTr hlate
+      (fun t ht hmem => hrec t ht hmem h)) hηN
+
+theorem hscaleK_of_recent {K : ℕ → RetainedCoreHistory.{u}} {T₀ : ℕ → ℝ}
+    {p : ℕ → CutoffParameters}
+    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
+      GeometricCutoffRecord (K n).toHistory i (p n))
+    {Tn Tr η : ℕ → ℝ} (hTn0 : ∀ n, 0 ≤ Tn n) (hT₀ : ∀ n, Tn n ≤ 2 * T₀ n)
+    (hanti : ∀ n, AntitoneOn (p n).neckRadius (Ici 0))
+    (hΛδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
+      (p n).recenterConstant * (p n).delta ((K n).time i.succ) ≤ 1 / 2)
+    (habs : ∀ n : ℕ, (n : ℝ) + 1 ≤ ((p n).neckRadius (Tn n) ^ 2)⁻¹)
+    (hη : ∀ n, 0 ≤ η n) (hηN : ∀ n : ℕ, 2 * η n ^ 2 * ((n : ℝ) + 1) ≤ 1)
+    (hTr : ∀ n, Tr n ≤ Tn n)
+    (hrec : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) (t : ℝ),
+      Tr n ≤ t → (K n).time i.succ ∈ Icc (t / 2) t →
+      ∀ h, (recordsK n i hi).nominalRadius h ≤ η n * (p n).neckRadius t) :
+    ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) ((p n).neckRadius (Tn n) ^ 2)⁻¹ ≤
+      ((recordsK n i hi).static b).neck.scale := by
+  intro n i hi b
+  rw [max_eq_right (habs n)]
+  exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
+    (hηN n) (hTn0 n) (hTr n) ((hT₀ n).trans (by linarith)) (hrec n i hi)
+
+theorem sepRhoPlusK_branch_of_recent {K : ℕ → RetainedCoreHistory.{u}}
+    {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
+    {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
+    (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
+      GeometricCutoffRecord (K n).toHistory i (p n))
+    {c Tno Tn R Tr η : ℕ → ℝ} {θ₀ : ℝ} (hθ₀ : 0 ≤ θ₀) (hR : ∀ n, 0 < R n)
+    (hc : ∀ n, 0 < c n) (hTn : ∀ n, Tn n = Tno n / c n) (h2 : ∀ n, 2 * c n < Tno n)
+    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, Tn n - 1 ^ 2 / 2 ≤ t n - T / R n)
+    (hanti : ∀ n, AntitoneOn (p n).neckRadius (Ici 0))
+    (hΛδ : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
+      (p n).recenterConstant * (p n).delta ((K n).time i.succ) ≤ 1 / 2)
+    (hρ0 : ∀ᶠ n in atTop, 8 * θ₀ * (p n).neckRadius 0 ^ 2 ≤ Tn n)
+    (habs : ∀ n : ℕ, (n : ℝ) + 1 ≤ ((p n).neckRadius (Tn n) ^ 2)⁻¹)
+    (hη : ∀ n, 0 ≤ η n) (hηN : ∀ n : ℕ, 2 * η n ^ 2 * ((n : ℝ) + 1) ≤ 1)
+    (hTr : ∀ n, Tr n ≤ Tn n)
+    (hrec : ∀ n (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) (s : ℝ),
+      Tr n ≤ s → (K n).time i.succ ∈ Icc (s / 2) s →
+      ∀ h, (recordsK n i hi).nominalRadius h ≤ η n * (p n).neckRadius s) :
+    ∀ B : ℝ, 0 < B → ∀ᶠ n in atTop,
+      ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
+        (b : ((K n).toHistory.event i).RetainedBoundaryIndex),
+        i.succ ≤ (j n).castSucc →
+        (t n - B / R n ≤ (K n).time i.succ ∨
+          t n - (K n).time i.succ ≤ θ₀ * (((recordsK n i hi).static b).neck.scale)⁻¹) →
+        ((n : ℝ) + 1) * max ((n : ℝ) + 1) ((p n).neckRadius (Tn n) ^ 2)⁻¹ ≤
+          ((recordsK n i hi).static b).neck.scale := by
+  intro B hB
+  filter_upwards [hwin B hB, hρ0] with n hw hρn
+  intro i hi b hij hbr
+  have hcn := hc n
+  have hTn2 : 2 < Tn n := by
+    rw [hTn n, lt_div_iff₀ hcn]
+    linarith [h2 n]
+  have hBR : 0 ≤ B / R n := div_nonneg hB.le (hR n).le
+  have hlate : Tn n ≤ 2 * (K n).time i.succ := by
+    rcases hbr with hwb | hyc
+    · linarith
+    · have hage := youngCap_age_lt (recordsK n i hi) b (hanti n) (hΛδ n i hi) hθ₀ hyc
+      nlinarith
+  rw [max_eq_right (habs n)]
+  exact sepRhoPlus'_of_recentSupply (recordsK n i hi) b (hanti n) (hΛδ n i hi) (hη n)
+    (hηN n) (by linarith) (hTr n) hlate (hrec n i hi)
+
+theorem retained_boundary_scale_ge_of_recent_window {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
+    {T₀ σ N c Tr η : ℝ}
+    (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
+      GeometricCutoffRecord H.toHistory i p)
+    (hanti : AntitoneOn p.neckRadius (Ici 0)) (hσ0 : 0 ≤ σ) (hN : 0 < N) (hc : 0 < c)
+    (hρc : p.neckRadius σ ^ 2 ≤ c / N) (hlate : σ ≤ 2 * T₀)
+    (hη : 0 ≤ η) (hηN : 2 * η ^ 2 * N ≤ 1) (hTr : Tr ≤ σ)
+    (hrec : ∀ i hi (t : ℝ), Tr ≤ t → H.time i.succ ∈ Icc (t / 2) t →
+      ∀ h, (records i hi).nominalRadius h ≤ η * p.neckRadius t)
+    (hΛδ : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
+      p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2) :
+    ∀ i hi b, N * max (N / c) (p.neckRadius σ ^ 2)⁻¹ ≤ ((records i hi).static b).neck.scale := by
+  intro i hi b
+  have hρ := p.neckRadius_pos σ hσ0
+  have habs : N / c ≤ (p.neckRadius σ ^ 2)⁻¹ := by
+    rw [div_le_iff₀ hc, inv_mul_eq_div, le_div_iff₀ (pow_pos hρ 2)]
+    have := (le_div_iff₀ hN).mp hρc
+    linarith
+  rw [max_eq_right habs]
+  have hl : σ ≤ 2 * H.time i.succ := hlate.trans (by linarith)
+  exact sepRhoPlus'_of_recentSupply (records i hi) b hanti (hΛδ i hi) hη hηN hσ0 hTr hl
+    (hrec i hi)
+
+theorem recent_rescale {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
+    {q : CutoffParameters} {T₀ Tr η : ℝ}
+    (recs : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
+      GeometricCutoffRecord K.toHistory i q)
+    (hrec : ∀ i hi (t : ℝ), Tr ≤ t → K.time i.succ ∈ Icc (t / 2) t →
+      ∀ h, (recs i hi).nominalRadius h ≤ η * q.neckRadius t)
+    (i : Fin (K.rescale c hc).eventCount)
+    (hi : max 1 (T₀ / c) ≤ (K.rescale c hc).time i.succ)
+    (t : ℝ) (ht : Tr / c ≤ t) (hm : (K.rescale c hc).time i.succ ∈ Icc (t / 2) t) :
+    ∀ h, (K.recordsKRescale hc recs i hi).nominalRadius h ≤
+      η * (q.rescale c hc).neckRadius t := by
+  intro h
+  have hi0 : T₀ ≤ K.time i.succ := RetainedCoreHistory.le_time_of_rescale hc
+    (t := K.time i.succ) hi
+  have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
+  have htm : (K.rescale c hc).time i.succ = K.time i.succ / c := rfl
+  rw [htm] at hm
+  obtain ⟨hm1, hm2⟩ := hm
+  rw [div_le_iff₀ hc] at hm2
+  rw [le_div_iff₀ hc] at hm1
+  have hTr : Tr ≤ c * t := by
+    rw [div_le_iff₀ hc] at ht
+    linarith
+  have hm1' : c * t / 2 ≤ K.time i.succ := by
+    calc c * t / 2 = t / 2 * c := by ring
+      _ ≤ _ := hm1
+  have hm2' : K.time i.succ ≤ c * t := by
+    calc K.time i.succ ≤ t * c := hm2
+      _ = c * t := by ring
+  have hb := hrec i hi0 (c * t) hTr ⟨hm1', hm2'⟩ h
+  change (recs i hi0).nominalRadius h / Real.sqrt c ≤ η * (q.neckRadius (c * t) / Real.sqrt c)
+  rw [← mul_div_assoc]
+  exact div_le_div_of_nonneg_right hb hs.le
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

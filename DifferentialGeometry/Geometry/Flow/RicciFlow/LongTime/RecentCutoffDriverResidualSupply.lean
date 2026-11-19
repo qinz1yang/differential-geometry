@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetLateThreshold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 
 @[expose] public section
 

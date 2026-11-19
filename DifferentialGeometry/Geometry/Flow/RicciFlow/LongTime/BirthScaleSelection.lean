@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
 public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 
 @[expose] public section

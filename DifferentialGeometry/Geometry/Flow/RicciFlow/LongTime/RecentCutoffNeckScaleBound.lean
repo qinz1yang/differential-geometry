@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetLateThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 
 @[expose] public section
 

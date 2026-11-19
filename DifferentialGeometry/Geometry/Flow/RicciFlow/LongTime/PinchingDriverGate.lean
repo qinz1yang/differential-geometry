@@ -5,7 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterFamilyGate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformIncomingSlabScalarComparison
 
 @[expose] public section
