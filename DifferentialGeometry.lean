@@ -27033,6 +27033,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.FineSimplexTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteIntersection
