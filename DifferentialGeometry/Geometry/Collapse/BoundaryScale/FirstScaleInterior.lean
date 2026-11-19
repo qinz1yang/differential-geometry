@@ -18,22 +18,22 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Transfer
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-  [CompactSpace N] [SigmaCompactSpace N]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
-  [SigmaCompactSpace M] [ConnectedSpace M]
-
-end Transfer
-
 section Carrier
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
+
+theorem distanceToBoundary_pos_of_mem_interior {p : W.Carrier}
+    (hp : p ∈ W.model.interior W.Carrier) : 0 < distanceToBoundary W g p := by
+  have : TopologicalSpace.MetrizableSpace W.Carrier := Manifold.metrizableSpace W.model W.Carrier
+  have hzero : riemannianClosedBallOf g p 0 ⊆ W.model.interior W.Carrier := by
+    intro x hx
+    change riemannianEDistOf g p x ≤ ENNReal.ofReal 0 at hx
+    rw [ENNReal.ofReal_zero] at hx
+    let em : EMetricSpace W.Carrier := inducedEMetricSpace g
+    have hd : edist p x = 0 := le_zero_iff.mp hx
+    rwa [← eq_of_edist_eq_zero hd]
+  simpa only [ENNReal.ofReal_zero] using
+    (ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
 
 theorem exists_ballVolume_gt_cube_of_distanceToBoundary_pos (p : W.Carrier)
     (hd : 0 < distanceToBoundary W g p) {w : ℝ} (hw : 0 < w) (hwc : w < 4 * Real.pi / 3) :

@@ -65,26 +65,6 @@ theorem firstVolumeScale_pos_of_boundary (p : W.Carrier)
     (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 2) : 0 < firstVolumeScale g p w :=
   (firstVolumeScale_spec_of_boundary W g p hp hw hwc).1
 
-private theorem distanceToBoundary_pos_of_interior (p : W.Carrier)
-    (hp : p ∈ W.model.interior W.Carrier) : 0 < distanceToBoundary W g p := by
-  let : IsManifold W.model 1 W.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  let : TopologicalSpace.MetrizableSpace W.Carrier := Manifold.metrizableSpace W.model W.Carrier
-  let : T3Space W.Carrier := inferInstance
-  let : RiemannianBundle (TangentSpace W.model : W.Carrier → Type _) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
-      (TangentSpace W.model : W.Carrier → Type _) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let em : EMetricSpace W.Carrier := EMetricSpace.ofRiemannianMetric W.model W.Carrier
-  have hzero : riemannianClosedBallOf g p 0 ⊆ W.model.interior W.Carrier := by
-    intro x hx
-    change riemannianEDistOf g p x ≤ ENNReal.ofReal 0 at hx
-    rw [ENNReal.ofReal_zero] at hx
-    have hd : @edist W.Carrier em.toEDist p x = 0 := le_zero_iff.mp hx
-    have heq := em.eq_of_edist_eq_zero hd
-    rwa [← heq]
-  simpa only [ENNReal.ofReal_zero] using
-    (ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
-
 theorem firstVolumeScale_spec_everywhere (p : W.Carrier) {w : ℝ} (hw : 0 < w)
     (hwc : w < Riemannian.euclideanThreeUnitBallVolume / 4) :
     0 < firstVolumeScale g p w ∧
@@ -95,7 +75,7 @@ theorem firstVolumeScale_spec_everywhere (p : W.Carrier) {w : ℝ} (hw : 0 < w)
     dsimp only [Riemannian.euclideanThreeUnitBallVolume]; positivity
   rcases W.model.isInteriorPoint_or_isBoundaryPoint p with hi | hb
   · exact firstVolumeScale_spec_of_distanceToBoundary_pos W g p
-      (distanceToBoundary_pos_of_interior W g p hi) hw (by
+      (distanceToBoundary_pos_of_mem_interior W g hi) hw (by
         change w < Riemannian.euclideanThreeUnitBallVolume
         linarith)
   · exact firstVolumeScale_spec_of_boundary W g p hb hw (by linarith)

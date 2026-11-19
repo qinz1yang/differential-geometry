@@ -98,29 +98,10 @@ theorem CuspEmbedding.mem_interior_of_depth_pos (e : CuspEmbedding W g K δ X)
 
 end PairCollar
 
-theorem distanceToBoundary_pos_of_mem_interior (W : CompactCarrier.{u})
-    (g : SmoothRiemannianMetric W.model W.Carrier) {p : W.Carrier}
-    (hp : p ∈ W.model.interior W.Carrier) : 0 < distanceToBoundary W g p := by
-  have : TopologicalSpace.MetrizableSpace W.Carrier := Manifold.metrizableSpace W.model W.Carrier
-  have hzero : riemannianClosedBallOf g p 0 ⊆ W.model.interior W.Carrier := by
-    intro x hx
-    change riemannianEDistOf g p x ≤ ENNReal.ofReal 0 at hx
-    rw [ENNReal.ofReal_zero] at hx
-    let em : EMetricSpace W.Carrier := inducedEMetricSpace g
-    have hd : edist p x = 0 := le_zero_iff.mp hx
-    rwa [← eq_of_edist_eq_zero hd]
-  simpa only [ENNReal.ofReal_zero] using
-    (ofReal_lt_distanceToBoundary_iff (W := W) (g := g) (r := 0)).mpr hzero
-
 section Centres
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {δ : ℝ}
-
-theorem CuspEmbedding.distanceToBoundary_pos_of_depth_pos {X : Set W.Carrier}
-    (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
-    (hz : 0 < p.2.val 0) : 0 < distanceToBoundary W g (e.toFun p) :=
-  distanceToBoundary_pos_of_mem_interior W g (e.mem_interior_of_depth_pos hp hz)
 
 theorem NearlyCuspidalBoundary.boundary_nonempty (B : NearlyCuspidalBoundary W g K δ) :
     (W.model.boundary W.Carrier).Nonempty := by
@@ -153,17 +134,6 @@ theorem CuspEmbedding.firstVolumeScale_spec_face {X : Set W.Carrier}
         w * r ^ 3 < (ballVolume g (e.toFun (t, halfZero)) r).toReal :=
   firstVolumeScale_spec_of_boundary W g _
     ((e.boundary_preimage (mem_cuspDomain_halfZero t)).mpr Topology.ThreeManifold.halfZero_coord) hw hwc
-
-theorem CuspEmbedding.firstVolumeScale_spec_of_depth_pos {X : Set W.Carrier}
-    (e : CuspEmbedding W g K δ X) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
-    (hz : 0 < p.2.val 0) {w : ℝ} (hw : 0 < w) (hwc : w < Riemannian.euclideanThreeUnitBallVolume) :
-    0 < firstVolumeScale g (e.toFun p) w ∧
-      (ballVolume g (e.toFun p) (firstVolumeScale g (e.toFun p) w)).toReal =
-        w * firstVolumeScale g (e.toFun p) w ^ 3 ∧
-      ∀ r : ℝ, 0 < r → r < firstVolumeScale g (e.toFun p) w →
-        w * r ^ 3 < (ballVolume g (e.toFun p) r).toReal :=
-  firstVolumeScale_spec_of_distanceToBoundary_pos W g _
-    (e.distanceToBoundary_pos_of_depth_pos hp hz) hw hwc
 
 theorem NearlyCuspidalBoundary.boundary_centre (B : NearlyCuspidalBoundary W g K δ)
     {x : W.Carrier} (hx : x ∈ W.model.boundary W.Carrier) {w : ℝ} (hw : 0 < w)
