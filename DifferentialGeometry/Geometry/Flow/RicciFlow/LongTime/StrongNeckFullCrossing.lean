@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedLimitOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
@@ -45,13 +46,6 @@ private local instance {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpac
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-def crossingStrongEpsW : ℝ :=
-  Classical.choose exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
-
-theorem boundedAncientPointedFlowLimitAccuracy_pos : 0 < crossingStrongEpsW.{u} :=
-  (Classical.choose_spec
-    exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}).1
 
 theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
     ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ crossingStrongEpsW.{u} →
