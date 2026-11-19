@@ -27,20 +27,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricNS_ZERO
-    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedNS_ZERO
-    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricCS_ZERO
-    (P : LocalChartAtlasWithResidual X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem SlimCentre.dist_lt_of_abs_coord_le {β₁ : ℝ} {j : X}
     (c : SlimCentre X g hmetric ρ hρ β₁ Δ σs K j) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j))

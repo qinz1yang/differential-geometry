@@ -737,20 +737,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc δ εr e T V : ℝ}
 
-local instance instMetricN_C14KA
-    (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
-    (a : X) : MetricSpace (W.N a) :=
-  W.instMetricN a
-
-local instance instChartedN_C14KA
-    (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
-    (a : X) : ChartedSpace E3 (W.N a) :=
-  W.instChartedN a
-
-local instance instMetricC_C14KA
-    (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V)
-    (a : X) : MetricSpace (W.C a) :=
-  W.instMetricC a
+attribute [local instance] LocalChartFamilyWithZero.instMetricN
+  LocalChartFamilyWithZero.instChartedN LocalChartFamilyWithZero.instMetricC
 
 abbrev cgpGlobalMap'
     (W : LocalChartFamilyWithZero X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc δ εr e T V) :

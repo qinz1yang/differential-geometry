@@ -29,20 +29,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-local instance instMetricN_C15a
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedN_C15a
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricC_C15a
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem stageQ_starProjection_properties
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
@@ -101,20 +89,8 @@ theorem stageQ_starProjection_properties
   · exact O.projected_nearest_eq_native _ (fun x hx => gafCloud_subset_gafStageQ _ _ st hx)
       hplaneQ z hz
 
-local instance instMetricNC14_C15a
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedNC14_C15a
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricCC14_C15a
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
 
 theorem ambient_scale_marker_mdifferentiable_close_and_deriv_bound
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
