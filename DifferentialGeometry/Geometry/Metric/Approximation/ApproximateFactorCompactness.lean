@@ -52,8 +52,8 @@ theorem PointedGHConverges.eventual_factor_nets_of_approximate_products
     have B : PointedBallApprox q (WithLp.toLp 2 (a i, b i)) (R + 2) (4 * ε) := by
       simpa only [show 2 * (ε + ε) = 4 * ε by ring] using
         g.comp A (s := R + 2) (by linarith) (by linarith) (by linarith)
-    obtain ⟨T, hcard, hT, hcover⟩ := B.exists_internal_finset_net_factor hR hη
-      (by linarith) (by linarith) F hFin hnet
+    obtain ⟨T, hcard, hT, hcover⟩ := B.exists_internal_finset_net_factor (by linarith) (by linarith) F hFin
+      hnet
     refine ⟨T, hcard, hT, fun y hy => ?_⟩
     obtain ⟨z, hz, hd⟩ := hcover y hy
     exact ⟨z, hz, hd.le⟩
