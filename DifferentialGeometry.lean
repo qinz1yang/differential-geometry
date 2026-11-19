@@ -1897,6 +1897,9 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.EilenbergIne
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.RectifiableCoareaFormula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.SubmanifoldCoarea
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.FedererFleming
+public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integral
+public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integral.FibreDensitySumBound
+public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integral.FlatLimitInteger
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Rectifiable
 public import DifferentialGeometry.Analysis.GeometricMeasure.Constancy.Theorem
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.Besicovitch
