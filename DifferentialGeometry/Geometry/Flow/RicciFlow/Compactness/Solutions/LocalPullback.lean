@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Topology.SigmaCompactOpen

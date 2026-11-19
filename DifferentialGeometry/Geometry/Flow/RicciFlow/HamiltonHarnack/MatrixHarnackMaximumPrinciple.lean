@@ -5,7 +5,6 @@ public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankOneSupport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.SlabExhaustion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ShiControl

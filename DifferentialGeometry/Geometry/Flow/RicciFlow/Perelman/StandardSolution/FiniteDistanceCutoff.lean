@@ -1,8 +1,9 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Composition
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Calabi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallMovingControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 
 @[expose] public section
 

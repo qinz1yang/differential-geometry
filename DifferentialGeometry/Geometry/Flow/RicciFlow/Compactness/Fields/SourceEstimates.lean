@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.WindowPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllPoints

@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Pullback
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
