@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellPredicate
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundarySurgeryCellPredicate.Defs
 
 @[expose] public section
 
@@ -26,46 +27,18 @@ def IsBoundarySurgeryCell (hD : NormalSingularCellData D BdM B) (c : hD.singular
   ∃ p q r s : EuclideanSpace ℝ (Fin 2),
   ∃ g : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2),
   ∃ pullback : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2),
-    IsPLBall 1 A ∧ IsPLBall 1 C ∧ Disjoint A C ∧
-    hD.branchPreimage c = A ∪ C ∧
-    IsPLBall 1 U ∧ IsPLBall 1 V ∧ Disjoint U V ∧
-    IsPLHomeomorphOn g A C ∧
-    p ∈ A ∧ q ∈ A ∧ r ∈ C ∧ s ∈ C ∧
-    EqOn D (D ∘ g) A ∧
-    ((g p = r ∧ g q = s) ∨ (g p = s ∧ g q = r)) ∧
-    MapsTo pullback Gd.domain D.domain ∧
-    InjOn pullback Gd.domain ∧
-    EqOn (D ∘ pullback) Gd Gd.domain ∧
-    Disjoint (pullback '' Gd.domain) C ∧
-    Gd '' Gd.domain ⊆ D '' D.domain ∧
-    Set.range Gd.boundary = D '' (U ∪ V) ∧
-    Gd '' Gd.domain ∩ BdM = Set.range Gd.boundary ∧
-    Set.range Gd.boundary ⊆ B ∧ Gd '' Gd.domain ∩ BdM ⊆ B ∧
-    (∀ x ∈ Gd.domain, ∃ W ∈ 𝓝[Gd.domain] x, Set.InjOn Gd W) ∧
-    (∀ y, (Gd.domain ∩ Gd ⁻¹' {y}).encard ≤ 2) ∧
-    doublePointSet Gd Gd.domain ⊆ doublePointSet D D.domain ∧
-    Disjoint (doublePointSet Gd Gd.domain) (hD.singularSet.branchCarrier c) ∧
-    Nonempty (NormalSingularSetTriangulation Gd BdM) ∧
-    Nonempty (NormalSingularCellData Gd BdM B) ∧
-    ∃ (x y : M) (σ : Path x y) (ω : Path y x)
-        (e : loopCircle ≃ₜ frontier Gd.domain),
-      Set.range σ = D '' U ∧ Set.range ω = D '' V ∧
-        (∀ θ, Gd (e θ) = pathToCircle (σ.trans ω) θ) ∧
-        ∃ R T : Set (EuclideanSpace ℝ (Fin 2)),
-        ∃ (a' b' : frontier Gd.domain) (ρ : Path a' b') (κ : Path b' a'),
-          frontier Gd.domain = R ∪ T ∧
-          Gd '' R = D '' U ∧ Gd '' T = D '' V ∧
-          Function.Injective ρ ∧ Function.Injective κ ∧
-          Set.range (fun t => ((ρ t : frontier Gd.domain) :
-            EuclideanSpace ℝ (Fin 2))) = R ∧
-          Set.range (fun t => ((κ t : frontier Gd.domain) :
-            EuclideanSpace ℝ (Fin 2))) = T ∧
-          (∀ θ, e θ = pathToCircle (ρ.trans κ) θ) ∧
-          ∃ U₁ U₂ U₃ : Set (EuclideanSpace ℝ (Fin 2)),
-            IsClosed U₁ ∧ IsClosed U₂ ∧ IsClosed U₃ ∧
-            U₁ ∪ U₂ ∪ U₃ = D.domain ∧ U₁ ∩ U₂ = A ∧ U₂ ∩ U₃ = C ∧
-            D.domain \ U₂ ⊆ pullback '' Gd.domain ∧
-            Disjoint (pullback '' Gd.domain) (U₂ \ A)
+    (BoundarySurgeryCellData.mk (hD := hD) (c := c) (Gd := Gd)
+      A C U V p q r s g pullback).properties
+
+theorem isBoundarySurgeryCell_iff_exists_properties (hD : NormalSingularCellData D BdM B)
+    {c : hD.singularSet.Branch} {Gd : SingularTwoCell M} :
+    hD.IsBoundarySurgeryCell c Gd ↔
+      ∃ S : BoundarySurgeryCellData hD c Gd, S.properties := by
+  constructor
+  · rintro ⟨A, C, U, V, p, q, r, s, g, pullback, h⟩
+    exact ⟨BoundarySurgeryCellData.mk A C U V p q r s g pullback, h⟩
+  · rintro ⟨S, hS⟩
+    exact ⟨S.A, S.C, S.U, S.V, S.p, S.q, S.r, S.s, S.g, S.pullback, hS⟩
 
 theorem exists_isBoundarySurgeryCell_of_boundaryBranch [T2Space M]
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
@@ -79,28 +52,28 @@ theorem nonempty_normalSingularCellData_of_isBoundarySurgeryCell
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
     {Gd : SingularTwoCell M} (hGd : hD.IsBoundarySurgeryCell c Gd) :
     Nonempty (NormalSingularCellData Gd BdM B) := by
-  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
-  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨S, hS⟩ := (hD.isBoundarySurgeryCell_iff_exists_properties).mp hGd
+  exact BoundarySurgeryCellData.nonempty_normalSingularCellData S hS
 
 theorem image_subset_of_isBoundarySurgeryCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {Gd : SingularTwoCell M}
     (hGd : hD.IsBoundarySurgeryCell c Gd) : ⇑Gd '' Gd.domain ⊆ ⇑D '' D.domain := by
-  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
-  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨S, hS⟩ := (hD.isBoundarySurgeryCell_iff_exists_properties).mp hGd
+  exact BoundarySurgeryCellData.image_subset S hS
 
 theorem doublePointSet_subset_of_isBoundarySurgeryCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {Gd : SingularTwoCell M}
     (hGd : hD.IsBoundarySurgeryCell c Gd) :
     doublePointSet Gd Gd.domain ⊆ doublePointSet D D.domain := by
-  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
-  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨S, hS⟩ := (hD.isBoundarySurgeryCell_iff_exists_properties).mp hGd
+  exact BoundarySurgeryCellData.doublePointSet_subset S hS
 
 theorem disjoint_doublePointSet_branchCarrier_of_isBoundarySurgeryCell
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
     {Gd : SingularTwoCell M} (hGd : hD.IsBoundarySurgeryCell c Gd) :
     Disjoint (doublePointSet Gd Gd.domain) (hD.singularSet.branchCarrier c) := by
-  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
-  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨S, hS⟩ := (hD.isBoundarySurgeryCell_iff_exists_properties).mp hGd
+  exact BoundarySurgeryCellData.disjoint_doublePointSet_branchCarrier S hS
 
 theorem not_isBoundarySurgeryCell_self (hD : NormalSingularCellData D BdM B)
     (c : hD.singularSet.Branch) : ¬ hD.IsBoundarySurgeryCell c D := by
@@ -125,12 +98,24 @@ theorem exists_injective_boundaryArcs_of_isBoundarySurgeryCell
       Set.range (fun t => ((κ t : frontier Gd.domain) :
         EuclideanSpace ℝ (Fin 2))) = T ∧
       (∀ θ, e θ = pathToCircle (ρ.trans κ) θ) := by
-  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
-  rcases hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 with
-    ⟨x, y, σ, ω, e, hσ, hω, hparam, R, T, a', b', ρ, κ,
-    hfront, hRim, hTim, hρinj, hκinj, hρrange, hκrange, heparam, -⟩
-  exact ⟨R, T, x, y, σ, ω, e, a', b', ρ, κ, hfront, hσ.trans hRim.symm, hω.trans hTim.symm,
-    hparam, hρinj, hκinj, hρrange, hκrange, heparam⟩
+  obtain ⟨S, hS⟩ := (hD.isBoundarySurgeryCell_iff_exists_properties).mp hGd
+  obtain ⟨x, y, σ, ω, e, hQ⟩ := BoundarySurgeryCellData.exists_arcs S hS
+  obtain ⟨R, T, a', b', ρ, κ, hR⟩ :=
+    BoundarySurgeryCellData.exists_arcsR S x y σ ω e hQ
+  obtain ⟨U₁, U₂, U₃, hSarc⟩ :=
+    BoundarySurgeryCellData.exists_arcsS S e R T a' b' ρ κ hR
+  exact ⟨R, T, x, y, σ, ω, e, a', b', ρ, κ,
+    BoundarySurgeryCellData.frontier_eq S e R T a' b' ρ κ hR,
+    (BoundarySurgeryCellData.range_sigma S x y σ ω e hQ).trans
+      (BoundarySurgeryCellData.image_R S e R T a' b' ρ κ hR).symm,
+    (BoundarySurgeryCellData.range_omega S x y σ ω e hQ).trans
+      (BoundarySurgeryCellData.image_T S e R T a' b' ρ κ hR).symm,
+    BoundarySurgeryCellData.param_e S x y σ ω e hQ,
+    BoundarySurgeryCellData.injective_rho S e R T a' b' ρ κ hR,
+    BoundarySurgeryCellData.injective_kappa S e R T a' b' ρ κ hR,
+    BoundarySurgeryCellData.range_rho S e R T a' b' ρ κ hR,
+    BoundarySurgeryCellData.range_kappa S e R T a' b' ρ κ hR,
+    BoundarySurgeryCellData.param_e_arcs S e R T a' b' ρ κ hR⟩
 
 theorem exists_branchOrigin_of_isBoundarySurgeryCell [T2Space M]
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
@@ -138,17 +123,18 @@ theorem exists_branchOrigin_of_isBoundarySurgeryCell [T2Space M]
     (hG : NormalSingularCellData Gd BdM B) :
     ∃ origin : hG.singularSet.Branch → hD.singularSet.Branch,
       Function.Injective origin ∧ ∀ b, origin b ≠ c := by
-  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, pb, hrest⟩
-  have hpre := hrest.2.2.2.1
-  have hmaps := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hinjp := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have heqp := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hsub := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hmissc := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  rcases hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 with
-    ⟨_, _, _, _, _, -, -, -, _, _, _, _, _, _,
-      -, -, -, -, -, -, -, -,
-      U₁, U₂, U₃, h₁, h₂, h₃, hunion, h₁₂, h₂₃, hout, hin⟩
+  obtain ⟨S, hS⟩ := (hD.isBoundarySurgeryCell_iff_exists_properties).mp hGd
+  obtain ⟨x, y, σ, ω, e, hQ⟩ := BoundarySurgeryCellData.exists_arcs S hS
+  obtain ⟨R, T, a', b', ρ, κ, hR⟩ :=
+    BoundarySurgeryCellData.exists_arcsR S x y σ ω e hQ
+  obtain ⟨U₁, U₂, U₃, hSarc⟩ :=
+    BoundarySurgeryCellData.exists_arcsS S e R T a' b' ρ κ hR
+  let pb := S.pullback
+  have hmaps := BoundarySurgeryCellData.mapsTo_pullback S hS
+  have hinjp := BoundarySurgeryCellData.injOn_pullback S hS
+  have heqp := BoundarySurgeryCellData.eqOn_D_comp_pullback S hS
+  have hsub := BoundarySurgeryCellData.doublePointSet_subset S hS
+  have hmissc := BoundarySurgeryCellData.disjoint_doublePointSet_branchCarrier S hS
   have hPD : pb '' Gd.domain ⊆ D.domain := by
     rintro _ ⟨x, hx, rfl⟩
     exact hmaps hx
@@ -163,8 +149,16 @@ theorem exists_branchOrigin_of_isBoundarySurgeryCell [T2Space M]
       rw [hac]
       exact hmissc.symm
     · rw [hdps]
-      exact hD.branchCarrier_subset_or_disjoint_doublePointSet h₁ h₂ h₃ hpre hunion h₁₂ h₂₃
-        hPD hout hin hac
+      exact hD.branchCarrier_subset_or_disjoint_doublePointSet
+        (BoundarySurgeryCellData.isClosed_U₁ S U₁ U₂ U₃ hSarc)
+        (BoundarySurgeryCellData.isClosed_U₂ S U₁ U₂ U₃ hSarc)
+        (BoundarySurgeryCellData.isClosed_U₃ S U₁ U₂ U₃ hSarc)
+        (BoundarySurgeryCellData.branchPreimage_eq S hS)
+        (BoundarySurgeryCellData.union_domains S U₁ U₂ U₃ hSarc)
+        (BoundarySurgeryCellData.inter_U₁_U₂ S U₁ U₂ U₃ hSarc)
+        (BoundarySurgeryCellData.inter_U₂_U₃ S U₁ U₂ U₃ hSarc) hPD
+        (BoundarySurgeryCellData.domain_sdiff_subset S U₁ U₂ U₃ hSarc)
+        (BoundarySurgeryCellData.disjoint_pullback_sdiff S U₁ U₂ U₃ hSarc) hac
   exact ⟨hD.singularSet.branchOrigin hG.singularSet hsub,
     hD.singularSet.injective_branchOrigin_of_subset_or_disjoint hG.singularSet hsub hwhole,
     hD.singularSet.branchOrigin_ne hG.singularSet hsub hmissc⟩
