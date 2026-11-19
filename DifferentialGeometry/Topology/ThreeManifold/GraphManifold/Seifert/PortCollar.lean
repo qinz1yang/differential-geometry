@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.VectorField.Pushforward
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBoundary
+public import DifferentialGeometry.Topology.Fibration.Boundary
 public import DifferentialGeometry.Analysis.ODE.FlowBox
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
@@ -36,7 +36,13 @@ variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 theorem BaseMorseData.f_projection_eq_zero_iff (F : CircleFibration C U) (D : BaseMorseData F.base)
     (x : U) : D.f (F.projection x) = 0 ↔ C.model.IsBoundaryPoint x.val := by
-  rw [D.eq_zero_iff, _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration.boundaryPoint_iff_projection F x]
+  rw [D.eq_zero_iff]
+  exact (_root_.DifferentialGeometry.Topology.Fibration.isBoundaryPoint_iff_isBoundaryPoint_projection
+      (IE := C.model) (IB := SurfaceModel.model F.base.kind) (IF := 𝓡 1)
+      (E := U) (B := F.base.Carrier) (π := F.projection)
+      (V := F.neighborhood (F.projection x)) (Φ := F.trivialization (F.projection x))
+      (F.projection_trivialization (F.projection x)) (F.mem_neighborhood (F.projection x))).symm.trans
+    (C.model.isBoundaryPoint_iff_isBoundaryPoint_val (u := U) (x := x))
 
 theorem LiftedBicollar.lt_one_of_lt_width {F : CircleFibration C U}
     {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)

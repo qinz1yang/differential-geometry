@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 public import DifferentialGeometry.Geometry.Metric.Variation.GradientNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 
 @[expose] public section
 
@@ -22,7 +25,6 @@ open Bundle DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Evolution.Volume
 open DifferentialGeometry.Geometry.Metric.Volume
 open scoped Manifold ContDiff BigOperators
 
@@ -165,8 +167,12 @@ theorem revTrace_eq
     simp only [chartInvGramMatrix]
     ring
   have htrace :=
-    traceTimeDerivMetricAt_eq_neg_two_scalar_of_metricDeriv
-      (I := I) (M := M) G Ric scalar hEq hScalar x
+    traceTimeDerivMetricAt_eq_neg_two_scalar (I := I) (M := M) G Ric scalar
+      (fun X Y => (hEq x X Y).deriv)
+      (DifferentialGeometry.Geometry.Curvature.scalar_eq_trace
+        (I := I) (M := M) (scalar s) (Ric s)
+        (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric s))
+        (volumeTraceFrame (I := I) (M := M)) hScalar x)
   change traceTimeDerivMetricAt (I := I) G s x = _
   rw [htrace]
   dsimp only [scalar]

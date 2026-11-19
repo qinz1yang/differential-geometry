@@ -29655,7 +29655,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseExcision
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBaseWithBoundaryExcision
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionBoundaryTori
@@ -31544,4 +31543,3 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume

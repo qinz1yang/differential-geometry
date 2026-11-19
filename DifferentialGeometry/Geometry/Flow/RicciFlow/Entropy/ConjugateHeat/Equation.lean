@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 
@@ -22,7 +24,7 @@ noncomputable section
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow.Evolution.Volume
+
 open scoped Manifold ContDiff
 
 universe u uE uH

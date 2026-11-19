@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
@@ -21,7 +21,6 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Evolution.Volume
 open DifferentialGeometry.Geometry.Metric.Volume
 open scoped Manifold ContDiff _root_.Topology
 
@@ -148,9 +147,14 @@ theorem compact_ricciFlow_volumeVariation_on_regular
   have htrace : ∀ x : M,
       traceTimeDerivMetric (I := I) (S.family.metric) t x = (-2 : ℝ) * S.scalar t x := by
     intro x
-    have h := traceTimeDerivMetricAt_eq_neg_two_scalar_of_metricDeriv (I := I) (M := M)
+    have h := traceTimeDerivMetricAt_eq_neg_two_scalar (I := I) (M := M)
       (flowG (I := I) (M := M) S) (RicciAtFamily.toTensorField (I := I) S.ricciAt)
-      (S.scalar) hEq hScalar x
+      (S.scalar) (fun X Y => (hEq x X Y).deriv)
+      (DifferentialGeometry.Geometry.Curvature.scalar_eq_trace
+        (I := I) (M := M) (S.scalar t) ((RicciAtFamily.toTensorField (I := I) S.ricciAt) t)
+        (volumeTraceInvMetricComponents (I := I) (M := M)
+          ((flowG (I := I) (M := M) S).metric t))
+        (volumeTraceFrame (I := I) (M := M)) hScalar x)
     simpa only [traceTimeDerivMetricAt_eq, metricFamilyForMeasure,
       DifferentialGeometry.RicciFlow.flowG, SolutionOn.family] using h
   have hmass : (fun s : ℝ => ∫ x, f' s x
