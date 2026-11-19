@@ -27369,7 +27369,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopCutBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingMain
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
@@ -28942,7 +28941,6 @@ public import DifferentialGeometry.Topology.Retraction.FiniteComposition
 public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 public import DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies
 public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiber
-public import DifferentialGeometry.Topology.Schoenflies.BrownTwoFiberTransport
 public import DifferentialGeometry.Topology.Schoenflies.CollarRescale
 public import DifferentialGeometry.Topology.Schoenflies.CollaredSphereMap
 public import DifferentialGeometry.Topology.Schoenflies.CrosscutSeparation

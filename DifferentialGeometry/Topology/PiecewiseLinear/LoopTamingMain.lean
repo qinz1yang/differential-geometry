@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 
 @[expose] public section
