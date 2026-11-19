@@ -647,19 +647,19 @@ private theorem isLocalParametrization_id_univ (n : ℕ) :
 theorem ae_slice_measure_zero_of_fderiv_not_surjective : ∀ (m k : ℕ) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)), 0 < k →
     ContDiff ℝ 1 G → ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))),
       μHE[k] ({u | ¬ Function.Surjective (fderiv ℝ G u)} ∩ G ⁻¹' {y}) = 0 := by
-  intro m k G hk hG
+  intro m k G _ hG
   have hpar := isLocalParametrization_id_univ (m + k)
   have hM : Submanifold.IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1
       (univ : Set (EuclideanSpace ℝ (Fin (m + k)))) :=
     ⟨le_rfl, fun y _ ↦ ⟨univ, univ, id, mem_univ y, hpar⟩⟩
-  filter_upwards [critical_fibers_null hM hk isOpen_univ (subset_univ _) hG.contDiffOn] with y hy
+  filter_upwards [critical_fibers_null hM isOpen_univ (subset_univ _) hG.contDiffOn] with y hy
   refine measure_mono_null ?_ hy
   intro u hu
   refine ⟨mem_univ u, hu.2, ?_⟩
   have hT : Submanifold.tangentSpace univ u (mem_univ u) = LinearMap.range
       (fderiv ℝ (id : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin (m + k))) u).toLinearMap :=
     hpar.tangentSpace_eq_range_fderiv le_rfl (mem_univ u) (mem_univ u)
-  rw [coareaJacobian_eq_zero_iff_not_surjective (mem_univ u) _ _ hT, fderiv_id,
+  rw [coareaJacobian_eq_zero_iff_not_surjective (mem_univ u) _ hT, fderiv_id,
     ContinuousLinearMap.comp_id]
   exact hu.1
 theorem c1_parametric_coarea_formula : ∀ (m k N : ℕ) (D : Set (EuclideanSpace ℝ (Fin (m + k))))

@@ -57,7 +57,7 @@ theorem exists_isAnnulusOn_with_frontier_sides
   have hA : IsAnnulusOn A A₀ A₁ := isAnnulusOn_of_homeomorph_stdSimplexBoundary_prod φ
   have hval (q : stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) : f (e.symm q) = (φ q : X) :=
     congrArg (fun z => (φ z : X)) (e.apply_symm_apply q)
-  rcases continuous_cylinder_frontier_sides hf hD ht hfFront hfi hfo with
+  rcases continuous_cylinder_frontier_sides hf hD hfFront hfi hfo with
     ⟨hlow, hlowD⟩ | ⟨hupp, huppD⟩
   · refine ⟨A₀, A₁, hA, ?_, ?_, hconn⟩
     · rintro x ⟨y, ⟨q, hq, rfl⟩, rfl⟩
