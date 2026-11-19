@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCrossingChart.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
@@ -254,10 +255,17 @@ theorem HasPLCrossingAt.exists_openPartialHomeomorph_slab_interior
 def HasPLTwoSidedCrossingAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A B : Set F) (x : F) : Prop :=
   ∃ (U V : Set F) (h : F → F) (P Q : Submodule ℝ F),
-    IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ IsPLHomeomorphOn h U V ∧ h x = 0 ∧
-      Module.finrank ℝ P = 2 ∧ Module.finrank ℝ Q = 2 ∧
-        Module.finrank ℝ (P ⊓ Q : Submodule ℝ F) = 1 ∧ P ⊔ Q = ⊤ ∧
-          ∀ᶠ y in 𝓝 x, (y ∈ A ↔ h y ∈ P) ∧ (y ∈ B ↔ h y ∈ Q)
+    PLTwoSidedCrossingChartData.IsCrossingAt ⟨U, V, h, P, Q⟩ A B x
+
+theorem hasPLTwoSidedCrossingAt_iff_exists_chartData {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {A B : Set F} {x : F} :
+    HasPLTwoSidedCrossingAt A B x ↔
+      ∃ c : PLTwoSidedCrossingChartData F, c.IsCrossingAt A B x := by
+  constructor
+  · rintro ⟨U, V, h, P, Q, hc⟩
+    exact ⟨⟨U, V, h, P, Q⟩, hc⟩
+  · rintro ⟨⟨U, V, h, P, Q⟩, hc⟩
+    exact ⟨U, V, h, P, Q, hc⟩
 
 theorem HasPLTwoSidedCrossingAt.hasPLCrossingAt {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {A B : Set F} {x : F} (hx : HasPLTwoSidedCrossingAt A B x) :
