@@ -206,6 +206,14 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open Multiplicative
 
+theorem toAdd_torusCoordinates (g : FundamentalGroup Torus torusBase) :
+    toAdd (torusCoordinates g) =
+      ![toAdd (fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.fst torusBase g)),
+        toAdd (fundamentalGroupCircleEquivInt
+          (FundamentalGroup.map ContinuousMap.snd torusBase g))] := by
+  ext i
+  fin_cases i <;> rfl
+
 private theorem torusAut_eq_of_homotopy_aux {f g : C(Torus, Torus)} (F : f.Homotopy g) :
     torusAut f = torusAut g := by
   refine MonoidHom.ext fun p => ?_

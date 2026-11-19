@@ -23,14 +23,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section TorusMaps
 
-theorem toAdd_torusCoordinates (g : FundamentalGroup Torus torusBase) :
-    toAdd (torusCoordinates g) =
-      ![toAdd (fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.fst torusBase g)),
-        toAdd (fundamentalGroupCircleEquivInt
-          (FundamentalGroup.map ContinuousMap.snd torusBase g))] := by
-  ext i
-  fin_cases i <;> rfl
-
 def torusFst : C(Torus, Torus) := ⟨fun x => (x.1, 1), by fun_prop⟩
 
 def torusSwap : C(Torus, Torus) := ⟨fun x => (x.2, x.1), by fun_prop⟩

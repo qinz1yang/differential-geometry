@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -17,26 +16,6 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
-
-section General
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-
-theorem volume_lower_at_modified_scale_of_pos (g : SmoothRiemannianMetric I M) (p : M)
-    {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
-    0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
-      w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
-  have h8 := Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq
-  have hI : 0 < 24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by linarith
-  refine ⟨div_pos hw' hI, ?_⟩
-  exact (div_le_div_of_nonneg_left hw'.le (by norm_num) h8).trans
-    (div_cube_ge_of_le_two_mul_firstVolumeScale g p hw' hρ hρu)
-
-end General
 
 section Carrier
 

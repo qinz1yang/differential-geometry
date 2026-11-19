@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
@@ -15,7 +16,7 @@ noncomputable section
 
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
-open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_switch_cases)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -450,16 +451,6 @@ theorem sphSideTwo_ge_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
   nlinarith
 
 omit hs in
-theorem sph_switch_cases {a b β β' d s s' : ℝ} (hab : a < b) (hβ : β < β')
-    (h : d < a ∨ β' < s) (h' : d < a ∨ β' < s') :
-    timeCutoff a b d = 0 ∨ (timeCutoff β β' s = 1 ∧ timeCutoff β β' s' = 1) := by
-  rcases h with h | h
-  · exact Or.inl (coneStep_eq_zero hab h.le)
-  rcases h' with h' | h'
-  · exact Or.inl (coneStep_eq_zero hab h'.le)
-  exact Or.inr ⟨coneStep_eq_one hβ h.le, coneStep_eq_one hβ h'.le⟩
-
-omit hs in
 theorem sph_not_lens {d c a s β' L : ℝ} (hac : a ≤ c) (hL : L ≤ β') (hd : ¬ d < c)
     (h : d < a ∨ β' < s) : ¬ |s| < L := by
   rcases h with h | h
@@ -786,7 +777,7 @@ theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.corner
   by_cases c5 : ‖σ.rotTwo z‖ < P.cornerTwo
   · simp only [c5, ite_true]
     obtain ⟨hψ, h1, h2⟩ := a8.resolve_left c2
-    exact sphCornerTwo_refl_zero hs _ _ _ _ hψ h1 h2 (sph_switch_cases hab2 hβ a6 b6)
+    exact sphCornerTwo_refl_zero hs _ _ _ _ hψ h1 h2 (timeCutoff_switch_cases hab2 hβ a6 b6)
   have hL' : P.lens ≤ P.switchEnd := hL.trans hβ.le
   simp only [c5, ite_false, sph_not_lens ha2 hL' c5 a6, sph_not_lens ha2 hL' c5 b6]
   exact sphCornerThree_refl_zero hs _ _ _ _ (Or.inr ⟨coneStep_eq_zero (by linarith) a7.le,
@@ -816,7 +807,7 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
   simp only [c3, ite_false]
   by_cases c4 : ‖σ.rotOne z‖ < P.cornerOne
   · simp only [c4, ite_true]
-    exact sphCornerOne_refl_one hs _ _ _ _ (sph_switch_cases hab1 hβ a6 b6)
+    exact sphCornerOne_refl_one hs _ _ _ _ (timeCutoff_switch_cases hab1 hβ a6 b6)
   have hL' : P.lens ≤ P.switchEnd := hL.trans hβ.le
   simp only [c4, ite_false, sph_not_lens ha1 hL' c4 a6, sph_not_lens ha1 hL' c4 b6]
   exact sphCornerThree_refl_one hs _ _ _ _ a4 a8 a9 (Or.inr ⟨coneStep_eq_one (by linarith) a7.le,

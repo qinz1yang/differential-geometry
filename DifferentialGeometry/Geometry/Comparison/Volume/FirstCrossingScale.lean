@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Continuity
 public import Mathlib.Topology.Order.AtTopBotIxx
 public import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
@@ -11,7 +12,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolu
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -214,6 +215,16 @@ theorem div_cube_ge_of_le_two_mul_firstVolumeScale (g : SmoothRiemannianMetric I
         pow_le_pow_left₀ hρ.le hρu 3
       linarith [show (2 * firstVolumeScale g p w') ^ 3 = 8 * firstVolumeScale g p w' ^ 3 by ring]
     nlinarith
+
+theorem volume_lower_at_modified_scale_of_pos (g : SmoothRiemannianMetric I M) (p : M)
+    {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
+    0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
+      w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
+  have h8 := Analysis.Calculus.eight_le_twentyFour_mul_integral_sinh_sq
+  have hI : 0 < 24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by linarith
+  refine ⟨div_pos hw' hI, ?_⟩
+  exact (div_le_div_of_nonneg_left hw'.le (by norm_num) h8).trans
+    (div_cube_ge_of_le_two_mul_firstVolumeScale g p hw' hρ hρu)
 
 theorem firstVolumeScale_lt_of_ballVolume_le_linear
     (g : SmoothRiemannianMetric I M) (p : M) {a c w' : ℝ} (ha : 0 < a) (hw' : 0 < w')

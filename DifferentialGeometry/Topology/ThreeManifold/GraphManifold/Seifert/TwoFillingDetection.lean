@@ -47,7 +47,7 @@ def circleInc : C(Circle, Torus) := ⟨fun t => (t, 1), by fun_prop⟩
 theorem toAdd_torusCoordinates_circleInc (b : FundamentalGroup Circle 1) :
     toAdd (torusCoordinates (FundamentalGroup.map circleInc 1 b)) =
       ![toAdd (fundamentalGroupCircleEquivInt b), 0] := by
-  refine (toAdd_torusCoordinates _).trans ?_
+  refine (DifferentialGeometry.Topology.FundamentalGroup.toAdd_torusCoordinates _).trans ?_
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map circleInc 1 b) = b := by
     induction b using Path.Homotopic.Quotient.ind
@@ -1224,12 +1224,12 @@ theorem circleHom_snd (g : FundamentalGroup Torus torusBase) :
 
 theorem toAdd_torusCoordinates_zero (g : FundamentalGroup Torus torusBase) :
     toAdd (torusCoordinates g) 0 = toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1 := by
-  rw [toAdd_torusCoordinates]
+  rw [DifferentialGeometry.Topology.FundamentalGroup.toAdd_torusCoordinates]
   rfl
 
 theorem toAdd_torusCoordinates_one (g : FundamentalGroup Torus torusBase) :
     toAdd (torusCoordinates g) 1 = toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2 := by
-  rw [toAdd_torusCoordinates]
+  rw [DifferentialGeometry.Topology.FundamentalGroup.toAdd_torusCoordinates]
   rfl
 
 end CircleMarked

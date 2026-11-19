@@ -99,6 +99,15 @@ theorem timeCutoff_eq_one_of_le {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
   rw [one_le_div (sub_pos.mpr hab)]
   linarith
 
+theorem timeCutoff_switch_cases {a b β β' d s s' : ℝ} (hab : a < b) (hβ : β < β')
+    (h : d < a ∨ β' < s) (h' : d < a ∨ β' < s') :
+    timeCutoff a b d = 0 ∨ (timeCutoff β β' s = 1 ∧ timeCutoff β β' s' = 1) := by
+  rcases h with h | h
+  · exact Or.inl (timeCutoff_eq_zero_of_le hab h.le)
+  rcases h' with h' | h'
+  · exact Or.inl (timeCutoff_eq_zero_of_le hab h'.le)
+  exact Or.inr ⟨timeCutoff_eq_one_of_le hβ h.le, timeCutoff_eq_one_of_le hβ h'.le⟩
+
 theorem monotone_timeCutoff {a b : ℝ} (hab : a < b) : Monotone (timeCutoff a b) := fun s t hst =>
   Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
 

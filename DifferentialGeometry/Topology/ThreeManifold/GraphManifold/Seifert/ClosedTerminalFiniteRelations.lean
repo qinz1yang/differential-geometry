@@ -54,7 +54,8 @@ theorem torusTurnLoop_coordinates :
   have hsnd : FundamentalGroup.map ContinuousMap.snd torusBase g =
       FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1)) := rfl
   change toAdd (torusCoordinates g) = _
-  rw [toAdd_torusCoordinates, hfst, hsnd, map_one, circleTurnLoop_degree_one]
+  rw [DifferentialGeometry.Topology.FundamentalGroup.toAdd_torusCoordinates, hfst, hsnd,
+    map_one, circleTurnLoop_degree_one]
   rfl
 
 namespace ProductFibredPiece
