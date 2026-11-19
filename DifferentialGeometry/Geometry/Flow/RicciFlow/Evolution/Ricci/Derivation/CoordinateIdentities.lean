@@ -601,7 +601,7 @@ theorem coordCommAt
           (S.ricci (t : Real) x) ((derivs (t : Real)).nablaA x)
           (nabla2Tensor (t : Real) x)
           ?_ rfl rfl h20 ?_
-      · exact rm13OfSolution (I := I) S (t : Real)
+      · exact SolutionOn.rm13RealizesConnection (I := I) S (t : Real)
       · have htf :=
           DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
             (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t)
@@ -611,13 +611,13 @@ theorem coordCommAt
           DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
             (S.ricci (t : Real)) (S.base.rm13 (t : Real)) := by
       intro t
-      exact ricciTraceOfSolution (I := I) S (t : Real)
+      exact SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real)
     have hRm13 :
         ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
           DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
             (S.family.connection (t : Real)) (S.base.rm13 (t : Real)) := by
       intro t
-      exact rm13OfSolution (I := I) S (t : Real)
+      exact SolutionOn.rm13RealizesConnection (I := I) S (t : Real)
     have hLower :
         ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
           DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
@@ -640,7 +640,7 @@ theorem coordCommAt
       SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
         hRm13 hLower
     have hFirst :=
-      rm04FirstBianchi_regular (I := I) S S.base.rm13 S.base.rm04
+      SolutionOn.rm04_first_bianchi_regular (I := I) S S.base.rm13 S.base.rm04
         hRm13 hLower
     have hRic :
         ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
@@ -958,8 +958,8 @@ theorem coordRicciEvolution
     ricciEvolutionEquationInFrameOnLocal_of_coordinate_identities
       (I := I) S S.base.rm13 S.base.rm04 gInv nablaRic nabla2Ric x₀
       hGamma hginv_mdiff hN_mdiff hginv_zero hnabla2_at
-      (fun s _ => ricciTraceOfSolution (I := I) S s)
-      (fun s _ => rm13OfSolution (I := I) S s)
+      (fun s _ => SolutionOn.ricciTensorRealizesRm13Trace (I := I) S s)
+      (fun s _ => SolutionOn.rm13RealizesConnection (I := I) S s)
       (fun s _ => SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s)
       hmix hcomm
   have hAt := hEvolution t x₀ (by simp) i j

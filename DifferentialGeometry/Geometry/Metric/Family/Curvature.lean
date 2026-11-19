@@ -286,6 +286,77 @@ omit [SigmaCompactSpace M] in
     S.ricci = S.base.ricci := by
   rfl
 
+omit [SigmaCompactSpace M] in
+theorem rm13RealizesConnection
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (s : Real) :
+    DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+      (S.family.connection s) (S.base.rm13 s) := by
+  have h := (metricCurvatureSections (I := I) (M := M) (S.base.metric s)).rm13Realizes
+  change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+    (metricCov (I := I) (M := M) (S.base.metric s))
+    (metricRm13 (I := I) (M := M) (S.base.metric s)) at h
+  change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+    (metricCov (I := I) (M := M) (S.base.metric s))
+    (metricRm13 (I := I) (M := M) (S.base.metric s))
+  exact h
+
+omit [SigmaCompactSpace M] in
+theorem ricciTensorRealizesRm13Trace
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (s : Real) :
+    DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
+      (S.ricci s) (S.base.rm13 s) := by
+  have h := (metricCurvatureSections (I := I) (M := M) (S.base.metric s)).ricciRealizes
+  change DifferentialGeometry.Geometry.Curvature.ricciTensorRealizesRm13Trace (I := I)
+    (metricRicci (I := I) (M := M) (S.base.metric s))
+    (metricRm13 (I := I) (M := M) (S.base.metric s)) at h
+  simpa only [SolutionOn.ricci_eq, SolutionFamily.ricci, SolutionFamily.rm13] using h
+
+omit [SigmaCompactSpace M] in
+theorem rm04LowersRm13At
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
+    DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
+      (S.base.metric t) x (S.base.rm13 t x) (S.base.rm04 t x) := by
+  have h :=
+    rm04LowersRm13At_of_realizes
+      (I := I) (S.base.metric t)
+      (metricCov (I := I) (M := M) (S.base.metric t))
+      (metricRm13 (I := I) (M := M) (S.base.metric t))
+      (metricRm04 (I := I) (M := M) (S.base.metric t))
+      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
+      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
+      x
+  simpa [SolutionFamily.rm13, SolutionFamily.rm04] using h
+
+omit [SigmaCompactSpace M] in
+theorem rm04_first_bianchi_regular
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
+    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
+    (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+        (S.family.connection (t : Real)) (Rm13 (t : Real)))
+    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+      (x : M),
+      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
+        (S.family.metric (t : Real)) x
+        (Rm13 (t : Real) x) (Rm04 (t : Real) x)) :
+    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+      DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 (t : Real) x) := by
+  intro t x
+  exact DifferentialGeometry.Geometry.Connection.firstBianchiAt_of_torsionFree_realizes
+    (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
+    (SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real))
+    (DifferentialGeometry.Geometry.Connection.torsionFree_of_isLeviCivita
+      (I := I) (SolutionOn.isLeviCivita_regular (I := I) S t))
+    (Rm04 (t : Real))
+    (DifferentialGeometry.Geometry.Curvature.rm04RealizesLower (I := I)
+      (S.family.metric (t : Real)) (S.family.connection (t : Real))
+      (Rm13 (t : Real)) (Rm04 (t : Real)) (hRm13 t) (hLower t))
+
 omit [SigmaCompactSpace M] [T2Space M] in
 @[simp] theorem ricciAt_eq {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :

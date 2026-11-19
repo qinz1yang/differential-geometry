@@ -94,7 +94,7 @@ theorem solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
       DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
         (I := I) (M := M) (S.base.metric t)
   rw [solutionCurvatureComponents_apply, hvec,
-    solution_rm04LowersRm13At S t x₀
+    SolutionOn.rm04LowersRm13At S t x₀
       (coordinateFrameAt (I := I) x₀ (m 0) x₀)
       (coordinateFrameAt (I := I) x₀ (m 1) x₀)
       (coordinateFrameAt (I := I) x₀ (m 2) x₀)

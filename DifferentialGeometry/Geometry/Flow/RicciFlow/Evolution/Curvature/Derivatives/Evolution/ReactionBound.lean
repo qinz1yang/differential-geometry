@@ -441,7 +441,7 @@ theorem nabla3Rm04Field_antisym_eq_sum_nablaRm04_metricRm04
     funext y
     rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) y)
-      (solution_rm04LowersRm13At (I := I) S (t : Real) y)
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) y)
       (S.base.rm04 (t : Real) y) (Vb y) (Vc y) (fun i : Fin 4 => Vm i y)]
     rfl
   rw [hKfield]

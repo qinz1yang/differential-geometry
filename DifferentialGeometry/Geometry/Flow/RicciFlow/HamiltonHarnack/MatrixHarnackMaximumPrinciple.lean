@@ -2245,8 +2245,8 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_ge_of_unshifted_coefficients
       (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
         (I := I) (S.base.metric clock.time) basis
         (S.ricci clock.time) (S.base.rm13 clock.time) (S.base.rm04 clock.time)
-        (ricciTraceOfSolution (I := I) S clock.time)
-        (solution_rm04LowersRm13At (I := I) S clock.time x) horth a b)
+        (SolutionOn.ricciTensorRealizesRm13Trace (I := I) S clock.time)
+        (SolutionOn.rm04LowersRm13At (I := I) S clock.time x) horth a b)
   have hRic := hamilton_ricci_coordinates_nonneg
     (I := I)
     (metricAlgebraicCurvatureTensorAt

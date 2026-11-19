@@ -74,7 +74,7 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
   have hmain :=
     abs_curvatureAction0SAt_le (I := I) (S.family.metric t)
       (S.base.rm13 t) (S.base.rm04 t x₀)
-      (solution_rm04LowersRm13At (I := I) S t x₀)
+      (SolutionOn.rm04LowersRm13At (I := I) S t x₀)
       basis horth (nablaRm04Field (I := I) S t x₀) a c sidx
   simpa [Geometry.Curvature.compNormSq4,
     DifferentialGeometry.Geometry.Curvature.compNormSq4] using hmain

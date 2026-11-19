@@ -433,7 +433,7 @@ private theorem coordScalarRmTrace_center
         DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
           (S.family.connection (τ : Real)) (S.base.rm13 (τ : Real)) := by
     intro τ
-    exact rm13OfSolution (I := I) S (τ : Real)
+    exact SolutionOn.rm13RealizesConnection (I := I) S (τ : Real)
   have hLower :
       ∀ (τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (y : M),
         DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
@@ -455,7 +455,7 @@ private theorem coordScalarRmTrace_center
     DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
       (I := I) (S.family.metric (t : Real)) basis gInv hinvAt
       (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-      (ricciTraceOfSolution (I := I) S (t : Real))
+      (SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
       (hLower t x₀)
   have hOutput :
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I)
@@ -464,7 +464,7 @@ private theorem coordScalarRmTrace_center
   have hFirst :
       DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I)
         (S.base.rm04 (t : Real) x₀) :=
-    rm04FirstBianchi_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x₀
+    SolutionOn.rm04_first_bianchi_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x₀
   have hRicAt : ∀ i j : CoordinateIdx (𝕜 := Real) E,
       (S.ricci (t : Real) x₀)
           (DifferentialGeometry.Geometry.Curvature.vec2 (basis i) (basis j)) =

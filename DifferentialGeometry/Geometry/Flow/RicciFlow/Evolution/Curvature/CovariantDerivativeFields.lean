@@ -278,7 +278,7 @@ theorem ricciIdentityAt
     (S.base.rm04 (t : Real)) (nablaRm04Field (I := I) S (t : Real))
     (S.base.rm04 (t : Real) x) (nablaRm04Field (I := I) S (t : Real) x)
     (nabla2Rm04Field (I := I) S (t : Real) x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (nabla20SRealizesAt (I := I) S (t : Real) x) htor
 
 omit [I.Boundaryless] in
@@ -306,7 +306,7 @@ theorem nablaRm04_ricciIdentityAt
     (nablaRm04Field (I := I) S (t : Real) x)
     (nabla2Rm04Field (I := I) S (t : Real) x)
     (nabla3Rm04Field (I := I) S (t : Real) x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (nablaRm04_nabla20SRealizesAt (I := I) S (t : Real) x) htor
 
 end RicciIdentity

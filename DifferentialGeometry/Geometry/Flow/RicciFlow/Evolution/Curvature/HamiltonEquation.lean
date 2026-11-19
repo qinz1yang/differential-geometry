@@ -361,7 +361,7 @@ private theorem rawCoord_eq
   have hcoord :=
     DifferentialGeometry.Geometry.Curvature.eval_eq_christoffelCurvCoord
       (I := I) (S.family.connection t) hcov (S.base.rm13 t) x₀ β
-      (rm13OfSolution (I := I) S t) (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ t)
+      (SolutionOn.rm13RealizesConnection (I := I) S t) (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ t)
       (m 0) (m 1) (m 2)
   have hβ (p : CoordinateIdx (𝕜 := Real) E) :
       β (fun _ : Fin 1 ↦ coordinateFrameAt (I := I) x₀ p x₀) =
@@ -377,7 +377,7 @@ private theorem rawCoord_eq
     fin_cases q <;> rfl
   have hraise := riemannCurvature13_apply_eq_riemannCurvature04_raise
     (I := I) (S.base.metric t) (S.base.rm13 t x₀) (S.base.rm04 t x₀)
-    (solution_rm04LowersRm13At (I := I) S t x₀) β A B C
+    (SolutionOn.rm04LowersRm13At (I := I) S t x₀) β A B C
   calc
     _ = ∑ p : CoordinateIdx (𝕜 := Real) E,
         DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
@@ -624,7 +624,7 @@ private theorem rm04Var_of_solution
               metricCompInFrame (I := I) S frame s x₀ (m 3) p := by
       intro s hs
       simpa [frame] using solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients
-        (I := I) S x₀ s (rm13OfSolution (I := I) S s)
+        (I := I) S x₀ s (SolutionOn.rm13RealizesConnection (I := I) S s)
         (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s) m
     have hraw :
         HasDerivWithinAt

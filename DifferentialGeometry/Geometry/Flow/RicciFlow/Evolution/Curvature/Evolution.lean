@@ -57,20 +57,20 @@ theorem rm04SymmOfSolution
       ∀ τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
         DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
           (S.family.connection (τ : Real)) (S.base.rm13 (τ : Real)) :=
-    fun τ => rm13OfSolution (I := I) S (τ : Real)
+    fun τ => SolutionOn.rm13RealizesConnection (I := I) S (τ : Real)
   have hLower :
       ∀ (τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
         (y : M),
         DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
           (S.family.metric (τ : Real)) y
           (S.base.rm13 (τ : Real) y) (S.base.rm04 (τ : Real) y) :=
-    fun τ y => solution_rm04LowersRm13At (I := I) S (τ : Real) y
+    fun τ y => SolutionOn.rm04LowersRm13At (I := I) S (τ : Real) y
   have hskew :=
     rm04InputSkew_regular_first_two (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hpair :=
     rm04PairSymm_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hbi :=
-    rm04FirstBianchi_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
+    SolutionOn.rm04_first_bianchi_regular (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro a b c d
     exact hskew (coordinateFrameAt (I := I) x₀ b x) (coordinateFrameAt (I := I) x₀ a x)
@@ -423,8 +423,8 @@ theorem ricTr
     (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx₀)
     (fun k l : CoordinateIdx (𝕜 := Real) E => coordInv (I := I) S x₀ (t : Real) x₀ k l)
     hinvAt (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-    (ricciTraceOfSolution (I := I) S (t : Real))
-    (solution_rm04LowersRm13At (I := I) S (t : Real) x₀)
+    (SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
+    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x₀)
   simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt, rmComp,
     IsLocalFrameOn.toBasisAt_coe] using h a b
 
@@ -487,7 +487,7 @@ theorem rmRicciId
       (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx₀)
       (fun k l : CoordinateIdx (𝕜 := Real) E => coordInv (I := I) S x₀ (t : Real) x₀ k l)
       hinvAt (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
-      (solution_rm04LowersRm13At (I := I) S (t : Real) x₀)] at hri
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x₀)] at hri
   have hin1 :
       DifferentialGeometry.Geometry.Operator.metricTraceInput (I := I)
           (coordinateFrameAt (I := I) x₀ a x₀) (coordinateFrameAt (I := I) x₀ b x₀)
@@ -663,7 +663,7 @@ theorem rmRaise
                 (t : Real) x₀ e p := by
     intro e
     have h := solutionCurvatureComponents_eq_lowered_connection_curvature_coefficients (I := I) S x₀ (t : Real)
-      (rm13OfSolution (I := I) S (t : Real))
+      (SolutionOn.rm13RealizesConnection (I := I) S (t : Real))
       (SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ (t : Real))
       (fun q : Fin 4 => if q = 0 then a else if q = 1 then b else if q = 2 then c else e)
     rw [rmCompBase (I := I) S x₀ (t : Real)] at h
@@ -763,7 +763,7 @@ theorem ricRicciIdAt
     (S.ricci (t : Real)) (solutionNabRic (I := I) S (t : Real))
     (S.ricci (t : Real) x) (solutionNabRic (I := I) S (t : Real) x)
     (solutionNab2Ric (I := I) S (t : Real) x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl h20 htor
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl h20 htor
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -804,7 +804,7 @@ theorem ricCommOfSolution
       (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx₀)
       (fun p r : CoordinateIdx (𝕜 := Real) E => coordInv (I := I) S x₀ (t : Real) x₀ p r)
       hinvAt (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
-      (solution_rm04LowersRm13At (I := I) S (t : Real) x₀)] at hri
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x₀)] at hri
   have hin : ∀ X Y : TangentSpace I x₀,
       DifferentialGeometry.Geometry.Operator.metricTraceInput (I := I) X Y
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
@@ -970,7 +970,7 @@ theorem rm04Evolution_at
     riemann_covariant_variation_of_solution
       (I := I) S hS x₀ gInvDt (coordNab2Ric (I := I) S x₀)
       hmetricRegularity (coordNab2Regularity (I := I) S x₀) hmix
-      (fun s _ => rm13OfSolution (I := I) S s)
+      (fun s _ => SolutionOn.rm13RealizesConnection (I := I) S s)
       (fun s _ => SolutionOn.connectionCurvatureCoordAt (I := I) S x₀ s) t m
   exact hbase.congr_deriv (rm04StaticOfSolution (I := I) S x₀ t m)
 

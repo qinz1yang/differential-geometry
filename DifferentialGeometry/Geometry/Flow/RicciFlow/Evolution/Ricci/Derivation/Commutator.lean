@@ -1017,7 +1017,7 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
   have hOutput :=
     SolutionOn.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hFirst :=
-    rm04FirstBianchi_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_first_bianchi_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
     rm04PairSymm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=

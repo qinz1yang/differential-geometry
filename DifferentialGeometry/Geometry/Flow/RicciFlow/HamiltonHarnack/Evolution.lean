@@ -394,7 +394,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I)
       (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
       (S.base.rm04 (t : Real) y)
-      (solution_rm04LowersRm13At (I := I) S (t : Real) y)]
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) y)]
     simp only [F, frozenSlotSharpSection_apply, Geometry.Metric.freezeAllBut0SField_apply]
   have hFdiff (r : Fin q) : MDifferentiableAt I 𝓘(Real, Real) (F r) x := by
     let W : Fin 4 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -8194,7 +8194,7 @@ private theorem hamiltonPField_ricciIdentityAt_of_solution
     (hamiltonPField (I := I) g x)
     (hamiltonNablaPField (I := I) g x)
     (hamiltonNabla2PField (I := I) g x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       hamiltonPField_nabla20SRealizesAt (I := I) g x) htor
 
@@ -8223,7 +8223,7 @@ private theorem hamiltonNablaPField_ricciIdentityAt_of_solution
     (hamiltonNablaPField (I := I) g x)
     (hamiltonNabla2PField (I := I) g x)
     (hamiltonNabla3PField (I := I) g x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       hamiltonNablaPField_nabla20SRealizesAt (I := I) g x) htor
 
@@ -8252,7 +8252,7 @@ private theorem metricRicci_ricciIdentityAt_of_solution
     (metricRicci (I := I) (M := M) g x)
     (metricNablaRic (I := I) (M := M) g x)
     (metricNabla2Ric (I := I) (M := M) g x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       metricRicci_nabla20SRealizesAt (I := I) g x) htor
 
@@ -8281,7 +8281,7 @@ private theorem metricNablaRic_ricciIdentityAt_of_solution
     (metricNablaRic (I := I) (M := M) g x)
     (metricNabla2Ric (I := I) (M := M) g x)
     (metricNabla3RicField (I := I) g x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (by simpa [g, cov, SolutionFamily.connection, metricCov] using
       metricNablaRic_nabla20SRealizesAt (I := I) g x) htor
 
@@ -8338,8 +8338,8 @@ theorem differentiatedRicciIdentityComponents_of_solution
           (metricNabla2Ric (I := I) (M := M) g)))
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
     SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => rm13OfSolution (I := I) S (tau : Real))
-      (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
+      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   have hNablaSymm : NablaRmSymmAt (I := I)
       (nablaRm04Field (I := I) S (t : Real) x) := by
     simpa [nablaRm04Field, SolutionOn.family, SolutionFamily.connection,
@@ -8383,12 +8383,12 @@ theorem gradientRicciIdentityComponents_of_solution
               (fun r => basis (slots r)))))) := by
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
     SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => rm13OfSolution (I := I) S (tau : Real))
-      (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
+      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact tensorGradientRicciIdentityComponents_of_orthonormalBasis
     (I := I) (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
     (S.base.rm04 (t : Real) x)
-    (solution_rm04LowersRm13At (I := I) S (t : Real) x)
+    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x)
     basis horth
     (metricNablaRic (I := I) (M := M) (S.base.metric (t : Real)) x)
     (metricNabla3RicField (I := I) (S.base.metric (t : Real)) x)
@@ -8448,8 +8448,8 @@ private theorem differentiatedHamiltonPIdentityComponents_of_solution
           (hamiltonNabla2PField (I := I) (S.base.metric (t : Real)))))
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
     SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => rm13OfSolution (I := I) S (tau : Real))
-      (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
+      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   have hNablaSymm : NablaRmSymmAt (I := I)
       (nablaRm04Field (I := I) S (t : Real) x) := by
     simpa [nablaRm04Field, SolutionOn.family, SolutionFamily.connection,
@@ -8492,12 +8492,12 @@ private theorem gradientHamiltonPIdentityComponents_of_solution
               (fun r => basis (slots r)))))) := by
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
     SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => rm13OfSolution (I := I) S (tau : Real))
-      (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
+      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact tensorGradientRicciIdentityComponents_of_orthonormalBasis
     (I := I) (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
     (S.base.rm04 (t : Real) x)
-    (solution_rm04LowersRm13At (I := I) S (t : Real) x)
+    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x)
     basis horth
     (hamiltonNablaPField (I := I) (S.base.metric (t : Real)) x)
     (hamiltonNabla3PField (I := I) (S.base.metric (t : Real)) x)
@@ -8524,12 +8524,12 @@ private theorem curvatureSecondDerivativeCommutatorComponents_of_solution
           (fun r => basis (slots r))))) := by
   have hOutput : Rm04OutputSkewAt (I := I) (S.base.rm04 (t : Real) x) :=
     SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
-      (fun tau => rm13OfSolution (I := I) S (tau : Real))
-      (fun tau y => solution_rm04LowersRm13At (I := I) S (tau : Real) y) t x
+      (fun tau => SolutionOn.rm13RealizesConnection (I := I) S (tau : Real))
+      (fun tau y => SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y) t x
   exact covariantTensorSecondDerivativeCommutatorComponents_of_orthonormalBasis
     (I := I) (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
     (S.base.rm04 (t : Real) x)
-    (solution_rm04LowersRm13At (I := I) S (t : Real) x)
+    (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x)
     basis horth (S.base.rm04 (t : Real) x)
     (nablaKRm04Field (I := I) S (t : Real) 2 x)
     (nablaKRm04_ricciIdentityAt (I := I) S t 0 x)
@@ -9123,17 +9123,17 @@ private theorem hamilton_rm_components_symm_of_solution
     Rm04Symm (hamiltonRmComponentOfSolution (I := I) S (t : Real) x basis) := by
   have hRm13 := fun tau :
       DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D =>
-    rm13OfSolution (I := I) S (tau : Real)
+    SolutionOn.rm13RealizesConnection (I := I) S (tau : Real)
   have hLower := fun
       (tau : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (y : M) =>
-    solution_rm04LowersRm13At (I := I) S (tau : Real) y
+    SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y
   have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hOutput := SolutionOn.rm04_output_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hPair := rm04PairSymm_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hFirst := rm04FirstBianchi_regular
+  have hFirst := SolutionOn.rm04_first_bianchi_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i j k l
@@ -9195,8 +9195,8 @@ private theorem hamilton_curvature_ricci_trace_components_of_solution
     (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (S.base.metric (t : Real)) basis
       (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-      (ricciTraceOfSolution (I := I) S (t : Real))
-      (solution_rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
+      (SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
 
 private theorem rm04_hasDerivWithinAt_oneTimeUhlenbeck_heat
     [I.Boundaryless] [CompleteSpace E] [T2Space M]

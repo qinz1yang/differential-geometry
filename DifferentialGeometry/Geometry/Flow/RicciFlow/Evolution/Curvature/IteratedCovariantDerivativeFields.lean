@@ -276,7 +276,7 @@ theorem nablaKRm04_ricciIdentityAt
     (nablaKRm04Field (I := I) S (t : Real) k x)
     (nablaKRm04Field (I := I) S (t : Real) (k + 1) x)
     (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)
-    (rm13OfSolution (I := I) S (t : Real)) rfl rfl
+    (SolutionOn.rm13RealizesConnection (I := I) S (t : Real)) rfl rfl
     (nablaKRm04_nabla20SRealizesAt (I := I) S (t : Real) k x) htor
 
 end RicciIdentity

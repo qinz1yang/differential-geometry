@@ -535,7 +535,7 @@ theorem nablaKRm04Field_antisym_eq_sum_nablaRm04_metricRm04
     funext y
     rw [curvatureAction0SAt_eq_neg_sum_riemann04_raise (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) y)
-      (solution_rm04LowersRm13At (I := I) S (t : Real) y)
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) y)
       (nablaKRm04Field (I := I) S (t : Real) k y) (Vb y) (Vc y)
       (fun i : Fin (4 + k) => Vm i y)]
     rfl
@@ -937,7 +937,7 @@ theorem abs_spatialBracket_nablaKRm_ortho_le
   have hC :=
     abs_curvatureAction0SAt_le (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) x₀)
-      (solution_rm04LowersRm13At (I := I) S (t : Real) x₀) basis horth
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x₀) basis horth
       (nablaKRm04Field (I := I) S (t : Real) (k + 1) x₀) i c'
       (Fin.cons j m')
   have hsq :

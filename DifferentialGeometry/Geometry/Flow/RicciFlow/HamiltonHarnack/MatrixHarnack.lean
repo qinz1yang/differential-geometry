@@ -1695,17 +1695,17 @@ private theorem hamilton_rm_components_symm
     Rm04Symm (fun a b c d => S.base.rm04 (t : Real) x
       (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := by
   have hRm13 := fun tau : RealTimeInterval.RegularTime D =>
-    rm13OfSolution (I := I) S (tau : Real)
+    SolutionOn.rm13RealizesConnection (I := I) S (tau : Real)
   have hLower := fun
       (tau : RealTimeInterval.RegularTime D) (y : M) =>
-    solution_rm04LowersRm13At (I := I) S (tau : Real) y
+    SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y
   have hInput := rm04InputSkew_regular_first_two
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hOutput := SolutionOn.rm04_output_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hPair := rm04PairSymm_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hFirst := rm04FirstBianchi_regular
+  have hFirst := SolutionOn.rm04_first_bianchi_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro i j k l
@@ -1742,8 +1742,8 @@ private theorem hamilton_curvature_ricci_trace_components
     (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (S.base.metric (t : Real)) basis
       (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-      (ricciTraceOfSolution (I := I) S (t : Real))
-      (solution_rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
+      (SolutionOn.ricciTensorRealizesRm13Trace (I := I) S (t : Real))
+      (SolutionOn.rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
 
 omit [SigmaCompactSpace M] in
 private theorem hamilton_contracted_curvature_derivative_components

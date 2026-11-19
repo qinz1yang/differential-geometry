@@ -349,7 +349,7 @@ private theorem curvactReduce
     intro i
     rw [curvatureAction0SAt_eq_rm04 (I := I) (S.base.metric t) basis
       (identityInvMetric (Idx := Idx)) hinv (S.base.rm13 t) (S.base.rm04 t x)
-      (solution_rm04LowersRm13At (I := I) S t x)
+      (SolutionOn.rm04LowersRm13At (I := I) S t x)
       (nablaKRm04Field (I := I) S t (k + 1) x) (basis i) (basis (I0 0))
       (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ)))]
     congr 1
