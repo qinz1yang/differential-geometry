@@ -2034,6 +2034,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Approximat
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.CanonicalRepresentative
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.ClassicalTangent
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Defs
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Density
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.FirstVariation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
