@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 
 @[expose] public section
@@ -25,13 +26,13 @@ private theorem surgeryCore_mem_sideTarget (P : TorusPairing C) (j : Fin P.count
     x ∈ (P.leftCollar j).target ∪ (P.rightCollar j).target := by
   rcases hx with hx | hx
   · left
-    rw [← P.leftCollar_zero_range] at hx
+    rw [← P.range_leftCollar_halfZero] at hx
     obtain ⟨t, rfl⟩ := hx
     apply (P.leftCollar j).map_source'
     rw [P.left_source]
     exact zero_mem_halfCollarSource t
   · right
-    rw [← P.rightCollar_zero_range] at hx
+    rw [← P.range_rightCollar_halfZero] at hx
     obtain ⟨t, rfl⟩ := hx
     apply (P.rightCollar j).map_source'
     rw [P.right_source]

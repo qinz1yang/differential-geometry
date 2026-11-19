@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 public import DifferentialGeometry.Topology.Covering.FibreLabel
@@ -26,33 +27,19 @@ variable {Q : CompactCarrier.{u}} {m : ℕ} (T : BoundaryTori Q m) (DQ : Q.Compo
 theorem torusMap_mem_target (a : Fin m) (t : Torus) : T.torusMap a t ∈ (T.collar a).target :=
   (T.collar a).map_source ((T.source_eq a).symm ▸ zero_mem_halfCollarSource t)
 
-theorem target_subset_piece_of_mem (a : Fin m) {i : Fin DQ.count} {x : Q.Carrier}
-    (hx : x ∈ (T.collar a).target) (hxi : x ∈ (DQ.piece i : Set Q.Carrier)) :
-    (T.collar a).target ⊆ (DQ.piece i : Set Q.Carrier) := by
-  obtain ⟨p, hp, rfl⟩ := exists_eq_of_mem_target_of_source_eq _ (T.source_eq a) hx
-  exact target_subset_piece_of_source_eq DQ (T.collar a) (T.source_eq a)
-    ((T.source_eq a).symm ▸ hp) hxi
-
-theorem existsUnique_piece (a : Fin m) :
-    ∃! i, (T.collar a).target ⊆ (DQ.piece i : Set Q.Carrier) := by
-  let t : Torus := (1, 1)
-  obtain ⟨i, hi⟩ := exists_mem_componentsPiece DQ (T.torusMap a t)
-  refine ⟨i, target_subset_piece_of_mem T DQ a (torusMap_mem_target T a t) hi, fun j hj => ?_⟩
-  by_contra hne
-  exact Set.disjoint_left.mp (DQ.disjoint hne) (hj (torusMap_mem_target T a t)) hi
-
 def portPiece (a : Fin m) : Fin DQ.count :=
-  (existsUnique_piece T DQ a).exists.choose
+  (T.existsUnique_collar_target_subset_piece DQ a).exists.choose
 
 theorem target_subset_portPiece (a : Fin m) :
     (T.collar a).target ⊆ (DQ.piece (portPiece T DQ a) : Set Q.Carrier) :=
-  (existsUnique_piece T DQ a).exists.choose_spec
+  (T.existsUnique_collar_target_subset_piece DQ a).exists.choose_spec
 
 variable {T DQ} in
 theorem portPiece_eq_iff {a : Fin m} {i : Fin DQ.count} :
     portPiece T DQ a = i ↔ (T.collar a).target ⊆ (DQ.piece i : Set Q.Carrier) :=
   ⟨fun h => h ▸ target_subset_portPiece T DQ a,
-    fun h => (existsUnique_piece T DQ a).unique (target_subset_portPiece T DQ a) h⟩
+    fun h => (T.existsUnique_collar_target_subset_piece DQ a).unique
+      (target_subset_portPiece T DQ a) h⟩
 
 abbrev ComponentPorts (i : Fin DQ.count) : Type :=
   {a : Fin m // portPiece T DQ a = i}

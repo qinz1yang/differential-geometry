@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 
 @[expose] public section
@@ -81,12 +82,12 @@ theorem surgeryFoldOrientation_wellDefined
   · obtain ⟨j, hj⟩ := hx
     have hxs : x ∈ (P.leftCollar j).target ∪ (P.rightCollar j).target := by
       rcases hj with hl | hr
-      · rw [← P.leftCollar_zero_range] at hl
+      · rw [← P.range_leftCollar_halfZero] at hl
         obtain ⟨t, rfl⟩ := hl
         exact Or.inl ((P.leftCollar j).map_source (by
           rw [P.left_source]
           exact zero_mem_halfCollarSource t))
-      · rw [← P.rightCollar_zero_range] at hr
+      · rw [← P.range_rightCollar_halfZero] at hr
         obtain ⟨t, rfl⟩ := hr
         exact Or.inr ((P.rightCollar j).map_source (by
           rw [P.right_source]

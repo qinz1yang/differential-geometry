@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibrePuncture
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionConnectedData
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 
 @[expose] public section
 
@@ -48,9 +49,9 @@ theorem exists_rawPhysicalExcisionData
   let φ := G.transportRegularFibreTube ψ h3 hI
   let Γ : BoundaryTori K 1 := he ▸ R.external
   have hΓ : ∀ a : Fin 1, Γ.collar a = R.external.collar (Fin.cast he.symm a) :=
-    boundaryTori_one_collar_cast R.external he
+    R.external.collar_cast he
   have hb : K.model.boundary K.Carrier = Γ.image :=
-    R.external_exhausted.trans (boundaryTori_one_image_cast R.external he).symm
+    R.external_exhausted.trans (R.external.image_cast he).symm
   refine ⟨φ, G.transportRegularFibreTube_closedRadius ψ h3 hI,
     K, ι, R, hrest.2.1, hrest.2.2.1, hrest.2.2.2.1, hrest.2.2.2.2.1,
     hrest.2.2.2.2.2.1, hrest.2.2.2.2.2.2.1, he, Γ, hΓ, hb, ?_⟩

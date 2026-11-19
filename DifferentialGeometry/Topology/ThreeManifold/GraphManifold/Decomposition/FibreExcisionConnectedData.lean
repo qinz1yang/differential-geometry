@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionRaw
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.RawGraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Products
@@ -129,40 +131,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem RawGraphPresentation.connected_space_of_components_count_eq_one
-    {K : CompactCarrier.{u}} (G : RawGraphPresentation K)
-    (hc : G.components.count = 1) : ConnectedSpace K.Carrier := by
-  let i : Fin G.components.count := ⟨0, by omega⟩
-  let : ConnectedSpace (G.components.piece i) := G.components.connected i
-  have hs : Function.Surjective
-      (Subtype.val : G.components.piece i → G.cutCarrier.Carrier) := by
-    intro x
-    have hx : x ∈ ⋃ j, (G.components.piece j : Set G.cutCarrier.Carrier) := by
-      rw [G.components.covers]
-      trivial
-    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hx
-    have hji : j = i := Fin.ext (by have hjb := j.isLt; have hib := i.isLt; omega)
-    exact ⟨⟨x, hji ▸ hj⟩, rfl⟩
-  let : ConnectedSpace G.cutCarrier.Carrier := hs.connectedSpace continuous_subtype_val
-  have hq : Function.Surjective (G.reconstruction ∘ G.pairing.quotientMap) :=
-    G.reconstruction.surjective.comp Quotient.mk_surjective
-  exact hq.connectedSpace (G.reconstruction.continuous.comp G.pairing.quotientMap.continuous)
-
-private theorem connected_of_single_raw_component {K : CompactCarrier.{u}}
-    (G : RawGraphPresentation K) (hc : G.components.count = 1) : ConnectedSpace K.Carrier := by
-  exact G.connected_space_of_components_count_eq_one hc
-
-theorem boundaryTori_one_collar_cast {K : CompactCarrier.{u}} {n : ℕ}
-    (Γ : BoundaryTori K n) (hn : n = 1) (i : Fin 1) :
-    (hn ▸ Γ : BoundaryTori K 1).collar i = Γ.collar (Fin.cast hn.symm i) := by
-  subst n
-  rfl
-
-theorem boundaryTori_one_image_cast {K : CompactCarrier.{u}} {n : ℕ}
-    (Γ : BoundaryTori K n) (hn : n = 1) : (hn ▸ Γ : BoundaryTori K 1).image = Γ.image := by
-  subst n
-  rfl
-
 theorem exists_fibredExcisionConnectedData
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (F : CircleFibration (NoCuts.carrier M) ⊤) :
@@ -196,11 +164,11 @@ theorem exists_fibredExcisionConnectedData
     exists_fibredExcisionRaw M F
   let Γ : BoundaryTori K 1 := hn ▸ G.external
   have hcollar : ∀ i : Fin 1, Γ.collar i = G.external.collar (Fin.cast hn.symm i) :=
-    boundaryTori_one_collar_cast G.external hn
+    G.external.collar_cast hn
   have hb : K.model.boundary K.Carrier = Γ.image :=
-    G.external_exhausted.trans (boundaryTori_one_image_cast G.external hn).symm
+    G.external_exhausted.trans (G.external.image_cast hn).symm
   refine ⟨φ, h3, K, ι, G, hK, hι, hr, hbij, hO, hc, hp, hn, hrad,
-    connected_of_single_raw_component G hc, Γ, hcollar, hb, ?_⟩
+    G.connectedSpace_of_components_count_eq_one hc, Γ, hcollar, hb, ?_⟩
   intro p hps
   rw [hcollar]
   exact hrad (Fin.cast hn.symm 0) p hps

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.RawGraphPresentation
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -140,20 +141,14 @@ private theorem fibreClosedAmbient_boundary :
     (NoCuts.carrier M).model.boundary M.Carrier = ∅ := by
   exact ModelWithCorners.Boundaryless.boundary_eq_empty
 
-theorem externalCount_eq_zero : G.externalCount = 0 := by
-  by_contra h
-  have hx : G.external.torusMap ⟨0, Nat.pos_of_ne_zero h⟩ 1 ∈ G.external.image :=
-    mem_iUnion.mpr ⟨_, 1, rfl⟩
-  rw [← G.external_exhausted, fibreClosedAmbient_boundary] at hx
-  exact hx
-
 private theorem fibreClosedCut_boundary :
     G.cutCarrier.model.boundary G.cutCarrier.Carrier = ⋃ j, G.pairing.gluing.block j := by
   have he : G.cutExternal.image = ∅ := by
     ext x
     simp only [BoundaryTori.image, mem_iUnion, mem_range, mem_empty_iff_false, iff_false]
     rintro ⟨j, t, ht⟩
-    exact (Fin.cast G.externalCount_eq_zero j).elim0
+    exact (Fin.cast (G.externalCount_eq_zero_of_boundary_eq_empty fibreClosedAmbient_boundary)
+      j).elim0
   rw [G.cut_boundary_exhausted, he, union_empty]
 
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model

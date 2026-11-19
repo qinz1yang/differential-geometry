@@ -1912,6 +1912,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassRepres
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.ProductHomotopy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.PushforwardHomotopy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.WeakLimitPositiveDensity
+public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.PolyhedralSkeleton
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Differentiation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.General
@@ -29682,6 +29683,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduct
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassWellDefined
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryOrientationReversal
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierCircleCut
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
@@ -29709,6 +29711,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGe
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriTerminal
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.RawGraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.RawGraphPresentationSphereSummand
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
@@ -29728,6 +29731,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGl
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingHalf
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingStripCharts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingZeroSection
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleLiftFieldApplications
@@ -31793,11 +31797,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
-public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.PolyhedralSkeleton

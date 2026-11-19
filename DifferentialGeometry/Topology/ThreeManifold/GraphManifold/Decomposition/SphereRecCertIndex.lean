@@ -4,6 +4,7 @@ public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingConnected
 public import DifferentialGeometry.Topology.Attachment.Basic
 
@@ -610,7 +611,7 @@ theorem portPiece_eq_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {a : 
   have hsub := transport_face_subset hf
   rw [hface, X.transport_image_range_torusMap] at hsub
   let t : Torus := (1, 1)
-  exact PortRestriction.portPiece_eq_iff.mpr (PortRestriction.target_subset_piece_of_mem _ DQ _
+  exact PortRestriction.portPiece_eq_iff.mpr (BoundaryTori.collar_target_subset_piece_of_mem _ DQ _
     (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PortRestriction.torusMap_mem_target _ _ t) (hsub ⟨t, rfl⟩))
 
 theorem ccT_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {d : Fin D.torusSeamCount}

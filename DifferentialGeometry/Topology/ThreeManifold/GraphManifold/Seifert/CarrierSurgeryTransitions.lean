@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 
 @[expose] public section
 
@@ -26,12 +27,12 @@ theorem surgeryExternal_target_notMem_block (P : TorusPairing C) {n : ℕ}
     x ∉ P.gluing.block j := by
   intro hj
   rcases hj with hl | hr
-  · rw [← P.leftCollar_zero_range] at hl
+  · rw [← P.range_leftCollar_halfZero] at hl
     obtain ⟨t, rfl⟩ := hl
     exact (he i (.inl j)).le_bot ⟨hx, (P.leftCollar j).map_source' (by
       rw [P.left_source]
       exact zero_mem_halfCollarSource t)⟩
-  · rw [← P.rightCollar_zero_range] at hr
+  · rw [← P.range_rightCollar_halfZero] at hr
     obtain ⟨t, rfl⟩ := hr
     exact (he i (.inr j)).le_bot ⟨hx, (P.rightCollar j).map_source' (by
       rw [P.right_source]

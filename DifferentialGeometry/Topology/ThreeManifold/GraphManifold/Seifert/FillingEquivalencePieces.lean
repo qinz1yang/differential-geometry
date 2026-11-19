@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
 
 @[expose] public section
@@ -50,7 +51,7 @@ theorem ProductFibredPiece.exists_positive_comparison_germ (P : ProductFibredPie
     · apply Q.base.isSmoothEmbedding.isEmbedding.injective
       rw [PlanarBase.embedding_diffeomorph, Q.base.embedding_collar, P.base.embedding_collar]
     · rfl
-  obtain ⟨δ, hδ, Φ, hΦo, hagree, hfix⟩ := exists_boundaryTori_straightening
+  obtain ⟨δ, hδ, Φ, hΦo, hagree, hfix⟩ := BoundaryTori.exists_diffeomorph_straightening_collars
     (D.trivBoundaryTori i' P.base Q.port ψ Θ h0) (D.pieceBoundaryTori i')
     (fun r => ψ (Q.port.symm ((Fintype.equivFin _).symm r)))
     (D.trivBoundaryTori_collar_zero i' P.base Q.port ψ Θ h0)

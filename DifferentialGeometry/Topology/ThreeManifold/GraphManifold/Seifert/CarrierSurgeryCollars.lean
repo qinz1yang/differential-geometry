@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
 public import DifferentialGeometry.Topology.Manifold.CollarFamily
 import all Mathlib.Algebra.Group.Basic
@@ -125,34 +126,6 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {C : CompactCarrier.{u}}
 
-theorem leftCollar_zero_range (P : TorusPairing C) (j : Fin P.count) :
-    (range fun t => P.leftCollar j (t, halfZero)) = P.gluing.left j := by
-  ext x
-  constructor
-  · rintro ⟨t, rfl⟩
-    change P.leftCollar j (t, halfZero) ∈ P.gluing.left j
-    rw [P.left_zero]
-    exact (P.leftParam j t).property
-  · intro hx
-    refine ⟨(P.leftParam j).symm ⟨x, hx⟩, ?_⟩
-    change P.leftCollar j ((P.leftParam j).symm ⟨x, hx⟩, halfZero) = x
-    rw [P.left_zero]
-    exact congrArg Subtype.val ((P.leftParam j).apply_symm_apply ⟨x, hx⟩)
-
-theorem rightCollar_zero_range (P : TorusPairing C) (j : Fin P.count) :
-    (range fun t => P.rightCollar j (t, halfZero)) = P.gluing.right j := by
-  ext x
-  constructor
-  · rintro ⟨t, rfl⟩
-    change P.rightCollar j (t, halfZero) ∈ P.gluing.right j
-    rw [P.right_zero]
-    exact (P.rightParam j t).property
-  · intro hx
-    refine ⟨(P.rightParam j).symm ⟨x, hx⟩, ?_⟩
-    change P.rightCollar j ((P.rightParam j).symm ⟨x, hx⟩, halfZero) = x
-    rw [P.right_zero]
-    exact congrArg Subtype.val ((P.rightParam j).apply_symm_apply ⟨x, hx⟩)
-
 def surgerySideCollar (P : TorusPairing C) :
     Fin P.count ⊕ Fin P.count → PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞ :=
@@ -173,12 +146,12 @@ theorem surgerySideCollar_zero_disjoint (P : TorusPairing C) : Pairwise fun i j 
     cases j with
     | inl b =>
       rw [surgerySideCollar, Sum.elim_inl, Sum.elim_inl,
-        P.leftCollar_zero_range, P.leftCollar_zero_range]
+        P.range_leftCollar_halfZero, P.range_leftCollar_halfZero]
       exact (P.gluing.disjoint_blocks a b (fun h => hij (congrArg Sum.inl h))).mono
         subset_union_left subset_union_left
     | inr b =>
       rw [surgerySideCollar, Sum.elim_inl, Sum.elim_inr,
-        P.leftCollar_zero_range, P.rightCollar_zero_range]
+        P.range_leftCollar_halfZero, P.range_rightCollar_halfZero]
       by_cases hab : a = b
       · subst b
         exact P.gluing.disjoint_left_right a
@@ -187,14 +160,14 @@ theorem surgerySideCollar_zero_disjoint (P : TorusPairing C) : Pairwise fun i j 
     cases j with
     | inl b =>
       rw [surgerySideCollar, Sum.elim_inr, Sum.elim_inl,
-        P.rightCollar_zero_range, P.leftCollar_zero_range]
+        P.range_rightCollar_halfZero, P.range_leftCollar_halfZero]
       by_cases hab : a = b
       · subst b
         exact (P.gluing.disjoint_left_right a).symm
       · exact (P.gluing.disjoint_blocks a b hab).mono subset_union_right subset_union_left
     | inr b =>
       rw [surgerySideCollar, Sum.elim_inr, Sum.elim_inr,
-        P.rightCollar_zero_range, P.rightCollar_zero_range]
+        P.range_rightCollar_halfZero, P.range_rightCollar_halfZero]
       exact (P.gluing.disjoint_blocks a b (fun h => hij (congrArg Sum.inr h))).mono
         subset_union_right subset_union_right
 
@@ -215,11 +188,11 @@ private theorem surgerySideCollar_zero_subset (P : TorusPairing C)
     (range fun t => P.surgerySideCollar i (t, halfZero)) ⊆ ⋃ j, P.gluing.block j := by
   cases i with
   | inl j =>
-    rw [surgerySideCollar, Sum.elim_inl, P.leftCollar_zero_range]
+    rw [surgerySideCollar, Sum.elim_inl, P.range_leftCollar_halfZero]
     exact (subset_union_left : P.gluing.left j ⊆ P.gluing.block j).trans
       (subset_iUnion_of_subset j subset_rfl)
   | inr j =>
-    rw [surgerySideCollar, Sum.elim_inr, P.rightCollar_zero_range]
+    rw [surgerySideCollar, Sum.elim_inr, P.range_rightCollar_halfZero]
     exact (subset_union_right : P.gluing.right j ⊆ P.gluing.block j).trans
       (subset_iUnion_of_subset j subset_rfl)
 

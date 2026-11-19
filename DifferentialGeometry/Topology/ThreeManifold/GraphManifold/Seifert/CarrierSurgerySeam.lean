@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
@@ -22,11 +23,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 
 variable {C : CompactCarrier.{u}}
-
-theorem surgery_matched_sides_equal (P : TorusPairing C) (j : Fin P.count) (t : Torus) :
-    P.quotientMap (P.leftParam j t) = P.quotientMap (P.rightParam j (P.matching j t)) := by
-  rw [← P.matching_eq]
-  exact Quotient.sound' (P.gluing.rel_of_mem_left (P.leftParam j t).property)
 
 def surgerySignedDomain : TopologicalSpace.Opens (Torus × ℝ) :=
   ⟨signedCollarSource, isOpen_Ioo.preimage continuous_snd⟩
@@ -75,7 +71,7 @@ theorem surgerySeamMap_continuous (P : TorusPairing C) (j : Fin P.count) :
   have hz : p.val.2 = 0 := by
     simpa only [mem_preimage, frontier_Iic, mem_singleton_iff, Function.comp_apply] using hbound
   rw [hz, neg_zero, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, P.left_zero, P.right_zero]
-  exact P.surgery_matched_sides_equal j p.val.1
+  exact P.matched_sides_equal j p.val.1
 
 private theorem surgerySideCollar_zero_mem_target (P : TorusPairing C)
     (i : Fin P.count ⊕ Fin P.count) (t : Torus) :
@@ -106,20 +102,20 @@ theorem surgery_quotientMap_injOn_sideCollar (P : TorusPairing C)
   · rcases hj with hj | hj
     · have hxl : x ∈ range fun t => P.surgerySideCollar (.inl j) (t, halfZero) := by
         change x ∈ range fun t => P.leftCollar j (t, halfZero)
-        rwa [P.leftCollar_zero_range]
+        rwa [P.range_leftCollar_halfZero]
       have hyr : y ∈ range fun t => P.surgerySideCollar (.inr j) (t, halfZero) := by
         change y ∈ range fun t => P.rightCollar j (t, halfZero)
-        rw [P.rightCollar_zero_range, hjy, P.gluing.flip_of_mem_left hj]
+        rw [P.range_rightCollar_halfZero, hjy, P.gluing.flip_of_mem_left hj]
         exact (P.gluing.attaching j ⟨x, hj⟩).property
       have hi := P.surgerySideCollar_core_index hd hx hxl
       have hi' := P.surgerySideCollar_core_index hd hy hyr
       exact (Sum.inl_ne_inr (hi.symm.trans hi')).elim
     · have hxr : x ∈ range fun t => P.surgerySideCollar (.inr j) (t, halfZero) := by
         change x ∈ range fun t => P.rightCollar j (t, halfZero)
-        rwa [P.rightCollar_zero_range]
+        rwa [P.range_rightCollar_halfZero]
       have hyl : y ∈ range fun t => P.surgerySideCollar (.inl j) (t, halfZero) := by
         change y ∈ range fun t => P.leftCollar j (t, halfZero)
-        rw [P.leftCollar_zero_range, hjy, P.gluing.flip_of_mem_right hj]
+        rw [P.range_leftCollar_halfZero, hjy, P.gluing.flip_of_mem_right hj]
         exact ((P.gluing.attaching j).symm ⟨x, hj⟩).property
       have hi := P.surgerySideCollar_core_index hd hx hxr
       have hi' := P.surgerySideCollar_core_index hd hy hyl
@@ -146,7 +142,7 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
     · have hcore : P.leftCollar j p ∈ range fun t =>
           P.surgerySideCollar (.inl k) (t, halfZero) := by
         change P.leftCollar j p ∈ range fun t => P.leftCollar k (t, halfZero)
-        rwa [P.leftCollar_zero_range]
+        rwa [P.range_leftCollar_halfZero]
       have hjk : j = k := Sum.inl.inj (P.surgerySideCollar_core_index hd (i := Sum.inl j) hxl hcore)
       subst k
       let t := (P.leftParam j).symm ⟨P.leftCollar j p, hk⟩
@@ -172,7 +168,7 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
     · have hcore : P.leftCollar j p ∈ range fun t =>
           P.surgerySideCollar (.inr k) (t, halfZero) := by
         change P.leftCollar j p ∈ range fun t => P.rightCollar k (t, halfZero)
-        rwa [P.rightCollar_zero_range]
+        rwa [P.range_rightCollar_halfZero]
       have hi := P.surgerySideCollar_core_index hd (i := Sum.inl j) hxl hcore
       exact (Sum.inl_ne_inr hi).elim
 
@@ -275,7 +271,7 @@ theorem surgerySeamMap_range (P : TorusPairing C) (j : Fin P.count) :
           rw [← halfSpaceOneLift_coord v.2, hzero]
           exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
         refine ⟨⟨((P.matching j).symm v.1, 0), by constructor <;> norm_num⟩, ?_⟩
-        rw [P.surgerySeamMap_zero, P.surgery_matched_sides_equal,
+        rw [P.surgerySeamMap_zero, P.matched_sides_equal,
           Diffeomorph.apply_symm_apply]
         apply congrArg P.quotientMap
         rw [← P.right_zero]
@@ -302,36 +298,36 @@ private theorem surgerySeamUnion_rel (P : TorusPairing C)
     · rcases hk with hk | hk
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inl k) (t, halfZero) := by
           change x ∈ range fun t => P.leftCollar k (t, halfZero)
-          rwa [P.leftCollar_zero_range]
+          rwa [P.range_leftCollar_halfZero]
         have hjk : j = k := Sum.inl.inj
           (P.surgerySideCollar_core_index hd (i := Sum.inl j) hx hcore)
         subst k
         right
         apply P.surgerySideCollar_core_mem_target (.inr j)
         change y ∈ range fun t => P.rightCollar j (t, halfZero)
-        rw [P.rightCollar_zero_range, hy, P.gluing.flip_of_mem_left hk]
+        rw [P.range_rightCollar_halfZero, hy, P.gluing.flip_of_mem_left hk]
         exact (P.gluing.attaching j ⟨x, hk⟩).property
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inr k) (t, halfZero) := by
           change x ∈ range fun t => P.rightCollar k (t, halfZero)
-          rwa [P.rightCollar_zero_range]
+          rwa [P.range_rightCollar_halfZero]
         exact (Sum.inl_ne_inr
           (P.surgerySideCollar_core_index hd (i := Sum.inl j) hx hcore)).elim
     · rcases hk with hk | hk
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inl k) (t, halfZero) := by
           change x ∈ range fun t => P.leftCollar k (t, halfZero)
-          rwa [P.leftCollar_zero_range]
+          rwa [P.range_leftCollar_halfZero]
         exact (Sum.inr_ne_inl
           (P.surgerySideCollar_core_index hd (i := Sum.inr j) hx hcore)).elim
       · have hcore : x ∈ range fun t => P.surgerySideCollar (.inr k) (t, halfZero) := by
           change x ∈ range fun t => P.rightCollar k (t, halfZero)
-          rwa [P.rightCollar_zero_range]
+          rwa [P.range_rightCollar_halfZero]
         have hjk : j = k := Sum.inr.inj
           (P.surgerySideCollar_core_index hd (i := Sum.inr j) hx hcore)
         subst k
         left
         apply P.surgerySideCollar_core_mem_target (.inl j)
         change y ∈ range fun t => P.leftCollar j (t, halfZero)
-        rw [P.leftCollar_zero_range, hy, P.gluing.flip_of_mem_right hk]
+        rw [P.range_leftCollar_halfZero, hy, P.gluing.flip_of_mem_right hk]
         exact ((P.gluing.attaching j).symm ⟨x, hk⟩).property
 
 theorem surgerySeamMap_isOpen_range (P : TorusPairing C)
@@ -430,7 +426,7 @@ theorem surgerySeamInverseCoordinates_fold (P : TorusPairing C) (j : Fin P.count
       have hezero : ((P.rightCollar j).symm x).2.1 0 = 0 :=
         le_antisymm hzero ((P.rightCollar j).symm x).2.property
       rw [hezero, neg_zero, Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero, P.left_zero,
-        P.surgery_matched_sides_equal, Diffeomorph.apply_symm_apply]
+        P.matched_sides_equal, Diffeomorph.apply_symm_apply]
       apply congrArg P.quotientMap
       rw [← P.right_zero]
       have hv : ((P.rightCollar j).symm x).2 = halfZero := by
@@ -574,7 +570,7 @@ theorem surgerySignedSeam_positive (P : TorusPairing C)
   by_cases hzero : s ≤ 0
   · have he : s = 0 := le_antisymm hzero hs
     subst s
-    rw [P.surgerySignedSeam_zero hd j t, P.surgery_matched_sides_equal]
+    rw [P.surgerySignedSeam_zero hd j t, P.matched_sides_equal]
     change P.quotientMap (P.rightParam j (P.matching j t)) =
       P.quotientMap (P.rightCollar j (P.matching j t, halfZero))
     rw [P.right_zero]

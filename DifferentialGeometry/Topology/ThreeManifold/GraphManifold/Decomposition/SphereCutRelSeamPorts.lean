@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Compactness.Finite
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 
 @[expose] public section
@@ -18,24 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 variable {C : CompactCarrier.{u}} {n : ℕ} (R : BoundaryTori C n)
-
-theorem exists_partitionOwner {m : ℕ} {O : Fin m → Set C.Carrier} (hOo : ∀ j, IsOpen (O j))
-    (hOd : Pairwise (Disjoint on O)) (hOc : ∀ x, ∃ j, x ∈ O j) :
-    ∃ o : Fin n → Fin m, ∀ i p, p ∈ halfCollarSource → R.collar i p ∈ O (o i) := by
-  have h : ∀ i, ∃ j, ∀ p, p ∈ halfCollarSource → R.collar i p ∈ O j := by
-    intro i
-    let τ₀ : Torus := (1, 1)
-    obtain ⟨j, hj⟩ := hOc (R.collar i (τ₀, halfZero))
-    refine ⟨j, fun p hp => ?_⟩
-    have hc : ContinuousOn (R.collar i) halfCollarSource := by
-      rw [← R.source_eq i]
-      exact (R.collar i).contMDiffOn.continuousOn
-    have hcon := isPreconnected_halfCollarSource.image _ hc
-    have hsub := hcon.subset_isClopen ⟨DifferentialGeometry.Topology.isClosed_of_openPartition hOo hOd hOc j, hOo j⟩
-      ⟨_, ⟨(τ₀, halfZero), zero_mem_halfCollarSource τ₀, rfl⟩, hj⟩
-    exact hsub ⟨p, hp, rfl⟩
-  choose o ho using h
-  exact ⟨o, ho⟩
 
 theorem shrink_collar_map {D : CompactCarrier.{u}} (E : BoundaryTori D n) (g : C.Carrier → D.Carrier)
     (s : Set C.Carrier)
@@ -65,7 +48,7 @@ theorem exists_portShrink {C : CompactCarrier.{u}} {n : ℕ} (R : BoundaryTori C
       (∀ i p, p ∈ halfCollarSource → (R.shrink hδ hδ1).collar i p ∉ K) ∧
       ∀ i p, p ∈ halfCollarSource → (R.shrink hδ hδ1).collar i p ∈ O (o i) := by
   obtain ⟨δ, hδ, hδ1, hav⟩ := R.exists_shrink_avoiding_compact hK hKI
-  obtain ⟨o, ho⟩ := (R.shrink hδ hδ1).exists_partitionOwner hOo hOd hOc
+  obtain ⟨o, ho⟩ := (R.shrink hδ hδ1).exists_collar_mem_openPartition hOo hOd hOc
   exact ⟨δ, hδ, hδ1, o, hav, ho⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
