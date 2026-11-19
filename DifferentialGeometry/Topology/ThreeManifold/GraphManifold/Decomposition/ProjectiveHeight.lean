@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalProjection
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem rp3Defining_regular (y : projectiveThreeSpaceLift.{0}.Carrier)
     intro h
     rw [h] at habs
     norm_num at habs
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.mfderiv_ne_zero_of_comp (J := 𝓡 3) (s := rp3Cover) (y := x)
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓡 3) (s := rp3Cover) (y := x)
     (contMDiff_rp3Defining.mdifferentiableAt (by simp))
     (isLocalDiffeomorph_rp3Cover.contMDiff.mdifferentiableAt (by simp))
     (mfderiv_rp3Defining_cover x (by rw [habs]; norm_num) h0)

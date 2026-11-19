@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -351,7 +352,7 @@ theorem mobiusBundleFunction_regular (y : mobiusLens.{u}.Carrier)
   have hyx : y = lensUp (mobiusLensGroup.projection x) := by
     rw [hx, lensUp_lensDown]
   subst hyx
-  exact mfderiv_ne_zero_of_comp (J := 𝓡 3)
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓡 3)
     (s := fun z : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 =>
       lensUp.{u} (mobiusLensGroup.projection z)) (y := x)
     (contMDiff_mobiusBundleFunction.mdifferentiableAt (by simp))

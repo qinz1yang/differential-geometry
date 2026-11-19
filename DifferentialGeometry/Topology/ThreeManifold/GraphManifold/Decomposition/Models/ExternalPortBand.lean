@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Geometry.Metric.RadialAnnulus
 public import DifferentialGeometry.Topology.Manifold.ProductBoundary
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ theorem bandProfile_regular {z : ℂ} (hz : sqDist 0 B.r0 z * sqDist 0 B.r1 z = 
   rwa [mfderiv_eq_fderiv] at hm
 theorem bandFn_regular (p : PlaneLift.{0} × Circle) (hp : bandFn B p = 0) :
     mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ) (bandFn B) p ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := fun w : ℂ => ((ULift.up w : PlaneLift.{0}), p.2)) (y := p.1.down)
     ((contMDiff_bandFn B).mdifferentiableAt (by simp))
     ((contMDiff_planeLift_up.prodMk contMDiff_const).mdifferentiableAt (by simp)) ?_

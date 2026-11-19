@@ -130,6 +130,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -160,18 +161,6 @@ theorem contMDiff_planeLift_down :
 theorem contMDiff_planeLift_up :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (ULift.up : ℂ → PlaneLift.{u}) :=
   (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).contMDiff
-
-theorem mfderiv_ne_zero_of_comp {E H M F G N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-    {f : M → ℝ} {s : N → M} {y : N} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (s y))
-    (hs : MDifferentiableAt J I s y) (h : mfderiv J 𝓘(ℝ, ℝ) (f ∘ s) y ≠ 0) :
-    mfderiv I 𝓘(ℝ, ℝ) f (s y) ≠ 0 := by
-  intro h0
-  apply h
-  rw [mfderiv_comp y hf hs, h0]
-  exact ContinuousLinearMap.zero_comp _
 
 def sqDist (c : ℂ) (ρ : ℝ) (z : ℂ) : ℝ := ‖z - c‖ ^ 2 - ρ ^ 2
 
@@ -493,7 +482,7 @@ theorem contMDiff_planarFunction_down (k : ℕ) :
 theorem planarFunction_down_regular (k : ℕ) (w : PlaneLift.{u})
     (hw : planarFunction k w.down = 0) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) (fun w : PlaneLift.{u} => planarFunction k w.down) w ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ)) (s := ULift.up) (y := w.down)
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ)) (s := ULift.up) (y := w.down)
     ((contMDiff_planarFunction_down k).mdifferentiableAt (by simp))
     (contMDiff_planeLift_up.mdifferentiableAt (by simp)) ?_
   change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) (planarFunction k) w.down ≠ 0
@@ -915,7 +904,7 @@ theorem productFunction_regular (k : ℕ) (p : PlaneLift.{u} × Circle)
     (hp : planarFunction k p.1.down = 0) :
     mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ)
       (fun p : PlaneLift.{u} × Circle => planarFunction k p.1.down) p ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := fun w : ℂ => ((ULift.up w : PlaneLift.{u}), p.2)) (y := p.1.down)
     ((contMDiff_productFunction k).mdifferentiableAt (by simp))
     ((contMDiff_planeLift_up.prodMk contMDiff_const).mdifferentiableAt (by simp)) ?_

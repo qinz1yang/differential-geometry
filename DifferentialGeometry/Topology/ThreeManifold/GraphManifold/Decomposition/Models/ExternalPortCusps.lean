@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortBand
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -67,7 +68,7 @@ theorem contMDiff_radialFn (c σ : ℝ) :
 theorem radialFn_regular {c σ : ℝ} (hσ : σ ≠ 0) (p : PlaneLift.{0} × Circle)
     (hp : p.1.down ≠ 0) :
     mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ) (radialFn c σ) p ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := fun w : ℂ => ((ULift.up w : PlaneLift.{0}), p.2)) (y := p.1.down)
     ((contMDiff_radialFn c σ).mdifferentiableAt (by simp))
     ((contMDiff_planeLift_up.prodMk contMDiff_const).mdifferentiableAt (by simp)) ?_

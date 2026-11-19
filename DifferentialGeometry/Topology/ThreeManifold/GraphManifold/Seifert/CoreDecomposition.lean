@@ -95,6 +95,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -239,7 +240,7 @@ theorem mfderiv_opens_ne_zero {f : B.Carrier → ℝ}
       ((fun z : N' => f (opensVal N' z)) ∘ opensInv N' x) (opensVal N' x) ≠ 0 := by
     rwa [heq.mfderiv_eq]
   have hx : opensInv N' x (opensVal N' x) = x := opensInv_opensVal N' x x
-  have hres := mfderiv_ne_zero_of_comp (hG.mdifferentiableAt (by simp)) hs h'
+  have hres := DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (hG.mdifferentiableAt (by simp)) hs h'
   rwa [hx] at hres
 
 end Opens
@@ -315,7 +316,7 @@ theorem mfderiv_ambientFun_ne_zero (hf : ContMDiff (SurfaceModel.model B.kind) �
     rwa [heq.mfderiv_eq]
   have hx : ambientInv x (ambientVal x) = x := Subtype.val_injective
     (ambientVal_ambientInv x (ambientVal_mem x))
-  have hres := mfderiv_ne_zero_of_comp
+  have hres := DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp
     ((contMDiff_ambientFun hf).mdifferentiableAt (by simp)) hs h'
   rwa [hx] at hres
 

@@ -84,6 +84,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.IntermediateValue
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -335,7 +336,7 @@ theorem contMDiff_mobiusWidth_down :
 
 theorem mobiusWidth_down_regular (w : MobiusLift.{u}) (hw : mobiusWidth w.down = 1) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (fun w : MobiusLift.{u} => mobiusWidth w.down) w ≠ 0 :=
-  mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℝ × ℝ)) (s := ULift.up) (y := w.down)
+  DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℝ × ℝ)) (s := ULift.up) (y := w.down)
     (contMDiff_mobiusWidth_down.mdifferentiableAt (by simp))
     (contMDiff_mobiusLift_up.mdifferentiableAt (by simp)) (mfderiv_mobiusWidth_ne_zero hw)
 

@@ -117,6 +117,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -218,7 +219,7 @@ theorem contMDiff_discFunction :
 
 theorem discFunction_regular (w : PlaneLift.{u}) (hw : sqDist 0 3 w.down = 0) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) (fun w : PlaneLift.{u} => sqDist 0 3 w.down) w ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ)) (s := ULift.up) (y := w.down)
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ)) (s := ULift.up) (y := w.down)
     (contMDiff_discFunction.mdifferentiableAt (by simp))
     (contMDiff_planeLift_up.mdifferentiableAt (by simp)) ?_
   change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) (sqDist 0 3) w.down ≠ 0
@@ -462,7 +463,7 @@ theorem contMDiff_solidFunction : ContMDiff (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(
 theorem solidFunction_regular (x : PlaneLift.{u} × Circle) (hx : sqDist 0 3 x.1.down = 0) :
     mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ)
       (fun x : PlaneLift.{u} × Circle => sqDist 0 3 x.1.down) x ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := fun w : ℂ => ((ULift.up w : PlaneLift.{u}), x.2)) (y := x.1.down)
     (contMDiff_solidFunction.mdifferentiableAt (by simp))
     ((contMDiff_planeLift_up.prodMk contMDiff_const).mdifferentiableAt (by simp)) ?_

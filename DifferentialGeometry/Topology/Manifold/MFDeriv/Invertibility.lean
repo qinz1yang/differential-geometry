@@ -29,6 +29,18 @@ theorem bijective_mfderiv_comp_of_mdifferentiableAt {f : M → M'} {g : M' → M
   rw [mfderiv_comp x hg hf]
   exact hbg.comp hbf
 
+theorem mfderiv_ne_zero_of_comp {E H M F G N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
+    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
+    {f : M → ℝ} {s : N → M} {y : N} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f (s y))
+    (hs : MDifferentiableAt J I s y) (h : mfderiv J 𝓘(ℝ, ℝ) (f ∘ s) y ≠ 0) :
+    mfderiv I 𝓘(ℝ, ℝ) f (s y) ≠ 0 := by
+  intro h0
+  apply h
+  rw [mfderiv_comp y hf hs, h0]
+  exact ContinuousLinearMap.zero_comp _
+
 theorem PartialDiffeomorph.bijective_mfderiv_of_mem_source
     (φ : PartialDiffeomorph I I' M M' ∞) {x : M}
     (hx : x ∈ φ.source) : Bijective (mfderiv I I' φ x) := by

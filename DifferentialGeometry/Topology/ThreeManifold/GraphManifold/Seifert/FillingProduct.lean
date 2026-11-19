@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Supporte
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 public import DifferentialGeometry.Geometry.Operator.ConnectionLaplacian.PointwiseCurvatureBound
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 
@@ -510,7 +511,7 @@ theorem cappingBaseFunction_regular (z : PlaneLift.{u})
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ConeFilling.filledFunction z.down ≠ 0 := by
     rw [mfderiv_eq_fderiv]
     exact ConeFilling.filledFunction_regular hz
-  exact mfderiv_ne_zero_of_comp (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, ℂ))
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, ℂ))
     (f := fun w : PlaneLift.{u} => ConeFilling.filledFunction w.down)
     (s := (ULift.up : ℂ → PlaneLift.{u})) (y := z.down)
     (cappingBaseFunction_smooth.{u}.mdifferentiableAt (by simp))
@@ -1526,7 +1527,7 @@ theorem outerCappingBaseFunction_regular (z : PlaneLift.{u})
     (hz : outerCappingFunction z.down = 0) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ)
       (fun w : PlaneLift.{u} => outerCappingFunction w.down) z ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := ULift.up) (y := z.down)
     (outerCappingBaseFunction_smooth.mdifferentiableAt (by simp))
     (contMDiff_planeLift_up.mdifferentiableAt (by simp)) ?_
@@ -1971,7 +1972,7 @@ theorem outerCappingProductFunction_regular (p : PlaneLift.{u} × Circle)
     (hp : outerCappingFunction p.1.down = 0) :
     mfderiv (𝓘(ℝ, ℂ).prod (𝓡 1)) 𝓘(ℝ, ℝ)
       (fun q : PlaneLift.{u} × Circle => outerCappingFunction q.1.down) p ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := fun z : ℂ => ((ULift.up z : PlaneLift.{u}), p.2)) (y := p.1.down)
     (outerCappingProductFunction_smooth.mdifferentiableAt (by simp))
     ((contMDiff_planeLift_up.prodMk contMDiff_const).mdifferentiableAt (by simp)) ?_
