@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.Covering.EmbeddedProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedCell.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
@@ -73,6 +74,38 @@ def IsNestedDiskReplacementCell (hD : NormalSingularCellData D BdM B)
     doublePointSet (⇑G) G.domain ⊆ doublePointSet (⇑D) D.domain ∧
     Disjoint (doublePointSet (⇑G) G.domain) (hD.singularSet.branchCarrier c) ∧
     Nonempty (NormalSingularCellData G BdM B)
+
+namespace NestedDiskReplacementCellData
+
+variable {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch} {G : SingularTwoCell M}
+
+theorem toIsNestedDiskReplacementCell (d : NestedDiskReplacementCellData hD c G)
+    (hnotBoundaryBranch : notBoundaryBranch hD c)
+    (hsphereJ : d.sphereJ) (hsphereT : d.sphereT) (hdisjointJT : d.disjointJT)
+    (hbranchPreimageEq : d.branchPreimageEq)
+    (hballQ : d.ballQ) (hfrontierQ : d.frontierQ) (hcleanQ : d.cleanQ) (hinjOnQ : d.injOnQ)
+    (hballE : d.ballE) (hsubsetInteriorE : d.subsetInteriorE) (hfrontierE : d.frontierE)
+    (hsubsetInteriorQ : d.subsetInteriorQ)
+    (hisPLHomeomorphOn : d.isPLHomeomorphOn) (himageT : d.imageT)
+    (hcompatibleOnT : d.compatibleOnT)
+    (hdomainEq : domainEq D G)
+    (heqOnOutsideE : d.eqOnOutsideE)
+    (himageSubset : imageSubset D G) (hrangeBoundaryEq : rangeBoundaryEq D G)
+    (himageInterBdM : imageInterBdM G BdM) (hrangeBoundarySubset : rangeBoundarySubset G B)
+    (hlocallyInjOn : locallyInjOn G) (hfibreEncardLeTwo : fibreEncardLeTwo G)
+    (hdoublePointSetEq : d.doublePointSetEq)
+    (hdoublePointSetSubset : doublePointSetSubset D G)
+    (hdisjointDoublePointSetBranchCarrier : disjointDoublePointSetBranchCarrier hD c G)
+    (hnonemptyNormalSingularCellData : nonemptyNormalSingularCellData G BdM B) :
+    hD.IsNestedDiskReplacementCell c G :=
+  ⟨d.J, d.T, d.Q, d.E, d.k, hnotBoundaryBranch, hsphereJ, hsphereT, hdisjointJT,
+    hbranchPreimageEq, hballQ, hfrontierQ, hcleanQ, hinjOnQ, hballE, hsubsetInteriorE,
+    hfrontierE, hsubsetInteriorQ, hisPLHomeomorphOn, himageT, hcompatibleOnT, hdomainEq,
+    heqOnOutsideE, himageSubset, hrangeBoundaryEq, himageInterBdM, hrangeBoundarySubset,
+    hlocallyInjOn, hfibreEncardLeTwo, hdoublePointSetEq, hdoublePointSetSubset,
+    hdisjointDoublePointSetBranchCarrier, hnonemptyNormalSingularCellData⟩
+
+end NestedDiskReplacementCellData
 
 open Classical in
 theorem exists_isNestedDiskReplacementCell [T2Space M] (hD : NormalSingularCellData D BdM B)
