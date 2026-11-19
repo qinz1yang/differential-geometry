@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare
 public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 import all DifferentialGeometry.Topology.Planar.SquareArcIsotopy
@@ -67,20 +68,6 @@ theorem contDiffOn_sqShiftInv (b c : ℝ) :
     (fun y hy => Set.sub_mem_Ioo_zero_one_of_mem hy)
 
 end SquareShift
-
-theorem mem_Ioo_of_forall_ne {f : ℝ → ℝ} {I : Set ℝ} (hI : IsPreconnected I)
-    (hf : ContinuousOn f I) {a b : ℝ} (hne : ∀ y ∈ I, f y ≠ a ∧ f y ≠ b) {y₀ : ℝ}
-    (hy₀ : y₀ ∈ I) (hab : f y₀ ∈ Ioo a b) : ∀ y ∈ I, f y ∈ Ioo a b := by
-  intro y hy
-  constructor
-  · by_contra h
-    obtain ⟨x, hx, hxa⟩ := hI.intermediate_value hy hy₀ hf
-      (show a ∈ Icc (f y) (f y₀) from ⟨le_of_not_gt h, hab.1.le⟩)
-    exact (hne x hx).1 hxa
-  · by_contra h
-    obtain ⟨x, hx, hxb⟩ := hI.intermediate_value hy₀ hy hf
-      (show b ∈ Icc (f y₀) (f y) from ⟨hab.2.le, le_of_not_gt h⟩)
-    exact (hne x hx).2 hxb
 
 theorem lift_add_int_of_eq_one {φ : TDiff} (h : torusMatrix φ = 1) {Φ : ℝ × ℝ → ℝ × ℝ}
     (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ),
@@ -171,7 +158,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
       have h2' : k < 1 := by exact_mod_cast h2
       omega
     have hy₀ : ε' / 2 ∈ Ioo (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
-    refine mem_Ioo_of_forall_ne isPreconnected_Ioo
+    refine IsPreconnected.forall_mem_Ioo_of_forall_ne isPreconnected_Ioo
       (continuous_snd.comp hcd.continuous).continuousOn
       (fun y hy => ⟨by exact_mod_cast hni y hy 0, by exact_mod_cast hni y hy 1⟩) hy₀ ?_
     change (c (ε' / 2)).2 ∈ _
@@ -184,7 +171,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_forall_ne (φ : TDiff) (h : torusMatri
       rw [betaCircle_cexp, hlift, torusCover_eq]
       change cexp (c y).1 = cexp θ
       rw [hk, cexp_add_int]
-    have hall := mem_Ioo_of_forall_ne (f := fun y => (c y).1) (a := θ - 1) (b := θ)
+    have hall := IsPreconnected.forall_mem_Ioo_of_forall_ne (f := fun y => (c y).1) (a := θ - 1) (b := θ)
       isPreconnected_univ (continuous_fst.comp hcd.continuous).continuousOn
       (fun y _ => ⟨by have := hni y (-1); push_cast at this; rwa [← sub_eq_add_neg] at this,
         by simpa using hni y 0⟩) (mem_univ 0) (by

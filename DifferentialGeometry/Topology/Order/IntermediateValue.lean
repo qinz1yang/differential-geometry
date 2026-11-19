@@ -12,6 +12,21 @@ public import Mathlib.Analysis.Complex.Basic
 open Set
 open scoped Topology
 
+theorem IsPreconnected.forall_mem_Ioo_of_forall_ne {f : ℝ → ℝ} {I : Set ℝ}
+    (hI : IsPreconnected I) (hf : ContinuousOn f I) {a b : ℝ}
+    (hne : ∀ y ∈ I, f y ≠ a ∧ f y ≠ b) {y₀ : ℝ} (hy₀ : y₀ ∈ I) (hab : f y₀ ∈ Ioo a b) :
+    ∀ y ∈ I, f y ∈ Ioo a b := by
+  intro y hy
+  constructor
+  · by_contra h
+    obtain ⟨x, hx, hxa⟩ := hI.intermediate_value hy hy₀ hf
+      (show a ∈ Icc (f y) (f y₀) from ⟨le_of_not_gt h, hab.1.le⟩)
+    exact (hne x hx).1 hxa
+  · by_contra h
+    obtain ⟨x, hx, hxb⟩ := hI.intermediate_value hy₀ hy hf
+      (show b ∈ Icc (f y₀) (f y) from ⟨hab.2.le, le_of_not_gt h⟩)
+    exact (hne x hx).2 hxb
+
 theorem ContinuousOn.exists_eq_and_forall_gt
     {α β : Type*} [ConditionallyCompleteLinearOrder α] [DenselyOrdered α]
     [TopologicalSpace α] [OrderTopology α]

@@ -736,7 +736,7 @@ theorem exists_isotopic_height_one_of_not_hasSameSideArc (φ : TDiff) (h : torus
     refine ⟨lt_of_le_of_ne (by linarith [Int.floor_le (ζ 0 - rep s)]) (fun he => hζne 0 _ he.symm),
       by linarith [Int.lt_floor_add_one (ζ 0 - rep s)]⟩
   have hb : ∀ t, (Φ (t, 0)).2 ∈ Ioo b (b + 1) := by
-    have hall := mem_Ioo_of_forall_ne (f := ζ) (a := b) (b := b + 1) isPreconnected_univ
+    have hall := IsPreconnected.forall_mem_Ioo_of_forall_ne (f := ζ) (a := b) (b := b + 1) isPreconnected_univ
       hζ.continuous.continuousOn (fun t _ => ⟨hζne t _, by
         have := hζne t (⌊ζ 0 - rep s⌋ + 1)
         push_cast at this

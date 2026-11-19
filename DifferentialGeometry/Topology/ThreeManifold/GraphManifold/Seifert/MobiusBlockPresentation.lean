@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Analysis.Complex.Circle
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 import DifferentialGeometry.Topology.Manifold.InteriorConnected
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
@@ -100,11 +101,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
-
-theorem sq_norm_eq_mul_conj (z : ℂ) : ((‖z‖ : ℝ) : ℂ) ^ 2 = z * conj z := by
-  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  push_cast
-  ring
 
 def holeSum (p : ℂ × ℂ) : ℂ := 27 + 18 * bundleBasePoint p
 
@@ -255,7 +251,7 @@ theorem holeChartPoint_coneSum {p : ℂ × ℂ} (h2 : p.2 ≠ 0) (hab : p.1 ^ 2 
     rfl
   have hs : ((√‖holeSum p‖ : ℝ) : ℂ) ^ 2 = ((‖holeSum p‖ : ℝ) : ℂ) := by
     rw [← Complex.ofReal_pow, Real.sq_sqrt (norm_nonneg _)]
-  have hN := sq_norm_eq_mul_conj p.2
+  have hN := Complex.ofReal_norm_sq_eq_mul_conj p.2
   have hJ : bundleBasePoint p * (p.1 ^ 2 - p.2 ^ 2) = -(3 / 2) * (p.1 ^ 2 + p.2 ^ 2) := by
     rw [bundleBasePoint, div_mul_cancel₀ _ hab]
   have hT : ((‖holeSum p‖ : ℝ) : ℂ) ≠ 0 :=

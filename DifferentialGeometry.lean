@@ -31353,6 +31353,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructu
 public import DifferentialGeometry.Topology.ThreeManifold.schoenflies
 public import DifferentialGeometry.Topology.Torus.Basic
 public import DifferentialGeometry.Topology.Torus.Chart
+public import DifferentialGeometry.Topology.Torus.DeckTransform
 public import DifferentialGeometry.Topology.Torus.LinearAutomorphism
 public import DifferentialGeometry.Topology.Uniform.Evaluation
 public import DifferentialGeometry.Topology.Uniform.LebesgueNumber

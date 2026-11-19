@@ -220,4 +220,9 @@ theorem norm_eq_one_of_conj_mul_self {u : ℂ} (hu : conj u * u = 1) : ‖u‖ =
   have : ‖u‖ ^ 2 = 1 := by rw [Complex.sq_norm]; exact h
   nlinarith
 
+theorem ofReal_norm_sq_eq_mul_conj (z : ℂ) : ((‖z‖ : ℝ) : ℂ) ^ 2 = z * conj z := by
+  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  push_cast
+  ring
+
 end Complex
