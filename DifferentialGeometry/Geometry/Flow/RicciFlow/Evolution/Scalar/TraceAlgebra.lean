@@ -396,7 +396,7 @@ theorem of_metric_inverse_frame
       (I := I) S gInv frame hframe hinv t hx,
     ricciNormSqInFrame_eq_normSq0S
       (I := I) S gInv frame hframe hinv t hx]
-  exact DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_sq_div_rank_le_normSq0S
+  exact DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
     (I := I) (S.family.metric t) basis (fun i j : Idx => gInv t x i j)
     hinvAt (S.ricci t x)
 

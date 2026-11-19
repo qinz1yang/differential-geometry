@@ -70,7 +70,7 @@ private theorem scalar_sq_le_ric
       DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
         (I := I) (S.family.metric t) x
   have h :=
-    DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_sq_div_rank_le_normSq0S
+    DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
       (I := I) (g := S.family.metric t) (basis := basis)
       (gInv := gInv) hinv (S.ricciAt t x)
   have hcard :

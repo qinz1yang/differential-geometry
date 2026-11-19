@@ -32,7 +32,7 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
-theorem nabla_roughLap0S_nablaKRm
+theorem totalNabla_metricTraceFirstTwo_iteratedCurvature
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ)
@@ -90,7 +90,7 @@ theorem spatialComm_nablaKRm_traceDiff
   rw [metricTraceFirstTwo0SAt_eq_sum_basis (I := I) (S.base.metric t) basis gInv hinv
     (nablaKRm04Field (I := I) S t (k + 3) x) (Fin.cons X tail)]
   rw [metricTrace0S2InBasis]
-  rw [nabla_roughLap0S_nablaKRm (I := I) (M := M) S t k basis gInv hinv X tail]
+  rw [totalNabla_metricTraceFirstTwo_iteratedCurvature (I := I) (M := M) S t k basis gInv hinv X tail]
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← Finset.sum_sub_distrib]

@@ -927,7 +927,7 @@ theorem trace_sub_le_c0
           Real.sqrt (normSq0S (I := I) g x 2 A) := by
       rfl
 
-theorem metricTracePair0SAt_sq_div_rank_le_normSq0S
+theorem metricTracePair_sq_div_finrank_le_normSq
     (g : SmoothRiemannianMetric I M)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))

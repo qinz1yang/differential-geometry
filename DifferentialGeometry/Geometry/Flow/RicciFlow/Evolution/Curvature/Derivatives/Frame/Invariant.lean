@@ -67,7 +67,7 @@ theorem rm04NormSqInFrame_orthoBasis_eq_normSq0S
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem nablaRm04NormSqInFrame_orthoBasis_eq_normSq0S
+theorem nablaCurvatureNormSqInFrame_orthonormalBasis_eq_normSq
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -200,7 +200,7 @@ theorem abs_spatialCommNablaRm_intrinsic_le
     rw [hRm, hNab] at hreact
     exact hreact
   rw [rm04NormSqInFrame_orthoBasis_eq_normSq0S (I := I) S t x₀ frame' basis hframe' horth',
-    nablaRm04NormSqInFrame_orthoBasis_eq_normSq0S (I := I) S t x₀ frame' basis hframe' horth']
+    nablaCurvatureNormSqInFrame_orthonormalBasis_eq_normSq (I := I) S t x₀ frame' basis hframe' horth']
     at hbnd'
   exact hbnd'
 

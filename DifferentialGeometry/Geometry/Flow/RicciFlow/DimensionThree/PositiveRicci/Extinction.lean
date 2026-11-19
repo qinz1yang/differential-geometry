@@ -391,7 +391,7 @@ theorem hamilton_scalar_sq_le_three_ricci_norm_sq
       Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
         (I := I) (P.S.family.metric t) x
   have h :=
-    DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_sq_div_rank_le_normSq0S
+    DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
       (I := I) (g := P.S.family.metric t) (basis := basis)
       (gInv := gInv) hinv (P.S.ricciAt t x)
   have hcard :

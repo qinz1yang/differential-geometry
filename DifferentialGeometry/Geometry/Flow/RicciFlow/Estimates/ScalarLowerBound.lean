@@ -40,7 +40,7 @@ private theorem scalar_trace_norm_bound
     (I := I) (S.family.metric t) x k l (extChartAt I x x)
   have hinv : MetricInverseInBasis (I := I) (S.family.metric t) x basis gInv :=
     inverseMetricFlatModelInChart_metricInverseInBasis_center (I := I) (S.family.metric t) x
-  have h := metricTracePair0SAt_sq_div_rank_le_normSq0S
+  have h := metricTracePair_sq_div_finrank_le_normSq
     (I := I) (S.family.metric t) basis gInv hinv (S.ricci t x)
   rw [SolutionOn.scalar_eq_metricTrace]
   simpa only [CoordinateIdx, Fintype.card_fin, SolutionOn.family_metric, SolutionOn.ricci,

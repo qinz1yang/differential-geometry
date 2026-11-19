@@ -86,13 +86,11 @@ theorem FineOf.epsilon_le {Γf Γ : ClosedBirthConstants} (h : FineOf.{u} Γf Γ
   have h2 := Γ.epsilon_pos
   linarith [h.1]
 
-theorem fineC_le_p6BadC (Γ : ClosedBirthConstants) :
-    p6FineC.{u} Γ.epsilon ≤ p6BadC.{u} Γ :=
-  le_max_left _ _
-
 theorem coarseFine_le_p6BadC (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤ p6BadC.{u} Γ :=
-  (le_max_left _ _ : _ ≤ p6FineC.{u} Γ.epsilon).trans (fineC_le_p6BadC Γ)
+  (le_max_left _ _ :
+    p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤ p6FineC.{u} Γ.epsilon).trans
+    (le_max_left _ _ : p6FineC.{u} Γ.epsilon ≤ p6BadC.{u} Γ)
 
 theorem firstCeiling_le_badPointConstant (Γ : ClosedBirthConstants) :
     surgeryFirstCeiling.{u} Γ ≤ p6BadC.{u} Γ :=
