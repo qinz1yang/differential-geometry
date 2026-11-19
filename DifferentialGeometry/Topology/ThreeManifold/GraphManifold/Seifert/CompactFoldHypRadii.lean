@@ -41,9 +41,6 @@ theorem norm_add_re_pos {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + 
     linarith [neg_abs_le W.re]
   · linarith [le_abs_self W.re]
 
-theorem oplus_comm (a b : ℝ) : Geometry.Hyperbolic.oplus a b = Geometry.Hyperbolic.oplus b a := by
-  rw [Geometry.Hyperbolic.oplus, Geometry.Hyperbolic.oplus, add_comm, mul_comm]
-
 theorem canon_add_aux {a b x y t : ℝ} (ht : Geometry.Hyperbolic.oplus x y = t) (hxy : 0 < 1 + x * y)
     (ha : 1 - a * x ≠ 0) (hb : 1 - b * y ≠ 0) :
     (a - x) / (1 - a * x) + (b - y) / (1 - b * y) =
@@ -232,7 +229,7 @@ theorem canon_add_canon_zero_three {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have e := _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket
     (sideTwoThree_pos h) (sideTwoThree_lt_one h) (tauThree_pos h)
     tauThree_lt_one (tauTwo_pos h) tauTwo_lt_one
-    (by rw [oplus_comm]; exact oplus_tauTwo_tauThree h) hz
+    (by rw [Geometry.Hyperbolic.oplus_comm]; exact oplus_tauTwo_tauThree h) hz
   rw [add_comm]
   exact e
 
@@ -241,7 +238,7 @@ theorem canon_add_canon_one_three {z : ℂ} (hz : z ∈ domOneThree σ) :
   have e := _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket
     (sideOneThree_pos h) (sideOneThree_lt_one h) (tauThree_pos h)
     tauThree_lt_one (tauOne_pos h) tauOne_lt_one
-    (by rw [oplus_comm]; exact oplus_tauOne_tauThree h) hz
+    (by rw [Geometry.Hyperbolic.oplus_comm]; exact oplus_tauOne_tauThree h) hz
   have hn : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
     rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
       _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
@@ -254,12 +251,12 @@ theorem canon_add_canon_one_two {z : ℂ} (hz : z ∈ domOneTwo σ) :
   have e := _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket
     (sideOneTwo_pos h) (sideOneTwo_lt_one h) (tauTwo_pos h)
     tauTwo_lt_one (tauOne_pos h) tauOne_lt_one
-    (by rw [oplus_comm]; exact oplus_tauOne_tauTwo h) hz.2
+    (by rw [Geometry.Hyperbolic.oplus_comm]; exact oplus_tauOne_tauTwo h) hz.2
   rw [← pairCof_eq] at e
   have h1 := norm_disc_vertexOne_eq h hz.1
   rw [CompactShape.disc_eq_mob h] at h1
   rw [norm_rotTwo h, ← h1] at e
-  have hN := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz.1)
+  have hN := Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz.1)
   rw [add_comm, wallSide_two_eq_rotTwo h, cofOneTwo]
   change (‖Complex.diskMoebius σ.vertexTwo z‖ - tauTwo σ) / (1 - ‖Complex.diskMoebius σ.vertexTwo z‖ * tauTwo σ) +
     (‖Complex.diskMoebius σ.vertexOne z‖ - tauOne σ) / (1 - ‖Complex.diskMoebius σ.vertexOne z‖ * tauOne σ) = _
@@ -275,7 +272,7 @@ theorem cofOneThree_pos {z : ℂ} (hz : z ∈ domOneThree σ) : 0 < cofOneThree 
     (tauOne_pos h) tauOne_lt_one hz
 
 theorem cofOneTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ) : 0 < cofOneTwo σ z := by
-  have hN := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz.1)
+  have hN := Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz.1)
   have := pairCof_pos (sideOneTwo_pos h) (sideOneTwo_lt_one h) (tauTwo_pos h) tauTwo_lt_one
     (tauOne_pos h) tauOne_lt_one hz.2
   unfold cofOneTwo

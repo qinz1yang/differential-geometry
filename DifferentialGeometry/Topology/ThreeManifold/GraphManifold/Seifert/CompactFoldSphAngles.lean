@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -90,11 +91,6 @@ theorem hasDerivAt_im_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt �
   refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
   simp
 
-theorem hasDerivAt_re_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => (γ t).re) V.re 0 := by
-  refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-  simp
-
 theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t) (hY : ζ.im = 0) :
     ζ.re < t := by
   obtain ⟨-, h2, h3, -, -, -⟩ := hζ
@@ -107,19 +103,6 @@ theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t
   unfold sphPairNum at h3
   rw [hm, mul_div_cancel₀ _ h2.ne'] at h3
   linarith
-
-theorem hasDerivAt_normSq_curve_sph {δ : ℝ → ℂ} {D : ℂ} (hδ : HasDerivAt δ D 0) :
-    HasDerivAt (fun t => Complex.normSq (δ t))
-      (2 * ((δ 0).re * D.re + (δ 0).im * D.im)) 0 := by
-  have e : (fun t => Complex.normSq (δ t)) = fun t => (δ t).re ^ 2 + (δ t).im ^ 2 := by
-    funext t
-    rw [Complex.normSq_apply]
-    ring
-  rw [e]
-  refine (((hasDerivAt_re_curve_sph hδ).pow 2).add ((hasDerivAt_im_curve_sph hδ).pow 2)).congr_deriv
-    ?_
-  simp
-  ring
 
 namespace CompactShape
 
@@ -156,7 +139,7 @@ theorem hasDerivAt_wallSide_one_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : Ha
     funext t
     rw [σ.wallSide_one_eq]
   rw [e]
-  exact ((hasDerivAt_re_curve_sph hγ).const_mul _).sub ((hasDerivAt_im_curve_sph hγ).const_mul _)
+  exact ((HasDerivAt.complex_re hγ).const_mul _).sub ((hasDerivAt_im_curve_sph hγ).const_mul _)
 
 section Spherical
 
@@ -671,7 +654,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
       (1 - conj σ.vertexOne * sphMoeb σ.vertexOne z) ^ 2 * (sphMoeb σ.vertexOne z * I)
     have hδ : HasDerivAt (fun t => 1 + conj σ.vertexOne * sphCirc σ.vertexOne z t)
         (conj σ.vertexOne * V) 0 := (hγ.const_mul _).const_add 1
-    have hNd := hasDerivAt_normSq_curve_sph hδ
+    have hNd := HasDerivAt.normSq hδ
     have hR := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (σ.rotOne z))
     have h1 := (hR.mul hNd)
     have h2 := hW.mul_const (1 + σ.sideTanOne ^ 2)
@@ -798,7 +781,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
         (σ.sphTOneTwo * fderiv ℝ σ.rotTwo z ((1 + conj σ.vertexOne * σ.vertexOne) /
           (1 - conj σ.vertexOne * sphMoeb σ.vertexOne z) ^ 2 * (sphMoeb σ.vertexOne z * I))) 0 :=
       (hR2.const_mul _).const_add 1
-    have hNd := hasDerivAt_normSq_curve_sph hδ
+    have hNd := HasDerivAt.normSq hδ
     have hR := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (conj c))
     have h1 := (hR.neg).mul hNd
     have h2 := hW.mul_const (1 + σ.sphTOneTwo ^ 2)

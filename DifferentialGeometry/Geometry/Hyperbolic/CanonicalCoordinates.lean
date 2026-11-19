@@ -18,6 +18,9 @@ namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def oplus (a b : ℝ) : ℝ := (a + b) / (1 + a * b)
 
+theorem oplus_comm (a b : ℝ) : Geometry.Hyperbolic.oplus a b = Geometry.Hyperbolic.oplus b a := by
+  rw [Geometry.Hyperbolic.oplus, Geometry.Hyperbolic.oplus, add_comm, mul_comm]
+
 def canonForm (τ ϖ : ℝ) : ℝ := (ϖ - τ) / (1 - ϖ * τ)
 
 theorem oplus_lt_one {a b : ℝ} (ha1 : a < 1) (hb1 : b < 1) (hab : 0 < 1 + a * b) :

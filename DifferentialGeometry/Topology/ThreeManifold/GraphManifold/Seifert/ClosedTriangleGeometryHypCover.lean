@@ -335,7 +335,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have hz1 : ‖z‖ < 1 := HypFold.norm_lt_one_of_mem hσ hz
   have hd2 := HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz1
   have hd1 := HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz1
-  have hp2 := HypFold.normSq_pos_of_ne hd2
+  have hp2 := Complex.normSq_pos.2 hd2
   have hk := kap_pos D hσ
   have ht1 := HypFold.sideOneThree_lt_one hσ
   have ht2 := HypFold.sideTwoThree_lt_one hσ

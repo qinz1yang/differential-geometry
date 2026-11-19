@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
 
@@ -88,7 +89,7 @@ theorem canon_zero_zero : canon σ 0 0 = tauThree σ := by
 
 theorem canon_two_vertexTwo : canon σ 2 σ.vertexTwo = tauTwo σ := by
   change Geometry.Hyperbolic.canonForm (tauThree σ) ‖σ.vertexTwo‖ = _
-  rw [norm_vertexTwo h, ← oplus_tauTwo_tauThree h, oplus_comm]
+  rw [norm_vertexTwo h, ← oplus_tauTwo_tauThree h, Geometry.Hyperbolic.oplus_comm]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauThree_lt_one (by linarith [tauThree_pos h])
     (by nlinarith [tauTwo_pos h, tauThree_pos h])
 
@@ -100,7 +101,7 @@ theorem canon_one_vertexTwo : canon σ 1 σ.vertexTwo = -tauTwo σ := by
 
 theorem canon_two_vertexOne : canon σ 2 σ.vertexOne = tauOne σ := by
   change Geometry.Hyperbolic.canonForm (tauThree σ) ‖σ.vertexOne‖ = _
-  rw [norm_vertexOne h, ← oplus_tauOne_tauThree h, oplus_comm]
+  rw [norm_vertexOne h, ← oplus_tauOne_tauThree h, Geometry.Hyperbolic.oplus_comm]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauThree_lt_one (by linarith [tauThree_pos h])
     (by nlinarith [tauOne_pos h, tauThree_pos h])
 
@@ -115,7 +116,7 @@ theorem canon_one_vertexOne : canon σ 1 σ.vertexOne = tauOne σ := by
   have hn : ‖Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ = CompactShape.sphTOneTwo σ := by
     rw [← norm_rotTwo h, rotTwo_vertexOne h, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos (sideOneTwo_pos h)]
-  rw [hn, ← oplus_tauOne_tauTwo h, oplus_comm]
+  rw [hn, ← oplus_tauOne_tauTwo h, Geometry.Hyperbolic.oplus_comm]
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus tauTwo_lt_one (by linarith [tauTwo_pos h])
     (by nlinarith [tauOne_pos h, tauTwo_pos h])
 

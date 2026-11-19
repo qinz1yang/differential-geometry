@@ -49,6 +49,54 @@ theorem norm_sub_le_two_mul_diskMoebius {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖
       mul_le_mul_of_nonneg_left hb (norm_nonneg _)
     _ = 2 * ‖diskMoebius v z‖ := mul_comm _ _
 
+theorem pseudo_triangle_rev {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
+    τ - ‖Z‖ ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) := by
+  have hXr := Complex.abs_re_le_norm Z
+  rw [abs_le] at hXr
+  have hw0 := norm_nonneg Z
+  have hm0 := norm_nonneg (Complex.diskMoebius (τ : ℂ) Z)
+  have h1 : 0 < 1 - τ * ‖Z‖ := by nlinarith
+  rcases le_or_gt τ ‖Z‖ with hle | hlt
+  · nlinarith
+  have hD0 : 0 < 1 - τ * Z.re := by nlinarith
+  have hne : 1 - (τ : ℂ) * Z ≠ 0 := by
+    intro h0
+    have := congrArg Complex.re h0
+    simp only [sub_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
+      zero_re] at this
+    linarith
+  have hsq := norm_diskMoebius_ofReal_sq hne
+  have hD : 0 < (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 := by positivity
+  have hr : ‖Z‖ ^ 2 = Z.re ^ 2 + Z.im ^ 2 := by
+    rw [Complex.sq_norm, normSq_apply]; ring
+  have hid : ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 - τ * ‖Z‖) ^ 2 -
+      (τ - ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
+        (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ - Z.re)) := by
+    have : Z.im ^ 2 = ‖Z‖ ^ 2 - Z.re ^ 2 := by linarith
+    rw [this]; ring
+  have hnn : 0 ≤ (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ - Z.re)) := by
+    have a1 : 0 ≤ 1 - τ ^ 2 := by nlinarith
+    have a2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith
+    have a3 : 0 ≤ 2 * τ * (‖Z‖ - Z.re) := mul_nonneg (by positivity) (by linarith)
+    positivity
+  have e2 : (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
+      ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 - τ * ‖Z‖) ^ 2 := by
+    rw [← hsq]; ring
+  have key : (τ - ‖Z‖) ^ 2 ≤ (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 := by
+    have : (τ - ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) ≤
+        (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
+      linarith
+    exact le_of_mul_le_mul_right this hD
+  exact le_of_pow_le_pow_left₀ two_ne_zero (by positivity) key
+
+theorem sub_norm_le_norm_diskMoebius {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
+    τ - ‖Z‖ ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ := by
+  have h := pseudo_triangle_rev hτ0 hτ1 hZ
+  have hm0 := norm_nonneg (Complex.diskMoebius (τ : ℂ) Z)
+  have : ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ :=
+    mul_le_of_le_one_right hm0 (by nlinarith [norm_nonneg Z])
+  linarith
+
 private theorem normSq_diskMoebius_eq (p W : ℂ) :
     normSq (diskMoebius p W) = normSq (W - p) / normSq (1 - conj p * W) := by
   rw [diskMoebius, map_div₀]

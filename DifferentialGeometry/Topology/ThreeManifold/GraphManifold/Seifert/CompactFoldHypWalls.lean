@@ -228,13 +228,13 @@ theorem psiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.ver
   have e := rotTwo_rot_im_mul_normSq h z
   rw [hw, mul_zero, neg_zero] at e
   exact (mul_eq_zero.1 e).resolve_right
-    (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
+    (Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
 
 theorem im_rotTwo_of_wallTwo {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 2 z = 0) :
     (σ.rotTwo z).im = 0 := by
   rw [wallSide_two_eq_rotTwo h] at hw
   exact (mul_eq_zero.1 hw).resolve_right
-    (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)).ne'
+    (Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz)).ne'
 
 theorem psiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne)
     (hw : σ.wallSide 2 z = 0) : psiOne σ z = σ.θ₁ := by
@@ -251,7 +251,7 @@ theorem psiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vert
       (by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]; exact sideOneTwo_lt_one h)
       (norm_rotTwo_lt_one h hz1)
     rwa [Complex.conj_ofReal] at this
-  exact (mul_eq_zero.1 e).resolve_right (normSq_pos_of_ne hne').ne'
+  exact (mul_eq_zero.1 e).resolve_right (Complex.normSq_pos.2 hne').ne'
 
 theorem lensCoord_of_wallTwo {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 2 z = 0) :
     lensCoord σ z = 0 := by
@@ -266,7 +266,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     have e := rotTwo_rot_im_mul_normSq h z
     rw [hw, mul_zero, neg_zero] at e
     exact (mul_eq_zero.1 e).resolve_right
-      (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
+      (Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
   have hre : 0 ≤ u.re := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
     rw [hu, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
@@ -290,7 +290,7 @@ theorem lensCoord_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     have e := rotOne_im_mul_normSq h hz1
     rw [hw, mul_zero] at e
     exact (mul_eq_zero.1 e).resolve_right
-      (normSq_pos_of_ne (one_sub_conj_vertexOne_mul_ne_zero h hz1)).ne'
+      (Complex.normSq_pos.2 (one_sub_conj_vertexOne_mul_ne_zero h hz1)).ne'
   have hre : 0 ≤ (σ.rotOne z).re := re_nonneg_of_sector (CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
     rw [eq_ofReal_re_of_im_sph him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]

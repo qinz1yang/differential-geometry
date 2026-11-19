@@ -139,7 +139,7 @@ include hσ
 theorem im_rotOne_pos {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 1 z) :
     0 < (σ.rotOne z).im := by
   have e := HypFold.rotOne_im_mul_normSq hσ hz
-  have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)
+  have hp := Complex.normSq_pos.2 (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)
   have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideOneThree_pos hσ)
     (HypFold.sideOneThree_lt_one hσ)
   by_contra hn
@@ -149,7 +149,7 @@ theorem im_rotOne_pos {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 1 z) :
 theorem im_rotTwo_pos {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 2 z) :
     0 < (σ.rotTwo z).im := by
   have e := HypFold.wallSide_two_eq_rotTwo hσ z
-  have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
+  have hp := Complex.normSq_pos.2 (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
   by_contra hn
   rw [not_lt] at hn
   nlinarith
@@ -157,7 +157,7 @@ theorem im_rotTwo_pos {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 2 z) :
 theorem im_rot_rotTwo_neg {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 0 z) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im < 0 := by
   have e := HypFold.rotTwo_rot_im_mul_normSq hσ z
-  have hp := HypFold.normSq_pos_of_ne (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
+  have hp := Complex.normSq_pos.2 (HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz)
   have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo (HypFold.sideTwoThree_pos hσ)
     (HypFold.sideTwoThree_lt_one hσ)
   by_contra hn
@@ -177,7 +177,7 @@ theorem im_rot_rotOne_neg {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 2 z)
     have := congrArg norm this
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le, norm_one] at this
     nlinarith [norm_nonneg (σ.rotTwo z)]
-  have hp := HypFold.normSq_pos_of_ne hne
+  have hp := Complex.normSq_pos.2 hne
   have ht := DifferentialGeometry.Analysis.Real.one_sub_sq_pos_of_mem_Ioo hs0 hs1
   by_contra hn
   rw [not_lt] at hn

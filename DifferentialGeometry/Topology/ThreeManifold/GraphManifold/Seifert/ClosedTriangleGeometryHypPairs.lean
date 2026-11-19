@@ -368,7 +368,7 @@ theorem hb_screwOne_of_wallTwo {x : ModelCoordinates} (hw : K.σ.wallSide 2 (hb 
     have e := HypFold.wallSide_two_eq_rotTwo K.hσ (hb x)
     rw [hw] at e
     exact (mul_eq_zero.mp e.symm).resolve_right
-      (HypFold.normSq_pos_of_ne (HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz)).ne'
+      (Complex.normSq_pos.2 (HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz)).ne'
   have hui : u.im = 0 := by
     have e := HypFold.rotOne_rot_im_mul_normSq K.hσ hz
     rw [h2, mul_zero, neg_zero] at e
@@ -380,7 +380,7 @@ theorem hb_screwOne_of_wallTwo {x : ModelCoordinates} (hw : K.σ.wallSide 2 (hb 
       have := congrArg norm this
       rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le, norm_one] at this
       nlinarith [norm_nonneg (K.σ.rotTwo (hb x)), HypFold.sideOneTwo_lt_one K.hσ]
-    exact (mul_eq_zero.mp e).resolve_right (HypFold.normSq_pos_of_ne hne).ne'
+    exact (mul_eq_zero.mp e).resolve_right (Complex.normSq_pos.2 hne).ne'
   have hcu : conj u = u := Complex.conj_eq_iff_im.mpr hui
   have hE : exp ((K.σ.θ₁ : ℂ) * I) * exp (-((K.σ.θ₁ : ℂ) * I)) = 1 := by
     rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]

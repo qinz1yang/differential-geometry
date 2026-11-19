@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Analysis.Calculus.Determinant
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
 @[expose] public section
 
@@ -20,54 +22,6 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-theorem pseudo_triangle_rev {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
-    τ - ‖Z‖ ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) := by
-  have hXr := Complex.abs_re_le_norm Z
-  rw [abs_le] at hXr
-  have hw0 := norm_nonneg Z
-  have hm0 := norm_nonneg (Complex.diskMoebius (τ : ℂ) Z)
-  have h1 : 0 < 1 - τ * ‖Z‖ := by nlinarith
-  rcases le_or_gt τ ‖Z‖ with hle | hlt
-  · nlinarith
-  have hD0 : 0 < 1 - τ * Z.re := by nlinarith
-  have hne : 1 - (τ : ℂ) * Z ≠ 0 := by
-    intro h0
-    have := congrArg Complex.re h0
-    simp only [sub_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
-      zero_re] at this
-    linarith
-  have hsq := norm_mob_ofReal_sq hne
-  have hD : 0 < (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 := by positivity
-  have hr : ‖Z‖ ^ 2 = Z.re ^ 2 + Z.im ^ 2 := by
-    rw [Complex.sq_norm, normSq_apply]; ring
-  have hid : ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 - τ * ‖Z‖) ^ 2 -
-      (τ - ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
-        (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ - Z.re)) := by
-    have : Z.im ^ 2 = ‖Z‖ ^ 2 - Z.re ^ 2 := by linarith
-    rw [this]; ring
-  have hnn : 0 ≤ (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ - Z.re)) := by
-    have a1 : 0 ≤ 1 - τ ^ 2 := by nlinarith
-    have a2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith
-    have a3 : 0 ≤ 2 * τ * (‖Z‖ - Z.re) := mul_nonneg (by positivity) (by linarith)
-    positivity
-  have e2 : (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
-      ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 - τ * ‖Z‖) ^ 2 := by
-    rw [← hsq]; ring
-  have key : (τ - ‖Z‖) ^ 2 ≤ (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 := by
-    have : (τ - ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) ≤
-        (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
-      linarith
-    exact le_of_mul_le_mul_right this hD
-  exact le_of_pow_le_pow_left₀ two_ne_zero (by positivity) key
-
-theorem sub_le_norm_mob {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
-    τ - ‖Z‖ ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ := by
-  have h := pseudo_triangle_rev hτ0 hτ1 hZ
-  have hm0 := norm_nonneg (Complex.diskMoebius (τ : ℂ) Z)
-  have : ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ :=
-    mul_le_of_le_one_right hm0 (by nlinarith [norm_nonneg Z])
-  linarith
 
 variable (σ : CompactShape)
 
@@ -170,7 +124,7 @@ theorem tauMin_le_sideOneTwo : tauMin σ ≤ CompactShape.sphTOneTwo σ := by
 theorem far_of_hd_lt {z : ℂ} (hz : ‖z‖ < 1) :
     CompactShape.sphTOneTwo σ - hd σ 1 z ≤ hd σ 0 z := by
   rw [hd_zero_eq_mob_rotTwo h hz, ← norm_rotTwo_eq_hd h]
-  exact sub_le_norm_mob (sideOneTwo_pos h).le (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
+  exact Complex.sub_norm_le_norm_diskMoebius (sideOneTwo_pos h).le (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
 
 theorem g_lt_hd_zero_of_apexTwo {z : ℂ} (hz : ‖z‖ < 1) (h1 : hd σ 1 z < (hypLayout σ).g) :
     (hypLayout σ).g < hd σ 0 z := by
@@ -201,13 +155,13 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
     rw [← oplus_tauOne_tauThree h]
     exact Geometry.Hyperbolic.le_oplus_left (tauOne_pos h).le tauOne_lt_one hτ3.le
   have t13b : tauThree σ ≤ CompactShape.sideTanOne σ := by
-    rw [← oplus_tauOne_tauThree h, oplus_comm]
+    rw [← oplus_tauOne_tauThree h, Geometry.Hyperbolic.oplus_comm]
     exact Geometry.Hyperbolic.le_oplus_left hτ3.le tauThree_lt_one (tauOne_pos h).le
   have t23a : tauTwo σ ≤ CompactShape.sideTanTwo σ := by
     rw [← oplus_tauTwo_tauThree h]
     exact Geometry.Hyperbolic.le_oplus_left (tauTwo_pos h).le tauTwo_lt_one hτ3.le
   have t23b : tauThree σ ≤ CompactShape.sideTanTwo σ := by
-    rw [← oplus_tauTwo_tauThree h, oplus_comm]
+    rw [← oplus_tauTwo_tauThree h, Geometry.Hyperbolic.oplus_comm]
     exact Geometry.Hyperbolic.le_oplus_left hτ3.le tauThree_lt_one (tauTwo_pos h).le
   have m1 := tauMin_le_one (σ := σ)
   have m2 := tauMin_le_two (σ := σ)
@@ -221,8 +175,8 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
   have n1 : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
     rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
       Complex.norm_exp_ofReal_mul_I, one_mul]
-  have b1 := sub_le_norm_mob (sideOneThree_pos h).le (sideOneThree_lt_one h) (n1 ▸ hz1)
-  have b2 := sub_le_norm_mob (sideTwoThree_pos h).le (sideTwoThree_lt_one h) hz1
+  have b1 := Complex.sub_norm_le_norm_diskMoebius (sideOneThree_pos h).le (sideOneThree_lt_one h) (n1 ▸ hz1)
+  have b2 := Complex.sub_norm_le_norm_diskMoebius (sideTwoThree_pos h).le (sideTwoThree_lt_one h) hz1
   rw [n1] at b1
   rw [← e1] at b1
   rw [← e0] at b2
@@ -343,17 +297,12 @@ theorem contAt_reBridgeZero {z : ℂ} (hz : z ∈ domZeroThree σ) :
     ContinuousAt (fun u => (bridgeZero σ u).re) z :=
   Complex.continuous_re.continuousAt.comp (contDiffAt_bridgeZero h hz).continuousAt
 
-omit h in
-theorem contAt_normAddRe_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContinuousAt f z) :
-    ContinuousAt (fun u => ‖f u‖ + (f u).re) z :=
-  (continuous_norm.continuousAt.comp hf).add (Complex.continuous_re.continuousAt.comp hf)
-
 theorem isOpen_smoothOne : IsOpen (smoothOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨h1, h2, hψ, hp1, hp2⟩ := hz
   have hz1 := norm_lt_one_of_domOneThree h1
   filter_upwards [(isOpen_domOneThree h).mem_nhds h1, (isOpen_domOneTwo h).mem_nhds h2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contAt_normAddRe_comp (contDiffAt_rotOne h hz1).continuousAt) hψ,
+    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotOne h hz1).continuousAt) hψ,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp2]
     with u a b c d e
@@ -364,7 +313,7 @@ theorem isOpen_smoothTwo : IsOpen (smoothTwo σ) := by
   obtain ⟨h2, h0, hψ, hp2, hp0⟩ := hz
   have hz1 := norm_lt_one_of_domOneTwo h2
   filter_upwards [(isOpen_domOneTwo h).mem_nhds h2, (isOpen_domZeroThree h).mem_nhds h0,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contAt_normAddRe_comp (contDiffAt_rotTwo h hz1).continuousAt) hψ,
+    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotTwo h hz1).continuousAt) hψ,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0]
     with u a b c d e
@@ -375,7 +324,7 @@ theorem isOpen_smoothThree : IsOpen (smoothThree σ) := by
   obtain ⟨h1, h0, hψ, hp1, hp0⟩ := hz
   have hz1 := norm_lt_one_of_domOneThree h1
   filter_upwards [(isOpen_domOneThree h).mem_nhds h1, (isOpen_domZeroThree h).mem_nhds h0,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contAt_normAddRe_comp continuousAt_id) hψ,
+    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) hψ,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp0]
     with u a b c d e
@@ -503,7 +452,7 @@ theorem isOpen_pieceJunctionOne : IsOpen (pieceJunctionOne σ) := by
   filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 1 hz1) a2,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contDiffAt_lensCoord h hz1).continuousAt a3, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contAt_normAddRe_comp continuousAt_id) a5,
+    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a7, (isOpen_validJunctionOne h).mem_nhds a8]
     with u b0 b1 b2 b3 b4 b5 b6 b7 b8
@@ -515,7 +464,7 @@ theorem isOpen_pieceJunctionTwo : IsOpen (pieceJunctionTwo σ) := by
   filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 0 hz1) a2,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contDiffAt_lensCoord h hz1).continuousAt a3, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contAt_normAddRe_comp continuousAt_id) a5,
+    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a7, (isOpen_validJunctionTwo h).mem_nhds a8]
     with u b0 b1 b2 b3 b4 b5 b6 b7 b8

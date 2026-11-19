@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -166,7 +167,7 @@ theorem hasDerivAt_norm_sphMoeb_ray {a z : ℂ} (h : 1 + conj a * z ≠ 0)
     HasDerivAt (fun t : ℝ => ‖sphMoeb a (z + t * sphRayDir a z)‖) ‖sphMoeb a z‖ 0 := by
   have hd := Complex.hasDerivAt_sphMoeb_line (N := sphRayDir a z) h
   rw [sphRayDir_mul h] at hd
-  have hn := hasDerivAt_normSq_curve_sph hd
+  have hn := HasDerivAt.normSq hd
   simp only [ofReal_zero, zero_mul, add_zero] at hn
   have hpos : Complex.normSq (sphMoeb a (z + ((0 : ℝ) : ℂ) * sphRayDir a z)) ≠ 0 := by
     simpa using (Complex.normSq_pos.2 h0).ne'

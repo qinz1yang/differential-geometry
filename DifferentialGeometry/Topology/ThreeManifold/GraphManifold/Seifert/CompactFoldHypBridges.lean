@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
 
@@ -165,7 +166,7 @@ theorem canon_add_canon_side_two {z : ℂ} (hz : z ∈ domOneTwo σ) :
     canon σ 0 z + canon σ 1 z = sideTwo σ z ^ 2 * cofTwo σ z := by
   have e := pair_bracket (sideOneTwo_pos h) (sideOneTwo_lt_one h) (tauTwo_pos h)
     tauTwo_lt_one (tauOne_pos h) tauOne_lt_one
-    (by rw [oplus_comm]; exact oplus_tauOne_tauTwo h) hz.2
+    (by rw [Geometry.Hyperbolic.oplus_comm]; exact oplus_tauOne_tauTwo h) hz.2
   have h1 := norm_disc_vertexOne_eq h hz.1
   rw [CompactShape.disc_eq_mob h] at h1
   rw [norm_rotTwo h, ← h1] at e

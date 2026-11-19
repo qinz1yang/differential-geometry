@@ -349,9 +349,6 @@ theorem rotOne_rot_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
       -((1 - σ.sphTOneTwo ^ 2) * (σ.rotTwo z).im) := by
   rw [exp_neg_mul_rotOne h hz, neg_im, neg_mul, Complex.diskMoebius_im_ofReal_mul_normSq]
 
-omit h in
-theorem normSq_pos_of_ne {w : ℂ} (hw : w ≠ 0) : 0 < normSq w := normSq_pos.2 hw
-
 theorem norm_lt_one_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ < 1 := by
   have h1 := hz.1
   rw [CompactShape.plane_hyp h] at h1
@@ -391,7 +388,7 @@ theorem sector_three {z : ℂ} (hz : z ∈ σ.triangle) :
 theorem sector_two {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.rotTwo z).im ∧ (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im ≤ 0 := by
   have hz1 := norm_lt_one_of_mem h hz
-  have hp := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz1)
+  have hp := Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz1)
   have ht1 := sideTwoThree_lt_one h
   have ht0 := sideTwoThree_pos h
   constructor
@@ -412,7 +409,7 @@ theorem sector_one {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.rotOne z).im ∧ (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im ≤ 0 := by
   have hz1 := norm_lt_one_of_mem h hz
   constructor
-  · have hp := normSq_pos_of_ne (one_sub_conj_vertexOne_mul_ne_zero h hz1)
+  · have hp := Complex.normSq_pos.2 (one_sub_conj_vertexOne_mul_ne_zero h hz1)
     have e := rotOne_im_mul_normSq h hz1
     have h1 := hz.2 1
     have ht1 := sideOneThree_lt_one h
@@ -431,7 +428,7 @@ theorem sector_one {z : ℂ} (hz : z ∈ σ.triangle) :
         (by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]; exact ht1)
         (norm_rotTwo_lt_one h hz1)
       rwa [Complex.conj_ofReal] at this
-    have hp := normSq_pos_of_ne hne
+    have hp := Complex.normSq_pos.2 hne
     have : 0 ≤ (1 - σ.sphTOneTwo ^ 2) * (σ.rotTwo z).im := by
       apply mul_nonneg _ hW
       nlinarith

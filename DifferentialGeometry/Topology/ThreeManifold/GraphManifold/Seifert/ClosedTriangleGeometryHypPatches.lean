@@ -116,6 +116,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -486,7 +487,7 @@ theorem refl_mem_patchZero {z : ℂ} (hz : z ∈ patchZero D) : σ.refl 0 z ∈ 
   · rw [D.f_refl 0 z hV, conj_re]; exact hf
   · rcases hw2 with h | h
     · left
-      rw [HypFold.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
+      rw [HypFold.rotTwo_refl_zero hσ, norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
       exact h
     · right
       rw [HypFold.rotTwo_refl_zero hσ, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]
@@ -512,7 +513,7 @@ theorem refl_mem_patchOne {z : ℂ} (hz : z ∈ patchOne D) : σ.refl 1 z ∈ pa
   · rcases hw3 with h | h
     · left
       change radThree D < ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖
-      rw [norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
+      rw [norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
       exact h
     · right
       change exp (-((σ.θ₃ : ℂ) * I)) * (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) ∈ _
@@ -530,7 +531,7 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
   · rw [hfr, normSq_conj]; exact hf3
   · rcases hw1 with h | h
     · left
-      rw [HypFold.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul]
+      rw [HypFold.rotOne_refl_two hσ hz1, norm_mul, Complex.norm_conj, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul]
       exact h
     · right
       rw [HypFold.rotOne_refl_two hσ hz1, DifferentialGeometry.Analysis.Complex.exp_neg_mul_exp_two_mul_conj]

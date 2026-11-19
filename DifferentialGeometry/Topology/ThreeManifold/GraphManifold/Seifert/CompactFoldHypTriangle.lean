@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -40,11 +41,6 @@ theorem refl_two_eq (z : ℂ) :
   change σ.discInv σ.vertexTwo (σ.reflTwoAux z) = _
   rw [CompactShape.discInv_eq_mobInv h, reflTwoAux_eq h]
 
-omit h in
-theorem norm_exp_two (x : ℝ) : ‖exp (2 * (x : ℂ) * I)‖ = 1 := by
-  rw [show 2 * (x : ℂ) * I = ((2 * x : ℝ) : ℂ) * I by push_cast; ring,
-    _root_.Complex.norm_exp_ofReal_mul_I]
-
 theorem norm_reflTwoAux {z : ℂ} : ‖σ.reflTwoAux z‖ = ‖Complex.diskMoebius σ.vertexTwo z‖ := by
   rw [reflTwoAux_eq h, norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
 
@@ -53,7 +49,7 @@ theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i
   · change ‖conj z‖ < 1
     rwa [Complex.norm_conj]
   · change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ < 1
-    rwa [norm_mul, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul, Complex.norm_conj]
+    rwa [norm_mul, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
   · change ‖σ.refl 2 z‖ < 1
     rw [refl_two_eq h]
     apply norm_mobInv_lt_one (norm_vertexTwo_lt_one h)
@@ -105,7 +101,7 @@ theorem refl_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : σ.refl i (σ.refl 
 theorem wallSide_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     σ.wallSide 2 (σ.refl 2 z) = -(normSq (1 - σ.vertexTwo * σ.refl 2 z) /
       normSq (1 - σ.vertexTwo * z)) * σ.wallSide 2 z := by
-  have hp := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)
+  have hp := Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz)
   rw [wallSide_two_eq_rotTwo h, wallSide_two_eq_rotTwo h, rotTwo_refl_two h hz, Complex.conj_im]
   field_simp
 
@@ -120,8 +116,8 @@ theorem wallSide_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
     change σ.wallSide 1 (σ.refl 1 z) = -1 * σ.wallSide 1 z
     rw [CompactShape.wallSide_refl_one_sph]
     ring
-  · refine ⟨_, div_pos (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h
-      (norm_refl_lt_one h 2 hz))) (normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)),
+  · refine ⟨_, div_pos (Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h
+      (norm_refl_lt_one h 2 hz))) (Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz)),
       wallSide_refl_two h hz⟩
 
 theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide i z = 0) :
@@ -144,7 +140,7 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
       _ = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by rw [hc]
       _ = z := by rw [← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   · change σ.refl 2 z = z
-    have hp := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)
+    have hp := Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz)
     change σ.wallSide 2 z = 0 at hw
     rw [wallSide_two_eq_rotTwo h] at hw
     have him : (σ.rotTwo z).im = 0 := (mul_eq_zero.1 hw).resolve_right hp.ne'
@@ -174,7 +170,7 @@ theorem norm_disc_refl_zero_two (z : ℂ) :
 theorem norm_disc_refl_one_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 1 z)‖ = ‖σ.disc 0 z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, Complex.diskMoebius_zero, Complex.diskMoebius_zero]
   change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
-  rw [norm_mul, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul, Complex.norm_conj]
+  rw [norm_mul, Complex.norm_exp_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
 
 theorem norm_disc_refl_one_one (z : ℂ) :
     ‖σ.disc σ.vertexOne (σ.refl 1 z)‖ = ‖σ.disc σ.vertexOne z‖ := by

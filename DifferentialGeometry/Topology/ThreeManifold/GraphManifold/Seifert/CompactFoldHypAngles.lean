@@ -396,14 +396,14 @@ theorem exists_hasDerivAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ domOneTwo σ)
     positivity
 
 theorem gOne_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gOne σ z := by
-  have a := normSq_pos_of_ne (one_sub_conj_vertexOne_mul_ne_zero h hz)
+  have a := Complex.normSq_pos.2 (one_sub_conj_vertexOne_mul_ne_zero h hz)
   have b := sideOneThree_lt_one h
   have c := sideOneThree_pos h
   have : 0 < 1 - CompactShape.sideTanOne σ ^ 2 := by nlinarith
   exact div_pos a this
 
 theorem gZero_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gZero σ z := by
-  have a := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)
+  have a := Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz)
   have b := sideTwoThree_lt_one h
   have c := sideTwoThree_pos h
   have : 0 < 1 - CompactShape.sideTanTwo σ ^ 2 := by nlinarith
@@ -414,7 +414,7 @@ theorem one_sub_sideOneTwo_mul_rotTwo_ne_zero {z : ℂ} (hz : ‖z‖ < 1) :
   Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (sideOneTwo_pos h) (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
 
 theorem gTwo_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gTwo σ z := by
-  have a := normSq_pos_of_ne (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hz)
+  have a := Complex.normSq_pos.2 (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hz)
   have b := sideOneTwo_lt_one h
   have c := sideOneTwo_pos h
   have : 0 < 1 - CompactShape.sphTOneTwo σ ^ 2 := by nlinarith
