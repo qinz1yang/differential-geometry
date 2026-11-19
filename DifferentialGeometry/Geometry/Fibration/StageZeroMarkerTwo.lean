@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
-public import DifferentialGeometry.Geometry.Fibration.StageZeroMarkerApplications
+public import DifferentialGeometry.Geometry.Fibration.StageZeroMarker
 
 @[expose] public section
 
@@ -116,15 +116,24 @@ theorem stageTwo_zeroMarker
   have hin₀ := gafStage_marker_inputs P hΔ hΛ hLΛ 0 sel₀ hsel₀
   have hin₁ := gafStage_marker_inputs P hΔ hΛ hLΛ 1 sel₁ hsel₁
   have hloc0 := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have hzm := adjustmentMap_marker_bound_of_cutoff_eq_zero P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
+  have hzero := stageOne_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
     hsg₀ hnear₀ hc₀0 hc₀ hcum₁
+  have hZM : ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
+      cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
+      |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
+        (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
+            (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p))| ≤
+        ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
+    fun a p hp => hzero.2 a p hp _ (right_mem_segment ℝ _ _)
+  have hzm := edge_slim_marker_bound_of_cutoff_eq_zero P _ hZM
   have hpert : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
         (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q) -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q := fun q =>
     (hcum₁ q).trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le)
   have hloc1 := fun q =>
-    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.2.1 q).1
+    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.1 q).1
   have key := stage_markers_two
     (fun a => blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero a))
@@ -256,15 +265,24 @@ theorem stageThree_zeroMarker
   have hin₁ := gafStage_marker_inputs P hΔ hΛ hLΛ 1 sel₁ hsel₁
   have hin₂ := gafStage_marker_inputs P hΔ hΛ hLΛ 2 sel₂ hsel₂
   have hloc0 := stageOne_loc P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
-  have hzm := adjustmentMap_marker_bound_of_cutoff_eq_zero P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
+  have hzero := stageOne_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
     hsg₀ hnear₀ hc₀0 hc₀ hcum₁
+  have hZM : ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,
+      cgpMarkerCutoff P.toLocalChartFamily a p = 0 →
+      |blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
+        (adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
+          (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
+            (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero p))| ≤
+        ρ (cgpMarkerCentre P.toLocalChartFamily a) / 32 :=
+    fun a p hp => hzero.2 a p hp _ (right_mem_segment ℝ _ _)
+  have hzm := edge_slim_marker_bound_of_cutoff_eq_zero P _ hZM
   have hpert : ∀ q, ‖adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 0) P₀
         (markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1) (gafCircleVector P)
           (gafCircleMarker P)) (cgpGlobalMap P.toLocalChartFamily P.zero q) -
       cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤ 4 * gafKappa / 5 * ρ q := fun q =>
     (hcum₁ q).trans (mul_le_mul_of_nonneg_right hc₀κ (hρ q).le)
   have hloc1 := fun q =>
-    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.2.1 q).1
+    (stageTwo_cutoff_point P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 _ hpert hzm.1 q).1
   have h2 := stageTwo_zeroMarker P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 sel₀ hsel₀ P₀ hP₀
     hsg₀ hnear₀ sel₁ hsel₁ P₁ hP₁ hsg₁ hnear₁ hc₀0 hc₀ hc₀κ hc₀s hc₁0 hc₁ hcum₁ hcum₂
   have hZM2 : ∀ (a : RetainedMarkerIndex P.toLocalChartFamily) p,

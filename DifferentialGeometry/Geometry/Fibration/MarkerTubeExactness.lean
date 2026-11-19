@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Geometry.Fibration.StageChain
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarkerApplications
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
 
 @[expose] public section
 
@@ -143,7 +143,18 @@ theorem marker_eq_on_tube_circle {vs ζ Λz : ℝ}
     (fun y hy hmeet => by
       rw [hsel] at hmeet
       rw [hplane]
-      exact A.marker_contributor_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl y hy hmeet)
+      obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl hy hmeet
+      have hcutp : P.circle.cutoff i.1 p = 1 :=
+        circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero i hpi
+          (le_trans hηp (by norm_num))
+      have hvx : cgpMarker P.toLocalChartFamily P.zero (.inl i)
+          (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) p) =
+            ρ i.1 := by
+        rw [cgpMarker_projMap P.toLocalChartFamily P.zero
+          (t := gafStageTags P.toLocalChartFamily P.zero 0) (Finset.mem_univ _)]
+        change ρ i.1 * P.circle.cutoff i.1 p = ρ i.1
+        rw [hcutp, mul_one]
+      exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le _ _ (hvy.trans hvx.symm) hpl)
   have hr : 0 < ρ (C.sel 0 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 0) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
@@ -283,7 +294,20 @@ theorem slim {vs ζ Λz : ℝ}
     (fun y hy hmeet => by
       rw [hsel] at hmeet
       rw [hplane]
-      exact A.marker_contributor_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl y hy hmeet)
+      obtain ⟨hvy, hpl⟩ := A.full_marker hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp rfl hy hmeet
+      have hi := (Set.Finite.mem_toFinset _).mp i.2
+      have hcutp : P.slim.cutoff i.1 p = 1 := by
+        rw [slimFamily_cutoff_eq P.toLocalChartFamily hi]
+        exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hpi (by linarith)
+      have hvx : cgpMarker P.toLocalChartFamily P.zero (.inr (.inl i))
+          (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) p) =
+            ρ i.1 := by
+        rw [cgpMarker_projMap P.toLocalChartFamily P.zero
+          (t := gafStageTags P.toLocalChartFamily P.zero 2)
+          (slim_marker_mem_cgpSlimProjectionTags P.toLocalChartFamily P.zero i)]
+        change ρ i.1 * P.slim.cutoff i.1 p = ρ i.1
+        rw [hcutp, mul_one]
+      exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le _ _ (hvy.trans hvx.symm) hpl)
   have hr : 0 < ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 2) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩

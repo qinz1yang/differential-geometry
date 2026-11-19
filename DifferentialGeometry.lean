@@ -11628,11 +11628,9 @@ public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
 public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
 public import DifferentialGeometry.Geometry.Fibration.StageOneStep
 public import DifferentialGeometry.Geometry.Fibration.StagePackage
-public import DifferentialGeometry.Geometry.Fibration.StagePackageApplications
 public import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
-public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarkerApplications
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneZeroBlock
 public import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
@@ -11641,7 +11639,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageSlimTest
 public import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
 public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Geometry.Fibration.StageSmooth
-public import DifferentialGeometry.Geometry.Fibration.StageSmoothApplications
 public import DifferentialGeometry.Geometry.Fibration.StageSmoothingRowsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
 public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
@@ -11649,9 +11646,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageSubmersion
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Geometry.Fibration.StageTubeRows
 public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
-public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStepApplications
 public import DifferentialGeometry.Geometry.Fibration.StageZeroMarker
-public import DifferentialGeometry.Geometry.Fibration.StageZeroMarkerApplications
 public import DifferentialGeometry.Geometry.Fibration.StageZeroMarkerTwo
 public import DifferentialGeometry.Geometry.Fibration.SupportRows
 public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
