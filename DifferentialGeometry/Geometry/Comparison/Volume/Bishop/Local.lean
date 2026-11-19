@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
 
-local instance Local.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+attribute [local instance] borelMeasurableSpace
 local instance Local.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

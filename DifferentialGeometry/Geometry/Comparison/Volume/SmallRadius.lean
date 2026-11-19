@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Interval.AsymptoticRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymptotics
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-local instance SmallRadius.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+attribute [local instance] borelMeasurableSpace
 local instance SmallRadius.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

@@ -44,14 +44,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-local instance SpectralPath.tensorRSModelNormedAddCommGroup_local :
-    NormedAddCommGroup (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup 0 2
-
-local instance SpectralPath.tensorRSModelNormedSpace_local :
-    NormedSpace ℝ (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace 0 2
-
 private lemma continuousLinearMap_map_fintype_sum
     {ι V W : Type*} [Fintype ι]
     [TopologicalSpace V] [AddCommMonoid V] [Module ℝ V]

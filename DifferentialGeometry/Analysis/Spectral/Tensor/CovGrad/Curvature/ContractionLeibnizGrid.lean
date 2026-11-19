@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.R
 public import DifferentialGeometry.Analysis.Sobolev.JetSummation
 public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
 
 @[expose] public section
 
@@ -41,17 +42,13 @@ variable [CompleteSpace E]
 
 section RankCast
 
-def castRankCc_lg (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
-    (W : SmoothCcTensor g r a) : SmoothCcTensor g r b :=
-  h ▸ W
-
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
-private theorem riemannianFiberNormSq_iteratedCovGrad_castRankCc_lg (g : SmoothRiemannianMetric I M) (r : ℕ)
+private theorem riemannianFiberNormSq_iteratedCovGrad_castRankCc (g : SmoothRiemannianMetric I M) (r : ℕ)
     {a b : ℕ} (h : a = b) (W : SmoothCcTensor g r a) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r (b + j) x
-        ((iteratedCovGrad g r b j (castRankCc_lg g r h W)).toSection x) =
+        ((iteratedCovGrad g r b j (castRankCc g r h W)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (a + j) x
         ((iteratedCovGrad g r a j W).toSection x) := by
   subst h
@@ -68,7 +65,7 @@ def diffCurvOp : ∀ (p r : ℕ) (_ : SmoothCcTensor g 0 r), SmoothCcTensor g 0 
   | 0, r => fun W => curvatureContraction (I := I) (M := M) g r W hX hY
   | (p + 1), r => fun W =>
       covGrad (I := I) (M := M) g 0 (r + p) (diffCurvOp p r W) -
-        castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
+        castRankCc g 0 (by omega : (r + 1) + p = r + (p + 1))
           (diffCurvOp p (r + 1) (covGrad (I := I) (M := M) g 0 r W))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -84,11 +81,11 @@ omit [I.Boundaryless] in
 theorem covGrad_diffCurvOp_eq (p r : ℕ) (W : SmoothCcTensor g 0 r) :
     covGrad (I := I) (M := M) g 0 (r + p) (diffCurvOp (I := I) (M := M) g hX hY p r W) =
       diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W +
-        castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
+        castRankCc g 0 (by omega : (r + 1) + p = r + (p + 1))
           (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
             (covGrad (I := I) (M := M) g 0 r W)) := by
   change _ = (covGrad (I := I) (M := M) g 0 (r + p) (diffCurvOp (I := I) (M := M) g hX hY p r W) -
-      castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
+      castRankCc g 0 (by omega : (r + 1) + p = r + (p + 1))
         (diffCurvOp (I := I) (M := M) g hX hY p (r + 1)
           (covGrad (I := I) (M := M) g 0 r W))) + _
   rw [sub_add_cancel]
@@ -491,14 +488,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
       refine hcomm.symm.trans_le (hrec.trans_le ?_)
       refine (riemannianFiberNormSq_iteratedCovGrad_add_le_lg g 0 ((r + p) + 1) j
         (diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W)
-        (castRankCc_lg g 0 (by omega : (r + 1) + p = r + (p + 1))
+        (castRankCc g 0 (by omega : (r + 1) + p = r + (p + 1))
           (diffCurvOp (I := I) (M := M) g hX hY p (r + 1) (covGrad g 0 r W))) x).trans_eq ?_
       exact congrArg
         (fun b : ℝ => (2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g 0
           ((r + (p + 1)) + j) x
           ((iteratedCovGrad g 0 (r + (p + 1)) j
             (diffCurvOp (I := I) (M := M) g hX hY (p + 1) r W)).toSection x) + (2 : ℝ) * b)
-        (riemannianFiberNormSq_iteratedCovGrad_castRankCc_lg g 0
+        (riemannianFiberNormSq_iteratedCovGrad_castRankCc g 0
           (by omega : (r + 1) + p = r + (p + 1))
           (diffCurvOp (I := I) (M := M) g hX hY p (r + 1) (covGrad g 0 r W)) j x)
 

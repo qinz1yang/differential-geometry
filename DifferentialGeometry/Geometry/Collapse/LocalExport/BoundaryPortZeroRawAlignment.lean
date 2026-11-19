@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
 
 @[expose] public section
 
@@ -24,35 +25,9 @@ local notation "E1" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-local instance instMetricN_BZR_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
-    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-      vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedN_BZR_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
-    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-      vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricC_BZR_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
-    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-      vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceN
+  LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instChartedSpaceN
+  LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceC
 
 theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 3) {τz ν a : ℝ}
     (hτ : 0 < τz) (hτ1 : τz < 1) (hν : 0 < ν) (hν1 : ν < 1) (ha0 : 0 < a)

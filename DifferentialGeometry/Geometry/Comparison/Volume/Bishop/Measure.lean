@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Exponential
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 @[expose] public section
 
@@ -22,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance Measure.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+attribute [local instance] borelMeasurableSpace
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem lintegral_paramDensity_expMap_le_of_ricci_nonneg

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 @[expose] public section
 
@@ -514,7 +515,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-local instance VolumeDensity.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+attribute [local instance] borelMeasurableSpace
 local instance VolumeDensity.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 theorem lintegral_paramDensity_expMap_eq_lintegral_curveDensity

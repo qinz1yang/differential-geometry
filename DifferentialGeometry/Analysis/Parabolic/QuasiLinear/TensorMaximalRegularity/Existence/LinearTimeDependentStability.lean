@@ -620,8 +620,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-local instance vectorTensorHsNormedSpace_residualCongr (q : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g r s q)) := inferInstance
+attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem heatVectorForcingResidualL_congr_ae (hT : 0 < T)
     (A2 B2 : ℝ → PiLp 2 (fun _ : ι => TensorHs g r s (a + 2)) →L[ℝ]

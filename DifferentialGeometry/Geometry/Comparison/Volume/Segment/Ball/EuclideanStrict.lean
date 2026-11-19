@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigidity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
-local instance EuclideanStrict.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+attribute [local instance] borelMeasurableSpace
 local instance EuclideanStrict.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

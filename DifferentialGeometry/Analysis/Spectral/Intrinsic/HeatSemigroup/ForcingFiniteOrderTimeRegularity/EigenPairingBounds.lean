@@ -43,14 +43,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-local instance EigenPairingBounds.tensorRSModelNormedAddCommGroup_local :
-    NormedAddCommGroup (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup 0 2
-
-local instance EigenPairingBounds.tensorRSModelNormedSpace_local :
-    NormedSpace ℝ (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace 0 2
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
