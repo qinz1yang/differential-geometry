@@ -86,6 +86,123 @@ end Generic
 
 attribute [local instance] interiorCharted interiorManifold
 
+section Components
+
+variable {K : ℕ} {β : ℕ → ℝ}
+  {Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  (M : BoundaryCompletion W g) (Bscale : BoundaryScale W g w Λ)
+  (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+    ζ Λz oM)
+
+theorem intTag_eq_cgpTag :
+    BoundaryMap.IntTag M Bscale F =
+      (letI := inducedMetricSpace M.metric
+       letI := M.complete
+       letI := F.instMetricN
+       letI := F.instChartedN
+       letI := F.instMetricC
+       BlockTag F.toLocalChartFamilyWithEdgeFamilyOn F.zero) :=
+  rfl
+
+theorem scaleTag_eq_cgpScaleTag :
+    letI := inducedMetricSpace M.metric
+    letI := M.complete
+    letI := F.instMetricN
+    letI := F.instChartedN
+    letI := F.instMetricC
+    BoundaryMap.scaleTag (M := M) (Bscale := Bscale) (F := F) =
+      scaleBlockTag F.toLocalChartFamilyWithEdgeFamilyOn F.zero :=
+  rfl
+
+theorem edgeTag_eq_cgpEdgeTag :
+    letI := inducedMetricSpace M.metric
+    letI := M.complete
+    letI := F.instMetricN
+    letI := F.instChartedN
+    letI := F.instMetricC
+    BoundaryMap.edgeTag (M := M) (Bscale := Bscale) (F := F) =
+      edgeMarkerBlockTag F.toLocalChartFamilyWithEdgeFamilyOn F.zero :=
+  rfl
+
+theorem interiorMapOn_eq_cgpGlobalMap :
+    letI := inducedMetricSpace M.metric
+    letI := M.complete
+    letI := F.instMetricN
+    letI := F.instChartedN
+    letI := F.instMetricC
+    BoundaryMap.interiorMapOn M Bscale F =
+      globalBlockMap F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
+  let _ := inducedMetricSpace M.metric
+  let _ := M.complete
+  let _ := F.instMetricN
+  let _ := F.instChartedN
+  let _ := F.instMetricC
+  have hcoord : BoundaryMap.intCoord M Bscale F =
+      blockCoord F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
+    funext t
+    rcases t with j | j | j | i | bb
+    · have hj := (Set.Finite.mem_toFinset _).mp j.2
+      change F.circle.coord j.1 = _
+      unfold CircleFamilyOn.coord
+      rw [dite_eq_left hj]
+      rfl
+    · rfl
+    · rfl
+    · rfl
+    · cases bb <;> rfl
+  have hrad : BoundaryMap.intRadius M Bscale F =
+      blockRadius F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
+    funext t
+    rcases t with j | j | j | i | bb
+    · rfl
+    · rfl
+    · rfl
+    · rfl
+    · cases bb <;> rfl
+  have hcut : BoundaryMap.intCutoff M Bscale F =
+      blockCutoff F.toLocalChartFamilyWithEdgeFamilyOn F.zero := by
+    funext t
+    rcases t with j | j | j | i | bb
+    · rfl
+    · rfl
+    · rfl
+    · rfl
+    · cases bb <;> rfl
+  funext x
+  change blockMap (BoundaryMap.intRadius M Bscale F) (BoundaryMap.intCutoff M Bscale F)
+      (BoundaryMap.intCoord M Bscale F) x =
+    blockMap (blockRadius F.toLocalChartFamilyWithEdgeFamilyOn F.zero)
+      (blockCutoff F.toLocalChartFamilyWithEdgeFamilyOn F.zero)
+      (blockCoord F.toLocalChartFamilyWithEdgeFamilyOn F.zero) x
+  rw [hrad, hcut, hcoord]
+
+theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
+    (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BoundaryMap.IntTag M Bscale F => ℝ²)) ∞
+      (BoundaryMap.interiorMapOn M Bscale F) := by
+  let _ := inducedMetricSpace M.metric
+  let _ := M.complete
+  let _ := F.instMetricN
+  let _ := F.instChartedN
+  let _ := F.instMetricC
+  rw [interiorMapOn_eq_cgpGlobalMap M Bscale F]
+  exact contMDiff_cgpGlobalMap_family F.toLocalChartFamilyWithEdgeFamilyOn F.zero hΛ hΔ hμ hτ
+    hΔΛ he
+
+theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
+    (BoundaryMap.interiorMapOn M Bscale F x BoundaryMap.scaleTag).snd = Bscale.rho x := by
+  let _ := inducedMetricSpace M.metric
+  let _ := M.complete
+  let _ := F.instMetricN
+  let _ := F.instChartedN
+  let _ := F.instMetricC
+  rw [interiorMapOn_eq_cgpGlobalMap M Bscale F]
+  exact globalBlockMap_scaleBlockTag_snd F.toLocalChartFamilyWithEdgeFamilyOn F.zero x
+
+end Components
+
 namespace BoundarySupplyCore
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -104,7 +221,7 @@ theorem intTag_eq_cgpTag :
        letI := S.family.instChartedN
        letI := S.family.instMetricC
        BlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) :=
-  rfl
+  Collapse.intTag_eq_cgpTag S.boundaryCompletion S.scale S.charts
 
 theorem scaleTag_eq_cgpScaleTag :
     letI := inducedMetricSpace S.completion.metric
@@ -113,7 +230,7 @@ theorem scaleTag_eq_cgpScaleTag :
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     S.scaleTag = scaleBlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero :=
-  rfl
+  Collapse.scaleTag_eq_cgpScaleTag S.boundaryCompletion S.scale S.charts
 
 theorem edgeTag_eq_cgpEdgeTag :
     letI := inducedMetricSpace S.completion.metric
@@ -122,7 +239,7 @@ theorem edgeTag_eq_cgpEdgeTag :
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     S.edgeTag = edgeMarkerBlockTag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero :=
-  rfl
+  Collapse.edgeTag_eq_cgpEdgeTag S.boundaryCompletion S.scale S.charts
 
 theorem interiorMapOn_eq_cgpGlobalMap :
     letI := inducedMetricSpace S.completion.metric
@@ -131,69 +248,20 @@ theorem interiorMapOn_eq_cgpGlobalMap :
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     S.interiorMapOn = globalBlockMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
-  let _ := inducedMetricSpace S.completion.metric
-  let _ := S.completion.complete
-  let _ := S.family.instMetricN
-  let _ := S.family.instChartedN
-  let _ := S.family.instMetricC
-  have hcoord : S.intCoord =
-      blockCoord S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
-    funext t
-    rcases t with j | j | j | i | bb
-    · have hj := (Set.Finite.mem_toFinset _).mp j.2
-      change S.family.circle.coord j.1 = _
-      unfold CircleFamilyOn.coord
-      rw [dite_eq_left hj]
-      rfl
-    · rfl
-    · rfl
-    · rfl
-    · cases bb <;> rfl
-  have hrad : S.intRadius = blockRadius S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
-    funext t
-    rcases t with j | j | j | i | bb
-    · rfl
-    · rfl
-    · rfl
-    · rfl
-    · cases bb <;> rfl
-  have hcut : S.intCutoff = blockCutoff S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero := by
-    funext t
-    rcases t with j | j | j | i | bb
-    · rfl
-    · rfl
-    · rfl
-    · rfl
-    · cases bb <;> rfl
-  funext x
-  change blockMap S.intRadius S.intCutoff S.intCoord x =
-    blockMap (blockRadius S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)
-      (blockCutoff S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)
-      (blockCoord S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x
-  rw [hrad, hcut, hcoord]
+  rw [S.interiorMapOn_eq_component]
+  exact Collapse.interiorMapOn_eq_cgpGlobalMap S.boundaryCompletion S.scale S.charts
 
 theorem contMDiff_interiorMapOn (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞
       S.interiorMapOn := by
-  let _ := inducedMetricSpace S.completion.metric
-  let _ := S.completion.complete
-  let _ := S.family.instMetricN
-  let _ := S.family.instChartedN
-  let _ := S.family.instMetricC
-  rw [S.interiorMapOn_eq_cgpGlobalMap]
-  exact contMDiff_cgpGlobalMap_family S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero hΛ hΔ hμ hτ
-    hΔΛ he
+  rw [S.interiorMapOn_eq_component]
+  exact Collapse.contMDiff_interiorMapOn S.boundaryCompletion S.scale S.charts hΛ hΔ hμ hτ hΔΛ he
 
 theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
     (S.interiorMapOn x S.scaleTag).snd = S.rho x := by
-  let _ := inducedMetricSpace S.completion.metric
-  let _ := S.completion.complete
-  let _ := S.family.instMetricN
-  let _ := S.family.instChartedN
-  let _ := S.family.instMetricC
-  rw [S.interiorMapOn_eq_cgpGlobalMap]
-  exact globalBlockMap_scaleBlockTag_snd S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero x
+  rw [S.interiorMapOn_eq_component]
+  exact Collapse.interiorMapOn_scale S.boundaryCompletion S.scale S.charts x
 
 end BoundarySupplyCore
 
