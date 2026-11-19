@@ -60,7 +60,7 @@ theorem abs_ricciTensor_apply_le_finrank_mul_norm
         change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (b i) w w) (b i) = _
         rw [g.symm, ← DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_apply]
       rw [heval]
-      have h := Tensor0SBundle.abs_apply_le_norm0S (I := I) g x 4
+      have h := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x) (vec4 (I := I) (b i) w w (b i))
       have hprod : (∏ a : Fin 4,
           Real.sqrt (g.inner x ((vec4 (I := I) (b i) w w (b i)) a)

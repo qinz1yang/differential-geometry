@@ -71,7 +71,7 @@ theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
     rwa [Real.sq_sqrt (metric_inner_self_nonneg g (alpha s) Z)] at h
   have hr : |S.base.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
       K * Q ^ 2 * V ^ 2 := by
-    have h := abs_apply_le_norm0S g (alpha s) 4
+    have h := abs_apply_le_sqrt_normSq_mul_prod g (alpha s) 4
       (S.base.rm04 (T - s ^ 2) (alpha s)) (vec4 (Y s) A A (Y s))
     have heval : |S.base.rm04 (T - s ^ 2) (alpha s) (vec4 (Y s) A A (Y s))| ≤
         Real.sqrt (normSq0S g (alpha s) 4 (S.base.rm04 (T - s ^ 2) (alpha s))) *
@@ -90,7 +90,7 @@ theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
       (mul_le_mul hRm hYsq (sq_nonneg _) hK) hAsq
       (sq_nonneg _) (mul_nonneg hK (sq_nonneg Q)))
   have hh : |Hess (vec2 (Y s) (Y s))| ≤ C * Q ^ 2 := by
-    have h := abs_apply_le_norm0S g (alpha s) 2 Hess (vec2 (Y s) (Y s))
+    have h := abs_apply_le_sqrt_normSq_mul_prod g (alpha s) 2 Hess (vec2 (Y s) (Y s))
     have heval : |Hess (vec2 (Y s) (Y s))| ≤
         Real.sqrt (normSq0S g (alpha s) 2 Hess) * n (Y s) ^ 2 := by
       change |Hess (vec2 (Y s) (Y s))| ≤
@@ -103,7 +103,7 @@ theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
       rwa [hprod] at h
     exact heval.trans (mul_le_mul hHess hYsq (sq_nonneg _) hC)
   have hp : |dRic (vec3 A (Y s) (Y s))| ≤ N * V * Q ^ 2 := by
-    have h := abs_apply_le_norm0S g (alpha s) 3 dRic (vec3 A (Y s) (Y s))
+    have h := abs_apply_le_sqrt_normSq_mul_prod g (alpha s) 3 dRic (vec3 A (Y s) (Y s))
     have heval : |dRic (vec3 A (Y s) (Y s))| ≤
         Real.sqrt (normSq0S g (alpha s) 3 dRic) * n A * n (Y s) ^ 2 := by
       change |dRic (vec3 A (Y s) (Y s))| ≤
@@ -119,7 +119,7 @@ theorem lRegularizedIndexIntegrand_self_le_of_norm_bounds
     exact heval.trans (mul_le_mul (mul_le_mul hRic hA (hn A) hN) hYsq
       (sq_nonneg _) (mul_nonneg hN hV))
   have hq : |dRic (vec3 (Y s) A (Y s))| ≤ N * V * Q ^ 2 := by
-    have h := abs_apply_le_norm0S g (alpha s) 3 dRic (vec3 (Y s) A (Y s))
+    have h := abs_apply_le_sqrt_normSq_mul_prod g (alpha s) 3 dRic (vec3 (Y s) A (Y s))
     have heval : |dRic (vec3 (Y s) A (Y s))| ≤
         Real.sqrt (normSq0S g (alpha s) 3 dRic) * n A * n (Y s) ^ 2 := by
       change |dRic (vec3 (Y s) A (Y s))| ≤

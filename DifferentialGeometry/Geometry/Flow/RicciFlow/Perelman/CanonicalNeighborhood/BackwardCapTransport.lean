@@ -381,7 +381,7 @@ theorem CanonicalWitness.eventually_image_scalar_bounds_of_backward_comparisons
   have hRic (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y) : |ricciTensor (Sm.base.metric 0) y v w| ≤
       (9 * C2) * Real.sqrt ((Sm.base.metric 0).inner y v v) *
         Real.sqrt ((Sm.base.metric 0).inner y w w) := by
-    have hh := abs_apply_le_norm0S (Sm.base.metric 0) y 2
+    have hh := abs_apply_le_sqrt_normSq_mul_prod (Sm.base.metric 0) y 2
       (metricRicciAt (Sm.base.metric 0) y) (vec2 v w)
     rw [metricRicciAt_apply_eq_ricciTensor] at hh
     have hh' : |ricciTensor (Sm.base.metric 0) y v w| ≤

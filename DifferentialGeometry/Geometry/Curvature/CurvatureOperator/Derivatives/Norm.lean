@@ -261,7 +261,7 @@ theorem curv_apply_le
       curvDerivNorm (I := I) (M := M) k g x *
         ∏ a : Fin (k + 4), Real.sqrt (g.inner x (v a) (v a)) := by
   simpa [curvDerivNorm, curvDerivNormSq] using
-    (Tensor0SBundle.abs_apply_le_norm0S (I := I) g x (k + 4)
+    (Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x (k + 4)
       (curvCovDeriv (I := I) (M := M) g k x) v)
 
 end CheegerGromovCompactness

@@ -428,7 +428,7 @@ private theorem fixedRmOpOne_of (g : SmoothRiemannianMetric I M)
   have hA0 : 0 ≤ A := by
     dsimp [A]
     positivity
-  have hraw := Tensor0SBundle.abs_apply_le_norm0S (I := I) g x 5
+  have hraw := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 5
     (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) 1 x)
     (vec5 (I := I) D X Y Z R)
   rw [jet1_eval] at hraw

@@ -1042,7 +1042,7 @@ theorem unit_le (B : RicciBackground (I := I) (M := M) D a b)
     (hTT : (B.family.metric t).inner p T T = 1) :
     (B.family.rm04At t p) (vec4 X T T X) ≤
       B.B₁ * (B.family.metric t).inner p X X := by
-  have h1 := abs_apply_le_norm0S (B.family.metric t) p 4 (B.family.rm04At t p) (vec4 X T T X)
+  have h1 := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric t) p 4 (B.family.rm04At t p) (vec4 X T T X)
   have hprod : (∏ a : Fin 4, Real.sqrt ((B.family.metric t).inner p ((vec4 X T T X) a)
       ((vec4 X T T X) a))) = (B.family.metric t).inner p X X := by
     rw [Fin.prod_univ_four]
@@ -1059,7 +1059,7 @@ theorem ricci_unit_le (B : RicciBackground (I := I) (M := M) D a b)
     (t : ℝ) (ht : t ∈ Icc a b) {p : M} (T : TangentSpace I p)
     (hTT : (B.family.metric t).inner p T T = 1) :
     B.family.ricciAt t p (vec2 T T) ≤ B.B₀ := by
-  have h1 := abs_apply_le_norm0S (B.family.metric t) p 2 (B.family.ricciAt t p) (vec2 T T)
+  have h1 := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric t) p 2 (B.family.ricciAt t p) (vec2 T T)
   have hprod : (∏ a : Fin 2, Real.sqrt ((B.family.metric t).inner p ((vec2 T T) a)
       ((vec2 T T) a))) = 1 := by
     rw [Fin.prod_univ_two]
@@ -1073,7 +1073,7 @@ omit [SigmaCompactSpace M] hBoundary in
 theorem ricci_pair_ge (B : RicciBackground (I := I) (M := M) D a b)
     (t : ℝ) (ht : t ∈ Icc a b) {p : M} (X : TangentSpace I p) :
     -(B.B₀ * (B.family.metric t).inner p X X) ≤ B.family.ricciAt t p (vec2 X X) := by
-  have h1 := abs_apply_le_norm0S (B.family.metric t) p 2 (B.family.ricciAt t p) (vec2 X X)
+  have h1 := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric t) p 2 (B.family.ricciAt t p) (vec2 X X)
   have hprod : (∏ a : Fin 2, Real.sqrt ((B.family.metric t).inner p ((vec2 X X) a)
       ((vec2 X X) a))) = (B.family.metric t).inner p X X := by
     rw [Fin.prod_univ_two]
@@ -1101,7 +1101,7 @@ theorem nablaRicci_unit_le (B : RicciBackground (I := I) (M := M) D a b)
     (hTT : (B.family.metric t).inner p T T = 1) :
     |nablaRicci B.family t p T T X| ≤ B.B₂ * Real.sqrt ((B.family.metric t).inner p X X) := by
   rw [nablaRicci_vec3 B.family t p T T X]
-  have h1 := abs_apply_le_norm0S (B.family.metric t) p 3
+  have h1 := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric t) p 3
     (totalNabla0SFun 2 (B.family.connection t) (B.family.ricci t) p) (vec3 T T X)
   have hprod : (∏ a : Fin 3, Real.sqrt
       ((B.family.metric t).inner p ((vec3 T T X) a) ((vec3 T T X) a)))
@@ -1120,7 +1120,7 @@ theorem nablaRicci_unit_right_le (B : RicciBackground (I := I) (M := M) D a b)
     (hTT : (B.family.metric t).inner p T T = 1) :
     |nablaRicci B.family t p X T T| ≤ B.B₂ * Real.sqrt ((B.family.metric t).inner p X X) := by
   rw [nablaRicci_vec3 B.family t p X T T]
-  have h1 := abs_apply_le_norm0S (B.family.metric t) p 3
+  have h1 := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric t) p 3
     (totalNabla0SFun 2 (B.family.connection t) (B.family.ricci t) p) (vec3 X T T)
   have hprod : (∏ a : Fin 3, Real.sqrt
       ((B.family.metric t).inner p ((vec3 X T T) a) ((vec3 X T T) a)))

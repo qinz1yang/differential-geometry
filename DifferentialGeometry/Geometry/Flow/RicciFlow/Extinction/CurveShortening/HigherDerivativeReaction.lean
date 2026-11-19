@@ -87,12 +87,12 @@ theorem CurvatureContraction.abs_eval_le_of_lower_derivative_bounds
           ((G.metric t).inner (c.lift x t) (v i) (v i)) := by
     intro kind j hj v
     cases kind
-    · have hb := abs_apply_le_norm0S (G.metric t) (c.lift x t) (2 + j)
+    · have hb := abs_apply_le_sqrt_normSq_mul_prod (G.metric t) (c.lift x t) (2 + j)
         (CurvatureTensorKind.ricci.field G j t (c.lift x t)) v
       have ha := hambient .ricci j hj
       simpa [T] using hb.trans (mul_le_mul_of_nonneg_right ha
         (Finset.prod_nonneg (fun i _ => Real.sqrt_nonneg _)))
-    · have hb := abs_apply_le_norm0S (G.metric t) (c.lift x t) (4 + j)
+    · have hb := abs_apply_le_sqrt_normSq_mul_prod (G.metric t) (c.lift x t) (4 + j)
         (CurvatureTensorKind.riemann.field G j t (c.lift x t)) v
       have ha := hambient .riemann j hj
       simpa [T] using hb.trans (mul_le_mul_of_nonneg_right ha
@@ -221,7 +221,7 @@ theorem CurveMap.iteratedDs_curvature_evolution_le_of_lower_derivative_bounds
   change (g t).inner (c.lift x t) (c.Dt g (Icc s u) (V m) x t - V (m + 2) x t) (V m x t) ≤
     K * (ρ ^ (m + 3) + ρ ^ 2 * z + ρ * w) * z at hforceU
   have hRic : -(C * z ^ 2) ≤ B.family.ricciAt t (c.lift x t) (vec2 (V m x t) (V m x t)) := by
-    have hb := abs_apply_le_norm0S (g t) (c.lift x t) 2
+    have hb := abs_apply_le_sqrt_normSq_mul_prod (g t) (c.lift x t) 2
       (B.family.ricciAt t (c.lift x t)) (vec2 (V m x t) (V m x t))
     have hRic0 := hambient CurvatureTensorKind.ricci 0 (by omega)
     change Real.sqrt (normSq0S (g t) (c.lift x t) 2 (B.family.ricciAt t (c.lift x t))) ≤ C at hRic0

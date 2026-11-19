@@ -35,7 +35,7 @@ theorem RicciBackground.inner_le_exp_mul_inner
       (show SolutionOn (I := I) (M := M) D from ⟨B.family⟩) B.equation
       ⟨r, B.regular hr⟩ p v v
     exact h.mono (fun u hu => D.regular_subset (B.regular hu))
-  · have habs := abs_apply_le_norm0S (B.family.metric r) p 2
+  · have habs := abs_apply_le_sqrt_normSq_mul_prod (B.family.metric r) p 2
       (B.family.ricciAt r p) (vec2 v v)
     have hprod : (∏ i : Fin 2, Real.sqrt ((B.family.metric r).inner p
         ((vec2 v v) i) ((vec2 v v) i))) = (B.family.metric r).inner p v v := by

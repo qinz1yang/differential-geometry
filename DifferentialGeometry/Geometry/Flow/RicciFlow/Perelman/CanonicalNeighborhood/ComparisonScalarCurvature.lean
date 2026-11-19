@@ -93,7 +93,7 @@ theorem tendsto_metricScalarAt_of_comparisons
   have hKb : 0 ≤ Kb := Real.sqrt_nonneg _
   have hRic (v w : TangentSpace Topology.Manifold.ThreeSpaceModel p) : |ricciTensor (h s) p v w| ≤
       Kb * Real.sqrt ((h s).inner p v v) * Real.sqrt ((h s).inner p w w) := by
-    have hh := abs_apply_le_norm0S (h s) p 2 (metricRicciAt (h s) p)
+    have hh := abs_apply_le_sqrt_normSq_mul_prod (h s) p 2 (metricRicciAt (h s) p)
       (vec2 v w)
     rw [metricRicciAt_apply_eq_ricciTensor] at hh
     simpa [vec2, Fin.prod_univ_two, mul_assoc, Kb] using hh

@@ -20,7 +20,7 @@ private theorem inner_sub_le_metricDerivNorm
     |g.inner x v w - h.inner x v w| ≤
       CheegerGromovCompactness.metricDerivNorm 0 g h h x *
         (Real.sqrt (h.inner x v v) * Real.sqrt (h.inner x w w)) := by
-  have hbound := Tensor0SBundle.abs_apply_le_norm0S (I := ThreeModel) h x 2
+  have hbound := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod (I := ThreeModel) h x 2
     (CheegerGromovCompactness.metricDiffCovDerivAt 0 g h h x) ![v, w]
   have heval : CheegerGromovCompactness.metricDiffCovDerivAt 0 g h h x ![v, w] =
       g.inner x v w - h.inner x v w := by

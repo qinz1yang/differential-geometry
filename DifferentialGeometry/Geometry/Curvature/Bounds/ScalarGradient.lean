@@ -60,7 +60,7 @@ theorem scalar_gradient_abs_le_nabla_rm
   have hterm (i j : Fin (Module.finrank ℝ (TangentSpace I x))) :
       |nRm (vec5 v (basis j) (basis i) (basis i) (basis j))| ≤
         Real.sqrt (normSq0S (I := I) g x 5 nRm) * Real.sqrt (g.inner x v v) := by
-    have h := abs_apply_le_norm0S (I := I) g x 5 nRm
+    have h := abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 5 nRm
       (vec5 v (basis j) (basis i) (basis i) (basis j))
     simpa [vec5, Fin.prod_univ_succ, hON] using h
   rw [hd']

@@ -700,7 +700,7 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
     rw [(tangent_curvature_geometry g c (Icc s u) hc.smooth hc.immersed x t ht).1, Real.sqrt_one]
   have hbound (r : ℕ) (A : Tensor0SSpace r I p) (hA : normSq0S (g t) p r A ≤ C ^ 2)
       (U : Fin r → TangentSpace I p) : |A U| ≤ C * ∏ i, n (U i) :=
-    (abs_apply_le_norm0S (g t) p r A U).trans
+    (abs_apply_le_sqrt_normSq_mul_prod (g t) p r A U).trans
       (mul_le_mul_of_nonneg_right (Real.sqrt_le_iff.mpr ⟨hC0, hA⟩)
         (Finset.prod_nonneg (fun i _ => hn (U i))))
   have hRic (U Z : TangentSpace I p) : |G.ricciAt t p (vec2 U Z)| ≤ C * n U * n Z := by

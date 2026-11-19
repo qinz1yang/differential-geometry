@@ -47,7 +47,7 @@ theorem sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le
     calc
       _ = Real.sqrt (g.inner x v v) ^ 2 * Real.sqrt (g.inner x w w) ^ 2 := by ring
       _ = _ := by rw [Real.sq_sqrt hvv, Real.sq_sqrt hww]
-  have hCS := abs_apply_le_norm0S g x 4 (metricRm04At g x) (vec4 v w w v)
+  have hCS := abs_apply_le_sqrt_normSq_mul_prod g x 4 (metricRm04At g x) (vec4 v w w v)
   rw [hprod] at hCS
   have hbound : |metricRm04StandardAt g x v w w v| ≤
       C * (g.inner x v v * g.inner x w w) :=

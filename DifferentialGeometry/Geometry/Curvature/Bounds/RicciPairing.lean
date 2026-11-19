@@ -46,7 +46,7 @@ theorem abs_ricci_pairing_le_of_metric_le
         mul_le_mul hv' hw' (Real.sqrt_nonneg _) (by positivity)
       _ = (Real.sqrt B) ^ 2 * (Rv * Rw) := by ring
       _ = B * (Rv * Rw) := by rw [Real.sq_sqrt hB]
-  have heval := abs_apply_le_norm0S (I := I) g x 2 (metricRicciAt (I := I) g x) (vec2 v w)
+  have heval := abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 2 (metricRicciAt (I := I) g x) (vec2 v w)
   have heval' : |metricRicciAt (I := I) g x (vec2 v w)| ≤ C * (B * (Rv * Rw)) := by
     calc
       _ ≤ Real.sqrt (normSq0S (I := I) g x 2 (metricRicciAt (I := I) g x)) *

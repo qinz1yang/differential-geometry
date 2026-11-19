@@ -40,7 +40,7 @@ theorem metric_le_two_mul_pullback_of_pullbackError_lt (g : SmoothRiemannianMetr
       h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) - g.inner x v v := by
     rw [Pullback.rawPullbackError]
     exact (h0 _).trans (by simp only [sub_apply, localPullInner_apply])
-  have hn := abs_apply_le_norm0S g x 2 (Pullback.rawPullbackError h g f x) ![v, v]
+  have hn := abs_apply_le_sqrt_normSq_mul_prod g x 2 (Pullback.rawPullbackError h g f x) ![v, v]
   rw [hev, Fin.prod_univ_two] at hn
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hn
   have hpos : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v

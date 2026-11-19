@@ -29,7 +29,7 @@ theorem bilinear_apply_bounds_of_tensor0SFiberNorm_sub_le
   let T : Tensor0SSpace 2 I x :=
     ((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ).symm.toContinuousLinearMap.comp
       (B - g.inner x)).uncurryLeft
-  have heval := abs_apply_le_norm0S g x 2 T (fun _ => v)
+  have heval := abs_apply_le_sqrt_normSq_mul_prod g x 2 T (fun _ => v)
   have hnn := metric_inner_self_nonneg g x v
   have hprod : (∏ _a : Fin 2, Real.sqrt (g.inner x v v)) = g.inner x v v := by
     rw [Fin.prod_univ_two, Real.mul_self_sqrt hnn]

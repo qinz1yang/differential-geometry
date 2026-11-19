@@ -67,7 +67,7 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
     · exact (g.pos x z hz).le
   have hbound (a b d : TangentSpace I x) :
       |metricCovDeriv h g 1 x ![a, b, d]| ≤ N * S a * S b * S d := by
-    have ht := Tensor0SBundle.abs_apply_le_norm0S g x 3 (metricCovDeriv h g 1 x) ![a, b, d]
+    have ht := Tensor0SBundle.abs_apply_le_sqrt_normSq_mul_prod g x 3 (metricCovDeriv h g 1 x) ![a, b, d]
     simpa [N, S, metricCovDerivNorm, Fin.prod_univ_three, mul_assoc] using ht
   have h1 := (le_abs_self _).trans (hbound v w A)
   have h2 := (le_abs_self _).trans (hbound w v A)

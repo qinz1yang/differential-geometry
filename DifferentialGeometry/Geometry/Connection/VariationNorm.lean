@@ -43,7 +43,7 @@ theorem norm_connection_variation_le_of_metric_comparison
         r * Real.sqrt (g.inner y p p) * Real.sqrt (g.inner y q q) *
           Real.sqrt (g.inner y z z) := by
     intro p q z
-    have h := abs_apply_le_norm0S (I := I) g y 3 NRy (vec3 (I := I) p q z)
+    have h := abs_apply_le_sqrt_normSq_mul_prod (I := I) g y 3 NRy (vec3 (I := I) p q z)
     rw [show (∏ i : Fin 3, Real.sqrt (g.inner y
           (vec3 (I := I) p q z i) (vec3 (I := I) p q z i))) =
         Real.sqrt (g.inner y p p) * Real.sqrt (g.inner y q q) *

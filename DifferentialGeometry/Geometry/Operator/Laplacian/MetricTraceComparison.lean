@@ -55,7 +55,7 @@ theorem abs_metricTracePair0SAt_le_of_metric_le
       (fun v => hmetric v)
       (fun i j => hON i j)
       (fun v => T v)
-      (fun v => abs_apply_le_norm0S (I := I) h x 2 T v)
+      (fun v => abs_apply_le_sqrt_normSq_mul_prod (I := I) h x 2 T v)
   have hfr : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   simpa only [Fintype.card_fin, hfr] using hmain
 theorem abs_metricTracePair0SAt_le_of_metric_lower_bound

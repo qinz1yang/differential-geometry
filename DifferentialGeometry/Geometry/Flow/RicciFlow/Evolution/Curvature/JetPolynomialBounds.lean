@@ -92,7 +92,7 @@ theorem norm_le_curvatureJetPolynomialNormBound
       rw [hinvEq]
       by_cases h : ij.1 = ij.2 <;> simp [identityInvMetric, diagonalInvMetric, h]
     | inr js =>
-      have hcomp := abs_apply_le_norm0S (I := I) (S.base.metric t) x (4 + js.1.val)
+      have hcomp := abs_apply_le_sqrt_normSq_mul_prod (I := I) (S.base.metric t) x (4 + js.1.val)
         (nablaKRm04Field S t js.1.val x) (fun k => basis (js.2 k))
       have hn : Real.sqrt (normSq0S (I := I) (S.base.metric t) x (4 + js.1.val)
           (nablaKRm04Field S t js.1.val x)) =

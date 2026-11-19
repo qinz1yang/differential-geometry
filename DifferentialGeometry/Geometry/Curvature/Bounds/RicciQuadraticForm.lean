@@ -92,7 +92,7 @@ theorem abs_ricciTensor_le_finrank_sq_mul_sqrt_normSq
         Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At (I := I) g x)) *
           Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   have hnorm := sqrt_normSq0S_metricRicciAt_le (I := I) g x
-  have heval := abs_apply_le_norm0S (I := I) g x 2
+  have heval := abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 2
     (metricRicciAt (I := I) g x) (vec2 (I := I) v w)
   have hprod : (∏ a : Fin 2,
       Real.sqrt (g.inner x ((vec2 (I := I) v w) a) ((vec2 (I := I) v w) a))) =
@@ -146,7 +146,7 @@ theorem abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
         change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (b i) v v) (b i) = _
         rw [g.symm, ← eq_inner, metricRm04StandardAt_apply]
       rw [heval]
-      have h := abs_apply_le_norm0S (I := I) g x 4
+      have h := abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 4
         (metricRm04At (I := I) g x) (vec4 (I := I) (b i) v v (b i))
       have hprod : (∏ a : Fin 4,
           Real.sqrt (g.inner x ((vec4 (I := I) (b i) v v (b i)) a)

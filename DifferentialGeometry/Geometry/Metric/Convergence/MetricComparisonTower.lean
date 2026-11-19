@@ -112,7 +112,7 @@ theorem quadratic_comparison_of_error_norm
     rcases eq_or_ne v 0 with hv | hv
     · rw [hv]; simp
     · exact (g.pos x v hv).le
-  have habs := abs_apply_le_norm0S g x 2 (A x) (fun _ => v)
+  have habs := abs_apply_le_sqrt_normSq_mul_prod g x 2 (A x) (fun _ => v)
   have hproduct : (∏ _j : Fin 2, Real.sqrt (g.inner x v v)) = g.inner x v v := by
     simp only [Fin.prod_univ_two, Real.mul_self_sqrt hnonneg]
   rw [hproduct, hzero (fun _ => v)] at habs

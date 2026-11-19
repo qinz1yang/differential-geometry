@@ -67,7 +67,7 @@ private theorem hessian_diagonal_bound_on (g : SmoothRiemannianMetric I M)
     |hessFun (I := I) g f x v v| ≤
       Real.sqrt (chartHessFrobeniusSq (I := I) g f x) * g.inner x v v := by
   obtain ⟨F, hF, hFf⟩ := DifferentialGeometry.exists_smooth_germ (I := I) hU hx hf
-  have hb := abs_apply_le_norm0S (I := I) g x 2 (leviHessSec (I := I) g F hF x)
+  have hb := abs_apply_le_sqrt_normSq_mul_prod (I := I) g x 2 (leviHessSec (I := I) g F hF x)
     (vec2 (I := I) v v)
   rw [levi_hessian_apply g hF, hessSec_normSq (I := I) g hF x,
     hessFun_congr (I := I) g hFf] at hb

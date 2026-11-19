@@ -958,7 +958,7 @@ theorem abs_apply_le_of_tensor0SFiberNorm_lt (h : SmoothRiemannianMetric I M) (p
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
   exact hδ.le
 
-theorem abs_apply_le_norm0S
+theorem abs_apply_le_sqrt_normSq_mul_prod
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (T : Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
     |T v| <=

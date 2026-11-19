@@ -129,7 +129,7 @@ private theorem tensor_abs_eval_le_of_unit_slots (g : SmoothRiemannianMetric I M
       exact Real.sqrt_nonneg _
     · intro i _
       exact Real.sqrt_le_iff.mpr ⟨by norm_num, by simpa using hv i⟩
-  exact (abs_apply_le_norm0S g p r T v).trans
+  exact (abs_apply_le_sqrt_normSq_mul_prod g p r T v).trans
     ((mul_le_mul_of_nonneg_left hprod (Real.sqrt_nonneg _)).trans (by simpa using hsqrt))
 
 omit [SigmaCompactSpace M] in

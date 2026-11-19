@@ -106,7 +106,7 @@ theorem CanonicalWitness.eventually_scalar_bounds_of_windowed_models
   have hRic (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y) : |ricciTensor (L.S.base.metric 0) y v w| ≤
       (9 * C2) * Real.sqrt ((L.S.base.metric 0).inner y v v) *
         Real.sqrt ((L.S.base.metric 0).inner y w w) := by
-    have hh := abs_apply_le_norm0S (L.S.base.metric 0) y 2
+    have hh := abs_apply_le_sqrt_normSq_mul_prod (L.S.base.metric 0) y 2
       (metricRicciAt (L.S.base.metric 0) y) (vec2 v w)
     rw [metricRicciAt_apply_eq_ricciTensor] at hh
     have hh' : |ricciTensor (L.S.base.metric 0) y v w| ≤

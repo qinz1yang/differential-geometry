@@ -114,7 +114,7 @@ theorem bufferedMap_metric_abs_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), 
         ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (mp t ht) q -
           (Hm).metric.inner q)).uncurryLeft : Tensor0SSpace 2 (𝓡 3) q)) = error at herr
   let E : Tensor0SSpace 2 (𝓡 3) p := error p
-  have hbound := abs_apply_le_norm0S (Hm).metric p 2 E (fun _ => v)
+  have hbound := abs_apply_le_sqrt_normSq_mul_prod (Hm).metric p 2 E (fun _ => v)
   have heval : E (fun _ => v) =
       t⁻¹ * localPullInner (postMetric F.observation t) (mp t ht) p v v -
         (Hm).metric.inner p v v := by

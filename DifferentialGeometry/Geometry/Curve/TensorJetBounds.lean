@@ -252,7 +252,7 @@ private theorem exists_iterated_ds_tensorTangentJet_bound
     change |iterCov (g t) r (A t) j (γ x t)
       (fun i => iteratedDs (g t) (fun y => γ y t) (v i)
         (fun y => unitTangent (g t) (fun z => γ z t) y) x)| ≤ _
-    refine (abs_apply_le_norm0S (g t) (γ x t) (r + j) _ _).trans ?_
+    refine (abs_apply_le_sqrt_normSq_mul_prod (g t) (γ x t) (r + j) _ _).trans ?_
     apply mul_le_mul ((hC x t ht).trans (le_max_right _ _))
     · exact Finset.prod_le_prod₀ (fun _ _ => Real.sqrt_nonneg _)
         (fun i _ => (hB (v i) x t ht).trans (le_max_right _ _))

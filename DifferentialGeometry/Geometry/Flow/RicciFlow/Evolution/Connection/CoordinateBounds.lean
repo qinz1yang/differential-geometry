@@ -96,7 +96,7 @@ theorem exists_bound_christoffel_evolution_rhs_by_nablaRic_on_compact
     have hN (r s u : CoordinateIdx (𝕜 := ℝ) E) :
         |nablaRicComp S (coordinateFrameAt (I := I) x₀) t x r s u| ≤ A := by
       rw [nablaRicComp_eq_ricCovTower]
-      refine (abs_apply_le_norm0S (S.family.metric t) x 3
+      refine (abs_apply_le_sqrt_normSq_mul_prod (S.family.metric t) x 3
         (ricCovTower (S.family.metric t) (S.family.metric t) 1 x)
         (vec3 (coordinateFrameAt (I := I) x₀ r x) (coordinateFrameAt (I := I) x₀ s x)
           (coordinateFrameAt (I := I) x₀ u x))).trans ?_

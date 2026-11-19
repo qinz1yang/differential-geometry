@@ -38,7 +38,7 @@ theorem two_sided_le_of_metricDerivNorm_zero_le_half
     (g h : SmoothRiemannianMetric I M) (x : M)
     (hδ : metricDerivNorm 0 g h h x ≤ 1 / 2) (v : TangentSpace I x) :
     (1 / 2) * h.inner x v v ≤ g.inner x v v ∧ g.inner x v v ≤ 2 * h.inner x v v := by
-  have hn := abs_apply_le_norm0S h x 2
+  have hn := abs_apply_le_sqrt_normSq_mul_prod h x 2
     ((metricTensorField g - metricTensorField h) x) ![v, v]
   rw [metricDerivNorm_eq_sqrt_normSq_iterCov] at hδ
   have hev : ((metricTensorField g - metricTensorField h) x) ![v, v] =
