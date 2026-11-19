@@ -8732,7 +8732,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderMa
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifoldApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseCover
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSheet
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
@@ -8760,7 +8759,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeApplic
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexRadius
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
