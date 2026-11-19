@@ -281,7 +281,7 @@ theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
       (σ.toTorus.cutMap (σ.collarY h SD hlin t q)) := by
     rw [← hP]
     exact isLocalDiffeomorphAt_coreMap K ⟨_, liftMap_mem_core hdom hlev1⟩
-      (isInteriorPoint_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hdom hlev1 c z)
+      (SphericalCapping.isInteriorPoint_core_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hdom hlev1 c z)
   have hcut : ContMDiff σ.toTorus.cutCarrier.model (NoCuts.carrier Q).model ∞ σ.toTorus.cutMap :=
     σ.toTorus.quotient_smooth
   have hcY : ContMDiffAt ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))

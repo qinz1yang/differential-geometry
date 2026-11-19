@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 
 @[expose] public section

@@ -311,7 +311,7 @@ theorem isLocalDiffeomorphAt_coreMap_liftMap {t : Bool} {q : ℂ × Circle}
   have hd := σ.sideDom_of_mem_liftDom h hq
   exact (σ.isLocalDiffeomorphAt_liftMap_of_mem h SD hlin hq).comp (𝓡 3) N.Carrier
     (isLocalDiffeomorphAt_coreMap K ⟨_, liftMap_mem_core hd hlev⟩
-      (isInteriorPoint_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hd hlev c z))
+      (SphericalCapping.isInteriorPoint_core_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hd hlev c z))
 
 namespace SideCap
 

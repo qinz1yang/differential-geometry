@@ -262,9 +262,9 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
             let _ := normClosedDiscBundleChartedSpace
               (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)) (V := normalBundleFiber g S)
-              (normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+              (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
             let _ :=
-              discCoreChartedSpace e' (normalBundle_totalSpace_finrank (I := I) S) T hT
+              discCoreChartedSpace e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -276,7 +276,7 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
   obtain ⟨-, -, -, hdu⟩ :=
     normalFlow_radius_core_data g hEnorm hconv hB hScomp V ϕ hℓ hIntegral e he
   exact exists_point_distance_discCore_at_every_scale g hEnorm hsec p Hc hcone V hVB hVdir
-    e hℓ hdu (normalBundle_totalSpace_finrank (I := I) S)
+    e hℓ hdu (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S)
 
 theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -337,9 +337,9 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
             let _ := normClosedDiscBundleChartedSpace
               (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)) (V := normalBundleFiber g S)
-              (normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+              (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
             let _ :=
-              discCoreChartedSpace e' (normalBundle_totalSpace_finrank (I := I) S) T hT
+              discCoreChartedSpace e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)

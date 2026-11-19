@@ -44,7 +44,7 @@ theorem arc_circle_props (D : GradientLikeStrip I f a b {p}) (hrm : 8 * (ch D).r
   have hε := eps_pos D
   set T := arcT D with hT
   have hIoo : ∀ t ∈ Ioo (-T) T, t ^ 2 ≤ 3 * eps D := fun t ht =>
-    (sq_lt_of_mem_Ioo (by linarith) ht).le
+    (DifferentialGeometry.Analysis.Real.sq_lt_of_mem_Ioo_sqrt (by linarith) ht).le
   have hsm : ∀ t ∈ Ioo (-T) T,
       ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun s => invFun ι (arc D σ s)) t := by
     intro t ht
@@ -151,7 +151,7 @@ theorem exists_levelMatching_connected (D : GradientLikeStrip I f a b {p})
   have hsub : Icc (-arcT₂ D) (arcT₂ D) ⊆ Ioo (-arcT D) (arcT D) := fun t ht =>
     ⟨by linarith [ht.1], by linarith [ht.2]⟩
   have hsq : ∀ t ∈ Icc (-arcT₂ D) (arcT₂ D), t ^ 2 ≤ 3 * eps D := fun t ht =>
-    (sq_lt_of_mem_Ioo (by linarith) (hsub ht)).le
+    (DifferentialGeometry.Analysis.Real.sq_lt_of_mem_Ioo_sqrt (by linarith) (hsub ht)).le
   obtain ⟨-, hinj₁, -⟩ := arc_circle_props (σ := 1) D hrm hι hinv (by norm_num)
     (harc 1 (by norm_num))
   obtain ⟨-, hinj'₁, -⟩ := arc_circle_props (σ := 1) D' hrm' hι' hinv' (by norm_num) (by

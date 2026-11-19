@@ -137,4 +137,9 @@ theorem le_add_sq_div_of_sub_sq_le {r v δ β ρ : ℝ} (hr : ρ ≤ r) (hδρ :
     linarith
   linarith
 
+theorem sq_lt_of_mem_Ioo_sqrt {e t : ℝ} (he : 0 ≤ e)
+    (ht : t ∈ Set.Ioo (-Real.sqrt e) (Real.sqrt e)) : t ^ 2 < e := by
+  have h := sq_lt_sq' ht.1 ht.2
+  rwa [Real.sq_sqrt he] at h
+
 end DifferentialGeometry.Analysis.Real

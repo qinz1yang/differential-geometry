@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ArcDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.LeftInverse
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Slice
@@ -68,11 +69,6 @@ theorem mfderiv_arc_ne_zero (D : GradientLikeStrip I f a b {p}) (hrm : 8 * (ch D
   rw [map_zero]
   exact h0
 
-theorem sq_lt_of_mem_Ioo {e t : ℝ} (he : 0 ≤ e) (ht : t ∈ Ioo (-Real.sqrt e) (Real.sqrt e)) :
-    t ^ 2 < e := by
-  have h := sq_lt_sq' ht.1 ht.2
-  rwa [Real.sq_sqrt he] at h
-
 theorem arc_injOn (D : GradientLikeStrip I f a b {p}) (hrm : 8 * (ch D).r₀ ≤ rmD D) {σ : ℝ}
     (hσ : σ ^ 2 = 1) {t t' : ℝ} (ht : t ^ 2 ≤ 3 * eps D) (ht' : t' ^ 2 ≤ 3 * eps D)
     (h : arc D σ t = arc D σ t') : t = t' := by
@@ -126,7 +122,7 @@ theorem exists_circle (D : GradientLikeStrip I f a b {p}) (hf : ContMDiff I 𝓘
     rintro _ ⟨s, hs, rfl⟩
     exact f_arc D hf hk hrm (by linarith) (by linarith) hσ (hsqI s hs)
   have hIoo : ∀ t ∈ Ioo (-T) T, t ^ 2 ≤ 3 * eps D := fun t ht =>
-    (sq_lt_of_mem_Ioo (by linarith) ht).le
+    (DifferentialGeometry.Analysis.Real.sq_lt_of_mem_Ioo_sqrt (by linarith) ht).le
   have hsm : ∀ t ∈ Ioo (-T) T,
       ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun s => invFun ι (arc D σ s)) t := by
     intro t ht

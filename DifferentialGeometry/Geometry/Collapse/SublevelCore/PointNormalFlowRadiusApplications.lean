@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 
 @[expose] public section
 
@@ -48,14 +48,14 @@ theorem normalFlow_unitDisc_core_diffeomorph_nonempty (g : SmoothRiemannianMetri
           (𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)).prod
             𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ), I⟯ M,
       let _ := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ))
-        (V := normalBundleFiber g S) (normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
-      let _ := discCoreChartedSpace e (normalBundle_totalSpace_finrank (I := I) S) T hT
+        (V := normalBundleFiber g S) (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+      let _ := discCoreChartedSpace e (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) T hT
       Nonempty (Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
         (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
         {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
           (normalBundleFiber g S) // ‖z.2‖ ≤ 1}
         {x : M // ‖(e.symm x).2‖ ≤ T} ∞) := by
   intro hS _ _ a _ _ _ _ _ e _ _
-  exact ⟨unitDiscCoreDiffeomorph e (normalBundle_totalSpace_finrank (I := I) S) T hT⟩
+  exact ⟨unitDiscCoreDiffeomorph e (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) T hT⟩
 
 end DifferentialGeometry.Geometry.Collapse

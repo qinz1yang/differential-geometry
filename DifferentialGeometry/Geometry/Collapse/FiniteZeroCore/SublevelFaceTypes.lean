@@ -3,7 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 @[expose] public section
 

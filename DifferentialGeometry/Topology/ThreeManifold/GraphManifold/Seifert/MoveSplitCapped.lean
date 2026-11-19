@@ -302,7 +302,7 @@ theorem isLocalDiffeomorphOn_cappedSeamFun (D : E.SideData h K a δ₂)
   have hg := ((sideTwist D c true).prodCongr (realScale hC.pos)).isLocalDiffeomorph x.1
   have hs := (E.toTorus.seam c.1).isLocalDiffeomorphAt _ _ ∞ hsrc
   have hcm := SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, hcore⟩
-    (SplitTube.isInteriorPoint_of_forall_ne K ⟨_, hcore⟩ hne)
+    (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, hcore⟩ hne)
   exact (hg.comp _ _ hs).comp _ _ hcm
 
 theorem injOn_cappedSeamFun (D : E.SideData h K a δ₂) (hC : E.CappedConditions h a δ₂)
@@ -588,7 +588,7 @@ theorem isLocalDiffeomorphAt_coreMap_pieceMap (hC : E.CappedConditions h a δ₂
     (q : (E.piece k.1).base.surface.Carrier × Circle) :
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (SplitTube.coreMap K) (E.pieceMap k.1 q) :=
   SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, (pieceMap_core hC k q).1⟩
-    (SplitTube.isInteriorPoint_of_forall_ne K ⟨_, (pieceMap_core hC k q).1⟩
+    (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, (pieceMap_core hC k q).1⟩
       (pieceMap_core hC k q).2)
 
 theorem contMDiff_pieceMap (k : Fin E.toTorus.components.count) :

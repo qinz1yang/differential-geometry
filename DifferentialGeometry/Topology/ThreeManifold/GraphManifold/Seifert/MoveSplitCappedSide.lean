@@ -111,17 +111,6 @@ theorem isLocalDiffeomorphAt_coreMap (x : T.core)
     exact hc
   exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hc' hs
 
-theorem isInteriorPoint_of_forall_ne (x : T.core)
-    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) :
-    letI := K.coreCharts; (𝓡∂ 3).IsInteriorPoint x := by
-  let _ := K.coreCharts
-  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint x with h | h
-  · exact h
-  · have hb : x ∈ (𝓡∂ 3).boundary T.core := h
-    rw [K.core_boundary] at hb
-    obtain ⟨b, z, hz⟩ := mem_iUnion.mp hb
-    exact absurd (congrArg Subtype.val hz) (hx b z)
-
 end CoreMap
 
 namespace SplitCharts
@@ -168,7 +157,7 @@ theorem tubeMap_isInteriorPoint {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3
     letI := K.coreCharts
     (𝓡∂ 3).IsInteriorPoint
       (⟨C.tubeMap q, C.tubeMap_mem_core h1.le h3⟩ : C.tubeSystem.core) :=
-  isInteriorPoint_of_forall_ne K _ fun b z => C.tubeMap_ne_boundarySphere h1 h3 b z
+  isInteriorPoint_core_of_forall_ne K _ fun b z => C.tubeMap_ne_boundarySphere h1 h3 b z
 
 theorem isLocalDiffeomorphAt_coreMap_tubeMap {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3) :
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (coreMap K ∘ C.tubeMap) q :=

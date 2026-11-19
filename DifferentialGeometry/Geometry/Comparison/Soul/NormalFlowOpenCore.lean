@@ -119,6 +119,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
+omit [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+  [T2Space (TangentBundle I M)] in
+theorem normalBundle_totalSpace_finrank (S : Set M) :
+    Module.finrank ℝ ((Fin (maxSliceDim I S) → ℝ) ×
+      (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)) = (Module.finrank ℝ E - 1) + 1 := by
+  rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_fin_fun]
+  have h1 := maxSliceDim_le (I := I) S
+  have h2 := Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
+  omega
+
 theorem normalFlow_radius_core_data (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {S : Set M} (hconv : IsTotallyConvex g S)
     (hB : relBoundary I S = ∅) (hScomp : IsCompact S) (V : Cₛ^∞⟮I; E, TangentSpace I⟯)

@@ -370,7 +370,7 @@ theorem frozenDiffeo_oriented (c : ConnectedComponents X.capped.Carrier)
   · exact (contMDiff_subtype_val.comp ((capStage D hC c).toTorus.quotient_smooth.comp
       contMDiff_subtype_val)).mdifferentiableAt (by simp)
   · obtain ⟨hcore, hne⟩ := hC.piece k.1 k.2.1 k.2.2 x.val x.2
-    have hint := SplitTube.isInteriorPoint_of_forall_ne X.capping ⟨_, hcore⟩ hne
+    have hint := SphericalCapping.isInteriorPoint_core_of_forall_ne X.capping ⟨_, hcore⟩ hne
     exact DifferentialGeometry.Topology.Manifold.orientedAt_comp
       ((σ.toTorus.quotient_smooth.comp contMDiff_subtype_val).mdifferentiableAt (by simp))
       ((SplitTube.isLocalDiffeomorphAt_coreMap X.capping ⟨_, hcore⟩ hint).mdifferentiableAt

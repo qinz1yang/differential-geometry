@@ -44,7 +44,7 @@ theorem isLocalDiffeomorphOn_capSeamFun (c : CapSeam σ j) :
     (Set.ext_iff.mp ((capTorus D hC).seam_source c.1) x).mpr x.2
   have hs := ((capTorus D hC).seam c.1).isLocalDiffeomorphAt _ _ ∞ hsrc
   have hcm := SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, hcore⟩
-    (SplitTube.isInteriorPoint_of_forall_ne K ⟨_, hcore⟩ hne)
+    (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, hcore⟩ hne)
   exact hs.comp _ _ hcm
 
 theorem injOn_capSeamFun (c : CapSeam σ j) : InjOn (capSeamFun D hC c) signedCollarSource := by

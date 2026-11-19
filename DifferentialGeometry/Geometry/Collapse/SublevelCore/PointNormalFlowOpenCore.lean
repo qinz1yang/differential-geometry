@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreInterior
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowRadius
+public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Algebra.Module.Defs
@@ -45,6 +48,5 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
-
 
 end DifferentialGeometry.Geometry.Collapse

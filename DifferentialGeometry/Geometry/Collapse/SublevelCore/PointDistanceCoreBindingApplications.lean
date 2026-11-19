@@ -65,8 +65,8 @@ theorem point_distance_core_unitDisc_diffeomorph
                 𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ), I⟯ M,
           {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ ρ} ∧
           let _ := normClosedDiscBundleChartedSpace (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ))
-            (V := normalBundleFiber g S) (normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
-          let _ := discCoreChartedSpace e' (normalBundle_totalSpace_finrank (I := I) S) ρ hρ
+            (V := normalBundleFiber g S) (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
+          let _ := discCoreChartedSpace e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) ρ hρ
           Nonempty (Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
             (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
             {z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -80,6 +80,6 @@ theorem point_distance_core_unitDisc_diffeomorph
   obtain ⟨-, -, -, -, -, -, e', -, hD⟩ := hiso ρ hρ
   have hρpos : 0 < ρ := (hℓ.trans_lt hℓT₀).trans hρ.1
   exact ⟨hρpos, e', hD,
-    ⟨unitDiscCoreDiffeomorph e' (normalBundle_totalSpace_finrank (I := I) S) ρ hρpos⟩⟩
+    ⟨unitDiscCoreDiffeomorph e' (DifferentialGeometry.Geometry.Topology.normalBundle_totalSpace_finrank (I := I) S) ρ hρpos⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

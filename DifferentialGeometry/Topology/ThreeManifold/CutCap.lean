@@ -164,6 +164,18 @@ theorem coreInclusion_ne_cap_of_forall_ne {M N : ClosedOrientedManifold.{u} 3}
   have := congrArg Subtype.val (K.core_embedding.isEmbedding.injective hz)
   exact hx b z this
 
+theorem isInteriorPoint_core_of_forall_ne {M N : ClosedOrientedManifold.{u} 3}
+    {T : SphericalTubeSystem M} (K : SphericalCapping M N T) (x : T.core)
+    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) :
+    letI := K.coreCharts; (𝓡∂ 3).IsInteriorPoint x := by
+  let _ := K.coreCharts
+  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint x with h | h
+  · exact h
+  · have hb : x ∈ (𝓡∂ 3).boundary T.core := h
+    rw [K.core_boundary] at hb
+    obtain ⟨b, z, hz⟩ := mem_iUnion.mp hb
+    exact absurd (congrArg Subtype.val hz) (hx b z)
+
 end SphericalCapping
 
 structure SphericalCutCapTransition (M Q : ClosedOrientedManifold.{u} 3) where

@@ -132,7 +132,7 @@ theorem isLocalDiffeomorphAt_coreMap_passive (k : {k : Fin σ.toTorus.components
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (SplitTube.coreMap K)
       (σ.toTorus.cutMap (passivePt D hC q)) :=
   SplitTube.isLocalDiffeomorphAt_coreMap K ⟨_, (passive_core D hC k q).1⟩
-    (SplitTube.isInteriorPoint_of_forall_ne K ⟨_, (passive_core D hC k q).1⟩
+    (SphericalCapping.isInteriorPoint_core_of_forall_ne K ⟨_, (passive_core D hC k q).1⟩
       (passive_core D hC k q).2)
 
 theorem passive_smooth (k : {k : Fin σ.toTorus.components.count //
