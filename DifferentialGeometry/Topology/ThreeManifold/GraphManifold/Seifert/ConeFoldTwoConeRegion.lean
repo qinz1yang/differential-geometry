@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -320,7 +321,7 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
       HasDerivAt (fun u => σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB
         (circleCurve σ.vertexOne w₁ u)) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := circleCurve σ.vertexOne w₁ s with hwdef
     have hwim : 0 < w.im := circleCurve_im_pos hv hr1 s
     have hwd : σ.discOne w = (r : ℂ) * exp (((φ + s : ℝ) : ℂ) * I) := by
@@ -341,7 +342,7 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
     simp only [circleCurve_add]
   have hc0 : circleCurve σ.vertexOne w₁ 0 = z := circleCurve_zero hv hz.1
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictAntiOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_neg hder ?_
     rw [← hz't, hc0]
     exact hAA
   rw [hz't, ht0, hc0]

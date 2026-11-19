@@ -357,7 +357,7 @@ theorem contDiffAt_cofTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC
   have hn1 : ContDiffAt ℝ ∞ (fun u => ‖σ.discOne u‖) z :=
     hd1.norm ℝ (σ.discOne_ne_zero_of_domTwoC hz)
   have hn2 : ContDiffAt ℝ ∞ (fun u => ‖σ.discTwo u‖) z :=
-    hd2.norm ℝ (coneDisc_ne_zero hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz))
+    hd2.norm ℝ (Geometry.Hyperbolic.coneDisc_ne_zero hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz))
   have hrot : ContDiffAt ℝ ∞ σ.rotOne z := contDiffAt_const.mul hd1
   have hX : ContDiffAt ℝ ∞ (fun u => (σ.rotOne u).re) z := reCLM.contDiff.contDiffAt.comp z hrot
   have hY : ContDiffAt ℝ ∞ (fun u => (σ.rotOne u).im) z := imCLM.contDiff.contDiffAt.comp z hrot

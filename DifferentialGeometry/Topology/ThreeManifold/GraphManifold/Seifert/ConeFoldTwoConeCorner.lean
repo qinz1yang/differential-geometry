@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAngles
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -221,7 +222,7 @@ theorem cornerConeC_eq_bridgeTwoC (hθ : 0 < σ.θ₂) (p : ℕ) {a b φa φb : 
     have := half_le_coneProfile hK (σ.etaOne z); linarith
   have hsq : ((σ.bridgeTwoC z).re + 3 / 2) ^ 2 + (σ.bridgeTwoC z).im ^ 2 =
       coneProfile σ.constK (σ.etaOne z) ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeTwoC_add hθ hz)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwoC_add hθ hz)
     simpa using this
   have hpos := σ.bridgeTwoC_cone_pos hθ hz
   rw [sub_neg_eq_add] at hpos
@@ -318,7 +319,7 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
   simp only [ofReal_zero, zero_mul, add_zero] at hρN0
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz1.1
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz1.1
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz1.1 hzv)
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz1.1 hzv)
   have hbracket : 2 * ((z - σ.vertexOne).re * Wv.re + (z - σ.vertexOne).im * Wv.im) *
       normSq (z - conj σ.vertexOne) - normSq (z - σ.vertexOne) *
         (2 * ((z - conj σ.vertexOne).re * Wv.re + (z - conj σ.vertexOne).im * Wv.im)) =
@@ -390,10 +391,10 @@ theorem angleTwoConeC_le_angleOneCone (hθ : 0 < σ.θ₂) {z : ℂ} (hz1 : z �
   set G := coneProfile σ.constK (σ.etaOne z)
   have hG : 0 < G := by have := half_le_coneProfile hK (σ.etaOne z); linarith
   have h1 : ((σ.bridgeOne z).re + 3 / 2) ^ 2 + (σ.bridgeOne z).im ^ 2 = G ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeOne_add hz1)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne_add hz1)
     simpa using this
   have h2 : ((σ.bridgeTwoC z).re + 3 / 2) ^ 2 + (σ.bridgeTwoC z).im ^ 2 = G ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeTwoC_add hθ hz2)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwoC_add hθ hz2)
     simpa using this
   have hp1 := σ.bridgeOne_cone_pos hz1
   rw [sub_neg_eq_add] at hp1
@@ -415,9 +416,9 @@ theorem angleTwoConeC_le_angleOneCone (hθ : 0 < σ.θ₂) {z : ℂ} (hz1 : z �
   have hc1 := negHalfArg_cos hG hp1 h1
   have hc2 := halfArg_cos hG hp2 h2
   have hR : (σ.bridgeOne z).re < (σ.bridgeTwoC z).re := by
-    have n1 := sq_add_sq_eq_of_norm (σ.norm_bridgeOne hz1)
+    have n1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz1)
     have n2 : (σ.bridgeTwoC z).re ^ 2 + (σ.bridgeTwoC z).im ^ 2 < 4 := by
-      have := sq_add_sq_eq_of_norm (u := σ.bridgeTwoC z) rfl
+      have := Complex.re_sq_add_im_sq_eq_of_norm_eq (u := σ.bridgeTwoC z) rfl
       have := σ.norm_bridgeTwoC_lt_two hθ hz2
       nlinarith [norm_nonneg (σ.bridgeTwoC z)]
     have hR2 : 2 < 3 / 2 + coneProfile σ.constK z.im := by

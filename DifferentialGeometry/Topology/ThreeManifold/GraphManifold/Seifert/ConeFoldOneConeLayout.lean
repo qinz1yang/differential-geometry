@@ -450,7 +450,7 @@ theorem wallTwo_nonneg_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) : 0 �
 
 theorem discOne_ne_zero_of_ne {z : ℂ} (hz : 0 < z.im) (hzv : z ≠ σ.vertexOne) :
     σ.discOne z ≠ 0 :=
-  coneDisc_ne_zero σ.vertexOne_im_pos hz hzv
+  Geometry.Hyperbolic.coneDisc_ne_zero σ.vertexOne_im_pos hz hzv
 
 theorem mem_domOne_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) (hzv : z ≠ σ.vertexOne) :
     z ∈ σ.domOne := by

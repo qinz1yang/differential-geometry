@@ -59,6 +59,10 @@ theorem norm_coneDisc_lt_one {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
   rw [← Complex.sq_norm] at h
   nlinarith [norm_nonneg (coneDisc v z)]
 
+theorem coneDisc_ne_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
+    coneDisc v z ≠ 0 :=
+  div_ne_zero (sub_ne_zero.2 hzv) (sub_conj_ne_zero hv hz)
+
 theorem one_sub_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     1 - coneDisc v z = (v - conj v) / (z - conj v) := by
   have h := sub_conj_ne_zero hv hz

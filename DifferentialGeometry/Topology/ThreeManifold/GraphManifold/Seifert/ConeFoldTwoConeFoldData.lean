@@ -41,7 +41,7 @@ theorem det_fderiv_coneApexTwo_pos (hθ : 0 < σ.θ₂) {q : ℕ} (hq : q ≠ 0)
   have hv := σ.vertexTwo_im_pos hθ
   rw [det_fderiv_of_hasDerivAt (σ.hasDerivAt_coneApexTwo hθ q hz)]
   apply normSq_pos.2
-  have h1 : Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 := coneDisc_ne_zero hv hz hzv
+  have h1 : Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 := Geometry.Hyperbolic.coneDisc_ne_zero hv hz hzv
   have h2 : σ.vertexTwo - conj σ.vertexTwo ≠ 0 := DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos hv
   have h3 := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   have hq' : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hq

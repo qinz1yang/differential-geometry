@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -112,7 +113,7 @@ theorem hasDerivAt_coneHeight_curve {v : ℂ} {γ : ℝ → ℂ} {V : ℂ} (hv :
             normSq (γ 0 - conj v) ^ 2)) 0 := by
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz hzv)
   have hq := (hasDerivAt_normSq_curve hγ v).div (hasDerivAt_normSq_curve hγ (conj v)) hN.ne'
   have hq0 : normSq (γ 0 - v) / normSq (γ 0 - conj v) ≠ 0 := by
     have : 0 < normSq (γ 0 - v) := normSq_pos.2 (sub_ne_zero.2 hzv)
@@ -164,10 +165,10 @@ theorem three_halves_hole_pos {z : ℂ} (hz : 0 < z.im) :
     linarith
   have e1 : ((σ.bridgeZero z).re - 3 / 2) ^ 2 + (σ.bridgeZero z).im ^ 2 =
       coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
-    have := sq_add_sq_eq_of_norm h1
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq h1
     simpa using this
   have e2 : (σ.bridgeZero z).re ^ 2 + (σ.bridgeZero z).im ^ 2 =
-      (3 / 2 + coneProfile σ.constK z.im) ^ 2 := sq_add_sq_eq_of_norm h2
+      (3 / 2 + coneProfile σ.constK z.im) ^ 2 := Complex.re_sq_add_im_sq_eq_of_norm_eq h2
   by_contra hc
   have hle : (σ.bridgeZero z).re ≤ 3 / 2 - coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
     linarith [not_lt.1 hc]
@@ -345,7 +346,7 @@ theorem exists_hasDerivAt_etaOne_horo (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz.1
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
   have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ :=
-    norm_pos_iff.2 (coneDisc_ne_zero hv hz.1 hzv)
+    norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz.1 hzv)
   refine ⟨σ.vertexOne.im / ((1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖) *
     (2 * (1 + Real.cos σ.θ₁) * z.im / normSq (z - conj σ.vertexOne)), ?_, ?_⟩
   · have h1 : 0 < 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ := by linarith
@@ -438,10 +439,10 @@ theorem bridgeTwo_hole_pos (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo)
   have hG := half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).ne'
   have e1 : ((σ.bridgeTwo z).re - 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 =
       coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
-    have := sq_add_sq_eq_of_norm h1
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq h1
     simpa using this
   have e2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
-    have := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (u := σ.bridgeTwo z) rfl
     nlinarith [norm_nonneg (σ.bridgeTwo z)]
   by_contra hc
   have hle : 3 / 2 + coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ≤ (σ.bridgeTwo z).re := by
@@ -545,13 +546,13 @@ def cornerZero (a b : ℝ) (z : ℂ) : ℂ :=
 theorem bridgeZero_hole_sq {z : ℂ} (hz : 0 < z.im) :
     ((σ.bridgeZero z).re - 3 / 2) ^ 2 + (σ.bridgeZero z).im ^ 2 =
       coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
-  have := sq_add_sq_eq_of_norm (σ.norm_bridgeZero_sub hz)
+  have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZero_sub hz)
   simpa using this
 
 theorem bridgeTwo_hole_sq (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ((σ.bridgeTwo z).re - 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 =
       coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
-  have := sq_add_sq_eq_of_norm (σ.norm_bridgeTwo_sub hθ hz)
+  have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwo_sub hθ hz)
   simpa using this
 
 theorem holeModulus_pos (z : ℂ) : 0 < coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
@@ -627,9 +628,9 @@ theorem angleZeroHole_le_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
   have hcos0 := halfArg_cos hG hp0 h0
   have hcos2 := negHalfArg_cos hG hp2 h2
   have hR : (σ.bridgeTwo z).re < (σ.bridgeZero z).re := by
-    have n0 := sq_add_sq_eq_of_norm (σ.norm_bridgeZero hz.1)
+    have n0 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZero hz.1)
     have n2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
-      have := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
+      have := Complex.re_sq_add_im_sq_eq_of_norm_eq (u := σ.bridgeTwo z) rfl
       have := σ.norm_bridgeTwo_lt_two hθ hz
       nlinarith [norm_nonneg (σ.bridgeTwo z)]
     have hR2 : 2 < 3 / 2 + coneProfile σ.constK z.im := by

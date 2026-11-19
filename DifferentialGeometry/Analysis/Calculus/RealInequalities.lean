@@ -95,6 +95,34 @@ theorem eq_zero_of_hasDerivAt_pos {g : ℝ → ℝ} {t : ℝ}
   have ht : t ∈ Set.Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
   exact (hm.injOn h0 ht he).symm
 
+theorem eq_zero_of_hasDerivAt_neg {g : ℝ → ℝ} {t : ℝ}
+    (h : ∀ s ∈ Set.Icc (min 0 t) (max 0 t), ∃ D < 0, HasDerivAt g D s) (he : g 0 = g t) :
+    t = 0 := by
+  have hm := strictAntiOn_Icc_of_exists_hasDerivAt_neg h
+  have h0 : (0 : ℝ) ∈ Set.Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
+  have ht : t ∈ Set.Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
+  exact (hm.injOn h0 ht he).symm
+
+theorem add_mem_Icc_min_max {a b s : ℝ}
+    (hs : s ∈ Set.Icc (min 0 (b - a)) (max 0 (b - a))) :
+    min a b ≤ a + s ∧ a + s ≤ max a b := by
+  obtain ⟨h1, h2⟩ := hs
+  constructor
+  · rcases le_total a b with h | h
+    · rw [min_eq_left h]
+      rw [min_eq_left (by linarith : (0 : ℝ) ≤ b - a)] at h1
+      linarith
+    · rw [min_eq_right h]
+      rw [min_eq_right (by linarith : b - a ≤ 0)] at h1
+      linarith
+  · rcases le_total a b with h | h
+    · rw [max_eq_right h]
+      rw [max_eq_right (by linarith : (0 : ℝ) ≤ b - a)] at h2
+      linarith
+    · rw [max_eq_left h]
+      rw [max_eq_left (by linarith : b - a ≤ 0)] at h2
+      linarith
+
 theorem eight_le_twentyFour_mul_integral_sinh_sq :
     (8 : ℝ) ≤ 24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
   have hpow : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by

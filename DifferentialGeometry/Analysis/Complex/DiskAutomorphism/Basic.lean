@@ -40,6 +40,12 @@ theorem diskMoebius_denominator_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖
   rw [← h, norm_one] at ht
   exact (lt_irrefl 1) ht
 
+theorem one_sub_ne_zero_of_norm_lt_one {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
+  intro h0
+  have : w = 1 := by linear_combination -h0
+  rw [this] at h
+  simp at h
+
 theorem normSq_diskMoebius_identity (a z : ℂ) :
     normSq (1 - conj a * z) - normSq (z - a) =
       (1 - normSq a) * (1 - normSq z) := by

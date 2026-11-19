@@ -225,4 +225,9 @@ theorem ofReal_norm_sq_eq_mul_conj (z : ℂ) : ((‖z‖ : ℝ) : ℂ) ^ 2 = z *
   push_cast
   ring
 
+theorem re_sq_add_im_sq_eq_of_norm_eq {u : ℂ} {S : ℝ} (h : ‖u‖ = S) :
+    u.re ^ 2 + u.im ^ 2 = S ^ 2 := by
+  rw [← h, Complex.sq_norm, normSq_apply]
+  ring
+
 end Complex

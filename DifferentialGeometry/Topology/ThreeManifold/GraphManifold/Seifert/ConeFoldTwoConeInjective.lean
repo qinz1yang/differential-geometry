@@ -283,7 +283,7 @@ theorem cornerInfC_injective {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈
   have hder : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧
       HasDerivAt (fun u : ℝ => σ.angleInfC σ.blendWeight (z + (u : ℂ))) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := z + (s : ℂ) with hwdef
     have hwim : w.im = z.im := by simp [hwdef]
     have hwre : w.re = z.re + s := by simp [hwdef]

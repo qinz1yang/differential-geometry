@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -29,19 +30,15 @@ def angleZeroInf (z : ℂ) : ℝ :=
 def angleOneInf (z : ℂ) : ℝ :=
   negHalfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeOne z).re (σ.bridgeOne z).im
 
-theorem sq_add_sq_eq_of_norm {u : ℂ} {S : ℝ} (h : ‖u‖ = S) : u.re ^ 2 + u.im ^ 2 = S ^ 2 := by
-  rw [← h, Complex.sq_norm, normSq_apply]
-  ring
-
 theorem bridgeZero_sq {z : ℂ} (hz : 0 < z.im) :
     (σ.bridgeZero z).re ^ 2 + (σ.bridgeZero z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 :=
-  sq_add_sq_eq_of_norm (σ.norm_bridgeZero hz)
+  Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZero hz)
 
 theorem bridgeOne_sq {z : ℂ} (hz : z ∈ σ.domOne) :
     (σ.bridgeOne z).re ^ 2 + (σ.bridgeOne z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 :=
-  sq_add_sq_eq_of_norm (σ.norm_bridgeOne hz)
+  Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz)
 
 theorem outerModulus_pos (z : ℂ) : 0 < 3 / 2 + coneProfile σ.constK z.im := by
   linarith [half_le_coneProfile σ.constK_pos z.im]

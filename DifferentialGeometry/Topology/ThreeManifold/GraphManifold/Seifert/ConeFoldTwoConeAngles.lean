@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -87,7 +88,7 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
     rw [eq_div_iff (hDpos t).ne']
     exact hmoeb t
   have hzv2 := σ.ne_vertexTwo_of_domTwoC hθ hz
-  have hμ0pos : 0 < ‖σ.discTwo z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv2 hz.1 hzv2)
+  have hμ0pos : 0 < ‖σ.discTwo z‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv2 hz.1 hzv2)
   have hμ1 : ‖σ.discTwo z‖ < 1 := σ.norm_discTwo_lt_one hθ hz.1
   have hm0 : Real.sqrt (N 0 / D 0) = ‖σ.discTwo z‖ := by rw [← hμ 0, hγ0]
   have hq0 : N 0 / D 0 ≠ 0 := by
@@ -169,12 +170,12 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
 theorem bridgeTwoC_cone_pos (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC) :
     0 < coneProfile σ.constK (σ.etaOne z) + ((σ.bridgeTwoC z).re - -(3 / 2)) := by
   have hK := σ.constK_pos
-  have e1 := sq_add_sq_eq_of_norm (σ.norm_bridgeTwoC_add hθ hz)
+  have e1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwoC_add hθ hz)
   simp only [add_re, add_im, div_ofNat_re, div_ofNat_im] at e1
   norm_num at e1
   have h2 := σ.norm_bridgeTwoC_lt_two hθ hz
   have e2 : (σ.bridgeTwoC z).re ^ 2 + (σ.bridgeTwoC z).im ^ 2 < 4 := by
-    have := sq_add_sq_eq_of_norm (u := σ.bridgeTwoC z) rfl
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (u := σ.bridgeTwoC z) rfl
     nlinarith [norm_nonneg (σ.bridgeTwoC z)]
   have hG := half_lt_coneProfile hK (σ.etaOne_pos hz.1).ne'
   by_contra hc

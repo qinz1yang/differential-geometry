@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ theorem angleZeroInfC_eq (z : ℂ) :
 theorem bridgeZeroC_sq {z : ℂ} (hz : z ∈ σ.domZeroC) :
     (σ.bridgeZeroC z).re ^ 2 + (σ.bridgeZeroC z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 :=
-  sq_add_sq_eq_of_norm (σ.norm_bridgeZeroC hθ hz)
+  Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZeroC hθ hz)
 
 theorem bridgeZeroC_polar {z : ℂ} (hz : z ∈ σ.domZeroC) :
     σ.bridgeZeroC z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Analysis.Complex.Circle
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -23,19 +24,19 @@ theorem discInv_im_pos {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) : 0 < (dis
   rw [cayleyTransformInv_im a hw]
   have h1 : normSq w < 1 := by
     rw [← Complex.sq_norm]; nlinarith [norm_nonneg w]
-  have h2 : 0 < normSq (1 - w) := normSq_pos.2 (one_sub_ne_of_norm_lt hw)
+  have h2 : 0 < normSq (1 - w) := normSq_pos.2 (Complex.one_sub_ne_zero_of_norm_lt_one hw)
   apply div_pos _ h2
   nlinarith
 
 theorem discInv_coneDisc {a ζ : ℂ} (ha : 0 < a.im) (hζ : 0 < ζ.im) :
     discInv a (Geometry.Hyperbolic.coneDisc a ζ) = ζ := by
   have e := Geometry.Hyperbolic.mul_one_sub_coneDisc ha hζ
-  have h1 : 1 - Geometry.Hyperbolic.coneDisc a ζ ≠ 0 := one_sub_ne_of_norm_lt (Geometry.Hyperbolic.norm_coneDisc_lt_one ha hζ)
+  have h1 : 1 - Geometry.Hyperbolic.coneDisc a ζ ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (Geometry.Hyperbolic.norm_coneDisc_lt_one ha hζ)
   rw [discInv, ← e, mul_div_cancel_right₀ _ h1]
 
 theorem hasDerivAt_discInv (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
     HasDerivAt (discInv a) ((a - conj a) / (1 - w) ^ 2) w := by
-  have h1 := one_sub_ne_of_norm_lt hw
+  have h1 := Complex.one_sub_ne_zero_of_norm_lt_one hw
   have hn : HasDerivAt (fun x : ℂ => a - conj a * x) (0 - conj a * 1) w :=
     (hasDerivAt_const w a).sub ((hasDerivAt_id' w).const_mul (conj a))
   have hd : HasDerivAt (fun x : ℂ => 1 - x) (0 - 1) w :=
@@ -248,7 +249,7 @@ theorem hasDerivAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) :
   apply mul_ne_zero
   · exact div_ne_zero (mul_ne_zero hk hd) (pow_ne_zero 2 (σ.add_chartScale_ne hζ))
   · exact div_ne_zero (DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos coreHyp_im_pos)
-      (pow_ne_zero 2 (one_sub_ne_of_norm_lt hw))
+      (pow_ne_zero 2 (Complex.one_sub_ne_zero_of_norm_lt_one hw))
 
 theorem contDiffAt_coreMap {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.coreMap z := by
   have hY := σ.fermiChart_im_pos hz
@@ -264,7 +265,7 @@ theorem contDiffAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) : ContDiffAt ℝ ∞ σ.
   have h1 : ContDiffAt ℂ ∞ (discInv coreHyp) w := by
     unfold discInv
     exact (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)).div
-      (contDiffAt_const.sub contDiffAt_id) (one_sub_ne_of_norm_lt hw)
+      (contDiffAt_const.sub contDiffAt_id) (Complex.one_sub_ne_zero_of_norm_lt_one hw)
   have h2 : ContDiffAt ℂ ∞ σ.chartInv (discInv coreHyp w) := by
     unfold chartInv
     exact ((contDiffAt_const.mul contDiffAt_id).add contDiffAt_const).div

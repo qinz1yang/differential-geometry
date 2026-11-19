@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -22,16 +23,10 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 def circleCurve (v ω₀ : ℂ) (t : ℝ) : ℂ :=
   (v - conj v * (ω₀ * exp ((t : ℂ) * I))) / (1 - ω₀ * exp ((t : ℂ) * I))
 
-theorem one_sub_ne_of_norm_lt {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
-  intro h0
-  have : w = 1 := by linear_combination -h0
-  rw [this] at h
-  simp at h
-
 theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 1) (t : ℝ) :
     Geometry.Hyperbolic.coneDisc v (circleCurve v ω₀ t) = ω₀ * exp ((t : ℂ) * I) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
-  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, Complex.norm_mul_exp_I]; exact hω)
+  have h1 : 1 - w ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (by rw [hwdef, Complex.norm_mul_exp_I]; exact hω)
   have hvv := DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos hv
   have e1 : circleCurve v ω₀ t - v = (v - conj v) * w / (1 - w) := by
     rw [circleCurve, ← hwdef]
@@ -46,7 +41,7 @@ theorem coneDisc_circleCurve {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ 
 
 theorem circleCurve_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     circleCurve v (Geometry.Hyperbolic.coneDisc v z) 0 = z := by
-  have h1 : 1 - Geometry.Hyperbolic.coneDisc v z ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)
+  have h1 : 1 - Geometry.Hyperbolic.coneDisc v z ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)
   have e := Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz
   simp only [circleCurve, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
   rw [div_eq_iff h1]
@@ -56,7 +51,7 @@ theorem circleCurve_im_mul {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) (t : ℝ) :
     (circleCurve v ω₀ t).im * normSq (1 - ω₀ * exp ((t : ℂ) * I)) =
       v.im * (1 - normSq (ω₀ * exp ((t : ℂ) * I))) := by
   set w := ω₀ * exp ((t : ℂ) * I) with hwdef
-  have h1 : 1 - w ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [hwdef, Complex.norm_mul_exp_I]; exact hω)
+  have h1 : 1 - w ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (by rw [hwdef, Complex.norm_mul_exp_I]; exact hω)
   have hn : normSq (1 - w) ≠ 0 := normSq_eq_zero.not.2 h1
   rw [circleCurve, ← hwdef, div_im]
   field_simp
@@ -67,7 +62,7 @@ theorem circleCurve_im_pos {v ω₀ : ℂ} (hv : 0 < v.im) (hω : ‖ω₀‖ < 
     0 < (circleCurve v ω₀ t).im := by
   have h := circleCurve_im_mul (v := v) hω t
   have hn : 0 < normSq (1 - ω₀ * exp ((t : ℂ) * I)) :=
-    normSq_pos.2 (DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [Complex.norm_mul_exp_I]; exact hω))
+    normSq_pos.2 (Complex.one_sub_ne_zero_of_norm_lt_one (by rw [Complex.norm_mul_exp_I]; exact hω))
   have hlt : normSq (ω₀ * exp ((t : ℂ) * I)) < 1 := by
     rw [← Complex.sq_norm, Complex.norm_mul_exp_I]
     nlinarith [norm_nonneg ω₀]
@@ -81,10 +76,10 @@ theorem hasDerivAt_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) :
   have hn := (hr.const_mul (conj v)).const_sub v
   have hd := hr.const_sub 1
   have hne : (fun t : ℝ => 1 - ω₀ * exp ((t : ℂ) * I)) 0 ≠ 0 := by
-    simpa using DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt hω
+    simpa using Complex.one_sub_ne_zero_of_norm_lt_one hω
   have h := hn.div hd hne
   refine h.congr_deriv ?_
-  have h1 : 1 - ω₀ ≠ 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt hω
+  have h1 : 1 - ω₀ ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one hω
   simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
   field_simp
   ring
@@ -94,7 +89,7 @@ theorem continuous_circleCurve {v ω₀ : ℂ} (hω : ‖ω₀‖ < 1) : Continu
     continuous_const.mul (Complex.continuous_exp.comp
       (Complex.continuous_ofReal.mul continuous_const))
   exact (continuous_const.sub (continuous_const.mul hc)).div (continuous_const.sub hc)
-    (fun t => DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt (by rw [Complex.norm_mul_exp_I]; exact hω))
+    (fun t => Complex.one_sub_ne_zero_of_norm_lt_one (by rw [Complex.norm_mul_exp_I]; exact hω))
 
 namespace ConeShape
 
@@ -152,8 +147,8 @@ theorem hasDerivAt_circle_velocity {z : ℂ} (hz : 0 < z.im) :
 theorem bridgeOne_cone_pos {z : ℂ} (hz : z ∈ σ.domOne) :
     0 < coneProfile σ.constK (σ.etaOne z) - ((σ.bridgeOne z).re - -(3 / 2)) := by
   have hK := σ.constK_pos
-  have e1 := sq_add_sq_eq_of_norm (σ.norm_bridgeOne_add hz)
-  have e2 := sq_add_sq_eq_of_norm (σ.norm_bridgeOne hz)
+  have e1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne_add hz)
+  have e2 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz)
   simp only [add_re, add_im, div_ofNat_re, div_ofNat_im] at e1
   have hG := half_lt_coneProfile hK (σ.etaOne_pos hz.1).ne'
   have hG' := coneProfile_lt hK (σ.etaOne z)
@@ -313,12 +308,12 @@ theorem circle_eta_zero_identity (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) 
 theorem bridgeTwo_cone_pos (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo) :
     0 < coneProfile σ.constK (σ.etaOne z) + ((σ.bridgeTwo z).re - -(3 / 2)) := by
   have hK := σ.constK_pos
-  have e1 := sq_add_sq_eq_of_norm (σ.norm_bridgeTwo_add hθ hz)
+  have e1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwo_add hθ hz)
   simp only [add_re, add_im, div_ofNat_re, div_ofNat_im] at e1
   norm_num at e1
   have h2 := σ.norm_bridgeTwo_lt_two hθ hz
   have e2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
-    have := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (u := σ.bridgeTwo z) rfl
     nlinarith [norm_nonneg (σ.bridgeTwo z)]
   have hG := half_lt_coneProfile hK (σ.etaOne_pos hz.1).ne'
   by_contra hc

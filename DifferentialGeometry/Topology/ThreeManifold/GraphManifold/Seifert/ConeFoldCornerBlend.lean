@@ -16,10 +16,6 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem coneDisc_ne_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    Geometry.Hyperbolic.coneDisc v z ≠ 0 :=
-  div_ne_zero (sub_ne_zero.2 hzv) (Geometry.Hyperbolic.sub_conj_ne_zero hv hz)
-
 namespace ConeShape
 
 variable (σ : ConeShape)

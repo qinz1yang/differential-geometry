@@ -37,6 +37,7 @@ import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -287,7 +288,7 @@ theorem discTwo_slit : ∀ z ∈ discTwoR K (radTwo K), 1 + conj K.σ.vertexTwo 
 
 theorem den_ne {v z : ℂ} {r : ℝ} (hv : ‖v‖ ≤ 1) (hr : r ≤ 1 / 2) (hz : ‖discV v z‖ < r)
     (θ : ℝ) : 1 - conj v * (exp (θ * I) * discV v z) ≠ 0 := by
-  refine DifferentialGeometry.Topology.ThreeManifold.Seifert.one_sub_ne_of_norm_lt ?_
+  refine Complex.one_sub_ne_zero_of_norm_lt_one ?_
   rw [norm_mul, norm_mul, Complex.norm_conj, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
   have h := mul_le_of_le_one_left (norm_nonneg (discV v z)) hv
   linarith only [hz, hr, h]

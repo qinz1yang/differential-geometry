@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -99,7 +100,7 @@ theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : �
 theorem coneHeight_gt {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
     v.im < Geometry.Hyperbolic.coneHeight v z := by
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz hzv)
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v z‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz hzv)
   rw [Geometry.Hyperbolic.coneHeight, lt_div_iff₀ (by linarith)]
   nlinarith
 
@@ -195,7 +196,7 @@ theorem cornerCone_eq_bridgeOne (p : ℕ) {a b φa φb : ℝ} (hab : a < b) (hφ
     have := half_le_coneProfile hK (σ.etaOne z); linarith
   have hsq : ((σ.bridgeOne z).re + 3 / 2) ^ 2 + (σ.bridgeOne z).im ^ 2 =
       coneProfile σ.constK (σ.etaOne z) ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeOne_add hz)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne_add hz)
     simpa using this
   have hpos := σ.bridgeOne_cone_pos hz
   rw [sub_neg_eq_add] at hpos
@@ -215,7 +216,7 @@ theorem cornerCone_eq_bridgeTwo (hθ : σ.θ₂ = 0) (p : ℕ) {a b φa φb : �
     have := half_le_coneProfile hK (σ.etaOne z); linarith
   have hsq : ((σ.bridgeTwo z).re + 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 =
       coneProfile σ.constK (σ.etaOne z) ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeTwo_add hθ hz)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwo_add hθ hz)
     simpa using this
   have hpos := σ.bridgeTwo_cone_pos hθ hz
   rw [sub_neg_eq_add] at hpos
@@ -334,7 +335,7 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
   simp only [ofReal_zero, zero_mul, add_zero] at hρN0
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz1.1
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz1.1
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ := norm_pos_iff.2 (coneDisc_ne_zero hv hz1.1 hzv)
+  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz1.1 hzv)
   have hbracket : 2 * ((z - σ.vertexOne).re * Wv.re + (z - σ.vertexOne).im * Wv.im) *
       normSq (z - conj σ.vertexOne) - normSq (z - σ.vertexOne) *
         (2 * ((z - conj σ.vertexOne).re * Wv.re + (z - conj σ.vertexOne).im * Wv.im)) =
@@ -400,10 +401,10 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
   set G := coneProfile σ.constK (σ.etaOne z)
   have hG : 0 < G := by have := half_le_coneProfile hK (σ.etaOne z); linarith only [this]
   have h1 : ((σ.bridgeOne z).re + 3 / 2) ^ 2 + (σ.bridgeOne z).im ^ 2 = G ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeOne_add hz1)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne_add hz1)
     simpa using this
   have h2 : ((σ.bridgeTwo z).re + 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 = G ^ 2 := by
-    have := sq_add_sq_eq_of_norm (σ.norm_bridgeTwo_add hθ hz2)
+    have := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeTwo_add hθ hz2)
     simpa using this
   have hp1 := σ.bridgeOne_cone_pos hz1
   rw [sub_neg_eq_add] at hp1
@@ -435,9 +436,9 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
   have hc1 := negHalfArg_cos hG hp1 h1
   have hc2 := halfArg_cos hG hp2 h2
   have hR : (σ.bridgeOne z).re < (σ.bridgeTwo z).re := by
-    have n1 := sq_add_sq_eq_of_norm (σ.norm_bridgeOne hz1)
+    have n1 := Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz1)
     have n2 : (σ.bridgeTwo z).re ^ 2 + (σ.bridgeTwo z).im ^ 2 < 4 := by
-      have hs := sq_add_sq_eq_of_norm (u := σ.bridgeTwo z) rfl
+      have hs := Complex.re_sq_add_im_sq_eq_of_norm_eq (u := σ.bridgeTwo z) rfl
       have hn := σ.norm_bridgeTwo_lt_two hθ hz2
       have hp := mul_nonneg (norm_nonneg (σ.bridgeTwo z)) (sub_nonneg.mpr hn.le)
       nlinarith only [hs, hn, hp]

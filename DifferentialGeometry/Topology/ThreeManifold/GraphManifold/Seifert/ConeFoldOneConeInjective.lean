@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -34,38 +35,12 @@ theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ
   rw [hn0] at hre
   simpa using hre
 
-theorem eq_zero_of_strictAntiOn {g : ℝ → ℝ} {t : ℝ}
-    (h : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D < 0, HasDerivAt g D s) (he : g 0 = g t) : t = 0 := by
-  have hm := Analysis.Calculus.strictAntiOn_Icc_of_exists_hasDerivAt_neg h
-  have h0 : (0 : ℝ) ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
-  have ht : t ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
-  exact (hm.injOn h0 ht he).symm
-
 theorem hasDerivAt_of_shift {g : ℝ → ℝ} {D s : ℝ} (h : HasDerivAt (fun u => g (s + u)) D 0) :
     HasDerivAt g D s := by
   have h' :=
     (show HasDerivAt (fun u => g (s + u)) D (s - s) by rw [sub_self]; exact h).comp_sub_const s s
   refine h'.congr_of_eventuallyEq (Eventually.of_forall fun v => ?_)
   simp
-
-theorem mem_Icc_minmax {a b s : ℝ} (hs : s ∈ Icc (min 0 (b - a)) (max 0 (b - a))) :
-    min a b ≤ a + s ∧ a + s ≤ max a b := by
-  obtain ⟨h1, h2⟩ := hs
-  constructor
-  · rcases le_total a b with h | h
-    · rw [min_eq_left h]
-      rw [min_eq_left (by linarith : (0 : ℝ) ≤ b - a)] at h1
-      linarith
-    · rw [min_eq_right h]
-      rw [min_eq_right (by linarith : b - a ≤ 0)] at h1
-      linarith
-  · rcases le_total a b with h | h
-    · rw [max_eq_right h]
-      rw [max_eq_right (by linarith : (0 : ℝ) ≤ b - a)] at h2
-      linarith
-    · rw [max_eq_left h]
-      rw [max_eq_left (by linarith : b - a ≤ 0)] at h2
-      linarith
 
 theorem horoCurve_add {z : ℂ} (hz : 0 < z.im) (s u : ℝ) :
     horoCurve (horoCurve z s) u = horoCurve z (s + u) := by
@@ -140,7 +115,7 @@ theorem coneDisc_injOn {v z z' : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hz' : 0 <
   have e := Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz
   have e' := Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz'
   rw [h] at e
-  have h1 : 1 - Geometry.Hyperbolic.coneDisc v z' ≠ 0 := one_sub_ne_of_norm_lt (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz')
+  have h1 : 1 - Geometry.Hyperbolic.coneDisc v z' ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz')
   exact mul_right_cancel₀ h1 (e.trans e'.symm)
 
 theorem strictMonoOn_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K : ℝ} (hab : a < b) (hy₁ : 0 < y₁)
@@ -290,7 +265,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
       HasDerivAt (fun u => σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB
         (circleCurve σ.vertexOne w₁ u)) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := circleCurve σ.vertexOne w₁ s with hwdef
     have hwim : 0 < w.im := circleCurve_im_pos hv hr1 s
     have hwd : σ.discOne w = (r : ℂ) * exp (((φ + s : ℝ) : ℂ) * I) := by
@@ -311,7 +286,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
     simp only [circleCurve_add]
   have hc0 : circleCurve σ.vertexOne w₁ 0 = z := circleCurve_zero hv hz.1
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictAntiOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_neg hder ?_
     rw [← hz't, hc0]
     exact hAA
   rw [hz't, ht0, hc0]
@@ -494,7 +469,7 @@ theorem cornerInfW_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tr
   have hder : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧
       HasDerivAt (fun u : ℝ => σ.angleInfW σ.blendWeight (z + (u : ℂ))) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := z + (s : ℂ) with hwdef
     have hwim : w.im = z.im := by simp [hwdef]
     have hwre : w.re = z.re + s := by simp [hwdef]
@@ -620,7 +595,7 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   have hder : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D < 0,
       HasDerivAt (fun u => σ.angleHole σ.foldA₀ σ.foldB₀ (horoCurve z u)) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := horoCurve z s with hwdef
     have hwim : 0 < w.im := horoCurve_im_pos hz.1 s
     have hwX : horoX w = horoX z + s := horoX_horoCurve hz.1 s
@@ -639,7 +614,7 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef, horoCurve_add hz.1]
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictAntiOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_neg hder ?_
     simp only [horoCurve_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, horoCurve_zero]
