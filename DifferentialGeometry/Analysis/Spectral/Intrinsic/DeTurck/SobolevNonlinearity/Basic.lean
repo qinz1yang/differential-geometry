@@ -68,6 +68,16 @@ omit [BoundarylessManifold I M] in
   rfl
 
 omit [BoundarylessManifold I M] in
+theorem deTurckSmoothN_eq_smoothCcToTensorHs (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
+    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
+    (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
+    deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
+      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) := by
+  ext i
+  rfl
+
+omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_denseRange (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) :
     DenseRange (smoothCcToTensorHs (I := I) (M := M) g₀ σ) := by
   classical

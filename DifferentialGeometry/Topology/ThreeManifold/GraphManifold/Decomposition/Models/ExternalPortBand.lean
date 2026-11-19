@@ -110,7 +110,7 @@ theorem bandFn_regular (p : PlaneLift.{0} × Circle) (hp : bandFn B p = 0) :
   exact bandProfile_regular B hp
 
 def bandAtlas : SmoothBoundaryAtlas (𝓘(ℝ, ℂ).prod (𝓡 1)) 3 (bandSet B) :=
-  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) finrank_planeCircleModel
+  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) EuclideanSpace.finrank_complex_prod_euclideanOne
     (contMDiff_bandFn B) 0 (bandFn_regular B)
 
 def BandPiece : Type := bandSet B
@@ -389,7 +389,7 @@ variable {B} in
 theorem bandPiece_isBoundaryPoint_iff {p : BandPiece B} :
     (𝓡∂ 3).IsBoundaryPoint p ↔ ‖p.val.1.down‖ = B.r0 ∨ ‖p.val.1.down‖ = B.r1 := by
   erw [SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2)
-    finrank_planeCircleModel (contMDiff_bandFn B) 0 (bandFn_regular B)]
+    EuclideanSpace.finrank_complex_prod_euclideanOne (contMDiff_bandFn B) 0 (bandFn_regular B)]
   exact bandProfile_eq_zero_iff
 
 def bandEndRadius (b : Bool) : ℝ := if b then B.r1 else B.r0

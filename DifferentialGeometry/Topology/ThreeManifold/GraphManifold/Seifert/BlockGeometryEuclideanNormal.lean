@@ -3095,7 +3095,7 @@ theorem normalOuterProduct_isInteriorPoint_iff
     (𝓡∂ 3).IsInteriorPoint x ↔
       ElementaryPresentation.outerCappingFunction x.val.1.down < 0 :=
   SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff PlaneCircleModel (n := 2)
-    finrank_planeCircleModel ElementaryPresentation.outerCappingProductFunction_smooth 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne ElementaryPresentation.outerCappingProductFunction_smooth 0
     ElementaryPresentation.outerCappingProductFunction_regular x
 
 theorem normalOuterHostAtlas_target_iff (q : ℤ)

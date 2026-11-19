@@ -51,6 +51,10 @@ theorem finrank_complex_prod_euclideanOne_eq_euclideanThree :
   rw [Module.finrank_prod, Complex.finrank_real_complex, finrank_euclideanSpace_fin,
     finrank_euclideanSpace_fin]
 
+theorem finrank_complex_prod_euclideanOne :
+    Module.finrank ℝ (ℂ × EuclideanSpace ℝ (Fin 1)) = 2 + 1 := by
+  rw [Module.finrank_prod, Complex.finrank_real_complex, finrank_euclideanSpace_fin]
+
 theorem finrank_euclideanOne_prod_euclideanOne_prod_real :
     Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) = 2 + 1 := by
   rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]

@@ -603,7 +603,7 @@ theorem isLocalDiffeomorph_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU :
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
     (coreQuotientMap (Geometry.Hyperbolic.conj_eq_of_mem_wall hwall)) (contMDiff_coreQuotientMap hU hΔU hF hwall)
     (injective_mfderiv_coreQuotientMap hU hΔU hF hwall hdet)
-    (by rw [finrank_euclideanSpace_fin, finrank_planeCircleModel])
+    (by rw [finrank_euclideanSpace_fin, EuclideanSpace.finrank_complex_prod_euclideanOne])
 
 theorem pantsQuotientDiffeo_of_core {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)

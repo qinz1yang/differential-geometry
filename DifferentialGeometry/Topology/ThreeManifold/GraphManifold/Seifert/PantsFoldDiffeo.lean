@@ -372,7 +372,7 @@ theorem isLocalDiffeomorph_pantsQuotientMap (hJ : PantsFoldJacobianBound) :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ pantsQuotientMap :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv pantsQuotientMap
     contMDiff_pantsQuotientMap (injective_mfderiv_pantsQuotientMap hJ)
-    (by rw [finrank_euclideanSpace_fin, finrank_planeCircleModel])
+    (by rw [finrank_euclideanSpace_fin, EuclideanSpace.finrank_complex_prod_euclideanOne])
 
 theorem pantsQuotientDiffeo_of_fold (hJ : PantsFoldJacobianBound) (hI : PantsFoldImageBound)
     (hB : PantsFoldCoreBijective) : PantsQuotientDiffeo := by

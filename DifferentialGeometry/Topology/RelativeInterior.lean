@@ -23,6 +23,14 @@ theorem relInterior_subset {X : Type*} [TopologicalSpace X] (A S : Set X) :
   have hxS : x ∈ (Subtype.val : A → X) ⁻¹' S := interior_subset hx
   exact ⟨x.2, hxS⟩
 
+theorem interior_subset_relInterior {X : Type*} [TopologicalSpace X] {A S : Set X}
+    (h : S ⊆ A) : interior S ⊆ relInterior A S := by
+  intro x hx
+  refine ⟨⟨x, h (interior_subset hx)⟩, ?_, rfl⟩
+  exact mem_interior.2 ⟨Subtype.val ⁻¹' interior S,
+    fun y (hy : (y : X) ∈ interior S) => interior_subset (s := S) hy,
+    isOpen_interior.preimage continuous_subtype_val, hx⟩
+
 theorem relInterior_image_diffeomorph {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] [NormedAddCommGroup EN'] [NormedSpace ℝ EN']
     [TopologicalSpace HN'] {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'}

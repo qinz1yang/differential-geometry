@@ -166,7 +166,7 @@ theorem isLocalDiffeomorphAt_of_plane {G : ModelCoordinates → ℂ × Circle}
   have hrank : Module.finrank ℝ ModelCoordinates =
       Module.finrank ℝ (ℂ × EuclideanSpace ℝ (Fin 1)) := by
     rw [finrank_euclideanSpace_fin]
-    exact finrank_planeCircleModel.symm
+    exact EuclideanSpace.finrank_complex_prod_euclideanOne.symm
   let A : ModelCoordinates ≃L[ℝ] (ℂ × EuclideanSpace ℝ (Fin 1)) :=
     (LinearMap.linearEquivOfInjective (D : ModelCoordinates →ₗ[ℝ] ℂ × EuclideanSpace ℝ (Fin 1))
       hinjG hrank).toContinuousLinearEquiv

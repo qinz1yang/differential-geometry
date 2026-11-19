@@ -24,14 +24,6 @@ theorem relInt_subset_right {X : Type*} [TopologicalSpace X] {A S : Set X} : Top
   rintro _ ⟨x, hx, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' S) hx
 
-theorem interior_subset_relInt {X : Type*} [TopologicalSpace X] {A S : Set X}
-    (h : S ⊆ A) : interior S ⊆ Topology.relInterior A S := by
-  intro x hx
-  refine ⟨⟨x, h (interior_subset hx)⟩, ?_, rfl⟩
-  exact mem_interior.2 ⟨Subtype.val ⁻¹' interior S,
-    fun y (hy : (y : X) ∈ interior S) => interior_subset (s := S) hy,
-    isOpen_interior.preimage continuous_subtype_val, hx⟩
-
 namespace SlimCutPieces
 
 variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (S : SlimCutPieces A D)
@@ -106,14 +98,14 @@ theorem disjoint_cusp_interior (b : Fin n) {Y : Set W.Carrier}
 theorem disjoint_slim_interior (j : Fin H.rows.slimPieces.count) {Y : Set W.Carrier}
     (hY : Y ⊆ D.M₂) : Disjoint (interior (range (H.rows.slimPieces.piece j).map)) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => (hY hxY).2 ?_
-  exact interior_subset_relInt H.cover.slimSet_subset_M₁
+  exact interior_subset_relInterior H.cover.slimSet_subset_M₁
     (interior_mono (slimRange_subset_slimSet H j) hx)
 
 theorem disjoint_edge_interior {Y : Set W.Carrier} (hY : Y ⊆ D.M₃) :
     Disjoint (interior H.rows.edge.edgePiece) Y := by
   refine Set.disjoint_left.2 fun x hx hxY => (hY hxY).2 ?_
   rw [H.rows.edgePiece_eq] at hx
-  exact interior_subset_relInt H.cover.edgeSet_subset_M₂ hx
+  exact interior_subset_relInterior H.cover.edgeSet_subset_M₂ hx
 
 end Pieces
 

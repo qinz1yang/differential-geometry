@@ -219,7 +219,7 @@ theorem deTurckRemainderOnLowerState_affine_background
             (deTurckSmoothRemainder (I := I) g gB
               (ccTensor02Symm (I := I) (M := M) g S) hδ
               (hreal _ (symm_h2_of_state (I := I) (M := M) g S hball))) := by
-      exact smoothN_eq_embed (I := I) (M := M) g gB 1
+      exact DifferentialGeometry.Analysis.Spectral.deTurckSmoothN_eq_smoothCcToTensorHs (I := I) (M := M) g gB 1
         (ccTensor02Symm (I := I) (M := M) g S) hδ
         (hreal _ (symm_h2_of_state (I := I) (M := M) g S hball))
     have hLHS : tensorHsCongr (I := I) (M := M) g 0 2

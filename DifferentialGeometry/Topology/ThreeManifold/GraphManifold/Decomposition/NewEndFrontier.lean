@@ -115,7 +115,7 @@ theorem slim (R : CutRows A D) (cov : CutCoverFacts A D)
     have hclosed : IsClosed D.slimSet := isClosed_slimSet R
     have hfr : x ∈ frontier D.slimSet := by
       refine ⟨subset_closure hxS, fun hint => ?_⟩
-      exact hxM.2 (interior_subset_relInt cov.slimSet_subset_M₁ hint)
+      exact hxM.2 (interior_subset_relInterior cov.slimSet_subset_M₁ hint)
     obtain ⟨e, he⟩ := mem_iUnion.1 (frontier_slimSet_subset_ends R hfr)
     have hk : R.slimPieces.endKind e = none := by
       rcases hk : R.slimPieces.endKind e with _ | F
@@ -175,7 +175,7 @@ theorem frontier_M₂ (R : CutRows A D) (cov : CutCoverFacts A D)
         exact ⟨interior_subset hy1, fun hr => hy2 (relInt_subset_right hr)⟩
       have hfrS : x ∈ frontier D.slimSet := by
         refine ⟨subset_closure hxS, fun hint => ?_⟩
-        exact hxM.2 (interior_subset_relInt cov.slimSet_subset_M₁ hint)
+        exact hxM.2 (interior_subset_relInterior cov.slimSet_subset_M₁ hint)
       obtain ⟨e, he⟩ := mem_iUnion.1 (frontier_slimSet_subset_ends R hfrS)
       have hk : R.slimPieces.endKind e = none := by
         rcases hk : R.slimPieces.endKind e with _ | F

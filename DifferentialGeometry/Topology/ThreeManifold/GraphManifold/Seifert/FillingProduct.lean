@@ -1982,7 +1982,7 @@ theorem outerCappingProductFunction_regular (p : PlaneLift.{u} × Circle)
 def outerCappingProductAtlas : SmoothBoundaryAtlas
     (𝓘(ℝ, ℂ).prod (𝓡 1)) 3 outerCappingProductSet.{u} :=
   SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2)
-    finrank_planeCircleModel outerCappingProductFunction_smooth 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne outerCappingProductFunction_smooth 0
       outerCappingProductFunction_regular
 
 instance : ChartedSpace (EuclideanHalfSpace 3) outerCappingProductSet.{u} :=

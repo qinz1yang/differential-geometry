@@ -471,7 +471,7 @@ theorem solidFunction_regular (x : PlaneLift.{u} × Circle) (hx : sqDist 0 3 x.1
   exact fderiv_sqDist_ne_zero (by norm_num) hx
 
 def solidAtlas : SmoothBoundaryAtlas (𝓘(ℝ, ℂ).prod (𝓡 1)) 3 solidSet.{u} :=
-  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) finrank_planeCircleModel
+  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) EuclideanSpace.finrank_complex_prod_euclideanOne
     contMDiff_solidFunction.{u} 0 solidFunction_regular
 
 instance : ChartedSpace (EuclideanHalfSpace 3) solidSet.{u} := solidAtlas.toChartedSpace
@@ -481,13 +481,13 @@ instance : IsManifold (𝓡∂ 3) ∞ solidSet.{u} := solidAtlas.isManifold
 theorem solidSet_isBoundaryPoint_iff (x : solidSet.{u}) :
     (𝓡∂ 3).IsBoundaryPoint x ↔ ‖x.val.1.down‖ = 3 :=
   (SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2)
-    finrank_planeCircleModel contMDiff_solidFunction 0 solidFunction_regular x).trans (by
+    EuclideanSpace.finrank_complex_prod_euclideanOne contMDiff_solidFunction 0 solidFunction_regular x).trans (by
       rw [sqDist_eq_zero_iff 0 (by norm_num), sub_zero])
 
 theorem solidSet_isInteriorPoint_iff (x : solidSet.{u}) :
     (𝓡∂ 3).IsInteriorPoint x ↔ ‖x.val.1.down‖ < 3 :=
   (SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2)
-    finrank_planeCircleModel contMDiff_solidFunction 0 solidFunction_regular x).trans (by
+    EuclideanSpace.finrank_complex_prod_euclideanOne contMDiff_solidFunction 0 solidFunction_regular x).trans (by
       rw [sqDist_neg_iff 0 (by norm_num), sub_zero])
 
 theorem solidSet_eq_prod : solidSet.{u} = discSet ×ˢ univ := by

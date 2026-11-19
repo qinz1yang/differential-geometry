@@ -1427,7 +1427,7 @@ def cutModelPiece (k : ℕ) : Set (PlaneLift.{u} × Circle) := {p | cutModelFunc
 
 def cutModelPieceAtlas (k : ℕ) :
     SmoothBoundaryAtlas (𝓘(ℝ, ℂ).prod (𝓡 1)) 3 (cutModelPiece.{u} k) :=
-  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) finrank_planeCircleModel
+  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) EuclideanSpace.finrank_complex_prod_euclideanOne
     (contMDiff_cutModelPieceFunction.{u} k) 0 (cutModelPieceFunction_regular k)
 
 instance (k : ℕ) : ChartedSpace (EuclideanHalfSpace 3) (cutModelPiece.{u} k) :=

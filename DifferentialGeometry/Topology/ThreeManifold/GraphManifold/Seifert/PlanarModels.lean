@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.Norm
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Real.NonnegSquare
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
@@ -922,12 +923,8 @@ theorem productFunction_regular (k : ℕ) (p : PlaneLift.{u} × Circle)
   rw [mfderiv_eq_fderiv]
   exact planarFunction_regular k hp
 
-theorem finrank_planeCircleModel :
-    Module.finrank ℝ (ℂ × EuclideanSpace ℝ (Fin 1)) = 2 + 1 := by
-  rw [Module.finrank_prod, Complex.finrank_real_complex, finrank_euclideanSpace_fin]
-
 def productAtlas (k : ℕ) : SmoothBoundaryAtlas (𝓘(ℝ, ℂ).prod (𝓡 1)) 3 (productSet.{u} k) :=
-  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) finrank_planeCircleModel
+  SmoothBoundaryAtlas.regularSublevel (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2) EuclideanSpace.finrank_complex_prod_euclideanOne
     (contMDiff_productFunction.{u} k) 0 (productFunction_regular k)
 
 instance (k : ℕ) : ChartedSpace (EuclideanHalfSpace 3) (productSet.{u} k) :=
@@ -938,7 +935,7 @@ instance (k : ℕ) : IsManifold (𝓡∂ 3) ∞ (productSet.{u} k) := (productAt
 theorem productSet_isBoundaryPoint_iff (k : ℕ) (x : productSet.{u} k) :
     (𝓡∂ 3).IsBoundaryPoint x ↔ planarFunction k x.val.1.down = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2)
-    finrank_planeCircleModel (contMDiff_productFunction k) 0 (productFunction_regular k) x
+    EuclideanSpace.finrank_complex_prod_euclideanOne (contMDiff_productFunction k) 0 (productFunction_regular k) x
 
 theorem productSet_eq_prod (k : ℕ) : productSet.{u} k = planarSet k ×ˢ univ := by
   ext p

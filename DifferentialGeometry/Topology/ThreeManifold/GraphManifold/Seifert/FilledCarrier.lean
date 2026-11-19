@@ -486,7 +486,7 @@ theorem contMDiff_filledFunction_conePoint : ContMDiff PlaneCircleModel 𝓘(ℝ
   contDiff_filledFunction.contMDiff.comp c.contMDiff_conePoint
 
 def filledAtlas : SmoothBoundaryAtlas PlaneCircleModel 3 c.filledSet.{u} :=
-  SmoothBoundaryAtlas.regularSublevel PlaneCircleModel (n := 2) finrank_planeCircleModel
+  SmoothBoundaryAtlas.regularSublevel PlaneCircleModel (n := 2) EuclideanSpace.finrank_complex_prod_euclideanOne
     c.contMDiff_filledFunction_conePoint.{u} 0 c.filledFunction_conePoint_regular
 
 instance : ChartedSpace (EuclideanHalfSpace 3) c.filledSet.{u} := c.filledAtlas.toChartedSpace
@@ -496,13 +496,13 @@ instance : IsManifold (𝓡∂ 3) ∞ c.filledSet.{u} := c.filledAtlas.isManifol
 theorem filledSet_isBoundaryPoint_iff (y : c.filledSet.{u}) :
     (𝓡∂ 3).IsBoundaryPoint y ↔ filledFunction (c.conePoint y.val) = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff PlaneCircleModel (n := 2)
-    finrank_planeCircleModel c.contMDiff_filledFunction_conePoint 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne c.contMDiff_filledFunction_conePoint 0
     c.filledFunction_conePoint_regular y
 
 theorem filledSet_isInteriorPoint_iff (y : c.filledSet.{u}) :
     (𝓡∂ 3).IsInteriorPoint y ↔ filledFunction (c.conePoint y.val) < 0 :=
   SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff PlaneCircleModel (n := 2)
-    finrank_planeCircleModel c.contMDiff_filledFunction_conePoint 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne c.contMDiff_filledFunction_conePoint 0
     c.filledFunction_conePoint_regular y
 
 theorem norm_le_of_mem_filledSet {x : PlaneLift.{u} × Circle} (hx : x ∈ c.filledSet) :

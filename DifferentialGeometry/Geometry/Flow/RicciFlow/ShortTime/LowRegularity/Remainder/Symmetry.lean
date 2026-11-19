@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.SymmetryPreservation
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Symmetry
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 
 @[expose] public section
@@ -48,16 +49,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [BoundarylessManifold I M] in
-theorem smoothN_eq_embed (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) := by
-  ext i
-  rfl
-
 theorem symmHs_smoothN (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (hσ : (0 : ℝ) ≤ (a : ℝ)) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -65,7 +56,7 @@ theorem symmHs_smoothN (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     symmHs (I := I) (M := M) g₀ hσ
         (deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ) =
       deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ := by
-  rw [smoothN_eq_embed (I := I) (M := M) g₀ g_bg a T hδ_lt hδ]
+  rw [deTurckSmoothN_eq_smoothCcToTensorHs (I := I) (M := M) g₀ g_bg a T hδ_lt hδ]
   have hrem := ccTensor02Symm_deTurckSmoothRemainder_of_ccTensor02Symm
     (I := I) (M := M) g₀ g_bg T hδ_lt (by simpa only [hT] using hδ)
   simp only [hT] at hrem

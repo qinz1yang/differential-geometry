@@ -456,7 +456,7 @@ theorem mfderiv_pantsSection_bijective {y : PlaneLift.{u} × Circle} (hy : pants
       Module.finrank ℝ (TangentSpace (𝓡 3) (lensUp.{u} (pantsSection y))) := by
     change Module.finrank ℝ (ℂ × EuclideanSpace ℝ (Fin 1)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))
-    rw [finrank_planeCircleModel, finrank_euclideanSpace_fin]
+    rw [EuclideanSpace.finrank_complex_prod_euclideanOne, finrank_euclideanSpace_fin]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
     (f := (mfderiv PlaneCircleModel (𝓡 3) (fun y => lensUp.{u} (pantsSection y)) y :
       TangentSpace PlaneCircleModel y →ₗ[ℝ] TangentSpace (𝓡 3) _))).mp hinj
