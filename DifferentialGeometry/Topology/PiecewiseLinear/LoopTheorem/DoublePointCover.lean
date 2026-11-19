@@ -7,7 +7,6 @@ module
 
 public import DifferentialGeometry.Topology.Covering.TwoSheetComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover.Defs
 
 @[expose] public section
 
@@ -78,7 +77,12 @@ theorem mem_nhdsWithin_of_mem_nhdsWithin_of_mem_nhdsWithin
 
 theorem isLocalHomeomorph_doublePointProjection
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y} {P : Set X}
-    (h : ∀ y ∈ doublePointSet f P, HasDoublePointSheetsAt f P y) :
+    (h : ∀ y ∈ doublePointSet f P,
+      ∃ (a b : X) (A B : Set X),
+        a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧ A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧
+          A ∈ nhdsWithin a P ∧ B ∈ nhdsWithin b P ∧ IsEmbedding (A.domRestrict f) ∧
+            IsEmbedding (B.domRestrict f) ∧
+              ∀ᶠ z in nhds y, P ∩ f ⁻¹' {z} ⊆ A ∪ B) :
     IsLocalHomeomorph (doublePointProjection f P) := by
   apply isLocalHomeomorph_of_isEmbedding_image_mem_nhds
   intro x
@@ -183,14 +187,18 @@ theorem isLocalHomeomorph_doublePointProjection
     rw [hpimage]
     exact preimage_coe_mem_nhds_subtype.mpr himage₂
 
-theorem doublePointSheetsAt_of_hasPLDoubleCrossingAt_chart
+theorem exists_doublePointSheets_of_hasPLDoubleCrossingAt_chart
     {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     [TopologicalSpace M] {f : E → M} {P : Set E} {y : M}
     (hf : ContinuousOn f P) (e : OpenPartialHomeomorph M F) (hy : y ∈ e.source)
     (hcross : HasPLDoubleCrossingAt (e ∘ f) (P ∩ f ⁻¹' e.source) (e y)) :
-    HasDoublePointSheetsAt f P y := by
+    ∃ (a b : E) (A B : Set E),
+      a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧ A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧
+        A ∈ nhdsWithin a P ∧ B ∈ nhdsWithin b P ∧ IsEmbedding (A.domRestrict f) ∧
+          IsEmbedding (B.domRestrict f) ∧
+            ∀ᶠ z in nhds y, P ∩ f ⁻¹' {z} ⊆ A ∪ B := by
   obtain ⟨a, b, A, B, ha, hb, hfa, hfb, hAP, hBP, hAB, hAnhds, hBnhds,
     hApl, hBpl, _, hcover⟩ := hcross
   have hfaSource : f a ∈ e.source := (hAP ha).2
@@ -253,7 +261,7 @@ theorem doublePointSheetsAt_of_hasPLDoubleCrossingAt_chart
   exact ⟨a, b, A, B, ha, hb, hfay, hfby, hAP', hBP', hAB,
     hAnhds', hBnhds', hAemb, hBemb, hcover'⟩
 
-theorem doublePointSheetsAt_of_hasPLBoundaryDoubleCrossingAt_chart
+theorem exists_doublePointSheets_of_hasPLBoundaryDoubleCrossingAt_chart
     {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
@@ -262,7 +270,11 @@ theorem doublePointSheetsAt_of_hasPLBoundaryDoubleCrossingAt_chart
     {N : Set F}
     (hcross : HasPLBoundaryDoubleCrossingAt (e ∘ f)
       (P ∩ f ⁻¹' e.source) N (e y)) :
-    HasDoublePointSheetsAt f P y := by
+    ∃ (a b : E) (A B : Set E),
+      a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧ A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧
+        A ∈ nhdsWithin a P ∧ B ∈ nhdsWithin b P ∧ IsEmbedding (A.domRestrict f) ∧
+          IsEmbedding (B.domRestrict f) ∧
+            ∀ᶠ z in nhds y, P ∩ f ⁻¹' {z} ⊆ A ∪ B := by
   obtain ⟨a, b, A, B, ha, hb, hfa, hfb, hAP, hBP, hAB, hAnhds, hBnhds,
     hApl, hBpl, -, hcover⟩ := hcross
   have hfaSource : f a ∈ e.source := (hAP ha).2
@@ -338,9 +350,9 @@ theorem doublePointProjection_isLocalHomeomorph
   intro y hy
   obtain ⟨e, _, hye, hcross⟩ := hD.crossing y hy
   rcases hcross with ⟨-, N, hcross⟩ | ⟨-, hcross⟩
-  · exact doublePointSheetsAt_of_hasPLBoundaryDoubleCrossingAt_chart
+  · exact exists_doublePointSheets_of_hasPLBoundaryDoubleCrossingAt_chart
       D.continuousOn e hye hcross
-  · exact doublePointSheetsAt_of_hasPLDoubleCrossingAt_chart D.continuousOn e hye hcross
+  · exact exists_doublePointSheets_of_hasPLDoubleCrossingAt_chart D.continuousOn e hye hcross
 
 theorem doublePointPreimage_isCompact [T2Space M]
     (hD : NormalSingularCellData D BdM B) :

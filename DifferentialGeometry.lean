@@ -27471,7 +27471,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCoverProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskOfDoubleCell
