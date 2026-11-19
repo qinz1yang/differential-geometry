@@ -12922,8 +12922,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Bou
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainCircleStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainCutChoice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainEdgeStage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainEmbeddedBases
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainKernelEquality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsFromExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsFromRemainingExits
@@ -12931,7 +12929,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSectionBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSlimArcs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSlimBundleRow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSubmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseFromResidualExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseGraphOrGeometric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
@@ -12955,7 +12952,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsSequenceRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedSequenceDecompositionCertificate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedStaticThresholdsOfRows
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedThresholdRowsScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.DoubleCuspBoundaryCollapseSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeDiskCollar
@@ -12978,12 +12974,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Fin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.CompactFactorRowApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.DiskBand
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.DiskBandClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreSmoothDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeDiskModelChange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SlimModelEmbeddingThresholdApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceCarrierApplications
@@ -13138,7 +13132,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Loc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.StaticInterfaceNonneg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.StaticInterfaceNonnegApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedFamilyRealization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedThresholdValidityWithChartBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.RegisterWithStageRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.RegisterWithStageRowAndCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitEndFibreConstancy
@@ -13153,7 +13146,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopSlimCentre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopSlimPieces
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopStageSlim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowAndCutCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
@@ -13173,12 +13165,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterGram
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbCw
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterRawDelta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterRows
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterRowsStrategy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterStaged
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterVolumeExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterWholeSupportCountInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctiveApplications
@@ -13713,20 +13702,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.Ci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ClosedCollapseDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.DihedralCircleSlimModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeCollarCircle
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeItemRowSourceExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeRowSourceExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeSection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.FirstComparisonCount
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.InnerSectionsApplications
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.MarkerChartBoundsExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.MarkerChartRowExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundleBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimPieceFibres
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainEdgeBaseExactApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimEndFace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimEndFaceInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRowInstance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
