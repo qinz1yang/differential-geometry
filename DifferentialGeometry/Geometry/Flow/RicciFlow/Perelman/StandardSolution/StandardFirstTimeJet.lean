@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Eq
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedInitialRicciEquation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
+public import DifferentialGeometry.Geometry.Metric.Family.EndpointDerivative
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -231,7 +232,7 @@ theorem standard_closed_source_first_time_jet_converges
         (-2 * ricciTensor (co.gInf t) q v w) (Ici 0) t := by
     rcases eq_or_lt_of_le ht.1 with heq | hpos
     · subst t
-      exact metric_right_derivative_of_closed_gram hτ co.gInf hgram hpde q v w
+      exact hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
     · exact (hpde t ⟨hpos, ht.2.trans_lt hθτ⟩ q v w).hasDerivWithinAt
   intro ε hε
   obtain ⟨k₀, hk₀⟩ := standard_closed_source_ricci_converges Φ hsrc htgt hinit bf co q v w

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Family.Regularity
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapMetricLimit
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
   intro t ht x v w
   by_cases ht0 : t = 0
   · subst t
-    exact metric_right_derivative_of_interior hτ g hg hRic hRF x v w
+    exact hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo hτ g hg hRic hRF x v w
   · exact (hRF t ⟨lt_of_le_of_ne ht.1 (Ne.symm ht0), ht.2⟩ x v w).hasDerivWithinAt
 
 theorem exists_uniform_partial_standard_solution :

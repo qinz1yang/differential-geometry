@@ -634,7 +634,7 @@ theorem coordCommAt
       simpa [SolutionOn.family, SolutionFamily.connection, SolutionFamily.rm13,
         SolutionFamily.rm04, metricCov] using h
     have hPair :=
-      rm04PairSymm_regular (I := I) S S.base.rm13 S.base.rm04
+      SolutionOn.rm04_pair_symm_regular (I := I) S S.base.rm13 S.base.rm04
         hRm13 hLower
     have hOutput :=
       SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04

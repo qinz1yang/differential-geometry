@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ForwardTimeDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedLimitRicciLipschitz
+public import DifferentialGeometry.Geometry.Metric.Family.EndpointDerivative
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
 import all Mathlib.Algebra.Group.Basic
@@ -222,7 +223,7 @@ theorem standard_closed_source_first_time_jet_converges_on_compacts
   have hgd (r : ℝ) (hr : r ∈ Ico 0 τ) : HasDerivWithinAt g (g' r) (Ici 0) r := by
     rcases eq_or_lt_of_le hr.1 with heq | hpos
     · subst r
-      exact metric_right_derivative_of_closed_gram hτ co.gInf hgram hpde q v w
+      exact hasDerivWithinAt_metric_inner_right_of_chartGram_of_hasDerivAt_Ioo hτ co.gInf hgram hpde q v w
     · exact (hpde r ⟨hpos, hr.2⟩ q v w).hasDerivWithinAt
   have hsv : Real.sqrt (P.metric.inner q v v) ≤ 1 := by
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hv

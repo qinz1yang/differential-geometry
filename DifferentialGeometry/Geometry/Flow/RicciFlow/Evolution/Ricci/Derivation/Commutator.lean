@@ -1019,9 +1019,9 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
   have hFirst :=
     SolutionOn.rm04_first_bianchi_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
-    rm04PairSymm_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=
-    rm04InputSkew_regular_first_two (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_input_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hTrace : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
     (x : M),
       DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)

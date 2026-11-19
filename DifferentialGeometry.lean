@@ -19980,6 +19980,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarSupConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SolutionScalarConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CurvatureLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
@@ -20315,6 +20316,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.EndpointDerivative
 public import DifferentialGeometry.Geometry.Metric.Family.ExponentialComparison
 public import DifferentialGeometry.Geometry.Metric.Family.Gauge
 public import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients

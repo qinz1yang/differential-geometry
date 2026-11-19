@@ -226,9 +226,9 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_lc
   have hOutput :=
     SolutionOn.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
-    rm04PairSymm_regular (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=
-    rm04InputSkew_regular_first_two (I := I) S Rm13 Rm04 hRm13 hLower
+    SolutionOn.rm04_input_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hRicSym : RicciSymmetricInFrameOnRegular (I := I) S frame :=
     ricciSymm_regular (I := I) S Rm04 gInv frame hframe hcover hinv
       hTrace hPair hOutput hInput

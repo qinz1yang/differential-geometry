@@ -9127,11 +9127,11 @@ private theorem hamilton_rm_components_symm_of_solution
   have hLower := fun
       (tau : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (y : M) =>
     SolutionOn.rm04LowersRm13At (I := I) S (tau : Real) y
-  have hInput := rm04InputSkew_regular_first_two
+  have hInput := SolutionOn.rm04_input_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hOutput := SolutionOn.rm04_output_skew_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hPair := rm04PairSymm_regular
+  have hPair := SolutionOn.rm04_pair_symm_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
   have hFirst := SolutionOn.rm04_first_bianchi_regular
     (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x

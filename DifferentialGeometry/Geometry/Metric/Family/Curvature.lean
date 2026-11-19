@@ -281,6 +281,59 @@ theorem rm04_output_skew_regular
       (hRm13 t) (hLower t))
 
 omit [SigmaCompactSpace M] in
+theorem rm04_pair_symm_regular
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
+    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
+    (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+        (S.family.connection (t : Real)) (Rm13 (t : Real)))
+    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+      (x : M),
+      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
+        (S.family.metric (t : Real)) x
+        (Rm13 (t : Real) x) (Rm04 (t : Real) x)) :
+    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+      forall W X Y Z : TangentSpace I x,
+        Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
+          Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X) := by
+  intro t x
+  exact DifferentialGeometry.Geometry.Connection.riemannTensorPairSymmetry_of_leviCivita
+    (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
+    (SolutionOn.contMDiffCovariantDerivativeLocally_one (I := I) S (t : Real))
+    (SolutionOn.isLeviCivita_regular (I := I) S t) (Rm04 (t : Real))
+    (rm04RealizesLower (I := I) (S.family.metric (t : Real))
+      (S.family.connection (t : Real)) (Rm13 (t : Real)) (Rm04 (t : Real))
+      (hRm13 t) (hLower t))
+
+omit [SigmaCompactSpace M] [CompleteSpace E] in
+theorem rm04_input_skew_regular
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (Rm13 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor13Section (I := I) (M := M))
+    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
+    (hRm13 : forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
+      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+        (S.family.connection (t : Real)) (Rm13 (t : Real)))
+    (hLower : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+      (x : M),
+      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I)
+        (S.family.metric (t : Real)) x
+        (Rm13 (t : Real) x) (Rm04 (t : Real) x)) :
+    forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+      forall X Y Z W : TangentSpace I x,
+        Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 Y X Z W) =
+          -Rm04 (t : Real) x (DifferentialGeometry.Geometry.Curvature.vec4 X Y Z W) := by
+  intro t x
+  exact DifferentialGeometry.Geometry.Connection.rm04InputSkew_ofRealizes
+    (I := I) (S.family.metric (t : Real)) (S.family.connection (t : Real))
+    (Rm04 (t : Real))
+    (rm04RealizesLower (I := I) (S.family.metric (t : Real))
+      (S.family.connection (t : Real)) (Rm13 (t : Real)) (Rm04 (t : Real))
+      (hRm13 t) (hLower t))
+
+omit [SigmaCompactSpace M] in
 @[simp] theorem ricci_eq {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) :
     S.ricci = S.base.ricci := by
@@ -694,3 +747,38 @@ end OrthonormalTrace
 end
 
 end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open Set Filter Manifold DifferentialGeometry
+
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
+
+theorem hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo
+    {a b : ℝ} (hab : a < b) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : ∀ (x : M) (v w : TangentSpace I x),
+      ContinuousOn (fun t => (g t).inner x v w) (Ico a b))
+    (hRic : ∀ (x : M) (v w : TangentSpace I x),
+      ContinuousOn (fun t => ricciTensor (g t) x v w) (Ico a b))
+    (hRF : ∀ t ∈ Ioo a b, ∀ (x : M) (v w : TangentSpace I x),
+      HasDerivAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) t)
+    (x : M) (v w : TangentSpace I x) :
+    HasDerivWithinAt (fun t => (g t).inner x v w)
+      (-2 * ricciTensor (g a) x v w) (Ici a) a := by
+  have ha : a ∈ Ico a b := ⟨le_rfl, hab⟩
+  have hlim := ((hRic x v w) a ha).mono Ioo_subset_Ico_self
+  change Tendsto (fun t => ricciTensor (g t) x v w)
+    (𝓝[Ioo a b] a) (𝓝 (ricciTensor (g a) x v w)) at hlim
+  rw [nhdsWithin_Ioo_eq_nhdsGT hab] at hlim
+  apply hasDerivWithinAt_Ici_of_tendsto_deriv
+    (fun t ht => (hRF t ht x v w).differentiableAt.differentiableWithinAt)
+    (((hg x v w) a ha).mono Ioo_subset_Ico_self) (Ioo_mem_nhdsGT hab)
+  apply (tendsto_const_nhds.mul hlim).congr'
+  filter_upwards [Ioo_mem_nhdsGT hab] with t ht
+  exact (hRF t ht x v w).deriv.symm
+
+end DifferentialGeometry.Geometry.Curvature
