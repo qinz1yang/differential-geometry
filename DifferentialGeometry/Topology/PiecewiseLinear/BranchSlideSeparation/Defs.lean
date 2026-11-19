@@ -15,45 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M]
 
-structure BranchSlideChartData (M : Type*) [NormedAddCommGroup M] [NormedSpace ℝ M] where
-  chart : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)
-
-namespace BranchSlideChartData
-
-def IsSlideChart (d : BranchSlideChartData M) (R c a b : ℝ) (P Q : Set M) : Prop :=
-  IsPiecewiseAffineOn d.chart d.chart.source ∧
-    IsPiecewiseAffineOn d.chart.symm d.chart.target ∧
-      slideSupportLong R ⊆ d.chart.target ∧
-        slideBandA c ⊆ d.chart.target ∧
-          slideBandQ a b ⊆ d.chart.target ∧
-            P = d.chart.symm '' slideBandA c ∧
-              Q = d.chart.symm '' slideBandQ a b
-
-variable {R c a b : ℝ} {P Q : Set M} {d : BranchSlideChartData M}
-
-theorem IsSlideChart.isPiecewiseAffineOn_chart (h : d.IsSlideChart R c a b P Q) :
-    IsPiecewiseAffineOn d.chart d.chart.source := h.1
-
-theorem IsSlideChart.isPiecewiseAffineOn_symm (h : d.IsSlideChart R c a b P Q) :
-    IsPiecewiseAffineOn d.chart.symm d.chart.target := h.2.1
-
-theorem IsSlideChart.slideSupportLong_subset (h : d.IsSlideChart R c a b P Q) :
-    slideSupportLong R ⊆ d.chart.target := h.2.2.1
-
-theorem IsSlideChart.slideBandA_subset (h : d.IsSlideChart R c a b P Q) :
-    slideBandA c ⊆ d.chart.target := h.2.2.2.1
-
-theorem IsSlideChart.slideBandQ_subset (h : d.IsSlideChart R c a b P Q) :
-    slideBandQ a b ⊆ d.chart.target := h.2.2.2.2.1
-
-theorem IsSlideChart.sheet_eq (h : d.IsSlideChart R c a b P Q) :
-    P = d.chart.symm '' slideBandA c := h.2.2.2.2.2.1
-
-theorem IsSlideChart.crossing_eq (h : d.IsSlideChart R c a b P Q) :
-    Q = d.chart.symm '' slideBandQ a b := h.2.2.2.2.2.2
-
-end BranchSlideChartData
-
 omit [NormedSpace ℝ M] in
 theorem isCompact_symm_image_slideSupportLong {R : ℝ}
     {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)} (hsub : slideSupportLong R ⊆ e.target) :

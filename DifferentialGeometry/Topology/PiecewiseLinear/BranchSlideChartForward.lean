@@ -153,27 +153,29 @@ theorem isPiecewiseAffineOn_chartSlideFwd {d R : ℝ} (hd : 0 ≤ d)
     (mapsTo_slideMapFwd_of_subset hd hsub) (isCompact_slideSupportLong R) hsub
     (eqOn_slideMapFwd_id_compl hd)
 
-theorem exists_forwardSlide_supported_separation_of_isBranchSlideChart {R c a b d : ℝ}
+theorem exists_forwardSlide_supported_separation_of_chart {R c a b d : ℝ}
     {P Q N : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
-    (hchart : IsBranchSlideChart R c a b P Q e) (hd : 0 ≤ d) (hR : c + 2 * d ≤ R) (hb : b < d)
+    (he : IsPiecewiseAffineOn e e.source) (hei : IsPiecewiseAffineOn e.symm e.target)
+    (hsub : slideSupportLong R ⊆ e.target) (hAsub : slideBandA c ⊆ e.target)
+    (hQsub : slideBandQ a b ⊆ e.target) (hP : P = e.symm '' slideBandA c)
+    (hQ : Q = e.symm '' slideBandQ a b)
+    (hd : 0 ≤ d) (hR : c + 2 * d ≤ R) (hb : b < d)
     (hN : ∀ x ∈ e.source, x ∈ N ↔ 0 ≤ (e x).1) :
     ∃ h : M → M, IsPiecewiseAffineOn h univ ∧ Function.Injective h ∧
       EqOn h id (e.symm '' slideSupportLong R)ᶜ ∧ Disjoint (h '' P) Q ∧ MapsTo h N N := by
   refine ⟨e.conjugateMap (slideMapFwd d R), isPiecewiseAffineOn_chartSlideFwd hd e
-    hchart.isPiecewiseAffineOn_chart hchart.isPiecewiseAffineOn_symm
-    hchart.slideSupportLong_subset, injective_chartSlideFwd hd e hchart.slideSupportLong_subset,
+    he hei hsub, injective_chartSlideFwd hd e hsub,
     eqOn_chartSlideFwd_id_compl hd e, ?_,
-    mapsTo_chartSlideFwd_halfSpace hd e hchart.slideSupportLong_subset hN⟩
-  rw [hchart.sheet_eq, hchart.crossing_eq]
-  exact disjoint_chartSlideFwd_image hd hR hb e hchart.slideSupportLong_subset
-    hchart.slideBandA_subset hchart.slideBandQ_subset
+    mapsTo_chartSlideFwd_halfSpace hd e hsub hN⟩
+  rw [hP, hQ]
+  exact disjoint_chartSlideFwd_image hd hR hb e hsub hAsub hQsub
 
-omit [FiniteDimensional ℝ M] in
-theorem not_mapsTo_boundary_of_isBranchSlideChart {R c a b d : ℝ} {P Q B : Set M}
-    {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)} (hchart : IsBranchSlideChart R c a b P Q e)
+omit [NormedSpace ℝ M] [FiniteDimensional ℝ M] in
+theorem not_mapsTo_boundary_of_chartSlideFwd {R d : ℝ} {B : Set M}
+    {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)} (hsub : slideSupportLong R ⊆ e.target)
     (hd : 0 < d) (hR : 0 < R) (hB : ∀ x ∈ e.source, x ∈ B ↔ (e x).1 = 0) :
     ¬MapsTo (e.conjugateMap (slideMapFwd d R)) B B :=
-  not_mapsTo_chartSlideFwd_boundaryPlane hd hR e hchart.slideSupportLong_subset hB
+  not_mapsTo_chartSlideFwd_boundaryPlane hd hR e hsub hB
 
 end Normed
 
