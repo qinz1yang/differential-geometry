@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExamp
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph.Defs
 public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
 
 @[expose] public section
@@ -159,19 +160,6 @@ theorem exists_tetrahedron_oneSkeleton :
   · exact ⟨Classical.choice hnonempty, hdegree _⟩
 
 open Classical in
-def derivedNeighborhoodExhaustionAmbient {m : ℕ}
-    (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))) :
-    Set (EuclideanSpace ℝ (Fin m)) :=
-  ⋃ i, (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space
-
-open Classical in
-def derivedNeighborhoodExhaustionCore {m : ℕ}
-    (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))) :
-    Set (derivedNeighborhoodExhaustionAmbient A L) :=
-  deformationRetractExhaustionCore (fun i => (L i).space)
-    (fun i => (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space)
-
-open Classical in
 def IsDerivedNeighborhoodExhaustion (N K : Set X) : Prop :=
   ∃ (m : ℕ)
     (J : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m)))
@@ -182,20 +170,15 @@ def IsDerivedNeighborhoodExhaustion (N K : Set X) : Prop :=
       (Subtype.val : J.space → EuclideanSpace ℝ (Fin m)) ⁻¹'
         convexHull ℝ ((s : Finset (EuclideanSpace ℝ (Fin m))) :
           Set (EuclideanSpace ℝ (Fin m)))) ∧
-    (∀ i, (A i).faces.Finite) ∧
-    (∀ i, (L i).faces ⊆ (A i).faces) ∧
-    (∀ i s, s ∈ (L i).faces → s.card ≤ 2) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n (A i)) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n
-      (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i))) ∧
-    Monotone (fun i => (A i).faces) ∧
-    Monotone (fun i => (L i).faces) ∧
-    (∀ {i j}, i ≤ j → ∀ s ∈ (A i).faces,
-      s ∈ (L j).faces → s ∈ (L i).faces) ∧
-    (∀ i {x : EuclideanSpace ℝ (Fin m)},
-      x ∈ (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space →
-        (@derivedNeighborhood _ _ _ (Classical.decEq _) (A (i + 1)) (L (i + 1))).space ∈
-          nhdsWithin x (derivedNeighborhoodExhaustionAmbient A L)) ∧
+    EuclideanComplexSequence.facesFinite ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.graphFacesSubset ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphOneDimensional ⟨⟨m, A⟩, L⟩ ∧
+    EuclideanComplexSequence.isManifold ⟨m, A⟩ n ∧
+    DerivedNeighborhoodExhaustion.derivedNeighborhoodIsManifold ⟨⟨m, A⟩, L⟩ n ∧
+    EuclideanComplexSequence.monotoneFaces ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.monotoneGraphFaces ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphRestrict ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.nextStageMemNhdsWithin ⟨⟨m, A⟩, L⟩ ∧
     IsEmbedding f ∧
     Set.range f = N ∧
     f '' derivedNeighborhoodExhaustionCore A L = K
@@ -206,20 +189,15 @@ def IsPLDerivedNeighborhoodExhaustion (N K U : Set X) : Prop :=
     (T : LocallyFinitePLPieceIn (EuclideanSpace ℝ (Fin m)) n X U)
     (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))),
     T.complex.faces = ⋃ i, (A i).faces ∧
-    (∀ i, (A i).faces.Finite) ∧
-    (∀ i, (L i).faces ⊆ (A i).faces) ∧
-    (∀ i s, s ∈ (L i).faces → s.card ≤ 2) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n (A i)) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n
-      (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i))) ∧
-    Monotone (fun i => (A i).faces) ∧
-    Monotone (fun i => (L i).faces) ∧
-    (∀ {i j}, i ≤ j → ∀ s ∈ (A i).faces,
-      s ∈ (L j).faces → s ∈ (L i).faces) ∧
-    (∀ i {x : EuclideanSpace ℝ (Fin m)},
-      x ∈ (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space →
-        (@derivedNeighborhood _ _ _ (Classical.decEq _) (A (i + 1)) (L (i + 1))).space ∈
-          nhdsWithin x (derivedNeighborhoodExhaustionAmbient A L)) ∧
+    EuclideanComplexSequence.facesFinite ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.graphFacesSubset ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphOneDimensional ⟨⟨m, A⟩, L⟩ ∧
+    EuclideanComplexSequence.isManifold ⟨m, A⟩ n ∧
+    DerivedNeighborhoodExhaustion.derivedNeighborhoodIsManifold ⟨⟨m, A⟩, L⟩ n ∧
+    EuclideanComplexSequence.monotoneFaces ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.monotoneGraphFaces ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphRestrict ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.nextStageMemNhdsWithin ⟨⟨m, A⟩, L⟩ ∧
     Set.range (fun x : derivedNeighborhoodExhaustionAmbient A L => T.map x) = N ∧
     (fun x : derivedNeighborhoodExhaustionAmbient A L => T.map x) ''
       derivedNeighborhoodExhaustionCore A L = K
