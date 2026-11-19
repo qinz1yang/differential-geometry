@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbProof
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProof
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalProof
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalPresentation
 
 @[expose] public section
@@ -17,6 +18,67 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ElementaryPresentation
+
+private theorem exists_orientedDiffeomorph_sphere_of_twoSolidTori
+    {Q : ConnectedClosedOrientedManifold.{u} 3}
+    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
+    (hp : PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
+      meridianSlope = 1) :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph Q.toClosedOrientedManifold
+      standardThreeSphereLift.{u}.toClosedOrientedManifold) := by
+  let hT := torusMappingClassLinear_holds
+  let D := linearPresentation hT T
+  let P' : ∀ i, SolidTorusPiece D i := fun i => linearPiece hT (P i)
+  have hD : D.pairing.matching j =
+      linearTorusDiffeomorph (torusUnit (T.pairing.matching j)) := rfl
+  have hpD : PrimitiveSlope.delta (torusUnit (D.pairing.matching j) • meridianSlope)
+      meridianSlope = 1 := by
+    rw [hD, torusUnit_linearTorusDiffeomorph]
+    exact hp
+  exact exists_orientedDiffeomorph_sphere_of_linearTwoSolidTori D hc P' j
+    (torusUnit (T.pairing.matching j)) hD hpD
+
+namespace ElementaryPresentation
+
+theorem seifertFactor_of_solidSeam_zero_of_lensCarrier
+    {Q : ConnectedClosedOrientedManifold.{u} 3}
+    (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+    (hL : E.kind (E.toTorus.leftPiece j) = 1) (hR : E.kind (E.toTorus.rightPiece j) = 1)
+    (h0 : E.fillingDistance j true = 0) (h0' : E.fillingDistance j false = 0) :
+    SeifertFactor Q := by
+  have hc := (E.genusOne_counts_of_solidSides hL hR).1
+  have hz : E.fillingDistance j true + E.fillingDistance j false = 0 := by
+    rw [h0, h0']
+  have hp := E.lensDistance_eq_one_of_zero_fillingDistance j
+    (Nat.eq_zero_of_add_eq_zero_right hz)
+  obtain ⟨f⟩ := exists_orientedDiffeomorph_sphere_of_twoSolidTori E.toTorus hc
+    (E.solidPieces_of_solidSides hL hR) j hp
+  exact Or.inl (isStandardFactor_of_orientedDiffeomorph f.symm
+    isStandardFactor_standardThreeSphereLift)
+
+end ElementaryPresentation
+
+theorem moveTerminal' : MoveTerminal.{u} := by
+  intro Q E hE
+  by_cases hNS : ∃ j, E.kind (E.toTorus.leftPiece j) = 1 ∧ E.kind (E.toTorus.rightPiece j) = 1
+  · obtain ⟨j, hL, hR⟩ := hNS
+    rcases Nat.eq_zero_or_pos (E.fillingDistance j true) with h0 | h1
+    · rcases Nat.eq_zero_or_pos (E.fillingDistance j false) with h0' | h1'
+      · exact E.seifertFactor_of_solidSeam_zero_of_lensCarrier hL hR h0 h0'
+      · exact E.seifertFactor_of_solidSeam_flip hL hR h1'
+    · exact E.seifertFactor_of_solidSeam hL hR h1
+  · have hNS' : ∀ j, ¬(E.kind (E.toTorus.leftPiece j) = 1 ∧
+        E.kind (E.toTorus.rightPiece j) = 1) := fun j h => hNS ⟨j, h⟩
+    have hE' := E.isMoveFree_flip E.solidFlip hE
+    have hR := E.kind_rightPiece_flip_ne hNS'
+    by_cases hS : ∀ c, 0 < (E.flip E.solidFlip).armCount c →
+        ∀ k, (E.flip E.solidFlip).toTorus.leftPiece k = c →
+          (E.flip E.solidFlip).toTorus.rightPiece k ≠ c
+    · exact seifertFactor_of_isMoveFree_of_normal _ hE' hR hS
+    · simp only [not_forall, not_not] at hS
+      obtain ⟨c, hc, k, hl, hr⟩ := hS
+      exact (E.flip E.solidFlip).seifertFactor_of_centre_selfSeam hE' hR hc hl hr
 
 def MoveSplitTerminalRaw : Prop :=
   ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -33,14 +95,9 @@ def TerminalBelow (n : ℕ) (A : ConnectedClosedOrientedManifold.{u} 3) : Prop :
   Nonempty (TerminalPresentation A) ∨
     ∃ E : ElementaryPresentation (NoCuts.carrier A), E.complexity < n
 
-theorem TerminalBelow.elementaryBelow {n : ℕ} {A : ConnectedClosedOrientedManifold.{u} 3}
+private theorem TerminalBelow.elementaryBelow {n : ℕ} {A : ConnectedClosedOrientedManifold.{u} 3}
     (h : TerminalBelow n A) : ElementaryBelow n A :=
   h.imp (fun ⟨T⟩ => T.factor) id
-
-theorem moveSplit_of_moveSplitTerminalRaw (h : MoveSplitTerminalRaw.{u}) : MoveSplit.{u} := by
-  intro Q E j b hs
-  obtain ⟨A, B, e, hA, hB⟩ := h Q E j b hs
-  exact ⟨A, B, e, TerminalBelow.elementaryBelow hA, TerminalBelow.elementaryBelow hB⟩
 
 namespace TerminalPresentation
 
@@ -51,7 +108,7 @@ def ofMoveFree {Q : ConnectedClosedOrientedManifold.{u} 3}
   factor := moveTerminal' Q E h
 
 @[simp]
-theorem ofMoveFree_raw {Q : ConnectedClosedOrientedManifold.{u} 3}
+private theorem ofMoveFree_raw {Q : ConnectedClosedOrientedManifold.{u} 3}
     (E : ElementaryPresentation (NoCuts.carrier Q)) (h : E.IsMoveFree) :
     (ofMoveFree E h).raw = E.toRaw := rfl
 
@@ -75,7 +132,7 @@ private theorem exists_terminals_of_terminalBelow {n : ℕ}
     exact hA
   · exact ih _ hE A E rfl
 
-theorem exists_terminals_of_elementary (hM2 : MoveSplitTerminalRaw.{u})
+private theorem exists_terminals_of_elementary (hM2 : MoveSplitTerminalRaw.{u})
     (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q)) :
     ∃ L : List (ConnectedClosedOrientedManifold.{u} 3),
       (∀ R ∈ L, Nonempty (TerminalPresentation R)) ∧
@@ -124,14 +181,5 @@ theorem normalize_of_moves_of_elementarizeClosed (hM2 : MoveSplitTerminalRaw.{u}
         (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold) := by
   obtain ⟨E⟩ := hE M G
   exact exists_terminals_of_elementary hM2 M E
-
-theorem normalize_of_moves (hM2 : MoveSplitTerminalRaw.{u}) (hE : ElementarizeOnSubCollar.{u})
-    (M : ConnectedClosedOrientedManifold.{u} 3) (G : RawGraphPresentation (NoCuts.carrier M)) :
-    ∃ L : List (ConnectedClosedOrientedManifold.{u} 3),
-      (∀ Q ∈ L, Nonempty (TerminalPresentation Q)) ∧
-      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-        (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold) :=
-  normalize_of_moves_of_elementarizeClosed hM2
-    (elementarizeClosed_of_elementarizeOnSubCollar hE) M G
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

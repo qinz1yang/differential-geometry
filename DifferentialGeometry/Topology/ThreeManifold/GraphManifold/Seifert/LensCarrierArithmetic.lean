@@ -72,7 +72,7 @@ def lensZeroMatrixUnit : GL (Fin 2) ℤ :=
     rw [Matrix.det_fin_two_of]
     norm_num))
 
-theorem lensZeroMatrixUnit_meridian : lensZeroMatrixUnit • meridianSlope = meridianSlope := by
+private theorem lensZeroMatrixUnit_meridian : lensZeroMatrixUnit • meridianSlope = meridianSlope := by
   change _ • PrimitiveSlope.mk (1, 0) (by decide) = PrimitiveSlope.mk (1, 0) (by decide)
   rw [PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
   right
@@ -93,24 +93,5 @@ theorem exists_meridianPreserving_product_normalForm (A : GL (Fin 2) ℤ)
       _ = meridianSlope := inv_smul_smul A meridianSlope
   obtain ⟨h10, h00, h11⟩ := meridianStabilizer_entries U hU
   exact ⟨U, hU, mul_inv_cancel_left A _, h10, h00, h11⟩
-
-def lensSwapMatrixUnit : GL (Fin 2) ℤ :=
-  PrimitiveSlope.unitOfDet !![0, 1; 1, 0] (Or.inr (by
-    rw [Matrix.det_fin_two_of]
-    norm_num))
-
-theorem lensSwapMatrixUnit_distances :
-    PrimitiveSlope.delta (lensSwapMatrixUnit • meridianSlope) fiberSlope = 0 ∧
-      PrimitiveSlope.delta (lensSwapMatrixUnit • fiberSlope) meridianSlope = 0 ∧
-      PrimitiveSlope.delta (lensSwapMatrixUnit • meridianSlope) meridianSlope = 1 := by
-  rw [delta_smul_meridianSlope, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
-  norm_num [lensSwapMatrixUnit, PrimitiveSlope.val_unitOfDet]
-
-theorem lensIdentityMatrix_distances :
-    PrimitiveSlope.delta ((1 : GL (Fin 2) ℤ) • meridianSlope) fiberSlope = 1 ∧
-      PrimitiveSlope.delta ((1 : GL (Fin 2) ℤ) • fiberSlope) meridianSlope = 1 ∧
-      PrimitiveSlope.delta ((1 : GL (Fin 2) ℤ) • meridianSlope) meridianSlope = 0 := by
-  rw [delta_smul_meridianSlope, delta_smul_fiber_meridian, delta_smul_meridian_meridian]
-  norm_num
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

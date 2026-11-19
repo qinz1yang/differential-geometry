@@ -26,11 +26,11 @@ universe u v
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-def lensUnitDiscChangeUniverse : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{v} :=
+private def lensUnitDiscChangeUniverse : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ UnitDisc.{v} :=
   (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm.trans
     (uliftDiffeomorph (𝓡∂ 2) unitDiscSet)
 
-theorem lensUnitDiscChangeUniverse_collar (t : Circle) (s : EuclideanHalfSpace 1) :
+private theorem lensUnitDiscChangeUniverse_collar (t : Circle) (s : EuclideanHalfSpace 1) :
     lensUnitDiscChangeUniverse.{u, v} (cliffordDiscCollarMap.{u} (t, s)) =
       cliffordDiscCollarMap.{v} (t, s) := by
   apply ULift.ext

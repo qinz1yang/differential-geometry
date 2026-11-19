@@ -74,7 +74,7 @@ theorem all_seams_eq_of_solidSides (k : Fin T.pairing.count) : k = j := by
   · exact (Sum.inl_ne_inr (congrArg Subtype.val (hsideR.elim
       (⟨.inl k, he⟩ : T.OwnedSide (T.rightPiece j)) ⟨.inr (.inl j), rfl⟩))).elim
 
-theorem pairing_count_of_solidSides : T.pairing.count = 1 := by
+private theorem pairing_count_of_solidSides : T.pairing.count = 1 := by
   let : Subsingleton (Fin T.pairing.count) := ⟨fun k k' =>
     (T.all_seams_eq_of_solidSides j PL PR k).trans
       (T.all_seams_eq_of_solidSides j PL PR k').symm⟩
@@ -125,19 +125,6 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (j : Fin E.toTorus.pairing.count)
-
-theorem fillingDistance_true_eq_matrix : E.fillingDistance j true =
-    (torusMatrix (E.toTorus.pairing.matching j) 0 0).natAbs :=
-  delta_smul_meridianSlope _
-
-theorem fillingDistance_false_eq_matrix : E.fillingDistance j false =
-    (torusMatrix (E.toTorus.pairing.matching j) 1 1).natAbs :=
-  delta_smul_fiber_meridian _
-
-theorem lensDistance_eq_matrix :
-    PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope)
-      meridianSlope = (torusMatrix (E.toTorus.pairing.matching j) 1 0).natAbs :=
-  delta_smul_meridian_meridian _
 
 theorem lensDistance_eq_one_of_zero_fillingDistance (h0 : E.fillingDistance j true = 0) :
     PrimitiveSlope.delta (torusUnit (E.toTorus.pairing.matching j) • meridianSlope)

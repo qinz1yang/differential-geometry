@@ -71,7 +71,7 @@ private theorem lensClopenSumDiffeomorph_inl_aux (C : CompactCarrier.{u})
     (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : U) :
     lensClopenSumDiffeomorph C U V hd hc (Sum.inl x) = x.val := rfl
 
-theorem lensClopenSumDiffeomorph_inl (C : CompactCarrier.{u})
+private theorem lensClopenSumDiffeomorph_inl (C : CompactCarrier.{u})
     (U V : TopologicalSpace.Opens C.Carrier)
     (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : U) :
     lensClopenSumDiffeomorph C U V hd hc (Sum.inl x) = x.val :=
@@ -82,7 +82,7 @@ private theorem lensClopenSumDiffeomorph_inr_aux (C : CompactCarrier.{u})
     (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : V) :
     lensClopenSumDiffeomorph C U V hd hc (Sum.inr x) = x.val := rfl
 
-theorem lensClopenSumDiffeomorph_inr (C : CompactCarrier.{u})
+private theorem lensClopenSumDiffeomorph_inr (C : CompactCarrier.{u})
     (U V : TopologicalSpace.Opens C.Carrier)
     (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : V) :
     lensClopenSumDiffeomorph C U V hd hc (Sum.inr x) = x.val :=
@@ -115,7 +115,7 @@ private theorem twoComponentCutSumDiffeomorph_inl_aux (C : CompactCarrier.{u}) (
     (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece i) :
     twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inl x) = x.val := rfl
 
-theorem twoComponentCutSumDiffeomorph_inl (C : CompactCarrier.{u}) (D : C.Components)
+private theorem twoComponentCutSumDiffeomorph_inl (C : CompactCarrier.{u}) (D : C.Components)
     (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece i) :
     twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inl x) = x.val :=
   twoComponentCutSumDiffeomorph_inl_aux C D hc i j hne x
@@ -124,7 +124,7 @@ private theorem twoComponentCutSumDiffeomorph_inr_aux (C : CompactCarrier.{u}) (
     (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece j) :
     twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inr x) = x.val := rfl
 
-theorem twoComponentCutSumDiffeomorph_inr (C : CompactCarrier.{u}) (D : C.Components)
+private theorem twoComponentCutSumDiffeomorph_inr (C : CompactCarrier.{u}) (D : C.Components)
     (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece j) :
     twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inr x) = x.val :=
   twoComponentCutSumDiffeomorph_inr_aux C D hc i j hne x
