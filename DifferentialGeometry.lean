@@ -13237,7 +13237,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDerivativeReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePinching
@@ -13461,7 +13460,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidualWithNeckCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidualWithRecentCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverGuarded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverTruncated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverTruncatedConditional

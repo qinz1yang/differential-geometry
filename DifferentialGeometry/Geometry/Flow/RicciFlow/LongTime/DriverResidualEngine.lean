@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeckFromRecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithRefinedCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResi
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-set_option autoImplicit false
 
 noncomputable section
 

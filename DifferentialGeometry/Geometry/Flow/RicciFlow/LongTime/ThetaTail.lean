@@ -2,15 +2,13 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithEventTimeNeckSeparationDefinitions
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCoreResidual
 
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-set_option autoImplicit false
 
 noncomputable section
 

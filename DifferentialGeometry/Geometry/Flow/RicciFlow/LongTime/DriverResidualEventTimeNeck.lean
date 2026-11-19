@@ -11,8 +11,6 @@ public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function Filter Manifold
@@ -27,7 +25,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
-
 def thetaJ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     {q : CutoffParameters} (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -62,13 +59,29 @@ theorem timeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_timeD
       hball hdistσ hev hlt
   exact ⟨θ₀, hθ₀, hθ⟩
 
-theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
-    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
-    (hε : 0 < ε) (hε' : ε < 1 / 11)
-    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε ≤ C2)
-    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
+    (h : truncatedDriverResidualWithScalarLowerBoundAndRescaledHighScalarCapWindow F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
+    extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+    hball hdistσ hev hlt
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, θ₀, hθ₀, hθ⟩ :=
+    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+      hball hdistσ hev hlt
+  exact ⟨θ₀, hθ₀, hθ⟩
+
+theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_eventTimeNeckSeparation {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {Cg ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
+    (hε : 0 < εb) (hε' : εb < 1 / 11)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} εb ≤ C1b)
+    (hC2' : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} εb ≤ C2b)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} εb ≤ Ctimeb) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -84,8 +97,8 @@ theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedT
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT : ∀ n, thetaJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
-    (h : extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation F q records ε C1 C2 Ctime T₀ Qt) :
-    DrvResE4 F q records ε C1 C2 Ctime T₀ Qt a₀ := by
+    (h : extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    truncatedDriverResidualWithScalarLowerBoundAndRescaledHighScalarCapWindow F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
@@ -188,7 +201,7 @@ theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedT
   have hord : ∀ n : ℕ, n + 2 ≤ (qK n).modelOrder := fun n =>
     (hspec.2.2.2.2.2.2.2 n).trans (hordK n)
   have hJ : rescaledHighScalarCapWindowResidual K σ y R qK T₀K :=
-    rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2 hcanK hacc hrad hord htail
+    rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2 hcanK hacc hrad hord htail
       (fun n i => (records (ind n) i).rescale (c n) (hc n))
       (fun n i hi => (hδK n i hi).trans (hspec.2.2.2.2.2.2.1 n)) hPhi hHIK hscale hbirthA
       hpinchK Tn aSeed haT hsT has pT seedTrace (fun n i => hslabK n i) hclock h1 hsm hhalf hL
@@ -204,5 +217,34 @@ theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedT
     exact mul_le_mul (le_max_left _ _) ((hRρ n).trans (le_max_right _ _)) (hRpos n).le
       ((hn1 n).trans (le_max_left _ _))
   exact ⟨qK, T₀K, recK, hsep, htail, hcanK, hacc, hrad, hord, hJ, hscale, hbirthA, θ₀, hθ₀, hθ⟩
+
+theorem extendedDriverResidualEstimate_of_eventTimeNeckSeparation {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
+    {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
+    (hε : 0 < ε) (hε' : ε < 1 / 11)
+    (hC1 : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε ≤ C1) (hC2' : DifferentialGeometry.RicciFlow.LongTime.csSeq.{u} ε ≤ C2)
+    (hCt : DifferentialGeometry.RicciFlow.LongTime.ctSeq.{u} ε ≤ Ctime) (hC2 : 0 ≤ C2)
+    (hanti : AntitoneOn q.neckRadius (Ici 0))
+    (hder : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime)
+    (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
+    (hδq : Tendsto q.delta atTop (𝓝 0))
+    (hfine : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
+      D ≤ p.modelRadius ∧ p.modelAccuracy ≤ ζ ∧ m ≤ p.modelOrder ∧
+      ∃ records' : ∀ i : Fin (F.tower.history n).eventCount,
+          T₀ ≤ (F.tower.history n).time i.succ →
+          GeometricCutoffRecord (F.tower.history n).toHistory i p,
+        (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
+        ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
+    (ha₀ : 0 < a₀)
+    (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
+      -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
+    (hT : ∀ n, thetaJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
+    (h : extendedTimeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation F q records ε C1 C2 Ctime T₀ Qt) :
+    DrvResE4 F q records ε C1 C2 Ctime T₀ Qt a₀ := by
+  exact timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_eventTimeNeckSeparation
+    (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (εb := ε) (C1b := C1) (C2b := C2) (Ctimeb := Ctime)
+    hε hε' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
